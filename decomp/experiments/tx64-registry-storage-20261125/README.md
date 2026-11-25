@@ -1,0 +1,9 @@
+# TX64 registration string storage
+
+The Pascal initialization in MnemonicRegistry.pas supplies 74 mnemonic registrations and 363 format registrations. This package depends on the production Pascal and function proof from commit a9ac24e03c6a0d72ddcfc99477a2748cc9b82006. It uses the same Pascal source for all strings. The TX64 initialization function has its own code owner.
+
+The two NASM chunks generate 21,417 bytes in 422 distinct Delphi AnsiString objects, 693 bytes in 332 alignment gaps and 874 bytes in 437 PE HIGHLOW words. The relocation words refer to the 437 absolute string operands. Repeated uses of a string share its physical object. The original registration grammar includes the spelling morRm in one description.
+
+Run registry.py to compile the production unit with the pinned Delphi compiler, resolve its initialization in the MAP, and replay every group and form call in both images. For every AnsiString object the proof checks its full signed reference count, length, payload and terminator against the compiled Pascal declaration. Every native object digest agrees with the accepted function proof. Gap ownership requires identical neighbour distances in both pools.
+
+Run verify.py to invert every selected physical byte in the template, rebuild the two affected chunks with NASM, and compare the entire chunk outputs. The physical adapter reproduces the source from the Pascal declarations and checks exact predecessor row hashes. Run transition_test.py to replay the published-property and compiler-layout verifiers in the final checkout against their restored chunk rows. When a subsequent overlay wraps these chunks, pass the manifest view obtained from its prior_manifest before checking this layer. Editing the spelling or size of an instruction description requires regenerating layout and validating the assembler's runtime behaviour.

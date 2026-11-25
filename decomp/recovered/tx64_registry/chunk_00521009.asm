@@ -1,0 +1,12733 @@
+; Delphi published properties and named type declarations.
+D7_reflect_cell_String equ 0x401118
+D7_reflect_cell_TX64_5f_CommandsArray equ 0x528ef4
+D7_reflect_TDSCompileLoopInfo_2e_init_5b_0_5d__2e_field_2d_offset_52f000 equ 12
+D7_reflect_TDSCompileLoopInfo_2e_init_5b_0_5d__2e_type_2d_cell_52f000 equ D7_reflect_cell_String
+D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_count_52f000 equ 1
+D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52f000 equ 14
+D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52f000 equ 0
+D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_count_52f160 equ 1
+D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52f160 equ 14
+D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52f160 equ 0
+D7_reflect_TX64_5f_Commands_2e_init_5b_0_5d__2e_field_2d_offset_528f74 equ 4
+D7_reflect_TX64_5f_Commands_2e_init_5b_0_5d__2e_type_2d_cell_528f74 equ D7_reflect_cell_TX64_5f_CommandsArray
+D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_count_528f74 equ 1
+D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_528f74 equ 14
+D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_528f74 equ 0
+D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_count_52d954 equ 2
+D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52d954 equ 14
+D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52d954 equ 0
+D7_reflect_TX64_5f_LibMnemonics_2e_init_5b_0_5d__2e_field_2d_offset_522078 equ 4
+D7_reflect_TX64_5f_LibMnemonics_2e_init_5b_0_5d__2e_type_2d_cell_522078 equ D7_reflect_cell_String
+D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_count_522078 equ 1
+D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_522078 equ 14
+D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_522078 equ 0
+; Delphi class ABI and separately linked native/Pascal method addresses.
+C3native__5f_Unit376_2e_TDSCompileProgInfo_2e_Create equ 0x52f2b8
+C3v_TDSCompileProgInfo_52f074_slot0 equ C3native__5f_Unit376_2e_TDSCompileProgInfo_2e_Create
+C3native__5f_Unit376_2e_TDSCompilerFuncCall_2e_Create equ 0x52f388
+C3v_TDSCompilerFuncCall_52f0d8_slot0 equ C3native__5f_Unit376_2e_TDSCompilerFuncCall_2e_Create
+C3native__5f_Unit373_2e_TX64_5f_InstrStream_2e_Create equ 0x52d984
+C3v_TX64_5f_InstrStream_52d954_slot0 equ C3native__5f_Unit373_2e_TX64_5f_InstrStream_2e_Create
+C3native__5f_Unit369_2e_TX64_5f_LibMnemonics_2e_Create equ 0x522108
+C3v_TX64_5f_LibMnemonics_522078_slot0 equ C3native__5f_Unit369_2e_TX64_5f_LibMnemonics_2e_Create
+C3native__5f_Unit369_2e_TX64_5f_Library_2e_Create equ 0x52250c
+C3v_TX64_5f_Library_5220ec_slot0 equ C3native__5f_Unit369_2e_TX64_5f_Library_2e_Create
+C3native__5f_Unit374_2e_TX64_5f_LinkerProg_2e_Create equ 0x52e9f4
+C3v_TX64_5f_LinkerProg_52e648_slot0 equ C3native__5f_Unit374_2e_TX64_5f_LinkerProg_2e_Create
+C3native__5f_Unit374_2e_TX64_5f_Linker_2e_Create equ 0x52e6b8
+C3v_TX64_5f_Linker_52e6a8_slot0 equ C3native__5f_Unit374_2e_TX64_5f_Linker_2e_Create
+C3native__5f_Unit369_2e_TX64_5f_Mnemonic_2e_Create equ 0x5221f0
+C3v_TX64_5f_Mnemonic_522018_slot0 equ C3native__5f_Unit369_2e_TX64_5f_Mnemonic_2e_Create
+; Delphi class ABI and separately linked native/Pascal method addresses.
+C3_native_system_2e_TObject_2e_AfterConstruction equ 0x4047dc
+C3_class_TObject_4011a0_vmtAfterConstruction equ C3_native_system_2e_TObject_2e_AfterConstruction
+C3_class_TDSCompileLoopInfo_52f000_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+D7_no_table equ 0
+C3_class_TDSCompileLoopInfo_52f000_vmtAutoTable equ D7_no_table
+C3_native_system_2e_TCustomVariantType_2e_BeforeDestruction equ 0x4047e0
+C3_class_TObject_4011a0_vmtBeforeDestruction equ C3_native_system_2e_TCustomVariantType_2e_BeforeDestruction
+C3_class_TDSCompileLoopInfo_52f000_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TDSCompileLoopInfo_52f000 equ 0x52f000
+D7_pointer_bytes equ 4
+D7_init_header_bytes equ 10
+D7_managed_field_bytes equ 8
+C3_class_TDSCompileLoopInfo_52f000_vmtClassName equ C3_class_TDSCompileLoopInfo_52f000 + 0 * D7_pointer_bytes + D7_init_header_bytes + 1 * D7_managed_field_bytes
+C3_native_system_2e_TObject_2e_DefaultHandler equ 0x4047d8
+C3_class_TObject_4011a0_vmtDefaultHandler equ C3_native_system_2e_TObject_2e_DefaultHandler
+C3_class_TDSCompileLoopInfo_52f000_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native_system_2e_TObject_2e_Destroy equ 0x404564
+C3_class_TObject_4011a0_vmtDestroy equ C3_native_system_2e_TObject_2e_Destroy
+C3_class_TDSCompileLoopInfo_52f000_vmtDestroy equ C3_class_TObject_4011a0_vmtDestroy
+C3_native_system_2e_TObject_2e_Dispatch equ 0x4047e4
+C3_class_TObject_4011a0_vmtDispatch equ C3_native_system_2e_TObject_2e_Dispatch
+C3_class_TDSCompileLoopInfo_52f000_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TDSCompileLoopInfo_52f000_vmtDynamicTable equ D7_no_table
+C3_class_TDSCompileLoopInfo_52f000_vmtFieldTable equ D7_no_table
+C3_native_system_2e_TObject_2e_FreeInstance equ 0x404528
+C3_class_TObject_4011a0_vmtFreeInstance equ C3_native_system_2e_TObject_2e_FreeInstance
+C3_class_TDSCompileLoopInfo_52f000_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TDSCompileLoopInfo_52f000_vmtInitTable equ C3_class_TDSCompileLoopInfo_52f000 + 0 * D7_pointer_bytes
+C3_class_TDSCompileLoopInfo_52f000_vmtIntfTable equ D7_no_table
+C3_class_TDSCompileLoopInfo_52f000_vmtMethodTable equ D7_no_table
+C3_native_system_2e_TObject_2e_NewInstance equ 0x40450c
+C3_class_TObject_4011a0_vmtNewInstance equ C3_native_system_2e_TObject_2e_NewInstance
+C3_class_TDSCompileLoopInfo_52f000_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TObject_4011a0 equ 0x4011a0
+D7_vmtSelfPtr equ -76
+C3_class_TDSCompileLoopInfo_52f000_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_native_system_2e_TObject_2e_SafeCallException equ 0x4047d0
+C3_class_TObject_4011a0_vmtSafeCallException equ C3_native_system_2e_TObject_2e_SafeCallException
+C3_class_TDSCompileLoopInfo_52f000_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TDSCompileLoopInfo_52f000_vmtSelfPtr equ C3_class_TDSCompileLoopInfo_52f000
+C3_class_TDSCompileLoopInfo_52f000_vmtTypeInfo equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TDSCompileProgInfo_52f074_vmtAutoTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TDSCompileProgInfo_52f074 equ 0x52f074
+C3_class_TDSCompileProgInfo_52f074_vmtClassName equ C3_class_TDSCompileProgInfo_52f074 + 1 * D7_pointer_bytes
+C3_class_TDSCompileProgInfo_52f074_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit376_2e_TDSCompileProgInfo_2e_Destroy equ 0x52f30c
+C3_class_TDSCompileProgInfo_52f074_vmtDestroy equ C3_native__5f_Unit376_2e_TDSCompileProgInfo_2e_Destroy
+C3_class_TDSCompileProgInfo_52f074_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TDSCompileProgInfo_52f074_vmtDynamicTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtFieldTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TDSCompileProgInfo_52f074_vmtInitTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtIntfTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtMethodTable equ D7_no_table
+C3_class_TDSCompileProgInfo_52f074_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TDSCompileProgInfo_52f074_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TDSCompileProgInfo_52f074_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TDSCompileProgInfo_52f074_vmtSelfPtr equ C3_class_TDSCompileProgInfo_52f074
+C3_class_TDSCompileProgInfo_52f074_vmtTypeInfo equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TDSCompilerFuncCall_52f0d8_vmtAutoTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TDSCompilerFuncCall_52f0d8 equ 0x52f0d8
+C3_class_TDSCompilerFuncCall_52f0d8_vmtClassName equ C3_class_TDSCompilerFuncCall_52f0d8 + 1 * D7_pointer_bytes
+C3_class_TDSCompilerFuncCall_52f0d8_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit376_2e_TDSCompilerFuncCall_2e_Destroy equ 0x52f3dc
+C3_class_TDSCompilerFuncCall_52f0d8_vmtDestroy equ C3_native__5f_Unit376_2e_TDSCompilerFuncCall_2e_Destroy
+C3_class_TDSCompilerFuncCall_52f0d8_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TDSCompilerFuncCall_52f0d8_vmtDynamicTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtFieldTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TDSCompilerFuncCall_52f0d8_vmtInitTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtIntfTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtMethodTable equ D7_no_table
+C3_class_TDSCompilerFuncCall_52f0d8_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TDSCompilerFuncCall_52f0d8_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TDSCompilerFuncCall_52f0d8_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TDSCompilerFuncCall_52f0d8_vmtSelfPtr equ C3_class_TDSCompilerFuncCall_52f0d8
+C3_class_TDSCompilerFuncCall_52f0d8_vmtTypeInfo equ D7_no_table
+C3_class_TDSBaseObject_51ec38_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TDSCompiler_52f1cc_vmtAfterConstruction equ C3_class_TDSBaseObject_51ec38_vmtAfterConstruction
+C3_class_TDSCompiler_52f1cc_vmtAutoTable equ D7_no_table
+C3_native_dsBase_2e_TDSBaseObject_2e_BeforeDestruction equ 0x51fb3c
+C3_class_TDSBaseObject_51ec38_vmtBeforeDestruction equ C3_native_dsBase_2e_TDSBaseObject_2e_BeforeDestruction
+C3_class_TDSCompiler_52f1cc_vmtBeforeDestruction equ C3_class_TDSBaseObject_51ec38_vmtBeforeDestruction
+C3_class_TDSCompiler_52f1cc equ 0x52f1cc
+C3_class_TDSCompiler_52f1cc_vmtClassName equ C3_class_TDSCompiler_52f1cc + 10 * D7_pointer_bytes
+C3_class_TDSBaseObject_51ec38_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_class_TDSCompiler_52f1cc_vmtDefaultHandler equ C3_class_TDSBaseObject_51ec38_vmtDefaultHandler
+C3_native__5f_Unit376_2e_TDSCompiler_2e_Destroy equ 0x52f518
+C3_class_TDSCompiler_52f1cc_vmtDestroy equ C3_native__5f_Unit376_2e_TDSCompiler_2e_Destroy
+C3_class_TDSBaseObject_51ec38_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TDSCompiler_52f1cc_vmtDispatch equ C3_class_TDSBaseObject_51ec38_vmtDispatch
+C3_class_TDSCompiler_52f1cc_vmtDynamicTable equ D7_no_table
+C3_class_TDSCompiler_52f1cc_vmtFieldTable equ D7_no_table
+C3_class_TDSBaseObject_51ec38_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TDSCompiler_52f1cc_vmtFreeInstance equ C3_class_TDSBaseObject_51ec38_vmtFreeInstance
+C3_class_TDSCompiler_52f1cc_vmtInitTable equ D7_no_table
+C3_class_TDSCompiler_52f1cc_vmtIntfTable equ D7_no_table
+C3_class_TDSCompiler_52f1cc_vmtMethodTable equ D7_no_table
+C3_class_TDSBaseObject_51ec38_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TDSCompiler_52f1cc_vmtNewInstance equ C3_class_TDSBaseObject_51ec38_vmtNewInstance
+C3_class_TDSBaseObject_51ec38 equ 0x51ec38
+C3_class_TDSCompiler_52f1cc_vmtParent equ C3_class_TDSBaseObject_51ec38 + D7_vmtSelfPtr
+C3_class_TDSBaseObject_51ec38_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TDSCompiler_52f1cc_vmtSafeCallException equ C3_class_TDSBaseObject_51ec38_vmtSafeCallException
+C3_class_TDSCompiler_52f1cc_vmtSelfPtr equ C3_class_TDSCompiler_52f1cc
+C3_class_TDSCompiler_52f1cc_vmtTypeInfo equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TDSVarsList_52f160_vmtAutoTable equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TDSVarsList_52f160 equ 0x52f160
+C3_class_TDSVarsList_52f160_vmtClassName equ C3_class_TDSVarsList_52f160 + 0 * D7_pointer_bytes + D7_init_header_bytes + 1 * D7_managed_field_bytes
+C3_class_TDSVarsList_52f160_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_class_TDSVarsList_52f160_vmtDestroy equ C3_class_TObject_4011a0_vmtDestroy
+C3_class_TDSVarsList_52f160_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TDSVarsList_52f160_vmtDynamicTable equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtFieldTable equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TDSVarsList_52f160_vmtInitTable equ C3_class_TDSVarsList_52f160 + 0 * D7_pointer_bytes
+C3_class_TDSVarsList_52f160_vmtIntfTable equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtMethodTable equ D7_no_table
+C3_class_TDSVarsList_52f160_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TDSVarsList_52f160_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TDSVarsList_52f160_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TDSVarsList_52f160_vmtSelfPtr equ C3_class_TDSVarsList_52f160
+C3_class_TDSVarsList_52f160_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Commands_528f74_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Commands_528f74 equ 0x528f74
+C3_class_TX64_5f_Commands_528f74_vmtClassName equ C3_class_TX64_5f_Commands_528f74 + 0 * D7_pointer_bytes + D7_init_header_bytes + 1 * D7_managed_field_bytes
+C3_class_TX64_5f_Commands_528f74_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit370_2e_TX64_5f_Commands_2e_Destroy equ 0x529124
+C3_class_TX64_5f_Commands_528f74_vmtDestroy equ C3_native__5f_Unit370_2e_TX64_5f_Commands_2e_Destroy
+C3_class_TX64_5f_Commands_528f74_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Commands_528f74_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Commands_528f74_vmtInitTable equ C3_class_TX64_5f_Commands_528f74 + 0 * D7_pointer_bytes
+C3_class_TX64_5f_Commands_528f74_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_Commands_528f74_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Commands_528f74_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TX64_5f_Commands_528f74_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Commands_528f74_vmtSelfPtr equ C3_class_TX64_5f_Commands_528f74
+C3_class_TX64_5f_Commands_528f74_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtAfterConstruction equ C3_class_TX64_5f_Commands_528f74_vmtAfterConstruction
+C3_class_TX64_5f_InstrStream_52d954_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtBeforeDestruction equ C3_class_TX64_5f_Commands_528f74_vmtBeforeDestruction
+C3_class_TX64_5f_InstrStream_52d954 equ 0x52d954
+C3_class_TX64_5f_InstrStream_52d954_vmtClassName equ C3_class_TX64_5f_InstrStream_52d954 + 1 * D7_pointer_bytes + D7_init_header_bytes + 2 * D7_managed_field_bytes
+C3_class_TX64_5f_InstrStream_52d954_vmtDefaultHandler equ C3_class_TX64_5f_Commands_528f74_vmtDefaultHandler
+C3_native__5f_Unit373_2e_TX64_5f_InstrStream_2e_Destroy equ 0x52d9b4
+C3_class_TX64_5f_InstrStream_52d954_vmtDestroy equ C3_native__5f_Unit373_2e_TX64_5f_InstrStream_2e_Destroy
+C3_class_TX64_5f_InstrStream_52d954_vmtDispatch equ C3_class_TX64_5f_Commands_528f74_vmtDispatch
+C3_class_TX64_5f_InstrStream_52d954_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtFreeInstance equ C3_class_TX64_5f_Commands_528f74_vmtFreeInstance
+C3_class_TX64_5f_InstrStream_52d954_vmtInitTable equ C3_class_TX64_5f_InstrStream_52d954 + 1 * D7_pointer_bytes
+C3_class_TX64_5f_InstrStream_52d954_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_InstrStream_52d954_vmtNewInstance equ C3_class_TX64_5f_Commands_528f74_vmtNewInstance
+C3_class_TX64_5f_InstrStream_52d954_vmtParent equ C3_class_TX64_5f_Commands_528f74 + D7_vmtSelfPtr
+C3_class_TX64_5f_InstrStream_52d954_vmtSafeCallException equ C3_class_TX64_5f_Commands_528f74_vmtSafeCallException
+C3_class_TX64_5f_InstrStream_52d954_vmtSelfPtr equ C3_class_TX64_5f_InstrStream_52d954
+C3_class_TX64_5f_InstrStream_52d954_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_LibMnemonics_522078_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_LibMnemonics_522078 equ 0x522078
+C3_class_TX64_5f_LibMnemonics_522078_vmtClassName equ C3_class_TX64_5f_LibMnemonics_522078 + 1 * D7_pointer_bytes + D7_init_header_bytes + 1 * D7_managed_field_bytes
+C3_class_TX64_5f_LibMnemonics_522078_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit369_2e_TX64_5f_LibMnemonics_2e_Destroy equ 0x522154
+C3_class_TX64_5f_LibMnemonics_522078_vmtDestroy equ C3_native__5f_Unit369_2e_TX64_5f_LibMnemonics_2e_Destroy
+C3_class_TX64_5f_LibMnemonics_522078_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_LibMnemonics_522078_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_LibMnemonics_522078_vmtInitTable equ C3_class_TX64_5f_LibMnemonics_522078 + 1 * D7_pointer_bytes
+C3_class_TX64_5f_LibMnemonics_522078_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_LibMnemonics_522078_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_LibMnemonics_522078_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TX64_5f_LibMnemonics_522078_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_LibMnemonics_522078_vmtSelfPtr equ C3_class_TX64_5f_LibMnemonics_522078
+C3_class_TX64_5f_LibMnemonics_522078_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Library_5220ec_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Library_5220ec equ 0x5220ec
+C3_class_TX64_5f_Library_5220ec_vmtClassName equ C3_class_TX64_5f_Library_5220ec + 1 * D7_pointer_bytes
+C3_class_TX64_5f_Library_5220ec_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit369_2e_TX64_5f_Library_2e_Destroy equ 0x522548
+C3_class_TX64_5f_Library_5220ec_vmtDestroy equ C3_native__5f_Unit369_2e_TX64_5f_Library_2e_Destroy
+C3_class_TX64_5f_Library_5220ec_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Library_5220ec_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Library_5220ec_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_Library_5220ec_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Library_5220ec_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TX64_5f_Library_5220ec_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Library_5220ec_vmtSelfPtr equ C3_class_TX64_5f_Library_5220ec
+C3_class_TX64_5f_Library_5220ec_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtAfterConstruction equ C3_class_TX64_5f_Commands_528f74_vmtAfterConstruction
+C3_class_TX64_5f_LinkerProg_52e648_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtBeforeDestruction equ C3_class_TX64_5f_Commands_528f74_vmtBeforeDestruction
+C3_class_TX64_5f_LinkerProg_52e648 equ 0x52e648
+C3_class_TX64_5f_LinkerProg_52e648_vmtClassName equ C3_class_TX64_5f_LinkerProg_52e648 + 1 * D7_pointer_bytes
+C3_class_TX64_5f_LinkerProg_52e648_vmtDefaultHandler equ C3_class_TX64_5f_Commands_528f74_vmtDefaultHandler
+C3_native__5f_Unit374_2e_TX64_5f_LinkerProg_2e_Destroy equ 0x52ea2c
+C3_class_TX64_5f_LinkerProg_52e648_vmtDestroy equ C3_native__5f_Unit374_2e_TX64_5f_LinkerProg_2e_Destroy
+C3_class_TX64_5f_LinkerProg_52e648_vmtDispatch equ C3_class_TX64_5f_Commands_528f74_vmtDispatch
+C3_class_TX64_5f_LinkerProg_52e648_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtFreeInstance equ C3_class_TX64_5f_Commands_528f74_vmtFreeInstance
+C3_class_TX64_5f_LinkerProg_52e648_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_LinkerProg_52e648_vmtNewInstance equ C3_class_TX64_5f_Commands_528f74_vmtNewInstance
+C3_class_TX64_5f_LinkerProg_52e648_vmtParent equ C3_class_TX64_5f_Commands_528f74 + D7_vmtSelfPtr
+C3_class_TX64_5f_LinkerProg_52e648_vmtSafeCallException equ C3_class_TX64_5f_Commands_528f74_vmtSafeCallException
+C3_class_TX64_5f_LinkerProg_52e648_vmtSelfPtr equ C3_class_TX64_5f_LinkerProg_52e648
+C3_class_TX64_5f_LinkerProg_52e648_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Linker_52e6a8_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Linker_52e6a8 equ 0x52e6a8
+C3_class_TX64_5f_Linker_52e6a8_vmtClassName equ C3_class_TX64_5f_Linker_52e6a8 + 1 * D7_pointer_bytes
+C3_class_TX64_5f_Linker_52e6a8_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit374_2e_TX64_5f_Linker_2e_Destroy equ 0x52e704
+C3_class_TX64_5f_Linker_52e6a8_vmtDestroy equ C3_native__5f_Unit374_2e_TX64_5f_Linker_2e_Destroy
+C3_class_TX64_5f_Linker_52e6a8_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Linker_52e6a8_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Linker_52e6a8_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_Linker_52e6a8_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Linker_52e6a8_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TX64_5f_Linker_52e6a8_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Linker_52e6a8_vmtSelfPtr equ C3_class_TX64_5f_Linker_52e6a8
+C3_class_TX64_5f_Linker_52e6a8_vmtTypeInfo equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Mnemonic_522018_vmtAutoTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Mnemonic_522018 equ 0x522018
+C3_class_TX64_5f_Mnemonic_522018_vmtClassName equ C3_class_TX64_5f_Mnemonic_522018 + 1 * D7_pointer_bytes
+C3_class_TX64_5f_Mnemonic_522018_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_native__5f_Unit369_2e_TX64_5f_Mnemonic_2e_Destroy equ 0x522228
+C3_class_TX64_5f_Mnemonic_522018_vmtDestroy equ C3_native__5f_Unit369_2e_TX64_5f_Mnemonic_2e_Destroy
+C3_class_TX64_5f_Mnemonic_522018_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Mnemonic_522018_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtFieldTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Mnemonic_522018_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtMethodTable equ D7_no_table
+C3_class_TX64_5f_Mnemonic_522018_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Mnemonic_522018_vmtParent equ C3_class_TObject_4011a0 + D7_vmtSelfPtr
+C3_class_TX64_5f_Mnemonic_522018_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Mnemonic_522018_vmtSelfPtr equ C3_class_TX64_5f_Mnemonic_522018
+C3_class_TX64_5f_Mnemonic_522018_vmtTypeInfo equ D7_no_table
+C3_class_TDSToken_517228_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Token_52145c_vmtAfterConstruction equ C3_class_TDSToken_517228_vmtAfterConstruction
+C3_class_TX64_5f_Token_52145c_vmtAutoTable equ D7_no_table
+C3_class_TDSToken_517228_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Token_52145c_vmtBeforeDestruction equ C3_class_TDSToken_517228_vmtBeforeDestruction
+C3_class_TX64_5f_Token_52145c equ 0x52145c
+C3_class_TX64_5f_Token_52145c_vmtClassName equ C3_class_TX64_5f_Token_52145c + 2 * D7_pointer_bytes
+C3_class_TDSToken_517228_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_class_TX64_5f_Token_52145c_vmtDefaultHandler equ C3_class_TDSToken_517228_vmtDefaultHandler
+C3_class_TDSToken_517228_vmtDestroy equ C3_class_TObject_4011a0_vmtDestroy
+C3_class_TX64_5f_Token_52145c_vmtDestroy equ C3_class_TDSToken_517228_vmtDestroy
+C3_class_TDSToken_517228_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Token_52145c_vmtDispatch equ C3_class_TDSToken_517228_vmtDispatch
+C3_class_TX64_5f_Token_52145c_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Token_52145c_vmtFieldTable equ D7_no_table
+C3_class_TDSToken_517228_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Token_52145c_vmtFreeInstance equ C3_class_TDSToken_517228_vmtFreeInstance
+C3_class_TX64_5f_Token_52145c_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_Token_52145c_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Token_52145c_vmtMethodTable equ D7_no_table
+C3_class_TDSToken_517228_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Token_52145c_vmtNewInstance equ C3_class_TDSToken_517228_vmtNewInstance
+C3_class_TDSToken_517228 equ 0x517228
+C3_class_TX64_5f_Token_52145c_vmtParent equ C3_class_TDSToken_517228 + D7_vmtSelfPtr
+C3_class_TDSToken_517228_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Token_52145c_vmtSafeCallException equ C3_class_TDSToken_517228_vmtSafeCallException
+C3_class_TX64_5f_Token_52145c_vmtSelfPtr equ C3_class_TX64_5f_Token_52145c
+C3_class_TX64_5f_Token_52145c_vmtTypeInfo equ D7_no_table
+C3_class_TDSTokenizer_517298_vmtAfterConstruction equ C3_class_TObject_4011a0_vmtAfterConstruction
+C3_class_TX64_5f_Tokenizer_5214bc_vmtAfterConstruction equ C3_class_TDSTokenizer_517298_vmtAfterConstruction
+C3_class_TX64_5f_Tokenizer_5214bc_vmtAutoTable equ D7_no_table
+C3_class_TDSTokenizer_517298_vmtBeforeDestruction equ C3_class_TObject_4011a0_vmtBeforeDestruction
+C3_class_TX64_5f_Tokenizer_5214bc_vmtBeforeDestruction equ C3_class_TDSTokenizer_517298_vmtBeforeDestruction
+C3_class_TX64_5f_Tokenizer_5214bc equ 0x5214bc
+C3_class_TX64_5f_Tokenizer_5214bc_vmtClassName equ C3_class_TX64_5f_Tokenizer_5214bc + 3 * D7_pointer_bytes
+C3_class_TDSTokenizer_517298_vmtDefaultHandler equ C3_class_TObject_4011a0_vmtDefaultHandler
+C3_class_TX64_5f_Tokenizer_5214bc_vmtDefaultHandler equ C3_class_TDSTokenizer_517298_vmtDefaultHandler
+C3_native_dsCommon_2e_TDSTokenizer_2e_Destroy equ 0x5173c0
+C3_class_TDSTokenizer_517298_vmtDestroy equ C3_native_dsCommon_2e_TDSTokenizer_2e_Destroy
+C3_class_TX64_5f_Tokenizer_5214bc_vmtDestroy equ C3_class_TDSTokenizer_517298_vmtDestroy
+C3_class_TDSTokenizer_517298_vmtDispatch equ C3_class_TObject_4011a0_vmtDispatch
+C3_class_TX64_5f_Tokenizer_5214bc_vmtDispatch equ C3_class_TDSTokenizer_517298_vmtDispatch
+C3_class_TX64_5f_Tokenizer_5214bc_vmtDynamicTable equ D7_no_table
+C3_class_TX64_5f_Tokenizer_5214bc_vmtFieldTable equ D7_no_table
+C3_class_TDSTokenizer_517298_vmtFreeInstance equ C3_class_TObject_4011a0_vmtFreeInstance
+C3_class_TX64_5f_Tokenizer_5214bc_vmtFreeInstance equ C3_class_TDSTokenizer_517298_vmtFreeInstance
+C3_class_TX64_5f_Tokenizer_5214bc_vmtInitTable equ D7_no_table
+C3_class_TX64_5f_Tokenizer_5214bc_vmtIntfTable equ D7_no_table
+C3_class_TX64_5f_Tokenizer_5214bc_vmtMethodTable equ D7_no_table
+C3_class_TDSTokenizer_517298_vmtNewInstance equ C3_class_TObject_4011a0_vmtNewInstance
+C3_class_TX64_5f_Tokenizer_5214bc_vmtNewInstance equ C3_class_TDSTokenizer_517298_vmtNewInstance
+C3_class_TDSTokenizer_517298 equ 0x517298
+C3_class_TX64_5f_Tokenizer_5214bc_vmtParent equ C3_class_TDSTokenizer_517298 + D7_vmtSelfPtr
+C3_class_TDSTokenizer_517298_vmtSafeCallException equ C3_class_TObject_4011a0_vmtSafeCallException
+C3_class_TX64_5f_Tokenizer_5214bc_vmtSafeCallException equ C3_class_TDSTokenizer_517298_vmtSafeCallException
+C3_class_TX64_5f_Tokenizer_5214bc_vmtSelfPtr equ C3_class_TX64_5f_Tokenizer_5214bc
+C3_class_TX64_5f_Tokenizer_5214bc_vmtTypeInfo equ D7_no_table
+; Generated fixed-address x86-32 source. Edit with --allow-changes.
+bits 32
+org 0x00521009
+; Explicit ModRM direction: NASM otherwise chooses a different, equivalent
+; register-register opcode. Operands, not original encoded bytes, define ModRM.
+%define c3_eax 0
+%define c3_ecx 1
+%define c3_edx 2
+%define c3_ebx 3
+%define c3_esp 4
+%define c3_ebp 5
+%define c3_esi 6
+%define c3_edi 7
+%define c3_al 0
+%define c3_cl 1
+%define c3_dl 2
+%define c3_bl 3
+%define c3_ah 4
+%define c3_ch 5
+%define c3_dh 6
+%define c3_bh 7
+%macro c3rr 3
+    db %1, 0xc0 + ((c3_ %+ %2) << 3) + (c3_ %+ %3)
+%endmacro
+%macro c3_at 3+
+    times %1 - ($-$$) db 0
+    %3
+    times (%1 + %2) - ($-$$) db 0
+%endmacro
+%macro opaque 3
+    incbin "../opaque.bin", %2, %3
+%endmacro
+c3_at 0x0, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00521009
+c3_at 0x2, 2, je short 0x521017 ; VA=0052100B
+c3_at 0x4, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052100D
+c3_at 0x6, 3, mov eax, dword [byte ebx + 0x38] ; VA=0052100F
+c3_at 0x9, 5, call near 0x89dd90 ; VA=00521012
+c3_at 0xe, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00521017
+c3_at 0x10, 1, pop edi ; VA=00521019
+c3_at 0x11, 1, pop esi ; VA=0052101A
+c3_at 0x12, 1, pop ebx ; VA=0052101B
+c3_at 0x13, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052101C
+c3_at 0x15, 1, pop ebp ; VA=0052101E
+c3_at 0x16, 3, ret 0xc ; VA=0052101F
+opaque 0x19, 0x120422, 0x35a
+c3_at 0x373, 3, mov byte [eax], strict byte 0 ; VA=0052137C
+c3_at 0x376, 4, mov byte [byte eax + 1], strict byte 0 ; VA=0052137F
+c3_at 0x37a, 4, mov byte [byte eax + 2], strict byte 0 ; VA=00521383
+c3_at 0x37e, 1, ret ; VA=00521387
+c3_at 0x37f, 2, mov dl, byte [eax] ; VA=00521388
+c3_at 0x381, 3, shl edx, strict byte 6 ; VA=0052138A
+c3_at 0x384, 3, mov cl, byte [byte eax + 1] ; VA=0052138D
+c3_at 0x387, 3, shl ecx, strict byte 3 ; VA=00521390
+c3_at 0x38a, 2, db 0x0a,0xd1 ; VA=00521393 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0x38c, 3, mov al, byte [byte eax + 2] ; VA=00521395
+c3_at 0x38f, 2, db 0x0a,0xd0 ; VA=00521398 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0x391, 2, c3rr 0x8b, eax, edx ; mov eax, edx ; VA=0052139A
+c3_at 0x393, 1, ret ; VA=0052139C
+opaque 0x394, 0x12079d, 0x73
+    dd C3_class_TX64_5f_Token_52145c_vmtSelfPtr
+    dd C3_class_TX64_5f_Token_52145c_vmtIntfTable
+    dd C3_class_TX64_5f_Token_52145c_vmtAutoTable
+    dd C3_class_TX64_5f_Token_52145c_vmtInitTable
+    dd C3_class_TX64_5f_Token_52145c_vmtTypeInfo
+    dd C3_class_TX64_5f_Token_52145c_vmtFieldTable
+    dd C3_class_TX64_5f_Token_52145c_vmtMethodTable
+    dd C3_class_TX64_5f_Token_52145c_vmtDynamicTable
+    dd C3_class_TX64_5f_Token_52145c_vmtClassName
+opaque 0x42b, 0x120834, 0x4
+    dd C3_class_TX64_5f_Token_52145c_vmtParent
+    dd C3_class_TX64_5f_Token_52145c_vmtSafeCallException
+    dd C3_class_TX64_5f_Token_52145c_vmtAfterConstruction
+    dd C3_class_TX64_5f_Token_52145c_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Token_52145c_vmtDispatch
+    dd C3_class_TX64_5f_Token_52145c_vmtDefaultHandler
+    dd C3_class_TX64_5f_Token_52145c_vmtNewInstance
+    dd C3_class_TX64_5f_Token_52145c_vmtFreeInstance
+    dd C3_class_TX64_5f_Token_52145c_vmtDestroy
+opaque 0x453, 0x12085c, 0x14
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtSelfPtr
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtIntfTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtAutoTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtInitTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtTypeInfo
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtFieldTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtMethodTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtDynamicTable
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtClassName
+opaque 0x48b, 0x120894, 0x4
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtParent
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtSafeCallException
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtAfterConstruction
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtDispatch
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtDefaultHandler
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtNewInstance
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtFreeInstance
+    dd C3_class_TX64_5f_Tokenizer_5214bc_vmtDestroy
+opaque 0x4b3, 0x1208bc, 0x1c
+c3_at 0x4cf, 1, push ebx ; VA=005214D8
+c3_at 0x4d0, 1, push esi ; VA=005214D9
+c3_at 0x4d1, 1, push edi ; VA=005214DA
+c3_at 0x4d2, 1, push ebp ; VA=005214DB
+c3_at 0x4d3, 1, push ecx ; VA=005214DC
+c3_at 0x4d4, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005214DD
+c3_at 0x4d6, 3, mov eax, dword [byte esi + 8] ; VA=005214DF
+c3_at 0x4d9, 5, call near 0x4056c0 ; VA=005214E2
+c3_at 0x4de, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=005214E7
+c3_at 0x4e0, 5, mov edi, strict dword 1 ; VA=005214E9
+c3_at 0x4e5, 2, mov bl, strict byte 1 ; VA=005214EE
+c3_at 0x4e7, 4, mov byte [esp], strict byte 1 ; VA=005214F0
+c3_at 0x4eb, 5, mov byte [byte esp + 1], strict byte 1 ; VA=005214F4
+c3_at 0x4f0, 2, c3rr 0x3b, ebp, edi ; cmp ebp, edi ; VA=005214F9
+c3_at 0x4f2, 6, jl near 0x521c54 ; VA=005214FB
+c3_at 0x4f8, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521501
+c3_at 0x4fa, 6, je near 0x521b11 ; VA=00521503
+c3_at 0x500, 3, mov eax, dword [byte esi + 8] ; VA=00521509
+c3_at 0x503, 4, mov al, byte [byte eax + edi - 1] ; VA=0052150C
+c3_at 0x507, 5, call near 0x4033e0 ; VA=00521510
+c3_at 0x50c, 5, and eax, strict dword 0xff ; VA=00521515
+c3_at 0x511, 3, add eax, strict byte -0x43 ; VA=0052151A
+c3_at 0x514, 3, cmp eax, strict byte 0x15 ; VA=0052151D
+c3_at 0x517, 6, ja near 0x5217e5 ; VA=00521520
+c3_at 0x51d, 6, mov al, byte [dword eax + 0x521533] ; VA=00521526
+c3_at 0x523, 7, jmp dword [dword eax*4 + 0x521549] ; VA=0052152C
+opaque 0x52a, 0x120933, 0x32
+c3_at 0x55c, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521565
+c3_at 0x55e, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521567
+c3_at 0x560, 1, dec eax ; VA=00521569
+c3_at 0x561, 6, jl near 0x5217e5 ; VA=0052156A
+c3_at 0x567, 3, mov eax, dword [byte esi + 8] ; VA=00521570
+c3_at 0x56a, 3, mov al, byte [eax + edi] ; VA=00521573
+c3_at 0x56d, 5, call near 0x4033e0 ; VA=00521576
+c3_at 0x572, 2, cmp al, strict byte 0x54 ; VA=0052157B
+c3_at 0x574, 6, jne near 0x5217e5 ; VA=0052157D
+c3_at 0x57a, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521583
+c3_at 0x57c, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521585
+c3_at 0x57e, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521587
+c3_at 0x580, 3, cmp eax, strict byte 2 ; VA=00521589
+c3_at 0x583, 2, jl short 0x5215c6 ; VA=0052158C
+c3_at 0x585, 3, mov eax, dword [byte esi + 8] ; VA=0052158E
+c3_at 0x588, 4, mov al, byte [byte eax + edi + 1] ; VA=00521591
+c3_at 0x58c, 2, add al, strict byte 0xd0 ; VA=00521595
+c3_at 0x58e, 2, sub al, strict byte 8 ; VA=00521597
+c3_at 0x590, 2, jae short 0x5215c6 ; VA=00521599
+c3_at 0x592, 4, mov byte [byte esi + 0x24], strict byte 4 ; VA=0052159B
+c3_at 0x596, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=0052159F
+c3_at 0x59a, 3, mov eax, dword [byte esi + 8] ; VA=005215A3
+c3_at 0x59d, 5, movzx eax, byte [byte eax + edi + 1] ; VA=005215A6
+c3_at 0x5a2, 3, sub eax, strict byte 0x30 ; VA=005215AB
+c3_at 0x5a5, 5, call near 0x51b28c ; VA=005215AE
+c3_at 0x5aa, 2, cmp al, strict byte 7 ; VA=005215B3
+c3_at 0x5ac, 2, ja short 0x5215be ; VA=005215B5
+c3_at 0x5ae, 3, and eax, strict byte 0x7f ; VA=005215B7
+c3_at 0x5b1, 4, bts dword [byte esi + 0x25], eax ; VA=005215BA
+c3_at 0x5b5, 3, add edi, strict byte 3 ; VA=005215BE
+c3_at 0x5b8, 5, jmp near 0x5217e5 ; VA=005215C1
+c3_at 0x5bd, 4, mov byte [byte esi + 0x24], strict byte 4 ; VA=005215C6
+c3_at 0x5c1, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=005215CA
+c3_at 0x5c5, 5, mov al, byte [dword 0x521c68] ; VA=005215CE
+c3_at 0x5ca, 3, mov byte [byte esi + 0x25], al ; VA=005215D3
+c3_at 0x5cd, 3, add edi, strict byte 2 ; VA=005215D6
+c3_at 0x5d0, 5, jmp near 0x5217e5 ; VA=005215D9
+c3_at 0x5d5, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005215DE
+c3_at 0x5d7, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005215E0
+c3_at 0x5d9, 3, cmp eax, strict byte 2 ; VA=005215E2
+c3_at 0x5dc, 6, jl near 0x5217e5 ; VA=005215E5
+c3_at 0x5e2, 3, mov eax, dword [byte esi + 8] ; VA=005215EB
+c3_at 0x5e5, 3, mov al, byte [eax + edi] ; VA=005215EE
+c3_at 0x5e8, 5, call near 0x4033e0 ; VA=005215F1
+c3_at 0x5ed, 2, cmp al, strict byte 0x4d ; VA=005215F6
+c3_at 0x5ef, 6, jne near 0x5217e5 ; VA=005215F8
+c3_at 0x5f5, 3, mov eax, dword [byte esi + 8] ; VA=005215FE
+c3_at 0x5f8, 4, mov al, byte [byte eax + edi + 1] ; VA=00521601
+c3_at 0x5fc, 5, call near 0x4033e0 ; VA=00521605
+c3_at 0x601, 2, cmp al, strict byte 0x4d ; VA=0052160A
+c3_at 0x603, 6, jne near 0x5217e5 ; VA=0052160C
+c3_at 0x609, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521612
+c3_at 0x60b, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521614
+c3_at 0x60d, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521616
+c3_at 0x60f, 3, cmp eax, strict byte 3 ; VA=00521618
+c3_at 0x612, 2, jl short 0x521655 ; VA=0052161B
+c3_at 0x614, 3, mov eax, dword [byte esi + 8] ; VA=0052161D
+c3_at 0x617, 4, mov al, byte [byte eax + edi + 2] ; VA=00521620
+c3_at 0x61b, 2, add al, strict byte 0xd0 ; VA=00521624
+c3_at 0x61d, 2, sub al, strict byte 8 ; VA=00521626
+c3_at 0x61f, 2, jae short 0x521655 ; VA=00521628
+c3_at 0x621, 4, mov byte [byte esi + 0x24], strict byte 3 ; VA=0052162A
+c3_at 0x625, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=0052162E
+c3_at 0x629, 3, mov eax, dword [byte esi + 8] ; VA=00521632
+c3_at 0x62c, 5, movzx eax, byte [byte eax + edi + 1] ; VA=00521635
+c3_at 0x631, 3, sub eax, strict byte 0x30 ; VA=0052163A
+c3_at 0x634, 5, call near 0x51b28c ; VA=0052163D
+c3_at 0x639, 2, cmp al, strict byte 7 ; VA=00521642
+c3_at 0x63b, 2, ja short 0x52164d ; VA=00521644
+c3_at 0x63d, 3, and eax, strict byte 0x7f ; VA=00521646
+c3_at 0x640, 4, bts dword [byte esi + 0x25], eax ; VA=00521649
+c3_at 0x644, 3, add edi, strict byte 4 ; VA=0052164D
+c3_at 0x647, 5, jmp near 0x5217e5 ; VA=00521650
+c3_at 0x64c, 4, mov byte [byte esi + 0x24], strict byte 3 ; VA=00521655
+c3_at 0x650, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=00521659
+c3_at 0x654, 5, mov al, byte [dword 0x521c68] ; VA=0052165D
+c3_at 0x659, 3, mov byte [byte esi + 0x25], al ; VA=00521662
+c3_at 0x65c, 3, add edi, strict byte 3 ; VA=00521665
+c3_at 0x65f, 5, jmp near 0x5217e5 ; VA=00521668
+c3_at 0x664, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052166D
+c3_at 0x666, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=0052166F
+c3_at 0x668, 1, dec eax ; VA=00521671
+c3_at 0x669, 6, jl near 0x5217e5 ; VA=00521672
+c3_at 0x66f, 3, mov eax, dword [byte esi + 8] ; VA=00521678
+c3_at 0x672, 3, mov al, byte [eax + edi] ; VA=0052167B
+c3_at 0x675, 5, call near 0x4033e0 ; VA=0052167E
+c3_at 0x67a, 2, cmp al, strict byte 0x52 ; VA=00521683
+c3_at 0x67c, 6, jne near 0x5217e5 ; VA=00521685
+c3_at 0x682, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052168B
+c3_at 0x684, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052168D
+c3_at 0x686, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=0052168F
+c3_at 0x688, 3, cmp eax, strict byte 2 ; VA=00521691
+c3_at 0x68b, 2, jl short 0x5216ce ; VA=00521694
+c3_at 0x68d, 3, mov eax, dword [byte esi + 8] ; VA=00521696
+c3_at 0x690, 4, mov al, byte [byte eax + edi + 1] ; VA=00521699
+c3_at 0x694, 2, add al, strict byte 0xd0 ; VA=0052169D
+c3_at 0x696, 2, sub al, strict byte 8 ; VA=0052169F
+c3_at 0x698, 2, jae short 0x5216ce ; VA=005216A1
+c3_at 0x69a, 4, mov byte [byte esi + 0x24], strict byte 7 ; VA=005216A3
+c3_at 0x69e, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=005216A7
+c3_at 0x6a2, 3, mov eax, dword [byte esi + 8] ; VA=005216AB
+c3_at 0x6a5, 5, movzx eax, byte [byte eax + edi + 1] ; VA=005216AE
+c3_at 0x6aa, 3, sub eax, strict byte 0x30 ; VA=005216B3
+c3_at 0x6ad, 5, call near 0x51b28c ; VA=005216B6
+c3_at 0x6b2, 2, cmp al, strict byte 7 ; VA=005216BB
+c3_at 0x6b4, 2, ja short 0x5216c6 ; VA=005216BD
+c3_at 0x6b6, 3, and eax, strict byte 0x7f ; VA=005216BF
+c3_at 0x6b9, 4, bts dword [byte esi + 0x25], eax ; VA=005216C2
+c3_at 0x6bd, 3, add edi, strict byte 3 ; VA=005216C6
+c3_at 0x6c0, 5, jmp near 0x5217e5 ; VA=005216C9
+c3_at 0x6c5, 4, mov byte [byte esi + 0x24], strict byte 7 ; VA=005216CE
+c3_at 0x6c9, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=005216D2
+c3_at 0x6cd, 5, mov al, byte [dword 0x521c68] ; VA=005216D6
+c3_at 0x6d2, 3, mov byte [byte esi + 0x25], al ; VA=005216DB
+c3_at 0x6d5, 3, add edi, strict byte 2 ; VA=005216DE
+c3_at 0x6d8, 5, jmp near 0x5217e5 ; VA=005216E1
+c3_at 0x6dd, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005216E6
+c3_at 0x6df, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005216E8
+c3_at 0x6e1, 1, dec eax ; VA=005216EA
+c3_at 0x6e2, 2, jl short 0x52174f ; VA=005216EB
+c3_at 0x6e4, 3, mov eax, dword [byte esi + 8] ; VA=005216ED
+c3_at 0x6e7, 3, mov al, byte [eax + edi] ; VA=005216F0
+c3_at 0x6ea, 5, call near 0x4033e0 ; VA=005216F3
+c3_at 0x6ef, 2, cmp al, strict byte 0x4d ; VA=005216F8
+c3_at 0x6f1, 2, jne short 0x52174f ; VA=005216FA
+c3_at 0x6f3, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005216FC
+c3_at 0x6f5, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005216FE
+c3_at 0x6f7, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521700
+c3_at 0x6f9, 3, cmp eax, strict byte 2 ; VA=00521702
+c3_at 0x6fc, 2, jl short 0x52173c ; VA=00521705
+c3_at 0x6fe, 3, mov eax, dword [byte esi + 8] ; VA=00521707
+c3_at 0x701, 4, mov al, byte [byte eax + edi + 1] ; VA=0052170A
+c3_at 0x705, 2, add al, strict byte 0xd0 ; VA=0052170E
+c3_at 0x707, 2, sub al, strict byte 8 ; VA=00521710
+c3_at 0x709, 2, jae short 0x52173c ; VA=00521712
+c3_at 0x70b, 4, mov byte [byte esi + 0x24], strict byte 2 ; VA=00521714
+c3_at 0x70f, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=00521718
+c3_at 0x713, 3, mov eax, dword [byte esi + 8] ; VA=0052171C
+c3_at 0x716, 5, movzx eax, byte [byte eax + edi + 1] ; VA=0052171F
+c3_at 0x71b, 3, sub eax, strict byte 0x30 ; VA=00521724
+c3_at 0x71e, 5, call near 0x51b28c ; VA=00521727
+c3_at 0x723, 2, cmp al, strict byte 7 ; VA=0052172C
+c3_at 0x725, 2, ja short 0x521737 ; VA=0052172E
+c3_at 0x727, 3, and eax, strict byte 0x7f ; VA=00521730
+c3_at 0x72a, 4, bts dword [byte esi + 0x25], eax ; VA=00521733
+c3_at 0x72e, 3, add edi, strict byte 3 ; VA=00521737
+c3_at 0x731, 2, jmp short 0x52174f ; VA=0052173A
+c3_at 0x733, 4, mov byte [byte esi + 0x24], strict byte 2 ; VA=0052173C
+c3_at 0x737, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=00521740
+c3_at 0x73b, 5, mov al, byte [dword 0x521c68] ; VA=00521744
+c3_at 0x740, 3, mov byte [byte esi + 0x25], al ; VA=00521749
+c3_at 0x743, 3, add edi, strict byte 2 ; VA=0052174C
+c3_at 0x746, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052174F
+c3_at 0x748, 6, je near 0x5217e5 ; VA=00521751
+c3_at 0x74e, 4, mov byte [byte esi + 0x20], strict byte 2 ; VA=00521757
+c3_at 0x752, 1, inc edi ; VA=0052175B
+c3_at 0x753, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052175C
+c3_at 0x755, 5, jmp near 0x5217e5 ; VA=0052175E
+c3_at 0x75a, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521763
+c3_at 0x75c, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521765
+c3_at 0x75e, 1, dec eax ; VA=00521767
+c3_at 0x75f, 2, jl short 0x5217e5 ; VA=00521768
+c3_at 0x761, 3, mov eax, dword [byte esi + 8] ; VA=0052176A
+c3_at 0x764, 3, mov al, byte [eax + edi] ; VA=0052176D
+c3_at 0x767, 5, call near 0x4033e0 ; VA=00521770
+c3_at 0x76c, 2, cmp al, strict byte 0x52 ; VA=00521775
+c3_at 0x76e, 2, jne short 0x5217e5 ; VA=00521777
+c3_at 0x770, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521779
+c3_at 0x772, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052177B
+c3_at 0x774, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=0052177D
+c3_at 0x776, 3, cmp eax, strict byte 2 ; VA=0052177F
+c3_at 0x779, 2, jl short 0x5217b9 ; VA=00521782
+c3_at 0x77b, 3, mov eax, dword [byte esi + 8] ; VA=00521784
+c3_at 0x77e, 4, mov al, byte [byte eax + edi + 1] ; VA=00521787
+c3_at 0x782, 2, add al, strict byte 0xd0 ; VA=0052178B
+c3_at 0x784, 2, sub al, strict byte 8 ; VA=0052178D
+c3_at 0x786, 2, jae short 0x5217b9 ; VA=0052178F
+c3_at 0x788, 4, mov byte [byte esi + 0x24], strict byte 1 ; VA=00521791
+c3_at 0x78c, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=00521795
+c3_at 0x790, 3, mov eax, dword [byte esi + 8] ; VA=00521799
+c3_at 0x793, 5, movzx eax, byte [byte eax + edi + 1] ; VA=0052179C
+c3_at 0x798, 3, sub eax, strict byte 0x30 ; VA=005217A1
+c3_at 0x79b, 5, call near 0x51b28c ; VA=005217A4
+c3_at 0x7a0, 2, cmp al, strict byte 7 ; VA=005217A9
+c3_at 0x7a2, 2, ja short 0x5217b4 ; VA=005217AB
+c3_at 0x7a4, 3, and eax, strict byte 0x7f ; VA=005217AD
+c3_at 0x7a7, 4, bts dword [byte esi + 0x25], eax ; VA=005217B0
+c3_at 0x7ab, 3, add edi, strict byte 3 ; VA=005217B4
+c3_at 0x7ae, 2, jmp short 0x5217e5 ; VA=005217B7
+c3_at 0x7b0, 4, mov byte [byte esi + 0x24], strict byte 1 ; VA=005217B9
+c3_at 0x7b4, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=005217BD
+c3_at 0x7b8, 5, mov al, byte [dword 0x521c68] ; VA=005217C1
+c3_at 0x7bd, 3, mov byte [byte esi + 0x25], al ; VA=005217C6
+c3_at 0x7c0, 3, add edi, strict byte 2 ; VA=005217C9
+c3_at 0x7c3, 2, jmp short 0x5217e5 ; VA=005217CC
+c3_at 0x7c5, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005217CE
+c3_at 0x7c7, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005217D0
+c3_at 0x7c9, 1, dec eax ; VA=005217D2
+c3_at 0x7ca, 2, jl short 0x5217e5 ; VA=005217D3
+c3_at 0x7cc, 3, mov eax, dword [byte esi + 8] ; VA=005217D5
+c3_at 0x7cf, 4, cmp byte [eax + edi], strict byte 0x5f ; VA=005217D8
+c3_at 0x7d3, 2, jne short 0x5217e5 ; VA=005217DC
+c3_at 0x7d5, 4, mov byte [byte esi + 0x20], strict byte 3 ; VA=005217DE
+c3_at 0x7d9, 1, inc edi ; VA=005217E2
+c3_at 0x7da, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005217E3
+c3_at 0x7dc, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005217E5
+c3_at 0x7de, 6, je near 0x521b09 ; VA=005217E7
+c3_at 0x7e4, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005217ED
+c3_at 0x7e6, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005217EF
+c3_at 0x7e8, 1, inc eax ; VA=005217F1
+c3_at 0x7e9, 3, cmp eax, strict byte 3 ; VA=005217F2
+c3_at 0x7ec, 6, jl near 0x5218ea ; VA=005217F5
+c3_at 0x7f2, 5, mov edx, strict dword 0x521c74 ; VA=005217FB
+c3_at 0x7f7, 3, mov eax, dword [byte esi + 8] ; VA=00521800
+c3_at 0x7fa, 5, call near 0x40be30 ; VA=00521803
+c3_at 0x7ff, 2, c3rr 0x84, al, al ; test al, al ; VA=00521808
+c3_at 0x801, 2, je short 0x52181a ; VA=0052180A
+c3_at 0x803, 4, or byte [byte esi + 0x25], strict byte 1 ; VA=0052180C
+c3_at 0x807, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521810
+c3_at 0x809, 3, add edi, strict byte 3 ; VA=00521812
+c3_at 0x80c, 5, jmp near 0x5218e2 ; VA=00521815
+c3_at 0x811, 5, mov edx, strict dword 0x521c80 ; VA=0052181A
+c3_at 0x816, 3, mov eax, dword [byte esi + 8] ; VA=0052181F
+c3_at 0x819, 5, call near 0x40be30 ; VA=00521822
+c3_at 0x81e, 2, c3rr 0x84, al, al ; test al, al ; VA=00521827
+c3_at 0x820, 2, je short 0x521839 ; VA=00521829
+c3_at 0x822, 4, or byte [byte esi + 0x25], strict byte 2 ; VA=0052182B
+c3_at 0x826, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052182F
+c3_at 0x828, 3, add edi, strict byte 3 ; VA=00521831
+c3_at 0x82b, 5, jmp near 0x5218e2 ; VA=00521834
+c3_at 0x830, 5, mov edx, strict dword 0x521c8c ; VA=00521839
+c3_at 0x835, 3, mov eax, dword [byte esi + 8] ; VA=0052183E
+c3_at 0x838, 5, call near 0x40be30 ; VA=00521841
+c3_at 0x83d, 2, c3rr 0x84, al, al ; test al, al ; VA=00521846
+c3_at 0x83f, 2, je short 0x521858 ; VA=00521848
+c3_at 0x841, 4, or byte [byte esi + 0x25], strict byte 4 ; VA=0052184A
+c3_at 0x845, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052184E
+c3_at 0x847, 3, add edi, strict byte 3 ; VA=00521850
+c3_at 0x84a, 5, jmp near 0x5218e2 ; VA=00521853
+c3_at 0x84f, 5, mov edx, strict dword 0x521c98 ; VA=00521858
+c3_at 0x854, 3, mov eax, dword [byte esi + 8] ; VA=0052185D
+c3_at 0x857, 5, call near 0x40be30 ; VA=00521860
+c3_at 0x85c, 2, c3rr 0x84, al, al ; test al, al ; VA=00521865
+c3_at 0x85e, 2, je short 0x521874 ; VA=00521867
+c3_at 0x860, 4, or byte [byte esi + 0x25], strict byte 8 ; VA=00521869
+c3_at 0x864, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052186D
+c3_at 0x866, 3, add edi, strict byte 3 ; VA=0052186F
+c3_at 0x869, 2, jmp short 0x5218e2 ; VA=00521872
+c3_at 0x86b, 5, mov edx, strict dword 0x521ca4 ; VA=00521874
+c3_at 0x870, 3, mov eax, dword [byte esi + 8] ; VA=00521879
+c3_at 0x873, 5, call near 0x40be30 ; VA=0052187C
+c3_at 0x878, 2, c3rr 0x84, al, al ; test al, al ; VA=00521881
+c3_at 0x87a, 2, je short 0x521890 ; VA=00521883
+c3_at 0x87c, 4, or byte [byte esi + 0x25], strict byte 0x10 ; VA=00521885
+c3_at 0x880, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521889
+c3_at 0x882, 3, add edi, strict byte 3 ; VA=0052188B
+c3_at 0x885, 2, jmp short 0x5218e2 ; VA=0052188E
+c3_at 0x887, 5, mov edx, strict dword 0x521cb0 ; VA=00521890
+c3_at 0x88c, 3, mov eax, dword [byte esi + 8] ; VA=00521895
+c3_at 0x88f, 5, call near 0x40be30 ; VA=00521898
+c3_at 0x894, 2, c3rr 0x84, al, al ; test al, al ; VA=0052189D
+c3_at 0x896, 2, je short 0x5218ac ; VA=0052189F
+c3_at 0x898, 4, or byte [byte esi + 0x25], strict byte 0x20 ; VA=005218A1
+c3_at 0x89c, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005218A5
+c3_at 0x89e, 3, add edi, strict byte 3 ; VA=005218A7
+c3_at 0x8a1, 2, jmp short 0x5218e2 ; VA=005218AA
+c3_at 0x8a3, 5, mov edx, strict dword 0x521cbc ; VA=005218AC
+c3_at 0x8a8, 3, mov eax, dword [byte esi + 8] ; VA=005218B1
+c3_at 0x8ab, 5, call near 0x40be30 ; VA=005218B4
+c3_at 0x8b0, 2, c3rr 0x84, al, al ; test al, al ; VA=005218B9
+c3_at 0x8b2, 2, je short 0x5218c8 ; VA=005218BB
+c3_at 0x8b4, 4, or byte [byte esi + 0x25], strict byte 0x40 ; VA=005218BD
+c3_at 0x8b8, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005218C1
+c3_at 0x8ba, 3, add edi, strict byte 3 ; VA=005218C3
+c3_at 0x8bd, 2, jmp short 0x5218e2 ; VA=005218C6
+c3_at 0x8bf, 5, mov edx, strict dword 0x521cc8 ; VA=005218C8
+c3_at 0x8c4, 3, mov eax, dword [byte esi + 8] ; VA=005218CD
+c3_at 0x8c7, 5, call near 0x40be30 ; VA=005218D0
+c3_at 0x8cc, 2, c3rr 0x84, al, al ; test al, al ; VA=005218D5
+c3_at 0x8ce, 2, je short 0x5218e2 ; VA=005218D7
+c3_at 0x8d0, 4, or byte [byte esi + 0x25], strict byte 0x80 ; VA=005218D9
+c3_at 0x8d4, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005218DD
+c3_at 0x8d6, 3, add edi, strict byte 3 ; VA=005218DF
+c3_at 0x8d9, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005218E2
+c3_at 0x8db, 2, jne short 0x5218ea ; VA=005218E4
+c3_at 0x8dd, 4, mov byte [byte esi + 0x22], strict byte 3 ; VA=005218E6
+c3_at 0x8e1, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005218EA
+c3_at 0x8e3, 6, je near 0x5219ef ; VA=005218EC
+c3_at 0x8e9, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005218F2
+c3_at 0x8eb, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005218F4
+c3_at 0x8ed, 1, inc eax ; VA=005218F6
+c3_at 0x8ee, 3, cmp eax, strict byte 2 ; VA=005218F7
+c3_at 0x8f1, 6, jl near 0x5219ef ; VA=005218FA
+c3_at 0x8f7, 5, mov edx, strict dword 0x521cd4 ; VA=00521900
+c3_at 0x8fc, 3, mov eax, dword [byte esi + 8] ; VA=00521905
+c3_at 0x8ff, 5, call near 0x40be30 ; VA=00521908
+c3_at 0x904, 2, c3rr 0x84, al, al ; test al, al ; VA=0052190D
+c3_at 0x906, 2, je short 0x52191f ; VA=0052190F
+c3_at 0x908, 4, or byte [byte esi + 0x25], strict byte 1 ; VA=00521911
+c3_at 0x90c, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521915
+c3_at 0x90e, 3, add edi, strict byte 2 ; VA=00521917
+c3_at 0x911, 5, jmp near 0x5219e7 ; VA=0052191A
+c3_at 0x916, 5, mov edx, strict dword 0x521ce0 ; VA=0052191F
+c3_at 0x91b, 3, mov eax, dword [byte esi + 8] ; VA=00521924
+c3_at 0x91e, 5, call near 0x40be30 ; VA=00521927
+c3_at 0x923, 2, c3rr 0x84, al, al ; test al, al ; VA=0052192C
+c3_at 0x925, 2, je short 0x52193e ; VA=0052192E
+c3_at 0x927, 4, or byte [byte esi + 0x25], strict byte 2 ; VA=00521930
+c3_at 0x92b, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521934
+c3_at 0x92d, 3, add edi, strict byte 2 ; VA=00521936
+c3_at 0x930, 5, jmp near 0x5219e7 ; VA=00521939
+c3_at 0x935, 5, mov edx, strict dword 0x521cec ; VA=0052193E
+c3_at 0x93a, 3, mov eax, dword [byte esi + 8] ; VA=00521943
+c3_at 0x93d, 5, call near 0x40be30 ; VA=00521946
+c3_at 0x942, 2, c3rr 0x84, al, al ; test al, al ; VA=0052194B
+c3_at 0x944, 2, je short 0x52195d ; VA=0052194D
+c3_at 0x946, 4, or byte [byte esi + 0x25], strict byte 4 ; VA=0052194F
+c3_at 0x94a, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521953
+c3_at 0x94c, 3, add edi, strict byte 2 ; VA=00521955
+c3_at 0x94f, 5, jmp near 0x5219e7 ; VA=00521958
+c3_at 0x954, 5, mov edx, strict dword 0x521cf8 ; VA=0052195D
+c3_at 0x959, 3, mov eax, dword [byte esi + 8] ; VA=00521962
+c3_at 0x95c, 5, call near 0x40be30 ; VA=00521965
+c3_at 0x961, 2, c3rr 0x84, al, al ; test al, al ; VA=0052196A
+c3_at 0x963, 2, je short 0x521979 ; VA=0052196C
+c3_at 0x965, 4, or byte [byte esi + 0x25], strict byte 8 ; VA=0052196E
+c3_at 0x969, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521972
+c3_at 0x96b, 3, add edi, strict byte 2 ; VA=00521974
+c3_at 0x96e, 2, jmp short 0x5219e7 ; VA=00521977
+c3_at 0x970, 5, mov edx, strict dword 0x521d04 ; VA=00521979
+c3_at 0x975, 3, mov eax, dword [byte esi + 8] ; VA=0052197E
+c3_at 0x978, 5, call near 0x40be30 ; VA=00521981
+c3_at 0x97d, 2, c3rr 0x84, al, al ; test al, al ; VA=00521986
+c3_at 0x97f, 2, je short 0x521995 ; VA=00521988
+c3_at 0x981, 4, or byte [byte esi + 0x25], strict byte 0x10 ; VA=0052198A
+c3_at 0x985, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052198E
+c3_at 0x987, 3, add edi, strict byte 2 ; VA=00521990
+c3_at 0x98a, 2, jmp short 0x5219e7 ; VA=00521993
+c3_at 0x98c, 5, mov edx, strict dword 0x521d10 ; VA=00521995
+c3_at 0x991, 3, mov eax, dword [byte esi + 8] ; VA=0052199A
+c3_at 0x994, 5, call near 0x40be30 ; VA=0052199D
+c3_at 0x999, 2, c3rr 0x84, al, al ; test al, al ; VA=005219A2
+c3_at 0x99b, 2, je short 0x5219b1 ; VA=005219A4
+c3_at 0x99d, 4, or byte [byte esi + 0x25], strict byte 0x20 ; VA=005219A6
+c3_at 0x9a1, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005219AA
+c3_at 0x9a3, 3, add edi, strict byte 2 ; VA=005219AC
+c3_at 0x9a6, 2, jmp short 0x5219e7 ; VA=005219AF
+c3_at 0x9a8, 5, mov edx, strict dword 0x521d1c ; VA=005219B1
+c3_at 0x9ad, 3, mov eax, dword [byte esi + 8] ; VA=005219B6
+c3_at 0x9b0, 5, call near 0x40be30 ; VA=005219B9
+c3_at 0x9b5, 2, c3rr 0x84, al, al ; test al, al ; VA=005219BE
+c3_at 0x9b7, 2, je short 0x5219cd ; VA=005219C0
+c3_at 0x9b9, 4, or byte [byte esi + 0x25], strict byte 0x40 ; VA=005219C2
+c3_at 0x9bd, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005219C6
+c3_at 0x9bf, 3, add edi, strict byte 2 ; VA=005219C8
+c3_at 0x9c2, 2, jmp short 0x5219e7 ; VA=005219CB
+c3_at 0x9c4, 5, mov edx, strict dword 0x521d28 ; VA=005219CD
+c3_at 0x9c9, 3, mov eax, dword [byte esi + 8] ; VA=005219D2
+c3_at 0x9cc, 5, call near 0x40be30 ; VA=005219D5
+c3_at 0x9d1, 2, c3rr 0x84, al, al ; test al, al ; VA=005219DA
+c3_at 0x9d3, 2, je short 0x5219e7 ; VA=005219DC
+c3_at 0x9d5, 4, or byte [byte esi + 0x25], strict byte 0x80 ; VA=005219DE
+c3_at 0x9d9, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005219E2
+c3_at 0x9db, 3, add edi, strict byte 2 ; VA=005219E4
+c3_at 0x9de, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005219E7
+c3_at 0x9e0, 2, jne short 0x5219ef ; VA=005219E9
+c3_at 0x9e2, 4, mov byte [byte esi + 0x22], strict byte 2 ; VA=005219EB
+c3_at 0x9e6, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005219EF
+c3_at 0x9e8, 6, je near 0x521af4 ; VA=005219F1
+c3_at 0x9ee, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005219F7
+c3_at 0x9f0, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005219F9
+c3_at 0x9f2, 1, inc eax ; VA=005219FB
+c3_at 0x9f3, 3, cmp eax, strict byte 2 ; VA=005219FC
+c3_at 0x9f6, 6, jl near 0x521af4 ; VA=005219FF
+c3_at 0x9fc, 5, mov edx, strict dword 0x521d34 ; VA=00521A05
+c3_at 0xa01, 3, mov eax, dword [byte esi + 8] ; VA=00521A0A
+c3_at 0xa04, 5, call near 0x40be30 ; VA=00521A0D
+c3_at 0xa09, 2, c3rr 0x84, al, al ; test al, al ; VA=00521A12
+c3_at 0xa0b, 2, je short 0x521a24 ; VA=00521A14
+c3_at 0xa0d, 4, or byte [byte esi + 0x25], strict byte 1 ; VA=00521A16
+c3_at 0xa11, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521A1A
+c3_at 0xa13, 3, add edi, strict byte 2 ; VA=00521A1C
+c3_at 0xa16, 5, jmp near 0x521aec ; VA=00521A1F
+c3_at 0xa1b, 5, mov edx, strict dword 0x521d40 ; VA=00521A24
+c3_at 0xa20, 3, mov eax, dword [byte esi + 8] ; VA=00521A29
+c3_at 0xa23, 5, call near 0x40be30 ; VA=00521A2C
+c3_at 0xa28, 2, c3rr 0x84, al, al ; test al, al ; VA=00521A31
+c3_at 0xa2a, 2, je short 0x521a43 ; VA=00521A33
+c3_at 0xa2c, 4, or byte [byte esi + 0x25], strict byte 2 ; VA=00521A35
+c3_at 0xa30, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521A39
+c3_at 0xa32, 3, add edi, strict byte 2 ; VA=00521A3B
+c3_at 0xa35, 5, jmp near 0x521aec ; VA=00521A3E
+c3_at 0xa3a, 5, mov edx, strict dword 0x521d4c ; VA=00521A43
+c3_at 0xa3f, 3, mov eax, dword [byte esi + 8] ; VA=00521A48
+c3_at 0xa42, 5, call near 0x40be30 ; VA=00521A4B
+c3_at 0xa47, 2, c3rr 0x84, al, al ; test al, al ; VA=00521A50
+c3_at 0xa49, 2, je short 0x521a62 ; VA=00521A52
+c3_at 0xa4b, 4, or byte [byte esi + 0x25], strict byte 4 ; VA=00521A54
+c3_at 0xa4f, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521A58
+c3_at 0xa51, 3, add edi, strict byte 2 ; VA=00521A5A
+c3_at 0xa54, 5, jmp near 0x521aec ; VA=00521A5D
+c3_at 0xa59, 5, mov edx, strict dword 0x521d58 ; VA=00521A62
+c3_at 0xa5e, 3, mov eax, dword [byte esi + 8] ; VA=00521A67
+c3_at 0xa61, 5, call near 0x40be30 ; VA=00521A6A
+c3_at 0xa66, 2, c3rr 0x84, al, al ; test al, al ; VA=00521A6F
+c3_at 0xa68, 2, je short 0x521a7e ; VA=00521A71
+c3_at 0xa6a, 4, or byte [byte esi + 0x25], strict byte 8 ; VA=00521A73
+c3_at 0xa6e, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521A77
+c3_at 0xa70, 3, add edi, strict byte 2 ; VA=00521A79
+c3_at 0xa73, 2, jmp short 0x521aec ; VA=00521A7C
+c3_at 0xa75, 5, mov edx, strict dword 0x521d64 ; VA=00521A7E
+c3_at 0xa7a, 3, mov eax, dword [byte esi + 8] ; VA=00521A83
+c3_at 0xa7d, 5, call near 0x40be30 ; VA=00521A86
+c3_at 0xa82, 2, c3rr 0x84, al, al ; test al, al ; VA=00521A8B
+c3_at 0xa84, 2, je short 0x521a9a ; VA=00521A8D
+c3_at 0xa86, 4, or byte [byte esi + 0x25], strict byte 0x10 ; VA=00521A8F
+c3_at 0xa8a, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521A93
+c3_at 0xa8c, 3, add edi, strict byte 2 ; VA=00521A95
+c3_at 0xa8f, 2, jmp short 0x521aec ; VA=00521A98
+c3_at 0xa91, 5, mov edx, strict dword 0x521d70 ; VA=00521A9A
+c3_at 0xa96, 3, mov eax, dword [byte esi + 8] ; VA=00521A9F
+c3_at 0xa99, 5, call near 0x40be30 ; VA=00521AA2
+c3_at 0xa9e, 2, c3rr 0x84, al, al ; test al, al ; VA=00521AA7
+c3_at 0xaa0, 2, je short 0x521ab6 ; VA=00521AA9
+c3_at 0xaa2, 4, or byte [byte esi + 0x25], strict byte 0x20 ; VA=00521AAB
+c3_at 0xaa6, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521AAF
+c3_at 0xaa8, 3, add edi, strict byte 2 ; VA=00521AB1
+c3_at 0xaab, 2, jmp short 0x521aec ; VA=00521AB4
+c3_at 0xaad, 5, mov edx, strict dword 0x521d7c ; VA=00521AB6
+c3_at 0xab2, 3, mov eax, dword [byte esi + 8] ; VA=00521ABB
+c3_at 0xab5, 5, call near 0x40be30 ; VA=00521ABE
+c3_at 0xaba, 2, c3rr 0x84, al, al ; test al, al ; VA=00521AC3
+c3_at 0xabc, 2, je short 0x521ad2 ; VA=00521AC5
+c3_at 0xabe, 4, or byte [byte esi + 0x25], strict byte 0x40 ; VA=00521AC7
+c3_at 0xac2, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521ACB
+c3_at 0xac4, 3, add edi, strict byte 2 ; VA=00521ACD
+c3_at 0xac7, 2, jmp short 0x521aec ; VA=00521AD0
+c3_at 0xac9, 5, mov edx, strict dword 0x521d88 ; VA=00521AD2
+c3_at 0xace, 3, mov eax, dword [byte esi + 8] ; VA=00521AD7
+c3_at 0xad1, 5, call near 0x40be30 ; VA=00521ADA
+c3_at 0xad6, 2, c3rr 0x84, al, al ; test al, al ; VA=00521ADF
+c3_at 0xad8, 2, je short 0x521aec ; VA=00521AE1
+c3_at 0xada, 4, or byte [byte esi + 0x25], strict byte 0x80 ; VA=00521AE3
+c3_at 0xade, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521AE7
+c3_at 0xae0, 3, add edi, strict byte 2 ; VA=00521AE9
+c3_at 0xae3, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521AEC
+c3_at 0xae5, 2, jne short 0x521af4 ; VA=00521AEE
+c3_at 0xae7, 4, mov byte [byte esi + 0x22], strict byte 1 ; VA=00521AF0
+c3_at 0xaeb, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521AF4
+c3_at 0xaed, 2, jne short 0x521b09 ; VA=00521AF6
+c3_at 0xaef, 4, mov byte [esp], strict byte 0 ; VA=00521AF8
+c3_at 0xaf3, 5, mov byte [byte esp + 1], strict byte 0 ; VA=00521AFC
+c3_at 0xaf8, 4, mov byte [byte esi + 0x20], strict byte 1 ; VA=00521B01
+c3_at 0xafc, 4, mov byte [byte esi + 0x24], strict byte 1 ; VA=00521B05
+c3_at 0xb00, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521B09
+c3_at 0xb02, 6, je near 0x521c4c ; VA=00521B0B
+c3_at 0xb08, 5, cmp byte [byte esp + 1], strict byte 0 ; VA=00521B11
+c3_at 0xb0d, 2, je short 0x521b51 ; VA=00521B16
+c3_at 0xb0f, 3, mov eax, dword [byte esi + 8] ; VA=00521B18
+c3_at 0xb12, 4, mov al, byte [byte eax + edi - 1] ; VA=00521B1B
+c3_at 0xb16, 2, cmp al, strict byte 0x66 ; VA=00521B1F
+c3_at 0xb18, 2, jne short 0x521b2f ; VA=00521B21
+c3_at 0xb1a, 4, mov byte [byte esi + 0x21], strict byte 2 ; VA=00521B23
+c3_at 0xb1e, 1, inc edi ; VA=00521B27
+c3_at 0xb1f, 5, mov byte [byte esp + 1], strict byte 0 ; VA=00521B28
+c3_at 0xb24, 2, jmp short 0x521b3d ; VA=00521B2D
+c3_at 0xb26, 2, cmp al, strict byte 0x69 ; VA=00521B2F
+c3_at 0xb28, 2, jne short 0x521b3d ; VA=00521B31
+c3_at 0xb2a, 4, mov byte [byte esi + 0x21], strict byte 1 ; VA=00521B33
+c3_at 0xb2e, 1, inc edi ; VA=00521B37
+c3_at 0xb2f, 5, mov byte [byte esp + 1], strict byte 0 ; VA=00521B38
+c3_at 0xb34, 5, cmp byte [byte esp + 1], strict byte 0 ; VA=00521B3D
+c3_at 0xb39, 2, jne short 0x521b51 ; VA=00521B42
+c3_at 0xb3b, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521B44
+c3_at 0xb3d, 6, jne near 0x521c61 ; VA=00521B46
+c3_at 0xb43, 5, jmp near 0x521c4c ; VA=00521B4C
+c3_at 0xb48, 4, cmp byte [esp], strict byte 0 ; VA=00521B51
+c3_at 0xb4c, 6, je near 0x521c54 ; VA=00521B55
+c3_at 0xb52, 3, mov eax, dword [byte esi + 8] ; VA=00521B5B
+c3_at 0xb55, 5, cmp byte [byte eax + edi - 1], strict byte 0x5f ; VA=00521B5E
+c3_at 0xb5a, 6, jne near 0x521c3d ; VA=00521B63
+c3_at 0xb60, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521B69
+c3_at 0xb62, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521B6B
+c3_at 0xb64, 3, cmp eax, strict byte 2 ; VA=00521B6D
+c3_at 0xb67, 2, jl short 0x521bf0 ; VA=00521B70
+c3_at 0xb69, 3, mov eax, dword [byte esi + 8] ; VA=00521B72
+c3_at 0xb6c, 4, cmp byte [eax + edi], strict byte 0x31 ; VA=00521B75
+c3_at 0xb70, 2, jne short 0x521b92 ; VA=00521B79
+c3_at 0xb72, 3, mov eax, dword [byte esi + 8] ; VA=00521B7B
+c3_at 0xb75, 5, cmp byte [byte eax + edi + 1], strict byte 0x36 ; VA=00521B7E
+c3_at 0xb7a, 2, jne short 0x521b92 ; VA=00521B83
+c3_at 0xb7c, 4, mov byte [byte esi + 0x22], strict byte 2 ; VA=00521B85
+c3_at 0xb80, 4, mov byte [esp], strict byte 0 ; VA=00521B89
+c3_at 0xb84, 3, add edi, strict byte 3 ; VA=00521B8D
+c3_at 0xb87, 2, jmp short 0x521bf0 ; VA=00521B90
+c3_at 0xb89, 3, mov eax, dword [byte esi + 8] ; VA=00521B92
+c3_at 0xb8c, 4, cmp byte [eax + edi], strict byte 0x33 ; VA=00521B95
+c3_at 0xb90, 2, jne short 0x521bb2 ; VA=00521B99
+c3_at 0xb92, 3, mov eax, dword [byte esi + 8] ; VA=00521B9B
+c3_at 0xb95, 5, cmp byte [byte eax + edi + 1], strict byte 0x32 ; VA=00521B9E
+c3_at 0xb9a, 2, jne short 0x521bb2 ; VA=00521BA3
+c3_at 0xb9c, 4, mov byte [byte esi + 0x22], strict byte 3 ; VA=00521BA5
+c3_at 0xba0, 4, mov byte [esp], strict byte 0 ; VA=00521BA9
+c3_at 0xba4, 3, add edi, strict byte 3 ; VA=00521BAD
+c3_at 0xba7, 2, jmp short 0x521bf0 ; VA=00521BB0
+c3_at 0xba9, 3, mov eax, dword [byte esi + 8] ; VA=00521BB2
+c3_at 0xbac, 4, cmp byte [eax + edi], strict byte 0x36 ; VA=00521BB5
+c3_at 0xbb0, 2, jne short 0x521bd2 ; VA=00521BB9
+c3_at 0xbb2, 3, mov eax, dword [byte esi + 8] ; VA=00521BBB
+c3_at 0xbb5, 5, cmp byte [byte eax + edi + 1], strict byte 0x34 ; VA=00521BBE
+c3_at 0xbba, 2, jne short 0x521bd2 ; VA=00521BC3
+c3_at 0xbbc, 4, mov byte [byte esi + 0x22], strict byte 4 ; VA=00521BC5
+c3_at 0xbc0, 4, mov byte [esp], strict byte 0 ; VA=00521BC9
+c3_at 0xbc4, 3, add edi, strict byte 3 ; VA=00521BCD
+c3_at 0xbc7, 2, jmp short 0x521bf0 ; VA=00521BD0
+c3_at 0xbc9, 3, mov eax, dword [byte esi + 8] ; VA=00521BD2
+c3_at 0xbcc, 4, cmp byte [eax + edi], strict byte 0x38 ; VA=00521BD5
+c3_at 0xbd0, 2, jne short 0x521bf0 ; VA=00521BD9
+c3_at 0xbd2, 3, mov eax, dword [byte esi + 8] ; VA=00521BDB
+c3_at 0xbd5, 5, cmp byte [byte eax + edi + 1], strict byte 0x30 ; VA=00521BDE
+c3_at 0xbda, 2, jne short 0x521bf0 ; VA=00521BE3
+c3_at 0xbdc, 4, mov byte [byte esi + 0x22], strict byte 5 ; VA=00521BE5
+c3_at 0xbe0, 4, mov byte [esp], strict byte 0 ; VA=00521BE9
+c3_at 0xbe4, 3, add edi, strict byte 3 ; VA=00521BED
+c3_at 0xbe7, 4, cmp byte [esp], strict byte 0 ; VA=00521BF0
+c3_at 0xbeb, 2, je short 0x521c11 ; VA=00521BF4
+c3_at 0xbed, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521BF6
+c3_at 0xbef, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521BF8
+c3_at 0xbf1, 1, dec eax ; VA=00521BFA
+c3_at 0xbf2, 2, jl short 0x521c11 ; VA=00521BFB
+c3_at 0xbf4, 3, mov eax, dword [byte esi + 8] ; VA=00521BFD
+c3_at 0xbf7, 4, cmp byte [eax + edi], strict byte 0x38 ; VA=00521C00
+c3_at 0xbfb, 2, jne short 0x521c11 ; VA=00521C04
+c3_at 0xbfd, 4, mov byte [byte esi + 0x22], strict byte 1 ; VA=00521C06
+c3_at 0xc01, 4, mov byte [esp], strict byte 0 ; VA=00521C0A
+c3_at 0xc05, 3, add edi, strict byte 2 ; VA=00521C0E
+c3_at 0xc08, 4, cmp byte [esp], strict byte 0 ; VA=00521C11
+c3_at 0xc0c, 2, je short 0x521c3d ; VA=00521C15
+c3_at 0xc0e, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00521C17
+c3_at 0xc10, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=00521C19
+c3_at 0xc12, 3, cmp eax, strict byte 3 ; VA=00521C1B
+c3_at 0xc15, 2, jl short 0x521c3d ; VA=00521C1E
+c3_at 0xc17, 3, mov eax, dword [byte esi + 8] ; VA=00521C20
+c3_at 0xc1a, 3, mov al, byte [eax + edi] ; VA=00521C23
+c3_at 0xc1d, 2, cmp al, strict byte 0x31 ; VA=00521C26
+c3_at 0xc1f, 2, jne short 0x521c3d ; VA=00521C28
+c3_at 0xc21, 2, cmp al, strict byte 0x32 ; VA=00521C2A
+c3_at 0xc23, 2, jne short 0x521c3d ; VA=00521C2C
+c3_at 0xc25, 2, cmp al, strict byte 0x38 ; VA=00521C2E
+c3_at 0xc27, 2, jne short 0x521c3d ; VA=00521C30
+c3_at 0xc29, 4, mov byte [byte esi + 0x22], strict byte 6 ; VA=00521C32
+c3_at 0xc2d, 4, mov byte [esp], strict byte 0 ; VA=00521C36
+c3_at 0xc31, 3, add edi, strict byte 4 ; VA=00521C3A
+c3_at 0xc34, 4, cmp byte [esp], strict byte 0 ; VA=00521C3D
+c3_at 0xc38, 2, jne short 0x521c54 ; VA=00521C41
+c3_at 0xc3a, 5, mov byte [byte esp + 1], strict byte 0 ; VA=00521C43
+c3_at 0xc3f, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521C48
+c3_at 0xc41, 2, jne short 0x521c61 ; VA=00521C4A
+c3_at 0xc43, 2, c3rr 0x3b, ebp, edi ; cmp ebp, edi ; VA=00521C4C
+c3_at 0xc45, 6, jge near 0x521501 ; VA=00521C4E
+c3_at 0xc4b, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00521C54
+c3_at 0xc4d, 2, jne short 0x521c61 ; VA=00521C56
+c3_at 0xc4f, 1, dec edi ; VA=00521C58
+c3_at 0xc50, 2, c3rr 0x3b, ebp, edi ; cmp ebp, edi ; VA=00521C59
+c3_at 0xc52, 2, jne short 0x521c61 ; VA=00521C5B
+c3_at 0xc54, 4, mov byte [byte esi + 0x14], strict byte 6 ; VA=00521C5D
+c3_at 0xc58, 1, pop edx ; VA=00521C61
+c3_at 0xc59, 1, pop ebp ; VA=00521C62
+c3_at 0xc5a, 1, pop edi ; VA=00521C63
+c3_at 0xc5b, 1, pop esi ; VA=00521C64
+c3_at 0xc5c, 1, pop ebx ; VA=00521C65
+c3_at 0xc5d, 1, ret ; VA=00521C66
+opaque 0xc5e, 0x121067, 0x125
+c3_at 0xd83, 1, push ebx ; VA=00521D8C
+c3_at 0xd84, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00521D8D
+c3_at 0xd86, 3, lea eax, [byte ebx + 0x20] ; VA=00521D8F
+c3_at 0xd89, 5, call near 0x51b5b0 ; VA=00521D92
+c3_at 0xd8e, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00521D97
+c3_at 0xd90, 3, mov dword [byte ebx + 0x28], eax ; VA=00521D99
+c3_at 0xd93, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00521D9C
+c3_at 0xd95, 5, call near 0x517300 ; VA=00521D9E
+c3_at 0xd9a, 1, pop ebx ; VA=00521DA3
+c3_at 0xd9b, 1, ret ; VA=00521DA4
+opaque 0xd9c, 0x1211a5, 0x3
+c3_at 0xd9f, 1, push ebx ; VA=00521DA8
+c3_at 0xda0, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=00521DA9
+c3_at 0xda2, 3, mov ecx, dword [byte ebx + 0x20] ; VA=00521DAB
+c3_at 0xda5, 3, mov dword [byte eax + 0x20], ecx ; VA=00521DAE
+c3_at 0xda8, 4, mov cx, word [byte ebx + 0x24] ; VA=00521DB1
+c3_at 0xdac, 4, mov word [byte eax + 0x24], cx ; VA=00521DB5
+c3_at 0xdb0, 3, mov ecx, dword [byte ebx + 0x28] ; VA=00521DB9
+c3_at 0xdb3, 3, mov dword [byte eax + 0x28], ecx ; VA=00521DBC
+c3_at 0xdb6, 5, call near 0x51732c ; VA=00521DBF
+c3_at 0xdbb, 1, pop ebx ; VA=00521DC4
+c3_at 0xdbc, 1, ret ; VA=00521DC5
+opaque 0xdbd, 0x1211c6, 0x2
+c3_at 0xdbf, 1, push ebx ; VA=00521DC8
+c3_at 0xdc0, 1, push esi ; VA=00521DC9
+c3_at 0xdc1, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00521DCA
+c3_at 0xdc3, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00521DCC
+c3_at 0xdc5, 4, cmp byte [byte esi + 0x14], strict byte 2 ; VA=00521DCE
+c3_at 0xdc9, 6, jne near 0x521eb1 ; VA=00521DD2
+c3_at 0xdcf, 5, mov edx, strict dword 0x521ec0 ; VA=00521DD8
+c3_at 0xdd4, 3, mov eax, dword [byte esi + 8] ; VA=00521DDD
+c3_at 0xdd7, 5, call near 0x40be30 ; VA=00521DE0
+c3_at 0xddc, 2, c3rr 0x84, al, al ; test al, al ; VA=00521DE5
+c3_at 0xdde, 2, je short 0x521df0 ; VA=00521DE7
+c3_at 0xde0, 2, mov bl, strict byte 9 ; VA=00521DE9
+c3_at 0xde2, 5, jmp near 0x521eb1 ; VA=00521DEB
+c3_at 0xde7, 5, mov edx, strict dword 0x521ecc ; VA=00521DF0
+c3_at 0xdec, 3, mov eax, dword [byte esi + 8] ; VA=00521DF5
+c3_at 0xdef, 5, call near 0x40be30 ; VA=00521DF8
+c3_at 0xdf4, 2, c3rr 0x84, al, al ; test al, al ; VA=00521DFD
+c3_at 0xdf6, 2, je short 0x521e08 ; VA=00521DFF
+c3_at 0xdf8, 2, mov bl, strict byte 0xa ; VA=00521E01
+c3_at 0xdfa, 5, jmp near 0x521eb1 ; VA=00521E03
+c3_at 0xdff, 5, mov edx, strict dword 0x521ed8 ; VA=00521E08
+c3_at 0xe04, 3, mov eax, dword [byte esi + 8] ; VA=00521E0D
+c3_at 0xe07, 5, call near 0x40be30 ; VA=00521E10
+c3_at 0xe0c, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E15
+c3_at 0xe0e, 2, je short 0x521e20 ; VA=00521E17
+c3_at 0xe10, 2, mov bl, strict byte 1 ; VA=00521E19
+c3_at 0xe12, 5, jmp near 0x521eb1 ; VA=00521E1B
+c3_at 0xe17, 5, mov edx, strict dword 0x521ee4 ; VA=00521E20
+c3_at 0xe1c, 3, mov eax, dword [byte esi + 8] ; VA=00521E25
+c3_at 0xe1f, 5, call near 0x40be30 ; VA=00521E28
+c3_at 0xe24, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E2D
+c3_at 0xe26, 2, je short 0x521e35 ; VA=00521E2F
+c3_at 0xe28, 2, mov bl, strict byte 2 ; VA=00521E31
+c3_at 0xe2a, 2, jmp short 0x521eb1 ; VA=00521E33
+c3_at 0xe2c, 5, mov edx, strict dword 0x521ef0 ; VA=00521E35
+c3_at 0xe31, 3, mov eax, dword [byte esi + 8] ; VA=00521E3A
+c3_at 0xe34, 5, call near 0x40be30 ; VA=00521E3D
+c3_at 0xe39, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E42
+c3_at 0xe3b, 2, je short 0x521e4a ; VA=00521E44
+c3_at 0xe3d, 2, mov bl, strict byte 3 ; VA=00521E46
+c3_at 0xe3f, 2, jmp short 0x521eb1 ; VA=00521E48
+c3_at 0xe41, 5, mov edx, strict dword 0x521efc ; VA=00521E4A
+c3_at 0xe46, 3, mov eax, dword [byte esi + 8] ; VA=00521E4F
+c3_at 0xe49, 5, call near 0x40be30 ; VA=00521E52
+c3_at 0xe4e, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E57
+c3_at 0xe50, 2, je short 0x521e5f ; VA=00521E59
+c3_at 0xe52, 2, mov bl, strict byte 4 ; VA=00521E5B
+c3_at 0xe54, 2, jmp short 0x521eb1 ; VA=00521E5D
+c3_at 0xe56, 5, mov edx, strict dword 0x521f08 ; VA=00521E5F
+c3_at 0xe5b, 3, mov eax, dword [byte esi + 8] ; VA=00521E64
+c3_at 0xe5e, 5, call near 0x40be30 ; VA=00521E67
+c3_at 0xe63, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E6C
+c3_at 0xe65, 2, je short 0x521e74 ; VA=00521E6E
+c3_at 0xe67, 2, mov bl, strict byte 5 ; VA=00521E70
+c3_at 0xe69, 2, jmp short 0x521eb1 ; VA=00521E72
+c3_at 0xe6b, 5, mov edx, strict dword 0x521f14 ; VA=00521E74
+c3_at 0xe70, 3, mov eax, dword [byte esi + 8] ; VA=00521E79
+c3_at 0xe73, 5, call near 0x40be30 ; VA=00521E7C
+c3_at 0xe78, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E81
+c3_at 0xe7a, 2, je short 0x521e89 ; VA=00521E83
+c3_at 0xe7c, 2, mov bl, strict byte 6 ; VA=00521E85
+c3_at 0xe7e, 2, jmp short 0x521eb1 ; VA=00521E87
+c3_at 0xe80, 5, mov edx, strict dword 0x521f20 ; VA=00521E89
+c3_at 0xe85, 3, mov eax, dword [byte esi + 8] ; VA=00521E8E
+c3_at 0xe88, 5, call near 0x40be30 ; VA=00521E91
+c3_at 0xe8d, 2, c3rr 0x84, al, al ; test al, al ; VA=00521E96
+c3_at 0xe8f, 2, je short 0x521e9e ; VA=00521E98
+c3_at 0xe91, 2, mov bl, strict byte 7 ; VA=00521E9A
+c3_at 0xe93, 2, jmp short 0x521eb1 ; VA=00521E9C
+c3_at 0xe95, 5, mov edx, strict dword 0x521f2c ; VA=00521E9E
+c3_at 0xe9a, 3, mov eax, dword [byte esi + 8] ; VA=00521EA3
+c3_at 0xe9d, 5, call near 0x40be30 ; VA=00521EA6
+c3_at 0xea2, 2, c3rr 0x84, al, al ; test al, al ; VA=00521EAB
+c3_at 0xea4, 2, je short 0x521eb1 ; VA=00521EAD
+c3_at 0xea6, 2, mov bl, strict byte 8 ; VA=00521EAF
+c3_at 0xea8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00521EB1
+c3_at 0xeaa, 1, pop esi ; VA=00521EB3
+c3_at 0xeab, 1, pop ebx ; VA=00521EB4
+c3_at 0xeac, 1, ret ; VA=00521EB5
+opaque 0xead, 0x1212b6, 0x7a
+c3_at 0xf27, 3, add eax, strict byte 0x20 ; VA=00521F30
+c3_at 0xf2a, 1, ret ; VA=00521F33
+opaque 0xf2b, 0x121334, 0x44
+c3_at 0xf6f, 1, push ebx ; VA=00521F78
+c3_at 0xf70, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00521F79
+c3_at 0xf72, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00521F7B
+c3_at 0xf74, 5, call near 0x517458 ; VA=00521F7D
+c3_at 0xf79, 3, mov eax, dword [byte ebx + 0x2c] ; VA=00521F82
+c3_at 0xf7c, 4, cmp byte [byte eax + 0x14], strict byte 5 ; VA=00521F85
+c3_at 0xf80, 2, jne short 0x521f90 ; VA=00521F89
+c3_at 0xf82, 5, call near 0x5214d8 ; VA=00521F8B
+c3_at 0xf87, 1, pop ebx ; VA=00521F90
+c3_at 0xf88, 1, ret ; VA=00521F91
+opaque 0xf89, 0x121392, 0x3a
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtSelfPtr
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtIntfTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtAutoTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtInitTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtTypeInfo
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtFieldTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtMethodTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtDynamicTable
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtClassName
+opaque 0xfe7, 0x1213f0, 0x4
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtParent
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtSafeCallException
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtAfterConstruction
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtDispatch
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtDefaultHandler
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtNewInstance
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtFreeInstance
+    dd C3_class_TX64_5f_Mnemonic_522018_vmtDestroy
+    dd C3v_TX64_5f_Mnemonic_522018_slot0
+    db 13, "TX64_Mnemonic" ; D7_reflect_TX64_5f_Mnemonic_2e_class_5b__2d_1_5d__2e_name_522018
+opaque 0x1021, 0x12142a, 0x2
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtSelfPtr
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtIntfTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtAutoTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtInitTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtTypeInfo
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtFieldTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtMethodTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtDynamicTable
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtClassName
+opaque 0x1047, 0x121450, 0x4
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtParent
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtSafeCallException
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtAfterConstruction
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtBeforeDestruction
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtDispatch
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtDefaultHandler
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtNewInstance
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtFreeInstance
+    dd C3_class_TX64_5f_LibMnemonics_522078_vmtDestroy
+    dd C3v_TX64_5f_LibMnemonics_522078_slot0
+    dw D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_522078
+    dd D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_522078
+    dd D7_reflect_TX64_5f_LibMnemonics_2e_init_5b__2d_1_5d__2e_count_522078
+    dd D7_reflect_TX64_5f_LibMnemonics_2e_init_5b_0_5d__2e_type_2d_cell_522078
+    dd D7_reflect_TX64_5f_LibMnemonics_2e_init_5b_0_5d__2e_field_2d_offset_522078
+    db 17, "TX64_LibMnemonics" ; D7_reflect_TX64_5f_LibMnemonics_2e_class_5b__2d_1_5d__2e_name_522078
+    dd C3_class_TX64_5f_Library_5220ec_vmtSelfPtr
+    dd C3_class_TX64_5f_Library_5220ec_vmtIntfTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtAutoTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtInitTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtTypeInfo
+    dd C3_class_TX64_5f_Library_5220ec_vmtFieldTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtMethodTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtDynamicTable
+    dd C3_class_TX64_5f_Library_5220ec_vmtClassName
+opaque 0x10bb, 0x1214c4, 0x4
+    dd C3_class_TX64_5f_Library_5220ec_vmtParent
+    dd C3_class_TX64_5f_Library_5220ec_vmtSafeCallException
+    dd C3_class_TX64_5f_Library_5220ec_vmtAfterConstruction
+    dd C3_class_TX64_5f_Library_5220ec_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Library_5220ec_vmtDispatch
+    dd C3_class_TX64_5f_Library_5220ec_vmtDefaultHandler
+    dd C3_class_TX64_5f_Library_5220ec_vmtNewInstance
+    dd C3_class_TX64_5f_Library_5220ec_vmtFreeInstance
+    dd C3_class_TX64_5f_Library_5220ec_vmtDestroy
+    dd C3v_TX64_5f_Library_5220ec_slot0
+    db 12, "TX64_Library" ; D7_reflect_TX64_5f_Library_2e_class_5b__2d_1_5d__2e_name_5220ec
+opaque 0x10f4, 0x1214fd, 0x3
+c3_at 0x10f7, 5, mov eax, dword [dword 0x902fd8] ; VA=00522100
+c3_at 0x10fc, 1, ret ; VA=00522105
+opaque 0x10fd, 0x121506, 0x2
+c3_at 0x10ff, 1, push ebx ; VA=00522108
+c3_at 0x1100, 1, push esi ; VA=00522109
+c3_at 0x1101, 1, push edi ; VA=0052210A
+c3_at 0x1102, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052210B
+c3_at 0x1104, 2, je short 0x522117 ; VA=0052210D
+c3_at 0x1106, 3, add esp, strict byte -0x10 ; VA=0052210F
+c3_at 0x1109, 5, call near 0x4048ec ; VA=00522112
+c3_at 0x110e, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=00522117
+c3_at 0x1110, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=00522119
+c3_at 0x1112, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052211B
+c3_at 0x1114, 3, lea eax, [byte edi + 4] ; VA=0052211D
+c3_at 0x1117, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00522120
+c3_at 0x1119, 5, call near 0x405454 ; VA=00522122
+c3_at 0x111e, 2, mov dl, strict byte 1 ; VA=00522127
+c3_at 0x1120, 5, mov eax, dword [dword 0x517114] ; VA=00522129
+c3_at 0x1125, 5, call near 0x5172c4 ; VA=0052212E
+c3_at 0x112a, 3, mov dword [byte edi + 8], eax ; VA=00522133
+c3_at 0x112d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522136
+c3_at 0x112f, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00522138
+c3_at 0x1131, 2, je short 0x52214b ; VA=0052213A
+c3_at 0x1133, 5, call near 0x404944 ; VA=0052213C
+c3_at 0x1138, 7, pop dword fs:[dword 0] ; VA=00522141
+c3_at 0x113f, 3, add esp, strict byte 0xc ; VA=00522148
+c3_at 0x1142, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052214B
+c3_at 0x1144, 1, pop edi ; VA=0052214D
+c3_at 0x1145, 1, pop esi ; VA=0052214E
+c3_at 0x1146, 1, pop ebx ; VA=0052214F
+c3_at 0x1147, 1, ret ; VA=00522150
+opaque 0x1148, 0x121551, 0x33
+c3_at 0x117b, 1, push ebx ; VA=00522184
+c3_at 0x117c, 1, push esi ; VA=00522185
+c3_at 0x117d, 1, push ecx ; VA=00522186
+c3_at 0x117e, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00522187
+c3_at 0x1180, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00522189
+c3_at 0x1182, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052218B
+c3_at 0x1184, 2, mov dl, strict byte 1 ; VA=0052218D
+c3_at 0x1186, 5, mov eax, dword [dword 0x521fcc] ; VA=0052218F
+c3_at 0x118b, 5, call near 0x5221f0 ; VA=00522194
+c3_at 0x1190, 3, mov dword [esp], eax ; VA=00522199
+c3_at 0x1193, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052219C
+c3_at 0x1195, 3, mov eax, dword [esp] ; VA=0052219E
+c3_at 0x1198, 5, call near 0x522250 ; VA=005221A1
+c3_at 0x119d, 2, c3rr 0x84, al, al ; test al, al ; VA=005221A6
+c3_at 0x119f, 2, jne short 0x5221b3 ; VA=005221A8
+c3_at 0x11a1, 2, c3rr 0x8b, eax, esp ; mov eax, esp ; VA=005221AA
+c3_at 0x11a3, 5, call near 0x412b18 ; VA=005221AC
+c3_at 0x11a8, 2, jmp short 0x5221be ; VA=005221B1
+c3_at 0x11aa, 3, mov edx, dword [esp] ; VA=005221B3
+c3_at 0x11ad, 3, mov eax, dword [byte ebx + 8] ; VA=005221B6
+c3_at 0x11b0, 5, call near 0x89dd90 ; VA=005221B9
+c3_at 0x11b5, 3, mov eax, dword [esp] ; VA=005221BE
+c3_at 0x11b8, 1, pop edx ; VA=005221C1
+c3_at 0x11b9, 1, pop esi ; VA=005221C2
+c3_at 0x11ba, 1, pop ebx ; VA=005221C3
+c3_at 0x11bb, 1, ret ; VA=005221C4
+opaque 0x11bc, 0x1215c5, 0x3
+c3_at 0x11bf, 1, push ebx ; VA=005221C8
+c3_at 0x11c0, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005221C9
+c3_at 0x11c2, 5, call near 0x522184 ; VA=005221CB
+c3_at 0x11c7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005221D0
+c3_at 0x11c9, 1, pop ebx ; VA=005221D2
+c3_at 0x11ca, 1, ret ; VA=005221D3
+c3_at 0x11cb, 3, mov eax, dword [byte eax + 8] ; VA=005221D4
+c3_at 0x11ce, 3, mov eax, dword [byte eax + 0xc] ; VA=005221D7
+c3_at 0x11d1, 1, ret ; VA=005221DA
+opaque 0x11d2, 0x1215db, 0x1
+c3_at 0x11d3, 1, push ebx ; VA=005221DC
+c3_at 0x11d4, 1, push esi ; VA=005221DD
+c3_at 0x11d5, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=005221DE
+c3_at 0x11d7, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005221E0
+c3_at 0x11d9, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=005221E2
+c3_at 0x11db, 3, mov eax, dword [byte ebx + 8] ; VA=005221E4
+c3_at 0x11de, 5, call near 0x89df30 ; VA=005221E7
+c3_at 0x11e3, 1, pop esi ; VA=005221EC
+c3_at 0x11e4, 1, pop ebx ; VA=005221ED
+c3_at 0x11e5, 1, ret ; VA=005221EE
+opaque 0x11e6, 0x1215ef, 0x1
+c3_at 0x11e7, 1, push ebx ; VA=005221F0
+c3_at 0x11e8, 1, push esi ; VA=005221F1
+c3_at 0x11e9, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=005221F2
+c3_at 0x11eb, 2, je short 0x5221fe ; VA=005221F4
+c3_at 0x11ed, 3, add esp, strict byte -0x10 ; VA=005221F6
+c3_at 0x11f0, 5, call near 0x4048ec ; VA=005221F9
+c3_at 0x11f5, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=005221FE
+c3_at 0x11f7, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00522200
+c3_at 0x11f9, 3, mov dword [byte esi + 4], ecx ; VA=00522202
+c3_at 0x11fc, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=00522205
+c3_at 0x11fe, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00522207
+c3_at 0x1200, 5, call near 0x404544 ; VA=00522209
+c3_at 0x1205, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052220E
+c3_at 0x1207, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=00522210
+c3_at 0x1209, 2, je short 0x522223 ; VA=00522212
+c3_at 0x120b, 5, call near 0x404944 ; VA=00522214
+c3_at 0x1210, 7, pop dword fs:[dword 0] ; VA=00522219
+c3_at 0x1217, 3, add esp, strict byte 0xc ; VA=00522220
+c3_at 0x121a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00522223
+c3_at 0x121c, 1, pop esi ; VA=00522225
+c3_at 0x121d, 1, pop ebx ; VA=00522226
+c3_at 0x121e, 1, ret ; VA=00522227
+opaque 0x121f, 0x121628, 0x28
+c3_at 0x1247, 1, push ebx ; VA=00522250
+c3_at 0x1248, 1, push esi ; VA=00522251
+c3_at 0x1249, 1, push edi ; VA=00522252
+c3_at 0x124a, 1, push ebp ; VA=00522253
+c3_at 0x124b, 1, push ecx ; VA=00522254
+c3_at 0x124c, 2, c3rr 0x8b, ebp, edx ; mov ebp, edx ; VA=00522255
+c3_at 0x124e, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00522257
+c3_at 0x1250, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00522259
+c3_at 0x1252, 2, mov dl, strict byte 1 ; VA=0052225B
+c3_at 0x1254, 5, mov eax, dword [dword 0x521470] ; VA=0052225D
+c3_at 0x1259, 5, call near 0x517364 ; VA=00522262
+c3_at 0x125e, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00522267
+c3_at 0x1260, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=00522269
+c3_at 0x1262, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052226B
+c3_at 0x1264, 5, call near 0x517400 ; VA=0052226D
+c3_at 0x1269, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522272
+c3_at 0x126b, 5, call near 0x517c98 ; VA=00522274
+c3_at 0x1270, 5, jmp near 0x522480 ; VA=00522279
+c3_at 0x1275, 5, mov edx, strict dword 0x5224a8 ; VA=0052227E
+c3_at 0x127a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522283
+c3_at 0x127c, 5, call near 0x517dcc ; VA=00522285
+c3_at 0x1281, 2, c3rr 0x84, al, al ; test al, al ; VA=0052228A
+c3_at 0x1283, 6, je near 0x52237c ; VA=0052228C
+c3_at 0x1289, 2, mov dl, strict byte 0x12 ; VA=00522292
+c3_at 0x128b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522294
+c3_at 0x128d, 5, call near 0x517db4 ; VA=00522296
+c3_at 0x1292, 2, c3rr 0x84, al, al ; test al, al ; VA=0052229B
+c3_at 0x1294, 6, je near 0x522491 ; VA=0052229D
+c3_at 0x129a, 2, mov dl, strict byte 6 ; VA=005222A3
+c3_at 0x129c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005222A5
+c3_at 0x129e, 5, call near 0x517db4 ; VA=005222A7
+c3_at 0x12a3, 2, c3rr 0x84, al, al ; test al, al ; VA=005222AC
+c3_at 0x12a5, 6, je near 0x52237c ; VA=005222AE
+c3_at 0x12ab, 3, mov eax, dword [byte edi + 0x24] ; VA=005222B4
+c3_at 0x12ae, 5, call near 0x521f30 ; VA=005222B7
+c3_at 0x12b3, 2, mov al, byte [eax] ; VA=005222BC
+c3_at 0x12b5, 3, mov byte [byte esi + 0xd], al ; VA=005222BE
+c3_at 0x12b8, 3, mov eax, dword [byte edi + 0x24] ; VA=005222C1
+c3_at 0x12bb, 5, call near 0x521f30 ; VA=005222C4
+c3_at 0x12c0, 3, mov al, byte [byte eax + 2] ; VA=005222C9
+c3_at 0x12c3, 3, mov byte [byte esi + 0xf], al ; VA=005222CC
+c3_at 0x12c6, 4, cmp byte [byte esi + 0xd], strict byte 1 ; VA=005222CF
+c3_at 0x12ca, 2, jne short 0x522309 ; VA=005222D3
+c3_at 0x12cc, 3, mov eax, dword [byte edi + 0x24] ; VA=005222D5
+c3_at 0x12cf, 5, call near 0x521f30 ; VA=005222D8
+c3_at 0x12d4, 3, mov al, byte [byte eax + 4] ; VA=005222DD
+c3_at 0x12d7, 3, mov byte [byte esi + 0x11], al ; VA=005222E0
+c3_at 0x12da, 3, mov eax, dword [byte edi + 0x24] ; VA=005222E3
+c3_at 0x12dd, 5, call near 0x521f30 ; VA=005222E6
+c3_at 0x12e2, 3, mov al, byte [byte eax + 5] ; VA=005222EB
+c3_at 0x12e5, 3, mov byte [byte esi + 0x12], al ; VA=005222EE
+c3_at 0x12e8, 4, cmp byte [byte esi + 0x11], strict byte 0 ; VA=005222F1
+c3_at 0x12ec, 6, je near 0x522491 ; VA=005222F5
+c3_at 0x12f2, 5, mov al, byte [dword 0x5224b0] ; VA=005222FB
+c3_at 0x12f7, 3, cmp al, byte [byte esi + 0x12] ; VA=00522300
+c3_at 0x12fa, 6, je near 0x522491 ; VA=00522303
+c3_at 0x1300, 2, mov dl, strict byte 0x16 ; VA=00522309
+c3_at 0x1302, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052230B
+c3_at 0x1304, 5, call near 0x517db4 ; VA=0052230D
+c3_at 0x1309, 2, c3rr 0x84, al, al ; test al, al ; VA=00522312
+c3_at 0x130b, 2, je short 0x52237c ; VA=00522314
+c3_at 0x130d, 2, mov dl, strict byte 6 ; VA=00522316
+c3_at 0x130f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522318
+c3_at 0x1311, 5, call near 0x517db4 ; VA=0052231A
+c3_at 0x1316, 2, c3rr 0x84, al, al ; test al, al ; VA=0052231F
+c3_at 0x1318, 6, je near 0x522491 ; VA=00522321
+c3_at 0x131e, 3, mov eax, dword [byte edi + 0x24] ; VA=00522327
+c3_at 0x1321, 5, call near 0x521f30 ; VA=0052232A
+c3_at 0x1326, 2, mov al, byte [eax] ; VA=0052232F
+c3_at 0x1328, 3, mov byte [byte esi + 0x13], al ; VA=00522331
+c3_at 0x132b, 3, mov eax, dword [byte edi + 0x24] ; VA=00522334
+c3_at 0x132e, 5, call near 0x521f30 ; VA=00522337
+c3_at 0x1333, 3, mov al, byte [byte eax + 2] ; VA=0052233C
+c3_at 0x1336, 3, mov byte [byte esi + 0x15], al ; VA=0052233F
+c3_at 0x1339, 4, cmp byte [byte esi + 0x13], strict byte 1 ; VA=00522342
+c3_at 0x133d, 2, jne short 0x52237c ; VA=00522346
+c3_at 0x133f, 3, mov eax, dword [byte edi + 0x24] ; VA=00522348
+c3_at 0x1342, 5, call near 0x521f30 ; VA=0052234B
+c3_at 0x1347, 3, mov al, byte [byte eax + 4] ; VA=00522350
+c3_at 0x134a, 3, mov byte [byte esi + 0x17], al ; VA=00522353
+c3_at 0x134d, 3, mov eax, dword [byte edi + 0x24] ; VA=00522356
+c3_at 0x1350, 5, call near 0x521f30 ; VA=00522359
+c3_at 0x1355, 3, mov al, byte [byte eax + 5] ; VA=0052235E
+c3_at 0x1358, 3, mov byte [byte esi + 0x18], al ; VA=00522361
+c3_at 0x135b, 4, cmp byte [byte esi + 0x17], strict byte 0 ; VA=00522364
+c3_at 0x135f, 6, je near 0x522491 ; VA=00522368
+c3_at 0x1365, 5, mov al, byte [dword 0x5224b0] ; VA=0052236E
+c3_at 0x136a, 3, cmp al, byte [byte esi + 0x18] ; VA=00522373
+c3_at 0x136d, 6, je near 0x522491 ; VA=00522376
+c3_at 0x1373, 5, mov edx, strict dword 0x5224bc ; VA=0052237C
+c3_at 0x1378, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522381
+c3_at 0x137a, 5, call near 0x517dcc ; VA=00522383
+c3_at 0x137f, 2, c3rr 0x84, al, al ; test al, al ; VA=00522388
+c3_at 0x1381, 6, je near 0x522491 ; VA=0052238A
+c3_at 0x1387, 2, mov dl, strict byte 0x12 ; VA=00522390
+c3_at 0x1389, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522392
+c3_at 0x138b, 5, call near 0x517db4 ; VA=00522394
+c3_at 0x1390, 2, c3rr 0x84, al, al ; test al, al ; VA=00522399
+c3_at 0x1392, 6, je near 0x522491 ; VA=0052239B
+c3_at 0x1398, 2, mov dl, strict byte 3 ; VA=005223A1
+c3_at 0x139a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005223A3
+c3_at 0x139c, 5, call near 0x517db4 ; VA=005223A5
+c3_at 0x13a1, 2, c3rr 0x84, al, al ; test al, al ; VA=005223AA
+c3_at 0x13a3, 6, je near 0x522491 ; VA=005223AC
+c3_at 0x13a9, 3, mov eax, dword [byte edi + 0x24] ; VA=005223B2
+c3_at 0x13ac, 3, mov eax, dword [byte eax + 0xc] ; VA=005223B5
+c3_at 0x13af, 3, mov dword [esp], eax ; VA=005223B8
+c3_at 0x13b2, 4, cmp dword [esp], strict byte 0 ; VA=005223BB
+c3_at 0x13b6, 6, jl near 0x522491 ; VA=005223BF
+c3_at 0x13bc, 7, cmp dword [esp], strict dword 0xffff ; VA=005223C5
+c3_at 0x13c3, 6, jg near 0x522491 ; VA=005223CC
+c3_at 0x13c9, 2, c3rr 0x8b, eax, esp ; mov eax, esp ; VA=005223D2
+c3_at 0x13cb, 2, mov al, byte [eax] ; VA=005223D4
+c3_at 0x13cd, 3, mov byte [byte esi + 0xc], al ; VA=005223D6
+c3_at 0x13d0, 7, cmp dword [esp], strict dword 0xff ; VA=005223D9
+c3_at 0x13d7, 2, jle short 0x5223ea ; VA=005223E0
+c3_at 0x13d9, 2, c3rr 0x8b, eax, esp ; mov eax, esp ; VA=005223E2
+c3_at 0x13db, 1, inc eax ; VA=005223E4
+c3_at 0x13dc, 2, mov al, byte [eax] ; VA=005223E5
+c3_at 0x13de, 3, mov byte [byte esi + 0xb], al ; VA=005223E7
+c3_at 0x13e1, 5, mov edx, strict dword 0x5224cc ; VA=005223EA
+c3_at 0x13e6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005223EF
+c3_at 0x13e8, 5, call near 0x517dcc ; VA=005223F1
+c3_at 0x13ed, 2, c3rr 0x84, al, al ; test al, al ; VA=005223F6
+c3_at 0x13ef, 2, je short 0x522439 ; VA=005223F8
+c3_at 0x13f1, 2, mov dl, strict byte 0x12 ; VA=005223FA
+c3_at 0x13f3, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005223FC
+c3_at 0x13f5, 5, call near 0x517db4 ; VA=005223FE
+c3_at 0x13fa, 2, c3rr 0x84, al, al ; test al, al ; VA=00522403
+c3_at 0x13fc, 6, je near 0x522491 ; VA=00522405
+c3_at 0x1402, 5, mov edx, strict dword 0x5224dc ; VA=0052240B
+c3_at 0x1407, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522410
+c3_at 0x1409, 5, call near 0x517dcc ; VA=00522412
+c3_at 0x140e, 2, c3rr 0x84, al, al ; test al, al ; VA=00522417
+c3_at 0x1410, 2, je short 0x522422 ; VA=00522419
+c3_at 0x1412, 5, or word [byte esi + 9], strict byte 2 ; VA=0052241B
+c3_at 0x1417, 2, jmp short 0x52240b ; VA=00522420
+c3_at 0x1419, 5, mov edx, strict dword 0x5224f0 ; VA=00522422
+c3_at 0x141e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522427
+c3_at 0x1420, 5, call near 0x517dcc ; VA=00522429
+c3_at 0x1425, 2, c3rr 0x84, al, al ; test al, al ; VA=0052242E
+c3_at 0x1427, 2, je short 0x522439 ; VA=00522430
+c3_at 0x1429, 5, or word [byte esi + 9], strict byte 1 ; VA=00522432
+c3_at 0x142e, 2, jmp short 0x52240b ; VA=00522437
+c3_at 0x1430, 5, mov edx, strict dword 0x522504 ; VA=00522439
+c3_at 0x1435, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052243E
+c3_at 0x1437, 5, call near 0x517dcc ; VA=00522440
+c3_at 0x143c, 2, c3rr 0x84, al, al ; test al, al ; VA=00522445
+c3_at 0x143e, 2, je short 0x52247c ; VA=00522447
+c3_at 0x1440, 2, mov dl, strict byte 0x12 ; VA=00522449
+c3_at 0x1442, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052244B
+c3_at 0x1444, 5, call near 0x517db4 ; VA=0052244D
+c3_at 0x1449, 2, c3rr 0x84, al, al ; test al, al ; VA=00522452
+c3_at 0x144b, 2, je short 0x522491 ; VA=00522454
+c3_at 0x144d, 2, mov dl, strict byte 2 ; VA=00522456
+c3_at 0x144f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522458
+c3_at 0x1451, 5, call near 0x517db4 ; VA=0052245A
+c3_at 0x1456, 2, c3rr 0x84, al, al ; test al, al ; VA=0052245F
+c3_at 0x1458, 2, je short 0x52247c ; VA=00522461
+c3_at 0x145a, 3, mov ebp, dword [byte edi + 0x24] ; VA=00522463
+c3_at 0x145d, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=00522466
+c3_at 0x1461, 2, je short 0x52247c ; VA=0052246A
+c3_at 0x1463, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052246C
+c3_at 0x1465, 5, call near 0x521dc8 ; VA=0052246E
+c3_at 0x146a, 3, mov byte [byte esi + 8], al ; VA=00522473
+c3_at 0x146d, 4, cmp byte [byte esi + 8], strict byte 0 ; VA=00522476
+c3_at 0x1471, 2, je short 0x522491 ; VA=0052247A
+c3_at 0x1473, 2, mov bl, strict byte 1 ; VA=0052247C
+c3_at 0x1475, 2, jmp short 0x522491 ; VA=0052247E
+c3_at 0x1477, 2, mov dl, strict byte 1 ; VA=00522480
+c3_at 0x1479, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522482
+c3_at 0x147b, 5, call near 0x517db4 ; VA=00522484
+c3_at 0x1480, 2, c3rr 0x84, al, al ; test al, al ; VA=00522489
+c3_at 0x1482, 6, je near 0x52227e ; VA=0052248B
+c3_at 0x1488, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522491
+c3_at 0x148a, 5, call near 0x404574 ; VA=00522493
+c3_at 0x148f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00522498
+c3_at 0x1491, 1, pop edx ; VA=0052249A
+c3_at 0x1492, 1, pop ebp ; VA=0052249B
+c3_at 0x1493, 1, pop edi ; VA=0052249C
+c3_at 0x1494, 1, pop esi ; VA=0052249D
+c3_at 0x1495, 1, pop ebx ; VA=0052249E
+c3_at 0x1496, 1, ret ; VA=0052249F
+opaque 0x1497, 0x1218a0, 0x6c
+c3_at 0x1503, 1, push ebx ; VA=0052250C
+c3_at 0x1504, 1, push esi ; VA=0052250D
+c3_at 0x1505, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052250E
+c3_at 0x1507, 2, je short 0x52251a ; VA=00522510
+c3_at 0x1509, 3, add esp, strict byte -0x10 ; VA=00522512
+c3_at 0x150c, 5, call near 0x4048ec ; VA=00522515
+c3_at 0x1511, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052251A
+c3_at 0x1513, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052251C
+c3_at 0x1515, 2, mov dl, strict byte 1 ; VA=0052251E
+c3_at 0x1517, 5, mov eax, dword [dword 0x517114] ; VA=00522520
+c3_at 0x151c, 5, call near 0x5172c4 ; VA=00522525
+c3_at 0x1521, 3, mov dword [byte esi + 4], eax ; VA=0052252A
+c3_at 0x1524, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052252D
+c3_at 0x1526, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052252F
+c3_at 0x1528, 2, je short 0x522542 ; VA=00522531
+c3_at 0x152a, 5, call near 0x404944 ; VA=00522533
+c3_at 0x152f, 7, pop dword fs:[dword 0] ; VA=00522538
+c3_at 0x1536, 3, add esp, strict byte 0xc ; VA=0052253F
+c3_at 0x1539, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00522542
+c3_at 0x153b, 1, pop esi ; VA=00522544
+c3_at 0x153c, 1, pop ebx ; VA=00522545
+c3_at 0x153d, 1, ret ; VA=00522546
+opaque 0x153e, 0x121947, 0x31
+c3_at 0x156f, 1, push ebx ; VA=00522578
+c3_at 0x1570, 1, push esi ; VA=00522579
+c3_at 0x1571, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052257A
+c3_at 0x1573, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052257C
+c3_at 0x1575, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052257E
+c3_at 0x1577, 3, mov eax, dword [byte ebx + 4] ; VA=00522580
+c3_at 0x157a, 5, call near 0x89df30 ; VA=00522583
+c3_at 0x157f, 1, pop esi ; VA=00522588
+c3_at 0x1580, 1, pop ebx ; VA=00522589
+c3_at 0x1581, 1, ret ; VA=0052258A
+opaque 0x1582, 0x12198b, 0x1
+c3_at 0x1583, 1, push ebx ; VA=0052258C
+c3_at 0x1584, 1, push esi ; VA=0052258D
+c3_at 0x1585, 1, push edi ; VA=0052258E
+c3_at 0x1586, 1, push ebp ; VA=0052258F
+c3_at 0x1587, 2, c3rr 0x8b, ebp, edx ; mov ebp, edx ; VA=00522590
+c3_at 0x1589, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00522592
+c3_at 0x158b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00522594
+c3_at 0x158d, 5, call near 0x5225cc ; VA=00522596
+c3_at 0x1592, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052259B
+c3_at 0x1594, 1, dec ebx ; VA=0052259D
+c3_at 0x1595, 3, cmp ebx, strict byte 0 ; VA=0052259E
+c3_at 0x1598, 2, jl short 0x5225c2 ; VA=005225A1
+c3_at 0x159a, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=005225A3
+c3_at 0x159c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005225A5
+c3_at 0x159e, 5, call near 0x522578 ; VA=005225A7
+c3_at 0x15a3, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005225AC
+c3_at 0x15a5, 3, mov eax, dword [byte esi + 4] ; VA=005225AE
+c3_at 0x15a8, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=005225B1
+c3_at 0x15aa, 5, call near 0x40be30 ; VA=005225B3
+c3_at 0x15af, 2, c3rr 0x84, al, al ; test al, al ; VA=005225B8
+c3_at 0x15b1, 2, jne short 0x5225c4 ; VA=005225BA
+c3_at 0x15b3, 1, dec ebx ; VA=005225BC
+c3_at 0x15b4, 3, cmp ebx, strict byte -1 ; VA=005225BD
+c3_at 0x15b7, 2, jne short 0x5225a3 ; VA=005225C0
+c3_at 0x15b9, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=005225C2
+c3_at 0x15bb, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005225C4
+c3_at 0x15bd, 1, pop ebp ; VA=005225C6
+c3_at 0x15be, 1, pop edi ; VA=005225C7
+c3_at 0x15bf, 1, pop esi ; VA=005225C8
+c3_at 0x15c0, 1, pop ebx ; VA=005225C9
+c3_at 0x15c1, 1, ret ; VA=005225CA
+opaque 0x15c2, 0x1219cb, 0x1
+c3_at 0x15c3, 3, mov eax, dword [byte eax + 4] ; VA=005225CC
+c3_at 0x15c6, 3, mov eax, dword [byte eax + 0xc] ; VA=005225CF
+c3_at 0x15c9, 1, ret ; VA=005225D2
+opaque 0x15ca, 0x1219d3, 0x1
+c3_at 0x15cb, 1, push ebx ; VA=005225D4
+c3_at 0x15cc, 1, push esi ; VA=005225D5
+c3_at 0x15cd, 1, push edi ; VA=005225D6
+c3_at 0x15ce, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=005225D7
+c3_at 0x15d0, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005225D9
+c3_at 0x15d2, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=005225DB
+c3_at 0x15d4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005225DD
+c3_at 0x15d6, 5, call near 0x52258c ; VA=005225DF
+c3_at 0x15db, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005225E4
+c3_at 0x15dd, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=005225E6
+c3_at 0x15df, 2, jne short 0x522604 ; VA=005225E8
+c3_at 0x15e1, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=005225EA
+c3_at 0x15e3, 2, mov dl, strict byte 1 ; VA=005225EC
+c3_at 0x15e5, 5, mov eax, dword [dword 0x52202c] ; VA=005225EE
+c3_at 0x15ea, 5, call near 0x522108 ; VA=005225F3
+c3_at 0x15ef, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005225F8
+c3_at 0x15f1, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=005225FA
+c3_at 0x15f3, 3, mov eax, dword [byte esi + 4] ; VA=005225FC
+c3_at 0x15f6, 5, call near 0x89dd90 ; VA=005225FF
+c3_at 0x15fb, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00522604
+c3_at 0x15fd, 1, pop edi ; VA=00522606
+c3_at 0x15fe, 1, pop esi ; VA=00522607
+c3_at 0x15ff, 1, pop ebx ; VA=00522608
+c3_at 0x1600, 1, ret ; VA=00522609
+opaque 0x1601, 0x121a0a, 0x2
+c3_at 0x1603, 1, push ebp ; VA=0052260C
+c3_at 0x1604, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052260D
+c3_at 0x1606, 3, add esp, strict byte -8 ; VA=0052260F
+c3_at 0x1609, 1, push ebx ; VA=00522612
+c3_at 0x160a, 1, push esi ; VA=00522613
+c3_at 0x160b, 1, push edi ; VA=00522614
+c3_at 0x160c, 3, mov dword [byte ebp - 4], ecx ; VA=00522615
+c3_at 0x160f, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00522618
+c3_at 0x1611, 5, call near 0x5225d4 ; VA=0052261A
+c3_at 0x1616, 3, mov dword [byte ebp - 8], eax ; VA=0052261F
+c3_at 0x1619, 4, cmp dword [byte ebp - 8], strict byte 0 ; VA=00522622
+c3_at 0x161d, 2, je short 0x52267e ; VA=00522626
+c3_at 0x161f, 3, mov eax, dword [byte ebp - 8] ; VA=00522628
+c3_at 0x1622, 5, call near 0x5221d4 ; VA=0052262B
+c3_at 0x1627, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00522630
+c3_at 0x1629, 1, dec esi ; VA=00522632
+c3_at 0x162a, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00522633
+c3_at 0x162c, 2, jl short 0x52267c ; VA=00522635
+c3_at 0x162e, 1, inc esi ; VA=00522637
+c3_at 0x162f, 2, c3rr 0x33, edi, edi ; xor edi, edi ; VA=00522638
+c3_at 0x1631, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052263A
+c3_at 0x1633, 3, mov eax, dword [byte ebp - 8] ; VA=0052263C
+c3_at 0x1636, 5, call near 0x5221dc ; VA=0052263F
+c3_at 0x163b, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00522644
+c3_at 0x163d, 3, mov al, byte [byte ebx + 0xd] ; VA=00522646
+c3_at 0x1640, 3, mov edx, dword [byte ebp - 4] ; VA=00522649
+c3_at 0x1643, 2, cmp al, byte [edx] ; VA=0052264C
+c3_at 0x1645, 2, jne short 0x522678 ; VA=0052264E
+c3_at 0x1647, 2, c3rr 0x84, al, al ; test al, al ; VA=00522650
+c3_at 0x1649, 2, je short 0x52265f ; VA=00522652
+c3_at 0x164b, 3, mov al, byte [byte ebx + 0xf] ; VA=00522654
+c3_at 0x164e, 3, mov edx, dword [byte ebp - 4] ; VA=00522657
+c3_at 0x1651, 3, cmp al, byte [byte edx + 1] ; VA=0052265A
+c3_at 0x1654, 2, jne short 0x522678 ; VA=0052265D
+c3_at 0x1656, 3, mov al, byte [byte ebx + 0x13] ; VA=0052265F
+c3_at 0x1659, 3, mov edx, dword [byte ebp + 8] ; VA=00522662
+c3_at 0x165c, 2, cmp al, byte [edx] ; VA=00522665
+c3_at 0x165e, 2, jne short 0x522678 ; VA=00522667
+c3_at 0x1660, 2, c3rr 0x84, al, al ; test al, al ; VA=00522669
+c3_at 0x1662, 2, je short 0x52267e ; VA=0052266B
+c3_at 0x1664, 3, mov al, byte [byte ebx + 0x15] ; VA=0052266D
+c3_at 0x1667, 3, mov edx, dword [byte ebp + 8] ; VA=00522670
+c3_at 0x166a, 3, cmp al, byte [byte edx + 1] ; VA=00522673
+c3_at 0x166d, 2, je short 0x52267e ; VA=00522676
+c3_at 0x166f, 1, inc edi ; VA=00522678
+c3_at 0x1670, 1, dec esi ; VA=00522679
+c3_at 0x1671, 2, jne short 0x52263a ; VA=0052267A
+c3_at 0x1673, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052267C
+c3_at 0x1675, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052267E
+c3_at 0x1677, 1, pop edi ; VA=00522680
+c3_at 0x1678, 1, pop esi ; VA=00522681
+c3_at 0x1679, 1, pop ebx ; VA=00522682
+c3_at 0x167a, 1, pop ecx ; VA=00522683
+c3_at 0x167b, 1, pop ecx ; VA=00522684
+c3_at 0x167c, 1, pop ebp ; VA=00522685
+c3_at 0x167d, 3, ret 4 ; VA=00522686
+opaque 0x1680, 0x121a89, 0x120b
+    dd -1, 5
+    db 'mov.s', 0 ; TX64.mov.s.group.0
+    times 2 db 0 ; TX64.mov.s.group.0
+    dd -1, 55
+    db 'args: gr_8,  gr_8   code: $8A   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.1
+    dd -1, 55
+    db 'args: gr_8,   m_8   code: $8A   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.2
+    dd -1, 55
+    db 'args: gr_8,   c_8   code: $B0   prefix:      modRM:"/+"', 0 ; TX64.mov.s.form.3
+    dd -1, 55
+    db 'args:  m_8,  gr_8   code: $88   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.4
+    dd -1, 55
+    db 'args:  m_8,   c_8   code: $C6   prefix:      modRM:"/0"', 0 ; TX64.mov.s.form.5
+    dd -1, 61
+    db 'args: gr_16, gr_16  code: $8B   prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.s.form.6
+    times 2 db 0 ; TX64.mov.s.form.6
+    dd -1, 61
+    db 'args: gr_16,  m_16  code: $8B   prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.s.form.7
+    times 2 db 0 ; TX64.mov.s.form.7
+    dd -1, 61
+    db 'args: gr_16,  c_16  code: $B8   prefix: prOperand  modRM:"/+"', 0 ; TX64.mov.s.form.8
+    times 2 db 0 ; TX64.mov.s.form.8
+    dd -1, 61
+    db 'args:  m_16, gr_16  code: $89   prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.s.form.9
+    times 2 db 0 ; TX64.mov.s.form.9
+    dd -1, 61
+    db 'args:  m_16,  c_16  code: $C7   prefix: prOperand  modRM:"/0"', 0 ; TX64.mov.s.form.10
+    times 2 db 0 ; TX64.mov.s.form.10
+    dd -1, 55
+    db 'args: gr_32, gr_32  code: $8B   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.11
+    dd -1, 55
+    db 'args: gr_32,  m_32  code: $8B   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.12
+    dd -1, 55
+    db 'args: gr_32,  c_32  code: $B8   prefix:      modRM:"/+"', 0 ; TX64.mov.s.form.13
+    dd -1, 55
+    db 'args:  m_32, gr_32  code: $89   prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.14
+    dd -1, 55
+    db 'args:  m_32,  c_32  code: $C7   prefix:      modRM:"/0"', 0 ; TX64.mov.s.form.15
+    dd -1, 61
+    db 'args: gr_16, gr_8   code: $0FBE prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.s.form.16
+    times 2 db 0 ; TX64.mov.s.form.16
+    dd -1, 61
+    db 'args: gr_16,  m_8   code: $0FBE prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.s.form.17
+    times 2 db 0 ; TX64.mov.s.form.17
+    dd -1, 55
+    db 'args: gr_32, gr_8   code: $0FBE prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.18
+    dd -1, 55
+    db 'args: gr_32,  m_8   code: $0FBE prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.19
+    dd -1, 55
+    db 'args: gr_32, gr_16  code: $0FBF prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.20
+    dd -1, 55
+    db 'args: gr_32,  m_16  code: $0FBF prefix:      modRM:"/r"', 0 ; TX64.mov.s.form.21
+    dd -1, 5
+    db 'mov.u', 0 ; TX64.mov.u.group.22
+    times 2 db 0 ; TX64.mov.u.group.22
+    dd -1, 61
+    db 'args: gr_16, gr_8   code: $0FB6 prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.u.form.38
+    times 2 db 0 ; TX64.mov.u.form.38
+    dd -1, 61
+    db 'args: gr_16,  m_8   code: $0FB6 prefix: prOperand  modRM:"/r"', 0 ; TX64.mov.u.form.39
+    times 2 db 0 ; TX64.mov.u.form.39
+    dd -1, 55
+    db 'args: gr_32, gr_8   code: $0FB6 prefix:      modRM:"/r"', 0 ; TX64.mov.u.form.40
+    dd -1, 55
+    db 'args: gr_32,  m_8   code: $0FB6 prefix:      modRM:"/r"', 0 ; TX64.mov.u.form.41
+    dd -1, 55
+    db 'args: gr_32, gr_16  code: $0FB7 prefix:      modRM:"/r"', 0 ; TX64.mov.u.form.42
+    dd -1, 55
+    db 'args: gr_32,  m_16  code: $0FB7 prefix:      modRM:"/r"', 0 ; TX64.mov.u.form.43
+    dd -1, 3
+    db 'nop', 0 ; TX64.nop.group.44
+    dd -1, 9
+    db 'code: $90', 0 ; TX64.nop.form.45
+    times 2 db 0 ; TX64.nop.form.45
+    dd -1, 4
+    db 'push', 0 ; TX64.push.group.46
+    times 3 db 0 ; TX64.push.group.46
+    dd -1, 42
+    db 'args:  c_8   code: $6A prefix:      modRM:', 0 ; TX64.push.form.47
+    times 1 db 0 ; TX64.push.form.47
+    dd -1, 52
+    db 'args:  m_16  code: $FF prefix: prOperand  modRM:"/6"', 0 ; TX64.push.form.48
+    times 3 db 0 ; TX64.push.form.48
+    dd -1, 52
+    db 'args: gr_16  code: $50 prefix: prOperand  modRM:"/+"', 0 ; TX64.push.form.49
+    times 3 db 0 ; TX64.push.form.49
+    dd -1, 48
+    db 'args:  c_16  code: $68 prefix: prOperand  modRM:', 0 ; TX64.push.form.50
+    times 3 db 0 ; TX64.push.form.50
+    dd -1, 46
+    db 'args:  m_32  code: $FF prefix:      modRM:"/6"', 0 ; TX64.push.form.51
+    times 1 db 0 ; TX64.push.form.51
+    dd -1, 46
+    db 'args: gr_32  code: $50 prefix:      modRM:"/+"', 0 ; TX64.push.form.52
+    times 1 db 0 ; TX64.push.form.52
+    dd -1, 42
+    db 'args:  c_32  code: $68 prefix:      modRM:', 0 ; TX64.push.form.53
+    times 1 db 0 ; TX64.push.form.53
+    dd -1, 3
+    db 'pop', 0 ; TX64.pop.group.54
+    dd -1, 52
+    db 'args:  m_16  code: $8F prefix: prOperand  modRM:"/0"', 0 ; TX64.pop.form.55
+    times 3 db 0 ; TX64.pop.form.55
+    dd -1, 52
+    db 'args: gr_16  code: $58 prefix: prOperand  modRM:"/+"', 0 ; TX64.pop.form.56
+    times 3 db 0 ; TX64.pop.form.56
+    dd -1, 46
+    db 'args:  m_32  code: $8F prefix:      modRM:"/0"', 0 ; TX64.pop.form.57
+    times 1 db 0 ; TX64.pop.form.57
+    dd -1, 46
+    db 'args: gr_32  code: $58 prefix:      modRM:"/+"', 0 ; TX64.pop.form.58
+    times 1 db 0 ; TX64.pop.form.58
+    dd -1, 3
+    db 'lea', 0 ; TX64.lea.group.59
+    dd -1, 59
+    db 'args: gr_16,  m_16  code: $8D prefix: prOperand  modRM:"/r"', 0 ; TX64.lea.form.60
+    dd -1, 53
+    db 'args: gr_32,  m_32  code: $8D prefix:      modRM:"/r"', 0 ; TX64.lea.form.61
+    times 2 db 0 ; TX64.lea.form.61
+    dd -1, 5
+    db 'i.add', 0 ; TX64.i.add.group.62
+    times 2 db 0 ; TX64.i.add.group.62
+    dd -1, 52
+    db 'args: gr_8,  gr_8   code: $02 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.63
+    times 3 db 0 ; TX64.i.add.form.63
+    dd -1, 52
+    db 'args: gr_8,   m_8   code: $02 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.64
+    times 3 db 0 ; TX64.i.add.form.64
+    dd -1, 52
+    db 'args: gr_8,   c_8   code: $80 prefix:     modRM:"/0"', 0 ; TX64.i.add.form.65
+    times 3 db 0 ; TX64.i.add.form.65
+    dd -1, 52
+    db 'args:  m_8,   c_8   code: $80 prefix:     modRM:"/0"', 0 ; TX64.i.add.form.66
+    times 3 db 0 ; TX64.i.add.form.66
+    dd -1, 52
+    db 'args:  m_8,  gr_8   code: $00 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.67
+    times 3 db 0 ; TX64.i.add.form.67
+    dd -1, 58
+    db 'args: gr_16, gr_16  code: $03 prefix: prOperand modRM:"/r"', 0 ; TX64.i.add.form.68
+    times 1 db 0 ; TX64.i.add.form.68
+    dd -1, 58
+    db 'args: gr_16,  m_16  code: $03 prefix: prOperand modRM:"/r"', 0 ; TX64.i.add.form.69
+    times 1 db 0 ; TX64.i.add.form.69
+    dd -1, 58
+    db 'args: gr_16,  c_16  code: $81 prefix: prOperand modRM:"/0"', 0 ; TX64.i.add.form.70
+    times 1 db 0 ; TX64.i.add.form.70
+    dd -1, 58
+    db 'args:  m_16,  c_16  code: $81 prefix: prOperand modRM:"/0"', 0 ; TX64.i.add.form.71
+    times 1 db 0 ; TX64.i.add.form.71
+    dd -1, 58
+    db 'args:  m_16, gr_16  code: $01 prefix: prOperand modRM:"/r"', 0 ; TX64.i.add.form.72
+    times 1 db 0 ; TX64.i.add.form.72
+    dd -1, 52
+    db 'args: gr_32, gr_32  code: $03 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.73
+    times 3 db 0 ; TX64.i.add.form.73
+    dd -1, 52
+    db 'args: gr_32,  m_32  code: $03 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.74
+    times 3 db 0 ; TX64.i.add.form.74
+    dd -1, 52
+    db 'args: gr_32,  c_32  code: $81 prefix:     modRM:"/0"', 0 ; TX64.i.add.form.75
+    times 3 db 0 ; TX64.i.add.form.75
+    dd -1, 52
+    db 'args:  m_32,  c_32  code: $81 prefix:     modRM:"/0"', 0 ; TX64.i.add.form.76
+    times 3 db 0 ; TX64.i.add.form.76
+    dd -1, 52
+    db 'args:  m_32, gr_32  code: $01 prefix:     modRM:"/r"', 0 ; TX64.i.add.form.77
+    times 3 db 0 ; TX64.i.add.form.77
+    dd -1, 5
+    db 'i.sub', 0 ; TX64.i.sub.group.78
+    times 2 db 0 ; TX64.i.sub.group.78
+    dd -1, 52
+    db 'args: gr_8,  gr_8   code: $2A prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.79
+    times 3 db 0 ; TX64.i.sub.form.79
+    dd -1, 52
+    db 'args: gr_8,   m_8   code: $2A prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.80
+    times 3 db 0 ; TX64.i.sub.form.80
+    dd -1, 52
+    db 'args: gr_8,   c_8   code: $80 prefix:     modRM:"/5"', 0 ; TX64.i.sub.form.81
+    times 3 db 0 ; TX64.i.sub.form.81
+    dd -1, 52
+    db 'args:  m_8,   c_8   code: $80 prefix:     modRM:"/5"', 0 ; TX64.i.sub.form.82
+    times 3 db 0 ; TX64.i.sub.form.82
+    dd -1, 52
+    db 'args:  m_8,  gr_8   code: $28 prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.83
+    times 3 db 0 ; TX64.i.sub.form.83
+    dd -1, 58
+    db 'args: gr_16, gr_16  code: $2B prefix: prOperand modRM:"/r"', 0 ; TX64.i.sub.form.84
+    times 1 db 0 ; TX64.i.sub.form.84
+    dd -1, 58
+    db 'args: gr_16,  m_16  code: $2B prefix: prOperand modRM:"/r"', 0 ; TX64.i.sub.form.85
+    times 1 db 0 ; TX64.i.sub.form.85
+    dd -1, 58
+    db 'args: gr_16,  c_16  code: $81 prefix: prOperand modRM:"/5"', 0 ; TX64.i.sub.form.86
+    times 1 db 0 ; TX64.i.sub.form.86
+    dd -1, 58
+    db 'args:  m_16,  c_16  code: $81 prefix: prOperand modRM:"/5"', 0 ; TX64.i.sub.form.87
+    times 1 db 0 ; TX64.i.sub.form.87
+    dd -1, 58
+    db 'args:  m_16, gr_16  code: $29 prefix: prOperand modRM:"/r"', 0 ; TX64.i.sub.form.88
+    times 1 db 0 ; TX64.i.sub.form.88
+    dd -1, 52
+    db 'args: gr_32, gr_32  code: $2B prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.89
+    times 3 db 0 ; TX64.i.sub.form.89
+    dd -1, 52
+    db 'args: gr_32,  m_32  code: $2B prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.90
+    times 3 db 0 ; TX64.i.sub.form.90
+    dd -1, 52
+    db 'args: gr_32,  c_32  code: $81 prefix:     modRM:"/5"', 0 ; TX64.i.sub.form.91
+    times 3 db 0 ; TX64.i.sub.form.91
+    dd -1, 52
+    db 'args:  m_32,  c_32  code: $81 prefix:     modRM:"/5"', 0 ; TX64.i.sub.form.92
+    times 3 db 0 ; TX64.i.sub.form.92
+    dd -1, 52
+    db 'args:  m_32, gr_32  code: $29 prefix:     modRM:"/r"', 0 ; TX64.i.sub.form.93
+    times 3 db 0 ; TX64.i.sub.form.93
+    dd -1, 7
+    db 'i.mul.u', 0 ; TX64.i.mul.u.group.94
+    dd -1, 45
+    db 'args: gr_8   code: $F6 prefix:     modRM:"/4"', 0 ; TX64.i.mul.u.form.95
+    times 2 db 0 ; TX64.i.mul.u.form.95
+    dd -1, 45
+    db 'args:  m_8   code: $F6 prefix:     modRM:"/4"', 0 ; TX64.i.mul.u.form.96
+    times 2 db 0 ; TX64.i.mul.u.form.96
+    dd -1, 51
+    db 'args: gr_16  code: $F7 prefix: prOperand modRM:"/4"', 0 ; TX64.i.mul.u.form.97
+    dd -1, 51
+    db 'args:  m_16  code: $F7 prefix: prOperand modRM:"/4"', 0 ; TX64.i.mul.u.form.98
+    dd -1, 45
+    db 'args: gr_32  code: $F7 prefix:     modRM:"/4"', 0 ; TX64.i.mul.u.form.99
+    times 2 db 0 ; TX64.i.mul.u.form.99
+    dd -1, 45
+    db 'args:  m_32  code: $F7 prefix:     modRM:"/4"', 0 ; TX64.i.mul.u.form.100
+    times 2 db 0 ; TX64.i.mul.u.form.100
+    dd -1, 7
+    db 'i.mul.s', 0 ; TX64.i.mul.s.group.101
+    dd -1, 55
+    db 'args: gr_8           code: $F6   prefix:     modRM:"/5"', 0 ; TX64.i.mul.s.form.102
+    dd -1, 55
+    db 'args:  m_8           code: $F6   prefix:     modRM:"/5"', 0 ; TX64.i.mul.s.form.103
+    dd -1, 61
+    db 'args: gr_16          code: $F7   prefix: prOperand modRM:"/5"', 0 ; TX64.i.mul.s.form.104
+    times 2 db 0 ; TX64.i.mul.s.form.104
+    dd -1, 61
+    db 'args:  m_16          code: $F7   prefix: prOperand modRM:"/5"', 0 ; TX64.i.mul.s.form.105
+    times 2 db 0 ; TX64.i.mul.s.form.105
+    dd -1, 61
+    db 'args: gr_16,  gr_16  code: $0FAF prefix: prOperand modRM:"/r"', 0 ; TX64.i.mul.s.form.106
+    times 2 db 0 ; TX64.i.mul.s.form.106
+    dd -1, 61
+    db 'args: gr_16,   m_16  code: $0FAF prefix: prOperand modRM:"/r"', 0 ; TX64.i.mul.s.form.107
+    times 2 db 0 ; TX64.i.mul.s.form.107
+    dd -1, 61
+    db 'args: gr_16,   c_16  code: $69   prefix: prOperand modRM:"/r"', 0 ; TX64.i.mul.s.form.108
+    times 2 db 0 ; TX64.i.mul.s.form.108
+    dd -1, 55
+    db 'args: gr_32          code: $F7   prefix:     modRM:"/5"', 0 ; TX64.i.mul.s.form.109
+    dd -1, 55
+    db 'args:  m_32          code: $F7   prefix:     modRM:"/5"', 0 ; TX64.i.mul.s.form.110
+    dd -1, 55
+    db 'args: gr_32,  gr_32  code: $0FAF prefix:     modRM:"/r"', 0 ; TX64.i.mul.s.form.111
+    dd -1, 55
+    db 'args: gr_32,   m_32  code: $0FAF prefix:     modRM:"/r"', 0 ; TX64.i.mul.s.form.112
+    dd -1, 55
+    db 'args: gr_32,   c_32  code: $69   prefix:     modRM:"/r"', 0 ; TX64.i.mul.s.form.113
+    dd -1, 7
+    db 'i.div.u', 0 ; TX64.i.div.u.group.114
+    dd -1, 45
+    db 'args: gr_8   code: $F6 prefix:     modRM:"/6"', 0 ; TX64.i.div.u.form.115
+    times 2 db 0 ; TX64.i.div.u.form.115
+    dd -1, 45
+    db 'args:  m_8   code: $F6 prefix:     modRM:"/6"', 0 ; TX64.i.div.u.form.116
+    times 2 db 0 ; TX64.i.div.u.form.116
+    dd -1, 51
+    db 'args: gr_16  code: $F7 prefix: prOperand modRM:"/6"', 0 ; TX64.i.div.u.form.117
+    dd -1, 51
+    db 'args:  m_16  code: $F7 prefix: prOperand modRM:"/6"', 0 ; TX64.i.div.u.form.118
+    dd -1, 45
+    db 'args: gr_32  code: $F7 prefix:     modRM:"/6"', 0 ; TX64.i.div.u.form.119
+    times 2 db 0 ; TX64.i.div.u.form.119
+    dd -1, 45
+    db 'args:  m_32  code: $F7 prefix:     modRM:"/6"', 0 ; TX64.i.div.u.form.120
+    times 2 db 0 ; TX64.i.div.u.form.120
+    dd -1, 7
+    db 'i.div.s', 0 ; TX64.i.div.s.group.121
+    dd -1, 45
+    db 'args: gr_8   code: $F6 prefix:     modRM:"/7"', 0 ; TX64.i.div.s.form.122
+    times 2 db 0 ; TX64.i.div.s.form.122
+    dd -1, 45
+    db 'args:  m_8   code: $F6 prefix:     modRM:"/7"', 0 ; TX64.i.div.s.form.123
+    times 2 db 0 ; TX64.i.div.s.form.123
+    dd -1, 51
+    db 'args: gr_16  code: $F7 prefix: prOperand modRM:"/7"', 0 ; TX64.i.div.s.form.124
+    dd -1, 51
+    db 'args:  m_16  code: $F7 prefix: prOperand modRM:"/7"', 0 ; TX64.i.div.s.form.125
+    dd -1, 45
+    db 'args: gr_32  code: $F7 prefix:     modRM:"/7"', 0 ; TX64.i.div.s.form.126
+    times 2 db 0 ; TX64.i.div.s.form.126
+    dd -1, 45
+    db 'args:  m_32  code: $F7 prefix:     modRM:"/7"', 0 ; TX64.i.div.s.form.127
+    times 2 db 0 ; TX64.i.div.s.form.127
+    dd -1, 10
+    db 'i.extend.s', 0 ; TX64.i.extend.s.group.128
+    times 1 db 0 ; TX64.i.extend.s.group.128
+    dd -1, 20
+    db 'args:  ax  code: $98', 0 ; TX64.i.extend.s.form.129
+    times 3 db 0 ; TX64.i.extend.s.form.129
+    dd -1, 20
+    db 'args: eax  code: $99', 0 ; TX64.i.extend.s.form.130
+    times 3 db 0 ; TX64.i.extend.s.form.130
+    dd -1, 4
+    db 'int3', 0 ; TX64.int3.group.131
+    times 3 db 0 ; TX64.int3.group.131
+    dd -1, 24
+    db 'code: $CC prefix: modRM:', 0 ; TX64.int3.form.132
+    times 3 db 0 ; TX64.int3.form.132
+    dd -1, 3
+    db 'ret', 0 ; TX64.ret.group.133
+    dd -1, 38
+    db 'args:  c_16   code: $C2 prefix: modRM:', 0 ; TX64.ret.form.134
+    times 1 db 0 ; TX64.ret.form.134
+    dd -1, 38
+    db 'args:         code: $C3 prefix: modRM:', 0 ; TX64.ret.form.135
+    times 1 db 0 ; TX64.ret.form.135
+    dd -1, 4
+    db 'call', 0 ; TX64.call.group.136
+    times 3 db 0 ; TX64.call.group.136
+    dd -1, 49
+    db 'args:  c_16   code: $E8 prefix: prOperand  modRM:', 0 ; TX64.call.form.137
+    times 2 db 0 ; TX64.call.form.137
+    dd -1, 43
+    db 'args:  c_32   code: $E8 prefix:      modRM:', 0 ; TX64.call.form.138
+    dd -1, 47
+    db 'args: gr_32   code: $FF prefix:      modRM:"/2"', 0 ; TX64.call.form.139
+    dd -1, 47
+    db 'args:  m_32   code: $FF prefix:      modRM:"/2"', 0 ; TX64.call.form.140
+    dd -1, 3
+    db 'jmp', 0 ; TX64.jmp.group.141
+    dd -1, 42
+    db 'args:  c_8   code: $EB prefix:      modRM:', 0 ; TX64.jmp.form.142
+    times 1 db 0 ; TX64.jmp.form.142
+    dd -1, 52
+    db 'args:  m_16  code: $FF prefix: prAddress  modRM:"/4"', 0 ; TX64.jmp.form.143
+    times 3 db 0 ; TX64.jmp.form.143
+    dd -1, 52
+    db 'args: gr_16  code: $FF prefix: prAddress  modRM:"/4"', 0 ; TX64.jmp.form.144
+    times 3 db 0 ; TX64.jmp.form.144
+    dd -1, 48
+    db 'args:  c_16  code: $E9 prefix: prAddress  modRM:', 0 ; TX64.jmp.form.145
+    times 3 db 0 ; TX64.jmp.form.145
+    dd -1, 46
+    db 'args:  m_32  code: $FF prefix:      modRM:"/4"', 0 ; TX64.jmp.form.146
+    times 1 db 0 ; TX64.jmp.form.146
+    dd -1, 46
+    db 'args: gr_32  code: $FF prefix:      modRM:"/4"', 0 ; TX64.jmp.form.147
+    times 1 db 0 ; TX64.jmp.form.147
+    dd -1, 42
+    db 'args:  c_32  code: $E9 prefix:      modRM:', 0 ; TX64.jmp.form.148
+    times 1 db 0 ; TX64.jmp.form.148
+    dd -1, 3
+    db 'cmp', 0 ; TX64.cmp.group.149
+    dd -1, 52
+    db 'args:  m_8,  gr_8   code: $38 prefix:     modRM:"/r"', 0 ; TX64.cmp.form.150
+    times 3 db 0 ; TX64.cmp.form.150
+    dd -1, 52
+    db 'args:  m_8,   c_8   code: $80 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.151
+    times 3 db 0 ; TX64.cmp.form.151
+    dd -1, 52
+    db 'args: gr_8,  gr_8   code: $38 prefix:     modRM:"/r"', 0 ; TX64.cmp.form.152
+    times 3 db 0 ; TX64.cmp.form.152
+    dd -1, 52
+    db 'args: gr_8,   m_8   code: $3A prefix:     modRM:"/r"', 0 ; TX64.cmp.form.153
+    times 3 db 0 ; TX64.cmp.form.153
+    dd -1, 52
+    db 'args: gr_8,   c_8   code: $80 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.154
+    times 3 db 0 ; TX64.cmp.form.154
+    dd -1, 58
+    db 'args:  m_16,  c_8   code: $83 prefix: prOperand modRM:"/7"', 0 ; TX64.cmp.form.155
+    times 1 db 0 ; TX64.cmp.form.155
+    dd -1, 58
+    db 'args:  m_16,  c_16  code: $81 prefix: prOperand modRM:"/7"', 0 ; TX64.cmp.form.156
+    times 1 db 0 ; TX64.cmp.form.156
+    dd -1, 58
+    db 'args:  m_16, gr_16  code: $39 prefix: prOperand modRM:"/r"', 0 ; TX64.cmp.form.157
+    times 1 db 0 ; TX64.cmp.form.157
+    dd -1, 58
+    db 'args: gr_16,  c_8   code: $83 prefix: prOperand modRM:"/7"', 0 ; TX64.cmp.form.158
+    times 1 db 0 ; TX64.cmp.form.158
+    dd -1, 58
+    db 'args: gr_16,  c_16  code: $81 prefix: prOperand modRM:"/7"', 0 ; TX64.cmp.form.159
+    times 1 db 0 ; TX64.cmp.form.159
+    dd -1, 58
+    db 'args: gr_16,  m_16  code: $3B prefix: prOperand modRM:"/r"', 0 ; TX64.cmp.form.160
+    times 1 db 0 ; TX64.cmp.form.160
+    dd -1, 58
+    db 'args: gr_16, gr_16  code: $39 prefix: prOperand modRM:"/r"', 0 ; TX64.cmp.form.161
+    times 1 db 0 ; TX64.cmp.form.161
+    dd -1, 52
+    db 'args:  m_32, gr_32  code: $39 prefix:     modRM:"/r"', 0 ; TX64.cmp.form.162
+    times 3 db 0 ; TX64.cmp.form.162
+    dd -1, 52
+    db 'args:  m_32,  c_8   code: $83 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.163
+    times 3 db 0 ; TX64.cmp.form.163
+    dd -1, 52
+    db 'args:  m_32,  c_32  code: $81 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.164
+    times 3 db 0 ; TX64.cmp.form.164
+    dd -1, 52
+    db 'args: gr_32,  c_8   code: $83 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.165
+    times 3 db 0 ; TX64.cmp.form.165
+    dd -1, 52
+    db 'args: gr_32,  c_32  code: $81 prefix:     modRM:"/7"', 0 ; TX64.cmp.form.166
+    times 3 db 0 ; TX64.cmp.form.166
+    dd -1, 52
+    db 'args: gr_32,  m_32  code: $3B prefix:     modRM:"/r"', 0 ; TX64.cmp.form.167
+    times 3 db 0 ; TX64.cmp.form.167
+    dd -1, 52
+    db 'args: gr_32, gr_32  code: $39 prefix:     modRM:"/r"', 0 ; TX64.cmp.form.168
+    times 3 db 0 ; TX64.cmp.form.168
+    dd -1, 4
+    db 'sahf', 0 ; TX64.sahf.group.169
+    times 3 db 0 ; TX64.sahf.group.169
+    dd -1, 9
+    db 'code: $9E', 0 ; TX64.sahf.form.170
+    times 2 db 0 ; TX64.sahf.form.170
+    dd -1, 2
+    db 'je', 0 ; TX64.je.group.171
+    times 1 db 0 ; TX64.je.group.171
+    dd -1, 44
+    db 'args:  c_8   code: $74   prefix:      modRM:', 0 ; TX64.je.form.172
+    times 3 db 0 ; TX64.je.form.172
+    dd -1, 50
+    db 'args:  c_16  code: $0F84 prefix: prAddress  modRM:', 0 ; TX64.je.form.173
+    times 1 db 0 ; TX64.je.form.173
+    dd -1, 44
+    db 'args:  c_32  code: $0F84 prefix:      modRM:', 0 ; TX64.je.form.174
+    times 3 db 0 ; TX64.je.form.174
+    dd -1, 3
+    db 'jne', 0 ; TX64.jne.group.175
+    dd -1, 44
+    db 'args:  c_8   code: $75   prefix:      modRM:', 0 ; TX64.jne.form.176
+    times 3 db 0 ; TX64.jne.form.176
+    dd -1, 50
+    db 'args:  c_16  code: $0F85 prefix: prAddress  modRM:', 0 ; TX64.jne.form.177
+    times 1 db 0 ; TX64.jne.form.177
+    dd -1, 44
+    db 'args:  c_32  code: $0F85 prefix:      modRM:', 0 ; TX64.jne.form.178
+    times 3 db 0 ; TX64.jne.form.178
+    dd -1, 3
+    db 'jle', 0 ; TX64.jle.group.179
+    dd -1, 44
+    db 'args:  c_8   code: $7E   prefix:      modRM:', 0 ; TX64.jle.form.180
+    times 3 db 0 ; TX64.jle.form.180
+    dd -1, 50
+    db 'args:  c_16  code: $0F8E prefix: prAddress  modRM:', 0 ; TX64.jle.form.181
+    times 1 db 0 ; TX64.jle.form.181
+    dd -1, 44
+    db 'args:  c_32  code: $0F8E prefix:      modRM:', 0 ; TX64.jle.form.182
+    times 3 db 0 ; TX64.jle.form.182
+    dd -1, 3
+    db 'jbe', 0 ; TX64.jbe.group.183
+    dd -1, 44
+    db 'args:  c_8   code: $76   prefix:      modRM:', 0 ; TX64.jbe.form.184
+    times 3 db 0 ; TX64.jbe.form.184
+    dd -1, 50
+    db 'args:  c_16  code: $0F86 prefix: prAddress  modRM:', 0 ; TX64.jbe.form.185
+    times 1 db 0 ; TX64.jbe.form.185
+    dd -1, 44
+    db 'args:  c_32  code: $0F86 prefix:      modRM:', 0 ; TX64.jbe.form.186
+    times 3 db 0 ; TX64.jbe.form.186
+    dd -1, 2
+    db 'jl', 0 ; TX64.jl.group.187
+    times 1 db 0 ; TX64.jl.group.187
+    dd -1, 44
+    db 'args:  c_8   code: $7C   prefix:      modRM:', 0 ; TX64.jl.form.188
+    times 3 db 0 ; TX64.jl.form.188
+    dd -1, 50
+    db 'args:  c_16  code: $0F8C prefix: prAddress  modRM:', 0 ; TX64.jl.form.189
+    times 1 db 0 ; TX64.jl.form.189
+    dd -1, 44
+    db 'args:  c_32  code: $0F8C prefix:      modRM:', 0 ; TX64.jl.form.190
+    times 3 db 0 ; TX64.jl.form.190
+    dd -1, 2
+    db 'jb', 0 ; TX64.jb.group.191
+    times 1 db 0 ; TX64.jb.group.191
+    dd -1, 44
+    db 'args:  c_8   code: $72   prefix:      modRM:', 0 ; TX64.jb.form.192
+    times 3 db 0 ; TX64.jb.form.192
+    dd -1, 50
+    db 'args:  c_16  code: $0F82 prefix: prAddress  modRM:', 0 ; TX64.jb.form.193
+    times 1 db 0 ; TX64.jb.form.193
+    dd -1, 44
+    db 'args:  c_32  code: $0F82 prefix:      modRM:', 0 ; TX64.jb.form.194
+    times 3 db 0 ; TX64.jb.form.194
+    dd -1, 3
+    db 'jge', 0 ; TX64.jge.group.195
+    dd -1, 44
+    db 'args:  c_8   code: $7D   prefix:      modRM:', 0 ; TX64.jge.form.196
+    times 3 db 0 ; TX64.jge.form.196
+    dd -1, 50
+    db 'args:  c_16  code: $0F8D prefix: prAddress  modRM:', 0 ; TX64.jge.form.197
+    times 1 db 0 ; TX64.jge.form.197
+    dd -1, 44
+    db 'args:  c_32  code: $0F8D prefix:      modRM:', 0 ; TX64.jge.form.198
+    times 3 db 0 ; TX64.jge.form.198
+    dd -1, 3
+    db 'jae', 0 ; TX64.jae.group.199
+    dd -1, 44
+    db 'args:  c_8   code: $73   prefix:      modRM:', 0 ; TX64.jae.form.200
+    times 3 db 0 ; TX64.jae.form.200
+    dd -1, 50
+    db 'args:  c_16  code: $0F83 prefix: prAddress  modRM:', 0 ; TX64.jae.form.201
+    times 1 db 0 ; TX64.jae.form.201
+    dd -1, 44
+    db 'args:  c_32  code: $0F83 prefix:      modRM:', 0 ; TX64.jae.form.202
+    times 3 db 0 ; TX64.jae.form.202
+    dd -1, 2
+    db 'jg', 0 ; TX64.jg.group.203
+    times 1 db 0 ; TX64.jg.group.203
+    dd -1, 44
+    db 'args:  c_8   code: $7F   prefix:      modRM:', 0 ; TX64.jg.form.204
+    times 3 db 0 ; TX64.jg.form.204
+    dd -1, 50
+    db 'args:  c_16  code: $0F8F prefix: prAddress  modRM:', 0 ; TX64.jg.form.205
+    times 1 db 0 ; TX64.jg.form.205
+    dd -1, 44
+    db 'args:  c_32  code: $0F8F prefix:      modRM:', 0 ; TX64.jg.form.206
+    times 3 db 0 ; TX64.jg.form.206
+    dd -1, 2
+    db 'ja', 0 ; TX64.ja.group.207
+    times 1 db 0 ; TX64.ja.group.207
+    dd -1, 44
+    db 'args:  c_8   code: $77   prefix:      modRM:', 0 ; TX64.ja.form.208
+    times 3 db 0 ; TX64.ja.form.208
+    dd -1, 50
+    db 'args:  c_16  code: $0F87 prefix: prAddress  modRM:', 0 ; TX64.ja.form.209
+    times 1 db 0 ; TX64.ja.form.209
+    dd -1, 44
+    db 'args:  c_32  code: $0F87 prefix:      modRM:', 0 ; TX64.ja.form.210
+    times 3 db 0 ; TX64.ja.form.210
+    dd -1, 3
+    db 'not', 0 ; TX64.not.group.211
+    dd -1, 49
+    db 'args:  gr_8   code: $F6   prefix:      modRM:"/2"', 0 ; TX64.not.form.212
+    times 2 db 0 ; TX64.not.form.212
+    dd -1, 49
+    db 'args:   m_8   code: $F6   prefix:      modRM:"/2"', 0 ; TX64.not.form.213
+    times 2 db 0 ; TX64.not.form.213
+    dd -1, 55
+    db 'args: gr_16   code: $F7   prefix: prAddress  modRM:"/2"', 0 ; TX64.not.form.214
+    dd -1, 55
+    db 'args:  m_16   code: $F7   prefix: prAddress  modRM:"/2"', 0 ; TX64.not.form.215
+    dd -1, 49
+    db 'args: gr_32   code: $F7   prefix:      modRM:"/2"', 0 ; TX64.not.form.216
+    times 2 db 0 ; TX64.not.form.216
+    dd -1, 49
+    db 'args:  m_32   code: $F7   prefix:      modRM:"/2"', 0 ; TX64.not.form.217
+    times 2 db 0 ; TX64.not.form.217
+    dd -1, 49
+    db 'args: gr_64   code: $F7   prefix:      modRM:"/2"', 0 ; TX64.not.form.218
+    times 2 db 0 ; TX64.not.form.218
+    dd -1, 49
+    db 'args:  m_64   code: $F7   prefix:      modRM:"/2"', 0 ; TX64.not.form.219
+    times 2 db 0 ; TX64.not.form.219
+    dd -1, 3
+    db 'and', 0 ; TX64.and.group.220
+    dd -1, 54
+    db 'args:   al,    c_8   code: $24   prefix:      modRM:""', 0 ; TX64.and.form.221
+    times 1 db 0 ; TX64.and.form.221
+    dd -1, 60
+    db 'args:   ax,   c_16   code: $25   prefix: prAddress  modRM:""', 0 ; TX64.and.form.222
+    times 3 db 0 ; TX64.and.form.222
+    dd -1, 54
+    db 'args:  eax,   c_32   code: $25   prefix:      modRM:""', 0 ; TX64.and.form.223
+    times 1 db 0 ; TX64.and.form.223
+    dd -1, 56
+    db 'args:  gr_8,   c_8   code: $80   prefix:      modRM:"/4"', 0 ; TX64.and.form.224
+    times 3 db 0 ; TX64.and.form.224
+    dd -1, 62
+    db 'args: gr_16,  c_16   code: $81   prefix: prAddress  modRM:"/4"', 0 ; TX64.and.form.225
+    times 1 db 0 ; TX64.and.form.225
+    dd -1, 56
+    db 'args: gr_32,  c_32   code: $81   prefix:      modRM:"/4"', 0 ; TX64.and.form.226
+    times 3 db 0 ; TX64.and.form.226
+    dd -1, 56
+    db 'args:   m_8,   c_8   code: $80   prefix:      modRM:"/4"', 0 ; TX64.and.form.227
+    times 3 db 0 ; TX64.and.form.227
+    dd -1, 62
+    db 'args:  m_16,  c_16   code: $81   prefix: prAddress  modRM:"/4"', 0 ; TX64.and.form.228
+    times 1 db 0 ; TX64.and.form.228
+    dd -1, 56
+    db 'args:  m_32,  c_32   code: $81   prefix:      modRM:"/4"', 0 ; TX64.and.form.229
+    times 3 db 0 ; TX64.and.form.229
+    dd -1, 62
+    db 'args: gr_16,   c_8   code: $83   prefix: prAddress  modRM:"/4"', 0 ; TX64.and.form.230
+    times 1 db 0 ; TX64.and.form.230
+    dd -1, 56
+    db 'args: gr_32,   c_8   code: $83   prefix:      modRM:"/4"', 0 ; TX64.and.form.231
+    times 3 db 0 ; TX64.and.form.231
+    dd -1, 62
+    db 'args:  m_16,   c_8   code: $83   prefix: prAddress  modRM:"/4"', 0 ; TX64.and.form.232
+    times 1 db 0 ; TX64.and.form.232
+    dd -1, 56
+    db 'args:  m_32,   c_8   code: $83   prefix:      modRM:"/4"', 0 ; TX64.and.form.233
+    times 3 db 0 ; TX64.and.form.233
+    dd -1, 56
+    db 'args:  gr_8,  gr_8   code: $20   prefix:      modRM:"/r"', 0 ; TX64.and.form.234
+    times 3 db 0 ; TX64.and.form.234
+    dd -1, 62
+    db 'args: gr_16, gr_16   code: $21   prefix: prAddress  modRM:"/r"', 0 ; TX64.and.form.235
+    times 1 db 0 ; TX64.and.form.235
+    dd -1, 56
+    db 'args: gr_32, gr_32   code: $21   prefix:      modRM:"/r"', 0 ; TX64.and.form.236
+    times 3 db 0 ; TX64.and.form.236
+    dd -1, 56
+    db 'args:   m_8,  gr_8   code: $20   prefix:      modRM:"/r"', 0 ; TX64.and.form.237
+    times 3 db 0 ; TX64.and.form.237
+    dd -1, 62
+    db 'args:  m_16, gr_16   code: $21   prefix: prAddress  modRM:"/r"', 0 ; TX64.and.form.238
+    times 1 db 0 ; TX64.and.form.238
+    dd -1, 56
+    db 'args:  m_32, gr_32   code: $21   prefix:      modRM:"/r"', 0 ; TX64.and.form.239
+    times 3 db 0 ; TX64.and.form.239
+    dd -1, 56
+    db 'args:  gr_8,   m_8   code: $22   prefix:      modRM:"/r"', 0 ; TX64.and.form.240
+    times 3 db 0 ; TX64.and.form.240
+    dd -1, 62
+    db 'args: gr_16,  m_16   code: $23   prefix: prAddress  modRM:"/r"', 0 ; TX64.and.form.241
+    times 1 db 0 ; TX64.and.form.241
+    dd -1, 56
+    db 'args: gr_32,  m_32   code: $23   prefix:      modRM:"/r"', 0 ; TX64.and.form.242
+    times 3 db 0 ; TX64.and.form.242
+    dd -1, 2
+    db 'or', 0 ; TX64.or.group.243
+    times 1 db 0 ; TX64.or.group.243
+    dd -1, 54
+    db 'args:   al,    c_8   code: $0C   prefix:      modRM:""', 0 ; TX64.or.form.244
+    times 1 db 0 ; TX64.or.form.244
+    dd -1, 60
+    db 'args:   ax,   c_16   code: $0D   prefix: prAddress  modRM:""', 0 ; TX64.or.form.245
+    times 3 db 0 ; TX64.or.form.245
+    dd -1, 54
+    db 'args:  eax,   c_32   code: $0D   prefix:      modRM:""', 0 ; TX64.or.form.246
+    times 1 db 0 ; TX64.or.form.246
+    dd -1, 56
+    db 'args:  gr_8,   c_8   code: $80   prefix:      modRM:"/1"', 0 ; TX64.or.form.247
+    times 3 db 0 ; TX64.or.form.247
+    dd -1, 62
+    db 'args: gr_16,  c_16   code: $81   prefix: prAddress  modRM:"/1"', 0 ; TX64.or.form.248
+    times 1 db 0 ; TX64.or.form.248
+    dd -1, 56
+    db 'args: gr_32,  c_32   code: $81   prefix:      modRM:"/1"', 0 ; TX64.or.form.249
+    times 3 db 0 ; TX64.or.form.249
+    dd -1, 56
+    db 'args:   m_8,   c_8   code: $80   prefix:      modRM:"/1"', 0 ; TX64.or.form.250
+    times 3 db 0 ; TX64.or.form.250
+    dd -1, 62
+    db 'args:  m_16,  c_16   code: $81   prefix: prAddress  modRM:"/1"', 0 ; TX64.or.form.251
+    times 1 db 0 ; TX64.or.form.251
+    dd -1, 56
+    db 'args:  m_32,  c_32   code: $81   prefix:      modRM:"/1"', 0 ; TX64.or.form.252
+    times 3 db 0 ; TX64.or.form.252
+    dd -1, 62
+    db 'args: gr_16,   c_8   code: $83   prefix: prAddress  modRM:"/1"', 0 ; TX64.or.form.253
+    times 1 db 0 ; TX64.or.form.253
+    dd -1, 56
+    db 'args: gr_32,   c_8   code: $83   prefix:      modRM:"/1"', 0 ; TX64.or.form.254
+    times 3 db 0 ; TX64.or.form.254
+    dd -1, 62
+    db 'args:  m_16,   c_8   code: $83   prefix: prAddress  modRM:"/1"', 0 ; TX64.or.form.255
+    times 1 db 0 ; TX64.or.form.255
+    dd -1, 56
+    db 'args:  m_32,   c_8   code: $83   prefix:      modRM:"/1"', 0 ; TX64.or.form.256
+    times 3 db 0 ; TX64.or.form.256
+    dd -1, 56
+    db 'args:  gr_8,  gr_8   code: $08   prefix:      modRM:"/r"', 0 ; TX64.or.form.257
+    times 3 db 0 ; TX64.or.form.257
+    dd -1, 62
+    db 'args: gr_16, gr_16   code: $09   prefix: prAddress  modRM:"/r"', 0 ; TX64.or.form.258
+    times 1 db 0 ; TX64.or.form.258
+    dd -1, 56
+    db 'args: gr_32, gr_32   code: $09   prefix:      modRM:"/r"', 0 ; TX64.or.form.259
+    times 3 db 0 ; TX64.or.form.259
+    dd -1, 56
+    db 'args:   m_8,  gr_8   code: $08   prefix:      modRM:"/r"', 0 ; TX64.or.form.260
+    times 3 db 0 ; TX64.or.form.260
+    dd -1, 62
+    db 'args:  m_16, gr_16   code: $09   prefix: prAddress  modRM:"/r"', 0 ; TX64.or.form.261
+    times 1 db 0 ; TX64.or.form.261
+    dd -1, 56
+    db 'args:  m_32, gr_32   code: $09   prefix:      modRM:"/r"', 0 ; TX64.or.form.262
+    times 3 db 0 ; TX64.or.form.262
+    dd -1, 56
+    db 'args:  gr_8,   m_8   code: $0A   prefix:      modRM:"/r"', 0 ; TX64.or.form.263
+    times 3 db 0 ; TX64.or.form.263
+    dd -1, 62
+    db 'args: gr_16,  m_16   code: $0B   prefix: prAddress  modRM:"/r"', 0 ; TX64.or.form.264
+    times 1 db 0 ; TX64.or.form.264
+    dd -1, 56
+    db 'args: gr_32,  m_32   code: $0B   prefix:      modRM:"/r"', 0 ; TX64.or.form.265
+    times 3 db 0 ; TX64.or.form.265
+    dd -1, 3
+    db 'xor', 0 ; TX64.xor.group.266
+    dd -1, 54
+    db 'args:   al,    c_8   code: $34   prefix:      modRM:""', 0 ; TX64.xor.form.267
+    times 1 db 0 ; TX64.xor.form.267
+    dd -1, 60
+    db 'args:   ax,   c_16   code: $35   prefix: prAddress  modRM:""', 0 ; TX64.xor.form.268
+    times 3 db 0 ; TX64.xor.form.268
+    dd -1, 54
+    db 'args:  eax,   c_32   code: $35   prefix:      modRM:""', 0 ; TX64.xor.form.269
+    times 1 db 0 ; TX64.xor.form.269
+    dd -1, 56
+    db 'args:  gr_8,   c_8   code: $80   prefix:      modRM:"/6"', 0 ; TX64.xor.form.270
+    times 3 db 0 ; TX64.xor.form.270
+    dd -1, 62
+    db 'args: gr_16,  c_16   code: $81   prefix: prAddress  modRM:"/6"', 0 ; TX64.xor.form.271
+    times 1 db 0 ; TX64.xor.form.271
+    dd -1, 56
+    db 'args: gr_32,  c_32   code: $81   prefix:      modRM:"/6"', 0 ; TX64.xor.form.272
+    times 3 db 0 ; TX64.xor.form.272
+    dd -1, 56
+    db 'args:   m_8,   c_8   code: $80   prefix:      modRM:"/6"', 0 ; TX64.xor.form.273
+    times 3 db 0 ; TX64.xor.form.273
+    dd -1, 62
+    db 'args:  m_16,  c_16   code: $81   prefix: prAddress  modRM:"/6"', 0 ; TX64.xor.form.274
+    times 1 db 0 ; TX64.xor.form.274
+    dd -1, 56
+    db 'args:  m_32,  c_32   code: $81   prefix:      modRM:"/6"', 0 ; TX64.xor.form.275
+    times 3 db 0 ; TX64.xor.form.275
+    dd -1, 62
+    db 'args: gr_16,   c_8   code: $83   prefix: prAddress  modRM:"/6"', 0 ; TX64.xor.form.276
+    times 1 db 0 ; TX64.xor.form.276
+    dd -1, 56
+    db 'args: gr_32,   c_8   code: $83   prefix:      modRM:"/6"', 0 ; TX64.xor.form.277
+    times 3 db 0 ; TX64.xor.form.277
+    dd -1, 62
+    db 'args:  m_16,   c_8   code: $83   prefix: prAddress  modRM:"/6"', 0 ; TX64.xor.form.278
+    times 1 db 0 ; TX64.xor.form.278
+    dd -1, 56
+    db 'args:  m_32,   c_8   code: $83   prefix:      modRM:"/6"', 0 ; TX64.xor.form.279
+    times 3 db 0 ; TX64.xor.form.279
+    dd -1, 56
+    db 'args:  gr_8,  gr_8   code: $30   prefix:      modRM:"/r"', 0 ; TX64.xor.form.280
+    times 3 db 0 ; TX64.xor.form.280
+    dd -1, 62
+    db 'args: gr_16, gr_16   code: $31   prefix: prAddress  modRM:"/r"', 0 ; TX64.xor.form.281
+    times 1 db 0 ; TX64.xor.form.281
+    dd -1, 56
+    db 'args: gr_32, gr_32   code: $31   prefix:      modRM:"/r"', 0 ; TX64.xor.form.282
+    times 3 db 0 ; TX64.xor.form.282
+    dd -1, 56
+    db 'args:   m_8,  gr_8   code: $30   prefix:      modRM:"/r"', 0 ; TX64.xor.form.283
+    times 3 db 0 ; TX64.xor.form.283
+    dd -1, 62
+    db 'args:  m_16, gr_16   code: $31   prefix: prAddress  modRM:"/r"', 0 ; TX64.xor.form.284
+    times 1 db 0 ; TX64.xor.form.284
+    dd -1, 56
+    db 'args:  m_32, gr_32   code: $31   prefix:      modRM:"/r"', 0 ; TX64.xor.form.285
+    times 3 db 0 ; TX64.xor.form.285
+    dd -1, 56
+    db 'args:  gr_8,   m_8   code: $32   prefix:      modRM:"/r"', 0 ; TX64.xor.form.286
+    times 3 db 0 ; TX64.xor.form.286
+    dd -1, 62
+    db 'args: gr_16,  m_16   code: $33   prefix: prAddress  modRM:"/r"', 0 ; TX64.xor.form.287
+    times 1 db 0 ; TX64.xor.form.287
+    dd -1, 56
+    db 'args: gr_32,  m_32   code: $33   prefix:      modRM:"/r"', 0 ; TX64.xor.form.288
+    times 3 db 0 ; TX64.xor.form.288
+    dd -1, 5
+    db 'shl.1', 0 ; TX64.shl.1.group.289
+    times 2 db 0 ; TX64.shl.1.group.289
+    dd -1, 50
+    db 'args:   gr_8   code: $D0   prefix:      modRM:"/4"', 0 ; TX64.shl.1.form.290
+    times 1 db 0 ; TX64.shl.1.form.290
+    dd -1, 50
+    db 'args:    m_8   code: $D0   prefix:      modRM:"/4"', 0 ; TX64.shl.1.form.291
+    times 1 db 0 ; TX64.shl.1.form.291
+    dd -1, 56
+    db 'args:  gr_16   code: $D1   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.1.form.292
+    times 3 db 0 ; TX64.shl.1.form.292
+    dd -1, 56
+    db 'args:   m_16   code: $D1   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.1.form.293
+    times 3 db 0 ; TX64.shl.1.form.293
+    dd -1, 50
+    db 'args:  gr_32   code: $D1   prefix:      modRM:"/4"', 0 ; TX64.shl.1.form.294
+    times 1 db 0 ; TX64.shl.1.form.294
+    dd -1, 50
+    db 'args:   m_32   code: $D1   prefix:      modRM:"/4"', 0 ; TX64.shl.1.form.295
+    times 1 db 0 ; TX64.shl.1.form.295
+    dd -1, 6
+    db 'shl.c8', 0 ; TX64.shl.c8.group.296
+    times 1 db 0 ; TX64.shl.c8.group.296
+    dd -1, 55
+    db 'args:   gr_8, c_8   code: $C0   prefix:      modRM:"/4"', 0 ; TX64.shl.c8.form.297
+    dd -1, 56
+    db 'args:    m_8, c_8    code: $C0   prefix:      modRM:"/4"', 0 ; TX64.shl.c8.form.298
+    times 3 db 0 ; TX64.shl.c8.form.298
+    dd -1, 62
+    db 'args:  gr_16, c_8    code: $C1   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.c8.form.299
+    times 1 db 0 ; TX64.shl.c8.form.299
+    dd -1, 62
+    db 'args:   m_16, c_8    code: $C1   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.c8.form.300
+    times 1 db 0 ; TX64.shl.c8.form.300
+    dd -1, 56
+    db 'args:  gr_32, c_8    code: $C1   prefix:      modRM:"/4"', 0 ; TX64.shl.c8.form.301
+    times 3 db 0 ; TX64.shl.c8.form.301
+    dd -1, 56
+    db 'args:   m_32, c_8    code: $C1   prefix:      modRM:"/4"', 0 ; TX64.shl.c8.form.302
+    times 3 db 0 ; TX64.shl.c8.form.302
+    dd -1, 6
+    db 'shl.cl', 0 ; TX64.shl.cl.group.303
+    times 1 db 0 ; TX64.shl.cl.group.303
+    dd -1, 50
+    db 'args:   gr_8   code: $D2   prefix:      modRM:"/4"', 0 ; TX64.shl.cl.form.304
+    times 1 db 0 ; TX64.shl.cl.form.304
+    dd -1, 50
+    db 'args:    m_8   code: $D2   prefix:      modRM:"/4"', 0 ; TX64.shl.cl.form.305
+    times 1 db 0 ; TX64.shl.cl.form.305
+    dd -1, 56
+    db 'args:  gr_16   code: $D3   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.cl.form.306
+    times 3 db 0 ; TX64.shl.cl.form.306
+    dd -1, 56
+    db 'args:   m_16   code: $D3   prefix: prAddress  modRM:"/4"', 0 ; TX64.shl.cl.form.307
+    times 3 db 0 ; TX64.shl.cl.form.307
+    dd -1, 50
+    db 'args:  gr_32   code: $D3   prefix:      modRM:"/4"', 0 ; TX64.shl.cl.form.308
+    times 1 db 0 ; TX64.shl.cl.form.308
+    dd -1, 50
+    db 'args:   m_32   code: $D3   prefix:      modRM:"/4"', 0 ; TX64.shl.cl.form.309
+    times 1 db 0 ; TX64.shl.cl.form.309
+    dd -1, 5
+    db 'shr.1', 0 ; TX64.shr.1.group.310
+    times 2 db 0 ; TX64.shr.1.group.310
+    dd -1, 50
+    db 'args:   gr_8   code: $D0   prefix:      modRM:"/5"', 0 ; TX64.shr.1.form.311
+    times 1 db 0 ; TX64.shr.1.form.311
+    dd -1, 50
+    db 'args:    m_8   code: $D0   prefix:      modRM:"/5"', 0 ; TX64.shr.1.form.312
+    times 1 db 0 ; TX64.shr.1.form.312
+    dd -1, 56
+    db 'args:  gr_16   code: $D1   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.1.form.313
+    times 3 db 0 ; TX64.shr.1.form.313
+    dd -1, 56
+    db 'args:   m_16   code: $D1   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.1.form.314
+    times 3 db 0 ; TX64.shr.1.form.314
+    dd -1, 50
+    db 'args:  gr_32   code: $D1   prefix:      modRM:"/5"', 0 ; TX64.shr.1.form.315
+    times 1 db 0 ; TX64.shr.1.form.315
+    dd -1, 50
+    db 'args:   m_32   code: $D1   prefix:      modRM:"/5"', 0 ; TX64.shr.1.form.316
+    times 1 db 0 ; TX64.shr.1.form.316
+    dd -1, 6
+    db 'shr.c8', 0 ; TX64.shr.c8.group.317
+    times 1 db 0 ; TX64.shr.c8.group.317
+    dd -1, 56
+    db 'args:   gr_8, c_8    code: $C0   prefix:      modRM:"/5"', 0 ; TX64.shr.c8.form.318
+    times 3 db 0 ; TX64.shr.c8.form.318
+    dd -1, 56
+    db 'args:    m_8, c_8    code: $C0   prefix:      modRM:"/5"', 0 ; TX64.shr.c8.form.319
+    times 3 db 0 ; TX64.shr.c8.form.319
+    dd -1, 62
+    db 'args:  gr_16, c_8    code: $C1   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.c8.form.320
+    times 1 db 0 ; TX64.shr.c8.form.320
+    dd -1, 62
+    db 'args:   m_16, c_8    code: $C1   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.c8.form.321
+    times 1 db 0 ; TX64.shr.c8.form.321
+    dd -1, 56
+    db 'args:  gr_32, c_8    code: $C1   prefix:      modRM:"/5"', 0 ; TX64.shr.c8.form.322
+    times 3 db 0 ; TX64.shr.c8.form.322
+    dd -1, 56
+    db 'args:   m_32, c_8    code: $C1   prefix:      modRM:"/5"', 0 ; TX64.shr.c8.form.323
+    times 3 db 0 ; TX64.shr.c8.form.323
+    dd -1, 6
+    db 'shr.cl', 0 ; TX64.shr.cl.group.324
+    times 1 db 0 ; TX64.shr.cl.group.324
+    dd -1, 50
+    db 'args:   gr_8   code: $D2   prefix:      modRM:"/5"', 0 ; TX64.shr.cl.form.325
+    times 1 db 0 ; TX64.shr.cl.form.325
+    dd -1, 50
+    db 'args:    m_8   code: $D2   prefix:      modRM:"/5"', 0 ; TX64.shr.cl.form.326
+    times 1 db 0 ; TX64.shr.cl.form.326
+    dd -1, 56
+    db 'args:  gr_16   code: $D3   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.cl.form.327
+    times 3 db 0 ; TX64.shr.cl.form.327
+    dd -1, 56
+    db 'args:   m_16   code: $D3   prefix: prAddress  modRM:"/5"', 0 ; TX64.shr.cl.form.328
+    times 3 db 0 ; TX64.shr.cl.form.328
+    dd -1, 50
+    db 'args:  gr_32   code: $D3   prefix:      modRM:"/5"', 0 ; TX64.shr.cl.form.329
+    times 1 db 0 ; TX64.shr.cl.form.329
+    dd -1, 50
+    db 'args:   m_32   code: $D3   prefix:      modRM:"/5"', 0 ; TX64.shr.cl.form.330
+    times 1 db 0 ; TX64.shr.cl.form.330
+    dd -1, 8
+    db 'f.load.f', 0 ; TX64.f.load.f.group.331
+    times 3 db 0 ; TX64.f.load.f.group.331
+    dd -1, 39
+    db 'args:   m_32   code: $D9     modRM:"/0"', 0 ; TX64.f.load.f.form.332
+    dd -1, 39
+    db 'args:   m_64   code: $DD     modRM:"/0"', 0 ; TX64.f.load.f.form.333
+    dd -1, 39
+    db 'args:   m_80   code: $DB     modRM:"/5"', 0 ; TX64.f.load.f.form.334
+    dd -1, 39
+    db 'args:   st     code: $D9C0   modRM:"/+"', 0 ; TX64.f.load.f.form.335
+    dd -1, 8
+    db 'f.load.i', 0 ; TX64.f.load.i.group.336
+    times 3 db 0 ; TX64.f.load.i.group.336
+    dd -1, 39
+    db 'args:   m_16   code: $DF     modRM:"/0"', 0 ; TX64.f.load.i.form.337
+    dd -1, 39
+    db 'args:   m_32   code: $DB     modRM:"/0"', 0 ; TX64.f.load.i.form.338
+    dd -1, 39
+    db 'args:   m_64   code: $DF     modRM:"/5"', 0 ; TX64.f.load.i.form.339
+    dd -1, 8
+    db 'f.load.1', 0 ; TX64.f.load.1.group.340
+    times 3 db 0 ; TX64.f.load.1.group.340
+    dd -1, 11
+    db 'code: $D9E8', 0 ; TX64.f.load.1.form.341
+    dd -1, 8
+    db 'f.load.0', 0 ; TX64.f.load.0.group.342
+    times 3 db 0 ; TX64.f.load.0.group.342
+    dd -1, 11
+    db 'code: $D9EE', 0 ; TX64.f.load.0.form.343
+    dd -1, 9
+    db 'f.load.pi', 0 ; TX64.f.load.pi.group.344
+    times 2 db 0 ; TX64.f.load.pi.group.344
+    dd -1, 11
+    db 'code: $D9EB', 0 ; TX64.f.load.pi.form.345
+    dd -1, 12
+    db 'f.load.log2e', 0 ; TX64.f.load.log2e.group.346
+    times 3 db 0 ; TX64.f.load.log2e.group.346
+    dd -1, 11
+    db 'code: $D9EA', 0 ; TX64.f.load.log2e.form.347
+    dd -1, 12
+    db 'f.load.loge2', 0 ; TX64.f.load.loge2.group.348
+    times 3 db 0 ; TX64.f.load.loge2.group.348
+    dd -1, 11
+    db 'code: $D9ED', 0 ; TX64.f.load.loge2.form.349
+    dd -1, 13
+    db 'f.load.log210', 0 ; TX64.f.load.log210.group.350
+    times 2 db 0 ; TX64.f.load.log210.group.350
+    dd -1, 11
+    db 'code: $D9E9', 0 ; TX64.f.load.log210.form.351
+    dd -1, 13
+    db 'f.load.log102', 0 ; TX64.f.load.log102.group.352
+    times 2 db 0 ; TX64.f.load.log102.group.352
+    dd -1, 11
+    db 'code: $D9EC', 0 ; TX64.f.load.log102.form.353
+    dd -1, 9
+    db 'f.store.f', 0 ; TX64.f.store.f.group.354
+    times 2 db 0 ; TX64.f.store.f.group.354
+    dd -1, 40
+    db 'args:   m_32   code: $D9      modRM:"/2"', 0 ; TX64.f.store.f.form.355
+    times 3 db 0 ; TX64.f.store.f.form.355
+    dd -1, 40
+    db 'args:   m_64   code: $DD      modRM:"/2"', 0 ; TX64.f.store.f.form.356
+    times 3 db 0 ; TX64.f.store.f.form.356
+    dd -1, 40
+    db 'args:   st     code: $DDD0    modRM:"/+"', 0 ; TX64.f.store.f.form.357
+    times 3 db 0 ; TX64.f.store.f.form.357
+    dd -1, 13
+    db 'f.store.f.pop', 0 ; TX64.f.store.f.pop.group.358
+    times 2 db 0 ; TX64.f.store.f.pop.group.358
+    dd -1, 40
+    db 'args:   m_32   code: $D9      modRM:"/3"', 0 ; TX64.f.store.f.pop.form.359
+    times 3 db 0 ; TX64.f.store.f.pop.form.359
+    dd -1, 40
+    db 'args:   m_64   code: $DD      modRM:"/3"', 0 ; TX64.f.store.f.pop.form.360
+    times 3 db 0 ; TX64.f.store.f.pop.form.360
+    dd -1, 40
+    db 'args:   m_80   code: $DB      modRM:"/7"', 0 ; TX64.f.store.f.pop.form.361
+    times 3 db 0 ; TX64.f.store.f.pop.form.361
+    dd -1, 40
+    db 'args:   st     code: $DDD8    modRM:"/+"', 0 ; TX64.f.store.f.pop.form.362
+    times 3 db 0 ; TX64.f.store.f.pop.form.362
+    dd -1, 9
+    db 'f.store.i', 0 ; TX64.f.store.i.group.363
+    times 2 db 0 ; TX64.f.store.i.group.363
+    dd -1, 40
+    db 'args:   m_16   code: $DF      modRM:"/2"', 0 ; TX64.f.store.i.form.364
+    times 3 db 0 ; TX64.f.store.i.form.364
+    dd -1, 40
+    db 'args:   m_32   code: $DB      modRM:"/2"', 0 ; TX64.f.store.i.form.365
+    times 3 db 0 ; TX64.f.store.i.form.365
+    dd -1, 13
+    db 'f.store.i.pop', 0 ; TX64.f.store.i.pop.group.366
+    times 2 db 0 ; TX64.f.store.i.pop.group.366
+    dd -1, 40
+    db 'args:   m_16   code: $DF      modRM:"/3"', 0 ; TX64.f.store.i.pop.form.367
+    times 3 db 0 ; TX64.f.store.i.pop.form.367
+    dd -1, 40
+    db 'args:   m_32   code: $DB      modRM:"/3"', 0 ; TX64.f.store.i.pop.form.368
+    times 3 db 0 ; TX64.f.store.i.pop.form.368
+    dd -1, 40
+    db 'args:   m_64   code: $DF      modRM:"/7"', 0 ; TX64.f.store.i.pop.form.369
+    times 3 db 0 ; TX64.f.store.i.pop.form.369
+    dd -1, 10
+    db 'f.store.sw', 0 ; TX64.f.store.sw.group.370
+    times 1 db 0 ; TX64.f.store.sw.group.370
+    dd -1, 38
+    db 'args:        code: $DFE0      modRM:""', 0 ; TX64.f.store.sw.form.371
+    times 1 db 0 ; TX64.f.store.sw.form.371
+    dd -1, 40
+    db 'args: m_16   code: $DD        modRM:"/7"', 0 ; TX64.f.store.sw.form.372
+    times 3 db 0 ; TX64.f.store.sw.form.372
+    dd -1, 7
+    db 'f.mul.f', 0 ; TX64.f.mul.f.group.373
+    dd -1, 41
+    db 'args:   m_32     code: $D8     modRM:"/1"', 0 ; TX64.f.mul.f.form.374
+    times 2 db 0 ; TX64.f.mul.f.form.374
+    dd -1, 41
+    db 'args:   m_64     code: $DC     modRM:"/1"', 0 ; TX64.f.mul.f.form.375
+    times 2 db 0 ; TX64.f.mul.f.form.375
+    dd -1, 41
+    db 'args:   st0, st  code: $D8C8   modRM:"/+"', 0 ; TX64.f.mul.f.form.376
+    times 2 db 0 ; TX64.f.mul.f.form.376
+    dd -1, 41
+    db 'args:   st , st0 code: $DCC8   modRM:"/+"', 0 ; TX64.f.mul.f.form.377
+    times 2 db 0 ; TX64.f.mul.f.form.377
+    dd -1, 11
+    db 'f.mul.f.pop', 0 ; TX64.f.mul.f.pop.group.378
+    dd -1, 41
+    db 'args:   st , st0 code: $DEC8   modRM:"/+"', 0 ; TX64.f.mul.f.pop.form.379
+    times 2 db 0 ; TX64.f.mul.f.pop.form.379
+    dd -1, 7
+    db 'f.mul.i', 0 ; TX64.f.mul.i.group.380
+    dd -1, 41
+    db 'args:   m_16     code: $DE     modRM:"/1"', 0 ; TX64.f.mul.i.form.381
+    times 2 db 0 ; TX64.f.mul.i.form.381
+    dd -1, 41
+    db 'args:   m_32     code: $DA     modRM:"/1"', 0 ; TX64.f.mul.i.form.382
+    times 2 db 0 ; TX64.f.mul.i.form.382
+    dd -1, 7
+    db 'f.div.f', 0 ; TX64.f.div.f.group.383
+    dd -1, 41
+    db 'args:   m_32     code: $D8     modRM:"/6"', 0 ; TX64.f.div.f.form.384
+    times 2 db 0 ; TX64.f.div.f.form.384
+    dd -1, 41
+    db 'args:   m_64     code: $DC     modRM:"/6"', 0 ; TX64.f.div.f.form.385
+    times 2 db 0 ; TX64.f.div.f.form.385
+    dd -1, 41
+    db 'args:   st0, st  code: $D8F0   modRM:"/+"', 0 ; TX64.f.div.f.form.386
+    times 2 db 0 ; TX64.f.div.f.form.386
+    dd -1, 41
+    db 'args:   st , st0 code: $DCF8   modRM:"/+"', 0 ; TX64.f.div.f.form.387
+    times 2 db 0 ; TX64.f.div.f.form.387
+    dd -1, 11
+    db 'f.div.f.pop', 0 ; TX64.f.div.f.pop.group.388
+    dd -1, 41
+    db 'args:   st , st0 code: $DEF8   modRM:"/+"', 0 ; TX64.f.div.f.pop.form.389
+    times 2 db 0 ; TX64.f.div.f.pop.form.389
+    dd -1, 7
+    db 'f.div.i', 0 ; TX64.f.div.i.group.390
+    dd -1, 41
+    db 'args:   m_16     code: $DE     modRM:"/6"', 0 ; TX64.f.div.i.form.391
+    times 2 db 0 ; TX64.f.div.i.form.391
+    dd -1, 41
+    db 'args:   m_32     code: $DA     modRM:"/6"', 0 ; TX64.f.div.i.form.392
+    times 2 db 0 ; TX64.f.div.i.form.392
+    dd -1, 7
+    db 'f.add.f', 0 ; TX64.f.add.f.group.393
+    dd -1, 41
+    db 'args:   m_32     code: $D8     modRM:"/0"', 0 ; TX64.f.add.f.form.394
+    times 2 db 0 ; TX64.f.add.f.form.394
+    dd -1, 41
+    db 'args:   m_64     code: $DC     modRM:"/0"', 0 ; TX64.f.add.f.form.395
+    times 2 db 0 ; TX64.f.add.f.form.395
+    dd -1, 41
+    db 'args:   st0, st  code: $D8C0   modRM:"/+"', 0 ; TX64.f.add.f.form.396
+    times 2 db 0 ; TX64.f.add.f.form.396
+    dd -1, 41
+    db 'args:   st , st0 code: $DCC0   modRM:"/+"', 0 ; TX64.f.add.f.form.397
+    times 2 db 0 ; TX64.f.add.f.form.397
+    dd -1, 11
+    db 'f.add.f.pop', 0 ; TX64.f.add.f.pop.group.398
+    dd -1, 41
+    db 'args:   st , st0 code: $DEC0   modRM:"/+"', 0 ; TX64.f.add.f.pop.form.399
+    times 2 db 0 ; TX64.f.add.f.pop.form.399
+    dd -1, 7
+    db 'f.add.i', 0 ; TX64.f.add.i.group.400
+    dd -1, 41
+    db 'args:   m_16     code: $DE     modRM:"/0"', 0 ; TX64.f.add.i.form.401
+    times 2 db 0 ; TX64.f.add.i.form.401
+    dd -1, 41
+    db 'args:   m_32     code: $DA     modRM:"/0"', 0 ; TX64.f.add.i.form.402
+    times 2 db 0 ; TX64.f.add.i.form.402
+    dd -1, 7
+    db 'f.sub.f', 0 ; TX64.f.sub.f.group.403
+    dd -1, 41
+    db 'args:   m_32     code: $D8     modRM:"/4"', 0 ; TX64.f.sub.f.form.404
+    times 2 db 0 ; TX64.f.sub.f.form.404
+    dd -1, 41
+    db 'args:   m_64     code: $DC     modRM:"/4"', 0 ; TX64.f.sub.f.form.405
+    times 2 db 0 ; TX64.f.sub.f.form.405
+    dd -1, 41
+    db 'args:   st0, st  code: $D8E0   modRM:"/+"', 0 ; TX64.f.sub.f.form.406
+    times 2 db 0 ; TX64.f.sub.f.form.406
+    dd -1, 41
+    db 'args:   st , st0 code: $DCE8   modRM:"/+"', 0 ; TX64.f.sub.f.form.407
+    times 2 db 0 ; TX64.f.sub.f.form.407
+    dd -1, 11
+    db 'f.sub.f.pop', 0 ; TX64.f.sub.f.pop.group.408
+    dd -1, 41
+    db 'args:   st , st0 code: $DEE8   modRM:"/+"', 0 ; TX64.f.sub.f.pop.form.409
+    times 2 db 0 ; TX64.f.sub.f.pop.form.409
+    dd -1, 7
+    db 'f.sub.i', 0 ; TX64.f.sub.i.group.410
+    dd -1, 41
+    db 'args:   m_16     code: $DE     modRM:"/4"', 0 ; TX64.f.sub.i.form.411
+    times 2 db 0 ; TX64.f.sub.i.form.411
+    dd -1, 41
+    db 'args:   m_32     code: $DA     modRM:"/4"', 0 ; TX64.f.sub.i.form.412
+    times 2 db 0 ; TX64.f.sub.i.form.412
+    dd -1, 5
+    db 'f.xch', 0 ; TX64.f.xch.group.413
+    times 2 db 0 ; TX64.f.xch.group.413
+    dd -1, 31
+    db 'args: st  code: $D9C8  modRM:""', 0 ; TX64.f.xch.form.414
+    dd -1, 7
+    db 'f.cmp.f', 0 ; TX64.f.cmp.f.group.415
+    dd -1, 38
+    db 'args: m_32     code: $D8    modRM:"/2"', 0 ; TX64.f.cmp.f.form.416
+    times 1 db 0 ; TX64.f.cmp.f.form.416
+    dd -1, 38
+    db 'args: m_64     code: $DC    modRM:"/2"', 0 ; TX64.f.cmp.f.form.417
+    times 1 db 0 ; TX64.f.cmp.f.form.417
+    dd -1, 38
+    db 'args: st       code: $D8D0  modRM:"/+"', 0 ; TX64.f.cmp.f.form.418
+    times 1 db 0 ; TX64.f.cmp.f.form.418
+    dd -1, 11
+    db 'f.cmp.f.pop', 0 ; TX64.f.cmp.f.pop.group.419
+    dd -1, 38
+    db 'args: m_32     code: $D8    modRM:"/3"', 0 ; TX64.f.cmp.f.pop.form.420
+    times 1 db 0 ; TX64.f.cmp.f.pop.form.420
+    dd -1, 38
+    db 'args: m_64     code: $DC    modRM:"/3"', 0 ; TX64.f.cmp.f.pop.form.421
+    times 1 db 0 ; TX64.f.cmp.f.pop.form.421
+    dd -1, 38
+    db 'args: st       code: $D8D8  modRM:"/+"', 0 ; TX64.f.cmp.f.pop.form.422
+    times 1 db 0 ; TX64.f.cmp.f.pop.form.422
+    dd -1, 7
+    db 'f.cmp.i', 0 ; TX64.f.cmp.i.group.423
+    dd -1, 38
+    db 'args: m_16     code: $DE    modRM:"/2"', 0 ; TX64.f.cmp.i.form.424
+    times 1 db 0 ; TX64.f.cmp.i.form.424
+    dd -1, 38
+    db 'args: m_32     code: $DA    modRM:"/2"', 0 ; TX64.f.cmp.i.form.425
+    times 1 db 0 ; TX64.f.cmp.i.form.425
+    dd -1, 11
+    db 'f.cmp.i.pop', 0 ; TX64.f.cmp.i.pop.group.426
+    dd -1, 38
+    db 'args: m_16     code: $DE    modRM:"/3"', 0 ; TX64.f.cmp.i.pop.form.427
+    times 1 db 0 ; TX64.f.cmp.i.pop.form.427
+    dd -1, 38
+    db 'args: m_32     code: $DA    modRM:"/3"', 0 ; TX64.f.cmp.i.pop.form.428
+    times 1 db 0 ; TX64.f.cmp.i.pop.form.428
+    dd -1, 15
+    db 'f.cmp.f.pop.pop', 0 ; TX64.f.cmp.f.pop.pop.group.429
+    dd -1, 36
+    db 'args:          code: $DED9  modRM:""', 0 ; TX64.f.cmp.f.pop.pop.form.430
+    times 3 db 0 ; TX64.f.cmp.f.pop.pop.form.430
+    dd -1, 6
+    db 'f.wait', 0 ; TX64.f.wait.group.431
+    times 1 db 0 ; TX64.f.wait.group.431
+    dd -1, 9
+    db 'code: $9B', 0 ; TX64.f.wait.form.432
+    times 2 db 0 ; TX64.f.wait.form.432
+    dd -1, 6
+    db 'f.init', 0 ; TX64.f.init.group.433
+    times 1 db 0 ; TX64.f.init.group.433
+    dd -1, 11
+    db 'code: $DBE3', 0 ; TX64.f.init.form.434
+    dd -1, 6
+    db 'f.free', 0 ; TX64.f.free.group.435
+    times 1 db 0 ; TX64.f.free.group.435
+    dd -1, 33
+    db 'args: st  code: $DDC0  morRm:"/+"', 0 ; TX64.f.free.form.436
+opaque 0x7ee9, 0x1282f2, 0x36
+    dd C3_class_TX64_5f_Commands_528f74_vmtSelfPtr
+    dd C3_class_TX64_5f_Commands_528f74_vmtIntfTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtAutoTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtInitTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtTypeInfo
+    dd C3_class_TX64_5f_Commands_528f74_vmtFieldTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtMethodTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtDynamicTable
+    dd C3_class_TX64_5f_Commands_528f74_vmtClassName
+opaque 0x7f43, 0x12834c, 0x4
+    dd C3_class_TX64_5f_Commands_528f74_vmtParent
+    dd C3_class_TX64_5f_Commands_528f74_vmtSafeCallException
+    dd C3_class_TX64_5f_Commands_528f74_vmtAfterConstruction
+    dd C3_class_TX64_5f_Commands_528f74_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Commands_528f74_vmtDispatch
+    dd C3_class_TX64_5f_Commands_528f74_vmtDefaultHandler
+    dd C3_class_TX64_5f_Commands_528f74_vmtNewInstance
+    dd C3_class_TX64_5f_Commands_528f74_vmtFreeInstance
+    dd C3_class_TX64_5f_Commands_528f74_vmtDestroy
+    dw D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_528f74
+    dd D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_528f74
+    dd D7_reflect_TX64_5f_Commands_2e_init_5b__2d_1_5d__2e_count_528f74
+    dd D7_reflect_TX64_5f_Commands_2e_init_5b_0_5d__2e_type_2d_cell_528f74
+    dd D7_reflect_TX64_5f_Commands_2e_init_5b_0_5d__2e_field_2d_offset_528f74
+    db 13, "TX64_Commands" ; D7_reflect_TX64_5f_Commands_2e_class_5b__2d_1_5d__2e_name_528f74
+opaque 0x7f8b, 0x128394, 0x14
+c3_at 0x7f9f, 1, push ebp ; VA=00528FA8
+c3_at 0x7fa0, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00528FA9
+c3_at 0x7fa2, 1, push ebx ; VA=00528FAB
+c3_at 0x7fa3, 1, push esi ; VA=00528FAC
+c3_at 0x7fa4, 3, mov ebx, dword [byte ebp + 0xc] ; VA=00528FAD
+c3_at 0x7fa7, 3, mov esi, dword [byte ebp + 8] ; VA=00528FB0
+c3_at 0x7faa, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=00528FB3
+c3_at 0x7fac, 2, jle short 0x528fd0 ; VA=00528FB5
+c3_at 0x7fae, 2, mov eax, dword [esi] ; VA=00528FB7
+c3_at 0x7fb0, 5, call near 0x4056c0 ; VA=00528FB9
+c3_at 0x7fb5, 2, c3rr 0x3b, ebx, eax ; cmp ebx, eax ; VA=00528FBE
+c3_at 0x7fb7, 2, jg short 0x528fd0 ; VA=00528FC0
+c3_at 0x7fb9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00528FC2
+c3_at 0x7fbb, 5, call near 0x405918 ; VA=00528FC4
+c3_at 0x7fc0, 3, mov dl, byte [byte ebp + 0x10] ; VA=00528FC9
+c3_at 0x7fc3, 4, mov byte [byte eax + ebx - 1], dl ; VA=00528FCC
+c3_at 0x7fc7, 1, pop esi ; VA=00528FD0
+c3_at 0x7fc8, 1, pop ebx ; VA=00528FD1
+c3_at 0x7fc9, 1, pop ebp ; VA=00528FD2
+c3_at 0x7fca, 3, ret 0xc ; VA=00528FD3
+opaque 0x7fcd, 0x1283d6, 0xe6
+c3_at 0x80b3, 1, push ebx ; VA=005290BC
+c3_at 0x80b4, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005290BD
+c3_at 0x80b6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005290BF
+c3_at 0x80b8, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=005290C1
+c3_at 0x80ba, 5, call near 0x51b584 ; VA=005290C3
+c3_at 0x80bf, 3, lea eax, [byte ebx + 0x19] ; VA=005290C8
+c3_at 0x80c2, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=005290CB
+c3_at 0x80c4, 5, call near 0x51b584 ; VA=005290CD
+c3_at 0x80c9, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=005290D2
+c3_at 0x80cb, 3, mov dword [byte ebx + 0x34], eax ; VA=005290D4
+c3_at 0x80ce, 4, mov byte [byte ebx + 0x38], strict byte 0 ; VA=005290D7
+c3_at 0x80d2, 1, pop ebx ; VA=005290DB
+c3_at 0x80d3, 1, ret ; VA=005290DC
+opaque 0x80d4, 0x1284dd, 0x3
+c3_at 0x80d7, 1, push ebx ; VA=005290E0
+c3_at 0x80d8, 1, push esi ; VA=005290E1
+c3_at 0x80d9, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=005290E2
+c3_at 0x80db, 2, je short 0x5290ee ; VA=005290E4
+c3_at 0x80dd, 3, add esp, strict byte -0x10 ; VA=005290E6
+c3_at 0x80e0, 5, call near 0x4048ec ; VA=005290E9
+c3_at 0x80e5, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=005290EE
+c3_at 0x80e7, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005290F0
+c3_at 0x80e9, 3, lea eax, [byte esi + 4] ; VA=005290F2
+c3_at 0x80ec, 6, mov edx, dword [dword 0x528ef4] ; VA=005290F5
+c3_at 0x80f2, 5, call near 0x406e7c ; VA=005290FB
+c3_at 0x80f7, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00529100
+c3_at 0x80f9, 3, mov dword [byte esi + 8], eax ; VA=00529102
+c3_at 0x80fc, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00529105
+c3_at 0x80fe, 3, mov dword [byte esi + 0xc], eax ; VA=00529107
+c3_at 0x8101, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052910A
+c3_at 0x8103, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052910C
+c3_at 0x8105, 2, je short 0x52911f ; VA=0052910E
+c3_at 0x8107, 5, call near 0x404944 ; VA=00529110
+c3_at 0x810c, 7, pop dword fs:[dword 0] ; VA=00529115
+c3_at 0x8113, 3, add esp, strict byte 0xc ; VA=0052911C
+c3_at 0x8116, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052911F
+c3_at 0x8118, 1, pop esi ; VA=00529121
+c3_at 0x8119, 1, pop ebx ; VA=00529122
+c3_at 0x811a, 1, ret ; VA=00529123
+c3_at 0x811b, 1, push ebx ; VA=00529124
+c3_at 0x811c, 1, push esi ; VA=00529125
+c3_at 0x811d, 5, call near 0x404954 ; VA=00529126
+c3_at 0x8122, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052912B
+c3_at 0x8124, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052912D
+c3_at 0x8126, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052912F
+c3_at 0x8128, 3, and dl, strict byte 0xfc ; VA=00529131
+c3_at 0x812b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529134
+c3_at 0x812d, 5, call near 0x404564 ; VA=00529136
+c3_at 0x8132, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052913B
+c3_at 0x8134, 2, jle short 0x529146 ; VA=0052913D
+c3_at 0x8136, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052913F
+c3_at 0x8138, 5, call near 0x40493c ; VA=00529141
+c3_at 0x813d, 1, pop esi ; VA=00529146
+c3_at 0x813e, 1, pop ebx ; VA=00529147
+c3_at 0x813f, 1, ret ; VA=00529148
+opaque 0x8140, 0x128549, 0x3
+c3_at 0x8143, 1, push ebx ; VA=0052914C
+c3_at 0x8144, 1, push esi ; VA=0052914D
+c3_at 0x8145, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052914E
+c3_at 0x8147, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00529150
+c3_at 0x8149, 3, mov eax, dword [byte ebx + 4] ; VA=00529152
+c3_at 0x814c, 5, call near 0x406b7c ; VA=00529155
+c3_at 0x8151, 2, c3rr 0x3b, esi, eax ; cmp esi, eax ; VA=0052915A
+c3_at 0x8153, 2, jl short 0x52917b ; VA=0052915C
+c3_at 0x8155, 6, add esi, strict dword 0x200 ; VA=0052915E
+c3_at 0x815b, 1, push esi ; VA=00529164
+c3_at 0x815c, 3, lea eax, [byte ebx + 4] ; VA=00529165
+c3_at 0x815f, 5, mov ecx, strict dword 1 ; VA=00529168
+c3_at 0x8164, 6, mov edx, dword [dword 0x528ef4] ; VA=0052916D
+c3_at 0x816a, 5, call near 0x406d50 ; VA=00529173
+c3_at 0x816f, 3, add esp, strict byte 4 ; VA=00529178
+c3_at 0x8172, 1, pop esi ; VA=0052917B
+c3_at 0x8173, 1, pop ebx ; VA=0052917C
+c3_at 0x8174, 1, ret ; VA=0052917D
+opaque 0x8175, 0x12857e, 0x2
+c3_at 0x8177, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=00529180
+c3_at 0x8179, 3, mov dword [byte eax + 8], edx ; VA=00529182
+c3_at 0x817c, 1, ret ; VA=00529185
+opaque 0x817d, 0x128586, 0x2
+c3_at 0x817f, 2, c3rr 0x8b, ecx, edx ; mov ecx, edx ; VA=00529188
+c3_at 0x8181, 3, mov edx, dword [byte eax + 8] ; VA=0052918A
+c3_at 0x8184, 5, call near 0x529194 ; VA=0052918D
+c3_at 0x8189, 1, ret ; VA=00529192
+opaque 0x818a, 0x128593, 0x1
+c3_at 0x818b, 1, push ebx ; VA=00529194
+c3_at 0x818c, 1, push esi ; VA=00529195
+c3_at 0x818d, 1, push edi ; VA=00529196
+c3_at 0x818e, 1, push ebp ; VA=00529197
+c3_at 0x818f, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=00529198
+c3_at 0x8191, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052919A
+c3_at 0x8193, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052919C
+c3_at 0x8195, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052919E
+c3_at 0x8197, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=005291A0
+c3_at 0x8199, 2, je short 0x529202 ; VA=005291A2
+c3_at 0x819b, 3, cmp edi, dword [byte ebx + 8] ; VA=005291A4
+c3_at 0x819e, 2, jg short 0x529202 ; VA=005291A7
+c3_at 0x81a0, 3, mov edx, dword [byte ebx + 8] ; VA=005291A9
+c3_at 0x81a3, 3, add edx, dword [byte esi + 8] ; VA=005291AC
+c3_at 0x81a6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005291AF
+c3_at 0x81a8, 5, call near 0x52914c ; VA=005291B1
+c3_at 0x81ad, 3, mov eax, dword [byte ebx + 8] ; VA=005291B6
+c3_at 0x81b0, 2, c3rr 0x3b, edi, eax ; cmp edi, eax ; VA=005291B9
+c3_at 0x81b2, 2, jge short 0x5291e0 ; VA=005291BB
+c3_at 0x81b4, 3, mov edx, dword [byte esi + 8] ; VA=005291BD
+c3_at 0x81b7, 2, c3rr 0x03, edx, edi ; add edx, edi ; VA=005291C0
+c3_at 0x81b9, 3, imul edx, edx, strict byte 0x39 ; VA=005291C2
+c3_at 0x81bc, 3, mov ecx, dword [byte ebx + 4] ; VA=005291C5
+c3_at 0x81bf, 3, lea edx, [ecx + edx] ; VA=005291C8
+c3_at 0x81c2, 3, imul ecx, edi, strict byte 0x39 ; VA=005291CB
+c3_at 0x81c5, 3, mov ebp, dword [byte ebx + 4] ; VA=005291CE
+c3_at 0x81c8, 4, lea ecx, [byte ebp + ecx] ; VA=005291D1
+c3_at 0x81cc, 2, c3rr 0x2b, eax, edi ; sub eax, edi ; VA=005291D5
+c3_at 0x81ce, 3, imul eax, eax, strict byte 0x39 ; VA=005291D7
+c3_at 0x81d1, 1, xchg ecx, eax ; VA=005291DA
+c3_at 0x81d2, 5, call near 0x403104 ; VA=005291DB
+c3_at 0x81d7, 4, cmp dword [byte esi + 4], strict byte 0 ; VA=005291E0
+c3_at 0x81db, 2, je short 0x5291fa ; VA=005291E4
+c3_at 0x81dd, 3, imul eax, edi, strict byte 0x39 ; VA=005291E6
+c3_at 0x81e0, 3, mov edx, dword [byte ebx + 4] ; VA=005291E9
+c3_at 0x81e3, 2, c3rr 0x03, edx, eax ; add edx, eax ; VA=005291EC
+c3_at 0x81e5, 4, imul ecx, dword [byte esi + 8], strict byte 0x39 ; VA=005291EE
+c3_at 0x81e9, 3, mov eax, dword [byte esi + 4] ; VA=005291F2
+c3_at 0x81ec, 5, call near 0x403104 ; VA=005291F5
+c3_at 0x81f1, 3, mov eax, dword [byte esi + 8] ; VA=005291FA
+c3_at 0x81f4, 3, add dword [byte ebx + 8], eax ; VA=005291FD
+c3_at 0x81f7, 2, mov al, strict byte 1 ; VA=00529200
+c3_at 0x81f9, 1, pop ebp ; VA=00529202
+c3_at 0x81fa, 1, pop edi ; VA=00529203
+c3_at 0x81fb, 1, pop esi ; VA=00529204
+c3_at 0x81fc, 1, pop ebx ; VA=00529205
+c3_at 0x81fd, 1, ret ; VA=00529206
+opaque 0x81fe, 0x128607, 0x1
+c3_at 0x81ff, 1, push ebx ; VA=00529208
+c3_at 0x8200, 1, push esi ; VA=00529209
+c3_at 0x8201, 1, push edi ; VA=0052920A
+c3_at 0x8202, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052920B
+c3_at 0x8204, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052920D
+c3_at 0x8206, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052920F
+c3_at 0x8208, 4, cmp dword [byte esi + 0x34], strict byte 0 ; VA=00529211
+c3_at 0x820c, 2, je short 0x52922b ; VA=00529215
+c3_at 0x820e, 3, mov eax, dword [byte esi + 0x34] ; VA=00529217
+c3_at 0x8211, 3, mov dl, byte [byte eax + 0xd] ; VA=0052921A
+c3_at 0x8214, 2, cmp dl, byte [esi] ; VA=0052921D
+c3_at 0x8216, 2, jne short 0x52925f ; VA=0052921F
+c3_at 0x8218, 3, mov al, byte [byte eax + 0x13] ; VA=00529221
+c3_at 0x821b, 3, cmp al, byte [byte esi + 0x19] ; VA=00529224
+c3_at 0x821e, 2, jne short 0x52925f ; VA=00529227
+c3_at 0x8220, 2, jmp short 0x529231 ; VA=00529229
+c3_at 0x8222, 4, cmp byte [byte esi + 0x38], strict byte 0 ; VA=0052922B
+c3_at 0x8226, 2, je short 0x52925f ; VA=0052922F
+c3_at 0x8228, 3, mov eax, dword [byte edi + 4] ; VA=00529231
+c3_at 0x822b, 5, call near 0x406b7c ; VA=00529234
+c3_at 0x8230, 3, cmp eax, dword [byte edi + 8] ; VA=00529239
+c3_at 0x8233, 2, jg short 0x529249 ; VA=0052923C
+c3_at 0x8235, 3, mov edx, dword [byte edi + 8] ; VA=0052923E
+c3_at 0x8238, 1, inc edx ; VA=00529241
+c3_at 0x8239, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529242
+c3_at 0x823b, 5, call near 0x52914c ; VA=00529244
+c3_at 0x8240, 3, inc dword [byte edi + 8] ; VA=00529249
+c3_at 0x8243, 3, mov ecx, dword [byte edi + 8] ; VA=0052924C
+c3_at 0x8246, 1, dec ecx ; VA=0052924F
+c3_at 0x8247, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00529250
+c3_at 0x8249, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529252
+c3_at 0x824b, 5, call near 0x529268 ; VA=00529254
+c3_at 0x8250, 2, c3rr 0x84, al, al ; test al, al ; VA=00529259
+c3_at 0x8252, 2, je short 0x52925f ; VA=0052925B
+c3_at 0x8254, 2, mov bl, strict byte 1 ; VA=0052925D
+c3_at 0x8256, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052925F
+c3_at 0x8258, 1, pop edi ; VA=00529261
+c3_at 0x8259, 1, pop esi ; VA=00529262
+c3_at 0x825a, 1, pop ebx ; VA=00529263
+c3_at 0x825b, 1, ret ; VA=00529264
+opaque 0x825c, 0x128665, 0x3
+c3_at 0x825f, 1, push ebx ; VA=00529268
+c3_at 0x8260, 1, push esi ; VA=00529269
+c3_at 0x8261, 1, push edi ; VA=0052926A
+c3_at 0x8262, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052926B
+c3_at 0x8264, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052926D
+c3_at 0x8266, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052926F
+c3_at 0x8268, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=00529271
+c3_at 0x826a, 2, jl short 0x52928d ; VA=00529273
+c3_at 0x826c, 3, cmp ebx, dword [byte eax + 8] ; VA=00529275
+c3_at 0x826f, 2, jge short 0x52928d ; VA=00529278
+c3_at 0x8271, 3, imul edx, ebx, strict byte 0x39 ; VA=0052927A
+c3_at 0x8274, 3, mov eax, dword [byte eax + 4] ; VA=0052927D
+c3_at 0x8277, 3, lea edi, [eax + edx] ; VA=00529280
+c3_at 0x827a, 5, mov ecx, strict dword 0xe ; VA=00529283
+c3_at 0x827f, 2, db 0xf3,0xa5 ; VA=00529288 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8281, 1, db 0xa4 ; VA=0052928A OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8282, 2, mov dl, strict byte 1 ; VA=0052928B
+c3_at 0x8284, 2, c3rr 0x8b, eax, edx ; mov eax, edx ; VA=0052928D
+c3_at 0x8286, 1, pop edi ; VA=0052928F
+c3_at 0x8287, 1, pop esi ; VA=00529290
+c3_at 0x8288, 1, pop ebx ; VA=00529291
+c3_at 0x8289, 1, ret ; VA=00529292
+opaque 0x828a, 0x128693, 0x1
+c3_at 0x828b, 1, push ebp ; VA=00529294
+c3_at 0x828c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00529295
+c3_at 0x828e, 1, push ebx ; VA=00529297
+c3_at 0x828f, 1, push esi ; VA=00529298
+c3_at 0x8290, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=00529299
+c3_at 0x8292, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052929B
+c3_at 0x8294, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052929D
+c3_at 0x8296, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052929F
+c3_at 0x8298, 2, je short 0x5292c5 ; VA=005292A1
+c3_at 0x829a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005292A3
+c3_at 0x829c, 2, mov dl, strict byte 3 ; VA=005292A5
+c3_at 0x829e, 5, call near 0x51b584 ; VA=005292A7
+c3_at 0x82a3, 3, mov al, byte [byte ebp + 8] ; VA=005292AC
+c3_at 0x82a6, 3, mov byte [byte ebx + 1], al ; VA=005292AF
+c3_at 0x82a9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005292B2
+c3_at 0x82ab, 5, call near 0x520830 ; VA=005292B4
+c3_at 0x82b0, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=005292B9
+c3_at 0x82b2, 3, lea eax, [byte ebx + 0xd] ; VA=005292BB
+c3_at 0x82b5, 5, call near 0x51b4dc ; VA=005292BE
+c3_at 0x82ba, 2, mov al, strict byte 1 ; VA=005292C3
+c3_at 0x82bc, 1, pop esi ; VA=005292C5
+c3_at 0x82bd, 1, pop ebx ; VA=005292C6
+c3_at 0x82be, 1, pop ebp ; VA=005292C7
+c3_at 0x82bf, 3, ret 4 ; VA=005292C8
+opaque 0x82c2, 0x1286cb, 0x1
+c3_at 0x82c3, 1, push ebp ; VA=005292CC
+c3_at 0x82c4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=005292CD
+c3_at 0x82c6, 3, add esp, strict byte -0x64 ; VA=005292CF
+c3_at 0x82c9, 1, push ebx ; VA=005292D2
+c3_at 0x82ca, 1, push esi ; VA=005292D3
+c3_at 0x82cb, 1, push edi ; VA=005292D4
+c3_at 0x82cc, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005292D5
+c3_at 0x82ce, 3, mov dword [byte ebp - 0x64], ebx ; VA=005292D7
+c3_at 0x82d1, 3, mov dword [byte ebp - 0x60], ebx ; VA=005292DA
+c3_at 0x82d4, 3, mov dword [byte ebp - 0x5c], ebx ; VA=005292DD
+c3_at 0x82d7, 3, mov dword [byte ebp - 0x58], ebx ; VA=005292E0
+c3_at 0x82da, 3, mov dword [byte ebp - 0x54], ebx ; VA=005292E3
+c3_at 0x82dd, 3, mov dword [byte ebp - 0x50], ebx ; VA=005292E6
+c3_at 0x82e0, 3, mov dword [byte ebp - 0x4c], ebx ; VA=005292E9
+c3_at 0x82e3, 3, mov dword [byte ebp - 0x48], ebx ; VA=005292EC
+c3_at 0x82e6, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=005292EF
+c3_at 0x82e8, 3, mov dword [byte ebp - 0x40], edx ; VA=005292F1
+c3_at 0x82eb, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005292F4
+c3_at 0x82ed, 3, mov edi, dword [byte ebp + 8] ; VA=005292F6
+c3_at 0x82f0, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=005292F9
+c3_at 0x82f2, 1, push ebp ; VA=005292FB
+c3_at 0x82f3, 5, push strict dword 0x5296a3 ; VA=005292FC
+c3_at 0x82f8, 3, push dword fs:[eax] ; VA=00529301
+c3_at 0x82fb, 3, mov dword fs:[eax], esp ; VA=00529304
+c3_at 0x82fe, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=00529307
+c3_at 0x8302, 4, cmp dword [byte ebp - 0x40], strict byte 0 ; VA=0052930B
+c3_at 0x8306, 6, je near 0x529682 ; VA=0052930F
+c3_at 0x830c, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=00529315
+c3_at 0x830e, 6, je near 0x529682 ; VA=00529317
+c3_at 0x8314, 3, lea eax, [byte ebp - 0x39] ; VA=0052931D
+c3_at 0x8317, 5, call near 0x5290bc ; VA=00529320
+c3_at 0x831c, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=00529325
+c3_at 0x831e, 6, jne near 0x5295a8 ; VA=00529327
+c3_at 0x8324, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052932D
+c3_at 0x8326, 5, call near 0x51f21c ; VA=0052932F
+c3_at 0x832b, 2, c3rr 0x84, al, al ; test al, al ; VA=00529334
+c3_at 0x832d, 6, je near 0x52946c ; VA=00529336
+c3_at 0x8333, 3, lea eax, [byte ebp - 0x54] ; VA=0052933C
+c3_at 0x8336, 5, mov edx, strict dword 1 ; VA=0052933F
+c3_at 0x833b, 2, mov cl, strict byte 1 ; VA=00529344
+c3_at 0x833d, 5, call near 0x41dfd0 ; VA=00529346
+c3_at 0x8342, 3, lea edx, [byte ebp - 0x54] ; VA=0052934B
+c3_at 0x8345, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052934E
+c3_at 0x8347, 3, lea eax, [byte edi + 0x30] ; VA=00529350
+c3_at 0x834a, 5, call near 0x4209a4 ; VA=00529353
+c3_at 0x834f, 2, jne short 0x52938a ; VA=00529358
+c3_at 0x8351, 3, lea eax, [byte ebp - 0x20] ; VA=0052935A
+c3_at 0x8354, 1, push eax ; VA=0052935D
+c3_at 0x8355, 5, call near 0x522100 ; VA=0052935E
+c3_at 0x835a, 3, lea ecx, [byte ebp - 0x39] ; VA=00529363
+c3_at 0x835d, 5, mov edx, strict dword 0x5296c0 ; VA=00529366
+c3_at 0x8362, 5, call near 0x52260c ; VA=0052936B
+c3_at 0x8367, 3, mov dword [byte ebp - 5], eax ; VA=00529370
+c3_at 0x836a, 3, lea edx, [byte ebp - 0x39] ; VA=00529373
+c3_at 0x836d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529376
+c3_at 0x836f, 5, call near 0x529208 ; VA=00529378
+c3_at 0x8374, 2, c3rr 0x84, al, al ; test al, al ; VA=0052937D
+c3_at 0x8376, 6, je near 0x529682 ; VA=0052937F
+c3_at 0x837c, 5, jmp near 0x529463 ; VA=00529385
+c3_at 0x8381, 3, lea eax, [byte ebp - 0x64] ; VA=0052938A
+c3_at 0x8384, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052938D
+c3_at 0x8386, 2, mov cl, strict byte 1 ; VA=0052938F
+c3_at 0x8388, 5, call near 0x41dfd0 ; VA=00529391
+c3_at 0x838d, 3, lea edx, [byte ebp - 0x64] ; VA=00529396
+c3_at 0x8390, 3, lea eax, [byte ebx + 0x30] ; VA=00529399
+c3_at 0x8393, 5, call near 0x4209a4 ; VA=0052939C
+c3_at 0x8398, 2, jne short 0x5293d3 ; VA=005293A1
+c3_at 0x839a, 3, lea eax, [byte ebp - 0x20] ; VA=005293A3
+c3_at 0x839d, 1, push eax ; VA=005293A6
+c3_at 0x839e, 5, call near 0x522100 ; VA=005293A7
+c3_at 0x83a3, 3, lea ecx, [byte ebp - 0x39] ; VA=005293AC
+c3_at 0x83a6, 5, mov edx, strict dword 0x5296d4 ; VA=005293AF
+c3_at 0x83ab, 5, call near 0x52260c ; VA=005293B4
+c3_at 0x83b0, 3, mov dword [byte ebp - 5], eax ; VA=005293B9
+c3_at 0x83b3, 3, lea edx, [byte ebp - 0x39] ; VA=005293BC
+c3_at 0x83b6, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005293BF
+c3_at 0x83b8, 5, call near 0x529208 ; VA=005293C1
+c3_at 0x83bd, 2, c3rr 0x84, al, al ; test al, al ; VA=005293C6
+c3_at 0x83bf, 6, je near 0x529682 ; VA=005293C8
+c3_at 0x83c5, 5, jmp near 0x529463 ; VA=005293CE
+c3_at 0x83ca, 3, mov eax, dword [byte ebx + 0x18] ; VA=005293D3
+c3_at 0x83cd, 5, call near 0x51f34c ; VA=005293D6
+c3_at 0x83d2, 2, c3rr 0x84, al, al ; test al, al ; VA=005293DB
+c3_at 0x83d4, 2, je short 0x529419 ; VA=005293DD
+c3_at 0x83d6, 2, mov dl, strict byte 2 ; VA=005293DF
+c3_at 0x83d8, 3, lea eax, [byte ebp - 0x39] ; VA=005293E1
+c3_at 0x83db, 5, call near 0x51b584 ; VA=005293E4
+c3_at 0x83e0, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=005293E9
+c3_at 0x83e4, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005293ED
+c3_at 0x83e6, 5, call near 0x520808 ; VA=005293EF
+c3_at 0x83eb, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=005293F4
+c3_at 0x83ed, 3, lea eax, [byte ebp - 0x30] ; VA=005293F6
+c3_at 0x83f0, 5, call near 0x51b4dc ; VA=005293F9
+c3_at 0x83f5, 3, lea eax, [byte ebp - 0x20] ; VA=005293FE
+c3_at 0x83f8, 1, push eax ; VA=00529401
+c3_at 0x83f9, 5, call near 0x522100 ; VA=00529402
+c3_at 0x83fe, 3, lea ecx, [byte ebp - 0x39] ; VA=00529407
+c3_at 0x8401, 5, mov edx, strict dword 0x5296e8 ; VA=0052940A
+c3_at 0x8406, 5, call near 0x52260c ; VA=0052940F
+c3_at 0x840b, 3, mov dword [byte ebp - 5], eax ; VA=00529414
+c3_at 0x840e, 2, jmp short 0x529451 ; VA=00529417
+c3_at 0x8410, 2, mov dl, strict byte 2 ; VA=00529419
+c3_at 0x8412, 3, lea eax, [byte ebp - 0x39] ; VA=0052941B
+c3_at 0x8415, 5, call near 0x51b584 ; VA=0052941E
+c3_at 0x841a, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=00529423
+c3_at 0x841e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529427
+c3_at 0x8420, 5, call near 0x520808 ; VA=00529429
+c3_at 0x8425, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052942E
+c3_at 0x8427, 3, lea eax, [byte ebp - 0x30] ; VA=00529430
+c3_at 0x842a, 5, call near 0x51b4dc ; VA=00529433
+c3_at 0x842f, 3, lea eax, [byte ebp - 0x20] ; VA=00529438
+c3_at 0x8432, 1, push eax ; VA=0052943B
+c3_at 0x8433, 5, call near 0x522100 ; VA=0052943C
+c3_at 0x8438, 3, lea ecx, [byte ebp - 0x39] ; VA=00529441
+c3_at 0x843b, 5, mov edx, strict dword 0x5296fc ; VA=00529444
+c3_at 0x8440, 5, call near 0x52260c ; VA=00529449
+c3_at 0x8445, 3, mov dword [byte ebp - 5], eax ; VA=0052944E
+c3_at 0x8448, 3, lea edx, [byte ebp - 0x39] ; VA=00529451
+c3_at 0x844b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529454
+c3_at 0x844d, 5, call near 0x529208 ; VA=00529456
+c3_at 0x8452, 2, c3rr 0x84, al, al ; test al, al ; VA=0052945B
+c3_at 0x8454, 6, je near 0x529682 ; VA=0052945D
+c3_at 0x845a, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=00529463
+c3_at 0x845e, 5, jmp near 0x529682 ; VA=00529467
+c3_at 0x8463, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052946C
+c3_at 0x8465, 5, call near 0x51f254 ; VA=0052946E
+c3_at 0x846a, 2, c3rr 0x84, al, al ; test al, al ; VA=00529473
+c3_at 0x846c, 6, je near 0x529682 ; VA=00529475
+c3_at 0x8472, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052947B
+c3_at 0x8474, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052947D
+c3_at 0x8476, 5, call near 0x529718 ; VA=0052947F
+c3_at 0x847b, 2, cmp al, strict byte 1 ; VA=00529484
+c3_at 0x847d, 6, jne near 0x52952f ; VA=00529486
+c3_at 0x8483, 3, lea eax, [byte ebp - 0x20] ; VA=0052948C
+c3_at 0x8486, 1, push eax ; VA=0052948F
+c3_at 0x8487, 3, mov al, byte [byte ebp + 0xc] ; VA=00529490
+c3_at 0x848a, 1, push eax ; VA=00529493
+c3_at 0x848b, 2, push strict byte 3 ; VA=00529494
+c3_at 0x848d, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529496
+c3_at 0x848f, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529498
+c3_at 0x8492, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052949B
+c3_at 0x8494, 5, call near 0x529754 ; VA=0052949D
+c3_at 0x8499, 2, c3rr 0x84, al, al ; test al, al ; VA=005294A2
+c3_at 0x849b, 6, je near 0x529682 ; VA=005294A4
+c3_at 0x84a1, 2, mov dl, strict byte 2 ; VA=005294AA
+c3_at 0x84a3, 3, lea eax, [byte ebp - 0x39] ; VA=005294AC
+c3_at 0x84a6, 5, call near 0x51b584 ; VA=005294AF
+c3_at 0x84ab, 4, mov byte [byte ebp - 0x35], strict byte 1 ; VA=005294B4
+c3_at 0x84af, 4, mov byte [byte ebp - 0x34], strict byte 4 ; VA=005294B8
+c3_at 0x84b3, 3, lea eax, [byte ebp - 0x30] ; VA=005294BC
+c3_at 0x84b6, 5, mov edx, strict dword 0xfffffffc ; VA=005294BF
+c3_at 0x84bb, 5, call near 0x51b4dc ; VA=005294C4
+c3_at 0x84c0, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=005294C9
+c3_at 0x84c4, 3, lea eax, [byte ebp - 0x20] ; VA=005294CD
+c3_at 0x84c7, 1, push eax ; VA=005294D0
+c3_at 0x84c8, 5, call near 0x522100 ; VA=005294D1
+c3_at 0x84cd, 3, lea ecx, [byte ebp - 0x39] ; VA=005294D6
+c3_at 0x84d0, 5, mov edx, strict dword 0x529710 ; VA=005294D9
+c3_at 0x84d5, 5, call near 0x52260c ; VA=005294DE
+c3_at 0x84da, 3, mov dword [byte ebp - 5], eax ; VA=005294E3
+c3_at 0x84dd, 3, lea edx, [byte ebp - 0x39] ; VA=005294E6
+c3_at 0x84e0, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005294E9
+c3_at 0x84e2, 5, call near 0x529208 ; VA=005294EB
+c3_at 0x84e7, 2, c3rr 0x84, al, al ; test al, al ; VA=005294F0
+c3_at 0x84e9, 6, je near 0x529682 ; VA=005294F2
+c3_at 0x84ef, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=005294F8
+c3_at 0x84f1, 3, lea eax, [byte ebp - 0x20] ; VA=005294FA
+c3_at 0x84f4, 5, call near 0x51b584 ; VA=005294FD
+c3_at 0x84f9, 3, lea eax, [byte ebp - 0x20] ; VA=00529502
+c3_at 0x84fc, 1, push eax ; VA=00529505
+c3_at 0x84fd, 5, call near 0x522100 ; VA=00529506
+c3_at 0x8502, 3, lea ecx, [byte ebp - 0x39] ; VA=0052950B
+c3_at 0x8505, 5, mov edx, strict dword 0x5296fc ; VA=0052950E
+c3_at 0x850a, 5, call near 0x52260c ; VA=00529513
+c3_at 0x850f, 3, mov dword [byte ebp - 5], eax ; VA=00529518
+c3_at 0x8512, 3, lea edx, [byte ebp - 0x39] ; VA=0052951B
+c3_at 0x8515, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052951E
+c3_at 0x8517, 5, call near 0x529208 ; VA=00529520
+c3_at 0x851c, 2, c3rr 0x84, al, al ; test al, al ; VA=00529525
+c3_at 0x851e, 6, je near 0x529682 ; VA=00529527
+c3_at 0x8524, 2, jmp short 0x52959f ; VA=0052952D
+c3_at 0x8526, 3, lea eax, [byte ebp - 0x39] ; VA=0052952F
+c3_at 0x8529, 1, push eax ; VA=00529532
+c3_at 0x852a, 3, mov al, byte [byte ebp + 0xc] ; VA=00529533
+c3_at 0x852d, 1, push eax ; VA=00529536
+c3_at 0x852e, 2, push strict byte 0 ; VA=00529537
+c3_at 0x8530, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529539
+c3_at 0x8532, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052953B
+c3_at 0x8535, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052953E
+c3_at 0x8537, 5, call near 0x52988c ; VA=00529540
+c3_at 0x853c, 2, c3rr 0x84, al, al ; test al, al ; VA=00529545
+c3_at 0x853e, 6, je near 0x529682 ; VA=00529547
+c3_at 0x8544, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052954D
+c3_at 0x8547, 5, call near 0x51f34c ; VA=00529550
+c3_at 0x854c, 2, c3rr 0x84, al, al ; test al, al ; VA=00529555
+c3_at 0x854e, 2, je short 0x529574 ; VA=00529557
+c3_at 0x8550, 3, lea eax, [byte ebp - 0x20] ; VA=00529559
+c3_at 0x8553, 1, push eax ; VA=0052955C
+c3_at 0x8554, 5, call near 0x522100 ; VA=0052955D
+c3_at 0x8559, 3, lea ecx, [byte ebp - 0x39] ; VA=00529562
+c3_at 0x855c, 5, mov edx, strict dword 0x5296e8 ; VA=00529565
+c3_at 0x8561, 5, call near 0x52260c ; VA=0052956A
+c3_at 0x8566, 3, mov dword [byte ebp - 5], eax ; VA=0052956F
+c3_at 0x8569, 2, jmp short 0x52958d ; VA=00529572
+c3_at 0x856b, 3, lea eax, [byte ebp - 0x20] ; VA=00529574
+c3_at 0x856e, 1, push eax ; VA=00529577
+c3_at 0x856f, 5, call near 0x522100 ; VA=00529578
+c3_at 0x8574, 3, lea ecx, [byte ebp - 0x39] ; VA=0052957D
+c3_at 0x8577, 5, mov edx, strict dword 0x5296fc ; VA=00529580
+c3_at 0x857c, 5, call near 0x52260c ; VA=00529585
+c3_at 0x8581, 3, mov dword [byte ebp - 5], eax ; VA=0052958A
+c3_at 0x8584, 3, lea edx, [byte ebp - 0x39] ; VA=0052958D
+c3_at 0x8587, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529590
+c3_at 0x8589, 5, call near 0x529208 ; VA=00529592
+c3_at 0x858e, 2, c3rr 0x84, al, al ; test al, al ; VA=00529597
+c3_at 0x8590, 6, je near 0x529682 ; VA=00529599
+c3_at 0x8596, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052959F
+c3_at 0x859a, 5, jmp near 0x529682 ; VA=005295A3
+c3_at 0x859f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005295A8
+c3_at 0x85a1, 5, call near 0x51f21c ; VA=005295AA
+c3_at 0x85a6, 2, c3rr 0x84, al, al ; test al, al ; VA=005295AF
+c3_at 0x85a8, 2, je short 0x5295da ; VA=005295B1
+c3_at 0x85aa, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005295B3
+c3_at 0x85ac, 2, mov dl, strict byte 2 ; VA=005295B5
+c3_at 0x85ae, 5, call near 0x51b584 ; VA=005295B7
+c3_at 0x85b3, 4, mov byte [byte edi + 1], strict byte 3 ; VA=005295BC
+c3_at 0x85b7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005295C0
+c3_at 0x85b9, 5, call near 0x520808 ; VA=005295C2
+c3_at 0x85be, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=005295C7
+c3_at 0x85c0, 3, lea eax, [byte edi + 9] ; VA=005295C9
+c3_at 0x85c3, 5, call near 0x51b4dc ; VA=005295CC
+c3_at 0x85c8, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=005295D1
+c3_at 0x85cc, 5, jmp near 0x529682 ; VA=005295D5
+c3_at 0x85d1, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005295DA
+c3_at 0x85d3, 5, call near 0x51f254 ; VA=005295DC
+c3_at 0x85d8, 2, c3rr 0x84, al, al ; test al, al ; VA=005295E1
+c3_at 0x85da, 6, je near 0x529682 ; VA=005295E3
+c3_at 0x85e0, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=005295E9
+c3_at 0x85e2, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005295EB
+c3_at 0x85e4, 5, call near 0x529718 ; VA=005295ED
+c3_at 0x85e9, 2, cmp al, strict byte 1 ; VA=005295F2
+c3_at 0x85eb, 2, jne short 0x529667 ; VA=005295F4
+c3_at 0x85ed, 3, lea eax, [byte ebp - 0x20] ; VA=005295F6
+c3_at 0x85f0, 1, push eax ; VA=005295F9
+c3_at 0x85f1, 3, mov al, byte [byte ebp + 0xc] ; VA=005295FA
+c3_at 0x85f4, 1, push eax ; VA=005295FD
+c3_at 0x85f5, 2, push strict byte 3 ; VA=005295FE
+c3_at 0x85f7, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529600
+c3_at 0x85f9, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529602
+c3_at 0x85fc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529605
+c3_at 0x85fe, 5, call near 0x529754 ; VA=00529607
+c3_at 0x8603, 2, c3rr 0x84, al, al ; test al, al ; VA=0052960C
+c3_at 0x8605, 2, je short 0x529682 ; VA=0052960E
+c3_at 0x8607, 2, mov dl, strict byte 2 ; VA=00529610
+c3_at 0x8609, 3, lea eax, [byte ebp - 0x39] ; VA=00529612
+c3_at 0x860c, 5, call near 0x51b584 ; VA=00529615
+c3_at 0x8611, 4, mov byte [byte ebp - 0x35], strict byte 1 ; VA=0052961A
+c3_at 0x8615, 4, mov byte [byte ebp - 0x34], strict byte 4 ; VA=0052961E
+c3_at 0x8619, 3, lea eax, [byte ebp - 0x30] ; VA=00529622
+c3_at 0x861c, 5, mov edx, strict dword 0xfffffffc ; VA=00529625
+c3_at 0x8621, 5, call near 0x51b4dc ; VA=0052962A
+c3_at 0x8626, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052962F
+c3_at 0x862a, 3, lea eax, [byte ebp - 0x20] ; VA=00529633
+c3_at 0x862d, 1, push eax ; VA=00529636
+c3_at 0x862e, 5, call near 0x522100 ; VA=00529637
+c3_at 0x8633, 3, lea ecx, [byte ebp - 0x39] ; VA=0052963C
+c3_at 0x8636, 5, mov edx, strict dword 0x529710 ; VA=0052963F
+c3_at 0x863b, 5, call near 0x52260c ; VA=00529644
+c3_at 0x8640, 3, mov dword [byte ebp - 5], eax ; VA=00529649
+c3_at 0x8643, 3, lea edx, [byte ebp - 0x39] ; VA=0052964C
+c3_at 0x8646, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052964F
+c3_at 0x8648, 5, call near 0x529208 ; VA=00529651
+c3_at 0x864d, 2, c3rr 0x84, al, al ; test al, al ; VA=00529656
+c3_at 0x864f, 2, je short 0x529682 ; VA=00529658
+c3_at 0x8651, 3, lea esi, [byte ebp - 0x39] ; VA=0052965A
+c3_at 0x8654, 5, mov ecx, strict dword 6 ; VA=0052965D
+c3_at 0x8659, 2, db 0xf3,0xa5 ; VA=00529662 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x865b, 1, db 0xa4 ; VA=00529664 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x865c, 2, jmp short 0x52967e ; VA=00529665
+c3_at 0x865e, 1, push edi ; VA=00529667
+c3_at 0x865f, 3, mov al, byte [byte ebp + 0xc] ; VA=00529668
+c3_at 0x8662, 1, push eax ; VA=0052966B
+c3_at 0x8663, 2, push strict byte 0 ; VA=0052966C
+c3_at 0x8665, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052966E
+c3_at 0x8667, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529670
+c3_at 0x866a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529673
+c3_at 0x866c, 5, call near 0x52988c ; VA=00529675
+c3_at 0x8671, 2, c3rr 0x84, al, al ; test al, al ; VA=0052967A
+c3_at 0x8673, 2, je short 0x529682 ; VA=0052967C
+c3_at 0x8675, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052967E
+c3_at 0x8679, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00529682
+c3_at 0x867b, 1, pop edx ; VA=00529684
+c3_at 0x867c, 1, pop ecx ; VA=00529685
+c3_at 0x867d, 1, pop ecx ; VA=00529686
+c3_at 0x867e, 3, mov dword fs:[eax], edx ; VA=00529687
+c3_at 0x8681, 5, push strict dword 0x5296aa ; VA=0052968A
+c3_at 0x8686, 3, lea eax, [byte ebp - 0x64] ; VA=0052968F
+c3_at 0x8689, 6, mov edx, dword [dword 0x401134] ; VA=00529692
+c3_at 0x868f, 5, mov ecx, strict dword 2 ; VA=00529698
+c3_at 0x8694, 5, call near 0x406270 ; VA=0052969D
+c3_at 0x8699, 1, ret ; VA=005296A2
+opaque 0x869a, 0x128aa3, 0x75
+c3_at 0x870f, 1, push ebx ; VA=00529718
+c3_at 0x8710, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=00529719
+c3_at 0x8712, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052971B
+c3_at 0x8714, 5, call near 0x51f270 ; VA=0052971D
+c3_at 0x8719, 2, c3rr 0x84, al, al ; test al, al ; VA=00529722
+c3_at 0x871b, 2, je short 0x529735 ; VA=00529724
+c3_at 0x871d, 3, mov eax, dword [byte ebx + 0x18] ; VA=00529726
+c3_at 0x8720, 2, mov edx, dword [eax] ; VA=00529729
+c3_at 0x8722, 3, call dword [byte edx + 8] ; VA=0052972B
+c3_at 0x8725, 5, call near 0x517e6c ; VA=0052972E
+c3_at 0x872a, 1, pop ebx ; VA=00529733
+c3_at 0x872b, 1, ret ; VA=00529734
+c3_at 0x872c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529735
+c3_at 0x872e, 5, call near 0x51f28c ; VA=00529737
+c3_at 0x8733, 2, c3rr 0x84, al, al ; test al, al ; VA=0052973C
+c3_at 0x8735, 2, je short 0x52974e ; VA=0052973E
+c3_at 0x8737, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529740
+c3_at 0x8739, 2, mov edx, dword [eax] ; VA=00529742
+c3_at 0x873b, 3, call dword [byte edx + 8] ; VA=00529744
+c3_at 0x873e, 5, call near 0x517e6c ; VA=00529747
+c3_at 0x8743, 2, jmp short 0x529750 ; VA=0052974C
+c3_at 0x8745, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052974E
+c3_at 0x8747, 1, pop ebx ; VA=00529750
+c3_at 0x8748, 1, ret ; VA=00529751
+opaque 0x8749, 0x128b52, 0x2
+c3_at 0x874b, 1, push ebp ; VA=00529754
+c3_at 0x874c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00529755
+c3_at 0x874e, 3, add esp, strict byte -0x44 ; VA=00529757
+c3_at 0x8751, 1, push ebx ; VA=0052975A
+c3_at 0x8752, 1, push esi ; VA=0052975B
+c3_at 0x8753, 1, push edi ; VA=0052975C
+c3_at 0x8754, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052975D
+c3_at 0x8756, 3, mov dword [byte ebp - 0x40], edx ; VA=0052975F
+c3_at 0x8759, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00529762
+c3_at 0x875b, 3, mov ebx, dword [byte ebp + 8] ; VA=00529764
+c3_at 0x875e, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=00529767
+c3_at 0x8762, 3, lea eax, [byte ebp - 0x39] ; VA=0052976B
+c3_at 0x8765, 5, call near 0x5290bc ; VA=0052976E
+c3_at 0x876a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529773
+c3_at 0x876c, 5, call near 0x51f21c ; VA=00529775
+c3_at 0x8771, 2, c3rr 0x84, al, al ; test al, al ; VA=0052977A
+c3_at 0x8773, 2, je short 0x52979b ; VA=0052977C
+c3_at 0x8775, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052977E
+c3_at 0x8777, 2, jne short 0x529784 ; VA=00529780
+c3_at 0x8779, 2, mov bl, strict byte 3 ; VA=00529782
+c3_at 0x877b, 1, push ebx ; VA=00529784
+c3_at 0x877c, 3, lea ecx, [byte ebp - 0x20] ; VA=00529785
+c3_at 0x877f, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00529788
+c3_at 0x8781, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052978A
+c3_at 0x8783, 5, call near 0x529294 ; VA=0052978C
+c3_at 0x8788, 2, c3rr 0x84, al, al ; test al, al ; VA=00529791
+c3_at 0x878a, 6, je near 0x52985e ; VA=00529793
+c3_at 0x8790, 2, jmp short 0x5297de ; VA=00529799
+c3_at 0x8792, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052979B
+c3_at 0x8794, 5, call near 0x51f3c8 ; VA=0052979D
+c3_at 0x8799, 2, c3rr 0x84, al, al ; test al, al ; VA=005297A2
+c3_at 0x879b, 6, jne near 0x52985e ; VA=005297A4
+c3_at 0x87a1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005297AA
+c3_at 0x87a3, 5, call near 0x51f3f4 ; VA=005297AC
+c3_at 0x87a8, 2, c3rr 0x84, al, al ; test al, al ; VA=005297B1
+c3_at 0x87aa, 6, jne near 0x52985e ; VA=005297B3
+c3_at 0x87b0, 3, lea eax, [byte ebp - 0x20] ; VA=005297B9
+c3_at 0x87b3, 1, push eax ; VA=005297BC
+c3_at 0x87b4, 3, mov al, byte [byte ebp + 0xc] ; VA=005297BD
+c3_at 0x87b7, 1, push eax ; VA=005297C0
+c3_at 0x87b8, 2, push strict byte 0 ; VA=005297C1
+c3_at 0x87ba, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=005297C3
+c3_at 0x87bc, 3, mov edx, dword [byte ebp - 0x40] ; VA=005297C5
+c3_at 0x87bf, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005297C8
+c3_at 0x87c1, 5, call near 0x52988c ; VA=005297CA
+c3_at 0x87c6, 2, c3rr 0x84, al, al ; test al, al ; VA=005297CF
+c3_at 0x87c8, 6, je near 0x52985e ; VA=005297D1
+c3_at 0x87ce, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005297D7
+c3_at 0x87d0, 2, jne short 0x5297de ; VA=005297D9
+c3_at 0x87d2, 3, mov bl, byte [byte ebp - 0x1f] ; VA=005297DB
+c3_at 0x87d5, 2, mov dl, strict byte 1 ; VA=005297DE
+c3_at 0x87d7, 3, lea eax, [byte ebp - 0x39] ; VA=005297E0
+c3_at 0x87da, 5, call near 0x51b584 ; VA=005297E3
+c3_at 0x87df, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=005297E8
+c3_at 0x87e3, 3, mov al, byte [byte ebp + 0xc] ; VA=005297EC
+c3_at 0x87e6, 3, mov byte [byte ebp - 0x36], al ; VA=005297EF
+c3_at 0x87e9, 3, mov byte [byte ebp - 0x38], bl ; VA=005297F2
+c3_at 0x87ec, 3, cmp bl, byte [byte ebp - 0x1f] ; VA=005297F5
+c3_at 0x87ef, 2, jae short 0x5297fd ; VA=005297F8
+c3_at 0x87f1, 3, mov byte [byte ebp - 0x1f], bl ; VA=005297FA
+c3_at 0x87f4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005297FD
+c3_at 0x87f6, 5, call near 0x51f1e8 ; VA=005297FF
+c3_at 0x87fb, 2, c3rr 0x84, al, al ; test al, al ; VA=00529804
+c3_at 0x87fd, 2, je short 0x529823 ; VA=00529806
+c3_at 0x87ff, 3, lea eax, [byte ebp - 0x20] ; VA=00529808
+c3_at 0x8802, 1, push eax ; VA=0052980B
+c3_at 0x8803, 5, call near 0x522100 ; VA=0052980C
+c3_at 0x8808, 3, lea ecx, [byte ebp - 0x39] ; VA=00529811
+c3_at 0x880b, 5, mov edx, strict dword 0x529874 ; VA=00529814
+c3_at 0x8810, 5, call near 0x52260c ; VA=00529819
+c3_at 0x8815, 3, mov dword [byte ebp - 5], eax ; VA=0052981E
+c3_at 0x8818, 2, jmp short 0x52983c ; VA=00529821
+c3_at 0x881a, 3, lea eax, [byte ebp - 0x20] ; VA=00529823
+c3_at 0x881d, 1, push eax ; VA=00529826
+c3_at 0x881e, 5, call near 0x522100 ; VA=00529827
+c3_at 0x8823, 3, lea ecx, [byte ebp - 0x39] ; VA=0052982C
+c3_at 0x8826, 5, mov edx, strict dword 0x529884 ; VA=0052982F
+c3_at 0x882b, 5, call near 0x52260c ; VA=00529834
+c3_at 0x8830, 3, mov dword [byte ebp - 5], eax ; VA=00529839
+c3_at 0x8833, 3, lea edx, [byte ebp - 0x39] ; VA=0052983C
+c3_at 0x8836, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052983F
+c3_at 0x8838, 5, call near 0x529208 ; VA=00529841
+c3_at 0x883d, 2, c3rr 0x84, al, al ; test al, al ; VA=00529846
+c3_at 0x883f, 2, je short 0x52985e ; VA=00529848
+c3_at 0x8841, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052984A
+c3_at 0x8844, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052984D
+c3_at 0x8846, 3, lea esi, [byte ebp - 0x39] ; VA=0052984F
+c3_at 0x8849, 5, mov ecx, strict dword 6 ; VA=00529852
+c3_at 0x884e, 2, db 0xf3,0xa5 ; VA=00529857 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8850, 1, db 0xa4 ; VA=00529859 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8851, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052985A
+c3_at 0x8855, 3, mov al, byte [byte ebp - 0x41] ; VA=0052985E
+c3_at 0x8858, 1, pop edi ; VA=00529861
+c3_at 0x8859, 1, pop esi ; VA=00529862
+c3_at 0x885a, 1, pop ebx ; VA=00529863
+c3_at 0x885b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00529864
+c3_at 0x885d, 1, pop ebp ; VA=00529866
+c3_at 0x885e, 3, ret 0xc ; VA=00529867
+opaque 0x8861, 0x128c6a, 0x22
+c3_at 0x8883, 1, push ebp ; VA=0052988C
+c3_at 0x8884, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052988D
+c3_at 0x8886, 3, add esp, strict byte -0x50 ; VA=0052988F
+c3_at 0x8889, 1, push ebx ; VA=00529892
+c3_at 0x888a, 1, push esi ; VA=00529893
+c3_at 0x888b, 1, push edi ; VA=00529894
+c3_at 0x888c, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=00529895
+c3_at 0x888e, 3, mov dword [byte ebp - 0x44], edx ; VA=00529897
+c3_at 0x8891, 3, mov dword [byte ebp - 0x40], eax ; VA=0052989A
+c3_at 0x8894, 3, mov esi, dword [byte ebp + 8] ; VA=0052989D
+c3_at 0x8897, 3, mov edi, dword [byte ebp + 0x10] ; VA=005298A0
+c3_at 0x889a, 4, mov byte [byte ebp - 0x45], strict byte 0 ; VA=005298A3
+c3_at 0x889e, 4, cmp dword [byte ebp - 0x44], strict byte 0 ; VA=005298A7
+c3_at 0x88a2, 6, je near 0x529b5e ; VA=005298AB
+c3_at 0x88a8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005298B1
+c3_at 0x88aa, 5, call near 0x51f254 ; VA=005298B3
+c3_at 0x88af, 2, c3rr 0x84, al, al ; test al, al ; VA=005298B8
+c3_at 0x88b1, 6, je near 0x529b5e ; VA=005298BA
+c3_at 0x88b7, 3, cmp esi, strict byte -1 ; VA=005298C0
+c3_at 0x88ba, 2, jne short 0x5298c9 ; VA=005298C3
+c3_at 0x88bc, 3, mov esi, dword [byte ebx + 0xc] ; VA=005298C5
+c3_at 0x88bf, 1, inc esi ; VA=005298C8
+c3_at 0x88c0, 3, mov eax, dword [byte ebx + 0xc] ; VA=005298C9
+c3_at 0x88c3, 1, inc eax ; VA=005298CC
+c3_at 0x88c4, 2, c3rr 0x3b, esi, eax ; cmp esi, eax ; VA=005298CD
+c3_at 0x88c6, 6, jg near 0x529b5e ; VA=005298CF
+c3_at 0x88cc, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=005298D5
+c3_at 0x88ce, 6, jl near 0x529b5e ; VA=005298D7
+c3_at 0x88d4, 3, mov eax, dword [byte ebx + 0x18] ; VA=005298DD
+c3_at 0x88d7, 4, test byte [byte eax + 0x10], strict byte 4 ; VA=005298E0
+c3_at 0x88db, 3, setne al ; VA=005298E4
+c3_at 0x88de, 2, c3rr 0x84, al, al ; test al, al ; VA=005298E7
+c3_at 0x88e0, 2, jne short 0x5298fb ; VA=005298E9
+c3_at 0x88e2, 3, mov eax, dword [byte ebx + 0x18] ; VA=005298EB
+c3_at 0x88e5, 5, call near 0x51f2a8 ; VA=005298EE
+c3_at 0x88ea, 2, c3rr 0x84, al, al ; test al, al ; VA=005298F3
+c3_at 0x88ec, 6, je near 0x529b5e ; VA=005298F5
+c3_at 0x88f2, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=005298FB
+c3_at 0x88f4, 2, jne short 0x529915 ; VA=005298FD
+c3_at 0x88f6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005298FF
+c3_at 0x88f8, 5, call near 0x51f3c8 ; VA=00529901
+c3_at 0x88fd, 2, c3rr 0x84, al, al ; test al, al ; VA=00529906
+c3_at 0x88ff, 2, jne short 0x529915 ; VA=00529908
+c3_at 0x8901, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052990A
+c3_at 0x8903, 5, call near 0x51f3f4 ; VA=0052990C
+c3_at 0x8908, 2, c3rr 0x84, al, al ; test al, al ; VA=00529911
+c3_at 0x890a, 2, je short 0x52991b ; VA=00529913
+c3_at 0x890c, 4, mov byte [byte ebp - 0x4d], strict byte 3 ; VA=00529915
+c3_at 0x8910, 2, jmp short 0x52992b ; VA=00529919
+c3_at 0x8912, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052991B
+c3_at 0x8915, 2, mov edx, dword [eax] ; VA=0052991E
+c3_at 0x8917, 3, call dword [byte edx + 8] ; VA=00529920
+c3_at 0x891a, 5, call near 0x517e6c ; VA=00529923
+c3_at 0x891f, 3, mov byte [byte ebp - 0x4d], al ; VA=00529928
+c3_at 0x8922, 4, cmp byte [byte ebp - 0x4d], strict byte 0 ; VA=0052992B
+c3_at 0x8926, 6, je near 0x529b5e ; VA=0052992F
+c3_at 0x892c, 3, lea eax, [byte ebp - 0x39] ; VA=00529935
+c3_at 0x892f, 5, call near 0x5290bc ; VA=00529938
+c3_at 0x8934, 4, test byte [byte ebx + 0x11], strict byte 1 ; VA=0052993D
+c3_at 0x8938, 2, je short 0x52995e ; VA=00529941
+c3_at 0x893a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529943
+c3_at 0x893c, 2, mov dl, strict byte 2 ; VA=00529945
+c3_at 0x893e, 5, call near 0x51b584 ; VA=00529947
+c3_at 0x8943, 3, mov al, byte [byte ebp - 0x4d] ; VA=0052994C
+c3_at 0x8946, 3, mov byte [byte edi + 1], al ; VA=0052994F
+c3_at 0x8949, 3, mov dword [byte edi + 0x14], ebx ; VA=00529952
+c3_at 0x894c, 4, mov byte [byte edi + 0x18], strict byte 4 ; VA=00529955
+c3_at 0x8950, 5, jmp near 0x529a89 ; VA=00529959
+c3_at 0x8955, 4, test byte [byte ebx + 0x11], strict byte 4 ; VA=0052995E
+c3_at 0x8959, 6, je near 0x529b5e ; VA=00529962
+c3_at 0x895f, 3, mov eax, dword [byte ebp - 0x44] ; VA=00529968
+c3_at 0x8962, 2, mov edx, dword [eax] ; VA=0052996B
+c3_at 0x8964, 3, call dword [byte edx + 4] ; VA=0052996D
+c3_at 0x8967, 1, push eax ; VA=00529970
+c3_at 0x8968, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529971
+c3_at 0x896a, 2, mov edx, dword [eax] ; VA=00529973
+c3_at 0x896c, 3, call dword [byte edx + 4] ; VA=00529975
+c3_at 0x896f, 1, pop edx ; VA=00529978
+c3_at 0x8970, 2, c3rr 0x3b, edx, eax ; cmp edx, eax ; VA=00529979
+c3_at 0x8972, 6, je near 0x529a6b ; VA=0052997B
+c3_at 0x8978, 3, mov eax, dword [byte ebp - 0x44] ; VA=00529981
+c3_at 0x897b, 2, mov edx, dword [eax] ; VA=00529984
+c3_at 0x897d, 3, call dword [byte edx + 4] ; VA=00529986
+c3_at 0x8980, 1, push eax ; VA=00529989
+c3_at 0x8981, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052998A
+c3_at 0x8983, 2, mov edx, dword [eax] ; VA=0052998C
+c3_at 0x8985, 3, call dword [byte edx + 4] ; VA=0052998E
+c3_at 0x8988, 1, pop edx ; VA=00529991
+c3_at 0x8989, 2, c3rr 0x3b, edx, eax ; cmp edx, eax ; VA=00529992
+c3_at 0x898b, 6, jl near 0x529b5e ; VA=00529994
+c3_at 0x8991, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052999A
+c3_at 0x8994, 2, mov edx, dword [eax] ; VA=0052999D
+c3_at 0x8996, 3, call dword [byte edx + 4] ; VA=0052999F
+c3_at 0x8999, 1, push eax ; VA=005299A2
+c3_at 0x899a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005299A3
+c3_at 0x899c, 2, mov edx, dword [eax] ; VA=005299A5
+c3_at 0x899e, 3, call dword [byte edx + 4] ; VA=005299A7
+c3_at 0x89a1, 1, pop edx ; VA=005299AA
+c3_at 0x89a2, 2, c3rr 0x2b, edx, eax ; sub edx, eax ; VA=005299AB
+c3_at 0x89a4, 1, inc edx ; VA=005299AD
+c3_at 0x89a5, 3, mov dword [byte ebp - 0x4c], edx ; VA=005299AE
+c3_at 0x89a8, 3, mov eax, dword [byte ebp - 0x44] ; VA=005299B1
+c3_at 0x89ab, 3, mov eax, dword [byte eax + 0x3c] ; VA=005299B4
+c3_at 0x89ae, 5, call near 0x51f2a8 ; VA=005299B7
+c3_at 0x89b3, 2, c3rr 0x84, al, al ; test al, al ; VA=005299BC
+c3_at 0x89b5, 2, jne short 0x5299de ; VA=005299BE
+c3_at 0x89b7, 3, mov eax, dword [byte ebp - 0x44] ; VA=005299C0
+c3_at 0x89ba, 3, mov eax, dword [byte eax + 0x3c] ; VA=005299C3
+c3_at 0x89bd, 5, call near 0x51f32c ; VA=005299C6
+c3_at 0x89c2, 2, c3rr 0x84, al, al ; test al, al ; VA=005299CB
+c3_at 0x89c4, 2, jne short 0x5299de ; VA=005299CD
+c3_at 0x89c6, 3, mov eax, dword [byte ebp - 0x44] ; VA=005299CF
+c3_at 0x89c9, 3, mov eax, dword [byte eax + 0x3c] ; VA=005299D2
+c3_at 0x89cc, 5, call near 0x51f36c ; VA=005299D5
+c3_at 0x89d1, 2, c3rr 0x84, al, al ; test al, al ; VA=005299DA
+c3_at 0x89d3, 2, je short 0x5299e1 ; VA=005299DC
+c3_at 0x89d5, 3, inc dword [byte ebp - 0x4c] ; VA=005299DE
+c3_at 0x89d8, 2, mov dl, strict byte 1 ; VA=005299E1
+c3_at 0x89da, 3, lea eax, [byte ebp - 0x39] ; VA=005299E3
+c3_at 0x89dd, 5, call near 0x51b584 ; VA=005299E6
+c3_at 0x89e2, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=005299EB
+c3_at 0x89e6, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=005299EF
+c3_at 0x89ea, 3, mov al, byte [byte ebp + 0xc] ; VA=005299F3
+c3_at 0x89ed, 3, mov byte [byte ebp - 0x36], al ; VA=005299F6
+c3_at 0x89f0, 2, mov dl, strict byte 2 ; VA=005299F9
+c3_at 0x89f2, 3, lea eax, [byte ebp - 0x20] ; VA=005299FB
+c3_at 0x89f5, 5, call near 0x51b584 ; VA=005299FE
+c3_at 0x89fa, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=00529A03
+c3_at 0x89fe, 4, mov byte [byte ebp - 0x1c], strict byte 1 ; VA=00529A07
+c3_at 0x8a02, 4, mov byte [byte ebp - 0x1b], strict byte 5 ; VA=00529A0B
+c3_at 0x8a06, 3, mov edx, dword [byte ebp - 0x4c] ; VA=00529A0F
+c3_at 0x8a09, 3, shl edx, strict byte 2 ; VA=00529A12
+c3_at 0x8a0c, 3, lea eax, [byte ebp - 0x17] ; VA=00529A15
+c3_at 0x8a0f, 5, call near 0x51b4dc ; VA=00529A18
+c3_at 0x8a14, 3, lea eax, [byte ebp - 0x20] ; VA=00529A1D
+c3_at 0x8a17, 1, push eax ; VA=00529A20
+c3_at 0x8a18, 5, call near 0x522100 ; VA=00529A21
+c3_at 0x8a1d, 3, lea ecx, [byte ebp - 0x39] ; VA=00529A26
+c3_at 0x8a20, 5, mov edx, strict dword 0x529b74 ; VA=00529A29
+c3_at 0x8a25, 5, call near 0x52260c ; VA=00529A2E
+c3_at 0x8a2a, 3, mov dword [byte ebp - 5], eax ; VA=00529A33
+c3_at 0x8a2d, 3, lea edx, [byte ebp - 0x39] ; VA=00529A36
+c3_at 0x8a30, 3, mov eax, dword [byte ebp - 0x40] ; VA=00529A39
+c3_at 0x8a33, 5, call near 0x529208 ; VA=00529A3C
+c3_at 0x8a38, 2, c3rr 0x84, al, al ; test al, al ; VA=00529A41
+c3_at 0x8a3a, 6, je near 0x529b5e ; VA=00529A43
+c3_at 0x8a40, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529A49
+c3_at 0x8a42, 2, mov dl, strict byte 2 ; VA=00529A4B
+c3_at 0x8a44, 5, call near 0x51b584 ; VA=00529A4D
+c3_at 0x8a49, 3, mov al, byte [byte ebp - 0x4d] ; VA=00529A52
+c3_at 0x8a4c, 3, mov byte [byte edi + 1], al ; VA=00529A55
+c3_at 0x8a4f, 4, mov byte [byte edi + 4], strict byte 1 ; VA=00529A58
+c3_at 0x8a53, 3, mov al, byte [byte ebp + 0xc] ; VA=00529A5C
+c3_at 0x8a56, 3, mov byte [byte edi + 5], al ; VA=00529A5F
+c3_at 0x8a59, 3, mov dword [byte edi + 0x14], ebx ; VA=00529A62
+c3_at 0x8a5c, 4, mov byte [byte edi + 0x18], strict byte 4 ; VA=00529A65
+c3_at 0x8a60, 2, jmp short 0x529a89 ; VA=00529A69
+c3_at 0x8a62, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529A6B
+c3_at 0x8a64, 2, mov dl, strict byte 2 ; VA=00529A6D
+c3_at 0x8a66, 5, call near 0x51b584 ; VA=00529A6F
+c3_at 0x8a6b, 3, mov al, byte [byte ebp - 0x4d] ; VA=00529A74
+c3_at 0x8a6e, 3, mov byte [byte edi + 1], al ; VA=00529A77
+c3_at 0x8a71, 4, mov byte [byte edi + 4], strict byte 1 ; VA=00529A7A
+c3_at 0x8a75, 4, mov byte [byte edi + 5], strict byte 5 ; VA=00529A7E
+c3_at 0x8a79, 3, mov dword [byte edi + 0x14], ebx ; VA=00529A82
+c3_at 0x8a7c, 4, mov byte [byte edi + 0x18], strict byte 4 ; VA=00529A85
+c3_at 0x8a80, 3, mov eax, dword [byte ebx + 0xc] ; VA=00529A89
+c3_at 0x8a83, 2, c3rr 0x3b, esi, eax ; cmp esi, eax ; VA=00529A8C
+c3_at 0x8a85, 6, je near 0x529b5a ; VA=00529A8E
+c3_at 0x8a8b, 2, c3rr 0x3b, eax, esi ; cmp eax, esi ; VA=00529A94
+c3_at 0x8a8d, 6, jle near 0x529b5a ; VA=00529A96
+c3_at 0x8a93, 2, mov dl, strict byte 1 ; VA=00529A9C
+c3_at 0x8a95, 3, lea eax, [byte ebp - 0x39] ; VA=00529A9E
+c3_at 0x8a98, 5, call near 0x51b584 ; VA=00529AA1
+c3_at 0x8a9d, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=00529AA6
+c3_at 0x8aa1, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=00529AAA
+c3_at 0x8aa5, 3, mov al, byte [byte ebp + 0xc] ; VA=00529AAE
+c3_at 0x8aa8, 3, mov byte [byte ebp - 0x36], al ; VA=00529AB1
+c3_at 0x8aab, 1, push esi ; VA=00529AB4
+c3_at 0x8aac, 1, push edi ; VA=00529AB5
+c3_at 0x8aad, 2, c3rr 0x8b, esi, edi ; mov esi, edi ; VA=00529AB6
+c3_at 0x8aaf, 3, lea edi, [byte ebp - 0x20] ; VA=00529AB8
+c3_at 0x8ab2, 5, mov ecx, strict dword 6 ; VA=00529ABB
+c3_at 0x8ab7, 2, db 0xf3,0xa5 ; VA=00529AC0 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8ab9, 1, db 0xa4 ; VA=00529AC2 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0x8aba, 1, pop edi ; VA=00529AC3
+c3_at 0x8abb, 1, pop esi ; VA=00529AC4
+c3_at 0x8abc, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=00529AC5
+c3_at 0x8ac0, 3, lea eax, [byte ebp - 0x20] ; VA=00529AC9
+c3_at 0x8ac3, 1, push eax ; VA=00529ACC
+c3_at 0x8ac4, 5, call near 0x522100 ; VA=00529ACD
+c3_at 0x8ac9, 3, lea ecx, [byte ebp - 0x39] ; VA=00529AD2
+c3_at 0x8acc, 5, mov edx, strict dword 0x529b74 ; VA=00529AD5
+c3_at 0x8ad1, 5, call near 0x52260c ; VA=00529ADA
+c3_at 0x8ad6, 3, mov dword [byte ebp - 5], eax ; VA=00529ADF
+c3_at 0x8ad9, 3, lea edx, [byte ebp - 0x39] ; VA=00529AE2
+c3_at 0x8adc, 3, mov eax, dword [byte ebp - 0x40] ; VA=00529AE5
+c3_at 0x8adf, 5, call near 0x529208 ; VA=00529AE8
+c3_at 0x8ae4, 2, c3rr 0x84, al, al ; test al, al ; VA=00529AED
+c3_at 0x8ae6, 2, je short 0x529b5e ; VA=00529AEF
+c3_at 0x8ae8, 2, mov dl, strict byte 2 ; VA=00529AF1
+c3_at 0x8aea, 3, lea eax, [byte ebp - 0x20] ; VA=00529AF3
+c3_at 0x8aed, 5, call near 0x51b584 ; VA=00529AF6
+c3_at 0x8af2, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=00529AFB
+c3_at 0x8af6, 4, mov byte [byte ebp - 0x1c], strict byte 1 ; VA=00529AFF
+c3_at 0x8afa, 3, mov al, byte [byte ebp + 0xc] ; VA=00529B03
+c3_at 0x8afd, 3, mov byte [byte ebp - 0x1b], al ; VA=00529B06
+c3_at 0x8b00, 3, lea eax, [byte ebp - 0x20] ; VA=00529B09
+c3_at 0x8b03, 1, push eax ; VA=00529B0C
+c3_at 0x8b04, 5, call near 0x522100 ; VA=00529B0D
+c3_at 0x8b09, 3, lea ecx, [byte ebp - 0x39] ; VA=00529B12
+c3_at 0x8b0c, 5, mov edx, strict dword 0x529b74 ; VA=00529B15
+c3_at 0x8b11, 5, call near 0x52260c ; VA=00529B1A
+c3_at 0x8b16, 3, mov dword [byte ebp - 5], eax ; VA=00529B1F
+c3_at 0x8b19, 3, mov eax, dword [byte ebx + 0xc] ; VA=00529B22
+c3_at 0x8b1c, 3, sub eax, strict byte 2 ; VA=00529B25
+c3_at 0x8b1f, 2, c3rr 0x8b, ebx, esi ; mov ebx, esi ; VA=00529B28
+c3_at 0x8b21, 2, c3rr 0x2b, ebx, eax ; sub ebx, eax ; VA=00529B2A
+c3_at 0x8b23, 2, jg short 0x529b41 ; VA=00529B2C
+c3_at 0x8b25, 1, dec ebx ; VA=00529B2E
+c3_at 0x8b26, 3, lea edx, [byte ebp - 0x39] ; VA=00529B2F
+c3_at 0x8b29, 3, mov eax, dword [byte ebp - 0x40] ; VA=00529B32
+c3_at 0x8b2c, 5, call near 0x529208 ; VA=00529B35
+c3_at 0x8b31, 2, c3rr 0x84, al, al ; test al, al ; VA=00529B3A
+c3_at 0x8b33, 2, je short 0x529b5e ; VA=00529B3C
+c3_at 0x8b35, 1, inc ebx ; VA=00529B3E
+c3_at 0x8b36, 2, jne short 0x529b2f ; VA=00529B3F
+c3_at 0x8b38, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529B41
+c3_at 0x8b3a, 2, mov dl, strict byte 2 ; VA=00529B43
+c3_at 0x8b3c, 5, call near 0x51b584 ; VA=00529B45
+c3_at 0x8b41, 4, mov byte [byte edi + 4], strict byte 1 ; VA=00529B4A
+c3_at 0x8b45, 3, mov al, byte [byte ebp + 0xc] ; VA=00529B4E
+c3_at 0x8b48, 3, mov byte [byte edi + 5], al ; VA=00529B51
+c3_at 0x8b4b, 3, mov al, byte [byte ebp - 0x4d] ; VA=00529B54
+c3_at 0x8b4e, 3, mov byte [byte edi + 1], al ; VA=00529B57
+c3_at 0x8b51, 4, mov byte [byte ebp - 0x45], strict byte 1 ; VA=00529B5A
+c3_at 0x8b55, 3, mov al, byte [byte ebp - 0x45] ; VA=00529B5E
+c3_at 0x8b58, 1, pop edi ; VA=00529B61
+c3_at 0x8b59, 1, pop esi ; VA=00529B62
+c3_at 0x8b5a, 1, pop ebx ; VA=00529B63
+c3_at 0x8b5b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00529B64
+c3_at 0x8b5d, 1, pop ebp ; VA=00529B66
+c3_at 0x8b5e, 3, ret 0xc ; VA=00529B67
+opaque 0x8b61, 0x128f6a, 0x12
+c3_at 0x8b73, 1, push ebp ; VA=00529B7C
+c3_at 0x8b74, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00529B7D
+c3_at 0x8b76, 3, add esp, strict byte -0x44 ; VA=00529B7F
+c3_at 0x8b79, 1, push ebx ; VA=00529B82
+c3_at 0x8b7a, 1, push esi ; VA=00529B83
+c3_at 0x8b7b, 1, push edi ; VA=00529B84
+c3_at 0x8b7c, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=00529B85
+c3_at 0x8b7e, 3, mov dword [byte ebp - 0x40], edx ; VA=00529B87
+c3_at 0x8b81, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00529B8A
+c3_at 0x8b83, 3, mov ebx, dword [byte ebp + 8] ; VA=00529B8C
+c3_at 0x8b86, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=00529B8F
+c3_at 0x8b8a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529B93
+c3_at 0x8b8c, 5, call near 0x51f254 ; VA=00529B95
+c3_at 0x8b91, 2, c3rr 0x84, al, al ; test al, al ; VA=00529B9A
+c3_at 0x8b93, 6, je near 0x529e63 ; VA=00529B9C
+c3_at 0x8b99, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529BA2
+c3_at 0x8b9b, 5, call near 0x51f270 ; VA=00529BA4
+c3_at 0x8ba0, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BA9
+c3_at 0x8ba2, 6, je near 0x529e63 ; VA=00529BAB
+c3_at 0x8ba8, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529BB1
+c3_at 0x8baa, 5, call near 0x51f44c ; VA=00529BB3
+c3_at 0x8baf, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BB8
+c3_at 0x8bb1, 2, je short 0x529bc7 ; VA=00529BBA
+c3_at 0x8bb3, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529BBC
+c3_at 0x8bb5, 5, call near 0x51f44c ; VA=00529BBE
+c3_at 0x8bba, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BC3
+c3_at 0x8bbc, 2, jne short 0x529bec ; VA=00529BC5
+c3_at 0x8bbe, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529BC7
+c3_at 0x8bc0, 5, call near 0x51f47c ; VA=00529BC9
+c3_at 0x8bc5, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BCE
+c3_at 0x8bc7, 2, je short 0x529bdd ; VA=00529BD0
+c3_at 0x8bc9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529BD2
+c3_at 0x8bcb, 5, call near 0x51f47c ; VA=00529BD4
+c3_at 0x8bd0, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BD9
+c3_at 0x8bd2, 2, jne short 0x529bec ; VA=00529BDB
+c3_at 0x8bd4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529BDD
+c3_at 0x8bd6, 5, call near 0x51f500 ; VA=00529BDF
+c3_at 0x8bdb, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BE4
+c3_at 0x8bdd, 6, je near 0x529e63 ; VA=00529BE6
+c3_at 0x8be3, 3, lea eax, [byte ebp - 0x39] ; VA=00529BEC
+c3_at 0x8be6, 5, call near 0x5290bc ; VA=00529BEF
+c3_at 0x8beb, 3, mov eax, dword [byte esi + 0x18] ; VA=00529BF4
+c3_at 0x8bee, 5, call near 0x51f38c ; VA=00529BF7
+c3_at 0x8bf3, 2, c3rr 0x84, al, al ; test al, al ; VA=00529BFC
+c3_at 0x8bf5, 6, je near 0x529ce2 ; VA=00529BFE
+c3_at 0x8bfb, 3, mov eax, dword [byte ebx + 0x18] ; VA=00529C04
+c3_at 0x8bfe, 5, call near 0x51f38c ; VA=00529C07
+c3_at 0x8c03, 2, c3rr 0x84, al, al ; test al, al ; VA=00529C0C
+c3_at 0x8c05, 6, jne near 0x529ce2 ; VA=00529C0E
+c3_at 0x8c0b, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529C14
+c3_at 0x8c0d, 5, call near 0x51f254 ; VA=00529C16
+c3_at 0x8c12, 2, c3rr 0x84, al, al ; test al, al ; VA=00529C1B
+c3_at 0x8c14, 6, je near 0x529ce2 ; VA=00529C1D
+c3_at 0x8c1a, 3, lea eax, [byte ebp - 0x20] ; VA=00529C23
+c3_at 0x8c1d, 1, push eax ; VA=00529C26
+c3_at 0x8c1e, 2, push strict byte 0 ; VA=00529C27
+c3_at 0x8c20, 2, push strict byte 0 ; VA=00529C29
+c3_at 0x8c22, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529C2B
+c3_at 0x8c24, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529C2D
+c3_at 0x8c27, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529C30
+c3_at 0x8c29, 5, call near 0x52988c ; VA=00529C32
+c3_at 0x8c2e, 2, c3rr 0x84, al, al ; test al, al ; VA=00529C37
+c3_at 0x8c30, 6, je near 0x529e63 ; VA=00529C39
+c3_at 0x8c36, 2, mov dl, strict byte 1 ; VA=00529C3F
+c3_at 0x8c38, 3, lea eax, [byte ebp - 0x39] ; VA=00529C41
+c3_at 0x8c3b, 5, call near 0x51b584 ; VA=00529C44
+c3_at 0x8c40, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=00529C49
+c3_at 0x8c44, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=00529C4D
+c3_at 0x8c48, 4, mov byte [byte ebp - 0x36], strict byte 1 ; VA=00529C51
+c3_at 0x8c4c, 3, lea eax, [byte ebp - 0x20] ; VA=00529C55
+c3_at 0x8c4f, 1, push eax ; VA=00529C58
+c3_at 0x8c50, 5, call near 0x522100 ; VA=00529C59
+c3_at 0x8c55, 3, lea ecx, [byte ebp - 0x39] ; VA=00529C5E
+c3_at 0x8c58, 5, mov edx, strict dword 0x529e78 ; VA=00529C61
+c3_at 0x8c5d, 5, call near 0x52260c ; VA=00529C66
+c3_at 0x8c62, 3, mov dword [byte ebp - 5], eax ; VA=00529C6B
+c3_at 0x8c65, 3, lea edx, [byte ebp - 0x39] ; VA=00529C6E
+c3_at 0x8c68, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529C71
+c3_at 0x8c6a, 5, call near 0x529208 ; VA=00529C73
+c3_at 0x8c6f, 2, c3rr 0x84, al, al ; test al, al ; VA=00529C78
+c3_at 0x8c71, 6, je near 0x529e63 ; VA=00529C7A
+c3_at 0x8c77, 3, lea eax, [byte ebp - 0x39] ; VA=00529C80
+c3_at 0x8c7a, 1, push eax ; VA=00529C83
+c3_at 0x8c7b, 2, push strict byte 0 ; VA=00529C84
+c3_at 0x8c7d, 2, push strict byte 0 ; VA=00529C86
+c3_at 0x8c7f, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00529C88
+c3_at 0x8c81, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529C8A
+c3_at 0x8c84, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529C8D
+c3_at 0x8c86, 5, call near 0x52988c ; VA=00529C8F
+c3_at 0x8c8b, 2, c3rr 0x84, al, al ; test al, al ; VA=00529C94
+c3_at 0x8c8d, 6, je near 0x529e63 ; VA=00529C96
+c3_at 0x8c93, 2, mov dl, strict byte 1 ; VA=00529C9C
+c3_at 0x8c95, 3, lea eax, [byte ebp - 0x20] ; VA=00529C9E
+c3_at 0x8c98, 5, call near 0x51b584 ; VA=00529CA1
+c3_at 0x8c9d, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=00529CA6
+c3_at 0x8ca1, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=00529CAA
+c3_at 0x8ca5, 4, mov byte [byte ebp - 0x1d], strict byte 1 ; VA=00529CAE
+c3_at 0x8ca9, 3, lea eax, [byte ebp - 0x20] ; VA=00529CB2
+c3_at 0x8cac, 1, push eax ; VA=00529CB5
+c3_at 0x8cad, 5, call near 0x522100 ; VA=00529CB6
+c3_at 0x8cb2, 3, lea ecx, [byte ebp - 0x39] ; VA=00529CBB
+c3_at 0x8cb5, 5, mov edx, strict dword 0x529e84 ; VA=00529CBE
+c3_at 0x8cba, 5, call near 0x52260c ; VA=00529CC3
+c3_at 0x8cbf, 3, mov dword [byte ebp - 5], eax ; VA=00529CC8
+c3_at 0x8cc2, 3, lea edx, [byte ebp - 0x39] ; VA=00529CCB
+c3_at 0x8cc5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529CCE
+c3_at 0x8cc7, 5, call near 0x529208 ; VA=00529CD0
+c3_at 0x8ccc, 2, c3rr 0x84, al, al ; test al, al ; VA=00529CD5
+c3_at 0x8cce, 6, je near 0x529e63 ; VA=00529CD7
+c3_at 0x8cd4, 5, jmp near 0x529e5f ; VA=00529CDD
+c3_at 0x8cd9, 3, mov eax, dword [byte esi + 0x18] ; VA=00529CE2
+c3_at 0x8cdc, 5, call near 0x51f34c ; VA=00529CE5
+c3_at 0x8ce1, 1, push eax ; VA=00529CEA
+c3_at 0x8ce2, 3, mov eax, dword [byte ebx + 0x18] ; VA=00529CEB
+c3_at 0x8ce5, 5, call near 0x51f34c ; VA=00529CEE
+c3_at 0x8cea, 1, pop edx ; VA=00529CF3
+c3_at 0x8ceb, 2, db 0x32,0xd0 ; VA=00529CF4 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0x8ced, 6, je near 0x529de5 ; VA=00529CF6
+c3_at 0x8cf3, 3, mov eax, dword [byte esi + 0x18] ; VA=00529CFC
+c3_at 0x8cf6, 5, call near 0x51f34c ; VA=00529CFF
+c3_at 0x8cfb, 2, c3rr 0x84, al, al ; test al, al ; VA=00529D04
+c3_at 0x8cfd, 6, je near 0x529e63 ; VA=00529D06
+c3_at 0x8d03, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529D0C
+c3_at 0x8d05, 5, call near 0x51f21c ; VA=00529D0E
+c3_at 0x8d0a, 2, c3rr 0x84, al, al ; test al, al ; VA=00529D13
+c3_at 0x8d0c, 2, je short 0x529d84 ; VA=00529D15
+c3_at 0x8d0e, 3, lea eax, [byte ebp - 0x39] ; VA=00529D17
+c3_at 0x8d11, 1, push eax ; VA=00529D1A
+c3_at 0x8d12, 2, push strict byte 1 ; VA=00529D1B
+c3_at 0x8d14, 2, push strict byte 0 ; VA=00529D1D
+c3_at 0x8d16, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00529D1F
+c3_at 0x8d18, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529D21
+c3_at 0x8d1b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529D24
+c3_at 0x8d1d, 5, call near 0x52988c ; VA=00529D26
+c3_at 0x8d22, 2, c3rr 0x84, al, al ; test al, al ; VA=00529D2B
+c3_at 0x8d24, 6, je near 0x529e63 ; VA=00529D2D
+c3_at 0x8d2a, 2, mov dl, strict byte 3 ; VA=00529D33
+c3_at 0x8d2c, 3, lea eax, [byte ebp - 0x20] ; VA=00529D35
+c3_at 0x8d2f, 5, call near 0x51b584 ; VA=00529D38
+c3_at 0x8d34, 3, mov al, byte [byte ebp - 0x38] ; VA=00529D3D
+c3_at 0x8d37, 3, mov byte [byte ebp - 0x1f], al ; VA=00529D40
+c3_at 0x8d3a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529D43
+c3_at 0x8d3c, 5, call near 0x52085c ; VA=00529D45
+c3_at 0x8d41, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=00529D4A
+c3_at 0x8d43, 3, lea eax, [byte ebp - 0x13] ; VA=00529D4C
+c3_at 0x8d46, 5, call near 0x51b4dc ; VA=00529D4F
+c3_at 0x8d4b, 3, lea eax, [byte ebp - 0x20] ; VA=00529D54
+c3_at 0x8d4e, 1, push eax ; VA=00529D57
+c3_at 0x8d4f, 5, call near 0x522100 ; VA=00529D58
+c3_at 0x8d54, 3, lea ecx, [byte ebp - 0x39] ; VA=00529D5D
+c3_at 0x8d57, 5, mov edx, strict dword 0x529e84 ; VA=00529D60
+c3_at 0x8d5c, 5, call near 0x52260c ; VA=00529D65
+c3_at 0x8d61, 3, mov dword [byte ebp - 5], eax ; VA=00529D6A
+c3_at 0x8d64, 3, lea edx, [byte ebp - 0x39] ; VA=00529D6D
+c3_at 0x8d67, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529D70
+c3_at 0x8d69, 5, call near 0x529208 ; VA=00529D72
+c3_at 0x8d6e, 2, c3rr 0x84, al, al ; test al, al ; VA=00529D77
+c3_at 0x8d70, 6, je near 0x529e63 ; VA=00529D79
+c3_at 0x8d76, 5, jmp near 0x529e5f ; VA=00529D7F
+c3_at 0x8d7b, 2, push strict byte 1 ; VA=00529D84
+c3_at 0x8d7d, 2, push strict byte 0 ; VA=00529D86
+c3_at 0x8d7f, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529D88
+c3_at 0x8d81, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529D8A
+c3_at 0x8d84, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529D8D
+c3_at 0x8d86, 5, call near 0x5292cc ; VA=00529D8F
+c3_at 0x8d8b, 2, c3rr 0x84, al, al ; test al, al ; VA=00529D94
+c3_at 0x8d8d, 6, je near 0x529e63 ; VA=00529D96
+c3_at 0x8d93, 3, lea eax, [byte ebp - 0x39] ; VA=00529D9C
+c3_at 0x8d96, 1, push eax ; VA=00529D9F
+c3_at 0x8d97, 2, push strict byte 0 ; VA=00529DA0
+c3_at 0x8d99, 2, push strict byte 0 ; VA=00529DA2
+c3_at 0x8d9b, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00529DA4
+c3_at 0x8d9d, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529DA6
+c3_at 0x8da0, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529DA9
+c3_at 0x8da2, 5, call near 0x52988c ; VA=00529DAB
+c3_at 0x8da7, 2, c3rr 0x84, al, al ; test al, al ; VA=00529DB0
+c3_at 0x8da9, 6, je near 0x529e63 ; VA=00529DB2
+c3_at 0x8daf, 3, lea eax, [byte ebp - 0x20] ; VA=00529DB8
+c3_at 0x8db2, 1, push eax ; VA=00529DBB
+c3_at 0x8db3, 5, call near 0x522100 ; VA=00529DBC
+c3_at 0x8db8, 3, lea ecx, [byte ebp - 0x39] ; VA=00529DC1
+c3_at 0x8dbb, 5, mov edx, strict dword 0x529e94 ; VA=00529DC4
+c3_at 0x8dc0, 5, call near 0x52260c ; VA=00529DC9
+c3_at 0x8dc5, 3, mov dword [byte ebp - 5], eax ; VA=00529DCE
+c3_at 0x8dc8, 3, lea edx, [byte ebp - 0x39] ; VA=00529DD1
+c3_at 0x8dcb, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529DD4
+c3_at 0x8dcd, 5, call near 0x529208 ; VA=00529DD6
+c3_at 0x8dd2, 2, c3rr 0x84, al, al ; test al, al ; VA=00529DDB
+c3_at 0x8dd4, 6, je near 0x529e63 ; VA=00529DDD
+c3_at 0x8dda, 2, jmp short 0x529e5f ; VA=00529DE3
+c3_at 0x8ddc, 3, lea eax, [byte ebp - 0x39] ; VA=00529DE5
+c3_at 0x8ddf, 1, push eax ; VA=00529DE8
+c3_at 0x8de0, 2, push strict byte 0 ; VA=00529DE9
+c3_at 0x8de2, 2, push strict byte 0 ; VA=00529DEB
+c3_at 0x8de4, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00529DED
+c3_at 0x8de6, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529DEF
+c3_at 0x8de9, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529DF2
+c3_at 0x8deb, 5, call near 0x52988c ; VA=00529DF4
+c3_at 0x8df0, 2, c3rr 0x84, al, al ; test al, al ; VA=00529DF9
+c3_at 0x8df2, 2, je short 0x529e63 ; VA=00529DFB
+c3_at 0x8df4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529DFD
+c3_at 0x8df6, 5, call near 0x51f21c ; VA=00529DFF
+c3_at 0x8dfb, 2, c3rr 0x84, al, al ; test al, al ; VA=00529E04
+c3_at 0x8dfd, 2, je short 0x529e1e ; VA=00529E06
+c3_at 0x8dff, 3, mov al, byte [byte ebp - 0x38] ; VA=00529E08
+c3_at 0x8e02, 1, push eax ; VA=00529E0B
+c3_at 0x8e03, 3, lea ecx, [byte ebp - 0x20] ; VA=00529E0C
+c3_at 0x8e06, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=00529E0F
+c3_at 0x8e08, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529E11
+c3_at 0x8e0a, 5, call near 0x529294 ; VA=00529E13
+c3_at 0x8e0f, 2, c3rr 0x84, al, al ; test al, al ; VA=00529E18
+c3_at 0x8e11, 2, je short 0x529e63 ; VA=00529E1A
+c3_at 0x8e13, 2, jmp short 0x529e38 ; VA=00529E1C
+c3_at 0x8e15, 3, lea eax, [byte ebp - 0x20] ; VA=00529E1E
+c3_at 0x8e18, 1, push eax ; VA=00529E21
+c3_at 0x8e19, 2, push strict byte 1 ; VA=00529E22
+c3_at 0x8e1b, 3, mov al, byte [byte ebp - 0x38] ; VA=00529E24
+c3_at 0x8e1e, 1, push eax ; VA=00529E27
+c3_at 0x8e1f, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=00529E28
+c3_at 0x8e21, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529E2A
+c3_at 0x8e24, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529E2D
+c3_at 0x8e26, 5, call near 0x529754 ; VA=00529E2F
+c3_at 0x8e2b, 2, c3rr 0x84, al, al ; test al, al ; VA=00529E34
+c3_at 0x8e2d, 2, je short 0x529e63 ; VA=00529E36
+c3_at 0x8e2f, 3, lea eax, [byte ebp - 0x20] ; VA=00529E38
+c3_at 0x8e32, 1, push eax ; VA=00529E3B
+c3_at 0x8e33, 5, call near 0x522100 ; VA=00529E3C
+c3_at 0x8e38, 3, lea ecx, [byte ebp - 0x39] ; VA=00529E41
+c3_at 0x8e3b, 5, mov edx, strict dword 0x529e84 ; VA=00529E44
+c3_at 0x8e40, 5, call near 0x52260c ; VA=00529E49
+c3_at 0x8e45, 3, mov dword [byte ebp - 5], eax ; VA=00529E4E
+c3_at 0x8e48, 3, lea edx, [byte ebp - 0x39] ; VA=00529E51
+c3_at 0x8e4b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529E54
+c3_at 0x8e4d, 5, call near 0x529208 ; VA=00529E56
+c3_at 0x8e52, 2, c3rr 0x84, al, al ; test al, al ; VA=00529E5B
+c3_at 0x8e54, 2, je short 0x529e63 ; VA=00529E5D
+c3_at 0x8e56, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=00529E5F
+c3_at 0x8e5a, 3, mov al, byte [byte ebp - 0x41] ; VA=00529E63
+c3_at 0x8e5d, 1, pop edi ; VA=00529E66
+c3_at 0x8e5e, 1, pop esi ; VA=00529E67
+c3_at 0x8e5f, 1, pop ebx ; VA=00529E68
+c3_at 0x8e60, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00529E69
+c3_at 0x8e62, 1, pop ebp ; VA=00529E6B
+c3_at 0x8e63, 3, ret 4 ; VA=00529E6C
+opaque 0x8e66, 0x12926f, 0x35
+c3_at 0x8e9b, 1, push ebp ; VA=00529EA4
+c3_at 0x8e9c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00529EA5
+c3_at 0x8e9e, 3, add esp, strict byte -0x40 ; VA=00529EA7
+c3_at 0x8ea1, 1, push ebx ; VA=00529EAA
+c3_at 0x8ea2, 1, push esi ; VA=00529EAB
+c3_at 0x8ea3, 1, push edi ; VA=00529EAC
+c3_at 0x8ea4, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=00529EAD
+c3_at 0x8ea6, 3, mov dword [byte ebp - 0x40], edx ; VA=00529EAF
+c3_at 0x8ea9, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00529EB2
+c3_at 0x8eab, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00529EB4
+c3_at 0x8ead, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00529EB6
+c3_at 0x8eaf, 5, call near 0x51f500 ; VA=00529EB8
+c3_at 0x8eb4, 2, c3rr 0x84, al, al ; test al, al ; VA=00529EBD
+c3_at 0x8eb6, 2, je short 0x529f20 ; VA=00529EBF
+c3_at 0x8eb8, 3, lea eax, [byte ebp - 0x39] ; VA=00529EC1
+c3_at 0x8ebb, 5, call near 0x5290bc ; VA=00529EC4
+c3_at 0x8ec0, 3, lea eax, [byte ebp - 0x20] ; VA=00529EC9
+c3_at 0x8ec3, 1, push eax ; VA=00529ECC
+c3_at 0x8ec4, 2, push strict byte 1 ; VA=00529ECD
+c3_at 0x8ec6, 2, push strict byte 3 ; VA=00529ECF
+c3_at 0x8ec8, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00529ED1
+c3_at 0x8eca, 3, mov edx, dword [byte ebp - 0x40] ; VA=00529ED3
+c3_at 0x8ecd, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529ED6
+c3_at 0x8ecf, 5, call near 0x529754 ; VA=00529ED8
+c3_at 0x8ed4, 2, c3rr 0x84, al, al ; test al, al ; VA=00529EDD
+c3_at 0x8ed6, 2, je short 0x529f20 ; VA=00529EDF
+c3_at 0x8ed8, 2, mov dl, strict byte 1 ; VA=00529EE1
+c3_at 0x8eda, 3, lea eax, [byte ebp - 0x39] ; VA=00529EE3
+c3_at 0x8edd, 5, call near 0x51b584 ; VA=00529EE6
+c3_at 0x8ee2, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=00529EEB
+c3_at 0x8ee6, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=00529EEF
+c3_at 0x8eea, 4, mov byte [byte ebp - 0x36], strict byte 1 ; VA=00529EF3
+c3_at 0x8eee, 3, lea eax, [byte ebp - 0x20] ; VA=00529EF7
+c3_at 0x8ef1, 1, push eax ; VA=00529EFA
+c3_at 0x8ef2, 5, call near 0x522100 ; VA=00529EFB
+c3_at 0x8ef7, 3, lea ecx, [byte ebp - 0x39] ; VA=00529F00
+c3_at 0x8efa, 5, mov edx, strict dword 0x529f34 ; VA=00529F03
+c3_at 0x8eff, 5, call near 0x52260c ; VA=00529F08
+c3_at 0x8f04, 3, mov dword [byte ebp - 5], eax ; VA=00529F0D
+c3_at 0x8f07, 3, lea edx, [byte ebp - 0x39] ; VA=00529F10
+c3_at 0x8f0a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00529F13
+c3_at 0x8f0c, 5, call near 0x529208 ; VA=00529F15
+c3_at 0x8f11, 2, c3rr 0x84, al, al ; test al, al ; VA=00529F1A
+c3_at 0x8f13, 2, je short 0x529f20 ; VA=00529F1C
+c3_at 0x8f15, 2, mov bl, strict byte 1 ; VA=00529F1E
+c3_at 0x8f17, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529F20
+c3_at 0x8f19, 1, pop edi ; VA=00529F22
+c3_at 0x8f1a, 1, pop esi ; VA=00529F23
+c3_at 0x8f1b, 1, pop ebx ; VA=00529F24
+c3_at 0x8f1c, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00529F25
+c3_at 0x8f1e, 1, pop ebp ; VA=00529F27
+c3_at 0x8f1f, 1, ret ; VA=00529F28
+opaque 0x8f20, 0x129329, 0x13
+c3_at 0x8f33, 1, push ebp ; VA=00529F3C
+c3_at 0x8f34, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00529F3D
+c3_at 0x8f36, 3, add esp, strict byte -0x3c ; VA=00529F3F
+c3_at 0x8f39, 1, push ebx ; VA=00529F42
+c3_at 0x8f3a, 1, push esi ; VA=00529F43
+c3_at 0x8f3b, 1, push edi ; VA=00529F44
+c3_at 0x8f3c, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=00529F45
+c3_at 0x8f3e, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00529F47
+c3_at 0x8f40, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00529F49
+c3_at 0x8f42, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=00529F4B
+c3_at 0x8f46, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00529F4F
+c3_at 0x8f48, 2, je short 0x529fb7 ; VA=00529F51
+c3_at 0x8f4a, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=00529F53
+c3_at 0x8f4c, 2, je short 0x529fb7 ; VA=00529F55
+c3_at 0x8f4e, 3, lea eax, [byte ebp - 0x39] ; VA=00529F57
+c3_at 0x8f51, 5, call near 0x5290bc ; VA=00529F5A
+c3_at 0x8f56, 3, lea eax, [byte ebp - 0x39] ; VA=00529F5F
+c3_at 0x8f59, 1, push eax ; VA=00529F62
+c3_at 0x8f5a, 2, push strict byte 0 ; VA=00529F63
+c3_at 0x8f5c, 2, push strict byte -1 ; VA=00529F65
+c3_at 0x8f5e, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=00529F67
+c3_at 0x8f60, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00529F69
+c3_at 0x8f62, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529F6B
+c3_at 0x8f64, 5, call near 0x52988c ; VA=00529F6D
+c3_at 0x8f69, 2, c3rr 0x84, al, al ; test al, al ; VA=00529F72
+c3_at 0x8f6b, 2, je short 0x529fb7 ; VA=00529F74
+c3_at 0x8f6d, 2, mov dl, strict byte 1 ; VA=00529F76
+c3_at 0x8f6f, 3, lea eax, [byte ebp - 0x20] ; VA=00529F78
+c3_at 0x8f72, 5, call near 0x51b584 ; VA=00529F7B
+c3_at 0x8f77, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=00529F80
+c3_at 0x8f7b, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=00529F84
+c3_at 0x8f7f, 4, mov byte [byte ebp - 0x1d], strict byte 1 ; VA=00529F88
+c3_at 0x8f83, 3, lea eax, [byte ebp - 0x20] ; VA=00529F8C
+c3_at 0x8f86, 1, push eax ; VA=00529F8F
+c3_at 0x8f87, 5, call near 0x522100 ; VA=00529F90
+c3_at 0x8f8c, 3, lea ecx, [byte ebp - 0x39] ; VA=00529F95
+c3_at 0x8f8f, 5, mov edx, strict dword 0x529fcc ; VA=00529F98
+c3_at 0x8f94, 5, call near 0x52260c ; VA=00529F9D
+c3_at 0x8f99, 3, mov dword [byte ebp - 5], eax ; VA=00529FA2
+c3_at 0x8f9c, 3, lea edx, [byte ebp - 0x39] ; VA=00529FA5
+c3_at 0x8f9f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00529FA8
+c3_at 0x8fa1, 5, call near 0x529208 ; VA=00529FAA
+c3_at 0x8fa6, 2, c3rr 0x84, al, al ; test al, al ; VA=00529FAF
+c3_at 0x8fa8, 2, je short 0x529fb7 ; VA=00529FB1
+c3_at 0x8faa, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=00529FB3
+c3_at 0x8fae, 3, mov al, byte [byte ebp - 0x3a] ; VA=00529FB7
+c3_at 0x8fb1, 1, pop edi ; VA=00529FBA
+c3_at 0x8fb2, 1, pop esi ; VA=00529FBB
+c3_at 0x8fb3, 1, pop ebx ; VA=00529FBC
+c3_at 0x8fb4, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00529FBD
+c3_at 0x8fb6, 1, pop ebp ; VA=00529FBF
+c3_at 0x8fb7, 1, ret ; VA=00529FC0
+opaque 0x8fb8, 0x1293c1, 0x13
+c3_at 0x8fcb, 1, push ebx ; VA=00529FD4
+c3_at 0x8fcc, 1, push esi ; VA=00529FD5
+c3_at 0x8fcd, 1, push edi ; VA=00529FD6
+c3_at 0x8fce, 1, push ebp ; VA=00529FD7
+c3_at 0x8fcf, 3, add esp, strict byte -0x3c ; VA=00529FD8
+c3_at 0x8fd2, 2, c3rr 0x8b, ebp, ecx ; mov ebp, ecx ; VA=00529FDB
+c3_at 0x8fd4, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=00529FDD
+c3_at 0x8fd6, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00529FDF
+c3_at 0x8fd8, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00529FE1
+c3_at 0x8fda, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=00529FE3
+c3_at 0x8fdc, 2, je short 0x52a05e ; VA=00529FE5
+c3_at 0x8fde, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00529FE7
+c3_at 0x8fe0, 5, call near 0x51f3c8 ; VA=00529FE9
+c3_at 0x8fe5, 2, c3rr 0x84, al, al ; test al, al ; VA=00529FEE
+c3_at 0x8fe7, 2, jne short 0x529ffd ; VA=00529FF0
+c3_at 0x8fe9, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00529FF2
+c3_at 0x8feb, 5, call near 0x51f3f4 ; VA=00529FF4
+c3_at 0x8ff0, 2, c3rr 0x84, al, al ; test al, al ; VA=00529FF9
+c3_at 0x8ff2, 2, je short 0x52a05e ; VA=00529FFB
+c3_at 0x8ff4, 4, lea eax, [byte esp + 0x19] ; VA=00529FFD
+c3_at 0x8ff8, 1, push eax ; VA=0052A001
+c3_at 0x8ff9, 2, push strict byte 1 ; VA=0052A002
+c3_at 0x8ffb, 2, push strict byte 0 ; VA=0052A004
+c3_at 0x8ffd, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052A006
+c3_at 0x8fff, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A008
+c3_at 0x9001, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A00A
+c3_at 0x9003, 5, call near 0x52988c ; VA=0052A00C
+c3_at 0x9008, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A011
+c3_at 0x900a, 2, je short 0x52a05e ; VA=0052A013
+c3_at 0x900c, 4, cmp dword [byte ebp + 0xc], strict byte 0 ; VA=0052A015
+c3_at 0x9010, 2, jne short 0x52a05c ; VA=0052A019
+c3_at 0x9012, 2, mov dl, strict byte 1 ; VA=0052A01B
+c3_at 0x9014, 2, c3rr 0x8b, eax, esp ; mov eax, esp ; VA=0052A01D
+c3_at 0x9016, 5, call near 0x51b584 ; VA=0052A01F
+c3_at 0x901b, 5, mov byte [byte esp + 1], strict byte 3 ; VA=0052A024
+c3_at 0x9020, 5, mov byte [byte esp + 2], strict byte 1 ; VA=0052A029
+c3_at 0x9025, 5, mov byte [byte esp + 3], strict byte 1 ; VA=0052A02E
+c3_at 0x902a, 4, lea eax, [byte esp + 0x19] ; VA=0052A033
+c3_at 0x902e, 1, push eax ; VA=0052A037
+c3_at 0x902f, 5, call near 0x522100 ; VA=0052A038
+c3_at 0x9034, 4, lea ecx, [byte esp + 4] ; VA=0052A03D
+c3_at 0x9038, 5, mov edx, strict dword 0x52a070 ; VA=0052A041
+c3_at 0x903d, 5, call near 0x52260c ; VA=0052A046
+c3_at 0x9042, 4, mov dword [byte esp + 0x34], eax ; VA=0052A04B
+c3_at 0x9046, 2, c3rr 0x8b, edx, esp ; mov edx, esp ; VA=0052A04F
+c3_at 0x9048, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A051
+c3_at 0x904a, 5, call near 0x529208 ; VA=0052A053
+c3_at 0x904f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A058
+c3_at 0x9051, 2, je short 0x52a05e ; VA=0052A05A
+c3_at 0x9053, 2, mov bl, strict byte 1 ; VA=0052A05C
+c3_at 0x9055, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A05E
+c3_at 0x9057, 3, add esp, strict byte 0x3c ; VA=0052A060
+c3_at 0x905a, 1, pop ebp ; VA=0052A063
+c3_at 0x905b, 1, pop edi ; VA=0052A064
+c3_at 0x905c, 1, pop esi ; VA=0052A065
+c3_at 0x905d, 1, pop ebx ; VA=0052A066
+c3_at 0x905e, 1, ret ; VA=0052A067
+opaque 0x905f, 0x129468, 0xc
+c3_at 0x906b, 1, push ebp ; VA=0052A074
+c3_at 0x906c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A075
+c3_at 0x906e, 3, add esp, strict byte -0x3c ; VA=0052A077
+c3_at 0x9071, 1, push ebx ; VA=0052A07A
+c3_at 0x9072, 1, push esi ; VA=0052A07B
+c3_at 0x9073, 1, push edi ; VA=0052A07C
+c3_at 0x9074, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052A07D
+c3_at 0x9076, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052A07F
+c3_at 0x9078, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A081
+c3_at 0x907a, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052A083
+c3_at 0x907e, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A087
+c3_at 0x9080, 6, je near 0x52a16f ; VA=0052A089
+c3_at 0x9086, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052A08F
+c3_at 0x9088, 6, je near 0x52a16f ; VA=0052A091
+c3_at 0x908e, 4, test byte [byte ebx + 0x11], strict byte 1 ; VA=0052A097
+c3_at 0x9092, 6, jne near 0x52a16f ; VA=0052A09B
+c3_at 0x9098, 4, test byte [byte ebx + 0x11], strict byte 4 ; VA=0052A0A1
+c3_at 0x909c, 2, je short 0x52a0bf ; VA=0052A0A5
+c3_at 0x909e, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A0A7
+c3_at 0x90a0, 2, mov edx, dword [eax] ; VA=0052A0A9
+c3_at 0x90a2, 3, call dword [byte edx + 4] ; VA=0052A0AB
+c3_at 0x90a5, 1, push eax ; VA=0052A0AE
+c3_at 0x90a6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A0AF
+c3_at 0x90a8, 2, mov edx, dword [eax] ; VA=0052A0B1
+c3_at 0x90aa, 3, call dword [byte edx + 4] ; VA=0052A0B3
+c3_at 0x90ad, 1, pop edx ; VA=0052A0B6
+c3_at 0x90ae, 2, c3rr 0x3b, edx, eax ; cmp edx, eax ; VA=0052A0B7
+c3_at 0x90b0, 6, jge near 0x52a16f ; VA=0052A0B9
+c3_at 0x90b6, 3, lea eax, [byte ebp - 0x39] ; VA=0052A0BF
+c3_at 0x90b9, 5, call near 0x5290bc ; VA=0052A0C2
+c3_at 0x90be, 2, mov dl, strict byte 1 ; VA=0052A0C7
+c3_at 0x90c0, 3, lea eax, [byte ebp - 0x39] ; VA=0052A0C9
+c3_at 0x90c3, 5, call near 0x51b584 ; VA=0052A0CC
+c3_at 0x90c8, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A0D1
+c3_at 0x90cc, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052A0D5
+c3_at 0x90d0, 4, mov byte [byte ebp - 0x36], strict byte 1 ; VA=0052A0D9
+c3_at 0x90d4, 2, mov dl, strict byte 3 ; VA=0052A0DD
+c3_at 0x90d6, 3, lea eax, [byte ebp - 0x20] ; VA=0052A0DF
+c3_at 0x90d9, 5, call near 0x51b584 ; VA=0052A0E2
+c3_at 0x90de, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052A0E7
+c3_at 0x90e2, 3, mov dword [byte ebp - 0xc], ebx ; VA=0052A0EB
+c3_at 0x90e5, 4, mov byte [byte ebp - 8], strict byte 4 ; VA=0052A0EE
+c3_at 0x90e9, 3, lea eax, [byte ebp - 0x20] ; VA=0052A0F2
+c3_at 0x90ec, 1, push eax ; VA=0052A0F5
+c3_at 0x90ed, 5, call near 0x522100 ; VA=0052A0F6
+c3_at 0x90f2, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A0FB
+c3_at 0x90f5, 5, mov edx, strict dword 0x52a184 ; VA=0052A0FE
+c3_at 0x90fa, 5, call near 0x52260c ; VA=0052A103
+c3_at 0x90ff, 3, mov dword [byte ebp - 5], eax ; VA=0052A108
+c3_at 0x9102, 3, lea edx, [byte ebp - 0x39] ; VA=0052A10B
+c3_at 0x9105, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A10E
+c3_at 0x9107, 5, call near 0x529208 ; VA=0052A110
+c3_at 0x910c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A115
+c3_at 0x910e, 2, je short 0x52a16f ; VA=0052A117
+c3_at 0x9110, 4, cmp dword [byte ebx + 0xc], strict byte 0 ; VA=0052A119
+c3_at 0x9114, 2, jle short 0x52a16b ; VA=0052A11D
+c3_at 0x9116, 2, mov dl, strict byte 2 ; VA=0052A11F
+c3_at 0x9118, 3, lea eax, [byte ebp - 0x20] ; VA=0052A121
+c3_at 0x911b, 5, call near 0x51b584 ; VA=0052A124
+c3_at 0x9120, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052A129
+c3_at 0x9124, 4, mov byte [byte ebp - 0x1c], strict byte 1 ; VA=0052A12D
+c3_at 0x9128, 4, mov byte [byte ebp - 0x1b], strict byte 1 ; VA=0052A131
+c3_at 0x912c, 3, lea eax, [byte ebp - 0x20] ; VA=0052A135
+c3_at 0x912f, 1, push eax ; VA=0052A138
+c3_at 0x9130, 5, call near 0x522100 ; VA=0052A139
+c3_at 0x9135, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A13E
+c3_at 0x9138, 5, mov edx, strict dword 0x52a194 ; VA=0052A141
+c3_at 0x913d, 5, call near 0x52260c ; VA=0052A146
+c3_at 0x9142, 3, mov dword [byte ebp - 5], eax ; VA=0052A14B
+c3_at 0x9145, 3, mov eax, dword [byte ebx + 0xc] ; VA=0052A14E
+c3_at 0x9148, 3, cmp eax, strict byte 1 ; VA=0052A151
+c3_at 0x914b, 2, jl short 0x52a16b ; VA=0052A154
+c3_at 0x914d, 2, c3rr 0x89, eax, ebx ; mov ebx, eax ; VA=0052A156
+c3_at 0x914f, 3, lea edx, [byte ebp - 0x39] ; VA=0052A158
+c3_at 0x9152, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A15B
+c3_at 0x9154, 5, call near 0x529208 ; VA=0052A15D
+c3_at 0x9159, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A162
+c3_at 0x915b, 2, je short 0x52a16f ; VA=0052A164
+c3_at 0x915d, 1, dec ebx ; VA=0052A166
+c3_at 0x915e, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052A167
+c3_at 0x9160, 2, jne short 0x52a158 ; VA=0052A169
+c3_at 0x9162, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052A16B
+c3_at 0x9166, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052A16F
+c3_at 0x9169, 1, pop edi ; VA=0052A172
+c3_at 0x916a, 1, pop esi ; VA=0052A173
+c3_at 0x916b, 1, pop ebx ; VA=0052A174
+c3_at 0x916c, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052A175
+c3_at 0x916e, 1, pop ebp ; VA=0052A177
+c3_at 0x916f, 1, ret ; VA=0052A178
+opaque 0x9170, 0x129579, 0x23
+c3_at 0x9193, 1, push ebp ; VA=0052A19C
+c3_at 0x9194, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A19D
+c3_at 0x9196, 3, add esp, strict byte -0x44 ; VA=0052A19F
+c3_at 0x9199, 1, push ebx ; VA=0052A1A2
+c3_at 0x919a, 1, push esi ; VA=0052A1A3
+c3_at 0x919b, 1, push edi ; VA=0052A1A4
+c3_at 0x919c, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052A1A5
+c3_at 0x919e, 3, mov dword [byte ebp - 0x40], edx ; VA=0052A1A7
+c3_at 0x91a1, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052A1AA
+c3_at 0x91a3, 3, lea edi, [byte ebp - 0x39] ; VA=0052A1AC
+c3_at 0x91a6, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052A1AF
+c3_at 0x91aa, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A1B3
+c3_at 0x91ac, 5, call near 0x51f270 ; VA=0052A1B5
+c3_at 0x91b1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A1BA
+c3_at 0x91b3, 6, je near 0x52a30f ; VA=0052A1BC
+c3_at 0x91b9, 3, mov eax, dword [byte ebp + 8] ; VA=0052A1C2
+c3_at 0x91bc, 5, call near 0x51f28c ; VA=0052A1C5
+c3_at 0x91c1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A1CA
+c3_at 0x91c3, 6, je near 0x52a30f ; VA=0052A1CC
+c3_at 0x91c9, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A1D2
+c3_at 0x91cb, 5, call near 0x5290bc ; VA=0052A1D4
+c3_at 0x91d0, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A1D9
+c3_at 0x91d2, 5, call near 0x51f254 ; VA=0052A1DB
+c3_at 0x91d7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A1E0
+c3_at 0x91d9, 6, je near 0x52a2a2 ; VA=0052A1E2
+c3_at 0x91df, 2, mov dl, strict byte 1 ; VA=0052A1E8
+c3_at 0x91e1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A1EA
+c3_at 0x91e3, 5, call near 0x51b584 ; VA=0052A1EC
+c3_at 0x91e8, 4, mov byte [byte edi + 1], strict byte 3 ; VA=0052A1F1
+c3_at 0x91ec, 4, mov byte [byte edi + 2], strict byte 1 ; VA=0052A1F5
+c3_at 0x91f0, 4, mov byte [byte edi + 3], strict byte 0 ; VA=0052A1F9
+c3_at 0x91f4, 2, mov dl, strict byte 3 ; VA=0052A1FD
+c3_at 0x91f6, 3, lea eax, [byte edi + 0x19] ; VA=0052A1FF
+c3_at 0x91f9, 5, call near 0x51b584 ; VA=0052A202
+c3_at 0x91fe, 4, mov byte [byte edi + 0x1a], strict byte 3 ; VA=0052A207
+c3_at 0x9202, 3, mov eax, dword [byte ebp + 8] ; VA=0052A20B
+c3_at 0x9205, 3, mov dword [byte edi + 0x2d], eax ; VA=0052A20E
+c3_at 0x9208, 4, mov byte [byte edi + 0x31], strict byte 5 ; VA=0052A211
+c3_at 0x920c, 3, lea eax, [byte edi + 0x19] ; VA=0052A215
+c3_at 0x920f, 1, push eax ; VA=0052A218
+c3_at 0x9210, 5, call near 0x522100 ; VA=0052A219
+c3_at 0x9215, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052A21E
+c3_at 0x9217, 5, mov edx, strict dword 0x52a324 ; VA=0052A220
+c3_at 0x921c, 5, call near 0x52260c ; VA=0052A225
+c3_at 0x9221, 3, mov dword [byte edi + 0x34], eax ; VA=0052A22A
+c3_at 0x9224, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A22D
+c3_at 0x9226, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A22F
+c3_at 0x9228, 5, call near 0x529208 ; VA=0052A231
+c3_at 0x922d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A236
+c3_at 0x922f, 6, je near 0x52a30f ; VA=0052A238
+c3_at 0x9235, 1, push edi ; VA=0052A23E
+c3_at 0x9236, 2, push strict byte 2 ; VA=0052A23F
+c3_at 0x9238, 2, push strict byte 0 ; VA=0052A241
+c3_at 0x923a, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052A243
+c3_at 0x923c, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052A245
+c3_at 0x923f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A248
+c3_at 0x9241, 5, call near 0x52988c ; VA=0052A24A
+c3_at 0x9246, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A24F
+c3_at 0x9248, 6, je near 0x52a30f ; VA=0052A251
+c3_at 0x924e, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052A257
+c3_at 0x9250, 3, lea eax, [byte edi + 0x19] ; VA=0052A259
+c3_at 0x9253, 5, call near 0x51b584 ; VA=0052A25C
+c3_at 0x9258, 3, lea eax, [byte edi + 0x19] ; VA=0052A261
+c3_at 0x925b, 1, push eax ; VA=0052A264
+c3_at 0x925c, 5, call near 0x522100 ; VA=0052A265
+c3_at 0x9261, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052A26A
+c3_at 0x9263, 5, mov edx, strict dword 0x52a334 ; VA=0052A26C
+c3_at 0x9268, 5, call near 0x52260c ; VA=0052A271
+c3_at 0x926d, 3, mov dword [byte edi + 0x34], eax ; VA=0052A276
+c3_at 0x9270, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A279
+c3_at 0x9272, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A27B
+c3_at 0x9274, 5, call near 0x529208 ; VA=0052A27D
+c3_at 0x9279, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A282
+c3_at 0x927b, 6, je near 0x52a30f ; VA=0052A284
+c3_at 0x9281, 2, mov dl, strict byte 1 ; VA=0052A28A
+c3_at 0x9283, 3, lea eax, [byte edi + 0x19] ; VA=0052A28C
+c3_at 0x9286, 5, call near 0x51b584 ; VA=0052A28F
+c3_at 0x928b, 4, mov byte [byte edi + 0x1a], strict byte 3 ; VA=0052A294
+c3_at 0x928f, 4, mov byte [byte edi + 0x1b], strict byte 1 ; VA=0052A298
+c3_at 0x9293, 4, mov byte [byte edi + 0x1c], strict byte 0 ; VA=0052A29C
+c3_at 0x9297, 2, jmp short 0x52a2d1 ; VA=0052A2A0
+c3_at 0x9299, 3, mov eax, dword [byte esi + 0x18] ; VA=0052A2A2
+c3_at 0x929c, 5, call near 0x51f2c8 ; VA=0052A2A5
+c3_at 0x92a1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A2AA
+c3_at 0x92a3, 2, je short 0x52a30f ; VA=0052A2AC
+c3_at 0x92a5, 2, mov dl, strict byte 3 ; VA=0052A2AE
+c3_at 0x92a7, 3, lea eax, [byte edi + 0x19] ; VA=0052A2B0
+c3_at 0x92aa, 5, call near 0x51b584 ; VA=0052A2B3
+c3_at 0x92af, 4, mov byte [byte edi + 0x1a], strict byte 3 ; VA=0052A2B8
+c3_at 0x92b3, 3, mov eax, dword [byte ebp + 8] ; VA=0052A2BC
+c3_at 0x92b6, 3, mov dword [byte edi + 0x2d], eax ; VA=0052A2BF
+c3_at 0x92b9, 3, mov edx, dword [byte esi + 0x20] ; VA=0052A2C2
+c3_at 0x92bc, 3, lea eax, [byte edi + 0x26] ; VA=0052A2C5
+c3_at 0x92bf, 5, call near 0x51b4dc ; VA=0052A2C8
+c3_at 0x92c4, 4, mov byte [byte edi + 0x31], strict byte 6 ; VA=0052A2CD
+c3_at 0x92c8, 2, mov dl, strict byte 1 ; VA=0052A2D1
+c3_at 0x92ca, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A2D3
+c3_at 0x92cc, 5, call near 0x51b584 ; VA=0052A2D5
+c3_at 0x92d1, 4, mov byte [byte edi + 1], strict byte 3 ; VA=0052A2DA
+c3_at 0x92d5, 4, mov byte [byte edi + 2], strict byte 1 ; VA=0052A2DE
+c3_at 0x92d9, 4, mov byte [byte edi + 3], strict byte 1 ; VA=0052A2E2
+c3_at 0x92dd, 3, lea eax, [byte edi + 0x19] ; VA=0052A2E6
+c3_at 0x92e0, 1, push eax ; VA=0052A2E9
+c3_at 0x92e1, 5, call near 0x522100 ; VA=0052A2EA
+c3_at 0x92e6, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052A2EF
+c3_at 0x92e8, 5, mov edx, strict dword 0x52a344 ; VA=0052A2F1
+c3_at 0x92ed, 5, call near 0x52260c ; VA=0052A2F6
+c3_at 0x92f2, 3, mov dword [byte edi + 0x34], eax ; VA=0052A2FB
+c3_at 0x92f5, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A2FE
+c3_at 0x92f7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A300
+c3_at 0x92f9, 5, call near 0x529208 ; VA=0052A302
+c3_at 0x92fe, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A307
+c3_at 0x9300, 2, je short 0x52a30f ; VA=0052A309
+c3_at 0x9302, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052A30B
+c3_at 0x9306, 3, mov al, byte [byte ebp - 0x41] ; VA=0052A30F
+c3_at 0x9309, 1, pop edi ; VA=0052A312
+c3_at 0x930a, 1, pop esi ; VA=0052A313
+c3_at 0x930b, 1, pop ebx ; VA=0052A314
+c3_at 0x930c, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052A315
+c3_at 0x930e, 1, pop ebp ; VA=0052A317
+c3_at 0x930f, 3, ret 4 ; VA=0052A318
+opaque 0x9312, 0x12971b, 0x31
+c3_at 0x9343, 1, push ebp ; VA=0052A34C
+c3_at 0x9344, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A34D
+c3_at 0x9346, 3, add esp, strict byte -0x3c ; VA=0052A34F
+c3_at 0x9349, 1, push ebx ; VA=0052A352
+c3_at 0x934a, 1, push esi ; VA=0052A353
+c3_at 0x934b, 1, push edi ; VA=0052A354
+c3_at 0x934c, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052A355
+c3_at 0x934e, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052A357
+c3_at 0x9350, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052A359
+c3_at 0x9352, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052A35B
+c3_at 0x9356, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052A35F
+c3_at 0x9358, 2, je short 0x52a3c7 ; VA=0052A361
+c3_at 0x935a, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A363
+c3_at 0x935c, 2, je short 0x52a3c7 ; VA=0052A365
+c3_at 0x935e, 3, lea eax, [byte ebp - 0x39] ; VA=0052A367
+c3_at 0x9361, 5, call near 0x5290bc ; VA=0052A36A
+c3_at 0x9366, 3, lea eax, [byte ebp - 0x39] ; VA=0052A36F
+c3_at 0x9369, 1, push eax ; VA=0052A372
+c3_at 0x936a, 2, push strict byte 0 ; VA=0052A373
+c3_at 0x936c, 2, push strict byte -1 ; VA=0052A375
+c3_at 0x936e, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052A377
+c3_at 0x9370, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052A379
+c3_at 0x9372, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A37B
+c3_at 0x9374, 5, call near 0x52988c ; VA=0052A37D
+c3_at 0x9379, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A382
+c3_at 0x937b, 2, je short 0x52a3c7 ; VA=0052A384
+c3_at 0x937d, 2, mov dl, strict byte 1 ; VA=0052A386
+c3_at 0x937f, 3, lea eax, [byte ebp - 0x20] ; VA=0052A388
+c3_at 0x9382, 5, call near 0x51b584 ; VA=0052A38B
+c3_at 0x9387, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052A390
+c3_at 0x938b, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=0052A394
+c3_at 0x938f, 4, mov byte [byte ebp - 0x1d], strict byte 1 ; VA=0052A398
+c3_at 0x9393, 3, lea eax, [byte ebp - 0x20] ; VA=0052A39C
+c3_at 0x9396, 1, push eax ; VA=0052A39F
+c3_at 0x9397, 5, call near 0x522100 ; VA=0052A3A0
+c3_at 0x939c, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A3A5
+c3_at 0x939f, 5, mov edx, strict dword 0x52a3dc ; VA=0052A3A8
+c3_at 0x93a4, 5, call near 0x52260c ; VA=0052A3AD
+c3_at 0x93a9, 3, mov dword [byte ebp - 5], eax ; VA=0052A3B2
+c3_at 0x93ac, 3, lea edx, [byte ebp - 0x39] ; VA=0052A3B5
+c3_at 0x93af, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A3B8
+c3_at 0x93b1, 5, call near 0x529208 ; VA=0052A3BA
+c3_at 0x93b6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A3BF
+c3_at 0x93b8, 2, je short 0x52a3c7 ; VA=0052A3C1
+c3_at 0x93ba, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052A3C3
+c3_at 0x93be, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052A3C7
+c3_at 0x93c1, 1, pop edi ; VA=0052A3CA
+c3_at 0x93c2, 1, pop esi ; VA=0052A3CB
+c3_at 0x93c3, 1, pop ebx ; VA=0052A3CC
+c3_at 0x93c4, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052A3CD
+c3_at 0x93c6, 1, pop ebp ; VA=0052A3CF
+c3_at 0x93c7, 1, ret ; VA=0052A3D0
+opaque 0x93c8, 0x1297d1, 0x13
+c3_at 0x93db, 1, push ebp ; VA=0052A3E4
+c3_at 0x93dc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A3E5
+c3_at 0x93de, 3, add esp, strict byte -0x44 ; VA=0052A3E7
+c3_at 0x93e1, 1, push ebx ; VA=0052A3EA
+c3_at 0x93e2, 1, push esi ; VA=0052A3EB
+c3_at 0x93e3, 1, push edi ; VA=0052A3EC
+c3_at 0x93e4, 3, mov dword [byte ebp - 0x40], ecx ; VA=0052A3ED
+c3_at 0x93e7, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052A3F0
+c3_at 0x93e9, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052A3F2
+c3_at 0x93eb, 3, mov esi, dword [byte ebp + 8] ; VA=0052A3F4
+c3_at 0x93ee, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052A3F7
+c3_at 0x93f2, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A3FB
+c3_at 0x93f4, 6, je near 0x52a4cb ; VA=0052A3FD
+c3_at 0x93fa, 4, cmp dword [byte ebp - 0x40], strict byte 0 ; VA=0052A403
+c3_at 0x93fe, 6, je near 0x52a4cb ; VA=0052A407
+c3_at 0x9404, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052A40D
+c3_at 0x9406, 6, je near 0x52a4cb ; VA=0052A40F
+c3_at 0x940c, 3, lea eax, [byte ebp - 0x39] ; VA=0052A415
+c3_at 0x940f, 5, call near 0x5290bc ; VA=0052A418
+c3_at 0x9414, 3, lea eax, [byte ebp - 0x39] ; VA=0052A41D
+c3_at 0x9417, 1, push eax ; VA=0052A420
+c3_at 0x9418, 2, push strict byte 0 ; VA=0052A421
+c3_at 0x941a, 2, push strict byte -1 ; VA=0052A423
+c3_at 0x941c, 3, mov ecx, dword [byte ebp - 0x40] ; VA=0052A425
+c3_at 0x941f, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A428
+c3_at 0x9421, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A42A
+c3_at 0x9423, 5, call near 0x52988c ; VA=0052A42C
+c3_at 0x9428, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A431
+c3_at 0x942a, 6, je near 0x52a4cb ; VA=0052A433
+c3_at 0x9430, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A439
+c3_at 0x9432, 5, call near 0x51f21c ; VA=0052A43B
+c3_at 0x9437, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A440
+c3_at 0x9439, 2, je short 0x52a45a ; VA=0052A442
+c3_at 0x943b, 3, mov al, byte [byte ebp - 0x38] ; VA=0052A444
+c3_at 0x943e, 1, push eax ; VA=0052A447
+c3_at 0x943f, 3, lea ecx, [byte ebp - 0x20] ; VA=0052A448
+c3_at 0x9442, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052A44B
+c3_at 0x9444, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A44D
+c3_at 0x9446, 5, call near 0x529294 ; VA=0052A44F
+c3_at 0x944b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A454
+c3_at 0x944d, 2, je short 0x52a4cb ; VA=0052A456
+c3_at 0x944f, 2, jmp short 0x52a4a0 ; VA=0052A458
+c3_at 0x9451, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A45A
+c3_at 0x9453, 5, call near 0x51f254 ; VA=0052A45C
+c3_at 0x9458, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A461
+c3_at 0x945a, 2, je short 0x52a480 ; VA=0052A463
+c3_at 0x945c, 3, lea eax, [byte ebp - 0x20] ; VA=0052A465
+c3_at 0x945f, 1, push eax ; VA=0052A468
+c3_at 0x9460, 2, push strict byte 1 ; VA=0052A469
+c3_at 0x9462, 3, mov al, byte [byte ebp - 0x38] ; VA=0052A46B
+c3_at 0x9465, 1, push eax ; VA=0052A46E
+c3_at 0x9466, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052A46F
+c3_at 0x9468, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052A471
+c3_at 0x946a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A473
+c3_at 0x946c, 5, call near 0x529754 ; VA=0052A475
+c3_at 0x9471, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A47A
+c3_at 0x9473, 2, je short 0x52a4cb ; VA=0052A47C
+c3_at 0x9475, 2, jmp short 0x52a4a0 ; VA=0052A47E
+c3_at 0x9477, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052A480
+c3_at 0x9479, 5, call near 0x51f28c ; VA=0052A482
+c3_at 0x947e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A487
+c3_at 0x9480, 2, je short 0x52a4a0 ; VA=0052A489
+c3_at 0x9482, 2, mov dl, strict byte 3 ; VA=0052A48B
+c3_at 0x9484, 3, lea eax, [byte ebp - 0x20] ; VA=0052A48D
+c3_at 0x9487, 5, call near 0x51b584 ; VA=0052A490
+c3_at 0x948c, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052A495
+c3_at 0x9490, 3, mov dword [byte ebp - 0xc], esi ; VA=0052A499
+c3_at 0x9493, 4, mov byte [byte ebp - 8], strict byte 5 ; VA=0052A49C
+c3_at 0x9497, 3, lea eax, [byte ebp - 0x20] ; VA=0052A4A0
+c3_at 0x949a, 1, push eax ; VA=0052A4A3
+c3_at 0x949b, 5, call near 0x522100 ; VA=0052A4A4
+c3_at 0x94a0, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A4A9
+c3_at 0x94a3, 5, mov edx, strict dword 0x52a4e0 ; VA=0052A4AC
+c3_at 0x94a8, 5, call near 0x52260c ; VA=0052A4B1
+c3_at 0x94ad, 3, mov dword [byte ebp - 5], eax ; VA=0052A4B6
+c3_at 0x94b0, 3, lea edx, [byte ebp - 0x39] ; VA=0052A4B9
+c3_at 0x94b3, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A4BC
+c3_at 0x94b5, 5, call near 0x529208 ; VA=0052A4BE
+c3_at 0x94ba, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A4C3
+c3_at 0x94bc, 2, je short 0x52a4cb ; VA=0052A4C5
+c3_at 0x94be, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052A4C7
+c3_at 0x94c2, 3, mov al, byte [byte ebp - 0x41] ; VA=0052A4CB
+c3_at 0x94c5, 1, pop edi ; VA=0052A4CE
+c3_at 0x94c6, 1, pop esi ; VA=0052A4CF
+c3_at 0x94c7, 1, pop ebx ; VA=0052A4D0
+c3_at 0x94c8, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052A4D1
+c3_at 0x94ca, 1, pop ebp ; VA=0052A4D3
+c3_at 0x94cb, 3, ret 4 ; VA=0052A4D4
+opaque 0x94ce, 0x1298d7, 0x11
+c3_at 0x94df, 1, push ebp ; VA=0052A4E8
+c3_at 0x94e0, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A4E9
+c3_at 0x94e2, 3, add esp, strict byte -0x48 ; VA=0052A4EB
+c3_at 0x94e5, 1, push ebx ; VA=0052A4EE
+c3_at 0x94e6, 1, push esi ; VA=0052A4EF
+c3_at 0x94e7, 1, push edi ; VA=0052A4F0
+c3_at 0x94e8, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052A4F1
+c3_at 0x94ea, 3, mov dword [byte ebp - 0x44], edx ; VA=0052A4F3
+c3_at 0x94ed, 3, mov dword [byte ebp - 0x40], eax ; VA=0052A4F6
+c3_at 0x94f0, 4, mov byte [byte ebp - 0x45], strict byte 0 ; VA=0052A4F9
+c3_at 0x94f4, 4, cmp dword [byte ebp - 0x44], strict byte 0 ; VA=0052A4FD
+c3_at 0x94f8, 6, je near 0x52a8f8 ; VA=0052A501
+c3_at 0x94fe, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052A507
+c3_at 0x9500, 6, je near 0x52a8f8 ; VA=0052A509
+c3_at 0x9506, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A50F
+c3_at 0x9509, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052A512
+c3_at 0x950b, 2, je short 0x52a528 ; VA=0052A514
+c3_at 0x950d, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052A516
+c3_at 0x9511, 2, je short 0x52a528 ; VA=0052A51A
+c3_at 0x9513, 3, mov edx, dword [byte ebp + 8] ; VA=0052A51C
+c3_at 0x9516, 3, cmp eax, dword [byte edx + 0x18] ; VA=0052A51F
+c3_at 0x9519, 6, jne near 0x52a8f8 ; VA=0052A522
+c3_at 0x951f, 3, lea eax, [byte ebp - 0x39] ; VA=0052A528
+c3_at 0x9522, 5, call near 0x5290bc ; VA=0052A52B
+c3_at 0x9527, 2, c3rr 0x33, edi, edi ; xor edi, edi ; VA=0052A530
+c3_at 0x9529, 4, cmp dword [byte ebx + 0x3c], strict byte 0 ; VA=0052A532
+c3_at 0x952d, 2, je short 0x52a561 ; VA=0052A536
+c3_at 0x952f, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A538
+c3_at 0x9532, 5, call near 0x51f2a8 ; VA=0052A53B
+c3_at 0x9537, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A540
+c3_at 0x9539, 2, jne short 0x52a55c ; VA=0052A542
+c3_at 0x953b, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A544
+c3_at 0x953e, 5, call near 0x51f32c ; VA=0052A547
+c3_at 0x9543, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A54C
+c3_at 0x9545, 2, jne short 0x52a55c ; VA=0052A54E
+c3_at 0x9547, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A550
+c3_at 0x954a, 5, call near 0x51f36c ; VA=0052A553
+c3_at 0x954f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A558
+c3_at 0x9551, 2, je short 0x52a561 ; VA=0052A55A
+c3_at 0x9553, 5, mov edi, strict dword 1 ; VA=0052A55C
+c3_at 0x9558, 3, mov eax, dword [byte ebx + 0x10] ; VA=0052A561
+c3_at 0x955b, 6, and eax, dword [dword 0x52a904] ; VA=0052A564
+c3_at 0x9561, 6, mov edx, dword [dword 0x52a908] ; VA=0052A56A
+c3_at 0x9567, 2, c3rr 0x3b, edx, eax ; cmp edx, eax ; VA=0052A570
+c3_at 0x9569, 6, jne near 0x52a749 ; VA=0052A572
+c3_at 0x956f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A578
+c3_at 0x9571, 2, mov edx, dword [eax] ; VA=0052A57A
+c3_at 0x9573, 3, call dword [byte edx + 4] ; VA=0052A57C
+c3_at 0x9576, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052A57F
+c3_at 0x9578, 6, je near 0x52a8f8 ; VA=0052A581
+c3_at 0x957e, 3, lea eax, [byte ebp - 0x39] ; VA=0052A587
+c3_at 0x9581, 5, call near 0x5290bc ; VA=0052A58A
+c3_at 0x9586, 2, mov dl, strict byte 2 ; VA=0052A58F
+c3_at 0x9588, 3, lea eax, [byte ebp - 0x39] ; VA=0052A591
+c3_at 0x958b, 5, call near 0x51b584 ; VA=0052A594
+c3_at 0x9590, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A599
+c3_at 0x9594, 4, mov byte [byte ebp - 0x35], strict byte 1 ; VA=0052A59D
+c3_at 0x9598, 4, mov byte [byte ebp - 0x34], strict byte 5 ; VA=0052A5A1
+c3_at 0x959c, 3, lea eax, [byte ebp - 0x20] ; VA=0052A5A5
+c3_at 0x959f, 1, push eax ; VA=0052A5A8
+c3_at 0x95a0, 5, call near 0x522100 ; VA=0052A5A9
+c3_at 0x95a5, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A5AE
+c3_at 0x95a8, 5, mov edx, strict dword 0x52a914 ; VA=0052A5B1
+c3_at 0x95ad, 5, call near 0x52260c ; VA=0052A5B6
+c3_at 0x95b2, 3, mov dword [byte ebp - 5], eax ; VA=0052A5BB
+c3_at 0x95b5, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052A5BE
+c3_at 0x95b8, 2, mov edx, dword [eax] ; VA=0052A5C1
+c3_at 0x95ba, 3, call dword [byte edx + 4] ; VA=0052A5C3
+c3_at 0x95bd, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A5C6
+c3_at 0x95bf, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A5C8
+c3_at 0x95c1, 2, mov edx, dword [eax] ; VA=0052A5CA
+c3_at 0x95c3, 3, call dword [byte edx + 4] ; VA=0052A5CC
+c3_at 0x95c6, 2, c3rr 0x3b, esi, eax ; cmp esi, eax ; VA=0052A5CF
+c3_at 0x95c8, 2, jl short 0x52a615 ; VA=0052A5D1
+c3_at 0x95ca, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A5D3
+c3_at 0x95cc, 2, mov edx, dword [eax] ; VA=0052A5D5
+c3_at 0x95ce, 3, call dword [byte edx + 4] ; VA=0052A5D7
+c3_at 0x95d1, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A5DA
+c3_at 0x95d3, 1, dec esi ; VA=0052A5DC
+c3_at 0x95d4, 3, cmp esi, strict byte 0 ; VA=0052A5DD
+c3_at 0x95d7, 6, jl near 0x52a749 ; VA=0052A5E0
+c3_at 0x95dd, 4, lea eax, [byte esi + edi + 2] ; VA=0052A5E6
+c3_at 0x95e1, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052A5EA
+c3_at 0x95e3, 3, shl edx, strict byte 2 ; VA=0052A5EC
+c3_at 0x95e6, 3, lea eax, [byte ebp - 0x30] ; VA=0052A5EF
+c3_at 0x95e9, 5, call near 0x51b4dc ; VA=0052A5F2
+c3_at 0x95ee, 3, lea edx, [byte ebp - 0x39] ; VA=0052A5F7
+c3_at 0x95f1, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A5FA
+c3_at 0x95f4, 5, call near 0x529208 ; VA=0052A5FD
+c3_at 0x95f9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A602
+c3_at 0x95fb, 6, je near 0x52a8f8 ; VA=0052A604
+c3_at 0x9601, 1, dec esi ; VA=0052A60A
+c3_at 0x9602, 3, cmp esi, strict byte -1 ; VA=0052A60B
+c3_at 0x9605, 2, jne short 0x52a5e6 ; VA=0052A60E
+c3_at 0x9607, 5, jmp near 0x52a749 ; VA=0052A610
+c3_at 0x960c, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052A615
+c3_at 0x960f, 2, mov edx, dword [eax] ; VA=0052A618
+c3_at 0x9611, 3, call dword [byte edx + 4] ; VA=0052A61A
+c3_at 0x9614, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A61D
+c3_at 0x9616, 1, inc esi ; VA=0052A61F
+c3_at 0x9617, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A620
+c3_at 0x9619, 2, mov edx, dword [eax] ; VA=0052A622
+c3_at 0x961b, 3, call dword [byte edx + 4] ; VA=0052A624
+c3_at 0x961e, 2, c3rr 0x3b, esi, eax ; cmp esi, eax ; VA=0052A627
+c3_at 0x9620, 6, jne near 0x52a8f8 ; VA=0052A629
+c3_at 0x9626, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052A62F
+c3_at 0x9629, 2, mov edx, dword [eax] ; VA=0052A632
+c3_at 0x962b, 3, call dword [byte edx + 4] ; VA=0052A634
+c3_at 0x962e, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A637
+c3_at 0x9630, 1, dec esi ; VA=0052A639
+c3_at 0x9631, 3, cmp esi, strict byte 0 ; VA=0052A63A
+c3_at 0x9634, 2, jl short 0x52a669 ; VA=0052A63D
+c3_at 0x9636, 4, lea eax, [byte esi + edi + 2] ; VA=0052A63F
+c3_at 0x963a, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052A643
+c3_at 0x963c, 3, shl edx, strict byte 2 ; VA=0052A645
+c3_at 0x963f, 3, lea eax, [byte ebp - 0x30] ; VA=0052A648
+c3_at 0x9642, 5, call near 0x51b4dc ; VA=0052A64B
+c3_at 0x9647, 3, lea edx, [byte ebp - 0x39] ; VA=0052A650
+c3_at 0x964a, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A653
+c3_at 0x964d, 5, call near 0x529208 ; VA=0052A656
+c3_at 0x9652, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A65B
+c3_at 0x9654, 6, je near 0x52a8f8 ; VA=0052A65D
+c3_at 0x965a, 1, dec esi ; VA=0052A663
+c3_at 0x965b, 3, cmp esi, strict byte -1 ; VA=0052A664
+c3_at 0x965e, 2, jne short 0x52a63f ; VA=0052A667
+c3_at 0x9660, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A669
+c3_at 0x9662, 2, jne short 0x52a690 ; VA=0052A66B
+c3_at 0x9664, 3, lea eax, [byte ebp - 0x39] ; VA=0052A66D
+c3_at 0x9667, 5, call near 0x5290bc ; VA=0052A670
+c3_at 0x966c, 2, mov dl, strict byte 1 ; VA=0052A675
+c3_at 0x966e, 3, lea eax, [byte ebp - 0x39] ; VA=0052A677
+c3_at 0x9671, 5, call near 0x51b584 ; VA=0052A67A
+c3_at 0x9676, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A67F
+c3_at 0x967a, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052A683
+c3_at 0x967e, 4, mov byte [byte ebp - 0x36], strict byte 5 ; VA=0052A687
+c3_at 0x9682, 5, jmp near 0x52a71d ; VA=0052A68B
+c3_at 0x9687, 3, lea eax, [byte ebp - 0x39] ; VA=0052A690
+c3_at 0x968a, 5, call near 0x5290bc ; VA=0052A693
+c3_at 0x968f, 2, mov dl, strict byte 1 ; VA=0052A698
+c3_at 0x9691, 3, lea eax, [byte ebp - 0x39] ; VA=0052A69A
+c3_at 0x9694, 5, call near 0x51b584 ; VA=0052A69D
+c3_at 0x9699, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A6A2
+c3_at 0x969d, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052A6A6
+c3_at 0x96a1, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052A6AA
+c3_at 0x96a5, 2, mov dl, strict byte 2 ; VA=0052A6AE
+c3_at 0x96a7, 3, lea eax, [byte ebp - 0x20] ; VA=0052A6B0
+c3_at 0x96aa, 5, call near 0x51b584 ; VA=0052A6B3
+c3_at 0x96af, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052A6B8
+c3_at 0x96b3, 4, mov byte [byte ebp - 0x1c], strict byte 1 ; VA=0052A6BC
+c3_at 0x96b7, 4, mov byte [byte ebp - 0x1b], strict byte 5 ; VA=0052A6C0
+c3_at 0x96bb, 2, lea eax, [edi] ; VA=0052A6C4
+c3_at 0x96bd, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052A6C6
+c3_at 0x96bf, 3, shl edx, strict byte 2 ; VA=0052A6C8
+c3_at 0x96c2, 3, lea eax, [byte ebp - 0x30] ; VA=0052A6CB
+c3_at 0x96c5, 5, call near 0x51b4dc ; VA=0052A6CE
+c3_at 0x96ca, 3, lea eax, [byte ebp - 0x20] ; VA=0052A6D3
+c3_at 0x96cd, 1, push eax ; VA=0052A6D6
+c3_at 0x96ce, 5, call near 0x522100 ; VA=0052A6D7
+c3_at 0x96d3, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A6DC
+c3_at 0x96d6, 5, mov edx, strict dword 0x52a924 ; VA=0052A6DF
+c3_at 0x96db, 5, call near 0x52260c ; VA=0052A6E4
+c3_at 0x96e0, 3, mov dword [byte ebp - 5], eax ; VA=0052A6E9
+c3_at 0x96e3, 3, lea edx, [byte ebp - 0x39] ; VA=0052A6EC
+c3_at 0x96e6, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A6EF
+c3_at 0x96e9, 5, call near 0x529208 ; VA=0052A6F2
+c3_at 0x96ee, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A6F7
+c3_at 0x96f0, 6, je near 0x52a8f8 ; VA=0052A6F9
+c3_at 0x96f6, 3, lea eax, [byte ebp - 0x39] ; VA=0052A6FF
+c3_at 0x96f9, 5, call near 0x5290bc ; VA=0052A702
+c3_at 0x96fe, 2, mov dl, strict byte 1 ; VA=0052A707
+c3_at 0x9700, 3, lea eax, [byte ebp - 0x39] ; VA=0052A709
+c3_at 0x9703, 5, call near 0x51b584 ; VA=0052A70C
+c3_at 0x9708, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A711
+c3_at 0x970c, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052A715
+c3_at 0x9710, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052A719
+c3_at 0x9714, 3, lea eax, [byte ebp - 0x20] ; VA=0052A71D
+c3_at 0x9717, 1, push eax ; VA=0052A720
+c3_at 0x9718, 5, call near 0x522100 ; VA=0052A721
+c3_at 0x971d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A726
+c3_at 0x9720, 5, mov edx, strict dword 0x52a914 ; VA=0052A729
+c3_at 0x9725, 5, call near 0x52260c ; VA=0052A72E
+c3_at 0x972a, 3, mov dword [byte ebp - 5], eax ; VA=0052A733
+c3_at 0x972d, 3, lea edx, [byte ebp - 0x39] ; VA=0052A736
+c3_at 0x9730, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A739
+c3_at 0x9733, 5, call near 0x529208 ; VA=0052A73C
+c3_at 0x9738, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A741
+c3_at 0x973a, 6, je near 0x52a8f8 ; VA=0052A743
+c3_at 0x9740, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A749
+c3_at 0x9742, 2, je short 0x52a773 ; VA=0052A74B
+c3_at 0x9744, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052A74D
+c3_at 0x9748, 6, je near 0x52a8f8 ; VA=0052A751
+c3_at 0x974e, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A757
+c3_at 0x9751, 1, push eax ; VA=0052A75A
+c3_at 0x9752, 2, push strict byte 1 ; VA=0052A75B
+c3_at 0x9754, 3, mov ecx, dword [byte ebp + 8] ; VA=0052A75D
+c3_at 0x9757, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052A760
+c3_at 0x975a, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A763
+c3_at 0x975d, 5, call near 0x52a980 ; VA=0052A766
+c3_at 0x9762, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A76B
+c3_at 0x9764, 6, je near 0x52a8f8 ; VA=0052A76D
+c3_at 0x976a, 2, mov dl, strict byte 3 ; VA=0052A773
+c3_at 0x976c, 3, lea eax, [byte ebp - 0x39] ; VA=0052A775
+c3_at 0x976f, 5, call near 0x51b584 ; VA=0052A778
+c3_at 0x9774, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052A77D
+c3_at 0x9778, 3, mov dword [byte ebp - 0x25], ebx ; VA=0052A781
+c3_at 0x977b, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052A784
+c3_at 0x977f, 3, lea eax, [byte ebp - 0x20] ; VA=0052A788
+c3_at 0x9782, 1, push eax ; VA=0052A78B
+c3_at 0x9783, 5, call near 0x522100 ; VA=0052A78C
+c3_at 0x9788, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A791
+c3_at 0x978b, 5, mov edx, strict dword 0x52a930 ; VA=0052A794
+c3_at 0x9790, 5, call near 0x52260c ; VA=0052A799
+c3_at 0x9795, 3, mov dword [byte ebp - 5], eax ; VA=0052A79E
+c3_at 0x9798, 3, lea edx, [byte ebp - 0x39] ; VA=0052A7A1
+c3_at 0x979b, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A7A4
+c3_at 0x979e, 5, call near 0x529208 ; VA=0052A7A7
+c3_at 0x97a3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A7AC
+c3_at 0x97a5, 6, je near 0x52a8f8 ; VA=0052A7AE
+c3_at 0x97ab, 4, cmp dword [byte ebx + 0x3c], strict byte 0 ; VA=0052A7B4
+c3_at 0x97af, 6, je near 0x52a8f4 ; VA=0052A7B8
+c3_at 0x97b5, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052A7BE
+c3_at 0x97b7, 6, jne near 0x52a8f4 ; VA=0052A7C0
+c3_at 0x97bd, 3, lea eax, [byte ebp - 0x39] ; VA=0052A7C6
+c3_at 0x97c0, 5, call near 0x5290bc ; VA=0052A7C9
+c3_at 0x97c5, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052A7CE
+c3_at 0x97c9, 6, je near 0x52a8ae ; VA=0052A7D2
+c3_at 0x97cf, 3, lea eax, [byte ebp - 0x39] ; VA=0052A7D8
+c3_at 0x97d2, 1, push eax ; VA=0052A7DB
+c3_at 0x97d3, 2, push strict byte 1 ; VA=0052A7DC
+c3_at 0x97d5, 2, push strict byte 0 ; VA=0052A7DE
+c3_at 0x97d7, 3, mov ecx, dword [byte ebp + 8] ; VA=0052A7E0
+c3_at 0x97da, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052A7E3
+c3_at 0x97dd, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A7E6
+c3_at 0x97e0, 5, call near 0x52988c ; VA=0052A7E9
+c3_at 0x97e5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A7EE
+c3_at 0x97e7, 6, je near 0x52a8f8 ; VA=0052A7F0
+c3_at 0x97ed, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A7F6
+c3_at 0x97f0, 5, call near 0x51f34c ; VA=0052A7F9
+c3_at 0x97f5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A7FE
+c3_at 0x97f7, 2, je short 0x52a83d ; VA=0052A800
+c3_at 0x97f9, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052A802
+c3_at 0x97fb, 3, lea eax, [byte ebp - 0x20] ; VA=0052A804
+c3_at 0x97fe, 5, call near 0x51b584 ; VA=0052A807
+c3_at 0x9803, 3, lea eax, [byte ebp - 0x20] ; VA=0052A80C
+c3_at 0x9806, 1, push eax ; VA=0052A80F
+c3_at 0x9807, 5, call near 0x522100 ; VA=0052A810
+c3_at 0x980c, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A815
+c3_at 0x980f, 5, mov edx, strict dword 0x52a940 ; VA=0052A818
+c3_at 0x9814, 5, call near 0x52260c ; VA=0052A81D
+c3_at 0x9819, 3, mov dword [byte ebp - 5], eax ; VA=0052A822
+c3_at 0x981c, 3, lea edx, [byte ebp - 0x39] ; VA=0052A825
+c3_at 0x981f, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A828
+c3_at 0x9822, 5, call near 0x529208 ; VA=0052A82B
+c3_at 0x9827, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A830
+c3_at 0x9829, 6, je near 0x52a8f8 ; VA=0052A832
+c3_at 0x982f, 5, jmp near 0x52a8f4 ; VA=0052A838
+c3_at 0x9834, 2, mov dl, strict byte 1 ; VA=0052A83D
+c3_at 0x9836, 3, lea eax, [byte ebp - 0x20] ; VA=0052A83F
+c3_at 0x9839, 5, call near 0x51b584 ; VA=0052A842
+c3_at 0x983e, 3, mov edx, dword [byte ebx + 0x3c] ; VA=0052A847
+c3_at 0x9841, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A84A
+c3_at 0x9844, 5, call near 0x529718 ; VA=0052A84D
+c3_at 0x9849, 3, mov byte [byte ebp - 0x1f], al ; VA=0052A852
+c3_at 0x984c, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=0052A855
+c3_at 0x9850, 4, mov byte [byte ebp - 0x1d], strict byte 0 ; VA=0052A859
+c3_at 0x9854, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A85D
+c3_at 0x9857, 5, call near 0x51f1e8 ; VA=0052A860
+c3_at 0x985c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A865
+c3_at 0x985e, 2, je short 0x52a884 ; VA=0052A867
+c3_at 0x9860, 3, lea eax, [byte ebp - 0x20] ; VA=0052A869
+c3_at 0x9863, 1, push eax ; VA=0052A86C
+c3_at 0x9864, 5, call near 0x522100 ; VA=0052A86D
+c3_at 0x9869, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A872
+c3_at 0x986c, 5, mov edx, strict dword 0x52a958 ; VA=0052A875
+c3_at 0x9871, 5, call near 0x52260c ; VA=0052A87A
+c3_at 0x9876, 3, mov dword [byte ebp - 5], eax ; VA=0052A87F
+c3_at 0x9879, 2, jmp short 0x52a89d ; VA=0052A882
+c3_at 0x987b, 3, lea eax, [byte ebp - 0x20] ; VA=0052A884
+c3_at 0x987e, 1, push eax ; VA=0052A887
+c3_at 0x987f, 5, call near 0x522100 ; VA=0052A888
+c3_at 0x9884, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A88D
+c3_at 0x9887, 5, mov edx, strict dword 0x52a968 ; VA=0052A890
+c3_at 0x988c, 5, call near 0x52260c ; VA=0052A895
+c3_at 0x9891, 3, mov dword [byte ebp - 5], eax ; VA=0052A89A
+c3_at 0x9894, 3, lea edx, [byte ebp - 0x39] ; VA=0052A89D
+c3_at 0x9897, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A8A0
+c3_at 0x989a, 5, call near 0x529208 ; VA=0052A8A3
+c3_at 0x989f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A8A8
+c3_at 0x98a1, 2, je short 0x52a8f8 ; VA=0052A8AA
+c3_at 0x98a3, 2, jmp short 0x52a8f4 ; VA=0052A8AC
+c3_at 0x98a5, 3, mov eax, dword [byte ebx + 0x3c] ; VA=0052A8AE
+c3_at 0x98a8, 5, call near 0x51f34c ; VA=0052A8B1
+c3_at 0x98ad, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A8B6
+c3_at 0x98af, 2, je short 0x52a8f4 ; VA=0052A8B8
+c3_at 0x98b1, 2, mov dl, strict byte 1 ; VA=0052A8BA
+c3_at 0x98b3, 3, lea eax, [byte ebp - 0x39] ; VA=0052A8BC
+c3_at 0x98b6, 5, call near 0x51b584 ; VA=0052A8BF
+c3_at 0x98bb, 4, mov byte [byte ebp - 0x37], strict byte 4 ; VA=0052A8C4
+c3_at 0x98bf, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052A8C8
+c3_at 0x98c3, 3, lea eax, [byte ebp - 0x20] ; VA=0052A8CC
+c3_at 0x98c6, 1, push eax ; VA=0052A8CF
+c3_at 0x98c7, 5, call near 0x522100 ; VA=0052A8D0
+c3_at 0x98cc, 3, lea ecx, [byte ebp - 0x39] ; VA=0052A8D5
+c3_at 0x98cf, 5, mov edx, strict dword 0x52a978 ; VA=0052A8D8
+c3_at 0x98d4, 5, call near 0x52260c ; VA=0052A8DD
+c3_at 0x98d9, 3, mov dword [byte ebp - 5], eax ; VA=0052A8E2
+c3_at 0x98dc, 3, lea edx, [byte ebp - 0x39] ; VA=0052A8E5
+c3_at 0x98df, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052A8E8
+c3_at 0x98e2, 5, call near 0x529208 ; VA=0052A8EB
+c3_at 0x98e7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A8F0
+c3_at 0x98e9, 2, je short 0x52a8f8 ; VA=0052A8F2
+c3_at 0x98eb, 4, mov byte [byte ebp - 0x45], strict byte 1 ; VA=0052A8F4
+c3_at 0x98ef, 3, mov al, byte [byte ebp - 0x45] ; VA=0052A8F8
+c3_at 0x98f2, 1, pop edi ; VA=0052A8FB
+c3_at 0x98f3, 1, pop esi ; VA=0052A8FC
+c3_at 0x98f4, 1, pop ebx ; VA=0052A8FD
+c3_at 0x98f5, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052A8FE
+c3_at 0x98f7, 1, pop ebp ; VA=0052A900
+c3_at 0x98f8, 3, ret 4 ; VA=0052A901
+opaque 0x98fb, 0x129d04, 0x7c
+c3_at 0x9977, 1, push ebp ; VA=0052A980
+c3_at 0x9978, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052A981
+c3_at 0x997a, 3, add esp, strict byte -0x44 ; VA=0052A983
+c3_at 0x997d, 1, push ebx ; VA=0052A986
+c3_at 0x997e, 1, push esi ; VA=0052A987
+c3_at 0x997f, 1, push edi ; VA=0052A988
+c3_at 0x9980, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052A989
+c3_at 0x9982, 3, mov dword [byte ebp - 0x40], edx ; VA=0052A98B
+c3_at 0x9985, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052A98E
+c3_at 0x9987, 3, mov edi, dword [byte ebp + 0xc] ; VA=0052A990
+c3_at 0x998a, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052A993
+c3_at 0x998e, 4, cmp dword [byte ebp - 0x40], strict byte 0 ; VA=0052A997
+c3_at 0x9992, 6, je near 0x52acd5 ; VA=0052A99B
+c3_at 0x9998, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A9A1
+c3_at 0x999a, 5, call near 0x51f270 ; VA=0052A9A3
+c3_at 0x999f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A9A8
+c3_at 0x99a1, 6, je near 0x52acd5 ; VA=0052A9AA
+c3_at 0x99a7, 3, mov edx, dword [byte ebx + 0x18] ; VA=0052A9B0
+c3_at 0x99aa, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A9B3
+c3_at 0x99ac, 2, mov ecx, dword [eax] ; VA=0052A9B5
+c3_at 0x99ae, 3, call dword [byte ecx + 0x28] ; VA=0052A9B7
+c3_at 0x99b1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A9BA
+c3_at 0x99b3, 6, je near 0x52acd5 ; VA=0052A9BC
+c3_at 0x99b9, 4, cmp byte [byte ebp + 8], strict byte 0 ; VA=0052A9C2
+c3_at 0x99bd, 2, je short 0x52a9e0 ; VA=0052A9C6
+c3_at 0x99bf, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A9C8
+c3_at 0x99c1, 5, call near 0x51f254 ; VA=0052A9CA
+c3_at 0x99c6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A9CF
+c3_at 0x99c8, 6, je near 0x52acd5 ; VA=0052A9D1
+c3_at 0x99ce, 3, cmp edi, dword [byte ebx + 0x18] ; VA=0052A9D7
+c3_at 0x99d1, 6, jne near 0x52acd5 ; VA=0052A9DA
+c3_at 0x99d7, 3, lea eax, [byte ebp - 0x39] ; VA=0052A9E0
+c3_at 0x99da, 5, call near 0x5290bc ; VA=0052A9E3
+c3_at 0x99df, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052A9E8
+c3_at 0x99e1, 5, call near 0x51f34c ; VA=0052A9EA
+c3_at 0x99e6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A9EF
+c3_at 0x99e8, 6, je near 0x52aad2 ; VA=0052A9F1
+c3_at 0x99ee, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052A9F7
+c3_at 0x99f0, 5, call near 0x51f4a8 ; VA=0052A9F9
+c3_at 0x99f5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052A9FE
+c3_at 0x99f7, 6, je near 0x52aad2 ; VA=0052AA00
+c3_at 0x99fd, 4, cmp byte [byte ebp + 8], strict byte 0 ; VA=0052AA06
+c3_at 0x9a01, 6, jne near 0x52acd5 ; VA=0052AA0A
+c3_at 0x9a07, 3, lea eax, [byte ebp - 0x39] ; VA=0052AA10
+c3_at 0x9a0a, 1, push eax ; VA=0052AA13
+c3_at 0x9a0b, 2, push strict byte 0 ; VA=0052AA14
+c3_at 0x9a0d, 2, push strict byte 3 ; VA=0052AA16
+c3_at 0x9a0f, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052AA18
+c3_at 0x9a11, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052AA1A
+c3_at 0x9a14, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AA1D
+c3_at 0x9a16, 5, call near 0x529754 ; VA=0052AA1F
+c3_at 0x9a1b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AA24
+c3_at 0x9a1d, 6, je near 0x52acd5 ; VA=0052AA26
+c3_at 0x9a23, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052AA2C
+c3_at 0x9a25, 3, lea eax, [byte ebp - 0x20] ; VA=0052AA2E
+c3_at 0x9a28, 5, call near 0x51b584 ; VA=0052AA31
+c3_at 0x9a2d, 3, lea eax, [byte ebp - 0x20] ; VA=0052AA36
+c3_at 0x9a30, 1, push eax ; VA=0052AA39
+c3_at 0x9a31, 5, call near 0x522100 ; VA=0052AA3A
+c3_at 0x9a36, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AA3F
+c3_at 0x9a39, 5, mov edx, strict dword 0x52acec ; VA=0052AA42
+c3_at 0x9a3e, 5, call near 0x52260c ; VA=0052AA47
+c3_at 0x9a43, 3, mov dword [byte ebp - 5], eax ; VA=0052AA4C
+c3_at 0x9a46, 3, lea edx, [byte ebp - 0x39] ; VA=0052AA4F
+c3_at 0x9a49, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AA52
+c3_at 0x9a4b, 5, call near 0x529208 ; VA=0052AA54
+c3_at 0x9a50, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AA59
+c3_at 0x9a52, 6, je near 0x52acd5 ; VA=0052AA5B
+c3_at 0x9a58, 2, mov dl, strict byte 2 ; VA=0052AA61
+c3_at 0x9a5a, 3, lea eax, [byte ebp - 0x39] ; VA=0052AA63
+c3_at 0x9a5d, 5, call near 0x51b584 ; VA=0052AA66
+c3_at 0x9a62, 4, mov byte [byte ebp - 0x35], strict byte 1 ; VA=0052AA6B
+c3_at 0x9a66, 4, mov byte [byte ebp - 0x34], strict byte 4 ; VA=0052AA6F
+c3_at 0x9a6a, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052AA73
+c3_at 0x9a6e, 3, lea eax, [byte ebp - 0x20] ; VA=0052AA77
+c3_at 0x9a71, 1, push eax ; VA=0052AA7A
+c3_at 0x9a72, 5, call near 0x522100 ; VA=0052AA7B
+c3_at 0x9a77, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AA80
+c3_at 0x9a7a, 5, mov edx, strict dword 0x52acfc ; VA=0052AA83
+c3_at 0x9a7f, 5, call near 0x52260c ; VA=0052AA88
+c3_at 0x9a84, 3, mov dword [byte ebp - 5], eax ; VA=0052AA8D
+c3_at 0x9a87, 3, lea edx, [byte ebp - 0x39] ; VA=0052AA90
+c3_at 0x9a8a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AA93
+c3_at 0x9a8c, 5, call near 0x529208 ; VA=0052AA95
+c3_at 0x9a91, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AA9A
+c3_at 0x9a93, 6, je near 0x52acd5 ; VA=0052AA9C
+c3_at 0x9a99, 3, lea eax, [byte ebp - 0x20] ; VA=0052AAA2
+c3_at 0x9a9c, 1, push eax ; VA=0052AAA5
+c3_at 0x9a9d, 5, call near 0x522100 ; VA=0052AAA6
+c3_at 0x9aa2, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AAAB
+c3_at 0x9aa5, 5, mov edx, strict dword 0x52ad10 ; VA=0052AAAE
+c3_at 0x9aaa, 5, call near 0x52260c ; VA=0052AAB3
+c3_at 0x9aaf, 3, mov dword [byte ebp - 5], eax ; VA=0052AAB8
+c3_at 0x9ab2, 3, lea edx, [byte ebp - 0x39] ; VA=0052AABB
+c3_at 0x9ab5, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AABE
+c3_at 0x9ab7, 5, call near 0x529208 ; VA=0052AAC0
+c3_at 0x9abc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AAC5
+c3_at 0x9abe, 6, je near 0x52acd5 ; VA=0052AAC7
+c3_at 0x9ac4, 5, jmp near 0x52acd1 ; VA=0052AACD
+c3_at 0x9ac9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052AAD2
+c3_at 0x9acb, 5, call near 0x51f21c ; VA=0052AAD4
+c3_at 0x9ad0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AAD9
+c3_at 0x9ad2, 2, je short 0x52aaf8 ; VA=0052AADB
+c3_at 0x9ad4, 2, push strict byte 3 ; VA=0052AADD
+c3_at 0x9ad6, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AADF
+c3_at 0x9ad9, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052AAE2
+c3_at 0x9adb, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AAE4
+c3_at 0x9add, 5, call near 0x529294 ; VA=0052AAE6
+c3_at 0x9ae2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AAEB
+c3_at 0x9ae4, 6, je near 0x52acd5 ; VA=0052AAED
+c3_at 0x9aea, 5, jmp near 0x52acaa ; VA=0052AAF3
+c3_at 0x9aef, 4, cmp byte [byte ebp + 8], strict byte 0 ; VA=0052AAF8
+c3_at 0x9af3, 2, je short 0x52ab74 ; VA=0052AAFC
+c3_at 0x9af5, 3, lea eax, [byte ebp - 0x20] ; VA=0052AAFE
+c3_at 0x9af8, 1, push eax ; VA=0052AB01
+c3_at 0x9af9, 2, push strict byte 0 ; VA=0052AB02
+c3_at 0x9afb, 2, push strict byte 0 ; VA=0052AB04
+c3_at 0x9afd, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052AB06
+c3_at 0x9aff, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052AB08
+c3_at 0x9b02, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AB0B
+c3_at 0x9b04, 5, call near 0x52988c ; VA=0052AB0D
+c3_at 0x9b09, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AB12
+c3_at 0x9b0b, 6, je near 0x52acd5 ; VA=0052AB14
+c3_at 0x9b11, 2, mov dl, strict byte 1 ; VA=0052AB1A
+c3_at 0x9b13, 3, lea eax, [byte ebp - 0x39] ; VA=0052AB1C
+c3_at 0x9b16, 5, call near 0x51b584 ; VA=0052AB1F
+c3_at 0x9b1b, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052AB24
+c3_at 0x9b1f, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052AB28
+c3_at 0x9b23, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052AB2C
+c3_at 0x9b27, 4, cmp dword [byte ebx + 0xc], strict byte 0 ; VA=0052AB30
+c3_at 0x9b2b, 2, jne short 0x52ab65 ; VA=0052AB34
+c3_at 0x9b2d, 4, mov byte [byte ebp - 0x1f], strict byte 3 ; VA=0052AB36
+c3_at 0x9b31, 3, lea eax, [byte ebp - 0x20] ; VA=0052AB3A
+c3_at 0x9b34, 1, push eax ; VA=0052AB3D
+c3_at 0x9b35, 5, call near 0x522100 ; VA=0052AB3E
+c3_at 0x9b3a, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AB43
+c3_at 0x9b3d, 5, mov edx, strict dword 0x52ad28 ; VA=0052AB46
+c3_at 0x9b42, 5, call near 0x52260c ; VA=0052AB4B
+c3_at 0x9b47, 3, mov dword [byte ebp - 5], eax ; VA=0052AB50
+c3_at 0x9b4a, 3, lea edx, [byte ebp - 0x39] ; VA=0052AB53
+c3_at 0x9b4d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AB56
+c3_at 0x9b4f, 5, call near 0x529208 ; VA=0052AB58
+c3_at 0x9b54, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AB5D
+c3_at 0x9b56, 6, je near 0x52acd5 ; VA=0052AB5F
+c3_at 0x9b5c, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052AB65
+c3_at 0x9b5e, 3, lea eax, [byte ebp - 0x20] ; VA=0052AB67
+c3_at 0x9b61, 5, call near 0x51b584 ; VA=0052AB6A
+c3_at 0x9b66, 5, jmp near 0x52acaa ; VA=0052AB6F
+c3_at 0x9b6b, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052AB74
+c3_at 0x9b6d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AB76
+c3_at 0x9b6f, 5, call near 0x529718 ; VA=0052AB78
+c3_at 0x9b74, 1, dec eax ; VA=0052AB7D
+c3_at 0x9b75, 2, sub al, strict byte 3 ; VA=0052AB7E
+c3_at 0x9b77, 2, jae short 0x52abd1 ; VA=0052AB80
+c3_at 0x9b79, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052AB82
+c3_at 0x9b7b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AB84
+c3_at 0x9b7d, 5, call near 0x529718 ; VA=0052AB86
+c3_at 0x9b82, 2, cmp al, strict byte 3 ; VA=0052AB8B
+c3_at 0x9b84, 2, jne short 0x52abb0 ; VA=0052AB8D
+c3_at 0x9b86, 3, lea eax, [byte ebp - 0x39] ; VA=0052AB8F
+c3_at 0x9b89, 1, push eax ; VA=0052AB92
+c3_at 0x9b8a, 2, push strict byte 0 ; VA=0052AB93
+c3_at 0x9b8c, 2, push strict byte 0 ; VA=0052AB95
+c3_at 0x9b8e, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052AB97
+c3_at 0x9b90, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052AB99
+c3_at 0x9b93, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AB9C
+c3_at 0x9b95, 5, call near 0x52988c ; VA=0052AB9E
+c3_at 0x9b9a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ABA3
+c3_at 0x9b9c, 6, je near 0x52acd5 ; VA=0052ABA5
+c3_at 0x9ba2, 5, jmp near 0x52acaa ; VA=0052ABAB
+c3_at 0x9ba7, 3, lea eax, [byte ebp - 0x39] ; VA=0052ABB0
+c3_at 0x9baa, 1, push eax ; VA=0052ABB3
+c3_at 0x9bab, 2, push strict byte 0 ; VA=0052ABB4
+c3_at 0x9bad, 2, push strict byte 3 ; VA=0052ABB6
+c3_at 0x9baf, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052ABB8
+c3_at 0x9bb1, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052ABBA
+c3_at 0x9bb4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ABBD
+c3_at 0x9bb6, 5, call near 0x529754 ; VA=0052ABBF
+c3_at 0x9bbb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ABC4
+c3_at 0x9bbd, 6, je near 0x52acd5 ; VA=0052ABC6
+c3_at 0x9bc3, 5, jmp near 0x52acaa ; VA=0052ABCC
+c3_at 0x9bc8, 3, lea eax, [byte ebp - 0x39] ; VA=0052ABD1
+c3_at 0x9bcb, 1, push eax ; VA=0052ABD4
+c3_at 0x9bcc, 2, push strict byte 0 ; VA=0052ABD5
+c3_at 0x9bce, 2, push strict byte 0 ; VA=0052ABD7
+c3_at 0x9bd0, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052ABD9
+c3_at 0x9bd2, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052ABDB
+c3_at 0x9bd5, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ABDE
+c3_at 0x9bd7, 5, call near 0x52988c ; VA=0052ABE0
+c3_at 0x9bdc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ABE5
+c3_at 0x9bde, 6, je near 0x52acd5 ; VA=0052ABE7
+c3_at 0x9be4, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052ABED
+c3_at 0x9be6, 5, call near 0x51f36c ; VA=0052ABEF
+c3_at 0x9beb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ABF4
+c3_at 0x9bed, 2, je short 0x52ac19 ; VA=0052ABF6
+c3_at 0x9bef, 3, lea eax, [byte ebp - 0x39] ; VA=0052ABF8
+c3_at 0x9bf2, 1, push eax ; VA=0052ABFB
+c3_at 0x9bf3, 2, push strict byte 0 ; VA=0052ABFC
+c3_at 0x9bf5, 2, push strict byte 0 ; VA=0052ABFE
+c3_at 0x9bf7, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052AC00
+c3_at 0x9bf9, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052AC02
+c3_at 0x9bfc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AC05
+c3_at 0x9bfe, 5, call near 0x52988c ; VA=0052AC07
+c3_at 0x9c03, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AC0C
+c3_at 0x9c05, 6, je near 0x52acd5 ; VA=0052AC0E
+c3_at 0x9c0b, 5, jmp near 0x52acaa ; VA=0052AC14
+c3_at 0x9c10, 3, lea eax, [byte ebp - 0x20] ; VA=0052AC19
+c3_at 0x9c13, 1, push eax ; VA=0052AC1C
+c3_at 0x9c14, 5, call near 0x522100 ; VA=0052AC1D
+c3_at 0x9c19, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AC22
+c3_at 0x9c1c, 5, mov edx, strict dword 0x52acec ; VA=0052AC25
+c3_at 0x9c21, 5, call near 0x52260c ; VA=0052AC2A
+c3_at 0x9c26, 3, mov dword [byte ebp - 5], eax ; VA=0052AC2F
+c3_at 0x9c29, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AC32
+c3_at 0x9c2b, 2, mov edx, dword [eax] ; VA=0052AC34
+c3_at 0x9c2d, 3, call dword [byte edx + 8] ; VA=0052AC36
+c3_at 0x9c30, 3, cmp eax, strict byte 4 ; VA=0052AC39
+c3_at 0x9c33, 2, jle short 0x52acaa ; VA=0052AC3C
+c3_at 0x9c35, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AC3E
+c3_at 0x9c37, 2, mov edx, dword [eax] ; VA=0052AC40
+c3_at 0x9c39, 3, call dword [byte edx + 8] ; VA=0052AC42
+c3_at 0x9c3c, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052AC45
+c3_at 0x9c3e, 2, jns short 0x52ac4c ; VA=0052AC47
+c3_at 0x9c40, 3, add eax, strict byte 3 ; VA=0052AC49
+c3_at 0x9c43, 3, sar eax, strict byte 2 ; VA=0052AC4C
+c3_at 0x9c46, 1, dec eax ; VA=0052AC4F
+c3_at 0x9c47, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052AC50
+c3_at 0x9c49, 3, shl ebx, strict byte 2 ; VA=0052AC52
+c3_at 0x9c4c, 3, lea eax, [byte ebp - 0x30] ; VA=0052AC55
+c3_at 0x9c4f, 5, call near 0x51b4ec ; VA=0052AC58
+c3_at 0x9c54, 2, c3rr 0x03, ebx, eax ; add ebx, eax ; VA=0052AC5D
+c3_at 0x9c56, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052AC5F
+c3_at 0x9c58, 3, lea eax, [byte ebp - 0x30] ; VA=0052AC61
+c3_at 0x9c5b, 5, call near 0x51b4dc ; VA=0052AC64
+c3_at 0x9c60, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AC69
+c3_at 0x9c62, 2, mov edx, dword [eax] ; VA=0052AC6B
+c3_at 0x9c64, 3, call dword [byte edx + 8] ; VA=0052AC6D
+c3_at 0x9c67, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052AC70
+c3_at 0x9c69, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052AC72
+c3_at 0x9c6b, 2, jns short 0x52ac79 ; VA=0052AC74
+c3_at 0x9c6d, 3, add ebx, strict byte 3 ; VA=0052AC76
+c3_at 0x9c70, 3, sar ebx, strict byte 2 ; VA=0052AC79
+c3_at 0x9c73, 1, dec ebx ; VA=0052AC7C
+c3_at 0x9c74, 3, cmp ebx, strict byte 1 ; VA=0052AC7D
+c3_at 0x9c77, 2, jl short 0x52acaa ; VA=0052AC80
+c3_at 0x9c79, 3, lea edx, [byte ebp - 0x39] ; VA=0052AC82
+c3_at 0x9c7c, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AC85
+c3_at 0x9c7e, 5, call near 0x529208 ; VA=0052AC87
+c3_at 0x9c83, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AC8C
+c3_at 0x9c85, 2, je short 0x52acd5 ; VA=0052AC8E
+c3_at 0x9c87, 3, lea eax, [byte ebp - 0x30] ; VA=0052AC90
+c3_at 0x9c8a, 5, call near 0x51b4ec ; VA=0052AC93
+c3_at 0x9c8f, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052AC98
+c3_at 0x9c91, 3, sub edx, strict byte 4 ; VA=0052AC9A
+c3_at 0x9c94, 3, lea eax, [byte ebp - 0x30] ; VA=0052AC9D
+c3_at 0x9c97, 5, call near 0x51b4dc ; VA=0052ACA0
+c3_at 0x9c9c, 1, dec ebx ; VA=0052ACA5
+c3_at 0x9c9d, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052ACA6
+c3_at 0x9c9f, 2, jne short 0x52ac82 ; VA=0052ACA8
+c3_at 0x9ca1, 3, lea eax, [byte ebp - 0x20] ; VA=0052ACAA
+c3_at 0x9ca4, 1, push eax ; VA=0052ACAD
+c3_at 0x9ca5, 5, call near 0x522100 ; VA=0052ACAE
+c3_at 0x9caa, 3, lea ecx, [byte ebp - 0x39] ; VA=0052ACB3
+c3_at 0x9cad, 5, mov edx, strict dword 0x52acec ; VA=0052ACB6
+c3_at 0x9cb2, 5, call near 0x52260c ; VA=0052ACBB
+c3_at 0x9cb7, 3, mov dword [byte ebp - 5], eax ; VA=0052ACC0
+c3_at 0x9cba, 3, lea edx, [byte ebp - 0x39] ; VA=0052ACC3
+c3_at 0x9cbd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ACC6
+c3_at 0x9cbf, 5, call near 0x529208 ; VA=0052ACC8
+c3_at 0x9cc4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ACCD
+c3_at 0x9cc6, 2, je short 0x52acd5 ; VA=0052ACCF
+c3_at 0x9cc8, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052ACD1
+c3_at 0x9ccc, 3, mov al, byte [byte ebp - 0x41] ; VA=0052ACD5
+c3_at 0x9ccf, 1, pop edi ; VA=0052ACD8
+c3_at 0x9cd0, 1, pop esi ; VA=0052ACD9
+c3_at 0x9cd1, 1, pop ebx ; VA=0052ACDA
+c3_at 0x9cd2, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052ACDB
+c3_at 0x9cd4, 1, pop ebp ; VA=0052ACDD
+c3_at 0x9cd5, 3, ret 8 ; VA=0052ACDE
+opaque 0x9cd8, 0x12a0e1, 0x4b
+c3_at 0x9d23, 1, push ebp ; VA=0052AD2C
+c3_at 0x9d24, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052AD2D
+c3_at 0x9d26, 3, add esp, strict byte -0x44 ; VA=0052AD2F
+c3_at 0x9d29, 1, push ebx ; VA=0052AD32
+c3_at 0x9d2a, 1, push esi ; VA=0052AD33
+c3_at 0x9d2b, 1, push edi ; VA=0052AD34
+c3_at 0x9d2c, 3, mov byte [byte ebp - 0x41], cl ; VA=0052AD35
+c3_at 0x9d2f, 3, mov dword [byte ebp - 0x40], edx ; VA=0052AD38
+c3_at 0x9d32, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052AD3B
+c3_at 0x9d34, 3, lea esi, [byte ebp - 0x39] ; VA=0052AD3D
+c3_at 0x9d37, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052AD40
+c3_at 0x9d39, 4, cmp dword [byte ebp - 0x40], strict byte 0 ; VA=0052AD42
+c3_at 0x9d3d, 6, je near 0x52aeb6 ; VA=0052AD46
+c3_at 0x9d43, 4, cmp byte [byte ebp - 0x41], strict byte 0 ; VA=0052AD4C
+c3_at 0x9d47, 6, jne near 0x52aeb4 ; VA=0052AD50
+c3_at 0x9d4d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AD56
+c3_at 0x9d4f, 5, call near 0x5290bc ; VA=0052AD58
+c3_at 0x9d54, 2, mov dl, strict byte 3 ; VA=0052AD5D
+c3_at 0x9d56, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AD5F
+c3_at 0x9d58, 5, call near 0x51b584 ; VA=0052AD61
+c3_at 0x9d5d, 4, mov byte [byte esi + 1], strict byte 3 ; VA=0052AD66
+c3_at 0x9d61, 3, lea eax, [byte esi + 0xd] ; VA=0052AD6A
+c3_at 0x9d64, 3, mov edx, dword [byte ebp + 8] ; VA=0052AD6D
+c3_at 0x9d67, 5, call near 0x51b4dc ; VA=0052AD70
+c3_at 0x9d6c, 3, lea eax, [byte esi + 0x19] ; VA=0052AD75
+c3_at 0x9d6f, 1, push eax ; VA=0052AD78
+c3_at 0x9d70, 5, call near 0x522100 ; VA=0052AD79
+c3_at 0x9d75, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052AD7E
+c3_at 0x9d77, 5, mov edx, strict dword 0x52aecc ; VA=0052AD80
+c3_at 0x9d7c, 5, call near 0x52260c ; VA=0052AD85
+c3_at 0x9d81, 3, mov dword [byte esi + 0x34], eax ; VA=0052AD8A
+c3_at 0x9d84, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052AD8D
+c3_at 0x9d86, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AD8F
+c3_at 0x9d88, 5, call near 0x529208 ; VA=0052AD91
+c3_at 0x9d8d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AD96
+c3_at 0x9d8f, 6, je near 0x52aeb6 ; VA=0052AD98
+c3_at 0x9d95, 2, mov dl, strict byte 3 ; VA=0052AD9E
+c3_at 0x9d97, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ADA0
+c3_at 0x9d99, 5, call near 0x51b584 ; VA=0052ADA2
+c3_at 0x9d9e, 4, mov byte [byte esi + 1], strict byte 3 ; VA=0052ADA7
+c3_at 0x9da2, 3, lea eax, [byte esi + 0xd] ; VA=0052ADAB
+c3_at 0x9da5, 3, mov edx, dword [byte ebp + 0xc] ; VA=0052ADAE
+c3_at 0x9da8, 5, call near 0x51b4dc ; VA=0052ADB1
+c3_at 0x9dad, 3, lea eax, [byte esi + 0x19] ; VA=0052ADB6
+c3_at 0x9db0, 1, push eax ; VA=0052ADB9
+c3_at 0x9db1, 5, call near 0x522100 ; VA=0052ADBA
+c3_at 0x9db6, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052ADBF
+c3_at 0x9db8, 5, mov edx, strict dword 0x52aecc ; VA=0052ADC1
+c3_at 0x9dbd, 5, call near 0x52260c ; VA=0052ADC6
+c3_at 0x9dc2, 3, mov dword [byte esi + 0x34], eax ; VA=0052ADCB
+c3_at 0x9dc5, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052ADCE
+c3_at 0x9dc7, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052ADD0
+c3_at 0x9dc9, 5, call near 0x529208 ; VA=0052ADD2
+c3_at 0x9dce, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ADD7
+c3_at 0x9dd0, 6, je near 0x52aeb6 ; VA=0052ADD9
+c3_at 0x9dd6, 2, mov dl, strict byte 1 ; VA=0052ADDF
+c3_at 0x9dd8, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ADE1
+c3_at 0x9dda, 5, call near 0x51b584 ; VA=0052ADE3
+c3_at 0x9ddf, 4, mov byte [byte esi + 1], strict byte 3 ; VA=0052ADE8
+c3_at 0x9de3, 4, mov byte [byte esi + 2], strict byte 1 ; VA=0052ADEC
+c3_at 0x9de7, 4, mov byte [byte esi + 3], strict byte 5 ; VA=0052ADF0
+c3_at 0x9deb, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052ADF4
+c3_at 0x9ded, 3, lea eax, [byte esi + 0x19] ; VA=0052ADF6
+c3_at 0x9df0, 5, call near 0x51b584 ; VA=0052ADF9
+c3_at 0x9df5, 3, lea eax, [byte esi + 0x19] ; VA=0052ADFE
+c3_at 0x9df8, 1, push eax ; VA=0052AE01
+c3_at 0x9df9, 5, call near 0x522100 ; VA=0052AE02
+c3_at 0x9dfe, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052AE07
+c3_at 0x9e00, 5, mov edx, strict dword 0x52aecc ; VA=0052AE09
+c3_at 0x9e05, 5, call near 0x52260c ; VA=0052AE0E
+c3_at 0x9e0a, 3, mov dword [byte esi + 0x34], eax ; VA=0052AE13
+c3_at 0x9e0d, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052AE16
+c3_at 0x9e0f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AE18
+c3_at 0x9e11, 5, call near 0x529208 ; VA=0052AE1A
+c3_at 0x9e16, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AE1F
+c3_at 0x9e18, 6, je near 0x52aeb6 ; VA=0052AE21
+c3_at 0x9e1e, 2, mov dl, strict byte 3 ; VA=0052AE27
+c3_at 0x9e20, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AE29
+c3_at 0x9e22, 5, call near 0x51b584 ; VA=0052AE2B
+c3_at 0x9e27, 4, mov byte [byte esi + 1], strict byte 3 ; VA=0052AE30
+c3_at 0x9e2b, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052AE34
+c3_at 0x9e2e, 3, mov edx, dword [byte eax + 0x68] ; VA=0052AE37
+c3_at 0x9e31, 3, lea eax, [byte esi + 0xd] ; VA=0052AE3A
+c3_at 0x9e34, 5, call near 0x51b4dc ; VA=0052AE3D
+c3_at 0x9e39, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052AE42
+c3_at 0x9e3b, 3, lea eax, [byte esi + 0x19] ; VA=0052AE44
+c3_at 0x9e3e, 5, call near 0x51b584 ; VA=0052AE47
+c3_at 0x9e43, 3, lea eax, [byte esi + 0x19] ; VA=0052AE4C
+c3_at 0x9e46, 1, push eax ; VA=0052AE4F
+c3_at 0x9e47, 5, call near 0x522100 ; VA=0052AE50
+c3_at 0x9e4c, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052AE55
+c3_at 0x9e4e, 5, mov edx, strict dword 0x52aecc ; VA=0052AE57
+c3_at 0x9e53, 5, call near 0x52260c ; VA=0052AE5C
+c3_at 0x9e58, 3, mov dword [byte esi + 0x34], eax ; VA=0052AE61
+c3_at 0x9e5b, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052AE64
+c3_at 0x9e5d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AE66
+c3_at 0x9e5f, 5, call near 0x529208 ; VA=0052AE68
+c3_at 0x9e64, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AE6D
+c3_at 0x9e66, 2, je short 0x52aeb6 ; VA=0052AE6F
+c3_at 0x9e68, 2, mov dl, strict byte 3 ; VA=0052AE71
+c3_at 0x9e6a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AE73
+c3_at 0x9e6c, 5, call near 0x51b584 ; VA=0052AE75
+c3_at 0x9e71, 4, mov byte [byte esi + 1], strict byte 3 ; VA=0052AE7A
+c3_at 0x9e75, 5, mov edx, strict dword 0x51d010 ; VA=0052AE7E
+c3_at 0x9e7a, 3, lea eax, [byte esi + 0xd] ; VA=0052AE83
+c3_at 0x9e7d, 5, call near 0x51b4dc ; VA=0052AE86
+c3_at 0x9e82, 4, mov byte [byte esi + 0x18], strict byte 1 ; VA=0052AE8B
+c3_at 0x9e86, 3, lea eax, [byte esi + 0x19] ; VA=0052AE8F
+c3_at 0x9e89, 1, push eax ; VA=0052AE92
+c3_at 0x9e8a, 5, call near 0x522100 ; VA=0052AE93
+c3_at 0x9e8f, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052AE98
+c3_at 0x9e91, 5, mov edx, strict dword 0x52aedc ; VA=0052AE9A
+c3_at 0x9e96, 5, call near 0x52260c ; VA=0052AE9F
+c3_at 0x9e9b, 3, mov dword [byte esi + 0x34], eax ; VA=0052AEA4
+c3_at 0x9e9e, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052AEA7
+c3_at 0x9ea0, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052AEA9
+c3_at 0x9ea2, 5, call near 0x529208 ; VA=0052AEAB
+c3_at 0x9ea7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AEB0
+c3_at 0x9ea9, 2, je short 0x52aeb6 ; VA=0052AEB2
+c3_at 0x9eab, 2, mov bl, strict byte 1 ; VA=0052AEB4
+c3_at 0x9ead, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052AEB6
+c3_at 0x9eaf, 1, pop edi ; VA=0052AEB8
+c3_at 0x9eb0, 1, pop esi ; VA=0052AEB9
+c3_at 0x9eb1, 1, pop ebx ; VA=0052AEBA
+c3_at 0x9eb2, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052AEBB
+c3_at 0x9eb4, 1, pop ebp ; VA=0052AEBD
+c3_at 0x9eb5, 3, ret 8 ; VA=0052AEBE
+opaque 0x9eb8, 0x12a2c1, 0x23
+c3_at 0x9edb, 1, push ebp ; VA=0052AEE4
+c3_at 0x9edc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052AEE5
+c3_at 0x9ede, 3, add esp, strict byte -0x40 ; VA=0052AEE7
+c3_at 0x9ee1, 1, push ebx ; VA=0052AEEA
+c3_at 0x9ee2, 1, push esi ; VA=0052AEEB
+c3_at 0x9ee3, 3, mov dword [byte ebp - 0x40], edx ; VA=0052AEEC
+c3_at 0x9ee6, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052AEEF
+c3_at 0x9ee8, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052AEF1
+c3_at 0x9eea, 2, c3rr 0x84, cl, cl ; test cl, cl ; VA=0052AEF3
+c3_at 0x9eec, 6, je near 0x52afe1 ; VA=0052AEF5
+c3_at 0x9ef2, 3, lea eax, [byte ebp - 0x39] ; VA=0052AEFB
+c3_at 0x9ef5, 5, call near 0x5290bc ; VA=0052AEFE
+c3_at 0x9efa, 2, mov dl, strict byte 1 ; VA=0052AF03
+c3_at 0x9efc, 3, lea eax, [byte ebp - 0x39] ; VA=0052AF05
+c3_at 0x9eff, 5, call near 0x51b584 ; VA=0052AF08
+c3_at 0x9f04, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052AF0D
+c3_at 0x9f08, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052AF11
+c3_at 0x9f0c, 4, mov byte [byte ebp - 0x36], strict byte 5 ; VA=0052AF15
+c3_at 0x9f10, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052AF19
+c3_at 0x9f12, 3, lea eax, [byte ebp - 0x20] ; VA=0052AF1B
+c3_at 0x9f15, 5, call near 0x51b584 ; VA=0052AF1E
+c3_at 0x9f1a, 3, lea eax, [byte ebp - 0x20] ; VA=0052AF23
+c3_at 0x9f1d, 1, push eax ; VA=0052AF26
+c3_at 0x9f1e, 5, call near 0x522100 ; VA=0052AF27
+c3_at 0x9f23, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AF2C
+c3_at 0x9f26, 5, mov edx, strict dword 0x52aff4 ; VA=0052AF2F
+c3_at 0x9f2b, 5, call near 0x52260c ; VA=0052AF34
+c3_at 0x9f30, 3, mov dword [byte ebp - 5], eax ; VA=0052AF39
+c3_at 0x9f33, 3, lea edx, [byte ebp - 0x39] ; VA=0052AF3C
+c3_at 0x9f36, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AF3F
+c3_at 0x9f38, 5, call near 0x529208 ; VA=0052AF41
+c3_at 0x9f3d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AF46
+c3_at 0x9f3f, 6, je near 0x52afe3 ; VA=0052AF48
+c3_at 0x9f45, 2, mov dl, strict byte 3 ; VA=0052AF4E
+c3_at 0x9f47, 3, lea eax, [byte ebp - 0x39] ; VA=0052AF50
+c3_at 0x9f4a, 5, call near 0x51b584 ; VA=0052AF53
+c3_at 0x9f4f, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052AF58
+c3_at 0x9f53, 3, mov eax, dword [byte ebp - 0x40] ; VA=0052AF5C
+c3_at 0x9f56, 3, mov edx, dword [byte eax + 0x68] ; VA=0052AF5F
+c3_at 0x9f59, 3, lea eax, [byte ebp - 0x2c] ; VA=0052AF62
+c3_at 0x9f5c, 5, call near 0x51b4dc ; VA=0052AF65
+c3_at 0x9f61, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052AF6A
+c3_at 0x9f63, 3, lea eax, [byte ebp - 0x20] ; VA=0052AF6C
+c3_at 0x9f66, 5, call near 0x51b584 ; VA=0052AF6F
+c3_at 0x9f6b, 3, lea eax, [byte ebp - 0x20] ; VA=0052AF74
+c3_at 0x9f6e, 1, push eax ; VA=0052AF77
+c3_at 0x9f6f, 5, call near 0x522100 ; VA=0052AF78
+c3_at 0x9f74, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AF7D
+c3_at 0x9f77, 5, mov edx, strict dword 0x52aff4 ; VA=0052AF80
+c3_at 0x9f7c, 5, call near 0x52260c ; VA=0052AF85
+c3_at 0x9f81, 3, mov dword [byte ebp - 5], eax ; VA=0052AF8A
+c3_at 0x9f84, 3, lea edx, [byte ebp - 0x39] ; VA=0052AF8D
+c3_at 0x9f87, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AF90
+c3_at 0x9f89, 5, call near 0x529208 ; VA=0052AF92
+c3_at 0x9f8e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AF97
+c3_at 0x9f90, 2, je short 0x52afe3 ; VA=0052AF99
+c3_at 0x9f92, 2, mov dl, strict byte 3 ; VA=0052AF9B
+c3_at 0x9f94, 3, lea eax, [byte ebp - 0x39] ; VA=0052AF9D
+c3_at 0x9f97, 5, call near 0x51b584 ; VA=0052AFA0
+c3_at 0x9f9c, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052AFA5
+c3_at 0x9fa0, 5, mov edx, strict dword 0x51d0c4 ; VA=0052AFA9
+c3_at 0x9fa5, 3, lea eax, [byte ebp - 0x2c] ; VA=0052AFAE
+c3_at 0x9fa8, 5, call near 0x51b4dc ; VA=0052AFB1
+c3_at 0x9fad, 4, mov byte [byte ebp - 0x21], strict byte 1 ; VA=0052AFB6
+c3_at 0x9fb1, 3, lea eax, [byte ebp - 0x20] ; VA=0052AFBA
+c3_at 0x9fb4, 1, push eax ; VA=0052AFBD
+c3_at 0x9fb5, 5, call near 0x522100 ; VA=0052AFBE
+c3_at 0x9fba, 3, lea ecx, [byte ebp - 0x39] ; VA=0052AFC3
+c3_at 0x9fbd, 5, mov edx, strict dword 0x52b004 ; VA=0052AFC6
+c3_at 0x9fc2, 5, call near 0x52260c ; VA=0052AFCB
+c3_at 0x9fc7, 3, mov dword [byte ebp - 5], eax ; VA=0052AFD0
+c3_at 0x9fca, 3, lea edx, [byte ebp - 0x39] ; VA=0052AFD3
+c3_at 0x9fcd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052AFD6
+c3_at 0x9fcf, 5, call near 0x529208 ; VA=0052AFD8
+c3_at 0x9fd4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052AFDD
+c3_at 0x9fd6, 2, je short 0x52afe3 ; VA=0052AFDF
+c3_at 0x9fd8, 2, mov bl, strict byte 1 ; VA=0052AFE1
+c3_at 0x9fda, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052AFE3
+c3_at 0x9fdc, 1, pop esi ; VA=0052AFE5
+c3_at 0x9fdd, 1, pop ebx ; VA=0052AFE6
+c3_at 0x9fde, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052AFE7
+c3_at 0x9fe0, 1, pop ebp ; VA=0052AFE9
+c3_at 0x9fe1, 1, ret ; VA=0052AFEA
+opaque 0x9fe2, 0x12a3eb, 0x21
+c3_at 0xa003, 1, push ebp ; VA=0052B00C
+c3_at 0xa004, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052B00D
+c3_at 0xa006, 3, add esp, strict byte -0x3c ; VA=0052B00F
+c3_at 0xa009, 1, push ebx ; VA=0052B012
+c3_at 0xa00a, 1, push esi ; VA=0052B013
+c3_at 0xa00b, 1, push edi ; VA=0052B014
+c3_at 0xa00c, 3, mov byte [byte ebp - 0x3a], cl ; VA=0052B015
+c3_at 0xa00f, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052B018
+c3_at 0xa011, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052B01A
+c3_at 0xa013, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052B01C
+c3_at 0xa015, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052B01E
+c3_at 0xa017, 6, je near 0x52b215 ; VA=0052B020
+c3_at 0xa01d, 3, mov eax, dword [byte edi + 8] ; VA=0052B026
+c3_at 0xa020, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052B029
+c3_at 0xa022, 2, jle short 0x52b03a ; VA=0052B02B
+c3_at 0xa024, 3, imul eax, eax, strict byte 0x39 ; VA=0052B02D
+c3_at 0xa027, 3, mov edx, dword [byte edi + 4] ; VA=0052B030
+c3_at 0xa02a, 5, cmp byte [byte edx + eax - 1], strict byte 1 ; VA=0052B033
+c3_at 0xa02f, 2, je short 0x52b04e ; VA=0052B038
+c3_at 0xa031, 4, cmp dword [byte edi + 8], strict byte 1 ; VA=0052B03A
+c3_at 0xa035, 2, jle short 0x52b055 ; VA=0052B03E
+c3_at 0xa037, 4, imul eax, dword [byte edi + 8], strict byte 0x39 ; VA=0052B040
+c3_at 0xa03b, 3, mov edx, dword [byte edi + 4] ; VA=0052B044
+c3_at 0xa03e, 5, cmp byte [byte edx + eax - 0x3a], strict byte 1 ; VA=0052B047
+c3_at 0xa043, 2, jne short 0x52b055 ; VA=0052B04C
+c3_at 0xa045, 2, mov bl, strict byte 1 ; VA=0052B04E
+c3_at 0xa047, 5, jmp near 0x52b215 ; VA=0052B050
+c3_at 0xa04c, 4, cmp byte [byte ebp - 0x3a], strict byte 0 ; VA=0052B055
+c3_at 0xa050, 6, je near 0x52b14a ; VA=0052B059
+c3_at 0xa056, 3, lea eax, [byte ebp - 0x39] ; VA=0052B05F
+c3_at 0xa059, 5, call near 0x5290bc ; VA=0052B062
+c3_at 0xa05e, 2, mov dl, strict byte 1 ; VA=0052B067
+c3_at 0xa060, 3, lea eax, [byte ebp - 0x39] ; VA=0052B069
+c3_at 0xa063, 5, call near 0x51b584 ; VA=0052B06C
+c3_at 0xa068, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052B071
+c3_at 0xa06c, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052B075
+c3_at 0xa070, 4, mov byte [byte ebp - 0x36], strict byte 5 ; VA=0052B079
+c3_at 0xa074, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052B07D
+c3_at 0xa076, 3, lea eax, [byte ebp - 0x20] ; VA=0052B07F
+c3_at 0xa079, 5, call near 0x51b584 ; VA=0052B082
+c3_at 0xa07e, 3, lea eax, [byte ebp - 0x20] ; VA=0052B087
+c3_at 0xa081, 1, push eax ; VA=0052B08A
+c3_at 0xa082, 5, call near 0x522100 ; VA=0052B08B
+c3_at 0xa087, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B090
+c3_at 0xa08a, 5, mov edx, strict dword 0x52b228 ; VA=0052B093
+c3_at 0xa08f, 5, call near 0x52260c ; VA=0052B098
+c3_at 0xa094, 3, mov dword [byte ebp - 5], eax ; VA=0052B09D
+c3_at 0xa097, 3, lea edx, [byte ebp - 0x39] ; VA=0052B0A0
+c3_at 0xa09a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B0A3
+c3_at 0xa09c, 5, call near 0x529208 ; VA=0052B0A5
+c3_at 0xa0a1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B0AA
+c3_at 0xa0a3, 6, je near 0x52b215 ; VA=0052B0AC
+c3_at 0xa0a9, 2, mov dl, strict byte 3 ; VA=0052B0B2
+c3_at 0xa0ab, 3, lea eax, [byte ebp - 0x39] ; VA=0052B0B4
+c3_at 0xa0ae, 5, call near 0x51b584 ; VA=0052B0B7
+c3_at 0xa0b3, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052B0BC
+c3_at 0xa0b7, 3, lea eax, [byte ebp - 0x2c] ; VA=0052B0C0
+c3_at 0xa0ba, 3, mov edx, dword [byte esi + 0x68] ; VA=0052B0C3
+c3_at 0xa0bd, 5, call near 0x51b4dc ; VA=0052B0C6
+c3_at 0xa0c2, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052B0CB
+c3_at 0xa0c4, 3, lea eax, [byte ebp - 0x20] ; VA=0052B0CD
+c3_at 0xa0c7, 5, call near 0x51b584 ; VA=0052B0D0
+c3_at 0xa0cc, 3, lea eax, [byte ebp - 0x20] ; VA=0052B0D5
+c3_at 0xa0cf, 1, push eax ; VA=0052B0D8
+c3_at 0xa0d0, 5, call near 0x522100 ; VA=0052B0D9
+c3_at 0xa0d5, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B0DE
+c3_at 0xa0d8, 5, mov edx, strict dword 0x52b228 ; VA=0052B0E1
+c3_at 0xa0dd, 5, call near 0x52260c ; VA=0052B0E6
+c3_at 0xa0e2, 3, mov dword [byte ebp - 5], eax ; VA=0052B0EB
+c3_at 0xa0e5, 3, lea edx, [byte ebp - 0x39] ; VA=0052B0EE
+c3_at 0xa0e8, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B0F1
+c3_at 0xa0ea, 5, call near 0x529208 ; VA=0052B0F3
+c3_at 0xa0ef, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B0F8
+c3_at 0xa0f1, 6, je near 0x52b215 ; VA=0052B0FA
+c3_at 0xa0f7, 2, mov dl, strict byte 3 ; VA=0052B100
+c3_at 0xa0f9, 3, lea eax, [byte ebp - 0x39] ; VA=0052B102
+c3_at 0xa0fc, 5, call near 0x51b584 ; VA=0052B105
+c3_at 0xa101, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052B10A
+c3_at 0xa105, 5, mov edx, strict dword 0x51d174 ; VA=0052B10E
+c3_at 0xa10a, 3, lea eax, [byte ebp - 0x2c] ; VA=0052B113
+c3_at 0xa10d, 5, call near 0x51b4dc ; VA=0052B116
+c3_at 0xa112, 4, mov byte [byte ebp - 0x21], strict byte 1 ; VA=0052B11B
+c3_at 0xa116, 3, lea eax, [byte ebp - 0x20] ; VA=0052B11F
+c3_at 0xa119, 1, push eax ; VA=0052B122
+c3_at 0xa11a, 5, call near 0x522100 ; VA=0052B123
+c3_at 0xa11f, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B128
+c3_at 0xa122, 5, mov edx, strict dword 0x52b238 ; VA=0052B12B
+c3_at 0xa127, 5, call near 0x52260c ; VA=0052B130
+c3_at 0xa12c, 3, mov dword [byte ebp - 5], eax ; VA=0052B135
+c3_at 0xa12f, 3, lea edx, [byte ebp - 0x39] ; VA=0052B138
+c3_at 0xa132, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B13B
+c3_at 0xa134, 5, call near 0x529208 ; VA=0052B13D
+c3_at 0xa139, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B142
+c3_at 0xa13b, 6, je near 0x52b215 ; VA=0052B144
+c3_at 0xa141, 4, cmp dword [byte esi + 0x74], strict byte 0 ; VA=0052B14A
+c3_at 0xa145, 6, je near 0x52b1f6 ; VA=0052B14E
+c3_at 0xa14b, 3, lea eax, [byte ebp - 0x39] ; VA=0052B154
+c3_at 0xa14e, 5, call near 0x5290bc ; VA=0052B157
+c3_at 0xa153, 3, mov eax, dword [byte esi + 0x74] ; VA=0052B15C
+c3_at 0xa156, 3, mov eax, dword [byte eax + 0x18] ; VA=0052B15F
+c3_at 0xa159, 5, call near 0x51f34c ; VA=0052B162
+c3_at 0xa15e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B167
+c3_at 0xa160, 2, je short 0x52b1ba ; VA=0052B169
+c3_at 0xa162, 3, lea eax, [byte ebp - 0x39] ; VA=0052B16B
+c3_at 0xa165, 1, push eax ; VA=0052B16E
+c3_at 0xa166, 2, push strict byte 0 ; VA=0052B16F
+c3_at 0xa168, 2, push strict byte 0 ; VA=0052B171
+c3_at 0xa16a, 3, mov ecx, dword [byte esi + 0x74] ; VA=0052B173
+c3_at 0xa16d, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052B176
+c3_at 0xa16f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B178
+c3_at 0xa171, 5, call near 0x52988c ; VA=0052B17A
+c3_at 0xa176, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B17F
+c3_at 0xa178, 6, je near 0x52b215 ; VA=0052B181
+c3_at 0xa17e, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052B187
+c3_at 0xa180, 3, lea eax, [byte ebp - 0x20] ; VA=0052B189
+c3_at 0xa183, 5, call near 0x51b584 ; VA=0052B18C
+c3_at 0xa188, 3, lea eax, [byte ebp - 0x20] ; VA=0052B191
+c3_at 0xa18b, 1, push eax ; VA=0052B194
+c3_at 0xa18c, 5, call near 0x522100 ; VA=0052B195
+c3_at 0xa191, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B19A
+c3_at 0xa194, 5, mov edx, strict dword 0x52b248 ; VA=0052B19D
+c3_at 0xa199, 5, call near 0x52260c ; VA=0052B1A2
+c3_at 0xa19e, 3, mov dword [byte ebp - 5], eax ; VA=0052B1A7
+c3_at 0xa1a1, 3, lea edx, [byte ebp - 0x39] ; VA=0052B1AA
+c3_at 0xa1a4, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B1AD
+c3_at 0xa1a6, 5, call near 0x529208 ; VA=0052B1AF
+c3_at 0xa1ab, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B1B4
+c3_at 0xa1ad, 2, je short 0x52b215 ; VA=0052B1B6
+c3_at 0xa1af, 2, jmp short 0x52b1f6 ; VA=0052B1B8
+c3_at 0xa1b1, 3, mov eax, dword [byte esi + 0x74] ; VA=0052B1BA
+c3_at 0xa1b4, 5, call near 0x51f2a8 ; VA=0052B1BD
+c3_at 0xa1b9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B1C2
+c3_at 0xa1bb, 2, jne short 0x52b1f6 ; VA=0052B1C4
+c3_at 0xa1bd, 3, mov eax, dword [byte esi + 0x74] ; VA=0052B1C6
+c3_at 0xa1c0, 5, call near 0x51f36c ; VA=0052B1C9
+c3_at 0xa1c5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B1CE
+c3_at 0xa1c7, 2, jne short 0x52b1f6 ; VA=0052B1D0
+c3_at 0xa1c9, 3, mov eax, dword [byte esi + 0x74] ; VA=0052B1D2
+c3_at 0xa1cc, 5, call near 0x51f32c ; VA=0052B1D5
+c3_at 0xa1d1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B1DA
+c3_at 0xa1d3, 2, jne short 0x52b1f6 ; VA=0052B1DC
+c3_at 0xa1d5, 3, lea eax, [byte ebp - 0x39] ; VA=0052B1DE
+c3_at 0xa1d8, 1, push eax ; VA=0052B1E1
+c3_at 0xa1d9, 2, push strict byte 0 ; VA=0052B1E2
+c3_at 0xa1db, 2, push strict byte 0 ; VA=0052B1E4
+c3_at 0xa1dd, 3, mov ecx, dword [byte esi + 0x74] ; VA=0052B1E6
+c3_at 0xa1e0, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052B1E9
+c3_at 0xa1e2, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B1EB
+c3_at 0xa1e4, 5, call near 0x529754 ; VA=0052B1ED
+c3_at 0xa1e9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B1F2
+c3_at 0xa1eb, 2, je short 0x52b215 ; VA=0052B1F4
+c3_at 0xa1ed, 3, lea eax, [byte ebp - 0x39] ; VA=0052B1F6
+c3_at 0xa1f0, 5, call near 0x5290bc ; VA=0052B1F9
+c3_at 0xa1f5, 3, mov dword [byte ebp - 0x25], esi ; VA=0052B1FE
+c3_at 0xa1f8, 4, mov byte [byte ebp - 1], strict byte 1 ; VA=0052B201
+c3_at 0xa1fc, 3, lea edx, [byte ebp - 0x39] ; VA=0052B205
+c3_at 0xa1ff, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B208
+c3_at 0xa201, 5, call near 0x529208 ; VA=0052B20A
+c3_at 0xa206, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B20F
+c3_at 0xa208, 2, je short 0x52b215 ; VA=0052B211
+c3_at 0xa20a, 2, mov bl, strict byte 1 ; VA=0052B213
+c3_at 0xa20c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B215
+c3_at 0xa20e, 1, pop edi ; VA=0052B217
+c3_at 0xa20f, 1, pop esi ; VA=0052B218
+c3_at 0xa210, 1, pop ebx ; VA=0052B219
+c3_at 0xa211, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052B21A
+c3_at 0xa213, 1, pop ebp ; VA=0052B21C
+c3_at 0xa214, 1, ret ; VA=0052B21D
+opaque 0xa215, 0x12a61e, 0x36
+c3_at 0xa24b, 1, push ebp ; VA=0052B254
+c3_at 0xa24c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052B255
+c3_at 0xa24e, 3, add esp, strict byte -0x44 ; VA=0052B257
+c3_at 0xa251, 1, push ebx ; VA=0052B25A
+c3_at 0xa252, 1, push esi ; VA=0052B25B
+c3_at 0xa253, 1, push edi ; VA=0052B25C
+c3_at 0xa254, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052B25D
+c3_at 0xa256, 3, mov dword [byte ebp - 0x40], edx ; VA=0052B25F
+c3_at 0xa259, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052B262
+c3_at 0xa25b, 3, mov ebx, dword [byte ebp + 8] ; VA=0052B264
+c3_at 0xa25e, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052B267
+c3_at 0xa262, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B26B
+c3_at 0xa264, 5, call near 0x51f254 ; VA=0052B26D
+c3_at 0xa269, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B272
+c3_at 0xa26b, 6, je near 0x52b44b ; VA=0052B274
+c3_at 0xa271, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B27A
+c3_at 0xa273, 5, call near 0x51f270 ; VA=0052B27C
+c3_at 0xa278, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B281
+c3_at 0xa27a, 6, je near 0x52b44b ; VA=0052B283
+c3_at 0xa280, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B289
+c3_at 0xa282, 5, call near 0x51f44c ; VA=0052B28B
+c3_at 0xa287, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B290
+c3_at 0xa289, 2, jne short 0x52b2a3 ; VA=0052B292
+c3_at 0xa28b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B294
+c3_at 0xa28d, 5, call near 0x51f500 ; VA=0052B296
+c3_at 0xa292, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B29B
+c3_at 0xa294, 6, je near 0x52b44b ; VA=0052B29D
+c3_at 0xa29a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B2A3
+c3_at 0xa29c, 5, call near 0x51f44c ; VA=0052B2A5
+c3_at 0xa2a1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B2AA
+c3_at 0xa2a3, 2, jne short 0x52b2bd ; VA=0052B2AC
+c3_at 0xa2a5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B2AE
+c3_at 0xa2a7, 5, call near 0x51f500 ; VA=0052B2B0
+c3_at 0xa2ac, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B2B5
+c3_at 0xa2ae, 6, je near 0x52b44b ; VA=0052B2B7
+c3_at 0xa2b4, 3, lea eax, [byte ebp - 0x39] ; VA=0052B2BD
+c3_at 0xa2b7, 5, call near 0x5290bc ; VA=0052B2C0
+c3_at 0xa2bc, 3, mov eax, dword [byte esi + 0x18] ; VA=0052B2C5
+c3_at 0xa2bf, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B2C8
+c3_at 0xa2c3, 2, je short 0x52b2db ; VA=0052B2CC
+c3_at 0xa2c5, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B2CE
+c3_at 0xa2c8, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B2D1
+c3_at 0xa2cc, 6, jne near 0x52b3cd ; VA=0052B2D5
+c3_at 0xa2d2, 2, push strict byte 0 ; VA=0052B2DB
+c3_at 0xa2d4, 2, push strict byte 0 ; VA=0052B2DD
+c3_at 0xa2d6, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B2DF
+c3_at 0xa2d8, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B2E1
+c3_at 0xa2db, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B2E4
+c3_at 0xa2dd, 5, call near 0x5292cc ; VA=0052B2E6
+c3_at 0xa2e2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B2EB
+c3_at 0xa2e4, 6, je near 0x52b44b ; VA=0052B2ED
+c3_at 0xa2ea, 2, push strict byte 0 ; VA=0052B2F3
+c3_at 0xa2ec, 3, lea eax, [byte ebp - 0x39] ; VA=0052B2F5
+c3_at 0xa2ef, 1, push eax ; VA=0052B2F8
+c3_at 0xa2f0, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B2F9
+c3_at 0xa2f2, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B2FB
+c3_at 0xa2f5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B2FE
+c3_at 0xa2f7, 5, call near 0x5292cc ; VA=0052B300
+c3_at 0xa2fc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B305
+c3_at 0xa2fe, 6, je near 0x52b44b ; VA=0052B307
+c3_at 0xa304, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B30D
+c3_at 0xa307, 5, call near 0x51f34c ; VA=0052B310
+c3_at 0xa30c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B315
+c3_at 0xa30e, 2, je short 0x52b334 ; VA=0052B317
+c3_at 0xa310, 3, lea eax, [byte ebp - 0x20] ; VA=0052B319
+c3_at 0xa313, 1, push eax ; VA=0052B31C
+c3_at 0xa314, 5, call near 0x522100 ; VA=0052B31D
+c3_at 0xa319, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B322
+c3_at 0xa31c, 5, mov edx, strict dword 0x52b460 ; VA=0052B325
+c3_at 0xa321, 5, call near 0x52260c ; VA=0052B32A
+c3_at 0xa326, 3, mov dword [byte ebp - 5], eax ; VA=0052B32F
+c3_at 0xa329, 2, jmp short 0x52b34d ; VA=0052B332
+c3_at 0xa32b, 3, lea eax, [byte ebp - 0x20] ; VA=0052B334
+c3_at 0xa32e, 1, push eax ; VA=0052B337
+c3_at 0xa32f, 5, call near 0x522100 ; VA=0052B338
+c3_at 0xa334, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B33D
+c3_at 0xa337, 5, mov edx, strict dword 0x52b470 ; VA=0052B340
+c3_at 0xa33c, 5, call near 0x52260c ; VA=0052B345
+c3_at 0xa341, 3, mov dword [byte ebp - 5], eax ; VA=0052B34A
+c3_at 0xa344, 3, lea edx, [byte ebp - 0x39] ; VA=0052B34D
+c3_at 0xa347, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B350
+c3_at 0xa349, 5, call near 0x529208 ; VA=0052B352
+c3_at 0xa34e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B357
+c3_at 0xa350, 6, je near 0x52b44b ; VA=0052B359
+c3_at 0xa356, 2, push strict byte 0 ; VA=0052B35F
+c3_at 0xa358, 3, lea eax, [byte ebp - 0x39] ; VA=0052B361
+c3_at 0xa35b, 1, push eax ; VA=0052B364
+c3_at 0xa35c, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B365
+c3_at 0xa35e, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B367
+c3_at 0xa361, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B36A
+c3_at 0xa363, 5, call near 0x5292cc ; VA=0052B36C
+c3_at 0xa368, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B371
+c3_at 0xa36a, 6, je near 0x52b44b ; VA=0052B373
+c3_at 0xa370, 3, mov eax, dword [byte esi + 0x18] ; VA=0052B379
+c3_at 0xa373, 5, call near 0x51f34c ; VA=0052B37C
+c3_at 0xa378, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B381
+c3_at 0xa37a, 2, je short 0x52b3a0 ; VA=0052B383
+c3_at 0xa37c, 3, lea eax, [byte ebp - 0x20] ; VA=0052B385
+c3_at 0xa37f, 1, push eax ; VA=0052B388
+c3_at 0xa380, 5, call near 0x522100 ; VA=0052B389
+c3_at 0xa385, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B38E
+c3_at 0xa388, 5, mov edx, strict dword 0x52b480 ; VA=0052B391
+c3_at 0xa38d, 5, call near 0x52260c ; VA=0052B396
+c3_at 0xa392, 3, mov dword [byte ebp - 5], eax ; VA=0052B39B
+c3_at 0xa395, 2, jmp short 0x52b3b9 ; VA=0052B39E
+c3_at 0xa397, 3, lea eax, [byte ebp - 0x20] ; VA=0052B3A0
+c3_at 0xa39a, 1, push eax ; VA=0052B3A3
+c3_at 0xa39b, 5, call near 0x522100 ; VA=0052B3A4
+c3_at 0xa3a0, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B3A9
+c3_at 0xa3a3, 5, mov edx, strict dword 0x52b498 ; VA=0052B3AC
+c3_at 0xa3a8, 5, call near 0x52260c ; VA=0052B3B1
+c3_at 0xa3ad, 3, mov dword [byte ebp - 5], eax ; VA=0052B3B6
+c3_at 0xa3b0, 3, lea edx, [byte ebp - 0x39] ; VA=0052B3B9
+c3_at 0xa3b3, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B3BC
+c3_at 0xa3b5, 5, call near 0x529208 ; VA=0052B3BE
+c3_at 0xa3ba, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B3C3
+c3_at 0xa3bc, 6, je near 0x52b44b ; VA=0052B3C5
+c3_at 0xa3c2, 2, jmp short 0x52b447 ; VA=0052B3CB
+c3_at 0xa3c4, 3, lea eax, [byte ebp - 0x39] ; VA=0052B3CD
+c3_at 0xa3c7, 1, push eax ; VA=0052B3D0
+c3_at 0xa3c8, 2, push strict byte 0 ; VA=0052B3D1
+c3_at 0xa3ca, 2, push strict byte 0 ; VA=0052B3D3
+c3_at 0xa3cc, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B3D5
+c3_at 0xa3ce, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B3D7
+c3_at 0xa3d1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B3DA
+c3_at 0xa3d3, 5, call near 0x52988c ; VA=0052B3DC
+c3_at 0xa3d8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B3E1
+c3_at 0xa3da, 2, je short 0x52b44b ; VA=0052B3E3
+c3_at 0xa3dc, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B3E5
+c3_at 0xa3de, 5, call near 0x51f21c ; VA=0052B3E7
+c3_at 0xa3e3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B3EC
+c3_at 0xa3e5, 2, je short 0x52b406 ; VA=0052B3EE
+c3_at 0xa3e7, 3, mov al, byte [byte ebp - 0x38] ; VA=0052B3F0
+c3_at 0xa3ea, 1, push eax ; VA=0052B3F3
+c3_at 0xa3eb, 3, lea ecx, [byte ebp - 0x20] ; VA=0052B3F4
+c3_at 0xa3ee, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052B3F7
+c3_at 0xa3f0, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B3F9
+c3_at 0xa3f2, 5, call near 0x529294 ; VA=0052B3FB
+c3_at 0xa3f7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B400
+c3_at 0xa3f9, 2, je short 0x52b44b ; VA=0052B402
+c3_at 0xa3fb, 2, jmp short 0x52b420 ; VA=0052B404
+c3_at 0xa3fd, 3, lea eax, [byte ebp - 0x20] ; VA=0052B406
+c3_at 0xa400, 1, push eax ; VA=0052B409
+c3_at 0xa401, 2, push strict byte 1 ; VA=0052B40A
+c3_at 0xa403, 3, mov al, byte [byte ebp - 0x38] ; VA=0052B40C
+c3_at 0xa406, 1, push eax ; VA=0052B40F
+c3_at 0xa407, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B410
+c3_at 0xa409, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B412
+c3_at 0xa40c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B415
+c3_at 0xa40e, 5, call near 0x529754 ; VA=0052B417
+c3_at 0xa413, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B41C
+c3_at 0xa415, 2, je short 0x52b44b ; VA=0052B41E
+c3_at 0xa417, 3, lea eax, [byte ebp - 0x20] ; VA=0052B420
+c3_at 0xa41a, 1, push eax ; VA=0052B423
+c3_at 0xa41b, 5, call near 0x522100 ; VA=0052B424
+c3_at 0xa420, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B429
+c3_at 0xa423, 5, mov edx, strict dword 0x52b4b0 ; VA=0052B42C
+c3_at 0xa428, 5, call near 0x52260c ; VA=0052B431
+c3_at 0xa42d, 3, mov dword [byte ebp - 5], eax ; VA=0052B436
+c3_at 0xa430, 3, lea edx, [byte ebp - 0x39] ; VA=0052B439
+c3_at 0xa433, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B43C
+c3_at 0xa435, 5, call near 0x529208 ; VA=0052B43E
+c3_at 0xa43a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B443
+c3_at 0xa43c, 2, je short 0x52b44b ; VA=0052B445
+c3_at 0xa43e, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052B447
+c3_at 0xa442, 3, mov al, byte [byte ebp - 0x41] ; VA=0052B44B
+c3_at 0xa445, 1, pop edi ; VA=0052B44E
+c3_at 0xa446, 1, pop esi ; VA=0052B44F
+c3_at 0xa447, 1, pop ebx ; VA=0052B450
+c3_at 0xa448, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052B451
+c3_at 0xa44a, 1, pop ebp ; VA=0052B453
+c3_at 0xa44b, 3, ret 4 ; VA=0052B454
+opaque 0xa44e, 0x12a857, 0x61
+c3_at 0xa4af, 1, push ebp ; VA=0052B4B8
+c3_at 0xa4b0, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052B4B9
+c3_at 0xa4b2, 3, add esp, strict byte -0x44 ; VA=0052B4BB
+c3_at 0xa4b5, 1, push ebx ; VA=0052B4BE
+c3_at 0xa4b6, 1, push esi ; VA=0052B4BF
+c3_at 0xa4b7, 1, push edi ; VA=0052B4C0
+c3_at 0xa4b8, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052B4C1
+c3_at 0xa4ba, 3, mov dword [byte ebp - 0x40], edx ; VA=0052B4C3
+c3_at 0xa4bd, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052B4C6
+c3_at 0xa4bf, 3, mov ebx, dword [byte ebp + 8] ; VA=0052B4C8
+c3_at 0xa4c2, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052B4CB
+c3_at 0xa4c6, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B4CF
+c3_at 0xa4c8, 5, call near 0x51f254 ; VA=0052B4D1
+c3_at 0xa4cd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B4D6
+c3_at 0xa4cf, 6, je near 0x52b6af ; VA=0052B4D8
+c3_at 0xa4d5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B4DE
+c3_at 0xa4d7, 5, call near 0x51f270 ; VA=0052B4E0
+c3_at 0xa4dc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B4E5
+c3_at 0xa4de, 6, je near 0x52b6af ; VA=0052B4E7
+c3_at 0xa4e4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B4ED
+c3_at 0xa4e6, 5, call near 0x51f44c ; VA=0052B4EF
+c3_at 0xa4eb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B4F4
+c3_at 0xa4ed, 2, jne short 0x52b507 ; VA=0052B4F6
+c3_at 0xa4ef, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B4F8
+c3_at 0xa4f1, 5, call near 0x51f500 ; VA=0052B4FA
+c3_at 0xa4f6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B4FF
+c3_at 0xa4f8, 6, je near 0x52b6af ; VA=0052B501
+c3_at 0xa4fe, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B507
+c3_at 0xa500, 5, call near 0x51f44c ; VA=0052B509
+c3_at 0xa505, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B50E
+c3_at 0xa507, 2, jne short 0x52b521 ; VA=0052B510
+c3_at 0xa509, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B512
+c3_at 0xa50b, 5, call near 0x51f500 ; VA=0052B514
+c3_at 0xa510, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B519
+c3_at 0xa512, 6, je near 0x52b6af ; VA=0052B51B
+c3_at 0xa518, 3, lea eax, [byte ebp - 0x39] ; VA=0052B521
+c3_at 0xa51b, 5, call near 0x5290bc ; VA=0052B524
+c3_at 0xa520, 3, mov eax, dword [byte esi + 0x18] ; VA=0052B529
+c3_at 0xa523, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B52C
+c3_at 0xa527, 2, je short 0x52b53f ; VA=0052B530
+c3_at 0xa529, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B532
+c3_at 0xa52c, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B535
+c3_at 0xa530, 6, jne near 0x52b631 ; VA=0052B539
+c3_at 0xa536, 2, push strict byte 0 ; VA=0052B53F
+c3_at 0xa538, 2, push strict byte 0 ; VA=0052B541
+c3_at 0xa53a, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B543
+c3_at 0xa53c, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B545
+c3_at 0xa53f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B548
+c3_at 0xa541, 5, call near 0x5292cc ; VA=0052B54A
+c3_at 0xa546, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B54F
+c3_at 0xa548, 6, je near 0x52b6af ; VA=0052B551
+c3_at 0xa54e, 2, push strict byte 0 ; VA=0052B557
+c3_at 0xa550, 3, lea eax, [byte ebp - 0x39] ; VA=0052B559
+c3_at 0xa553, 1, push eax ; VA=0052B55C
+c3_at 0xa554, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B55D
+c3_at 0xa556, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B55F
+c3_at 0xa559, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B562
+c3_at 0xa55b, 5, call near 0x5292cc ; VA=0052B564
+c3_at 0xa560, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B569
+c3_at 0xa562, 6, je near 0x52b6af ; VA=0052B56B
+c3_at 0xa568, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B571
+c3_at 0xa56b, 5, call near 0x51f34c ; VA=0052B574
+c3_at 0xa570, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B579
+c3_at 0xa572, 2, je short 0x52b598 ; VA=0052B57B
+c3_at 0xa574, 3, lea eax, [byte ebp - 0x20] ; VA=0052B57D
+c3_at 0xa577, 1, push eax ; VA=0052B580
+c3_at 0xa578, 5, call near 0x522100 ; VA=0052B581
+c3_at 0xa57d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B586
+c3_at 0xa580, 5, mov edx, strict dword 0x52b6c4 ; VA=0052B589
+c3_at 0xa585, 5, call near 0x52260c ; VA=0052B58E
+c3_at 0xa58a, 3, mov dword [byte ebp - 5], eax ; VA=0052B593
+c3_at 0xa58d, 2, jmp short 0x52b5b1 ; VA=0052B596
+c3_at 0xa58f, 3, lea eax, [byte ebp - 0x20] ; VA=0052B598
+c3_at 0xa592, 1, push eax ; VA=0052B59B
+c3_at 0xa593, 5, call near 0x522100 ; VA=0052B59C
+c3_at 0xa598, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B5A1
+c3_at 0xa59b, 5, mov edx, strict dword 0x52b6d4 ; VA=0052B5A4
+c3_at 0xa5a0, 5, call near 0x52260c ; VA=0052B5A9
+c3_at 0xa5a5, 3, mov dword [byte ebp - 5], eax ; VA=0052B5AE
+c3_at 0xa5a8, 3, lea edx, [byte ebp - 0x39] ; VA=0052B5B1
+c3_at 0xa5ab, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B5B4
+c3_at 0xa5ad, 5, call near 0x529208 ; VA=0052B5B6
+c3_at 0xa5b2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B5BB
+c3_at 0xa5b4, 6, je near 0x52b6af ; VA=0052B5BD
+c3_at 0xa5ba, 2, push strict byte 0 ; VA=0052B5C3
+c3_at 0xa5bc, 3, lea eax, [byte ebp - 0x39] ; VA=0052B5C5
+c3_at 0xa5bf, 1, push eax ; VA=0052B5C8
+c3_at 0xa5c0, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B5C9
+c3_at 0xa5c2, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B5CB
+c3_at 0xa5c5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B5CE
+c3_at 0xa5c7, 5, call near 0x5292cc ; VA=0052B5D0
+c3_at 0xa5cc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B5D5
+c3_at 0xa5ce, 6, je near 0x52b6af ; VA=0052B5D7
+c3_at 0xa5d4, 3, mov eax, dword [byte esi + 0x18] ; VA=0052B5DD
+c3_at 0xa5d7, 5, call near 0x51f34c ; VA=0052B5E0
+c3_at 0xa5dc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B5E5
+c3_at 0xa5de, 2, je short 0x52b604 ; VA=0052B5E7
+c3_at 0xa5e0, 3, lea eax, [byte ebp - 0x20] ; VA=0052B5E9
+c3_at 0xa5e3, 1, push eax ; VA=0052B5EC
+c3_at 0xa5e4, 5, call near 0x522100 ; VA=0052B5ED
+c3_at 0xa5e9, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B5F2
+c3_at 0xa5ec, 5, mov edx, strict dword 0x52b6e4 ; VA=0052B5F5
+c3_at 0xa5f1, 5, call near 0x52260c ; VA=0052B5FA
+c3_at 0xa5f6, 3, mov dword [byte ebp - 5], eax ; VA=0052B5FF
+c3_at 0xa5f9, 2, jmp short 0x52b61d ; VA=0052B602
+c3_at 0xa5fb, 3, lea eax, [byte ebp - 0x20] ; VA=0052B604
+c3_at 0xa5fe, 1, push eax ; VA=0052B607
+c3_at 0xa5ff, 5, call near 0x522100 ; VA=0052B608
+c3_at 0xa604, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B60D
+c3_at 0xa607, 5, mov edx, strict dword 0x52b6fc ; VA=0052B610
+c3_at 0xa60c, 5, call near 0x52260c ; VA=0052B615
+c3_at 0xa611, 3, mov dword [byte ebp - 5], eax ; VA=0052B61A
+c3_at 0xa614, 3, lea edx, [byte ebp - 0x39] ; VA=0052B61D
+c3_at 0xa617, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B620
+c3_at 0xa619, 5, call near 0x529208 ; VA=0052B622
+c3_at 0xa61e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B627
+c3_at 0xa620, 6, je near 0x52b6af ; VA=0052B629
+c3_at 0xa626, 2, jmp short 0x52b6ab ; VA=0052B62F
+c3_at 0xa628, 3, lea eax, [byte ebp - 0x39] ; VA=0052B631
+c3_at 0xa62b, 1, push eax ; VA=0052B634
+c3_at 0xa62c, 2, push strict byte 0 ; VA=0052B635
+c3_at 0xa62e, 2, push strict byte 0 ; VA=0052B637
+c3_at 0xa630, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052B639
+c3_at 0xa632, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B63B
+c3_at 0xa635, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B63E
+c3_at 0xa637, 5, call near 0x52988c ; VA=0052B640
+c3_at 0xa63c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B645
+c3_at 0xa63e, 2, je short 0x52b6af ; VA=0052B647
+c3_at 0xa640, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B649
+c3_at 0xa642, 5, call near 0x51f21c ; VA=0052B64B
+c3_at 0xa647, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B650
+c3_at 0xa649, 2, je short 0x52b66a ; VA=0052B652
+c3_at 0xa64b, 3, mov al, byte [byte ebp - 0x38] ; VA=0052B654
+c3_at 0xa64e, 1, push eax ; VA=0052B657
+c3_at 0xa64f, 3, lea ecx, [byte ebp - 0x20] ; VA=0052B658
+c3_at 0xa652, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052B65B
+c3_at 0xa654, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B65D
+c3_at 0xa656, 5, call near 0x529294 ; VA=0052B65F
+c3_at 0xa65b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B664
+c3_at 0xa65d, 2, je short 0x52b6af ; VA=0052B666
+c3_at 0xa65f, 2, jmp short 0x52b684 ; VA=0052B668
+c3_at 0xa661, 3, lea eax, [byte ebp - 0x20] ; VA=0052B66A
+c3_at 0xa664, 1, push eax ; VA=0052B66D
+c3_at 0xa665, 2, push strict byte 1 ; VA=0052B66E
+c3_at 0xa667, 3, mov al, byte [byte ebp - 0x38] ; VA=0052B670
+c3_at 0xa66a, 1, push eax ; VA=0052B673
+c3_at 0xa66b, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B674
+c3_at 0xa66d, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B676
+c3_at 0xa670, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B679
+c3_at 0xa672, 5, call near 0x529754 ; VA=0052B67B
+c3_at 0xa677, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B680
+c3_at 0xa679, 2, je short 0x52b6af ; VA=0052B682
+c3_at 0xa67b, 3, lea eax, [byte ebp - 0x20] ; VA=0052B684
+c3_at 0xa67e, 1, push eax ; VA=0052B687
+c3_at 0xa67f, 5, call near 0x522100 ; VA=0052B688
+c3_at 0xa684, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B68D
+c3_at 0xa687, 5, mov edx, strict dword 0x52b714 ; VA=0052B690
+c3_at 0xa68c, 5, call near 0x52260c ; VA=0052B695
+c3_at 0xa691, 3, mov dword [byte ebp - 5], eax ; VA=0052B69A
+c3_at 0xa694, 3, lea edx, [byte ebp - 0x39] ; VA=0052B69D
+c3_at 0xa697, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B6A0
+c3_at 0xa699, 5, call near 0x529208 ; VA=0052B6A2
+c3_at 0xa69e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B6A7
+c3_at 0xa6a0, 2, je short 0x52b6af ; VA=0052B6A9
+c3_at 0xa6a2, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052B6AB
+c3_at 0xa6a6, 3, mov al, byte [byte ebp - 0x41] ; VA=0052B6AF
+c3_at 0xa6a9, 1, pop edi ; VA=0052B6B2
+c3_at 0xa6aa, 1, pop esi ; VA=0052B6B3
+c3_at 0xa6ab, 1, pop ebx ; VA=0052B6B4
+c3_at 0xa6ac, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052B6B5
+c3_at 0xa6ae, 1, pop ebp ; VA=0052B6B7
+c3_at 0xa6af, 3, ret 4 ; VA=0052B6B8
+opaque 0xa6b2, 0x12aabb, 0x61
+c3_at 0xa713, 1, push ebp ; VA=0052B71C
+c3_at 0xa714, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052B71D
+c3_at 0xa716, 3, add esp, strict byte -0x5c ; VA=0052B71F
+c3_at 0xa719, 1, push ebx ; VA=0052B722
+c3_at 0xa71a, 1, push esi ; VA=0052B723
+c3_at 0xa71b, 1, push edi ; VA=0052B724
+c3_at 0xa71c, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052B725
+c3_at 0xa71e, 3, mov dword [byte ebp - 0x40], edx ; VA=0052B727
+c3_at 0xa721, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052B72A
+c3_at 0xa723, 3, mov edi, dword [byte ebp + 8] ; VA=0052B72C
+c3_at 0xa726, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052B72F
+c3_at 0xa72a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B733
+c3_at 0xa72c, 5, call near 0x51f254 ; VA=0052B735
+c3_at 0xa731, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B73A
+c3_at 0xa733, 6, je near 0x52ba89 ; VA=0052B73C
+c3_at 0xa739, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B742
+c3_at 0xa73b, 5, call near 0x51f270 ; VA=0052B744
+c3_at 0xa740, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B749
+c3_at 0xa742, 6, je near 0x52ba89 ; VA=0052B74B
+c3_at 0xa748, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B751
+c3_at 0xa74a, 5, call near 0x51f44c ; VA=0052B753
+c3_at 0xa74f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B758
+c3_at 0xa751, 2, jne short 0x52b76b ; VA=0052B75A
+c3_at 0xa753, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B75C
+c3_at 0xa755, 5, call near 0x51f500 ; VA=0052B75E
+c3_at 0xa75a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B763
+c3_at 0xa75c, 6, je near 0x52ba89 ; VA=0052B765
+c3_at 0xa762, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B76B
+c3_at 0xa764, 5, call near 0x51f44c ; VA=0052B76D
+c3_at 0xa769, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B772
+c3_at 0xa76b, 2, jne short 0x52b785 ; VA=0052B774
+c3_at 0xa76d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B776
+c3_at 0xa76f, 5, call near 0x51f500 ; VA=0052B778
+c3_at 0xa774, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B77D
+c3_at 0xa776, 6, je near 0x52ba89 ; VA=0052B77F
+c3_at 0xa77c, 3, lea eax, [byte ebp - 0x39] ; VA=0052B785
+c3_at 0xa77f, 5, call near 0x5290bc ; VA=0052B788
+c3_at 0xa784, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B78D
+c3_at 0xa787, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B790
+c3_at 0xa78b, 2, je short 0x52b7a3 ; VA=0052B794
+c3_at 0xa78d, 3, mov eax, dword [byte edi + 0x18] ; VA=0052B796
+c3_at 0xa790, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052B799
+c3_at 0xa794, 6, jne near 0x52b898 ; VA=0052B79D
+c3_at 0xa79a, 2, push strict byte 0 ; VA=0052B7A3
+c3_at 0xa79c, 2, push strict byte 0 ; VA=0052B7A5
+c3_at 0xa79e, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B7A7
+c3_at 0xa7a0, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B7A9
+c3_at 0xa7a3, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B7AC
+c3_at 0xa7a5, 5, call near 0x5292cc ; VA=0052B7AE
+c3_at 0xa7aa, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B7B3
+c3_at 0xa7ac, 6, je near 0x52ba89 ; VA=0052B7B5
+c3_at 0xa7b2, 2, push strict byte 0 ; VA=0052B7BB
+c3_at 0xa7b4, 3, lea eax, [byte ebp - 0x39] ; VA=0052B7BD
+c3_at 0xa7b7, 1, push eax ; VA=0052B7C0
+c3_at 0xa7b8, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052B7C1
+c3_at 0xa7ba, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B7C3
+c3_at 0xa7bd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B7C6
+c3_at 0xa7bf, 5, call near 0x5292cc ; VA=0052B7C8
+c3_at 0xa7c4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B7CD
+c3_at 0xa7c6, 6, je near 0x52ba89 ; VA=0052B7CF
+c3_at 0xa7cc, 3, mov eax, dword [byte edi + 0x18] ; VA=0052B7D5
+c3_at 0xa7cf, 5, call near 0x51f34c ; VA=0052B7D8
+c3_at 0xa7d4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B7DD
+c3_at 0xa7d6, 2, je short 0x52b7fc ; VA=0052B7DF
+c3_at 0xa7d8, 3, lea eax, [byte ebp - 0x20] ; VA=0052B7E1
+c3_at 0xa7db, 1, push eax ; VA=0052B7E4
+c3_at 0xa7dc, 5, call near 0x522100 ; VA=0052B7E5
+c3_at 0xa7e1, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B7EA
+c3_at 0xa7e4, 5, mov edx, strict dword 0x52baa0 ; VA=0052B7ED
+c3_at 0xa7e9, 5, call near 0x52260c ; VA=0052B7F2
+c3_at 0xa7ee, 3, mov dword [byte ebp - 5], eax ; VA=0052B7F7
+c3_at 0xa7f1, 2, jmp short 0x52b815 ; VA=0052B7FA
+c3_at 0xa7f3, 3, lea eax, [byte ebp - 0x20] ; VA=0052B7FC
+c3_at 0xa7f6, 1, push eax ; VA=0052B7FF
+c3_at 0xa7f7, 5, call near 0x522100 ; VA=0052B800
+c3_at 0xa7fc, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B805
+c3_at 0xa7ff, 5, mov edx, strict dword 0x52bab0 ; VA=0052B808
+c3_at 0xa804, 5, call near 0x52260c ; VA=0052B80D
+c3_at 0xa809, 3, mov dword [byte ebp - 5], eax ; VA=0052B812
+c3_at 0xa80c, 3, lea edx, [byte ebp - 0x39] ; VA=0052B815
+c3_at 0xa80f, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B818
+c3_at 0xa811, 5, call near 0x529208 ; VA=0052B81A
+c3_at 0xa816, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B81F
+c3_at 0xa818, 6, je near 0x52ba89 ; VA=0052B821
+c3_at 0xa81e, 2, push strict byte 0 ; VA=0052B827
+c3_at 0xa820, 3, lea eax, [byte ebp - 0x39] ; VA=0052B829
+c3_at 0xa823, 1, push eax ; VA=0052B82C
+c3_at 0xa824, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B82D
+c3_at 0xa826, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B82F
+c3_at 0xa829, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B832
+c3_at 0xa82b, 5, call near 0x5292cc ; VA=0052B834
+c3_at 0xa830, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B839
+c3_at 0xa832, 6, je near 0x52ba89 ; VA=0052B83B
+c3_at 0xa838, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052B841
+c3_at 0xa83b, 5, call near 0x51f34c ; VA=0052B844
+c3_at 0xa840, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B849
+c3_at 0xa842, 2, je short 0x52b868 ; VA=0052B84B
+c3_at 0xa844, 3, lea eax, [byte ebp - 0x20] ; VA=0052B84D
+c3_at 0xa847, 1, push eax ; VA=0052B850
+c3_at 0xa848, 5, call near 0x522100 ; VA=0052B851
+c3_at 0xa84d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B856
+c3_at 0xa850, 5, mov edx, strict dword 0x52bac0 ; VA=0052B859
+c3_at 0xa855, 5, call near 0x52260c ; VA=0052B85E
+c3_at 0xa85a, 3, mov dword [byte ebp - 5], eax ; VA=0052B863
+c3_at 0xa85d, 2, jmp short 0x52b881 ; VA=0052B866
+c3_at 0xa85f, 3, lea eax, [byte ebp - 0x20] ; VA=0052B868
+c3_at 0xa862, 1, push eax ; VA=0052B86B
+c3_at 0xa863, 5, call near 0x522100 ; VA=0052B86C
+c3_at 0xa868, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B871
+c3_at 0xa86b, 5, mov edx, strict dword 0x52bad8 ; VA=0052B874
+c3_at 0xa870, 5, call near 0x52260c ; VA=0052B879
+c3_at 0xa875, 3, mov dword [byte ebp - 5], eax ; VA=0052B87E
+c3_at 0xa878, 3, lea edx, [byte ebp - 0x39] ; VA=0052B881
+c3_at 0xa87b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B884
+c3_at 0xa87d, 5, call near 0x529208 ; VA=0052B886
+c3_at 0xa882, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B88B
+c3_at 0xa884, 6, je near 0x52ba89 ; VA=0052B88D
+c3_at 0xa88a, 5, jmp near 0x52ba85 ; VA=0052B893
+c3_at 0xa88f, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052B898
+c3_at 0xa891, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B89A
+c3_at 0xa893, 5, call near 0x529718 ; VA=0052B89C
+c3_at 0xa898, 2, cmp al, strict byte 1 ; VA=0052B8A1
+c3_at 0xa89a, 2, jne short 0x52b8c3 ; VA=0052B8A3
+c3_at 0xa89c, 3, lea eax, [byte ebp - 0x5a] ; VA=0052B8A5
+c3_at 0xa89f, 1, push eax ; VA=0052B8A8
+c3_at 0xa8a0, 2, push strict byte 0 ; VA=0052B8A9
+c3_at 0xa8a2, 2, push strict byte 2 ; VA=0052B8AB
+c3_at 0xa8a4, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B8AD
+c3_at 0xa8a6, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B8AF
+c3_at 0xa8a9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B8B2
+c3_at 0xa8ab, 5, call near 0x529754 ; VA=0052B8B4
+c3_at 0xa8b0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B8B9
+c3_at 0xa8b2, 6, je near 0x52ba89 ; VA=0052B8BB
+c3_at 0xa8b8, 2, jmp short 0x52b8df ; VA=0052B8C1
+c3_at 0xa8ba, 3, lea eax, [byte ebp - 0x5a] ; VA=0052B8C3
+c3_at 0xa8bd, 1, push eax ; VA=0052B8C6
+c3_at 0xa8be, 2, push strict byte 0 ; VA=0052B8C7
+c3_at 0xa8c0, 2, push strict byte 0 ; VA=0052B8C9
+c3_at 0xa8c2, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052B8CB
+c3_at 0xa8c4, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B8CD
+c3_at 0xa8c7, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B8D0
+c3_at 0xa8c9, 5, call near 0x529754 ; VA=0052B8D2
+c3_at 0xa8ce, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B8D7
+c3_at 0xa8d0, 6, je near 0x52ba89 ; VA=0052B8D9
+c3_at 0xa8d6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B8DF
+c3_at 0xa8d8, 5, call near 0x51f1e8 ; VA=0052B8E1
+c3_at 0xa8dd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B8E6
+c3_at 0xa8df, 2, je short 0x52b93f ; VA=0052B8E8
+c3_at 0xa8e1, 4, cmp byte [byte ebp - 0x59], strict byte 1 ; VA=0052B8EA
+c3_at 0xa8e5, 2, jbe short 0x52b93f ; VA=0052B8EE
+c3_at 0xa8e7, 2, mov dl, strict byte 1 ; VA=0052B8F0
+c3_at 0xa8e9, 3, lea eax, [byte ebp - 0x39] ; VA=0052B8F2
+c3_at 0xa8ec, 5, call near 0x51b584 ; VA=0052B8F5
+c3_at 0xa8f1, 3, mov al, byte [byte ebp - 0x59] ; VA=0052B8FA
+c3_at 0xa8f4, 3, mov byte [byte ebp - 0x38], al ; VA=0052B8FD
+c3_at 0xa8f7, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052B900
+c3_at 0xa8fb, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052B904
+c3_at 0xa8ff, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052B908
+c3_at 0xa901, 3, lea eax, [byte ebp - 0x20] ; VA=0052B90A
+c3_at 0xa904, 5, call near 0x51b584 ; VA=0052B90D
+c3_at 0xa909, 3, lea eax, [byte ebp - 0x20] ; VA=0052B912
+c3_at 0xa90c, 1, push eax ; VA=0052B915
+c3_at 0xa90d, 5, call near 0x522100 ; VA=0052B916
+c3_at 0xa912, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B91B
+c3_at 0xa915, 5, mov edx, strict dword 0x52baf0 ; VA=0052B91E
+c3_at 0xa91a, 5, call near 0x52260c ; VA=0052B923
+c3_at 0xa91f, 3, mov dword [byte ebp - 5], eax ; VA=0052B928
+c3_at 0xa922, 3, lea edx, [byte ebp - 0x39] ; VA=0052B92B
+c3_at 0xa925, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B92E
+c3_at 0xa927, 5, call near 0x529208 ; VA=0052B930
+c3_at 0xa92c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B935
+c3_at 0xa92e, 6, je near 0x52ba89 ; VA=0052B937
+c3_at 0xa934, 2, jmp short 0x52b992 ; VA=0052B93D
+c3_at 0xa936, 2, mov dl, strict byte 1 ; VA=0052B93F
+c3_at 0xa938, 3, lea eax, [byte ebp - 0x39] ; VA=0052B941
+c3_at 0xa93b, 5, call near 0x51b584 ; VA=0052B944
+c3_at 0xa940, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052B949
+c3_at 0xa944, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052B94D
+c3_at 0xa948, 4, mov byte [byte ebp - 0x36], strict byte 2 ; VA=0052B951
+c3_at 0xa94c, 1, push esi ; VA=0052B955
+c3_at 0xa94d, 1, push edi ; VA=0052B956
+c3_at 0xa94e, 3, lea esi, [byte ebp - 0x20] ; VA=0052B957
+c3_at 0xa951, 3, lea edi, [byte ebp - 0x20] ; VA=0052B95A
+c3_at 0xa954, 5, mov ecx, strict dword 6 ; VA=0052B95D
+c3_at 0xa959, 2, db 0xf3,0xa5 ; VA=0052B962 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xa95b, 1, db 0xa4 ; VA=0052B964 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xa95c, 1, pop edi ; VA=0052B965
+c3_at 0xa95d, 1, pop esi ; VA=0052B966
+c3_at 0xa95e, 3, lea eax, [byte ebp - 0x20] ; VA=0052B967
+c3_at 0xa961, 1, push eax ; VA=0052B96A
+c3_at 0xa962, 5, call near 0x522100 ; VA=0052B96B
+c3_at 0xa967, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B970
+c3_at 0xa96a, 5, mov edx, strict dword 0x52bb04 ; VA=0052B973
+c3_at 0xa96f, 5, call near 0x52260c ; VA=0052B978
+c3_at 0xa974, 3, mov dword [byte ebp - 5], eax ; VA=0052B97D
+c3_at 0xa977, 3, lea edx, [byte ebp - 0x39] ; VA=0052B980
+c3_at 0xa97a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B983
+c3_at 0xa97c, 5, call near 0x529208 ; VA=0052B985
+c3_at 0xa981, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B98A
+c3_at 0xa983, 6, je near 0x52ba89 ; VA=0052B98C
+c3_at 0xa989, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052B992
+c3_at 0xa98b, 5, call near 0x51f21c ; VA=0052B994
+c3_at 0xa990, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B999
+c3_at 0xa992, 2, je short 0x52b9bb ; VA=0052B99B
+c3_at 0xa994, 3, lea eax, [byte ebp - 0x39] ; VA=0052B99D
+c3_at 0xa997, 1, push eax ; VA=0052B9A0
+c3_at 0xa998, 2, push strict byte 1 ; VA=0052B9A1
+c3_at 0xa99a, 2, push strict byte 0 ; VA=0052B9A3
+c3_at 0xa99c, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052B9A5
+c3_at 0xa99e, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B9A7
+c3_at 0xa9a1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B9AA
+c3_at 0xa9a3, 5, call near 0x529754 ; VA=0052B9AC
+c3_at 0xa9a8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B9B1
+c3_at 0xa9aa, 6, je near 0x52ba89 ; VA=0052B9B3
+c3_at 0xa9b0, 2, jmp short 0x52b9d7 ; VA=0052B9B9
+c3_at 0xa9b2, 3, lea eax, [byte ebp - 0x39] ; VA=0052B9BB
+c3_at 0xa9b5, 1, push eax ; VA=0052B9BE
+c3_at 0xa9b6, 2, push strict byte 1 ; VA=0052B9BF
+c3_at 0xa9b8, 2, push strict byte 0 ; VA=0052B9C1
+c3_at 0xa9ba, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052B9C3
+c3_at 0xa9bc, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052B9C5
+c3_at 0xa9bf, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052B9C8
+c3_at 0xa9c1, 5, call near 0x52988c ; VA=0052B9CA
+c3_at 0xa9c6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B9CF
+c3_at 0xa9c8, 6, je near 0x52ba89 ; VA=0052B9D1
+c3_at 0xa9ce, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052B9D7
+c3_at 0xa9d0, 3, lea eax, [byte ebp - 0x20] ; VA=0052B9D9
+c3_at 0xa9d3, 5, call near 0x51b584 ; VA=0052B9DC
+c3_at 0xa9d8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052B9E1
+c3_at 0xa9da, 5, call near 0x51f1e8 ; VA=0052B9E3
+c3_at 0xa9df, 2, c3rr 0x84, al, al ; test al, al ; VA=0052B9E8
+c3_at 0xa9e1, 2, je short 0x52ba07 ; VA=0052B9EA
+c3_at 0xa9e3, 3, lea eax, [byte ebp - 0x20] ; VA=0052B9EC
+c3_at 0xa9e6, 1, push eax ; VA=0052B9EF
+c3_at 0xa9e7, 5, call near 0x522100 ; VA=0052B9F0
+c3_at 0xa9ec, 3, lea ecx, [byte ebp - 0x39] ; VA=0052B9F5
+c3_at 0xa9ef, 5, mov edx, strict dword 0x52bb10 ; VA=0052B9F8
+c3_at 0xa9f4, 5, call near 0x52260c ; VA=0052B9FD
+c3_at 0xa9f9, 3, mov dword [byte ebp - 5], eax ; VA=0052BA02
+c3_at 0xa9fc, 2, jmp short 0x52ba20 ; VA=0052BA05
+c3_at 0xa9fe, 3, lea eax, [byte ebp - 0x20] ; VA=0052BA07
+c3_at 0xaa01, 1, push eax ; VA=0052BA0A
+c3_at 0xaa02, 5, call near 0x522100 ; VA=0052BA0B
+c3_at 0xaa07, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BA10
+c3_at 0xaa0a, 5, mov edx, strict dword 0x52bb20 ; VA=0052BA13
+c3_at 0xaa0f, 5, call near 0x52260c ; VA=0052BA18
+c3_at 0xaa14, 3, mov dword [byte ebp - 5], eax ; VA=0052BA1D
+c3_at 0xaa17, 3, lea edx, [byte ebp - 0x39] ; VA=0052BA20
+c3_at 0xaa1a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BA23
+c3_at 0xaa1c, 5, call near 0x529208 ; VA=0052BA25
+c3_at 0xaa21, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BA2A
+c3_at 0xaa23, 2, je short 0x52ba89 ; VA=0052BA2C
+c3_at 0xaa25, 3, lea eax, [byte ebp - 0x39] ; VA=0052BA2E
+c3_at 0xaa28, 1, push eax ; VA=0052BA31
+c3_at 0xaa29, 2, push strict byte 1 ; VA=0052BA32
+c3_at 0xaa2b, 2, push strict byte 0 ; VA=0052BA34
+c3_at 0xaa2d, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052BA36
+c3_at 0xaa2f, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BA38
+c3_at 0xaa32, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BA3B
+c3_at 0xaa34, 5, call near 0x52988c ; VA=0052BA3D
+c3_at 0xaa39, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BA42
+c3_at 0xaa3b, 2, je short 0x52ba89 ; VA=0052BA44
+c3_at 0xaa3d, 2, mov dl, strict byte 1 ; VA=0052BA46
+c3_at 0xaa3f, 3, lea eax, [byte ebp - 0x20] ; VA=0052BA48
+c3_at 0xaa42, 5, call near 0x51b584 ; VA=0052BA4B
+c3_at 0xaa47, 3, mov al, byte [byte ebp - 0x38] ; VA=0052BA50
+c3_at 0xaa4a, 3, mov byte [byte ebp - 0x1f], al ; VA=0052BA53
+c3_at 0xaa4d, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=0052BA56
+c3_at 0xaa51, 4, mov byte [byte ebp - 0x1d], strict byte 0 ; VA=0052BA5A
+c3_at 0xaa55, 3, lea eax, [byte ebp - 0x20] ; VA=0052BA5E
+c3_at 0xaa58, 1, push eax ; VA=0052BA61
+c3_at 0xaa59, 5, call near 0x522100 ; VA=0052BA62
+c3_at 0xaa5e, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BA67
+c3_at 0xaa61, 5, mov edx, strict dword 0x52bb30 ; VA=0052BA6A
+c3_at 0xaa66, 5, call near 0x52260c ; VA=0052BA6F
+c3_at 0xaa6b, 3, mov dword [byte ebp - 5], eax ; VA=0052BA74
+c3_at 0xaa6e, 3, lea edx, [byte ebp - 0x39] ; VA=0052BA77
+c3_at 0xaa71, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BA7A
+c3_at 0xaa73, 5, call near 0x529208 ; VA=0052BA7C
+c3_at 0xaa78, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BA81
+c3_at 0xaa7a, 2, je short 0x52ba89 ; VA=0052BA83
+c3_at 0xaa7c, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052BA85
+c3_at 0xaa80, 3, mov al, byte [byte ebp - 0x41] ; VA=0052BA89
+c3_at 0xaa83, 1, pop edi ; VA=0052BA8C
+c3_at 0xaa84, 1, pop esi ; VA=0052BA8D
+c3_at 0xaa85, 1, pop ebx ; VA=0052BA8E
+c3_at 0xaa86, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052BA8F
+c3_at 0xaa88, 1, pop ebp ; VA=0052BA91
+c3_at 0xaa89, 3, ret 4 ; VA=0052BA92
+opaque 0xaa8c, 0x12ae95, 0xa3
+c3_at 0xab2f, 1, push ebp ; VA=0052BB38
+c3_at 0xab30, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052BB39
+c3_at 0xab32, 3, add esp, strict byte -0x5c ; VA=0052BB3B
+c3_at 0xab35, 1, push ebx ; VA=0052BB3E
+c3_at 0xab36, 1, push esi ; VA=0052BB3F
+c3_at 0xab37, 1, push edi ; VA=0052BB40
+c3_at 0xab38, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052BB41
+c3_at 0xab3a, 3, mov dword [byte ebp - 0x40], edx ; VA=0052BB43
+c3_at 0xab3d, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052BB46
+c3_at 0xab3f, 3, mov edi, dword [byte ebp + 8] ; VA=0052BB48
+c3_at 0xab42, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052BB4B
+c3_at 0xab46, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BB4F
+c3_at 0xab48, 5, call near 0x51f254 ; VA=0052BB51
+c3_at 0xab4d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BB56
+c3_at 0xab4f, 6, je near 0x52bd9e ; VA=0052BB58
+c3_at 0xab55, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BB5E
+c3_at 0xab57, 5, call near 0x51f270 ; VA=0052BB60
+c3_at 0xab5c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BB65
+c3_at 0xab5e, 6, je near 0x52bd9e ; VA=0052BB67
+c3_at 0xab64, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BB6D
+c3_at 0xab66, 5, call near 0x51f44c ; VA=0052BB6F
+c3_at 0xab6b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BB74
+c3_at 0xab6d, 6, je near 0x52bd9e ; VA=0052BB76
+c3_at 0xab73, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BB7C
+c3_at 0xab75, 5, call near 0x51f44c ; VA=0052BB7E
+c3_at 0xab7a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BB83
+c3_at 0xab7c, 6, je near 0x52bd9e ; VA=0052BB85
+c3_at 0xab82, 3, lea eax, [byte ebp - 0x39] ; VA=0052BB8B
+c3_at 0xab85, 5, call near 0x5290bc ; VA=0052BB8E
+c3_at 0xab8a, 3, mov eax, dword [byte esi + 0x18] ; VA=0052BB93
+c3_at 0xab8d, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052BB96
+c3_at 0xab91, 6, je near 0x52bd9e ; VA=0052BB9A
+c3_at 0xab97, 3, mov eax, dword [byte edi + 0x18] ; VA=0052BBA0
+c3_at 0xab9a, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052BBA3
+c3_at 0xab9e, 6, je near 0x52bd9e ; VA=0052BBA7
+c3_at 0xaba4, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052BBAD
+c3_at 0xaba6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BBAF
+c3_at 0xaba8, 5, call near 0x529718 ; VA=0052BBB1
+c3_at 0xabad, 2, cmp al, strict byte 1 ; VA=0052BBB6
+c3_at 0xabaf, 2, jne short 0x52bbd8 ; VA=0052BBB8
+c3_at 0xabb1, 3, lea eax, [byte ebp - 0x5a] ; VA=0052BBBA
+c3_at 0xabb4, 1, push eax ; VA=0052BBBD
+c3_at 0xabb5, 2, push strict byte 0 ; VA=0052BBBE
+c3_at 0xabb7, 2, push strict byte 2 ; VA=0052BBC0
+c3_at 0xabb9, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052BBC2
+c3_at 0xabbb, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BBC4
+c3_at 0xabbe, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BBC7
+c3_at 0xabc0, 5, call near 0x529754 ; VA=0052BBC9
+c3_at 0xabc5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BBCE
+c3_at 0xabc7, 6, je near 0x52bd9e ; VA=0052BBD0
+c3_at 0xabcd, 2, jmp short 0x52bbf4 ; VA=0052BBD6
+c3_at 0xabcf, 3, lea eax, [byte ebp - 0x5a] ; VA=0052BBD8
+c3_at 0xabd2, 1, push eax ; VA=0052BBDB
+c3_at 0xabd3, 2, push strict byte 0 ; VA=0052BBDC
+c3_at 0xabd5, 2, push strict byte 0 ; VA=0052BBDE
+c3_at 0xabd7, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052BBE0
+c3_at 0xabd9, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BBE2
+c3_at 0xabdc, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BBE5
+c3_at 0xabde, 5, call near 0x529754 ; VA=0052BBE7
+c3_at 0xabe3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BBEC
+c3_at 0xabe5, 6, je near 0x52bd9e ; VA=0052BBEE
+c3_at 0xabeb, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BBF4
+c3_at 0xabed, 5, call near 0x51f1e8 ; VA=0052BBF6
+c3_at 0xabf2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BBFB
+c3_at 0xabf4, 2, je short 0x52bc54 ; VA=0052BBFD
+c3_at 0xabf6, 4, cmp byte [byte ebp - 0x59], strict byte 1 ; VA=0052BBFF
+c3_at 0xabfa, 2, jbe short 0x52bc54 ; VA=0052BC03
+c3_at 0xabfc, 2, mov dl, strict byte 1 ; VA=0052BC05
+c3_at 0xabfe, 3, lea eax, [byte ebp - 0x39] ; VA=0052BC07
+c3_at 0xac01, 5, call near 0x51b584 ; VA=0052BC0A
+c3_at 0xac06, 3, mov al, byte [byte ebp - 0x59] ; VA=0052BC0F
+c3_at 0xac09, 3, mov byte [byte ebp - 0x38], al ; VA=0052BC12
+c3_at 0xac0c, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052BC15
+c3_at 0xac10, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052BC19
+c3_at 0xac14, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052BC1D
+c3_at 0xac16, 3, lea eax, [byte ebp - 0x20] ; VA=0052BC1F
+c3_at 0xac19, 5, call near 0x51b584 ; VA=0052BC22
+c3_at 0xac1e, 3, lea eax, [byte ebp - 0x20] ; VA=0052BC27
+c3_at 0xac21, 1, push eax ; VA=0052BC2A
+c3_at 0xac22, 5, call near 0x522100 ; VA=0052BC2B
+c3_at 0xac27, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BC30
+c3_at 0xac2a, 5, mov edx, strict dword 0x52bdb4 ; VA=0052BC33
+c3_at 0xac2f, 5, call near 0x52260c ; VA=0052BC38
+c3_at 0xac34, 3, mov dword [byte ebp - 5], eax ; VA=0052BC3D
+c3_at 0xac37, 3, lea edx, [byte ebp - 0x39] ; VA=0052BC40
+c3_at 0xac3a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BC43
+c3_at 0xac3c, 5, call near 0x529208 ; VA=0052BC45
+c3_at 0xac41, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BC4A
+c3_at 0xac43, 6, je near 0x52bd9e ; VA=0052BC4C
+c3_at 0xac49, 2, jmp short 0x52bca7 ; VA=0052BC52
+c3_at 0xac4b, 2, mov dl, strict byte 1 ; VA=0052BC54
+c3_at 0xac4d, 3, lea eax, [byte ebp - 0x39] ; VA=0052BC56
+c3_at 0xac50, 5, call near 0x51b584 ; VA=0052BC59
+c3_at 0xac55, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052BC5E
+c3_at 0xac59, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052BC62
+c3_at 0xac5d, 4, mov byte [byte ebp - 0x36], strict byte 2 ; VA=0052BC66
+c3_at 0xac61, 1, push esi ; VA=0052BC6A
+c3_at 0xac62, 1, push edi ; VA=0052BC6B
+c3_at 0xac63, 3, lea esi, [byte ebp - 0x20] ; VA=0052BC6C
+c3_at 0xac66, 3, lea edi, [byte ebp - 0x20] ; VA=0052BC6F
+c3_at 0xac69, 5, mov ecx, strict dword 6 ; VA=0052BC72
+c3_at 0xac6e, 2, db 0xf3,0xa5 ; VA=0052BC77 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xac70, 1, db 0xa4 ; VA=0052BC79 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xac71, 1, pop edi ; VA=0052BC7A
+c3_at 0xac72, 1, pop esi ; VA=0052BC7B
+c3_at 0xac73, 3, lea eax, [byte ebp - 0x20] ; VA=0052BC7C
+c3_at 0xac76, 1, push eax ; VA=0052BC7F
+c3_at 0xac77, 5, call near 0x522100 ; VA=0052BC80
+c3_at 0xac7c, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BC85
+c3_at 0xac7f, 5, mov edx, strict dword 0x52bdc8 ; VA=0052BC88
+c3_at 0xac84, 5, call near 0x52260c ; VA=0052BC8D
+c3_at 0xac89, 3, mov dword [byte ebp - 5], eax ; VA=0052BC92
+c3_at 0xac8c, 3, lea edx, [byte ebp - 0x39] ; VA=0052BC95
+c3_at 0xac8f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BC98
+c3_at 0xac91, 5, call near 0x529208 ; VA=0052BC9A
+c3_at 0xac96, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BC9F
+c3_at 0xac98, 6, je near 0x52bd9e ; VA=0052BCA1
+c3_at 0xac9e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BCA7
+c3_at 0xaca0, 5, call near 0x51f21c ; VA=0052BCA9
+c3_at 0xaca5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BCAE
+c3_at 0xaca7, 2, je short 0x52bcd0 ; VA=0052BCB0
+c3_at 0xaca9, 3, lea eax, [byte ebp - 0x39] ; VA=0052BCB2
+c3_at 0xacac, 1, push eax ; VA=0052BCB5
+c3_at 0xacad, 2, push strict byte 1 ; VA=0052BCB6
+c3_at 0xacaf, 2, push strict byte 0 ; VA=0052BCB8
+c3_at 0xacb1, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052BCBA
+c3_at 0xacb3, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BCBC
+c3_at 0xacb6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BCBF
+c3_at 0xacb8, 5, call near 0x529754 ; VA=0052BCC1
+c3_at 0xacbd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BCC6
+c3_at 0xacbf, 6, je near 0x52bd9e ; VA=0052BCC8
+c3_at 0xacc5, 2, jmp short 0x52bcec ; VA=0052BCCE
+c3_at 0xacc7, 3, lea eax, [byte ebp - 0x39] ; VA=0052BCD0
+c3_at 0xacca, 1, push eax ; VA=0052BCD3
+c3_at 0xaccb, 2, push strict byte 1 ; VA=0052BCD4
+c3_at 0xaccd, 2, push strict byte 0 ; VA=0052BCD6
+c3_at 0xaccf, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052BCD8
+c3_at 0xacd1, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BCDA
+c3_at 0xacd4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BCDD
+c3_at 0xacd6, 5, call near 0x52988c ; VA=0052BCDF
+c3_at 0xacdb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BCE4
+c3_at 0xacdd, 6, je near 0x52bd9e ; VA=0052BCE6
+c3_at 0xace3, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052BCEC
+c3_at 0xace5, 3, lea eax, [byte ebp - 0x20] ; VA=0052BCEE
+c3_at 0xace8, 5, call near 0x51b584 ; VA=0052BCF1
+c3_at 0xaced, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BCF6
+c3_at 0xacef, 5, call near 0x51f1e8 ; VA=0052BCF8
+c3_at 0xacf4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BCFD
+c3_at 0xacf6, 2, je short 0x52bd1c ; VA=0052BCFF
+c3_at 0xacf8, 3, lea eax, [byte ebp - 0x20] ; VA=0052BD01
+c3_at 0xacfb, 1, push eax ; VA=0052BD04
+c3_at 0xacfc, 5, call near 0x522100 ; VA=0052BD05
+c3_at 0xad01, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BD0A
+c3_at 0xad04, 5, mov edx, strict dword 0x52bdd4 ; VA=0052BD0D
+c3_at 0xad09, 5, call near 0x52260c ; VA=0052BD12
+c3_at 0xad0e, 3, mov dword [byte ebp - 5], eax ; VA=0052BD17
+c3_at 0xad11, 2, jmp short 0x52bd35 ; VA=0052BD1A
+c3_at 0xad13, 3, lea eax, [byte ebp - 0x20] ; VA=0052BD1C
+c3_at 0xad16, 1, push eax ; VA=0052BD1F
+c3_at 0xad17, 5, call near 0x522100 ; VA=0052BD20
+c3_at 0xad1c, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BD25
+c3_at 0xad1f, 5, mov edx, strict dword 0x52bde4 ; VA=0052BD28
+c3_at 0xad24, 5, call near 0x52260c ; VA=0052BD2D
+c3_at 0xad29, 3, mov dword [byte ebp - 5], eax ; VA=0052BD32
+c3_at 0xad2c, 3, lea edx, [byte ebp - 0x39] ; VA=0052BD35
+c3_at 0xad2f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BD38
+c3_at 0xad31, 5, call near 0x529208 ; VA=0052BD3A
+c3_at 0xad36, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BD3F
+c3_at 0xad38, 2, je short 0x52bd9e ; VA=0052BD41
+c3_at 0xad3a, 3, lea eax, [byte ebp - 0x39] ; VA=0052BD43
+c3_at 0xad3d, 1, push eax ; VA=0052BD46
+c3_at 0xad3e, 2, push strict byte 1 ; VA=0052BD47
+c3_at 0xad40, 2, push strict byte 0 ; VA=0052BD49
+c3_at 0xad42, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052BD4B
+c3_at 0xad44, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BD4D
+c3_at 0xad47, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BD50
+c3_at 0xad49, 5, call near 0x52988c ; VA=0052BD52
+c3_at 0xad4e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BD57
+c3_at 0xad50, 2, je short 0x52bd9e ; VA=0052BD59
+c3_at 0xad52, 2, mov dl, strict byte 1 ; VA=0052BD5B
+c3_at 0xad54, 3, lea eax, [byte ebp - 0x20] ; VA=0052BD5D
+c3_at 0xad57, 5, call near 0x51b584 ; VA=0052BD60
+c3_at 0xad5c, 3, mov al, byte [byte ebp - 0x38] ; VA=0052BD65
+c3_at 0xad5f, 3, mov byte [byte ebp - 0x1f], al ; VA=0052BD68
+c3_at 0xad62, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=0052BD6B
+c3_at 0xad66, 4, mov byte [byte ebp - 0x1d], strict byte 2 ; VA=0052BD6F
+c3_at 0xad6a, 3, lea eax, [byte ebp - 0x20] ; VA=0052BD73
+c3_at 0xad6d, 1, push eax ; VA=0052BD76
+c3_at 0xad6e, 5, call near 0x522100 ; VA=0052BD77
+c3_at 0xad73, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BD7C
+c3_at 0xad76, 5, mov edx, strict dword 0x52bdf4 ; VA=0052BD7F
+c3_at 0xad7b, 5, call near 0x52260c ; VA=0052BD84
+c3_at 0xad80, 3, mov dword [byte ebp - 5], eax ; VA=0052BD89
+c3_at 0xad83, 3, lea edx, [byte ebp - 0x39] ; VA=0052BD8C
+c3_at 0xad86, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BD8F
+c3_at 0xad88, 5, call near 0x529208 ; VA=0052BD91
+c3_at 0xad8d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BD96
+c3_at 0xad8f, 2, je short 0x52bd9e ; VA=0052BD98
+c3_at 0xad91, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052BD9A
+c3_at 0xad95, 3, mov al, byte [byte ebp - 0x41] ; VA=0052BD9E
+c3_at 0xad98, 1, pop edi ; VA=0052BDA1
+c3_at 0xad99, 1, pop esi ; VA=0052BDA2
+c3_at 0xad9a, 1, pop ebx ; VA=0052BDA3
+c3_at 0xad9b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052BDA4
+c3_at 0xad9d, 1, pop ebp ; VA=0052BDA6
+c3_at 0xad9e, 3, ret 4 ; VA=0052BDA7
+opaque 0xada1, 0x12b1aa, 0x52
+c3_at 0xadf3, 1, push ebp ; VA=0052BDFC
+c3_at 0xadf4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052BDFD
+c3_at 0xadf6, 3, add esp, strict byte -0x5c ; VA=0052BDFF
+c3_at 0xadf9, 1, push ebx ; VA=0052BE02
+c3_at 0xadfa, 1, push esi ; VA=0052BE03
+c3_at 0xadfb, 1, push edi ; VA=0052BE04
+c3_at 0xadfc, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052BE05
+c3_at 0xadfe, 3, mov dword [byte ebp - 0x40], edx ; VA=0052BE07
+c3_at 0xae01, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052BE0A
+c3_at 0xae03, 3, mov edi, dword [byte ebp + 8] ; VA=0052BE0C
+c3_at 0xae06, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052BE0F
+c3_at 0xae0a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BE13
+c3_at 0xae0c, 5, call near 0x51f254 ; VA=0052BE15
+c3_at 0xae11, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE1A
+c3_at 0xae13, 6, je near 0x52c042 ; VA=0052BE1C
+c3_at 0xae19, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BE22
+c3_at 0xae1b, 5, call near 0x51f270 ; VA=0052BE24
+c3_at 0xae20, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE29
+c3_at 0xae22, 6, je near 0x52c042 ; VA=0052BE2B
+c3_at 0xae28, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BE31
+c3_at 0xae2a, 5, call near 0x51f44c ; VA=0052BE33
+c3_at 0xae2f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE38
+c3_at 0xae31, 2, jne short 0x52be4b ; VA=0052BE3A
+c3_at 0xae33, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BE3C
+c3_at 0xae35, 5, call near 0x51f500 ; VA=0052BE3E
+c3_at 0xae3a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE43
+c3_at 0xae3c, 6, je near 0x52c042 ; VA=0052BE45
+c3_at 0xae42, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BE4B
+c3_at 0xae44, 5, call near 0x51f44c ; VA=0052BE4D
+c3_at 0xae49, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE52
+c3_at 0xae4b, 2, jne short 0x52be65 ; VA=0052BE54
+c3_at 0xae4d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052BE56
+c3_at 0xae4f, 5, call near 0x51f500 ; VA=0052BE58
+c3_at 0xae54, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE5D
+c3_at 0xae56, 6, je near 0x52c042 ; VA=0052BE5F
+c3_at 0xae5c, 3, lea eax, [byte ebp - 0x39] ; VA=0052BE65
+c3_at 0xae5f, 5, call near 0x5290bc ; VA=0052BE68
+c3_at 0xae64, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052BE6D
+c3_at 0xae67, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052BE70
+c3_at 0xae6b, 2, je short 0x52be83 ; VA=0052BE74
+c3_at 0xae6d, 3, mov eax, dword [byte edi + 0x18] ; VA=0052BE76
+c3_at 0xae70, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052BE79
+c3_at 0xae74, 6, jne near 0x52bf78 ; VA=0052BE7D
+c3_at 0xae7a, 2, push strict byte 0 ; VA=0052BE83
+c3_at 0xae7c, 2, push strict byte 0 ; VA=0052BE85
+c3_at 0xae7e, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052BE87
+c3_at 0xae80, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BE89
+c3_at 0xae83, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BE8C
+c3_at 0xae85, 5, call near 0x5292cc ; VA=0052BE8E
+c3_at 0xae8a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BE93
+c3_at 0xae8c, 6, je near 0x52c042 ; VA=0052BE95
+c3_at 0xae92, 2, push strict byte 0 ; VA=0052BE9B
+c3_at 0xae94, 3, lea eax, [byte ebp - 0x39] ; VA=0052BE9D
+c3_at 0xae97, 1, push eax ; VA=0052BEA0
+c3_at 0xae98, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052BEA1
+c3_at 0xae9a, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BEA3
+c3_at 0xae9d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BEA6
+c3_at 0xae9f, 5, call near 0x5292cc ; VA=0052BEA8
+c3_at 0xaea4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BEAD
+c3_at 0xaea6, 6, je near 0x52c042 ; VA=0052BEAF
+c3_at 0xaeac, 3, mov eax, dword [byte edi + 0x18] ; VA=0052BEB5
+c3_at 0xaeaf, 5, call near 0x51f34c ; VA=0052BEB8
+c3_at 0xaeb4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BEBD
+c3_at 0xaeb6, 2, je short 0x52bedc ; VA=0052BEBF
+c3_at 0xaeb8, 3, lea eax, [byte ebp - 0x20] ; VA=0052BEC1
+c3_at 0xaebb, 1, push eax ; VA=0052BEC4
+c3_at 0xaebc, 5, call near 0x522100 ; VA=0052BEC5
+c3_at 0xaec1, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BECA
+c3_at 0xaec4, 5, mov edx, strict dword 0x52c058 ; VA=0052BECD
+c3_at 0xaec9, 5, call near 0x52260c ; VA=0052BED2
+c3_at 0xaece, 3, mov dword [byte ebp - 5], eax ; VA=0052BED7
+c3_at 0xaed1, 2, jmp short 0x52bef5 ; VA=0052BEDA
+c3_at 0xaed3, 3, lea eax, [byte ebp - 0x20] ; VA=0052BEDC
+c3_at 0xaed6, 1, push eax ; VA=0052BEDF
+c3_at 0xaed7, 5, call near 0x522100 ; VA=0052BEE0
+c3_at 0xaedc, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BEE5
+c3_at 0xaedf, 5, mov edx, strict dword 0x52c068 ; VA=0052BEE8
+c3_at 0xaee4, 5, call near 0x52260c ; VA=0052BEED
+c3_at 0xaee9, 3, mov dword [byte ebp - 5], eax ; VA=0052BEF2
+c3_at 0xaeec, 3, lea edx, [byte ebp - 0x39] ; VA=0052BEF5
+c3_at 0xaeef, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BEF8
+c3_at 0xaef1, 5, call near 0x529208 ; VA=0052BEFA
+c3_at 0xaef6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BEFF
+c3_at 0xaef8, 6, je near 0x52c042 ; VA=0052BF01
+c3_at 0xaefe, 2, push strict byte 0 ; VA=0052BF07
+c3_at 0xaf00, 3, lea eax, [byte ebp - 0x39] ; VA=0052BF09
+c3_at 0xaf03, 1, push eax ; VA=0052BF0C
+c3_at 0xaf04, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052BF0D
+c3_at 0xaf06, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BF0F
+c3_at 0xaf09, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BF12
+c3_at 0xaf0b, 5, call near 0x5292cc ; VA=0052BF14
+c3_at 0xaf10, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BF19
+c3_at 0xaf12, 6, je near 0x52c042 ; VA=0052BF1B
+c3_at 0xaf18, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052BF21
+c3_at 0xaf1b, 5, call near 0x51f34c ; VA=0052BF24
+c3_at 0xaf20, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BF29
+c3_at 0xaf22, 2, je short 0x52bf48 ; VA=0052BF2B
+c3_at 0xaf24, 3, lea eax, [byte ebp - 0x20] ; VA=0052BF2D
+c3_at 0xaf27, 1, push eax ; VA=0052BF30
+c3_at 0xaf28, 5, call near 0x522100 ; VA=0052BF31
+c3_at 0xaf2d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BF36
+c3_at 0xaf30, 5, mov edx, strict dword 0x52c078 ; VA=0052BF39
+c3_at 0xaf35, 5, call near 0x52260c ; VA=0052BF3E
+c3_at 0xaf3a, 3, mov dword [byte ebp - 5], eax ; VA=0052BF43
+c3_at 0xaf3d, 2, jmp short 0x52bf61 ; VA=0052BF46
+c3_at 0xaf3f, 3, lea eax, [byte ebp - 0x20] ; VA=0052BF48
+c3_at 0xaf42, 1, push eax ; VA=0052BF4B
+c3_at 0xaf43, 5, call near 0x522100 ; VA=0052BF4C
+c3_at 0xaf48, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BF51
+c3_at 0xaf4b, 5, mov edx, strict dword 0x52c090 ; VA=0052BF54
+c3_at 0xaf50, 5, call near 0x52260c ; VA=0052BF59
+c3_at 0xaf55, 3, mov dword [byte ebp - 5], eax ; VA=0052BF5E
+c3_at 0xaf58, 3, lea edx, [byte ebp - 0x39] ; VA=0052BF61
+c3_at 0xaf5b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BF64
+c3_at 0xaf5d, 5, call near 0x529208 ; VA=0052BF66
+c3_at 0xaf62, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BF6B
+c3_at 0xaf64, 6, je near 0x52c042 ; VA=0052BF6D
+c3_at 0xaf6a, 5, jmp near 0x52c03e ; VA=0052BF73
+c3_at 0xaf6f, 3, lea eax, [byte ebp - 0x39] ; VA=0052BF78
+c3_at 0xaf72, 1, push eax ; VA=0052BF7B
+c3_at 0xaf73, 2, push strict byte 1 ; VA=0052BF7C
+c3_at 0xaf75, 2, push strict byte 0 ; VA=0052BF7E
+c3_at 0xaf77, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052BF80
+c3_at 0xaf79, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BF82
+c3_at 0xaf7c, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BF85
+c3_at 0xaf7e, 5, call near 0x52988c ; VA=0052BF87
+c3_at 0xaf83, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BF8C
+c3_at 0xaf85, 6, je near 0x52c042 ; VA=0052BF8E
+c3_at 0xaf8b, 3, lea eax, [byte ebp - 0x5a] ; VA=0052BF94
+c3_at 0xaf8e, 1, push eax ; VA=0052BF97
+c3_at 0xaf8f, 2, push strict byte 0 ; VA=0052BF98
+c3_at 0xaf91, 3, mov al, byte [byte ebp - 0x38] ; VA=0052BF9A
+c3_at 0xaf94, 1, push eax ; VA=0052BF9D
+c3_at 0xaf95, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052BF9E
+c3_at 0xaf97, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052BFA0
+c3_at 0xaf9a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BFA3
+c3_at 0xaf9c, 5, call near 0x529754 ; VA=0052BFA5
+c3_at 0xafa1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BFAA
+c3_at 0xafa3, 6, je near 0x52c042 ; VA=0052BFAC
+c3_at 0xafa9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052BFB2
+c3_at 0xafab, 5, call near 0x51f1e8 ; VA=0052BFB4
+c3_at 0xafb0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BFB9
+c3_at 0xafb2, 2, je short 0x52bfd8 ; VA=0052BFBB
+c3_at 0xafb4, 3, lea eax, [byte ebp - 0x20] ; VA=0052BFBD
+c3_at 0xafb7, 1, push eax ; VA=0052BFC0
+c3_at 0xafb8, 5, call near 0x522100 ; VA=0052BFC1
+c3_at 0xafbd, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BFC6
+c3_at 0xafc0, 5, mov edx, strict dword 0x52c0a8 ; VA=0052BFC9
+c3_at 0xafc5, 5, call near 0x52260c ; VA=0052BFCE
+c3_at 0xafca, 3, mov dword [byte ebp - 5], eax ; VA=0052BFD3
+c3_at 0xafcd, 2, jmp short 0x52bff1 ; VA=0052BFD6
+c3_at 0xafcf, 3, lea eax, [byte ebp - 0x20] ; VA=0052BFD8
+c3_at 0xafd2, 1, push eax ; VA=0052BFDB
+c3_at 0xafd3, 5, call near 0x522100 ; VA=0052BFDC
+c3_at 0xafd8, 3, lea ecx, [byte ebp - 0x39] ; VA=0052BFE1
+c3_at 0xafdb, 5, mov edx, strict dword 0x52c0b8 ; VA=0052BFE4
+c3_at 0xafe0, 5, call near 0x52260c ; VA=0052BFE9
+c3_at 0xafe5, 3, mov dword [byte ebp - 5], eax ; VA=0052BFEE
+c3_at 0xafe8, 3, lea edx, [byte ebp - 0x39] ; VA=0052BFF1
+c3_at 0xafeb, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052BFF4
+c3_at 0xafed, 5, call near 0x529208 ; VA=0052BFF6
+c3_at 0xaff2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052BFFB
+c3_at 0xaff4, 2, je short 0x52c042 ; VA=0052BFFD
+c3_at 0xaff6, 2, mov dl, strict byte 1 ; VA=0052BFFF
+c3_at 0xaff8, 3, lea eax, [byte ebp - 0x20] ; VA=0052C001
+c3_at 0xaffb, 5, call near 0x51b584 ; VA=0052C004
+c3_at 0xb000, 3, mov al, byte [byte ebp - 0x38] ; VA=0052C009
+c3_at 0xb003, 3, mov byte [byte ebp - 0x1f], al ; VA=0052C00C
+c3_at 0xb006, 4, mov byte [byte ebp - 0x1e], strict byte 1 ; VA=0052C00F
+c3_at 0xb00a, 4, mov byte [byte ebp - 0x1d], strict byte 0 ; VA=0052C013
+c3_at 0xb00e, 3, lea eax, [byte ebp - 0x20] ; VA=0052C017
+c3_at 0xb011, 1, push eax ; VA=0052C01A
+c3_at 0xb012, 5, call near 0x522100 ; VA=0052C01B
+c3_at 0xb017, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C020
+c3_at 0xb01a, 5, mov edx, strict dword 0x52c0c8 ; VA=0052C023
+c3_at 0xb01f, 5, call near 0x52260c ; VA=0052C028
+c3_at 0xb024, 3, mov dword [byte ebp - 5], eax ; VA=0052C02D
+c3_at 0xb027, 3, lea edx, [byte ebp - 0x39] ; VA=0052C030
+c3_at 0xb02a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C033
+c3_at 0xb02c, 5, call near 0x529208 ; VA=0052C035
+c3_at 0xb031, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C03A
+c3_at 0xb033, 2, je short 0x52c042 ; VA=0052C03C
+c3_at 0xb035, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052C03E
+c3_at 0xb039, 3, mov al, byte [byte ebp - 0x41] ; VA=0052C042
+c3_at 0xb03c, 1, pop edi ; VA=0052C045
+c3_at 0xb03d, 1, pop esi ; VA=0052C046
+c3_at 0xb03e, 1, pop ebx ; VA=0052C047
+c3_at 0xb03f, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C048
+c3_at 0xb041, 1, pop ebp ; VA=0052C04A
+c3_at 0xb042, 3, ret 4 ; VA=0052C04B
+opaque 0xb045, 0x12b44e, 0x82
+c3_at 0xb0c7, 1, push ebp ; VA=0052C0D0
+c3_at 0xb0c8, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C0D1
+c3_at 0xb0ca, 3, add esp, strict byte -0x3c ; VA=0052C0D3
+c3_at 0xb0cd, 1, push ebx ; VA=0052C0D6
+c3_at 0xb0ce, 1, push esi ; VA=0052C0D7
+c3_at 0xb0cf, 1, push edi ; VA=0052C0D8
+c3_at 0xb0d0, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052C0D9
+c3_at 0xb0d2, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052C0DB
+c3_at 0xb0d4, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052C0DD
+c3_at 0xb0d6, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052C0DF
+c3_at 0xb0da, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C0E3
+c3_at 0xb0dc, 5, call near 0x51f254 ; VA=0052C0E5
+c3_at 0xb0e1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C0EA
+c3_at 0xb0e3, 2, je short 0x52c15e ; VA=0052C0EC
+c3_at 0xb0e5, 3, mov eax, dword [byte ebp + 8] ; VA=0052C0EE
+c3_at 0xb0e8, 5, call near 0x51f270 ; VA=0052C0F1
+c3_at 0xb0ed, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C0F6
+c3_at 0xb0ef, 2, je short 0x52c15e ; VA=0052C0F8
+c3_at 0xb0f1, 3, lea eax, [byte ebp - 0x39] ; VA=0052C0FA
+c3_at 0xb0f4, 5, call near 0x5290bc ; VA=0052C0FD
+c3_at 0xb0f9, 3, lea eax, [byte ebp - 0x39] ; VA=0052C102
+c3_at 0xb0fc, 1, push eax ; VA=0052C105
+c3_at 0xb0fd, 2, push strict byte 0 ; VA=0052C106
+c3_at 0xb0ff, 2, push strict byte 0 ; VA=0052C108
+c3_at 0xb101, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052C10A
+c3_at 0xb103, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C10C
+c3_at 0xb105, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C10E
+c3_at 0xb107, 5, call near 0x52988c ; VA=0052C110
+c3_at 0xb10c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C115
+c3_at 0xb10e, 2, je short 0x52c15e ; VA=0052C117
+c3_at 0xb110, 3, lea eax, [byte ebp - 0x20] ; VA=0052C119
+c3_at 0xb113, 1, push eax ; VA=0052C11C
+c3_at 0xb114, 2, push strict byte 1 ; VA=0052C11D
+c3_at 0xb116, 3, mov al, byte [byte ebp - 0x38] ; VA=0052C11F
+c3_at 0xb119, 1, push eax ; VA=0052C122
+c3_at 0xb11a, 3, mov ecx, dword [byte ebp + 8] ; VA=0052C123
+c3_at 0xb11d, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C126
+c3_at 0xb11f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C128
+c3_at 0xb121, 5, call near 0x529754 ; VA=0052C12A
+c3_at 0xb126, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C12F
+c3_at 0xb128, 2, je short 0x52c15e ; VA=0052C131
+c3_at 0xb12a, 3, lea eax, [byte ebp - 0x20] ; VA=0052C133
+c3_at 0xb12d, 1, push eax ; VA=0052C136
+c3_at 0xb12e, 5, call near 0x522100 ; VA=0052C137
+c3_at 0xb133, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C13C
+c3_at 0xb136, 5, mov edx, strict dword 0x52c174 ; VA=0052C13F
+c3_at 0xb13b, 5, call near 0x52260c ; VA=0052C144
+c3_at 0xb140, 3, mov dword [byte ebp - 5], eax ; VA=0052C149
+c3_at 0xb143, 3, lea edx, [byte ebp - 0x39] ; VA=0052C14C
+c3_at 0xb146, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C14F
+c3_at 0xb148, 5, call near 0x529208 ; VA=0052C151
+c3_at 0xb14d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C156
+c3_at 0xb14f, 2, je short 0x52c15e ; VA=0052C158
+c3_at 0xb151, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052C15A
+c3_at 0xb155, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052C15E
+c3_at 0xb158, 1, pop edi ; VA=0052C161
+c3_at 0xb159, 1, pop esi ; VA=0052C162
+c3_at 0xb15a, 1, pop ebx ; VA=0052C163
+c3_at 0xb15b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C164
+c3_at 0xb15d, 1, pop ebp ; VA=0052C166
+c3_at 0xb15e, 3, ret 4 ; VA=0052C167
+opaque 0xb161, 0x12b56a, 0xe
+c3_at 0xb16f, 1, push ebp ; VA=0052C178
+c3_at 0xb170, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C179
+c3_at 0xb172, 3, add esp, strict byte -0x40 ; VA=0052C17B
+c3_at 0xb175, 1, push ebx ; VA=0052C17E
+c3_at 0xb176, 1, push esi ; VA=0052C17F
+c3_at 0xb177, 1, push edi ; VA=0052C180
+c3_at 0xb178, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052C181
+c3_at 0xb17a, 3, mov dword [byte ebp - 0x40], edx ; VA=0052C183
+c3_at 0xb17d, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052C186
+c3_at 0xb17f, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C188
+c3_at 0xb181, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C18A
+c3_at 0xb183, 5, call near 0x51f254 ; VA=0052C18C
+c3_at 0xb188, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C191
+c3_at 0xb18a, 2, je short 0x52c1de ; VA=0052C193
+c3_at 0xb18c, 3, lea eax, [byte ebp - 0x39] ; VA=0052C195
+c3_at 0xb18f, 5, call near 0x5290bc ; VA=0052C198
+c3_at 0xb194, 3, lea eax, [byte ebp - 0x39] ; VA=0052C19D
+c3_at 0xb197, 1, push eax ; VA=0052C1A0
+c3_at 0xb198, 2, push strict byte 0 ; VA=0052C1A1
+c3_at 0xb19a, 2, push strict byte 0 ; VA=0052C1A3
+c3_at 0xb19c, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052C1A5
+c3_at 0xb19e, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052C1A7
+c3_at 0xb1a1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C1AA
+c3_at 0xb1a3, 5, call near 0x52988c ; VA=0052C1AC
+c3_at 0xb1a8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C1B1
+c3_at 0xb1aa, 2, je short 0x52c1de ; VA=0052C1B3
+c3_at 0xb1ac, 3, lea eax, [byte ebp - 0x20] ; VA=0052C1B5
+c3_at 0xb1af, 1, push eax ; VA=0052C1B8
+c3_at 0xb1b0, 5, call near 0x522100 ; VA=0052C1B9
+c3_at 0xb1b5, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C1BE
+c3_at 0xb1b8, 5, mov edx, strict dword 0x52c1f0 ; VA=0052C1C1
+c3_at 0xb1bd, 5, call near 0x52260c ; VA=0052C1C6
+c3_at 0xb1c2, 3, mov dword [byte ebp - 5], eax ; VA=0052C1CB
+c3_at 0xb1c5, 3, lea edx, [byte ebp - 0x39] ; VA=0052C1CE
+c3_at 0xb1c8, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C1D1
+c3_at 0xb1ca, 5, call near 0x529208 ; VA=0052C1D3
+c3_at 0xb1cf, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C1D8
+c3_at 0xb1d1, 2, je short 0x52c1de ; VA=0052C1DA
+c3_at 0xb1d3, 2, mov bl, strict byte 1 ; VA=0052C1DC
+c3_at 0xb1d5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C1DE
+c3_at 0xb1d7, 1, pop edi ; VA=0052C1E0
+c3_at 0xb1d8, 1, pop esi ; VA=0052C1E1
+c3_at 0xb1d9, 1, pop ebx ; VA=0052C1E2
+c3_at 0xb1da, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C1E3
+c3_at 0xb1dc, 1, pop ebp ; VA=0052C1E5
+c3_at 0xb1dd, 1, ret ; VA=0052C1E6
+opaque 0xb1de, 0x12b5e7, 0xd
+c3_at 0xb1eb, 1, push ebp ; VA=0052C1F4
+c3_at 0xb1ec, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C1F5
+c3_at 0xb1ee, 3, add esp, strict byte -0x3c ; VA=0052C1F7
+c3_at 0xb1f1, 1, push ebx ; VA=0052C1FA
+c3_at 0xb1f2, 1, push esi ; VA=0052C1FB
+c3_at 0xb1f3, 1, push edi ; VA=0052C1FC
+c3_at 0xb1f4, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052C1FD
+c3_at 0xb1f6, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052C1FF
+c3_at 0xb1f8, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052C201
+c3_at 0xb1fa, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052C203
+c3_at 0xb1fe, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C207
+c3_at 0xb200, 5, call near 0x51f254 ; VA=0052C209
+c3_at 0xb205, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C20E
+c3_at 0xb207, 2, je short 0x52c282 ; VA=0052C210
+c3_at 0xb209, 3, mov eax, dword [byte ebp + 8] ; VA=0052C212
+c3_at 0xb20c, 5, call near 0x51f270 ; VA=0052C215
+c3_at 0xb211, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C21A
+c3_at 0xb213, 2, je short 0x52c282 ; VA=0052C21C
+c3_at 0xb215, 3, lea eax, [byte ebp - 0x39] ; VA=0052C21E
+c3_at 0xb218, 5, call near 0x5290bc ; VA=0052C221
+c3_at 0xb21d, 3, lea eax, [byte ebp - 0x39] ; VA=0052C226
+c3_at 0xb220, 1, push eax ; VA=0052C229
+c3_at 0xb221, 2, push strict byte 0 ; VA=0052C22A
+c3_at 0xb223, 2, push strict byte 0 ; VA=0052C22C
+c3_at 0xb225, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052C22E
+c3_at 0xb227, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C230
+c3_at 0xb229, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C232
+c3_at 0xb22b, 5, call near 0x52988c ; VA=0052C234
+c3_at 0xb230, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C239
+c3_at 0xb232, 2, je short 0x52c282 ; VA=0052C23B
+c3_at 0xb234, 3, lea eax, [byte ebp - 0x20] ; VA=0052C23D
+c3_at 0xb237, 1, push eax ; VA=0052C240
+c3_at 0xb238, 2, push strict byte 1 ; VA=0052C241
+c3_at 0xb23a, 3, mov al, byte [byte ebp - 0x38] ; VA=0052C243
+c3_at 0xb23d, 1, push eax ; VA=0052C246
+c3_at 0xb23e, 3, mov ecx, dword [byte ebp + 8] ; VA=0052C247
+c3_at 0xb241, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C24A
+c3_at 0xb243, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C24C
+c3_at 0xb245, 5, call near 0x529754 ; VA=0052C24E
+c3_at 0xb24a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C253
+c3_at 0xb24c, 2, je short 0x52c282 ; VA=0052C255
+c3_at 0xb24e, 3, lea eax, [byte ebp - 0x20] ; VA=0052C257
+c3_at 0xb251, 1, push eax ; VA=0052C25A
+c3_at 0xb252, 5, call near 0x522100 ; VA=0052C25B
+c3_at 0xb257, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C260
+c3_at 0xb25a, 5, mov edx, strict dword 0x52c298 ; VA=0052C263
+c3_at 0xb25f, 5, call near 0x52260c ; VA=0052C268
+c3_at 0xb264, 3, mov dword [byte ebp - 5], eax ; VA=0052C26D
+c3_at 0xb267, 3, lea edx, [byte ebp - 0x39] ; VA=0052C270
+c3_at 0xb26a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C273
+c3_at 0xb26c, 5, call near 0x529208 ; VA=0052C275
+c3_at 0xb271, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C27A
+c3_at 0xb273, 2, je short 0x52c282 ; VA=0052C27C
+c3_at 0xb275, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052C27E
+c3_at 0xb279, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052C282
+c3_at 0xb27c, 1, pop edi ; VA=0052C285
+c3_at 0xb27d, 1, pop esi ; VA=0052C286
+c3_at 0xb27e, 1, pop ebx ; VA=0052C287
+c3_at 0xb27f, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C288
+c3_at 0xb281, 1, pop ebp ; VA=0052C28A
+c3_at 0xb282, 3, ret 4 ; VA=0052C28B
+opaque 0xb285, 0x12b68e, 0xe
+c3_at 0xb293, 1, push ebp ; VA=0052C29C
+c3_at 0xb294, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C29D
+c3_at 0xb296, 3, add esp, strict byte -0x64 ; VA=0052C29F
+c3_at 0xb299, 1, push ebx ; VA=0052C2A2
+c3_at 0xb29a, 1, push esi ; VA=0052C2A3
+c3_at 0xb29b, 1, push edi ; VA=0052C2A4
+c3_at 0xb29c, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C2A5
+c3_at 0xb29e, 3, mov dword [byte ebp - 0x64], ebx ; VA=0052C2A7
+c3_at 0xb2a1, 3, mov dword [byte ebp - 0x60], ebx ; VA=0052C2AA
+c3_at 0xb2a4, 3, mov dword [byte ebp - 0x5c], ebx ; VA=0052C2AD
+c3_at 0xb2a7, 3, mov dword [byte ebp - 0x58], ebx ; VA=0052C2B0
+c3_at 0xb2aa, 3, mov dword [byte ebp - 0x54], ebx ; VA=0052C2B3
+c3_at 0xb2ad, 3, mov dword [byte ebp - 0x50], ebx ; VA=0052C2B6
+c3_at 0xb2b0, 3, mov dword [byte ebp - 0x4c], ebx ; VA=0052C2B9
+c3_at 0xb2b3, 3, mov dword [byte ebp - 0x48], ebx ; VA=0052C2BC
+c3_at 0xb2b6, 3, mov dword [byte ebp - 0x44], ecx ; VA=0052C2BF
+c3_at 0xb2b9, 3, mov dword [byte ebp - 0x40], edx ; VA=0052C2C2
+c3_at 0xb2bc, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052C2C5
+c3_at 0xb2be, 3, mov edi, dword [byte ebp + 8] ; VA=0052C2C7
+c3_at 0xb2c1, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052C2CA
+c3_at 0xb2c3, 1, push ebp ; VA=0052C2CC
+c3_at 0xb2c4, 5, push strict dword 0x52c46d ; VA=0052C2CD
+c3_at 0xb2c9, 3, push dword fs:[eax] ; VA=0052C2D2
+c3_at 0xb2cc, 3, mov dword fs:[eax], esp ; VA=0052C2D5
+c3_at 0xb2cf, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C2D8
+c3_at 0xb2d1, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052C2DA
+c3_at 0xb2d4, 5, call near 0x51f254 ; VA=0052C2DD
+c3_at 0xb2d9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C2E2
+c3_at 0xb2db, 6, je near 0x52c44c ; VA=0052C2E4
+c3_at 0xb2e1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C2EA
+c3_at 0xb2e3, 5, call near 0x51f270 ; VA=0052C2EC
+c3_at 0xb2e8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C2F1
+c3_at 0xb2ea, 6, je near 0x52c44c ; VA=0052C2F3
+c3_at 0xb2f0, 3, mov eax, dword [byte edi + 0x18] ; VA=0052C2F9
+c3_at 0xb2f3, 5, call near 0x51f2c8 ; VA=0052C2FC
+c3_at 0xb2f8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C301
+c3_at 0xb2fa, 6, je near 0x52c44c ; VA=0052C303
+c3_at 0xb300, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C309
+c3_at 0xb302, 5, call near 0x51f21c ; VA=0052C30B
+c3_at 0xb307, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C310
+c3_at 0xb309, 2, je short 0x52c334 ; VA=0052C312
+c3_at 0xb30b, 3, lea eax, [byte ebp - 0x54] ; VA=0052C314
+c3_at 0xb30e, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C317
+c3_at 0xb310, 2, mov cl, strict byte 1 ; VA=0052C319
+c3_at 0xb312, 5, call near 0x41dfd0 ; VA=0052C31B
+c3_at 0xb317, 3, lea edx, [byte ebp - 0x54] ; VA=0052C320
+c3_at 0xb31a, 3, lea eax, [byte edi + 0x30] ; VA=0052C323
+c3_at 0xb31d, 5, call near 0x4209a4 ; VA=0052C326
+c3_at 0xb322, 2, jne short 0x52c334 ; VA=0052C32B
+c3_at 0xb324, 2, mov bl, strict byte 1 ; VA=0052C32D
+c3_at 0xb326, 5, jmp near 0x52c44c ; VA=0052C32F
+c3_at 0xb32b, 3, lea eax, [byte ebp - 0x39] ; VA=0052C334
+c3_at 0xb32e, 5, call near 0x5290bc ; VA=0052C337
+c3_at 0xb333, 3, lea eax, [byte ebp - 0x39] ; VA=0052C33C
+c3_at 0xb336, 1, push eax ; VA=0052C33F
+c3_at 0xb337, 2, push strict byte 0 ; VA=0052C340
+c3_at 0xb339, 2, push strict byte 0 ; VA=0052C342
+c3_at 0xb33b, 3, mov ecx, dword [byte ebp - 0x44] ; VA=0052C344
+c3_at 0xb33e, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052C347
+c3_at 0xb341, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C34A
+c3_at 0xb343, 5, call near 0x52988c ; VA=0052C34C
+c3_at 0xb348, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C351
+c3_at 0xb34a, 6, je near 0x52c44c ; VA=0052C353
+c3_at 0xb350, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C359
+c3_at 0xb352, 5, call near 0x51f21c ; VA=0052C35B
+c3_at 0xb357, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C360
+c3_at 0xb359, 6, je near 0x52c401 ; VA=0052C362
+c3_at 0xb35f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C368
+c3_at 0xb361, 5, call near 0x51f4a8 ; VA=0052C36A
+c3_at 0xb366, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C36F
+c3_at 0xb368, 6, je near 0x52c44c ; VA=0052C371
+c3_at 0xb36e, 3, lea eax, [byte ebp - 0x64] ; VA=0052C377
+c3_at 0xb371, 5, mov edx, strict dword 1 ; VA=0052C37A
+c3_at 0xb376, 2, mov cl, strict byte 1 ; VA=0052C37F
+c3_at 0xb378, 5, call near 0x41dfd0 ; VA=0052C381
+c3_at 0xb37d, 3, lea edx, [byte ebp - 0x64] ; VA=0052C386
+c3_at 0xb380, 3, lea eax, [byte edi + 0x30] ; VA=0052C389
+c3_at 0xb383, 5, call near 0x4209a4 ; VA=0052C38C
+c3_at 0xb388, 2, jne short 0x52c3bb ; VA=0052C391
+c3_at 0xb38a, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C393
+c3_at 0xb38c, 3, lea eax, [byte ebp - 0x20] ; VA=0052C395
+c3_at 0xb38f, 5, call near 0x51b584 ; VA=0052C398
+c3_at 0xb394, 3, lea eax, [byte ebp - 0x20] ; VA=0052C39D
+c3_at 0xb397, 1, push eax ; VA=0052C3A0
+c3_at 0xb398, 5, call near 0x522100 ; VA=0052C3A1
+c3_at 0xb39d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C3A6
+c3_at 0xb3a0, 5, mov edx, strict dword 0x52c488 ; VA=0052C3A9
+c3_at 0xb3a5, 5, call near 0x52260c ; VA=0052C3AE
+c3_at 0xb3aa, 3, mov dword [byte ebp - 5], eax ; VA=0052C3B3
+c3_at 0xb3ad, 5, jmp near 0x52c43c ; VA=0052C3B6
+c3_at 0xb3b2, 3, mov eax, dword [byte edi + 0x20] ; VA=0052C3BB
+c3_at 0xb3b5, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052C3BE
+c3_at 0xb3b7, 6, jl near 0x52c44c ; VA=0052C3C0
+c3_at 0xb3bd, 5, cmp eax, strict dword 0xff ; VA=0052C3C6
+c3_at 0xb3c2, 2, jg short 0x52c44c ; VA=0052C3CB
+c3_at 0xb3c4, 2, mov dl, strict byte 3 ; VA=0052C3CD
+c3_at 0xb3c6, 3, lea eax, [byte ebp - 0x20] ; VA=0052C3CF
+c3_at 0xb3c9, 5, call near 0x51b584 ; VA=0052C3D2
+c3_at 0xb3ce, 4, mov byte [byte ebp - 0x1f], strict byte 1 ; VA=0052C3D7
+c3_at 0xb3d2, 3, mov edx, dword [byte edi + 0x20] ; VA=0052C3DB
+c3_at 0xb3d5, 3, lea eax, [byte ebp - 0x13] ; VA=0052C3DE
+c3_at 0xb3d8, 5, call near 0x51b4dc ; VA=0052C3E1
+c3_at 0xb3dd, 3, lea eax, [byte ebp - 0x20] ; VA=0052C3E6
+c3_at 0xb3e0, 1, push eax ; VA=0052C3E9
+c3_at 0xb3e1, 5, call near 0x522100 ; VA=0052C3EA
+c3_at 0xb3e6, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C3EF
+c3_at 0xb3e9, 5, mov edx, strict dword 0x52c498 ; VA=0052C3F2
+c3_at 0xb3ee, 5, call near 0x52260c ; VA=0052C3F7
+c3_at 0xb3f3, 3, mov dword [byte ebp - 5], eax ; VA=0052C3FC
+c3_at 0xb3f6, 2, jmp short 0x52c43c ; VA=0052C3FF
+c3_at 0xb3f8, 3, lea eax, [byte ebp - 0x20] ; VA=0052C401
+c3_at 0xb3fb, 1, push eax ; VA=0052C404
+c3_at 0xb3fc, 2, push strict byte 1 ; VA=0052C405
+c3_at 0xb3fe, 2, push strict byte 0 ; VA=0052C407
+c3_at 0xb400, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052C409
+c3_at 0xb402, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052C40B
+c3_at 0xb405, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C40E
+c3_at 0xb407, 5, call near 0x529754 ; VA=0052C410
+c3_at 0xb40c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C415
+c3_at 0xb40e, 2, je short 0x52c44c ; VA=0052C417
+c3_at 0xb410, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C419
+c3_at 0xb412, 3, lea eax, [byte ebp - 0x20] ; VA=0052C41B
+c3_at 0xb415, 5, call near 0x51b584 ; VA=0052C41E
+c3_at 0xb41a, 3, lea eax, [byte ebp - 0x20] ; VA=0052C423
+c3_at 0xb41d, 1, push eax ; VA=0052C426
+c3_at 0xb41e, 5, call near 0x522100 ; VA=0052C427
+c3_at 0xb423, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C42C
+c3_at 0xb426, 5, mov edx, strict dword 0x52c4a8 ; VA=0052C42F
+c3_at 0xb42b, 5, call near 0x52260c ; VA=0052C434
+c3_at 0xb430, 3, mov dword [byte ebp - 5], eax ; VA=0052C439
+c3_at 0xb433, 3, lea edx, [byte ebp - 0x39] ; VA=0052C43C
+c3_at 0xb436, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C43F
+c3_at 0xb438, 5, call near 0x529208 ; VA=0052C441
+c3_at 0xb43d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C446
+c3_at 0xb43f, 2, je short 0x52c44c ; VA=0052C448
+c3_at 0xb441, 2, mov bl, strict byte 1 ; VA=0052C44A
+c3_at 0xb443, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052C44C
+c3_at 0xb445, 1, pop edx ; VA=0052C44E
+c3_at 0xb446, 1, pop ecx ; VA=0052C44F
+c3_at 0xb447, 1, pop ecx ; VA=0052C450
+c3_at 0xb448, 3, mov dword fs:[eax], edx ; VA=0052C451
+c3_at 0xb44b, 5, push strict dword 0x52c474 ; VA=0052C454
+c3_at 0xb450, 3, lea eax, [byte ebp - 0x64] ; VA=0052C459
+c3_at 0xb453, 6, mov edx, dword [dword 0x401134] ; VA=0052C45C
+c3_at 0xb459, 5, mov ecx, strict dword 2 ; VA=0052C462
+c3_at 0xb45e, 5, call near 0x406270 ; VA=0052C467
+c3_at 0xb463, 1, ret ; VA=0052C46C
+opaque 0xb464, 0x12b86d, 0x43
+c3_at 0xb4a7, 1, push ebp ; VA=0052C4B0
+c3_at 0xb4a8, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C4B1
+c3_at 0xb4aa, 3, add esp, strict byte -0x64 ; VA=0052C4B3
+c3_at 0xb4ad, 1, push ebx ; VA=0052C4B6
+c3_at 0xb4ae, 1, push esi ; VA=0052C4B7
+c3_at 0xb4af, 1, push edi ; VA=0052C4B8
+c3_at 0xb4b0, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C4B9
+c3_at 0xb4b2, 3, mov dword [byte ebp - 0x64], ebx ; VA=0052C4BB
+c3_at 0xb4b5, 3, mov dword [byte ebp - 0x60], ebx ; VA=0052C4BE
+c3_at 0xb4b8, 3, mov dword [byte ebp - 0x5c], ebx ; VA=0052C4C1
+c3_at 0xb4bb, 3, mov dword [byte ebp - 0x58], ebx ; VA=0052C4C4
+c3_at 0xb4be, 3, mov dword [byte ebp - 0x54], ebx ; VA=0052C4C7
+c3_at 0xb4c1, 3, mov dword [byte ebp - 0x50], ebx ; VA=0052C4CA
+c3_at 0xb4c4, 3, mov dword [byte ebp - 0x4c], ebx ; VA=0052C4CD
+c3_at 0xb4c7, 3, mov dword [byte ebp - 0x48], ebx ; VA=0052C4D0
+c3_at 0xb4ca, 3, mov dword [byte ebp - 0x44], ecx ; VA=0052C4D3
+c3_at 0xb4cd, 3, mov dword [byte ebp - 0x40], edx ; VA=0052C4D6
+c3_at 0xb4d0, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052C4D9
+c3_at 0xb4d2, 3, mov edi, dword [byte ebp + 8] ; VA=0052C4DB
+c3_at 0xb4d5, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052C4DE
+c3_at 0xb4d7, 1, push ebp ; VA=0052C4E0
+c3_at 0xb4d8, 5, push strict dword 0x52c681 ; VA=0052C4E1
+c3_at 0xb4dd, 3, push dword fs:[eax] ; VA=0052C4E6
+c3_at 0xb4e0, 3, mov dword fs:[eax], esp ; VA=0052C4E9
+c3_at 0xb4e3, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C4EC
+c3_at 0xb4e5, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052C4EE
+c3_at 0xb4e8, 5, call near 0x51f254 ; VA=0052C4F1
+c3_at 0xb4ed, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C4F6
+c3_at 0xb4ef, 6, je near 0x52c660 ; VA=0052C4F8
+c3_at 0xb4f5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C4FE
+c3_at 0xb4f7, 5, call near 0x51f270 ; VA=0052C500
+c3_at 0xb4fc, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C505
+c3_at 0xb4fe, 6, je near 0x52c660 ; VA=0052C507
+c3_at 0xb504, 3, mov eax, dword [byte edi + 0x18] ; VA=0052C50D
+c3_at 0xb507, 5, call near 0x51f2c8 ; VA=0052C510
+c3_at 0xb50c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C515
+c3_at 0xb50e, 6, je near 0x52c660 ; VA=0052C517
+c3_at 0xb514, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C51D
+c3_at 0xb516, 5, call near 0x51f21c ; VA=0052C51F
+c3_at 0xb51b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C524
+c3_at 0xb51d, 2, je short 0x52c548 ; VA=0052C526
+c3_at 0xb51f, 3, lea eax, [byte ebp - 0x54] ; VA=0052C528
+c3_at 0xb522, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C52B
+c3_at 0xb524, 2, mov cl, strict byte 1 ; VA=0052C52D
+c3_at 0xb526, 5, call near 0x41dfd0 ; VA=0052C52F
+c3_at 0xb52b, 3, lea edx, [byte ebp - 0x54] ; VA=0052C534
+c3_at 0xb52e, 3, lea eax, [byte edi + 0x30] ; VA=0052C537
+c3_at 0xb531, 5, call near 0x4209a4 ; VA=0052C53A
+c3_at 0xb536, 2, jne short 0x52c548 ; VA=0052C53F
+c3_at 0xb538, 2, mov bl, strict byte 1 ; VA=0052C541
+c3_at 0xb53a, 5, jmp near 0x52c660 ; VA=0052C543
+c3_at 0xb53f, 3, lea eax, [byte ebp - 0x39] ; VA=0052C548
+c3_at 0xb542, 5, call near 0x5290bc ; VA=0052C54B
+c3_at 0xb547, 3, lea eax, [byte ebp - 0x39] ; VA=0052C550
+c3_at 0xb54a, 1, push eax ; VA=0052C553
+c3_at 0xb54b, 2, push strict byte 0 ; VA=0052C554
+c3_at 0xb54d, 2, push strict byte 0 ; VA=0052C556
+c3_at 0xb54f, 3, mov ecx, dword [byte ebp - 0x44] ; VA=0052C558
+c3_at 0xb552, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052C55B
+c3_at 0xb555, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C55E
+c3_at 0xb557, 5, call near 0x52988c ; VA=0052C560
+c3_at 0xb55c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C565
+c3_at 0xb55e, 6, je near 0x52c660 ; VA=0052C567
+c3_at 0xb564, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C56D
+c3_at 0xb566, 5, call near 0x51f21c ; VA=0052C56F
+c3_at 0xb56b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C574
+c3_at 0xb56d, 6, je near 0x52c615 ; VA=0052C576
+c3_at 0xb573, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C57C
+c3_at 0xb575, 5, call near 0x51f4a8 ; VA=0052C57E
+c3_at 0xb57a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C583
+c3_at 0xb57c, 6, je near 0x52c660 ; VA=0052C585
+c3_at 0xb582, 3, lea eax, [byte ebp - 0x64] ; VA=0052C58B
+c3_at 0xb585, 5, mov edx, strict dword 1 ; VA=0052C58E
+c3_at 0xb58a, 2, mov cl, strict byte 1 ; VA=0052C593
+c3_at 0xb58c, 5, call near 0x41dfd0 ; VA=0052C595
+c3_at 0xb591, 3, lea edx, [byte ebp - 0x64] ; VA=0052C59A
+c3_at 0xb594, 3, lea eax, [byte edi + 0x30] ; VA=0052C59D
+c3_at 0xb597, 5, call near 0x4209a4 ; VA=0052C5A0
+c3_at 0xb59c, 2, jne short 0x52c5cf ; VA=0052C5A5
+c3_at 0xb59e, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C5A7
+c3_at 0xb5a0, 3, lea eax, [byte ebp - 0x20] ; VA=0052C5A9
+c3_at 0xb5a3, 5, call near 0x51b584 ; VA=0052C5AC
+c3_at 0xb5a8, 3, lea eax, [byte ebp - 0x20] ; VA=0052C5B1
+c3_at 0xb5ab, 1, push eax ; VA=0052C5B4
+c3_at 0xb5ac, 5, call near 0x522100 ; VA=0052C5B5
+c3_at 0xb5b1, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C5BA
+c3_at 0xb5b4, 5, mov edx, strict dword 0x52c69c ; VA=0052C5BD
+c3_at 0xb5b9, 5, call near 0x52260c ; VA=0052C5C2
+c3_at 0xb5be, 3, mov dword [byte ebp - 5], eax ; VA=0052C5C7
+c3_at 0xb5c1, 5, jmp near 0x52c650 ; VA=0052C5CA
+c3_at 0xb5c6, 3, mov eax, dword [byte edi + 0x20] ; VA=0052C5CF
+c3_at 0xb5c9, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052C5D2
+c3_at 0xb5cb, 6, jl near 0x52c660 ; VA=0052C5D4
+c3_at 0xb5d1, 5, cmp eax, strict dword 0xff ; VA=0052C5DA
+c3_at 0xb5d6, 2, jg short 0x52c660 ; VA=0052C5DF
+c3_at 0xb5d8, 2, mov dl, strict byte 3 ; VA=0052C5E1
+c3_at 0xb5da, 3, lea eax, [byte ebp - 0x20] ; VA=0052C5E3
+c3_at 0xb5dd, 5, call near 0x51b584 ; VA=0052C5E6
+c3_at 0xb5e2, 4, mov byte [byte ebp - 0x1f], strict byte 1 ; VA=0052C5EB
+c3_at 0xb5e6, 3, mov edx, dword [byte edi + 0x20] ; VA=0052C5EF
+c3_at 0xb5e9, 3, lea eax, [byte ebp - 0x13] ; VA=0052C5F2
+c3_at 0xb5ec, 5, call near 0x51b4dc ; VA=0052C5F5
+c3_at 0xb5f1, 3, lea eax, [byte ebp - 0x20] ; VA=0052C5FA
+c3_at 0xb5f4, 1, push eax ; VA=0052C5FD
+c3_at 0xb5f5, 5, call near 0x522100 ; VA=0052C5FE
+c3_at 0xb5fa, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C603
+c3_at 0xb5fd, 5, mov edx, strict dword 0x52c6ac ; VA=0052C606
+c3_at 0xb602, 5, call near 0x52260c ; VA=0052C60B
+c3_at 0xb607, 3, mov dword [byte ebp - 5], eax ; VA=0052C610
+c3_at 0xb60a, 2, jmp short 0x52c650 ; VA=0052C613
+c3_at 0xb60c, 3, lea eax, [byte ebp - 0x20] ; VA=0052C615
+c3_at 0xb60f, 1, push eax ; VA=0052C618
+c3_at 0xb610, 2, push strict byte 1 ; VA=0052C619
+c3_at 0xb612, 2, push strict byte 0 ; VA=0052C61B
+c3_at 0xb614, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052C61D
+c3_at 0xb616, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052C61F
+c3_at 0xb619, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C622
+c3_at 0xb61b, 5, call near 0x529754 ; VA=0052C624
+c3_at 0xb620, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C629
+c3_at 0xb622, 2, je short 0x52c660 ; VA=0052C62B
+c3_at 0xb624, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052C62D
+c3_at 0xb626, 3, lea eax, [byte ebp - 0x20] ; VA=0052C62F
+c3_at 0xb629, 5, call near 0x51b584 ; VA=0052C632
+c3_at 0xb62e, 3, lea eax, [byte ebp - 0x20] ; VA=0052C637
+c3_at 0xb631, 1, push eax ; VA=0052C63A
+c3_at 0xb632, 5, call near 0x522100 ; VA=0052C63B
+c3_at 0xb637, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C640
+c3_at 0xb63a, 5, mov edx, strict dword 0x52c6bc ; VA=0052C643
+c3_at 0xb63f, 5, call near 0x52260c ; VA=0052C648
+c3_at 0xb644, 3, mov dword [byte ebp - 5], eax ; VA=0052C64D
+c3_at 0xb647, 3, lea edx, [byte ebp - 0x39] ; VA=0052C650
+c3_at 0xb64a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C653
+c3_at 0xb64c, 5, call near 0x529208 ; VA=0052C655
+c3_at 0xb651, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C65A
+c3_at 0xb653, 2, je short 0x52c660 ; VA=0052C65C
+c3_at 0xb655, 2, mov bl, strict byte 1 ; VA=0052C65E
+c3_at 0xb657, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052C660
+c3_at 0xb659, 1, pop edx ; VA=0052C662
+c3_at 0xb65a, 1, pop ecx ; VA=0052C663
+c3_at 0xb65b, 1, pop ecx ; VA=0052C664
+c3_at 0xb65c, 3, mov dword fs:[eax], edx ; VA=0052C665
+c3_at 0xb65f, 5, push strict dword 0x52c688 ; VA=0052C668
+c3_at 0xb664, 3, lea eax, [byte ebp - 0x64] ; VA=0052C66D
+c3_at 0xb667, 6, mov edx, dword [dword 0x401134] ; VA=0052C670
+c3_at 0xb66d, 5, mov ecx, strict dword 2 ; VA=0052C676
+c3_at 0xb672, 5, call near 0x406270 ; VA=0052C67B
+c3_at 0xb677, 1, ret ; VA=0052C680
+opaque 0xb678, 0x12ba81, 0x43
+c3_at 0xb6bb, 1, push ebp ; VA=0052C6C4
+c3_at 0xb6bc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C6C5
+c3_at 0xb6be, 3, add esp, strict byte -0x3c ; VA=0052C6C7
+c3_at 0xb6c1, 1, push ebx ; VA=0052C6CA
+c3_at 0xb6c2, 1, push esi ; VA=0052C6CB
+c3_at 0xb6c3, 1, push edi ; VA=0052C6CC
+c3_at 0xb6c4, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052C6CD
+c3_at 0xb6c6, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052C6CF
+c3_at 0xb6c8, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052C6D1
+c3_at 0xb6ca, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052C6D3
+c3_at 0xb6ce, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C6D7
+c3_at 0xb6d0, 5, call near 0x51f254 ; VA=0052C6D9
+c3_at 0xb6d5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C6DE
+c3_at 0xb6d7, 2, je short 0x52c752 ; VA=0052C6E0
+c3_at 0xb6d9, 3, mov eax, dword [byte ebp + 8] ; VA=0052C6E2
+c3_at 0xb6dc, 5, call near 0x51f270 ; VA=0052C6E5
+c3_at 0xb6e1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C6EA
+c3_at 0xb6e3, 2, je short 0x52c752 ; VA=0052C6EC
+c3_at 0xb6e5, 3, lea eax, [byte ebp - 0x39] ; VA=0052C6EE
+c3_at 0xb6e8, 5, call near 0x5290bc ; VA=0052C6F1
+c3_at 0xb6ed, 3, lea eax, [byte ebp - 0x39] ; VA=0052C6F6
+c3_at 0xb6f0, 1, push eax ; VA=0052C6F9
+c3_at 0xb6f1, 2, push strict byte 0 ; VA=0052C6FA
+c3_at 0xb6f3, 2, push strict byte 0 ; VA=0052C6FC
+c3_at 0xb6f5, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052C6FE
+c3_at 0xb6f7, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C700
+c3_at 0xb6f9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C702
+c3_at 0xb6fb, 5, call near 0x52988c ; VA=0052C704
+c3_at 0xb700, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C709
+c3_at 0xb702, 2, je short 0x52c752 ; VA=0052C70B
+c3_at 0xb704, 3, lea eax, [byte ebp - 0x20] ; VA=0052C70D
+c3_at 0xb707, 1, push eax ; VA=0052C710
+c3_at 0xb708, 2, push strict byte 1 ; VA=0052C711
+c3_at 0xb70a, 3, mov al, byte [byte ebp - 0x38] ; VA=0052C713
+c3_at 0xb70d, 1, push eax ; VA=0052C716
+c3_at 0xb70e, 3, mov ecx, dword [byte ebp + 8] ; VA=0052C717
+c3_at 0xb711, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052C71A
+c3_at 0xb713, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C71C
+c3_at 0xb715, 5, call near 0x529754 ; VA=0052C71E
+c3_at 0xb71a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C723
+c3_at 0xb71c, 2, je short 0x52c752 ; VA=0052C725
+c3_at 0xb71e, 3, lea eax, [byte ebp - 0x20] ; VA=0052C727
+c3_at 0xb721, 1, push eax ; VA=0052C72A
+c3_at 0xb722, 5, call near 0x522100 ; VA=0052C72B
+c3_at 0xb727, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C730
+c3_at 0xb72a, 5, mov edx, strict dword 0x52c768 ; VA=0052C733
+c3_at 0xb72f, 5, call near 0x52260c ; VA=0052C738
+c3_at 0xb734, 3, mov dword [byte ebp - 5], eax ; VA=0052C73D
+c3_at 0xb737, 3, lea edx, [byte ebp - 0x39] ; VA=0052C740
+c3_at 0xb73a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C743
+c3_at 0xb73c, 5, call near 0x529208 ; VA=0052C745
+c3_at 0xb741, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C74A
+c3_at 0xb743, 2, je short 0x52c752 ; VA=0052C74C
+c3_at 0xb745, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052C74E
+c3_at 0xb749, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052C752
+c3_at 0xb74c, 1, pop edi ; VA=0052C755
+c3_at 0xb74d, 1, pop esi ; VA=0052C756
+c3_at 0xb74e, 1, pop ebx ; VA=0052C757
+c3_at 0xb74f, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C758
+c3_at 0xb751, 1, pop ebp ; VA=0052C75A
+c3_at 0xb752, 3, ret 4 ; VA=0052C75B
+opaque 0xb755, 0x12bb5e, 0xe
+c3_at 0xb763, 1, push ebp ; VA=0052C76C
+c3_at 0xb764, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C76D
+c3_at 0xb766, 3, add esp, strict byte -0x3c ; VA=0052C76F
+c3_at 0xb769, 1, push ebx ; VA=0052C772
+c3_at 0xb76a, 1, push esi ; VA=0052C773
+c3_at 0xb76b, 1, push edi ; VA=0052C774
+c3_at 0xb76c, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052C775
+c3_at 0xb76e, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052C777
+c3_at 0xb770, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C779
+c3_at 0xb772, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C77B
+c3_at 0xb774, 5, call near 0x51f238 ; VA=0052C77D
+c3_at 0xb779, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C782
+c3_at 0xb77b, 2, jne short 0x52c791 ; VA=0052C784
+c3_at 0xb77d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C786
+c3_at 0xb77f, 5, call near 0x51f3ac ; VA=0052C788
+c3_at 0xb784, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C78D
+c3_at 0xb786, 2, je short 0x52c7bb ; VA=0052C78F
+c3_at 0xb788, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C791
+c3_at 0xb78a, 5, call near 0x520b9c ; VA=0052C793
+c3_at 0xb78f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C798
+c3_at 0xb791, 2, je short 0x52c7bb ; VA=0052C79A
+c3_at 0xb793, 3, lea eax, [byte ebp - 0x39] ; VA=0052C79C
+c3_at 0xb796, 5, call near 0x5290bc ; VA=0052C79F
+c3_at 0xb79b, 4, mov byte [byte ebp - 1], strict byte 2 ; VA=0052C7A4
+c3_at 0xb79f, 3, mov dword [byte ebp - 0x25], edi ; VA=0052C7A8
+c3_at 0xb7a2, 3, lea edx, [byte ebp - 0x39] ; VA=0052C7AB
+c3_at 0xb7a5, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C7AE
+c3_at 0xb7a7, 5, call near 0x529208 ; VA=0052C7B0
+c3_at 0xb7ac, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C7B5
+c3_at 0xb7ae, 2, je short 0x52c7bb ; VA=0052C7B7
+c3_at 0xb7b0, 2, mov bl, strict byte 1 ; VA=0052C7B9
+c3_at 0xb7b2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C7BB
+c3_at 0xb7b4, 1, pop edi ; VA=0052C7BD
+c3_at 0xb7b5, 1, pop esi ; VA=0052C7BE
+c3_at 0xb7b6, 1, pop ebx ; VA=0052C7BF
+c3_at 0xb7b7, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C7C0
+c3_at 0xb7b9, 1, pop ebp ; VA=0052C7C2
+c3_at 0xb7ba, 1, ret ; VA=0052C7C3
+c3_at 0xb7bb, 1, push ebp ; VA=0052C7C4
+c3_at 0xb7bc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C7C5
+c3_at 0xb7be, 3, add esp, strict byte -0x3c ; VA=0052C7C7
+c3_at 0xb7c1, 1, push ebx ; VA=0052C7CA
+c3_at 0xb7c2, 1, push esi ; VA=0052C7CB
+c3_at 0xb7c3, 1, push edi ; VA=0052C7CC
+c3_at 0xb7c4, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052C7CD
+c3_at 0xb7c6, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052C7CF
+c3_at 0xb7c8, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052C7D1
+c3_at 0xb7ca, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052C7D3
+c3_at 0xb7cc, 2, je short 0x52c821 ; VA=0052C7D5
+c3_at 0xb7ce, 3, lea eax, [byte ebp - 0x39] ; VA=0052C7D7
+c3_at 0xb7d1, 5, call near 0x5290bc ; VA=0052C7DA
+c3_at 0xb7d6, 2, mov dl, strict byte 3 ; VA=0052C7DF
+c3_at 0xb7d8, 3, lea eax, [byte ebp - 0x39] ; VA=0052C7E1
+c3_at 0xb7db, 5, call near 0x51b584 ; VA=0052C7E4
+c3_at 0xb7e0, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052C7E9
+c3_at 0xb7e4, 3, mov dword [byte ebp - 0x25], esi ; VA=0052C7ED
+c3_at 0xb7e7, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052C7F0
+c3_at 0xb7eb, 4, mov byte [byte ebp - 1], strict byte 6 ; VA=0052C7F4
+c3_at 0xb7ef, 3, lea eax, [byte ebp - 0x20] ; VA=0052C7F8
+c3_at 0xb7f2, 1, push eax ; VA=0052C7FB
+c3_at 0xb7f3, 5, call near 0x522100 ; VA=0052C7FC
+c3_at 0xb7f8, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C801
+c3_at 0xb7fb, 5, mov edx, strict dword 0x52c834 ; VA=0052C804
+c3_at 0xb800, 5, call near 0x52260c ; VA=0052C809
+c3_at 0xb805, 3, mov dword [byte ebp - 5], eax ; VA=0052C80E
+c3_at 0xb808, 3, lea edx, [byte ebp - 0x39] ; VA=0052C811
+c3_at 0xb80b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C814
+c3_at 0xb80d, 5, call near 0x529208 ; VA=0052C816
+c3_at 0xb812, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C81B
+c3_at 0xb814, 2, je short 0x52c821 ; VA=0052C81D
+c3_at 0xb816, 2, mov bl, strict byte 1 ; VA=0052C81F
+c3_at 0xb818, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C821
+c3_at 0xb81a, 1, pop edi ; VA=0052C823
+c3_at 0xb81b, 1, pop esi ; VA=0052C824
+c3_at 0xb81c, 1, pop ebx ; VA=0052C825
+c3_at 0xb81d, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052C826
+c3_at 0xb81f, 1, pop ebp ; VA=0052C828
+c3_at 0xb820, 1, ret ; VA=0052C829
+opaque 0xb821, 0x12bc2a, 0xe
+c3_at 0xb82f, 1, push ebp ; VA=0052C838
+c3_at 0xb830, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052C839
+c3_at 0xb832, 3, add esp, strict byte -0x48 ; VA=0052C83B
+c3_at 0xb835, 1, push ebx ; VA=0052C83E
+c3_at 0xb836, 1, push esi ; VA=0052C83F
+c3_at 0xb837, 1, push edi ; VA=0052C840
+c3_at 0xb838, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052C841
+c3_at 0xb83a, 3, mov dword [byte ebp - 0x44], edx ; VA=0052C843
+c3_at 0xb83d, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052C846
+c3_at 0xb83f, 3, mov ebx, dword [byte ebp + 8] ; VA=0052C848
+c3_at 0xb842, 4, mov byte [byte ebp - 0x45], strict byte 0 ; VA=0052C84B
+c3_at 0xb846, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C84F
+c3_at 0xb848, 5, call near 0x51f44c ; VA=0052C851
+c3_at 0xb84d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C856
+c3_at 0xb84f, 2, je short 0x52c865 ; VA=0052C858
+c3_at 0xb851, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C85A
+c3_at 0xb853, 5, call near 0x51f44c ; VA=0052C85C
+c3_at 0xb858, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C861
+c3_at 0xb85a, 2, jne short 0x52c8af ; VA=0052C863
+c3_at 0xb85c, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C865
+c3_at 0xb85e, 5, call near 0x51f47c ; VA=0052C867
+c3_at 0xb863, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C86C
+c3_at 0xb865, 2, je short 0x52c87b ; VA=0052C86E
+c3_at 0xb867, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C870
+c3_at 0xb869, 5, call near 0x51f47c ; VA=0052C872
+c3_at 0xb86e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C877
+c3_at 0xb870, 2, jne short 0x52c8af ; VA=0052C879
+c3_at 0xb872, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C87B
+c3_at 0xb874, 5, call near 0x51f500 ; VA=0052C87D
+c3_at 0xb879, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C882
+c3_at 0xb87b, 2, jne short 0x52c895 ; VA=0052C884
+c3_at 0xb87d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C886
+c3_at 0xb87f, 5, call near 0x51f4a8 ; VA=0052C888
+c3_at 0xb884, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C88D
+c3_at 0xb886, 6, je near 0x52cbc1 ; VA=0052C88F
+c3_at 0xb88c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C895
+c3_at 0xb88e, 5, call near 0x51f500 ; VA=0052C897
+c3_at 0xb893, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C89C
+c3_at 0xb895, 2, jne short 0x52c8af ; VA=0052C89E
+c3_at 0xb897, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C8A0
+c3_at 0xb899, 5, call near 0x51f4a8 ; VA=0052C8A2
+c3_at 0xb89e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C8A7
+c3_at 0xb8a0, 6, je near 0x52cbc1 ; VA=0052C8A9
+c3_at 0xb8a6, 3, lea eax, [byte ebp - 0x39] ; VA=0052C8AF
+c3_at 0xb8a9, 5, call near 0x5290bc ; VA=0052C8B2
+c3_at 0xb8ae, 3, mov eax, dword [byte esi + 0x18] ; VA=0052C8B7
+c3_at 0xb8b1, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052C8BA
+c3_at 0xb8b5, 2, je short 0x52c8cd ; VA=0052C8BE
+c3_at 0xb8b7, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052C8C0
+c3_at 0xb8ba, 4, cmp byte [byte eax + 0x2c], strict byte 3 ; VA=0052C8C3
+c3_at 0xb8be, 6, jne near 0x52c9b4 ; VA=0052C8C7
+c3_at 0xb8c4, 2, push strict byte 0 ; VA=0052C8CD
+c3_at 0xb8c6, 2, push strict byte 0 ; VA=0052C8CF
+c3_at 0xb8c8, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052C8D1
+c3_at 0xb8ca, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052C8D3
+c3_at 0xb8cd, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C8D6
+c3_at 0xb8cf, 5, call near 0x5292cc ; VA=0052C8D8
+c3_at 0xb8d4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C8DD
+c3_at 0xb8d6, 6, je near 0x52cbc1 ; VA=0052C8DF
+c3_at 0xb8dc, 2, push strict byte 0 ; VA=0052C8E5
+c3_at 0xb8de, 3, lea eax, [byte ebp - 0x39] ; VA=0052C8E7
+c3_at 0xb8e1, 1, push eax ; VA=0052C8EA
+c3_at 0xb8e2, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052C8EB
+c3_at 0xb8e4, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052C8ED
+c3_at 0xb8e7, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C8F0
+c3_at 0xb8e9, 5, call near 0x5292cc ; VA=0052C8F2
+c3_at 0xb8ee, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C8F7
+c3_at 0xb8f0, 6, je near 0x52cbc1 ; VA=0052C8F9
+c3_at 0xb8f6, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052C8FF
+c3_at 0xb8f9, 5, call near 0x51f34c ; VA=0052C902
+c3_at 0xb8fe, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C907
+c3_at 0xb900, 2, je short 0x52c926 ; VA=0052C909
+c3_at 0xb902, 3, lea eax, [byte ebp - 0x20] ; VA=0052C90B
+c3_at 0xb905, 1, push eax ; VA=0052C90E
+c3_at 0xb906, 5, call near 0x522100 ; VA=0052C90F
+c3_at 0xb90b, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C914
+c3_at 0xb90e, 5, mov edx, strict dword 0x52cbd8 ; VA=0052C917
+c3_at 0xb913, 5, call near 0x52260c ; VA=0052C91C
+c3_at 0xb918, 3, mov dword [byte ebp - 5], eax ; VA=0052C921
+c3_at 0xb91b, 2, jmp short 0x52c93f ; VA=0052C924
+c3_at 0xb91d, 3, lea eax, [byte ebp - 0x20] ; VA=0052C926
+c3_at 0xb920, 1, push eax ; VA=0052C929
+c3_at 0xb921, 5, call near 0x522100 ; VA=0052C92A
+c3_at 0xb926, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C92F
+c3_at 0xb929, 5, mov edx, strict dword 0x52cbec ; VA=0052C932
+c3_at 0xb92e, 5, call near 0x52260c ; VA=0052C937
+c3_at 0xb933, 3, mov dword [byte ebp - 5], eax ; VA=0052C93C
+c3_at 0xb936, 3, lea edx, [byte ebp - 0x39] ; VA=0052C93F
+c3_at 0xb939, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C942
+c3_at 0xb93b, 5, call near 0x529208 ; VA=0052C944
+c3_at 0xb940, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C949
+c3_at 0xb942, 6, je near 0x52cbc1 ; VA=0052C94B
+c3_at 0xb948, 3, lea eax, [byte ebp - 0x39] ; VA=0052C951
+c3_at 0xb94b, 5, call near 0x5290bc ; VA=0052C954
+c3_at 0xb950, 3, lea eax, [byte ebp - 0x20] ; VA=0052C959
+c3_at 0xb953, 1, push eax ; VA=0052C95C
+c3_at 0xb954, 5, call near 0x522100 ; VA=0052C95D
+c3_at 0xb959, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C962
+c3_at 0xb95c, 5, mov edx, strict dword 0x52cc00 ; VA=0052C965
+c3_at 0xb961, 5, call near 0x52260c ; VA=0052C96A
+c3_at 0xb966, 3, mov dword [byte ebp - 5], eax ; VA=0052C96F
+c3_at 0xb969, 3, lea edx, [byte ebp - 0x39] ; VA=0052C972
+c3_at 0xb96c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C975
+c3_at 0xb96e, 5, call near 0x529208 ; VA=0052C977
+c3_at 0xb973, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C97C
+c3_at 0xb975, 6, je near 0x52cbc1 ; VA=0052C97E
+c3_at 0xb97b, 3, lea eax, [byte ebp - 0x20] ; VA=0052C984
+c3_at 0xb97e, 1, push eax ; VA=0052C987
+c3_at 0xb97f, 5, call near 0x522100 ; VA=0052C988
+c3_at 0xb984, 3, lea ecx, [byte ebp - 0x39] ; VA=0052C98D
+c3_at 0xb987, 5, mov edx, strict dword 0x52cc14 ; VA=0052C990
+c3_at 0xb98c, 5, call near 0x52260c ; VA=0052C995
+c3_at 0xb991, 3, mov dword [byte ebp - 5], eax ; VA=0052C99A
+c3_at 0xb994, 3, lea edx, [byte ebp - 0x39] ; VA=0052C99D
+c3_at 0xb997, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052C9A0
+c3_at 0xb999, 5, call near 0x529208 ; VA=0052C9A2
+c3_at 0xb99e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C9A7
+c3_at 0xb9a0, 6, je near 0x52cbc1 ; VA=0052C9A9
+c3_at 0xb9a6, 5, jmp near 0x52cbbd ; VA=0052C9AF
+c3_at 0xb9ab, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052C9B4
+c3_at 0xb9ad, 5, call near 0x51f21c ; VA=0052C9B6
+c3_at 0xb9b2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C9BB
+c3_at 0xb9b4, 2, je short 0x52ca1e ; VA=0052C9BD
+c3_at 0xb9b6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052C9BF
+c3_at 0xb9b8, 5, call near 0x51f21c ; VA=0052C9C1
+c3_at 0xb9bd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052C9C6
+c3_at 0xb9bf, 2, je short 0x52ca1e ; VA=0052C9C8
+c3_at 0xb9c1, 3, mov edx, dword [byte esi + 0x20] ; VA=0052C9CA
+c3_at 0xb9c4, 3, lea eax, [byte ebp - 0x3d] ; VA=0052C9CD
+c3_at 0xb9c7, 5, call near 0x51b4dc ; VA=0052C9D0
+c3_at 0xb9cc, 3, mov eax, dword [byte esi + 0x18] ; VA=0052C9D5
+c3_at 0xb9cf, 3, mov dl, byte [byte eax + 0x2d] ; VA=0052C9D8
+c3_at 0xb9d2, 3, lea eax, [byte ebp - 0x3d] ; VA=0052C9DB
+c3_at 0xb9d5, 5, call near 0x51b46c ; VA=0052C9DE
+c3_at 0xb9da, 3, mov byte [byte ebp - 0x46], al ; VA=0052C9E3
+c3_at 0xb9dd, 3, mov edx, dword [byte ebx + 0x20] ; VA=0052C9E6
+c3_at 0xb9e0, 3, lea eax, [byte ebp - 0x3d] ; VA=0052C9E9
+c3_at 0xb9e3, 5, call near 0x51b4dc ; VA=0052C9EC
+c3_at 0xb9e8, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052C9F1
+c3_at 0xb9eb, 3, mov dl, byte [byte eax + 0x2d] ; VA=0052C9F4
+c3_at 0xb9ee, 3, lea eax, [byte ebp - 0x3d] ; VA=0052C9F7
+c3_at 0xb9f1, 5, call near 0x51b46c ; VA=0052C9FA
+c3_at 0xb9f6, 3, cmp al, byte [byte ebp - 0x46] ; VA=0052C9FF
+c3_at 0xb9f9, 6, jbe near 0x52cad8 ; VA=0052CA02
+c3_at 0xb9ff, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052CA08
+c3_at 0xba02, 3, mov dl, byte [byte eax + 0x2d] ; VA=0052CA0B
+c3_at 0xba05, 3, lea eax, [byte ebp - 0x3d] ; VA=0052CA0E
+c3_at 0xba08, 5, call near 0x51b46c ; VA=0052CA11
+c3_at 0xba0d, 3, mov byte [byte ebp - 0x46], al ; VA=0052CA16
+c3_at 0xba10, 5, jmp near 0x52cad8 ; VA=0052CA19
+c3_at 0xba15, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CA1E
+c3_at 0xba17, 5, call near 0x51f21c ; VA=0052CA20
+c3_at 0xba1c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CA25
+c3_at 0xba1e, 2, je short 0x52ca65 ; VA=0052CA27
+c3_at 0xba20, 3, mov edx, dword [byte esi + 0x20] ; VA=0052CA29
+c3_at 0xba23, 3, lea eax, [byte ebp - 0x3d] ; VA=0052CA2C
+c3_at 0xba26, 5, call near 0x51b4dc ; VA=0052CA2F
+c3_at 0xba2b, 3, mov eax, dword [byte esi + 0x18] ; VA=0052CA34
+c3_at 0xba2e, 3, mov dl, byte [byte eax + 0x2d] ; VA=0052CA37
+c3_at 0xba31, 3, lea eax, [byte ebp - 0x3d] ; VA=0052CA3A
+c3_at 0xba34, 5, call near 0x51b46c ; VA=0052CA3D
+c3_at 0xba39, 3, mov byte [byte ebp - 0x46], al ; VA=0052CA42
+c3_at 0xba3c, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052CA45
+c3_at 0xba3e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CA47
+c3_at 0xba40, 5, call near 0x529718 ; VA=0052CA49
+c3_at 0xba45, 3, cmp al, byte [byte ebp - 0x46] ; VA=0052CA4E
+c3_at 0xba48, 6, jbe near 0x52cad8 ; VA=0052CA51
+c3_at 0xba4e, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052CA57
+c3_at 0xba50, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CA59
+c3_at 0xba52, 5, call near 0x529718 ; VA=0052CA5B
+c3_at 0xba57, 3, mov byte [byte ebp - 0x46], al ; VA=0052CA60
+c3_at 0xba5a, 2, jmp short 0x52cad8 ; VA=0052CA63
+c3_at 0xba5c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CA65
+c3_at 0xba5e, 5, call near 0x51f21c ; VA=0052CA67
+c3_at 0xba63, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CA6C
+c3_at 0xba65, 2, je short 0x52caa8 ; VA=0052CA6E
+c3_at 0xba67, 3, mov edx, dword [byte ebx + 0x20] ; VA=0052CA70
+c3_at 0xba6a, 3, lea eax, [byte ebp - 0x3d] ; VA=0052CA73
+c3_at 0xba6d, 5, call near 0x51b4dc ; VA=0052CA76
+c3_at 0xba72, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052CA7B
+c3_at 0xba75, 3, mov dl, byte [byte eax + 0x2d] ; VA=0052CA7E
+c3_at 0xba78, 3, lea eax, [byte ebp - 0x3d] ; VA=0052CA81
+c3_at 0xba7b, 5, call near 0x51b46c ; VA=0052CA84
+c3_at 0xba80, 3, mov byte [byte ebp - 0x46], al ; VA=0052CA89
+c3_at 0xba83, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052CA8C
+c3_at 0xba85, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CA8E
+c3_at 0xba87, 5, call near 0x529718 ; VA=0052CA90
+c3_at 0xba8c, 3, cmp al, byte [byte ebp - 0x46] ; VA=0052CA95
+c3_at 0xba8f, 2, jbe short 0x52cad8 ; VA=0052CA98
+c3_at 0xba91, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052CA9A
+c3_at 0xba93, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CA9C
+c3_at 0xba95, 5, call near 0x529718 ; VA=0052CA9E
+c3_at 0xba9a, 3, mov byte [byte ebp - 0x46], al ; VA=0052CAA3
+c3_at 0xba9d, 2, jmp short 0x52cad8 ; VA=0052CAA6
+c3_at 0xba9f, 3, mov eax, dword [byte esi + 0x18] ; VA=0052CAA8
+c3_at 0xbaa2, 2, mov edx, dword [eax] ; VA=0052CAAB
+c3_at 0xbaa4, 3, call dword [byte edx + 8] ; VA=0052CAAD
+c3_at 0xbaa7, 1, push eax ; VA=0052CAB0
+c3_at 0xbaa8, 3, mov eax, dword [byte ebx + 0x18] ; VA=0052CAB1
+c3_at 0xbaab, 2, mov edx, dword [eax] ; VA=0052CAB4
+c3_at 0xbaad, 3, call dword [byte edx + 8] ; VA=0052CAB6
+c3_at 0xbab0, 1, pop edx ; VA=0052CAB9
+c3_at 0xbab1, 2, c3rr 0x3b, edx, eax ; cmp edx, eax ; VA=0052CABA
+c3_at 0xbab3, 2, jle short 0x52cacc ; VA=0052CABC
+c3_at 0xbab5, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052CABE
+c3_at 0xbab7, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CAC0
+c3_at 0xbab9, 5, call near 0x529718 ; VA=0052CAC2
+c3_at 0xbabe, 3, mov byte [byte ebp - 0x46], al ; VA=0052CAC7
+c3_at 0xbac1, 2, jmp short 0x52cad8 ; VA=0052CACA
+c3_at 0xbac3, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052CACC
+c3_at 0xbac5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CACE
+c3_at 0xbac7, 5, call near 0x529718 ; VA=0052CAD0
+c3_at 0xbacc, 3, mov byte [byte ebp - 0x46], al ; VA=0052CAD5
+c3_at 0xbacf, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CAD8
+c3_at 0xbad1, 5, call near 0x51f21c ; VA=0052CADA
+c3_at 0xbad6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CADF
+c3_at 0xbad8, 2, jne short 0x52caf1 ; VA=0052CAE1
+c3_at 0xbada, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052CAE3
+c3_at 0xbadc, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CAE5
+c3_at 0xbade, 5, call near 0x529718 ; VA=0052CAE7
+c3_at 0xbae3, 3, cmp al, byte [byte ebp - 0x46] ; VA=0052CAEC
+c3_at 0xbae6, 2, je short 0x52cb11 ; VA=0052CAEF
+c3_at 0xbae8, 3, lea eax, [byte ebp - 0x39] ; VA=0052CAF1
+c3_at 0xbaeb, 1, push eax ; VA=0052CAF4
+c3_at 0xbaec, 2, push strict byte 0 ; VA=0052CAF5
+c3_at 0xbaee, 3, mov al, byte [byte ebp - 0x46] ; VA=0052CAF7
+c3_at 0xbaf1, 1, push eax ; VA=0052CAFA
+c3_at 0xbaf2, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CAFB
+c3_at 0xbaf4, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052CAFD
+c3_at 0xbaf7, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB00
+c3_at 0xbaf9, 5, call near 0x529754 ; VA=0052CB02
+c3_at 0xbafe, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB07
+c3_at 0xbb00, 6, je near 0x52cbc1 ; VA=0052CB09
+c3_at 0xbb06, 2, jmp short 0x52cb2d ; VA=0052CB0F
+c3_at 0xbb08, 3, lea eax, [byte ebp - 0x39] ; VA=0052CB11
+c3_at 0xbb0b, 1, push eax ; VA=0052CB14
+c3_at 0xbb0c, 2, push strict byte 0 ; VA=0052CB15
+c3_at 0xbb0e, 2, push strict byte 0 ; VA=0052CB17
+c3_at 0xbb10, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CB19
+c3_at 0xbb12, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052CB1B
+c3_at 0xbb15, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB1E
+c3_at 0xbb17, 5, call near 0x52988c ; VA=0052CB20
+c3_at 0xbb1c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB25
+c3_at 0xbb1e, 6, je near 0x52cbc1 ; VA=0052CB27
+c3_at 0xbb24, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CB2D
+c3_at 0xbb26, 5, call near 0x51f21c ; VA=0052CB2F
+c3_at 0xbb2b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB34
+c3_at 0xbb2d, 2, je short 0x52cb4e ; VA=0052CB36
+c3_at 0xbb2f, 3, mov al, byte [byte ebp - 0x46] ; VA=0052CB38
+c3_at 0xbb32, 1, push eax ; VA=0052CB3B
+c3_at 0xbb33, 3, lea ecx, [byte ebp - 0x20] ; VA=0052CB3C
+c3_at 0xbb36, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052CB3F
+c3_at 0xbb38, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB41
+c3_at 0xbb3a, 5, call near 0x529294 ; VA=0052CB43
+c3_at 0xbb3f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB48
+c3_at 0xbb41, 2, je short 0x52cbc1 ; VA=0052CB4A
+c3_at 0xbb43, 2, jmp short 0x52cb96 ; VA=0052CB4C
+c3_at 0xbb45, 4, cmp byte [byte ebp - 0x39], strict byte 2 ; VA=0052CB4E
+c3_at 0xbb49, 2, je short 0x52cb7c ; VA=0052CB52
+c3_at 0xbb4b, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052CB54
+c3_at 0xbb4d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB56
+c3_at 0xbb4f, 5, call near 0x529718 ; VA=0052CB58
+c3_at 0xbb54, 3, cmp al, byte [byte ebp - 0x46] ; VA=0052CB5D
+c3_at 0xbb57, 2, jne short 0x52cb7c ; VA=0052CB60
+c3_at 0xbb59, 3, lea eax, [byte ebp - 0x20] ; VA=0052CB62
+c3_at 0xbb5c, 1, push eax ; VA=0052CB65
+c3_at 0xbb5d, 2, push strict byte 1 ; VA=0052CB66
+c3_at 0xbb5f, 2, push strict byte 0 ; VA=0052CB68
+c3_at 0xbb61, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052CB6A
+c3_at 0xbb63, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052CB6C
+c3_at 0xbb66, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB6F
+c3_at 0xbb68, 5, call near 0x52988c ; VA=0052CB71
+c3_at 0xbb6d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB76
+c3_at 0xbb6f, 2, je short 0x52cbc1 ; VA=0052CB78
+c3_at 0xbb71, 2, jmp short 0x52cb96 ; VA=0052CB7A
+c3_at 0xbb73, 3, lea eax, [byte ebp - 0x20] ; VA=0052CB7C
+c3_at 0xbb76, 1, push eax ; VA=0052CB7F
+c3_at 0xbb77, 2, push strict byte 1 ; VA=0052CB80
+c3_at 0xbb79, 3, mov al, byte [byte ebp - 0x46] ; VA=0052CB82
+c3_at 0xbb7c, 1, push eax ; VA=0052CB85
+c3_at 0xbb7d, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052CB86
+c3_at 0xbb7f, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052CB88
+c3_at 0xbb82, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CB8B
+c3_at 0xbb84, 5, call near 0x529754 ; VA=0052CB8D
+c3_at 0xbb89, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CB92
+c3_at 0xbb8b, 2, je short 0x52cbc1 ; VA=0052CB94
+c3_at 0xbb8d, 3, lea eax, [byte ebp - 0x20] ; VA=0052CB96
+c3_at 0xbb90, 1, push eax ; VA=0052CB99
+c3_at 0xbb91, 5, call near 0x522100 ; VA=0052CB9A
+c3_at 0xbb96, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CB9F
+c3_at 0xbb99, 5, mov edx, strict dword 0x52cc24 ; VA=0052CBA2
+c3_at 0xbb9e, 5, call near 0x52260c ; VA=0052CBA7
+c3_at 0xbba3, 3, mov dword [byte ebp - 5], eax ; VA=0052CBAC
+c3_at 0xbba6, 3, lea edx, [byte ebp - 0x39] ; VA=0052CBAF
+c3_at 0xbba9, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CBB2
+c3_at 0xbbab, 5, call near 0x529208 ; VA=0052CBB4
+c3_at 0xbbb0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CBB9
+c3_at 0xbbb2, 2, je short 0x52cbc1 ; VA=0052CBBB
+c3_at 0xbbb4, 4, mov byte [byte ebp - 0x45], strict byte 1 ; VA=0052CBBD
+c3_at 0xbbb8, 3, mov al, byte [byte ebp - 0x45] ; VA=0052CBC1
+c3_at 0xbbbb, 1, pop edi ; VA=0052CBC4
+c3_at 0xbbbc, 1, pop esi ; VA=0052CBC5
+c3_at 0xbbbd, 1, pop ebx ; VA=0052CBC6
+c3_at 0xbbbe, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052CBC7
+c3_at 0xbbc0, 1, pop ebp ; VA=0052CBC9
+c3_at 0xbbc1, 3, ret 4 ; VA=0052CBCA
+opaque 0xbbc4, 0x12bfcd, 0x5b
+c3_at 0xbc1f, 1, push ebp ; VA=0052CC28
+c3_at 0xbc20, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052CC29
+c3_at 0xbc22, 3, add esp, strict byte -0x44 ; VA=0052CC2B
+c3_at 0xbc25, 1, push ebx ; VA=0052CC2E
+c3_at 0xbc26, 1, push esi ; VA=0052CC2F
+c3_at 0xbc27, 1, push edi ; VA=0052CC30
+c3_at 0xbc28, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052CC31
+c3_at 0xbc2a, 3, mov dword [byte ebp - 0x40], edx ; VA=0052CC33
+c3_at 0xbc2d, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052CC36
+c3_at 0xbc2f, 3, mov edi, dword [byte ebp + 0xc] ; VA=0052CC38
+c3_at 0xbc32, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052CC3B
+c3_at 0xbc36, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052CC3F
+c3_at 0xbc3a, 6, je near 0x52ccdc ; VA=0052CC43
+c3_at 0xbc40, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CC49
+c3_at 0xbc42, 5, call near 0x51f21c ; VA=0052CC4B
+c3_at 0xbc47, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CC50
+c3_at 0xbc49, 2, je short 0x52cc72 ; VA=0052CC52
+c3_at 0xbc4b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CC54
+c3_at 0xbc4d, 5, call near 0x51f21c ; VA=0052CC56
+c3_at 0xbc52, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CC5B
+c3_at 0xbc54, 2, jne short 0x52cc72 ; VA=0052CC5D
+c3_at 0xbc56, 1, push esi ; VA=0052CC5F
+c3_at 0xbc57, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052CC60
+c3_at 0xbc59, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CC62
+c3_at 0xbc5c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CC65
+c3_at 0xbc5e, 5, call near 0x52c838 ; VA=0052CC67
+c3_at 0xbc63, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CC6C
+c3_at 0xbc65, 2, je short 0x52ccdc ; VA=0052CC6E
+c3_at 0xbc67, 2, jmp short 0x52cc83 ; VA=0052CC70
+c3_at 0xbc69, 1, push edi ; VA=0052CC72
+c3_at 0xbc6a, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CC73
+c3_at 0xbc6c, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CC75
+c3_at 0xbc6f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CC78
+c3_at 0xbc71, 5, call near 0x52c838 ; VA=0052CC7A
+c3_at 0xbc76, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CC7F
+c3_at 0xbc78, 2, je short 0x52ccdc ; VA=0052CC81
+c3_at 0xbc7a, 3, lea eax, [byte ebp - 0x39] ; VA=0052CC83
+c3_at 0xbc7d, 5, call near 0x5290bc ; VA=0052CC86
+c3_at 0xbc82, 2, mov dl, strict byte 3 ; VA=0052CC8B
+c3_at 0xbc84, 3, lea eax, [byte ebp - 0x39] ; VA=0052CC8D
+c3_at 0xbc87, 5, call near 0x51b584 ; VA=0052CC90
+c3_at 0xbc8c, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052CC95
+c3_at 0xbc90, 3, mov eax, dword [byte ebp + 8] ; VA=0052CC99
+c3_at 0xbc93, 3, mov dword [byte ebp - 0x25], eax ; VA=0052CC9C
+c3_at 0xbc96, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052CC9F
+c3_at 0xbc9a, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052CCA3
+c3_at 0xbc9c, 3, lea eax, [byte ebp - 0x20] ; VA=0052CCA5
+c3_at 0xbc9f, 5, call near 0x51b584 ; VA=0052CCA8
+c3_at 0xbca4, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052CCAD
+c3_at 0xbca8, 3, lea eax, [byte ebp - 0x20] ; VA=0052CCB1
+c3_at 0xbcab, 1, push eax ; VA=0052CCB4
+c3_at 0xbcac, 5, call near 0x522100 ; VA=0052CCB5
+c3_at 0xbcb1, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CCBA
+c3_at 0xbcb4, 5, mov edx, strict dword 0x52ccf0 ; VA=0052CCBD
+c3_at 0xbcb9, 5, call near 0x52260c ; VA=0052CCC2
+c3_at 0xbcbe, 3, mov dword [byte ebp - 5], eax ; VA=0052CCC7
+c3_at 0xbcc1, 3, lea edx, [byte ebp - 0x39] ; VA=0052CCCA
+c3_at 0xbcc4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CCCD
+c3_at 0xbcc6, 5, call near 0x529208 ; VA=0052CCCF
+c3_at 0xbccb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CCD4
+c3_at 0xbccd, 2, je short 0x52ccdc ; VA=0052CCD6
+c3_at 0xbccf, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052CCD8
+c3_at 0xbcd3, 3, mov al, byte [byte ebp - 0x41] ; VA=0052CCDC
+c3_at 0xbcd6, 1, pop edi ; VA=0052CCDF
+c3_at 0xbcd7, 1, pop esi ; VA=0052CCE0
+c3_at 0xbcd8, 1, pop ebx ; VA=0052CCE1
+c3_at 0xbcd9, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052CCE2
+c3_at 0xbcdb, 1, pop ebp ; VA=0052CCE4
+c3_at 0xbcdc, 3, ret 8 ; VA=0052CCE5
+opaque 0xbcdf, 0x12c0e8, 0xc
+c3_at 0xbceb, 1, push ebp ; VA=0052CCF4
+c3_at 0xbcec, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052CCF5
+c3_at 0xbcee, 3, add esp, strict byte -0x44 ; VA=0052CCF7
+c3_at 0xbcf1, 1, push ebx ; VA=0052CCFA
+c3_at 0xbcf2, 1, push esi ; VA=0052CCFB
+c3_at 0xbcf3, 1, push edi ; VA=0052CCFC
+c3_at 0xbcf4, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052CCFD
+c3_at 0xbcf6, 3, mov dword [byte ebp - 0x40], edx ; VA=0052CCFF
+c3_at 0xbcf9, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052CD02
+c3_at 0xbcfb, 3, mov esi, dword [byte ebp + 0xc] ; VA=0052CD04
+c3_at 0xbcfe, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052CD07
+c3_at 0xbd02, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052CD0B
+c3_at 0xbd06, 6, je near 0x52cdfe ; VA=0052CD0F
+c3_at 0xbd0c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CD15
+c3_at 0xbd0e, 5, call near 0x51f21c ; VA=0052CD17
+c3_at 0xbd13, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD1C
+c3_at 0xbd15, 2, je short 0x52cd49 ; VA=0052CD1E
+c3_at 0xbd17, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CD20
+c3_at 0xbd19, 5, call near 0x51f21c ; VA=0052CD22
+c3_at 0xbd1e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD27
+c3_at 0xbd20, 2, jne short 0x52cd49 ; VA=0052CD29
+c3_at 0xbd22, 1, push ebx ; VA=0052CD2B
+c3_at 0xbd23, 3, mov eax, dword [byte ebp + 8] ; VA=0052CD2C
+c3_at 0xbd26, 1, push eax ; VA=0052CD2F
+c3_at 0xbd27, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CD30
+c3_at 0xbd29, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CD32
+c3_at 0xbd2c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CD35
+c3_at 0xbd2e, 5, call near 0x52d084 ; VA=0052CD37
+c3_at 0xbd33, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD3C
+c3_at 0xbd35, 6, je near 0x52cdfe ; VA=0052CD3E
+c3_at 0xbd3b, 5, jmp near 0x52cdfa ; VA=0052CD44
+c3_at 0xbd40, 1, push esi ; VA=0052CD49
+c3_at 0xbd41, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052CD4A
+c3_at 0xbd43, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CD4C
+c3_at 0xbd46, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CD4F
+c3_at 0xbd48, 5, call near 0x52c838 ; VA=0052CD51
+c3_at 0xbd4d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD56
+c3_at 0xbd4f, 6, je near 0x52cdfe ; VA=0052CD58
+c3_at 0xbd55, 3, lea eax, [byte ebp - 0x39] ; VA=0052CD5E
+c3_at 0xbd58, 5, call near 0x5290bc ; VA=0052CD61
+c3_at 0xbd5d, 2, mov dl, strict byte 3 ; VA=0052CD66
+c3_at 0xbd5f, 3, lea eax, [byte ebp - 0x39] ; VA=0052CD68
+c3_at 0xbd62, 5, call near 0x51b584 ; VA=0052CD6B
+c3_at 0xbd67, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052CD70
+c3_at 0xbd6b, 3, mov eax, dword [byte ebp + 8] ; VA=0052CD74
+c3_at 0xbd6e, 3, mov dword [byte ebp - 0x25], eax ; VA=0052CD77
+c3_at 0xbd71, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052CD7A
+c3_at 0xbd75, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052CD7E
+c3_at 0xbd77, 3, lea eax, [byte ebp - 0x20] ; VA=0052CD80
+c3_at 0xbd7a, 5, call near 0x51b584 ; VA=0052CD83
+c3_at 0xbd7f, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052CD88
+c3_at 0xbd83, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CD8C
+c3_at 0xbd85, 5, call near 0x51f1e8 ; VA=0052CD8E
+c3_at 0xbd8a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD93
+c3_at 0xbd8c, 2, jne short 0x52cda2 ; VA=0052CD95
+c3_at 0xbd8e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CD97
+c3_at 0xbd90, 5, call near 0x51f1e8 ; VA=0052CD99
+c3_at 0xbd95, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CD9E
+c3_at 0xbd97, 2, je short 0x52cdd3 ; VA=0052CDA0
+c3_at 0xbd99, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CDA2
+c3_at 0xbd9b, 5, call near 0x51f4d4 ; VA=0052CDA4
+c3_at 0xbda0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CDA9
+c3_at 0xbda2, 2, jne short 0x52cdd3 ; VA=0052CDAB
+c3_at 0xbda4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CDAD
+c3_at 0xbda6, 5, call near 0x51f4d4 ; VA=0052CDAF
+c3_at 0xbdab, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CDB4
+c3_at 0xbdad, 2, jne short 0x52cdd3 ; VA=0052CDB6
+c3_at 0xbdaf, 3, lea eax, [byte ebp - 0x20] ; VA=0052CDB8
+c3_at 0xbdb2, 1, push eax ; VA=0052CDBB
+c3_at 0xbdb3, 5, call near 0x522100 ; VA=0052CDBC
+c3_at 0xbdb8, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CDC1
+c3_at 0xbdbb, 5, mov edx, strict dword 0x52ce14 ; VA=0052CDC4
+c3_at 0xbdc0, 5, call near 0x52260c ; VA=0052CDC9
+c3_at 0xbdc5, 3, mov dword [byte ebp - 5], eax ; VA=0052CDCE
+c3_at 0xbdc8, 2, jmp short 0x52cdec ; VA=0052CDD1
+c3_at 0xbdca, 3, lea eax, [byte ebp - 0x20] ; VA=0052CDD3
+c3_at 0xbdcd, 1, push eax ; VA=0052CDD6
+c3_at 0xbdce, 5, call near 0x522100 ; VA=0052CDD7
+c3_at 0xbdd3, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CDDC
+c3_at 0xbdd6, 5, mov edx, strict dword 0x52ce20 ; VA=0052CDDF
+c3_at 0xbddb, 5, call near 0x52260c ; VA=0052CDE4
+c3_at 0xbde0, 3, mov dword [byte ebp - 5], eax ; VA=0052CDE9
+c3_at 0xbde3, 3, lea edx, [byte ebp - 0x39] ; VA=0052CDEC
+c3_at 0xbde6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CDEF
+c3_at 0xbde8, 5, call near 0x529208 ; VA=0052CDF1
+c3_at 0xbded, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CDF6
+c3_at 0xbdef, 2, je short 0x52cdfe ; VA=0052CDF8
+c3_at 0xbdf1, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052CDFA
+c3_at 0xbdf5, 3, mov al, byte [byte ebp - 0x41] ; VA=0052CDFE
+c3_at 0xbdf8, 1, pop edi ; VA=0052CE01
+c3_at 0xbdf9, 1, pop esi ; VA=0052CE02
+c3_at 0xbdfa, 1, pop ebx ; VA=0052CE03
+c3_at 0xbdfb, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052CE04
+c3_at 0xbdfd, 1, pop ebp ; VA=0052CE06
+c3_at 0xbdfe, 3, ret 8 ; VA=0052CE07
+opaque 0xbe01, 0x12c20a, 0x1a
+c3_at 0xbe1b, 1, push ebp ; VA=0052CE24
+c3_at 0xbe1c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052CE25
+c3_at 0xbe1e, 3, add esp, strict byte -0x44 ; VA=0052CE27
+c3_at 0xbe21, 1, push ebx ; VA=0052CE2A
+c3_at 0xbe22, 1, push esi ; VA=0052CE2B
+c3_at 0xbe23, 1, push edi ; VA=0052CE2C
+c3_at 0xbe24, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052CE2D
+c3_at 0xbe26, 3, mov dword [byte ebp - 0x40], edx ; VA=0052CE2F
+c3_at 0xbe29, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052CE32
+c3_at 0xbe2b, 3, mov esi, dword [byte ebp + 0xc] ; VA=0052CE34
+c3_at 0xbe2e, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052CE37
+c3_at 0xbe32, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052CE3B
+c3_at 0xbe36, 6, je near 0x52cf2e ; VA=0052CE3F
+c3_at 0xbe3c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CE45
+c3_at 0xbe3e, 5, call near 0x51f21c ; VA=0052CE47
+c3_at 0xbe43, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CE4C
+c3_at 0xbe45, 2, je short 0x52ce79 ; VA=0052CE4E
+c3_at 0xbe47, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CE50
+c3_at 0xbe49, 5, call near 0x51f21c ; VA=0052CE52
+c3_at 0xbe4e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CE57
+c3_at 0xbe50, 2, jne short 0x52ce79 ; VA=0052CE59
+c3_at 0xbe52, 1, push ebx ; VA=0052CE5B
+c3_at 0xbe53, 3, mov eax, dword [byte ebp + 8] ; VA=0052CE5C
+c3_at 0xbe56, 1, push eax ; VA=0052CE5F
+c3_at 0xbe57, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CE60
+c3_at 0xbe59, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CE62
+c3_at 0xbe5c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CE65
+c3_at 0xbe5e, 5, call near 0x52cf54 ; VA=0052CE67
+c3_at 0xbe63, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CE6C
+c3_at 0xbe65, 6, je near 0x52cf2e ; VA=0052CE6E
+c3_at 0xbe6b, 5, jmp near 0x52cf2a ; VA=0052CE74
+c3_at 0xbe70, 1, push esi ; VA=0052CE79
+c3_at 0xbe71, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052CE7A
+c3_at 0xbe73, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CE7C
+c3_at 0xbe76, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CE7F
+c3_at 0xbe78, 5, call near 0x52c838 ; VA=0052CE81
+c3_at 0xbe7d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CE86
+c3_at 0xbe7f, 6, je near 0x52cf2e ; VA=0052CE88
+c3_at 0xbe85, 3, lea eax, [byte ebp - 0x39] ; VA=0052CE8E
+c3_at 0xbe88, 5, call near 0x5290bc ; VA=0052CE91
+c3_at 0xbe8d, 2, mov dl, strict byte 3 ; VA=0052CE96
+c3_at 0xbe8f, 3, lea eax, [byte ebp - 0x39] ; VA=0052CE98
+c3_at 0xbe92, 5, call near 0x51b584 ; VA=0052CE9B
+c3_at 0xbe97, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052CEA0
+c3_at 0xbe9b, 3, mov eax, dword [byte ebp + 8] ; VA=0052CEA4
+c3_at 0xbe9e, 3, mov dword [byte ebp - 0x25], eax ; VA=0052CEA7
+c3_at 0xbea1, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052CEAA
+c3_at 0xbea5, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052CEAE
+c3_at 0xbea7, 3, lea eax, [byte ebp - 0x20] ; VA=0052CEB0
+c3_at 0xbeaa, 5, call near 0x51b584 ; VA=0052CEB3
+c3_at 0xbeaf, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052CEB8
+c3_at 0xbeb3, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CEBC
+c3_at 0xbeb5, 5, call near 0x51f1e8 ; VA=0052CEBE
+c3_at 0xbeba, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CEC3
+c3_at 0xbebc, 2, jne short 0x52ced2 ; VA=0052CEC5
+c3_at 0xbebe, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CEC7
+c3_at 0xbec0, 5, call near 0x51f1e8 ; VA=0052CEC9
+c3_at 0xbec5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CECE
+c3_at 0xbec7, 2, je short 0x52cf03 ; VA=0052CED0
+c3_at 0xbec9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CED2
+c3_at 0xbecb, 5, call near 0x51f4d4 ; VA=0052CED4
+c3_at 0xbed0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CED9
+c3_at 0xbed2, 2, jne short 0x52cf03 ; VA=0052CEDB
+c3_at 0xbed4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CEDD
+c3_at 0xbed6, 5, call near 0x51f4d4 ; VA=0052CEDF
+c3_at 0xbedb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CEE4
+c3_at 0xbedd, 2, jne short 0x52cf03 ; VA=0052CEE6
+c3_at 0xbedf, 3, lea eax, [byte ebp - 0x20] ; VA=0052CEE8
+c3_at 0xbee2, 1, push eax ; VA=0052CEEB
+c3_at 0xbee3, 5, call near 0x522100 ; VA=0052CEEC
+c3_at 0xbee8, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CEF1
+c3_at 0xbeeb, 5, mov edx, strict dword 0x52cf44 ; VA=0052CEF4
+c3_at 0xbef0, 5, call near 0x52260c ; VA=0052CEF9
+c3_at 0xbef5, 3, mov dword [byte ebp - 5], eax ; VA=0052CEFE
+c3_at 0xbef8, 2, jmp short 0x52cf1c ; VA=0052CF01
+c3_at 0xbefa, 3, lea eax, [byte ebp - 0x20] ; VA=0052CF03
+c3_at 0xbefd, 1, push eax ; VA=0052CF06
+c3_at 0xbefe, 5, call near 0x522100 ; VA=0052CF07
+c3_at 0xbf03, 3, lea ecx, [byte ebp - 0x39] ; VA=0052CF0C
+c3_at 0xbf06, 5, mov edx, strict dword 0x52cf50 ; VA=0052CF0F
+c3_at 0xbf0b, 5, call near 0x52260c ; VA=0052CF14
+c3_at 0xbf10, 3, mov dword [byte ebp - 5], eax ; VA=0052CF19
+c3_at 0xbf13, 3, lea edx, [byte ebp - 0x39] ; VA=0052CF1C
+c3_at 0xbf16, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CF1F
+c3_at 0xbf18, 5, call near 0x529208 ; VA=0052CF21
+c3_at 0xbf1d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CF26
+c3_at 0xbf1f, 2, je short 0x52cf2e ; VA=0052CF28
+c3_at 0xbf21, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052CF2A
+c3_at 0xbf25, 3, mov al, byte [byte ebp - 0x41] ; VA=0052CF2E
+c3_at 0xbf28, 1, pop edi ; VA=0052CF31
+c3_at 0xbf29, 1, pop esi ; VA=0052CF32
+c3_at 0xbf2a, 1, pop ebx ; VA=0052CF33
+c3_at 0xbf2b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052CF34
+c3_at 0xbf2d, 1, pop ebp ; VA=0052CF36
+c3_at 0xbf2e, 3, ret 8 ; VA=0052CF37
+opaque 0xbf31, 0x12c33a, 0x1a
+c3_at 0xbf4b, 1, push ebp ; VA=0052CF54
+c3_at 0xbf4c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052CF55
+c3_at 0xbf4e, 3, add esp, strict byte -0x44 ; VA=0052CF57
+c3_at 0xbf51, 1, push ebx ; VA=0052CF5A
+c3_at 0xbf52, 1, push esi ; VA=0052CF5B
+c3_at 0xbf53, 1, push edi ; VA=0052CF5C
+c3_at 0xbf54, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052CF5D
+c3_at 0xbf56, 3, mov dword [byte ebp - 0x40], edx ; VA=0052CF5F
+c3_at 0xbf59, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052CF62
+c3_at 0xbf5b, 3, mov esi, dword [byte ebp + 0xc] ; VA=0052CF64
+c3_at 0xbf5e, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052CF67
+c3_at 0xbf62, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052CF6B
+c3_at 0xbf66, 6, je near 0x52d05e ; VA=0052CF6F
+c3_at 0xbf6c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CF75
+c3_at 0xbf6e, 5, call near 0x51f21c ; VA=0052CF77
+c3_at 0xbf73, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CF7C
+c3_at 0xbf75, 2, je short 0x52cfa9 ; VA=0052CF7E
+c3_at 0xbf77, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CF80
+c3_at 0xbf79, 5, call near 0x51f21c ; VA=0052CF82
+c3_at 0xbf7e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CF87
+c3_at 0xbf80, 2, jne short 0x52cfa9 ; VA=0052CF89
+c3_at 0xbf82, 1, push ebx ; VA=0052CF8B
+c3_at 0xbf83, 3, mov eax, dword [byte ebp + 8] ; VA=0052CF8C
+c3_at 0xbf86, 1, push eax ; VA=0052CF8F
+c3_at 0xbf87, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052CF90
+c3_at 0xbf89, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CF92
+c3_at 0xbf8c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CF95
+c3_at 0xbf8e, 5, call near 0x52ce24 ; VA=0052CF97
+c3_at 0xbf93, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CF9C
+c3_at 0xbf95, 6, je near 0x52d05e ; VA=0052CF9E
+c3_at 0xbf9b, 5, jmp near 0x52d05a ; VA=0052CFA4
+c3_at 0xbfa0, 1, push esi ; VA=0052CFA9
+c3_at 0xbfa1, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052CFAA
+c3_at 0xbfa3, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052CFAC
+c3_at 0xbfa6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052CFAF
+c3_at 0xbfa8, 5, call near 0x52c838 ; VA=0052CFB1
+c3_at 0xbfad, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CFB6
+c3_at 0xbfaf, 6, je near 0x52d05e ; VA=0052CFB8
+c3_at 0xbfb5, 3, lea eax, [byte ebp - 0x39] ; VA=0052CFBE
+c3_at 0xbfb8, 5, call near 0x5290bc ; VA=0052CFC1
+c3_at 0xbfbd, 2, mov dl, strict byte 3 ; VA=0052CFC6
+c3_at 0xbfbf, 3, lea eax, [byte ebp - 0x39] ; VA=0052CFC8
+c3_at 0xbfc2, 5, call near 0x51b584 ; VA=0052CFCB
+c3_at 0xbfc7, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052CFD0
+c3_at 0xbfcb, 3, mov eax, dword [byte ebp + 8] ; VA=0052CFD4
+c3_at 0xbfce, 3, mov dword [byte ebp - 0x25], eax ; VA=0052CFD7
+c3_at 0xbfd1, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052CFDA
+c3_at 0xbfd5, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052CFDE
+c3_at 0xbfd7, 3, lea eax, [byte ebp - 0x20] ; VA=0052CFE0
+c3_at 0xbfda, 5, call near 0x51b584 ; VA=0052CFE3
+c3_at 0xbfdf, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052CFE8
+c3_at 0xbfe3, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052CFEC
+c3_at 0xbfe5, 5, call near 0x51f1e8 ; VA=0052CFEE
+c3_at 0xbfea, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CFF3
+c3_at 0xbfec, 2, jne short 0x52d002 ; VA=0052CFF5
+c3_at 0xbfee, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052CFF7
+c3_at 0xbff0, 5, call near 0x51f1e8 ; VA=0052CFF9
+c3_at 0xbff5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052CFFE
+c3_at 0xbff7, 2, je short 0x52d033 ; VA=0052D000
+c3_at 0xbff9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D002
+c3_at 0xbffb, 5, call near 0x51f4d4 ; VA=0052D004
+c3_at 0xc000, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D009
+c3_at 0xc002, 2, jne short 0x52d033 ; VA=0052D00B
+c3_at 0xc004, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D00D
+c3_at 0xc006, 5, call near 0x51f4d4 ; VA=0052D00F
+c3_at 0xc00b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D014
+c3_at 0xc00d, 2, jne short 0x52d033 ; VA=0052D016
+c3_at 0xc00f, 3, lea eax, [byte ebp - 0x20] ; VA=0052D018
+c3_at 0xc012, 1, push eax ; VA=0052D01B
+c3_at 0xc013, 5, call near 0x522100 ; VA=0052D01C
+c3_at 0xc018, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D021
+c3_at 0xc01b, 5, mov edx, strict dword 0x52d074 ; VA=0052D024
+c3_at 0xc020, 5, call near 0x52260c ; VA=0052D029
+c3_at 0xc025, 3, mov dword [byte ebp - 5], eax ; VA=0052D02E
+c3_at 0xc028, 2, jmp short 0x52d04c ; VA=0052D031
+c3_at 0xc02a, 3, lea eax, [byte ebp - 0x20] ; VA=0052D033
+c3_at 0xc02d, 1, push eax ; VA=0052D036
+c3_at 0xc02e, 5, call near 0x522100 ; VA=0052D037
+c3_at 0xc033, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D03C
+c3_at 0xc036, 5, mov edx, strict dword 0x52d080 ; VA=0052D03F
+c3_at 0xc03b, 5, call near 0x52260c ; VA=0052D044
+c3_at 0xc040, 3, mov dword [byte ebp - 5], eax ; VA=0052D049
+c3_at 0xc043, 3, lea edx, [byte ebp - 0x39] ; VA=0052D04C
+c3_at 0xc046, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D04F
+c3_at 0xc048, 5, call near 0x529208 ; VA=0052D051
+c3_at 0xc04d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D056
+c3_at 0xc04f, 2, je short 0x52d05e ; VA=0052D058
+c3_at 0xc051, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052D05A
+c3_at 0xc055, 3, mov al, byte [byte ebp - 0x41] ; VA=0052D05E
+c3_at 0xc058, 1, pop edi ; VA=0052D061
+c3_at 0xc059, 1, pop esi ; VA=0052D062
+c3_at 0xc05a, 1, pop ebx ; VA=0052D063
+c3_at 0xc05b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D064
+c3_at 0xc05d, 1, pop ebp ; VA=0052D066
+c3_at 0xc05e, 3, ret 8 ; VA=0052D067
+opaque 0xc061, 0x12c46a, 0x1a
+c3_at 0xc07b, 1, push ebp ; VA=0052D084
+c3_at 0xc07c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D085
+c3_at 0xc07e, 3, add esp, strict byte -0x44 ; VA=0052D087
+c3_at 0xc081, 1, push ebx ; VA=0052D08A
+c3_at 0xc082, 1, push esi ; VA=0052D08B
+c3_at 0xc083, 1, push edi ; VA=0052D08C
+c3_at 0xc084, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052D08D
+c3_at 0xc086, 3, mov dword [byte ebp - 0x40], edx ; VA=0052D08F
+c3_at 0xc089, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052D092
+c3_at 0xc08b, 3, mov esi, dword [byte ebp + 0xc] ; VA=0052D094
+c3_at 0xc08e, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052D097
+c3_at 0xc092, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052D09B
+c3_at 0xc096, 6, je near 0x52d18e ; VA=0052D09F
+c3_at 0xc09c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D0A5
+c3_at 0xc09e, 5, call near 0x51f21c ; VA=0052D0A7
+c3_at 0xc0a3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D0AC
+c3_at 0xc0a5, 2, je short 0x52d0d9 ; VA=0052D0AE
+c3_at 0xc0a7, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D0B0
+c3_at 0xc0a9, 5, call near 0x51f21c ; VA=0052D0B2
+c3_at 0xc0ae, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D0B7
+c3_at 0xc0b0, 2, jne short 0x52d0d9 ; VA=0052D0B9
+c3_at 0xc0b2, 1, push ebx ; VA=0052D0BB
+c3_at 0xc0b3, 3, mov eax, dword [byte ebp + 8] ; VA=0052D0BC
+c3_at 0xc0b6, 1, push eax ; VA=0052D0BF
+c3_at 0xc0b7, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052D0C0
+c3_at 0xc0b9, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052D0C2
+c3_at 0xc0bc, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D0C5
+c3_at 0xc0be, 5, call near 0x52ccf4 ; VA=0052D0C7
+c3_at 0xc0c3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D0CC
+c3_at 0xc0c5, 6, je near 0x52d18e ; VA=0052D0CE
+c3_at 0xc0cb, 5, jmp near 0x52d18a ; VA=0052D0D4
+c3_at 0xc0d0, 1, push esi ; VA=0052D0D9
+c3_at 0xc0d1, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052D0DA
+c3_at 0xc0d3, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052D0DC
+c3_at 0xc0d6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D0DF
+c3_at 0xc0d8, 5, call near 0x52c838 ; VA=0052D0E1
+c3_at 0xc0dd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D0E6
+c3_at 0xc0df, 6, je near 0x52d18e ; VA=0052D0E8
+c3_at 0xc0e5, 3, lea eax, [byte ebp - 0x39] ; VA=0052D0EE
+c3_at 0xc0e8, 5, call near 0x5290bc ; VA=0052D0F1
+c3_at 0xc0ed, 2, mov dl, strict byte 3 ; VA=0052D0F6
+c3_at 0xc0ef, 3, lea eax, [byte ebp - 0x39] ; VA=0052D0F8
+c3_at 0xc0f2, 5, call near 0x51b584 ; VA=0052D0FB
+c3_at 0xc0f7, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D100
+c3_at 0xc0fb, 3, mov eax, dword [byte ebp + 8] ; VA=0052D104
+c3_at 0xc0fe, 3, mov dword [byte ebp - 0x25], eax ; VA=0052D107
+c3_at 0xc101, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052D10A
+c3_at 0xc105, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052D10E
+c3_at 0xc107, 3, lea eax, [byte ebp - 0x20] ; VA=0052D110
+c3_at 0xc10a, 5, call near 0x51b584 ; VA=0052D113
+c3_at 0xc10f, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052D118
+c3_at 0xc113, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D11C
+c3_at 0xc115, 5, call near 0x51f1e8 ; VA=0052D11E
+c3_at 0xc11a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D123
+c3_at 0xc11c, 2, jne short 0x52d132 ; VA=0052D125
+c3_at 0xc11e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D127
+c3_at 0xc120, 5, call near 0x51f1e8 ; VA=0052D129
+c3_at 0xc125, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D12E
+c3_at 0xc127, 2, je short 0x52d163 ; VA=0052D130
+c3_at 0xc129, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D132
+c3_at 0xc12b, 5, call near 0x51f4d4 ; VA=0052D134
+c3_at 0xc130, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D139
+c3_at 0xc132, 2, jne short 0x52d163 ; VA=0052D13B
+c3_at 0xc134, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D13D
+c3_at 0xc136, 5, call near 0x51f4d4 ; VA=0052D13F
+c3_at 0xc13b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D144
+c3_at 0xc13d, 2, jne short 0x52d163 ; VA=0052D146
+c3_at 0xc13f, 3, lea eax, [byte ebp - 0x20] ; VA=0052D148
+c3_at 0xc142, 1, push eax ; VA=0052D14B
+c3_at 0xc143, 5, call near 0x522100 ; VA=0052D14C
+c3_at 0xc148, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D151
+c3_at 0xc14b, 5, mov edx, strict dword 0x52d1a4 ; VA=0052D154
+c3_at 0xc150, 5, call near 0x52260c ; VA=0052D159
+c3_at 0xc155, 3, mov dword [byte ebp - 5], eax ; VA=0052D15E
+c3_at 0xc158, 2, jmp short 0x52d17c ; VA=0052D161
+c3_at 0xc15a, 3, lea eax, [byte ebp - 0x20] ; VA=0052D163
+c3_at 0xc15d, 1, push eax ; VA=0052D166
+c3_at 0xc15e, 5, call near 0x522100 ; VA=0052D167
+c3_at 0xc163, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D16C
+c3_at 0xc166, 5, mov edx, strict dword 0x52d1b0 ; VA=0052D16F
+c3_at 0xc16b, 5, call near 0x52260c ; VA=0052D174
+c3_at 0xc170, 3, mov dword [byte ebp - 5], eax ; VA=0052D179
+c3_at 0xc173, 3, lea edx, [byte ebp - 0x39] ; VA=0052D17C
+c3_at 0xc176, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D17F
+c3_at 0xc178, 5, call near 0x529208 ; VA=0052D181
+c3_at 0xc17d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D186
+c3_at 0xc17f, 2, je short 0x52d18e ; VA=0052D188
+c3_at 0xc181, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052D18A
+c3_at 0xc185, 3, mov al, byte [byte ebp - 0x41] ; VA=0052D18E
+c3_at 0xc188, 1, pop edi ; VA=0052D191
+c3_at 0xc189, 1, pop esi ; VA=0052D192
+c3_at 0xc18a, 1, pop ebx ; VA=0052D193
+c3_at 0xc18b, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D194
+c3_at 0xc18d, 1, pop ebp ; VA=0052D196
+c3_at 0xc18e, 3, ret 8 ; VA=0052D197
+opaque 0xc191, 0x12c59a, 0x1a
+c3_at 0xc1ab, 1, push ebp ; VA=0052D1B4
+c3_at 0xc1ac, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D1B5
+c3_at 0xc1ae, 3, add esp, strict byte -0x44 ; VA=0052D1B7
+c3_at 0xc1b1, 1, push ebx ; VA=0052D1BA
+c3_at 0xc1b2, 1, push esi ; VA=0052D1BB
+c3_at 0xc1b3, 1, push edi ; VA=0052D1BC
+c3_at 0xc1b4, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052D1BD
+c3_at 0xc1b6, 3, mov dword [byte ebp - 0x40], edx ; VA=0052D1BF
+c3_at 0xc1b9, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D1C2
+c3_at 0xc1bb, 3, mov edi, dword [byte ebp + 0xc] ; VA=0052D1C4
+c3_at 0xc1be, 4, mov byte [byte ebp - 0x41], strict byte 0 ; VA=0052D1C7
+c3_at 0xc1c2, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=0052D1CB
+c3_at 0xc1c6, 6, je near 0x52d268 ; VA=0052D1CF
+c3_at 0xc1cc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D1D5
+c3_at 0xc1ce, 5, call near 0x51f21c ; VA=0052D1D7
+c3_at 0xc1d3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D1DC
+c3_at 0xc1d5, 2, je short 0x52d1fe ; VA=0052D1DE
+c3_at 0xc1d7, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D1E0
+c3_at 0xc1d9, 5, call near 0x51f21c ; VA=0052D1E2
+c3_at 0xc1de, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D1E7
+c3_at 0xc1e0, 2, jne short 0x52d1fe ; VA=0052D1E9
+c3_at 0xc1e2, 1, push esi ; VA=0052D1EB
+c3_at 0xc1e3, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052D1EC
+c3_at 0xc1e5, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052D1EE
+c3_at 0xc1e8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D1F1
+c3_at 0xc1ea, 5, call near 0x52c838 ; VA=0052D1F3
+c3_at 0xc1ef, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D1F8
+c3_at 0xc1f1, 2, je short 0x52d268 ; VA=0052D1FA
+c3_at 0xc1f3, 2, jmp short 0x52d20f ; VA=0052D1FC
+c3_at 0xc1f5, 1, push edi ; VA=0052D1FE
+c3_at 0xc1f6, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052D1FF
+c3_at 0xc1f8, 3, mov edx, dword [byte ebp - 0x40] ; VA=0052D201
+c3_at 0xc1fb, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D204
+c3_at 0xc1fd, 5, call near 0x52c838 ; VA=0052D206
+c3_at 0xc202, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D20B
+c3_at 0xc204, 2, je short 0x52d268 ; VA=0052D20D
+c3_at 0xc206, 3, lea eax, [byte ebp - 0x39] ; VA=0052D20F
+c3_at 0xc209, 5, call near 0x5290bc ; VA=0052D212
+c3_at 0xc20e, 2, mov dl, strict byte 3 ; VA=0052D217
+c3_at 0xc210, 3, lea eax, [byte ebp - 0x39] ; VA=0052D219
+c3_at 0xc213, 5, call near 0x51b584 ; VA=0052D21C
+c3_at 0xc218, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D221
+c3_at 0xc21c, 3, mov eax, dword [byte ebp + 8] ; VA=0052D225
+c3_at 0xc21f, 3, mov dword [byte ebp - 0x25], eax ; VA=0052D228
+c3_at 0xc222, 4, mov byte [byte ebp - 0x21], strict byte 2 ; VA=0052D22B
+c3_at 0xc226, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052D22F
+c3_at 0xc228, 3, lea eax, [byte ebp - 0x20] ; VA=0052D231
+c3_at 0xc22b, 5, call near 0x51b584 ; VA=0052D234
+c3_at 0xc230, 4, mov byte [byte ebp - 1], strict byte 7 ; VA=0052D239
+c3_at 0xc234, 3, lea eax, [byte ebp - 0x20] ; VA=0052D23D
+c3_at 0xc237, 1, push eax ; VA=0052D240
+c3_at 0xc238, 5, call near 0x522100 ; VA=0052D241
+c3_at 0xc23d, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D246
+c3_at 0xc240, 5, mov edx, strict dword 0x52d27c ; VA=0052D249
+c3_at 0xc245, 5, call near 0x52260c ; VA=0052D24E
+c3_at 0xc24a, 3, mov dword [byte ebp - 5], eax ; VA=0052D253
+c3_at 0xc24d, 3, lea edx, [byte ebp - 0x39] ; VA=0052D256
+c3_at 0xc250, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D259
+c3_at 0xc252, 5, call near 0x529208 ; VA=0052D25B
+c3_at 0xc257, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D260
+c3_at 0xc259, 2, je short 0x52d268 ; VA=0052D262
+c3_at 0xc25b, 4, mov byte [byte ebp - 0x41], strict byte 1 ; VA=0052D264
+c3_at 0xc25f, 3, mov al, byte [byte ebp - 0x41] ; VA=0052D268
+c3_at 0xc262, 1, pop edi ; VA=0052D26B
+c3_at 0xc263, 1, pop esi ; VA=0052D26C
+c3_at 0xc264, 1, pop ebx ; VA=0052D26D
+c3_at 0xc265, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D26E
+c3_at 0xc267, 1, pop ebp ; VA=0052D270
+c3_at 0xc268, 3, ret 8 ; VA=0052D271
+opaque 0xc26b, 0x12c674, 0xc
+c3_at 0xc277, 1, push ebp ; VA=0052D280
+c3_at 0xc278, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D281
+c3_at 0xc27a, 3, add esp, strict byte -0x3c ; VA=0052D283
+c3_at 0xc27d, 1, push ebx ; VA=0052D286
+c3_at 0xc27e, 1, push esi ; VA=0052D287
+c3_at 0xc27f, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052D288
+c3_at 0xc281, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052D28A
+c3_at 0xc283, 3, lea eax, [byte ebp - 0x39] ; VA=0052D28C
+c3_at 0xc286, 5, call near 0x5290bc ; VA=0052D28F
+c3_at 0xc28b, 4, mov byte [byte ebp - 1], strict byte 4 ; VA=0052D294
+c3_at 0xc28f, 3, lea edx, [byte ebp - 0x39] ; VA=0052D298
+c3_at 0xc292, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D29B
+c3_at 0xc294, 5, call near 0x529208 ; VA=0052D29D
+c3_at 0xc299, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D2A2
+c3_at 0xc29b, 2, je short 0x52d2ab ; VA=0052D2A4
+c3_at 0xc29d, 3, inc dword [byte esi + 0xc] ; VA=0052D2A6
+c3_at 0xc2a0, 2, mov bl, strict byte 1 ; VA=0052D2A9
+c3_at 0xc2a2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D2AB
+c3_at 0xc2a4, 1, pop esi ; VA=0052D2AD
+c3_at 0xc2a5, 1, pop ebx ; VA=0052D2AE
+c3_at 0xc2a6, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D2AF
+c3_at 0xc2a8, 1, pop ebp ; VA=0052D2B1
+c3_at 0xc2a9, 1, ret ; VA=0052D2B2
+opaque 0xc2aa, 0x12c6b3, 0x1
+c3_at 0xc2ab, 1, push ebp ; VA=0052D2B4
+c3_at 0xc2ac, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D2B5
+c3_at 0xc2ae, 3, add esp, strict byte -0x3c ; VA=0052D2B7
+c3_at 0xc2b1, 1, push ebx ; VA=0052D2BA
+c3_at 0xc2b2, 1, push esi ; VA=0052D2BB
+c3_at 0xc2b3, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052D2BC
+c3_at 0xc2b5, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052D2BE
+c3_at 0xc2b7, 4, cmp dword [byte esi + 0xc], strict byte 0 ; VA=0052D2C0
+c3_at 0xc2bb, 2, jle short 0x52d2e5 ; VA=0052D2C4
+c3_at 0xc2bd, 3, lea eax, [byte ebp - 0x39] ; VA=0052D2C6
+c3_at 0xc2c0, 5, call near 0x5290bc ; VA=0052D2C9
+c3_at 0xc2c5, 4, mov byte [byte ebp - 1], strict byte 5 ; VA=0052D2CE
+c3_at 0xc2c9, 3, lea edx, [byte ebp - 0x39] ; VA=0052D2D2
+c3_at 0xc2cc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052D2D5
+c3_at 0xc2ce, 5, call near 0x529208 ; VA=0052D2D7
+c3_at 0xc2d3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D2DC
+c3_at 0xc2d5, 2, je short 0x52d2e5 ; VA=0052D2DE
+c3_at 0xc2d7, 3, dec dword [byte esi + 0xc] ; VA=0052D2E0
+c3_at 0xc2da, 2, mov bl, strict byte 1 ; VA=0052D2E3
+c3_at 0xc2dc, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D2E5
+c3_at 0xc2de, 1, pop esi ; VA=0052D2E7
+c3_at 0xc2df, 1, pop ebx ; VA=0052D2E8
+c3_at 0xc2e0, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D2E9
+c3_at 0xc2e2, 1, pop ebp ; VA=0052D2EB
+c3_at 0xc2e3, 1, ret ; VA=0052D2EC
+opaque 0xc2e4, 0x12c6ed, 0x3
+c3_at 0xc2e7, 1, push ebp ; VA=0052D2F0
+c3_at 0xc2e8, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D2F1
+c3_at 0xc2ea, 3, add esp, strict byte -0x3c ; VA=0052D2F3
+c3_at 0xc2ed, 1, push ebx ; VA=0052D2F6
+c3_at 0xc2ee, 1, push esi ; VA=0052D2F7
+c3_at 0xc2ef, 1, push edi ; VA=0052D2F8
+c3_at 0xc2f0, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052D2F9
+c3_at 0xc2f2, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052D2FB
+c3_at 0xc2f4, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052D2FD
+c3_at 0xc2f6, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052D2FF
+c3_at 0xc2f8, 2, je short 0x52d322 ; VA=0052D301
+c3_at 0xc2fa, 3, lea eax, [byte ebp - 0x39] ; VA=0052D303
+c3_at 0xc2fd, 5, call near 0x5290bc ; VA=0052D306
+c3_at 0xc302, 4, mov byte [byte ebp - 1], strict byte 3 ; VA=0052D30B
+c3_at 0xc306, 3, mov dword [byte ebp - 0x25], esi ; VA=0052D30F
+c3_at 0xc309, 3, lea edx, [byte ebp - 0x39] ; VA=0052D312
+c3_at 0xc30c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052D315
+c3_at 0xc30e, 5, call near 0x529208 ; VA=0052D317
+c3_at 0xc313, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D31C
+c3_at 0xc315, 2, je short 0x52d322 ; VA=0052D31E
+c3_at 0xc317, 2, mov bl, strict byte 1 ; VA=0052D320
+c3_at 0xc319, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D322
+c3_at 0xc31b, 1, pop edi ; VA=0052D324
+c3_at 0xc31c, 1, pop esi ; VA=0052D325
+c3_at 0xc31d, 1, pop ebx ; VA=0052D326
+c3_at 0xc31e, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D327
+c3_at 0xc320, 1, pop ebp ; VA=0052D329
+c3_at 0xc321, 1, ret ; VA=0052D32A
+opaque 0xc322, 0x12c72b, 0x1
+c3_at 0xc323, 1, push ebp ; VA=0052D32C
+c3_at 0xc324, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D32D
+c3_at 0xc326, 3, add esp, strict byte -0x74 ; VA=0052D32F
+c3_at 0xc329, 1, push ebx ; VA=0052D332
+c3_at 0xc32a, 1, push esi ; VA=0052D333
+c3_at 0xc32b, 1, push edi ; VA=0052D334
+c3_at 0xc32c, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052D335
+c3_at 0xc32e, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052D337
+c3_at 0xc330, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D339
+c3_at 0xc332, 4, mov byte [byte ebp - 0x73], strict byte 0 ; VA=0052D33B
+c3_at 0xc336, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052D33F
+c3_at 0xc338, 6, je near 0x52d545 ; VA=0052D341
+c3_at 0xc33e, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052D347
+c3_at 0xc340, 6, je near 0x52d545 ; VA=0052D349
+c3_at 0xc346, 3, mov eax, dword [byte esi + 0x18] ; VA=0052D34F
+c3_at 0xc349, 4, test byte [byte eax + 0x10], strict byte 4 ; VA=0052D352
+c3_at 0xc34d, 6, je near 0x52d545 ; VA=0052D356
+c3_at 0xc353, 3, lea eax, [byte ebp - 0x39] ; VA=0052D35C
+c3_at 0xc356, 5, call near 0x5290bc ; VA=0052D35F
+c3_at 0xc35b, 3, mov eax, dword [byte esi + 0x18] ; VA=0052D364
+c3_at 0xc35e, 2, mov edx, dword [eax] ; VA=0052D367
+c3_at 0xc360, 3, call dword [byte edx + 8] ; VA=0052D369
+c3_at 0xc363, 3, cmp eax, strict byte 4 ; VA=0052D36C
+c3_at 0xc366, 6, jg near 0x52d427 ; VA=0052D36F
+c3_at 0xc36c, 3, lea eax, [byte ebp - 0x39] ; VA=0052D375
+c3_at 0xc36f, 1, push eax ; VA=0052D378
+c3_at 0xc370, 2, push strict byte 0 ; VA=0052D379
+c3_at 0xc372, 2, push strict byte 0 ; VA=0052D37B
+c3_at 0xc374, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052D37D
+c3_at 0xc376, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052D37F
+c3_at 0xc378, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D381
+c3_at 0xc37a, 5, call near 0x52988c ; VA=0052D383
+c3_at 0xc37f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D388
+c3_at 0xc381, 6, je near 0x52d545 ; VA=0052D38A
+c3_at 0xc387, 3, lea eax, [byte ebp - 0x72] ; VA=0052D390
+c3_at 0xc38a, 5, call near 0x5290bc ; VA=0052D393
+c3_at 0xc38f, 2, mov dl, strict byte 1 ; VA=0052D398
+c3_at 0xc391, 3, lea eax, [byte ebp - 0x72] ; VA=0052D39A
+c3_at 0xc394, 5, call near 0x51b584 ; VA=0052D39D
+c3_at 0xc399, 4, mov byte [byte ebp - 0x70], strict byte 1 ; VA=0052D3A2
+c3_at 0xc39d, 4, mov byte [byte ebp - 0x6f], strict byte 1 ; VA=0052D3A6
+c3_at 0xc3a1, 3, mov al, byte [byte ebp - 0x38] ; VA=0052D3AA
+c3_at 0xc3a4, 3, mov byte [byte ebp - 0x71], al ; VA=0052D3AD
+c3_at 0xc3a7, 3, lea esi, [byte ebp - 0x72] ; VA=0052D3B0
+c3_at 0xc3aa, 3, lea edi, [byte ebp - 0x59] ; VA=0052D3B3
+c3_at 0xc3ad, 5, mov ecx, strict dword 6 ; VA=0052D3B6
+c3_at 0xc3b2, 2, db 0xf3,0xa5 ; VA=0052D3BB OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xc3b4, 1, db 0xa4 ; VA=0052D3BD OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xc3b5, 3, lea eax, [byte ebp - 0x59] ; VA=0052D3BE
+c3_at 0xc3b8, 1, push eax ; VA=0052D3C1
+c3_at 0xc3b9, 5, call near 0x522100 ; VA=0052D3C2
+c3_at 0xc3be, 3, lea ecx, [byte ebp - 0x72] ; VA=0052D3C7
+c3_at 0xc3c1, 5, mov edx, strict dword 0x52d558 ; VA=0052D3CA
+c3_at 0xc3c6, 5, call near 0x52260c ; VA=0052D3CF
+c3_at 0xc3cb, 3, mov dword [byte ebp - 0x3e], eax ; VA=0052D3D4
+c3_at 0xc3ce, 3, lea edx, [byte ebp - 0x72] ; VA=0052D3D7
+c3_at 0xc3d1, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D3DA
+c3_at 0xc3d3, 5, call near 0x529208 ; VA=0052D3DC
+c3_at 0xc3d8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D3E1
+c3_at 0xc3da, 6, je near 0x52d545 ; VA=0052D3E3
+c3_at 0xc3e0, 3, lea esi, [byte ebp - 0x72] ; VA=0052D3E9
+c3_at 0xc3e3, 3, lea edi, [byte ebp - 0x20] ; VA=0052D3EC
+c3_at 0xc3e6, 5, mov ecx, strict dword 6 ; VA=0052D3EF
+c3_at 0xc3eb, 2, db 0xf3,0xa5 ; VA=0052D3F4 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xc3ed, 1, db 0xa4 ; VA=0052D3F6 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xc3ee, 3, lea eax, [byte ebp - 0x20] ; VA=0052D3F7
+c3_at 0xc3f1, 1, push eax ; VA=0052D3FA
+c3_at 0xc3f2, 5, call near 0x522100 ; VA=0052D3FB
+c3_at 0xc3f7, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D400
+c3_at 0xc3fa, 5, mov edx, strict dword 0x52d564 ; VA=0052D403
+c3_at 0xc3ff, 5, call near 0x52260c ; VA=0052D408
+c3_at 0xc404, 3, mov dword [byte ebp - 5], eax ; VA=0052D40D
+c3_at 0xc407, 3, lea edx, [byte ebp - 0x39] ; VA=0052D410
+c3_at 0xc40a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D413
+c3_at 0xc40c, 5, call near 0x529208 ; VA=0052D415
+c3_at 0xc411, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D41A
+c3_at 0xc413, 6, je near 0x52d545 ; VA=0052D41C
+c3_at 0xc419, 5, jmp near 0x52d541 ; VA=0052D422
+c3_at 0xc41e, 2, mov dl, strict byte 3 ; VA=0052D427
+c3_at 0xc420, 3, lea eax, [byte ebp - 0x39] ; VA=0052D429
+c3_at 0xc423, 5, call near 0x51b584 ; VA=0052D42C
+c3_at 0xc428, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D431
+c3_at 0xc42c, 3, mov eax, dword [byte esi + 0x18] ; VA=0052D435
+c3_at 0xc42f, 2, mov edx, dword [eax] ; VA=0052D438
+c3_at 0xc431, 3, call dword [byte edx + 8] ; VA=0052D43A
+c3_at 0xc434, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052D43D
+c3_at 0xc436, 3, lea eax, [byte ebp - 0x2c] ; VA=0052D43F
+c3_at 0xc439, 5, call near 0x51b4dc ; VA=0052D442
+c3_at 0xc43e, 3, lea eax, [byte ebp - 0x20] ; VA=0052D447
+c3_at 0xc441, 1, push eax ; VA=0052D44A
+c3_at 0xc442, 5, call near 0x522100 ; VA=0052D44B
+c3_at 0xc447, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D450
+c3_at 0xc44a, 5, mov edx, strict dword 0x52d574 ; VA=0052D453
+c3_at 0xc44f, 5, call near 0x52260c ; VA=0052D458
+c3_at 0xc454, 3, mov dword [byte ebp - 5], eax ; VA=0052D45D
+c3_at 0xc457, 3, lea edx, [byte ebp - 0x39] ; VA=0052D460
+c3_at 0xc45a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D463
+c3_at 0xc45c, 5, call near 0x529208 ; VA=0052D465
+c3_at 0xc461, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D46A
+c3_at 0xc463, 6, je near 0x52d545 ; VA=0052D46C
+c3_at 0xc469, 3, lea eax, [byte ebp - 0x20] ; VA=0052D472
+c3_at 0xc46c, 1, push eax ; VA=0052D475
+c3_at 0xc46d, 2, push strict byte 0 ; VA=0052D476
+c3_at 0xc46f, 2, push strict byte 0 ; VA=0052D478
+c3_at 0xc471, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=0052D47A
+c3_at 0xc473, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052D47C
+c3_at 0xc475, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D47E
+c3_at 0xc477, 5, call near 0x52988c ; VA=0052D480
+c3_at 0xc47c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D485
+c3_at 0xc47e, 6, je near 0x52d545 ; VA=0052D487
+c3_at 0xc484, 2, mov dl, strict byte 1 ; VA=0052D48D
+c3_at 0xc486, 3, lea eax, [byte ebp - 0x39] ; VA=0052D48F
+c3_at 0xc489, 5, call near 0x51b584 ; VA=0052D492
+c3_at 0xc48e, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D497
+c3_at 0xc492, 4, mov byte [byte ebp - 0x37], strict byte 1 ; VA=0052D49B
+c3_at 0xc496, 4, mov byte [byte ebp - 0x36], strict byte 0 ; VA=0052D49F
+c3_at 0xc49a, 3, lea eax, [byte ebp - 0x20] ; VA=0052D4A3
+c3_at 0xc49d, 1, push eax ; VA=0052D4A6
+c3_at 0xc49e, 5, call near 0x522100 ; VA=0052D4A7
+c3_at 0xc4a3, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D4AC
+c3_at 0xc4a6, 5, mov edx, strict dword 0x52d584 ; VA=0052D4AF
+c3_at 0xc4ab, 5, call near 0x52260c ; VA=0052D4B4
+c3_at 0xc4b0, 3, mov dword [byte ebp - 5], eax ; VA=0052D4B9
+c3_at 0xc4b3, 3, lea edx, [byte ebp - 0x39] ; VA=0052D4BC
+c3_at 0xc4b6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D4BF
+c3_at 0xc4b8, 5, call near 0x529208 ; VA=0052D4C1
+c3_at 0xc4bd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D4C6
+c3_at 0xc4bf, 2, je short 0x52d545 ; VA=0052D4C8
+c3_at 0xc4c1, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052D4CA
+c3_at 0xc4c3, 3, lea eax, [byte ebp - 0x20] ; VA=0052D4CC
+c3_at 0xc4c6, 5, call near 0x51b584 ; VA=0052D4CF
+c3_at 0xc4cb, 3, lea eax, [byte ebp - 0x20] ; VA=0052D4D4
+c3_at 0xc4ce, 1, push eax ; VA=0052D4D7
+c3_at 0xc4cf, 5, call near 0x522100 ; VA=0052D4D8
+c3_at 0xc4d4, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D4DD
+c3_at 0xc4d7, 5, mov edx, strict dword 0x52d574 ; VA=0052D4E0
+c3_at 0xc4dc, 5, call near 0x52260c ; VA=0052D4E5
+c3_at 0xc4e1, 3, mov dword [byte ebp - 5], eax ; VA=0052D4EA
+c3_at 0xc4e4, 3, lea edx, [byte ebp - 0x39] ; VA=0052D4ED
+c3_at 0xc4e7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D4F0
+c3_at 0xc4e9, 5, call near 0x529208 ; VA=0052D4F2
+c3_at 0xc4ee, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D4F7
+c3_at 0xc4f0, 2, je short 0x52d545 ; VA=0052D4F9
+c3_at 0xc4f2, 2, mov dl, strict byte 3 ; VA=0052D4FB
+c3_at 0xc4f4, 3, lea eax, [byte ebp - 0x39] ; VA=0052D4FD
+c3_at 0xc4f7, 5, call near 0x51b584 ; VA=0052D500
+c3_at 0xc4fc, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D505
+c3_at 0xc500, 5, mov edx, strict dword 0x528f94 ; VA=0052D509
+c3_at 0xc505, 3, lea eax, [byte ebp - 0x2c] ; VA=0052D50E
+c3_at 0xc508, 5, call near 0x51b4dc ; VA=0052D511
+c3_at 0xc50d, 4, mov byte [byte ebp - 0x21], strict byte 1 ; VA=0052D516
+c3_at 0xc511, 3, lea eax, [byte ebp - 0x20] ; VA=0052D51A
+c3_at 0xc514, 1, push eax ; VA=0052D51D
+c3_at 0xc515, 5, call near 0x522100 ; VA=0052D51E
+c3_at 0xc51a, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D523
+c3_at 0xc51d, 5, mov edx, strict dword 0x52d590 ; VA=0052D526
+c3_at 0xc522, 5, call near 0x52260c ; VA=0052D52B
+c3_at 0xc527, 3, mov dword [byte ebp - 5], eax ; VA=0052D530
+c3_at 0xc52a, 3, lea edx, [byte ebp - 0x39] ; VA=0052D533
+c3_at 0xc52d, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D536
+c3_at 0xc52f, 5, call near 0x529208 ; VA=0052D538
+c3_at 0xc534, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D53D
+c3_at 0xc536, 2, je short 0x52d545 ; VA=0052D53F
+c3_at 0xc538, 4, mov byte [byte ebp - 0x73], strict byte 1 ; VA=0052D541
+c3_at 0xc53c, 3, mov al, byte [byte ebp - 0x73] ; VA=0052D545
+c3_at 0xc53f, 1, pop edi ; VA=0052D548
+c3_at 0xc540, 1, pop esi ; VA=0052D549
+c3_at 0xc541, 1, pop ebx ; VA=0052D54A
+c3_at 0xc542, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D54B
+c3_at 0xc544, 1, pop ebp ; VA=0052D54D
+c3_at 0xc545, 1, ret ; VA=0052D54E
+opaque 0xc546, 0x12c94f, 0x49
+c3_at 0xc58f, 1, push ebp ; VA=0052D598
+c3_at 0xc590, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D599
+c3_at 0xc592, 3, add esp, strict byte -0x3c ; VA=0052D59B
+c3_at 0xc595, 1, push ebx ; VA=0052D59E
+c3_at 0xc596, 1, push esi ; VA=0052D59F
+c3_at 0xc597, 1, push edi ; VA=0052D5A0
+c3_at 0xc598, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052D5A1
+c3_at 0xc59a, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052D5A3
+c3_at 0xc59c, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D5A5
+c3_at 0xc59e, 3, mov eax, dword [byte ebp + 8] ; VA=0052D5A7
+c3_at 0xc5a1, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052D5AA
+c3_at 0xc5a5, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052D5AE
+c3_at 0xc5a7, 6, je near 0x52d666 ; VA=0052D5B0
+c3_at 0xc5ad, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052D5B6
+c3_at 0xc5af, 6, je near 0x52d666 ; VA=0052D5B8
+c3_at 0xc5b5, 4, cmp dword [byte ebp + 0xc], strict byte 0 ; VA=0052D5BE
+c3_at 0xc5b9, 6, je near 0x52d666 ; VA=0052D5C2
+c3_at 0xc5bf, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052D5C8
+c3_at 0xc5c1, 6, je near 0x52d666 ; VA=0052D5CA
+c3_at 0xc5c7, 3, mov edx, dword [byte edi + 0x18] ; VA=0052D5D0
+c3_at 0xc5ca, 4, test byte [byte edx + 0x10], strict byte 4 ; VA=0052D5D3
+c3_at 0xc5ce, 6, je near 0x52d666 ; VA=0052D5D7
+c3_at 0xc5d4, 3, mov edx, dword [byte eax + 0x18] ; VA=0052D5DD
+c3_at 0xc5d7, 1, push edx ; VA=0052D5E0
+c3_at 0xc5d8, 2, push strict byte 0 ; VA=0052D5E1
+c3_at 0xc5da, 2, c3rr 0x8b, ecx, eax ; mov ecx, eax ; VA=0052D5E3
+c3_at 0xc5dc, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D5E5
+c3_at 0xc5de, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D5E7
+c3_at 0xc5e0, 5, call near 0x52a980 ; VA=0052D5E9
+c3_at 0xc5e5, 3, mov eax, dword [byte ebp + 0xc] ; VA=0052D5EE
+c3_at 0xc5e8, 3, mov eax, dword [byte eax + 0x18] ; VA=0052D5F1
+c3_at 0xc5eb, 1, push eax ; VA=0052D5F4
+c3_at 0xc5ec, 2, push strict byte 0 ; VA=0052D5F5
+c3_at 0xc5ee, 3, mov ecx, dword [byte ebp + 0xc] ; VA=0052D5F7
+c3_at 0xc5f1, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D5FA
+c3_at 0xc5f3, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D5FC
+c3_at 0xc5f5, 5, call near 0x52a980 ; VA=0052D5FE
+c3_at 0xc5fa, 3, mov eax, dword [byte edi + 0x18] ; VA=0052D603
+c3_at 0xc5fd, 1, push eax ; VA=0052D606
+c3_at 0xc5fe, 2, push strict byte 1 ; VA=0052D607
+c3_at 0xc600, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052D609
+c3_at 0xc602, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D60B
+c3_at 0xc604, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D60D
+c3_at 0xc606, 5, call near 0x52a980 ; VA=0052D60F
+c3_at 0xc60b, 3, lea eax, [byte ebp - 0x39] ; VA=0052D614
+c3_at 0xc60e, 5, call near 0x5290bc ; VA=0052D617
+c3_at 0xc613, 2, mov dl, strict byte 3 ; VA=0052D61C
+c3_at 0xc615, 3, lea eax, [byte ebp - 0x39] ; VA=0052D61E
+c3_at 0xc618, 5, call near 0x51b584 ; VA=0052D621
+c3_at 0xc61d, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D626
+c3_at 0xc621, 5, mov edx, strict dword 0x528fa8 ; VA=0052D62A
+c3_at 0xc626, 3, lea eax, [byte ebp - 0x2c] ; VA=0052D62F
+c3_at 0xc629, 5, call near 0x51b4dc ; VA=0052D632
+c3_at 0xc62e, 4, mov byte [byte ebp - 0x21], strict byte 1 ; VA=0052D637
+c3_at 0xc632, 3, lea eax, [byte ebp - 0x20] ; VA=0052D63B
+c3_at 0xc635, 1, push eax ; VA=0052D63E
+c3_at 0xc636, 5, call near 0x522100 ; VA=0052D63F
+c3_at 0xc63b, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D644
+c3_at 0xc63e, 5, mov edx, strict dword 0x52d67c ; VA=0052D647
+c3_at 0xc643, 5, call near 0x52260c ; VA=0052D64C
+c3_at 0xc648, 3, mov dword [byte ebp - 5], eax ; VA=0052D651
+c3_at 0xc64b, 3, lea edx, [byte ebp - 0x39] ; VA=0052D654
+c3_at 0xc64e, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D657
+c3_at 0xc650, 5, call near 0x529208 ; VA=0052D659
+c3_at 0xc655, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D65E
+c3_at 0xc657, 2, je short 0x52d666 ; VA=0052D660
+c3_at 0xc659, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052D662
+c3_at 0xc65d, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052D666
+c3_at 0xc660, 1, pop edi ; VA=0052D669
+c3_at 0xc661, 1, pop esi ; VA=0052D66A
+c3_at 0xc662, 1, pop ebx ; VA=0052D66B
+c3_at 0xc663, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D66C
+c3_at 0xc665, 1, pop ebp ; VA=0052D66E
+c3_at 0xc666, 3, ret 8 ; VA=0052D66F
+opaque 0xc669, 0x12ca72, 0x12
+c3_at 0xc67b, 1, push ebp ; VA=0052D684
+c3_at 0xc67c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052D685
+c3_at 0xc67e, 3, add esp, strict byte -0x3c ; VA=0052D687
+c3_at 0xc681, 1, push ebx ; VA=0052D68A
+c3_at 0xc682, 1, push esi ; VA=0052D68B
+c3_at 0xc683, 1, push edi ; VA=0052D68C
+c3_at 0xc684, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052D68D
+c3_at 0xc686, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052D68F
+c3_at 0xc688, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D691
+c3_at 0xc68a, 3, mov eax, dword [byte ebp + 8] ; VA=0052D693
+c3_at 0xc68d, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052D696
+c3_at 0xc691, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052D69A
+c3_at 0xc693, 6, je near 0x52d764 ; VA=0052D69C
+c3_at 0xc699, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052D6A2
+c3_at 0xc69b, 6, je near 0x52d764 ; VA=0052D6A4
+c3_at 0xc6a1, 4, cmp dword [byte ebp + 0x10], strict byte 0 ; VA=0052D6AA
+c3_at 0xc6a5, 6, je near 0x52d764 ; VA=0052D6AE
+c3_at 0xc6ab, 4, cmp dword [byte ebp + 0xc], strict byte 0 ; VA=0052D6B4
+c3_at 0xc6af, 6, je near 0x52d764 ; VA=0052D6B8
+c3_at 0xc6b5, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052D6BE
+c3_at 0xc6b7, 6, je near 0x52d764 ; VA=0052D6C0
+c3_at 0xc6bd, 3, mov edx, dword [byte eax + 0x18] ; VA=0052D6C6
+c3_at 0xc6c0, 1, push edx ; VA=0052D6C9
+c3_at 0xc6c1, 2, push strict byte 0 ; VA=0052D6CA
+c3_at 0xc6c3, 2, c3rr 0x8b, ecx, eax ; mov ecx, eax ; VA=0052D6CC
+c3_at 0xc6c5, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D6CE
+c3_at 0xc6c7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D6D0
+c3_at 0xc6c9, 5, call near 0x52a980 ; VA=0052D6D2
+c3_at 0xc6ce, 3, mov eax, dword [byte ebp + 0xc] ; VA=0052D6D7
+c3_at 0xc6d1, 3, mov eax, dword [byte eax + 0x18] ; VA=0052D6DA
+c3_at 0xc6d4, 1, push eax ; VA=0052D6DD
+c3_at 0xc6d5, 2, push strict byte 0 ; VA=0052D6DE
+c3_at 0xc6d7, 3, mov ecx, dword [byte ebp + 0xc] ; VA=0052D6E0
+c3_at 0xc6da, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D6E3
+c3_at 0xc6dc, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D6E5
+c3_at 0xc6de, 5, call near 0x52a980 ; VA=0052D6E7
+c3_at 0xc6e3, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052D6EC
+c3_at 0xc6e6, 3, mov eax, dword [byte eax + 0x18] ; VA=0052D6EF
+c3_at 0xc6e9, 1, push eax ; VA=0052D6F2
+c3_at 0xc6ea, 2, push strict byte 0 ; VA=0052D6F3
+c3_at 0xc6ec, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0052D6F5
+c3_at 0xc6ef, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D6F8
+c3_at 0xc6f1, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D6FA
+c3_at 0xc6f3, 5, call near 0x52a980 ; VA=0052D6FC
+c3_at 0xc6f8, 3, mov eax, dword [byte edi + 0x18] ; VA=0052D701
+c3_at 0xc6fb, 1, push eax ; VA=0052D704
+c3_at 0xc6fc, 2, push strict byte 0 ; VA=0052D705
+c3_at 0xc6fe, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052D707
+c3_at 0xc700, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052D709
+c3_at 0xc702, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D70B
+c3_at 0xc704, 5, call near 0x52a980 ; VA=0052D70D
+c3_at 0xc709, 3, lea eax, [byte ebp - 0x39] ; VA=0052D712
+c3_at 0xc70c, 5, call near 0x5290bc ; VA=0052D715
+c3_at 0xc711, 2, mov dl, strict byte 3 ; VA=0052D71A
+c3_at 0xc713, 3, lea eax, [byte ebp - 0x39] ; VA=0052D71C
+c3_at 0xc716, 5, call near 0x51b584 ; VA=0052D71F
+c3_at 0xc71b, 4, mov byte [byte ebp - 0x38], strict byte 3 ; VA=0052D724
+c3_at 0xc71f, 5, mov edx, strict dword 0x528fd8 ; VA=0052D728
+c3_at 0xc724, 3, lea eax, [byte ebp - 0x2c] ; VA=0052D72D
+c3_at 0xc727, 5, call near 0x51b4dc ; VA=0052D730
+c3_at 0xc72c, 4, mov byte [byte ebp - 0x21], strict byte 1 ; VA=0052D735
+c3_at 0xc730, 3, lea eax, [byte ebp - 0x20] ; VA=0052D739
+c3_at 0xc733, 1, push eax ; VA=0052D73C
+c3_at 0xc734, 5, call near 0x522100 ; VA=0052D73D
+c3_at 0xc739, 3, lea ecx, [byte ebp - 0x39] ; VA=0052D742
+c3_at 0xc73c, 5, mov edx, strict dword 0x52d778 ; VA=0052D745
+c3_at 0xc741, 5, call near 0x52260c ; VA=0052D74A
+c3_at 0xc746, 3, mov dword [byte ebp - 5], eax ; VA=0052D74F
+c3_at 0xc749, 3, lea edx, [byte ebp - 0x39] ; VA=0052D752
+c3_at 0xc74c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052D755
+c3_at 0xc74e, 5, call near 0x529208 ; VA=0052D757
+c3_at 0xc753, 2, c3rr 0x84, al, al ; test al, al ; VA=0052D75C
+c3_at 0xc755, 2, je short 0x52d764 ; VA=0052D75E
+c3_at 0xc757, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052D760
+c3_at 0xc75b, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052D764
+c3_at 0xc75e, 1, pop edi ; VA=0052D767
+c3_at 0xc75f, 1, pop esi ; VA=0052D768
+c3_at 0xc760, 1, pop ebx ; VA=0052D769
+c3_at 0xc761, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052D76A
+c3_at 0xc763, 1, pop ebp ; VA=0052D76C
+c3_at 0xc764, 3, ret 0xc ; VA=0052D76D
+opaque 0xc767, 0x12cb70, 0x48
+c3_at 0xc7af, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052D7B8
+c3_at 0xc7b1, 2, jl short 0x52d7c1 ; VA=0052D7BA
+c3_at 0xc7b3, 3, cmp eax, strict byte 3 ; VA=0052D7BC
+c3_at 0xc7b6, 2, jle short 0x52d7c3 ; VA=0052D7BF
+c3_at 0xc7b8, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052D7C1
+c3_at 0xc7ba, 1, ret ; VA=0052D7C3
+c3_at 0xc7bb, 3, mov byte [eax], strict byte 0 ; VA=0052D7C4
+c3_at 0xc7be, 4, mov byte [byte eax + 1], strict byte 0 ; VA=0052D7C7
+c3_at 0xc7c2, 4, mov byte [byte eax + 2], strict byte 0 ; VA=0052D7CB
+c3_at 0xc7c6, 1, ret ; VA=0052D7CF
+c3_at 0xc7c7, 2, mov dl, byte [eax] ; VA=0052D7D0
+c3_at 0xc7c9, 3, shl edx, strict byte 6 ; VA=0052D7D2
+c3_at 0xc7cc, 3, mov cl, byte [byte eax + 1] ; VA=0052D7D5
+c3_at 0xc7cf, 3, shl ecx, strict byte 3 ; VA=0052D7D8
+c3_at 0xc7d2, 2, db 0x0a,0xd1 ; VA=0052D7DB OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0xc7d4, 3, mov al, byte [byte eax + 2] ; VA=0052D7DD
+c3_at 0xc7d7, 2, db 0x0a,0xd0 ; VA=0052D7E0 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0xc7d9, 2, c3rr 0x8b, eax, edx ; mov eax, edx ; VA=0052D7E2
+c3_at 0xc7db, 1, ret ; VA=0052D7E4
+opaque 0xc7dc, 0x12cbe5, 0x3b
+c3_at 0xc817, 1, push ebx ; VA=0052D820
+c3_at 0xc818, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D821
+c3_at 0xc81a, 6, mov ax, word [dword 0x52d87c] ; VA=0052D823
+c3_at 0xc820, 4, mov word [byte ebx + 0x12], ax ; VA=0052D829
+c3_at 0xc824, 6, mov ax, word [dword 0x52d87c] ; VA=0052D82D
+c3_at 0xc82a, 3, mov word [ebx], ax ; VA=0052D833
+c3_at 0xc82d, 4, mov byte [byte ebx + 2], strict byte 0 ; VA=0052D836
+c3_at 0xc831, 4, mov byte [byte ebx + 3], strict byte 0 ; VA=0052D83A
+c3_at 0xc835, 3, lea eax, [byte ebx + 4] ; VA=0052D83E
+c3_at 0xc838, 5, call near 0x52137c ; VA=0052D841
+c3_at 0xc83d, 3, lea eax, [byte ebx + 7] ; VA=0052D846
+c3_at 0xc840, 5, call near 0x52d7c4 ; VA=0052D849
+c3_at 0xc845, 3, lea eax, [byte ebx + 0xa] ; VA=0052D84E
+c3_at 0xc848, 5, call near 0x51b4cc ; VA=0052D851
+c3_at 0xc84d, 3, lea eax, [byte ebx + 0xe] ; VA=0052D856
+c3_at 0xc850, 5, call near 0x51b4cc ; VA=0052D859
+c3_at 0xc855, 6, mov ax, word [dword 0x52d87c] ; VA=0052D85E
+c3_at 0xc85b, 4, mov word [byte ebx + 0x12], ax ; VA=0052D864
+c3_at 0xc85f, 4, mov byte [byte ebx + 0x14], strict byte 0 ; VA=0052D868
+c3_at 0xc863, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052D86C
+c3_at 0xc865, 3, mov dword [byte ebx + 0x18], eax ; VA=0052D86E
+c3_at 0xc868, 4, mov byte [byte ebx + 0x1c], strict byte 0 ; VA=0052D871
+c3_at 0xc86c, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052D875
+c3_at 0xc86e, 3, mov dword [byte ebx + 0x20], eax ; VA=0052D877
+c3_at 0xc871, 1, pop ebx ; VA=0052D87A
+c3_at 0xc872, 1, ret ; VA=0052D87B
+opaque 0xc873, 0x12cc7c, 0x8c
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtSelfPtr
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtIntfTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtAutoTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtInitTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtTypeInfo
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtFieldTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtMethodTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtDynamicTable
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtClassName
+opaque 0xc923, 0x12cd2c, 0x4
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtParent
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtSafeCallException
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtAfterConstruction
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtBeforeDestruction
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtDispatch
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtDefaultHandler
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtNewInstance
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtFreeInstance
+    dd C3_class_TX64_5f_InstrStream_52d954_vmtDestroy
+    dd C3v_TX64_5f_InstrStream_52d954_slot0
+    dw D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52d954
+    dd D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52d954
+    dd D7_reflect_TX64_5f_InstrStream_2e_init_5b__2d_1_5d__2e_count_52d954
+opaque 0xc959, 0x12cd62, 0x10
+    db 16, "TX64_InstrStream" ; D7_reflect_TX64_5f_InstrStream_2e_class_5b__2d_1_5d__2e_name_52d954
+opaque 0xc97a, 0x12cd83, 0x1
+c3_at 0xc97b, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052D984
+c3_at 0xc97d, 2, je short 0x52d990 ; VA=0052D986
+c3_at 0xc97f, 3, add esp, strict byte -0x10 ; VA=0052D988
+c3_at 0xc982, 5, call near 0x4048ec ; VA=0052D98B
+c3_at 0xc987, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0052D990
+c3_at 0xc989, 3, mov dword [byte eax + 0x10], ecx ; VA=0052D992
+c3_at 0xc98c, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0052D995
+c3_at 0xc98e, 3, mov dword [byte eax + 0x14], ecx ; VA=0052D997
+c3_at 0xc991, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0052D99A
+c3_at 0xc993, 3, mov dword [byte eax + 0x18], ecx ; VA=0052D99C
+c3_at 0xc996, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052D99F
+c3_at 0xc998, 2, je short 0x52d9b2 ; VA=0052D9A1
+c3_at 0xc99a, 5, call near 0x404944 ; VA=0052D9A3
+c3_at 0xc99f, 7, pop dword fs:[dword 0] ; VA=0052D9A8
+c3_at 0xc9a6, 3, add esp, strict byte 0xc ; VA=0052D9AF
+c3_at 0xc9a9, 1, ret ; VA=0052D9B2
+opaque 0xc9aa, 0x12cdb3, 0x49
+c3_at 0xc9f3, 1, push ebx ; VA=0052D9FC
+c3_at 0xc9f4, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052D9FD
+c3_at 0xc9f6, 3, cmp byte [ebx], strict byte 2 ; VA=0052D9FF
+c3_at 0xc9f9, 2, jne short 0x52da44 ; VA=0052DA02
+c3_at 0xc9fb, 4, cmp byte [byte ebx + 6], strict byte 0 ; VA=0052DA04
+c3_at 0xc9ff, 2, je short 0x52da2c ; VA=0052DA08
+c3_at 0xca01, 4, cmp byte [byte ebx + 8], strict byte 1 ; VA=0052DA0A
+c3_at 0xca05, 2, jne short 0x52da2c ; VA=0052DA0E
+c3_at 0xca07, 4, cmp byte [byte ebx + 4], strict byte 0 ; VA=0052DA10
+c3_at 0xca0b, 2, jne short 0x52da2c ; VA=0052DA14
+c3_at 0xca0d, 4, mov ax, word [byte ebx + 6] ; VA=0052DA16
+c3_at 0xca11, 4, mov word [byte ebx + 4], ax ; VA=0052DA1A
+c3_at 0xca15, 3, lea eax, [byte ebx + 6] ; VA=0052DA1E
+c3_at 0xca18, 5, call near 0x51b298 ; VA=0052DA21
+c3_at 0xca1d, 4, mov byte [byte ebx + 8], strict byte 0 ; VA=0052DA26
+c3_at 0xca21, 2, jmp short 0x52da44 ; VA=0052DA2A
+c3_at 0xca23, 4, cmp byte [byte ebx + 6], strict byte 0 ; VA=0052DA2C
+c3_at 0xca27, 2, je short 0x52da44 ; VA=0052DA30
+c3_at 0xca29, 4, cmp byte [byte ebx + 8], strict byte 0 ; VA=0052DA32
+c3_at 0xca2d, 2, jne short 0x52da44 ; VA=0052DA36
+c3_at 0xca2f, 3, lea eax, [byte ebx + 6] ; VA=0052DA38
+c3_at 0xca32, 5, call near 0x51b298 ; VA=0052DA3B
+c3_at 0xca37, 4, mov byte [byte ebx + 8], strict byte 0 ; VA=0052DA40
+c3_at 0xca3b, 1, pop ebx ; VA=0052DA44
+c3_at 0xca3c, 1, ret ; VA=0052DA45
+opaque 0xca3d, 0x12ce46, 0x2
+c3_at 0xca3f, 1, push ebx ; VA=0052DA48
+c3_at 0xca40, 1, push esi ; VA=0052DA49
+c3_at 0xca41, 1, push edi ; VA=0052DA4A
+c3_at 0xca42, 1, push ebp ; VA=0052DA4B
+c3_at 0xca43, 3, add esp, strict byte -0xc ; VA=0052DA4C
+c3_at 0xca46, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052DA4F
+c3_at 0xca48, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052DA51
+c3_at 0xca4a, 4, mov byte [esp], strict byte 0 ; VA=0052DA53
+c3_at 0xca4e, 3, lea eax, [byte esi + 0x2c] ; VA=0052DA57
+c3_at 0xca51, 5, call near 0x52d820 ; VA=0052DA5A
+c3_at 0xca56, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052DA5F
+c3_at 0xca58, 5, call near 0x52d9fc ; VA=0052DA61
+c3_at 0xca5d, 3, lea eax, [byte ebx + 0x19] ; VA=0052DA66
+c3_at 0xca60, 5, call near 0x52d9fc ; VA=0052DA69
+c3_at 0xca65, 3, mov al, byte [byte ebx + 0x38] ; VA=0052DA6E
+c3_at 0xca68, 2, cmp al, strict byte 4 ; VA=0052DA71
+c3_at 0xca6a, 2, jne short 0x52da7e ; VA=0052DA73
+c3_at 0xca6c, 4, mov byte [esp], strict byte 1 ; VA=0052DA75
+c3_at 0xca70, 5, jmp near 0x52de1a ; VA=0052DA79
+c3_at 0xca75, 2, cmp al, strict byte 5 ; VA=0052DA7E
+c3_at 0xca77, 2, jne short 0x52da8b ; VA=0052DA80
+c3_at 0xca79, 4, mov byte [esp], strict byte 1 ; VA=0052DA82
+c3_at 0xca7d, 5, jmp near 0x52de1a ; VA=0052DA86
+c3_at 0xca82, 4, cmp dword [byte ebx + 0x34], strict byte 0 ; VA=0052DA8B
+c3_at 0xca86, 2, jne short 0x52daca ; VA=0052DA8F
+c3_at 0xca88, 4, cmp byte [byte ebx + 0x38], strict byte 2 ; VA=0052DA91
+c3_at 0xca8c, 2, jne short 0x52dac1 ; VA=0052DA95
+c3_at 0xca8e, 3, mov eax, dword [byte ebx + 0x14] ; VA=0052DA97
+c3_at 0xca91, 5, call near 0x51f238 ; VA=0052DA9A
+c3_at 0xca96, 2, c3rr 0x84, al, al ; test al, al ; VA=0052DA9F
+c3_at 0xca98, 2, jne short 0x52daaf ; VA=0052DAA1
+c3_at 0xca9a, 3, mov eax, dword [byte ebx + 0x14] ; VA=0052DAA3
+c3_at 0xca9d, 5, call near 0x51f3ac ; VA=0052DAA6
+c3_at 0xcaa2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052DAAB
+c3_at 0xcaa4, 2, je short 0x52dac1 ; VA=0052DAAD
+c3_at 0xcaa6, 3, mov edx, dword [byte ebx + 0x14] ; VA=0052DAAF
+c3_at 0xcaa9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052DAB2
+c3_at 0xcaab, 5, call near 0x52e3e4 ; VA=0052DAB4
+c3_at 0xcab0, 3, mov byte [esp], al ; VA=0052DAB9
+c3_at 0xcab3, 5, jmp near 0x52de1a ; VA=0052DABC
+c3_at 0xcab8, 4, mov byte [esp], strict byte 1 ; VA=0052DAC1
+c3_at 0xcabc, 5, jmp near 0x52de1a ; VA=0052DAC5
+c3_at 0xcac1, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052DACA
+c3_at 0xcac3, 4, mov dword [byte esp + 4], eax ; VA=0052DACC
+c3_at 0xcac7, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052DAD0
+c3_at 0xcac9, 4, mov dword [byte esp + 8], eax ; VA=0052DAD2
+c3_at 0xcacd, 2, c3rr 0x33, edi, edi ; xor edi, edi ; VA=0052DAD6
+c3_at 0xcacf, 2, c3rr 0x33, ebp, ebp ; xor ebp, ebp ; VA=0052DAD8
+c3_at 0xcad1, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DADA
+c3_at 0xcad4, 3, mov al, byte [byte eax + 8] ; VA=0052DADD
+c3_at 0xcad7, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052DAE0
+c3_at 0xcad9, 1, dec edx ; VA=0052DAE2
+c3_at 0xcada, 3, sub dl, strict byte 8 ; VA=0052DAE3
+c3_at 0xcadd, 2, jae short 0x52db20 ; VA=0052DAE6
+c3_at 0xcadf, 3, cmp byte [ebx], strict byte 2 ; VA=0052DAE8
+c3_at 0xcae2, 2, jne short 0x52dafd ; VA=0052DAEB
+c3_at 0xcae4, 3, mov al, byte [byte ebx + 0x19] ; VA=0052DAED
+c3_at 0xcae7, 1, dec eax ; VA=0052DAF0
+c3_at 0xcae8, 2, sub al, strict byte 2 ; VA=0052DAF1
+c3_at 0xcaea, 2, jb short 0x52dafd ; VA=0052DAF3
+c3_at 0xcaec, 4, mov dword [byte esp + 8], ebx ; VA=0052DAF5
+c3_at 0xcaf0, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052DAF9
+c3_at 0xcaf2, 2, jmp short 0x52db0e ; VA=0052DAFB
+c3_at 0xcaf4, 3, cmp byte [ebx], strict byte 1 ; VA=0052DAFD
+c3_at 0xcaf7, 2, jne short 0x52db0e ; VA=0052DB00
+c3_at 0xcaf9, 3, mov al, byte [byte ebx + 0x19] ; VA=0052DB02
+c3_at 0xcafc, 1, dec eax ; VA=0052DB05
+c3_at 0xcafd, 2, sub al, strict byte 2 ; VA=0052DB06
+c3_at 0xcaff, 2, jb short 0x52db0e ; VA=0052DB08
+c3_at 0xcb01, 4, mov dword [byte esp + 8], ebx ; VA=0052DB0A
+c3_at 0xcb05, 4, cmp byte [byte ebx + 0x19], strict byte 3 ; VA=0052DB0E
+c3_at 0xcb09, 6, jne near 0x52dbc4 ; VA=0052DB12
+c3_at 0xcb0f, 3, lea ebp, [byte ebx + 0x19] ; VA=0052DB18
+c3_at 0xcb12, 5, jmp near 0x52dbc4 ; VA=0052DB1B
+c3_at 0xcb17, 2, cmp al, strict byte 9 ; VA=0052DB20
+c3_at 0xcb19, 2, jne short 0x52db64 ; VA=0052DB22
+c3_at 0xcb1b, 3, cmp byte [ebx], strict byte 2 ; VA=0052DB24
+c3_at 0xcb1e, 2, jne short 0x52db41 ; VA=0052DB27
+c3_at 0xcb20, 4, cmp byte [byte ebx + 0x19], strict byte 1 ; VA=0052DB29
+c3_at 0xcb24, 2, jne short 0x52db41 ; VA=0052DB2D
+c3_at 0xcb26, 3, lea eax, [byte ebx + 0x19] ; VA=0052DB2F
+c3_at 0xcb29, 4, mov dword [byte esp + 4], eax ; VA=0052DB32
+c3_at 0xcb2d, 4, mov dword [byte esp + 8], ebx ; VA=0052DB36
+c3_at 0xcb31, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052DB3A
+c3_at 0xcb33, 5, jmp near 0x52dbc4 ; VA=0052DB3C
+c3_at 0xcb38, 3, cmp byte [ebx], strict byte 1 ; VA=0052DB41
+c3_at 0xcb3b, 2, jne short 0x52dbc4 ; VA=0052DB44
+c3_at 0xcb3d, 3, mov al, byte [byte ebx + 0x19] ; VA=0052DB46
+c3_at 0xcb40, 1, dec eax ; VA=0052DB49
+c3_at 0xcb41, 2, sub al, strict byte 2 ; VA=0052DB4A
+c3_at 0xcb43, 2, jae short 0x52dbc4 ; VA=0052DB4C
+c3_at 0xcb45, 4, mov dword [byte esp + 4], ebx ; VA=0052DB4E
+c3_at 0xcb49, 3, lea eax, [byte ebx + 0x19] ; VA=0052DB52
+c3_at 0xcb4c, 4, mov dword [byte esp + 8], eax ; VA=0052DB55
+c3_at 0xcb50, 4, cmp byte [byte ebx + 0x19], strict byte 2 ; VA=0052DB59
+c3_at 0xcb54, 2, jne short 0x52dbc4 ; VA=0052DB5D
+c3_at 0xcb56, 3, lea edi, [byte ebx + 0x19] ; VA=0052DB5F
+c3_at 0xcb59, 2, jmp short 0x52dbc4 ; VA=0052DB62
+c3_at 0xcb5b, 2, cmp al, strict byte 0xa ; VA=0052DB64
+c3_at 0xcb5d, 2, jne short 0x52db8a ; VA=0052DB66
+c3_at 0xcb5f, 3, cmp byte [ebx], strict byte 1 ; VA=0052DB68
+c3_at 0xcb62, 2, jne short 0x52db7f ; VA=0052DB6B
+c3_at 0xcb64, 3, mov al, byte [byte ebx + 0x19] ; VA=0052DB6D
+c3_at 0xcb67, 1, dec eax ; VA=0052DB70
+c3_at 0xcb68, 2, sub al, strict byte 2 ; VA=0052DB71
+c3_at 0xcb6a, 2, jb short 0x52db7f ; VA=0052DB73
+c3_at 0xcb6c, 4, mov dword [byte esp + 4], ebx ; VA=0052DB75
+c3_at 0xcb70, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052DB79
+c3_at 0xcb72, 4, mov dword [byte esp + 8], eax ; VA=0052DB7B
+c3_at 0xcb76, 4, cmp byte [byte ebx + 0x19], strict byte 3 ; VA=0052DB7F
+c3_at 0xcb7a, 2, jne short 0x52dbc4 ; VA=0052DB83
+c3_at 0xcb7c, 3, lea ebp, [byte ebx + 0x19] ; VA=0052DB85
+c3_at 0xcb7f, 2, jmp short 0x52dbc4 ; VA=0052DB88
+c3_at 0xcb81, 3, cmp byte [ebx], strict byte 2 ; VA=0052DB8A
+c3_at 0xcb84, 2, jne short 0x52db99 ; VA=0052DB8D
+c3_at 0xcb86, 4, cmp byte [byte ebx + 0x19], strict byte 2 ; VA=0052DB8F
+c3_at 0xcb8a, 2, je short 0x52db99 ; VA=0052DB93
+c3_at 0xcb8c, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052DB95
+c3_at 0xcb8e, 2, jmp short 0x52dba7 ; VA=0052DB97
+c3_at 0xcb90, 4, cmp byte [byte ebx + 0x19], strict byte 2 ; VA=0052DB99
+c3_at 0xcb94, 2, jne short 0x52dba7 ; VA=0052DB9D
+c3_at 0xcb96, 3, cmp byte [ebx], strict byte 2 ; VA=0052DB9F
+c3_at 0xcb99, 2, je short 0x52dba7 ; VA=0052DBA2
+c3_at 0xcb9b, 3, lea edi, [byte ebx + 0x19] ; VA=0052DBA4
+c3_at 0xcb9e, 3, cmp byte [ebx], strict byte 3 ; VA=0052DBA7
+c3_at 0xcba1, 2, jne short 0x52dbb6 ; VA=0052DBAA
+c3_at 0xcba3, 4, cmp byte [byte ebx + 0x19], strict byte 3 ; VA=0052DBAC
+c3_at 0xcba7, 2, je short 0x52dbb6 ; VA=0052DBB0
+c3_at 0xcba9, 2, c3rr 0x8b, ebp, ebx ; mov ebp, ebx ; VA=0052DBB2
+c3_at 0xcbab, 2, jmp short 0x52dbc4 ; VA=0052DBB4
+c3_at 0xcbad, 4, cmp byte [byte ebx + 0x19], strict byte 3 ; VA=0052DBB6
+c3_at 0xcbb1, 2, jne short 0x52dbc4 ; VA=0052DBBA
+c3_at 0xcbb3, 3, cmp byte [ebx], strict byte 3 ; VA=0052DBBC
+c3_at 0xcbb6, 2, je short 0x52dbc4 ; VA=0052DBBF
+c3_at 0xcbb8, 3, lea ebp, [byte ebx + 0x19] ; VA=0052DBC1
+c3_at 0xcbbb, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DBC4
+c3_at 0xcbbe, 4, mov ax, word [byte eax + 9] ; VA=0052DBC7
+c3_at 0xcbc2, 4, mov word [byte esi + 0x2c], ax ; VA=0052DBCB
+c3_at 0xcbc6, 6, mov ax, word [dword 0x52de28] ; VA=0052DBCF
+c3_at 0xcbcc, 4, cmp ax, word [byte esi + 0x2c] ; VA=0052DBD5
+c3_at 0xcbd0, 2, je short 0x52dbe0 ; VA=0052DBD9
+c3_at 0xcbd2, 5, or word [byte esi + 0x3e], strict byte 1 ; VA=0052DBDB
+c3_at 0xcbd7, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DBE0
+c3_at 0xcbda, 3, mov al, byte [byte eax + 0xb] ; VA=0052DBE3
+c3_at 0xcbdd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052DBE6
+c3_at 0xcbdf, 2, je short 0x52dbf2 ; VA=0052DBE8
+c3_at 0xcbe1, 3, mov byte [byte esi + 0x2e], al ; VA=0052DBEA
+c3_at 0xcbe4, 5, or word [byte esi + 0x3e], strict byte 2 ; VA=0052DBED
+c3_at 0xcbe9, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DBF2
+c3_at 0xcbec, 3, mov al, byte [byte eax + 0xc] ; VA=0052DBF5
+c3_at 0xcbef, 3, mov byte [byte esi + 0x2f], al ; VA=0052DBF8
+c3_at 0xcbf2, 5, or word [byte esi + 0x3e], strict byte 4 ; VA=0052DBFB
+c3_at 0xcbf7, 2, c3rr 0x85, ebp, ebp ; test ebp, ebp ; VA=0052DC00
+c3_at 0xcbf9, 2, je short 0x52dc25 ; VA=0052DC02
+c3_at 0xcbfb, 3, mov al, byte [byte ebp + 1] ; VA=0052DC04
+c3_at 0xcbfe, 2, cmp al, strict byte 1 ; VA=0052DC07
+c3_at 0xcc00, 2, ja short 0x52dc13 ; VA=0052DC09
+c3_at 0xcc02, 6, or word [byte esi + 0x3e], strict word 0x100 ; VA=0052DC0B
+c3_at 0xcc08, 2, jmp short 0x52dc25 ; VA=0052DC11
+c3_at 0xcc0a, 2, cmp al, strict byte 2 ; VA=0052DC13
+c3_at 0xcc0c, 2, ja short 0x52dc1f ; VA=0052DC15
+c3_at 0xcc0e, 6, or word [byte esi + 0x3e], strict word 0x200 ; VA=0052DC17
+c3_at 0xcc14, 2, jmp short 0x52dc25 ; VA=0052DC1D
+c3_at 0xcc16, 6, or word [byte esi + 0x3e], strict word 0x400 ; VA=0052DC1F
+c3_at 0xcc1c, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DC25
+c3_at 0xcc1f, 3, mov al, byte [byte eax + 8] ; VA=0052DC28
+c3_at 0xcc22, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052DC2B
+c3_at 0xcc24, 1, dec edx ; VA=0052DC2D
+c3_at 0xcc25, 3, sub dl, strict byte 9 ; VA=0052DC2E
+c3_at 0xcc28, 6, jae near 0x52dd55 ; VA=0052DC31
+c3_at 0xcc2e, 2, cmp al, strict byte 9 ; VA=0052DC37
+c3_at 0xcc30, 2, jne short 0x52dc5d ; VA=0052DC39
+c3_at 0xcc32, 5, cmp dword [byte esp + 4], strict byte 0 ; VA=0052DC3B
+c3_at 0xcc37, 6, je near 0x52de1a ; VA=0052DC40
+c3_at 0xcc3d, 5, cmp dword [byte esp + 8], strict byte 0 ; VA=0052DC46
+c3_at 0xcc42, 6, je near 0x52de1a ; VA=0052DC4B
+c3_at 0xcc48, 4, mov eax, dword [byte esp + 4] ; VA=0052DC51
+c3_at 0xcc4c, 3, mov al, byte [byte eax + 3] ; VA=0052DC55
+c3_at 0xcc4f, 3, mov byte [byte esi + 0x31], al ; VA=0052DC58
+c3_at 0xcc52, 2, jmp short 0x52dc83 ; VA=0052DC5B
+c3_at 0xcc54, 5, cmp dword [byte esp + 4], strict byte 0 ; VA=0052DC5D
+c3_at 0xcc59, 6, jne near 0x52de1a ; VA=0052DC62
+c3_at 0xcc5f, 5, cmp dword [byte esp + 8], strict byte 0 ; VA=0052DC68
+c3_at 0xcc64, 6, je near 0x52de1a ; VA=0052DC6D
+c3_at 0xcc6a, 3, mov eax, dword [byte ebx + 0x34] ; VA=0052DC73
+c3_at 0xcc6d, 4, movzx eax, byte [byte eax + 8] ; VA=0052DC76
+c3_at 0xcc71, 1, dec eax ; VA=0052DC7A
+c3_at 0xcc72, 5, call near 0x51b28c ; VA=0052DC7B
+c3_at 0xcc77, 3, mov byte [byte esi + 0x31], al ; VA=0052DC80
+c3_at 0xcc7a, 5, or word [byte esi + 0x3e], strict byte 8 ; VA=0052DC83
+c3_at 0xcc7f, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052DC88
+c3_at 0xcc81, 2, jne short 0x52dc9f ; VA=0052DC8A
+c3_at 0xcc83, 4, mov eax, dword [byte esp + 8] ; VA=0052DC8C
+c3_at 0xcc87, 3, mov al, byte [byte eax + 3] ; VA=0052DC90
+c3_at 0xcc8a, 3, mov byte [byte esi + 0x32], al ; VA=0052DC93
+c3_at 0xcc8d, 4, mov byte [byte esi + 0x30], strict byte 3 ; VA=0052DC96
+c3_at 0xcc91, 5, jmp near 0x52dd7e ; VA=0052DC9A
+c3_at 0xcc96, 4, mov eax, dword [byte esp + 8] ; VA=0052DC9F
+c3_at 0xcc9a, 4, cmp byte [byte eax + 6], strict byte 0 ; VA=0052DCA3
+c3_at 0xcc9e, 2, jne short 0x52dcbd ; VA=0052DCA7
+c3_at 0xcca0, 4, mov eax, dword [byte esp + 8] ; VA=0052DCA9
+c3_at 0xcca4, 4, cmp byte [byte eax + 4], strict byte 0 ; VA=0052DCAD
+c3_at 0xcca8, 2, je short 0x52dcc2 ; VA=0052DCB1
+c3_at 0xccaa, 4, mov eax, dword [byte esp + 8] ; VA=0052DCB3
+c3_at 0xccae, 4, cmp byte [byte eax + 5], strict byte 4 ; VA=0052DCB7
+c3_at 0xccb2, 2, jne short 0x52dcc2 ; VA=0052DCBB
+c3_at 0xccb4, 5, or word [byte esi + 0x3e], strict byte 0x10 ; VA=0052DCBD
+c3_at 0xccb9, 4, mov eax, dword [byte esp + 8] ; VA=0052DCC2
+c3_at 0xccbd, 4, cmp byte [byte eax + 4], strict byte 0 ; VA=0052DCC6
+c3_at 0xccc1, 2, jne short 0x52dcdf ; VA=0052DCCA
+c3_at 0xccc3, 4, mov byte [byte esi + 0x32], strict byte 5 ; VA=0052DCCC
+c3_at 0xccc7, 4, mov byte [byte esi + 0x30], strict byte 0 ; VA=0052DCD0
+c3_at 0xcccb, 6, or word [byte esi + 0x3e], strict word 0x80 ; VA=0052DCD4
+c3_at 0xccd1, 5, jmp near 0x52dd7e ; VA=0052DCDA
+c3_at 0xccd6, 4, mov eax, dword [byte esp + 8] ; VA=0052DCDF
+c3_at 0xccda, 3, mov al, byte [byte eax + 5] ; VA=0052DCE3
+c3_at 0xccdd, 2, cmp al, strict byte 5 ; VA=0052DCE6
+c3_at 0xccdf, 2, jne short 0x52dd17 ; VA=0052DCE8
+c3_at 0xcce1, 4, mov byte [byte esi + 0x32], strict byte 5 ; VA=0052DCEA
+c3_at 0xcce5, 4, mov eax, dword [byte esp + 8] ; VA=0052DCEE
+c3_at 0xcce9, 3, add eax, strict byte 9 ; VA=0052DCF2
+c3_at 0xccec, 2, mov dl, strict byte 1 ; VA=0052DCF5
+c3_at 0xccee, 5, call near 0x51b46c ; VA=0052DCF7
+c3_at 0xccf3, 2, cmp al, strict byte 1 ; VA=0052DCFC
+c3_at 0xccf5, 2, ja short 0x52dd0b ; VA=0052DCFE
+c3_at 0xccf7, 4, mov byte [byte esi + 0x30], strict byte 1 ; VA=0052DD00
+c3_at 0xccfb, 5, or word [byte esi + 0x3e], strict byte 0x20 ; VA=0052DD04
+c3_at 0xcd00, 2, jmp short 0x52dd7e ; VA=0052DD09
+c3_at 0xcd02, 4, mov byte [byte esi + 0x30], strict byte 2 ; VA=0052DD0B
+c3_at 0xcd06, 6, or word [byte esi + 0x3e], strict word 0x80 ; VA=0052DD0F
+c3_at 0xcd0c, 2, jmp short 0x52dd7e ; VA=0052DD15
+c3_at 0xcd0e, 3, mov byte [byte esi + 0x32], al ; VA=0052DD17
+c3_at 0xcd11, 4, mov eax, dword [byte esp + 8] ; VA=0052DD1A
+c3_at 0xcd15, 3, add eax, strict byte 9 ; VA=0052DD1E
+c3_at 0xcd18, 2, mov dl, strict byte 1 ; VA=0052DD21
+c3_at 0xcd1a, 5, call near 0x51b46c ; VA=0052DD23
+c3_at 0xcd1f, 2, sub al, strict byte 1 ; VA=0052DD28
+c3_at 0xcd21, 2, jb short 0x52dd38 ; VA=0052DD2A
+c3_at 0xcd23, 2, je short 0x52dd3e ; VA=0052DD2C
+c3_at 0xcd25, 1, dec eax ; VA=0052DD2E
+c3_at 0xcd26, 2, sub al, strict byte 2 ; VA=0052DD2F
+c3_at 0xcd28, 2, jb short 0x52dd49 ; VA=0052DD31
+c3_at 0xcd2a, 5, jmp near 0x52de1a ; VA=0052DD33
+c3_at 0xcd2f, 4, mov byte [byte esi + 0x30], strict byte 0 ; VA=0052DD38
+c3_at 0xcd33, 2, jmp short 0x52dd7e ; VA=0052DD3C
+c3_at 0xcd35, 4, mov byte [byte esi + 0x30], strict byte 1 ; VA=0052DD3E
+c3_at 0xcd39, 5, or word [byte esi + 0x3e], strict byte 0x20 ; VA=0052DD42
+c3_at 0xcd3e, 2, jmp short 0x52dd7e ; VA=0052DD47
+c3_at 0xcd40, 4, mov byte [byte esi + 0x30], strict byte 2 ; VA=0052DD49
+c3_at 0xcd44, 6, or word [byte esi + 0x3e], strict word 0x80 ; VA=0052DD4D
+c3_at 0xcd4a, 2, jmp short 0x52dd7e ; VA=0052DD53
+c3_at 0xcd4c, 2, cmp al, strict byte 0xa ; VA=0052DD55
+c3_at 0xcd4e, 2, jne short 0x52dd7e ; VA=0052DD57
+c3_at 0xcd50, 5, cmp dword [byte esp + 4], strict byte 0 ; VA=0052DD59
+c3_at 0xcd55, 6, je near 0x52de1a ; VA=0052DD5E
+c3_at 0xcd5b, 5, cmp dword [byte esp + 8], strict byte 0 ; VA=0052DD64
+c3_at 0xcd60, 6, jne near 0x52de1a ; VA=0052DD69
+c3_at 0xcd66, 4, mov eax, dword [byte esp + 4] ; VA=0052DD6F
+c3_at 0xcd6a, 3, mov al, byte [byte eax + 3] ; VA=0052DD73
+c3_at 0xcd6d, 5, call near 0x51b288 ; VA=0052DD76
+c3_at 0xcd72, 3, add byte [byte esi + 0x2f], al ; VA=0052DD7B
+c3_at 0xcd75, 4, test byte [byte esi + 0x3e], strict byte 0x10 ; VA=0052DD7E
+c3_at 0xcd79, 2, je short 0x52ddb2 ; VA=0052DD82
+c3_at 0xcd7b, 3, mov al, byte [byte edi + 5] ; VA=0052DD84
+c3_at 0xcd7e, 3, mov byte [byte esi + 0x35], al ; VA=0052DD87
+c3_at 0xcd81, 4, cmp byte [byte edi + 6], strict byte 0 ; VA=0052DD8A
+c3_at 0xcd85, 2, je short 0x52dd96 ; VA=0052DD8E
+c3_at 0xcd87, 4, cmp byte [byte edi + 8], strict byte 0 ; VA=0052DD90
+c3_at 0xcd8b, 2, jne short 0x52dd9c ; VA=0052DD94
+c3_at 0xcd8d, 4, mov byte [byte esi + 0x34], strict byte 4 ; VA=0052DD96
+c3_at 0xcd91, 2, jmp short 0x52ddb2 ; VA=0052DD9A
+c3_at 0xcd93, 3, mov al, byte [byte edi + 7] ; VA=0052DD9C
+c3_at 0xcd96, 3, mov byte [byte esi + 0x34], al ; VA=0052DD9F
+c3_at 0xcd99, 3, mov al, byte [byte edi + 8] ; VA=0052DDA2
+c3_at 0xcd9c, 5, call near 0x51b528 ; VA=0052DDA5
+c3_at 0xcda1, 5, call near 0x52d7b8 ; VA=0052DDAA
+c3_at 0xcda6, 3, mov byte [byte esi + 0x33], al ; VA=0052DDAF
+c3_at 0xcda9, 4, mov ax, word [byte esi + 0x3e] ; VA=0052DDB2
+c3_at 0xcdad, 7, and ax, word [dword 0x52de2c] ; VA=0052DDB6
+c3_at 0xcdb4, 7, mov dx, word [dword 0x52de28] ; VA=0052DDBD
+c3_at 0xcdbb, 3, db 0x66,0x3b,0xd0 ; VA=0052DDC4 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0xcdbe, 2, je short 0x52dde1 ; VA=0052DDC7
+c3_at 0xcdc0, 3, mov eax, dword [byte edi + 9] ; VA=0052DDC9
+c3_at 0xcdc3, 3, mov dword [byte esi + 0x36], eax ; VA=0052DDCC
+c3_at 0xcdc6, 4, cmp byte [byte edi + 0x18], strict byte 0 ; VA=0052DDCF
+c3_at 0xcdca, 2, je short 0x52dde1 ; VA=0052DDD3
+c3_at 0xcdcc, 3, mov eax, dword [byte edi + 0x14] ; VA=0052DDD5
+c3_at 0xcdcf, 3, mov dword [byte esi + 0x44], eax ; VA=0052DDD8
+c3_at 0xcdd2, 3, mov al, byte [byte edi + 0x18] ; VA=0052DDDB
+c3_at 0xcdd5, 3, mov byte [byte esi + 0x40], al ; VA=0052DDDE
+c3_at 0xcdd8, 4, mov ax, word [byte esi + 0x3e] ; VA=0052DDE1
+c3_at 0xcddc, 7, and ax, word [dword 0x52de30] ; VA=0052DDE5
+c3_at 0xcde3, 7, mov dx, word [dword 0x52de28] ; VA=0052DDEC
+c3_at 0xcdea, 3, db 0x66,0x3b,0xd0 ; VA=0052DDF3 OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0xcded, 2, je short 0x52de10 ; VA=0052DDF6
+c3_at 0xcdef, 3, mov eax, dword [byte ebp + 0xd] ; VA=0052DDF8
+c3_at 0xcdf2, 3, mov dword [byte esi + 0x3a], eax ; VA=0052DDFB
+c3_at 0xcdf5, 4, cmp byte [byte ebp + 0x18], strict byte 0 ; VA=0052DDFE
+c3_at 0xcdf9, 2, je short 0x52de10 ; VA=0052DE02
+c3_at 0xcdfb, 3, mov eax, dword [byte ebp + 0x14] ; VA=0052DE04
+c3_at 0xcdfe, 3, mov dword [byte esi + 0x4c], eax ; VA=0052DE07
+c3_at 0xce01, 3, mov al, byte [byte ebp + 0x18] ; VA=0052DE0A
+c3_at 0xce04, 3, mov byte [byte esi + 0x48], al ; VA=0052DE0D
+c3_at 0xce07, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052DE10
+c3_at 0xce09, 5, call near 0x52e02c ; VA=0052DE12
+c3_at 0xce0e, 3, mov byte [esp], al ; VA=0052DE17
+c3_at 0xce11, 3, mov al, byte [esp] ; VA=0052DE1A
+c3_at 0xce14, 3, add esp, strict byte 0xc ; VA=0052DE1D
+c3_at 0xce17, 1, pop ebp ; VA=0052DE20
+c3_at 0xce18, 1, pop edi ; VA=0052DE21
+c3_at 0xce19, 1, pop esi ; VA=0052DE22
+c3_at 0xce1a, 1, pop ebx ; VA=0052DE23
+c3_at 0xce1b, 1, ret ; VA=0052DE24
+opaque 0xce1c, 0x12d225, 0xf
+c3_at 0xce2b, 1, push ebx ; VA=0052DE34
+c3_at 0xce2c, 1, push esi ; VA=0052DE35
+c3_at 0xce2d, 1, push edi ; VA=0052DE36
+c3_at 0xce2e, 1, push ebp ; VA=0052DE37
+c3_at 0xce2f, 3, add esp, strict byte -8 ; VA=0052DE38
+c3_at 0xce32, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052DE3B
+c3_at 0xce34, 4, mov byte [esp], strict byte 0 ; VA=0052DE3D
+c3_at 0xce38, 3, mov edx, dword [byte esi + 0x18] ; VA=0052DE41
+c3_at 0xce3b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052DE44
+c3_at 0xce3d, 5, call near 0x52dfe4 ; VA=0052DE46
+c3_at 0xce42, 3, mov edi, dword [byte esi + 0x28] ; VA=0052DE4B
+c3_at 0xce45, 1, dec edi ; VA=0052DE4E
+c3_at 0xce46, 3, cmp edi, strict byte 0 ; VA=0052DE4F
+c3_at 0xce49, 2, jl short 0x52de78 ; VA=0052DE52
+c3_at 0xce4b, 3, lea eax, [edi + edi*2] ; VA=0052DE54
+c3_at 0xce4e, 3, mov edx, dword [byte esi + 0x24] ; VA=0052DE57
+c3_at 0xce51, 3, lea ebx, [edx + eax*4] ; VA=0052DE5A
+c3_at 0xce54, 2, mov edx, dword [ebx] ; VA=0052DE5D
+c3_at 0xce56, 3, add edx, dword [byte esi + 0x10] ; VA=0052DE5F
+c3_at 0xce59, 3, mov eax, dword [byte ebx + 8] ; VA=0052DE62
+c3_at 0xce5c, 2, mov ecx, dword [eax] ; VA=0052DE65
+c3_at 0xce5e, 3, call dword [byte ecx + 0x14] ; VA=0052DE67
+c3_at 0xce61, 2, c3rr 0x84, al, al ; test al, al ; VA=0052DE6A
+c3_at 0xce63, 6, je near 0x52dfd8 ; VA=0052DE6C
+c3_at 0xce69, 1, dec edi ; VA=0052DE72
+c3_at 0xce6a, 3, cmp edi, strict byte -1 ; VA=0052DE73
+c3_at 0xce6d, 2, jne short 0x52de54 ; VA=0052DE76
+c3_at 0xce6f, 3, mov edi, dword [byte esi + 0x20] ; VA=0052DE78
+c3_at 0xce72, 1, dec edi ; VA=0052DE7B
+c3_at 0xce73, 3, cmp edi, strict byte 0 ; VA=0052DE7C
+c3_at 0xce76, 6, jl near 0x52dfd4 ; VA=0052DE7F
+c3_at 0xce7c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052DE85
+c3_at 0xce7e, 2, c3rr 0x03, eax, eax ; add eax, eax ; VA=0052DE87
+c3_at 0xce80, 3, mov edx, dword [byte esi + 0x1c] ; VA=0052DE89
+c3_at 0xce83, 3, lea ebx, [edx + eax*8] ; VA=0052DE8C
+c3_at 0xce86, 3, mov al, byte [byte ebx + 4] ; VA=0052DE8F
+c3_at 0xce89, 2, add al, strict byte 0xfe ; VA=0052DE92
+c3_at 0xce8b, 2, sub al, strict byte 2 ; VA=0052DE94
+c3_at 0xce8d, 6, jae near 0x52df48 ; VA=0052DE96
+c3_at 0xce93, 3, mov al, byte [byte ebx + 5] ; VA=0052DE9C
+c3_at 0xce96, 5, call near 0x517ec0 ; VA=0052DE9F
+c3_at 0xce9b, 2, add eax, dword [ebx] ; VA=0052DEA4
+c3_at 0xce9d, 3, cmp eax, dword [byte esi + 0x18] ; VA=0052DEA6
+c3_at 0xcea0, 6, jg near 0x52dfd8 ; VA=0052DEA9
+c3_at 0xcea6, 3, mov ebp, dword [byte ebx + 8] ; VA=0052DEAF
+c3_at 0xcea9, 2, c3rr 0x85, ebp, ebp ; test ebp, ebp ; VA=0052DEB2
+c3_at 0xceab, 6, je near 0x52dfd8 ; VA=0052DEB4
+c3_at 0xceb1, 4, test byte [byte ebp + 0x10], strict byte 2 ; VA=0052DEBA
+c3_at 0xceb5, 6, je near 0x52dfd8 ; VA=0052DEBE
+c3_at 0xcebb, 4, cmp byte [byte ebx + 4], strict byte 2 ; VA=0052DEC4
+c3_at 0xcebf, 2, jne short 0x52dee4 ; VA=0052DEC8
+c3_at 0xcec1, 3, mov al, byte [byte ebx + 5] ; VA=0052DECA
+c3_at 0xcec4, 5, call near 0x517ec0 ; VA=0052DECD
+c3_at 0xcec9, 3, mov edx, dword [byte ebp + 0x14] ; VA=0052DED2
+c3_at 0xcecc, 3, mov ecx, dword [byte esi + 0x10] ; VA=0052DED5
+c3_at 0xcecf, 2, add ecx, dword [ebx] ; VA=0052DED8
+c3_at 0xced1, 2, c3rr 0x2b, edx, ecx ; sub edx, ecx ; VA=0052DEDA
+c3_at 0xced3, 2, c3rr 0x2b, edx, eax ; sub edx, eax ; VA=0052DEDC
+c3_at 0xced5, 4, mov dword [byte esp + 4], edx ; VA=0052DEDE
+c3_at 0xced9, 2, jmp short 0x52deeb ; VA=0052DEE2
+c3_at 0xcedb, 3, mov eax, dword [byte ebp + 0x14] ; VA=0052DEE4
+c3_at 0xcede, 4, mov dword [byte esp + 4], eax ; VA=0052DEE7
+c3_at 0xcee2, 4, cmp byte [byte ebx + 5], strict byte 1 ; VA=0052DEEB
+c3_at 0xcee6, 2, jb short 0x52defe ; VA=0052DEEF
+c3_at 0xcee8, 4, lea eax, [byte esp + 4] ; VA=0052DEF1
+c3_at 0xceec, 2, mov al, byte [eax] ; VA=0052DEF5
+c3_at 0xceee, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DEF7
+c3_at 0xcef1, 2, add edx, dword [ebx] ; VA=0052DEFA
+c3_at 0xcef3, 2, mov byte [edx], al ; VA=0052DEFC
+c3_at 0xcef5, 4, cmp byte [byte ebx + 5], strict byte 2 ; VA=0052DEFE
+c3_at 0xcef9, 2, jb short 0x52df13 ; VA=0052DF02
+c3_at 0xcefb, 4, lea eax, [byte esp + 4] ; VA=0052DF04
+c3_at 0xceff, 1, inc eax ; VA=0052DF08
+c3_at 0xcf00, 2, mov al, byte [eax] ; VA=0052DF09
+c3_at 0xcf02, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF0B
+c3_at 0xcf05, 2, add edx, dword [ebx] ; VA=0052DF0E
+c3_at 0xcf07, 1, inc edx ; VA=0052DF10
+c3_at 0xcf08, 2, mov byte [edx], al ; VA=0052DF11
+c3_at 0xcf0a, 4, cmp byte [byte ebx + 5], strict byte 3 ; VA=0052DF13
+c3_at 0xcf0e, 6, jb near 0x52dfca ; VA=0052DF17
+c3_at 0xcf14, 4, lea eax, [byte esp + 4] ; VA=0052DF1D
+c3_at 0xcf18, 3, add eax, strict byte 2 ; VA=0052DF21
+c3_at 0xcf1b, 2, mov al, byte [eax] ; VA=0052DF24
+c3_at 0xcf1d, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF26
+c3_at 0xcf20, 2, add edx, dword [ebx] ; VA=0052DF29
+c3_at 0xcf22, 3, add edx, strict byte 2 ; VA=0052DF2B
+c3_at 0xcf25, 2, mov byte [edx], al ; VA=0052DF2E
+c3_at 0xcf27, 4, lea eax, [byte esp + 4] ; VA=0052DF30
+c3_at 0xcf2b, 3, add eax, strict byte 3 ; VA=0052DF34
+c3_at 0xcf2e, 2, mov al, byte [eax] ; VA=0052DF37
+c3_at 0xcf30, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF39
+c3_at 0xcf33, 2, add edx, dword [ebx] ; VA=0052DF3C
+c3_at 0xcf35, 3, add edx, strict byte 3 ; VA=0052DF3E
+c3_at 0xcf38, 2, mov byte [edx], al ; VA=0052DF41
+c3_at 0xcf3a, 5, jmp near 0x52dfca ; VA=0052DF43
+c3_at 0xcf3f, 3, mov al, byte [byte ebx + 4] ; VA=0052DF48
+c3_at 0xcf42, 2, sub al, strict byte 1 ; VA=0052DF4B
+c3_at 0xcf44, 2, jne short 0x52dfca ; VA=0052DF4D
+c3_at 0xcf46, 3, mov al, byte [byte ebx + 5] ; VA=0052DF4F
+c3_at 0xcf49, 5, call near 0x517ec0 ; VA=0052DF52
+c3_at 0xcf4e, 2, add eax, dword [ebx] ; VA=0052DF57
+c3_at 0xcf50, 3, cmp eax, dword [byte esi + 0x18] ; VA=0052DF59
+c3_at 0xcf53, 2, jg short 0x52dfd8 ; VA=0052DF5C
+c3_at 0xcf55, 3, mov al, byte [byte ebx + 5] ; VA=0052DF5E
+c3_at 0xcf58, 5, call near 0x517ec0 ; VA=0052DF61
+c3_at 0xcf5d, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF66
+c3_at 0xcf60, 2, add edx, dword [ebx] ; VA=0052DF69
+c3_at 0xcf62, 3, mov ecx, dword [byte ebx + 0xc] ; VA=0052DF6B
+c3_at 0xcf65, 2, c3rr 0x2b, ecx, edx ; sub ecx, edx ; VA=0052DF6E
+c3_at 0xcf67, 2, c3rr 0x2b, ecx, eax ; sub ecx, eax ; VA=0052DF70
+c3_at 0xcf69, 4, mov dword [byte esp + 4], ecx ; VA=0052DF72
+c3_at 0xcf6d, 4, cmp byte [byte ebx + 5], strict byte 1 ; VA=0052DF76
+c3_at 0xcf71, 2, jb short 0x52df89 ; VA=0052DF7A
+c3_at 0xcf73, 4, lea eax, [byte esp + 4] ; VA=0052DF7C
+c3_at 0xcf77, 2, mov al, byte [eax] ; VA=0052DF80
+c3_at 0xcf79, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF82
+c3_at 0xcf7c, 2, add edx, dword [ebx] ; VA=0052DF85
+c3_at 0xcf7e, 2, mov byte [edx], al ; VA=0052DF87
+c3_at 0xcf80, 4, cmp byte [byte ebx + 5], strict byte 2 ; VA=0052DF89
+c3_at 0xcf84, 2, jb short 0x52df9e ; VA=0052DF8D
+c3_at 0xcf86, 4, lea eax, [byte esp + 4] ; VA=0052DF8F
+c3_at 0xcf8a, 1, inc eax ; VA=0052DF93
+c3_at 0xcf8b, 2, mov al, byte [eax] ; VA=0052DF94
+c3_at 0xcf8d, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DF96
+c3_at 0xcf90, 2, add edx, dword [ebx] ; VA=0052DF99
+c3_at 0xcf92, 1, inc edx ; VA=0052DF9B
+c3_at 0xcf93, 2, mov byte [edx], al ; VA=0052DF9C
+c3_at 0xcf95, 4, cmp byte [byte ebx + 5], strict byte 3 ; VA=0052DF9E
+c3_at 0xcf99, 2, jb short 0x52dfca ; VA=0052DFA2
+c3_at 0xcf9b, 4, lea eax, [byte esp + 4] ; VA=0052DFA4
+c3_at 0xcf9f, 3, add eax, strict byte 2 ; VA=0052DFA8
+c3_at 0xcfa2, 2, mov al, byte [eax] ; VA=0052DFAB
+c3_at 0xcfa4, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DFAD
+c3_at 0xcfa7, 2, add edx, dword [ebx] ; VA=0052DFB0
+c3_at 0xcfa9, 3, add edx, strict byte 2 ; VA=0052DFB2
+c3_at 0xcfac, 2, mov byte [edx], al ; VA=0052DFB5
+c3_at 0xcfae, 4, lea eax, [byte esp + 4] ; VA=0052DFB7
+c3_at 0xcfb2, 3, add eax, strict byte 3 ; VA=0052DFBB
+c3_at 0xcfb5, 2, mov al, byte [eax] ; VA=0052DFBE
+c3_at 0xcfb7, 3, mov edx, dword [byte esi + 0x10] ; VA=0052DFC0
+c3_at 0xcfba, 2, add edx, dword [ebx] ; VA=0052DFC3
+c3_at 0xcfbc, 3, add edx, strict byte 3 ; VA=0052DFC5
+c3_at 0xcfbf, 2, mov byte [edx], al ; VA=0052DFC8
+c3_at 0xcfc1, 1, dec edi ; VA=0052DFCA
+c3_at 0xcfc2, 3, cmp edi, strict byte -1 ; VA=0052DFCB
+c3_at 0xcfc5, 6, jne near 0x52de85 ; VA=0052DFCE
+c3_at 0xcfcb, 4, mov byte [esp], strict byte 1 ; VA=0052DFD4
+c3_at 0xcfcf, 3, mov al, byte [esp] ; VA=0052DFD8
+c3_at 0xcfd2, 1, pop ecx ; VA=0052DFDB
+c3_at 0xcfd3, 1, pop edx ; VA=0052DFDC
+c3_at 0xcfd4, 1, pop ebp ; VA=0052DFDD
+c3_at 0xcfd5, 1, pop edi ; VA=0052DFDE
+c3_at 0xcfd6, 1, pop esi ; VA=0052DFDF
+c3_at 0xcfd7, 1, pop ebx ; VA=0052DFE0
+c3_at 0xcfd8, 1, ret ; VA=0052DFE1
+opaque 0xcfd9, 0x12d3e2, 0x2
+c3_at 0xcfdb, 1, push ebp ; VA=0052DFE4
+c3_at 0xcfdc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052DFE5
+c3_at 0xcfde, 1, push ebx ; VA=0052DFE7
+c3_at 0xcfdf, 1, push esi ; VA=0052DFE8
+c3_at 0xcfe0, 1, push edi ; VA=0052DFE9
+c3_at 0xcfe1, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052DFEA
+c3_at 0xcfe3, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052DFEC
+c3_at 0xcfe5, 3, cmp esi, dword [byte ebx + 0x18] ; VA=0052DFEE
+c3_at 0xcfe8, 2, jle short 0x52e025 ; VA=0052DFF1
+c3_at 0xcfea, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052DFF3
+c3_at 0xcfec, 1, push ebp ; VA=0052DFF5
+c3_at 0xcfed, 5, push strict dword 0x52e01b ; VA=0052DFF6
+c3_at 0xcff2, 3, push dword fs:[eax] ; VA=0052DFFB
+c3_at 0xcff5, 3, mov dword fs:[eax], esp ; VA=0052DFFE
+c3_at 0xcff8, 3, mov ecx, dword [byte ebx + 0x14] ; VA=0052E001
+c3_at 0xcffb, 3, lea eax, [byte ebx + 0x10] ; VA=0052E004
+c3_at 0xcffe, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052E007
+c3_at 0xd000, 5, call near 0x51f1c0 ; VA=0052E009
+c3_at 0xd005, 3, mov dword [byte ebx + 0x14], esi ; VA=0052E00E
+c3_at 0xd008, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E011
+c3_at 0xd00a, 1, pop edx ; VA=0052E013
+c3_at 0xd00b, 1, pop ecx ; VA=0052E014
+c3_at 0xd00c, 1, pop ecx ; VA=0052E015
+c3_at 0xd00d, 3, mov dword fs:[eax], edx ; VA=0052E016
+c3_at 0xd010, 2, jmp short 0x52e025 ; VA=0052E019
+opaque 0xd012, 0x12d41b, 0xa
+c3_at 0xd01c, 1, pop edi ; VA=0052E025
+c3_at 0xd01d, 1, pop esi ; VA=0052E026
+c3_at 0xd01e, 1, pop ebx ; VA=0052E027
+c3_at 0xd01f, 1, pop ebp ; VA=0052E028
+c3_at 0xd020, 1, ret ; VA=0052E029
+opaque 0xd021, 0x12d42a, 0x2
+c3_at 0xd023, 1, push ebx ; VA=0052E02C
+c3_at 0xd024, 1, push esi ; VA=0052E02D
+c3_at 0xd025, 1, push edi ; VA=0052E02E
+c3_at 0xd026, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052E02F
+c3_at 0xd028, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E031
+c3_at 0xd02a, 4, test byte [byte edi + 0x3e], strict byte 1 ; VA=0052E033
+c3_at 0xd02e, 2, je short 0x52e06e ; VA=0052E037
+c3_at 0xd030, 4, mov si, word [byte edi + 0x2c] ; VA=0052E039
+c3_at 0xd034, 5, test si, strict word 1 ; VA=0052E03D
+c3_at 0xd039, 2, je short 0x52e051 ; VA=0052E042
+c3_at 0xd03b, 2, mov dl, strict byte 0x66 ; VA=0052E044
+c3_at 0xd03d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E046
+c3_at 0xd03f, 5, call near 0x52e2c0 ; VA=0052E048
+c3_at 0xd044, 4, and si, strict byte 0xfffe ; VA=0052E04D
+c3_at 0xd048, 5, test si, strict word 2 ; VA=0052E051
+c3_at 0xd04d, 2, je short 0x52e065 ; VA=0052E056
+c3_at 0xd04f, 2, mov dl, strict byte 0x67 ; VA=0052E058
+c3_at 0xd051, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E05A
+c3_at 0xd053, 5, call near 0x52e2c0 ; VA=0052E05C
+c3_at 0xd058, 4, and si, strict byte 0xfffd ; VA=0052E061
+c3_at 0xd05c, 6, mov ax, word [dword 0x52e2bc] ; VA=0052E065
+c3_at 0xd062, 3, db 0x66,0x3b,0xc6 ; VA=0052E06B OPAQUE-INSTRUCTION: NASM selects another encoding; original bytes retained explicitly
+c3_at 0xd065, 4, test byte [byte edi + 0x3e], strict byte 2 ; VA=0052E06E
+c3_at 0xd069, 2, je short 0x52e086 ; VA=0052E072
+c3_at 0xd06b, 3, mov dl, byte [byte edi + 0x2e] ; VA=0052E074
+c3_at 0xd06e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E077
+c3_at 0xd070, 5, call near 0x52e2c0 ; VA=0052E079
+c3_at 0xd075, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E07E
+c3_at 0xd077, 6, je near 0x52e2b3 ; VA=0052E080
+c3_at 0xd07d, 4, test byte [byte edi + 0x3e], strict byte 4 ; VA=0052E086
+c3_at 0xd081, 2, je short 0x52e09e ; VA=0052E08A
+c3_at 0xd083, 3, mov dl, byte [byte edi + 0x2f] ; VA=0052E08C
+c3_at 0xd086, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E08F
+c3_at 0xd088, 5, call near 0x52e2c0 ; VA=0052E091
+c3_at 0xd08d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E096
+c3_at 0xd08f, 6, je near 0x52e2b3 ; VA=0052E098
+c3_at 0xd095, 4, test byte [byte edi + 0x3e], strict byte 8 ; VA=0052E09E
+c3_at 0xd099, 2, je short 0x52e0bd ; VA=0052E0A2
+c3_at 0xd09b, 3, lea eax, [byte edi + 0x30] ; VA=0052E0A4
+c3_at 0xd09e, 5, call near 0x521388 ; VA=0052E0A7
+c3_at 0xd0a3, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052E0AC
+c3_at 0xd0a5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E0AE
+c3_at 0xd0a7, 5, call near 0x52e2c0 ; VA=0052E0B0
+c3_at 0xd0ac, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E0B5
+c3_at 0xd0ae, 6, je near 0x52e2b3 ; VA=0052E0B7
+c3_at 0xd0b4, 4, test byte [byte edi + 0x3e], strict byte 0x10 ; VA=0052E0BD
+c3_at 0xd0b8, 2, je short 0x52e0dc ; VA=0052E0C1
+c3_at 0xd0ba, 3, lea eax, [byte edi + 0x33] ; VA=0052E0C3
+c3_at 0xd0bd, 5, call near 0x52d7d0 ; VA=0052E0C6
+c3_at 0xd0c2, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052E0CB
+c3_at 0xd0c4, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E0CD
+c3_at 0xd0c6, 5, call near 0x52e2c0 ; VA=0052E0CF
+c3_at 0xd0cb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E0D4
+c3_at 0xd0cd, 6, je near 0x52e2b3 ; VA=0052E0D6
+c3_at 0xd0d3, 4, test byte [byte edi + 0x3e], strict byte 0x80 ; VA=0052E0DC
+c3_at 0xd0d7, 2, je short 0x52e14e ; VA=0052E0E0
+c3_at 0xd0d9, 4, cmp byte [byte edi + 0x40], strict byte 0 ; VA=0052E0E2
+c3_at 0xd0dd, 2, je short 0x52e101 ; VA=0052E0E6
+c3_at 0xd0df, 3, mov eax, dword [byte edi + 0x44] ; VA=0052E0E8
+c3_at 0xd0e2, 1, push eax ; VA=0052E0EB
+c3_at 0xd0e3, 3, lea eax, [byte edi + 0x36] ; VA=0052E0EC
+c3_at 0xd0e6, 5, call near 0x51b4ec ; VA=0052E0EF
+c3_at 0xd0eb, 1, push eax ; VA=0052E0F4
+c3_at 0xd0ec, 2, mov cl, strict byte 3 ; VA=0052E0F5
+c3_at 0xd0ee, 3, mov dl, byte [byte edi + 0x40] ; VA=0052E0F7
+c3_at 0xd0f1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E0FA
+c3_at 0xd0f3, 5, call near 0x52e378 ; VA=0052E0FC
+c3_at 0xd0f8, 3, mov dl, byte [byte edi + 0x36] ; VA=0052E101
+c3_at 0xd0fb, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E104
+c3_at 0xd0fd, 5, call near 0x52e2c0 ; VA=0052E106
+c3_at 0xd102, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E10B
+c3_at 0xd104, 6, je near 0x52e2b3 ; VA=0052E10D
+c3_at 0xd10a, 3, mov dl, byte [byte edi + 0x37] ; VA=0052E113
+c3_at 0xd10d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E116
+c3_at 0xd10f, 5, call near 0x52e2c0 ; VA=0052E118
+c3_at 0xd114, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E11D
+c3_at 0xd116, 6, je near 0x52e2b3 ; VA=0052E11F
+c3_at 0xd11c, 3, mov dl, byte [byte edi + 0x38] ; VA=0052E125
+c3_at 0xd11f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E128
+c3_at 0xd121, 5, call near 0x52e2c0 ; VA=0052E12A
+c3_at 0xd126, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E12F
+c3_at 0xd128, 6, je near 0x52e2b3 ; VA=0052E131
+c3_at 0xd12e, 3, mov dl, byte [byte edi + 0x39] ; VA=0052E137
+c3_at 0xd131, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E13A
+c3_at 0xd133, 5, call near 0x52e2c0 ; VA=0052E13C
+c3_at 0xd138, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E141
+c3_at 0xd13a, 6, je near 0x52e2b3 ; VA=0052E143
+c3_at 0xd140, 5, jmp near 0x52e1d0 ; VA=0052E149
+c3_at 0xd145, 4, test byte [byte edi + 0x3e], strict byte 0x40 ; VA=0052E14E
+c3_at 0xd149, 2, je short 0x52e199 ; VA=0052E152
+c3_at 0xd14b, 4, cmp byte [byte edi + 0x40], strict byte 0 ; VA=0052E154
+c3_at 0xd14f, 2, je short 0x52e173 ; VA=0052E158
+c3_at 0xd151, 3, mov eax, dword [byte edi + 0x44] ; VA=0052E15A
+c3_at 0xd154, 1, push eax ; VA=0052E15D
+c3_at 0xd155, 3, lea eax, [byte edi + 0x36] ; VA=0052E15E
+c3_at 0xd158, 5, call near 0x51b4ec ; VA=0052E161
+c3_at 0xd15d, 1, push eax ; VA=0052E166
+c3_at 0xd15e, 2, mov cl, strict byte 2 ; VA=0052E167
+c3_at 0xd160, 3, mov dl, byte [byte edi + 0x40] ; VA=0052E169
+c3_at 0xd163, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E16C
+c3_at 0xd165, 5, call near 0x52e378 ; VA=0052E16E
+c3_at 0xd16a, 3, mov dl, byte [byte edi + 0x36] ; VA=0052E173
+c3_at 0xd16d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E176
+c3_at 0xd16f, 5, call near 0x52e2c0 ; VA=0052E178
+c3_at 0xd174, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E17D
+c3_at 0xd176, 6, je near 0x52e2b3 ; VA=0052E17F
+c3_at 0xd17c, 3, mov dl, byte [byte edi + 0x37] ; VA=0052E185
+c3_at 0xd17f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E188
+c3_at 0xd181, 5, call near 0x52e2c0 ; VA=0052E18A
+c3_at 0xd186, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E18F
+c3_at 0xd188, 6, je near 0x52e2b3 ; VA=0052E191
+c3_at 0xd18e, 2, jmp short 0x52e1d0 ; VA=0052E197
+c3_at 0xd190, 4, test byte [byte edi + 0x3e], strict byte 0x20 ; VA=0052E199
+c3_at 0xd194, 2, je short 0x52e1d0 ; VA=0052E19D
+c3_at 0xd196, 4, cmp byte [byte edi + 0x40], strict byte 0 ; VA=0052E19F
+c3_at 0xd19a, 2, je short 0x52e1be ; VA=0052E1A3
+c3_at 0xd19c, 3, mov eax, dword [byte edi + 0x44] ; VA=0052E1A5
+c3_at 0xd19f, 1, push eax ; VA=0052E1A8
+c3_at 0xd1a0, 3, lea eax, [byte edi + 0x36] ; VA=0052E1A9
+c3_at 0xd1a3, 5, call near 0x51b4ec ; VA=0052E1AC
+c3_at 0xd1a8, 1, push eax ; VA=0052E1B1
+c3_at 0xd1a9, 2, mov cl, strict byte 1 ; VA=0052E1B2
+c3_at 0xd1ab, 3, mov dl, byte [byte edi + 0x40] ; VA=0052E1B4
+c3_at 0xd1ae, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E1B7
+c3_at 0xd1b0, 5, call near 0x52e378 ; VA=0052E1B9
+c3_at 0xd1b5, 3, mov dl, byte [byte edi + 0x36] ; VA=0052E1BE
+c3_at 0xd1b8, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E1C1
+c3_at 0xd1ba, 5, call near 0x52e2c0 ; VA=0052E1C3
+c3_at 0xd1bf, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E1C8
+c3_at 0xd1c1, 6, je near 0x52e2b3 ; VA=0052E1CA
+c3_at 0xd1c7, 4, test byte [byte edi + 0x3f], strict byte 4 ; VA=0052E1D0
+c3_at 0xd1cb, 2, je short 0x52e23b ; VA=0052E1D4
+c3_at 0xd1cd, 4, cmp byte [byte edi + 0x48], strict byte 0 ; VA=0052E1D6
+c3_at 0xd1d1, 2, je short 0x52e1f5 ; VA=0052E1DA
+c3_at 0xd1d3, 3, mov eax, dword [byte edi + 0x4c] ; VA=0052E1DC
+c3_at 0xd1d6, 1, push eax ; VA=0052E1DF
+c3_at 0xd1d7, 3, lea eax, [byte edi + 0x3a] ; VA=0052E1E0
+c3_at 0xd1da, 5, call near 0x51b4ec ; VA=0052E1E3
+c3_at 0xd1df, 1, push eax ; VA=0052E1E8
+c3_at 0xd1e0, 2, mov cl, strict byte 3 ; VA=0052E1E9
+c3_at 0xd1e2, 3, mov dl, byte [byte edi + 0x48] ; VA=0052E1EB
+c3_at 0xd1e5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E1EE
+c3_at 0xd1e7, 5, call near 0x52e378 ; VA=0052E1F0
+c3_at 0xd1ec, 3, mov dl, byte [byte edi + 0x3a] ; VA=0052E1F5
+c3_at 0xd1ef, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E1F8
+c3_at 0xd1f1, 5, call near 0x52e2c0 ; VA=0052E1FA
+c3_at 0xd1f6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E1FF
+c3_at 0xd1f8, 6, je near 0x52e2b3 ; VA=0052E201
+c3_at 0xd1fe, 3, mov dl, byte [byte edi + 0x3b] ; VA=0052E207
+c3_at 0xd201, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E20A
+c3_at 0xd203, 5, call near 0x52e2c0 ; VA=0052E20C
+c3_at 0xd208, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E211
+c3_at 0xd20a, 6, je near 0x52e2b3 ; VA=0052E213
+c3_at 0xd210, 3, mov dl, byte [byte edi + 0x3c] ; VA=0052E219
+c3_at 0xd213, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E21C
+c3_at 0xd215, 5, call near 0x52e2c0 ; VA=0052E21E
+c3_at 0xd21a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E223
+c3_at 0xd21c, 6, je near 0x52e2b3 ; VA=0052E225
+c3_at 0xd222, 3, mov dl, byte [byte edi + 0x3d] ; VA=0052E22B
+c3_at 0xd225, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E22E
+c3_at 0xd227, 5, call near 0x52e2c0 ; VA=0052E230
+c3_at 0xd22c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E235
+c3_at 0xd22e, 2, je short 0x52e2b3 ; VA=0052E237
+c3_at 0xd230, 2, jmp short 0x52e2b1 ; VA=0052E239
+c3_at 0xd232, 4, test byte [byte edi + 0x3f], strict byte 2 ; VA=0052E23B
+c3_at 0xd236, 2, je short 0x52e27e ; VA=0052E23F
+c3_at 0xd238, 4, cmp byte [byte edi + 0x48], strict byte 0 ; VA=0052E241
+c3_at 0xd23c, 2, je short 0x52e260 ; VA=0052E245
+c3_at 0xd23e, 3, mov eax, dword [byte edi + 0x4c] ; VA=0052E247
+c3_at 0xd241, 1, push eax ; VA=0052E24A
+c3_at 0xd242, 3, lea eax, [byte edi + 0x3a] ; VA=0052E24B
+c3_at 0xd245, 5, call near 0x51b4ec ; VA=0052E24E
+c3_at 0xd24a, 1, push eax ; VA=0052E253
+c3_at 0xd24b, 2, mov cl, strict byte 2 ; VA=0052E254
+c3_at 0xd24d, 3, mov dl, byte [byte edi + 0x48] ; VA=0052E256
+c3_at 0xd250, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E259
+c3_at 0xd252, 5, call near 0x52e378 ; VA=0052E25B
+c3_at 0xd257, 3, mov dl, byte [byte edi + 0x3a] ; VA=0052E260
+c3_at 0xd25a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E263
+c3_at 0xd25c, 5, call near 0x52e2c0 ; VA=0052E265
+c3_at 0xd261, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E26A
+c3_at 0xd263, 2, je short 0x52e2b3 ; VA=0052E26C
+c3_at 0xd265, 3, mov dl, byte [byte edi + 0x3b] ; VA=0052E26E
+c3_at 0xd268, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E271
+c3_at 0xd26a, 5, call near 0x52e2c0 ; VA=0052E273
+c3_at 0xd26f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E278
+c3_at 0xd271, 2, je short 0x52e2b3 ; VA=0052E27A
+c3_at 0xd273, 2, jmp short 0x52e2b1 ; VA=0052E27C
+c3_at 0xd275, 4, test byte [byte edi + 0x3f], strict byte 1 ; VA=0052E27E
+c3_at 0xd279, 2, je short 0x52e2b1 ; VA=0052E282
+c3_at 0xd27b, 4, cmp byte [byte edi + 0x48], strict byte 0 ; VA=0052E284
+c3_at 0xd27f, 2, je short 0x52e2a3 ; VA=0052E288
+c3_at 0xd281, 3, mov eax, dword [byte edi + 0x4c] ; VA=0052E28A
+c3_at 0xd284, 1, push eax ; VA=0052E28D
+c3_at 0xd285, 3, lea eax, [byte edi + 0x3a] ; VA=0052E28E
+c3_at 0xd288, 5, call near 0x51b4ec ; VA=0052E291
+c3_at 0xd28d, 1, push eax ; VA=0052E296
+c3_at 0xd28e, 2, mov cl, strict byte 1 ; VA=0052E297
+c3_at 0xd290, 3, mov dl, byte [byte edi + 0x48] ; VA=0052E299
+c3_at 0xd293, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E29C
+c3_at 0xd295, 5, call near 0x52e378 ; VA=0052E29E
+c3_at 0xd29a, 3, mov dl, byte [byte edi + 0x3a] ; VA=0052E2A3
+c3_at 0xd29d, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052E2A6
+c3_at 0xd29f, 5, call near 0x52e2c0 ; VA=0052E2A8
+c3_at 0xd2a4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E2AD
+c3_at 0xd2a6, 2, je short 0x52e2b3 ; VA=0052E2AF
+c3_at 0xd2a8, 2, mov bl, strict byte 1 ; VA=0052E2B1
+c3_at 0xd2aa, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E2B3
+c3_at 0xd2ac, 1, pop edi ; VA=0052E2B5
+c3_at 0xd2ad, 1, pop esi ; VA=0052E2B6
+c3_at 0xd2ae, 1, pop ebx ; VA=0052E2B7
+c3_at 0xd2af, 1, ret ; VA=0052E2B8
+opaque 0xd2b0, 0x12d6b9, 0x7
+c3_at 0xd2b7, 1, push ebx ; VA=0052E2C0
+c3_at 0xd2b8, 1, push esi ; VA=0052E2C1
+c3_at 0xd2b9, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052E2C2
+c3_at 0xd2bb, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E2C4
+c3_at 0xd2bd, 3, mov eax, dword [byte esi + 0x18] ; VA=0052E2C6
+c3_at 0xd2c0, 3, cmp eax, dword [byte esi + 0x14] ; VA=0052E2C9
+c3_at 0xd2c3, 2, jl short 0x52e2dd ; VA=0052E2CC
+c3_at 0xd2c5, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052E2CE
+c3_at 0xd2c7, 6, add edx, strict dword 0x400 ; VA=0052E2D0
+c3_at 0xd2cd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E2D6
+c3_at 0xd2cf, 5, call near 0x52dfe4 ; VA=0052E2D8
+c3_at 0xd2d4, 3, mov eax, dword [byte esi + 0x10] ; VA=0052E2DD
+c3_at 0xd2d7, 3, add eax, dword [byte esi + 0x18] ; VA=0052E2E0
+c3_at 0xd2da, 2, mov byte [eax], bl ; VA=0052E2E3
+c3_at 0xd2dc, 3, inc dword [byte esi + 0x18] ; VA=0052E2E5
+c3_at 0xd2df, 2, mov al, strict byte 1 ; VA=0052E2E8
+c3_at 0xd2e1, 1, pop esi ; VA=0052E2EA
+c3_at 0xd2e2, 1, pop ebx ; VA=0052E2EB
+c3_at 0xd2e3, 1, ret ; VA=0052E2EC
+opaque 0xd2e4, 0x12d6ed, 0x3
+c3_at 0xd2e7, 1, push ebx ; VA=0052E2F0
+c3_at 0xd2e8, 1, push esi ; VA=0052E2F1
+c3_at 0xd2e9, 1, push edi ; VA=0052E2F2
+c3_at 0xd2ea, 1, push ebp ; VA=0052E2F3
+c3_at 0xd2eb, 3, add esp, strict byte -8 ; VA=0052E2F4
+c3_at 0xd2ee, 4, mov dword [byte esp + 4], ecx ; VA=0052E2F7
+c3_at 0xd2f2, 3, mov dword [esp], edx ; VA=0052E2FB
+c3_at 0xd2f5, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052E2FE
+c3_at 0xd2f7, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E300
+c3_at 0xd2f9, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052E302
+c3_at 0xd2fb, 5, call near 0x52e454 ; VA=0052E304
+c3_at 0xd300, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E309
+c3_at 0xd302, 2, je short 0x52e36e ; VA=0052E30B
+c3_at 0xd304, 3, mov esi, dword [byte ebp + 8] ; VA=0052E30D
+c3_at 0xd307, 1, dec esi ; VA=0052E310
+c3_at 0xd308, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052E311
+c3_at 0xd30a, 2, jl short 0x52e32f ; VA=0052E313
+c3_at 0xd30c, 1, inc esi ; VA=0052E315
+c3_at 0xd30d, 2, c3rr 0x33, edi, edi ; xor edi, edi ; VA=0052E316
+c3_at 0xd30f, 3, imul eax, edi, strict byte 0x39 ; VA=0052E318
+c3_at 0xd312, 3, mov edx, dword [byte ebp + 4] ; VA=0052E31B
+c3_at 0xd315, 2, c3rr 0x03, edx, eax ; add edx, eax ; VA=0052E31E
+c3_at 0xd317, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052E320
+c3_at 0xd319, 5, call near 0x52da48 ; VA=0052E322
+c3_at 0xd31e, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E327
+c3_at 0xd320, 2, je short 0x52e36e ; VA=0052E329
+c3_at 0xd322, 1, inc edi ; VA=0052E32B
+c3_at 0xd323, 1, dec esi ; VA=0052E32C
+c3_at 0xd324, 2, jne short 0x52e318 ; VA=0052E32D
+c3_at 0xd326, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0052E32F
+c3_at 0xd328, 5, call near 0x52de34 ; VA=0052E331
+c3_at 0xd32d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E336
+c3_at 0xd32f, 2, je short 0x52e36e ; VA=0052E338
+c3_at 0xd331, 3, lea eax, [byte ebp + 0x2c] ; VA=0052E33A
+c3_at 0xd334, 5, call near 0x52d820 ; VA=0052E33D
+c3_at 0xd339, 3, mov eax, dword [esp] ; VA=0052E342
+c3_at 0xd33c, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052E345
+c3_at 0xd33f, 2, mov dword [eax], edx ; VA=0052E348
+c3_at 0xd341, 4, mov eax, dword [byte esp + 4] ; VA=0052E34A
+c3_at 0xd345, 3, mov edx, dword [byte ebp + 0x14] ; VA=0052E34E
+c3_at 0xd348, 2, mov dword [eax], edx ; VA=0052E351
+c3_at 0xd34a, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E353
+c3_at 0xd34c, 3, mov dword [byte ebp + 0x10], eax ; VA=0052E355
+c3_at 0xd34f, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E358
+c3_at 0xd351, 3, mov dword [byte ebp + 0x28], eax ; VA=0052E35A
+c3_at 0xd354, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E35D
+c3_at 0xd356, 3, mov dword [byte ebp + 0x20], eax ; VA=0052E35F
+c3_at 0xd359, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E362
+c3_at 0xd35b, 3, mov dword [byte ebp + 0x14], eax ; VA=0052E364
+c3_at 0xd35e, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E367
+c3_at 0xd360, 3, mov dword [byte ebp + 0x18], eax ; VA=0052E369
+c3_at 0xd363, 2, mov bl, strict byte 1 ; VA=0052E36C
+c3_at 0xd365, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E36E
+c3_at 0xd367, 1, pop ecx ; VA=0052E370
+c3_at 0xd368, 1, pop edx ; VA=0052E371
+c3_at 0xd369, 1, pop ebp ; VA=0052E372
+c3_at 0xd36a, 1, pop edi ; VA=0052E373
+c3_at 0xd36b, 1, pop esi ; VA=0052E374
+c3_at 0xd36c, 1, pop ebx ; VA=0052E375
+c3_at 0xd36d, 1, ret ; VA=0052E376
+opaque 0xd36e, 0x12d777, 0x1
+c3_at 0xd36f, 1, push ebp ; VA=0052E378
+c3_at 0xd370, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052E379
+c3_at 0xd372, 1, push ecx ; VA=0052E37B
+c3_at 0xd373, 1, push ebx ; VA=0052E37C
+c3_at 0xd374, 1, push esi ; VA=0052E37D
+c3_at 0xd375, 1, push edi ; VA=0052E37E
+c3_at 0xd376, 3, mov byte [byte ebp - 1], cl ; VA=0052E37F
+c3_at 0xd379, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052E382
+c3_at 0xd37b, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052E384
+c3_at 0xd37d, 3, mov eax, dword [byte edi + 0x1c] ; VA=0052E386
+c3_at 0xd380, 5, call near 0x406b7c ; VA=0052E389
+c3_at 0xd385, 3, mov esi, dword [byte edi + 0x20] ; VA=0052E38E
+c3_at 0xd388, 2, c3rr 0x3b, eax, esi ; cmp eax, esi ; VA=0052E391
+c3_at 0xd38a, 2, jg short 0x52e3b2 ; VA=0052E393
+c3_at 0xd38c, 6, add esi, strict dword 0x400 ; VA=0052E395
+c3_at 0xd392, 1, push esi ; VA=0052E39B
+c3_at 0xd393, 3, lea eax, [byte edi + 0x1c] ; VA=0052E39C
+c3_at 0xd396, 5, mov ecx, strict dword 1 ; VA=0052E39F
+c3_at 0xd39b, 6, mov edx, dword [dword 0x52d8b8] ; VA=0052E3A4
+c3_at 0xd3a1, 5, call near 0x406d50 ; VA=0052E3AA
+c3_at 0xd3a6, 3, add esp, strict byte 4 ; VA=0052E3AF
+c3_at 0xd3a9, 3, mov eax, dword [byte edi + 0x20] ; VA=0052E3B2
+c3_at 0xd3ac, 2, c3rr 0x03, eax, eax ; add eax, eax ; VA=0052E3B5
+c3_at 0xd3ae, 3, mov edx, dword [byte edi + 0x1c] ; VA=0052E3B7
+c3_at 0xd3b1, 3, lea eax, [edx + eax*8] ; VA=0052E3BA
+c3_at 0xd3b4, 3, mov edx, dword [byte edi + 0x18] ; VA=0052E3BD
+c3_at 0xd3b7, 2, mov dword [eax], edx ; VA=0052E3C0
+c3_at 0xd3b9, 3, mov byte [byte eax + 4], bl ; VA=0052E3C2
+c3_at 0xd3bc, 3, mov dl, byte [byte ebp - 1] ; VA=0052E3C5
+c3_at 0xd3bf, 3, mov byte [byte eax + 5], dl ; VA=0052E3C8
+c3_at 0xd3c2, 3, mov edx, dword [byte ebp + 0xc] ; VA=0052E3CB
+c3_at 0xd3c5, 3, mov dword [byte eax + 8], edx ; VA=0052E3CE
+c3_at 0xd3c8, 3, mov edx, dword [byte ebp + 8] ; VA=0052E3D1
+c3_at 0xd3cb, 3, mov dword [byte eax + 0xc], edx ; VA=0052E3D4
+c3_at 0xd3ce, 3, inc dword [byte edi + 0x20] ; VA=0052E3D7
+c3_at 0xd3d1, 2, mov al, strict byte 1 ; VA=0052E3DA
+c3_at 0xd3d3, 1, pop edi ; VA=0052E3DC
+c3_at 0xd3d4, 1, pop esi ; VA=0052E3DD
+c3_at 0xd3d5, 1, pop ebx ; VA=0052E3DE
+c3_at 0xd3d6, 1, pop ecx ; VA=0052E3DF
+c3_at 0xd3d7, 1, pop ebp ; VA=0052E3E0
+c3_at 0xd3d8, 3, ret 8 ; VA=0052E3E1
+c3_at 0xd3db, 1, push ebx ; VA=0052E3E4
+c3_at 0xd3dc, 1, push esi ; VA=0052E3E5
+c3_at 0xd3dd, 1, push edi ; VA=0052E3E6
+c3_at 0xd3de, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052E3E7
+c3_at 0xd3e0, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052E3E9
+c3_at 0xd3e2, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E3EB
+c3_at 0xd3e4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E3ED
+c3_at 0xd3e6, 5, call near 0x51f238 ; VA=0052E3EF
+c3_at 0xd3eb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E3F4
+c3_at 0xd3ed, 2, jne short 0x52e403 ; VA=0052E3F6
+c3_at 0xd3ef, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E3F8
+c3_at 0xd3f1, 5, call near 0x51f3ac ; VA=0052E3FA
+c3_at 0xd3f6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E3FF
+c3_at 0xd3f8, 2, je short 0x52e44c ; VA=0052E401
+c3_at 0xd3fa, 3, mov eax, dword [byte edi + 0x24] ; VA=0052E403
+c3_at 0xd3fd, 5, call near 0x406b7c ; VA=0052E406
+c3_at 0xd402, 3, mov ebx, dword [byte edi + 0x28] ; VA=0052E40B
+c3_at 0xd405, 2, c3rr 0x3b, eax, ebx ; cmp eax, ebx ; VA=0052E40E
+c3_at 0xd407, 2, jg short 0x52e42f ; VA=0052E410
+c3_at 0xd409, 6, add ebx, strict dword 0x400 ; VA=0052E412
+c3_at 0xd40f, 1, push ebx ; VA=0052E418
+c3_at 0xd410, 3, lea eax, [byte edi + 0x24] ; VA=0052E419
+c3_at 0xd413, 5, mov ecx, strict dword 1 ; VA=0052E41C
+c3_at 0xd418, 6, mov edx, dword [dword 0x52d8e0] ; VA=0052E421
+c3_at 0xd41e, 5, call near 0x406d50 ; VA=0052E427
+c3_at 0xd423, 3, add esp, strict byte 4 ; VA=0052E42C
+c3_at 0xd426, 3, mov eax, dword [byte edi + 0x28] ; VA=0052E42F
+c3_at 0xd429, 3, lea eax, [eax + eax*2] ; VA=0052E432
+c3_at 0xd42c, 3, mov edx, dword [byte edi + 0x24] ; VA=0052E435
+c3_at 0xd42f, 3, lea eax, [edx + eax*4] ; VA=0052E438
+c3_at 0xd432, 3, mov edx, dword [byte edi + 0x18] ; VA=0052E43B
+c3_at 0xd435, 2, mov dword [eax], edx ; VA=0052E43E
+c3_at 0xd437, 4, mov byte [byte eax + 4], strict byte 3 ; VA=0052E440
+c3_at 0xd43b, 3, mov dword [byte eax + 8], esi ; VA=0052E444
+c3_at 0xd43e, 3, inc dword [byte edi + 0x28] ; VA=0052E447
+c3_at 0xd441, 2, mov bl, strict byte 1 ; VA=0052E44A
+c3_at 0xd443, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E44C
+c3_at 0xd445, 1, pop edi ; VA=0052E44E
+c3_at 0xd446, 1, pop esi ; VA=0052E44F
+c3_at 0xd447, 1, pop ebx ; VA=0052E450
+c3_at 0xd448, 1, ret ; VA=0052E451
+opaque 0xd449, 0x12d852, 0x2
+c3_at 0xd44b, 1, push ebx ; VA=0052E454
+c3_at 0xd44c, 1, push esi ; VA=0052E455
+c3_at 0xd44d, 1, push edi ; VA=0052E456
+c3_at 0xd44e, 1, push ebp ; VA=0052E457
+c3_at 0xd44f, 3, add esp, strict byte -0xc ; VA=0052E458
+c3_at 0xd452, 3, mov dword [esp], eax ; VA=0052E45B
+c3_at 0xd455, 5, mov byte [byte esp + 4], strict byte 0 ; VA=0052E45E
+c3_at 0xd45a, 3, mov eax, dword [esp] ; VA=0052E463
+c3_at 0xd45d, 3, mov eax, dword [byte eax + 8] ; VA=0052E466
+c3_at 0xd460, 1, dec eax ; VA=0052E469
+c3_at 0xd461, 3, cmp eax, strict byte 0 ; VA=0052E46A
+c3_at 0xd464, 6, jl near 0x52e5b3 ; VA=0052E46D
+c3_at 0xd46a, 4, mov dword [byte esp + 8], eax ; VA=0052E473
+c3_at 0xd46e, 5, imul eax, dword [byte esp + 8], strict byte 0x39 ; VA=0052E477
+c3_at 0xd473, 3, mov edx, dword [esp] ; VA=0052E47C
+c3_at 0xd476, 3, mov edx, dword [byte edx + 4] ; VA=0052E47F
+c3_at 0xd479, 3, lea ebp, [edx + eax] ; VA=0052E482
+c3_at 0xd47c, 2, c3rr 0x8b, edi, ebp ; mov edi, ebp ; VA=0052E485
+c3_at 0xd47e, 5, mov esi, strict dword 2 ; VA=0052E487
+c3_at 0xd483, 3, mov bl, byte [byte edi + 0x18] ; VA=0052E48C
+c3_at 0xd486, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E48F
+c3_at 0xd488, 2, add al, strict byte 0xfb ; VA=0052E491
+c3_at 0xd48a, 2, sub al, strict byte 3 ; VA=0052E493
+c3_at 0xd48c, 2, jae short 0x52e4f9 ; VA=0052E495
+c3_at 0xd48e, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E497
+c3_at 0xd491, 4, test byte [byte eax + 0x10], strict byte 4 ; VA=0052E49A
+c3_at 0xd495, 6, je near 0x52e5b8 ; VA=0052E49E
+c3_at 0xd49b, 3, cmp bl, strict byte 6 ; VA=0052E4A4
+c3_at 0xd49e, 2, jne short 0x52e4c2 ; VA=0052E4A7
+c3_at 0xd4a0, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E4A9
+c3_at 0xd4a3, 2, mov edx, dword [eax] ; VA=0052E4AC
+c3_at 0xd4a5, 3, call dword [byte edx + 8] ; VA=0052E4AE
+c3_at 0xd4a8, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E4B1
+c3_at 0xd4aa, 3, lea eax, [byte edi + 0xd] ; VA=0052E4B3
+c3_at 0xd4ad, 5, call near 0x51b4ec ; VA=0052E4B6
+c3_at 0xd4b2, 3, imul ebx, eax ; VA=0052E4BB
+c3_at 0xd4b5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E4BE
+c3_at 0xd4b7, 2, jmp short 0x52e4e7 ; VA=0052E4C0
+c3_at 0xd4b9, 3, cmp bl, strict byte 7 ; VA=0052E4C2
+c3_at 0xd4bc, 2, jne short 0x52e4df ; VA=0052E4C5
+c3_at 0xd4be, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E4C7
+c3_at 0xd4c1, 2, mov edx, dword [eax] ; VA=0052E4CA
+c3_at 0xd4c3, 3, call dword [byte edx + 8] ; VA=0052E4CC
+c3_at 0xd4c6, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E4CF
+c3_at 0xd4c8, 3, lea eax, [byte edi + 0xd] ; VA=0052E4D1
+c3_at 0xd4cb, 5, call near 0x51b4ec ; VA=0052E4D4
+c3_at 0xd4d0, 2, c3rr 0x03, ebx, eax ; add ebx, eax ; VA=0052E4D9
+c3_at 0xd4d2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E4DB
+c3_at 0xd4d4, 2, jmp short 0x52e4e7 ; VA=0052E4DD
+c3_at 0xd4d6, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E4DF
+c3_at 0xd4d9, 2, mov edx, dword [eax] ; VA=0052E4E2
+c3_at 0xd4db, 3, call dword [byte edx + 8] ; VA=0052E4E4
+c3_at 0xd4de, 3, lea edx, [byte edi + 0xd] ; VA=0052E4E7
+c3_at 0xd4e1, 1, xchg edx, eax ; VA=0052E4EA
+c3_at 0xd4e2, 5, call near 0x51b4dc ; VA=0052E4EB
+c3_at 0xd4e7, 4, mov byte [byte edi + 0x18], strict byte 0 ; VA=0052E4F0
+c3_at 0xd4eb, 5, jmp near 0x52e59a ; VA=0052E4F4
+c3_at 0xd4f0, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E4F9
+c3_at 0xd4f2, 2, add al, strict byte 0xf8 ; VA=0052E4FB
+c3_at 0xd4f4, 2, sub al, strict byte 2 ; VA=0052E4FD
+c3_at 0xd4f6, 2, jae short 0x52e546 ; VA=0052E4FF
+c3_at 0xd4f8, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E501
+c3_at 0xd4fb, 6, mov edx, dword [dword 0x51cab0] ; VA=0052E504
+c3_at 0xd501, 5, call near 0x40470c ; VA=0052E50A
+c3_at 0xd506, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E50F
+c3_at 0xd508, 6, je near 0x52e5b8 ; VA=0052E511
+c3_at 0xd50e, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E517
+c3_at 0xd511, 4, test byte [byte eax + 0x10], strict byte 4 ; VA=0052E51A
+c3_at 0xd515, 6, je near 0x52e5b8 ; VA=0052E51E
+c3_at 0xd51b, 3, cmp bl, strict byte 8 ; VA=0052E524
+c3_at 0xd51e, 2, jne short 0x52e531 ; VA=0052E527
+c3_at 0xd520, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E529
+c3_at 0xd523, 3, mov eax, dword [byte eax + 0x78] ; VA=0052E52C
+c3_at 0xd526, 2, jmp short 0x52e537 ; VA=0052E52F
+c3_at 0xd528, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E531
+c3_at 0xd52b, 3, mov eax, dword [byte eax + 0x7c] ; VA=0052E534
+c3_at 0xd52e, 3, lea edx, [byte edi + 0xd] ; VA=0052E537
+c3_at 0xd531, 1, xchg edx, eax ; VA=0052E53A
+c3_at 0xd532, 5, call near 0x51b4dc ; VA=0052E53B
+c3_at 0xd537, 4, mov byte [byte edi + 0x18], strict byte 0 ; VA=0052E540
+c3_at 0xd53b, 2, jmp short 0x52e59a ; VA=0052E544
+c3_at 0xd53d, 3, cmp bl, strict byte 4 ; VA=0052E546
+c3_at 0xd540, 2, jne short 0x52e59a ; VA=0052E549
+c3_at 0xd542, 3, mov eax, dword [byte edi + 0x14] ; VA=0052E54B
+c3_at 0xd545, 5, call near 0x51f254 ; VA=0052E54E
+c3_at 0xd54a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E553
+c3_at 0xd54c, 2, je short 0x52e5b8 ; VA=0052E555
+c3_at 0xd54e, 3, mov ebx, dword [byte edi + 0x14] ; VA=0052E557
+c3_at 0xd551, 4, test byte [byte ebx + 0x10], strict byte 2 ; VA=0052E55A
+c3_at 0xd555, 2, je short 0x52e5b8 ; VA=0052E55E
+c3_at 0xd557, 3, cmp byte [edi], strict byte 2 ; VA=0052E560
+c3_at 0xd55a, 2, jne short 0x52e572 ; VA=0052E563
+c3_at 0xd55c, 3, lea eax, [byte edi + 9] ; VA=0052E565
+c3_at 0xd55f, 5, call near 0x51b4ec ; VA=0052E568
+c3_at 0xd564, 3, add eax, dword [byte ebx + 0x14] ; VA=0052E56D
+c3_at 0xd567, 2, jmp short 0x52e57d ; VA=0052E570
+c3_at 0xd569, 3, lea eax, [byte edi + 0xd] ; VA=0052E572
+c3_at 0xd56c, 5, call near 0x51b4ec ; VA=0052E575
+c3_at 0xd571, 3, add eax, dword [byte ebx + 0x14] ; VA=0052E57A
+c3_at 0xd574, 3, cmp byte [edi], strict byte 2 ; VA=0052E57D
+c3_at 0xd577, 2, jne short 0x52e58d ; VA=0052E580
+c3_at 0xd579, 3, lea edx, [byte edi + 9] ; VA=0052E582
+c3_at 0xd57c, 1, xchg edx, eax ; VA=0052E585
+c3_at 0xd57d, 5, call near 0x51b4dc ; VA=0052E586
+c3_at 0xd582, 2, jmp short 0x52e596 ; VA=0052E58B
+c3_at 0xd584, 3, lea edx, [byte edi + 0xd] ; VA=0052E58D
+c3_at 0xd587, 1, xchg edx, eax ; VA=0052E590
+c3_at 0xd588, 5, call near 0x51b4dc ; VA=0052E591
+c3_at 0xd58d, 4, mov byte [byte edi + 0x18], strict byte 0 ; VA=0052E596
+c3_at 0xd591, 3, lea edi, [byte ebp + 0x19] ; VA=0052E59A
+c3_at 0xd594, 1, dec esi ; VA=0052E59D
+c3_at 0xd595, 6, jne near 0x52e48c ; VA=0052E59E
+c3_at 0xd59b, 4, dec dword [byte esp + 8] ; VA=0052E5A4
+c3_at 0xd59f, 5, cmp dword [byte esp + 8], strict byte -1 ; VA=0052E5A8
+c3_at 0xd5a4, 6, jne near 0x52e477 ; VA=0052E5AD
+c3_at 0xd5aa, 5, mov byte [byte esp + 4], strict byte 1 ; VA=0052E5B3
+c3_at 0xd5af, 4, mov al, byte [byte esp + 4] ; VA=0052E5B8
+c3_at 0xd5b3, 3, add esp, strict byte 0xc ; VA=0052E5BC
+c3_at 0xd5b6, 1, pop ebp ; VA=0052E5BF
+c3_at 0xd5b7, 1, pop edi ; VA=0052E5C0
+c3_at 0xd5b8, 1, pop esi ; VA=0052E5C1
+c3_at 0xd5b9, 1, pop ebx ; VA=0052E5C2
+c3_at 0xd5ba, 1, ret ; VA=0052E5C3
+c3_at 0xd5bb, 1, push ebp ; VA=0052E5C4
+c3_at 0xd5bc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052E5C5
+c3_at 0xd5be, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E5C7
+c3_at 0xd5c0, 1, push ebp ; VA=0052E5C9
+c3_at 0xd5c1, 5, push strict dword 0x52e5e9 ; VA=0052E5CA
+c3_at 0xd5c6, 3, push dword fs:[eax] ; VA=0052E5CF
+c3_at 0xd5c9, 3, mov dword fs:[eax], esp ; VA=0052E5D2
+c3_at 0xd5cc, 6, inc dword [dword 0x902fe8] ; VA=0052E5D5
+c3_at 0xd5d2, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E5DB
+c3_at 0xd5d4, 1, pop edx ; VA=0052E5DD
+c3_at 0xd5d5, 1, pop ecx ; VA=0052E5DE
+c3_at 0xd5d6, 1, pop ecx ; VA=0052E5DF
+c3_at 0xd5d7, 3, mov dword fs:[eax], edx ; VA=0052E5E0
+c3_at 0xd5da, 5, push strict dword 0x52e5f0 ; VA=0052E5E3
+c3_at 0xd5df, 1, ret ; VA=0052E5E8
+c3_at 0xd5e0, 5, jmp near 0x404d1c ; VA=0052E5E9
+c3_at 0xd5e5, 2, jmp short 0x52e5e8 ; VA=0052E5EE
+c3_at 0xd5e7, 1, pop ebp ; VA=0052E5F0
+c3_at 0xd5e8, 1, ret ; VA=0052E5F1
+opaque 0xd5e9, 0x12d9f2, 0xa
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtSelfPtr
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtIntfTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtAutoTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtInitTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtTypeInfo
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtFieldTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtMethodTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtDynamicTable
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtClassName
+opaque 0xd617, 0x12da20, 0x4
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtParent
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtSafeCallException
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtAfterConstruction
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtBeforeDestruction
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtDispatch
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtDefaultHandler
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtNewInstance
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtFreeInstance
+    dd C3_class_TX64_5f_LinkerProg_52e648_vmtDestroy
+    dd C3v_TX64_5f_LinkerProg_52e648_slot0
+    db 15, "TX64_LinkerProg" ; D7_reflect_TX64_5f_LinkerProg_2e_class_5b__2d_1_5d__2e_name_52e648
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtSelfPtr
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtIntfTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtAutoTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtInitTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtTypeInfo
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtFieldTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtMethodTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtDynamicTable
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtClassName
+opaque 0xd677, 0x12da80, 0x4
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtParent
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtSafeCallException
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtAfterConstruction
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtBeforeDestruction
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtDispatch
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtDefaultHandler
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtNewInstance
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtFreeInstance
+    dd C3_class_TX64_5f_Linker_52e6a8_vmtDestroy
+    dd C3v_TX64_5f_Linker_52e6a8_slot0
+    db 11, "TX64_Linker" ; D7_reflect_TX64_5f_Linker_2e_class_5b__2d_1_5d__2e_name_52e6a8
+c3_at 0xd6af, 1, push ebx ; VA=0052E6B8
+c3_at 0xd6b0, 1, push esi ; VA=0052E6B9
+c3_at 0xd6b1, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052E6BA
+c3_at 0xd6b3, 2, je short 0x52e6c6 ; VA=0052E6BC
+c3_at 0xd6b5, 3, add esp, strict byte -0x10 ; VA=0052E6BE
+c3_at 0xd6b8, 5, call near 0x4048ec ; VA=0052E6C1
+c3_at 0xd6bd, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052E6C6
+c3_at 0xd6bf, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E6C8
+c3_at 0xd6c1, 2, mov dl, strict byte 1 ; VA=0052E6CA
+c3_at 0xd6c3, 5, mov eax, dword [dword 0x517114] ; VA=0052E6CC
+c3_at 0xd6c8, 5, call near 0x5172c4 ; VA=0052E6D1
+c3_at 0xd6cd, 3, mov dword [byte esi + 4], eax ; VA=0052E6D6
+c3_at 0xd6d0, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E6D9
+c3_at 0xd6d2, 3, mov dword [byte esi + 8], eax ; VA=0052E6DB
+c3_at 0xd6d5, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052E6DE
+c3_at 0xd6d7, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E6E0
+c3_at 0xd6d9, 5, call near 0x404544 ; VA=0052E6E2
+c3_at 0xd6de, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E6E7
+c3_at 0xd6e0, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052E6E9
+c3_at 0xd6e2, 2, je short 0x52e6fc ; VA=0052E6EB
+c3_at 0xd6e4, 5, call near 0x404944 ; VA=0052E6ED
+c3_at 0xd6e9, 7, pop dword fs:[dword 0] ; VA=0052E6F2
+c3_at 0xd6f0, 3, add esp, strict byte 0xc ; VA=0052E6F9
+c3_at 0xd6f3, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E6FC
+c3_at 0xd6f5, 1, pop esi ; VA=0052E6FE
+c3_at 0xd6f6, 1, pop ebx ; VA=0052E6FF
+c3_at 0xd6f7, 1, ret ; VA=0052E700
+opaque 0xd6f8, 0x12db01, 0x37
+c3_at 0xd72f, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052E738
+c3_at 0xd731, 3, mov dword [byte eax + 0xc], edx ; VA=0052E73A
+c3_at 0xd734, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052E73D
+c3_at 0xd736, 3, mov dword [byte eax + 8], edx ; VA=0052E73F
+c3_at 0xd739, 3, mov eax, dword [byte eax + 4] ; VA=0052E742
+c3_at 0xd73c, 2, mov edx, dword [eax] ; VA=0052E745
+c3_at 0xd73e, 3, call dword [byte edx + 0x4c] ; VA=0052E747
+c3_at 0xd741, 1, ret ; VA=0052E74A
+opaque 0xd742, 0x12db4b, 0x1
+c3_at 0xd743, 1, push ebx ; VA=0052E74C
+c3_at 0xd744, 1, push esi ; VA=0052E74D
+c3_at 0xd745, 1, push edi ; VA=0052E74E
+c3_at 0xd746, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052E74F
+c3_at 0xd748, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E751
+c3_at 0xd74a, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052E753
+c3_at 0xd74c, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052E755
+c3_at 0xd74e, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E757
+c3_at 0xd750, 5, call near 0x52e9a8 ; VA=0052E759
+c3_at 0xd755, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052E75E
+c3_at 0xd757, 2, jne short 0x52e796 ; VA=0052E760
+c3_at 0xd759, 1, push ebx ; VA=0052E762
+c3_at 0xd75a, 3, mov eax, dword [byte ebx + 8] ; VA=0052E763
+c3_at 0xd75d, 1, push eax ; VA=0052E766
+c3_at 0xd75e, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052E767
+c3_at 0xd760, 2, mov dl, strict byte 1 ; VA=0052E769
+c3_at 0xd762, 5, mov eax, dword [dword 0x52e5fc] ; VA=0052E76B
+c3_at 0xd767, 5, call near 0x52e9f4 ; VA=0052E770
+c3_at 0xd76c, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E775
+c3_at 0xd76e, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052E777
+c3_at 0xd770, 2, je short 0x52e796 ; VA=0052E779
+c3_at 0xd772, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052E77B
+c3_at 0xd774, 3, mov eax, dword [byte ebx + 4] ; VA=0052E77D
+c3_at 0xd777, 5, call near 0x89dd90 ; VA=0052E780
+c3_at 0xd77c, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E785
+c3_at 0xd77e, 3, mov dword [byte ebx + 8], eax ; VA=0052E787
+c3_at 0xd781, 4, cmp dword [byte ebx + 0xc], strict byte 0 ; VA=0052E78A
+c3_at 0xd785, 2, jne short 0x52e796 ; VA=0052E78E
+c3_at 0xd787, 3, mov eax, dword [byte eax + 0x10] ; VA=0052E790
+c3_at 0xd78a, 3, mov dword [byte ebx + 0xc], eax ; VA=0052E793
+c3_at 0xd78d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E796
+c3_at 0xd78f, 1, pop edi ; VA=0052E798
+c3_at 0xd790, 1, pop esi ; VA=0052E799
+c3_at 0xd791, 1, pop ebx ; VA=0052E79A
+c3_at 0xd792, 1, ret ; VA=0052E79B
+c3_at 0xd793, 1, push ebx ; VA=0052E79C
+c3_at 0xd794, 1, push esi ; VA=0052E79D
+c3_at 0xd795, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E79E
+c3_at 0xd797, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052E7A0
+c3_at 0xd799, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E7A2
+c3_at 0xd79b, 5, call near 0x52e9a8 ; VA=0052E7A4
+c3_at 0xd7a0, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052E7A9
+c3_at 0xd7a2, 2, je short 0x52e7b5 ; VA=0052E7AB
+c3_at 0xd7a4, 3, mov edx, dword [byte eax + 0x18] ; VA=0052E7AD
+c3_at 0xd7a7, 3, mov dword [byte ebx + 8], edx ; VA=0052E7B0
+c3_at 0xd7aa, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052E7B3
+c3_at 0xd7ac, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E7B5
+c3_at 0xd7ae, 1, pop esi ; VA=0052E7B7
+c3_at 0xd7af, 1, pop ebx ; VA=0052E7B8
+c3_at 0xd7b0, 1, ret ; VA=0052E7B9
+opaque 0xd7b1, 0x12dbba, 0x2
+c3_at 0xd7b3, 1, push ebp ; VA=0052E7BC
+c3_at 0xd7b4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052E7BD
+c3_at 0xd7b6, 3, add esp, strict byte -0x10 ; VA=0052E7BF
+c3_at 0xd7b9, 1, push ebx ; VA=0052E7C2
+c3_at 0xd7ba, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E7C3
+c3_at 0xd7bc, 4, mov byte [byte ebp - 1], strict byte 0 ; VA=0052E7C5
+c3_at 0xd7c0, 2, mov dl, strict byte 1 ; VA=0052E7C9
+c3_at 0xd7c2, 5, mov eax, dword [dword 0x52d908] ; VA=0052E7CB
+c3_at 0xd7c7, 5, call near 0x52d984 ; VA=0052E7D0
+c3_at 0xd7cc, 3, mov dword [byte ebp - 8], eax ; VA=0052E7D5
+c3_at 0xd7cf, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E7D8
+c3_at 0xd7d1, 1, push ebp ; VA=0052E7DA
+c3_at 0xd7d2, 5, push strict dword 0x52e87e ; VA=0052E7DB
+c3_at 0xd7d7, 3, push dword fs:[eax] ; VA=0052E7E0
+c3_at 0xd7da, 3, mov dword fs:[eax], esp ; VA=0052E7E3
+c3_at 0xd7dd, 4, cmp dword [byte ebx + 0xc], strict byte 0 ; VA=0052E7E6
+c3_at 0xd7e1, 2, je short 0x52e868 ; VA=0052E7EA
+c3_at 0xd7e3, 3, mov edx, dword [byte ebp - 8] ; VA=0052E7EC
+c3_at 0xd7e6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E7EF
+c3_at 0xd7e8, 5, call near 0x52e8cc ; VA=0052E7F1
+c3_at 0xd7ed, 3, mov byte [byte ebp - 1], al ; VA=0052E7F6
+c3_at 0xd7f0, 4, cmp byte [byte ebp - 1], strict byte 0 ; VA=0052E7F9
+c3_at 0xd7f4, 2, je short 0x52e80c ; VA=0052E7FD
+c3_at 0xd7f6, 3, mov edx, dword [byte ebp - 8] ; VA=0052E7FF
+c3_at 0xd7f9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E802
+c3_at 0xd7fb, 5, call near 0x52e908 ; VA=0052E804
+c3_at 0xd800, 3, mov byte [byte ebp - 1], al ; VA=0052E809
+c3_at 0xd803, 4, cmp byte [byte ebp - 1], strict byte 0 ; VA=0052E80C
+c3_at 0xd807, 2, je short 0x52e81c ; VA=0052E810
+c3_at 0xd809, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E812
+c3_at 0xd80b, 5, call near 0x52e944 ; VA=0052E814
+c3_at 0xd810, 3, mov byte [byte ebp - 1], al ; VA=0052E819
+c3_at 0xd813, 4, cmp byte [byte ebp - 1], strict byte 0 ; VA=0052E81C
+c3_at 0xd817, 2, je short 0x52e82f ; VA=0052E820
+c3_at 0xd819, 3, mov edx, dword [byte ebp - 8] ; VA=0052E822
+c3_at 0xd81c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E825
+c3_at 0xd81e, 5, call near 0x52e890 ; VA=0052E827
+c3_at 0xd823, 3, mov byte [byte ebp - 1], al ; VA=0052E82C
+c3_at 0xd826, 4, cmp byte [byte ebp - 1], strict byte 0 ; VA=0052E82F
+c3_at 0xd82a, 2, je short 0x52e868 ; VA=0052E833
+c3_at 0xd82c, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E835
+c3_at 0xd82e, 3, mov dword [byte ebp - 0xc], eax ; VA=0052E837
+c3_at 0xd831, 3, lea ecx, [byte ebp - 0x10] ; VA=0052E83A
+c3_at 0xd834, 3, lea edx, [byte ebp - 0xc] ; VA=0052E83D
+c3_at 0xd837, 3, mov eax, dword [byte ebp - 8] ; VA=0052E840
+c3_at 0xd83a, 5, call near 0x52e2f0 ; VA=0052E843
+c3_at 0xd83f, 3, mov byte [byte ebp - 1], al ; VA=0052E848
+c3_at 0xd842, 4, cmp byte [byte ebp - 1], strict byte 0 ; VA=0052E84B
+c3_at 0xd846, 2, jne short 0x52e85a ; VA=0052E84F
+c3_at 0xd848, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E851
+c3_at 0xd84a, 5, call near 0x52e97c ; VA=0052E853
+c3_at 0xd84f, 2, jmp short 0x52e868 ; VA=0052E858
+c3_at 0xd851, 3, mov eax, dword [byte ebx + 0xc] ; VA=0052E85A
+c3_at 0xd854, 3, mov ecx, dword [byte ebp - 0x10] ; VA=0052E85D
+c3_at 0xd857, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052E860
+c3_at 0xd85a, 2, mov ebx, dword [eax] ; VA=0052E863
+c3_at 0xd85c, 3, call dword [byte ebx + 0x54] ; VA=0052E865
+c3_at 0xd85f, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E868
+c3_at 0xd861, 1, pop edx ; VA=0052E86A
+c3_at 0xd862, 1, pop ecx ; VA=0052E86B
+c3_at 0xd863, 1, pop ecx ; VA=0052E86C
+c3_at 0xd864, 3, mov dword fs:[eax], edx ; VA=0052E86D
+c3_at 0xd867, 5, push strict dword 0x52e885 ; VA=0052E870
+c3_at 0xd86c, 3, mov eax, dword [byte ebp - 8] ; VA=0052E875
+c3_at 0xd86f, 5, call near 0x404574 ; VA=0052E878
+c3_at 0xd874, 1, ret ; VA=0052E87D
+opaque 0xd875, 0x12dc7e, 0x12
+c3_at 0xd887, 1, push ebx ; VA=0052E890
+c3_at 0xd888, 1, push esi ; VA=0052E891
+c3_at 0xd889, 1, push edi ; VA=0052E892
+c3_at 0xd88a, 1, push ebp ; VA=0052E893
+c3_at 0xd88b, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052E894
+c3_at 0xd88d, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E896
+c3_at 0xd88f, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E898
+c3_at 0xd891, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E89A
+c3_at 0xd893, 5, call near 0x52e9ec ; VA=0052E89C
+c3_at 0xd898, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052E8A1
+c3_at 0xd89a, 1, dec ebp ; VA=0052E8A3
+c3_at 0xd89b, 3, cmp ebp, strict byte 0 ; VA=0052E8A4
+c3_at 0xd89e, 2, jl short 0x52e8c3 ; VA=0052E8A7
+c3_at 0xd8a0, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052E8A9
+c3_at 0xd8a2, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E8AB
+c3_at 0xd8a4, 5, call near 0x52e9d8 ; VA=0052E8AD
+c3_at 0xd8a9, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052E8B2
+c3_at 0xd8ab, 5, call near 0x52ed60 ; VA=0052E8B4
+c3_at 0xd8b0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E8B9
+c3_at 0xd8b2, 2, je short 0x52e8c5 ; VA=0052E8BB
+c3_at 0xd8b4, 1, dec ebp ; VA=0052E8BD
+c3_at 0xd8b5, 3, cmp ebp, strict byte -1 ; VA=0052E8BE
+c3_at 0xd8b8, 2, jne short 0x52e8a9 ; VA=0052E8C1
+c3_at 0xd8ba, 2, mov bl, strict byte 1 ; VA=0052E8C3
+c3_at 0xd8bc, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E8C5
+c3_at 0xd8be, 1, pop ebp ; VA=0052E8C7
+c3_at 0xd8bf, 1, pop edi ; VA=0052E8C8
+c3_at 0xd8c0, 1, pop esi ; VA=0052E8C9
+c3_at 0xd8c1, 1, pop ebx ; VA=0052E8CA
+c3_at 0xd8c2, 1, ret ; VA=0052E8CB
+c3_at 0xd8c3, 1, push ebx ; VA=0052E8CC
+c3_at 0xd8c4, 1, push esi ; VA=0052E8CD
+c3_at 0xd8c5, 1, push edi ; VA=0052E8CE
+c3_at 0xd8c6, 1, push ebp ; VA=0052E8CF
+c3_at 0xd8c7, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052E8D0
+c3_at 0xd8c9, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E8D2
+c3_at 0xd8cb, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E8D4
+c3_at 0xd8cd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E8D6
+c3_at 0xd8cf, 5, call near 0x52e9ec ; VA=0052E8D8
+c3_at 0xd8d4, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052E8DD
+c3_at 0xd8d6, 1, dec ebp ; VA=0052E8DF
+c3_at 0xd8d7, 3, cmp ebp, strict byte 0 ; VA=0052E8E0
+c3_at 0xd8da, 2, jl short 0x52e8ff ; VA=0052E8E3
+c3_at 0xd8dc, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052E8E5
+c3_at 0xd8de, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E8E7
+c3_at 0xd8e0, 5, call near 0x52e9d8 ; VA=0052E8E9
+c3_at 0xd8e5, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052E8EE
+c3_at 0xd8e7, 5, call near 0x52ef2c ; VA=0052E8F0
+c3_at 0xd8ec, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E8F5
+c3_at 0xd8ee, 2, je short 0x52e901 ; VA=0052E8F7
+c3_at 0xd8f0, 1, dec ebp ; VA=0052E8F9
+c3_at 0xd8f1, 3, cmp ebp, strict byte -1 ; VA=0052E8FA
+c3_at 0xd8f4, 2, jne short 0x52e8e5 ; VA=0052E8FD
+c3_at 0xd8f6, 2, mov bl, strict byte 1 ; VA=0052E8FF
+c3_at 0xd8f8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E901
+c3_at 0xd8fa, 1, pop ebp ; VA=0052E903
+c3_at 0xd8fb, 1, pop edi ; VA=0052E904
+c3_at 0xd8fc, 1, pop esi ; VA=0052E905
+c3_at 0xd8fd, 1, pop ebx ; VA=0052E906
+c3_at 0xd8fe, 1, ret ; VA=0052E907
+c3_at 0xd8ff, 1, push ebx ; VA=0052E908
+c3_at 0xd900, 1, push esi ; VA=0052E909
+c3_at 0xd901, 1, push edi ; VA=0052E90A
+c3_at 0xd902, 1, push ebp ; VA=0052E90B
+c3_at 0xd903, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052E90C
+c3_at 0xd905, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E90E
+c3_at 0xd907, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E910
+c3_at 0xd909, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E912
+c3_at 0xd90b, 5, call near 0x52e9ec ; VA=0052E914
+c3_at 0xd910, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052E919
+c3_at 0xd912, 1, dec ebp ; VA=0052E91B
+c3_at 0xd913, 3, cmp ebp, strict byte 0 ; VA=0052E91C
+c3_at 0xd916, 2, jl short 0x52e93b ; VA=0052E91F
+c3_at 0xd918, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052E921
+c3_at 0xd91a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E923
+c3_at 0xd91c, 5, call near 0x52e9d8 ; VA=0052E925
+c3_at 0xd921, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052E92A
+c3_at 0xd923, 5, call near 0x52ea54 ; VA=0052E92C
+c3_at 0xd928, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E931
+c3_at 0xd92a, 2, je short 0x52e93d ; VA=0052E933
+c3_at 0xd92c, 1, dec ebp ; VA=0052E935
+c3_at 0xd92d, 3, cmp ebp, strict byte -1 ; VA=0052E936
+c3_at 0xd930, 2, jne short 0x52e921 ; VA=0052E939
+c3_at 0xd932, 2, mov bl, strict byte 1 ; VA=0052E93B
+c3_at 0xd934, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E93D
+c3_at 0xd936, 1, pop ebp ; VA=0052E93F
+c3_at 0xd937, 1, pop edi ; VA=0052E940
+c3_at 0xd938, 1, pop esi ; VA=0052E941
+c3_at 0xd939, 1, pop ebx ; VA=0052E942
+c3_at 0xd93a, 1, ret ; VA=0052E943
+c3_at 0xd93b, 1, push ebx ; VA=0052E944
+c3_at 0xd93c, 1, push esi ; VA=0052E945
+c3_at 0xd93d, 1, push edi ; VA=0052E946
+c3_at 0xd93e, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E947
+c3_at 0xd940, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=0052E949
+c3_at 0xd942, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E94B
+c3_at 0xd944, 5, call near 0x52e9ec ; VA=0052E94D
+c3_at 0xd949, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052E952
+c3_at 0xd94b, 1, dec edi ; VA=0052E954
+c3_at 0xd94c, 3, cmp edi, strict byte 0 ; VA=0052E955
+c3_at 0xd94f, 2, jl short 0x52e972 ; VA=0052E958
+c3_at 0xd951, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052E95A
+c3_at 0xd953, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E95C
+c3_at 0xd955, 5, call near 0x52e9d8 ; VA=0052E95E
+c3_at 0xd95a, 5, call near 0x52edf0 ; VA=0052E963
+c3_at 0xd95f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052E968
+c3_at 0xd961, 2, je short 0x52e974 ; VA=0052E96A
+c3_at 0xd963, 1, dec edi ; VA=0052E96C
+c3_at 0xd964, 3, cmp edi, strict byte -1 ; VA=0052E96D
+c3_at 0xd967, 2, jne short 0x52e95a ; VA=0052E970
+c3_at 0xd969, 2, mov bl, strict byte 1 ; VA=0052E972
+c3_at 0xd96b, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052E974
+c3_at 0xd96d, 1, pop edi ; VA=0052E976
+c3_at 0xd96e, 1, pop esi ; VA=0052E977
+c3_at 0xd96f, 1, pop ebx ; VA=0052E978
+c3_at 0xd970, 1, ret ; VA=0052E979
+opaque 0xd971, 0x12dd7a, 0x2
+c3_at 0xd973, 1, push ebx ; VA=0052E97C
+c3_at 0xd974, 1, push esi ; VA=0052E97D
+c3_at 0xd975, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E97E
+c3_at 0xd977, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E980
+c3_at 0xd979, 5, call near 0x52e9ec ; VA=0052E982
+c3_at 0xd97e, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E987
+c3_at 0xd980, 1, dec ebx ; VA=0052E989
+c3_at 0xd981, 3, cmp ebx, strict byte 0 ; VA=0052E98A
+c3_at 0xd984, 2, jl short 0x52e9a3 ; VA=0052E98D
+c3_at 0xd986, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052E98F
+c3_at 0xd988, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E991
+c3_at 0xd98a, 5, call near 0x52e9d8 ; VA=0052E993
+c3_at 0xd98f, 5, call near 0x52ef38 ; VA=0052E998
+c3_at 0xd994, 1, dec ebx ; VA=0052E99D
+c3_at 0xd995, 3, cmp ebx, strict byte -1 ; VA=0052E99E
+c3_at 0xd998, 2, jne short 0x52e98f ; VA=0052E9A1
+c3_at 0xd99a, 1, pop esi ; VA=0052E9A3
+c3_at 0xd99b, 1, pop ebx ; VA=0052E9A4
+c3_at 0xd99c, 1, ret ; VA=0052E9A5
+opaque 0xd99d, 0x12dda6, 0x2
+c3_at 0xd99f, 1, push ebx ; VA=0052E9A8
+c3_at 0xd9a0, 1, push esi ; VA=0052E9A9
+c3_at 0xd9a1, 1, push edi ; VA=0052E9AA
+c3_at 0xd9a2, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052E9AB
+c3_at 0xd9a4, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052E9AD
+c3_at 0xd9a6, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E9AF
+c3_at 0xd9a8, 5, call near 0x52e9ec ; VA=0052E9B1
+c3_at 0xd9ad, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E9B6
+c3_at 0xd9af, 1, dec ebx ; VA=0052E9B8
+c3_at 0xd9b0, 3, cmp ebx, strict byte 0 ; VA=0052E9B9
+c3_at 0xd9b3, 2, jl short 0x52e9d2 ; VA=0052E9BC
+c3_at 0xd9b5, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052E9BE
+c3_at 0xd9b7, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052E9C0
+c3_at 0xd9b9, 5, call near 0x52e9d8 ; VA=0052E9C2
+c3_at 0xd9be, 3, cmp edi, dword [byte eax + 0x10] ; VA=0052E9C7
+c3_at 0xd9c1, 2, je short 0x52e9d4 ; VA=0052E9CA
+c3_at 0xd9c3, 1, dec ebx ; VA=0052E9CC
+c3_at 0xd9c4, 3, cmp ebx, strict byte -1 ; VA=0052E9CD
+c3_at 0xd9c7, 2, jne short 0x52e9be ; VA=0052E9D0
+c3_at 0xd9c9, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052E9D2
+c3_at 0xd9cb, 1, pop edi ; VA=0052E9D4
+c3_at 0xd9cc, 1, pop esi ; VA=0052E9D5
+c3_at 0xd9cd, 1, pop ebx ; VA=0052E9D6
+c3_at 0xd9ce, 1, ret ; VA=0052E9D7
+c3_at 0xd9cf, 1, push ebx ; VA=0052E9D8
+c3_at 0xd9d0, 1, push esi ; VA=0052E9D9
+c3_at 0xd9d1, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052E9DA
+c3_at 0xd9d3, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052E9DC
+c3_at 0xd9d5, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052E9DE
+c3_at 0xd9d7, 3, mov eax, dword [byte ebx + 4] ; VA=0052E9E0
+c3_at 0xd9da, 5, call near 0x89df30 ; VA=0052E9E3
+c3_at 0xd9df, 1, pop esi ; VA=0052E9E8
+c3_at 0xd9e0, 1, pop ebx ; VA=0052E9E9
+c3_at 0xd9e1, 1, ret ; VA=0052E9EA
+opaque 0xd9e2, 0x12ddeb, 0x1
+c3_at 0xd9e3, 3, mov eax, dword [byte eax + 4] ; VA=0052E9EC
+c3_at 0xd9e6, 3, mov eax, dword [byte eax + 0xc] ; VA=0052E9EF
+c3_at 0xd9e9, 1, ret ; VA=0052E9F2
+opaque 0xd9ea, 0x12ddf3, 0x1
+c3_at 0xd9eb, 1, push ebp ; VA=0052E9F4
+c3_at 0xd9ec, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052E9F5
+c3_at 0xd9ee, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052E9F7
+c3_at 0xd9f0, 2, je short 0x52ea03 ; VA=0052E9F9
+c3_at 0xd9f2, 3, add esp, strict byte -0x10 ; VA=0052E9FB
+c3_at 0xd9f5, 5, call near 0x4048ec ; VA=0052E9FE
+c3_at 0xd9fa, 3, mov dword [byte eax + 0x10], ecx ; VA=0052EA03
+c3_at 0xd9fd, 3, mov ecx, dword [byte ebp + 0xc] ; VA=0052EA06
+c3_at 0xda00, 3, mov dword [byte eax + 0x14], ecx ; VA=0052EA09
+c3_at 0xda03, 3, mov ecx, dword [byte ebp + 8] ; VA=0052EA0C
+c3_at 0xda06, 3, mov dword [byte eax + 0x18], ecx ; VA=0052EA0F
+c3_at 0xda09, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052EA12
+c3_at 0xda0b, 2, je short 0x52ea25 ; VA=0052EA14
+c3_at 0xda0d, 5, call near 0x404944 ; VA=0052EA16
+c3_at 0xda12, 7, pop dword fs:[dword 0] ; VA=0052EA1B
+c3_at 0xda19, 3, add esp, strict byte 0xc ; VA=0052EA22
+c3_at 0xda1c, 1, pop ebp ; VA=0052EA25
+c3_at 0xda1d, 3, ret 8 ; VA=0052EA26
+opaque 0xda20, 0x12de29, 0x2b
+c3_at 0xda4b, 1, push ebp ; VA=0052EA54
+c3_at 0xda4c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052EA55
+c3_at 0xda4e, 3, add esp, strict byte -0x48 ; VA=0052EA57
+c3_at 0xda51, 1, push ebx ; VA=0052EA5A
+c3_at 0xda52, 1, push esi ; VA=0052EA5B
+c3_at 0xda53, 1, push edi ; VA=0052EA5C
+c3_at 0xda54, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052EA5D
+c3_at 0xda56, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052EA5F
+c3_at 0xda58, 3, lea ebx, [byte ebp - 0x39] ; VA=0052EA61
+c3_at 0xda5b, 4, mov byte [byte ebp - 0x3a], strict byte 0 ; VA=0052EA64
+c3_at 0xda5f, 3, mov eax, dword [byte edi + 0x10] ; VA=0052EA68
+c3_at 0xda62, 6, mov edx, dword [dword 0x51cab0] ; VA=0052EA6B
+c3_at 0xda68, 5, call near 0x40470c ; VA=0052EA71
+c3_at 0xda6d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EA76
+c3_at 0xda6f, 2, jne short 0x52ea83 ; VA=0052EA78
+c3_at 0xda71, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052EA7A
+c3_at 0xda75, 5, jmp near 0x52ed0b ; VA=0052EA7E
+c3_at 0xda7a, 3, mov eax, dword [byte edi + 0x10] ; VA=0052EA83
+c3_at 0xda7d, 6, mov edx, dword [dword 0x51cab0] ; VA=0052EA86
+c3_at 0xda83, 5, call near 0x404730 ; VA=0052EA8C
+c3_at 0xda88, 3, mov dword [byte ebp - 0x44], eax ; VA=0052EA91
+c3_at 0xda8b, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052EA94
+c3_at 0xda8e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EA97
+c3_at 0xda90, 5, call near 0x52c76c ; VA=0052EA99
+c3_at 0xda95, 3, mov eax, dword [byte edi + 8] ; VA=0052EA9E
+c3_at 0xda98, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052EAA1
+c3_at 0xda9a, 2, je short 0x52eab2 ; VA=0052EAA3
+c3_at 0xda9c, 3, imul eax, eax, strict byte 0x39 ; VA=0052EAA5
+c3_at 0xda9f, 3, mov edx, dword [byte edi + 4] ; VA=0052EAA8
+c3_at 0xdaa2, 5, cmp byte [byte edx + eax - 1], strict byte 1 ; VA=0052EAAB
+c3_at 0xdaa7, 2, je short 0x52eac6 ; VA=0052EAB0
+c3_at 0xdaa9, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0052EAB2
+c3_at 0xdaab, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052EAB4
+c3_at 0xdaae, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EAB7
+c3_at 0xdab0, 5, call near 0x52b00c ; VA=0052EAB9
+c3_at 0xdab5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EABE
+c3_at 0xdab7, 6, je near 0x52ed0b ; VA=0052EAC0
+c3_at 0xdabd, 7, cmp byte [dword 0x8f6134], strict byte 0 ; VA=0052EAC6
+c3_at 0xdac4, 2, je short 0x52eae7 ; VA=0052EACD
+c3_at 0xdac6, 2, push strict byte 0 ; VA=0052EACF
+c3_at 0xdac8, 2, push strict byte 0 ; VA=0052EAD1
+c3_at 0xdaca, 2, mov cl, strict byte 1 ; VA=0052EAD3
+c3_at 0xdacc, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052EAD5
+c3_at 0xdacf, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EAD8
+c3_at 0xdad1, 5, call near 0x52ad2c ; VA=0052EADA
+c3_at 0xdad6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EADF
+c3_at 0xdad8, 6, je near 0x52ed0b ; VA=0052EAE1
+c3_at 0xdade, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EAE7
+c3_at 0xdae0, 5, call near 0x5290bc ; VA=0052EAE9
+c3_at 0xdae5, 2, mov dl, strict byte 1 ; VA=0052EAEE
+c3_at 0xdae7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EAF0
+c3_at 0xdae9, 5, call near 0x51b584 ; VA=0052EAF2
+c3_at 0xdaee, 4, mov byte [byte ebx + 1], strict byte 3 ; VA=0052EAF7
+c3_at 0xdaf2, 4, mov byte [byte ebx + 2], strict byte 1 ; VA=0052EAFB
+c3_at 0xdaf6, 4, mov byte [byte ebx + 3], strict byte 5 ; VA=0052EAFF
+c3_at 0xdafa, 3, lea eax, [byte ebx + 0x19] ; VA=0052EB03
+c3_at 0xdafd, 1, push eax ; VA=0052EB06
+c3_at 0xdafe, 5, call near 0x522100 ; VA=0052EB07
+c3_at 0xdb03, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052EB0C
+c3_at 0xdb05, 5, mov edx, strict dword 0x52ed20 ; VA=0052EB0E
+c3_at 0xdb0a, 5, call near 0x52260c ; VA=0052EB13
+c3_at 0xdb0f, 3, mov dword [byte ebx + 0x34], eax ; VA=0052EB18
+c3_at 0xdb12, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052EB1B
+c3_at 0xdb14, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EB1D
+c3_at 0xdb16, 5, call near 0x529208 ; VA=0052EB1F
+c3_at 0xdb1b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EB24
+c3_at 0xdb1d, 6, je near 0x52ed0b ; VA=0052EB26
+c3_at 0xdb23, 2, mov dl, strict byte 1 ; VA=0052EB2C
+c3_at 0xdb25, 3, lea eax, [byte ebx + 0x19] ; VA=0052EB2E
+c3_at 0xdb28, 5, call near 0x51b584 ; VA=0052EB31
+c3_at 0xdb2d, 4, mov byte [byte ebx + 0x1a], strict byte 3 ; VA=0052EB36
+c3_at 0xdb31, 4, mov byte [byte ebx + 0x1b], strict byte 1 ; VA=0052EB3A
+c3_at 0xdb35, 4, mov byte [byte ebx + 0x1c], strict byte 4 ; VA=0052EB3E
+c3_at 0xdb39, 3, lea eax, [byte ebx + 0x19] ; VA=0052EB42
+c3_at 0xdb3c, 1, push eax ; VA=0052EB45
+c3_at 0xdb3d, 5, call near 0x522100 ; VA=0052EB46
+c3_at 0xdb42, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052EB4B
+c3_at 0xdb44, 5, mov edx, strict dword 0x52ed30 ; VA=0052EB4D
+c3_at 0xdb49, 5, call near 0x52260c ; VA=0052EB52
+c3_at 0xdb4e, 3, mov dword [byte ebx + 0x34], eax ; VA=0052EB57
+c3_at 0xdb51, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052EB5A
+c3_at 0xdb53, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EB5C
+c3_at 0xdb55, 5, call near 0x529208 ; VA=0052EB5E
+c3_at 0xdb5a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EB63
+c3_at 0xdb5c, 6, je near 0x52ed0b ; VA=0052EB65
+c3_at 0xdb62, 1, push esi ; VA=0052EB6B
+c3_at 0xdb63, 1, push edi ; VA=0052EB6C
+c3_at 0xdb64, 3, lea esi, [byte ebx + 0x19] ; VA=0052EB6D
+c3_at 0xdb67, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052EB70
+c3_at 0xdb69, 5, mov ecx, strict dword 6 ; VA=0052EB72
+c3_at 0xdb6e, 2, db 0xf3,0xa5 ; VA=0052EB77 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xdb70, 1, db 0xa4 ; VA=0052EB79 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xdb71, 1, pop edi ; VA=0052EB7A
+c3_at 0xdb72, 1, pop esi ; VA=0052EB7B
+c3_at 0xdb73, 2, mov dl, strict byte 3 ; VA=0052EB7C
+c3_at 0xdb75, 3, lea eax, [byte ebx + 0x19] ; VA=0052EB7E
+c3_at 0xdb78, 5, call near 0x51b584 ; VA=0052EB81
+c3_at 0xdb7d, 4, mov byte [byte ebx + 0x1a], strict byte 3 ; VA=0052EB86
+c3_at 0xdb81, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052EB8A
+c3_at 0xdb84, 3, mov dword [byte ebx + 0x2d], eax ; VA=0052EB8D
+c3_at 0xdb87, 4, mov byte [byte ebx + 0x31], strict byte 8 ; VA=0052EB90
+c3_at 0xdb8b, 3, lea eax, [byte ebx + 0x19] ; VA=0052EB94
+c3_at 0xdb8e, 1, push eax ; VA=0052EB97
+c3_at 0xdb8f, 5, call near 0x522100 ; VA=0052EB98
+c3_at 0xdb94, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052EB9D
+c3_at 0xdb96, 5, mov edx, strict dword 0x52ed40 ; VA=0052EB9F
+c3_at 0xdb9b, 5, call near 0x52260c ; VA=0052EBA4
+c3_at 0xdba0, 3, mov dword [byte ebx + 0x34], eax ; VA=0052EBA9
+c3_at 0xdba3, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052EBAC
+c3_at 0xdba5, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EBAE
+c3_at 0xdba7, 5, call near 0x529208 ; VA=0052EBB0
+c3_at 0xdbac, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EBB5
+c3_at 0xdbae, 6, je near 0x52ed0b ; VA=0052EBB7
+c3_at 0xdbb4, 3, mov eax, dword [byte edi + 8] ; VA=0052EBBD
+c3_at 0xdbb7, 1, dec eax ; VA=0052EBC0
+c3_at 0xdbb8, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052EBC1
+c3_at 0xdbba, 6, jl near 0x52ed07 ; VA=0052EBC3
+c3_at 0xdbc0, 1, inc eax ; VA=0052EBC9
+c3_at 0xdbc1, 3, mov dword [byte ebp - 0x48], eax ; VA=0052EBCA
+c3_at 0xdbc4, 7, mov dword [byte ebp - 0x40], strict dword 0 ; VA=0052EBCD
+c3_at 0xdbcb, 4, imul eax, dword [byte ebp - 0x40], strict byte 0x39 ; VA=0052EBD4
+c3_at 0xdbcf, 3, mov edx, dword [byte edi + 4] ; VA=0052EBD8
+c3_at 0xdbd2, 5, cmp byte [byte edx + eax + 0x38], strict byte 1 ; VA=0052EBDB
+c3_at 0xdbd7, 6, jne near 0x52ece7 ; VA=0052EBE0
+c3_at 0xdbdd, 7, cmp byte [dword 0x8f6138], strict byte 0 ; VA=0052EBE6
+c3_at 0xdbe4, 2, je short 0x52ec07 ; VA=0052EBED
+c3_at 0xdbe6, 2, push strict byte 0 ; VA=0052EBEF
+c3_at 0xdbe8, 2, push strict byte 0 ; VA=0052EBF1
+c3_at 0xdbea, 2, mov cl, strict byte 1 ; VA=0052EBF3
+c3_at 0xdbec, 3, mov edx, dword [byte ebp - 0x44] ; VA=0052EBF5
+c3_at 0xdbef, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EBF8
+c3_at 0xdbf1, 5, call near 0x52ad2c ; VA=0052EBFA
+c3_at 0xdbf6, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EBFF
+c3_at 0xdbf8, 6, je near 0x52ed0b ; VA=0052EC01
+c3_at 0xdbfe, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EC07
+c3_at 0xdc00, 5, call near 0x5290bc ; VA=0052EC09
+c3_at 0xdc05, 2, mov dl, strict byte 1 ; VA=0052EC0E
+c3_at 0xdc07, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EC10
+c3_at 0xdc09, 5, call near 0x51b584 ; VA=0052EC12
+c3_at 0xdc0e, 4, mov byte [byte ebx + 1], strict byte 3 ; VA=0052EC17
+c3_at 0xdc12, 4, mov byte [byte ebx + 2], strict byte 1 ; VA=0052EC1B
+c3_at 0xdc16, 4, mov byte [byte ebx + 3], strict byte 4 ; VA=0052EC1F
+c3_at 0xdc1a, 2, mov dl, strict byte 1 ; VA=0052EC23
+c3_at 0xdc1c, 3, lea eax, [byte ebx + 0x19] ; VA=0052EC25
+c3_at 0xdc1f, 5, call near 0x51b584 ; VA=0052EC28
+c3_at 0xdc24, 4, mov byte [byte ebx + 0x1a], strict byte 3 ; VA=0052EC2D
+c3_at 0xdc28, 4, mov byte [byte ebx + 0x1b], strict byte 1 ; VA=0052EC31
+c3_at 0xdc2c, 4, mov byte [byte ebx + 0x1c], strict byte 5 ; VA=0052EC35
+c3_at 0xdc30, 3, lea eax, [byte ebx + 0x19] ; VA=0052EC39
+c3_at 0xdc33, 1, push eax ; VA=0052EC3C
+c3_at 0xdc34, 5, call near 0x522100 ; VA=0052EC3D
+c3_at 0xdc39, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052EC42
+c3_at 0xdc3b, 5, mov edx, strict dword 0x52ed30 ; VA=0052EC44
+c3_at 0xdc40, 5, call near 0x52260c ; VA=0052EC49
+c3_at 0xdc45, 3, mov dword [byte ebx + 0x34], eax ; VA=0052EC4E
+c3_at 0xdc48, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052EC51
+c3_at 0xdc4a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EC53
+c3_at 0xdc4c, 5, call near 0x529208 ; VA=0052EC55
+c3_at 0xdc51, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EC5A
+c3_at 0xdc53, 6, je near 0x52ed0b ; VA=0052EC5C
+c3_at 0xdc59, 1, push esi ; VA=0052EC62
+c3_at 0xdc5a, 1, push edi ; VA=0052EC63
+c3_at 0xdc5b, 3, lea esi, [byte ebx + 0x19] ; VA=0052EC64
+c3_at 0xdc5e, 2, c3rr 0x8b, edi, ebx ; mov edi, ebx ; VA=0052EC67
+c3_at 0xdc60, 5, mov ecx, strict dword 6 ; VA=0052EC69
+c3_at 0xdc65, 2, db 0xf3,0xa5 ; VA=0052EC6E OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xdc67, 1, db 0xa4 ; VA=0052EC70 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xdc68, 1, pop edi ; VA=0052EC71
+c3_at 0xdc69, 1, pop esi ; VA=0052EC72
+c3_at 0xdc6a, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052EC73
+c3_at 0xdc6c, 3, lea eax, [byte ebx + 0x19] ; VA=0052EC75
+c3_at 0xdc6f, 5, call near 0x51b584 ; VA=0052EC78
+c3_at 0xdc74, 3, lea eax, [byte ebx + 0x19] ; VA=0052EC7D
+c3_at 0xdc77, 1, push eax ; VA=0052EC80
+c3_at 0xdc78, 5, call near 0x522100 ; VA=0052EC81
+c3_at 0xdc7d, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052EC86
+c3_at 0xdc7f, 5, mov edx, strict dword 0x52ed50 ; VA=0052EC88
+c3_at 0xdc84, 5, call near 0x52260c ; VA=0052EC8D
+c3_at 0xdc89, 3, mov dword [byte ebx + 0x34], eax ; VA=0052EC92
+c3_at 0xdc8c, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052EC95
+c3_at 0xdc8e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EC97
+c3_at 0xdc90, 5, call near 0x529208 ; VA=0052EC99
+c3_at 0xdc95, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EC9E
+c3_at 0xdc97, 2, je short 0x52ed0b ; VA=0052ECA0
+c3_at 0xdc99, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052ECA2
+c3_at 0xdc9b, 5, call near 0x5290bc ; VA=0052ECA4
+c3_at 0xdca0, 2, mov dl, strict byte 3 ; VA=0052ECA9
+c3_at 0xdca2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052ECAB
+c3_at 0xdca4, 5, call near 0x51b584 ; VA=0052ECAD
+c3_at 0xdca9, 4, mov byte [byte ebx + 1], strict byte 2 ; VA=0052ECB2
+c3_at 0xdcad, 3, mov eax, dword [byte ebp - 0x44] ; VA=0052ECB6
+c3_at 0xdcb0, 3, mov dword [byte ebx + 0x14], eax ; VA=0052ECB9
+c3_at 0xdcb3, 4, mov byte [byte ebx + 0x18], strict byte 9 ; VA=0052ECBC
+c3_at 0xdcb7, 3, lea eax, [byte ebx + 0x19] ; VA=0052ECC0
+c3_at 0xdcba, 1, push eax ; VA=0052ECC3
+c3_at 0xdcbb, 5, call near 0x522100 ; VA=0052ECC4
+c3_at 0xdcc0, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052ECC9
+c3_at 0xdcc2, 5, mov edx, strict dword 0x52ed5c ; VA=0052ECCB
+c3_at 0xdcc7, 5, call near 0x52260c ; VA=0052ECD0
+c3_at 0xdccc, 3, mov dword [byte ebx + 0x34], eax ; VA=0052ECD5
+c3_at 0xdccf, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052ECD8
+c3_at 0xdcd1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ECDA
+c3_at 0xdcd3, 5, call near 0x529208 ; VA=0052ECDC
+c3_at 0xdcd8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ECE1
+c3_at 0xdcda, 2, je short 0x52ed0b ; VA=0052ECE3
+c3_at 0xdcdc, 2, jmp short 0x52ecfb ; VA=0052ECE5
+c3_at 0xdcde, 4, imul eax, dword [byte ebp - 0x40], strict byte 0x39 ; VA=0052ECE7
+c3_at 0xdce2, 3, mov edx, dword [byte edi + 4] ; VA=0052ECEB
+c3_at 0xdce5, 2, c3rr 0x03, edx, eax ; add edx, eax ; VA=0052ECEE
+c3_at 0xdce7, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052ECF0
+c3_at 0xdce9, 5, call near 0x529208 ; VA=0052ECF2
+c3_at 0xdcee, 2, c3rr 0x84, al, al ; test al, al ; VA=0052ECF7
+c3_at 0xdcf0, 2, je short 0x52ed0b ; VA=0052ECF9
+c3_at 0xdcf2, 3, inc dword [byte ebp - 0x40] ; VA=0052ECFB
+c3_at 0xdcf5, 3, dec dword [byte ebp - 0x48] ; VA=0052ECFE
+c3_at 0xdcf8, 6, jne near 0x52ebd4 ; VA=0052ED01
+c3_at 0xdcfe, 4, mov byte [byte ebp - 0x3a], strict byte 1 ; VA=0052ED07
+c3_at 0xdd02, 3, mov al, byte [byte ebp - 0x3a] ; VA=0052ED0B
+c3_at 0xdd05, 1, pop edi ; VA=0052ED0E
+c3_at 0xdd06, 1, pop esi ; VA=0052ED0F
+c3_at 0xdd07, 1, pop ebx ; VA=0052ED10
+c3_at 0xdd08, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052ED11
+c3_at 0xdd0a, 1, pop ebp ; VA=0052ED13
+c3_at 0xdd0b, 1, ret ; VA=0052ED14
+opaque 0xdd0c, 0x12e115, 0x4b
+c3_at 0xdd57, 2, mov al, strict byte 1 ; VA=0052ED60
+c3_at 0xdd59, 1, ret ; VA=0052ED62
+opaque 0xdd5a, 0x12e163, 0x1
+c3_at 0xdd5b, 1, push ebp ; VA=0052ED64
+c3_at 0xdd5c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052ED65
+c3_at 0xdd5e, 3, add esp, strict byte -0xc ; VA=0052ED67
+c3_at 0xdd61, 1, push ebx ; VA=0052ED6A
+c3_at 0xdd62, 1, push esi ; VA=0052ED6B
+c3_at 0xdd63, 1, push edi ; VA=0052ED6C
+c3_at 0xdd64, 3, mov dword [byte ebp - 4], edx ; VA=0052ED6D
+c3_at 0xdd67, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052ED70
+c3_at 0xdd69, 3, mov eax, dword [byte ebp - 4] ; VA=0052ED72
+c3_at 0xdd6c, 5, call near 0x51f980 ; VA=0052ED75
+c3_at 0xdd71, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052ED7A
+c3_at 0xdd73, 1, dec ebx ; VA=0052ED7C
+c3_at 0xdd74, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052ED7D
+c3_at 0xdd76, 2, jl short 0x52edb6 ; VA=0052ED7F
+c3_at 0xdd78, 1, inc ebx ; VA=0052ED81
+c3_at 0xdd79, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052ED82
+c3_at 0xdd7b, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052ED84
+c3_at 0xdd7d, 3, mov eax, dword [byte ebp - 4] ; VA=0052ED86
+c3_at 0xdd80, 5, call near 0x51f958 ; VA=0052ED89
+c3_at 0xdd85, 3, mov dword [byte ebp - 0xc], eax ; VA=0052ED8E
+c3_at 0xdd88, 3, mov eax, dword [byte ebp - 0xc] ; VA=0052ED91
+c3_at 0xdd8b, 2, mov edx, dword [eax] ; VA=0052ED94
+c3_at 0xdd8d, 3, call dword [byte edx + 8] ; VA=0052ED96
+c3_at 0xdd90, 3, add eax, strict byte 4 ; VA=0052ED99
+c3_at 0xdd93, 1, dec eax ; VA=0052ED9C
+c3_at 0xdd94, 3, and eax, strict byte 0xfffffffc ; VA=0052ED9D
+c3_at 0xdd97, 2, add dword [edi], eax ; VA=0052EDA0
+c3_at 0xdd99, 2, mov edx, dword [edi] ; VA=0052EDA2
+c3_at 0xdd9b, 2, neg edx ; VA=0052EDA4
+c3_at 0xdd9d, 3, mov eax, dword [byte ebp - 0xc] ; VA=0052EDA6
+c3_at 0xdda0, 2, mov ecx, dword [eax] ; VA=0052EDA9
+c3_at 0xdda2, 3, call dword [byte ecx + 0x14] ; VA=0052EDAB
+c3_at 0xdda5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EDAE
+c3_at 0xdda7, 2, je short 0x52ede4 ; VA=0052EDB0
+c3_at 0xdda9, 1, inc esi ; VA=0052EDB2
+c3_at 0xddaa, 1, dec ebx ; VA=0052EDB3
+c3_at 0xddab, 2, jne short 0x52ed84 ; VA=0052EDB4
+c3_at 0xddad, 3, mov eax, dword [byte ebp - 4] ; VA=0052EDB6
+c3_at 0xddb0, 5, call near 0x51cc94 ; VA=0052EDB9
+c3_at 0xddb5, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052EDBE
+c3_at 0xddb7, 1, dec ebx ; VA=0052EDC0
+c3_at 0xddb8, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0052EDC1
+c3_at 0xddba, 2, jl short 0x52ede4 ; VA=0052EDC3
+c3_at 0xddbc, 1, inc ebx ; VA=0052EDC5
+c3_at 0xddbd, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052EDC6
+c3_at 0xddbf, 3, mov eax, dword [byte ebp + 8] ; VA=0052EDC8
+c3_at 0xddc2, 1, push eax ; VA=0052EDCB
+c3_at 0xddc3, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052EDCC
+c3_at 0xddc5, 3, mov eax, dword [byte ebp - 4] ; VA=0052EDCE
+c3_at 0xddc8, 5, call near 0x51cc80 ; VA=0052EDD1
+c3_at 0xddcd, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052EDD6
+c3_at 0xddcf, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EDD8
+c3_at 0xddd1, 5, call near 0x52ed64 ; VA=0052EDDA
+c3_at 0xddd6, 1, pop ecx ; VA=0052EDDF
+c3_at 0xddd7, 1, inc esi ; VA=0052EDE0
+c3_at 0xddd8, 1, dec ebx ; VA=0052EDE1
+c3_at 0xddd9, 2, jne short 0x52edc8 ; VA=0052EDE2
+c3_at 0xdddb, 3, mov al, byte [byte ebp - 5] ; VA=0052EDE4
+c3_at 0xddde, 1, pop edi ; VA=0052EDE7
+c3_at 0xdddf, 1, pop esi ; VA=0052EDE8
+c3_at 0xdde0, 1, pop ebx ; VA=0052EDE9
+c3_at 0xdde1, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=0052EDEA
+c3_at 0xdde3, 1, pop ebp ; VA=0052EDEC
+c3_at 0xdde4, 1, ret ; VA=0052EDED
+opaque 0xdde5, 0x12e1ee, 0x2
+c3_at 0xdde7, 1, push ebp ; VA=0052EDF0
+c3_at 0xdde8, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052EDF1
+c3_at 0xddea, 1, push ebx ; VA=0052EDF3
+c3_at 0xddeb, 1, push esi ; VA=0052EDF4
+c3_at 0xddec, 1, push edi ; VA=0052EDF5
+c3_at 0xdded, 3, add esp, strict byte -8 ; VA=0052EDF6
+c3_at 0xddf0, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052EDF9
+c3_at 0xddf2, 4, mov byte [esp], strict byte 0 ; VA=0052EDFB
+c3_at 0xddf6, 3, mov esi, dword [byte ebx + 0x10] ; VA=0052EDFF
+c3_at 0xddf9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EE02
+c3_at 0xddfb, 6, mov edx, dword [dword 0x51cab0] ; VA=0052EE04
+c3_at 0xde01, 5, call near 0x40470c ; VA=0052EE0A
+c3_at 0xde06, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EE0F
+c3_at 0xde08, 2, jne short 0x52ee1c ; VA=0052EE11
+c3_at 0xde0a, 4, mov byte [esp], strict byte 1 ; VA=0052EE13
+c3_at 0xde0e, 5, jmp near 0x52ef22 ; VA=0052EE17
+c3_at 0xde13, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052EE1C
+c3_at 0xde15, 6, mov edx, dword [dword 0x51cab0] ; VA=0052EE1E
+c3_at 0xde1b, 5, call near 0x404730 ; VA=0052EE24
+c3_at 0xde20, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052EE29
+c3_at 0xde22, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052EE2B
+c3_at 0xde24, 4, mov dword [byte esp + 4], eax ; VA=0052EE2D
+c3_at 0xde28, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EE31
+c3_at 0xde2a, 5, call near 0x51f980 ; VA=0052EE33
+c3_at 0xde2f, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052EE38
+c3_at 0xde31, 1, dec esi ; VA=0052EE3A
+c3_at 0xde32, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052EE3B
+c3_at 0xde34, 2, jl short 0x52ee78 ; VA=0052EE3D
+c3_at 0xde36, 1, inc esi ; VA=0052EE3F
+c3_at 0xde37, 2, c3rr 0x33, ebp, ebp ; xor ebp, ebp ; VA=0052EE40
+c3_at 0xde39, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052EE42
+c3_at 0xde3b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EE44
+c3_at 0xde3d, 5, call near 0x51f958 ; VA=0052EE46
+c3_at 0xde42, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052EE4B
+c3_at 0xde44, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EE4D
+c3_at 0xde46, 2, mov edx, dword [eax] ; VA=0052EE4F
+c3_at 0xde48, 3, call dword [byte edx + 8] ; VA=0052EE51
+c3_at 0xde4b, 3, add eax, strict byte 4 ; VA=0052EE54
+c3_at 0xde4e, 1, dec eax ; VA=0052EE57
+c3_at 0xde4f, 3, and eax, strict byte 0xfffffffc ; VA=0052EE58
+c3_at 0xde52, 4, add dword [byte esp + 4], eax ; VA=0052EE5B
+c3_at 0xde56, 4, mov edx, dword [byte esp + 4] ; VA=0052EE5F
+c3_at 0xde5a, 2, neg edx ; VA=0052EE63
+c3_at 0xde5c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EE65
+c3_at 0xde5e, 2, mov ecx, dword [eax] ; VA=0052EE67
+c3_at 0xde60, 3, call dword [byte ecx + 0x14] ; VA=0052EE69
+c3_at 0xde63, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EE6C
+c3_at 0xde65, 6, je near 0x52ef22 ; VA=0052EE6E
+c3_at 0xde6b, 1, inc ebp ; VA=0052EE74
+c3_at 0xde6c, 1, dec esi ; VA=0052EE75
+c3_at 0xde6d, 2, jne short 0x52ee42 ; VA=0052EE76
+c3_at 0xde6f, 1, push ebp ; VA=0052EE78
+c3_at 0xde70, 3, mov edx, dword [byte edi + 0x64] ; VA=0052EE79
+c3_at 0xde73, 4, lea eax, [byte esp + 8] ; VA=0052EE7C
+c3_at 0xde77, 5, call near 0x52ed64 ; VA=0052EE80
+c3_at 0xde7c, 1, pop ecx ; VA=0052EE85
+c3_at 0xde7d, 4, mov edx, dword [byte esp + 4] ; VA=0052EE86
+c3_at 0xde81, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EE8A
+c3_at 0xde83, 5, call near 0x51d480 ; VA=0052EE8C
+c3_at 0xde88, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EE91
+c3_at 0xde8a, 2, mov edx, dword [eax] ; VA=0052EE93
+c3_at 0xde8c, 3, call dword [byte edx + 4] ; VA=0052EE95
+c3_at 0xde8f, 4, mov dword [byte esp + 4], eax ; VA=0052EE98
+c3_at 0xde93, 3, mov eax, dword [byte edi + 0x3c] ; VA=0052EE9C
+c3_at 0xde96, 5, call near 0x51f2a8 ; VA=0052EE9F
+c3_at 0xde9b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EEA4
+c3_at 0xde9d, 2, jne short 0x52eec0 ; VA=0052EEA6
+c3_at 0xde9f, 3, mov eax, dword [byte edi + 0x3c] ; VA=0052EEA8
+c3_at 0xdea2, 5, call near 0x51f32c ; VA=0052EEAB
+c3_at 0xdea7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EEB0
+c3_at 0xdea9, 2, jne short 0x52eec0 ; VA=0052EEB2
+c3_at 0xdeab, 3, mov eax, dword [byte edi + 0x3c] ; VA=0052EEB4
+c3_at 0xdeae, 5, call near 0x51f36c ; VA=0052EEB7
+c3_at 0xdeb3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EEBC
+c3_at 0xdeb5, 2, je short 0x52eec4 ; VA=0052EEBE
+c3_at 0xdeb7, 4, inc dword [byte esp + 4] ; VA=0052EEC0
+c3_at 0xdebb, 4, mov eax, dword [byte esp + 4] ; VA=0052EEC4
+c3_at 0xdebf, 3, shl eax, strict byte 2 ; VA=0052EEC8
+c3_at 0xdec2, 4, mov dword [byte esp + 4], eax ; VA=0052EECB
+c3_at 0xdec6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EECF
+c3_at 0xdec8, 5, call near 0x520f94 ; VA=0052EED1
+c3_at 0xdecd, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052EED6
+c3_at 0xdecf, 1, dec esi ; VA=0052EED8
+c3_at 0xded0, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0052EED9
+c3_at 0xded2, 2, jl short 0x52ef13 ; VA=0052EEDB
+c3_at 0xded4, 1, inc esi ; VA=0052EEDD
+c3_at 0xded5, 2, c3rr 0x33, ebp, ebp ; xor ebp, ebp ; VA=0052EEDE
+c3_at 0xded7, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052EEE0
+c3_at 0xded9, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EEE2
+c3_at 0xdedb, 5, call near 0x520f58 ; VA=0052EEE4
+c3_at 0xdee0, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052EEE9
+c3_at 0xdee2, 4, mov edx, dword [byte esp + 4] ; VA=0052EEEB
+c3_at 0xdee6, 3, add edx, strict byte 8 ; VA=0052EEEF
+c3_at 0xdee9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EEF2
+c3_at 0xdeeb, 2, mov ecx, dword [eax] ; VA=0052EEF4
+c3_at 0xdeed, 3, call dword [byte ecx + 0x14] ; VA=0052EEF6
+c3_at 0xdef0, 2, c3rr 0x84, al, al ; test al, al ; VA=0052EEF9
+c3_at 0xdef2, 2, je short 0x52ef22 ; VA=0052EEFB
+c3_at 0xdef4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052EEFD
+c3_at 0xdef6, 2, mov edx, dword [eax] ; VA=0052EEFF
+c3_at 0xdef8, 3, call dword [byte edx + 8] ; VA=0052EF01
+c3_at 0xdefb, 3, add eax, strict byte 4 ; VA=0052EF04
+c3_at 0xdefe, 1, dec eax ; VA=0052EF07
+c3_at 0xdeff, 3, and eax, strict byte 0xfffffffc ; VA=0052EF08
+c3_at 0xdf02, 4, add dword [byte esp + 4], eax ; VA=0052EF0B
+c3_at 0xdf06, 1, inc ebp ; VA=0052EF0F
+c3_at 0xdf07, 1, dec esi ; VA=0052EF10
+c3_at 0xdf08, 2, jne short 0x52eee0 ; VA=0052EF11
+c3_at 0xdf0a, 4, mov edx, dword [byte esp + 4] ; VA=0052EF13
+c3_at 0xdf0e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052EF17
+c3_at 0xdf10, 5, call near 0x51d47c ; VA=0052EF19
+c3_at 0xdf15, 4, mov byte [esp], strict byte 1 ; VA=0052EF1E
+c3_at 0xdf19, 3, mov al, byte [esp] ; VA=0052EF22
+c3_at 0xdf1c, 1, pop ecx ; VA=0052EF25
+c3_at 0xdf1d, 1, pop edx ; VA=0052EF26
+c3_at 0xdf1e, 1, pop edi ; VA=0052EF27
+c3_at 0xdf1f, 1, pop esi ; VA=0052EF28
+c3_at 0xdf20, 1, pop ebx ; VA=0052EF29
+c3_at 0xdf21, 1, pop ebp ; VA=0052EF2A
+c3_at 0xdf22, 1, ret ; VA=0052EF2B
+c3_at 0xdf23, 3, mov eax, dword [byte eax + 0x10] ; VA=0052EF2C
+c3_at 0xdf26, 2, mov edx, dword [eax] ; VA=0052EF2F
+c3_at 0xdf28, 3, call dword [byte edx + 0x20] ; VA=0052EF31
+c3_at 0xdf2b, 2, mov al, strict byte 1 ; VA=0052EF34
+c3_at 0xdf2d, 1, ret ; VA=0052EF36
+opaque 0xdf2e, 0x12e337, 0x1
+c3_at 0xdf2f, 3, mov eax, dword [byte eax + 0x10] ; VA=0052EF38
+c3_at 0xdf32, 2, mov edx, dword [eax] ; VA=0052EF3B
+c3_at 0xdf34, 3, call dword [byte edx + 0x50] ; VA=0052EF3D
+c3_at 0xdf37, 1, ret ; VA=0052EF40
+opaque 0xdf38, 0x12e341, 0x73
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtSelfPtr
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtIntfTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtAutoTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtInitTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtTypeInfo
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtFieldTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtMethodTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtDynamicTable
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtClassName
+opaque 0xdfcf, 0x12e3d8, 0x4
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtParent
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtSafeCallException
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtAfterConstruction
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtBeforeDestruction
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtDispatch
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtDefaultHandler
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtNewInstance
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtFreeInstance
+    dd C3_class_TDSCompileLoopInfo_52f000_vmtDestroy
+    dw D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52f000
+    dd D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52f000
+    dd D7_reflect_TDSCompileLoopInfo_2e_init_5b__2d_1_5d__2e_count_52f000
+    dd D7_reflect_TDSCompileLoopInfo_2e_init_5b_0_5d__2e_type_2d_cell_52f000
+    dd D7_reflect_TDSCompileLoopInfo_2e_init_5b_0_5d__2e_field_2d_offset_52f000
+opaque 0xe009, 0x12e412, 0x16
+    dd C3_class_TDSCompileProgInfo_52f074_vmtSelfPtr
+    dd C3_class_TDSCompileProgInfo_52f074_vmtIntfTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtAutoTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtInitTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtTypeInfo
+    dd C3_class_TDSCompileProgInfo_52f074_vmtFieldTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtMethodTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtDynamicTable
+    dd C3_class_TDSCompileProgInfo_52f074_vmtClassName
+opaque 0xe043, 0x12e44c, 0x4
+    dd C3_class_TDSCompileProgInfo_52f074_vmtParent
+    dd C3_class_TDSCompileProgInfo_52f074_vmtSafeCallException
+    dd C3_class_TDSCompileProgInfo_52f074_vmtAfterConstruction
+    dd C3_class_TDSCompileProgInfo_52f074_vmtBeforeDestruction
+    dd C3_class_TDSCompileProgInfo_52f074_vmtDispatch
+    dd C3_class_TDSCompileProgInfo_52f074_vmtDefaultHandler
+    dd C3_class_TDSCompileProgInfo_52f074_vmtNewInstance
+    dd C3_class_TDSCompileProgInfo_52f074_vmtFreeInstance
+    dd C3_class_TDSCompileProgInfo_52f074_vmtDestroy
+    dd C3v_TDSCompileProgInfo_52f074_slot0
+    db 18, "TDSCompileProgInfo" ; D7_reflect_TDSCompileProgInfo_2e_class_5b__2d_1_5d__2e_name_52f074
+opaque 0xe082, 0x12e48b, 0x1
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtSelfPtr
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtIntfTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtAutoTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtInitTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtTypeInfo
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtFieldTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtMethodTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtDynamicTable
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtClassName
+opaque 0xe0a7, 0x12e4b0, 0x4
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtParent
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtSafeCallException
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtAfterConstruction
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtBeforeDestruction
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtDispatch
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtDefaultHandler
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtNewInstance
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtFreeInstance
+    dd C3_class_TDSCompilerFuncCall_52f0d8_vmtDestroy
+    dd C3v_TDSCompilerFuncCall_52f0d8_slot0
+    db 19, "TDSCompilerFuncCall" ; D7_reflect_TDSCompilerFuncCall_2e_class_5b__2d_1_5d__2e_name_52f0d8
+opaque 0xe0e7, 0x12e4f0, 0x24
+    dd C3_class_TDSVarsList_52f160_vmtSelfPtr
+    dd C3_class_TDSVarsList_52f160_vmtIntfTable
+    dd C3_class_TDSVarsList_52f160_vmtAutoTable
+    dd C3_class_TDSVarsList_52f160_vmtInitTable
+    dd C3_class_TDSVarsList_52f160_vmtTypeInfo
+    dd C3_class_TDSVarsList_52f160_vmtFieldTable
+    dd C3_class_TDSVarsList_52f160_vmtMethodTable
+    dd C3_class_TDSVarsList_52f160_vmtDynamicTable
+    dd C3_class_TDSVarsList_52f160_vmtClassName
+opaque 0xe12f, 0x12e538, 0x4
+    dd C3_class_TDSVarsList_52f160_vmtParent
+    dd C3_class_TDSVarsList_52f160_vmtSafeCallException
+    dd C3_class_TDSVarsList_52f160_vmtAfterConstruction
+    dd C3_class_TDSVarsList_52f160_vmtBeforeDestruction
+    dd C3_class_TDSVarsList_52f160_vmtDispatch
+    dd C3_class_TDSVarsList_52f160_vmtDefaultHandler
+    dd C3_class_TDSVarsList_52f160_vmtNewInstance
+    dd C3_class_TDSVarsList_52f160_vmtFreeInstance
+    dd C3_class_TDSVarsList_52f160_vmtDestroy
+    dw D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_kind_2d_and_2d_empty_2d_name_52f160
+    dd D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_unused_2d_record_2d_size_52f160
+    dd D7_reflect_TDSVarsList_2e_init_5b__2d_1_5d__2e_count_52f160
+opaque 0xe161, 0x12e56a, 0x16
+    dd C3_class_TDSCompiler_52f1cc_vmtSelfPtr
+    dd C3_class_TDSCompiler_52f1cc_vmtIntfTable
+    dd C3_class_TDSCompiler_52f1cc_vmtAutoTable
+    dd C3_class_TDSCompiler_52f1cc_vmtInitTable
+    dd C3_class_TDSCompiler_52f1cc_vmtTypeInfo
+    dd C3_class_TDSCompiler_52f1cc_vmtFieldTable
+    dd C3_class_TDSCompiler_52f1cc_vmtMethodTable
+    dd C3_class_TDSCompiler_52f1cc_vmtDynamicTable
+    dd C3_class_TDSCompiler_52f1cc_vmtClassName
+opaque 0xe19b, 0x12e5a4, 0x4
+    dd C3_class_TDSCompiler_52f1cc_vmtParent
+    dd C3_class_TDSCompiler_52f1cc_vmtSafeCallException
+    dd C3_class_TDSCompiler_52f1cc_vmtAfterConstruction
+    dd C3_class_TDSCompiler_52f1cc_vmtBeforeDestruction
+    dd C3_class_TDSCompiler_52f1cc_vmtDispatch
+    dd C3_class_TDSCompiler_52f1cc_vmtDefaultHandler
+    dd C3_class_TDSCompiler_52f1cc_vmtNewInstance
+    dd C3_class_TDSCompiler_52f1cc_vmtFreeInstance
+    dd C3_class_TDSCompiler_52f1cc_vmtDestroy
+opaque 0xe1c3, 0x12e5cc, 0x28
+    db 11, "TDSCompiler" ; D7_reflect_TDSCompiler_2e_class_5b__2d_1_5d__2e_name_52f1cc
+c3_at 0xe1f7, 1, push ebx ; VA=0052F200
+c3_at 0xe1f8, 1, push esi ; VA=0052F201
+c3_at 0xe1f9, 1, push edi ; VA=0052F202
+c3_at 0xe1fa, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=0052F203
+c3_at 0xe1fc, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052F205
+c3_at 0xe1fe, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F207
+c3_at 0xe200, 3, mov eax, dword [byte ebx + 4] ; VA=0052F209
+c3_at 0xe203, 5, call near 0x406b7c ; VA=0052F20C
+c3_at 0xe208, 3, cmp eax, dword [byte ebx + 8] ; VA=0052F211
+c3_at 0xe20b, 2, jg short 0x52f235 ; VA=0052F214
+c3_at 0xe20d, 3, mov eax, dword [byte ebx + 8] ; VA=0052F216
+c3_at 0xe210, 5, add eax, strict dword 0x80 ; VA=0052F219
+c3_at 0xe215, 1, push eax ; VA=0052F21E
+c3_at 0xe216, 3, lea eax, [byte ebx + 4] ; VA=0052F21F
+c3_at 0xe219, 5, mov ecx, strict dword 1 ; VA=0052F222
+c3_at 0xe21e, 6, mov edx, dword [dword 0x52f0f0] ; VA=0052F227
+c3_at 0xe224, 5, call near 0x406d50 ; VA=0052F22D
+c3_at 0xe229, 3, add esp, strict byte 4 ; VA=0052F232
+c3_at 0xe22c, 3, mov eax, dword [byte ebx + 8] ; VA=0052F235
+c3_at 0xe22f, 3, lea eax, [eax + eax*2] ; VA=0052F238
+c3_at 0xe232, 3, mov edx, dword [byte ebx + 4] ; VA=0052F23B
+c3_at 0xe235, 3, mov dword [edx + eax*4], esi ; VA=0052F23E
+c3_at 0xe238, 3, mov eax, dword [byte ebx + 8] ; VA=0052F241
+c3_at 0xe23b, 3, lea eax, [eax + eax*2] ; VA=0052F244
+c3_at 0xe23e, 3, mov edx, dword [byte ebx + 4] ; VA=0052F247
+c3_at 0xe241, 4, mov dword [byte edx + eax*4 + 4], edi ; VA=0052F24A
+c3_at 0xe245, 3, mov eax, dword [byte ebx + 8] ; VA=0052F24E
+c3_at 0xe248, 3, lea eax, [eax + eax*2] ; VA=0052F251
+c3_at 0xe24b, 3, mov edx, dword [byte ebx + 4] ; VA=0052F254
+c3_at 0xe24e, 3, mov ecx, dword [byte ebx + 0xc] ; VA=0052F257
+c3_at 0xe251, 4, mov dword [byte edx + eax*4 + 8], ecx ; VA=0052F25A
+c3_at 0xe255, 3, inc dword [byte ebx + 8] ; VA=0052F25E
+c3_at 0xe258, 1, pop edi ; VA=0052F261
+c3_at 0xe259, 1, pop esi ; VA=0052F262
+c3_at 0xe25a, 1, pop ebx ; VA=0052F263
+c3_at 0xe25b, 1, ret ; VA=0052F264
+opaque 0xe25c, 0x12e665, 0x3
+c3_at 0xe25f, 3, inc dword [byte eax + 0xc] ; VA=0052F268
+c3_at 0xe262, 1, ret ; VA=0052F26B
+c3_at 0xe263, 2, jmp short 0x52f280 ; VA=0052F26C
+c3_at 0xe265, 3, lea edx, [edx + edx*2] ; VA=0052F26E
+c3_at 0xe268, 3, mov ecx, dword [byte eax + 4] ; VA=0052F271
+c3_at 0xe26b, 4, mov edx, dword [byte ecx + edx*4 - 4] ; VA=0052F274
+c3_at 0xe26f, 3, cmp edx, dword [byte eax + 0xc] ; VA=0052F278
+c3_at 0xe272, 2, jl short 0x52f287 ; VA=0052F27B
+c3_at 0xe274, 3, dec dword [byte eax + 8] ; VA=0052F27D
+c3_at 0xe277, 3, mov edx, dword [byte eax + 8] ; VA=0052F280
+c3_at 0xe27a, 2, c3rr 0x85, edx, edx ; test edx, edx ; VA=0052F283
+c3_at 0xe27c, 2, jg short 0x52f26e ; VA=0052F285
+c3_at 0xe27e, 3, dec dword [byte eax + 0xc] ; VA=0052F287
+c3_at 0xe281, 1, ret ; VA=0052F28A
+opaque 0xe282, 0x12e68b, 0x1
+c3_at 0xe283, 1, push ebx ; VA=0052F28C
+c3_at 0xe284, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052F28D
+c3_at 0xe286, 3, lea edx, [edx + edx*2] ; VA=0052F28F
+c3_at 0xe289, 3, mov eax, dword [byte eax + 4] ; VA=0052F292
+c3_at 0xe28c, 3, mov ecx, dword [eax + edx*4] ; VA=0052F295
+c3_at 0xe28f, 2, mov dword [ebx], ecx ; VA=0052F298
+c3_at 0xe291, 4, mov ecx, dword [byte eax + edx*4 + 4] ; VA=0052F29A
+c3_at 0xe295, 3, mov dword [byte ebx + 4], ecx ; VA=0052F29E
+c3_at 0xe298, 4, mov ecx, dword [byte eax + edx*4 + 8] ; VA=0052F2A1
+c3_at 0xe29c, 3, mov dword [byte ebx + 8], ecx ; VA=0052F2A5
+c3_at 0xe29f, 1, pop ebx ; VA=0052F2A8
+c3_at 0xe2a0, 1, ret ; VA=0052F2A9
+opaque 0xe2a1, 0x12e6aa, 0x2
+c3_at 0xe2a3, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052F2AC
+c3_at 0xe2a5, 3, mov dword [byte eax + 8], edx ; VA=0052F2AE
+c3_at 0xe2a8, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052F2B1
+c3_at 0xe2aa, 3, mov dword [byte eax + 0xc], edx ; VA=0052F2B3
+c3_at 0xe2ad, 1, ret ; VA=0052F2B6
+opaque 0xe2ae, 0x12e6b7, 0x1
+c3_at 0xe2af, 1, push ebx ; VA=0052F2B8
+c3_at 0xe2b0, 1, push esi ; VA=0052F2B9
+c3_at 0xe2b1, 1, push edi ; VA=0052F2BA
+c3_at 0xe2b2, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052F2BB
+c3_at 0xe2b4, 2, je short 0x52f2c7 ; VA=0052F2BD
+c3_at 0xe2b6, 3, add esp, strict byte -0x10 ; VA=0052F2BF
+c3_at 0xe2b9, 5, call near 0x4048ec ; VA=0052F2C2
+c3_at 0xe2be, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=0052F2C7
+c3_at 0xe2c0, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052F2C9
+c3_at 0xe2c2, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052F2CB
+c3_at 0xe2c4, 2, mov dl, strict byte 1 ; VA=0052F2CD
+c3_at 0xe2c6, 5, mov eax, dword [dword 0x517114] ; VA=0052F2CF
+c3_at 0xe2cb, 5, call near 0x5172c4 ; VA=0052F2D4
+c3_at 0xe2d0, 3, mov dword [byte edi + 4], eax ; VA=0052F2D9
+c3_at 0xe2d3, 2, mov dl, strict byte 1 ; VA=0052F2DC
+c3_at 0xe2d5, 5, mov eax, dword [dword 0x517114] ; VA=0052F2DE
+c3_at 0xe2da, 5, call near 0x5172c4 ; VA=0052F2E3
+c3_at 0xe2df, 3, mov dword [byte edi + 8], eax ; VA=0052F2E8
+c3_at 0xe2e2, 3, mov dword [byte edi + 0xc], esi ; VA=0052F2EB
+c3_at 0xe2e5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F2EE
+c3_at 0xe2e7, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052F2F0
+c3_at 0xe2e9, 2, je short 0x52f303 ; VA=0052F2F2
+c3_at 0xe2eb, 5, call near 0x404944 ; VA=0052F2F4
+c3_at 0xe2f0, 7, pop dword fs:[dword 0] ; VA=0052F2F9
+c3_at 0xe2f7, 3, add esp, strict byte 0xc ; VA=0052F300
+c3_at 0xe2fa, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F303
+c3_at 0xe2fc, 1, pop edi ; VA=0052F305
+c3_at 0xe2fd, 1, pop esi ; VA=0052F306
+c3_at 0xe2fe, 1, pop ebx ; VA=0052F307
+c3_at 0xe2ff, 1, ret ; VA=0052F308
+opaque 0xe300, 0x12e709, 0x3b
+c3_at 0xe33b, 1, push ebx ; VA=0052F344
+c3_at 0xe33c, 1, push esi ; VA=0052F345
+c3_at 0xe33d, 1, push edi ; VA=0052F346
+c3_at 0xe33e, 1, push ebp ; VA=0052F347
+c3_at 0xe33f, 2, c3rr 0x8b, ebp, edx ; mov ebp, edx ; VA=0052F348
+c3_at 0xe341, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0052F34A
+c3_at 0xe343, 2, c3rr 0x85, ebp, ebp ; test ebp, ebp ; VA=0052F34C
+c3_at 0xe345, 2, je short 0x52f37c ; VA=0052F34E
+c3_at 0xe347, 3, mov eax, dword [byte edi + 4] ; VA=0052F350
+c3_at 0xe34a, 3, mov ebx, dword [byte eax + 0xc] ; VA=0052F353
+c3_at 0xe34d, 1, dec ebx ; VA=0052F356
+c3_at 0xe34e, 3, cmp ebx, strict byte 0 ; VA=0052F357
+c3_at 0xe351, 2, jl short 0x52f37c ; VA=0052F35A
+c3_at 0xe353, 3, mov eax, dword [byte edi + 4] ; VA=0052F35C
+c3_at 0xe356, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052F35F
+c3_at 0xe358, 5, call near 0x89df30 ; VA=0052F361
+c3_at 0xe35d, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F366
+c3_at 0xe35f, 3, mov eax, dword [byte esi + 0xc] ; VA=0052F368
+c3_at 0xe362, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052F36B
+c3_at 0xe364, 5, call near 0x40be30 ; VA=0052F36D
+c3_at 0xe369, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F372
+c3_at 0xe36b, 2, jne short 0x52f37e ; VA=0052F374
+c3_at 0xe36d, 1, dec ebx ; VA=0052F376
+c3_at 0xe36e, 3, cmp ebx, strict byte -1 ; VA=0052F377
+c3_at 0xe371, 2, jne short 0x52f35c ; VA=0052F37A
+c3_at 0xe373, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052F37C
+c3_at 0xe375, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F37E
+c3_at 0xe377, 1, pop ebp ; VA=0052F380
+c3_at 0xe378, 1, pop edi ; VA=0052F381
+c3_at 0xe379, 1, pop esi ; VA=0052F382
+c3_at 0xe37a, 1, pop ebx ; VA=0052F383
+c3_at 0xe37b, 1, ret ; VA=0052F384
+opaque 0xe37c, 0x12e785, 0x3
+c3_at 0xe37f, 1, push ebp ; VA=0052F388
+c3_at 0xe380, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052F389
+c3_at 0xe382, 1, push ebx ; VA=0052F38B
+c3_at 0xe383, 1, push esi ; VA=0052F38C
+c3_at 0xe384, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052F38D
+c3_at 0xe386, 2, je short 0x52f399 ; VA=0052F38F
+c3_at 0xe388, 3, add esp, strict byte -0x10 ; VA=0052F391
+c3_at 0xe38b, 5, call near 0x4048ec ; VA=0052F394
+c3_at 0xe390, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052F399
+c3_at 0xe392, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F39B
+c3_at 0xe394, 3, mov dword [byte esi + 4], ecx ; VA=0052F39D
+c3_at 0xe397, 3, mov eax, dword [byte ebp + 8] ; VA=0052F3A0
+c3_at 0xe39a, 3, mov dword [byte esi + 0xc], eax ; VA=0052F3A3
+c3_at 0xe39d, 2, mov dl, strict byte 1 ; VA=0052F3A6
+c3_at 0xe39f, 5, mov eax, dword [dword 0x517114] ; VA=0052F3A8
+c3_at 0xe3a4, 5, call near 0x5172c4 ; VA=0052F3AD
+c3_at 0xe3a9, 3, mov dword [byte esi + 8], eax ; VA=0052F3B2
+c3_at 0xe3ac, 7, mov dword [byte esi + 0x10], strict dword 0xffffffff ; VA=0052F3B5
+c3_at 0xe3b3, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F3BC
+c3_at 0xe3b5, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052F3BE
+c3_at 0xe3b7, 2, je short 0x52f3d1 ; VA=0052F3C0
+c3_at 0xe3b9, 5, call near 0x404944 ; VA=0052F3C2
+c3_at 0xe3be, 7, pop dword fs:[dword 0] ; VA=0052F3C7
+c3_at 0xe3c5, 3, add esp, strict byte 0xc ; VA=0052F3CE
+c3_at 0xe3c8, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F3D1
+c3_at 0xe3ca, 1, pop esi ; VA=0052F3D3
+c3_at 0xe3cb, 1, pop ebx ; VA=0052F3D4
+c3_at 0xe3cc, 1, pop ebp ; VA=0052F3D5
+c3_at 0xe3cd, 3, ret 4 ; VA=0052F3D6
+opaque 0xe3d0, 0x12e7d9, 0x33
+c3_at 0xe403, 3, mov edx, dword [byte eax + 0x10] ; VA=0052F40C
+c3_at 0xe406, 3, mov eax, dword [byte eax + 4] ; VA=0052F40F
+c3_at 0xe409, 5, call near 0x520f58 ; VA=0052F412
+c3_at 0xe40e, 1, ret ; VA=0052F417
+c3_at 0xe40f, 1, push ebx ; VA=0052F418
+c3_at 0xe410, 1, push esi ; VA=0052F419
+c3_at 0xe411, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=0052F41A
+c3_at 0xe413, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F41C
+c3_at 0xe415, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052F41E
+c3_at 0xe417, 3, mov eax, dword [byte ebx + 8] ; VA=0052F420
+c3_at 0xe41a, 5, call near 0x89df30 ; VA=0052F423
+c3_at 0xe41f, 1, pop esi ; VA=0052F428
+c3_at 0xe420, 1, pop ebx ; VA=0052F429
+c3_at 0xe421, 1, ret ; VA=0052F42A
+opaque 0xe422, 0x12e82b, 0x1
+c3_at 0xe423, 1, push ebx ; VA=0052F42C
+c3_at 0xe424, 1, push esi ; VA=0052F42D
+c3_at 0xe425, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F42E
+c3_at 0xe427, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0052F430
+c3_at 0xe429, 3, mov eax, dword [byte ebx + 4] ; VA=0052F432
+c3_at 0xe42c, 5, call near 0x520f94 ; VA=0052F435
+c3_at 0xe431, 3, cmp eax, dword [byte ebx + 0x10] ; VA=0052F43A
+c3_at 0xe434, 2, jle short 0x52f468 ; VA=0052F43D
+c3_at 0xe436, 3, mov eax, dword [byte ebx + 4] ; VA=0052F43F
+c3_at 0xe439, 5, call near 0x520f94 ; VA=0052F442
+c3_at 0xe43e, 1, dec eax ; VA=0052F447
+c3_at 0xe43f, 3, cmp eax, dword [byte ebx + 0x10] ; VA=0052F448
+c3_at 0xe442, 2, jle short 0x52f465 ; VA=0052F44B
+c3_at 0xe444, 2, mov dl, strict byte 1 ; VA=0052F44D
+c3_at 0xe446, 5, mov eax, dword [dword 0x528f28] ; VA=0052F44F
+c3_at 0xe44b, 5, call near 0x5290e0 ; VA=0052F454
+c3_at 0xe450, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F459
+c3_at 0xe452, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052F45B
+c3_at 0xe454, 3, mov eax, dword [byte ebx + 8] ; VA=0052F45D
+c3_at 0xe457, 5, call near 0x89dd90 ; VA=0052F460
+c3_at 0xe45c, 3, inc dword [byte ebx + 0x10] ; VA=0052F465
+c3_at 0xe45f, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F468
+c3_at 0xe461, 1, pop esi ; VA=0052F46A
+c3_at 0xe462, 1, pop ebx ; VA=0052F46B
+c3_at 0xe463, 1, ret ; VA=0052F46C
+opaque 0xe464, 0x12e86d, 0x67
+c3_at 0xe4cb, 1, push ebp ; VA=0052F4D4
+c3_at 0xe4cc, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052F4D5
+c3_at 0xe4ce, 1, push ebx ; VA=0052F4D7
+c3_at 0xe4cf, 1, push esi ; VA=0052F4D8
+c3_at 0xe4d0, 2, c3rr 0x84, dl, dl ; test dl, dl ; VA=0052F4D9
+c3_at 0xe4d2, 2, je short 0x52f4e5 ; VA=0052F4DB
+c3_at 0xe4d4, 3, add esp, strict byte -0x10 ; VA=0052F4DD
+c3_at 0xe4d7, 5, call near 0x4048ec ; VA=0052F4E0
+c3_at 0xe4dc, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052F4E5
+c3_at 0xe4de, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F4E7
+c3_at 0xe4e0, 3, mov eax, dword [byte ebp + 0xc] ; VA=0052F4E9
+c3_at 0xe4e3, 1, push eax ; VA=0052F4EC
+c3_at 0xe4e4, 3, mov eax, dword [byte ebp + 8] ; VA=0052F4ED
+c3_at 0xe4e7, 1, push eax ; VA=0052F4F0
+c3_at 0xe4e8, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=0052F4F1
+c3_at 0xe4ea, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F4F3
+c3_at 0xe4ec, 5, call near 0x51facc ; VA=0052F4F5
+c3_at 0xe4f1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F4FA
+c3_at 0xe4f3, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=0052F4FC
+c3_at 0xe4f5, 2, je short 0x52f50f ; VA=0052F4FE
+c3_at 0xe4f7, 5, call near 0x404944 ; VA=0052F500
+c3_at 0xe4fc, 7, pop dword fs:[dword 0] ; VA=0052F505
+c3_at 0xe503, 3, add esp, strict byte 0xc ; VA=0052F50C
+c3_at 0xe506, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F50F
+c3_at 0xe508, 1, pop esi ; VA=0052F511
+c3_at 0xe509, 1, pop ebx ; VA=0052F512
+c3_at 0xe50a, 1, pop ebp ; VA=0052F513
+c3_at 0xe50b, 3, ret 8 ; VA=0052F514
+opaque 0xe50e, 0x12e917, 0x39
+c3_at 0xe547, 3, mov edx, dword [byte eax + 0x1c] ; VA=0052F550
+c3_at 0xe54a, 2, c3rr 0x85, edx, edx ; test edx, edx ; VA=0052F553
+c3_at 0xe54c, 2, jne short 0x52f55a ; VA=0052F555
+c3_at 0xe54e, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F557
+c3_at 0xe550, 1, ret ; VA=0052F559
+c3_at 0xe551, 3, mov eax, dword [byte edx + 0x10] ; VA=0052F55A
+c3_at 0xe554, 1, ret ; VA=0052F55D
+opaque 0xe555, 0x12e95e, 0x2
+c3_at 0xe557, 1, push ebx ; VA=0052F560
+c3_at 0xe558, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F561
+c3_at 0xe55a, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F563
+c3_at 0xe55c, 5, call near 0x52f550 ; VA=0052F565
+c3_at 0xe561, 6, mov edx, dword [dword 0x51cab0] ; VA=0052F56A
+c3_at 0xe567, 5, call near 0x40470c ; VA=0052F570
+c3_at 0xe56c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F575
+c3_at 0xe56e, 2, je short 0x52f582 ; VA=0052F577
+c3_at 0xe570, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F579
+c3_at 0xe572, 5, call near 0x52f550 ; VA=0052F57B
+c3_at 0xe577, 1, pop ebx ; VA=0052F580
+c3_at 0xe578, 1, ret ; VA=0052F581
+c3_at 0xe579, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F582
+c3_at 0xe57b, 1, pop ebx ; VA=0052F584
+c3_at 0xe57c, 1, ret ; VA=0052F585
+opaque 0xe57d, 0x12e986, 0x2
+c3_at 0xe57f, 1, push ebx ; VA=0052F588
+c3_at 0xe580, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F589
+c3_at 0xe582, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F58B
+c3_at 0xe584, 5, call near 0x52f550 ; VA=0052F58D
+c3_at 0xe589, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F592
+c3_at 0xe58b, 2, jne short 0x52f59a ; VA=0052F594
+c3_at 0xe58d, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F596
+c3_at 0xe58f, 1, pop ebx ; VA=0052F598
+c3_at 0xe590, 1, ret ; VA=0052F599
+c3_at 0xe591, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F59A
+c3_at 0xe593, 5, call near 0x52f550 ; VA=0052F59C
+c3_at 0xe598, 3, mov eax, dword [byte eax + 0x48] ; VA=0052F5A1
+c3_at 0xe59b, 1, pop ebx ; VA=0052F5A4
+c3_at 0xe59c, 1, ret ; VA=0052F5A5
+opaque 0xe59d, 0x12e9a6, 0x2
+c3_at 0xe59f, 1, push ebx ; VA=0052F5A8
+c3_at 0xe5a0, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0052F5A9
+c3_at 0xe5a2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F5AB
+c3_at 0xe5a4, 5, call near 0x52f560 ; VA=0052F5AD
+c3_at 0xe5a9, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F5B2
+c3_at 0xe5ab, 2, je short 0x52f5bc ; VA=0052F5B4
+c3_at 0xe5ad, 4, cmp dword [byte ebx + 0x20], strict byte 0 ; VA=0052F5B6
+c3_at 0xe5b1, 2, jne short 0x52f5c0 ; VA=0052F5BA
+c3_at 0xe5b3, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F5BC
+c3_at 0xe5b5, 1, pop ebx ; VA=0052F5BE
+c3_at 0xe5b6, 1, ret ; VA=0052F5BF
+c3_at 0xe5b7, 2, mov al, strict byte 1 ; VA=0052F5C0
+c3_at 0xe5b9, 1, pop ebx ; VA=0052F5C2
+c3_at 0xe5ba, 1, ret ; VA=0052F5C3
+c3_at 0xe5bb, 2, mov al, strict byte 1 ; VA=0052F5C4
+c3_at 0xe5bd, 1, ret ; VA=0052F5C6
+opaque 0xe5be, 0x12e9c7, 0x1
+c3_at 0xe5bf, 1, push ebx ; VA=0052F5C8
+c3_at 0xe5c0, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=0052F5C9
+c3_at 0xe5c2, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F5CB
+c3_at 0xe5c4, 5, mov edx, strict dword 0x52f5e4 ; VA=0052F5CD
+c3_at 0xe5c9, 5, call near 0x405454 ; VA=0052F5D2
+c3_at 0xe5ce, 1, pop ebx ; VA=0052F5D7
+c3_at 0xe5cf, 1, ret ; VA=0052F5D8
+opaque 0xe5d0, 0x12e9d9, 0x6b
+c3_at 0xe63b, 1, push ebp ; VA=0052F644
+c3_at 0xe63c, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052F645
+c3_at 0xe63e, 1, push ecx ; VA=0052F647
+c3_at 0xe63f, 1, push ebx ; VA=0052F648
+c3_at 0xe640, 1, push esi ; VA=0052F649
+c3_at 0xe641, 3, mov dword [byte ebp - 4], ecx ; VA=0052F64A
+c3_at 0xe644, 3, or esi, strict byte 0xffffffff ; VA=0052F64D
+c3_at 0xe647, 3, mov eax, dword [byte ebp + 8] ; VA=0052F650
+c3_at 0xe64a, 6, mov dword [eax], strict dword 0xffffffff ; VA=0052F653
+c3_at 0xe650, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F659
+c3_at 0xe652, 2, jmp short 0x52f693 ; VA=0052F65B
+c3_at 0xe654, 3, imul ecx, eax, strict byte 0x39 ; VA=0052F65D
+c3_at 0xe657, 3, mov ebx, dword [byte edx + 4] ; VA=0052F660
+c3_at 0xe65a, 4, mov bl, byte [byte ebx + ecx + 0x38] ; VA=0052F663
+c3_at 0xe65e, 3, cmp bl, strict byte 4 ; VA=0052F667
+c3_at 0xe661, 2, jne short 0x52f66f ; VA=0052F66A
+c3_at 0xe663, 1, inc esi ; VA=0052F66C
+c3_at 0xe664, 2, jmp short 0x52f692 ; VA=0052F66D
+c3_at 0xe666, 3, cmp bl, strict byte 5 ; VA=0052F66F
+c3_at 0xe669, 2, jne short 0x52f677 ; VA=0052F672
+c3_at 0xe66b, 1, dec esi ; VA=0052F674
+c3_at 0xe66c, 2, jmp short 0x52f692 ; VA=0052F675
+c3_at 0xe66e, 3, cmp bl, strict byte 2 ; VA=0052F677
+c3_at 0xe671, 2, jne short 0x52f692 ; VA=0052F67A
+c3_at 0xe673, 3, imul ecx, eax, strict byte 0x39 ; VA=0052F67C
+c3_at 0xe676, 3, mov ebx, dword [byte edx + 4] ; VA=0052F67F
+c3_at 0xe679, 4, mov ecx, dword [byte ebx + ecx + 0x14] ; VA=0052F682
+c3_at 0xe67d, 3, cmp ecx, dword [byte ebp - 4] ; VA=0052F686
+c3_at 0xe680, 2, jne short 0x52f692 ; VA=0052F689
+c3_at 0xe682, 3, mov edx, dword [byte ebp + 8] ; VA=0052F68B
+c3_at 0xe685, 2, mov dword [edx], eax ; VA=0052F68E
+c3_at 0xe687, 2, jmp short 0x52f69b ; VA=0052F690
+c3_at 0xe689, 1, inc eax ; VA=0052F692
+c3_at 0xe68a, 3, cmp eax, dword [byte edx + 8] ; VA=0052F693
+c3_at 0xe68d, 2, jl short 0x52f65d ; VA=0052F696
+c3_at 0xe68f, 3, or esi, strict byte 0xffffffff ; VA=0052F698
+c3_at 0xe692, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F69B
+c3_at 0xe694, 1, pop esi ; VA=0052F69D
+c3_at 0xe695, 1, pop ebx ; VA=0052F69E
+c3_at 0xe696, 1, pop ecx ; VA=0052F69F
+c3_at 0xe697, 1, pop ebp ; VA=0052F6A0
+c3_at 0xe698, 3, ret 4 ; VA=0052F6A1
+c3_at 0xe69b, 1, push ebx ; VA=0052F6A4
+c3_at 0xe69c, 1, push esi ; VA=0052F6A5
+c3_at 0xe69d, 1, push edi ; VA=0052F6A6
+c3_at 0xe69e, 1, push ebp ; VA=0052F6A7
+c3_at 0xe69f, 3, add esp, strict byte -0x10 ; VA=0052F6A8
+c3_at 0xe6a2, 3, mov dword [esp], ecx ; VA=0052F6AB
+c3_at 0xe6a5, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052F6AE
+c3_at 0xe6a7, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F6B0
+c3_at 0xe6a9, 5, mov byte [byte esp + 4], strict byte 0 ; VA=0052F6B2
+c3_at 0xe6ae, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F6B7
+c3_at 0xe6b1, 5, call near 0x5202ec ; VA=0052F6BA
+c3_at 0xe6b6, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F6BF
+c3_at 0xe6b8, 2, jne short 0x52f6d2 ; VA=0052F6C1
+c3_at 0xe6ba, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F6C3
+c3_at 0xe6bc, 5, call near 0x51f3f4 ; VA=0052F6C5
+c3_at 0xe6c1, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F6CA
+c3_at 0xe6c3, 6, je near 0x52f82b ; VA=0052F6CC
+c3_at 0xe6c9, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F6D2
+c3_at 0xe6cc, 5, call near 0x5202ec ; VA=0052F6D5
+c3_at 0xe6d1, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F6DA
+c3_at 0xe6d3, 2, je short 0x52f708 ; VA=0052F6DC
+c3_at 0xe6d5, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F6DE
+c3_at 0xe6d8, 5, call near 0x5202ec ; VA=0052F6E1
+c3_at 0xe6dd, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F6E6
+c3_at 0xe6df, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052F6E8
+c3_at 0xe6e1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F6EA
+c3_at 0xe6e3, 5, call near 0x5304f8 ; VA=0052F6EC
+c3_at 0xe6e8, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F6F1
+c3_at 0xe6ea, 6, je near 0x52f95e ; VA=0052F6F3
+c3_at 0xe6f0, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F6F9
+c3_at 0xe6f2, 5, call near 0x53066c ; VA=0052F6FB
+c3_at 0xe6f7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F700
+c3_at 0xe6f9, 6, je near 0x52f95e ; VA=0052F702
+c3_at 0xe6ff, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F708
+c3_at 0xe701, 5, call near 0x51f3f4 ; VA=0052F70A
+c3_at 0xe706, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F70F
+c3_at 0xe708, 6, je near 0x52f807 ; VA=0052F711
+c3_at 0xe70e, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F717
+c3_at 0xe711, 5, call near 0x51f980 ; VA=0052F71A
+c3_at 0xe716, 1, dec eax ; VA=0052F71F
+c3_at 0xe717, 3, cmp eax, strict byte 0 ; VA=0052F720
+c3_at 0xe71a, 6, jl near 0x52f807 ; VA=0052F723
+c3_at 0xe720, 4, mov dword [byte esp + 8], eax ; VA=0052F729
+c3_at 0xe724, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F72D
+c3_at 0xe727, 4, mov edx, dword [byte esp + 8] ; VA=0052F730
+c3_at 0xe72b, 5, call near 0x51f958 ; VA=0052F734
+c3_at 0xe730, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052F739
+c3_at 0xe732, 3, mov ebx, dword [byte ebp + 0x18] ; VA=0052F73B
+c3_at 0xe735, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F73E
+c3_at 0xe737, 5, call near 0x51f2a8 ; VA=0052F740
+c3_at 0xe73c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F745
+c3_at 0xe73e, 2, jne short 0x52f75f ; VA=0052F747
+c3_at 0xe740, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F749
+c3_at 0xe742, 5, call near 0x51f36c ; VA=0052F74B
+c3_at 0xe747, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F750
+c3_at 0xe749, 2, jne short 0x52f75f ; VA=0052F752
+c3_at 0xe74b, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F754
+c3_at 0xe74d, 5, call near 0x5202ec ; VA=0052F756
+c3_at 0xe752, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F75B
+c3_at 0xe754, 2, je short 0x52f7da ; VA=0052F75D
+c3_at 0xe756, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F75F
+c3_at 0xe758, 5, call near 0x52f560 ; VA=0052F761
+c3_at 0xe75d, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F766
+c3_at 0xe75f, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052F768
+c3_at 0xe761, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F76A
+c3_at 0xe764, 5, call near 0x529fd4 ; VA=0052F76D
+c3_at 0xe769, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F772
+c3_at 0xe76b, 6, je near 0x52f95e ; VA=0052F774
+c3_at 0xe771, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F77A
+c3_at 0xe773, 5, call near 0x52f560 ; VA=0052F77C
+c3_at 0xe778, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F781
+c3_at 0xe77a, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052F783
+c3_at 0xe77c, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F785
+c3_at 0xe77f, 5, call near 0x52a074 ; VA=0052F788
+c3_at 0xe784, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F78D
+c3_at 0xe786, 6, je near 0x52f95e ; VA=0052F78F
+c3_at 0xe78c, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052F795
+c3_at 0xe78e, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052F797
+c3_at 0xe790, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F799
+c3_at 0xe792, 5, call near 0x530d0c ; VA=0052F79B
+c3_at 0xe797, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F7A0
+c3_at 0xe799, 6, je near 0x52f95e ; VA=0052F7A2
+c3_at 0xe79f, 3, mov ebp, dword [byte esi + 0x28] ; VA=0052F7A8
+c3_at 0xe7a2, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F7AB
+c3_at 0xe7a4, 5, call near 0x52f560 ; VA=0052F7AD
+c3_at 0xe7a9, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F7B2
+c3_at 0xe7ab, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052F7B4
+c3_at 0xe7ad, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F7B6
+c3_at 0xe7b0, 5, call near 0x52a34c ; VA=0052F7B9
+c3_at 0xe7b5, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F7BE
+c3_at 0xe7b7, 6, je near 0x52f95e ; VA=0052F7C0
+c3_at 0xe7bd, 3, mov ecx, dword [esp] ; VA=0052F7C6
+c3_at 0xe7c0, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052F7C9
+c3_at 0xe7c2, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F7CB
+c3_at 0xe7c4, 5, call near 0x52f6a4 ; VA=0052F7CD
+c3_at 0xe7c9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F7D2
+c3_at 0xe7cb, 6, je near 0x52f95e ; VA=0052F7D4
+c3_at 0xe7d1, 3, mov eax, dword [esp] ; VA=0052F7DA
+c3_at 0xe7d4, 3, cmp byte [eax], strict byte 0 ; VA=0052F7DD
+c3_at 0xe7d7, 2, jne short 0x52f7f1 ; VA=0052F7E0
+c3_at 0xe7d9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F7E2
+c3_at 0xe7db, 5, call near 0x5202f8 ; VA=0052F7E4
+c3_at 0xe7e0, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F7E9
+c3_at 0xe7e2, 2, jne short 0x52f7f1 ; VA=0052F7EB
+c3_at 0xe7e4, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F7ED
+c3_at 0xe7e6, 2, jmp short 0x52f7f3 ; VA=0052F7EF
+c3_at 0xe7e8, 2, mov al, strict byte 1 ; VA=0052F7F1
+c3_at 0xe7ea, 3, mov edx, dword [esp] ; VA=0052F7F3
+c3_at 0xe7ed, 2, mov byte [edx], al ; VA=0052F7F6
+c3_at 0xe7ef, 4, dec dword [byte esp + 8] ; VA=0052F7F8
+c3_at 0xe7f3, 5, cmp dword [byte esp + 8], strict byte -1 ; VA=0052F7FC
+c3_at 0xe7f8, 6, jne near 0x52f72d ; VA=0052F801
+c3_at 0xe7fe, 3, mov eax, dword [esp] ; VA=0052F807
+c3_at 0xe801, 3, cmp byte [eax], strict byte 0 ; VA=0052F80A
+c3_at 0xe804, 2, jne short 0x52f81f ; VA=0052F80D
+c3_at 0xe806, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F80F
+c3_at 0xe809, 5, call near 0x5202f8 ; VA=0052F812
+c3_at 0xe80e, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F817
+c3_at 0xe810, 2, jne short 0x52f81f ; VA=0052F819
+c3_at 0xe812, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F81B
+c3_at 0xe814, 2, jmp short 0x52f821 ; VA=0052F81D
+c3_at 0xe816, 2, mov al, strict byte 1 ; VA=0052F81F
+c3_at 0xe818, 3, mov edx, dword [esp] ; VA=0052F821
+c3_at 0xe81b, 2, mov byte [edx], al ; VA=0052F824
+c3_at 0xe81d, 5, jmp near 0x52f959 ; VA=0052F826
+c3_at 0xe822, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F82B
+c3_at 0xe824, 5, call near 0x51f3c8 ; VA=0052F82D
+c3_at 0xe829, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F832
+c3_at 0xe82b, 6, je near 0x52f93a ; VA=0052F834
+c3_at 0xe831, 3, mov ebx, dword [byte edi + 0x18] ; VA=0052F83A
+c3_at 0xe834, 2, jmp short 0x52f842 ; VA=0052F83D
+c3_at 0xe836, 3, mov ebx, dword [byte ebx + 0x3c] ; VA=0052F83F
+c3_at 0xe839, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F842
+c3_at 0xe83b, 5, call near 0x51f36c ; VA=0052F844
+c3_at 0xe840, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F849
+c3_at 0xe842, 2, jne short 0x52f83f ; VA=0052F84B
+c3_at 0xe844, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F84D
+c3_at 0xe846, 5, call near 0x5202ec ; VA=0052F84F
+c3_at 0xe84b, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F854
+c3_at 0xe84d, 2, jne short 0x52f867 ; VA=0052F856
+c3_at 0xe84f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F858
+c3_at 0xe851, 5, call near 0x51f2a8 ; VA=0052F85A
+c3_at 0xe856, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F85F
+c3_at 0xe858, 6, je near 0x52f91a ; VA=0052F861
+c3_at 0xe85e, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F867
+c3_at 0xe861, 2, mov edx, dword [eax] ; VA=0052F86A
+c3_at 0xe863, 3, call dword [byte edx + 8] ; VA=0052F86C
+c3_at 0xe866, 1, push eax ; VA=0052F86F
+c3_at 0xe867, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F870
+c3_at 0xe869, 2, mov edx, dword [eax] ; VA=0052F872
+c3_at 0xe86b, 3, call dword [byte edx + 8] ; VA=0052F874
+c3_at 0xe86e, 1, pop edx ; VA=0052F877
+c3_at 0xe86f, 1, xchg edx, eax ; VA=0052F878
+c3_at 0xe870, 2, c3rr 0x8b, ecx, edx ; mov ecx, edx ; VA=0052F879
+c3_at 0xe872, 1, cdq ; VA=0052F87B
+c3_at 0xe873, 2, idiv ecx ; VA=0052F87C
+c3_at 0xe875, 4, mov dword [byte esp + 0xc], eax ; VA=0052F87E
+c3_at 0xe879, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F882
+c3_at 0xe87b, 5, call near 0x52f560 ; VA=0052F884
+c3_at 0xe880, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F889
+c3_at 0xe882, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052F88B
+c3_at 0xe884, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F88D
+c3_at 0xe887, 5, call near 0x529fd4 ; VA=0052F890
+c3_at 0xe88c, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F895
+c3_at 0xe88e, 6, je near 0x52f95e ; VA=0052F897
+c3_at 0xe894, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052F89D
+c3_at 0xe896, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052F89F
+c3_at 0xe898, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F8A1
+c3_at 0xe89a, 5, call near 0x530d0c ; VA=0052F8A3
+c3_at 0xe89f, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F8A8
+c3_at 0xe8a1, 6, je near 0x52f95e ; VA=0052F8AA
+c3_at 0xe8a7, 3, mov ebp, dword [byte esi + 0x28] ; VA=0052F8B0
+c3_at 0xe8aa, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F8B3
+c3_at 0xe8ac, 5, call near 0x52f560 ; VA=0052F8B5
+c3_at 0xe8b1, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F8BA
+c3_at 0xe8b3, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052F8BC
+c3_at 0xe8b5, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F8BE
+c3_at 0xe8b8, 5, call near 0x52a34c ; VA=0052F8C1
+c3_at 0xe8bd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F8C6
+c3_at 0xe8bf, 6, je near 0x52f95e ; VA=0052F8C8
+c3_at 0xe8c5, 4, mov edi, dword [byte esp + 0xc] ; VA=0052F8CE
+c3_at 0xe8c9, 1, dec edi ; VA=0052F8D2
+c3_at 0xe8ca, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052F8D3
+c3_at 0xe8cc, 2, jl short 0x52f91a ; VA=0052F8D5
+c3_at 0xe8ce, 1, inc edi ; VA=0052F8D7
+c3_at 0xe8cf, 8, mov dword [byte esp + 8], strict dword 0 ; VA=0052F8D8
+c3_at 0xe8d7, 3, mov ecx, dword [esp] ; VA=0052F8E0
+c3_at 0xe8da, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052F8E3
+c3_at 0xe8dc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F8E5
+c3_at 0xe8de, 5, call near 0x52f6a4 ; VA=0052F8E7
+c3_at 0xe8e3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F8EC
+c3_at 0xe8e5, 2, je short 0x52f95e ; VA=0052F8EE
+c3_at 0xe8e7, 4, mov eax, dword [byte esp + 0xc] ; VA=0052F8F0
+c3_at 0xe8eb, 1, dec eax ; VA=0052F8F4
+c3_at 0xe8ec, 4, cmp eax, dword [byte esp + 8] ; VA=0052F8F5
+c3_at 0xe8f0, 2, jle short 0x52f913 ; VA=0052F8F9
+c3_at 0xe8f2, 1, push ebx ; VA=0052F8FB
+c3_at 0xe8f3, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F8FC
+c3_at 0xe8f5, 5, call near 0x52f560 ; VA=0052F8FE
+c3_at 0xe8fa, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F903
+c3_at 0xe8fc, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052F905
+c3_at 0xe8fe, 3, mov eax, dword [byte esi + 0x20] ; VA=0052F907
+c3_at 0xe901, 5, call near 0x52a3e4 ; VA=0052F90A
+c3_at 0xe906, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F90F
+c3_at 0xe908, 2, je short 0x52f95e ; VA=0052F911
+c3_at 0xe90a, 4, inc dword [byte esp + 8] ; VA=0052F913
+c3_at 0xe90e, 1, dec edi ; VA=0052F917
+c3_at 0xe90f, 2, jne short 0x52f8e0 ; VA=0052F918
+c3_at 0xe911, 3, mov eax, dword [esp] ; VA=0052F91A
+c3_at 0xe914, 3, cmp byte [eax], strict byte 0 ; VA=0052F91D
+c3_at 0xe917, 2, jne short 0x52f931 ; VA=0052F920
+c3_at 0xe919, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052F922
+c3_at 0xe91b, 5, call near 0x5202f8 ; VA=0052F924
+c3_at 0xe920, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F929
+c3_at 0xe922, 2, jne short 0x52f931 ; VA=0052F92B
+c3_at 0xe924, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F92D
+c3_at 0xe926, 2, jmp short 0x52f933 ; VA=0052F92F
+c3_at 0xe928, 2, mov al, strict byte 1 ; VA=0052F931
+c3_at 0xe92a, 3, mov edx, dword [esp] ; VA=0052F933
+c3_at 0xe92d, 2, mov byte [edx], al ; VA=0052F936
+c3_at 0xe92f, 2, jmp short 0x52f959 ; VA=0052F938
+c3_at 0xe931, 3, mov eax, dword [esp] ; VA=0052F93A
+c3_at 0xe934, 3, cmp byte [eax], strict byte 0 ; VA=0052F93D
+c3_at 0xe937, 2, jne short 0x52f952 ; VA=0052F940
+c3_at 0xe939, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F942
+c3_at 0xe93c, 5, call near 0x5202f8 ; VA=0052F945
+c3_at 0xe941, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F94A
+c3_at 0xe943, 2, jne short 0x52f952 ; VA=0052F94C
+c3_at 0xe945, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0052F94E
+c3_at 0xe947, 2, jmp short 0x52f954 ; VA=0052F950
+c3_at 0xe949, 2, mov al, strict byte 1 ; VA=0052F952
+c3_at 0xe94b, 3, mov edx, dword [esp] ; VA=0052F954
+c3_at 0xe94e, 2, mov byte [edx], al ; VA=0052F957
+c3_at 0xe950, 5, mov byte [byte esp + 4], strict byte 1 ; VA=0052F959
+c3_at 0xe955, 4, mov al, byte [byte esp + 4] ; VA=0052F95E
+c3_at 0xe959, 3, add esp, strict byte 0x10 ; VA=0052F962
+c3_at 0xe95c, 1, pop ebp ; VA=0052F965
+c3_at 0xe95d, 1, pop edi ; VA=0052F966
+c3_at 0xe95e, 1, pop esi ; VA=0052F967
+c3_at 0xe95f, 1, pop ebx ; VA=0052F968
+c3_at 0xe960, 1, ret ; VA=0052F969
+opaque 0xe961, 0x12ed6a, 0x2
+c3_at 0xe963, 1, push ebx ; VA=0052F96C
+c3_at 0xe964, 1, push esi ; VA=0052F96D
+c3_at 0xe965, 1, push edi ; VA=0052F96E
+c3_at 0xe966, 1, push ebp ; VA=0052F96F
+c3_at 0xe967, 3, add esp, strict byte -0xc ; VA=0052F970
+c3_at 0xe96a, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052F973
+c3_at 0xe96c, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052F975
+c3_at 0xe96e, 4, mov byte [esp], strict byte 0 ; VA=0052F977
+c3_at 0xe972, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F97B
+c3_at 0xe975, 5, call near 0x5202f8 ; VA=0052F97E
+c3_at 0xe97a, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F983
+c3_at 0xe97c, 2, jne short 0x52f996 ; VA=0052F985
+c3_at 0xe97e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F987
+c3_at 0xe980, 5, call near 0x51f3f4 ; VA=0052F989
+c3_at 0xe985, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F98E
+c3_at 0xe987, 6, je near 0x52faaf ; VA=0052F990
+c3_at 0xe98d, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F996
+c3_at 0xe990, 5, call near 0x5202f8 ; VA=0052F999
+c3_at 0xe995, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052F99E
+c3_at 0xe997, 2, je short 0x52f9cc ; VA=0052F9A0
+c3_at 0xe999, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F9A2
+c3_at 0xe99c, 5, call near 0x5202f8 ; VA=0052F9A5
+c3_at 0xe9a1, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052F9AA
+c3_at 0xe9a3, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052F9AC
+c3_at 0xe9a5, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F9AE
+c3_at 0xe9a7, 5, call near 0x5304f8 ; VA=0052F9B0
+c3_at 0xe9ac, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F9B5
+c3_at 0xe9ae, 6, je near 0x52fba0 ; VA=0052F9B7
+c3_at 0xe9b4, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052F9BD
+c3_at 0xe9b6, 5, call near 0x53066c ; VA=0052F9BF
+c3_at 0xe9bb, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F9C4
+c3_at 0xe9bd, 6, je near 0x52fba0 ; VA=0052F9C6
+c3_at 0xe9c3, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052F9CC
+c3_at 0xe9c5, 5, call near 0x51f3f4 ; VA=0052F9CE
+c3_at 0xe9ca, 2, c3rr 0x84, al, al ; test al, al ; VA=0052F9D3
+c3_at 0xe9cc, 6, je near 0x52fb9c ; VA=0052F9D5
+c3_at 0xe9d2, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F9DB
+c3_at 0xe9d5, 5, call near 0x51f980 ; VA=0052F9DE
+c3_at 0xe9da, 1, dec eax ; VA=0052F9E3
+c3_at 0xe9db, 3, cmp eax, strict byte 0 ; VA=0052F9E4
+c3_at 0xe9de, 6, jl near 0x52fb9c ; VA=0052F9E7
+c3_at 0xe9e4, 4, mov dword [byte esp + 4], eax ; VA=0052F9ED
+c3_at 0xe9e8, 3, mov eax, dword [byte edi + 0x18] ; VA=0052F9F1
+c3_at 0xe9eb, 4, mov edx, dword [byte esp + 4] ; VA=0052F9F4
+c3_at 0xe9ef, 5, call near 0x51f958 ; VA=0052F9F8
+c3_at 0xe9f4, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=0052F9FD
+c3_at 0xe9f6, 3, mov ebx, dword [byte ebp + 0x18] ; VA=0052F9FF
+c3_at 0xe9f9, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FA02
+c3_at 0xe9fb, 5, call near 0x51f2a8 ; VA=0052FA04
+c3_at 0xea00, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA09
+c3_at 0xea02, 2, jne short 0x52fa23 ; VA=0052FA0B
+c3_at 0xea04, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FA0D
+c3_at 0xea06, 5, call near 0x51f36c ; VA=0052FA0F
+c3_at 0xea0b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA14
+c3_at 0xea0d, 2, jne short 0x52fa23 ; VA=0052FA16
+c3_at 0xea0f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FA18
+c3_at 0xea11, 5, call near 0x5202f8 ; VA=0052FA1A
+c3_at 0xea16, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052FA1F
+c3_at 0xea18, 2, je short 0x52fa9b ; VA=0052FA21
+c3_at 0xea1a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FA23
+c3_at 0xea1c, 5, call near 0x52f560 ; VA=0052FA25
+c3_at 0xea21, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FA2A
+c3_at 0xea23, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052FA2C
+c3_at 0xea25, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FA2E
+c3_at 0xea28, 5, call near 0x529fd4 ; VA=0052FA31
+c3_at 0xea2d, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA36
+c3_at 0xea2f, 6, je near 0x52fba0 ; VA=0052FA38
+c3_at 0xea35, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FA3E
+c3_at 0xea37, 5, call near 0x52f560 ; VA=0052FA40
+c3_at 0xea3c, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FA45
+c3_at 0xea3e, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FA47
+c3_at 0xea40, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FA49
+c3_at 0xea43, 5, call near 0x52a074 ; VA=0052FA4C
+c3_at 0xea48, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA51
+c3_at 0xea4a, 6, je near 0x52fba0 ; VA=0052FA53
+c3_at 0xea50, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FA59
+c3_at 0xea52, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052FA5B
+c3_at 0xea54, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FA5D
+c3_at 0xea56, 5, call near 0x530d0c ; VA=0052FA5F
+c3_at 0xea5b, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA64
+c3_at 0xea5d, 6, je near 0x52fba0 ; VA=0052FA66
+c3_at 0xea63, 3, mov ebp, dword [byte esi + 0x28] ; VA=0052FA6C
+c3_at 0xea66, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FA6F
+c3_at 0xea68, 5, call near 0x52f560 ; VA=0052FA71
+c3_at 0xea6d, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FA76
+c3_at 0xea6f, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FA78
+c3_at 0xea71, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FA7A
+c3_at 0xea74, 5, call near 0x52a34c ; VA=0052FA7D
+c3_at 0xea79, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA82
+c3_at 0xea7b, 6, je near 0x52fba0 ; VA=0052FA84
+c3_at 0xea81, 2, c3rr 0x8b, edx, ebp ; mov edx, ebp ; VA=0052FA8A
+c3_at 0xea83, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FA8C
+c3_at 0xea85, 5, call near 0x52f96c ; VA=0052FA8E
+c3_at 0xea8a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FA93
+c3_at 0xea8c, 6, je near 0x52fba0 ; VA=0052FA95
+c3_at 0xea92, 4, dec dword [byte esp + 4] ; VA=0052FA9B
+c3_at 0xea96, 5, cmp dword [byte esp + 4], strict byte -1 ; VA=0052FA9F
+c3_at 0xea9b, 6, jne near 0x52f9f1 ; VA=0052FAA4
+c3_at 0xeaa1, 5, jmp near 0x52fb9c ; VA=0052FAAA
+c3_at 0xeaa6, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FAAF
+c3_at 0xeaa8, 5, call near 0x51f3c8 ; VA=0052FAB1
+c3_at 0xeaad, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FAB6
+c3_at 0xeaaf, 6, je near 0x52fb9c ; VA=0052FAB8
+c3_at 0xeab5, 3, mov ebx, dword [byte edi + 0x18] ; VA=0052FABE
+c3_at 0xeab8, 2, jmp short 0x52fac6 ; VA=0052FAC1
+c3_at 0xeaba, 3, mov ebx, dword [byte ebx + 0x3c] ; VA=0052FAC3
+c3_at 0xeabd, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FAC6
+c3_at 0xeabf, 5, call near 0x51f36c ; VA=0052FAC8
+c3_at 0xeac4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FACD
+c3_at 0xeac6, 2, jne short 0x52fac3 ; VA=0052FACF
+c3_at 0xeac8, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FAD1
+c3_at 0xeaca, 5, call near 0x5202f8 ; VA=0052FAD3
+c3_at 0xeacf, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0052FAD8
+c3_at 0xead1, 6, je near 0x52fb9c ; VA=0052FADA
+c3_at 0xead7, 3, mov eax, dword [byte edi + 0x18] ; VA=0052FAE0
+c3_at 0xeada, 2, mov edx, dword [eax] ; VA=0052FAE3
+c3_at 0xeadc, 3, call dword [byte edx + 8] ; VA=0052FAE5
+c3_at 0xeadf, 1, push eax ; VA=0052FAE8
+c3_at 0xeae0, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FAE9
+c3_at 0xeae2, 2, mov edx, dword [eax] ; VA=0052FAEB
+c3_at 0xeae4, 3, call dword [byte edx + 8] ; VA=0052FAED
+c3_at 0xeae7, 1, pop edx ; VA=0052FAF0
+c3_at 0xeae8, 1, xchg edx, eax ; VA=0052FAF1
+c3_at 0xeae9, 2, c3rr 0x8b, ecx, edx ; mov ecx, edx ; VA=0052FAF2
+c3_at 0xeaeb, 1, cdq ; VA=0052FAF4
+c3_at 0xeaec, 2, idiv ecx ; VA=0052FAF5
+c3_at 0xeaee, 4, mov dword [byte esp + 8], eax ; VA=0052FAF7
+c3_at 0xeaf2, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FAFB
+c3_at 0xeaf4, 5, call near 0x52f560 ; VA=0052FAFD
+c3_at 0xeaf9, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FB02
+c3_at 0xeafb, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052FB04
+c3_at 0xeafd, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FB06
+c3_at 0xeb00, 5, call near 0x529fd4 ; VA=0052FB09
+c3_at 0xeb05, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB0E
+c3_at 0xeb07, 6, je near 0x52fba0 ; VA=0052FB10
+c3_at 0xeb0d, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0052FB16
+c3_at 0xeb0f, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052FB18
+c3_at 0xeb11, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FB1A
+c3_at 0xeb13, 5, call near 0x530d0c ; VA=0052FB1C
+c3_at 0xeb18, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB21
+c3_at 0xeb1a, 2, je short 0x52fba0 ; VA=0052FB23
+c3_at 0xeb1c, 3, mov ebp, dword [byte esi + 0x28] ; VA=0052FB25
+c3_at 0xeb1f, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FB28
+c3_at 0xeb21, 5, call near 0x52f560 ; VA=0052FB2A
+c3_at 0xeb26, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FB2F
+c3_at 0xeb28, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FB31
+c3_at 0xeb2a, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FB33
+c3_at 0xeb2d, 5, call near 0x52a34c ; VA=0052FB36
+c3_at 0xeb32, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB3B
+c3_at 0xeb34, 2, je short 0x52fba0 ; VA=0052FB3D
+c3_at 0xeb36, 4, mov edi, dword [byte esp + 8] ; VA=0052FB3F
+c3_at 0xeb3a, 1, dec edi ; VA=0052FB43
+c3_at 0xeb3b, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=0052FB44
+c3_at 0xeb3d, 2, jl short 0x52fb9c ; VA=0052FB46
+c3_at 0xeb3f, 1, inc edi ; VA=0052FB48
+c3_at 0xeb40, 8, mov dword [byte esp + 4], strict dword 0 ; VA=0052FB49
+c3_at 0xeb48, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FB51
+c3_at 0xeb4a, 5, call near 0x5202f8 ; VA=0052FB53
+c3_at 0xeb4f, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FB58
+c3_at 0xeb51, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FB5A
+c3_at 0xeb53, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FB5C
+c3_at 0xeb55, 5, call near 0x5304f8 ; VA=0052FB5E
+c3_at 0xeb5a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB63
+c3_at 0xeb5c, 2, je short 0x52fba0 ; VA=0052FB65
+c3_at 0xeb5e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FB67
+c3_at 0xeb60, 5, call near 0x53066c ; VA=0052FB69
+c3_at 0xeb65, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB6E
+c3_at 0xeb67, 2, je short 0x52fba0 ; VA=0052FB70
+c3_at 0xeb69, 4, mov eax, dword [byte esp + 8] ; VA=0052FB72
+c3_at 0xeb6d, 1, dec eax ; VA=0052FB76
+c3_at 0xeb6e, 4, cmp eax, dword [byte esp + 4] ; VA=0052FB77
+c3_at 0xeb72, 2, jle short 0x52fb95 ; VA=0052FB7B
+c3_at 0xeb74, 1, push ebx ; VA=0052FB7D
+c3_at 0xeb75, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0052FB7E
+c3_at 0xeb77, 5, call near 0x52f560 ; VA=0052FB80
+c3_at 0xeb7c, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FB85
+c3_at 0xeb7e, 2, c3rr 0x8b, ecx, ebp ; mov ecx, ebp ; VA=0052FB87
+c3_at 0xeb80, 3, mov eax, dword [byte esi + 0x20] ; VA=0052FB89
+c3_at 0xeb83, 5, call near 0x52a3e4 ; VA=0052FB8C
+c3_at 0xeb88, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FB91
+c3_at 0xeb8a, 2, je short 0x52fba0 ; VA=0052FB93
+c3_at 0xeb8c, 4, inc dword [byte esp + 4] ; VA=0052FB95
+c3_at 0xeb90, 1, dec edi ; VA=0052FB99
+c3_at 0xeb91, 2, jne short 0x52fb51 ; VA=0052FB9A
+c3_at 0xeb93, 4, mov byte [esp], strict byte 1 ; VA=0052FB9C
+c3_at 0xeb97, 3, mov al, byte [esp] ; VA=0052FBA0
+c3_at 0xeb9a, 3, add esp, strict byte 0xc ; VA=0052FBA3
+c3_at 0xeb9d, 1, pop ebp ; VA=0052FBA6
+c3_at 0xeb9e, 1, pop edi ; VA=0052FBA7
+c3_at 0xeb9f, 1, pop esi ; VA=0052FBA8
+c3_at 0xeba0, 1, pop ebx ; VA=0052FBA9
+c3_at 0xeba1, 1, ret ; VA=0052FBAA
+opaque 0xeba2, 0x12efab, 0x1
+c3_at 0xeba3, 1, push ebp ; VA=0052FBAC
+c3_at 0xeba4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=0052FBAD
+c3_at 0xeba6, 3, add esp, strict byte -0x6c ; VA=0052FBAF
+c3_at 0xeba9, 1, push ebx ; VA=0052FBB2
+c3_at 0xebaa, 1, push esi ; VA=0052FBB3
+c3_at 0xebab, 1, push edi ; VA=0052FBB4
+c3_at 0xebac, 2, c3rr 0x8b, ebx, ecx ; mov ebx, ecx ; VA=0052FBB5
+c3_at 0xebae, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=0052FBB7
+c3_at 0xebb0, 3, mov dword [byte ebp - 4], eax ; VA=0052FBB9
+c3_at 0xebb3, 3, mov eax, dword [byte ebp + 8] ; VA=0052FBBC
+c3_at 0xebb6, 2, mov eax, dword [eax] ; VA=0052FBBF
+c3_at 0xebb8, 3, cmp eax, dword [byte ebx + 8] ; VA=0052FBC1
+c3_at 0xebbb, 2, jl short 0x52fbcf ; VA=0052FBC4
+c3_at 0xebbd, 4, mov byte [byte ebp - 5], strict byte 1 ; VA=0052FBC6
+c3_at 0xebc1, 5, jmp near 0x53008a ; VA=0052FBCA
+c3_at 0xebc6, 4, mov byte [byte ebp - 5], strict byte 0 ; VA=0052FBCF
+c3_at 0xebca, 3, mov eax, dword [byte ebp + 8] ; VA=0052FBD3
+c3_at 0xebcd, 3, imul eax, dword [eax], strict byte 0x39 ; VA=0052FBD6
+c3_at 0xebd0, 3, mov edx, dword [byte ebx + 4] ; VA=0052FBD9
+c3_at 0xebd3, 5, cmp byte [byte edx + eax + 0x38], strict byte 4 ; VA=0052FBDC
+c3_at 0xebd8, 6, jne near 0x53008a ; VA=0052FBE1
+c3_at 0xebde, 3, mov eax, dword [byte ebp + 8] ; VA=0052FBE7
+c3_at 0xebe1, 2, mov eax, dword [eax] ; VA=0052FBEA
+c3_at 0xebe3, 1, inc eax ; VA=0052FBEC
+c3_at 0xebe4, 3, mov dword [byte ebp - 0xc], eax ; VA=0052FBED
+c3_at 0xebe7, 5, jmp near 0x530076 ; VA=0052FBF0
+c3_at 0xebec, 4, imul edx, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FBF5
+c3_at 0xebf0, 3, mov eax, dword [byte ebx + 4] ; VA=0052FBF9
+c3_at 0xebf3, 4, mov al, byte [byte eax + edx + 0x38] ; VA=0052FBFC
+c3_at 0xebf7, 2, cmp al, strict byte 4 ; VA=0052FC00
+c3_at 0xebf9, 2, jne short 0x52fc3b ; VA=0052FC02
+c3_at 0xebfb, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052FC04
+c3_at 0xebfe, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FC07
+c3_at 0xec00, 5, call near 0x52f268 ; VA=0052FC09
+c3_at 0xec05, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FC0E
+c3_at 0xec08, 1, push eax ; VA=0052FC11
+c3_at 0xec09, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FC12
+c3_at 0xec0d, 3, mov edx, dword [byte ebx + 4] ; VA=0052FC16
+c3_at 0xec10, 4, mov eax, dword [byte edx + eax + 0x14] ; VA=0052FC19
+c3_at 0xec14, 1, push eax ; VA=0052FC1D
+c3_at 0xec15, 3, lea eax, [byte ebp - 0xc] ; VA=0052FC1E
+c3_at 0xec18, 1, push eax ; VA=0052FC21
+c3_at 0xec19, 2, c3rr 0x8b, ecx, ebx ; mov ecx, ebx ; VA=0052FC22
+c3_at 0xec1b, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=0052FC24
+c3_at 0xec1d, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC26
+c3_at 0xec20, 5, call near 0x52fbac ; VA=0052FC29
+c3_at 0xec25, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FC2E
+c3_at 0xec27, 6, je near 0x53008a ; VA=0052FC30
+c3_at 0xec2d, 5, jmp near 0x530073 ; VA=0052FC36
+c3_at 0xec32, 2, cmp al, strict byte 3 ; VA=0052FC3B
+c3_at 0xec34, 6, jne near 0x52fce4 ; VA=0052FC3D
+c3_at 0xec3a, 3, mov eax, dword [byte ebx + 4] ; VA=0052FC43
+c3_at 0xec3d, 4, mov eax, dword [byte eax + edx + 0x14] ; VA=0052FC46
+c3_at 0xec41, 3, mov dword [byte ebp - 0x14], eax ; VA=0052FC4A
+c3_at 0xec44, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FC4D
+c3_at 0xec47, 5, call near 0x529180 ; VA=0052FC50
+c3_at 0xec4c, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC55
+c3_at 0xec4f, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FC58
+c3_at 0xec52, 3, mov dword [byte ebp - 0x10], eax ; VA=0052FC5B
+c3_at 0xec55, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC5E
+c3_at 0xec58, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052FC61
+c3_at 0xec5b, 3, mov dword [byte eax + 0x20], edx ; VA=0052FC64
+c3_at 0xec5e, 4, mov byte [byte ebp - 0x25], strict byte 0 ; VA=0052FC67
+c3_at 0xec62, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC6B
+c3_at 0xec65, 5, call near 0x52f560 ; VA=0052FC6E
+c3_at 0xec6a, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0052FC73
+c3_at 0xec6c, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC75
+c3_at 0xec6f, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FC78
+c3_at 0xec72, 3, mov ecx, dword [byte ebp - 0x14] ; VA=0052FC7B
+c3_at 0xec75, 5, call near 0x52d32c ; VA=0052FC7E
+c3_at 0xec7a, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FC83
+c3_at 0xec7c, 6, je near 0x53008a ; VA=0052FC85
+c3_at 0xec82, 3, lea ecx, [byte ebp - 0x25] ; VA=0052FC8B
+c3_at 0xec85, 3, mov edx, dword [byte ebp - 0x14] ; VA=0052FC8E
+c3_at 0xec88, 3, mov eax, dword [byte ebp - 4] ; VA=0052FC91
+c3_at 0xec8b, 5, call near 0x52f6a4 ; VA=0052FC94
+c3_at 0xec90, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FC99
+c3_at 0xec92, 6, je near 0x53008a ; VA=0052FC9B
+c3_at 0xec98, 3, mov eax, dword [byte ebp - 4] ; VA=0052FCA1
+c3_at 0xec9b, 3, mov edx, dword [byte ebp - 0x10] ; VA=0052FCA4
+c3_at 0xec9e, 3, mov dword [byte eax + 0x20], edx ; VA=0052FCA7
+c3_at 0xeca1, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0052FCAA
+c3_at 0xeca4, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052FCAD
+c3_at 0xeca7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FCB0
+c3_at 0xeca9, 5, call near 0x529194 ; VA=0052FCB2
+c3_at 0xecae, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FCB7
+c3_at 0xecb0, 6, je near 0x53008a ; VA=0052FCB9
+c3_at 0xecb6, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FCBF
+c3_at 0xecb9, 3, mov eax, dword [byte eax + 8] ; VA=0052FCC2
+c3_at 0xecbc, 3, add dword [byte ebp - 0xc], eax ; VA=0052FCC5
+c3_at 0xecbf, 4, cmp byte [byte ebp - 0x25], strict byte 0 ; VA=0052FCC8
+c3_at 0xecc3, 6, je near 0x530073 ; VA=0052FCCC
+c3_at 0xecc9, 3, mov ecx, dword [byte ebp - 0xc] ; VA=0052FCD2
+c3_at 0xeccc, 3, mov edx, dword [byte ebp - 0x14] ; VA=0052FCD5
+c3_at 0xeccf, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FCD8
+c3_at 0xecd1, 5, call near 0x52f200 ; VA=0052FCDA
+c3_at 0xecd6, 5, jmp near 0x530073 ; VA=0052FCDF
+c3_at 0xecdb, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FCE4
+c3_at 0xecdf, 3, mov ecx, dword [byte ebx + 4] ; VA=0052FCE8
+c3_at 0xece2, 5, cmp byte [byte ecx + eax + 0x38], strict byte 5 ; VA=0052FCEB
+c3_at 0xece7, 6, jne near 0x52fd94 ; VA=0052FCF0
+c3_at 0xeced, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FCF6
+c3_at 0xecf0, 5, call near 0x529180 ; VA=0052FCF9
+c3_at 0xecf5, 3, mov eax, dword [byte ebp - 4] ; VA=0052FCFE
+c3_at 0xecf8, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FD01
+c3_at 0xecfb, 3, mov dword [byte ebp - 0x10], eax ; VA=0052FD04
+c3_at 0xecfe, 3, mov eax, dword [byte ebp - 4] ; VA=0052FD07
+c3_at 0xed01, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052FD0A
+c3_at 0xed04, 3, mov dword [byte eax + 0x20], edx ; VA=0052FD0D
+c3_at 0xed07, 3, mov esi, dword [byte edi + 8] ; VA=0052FD10
+c3_at 0xed0a, 1, dec esi ; VA=0052FD13
+c3_at 0xed0b, 3, cmp esi, strict byte 0 ; VA=0052FD14
+c3_at 0xed0e, 2, jl short 0x52fd58 ; VA=0052FD17
+c3_at 0xed10, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FD19
+c3_at 0xed13, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FD1C
+c3_at 0xed15, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FD1E
+c3_at 0xed17, 5, call near 0x52f28c ; VA=0052FD20
+c3_at 0xed1c, 3, mov eax, dword [byte ebp - 0x64] ; VA=0052FD25
+c3_at 0xed1f, 3, cmp eax, dword [byte edi + 0xc] ; VA=0052FD28
+c3_at 0xed22, 2, jne short 0x52fd58 ; VA=0052FD2B
+c3_at 0xed24, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FD2D
+c3_at 0xed27, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FD30
+c3_at 0xed29, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FD32
+c3_at 0xed2b, 5, call near 0x52f28c ; VA=0052FD34
+c3_at 0xed30, 3, mov eax, dword [byte ebp - 0x6c] ; VA=0052FD39
+c3_at 0xed33, 3, mov dword [byte ebp - 0x14], eax ; VA=0052FD3C
+c3_at 0xed36, 3, mov edx, dword [byte ebp - 0x14] ; VA=0052FD3F
+c3_at 0xed39, 3, mov eax, dword [byte ebp - 4] ; VA=0052FD42
+c3_at 0xed3c, 5, call near 0x52f96c ; VA=0052FD45
+c3_at 0xed41, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FD4A
+c3_at 0xed43, 6, je near 0x53008a ; VA=0052FD4C
+c3_at 0xed49, 1, dec esi ; VA=0052FD52
+c3_at 0xed4a, 3, cmp esi, strict byte -1 ; VA=0052FD53
+c3_at 0xed4d, 2, jne short 0x52fd19 ; VA=0052FD56
+c3_at 0xed4f, 3, mov eax, dword [byte ebp - 4] ; VA=0052FD58
+c3_at 0xed52, 3, mov edx, dword [byte ebp - 0x10] ; VA=0052FD5B
+c3_at 0xed55, 3, mov dword [byte eax + 0x20], edx ; VA=0052FD5E
+c3_at 0xed58, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0052FD61
+c3_at 0xed5b, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052FD64
+c3_at 0xed5e, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FD67
+c3_at 0xed60, 5, call near 0x529194 ; VA=0052FD69
+c3_at 0xed65, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FD6E
+c3_at 0xed67, 6, je near 0x53008a ; VA=0052FD70
+c3_at 0xed6d, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FD76
+c3_at 0xed70, 3, mov eax, dword [byte eax + 8] ; VA=0052FD79
+c3_at 0xed73, 3, add eax, dword [byte ebp - 0xc] ; VA=0052FD7C
+c3_at 0xed76, 3, mov edx, dword [byte ebp + 8] ; VA=0052FD7F
+c3_at 0xed79, 2, mov dword [edx], eax ; VA=0052FD82
+c3_at 0xed7b, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FD84
+c3_at 0xed7d, 5, call near 0x52f26c ; VA=0052FD86
+c3_at 0xed82, 4, mov byte [byte ebp - 5], strict byte 1 ; VA=0052FD8B
+c3_at 0xed86, 5, jmp near 0x53008a ; VA=0052FD8F
+c3_at 0xed8b, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FD94
+c3_at 0xed8f, 3, mov ecx, dword [byte ebx + 4] ; VA=0052FD98
+c3_at 0xed92, 5, cmp byte [byte ecx + eax + 0x38], strict byte 1 ; VA=0052FD9B
+c3_at 0xed97, 2, jne short 0x52fe1c ; VA=0052FDA0
+c3_at 0xed99, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FDA2
+c3_at 0xed9c, 5, call near 0x529180 ; VA=0052FDA5
+c3_at 0xeda1, 3, mov eax, dword [byte ebp - 4] ; VA=0052FDAA
+c3_at 0xeda4, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FDAD
+c3_at 0xeda7, 3, mov dword [byte ebp - 0x10], eax ; VA=0052FDB0
+c3_at 0xedaa, 3, mov eax, dword [byte ebp - 4] ; VA=0052FDB3
+c3_at 0xedad, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052FDB6
+c3_at 0xedb0, 3, mov dword [byte eax + 0x20], edx ; VA=0052FDB9
+c3_at 0xedb3, 3, mov esi, dword [byte edi + 8] ; VA=0052FDBC
+c3_at 0xedb6, 1, dec esi ; VA=0052FDBF
+c3_at 0xedb7, 3, cmp esi, strict byte 0 ; VA=0052FDC0
+c3_at 0xedba, 2, jl short 0x52fdf0 ; VA=0052FDC3
+c3_at 0xedbc, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FDC5
+c3_at 0xedbf, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FDC8
+c3_at 0xedc1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FDCA
+c3_at 0xedc3, 5, call near 0x52f28c ; VA=0052FDCC
+c3_at 0xedc8, 3, mov eax, dword [byte ebp - 0x6c] ; VA=0052FDD1
+c3_at 0xedcb, 3, mov dword [byte ebp - 0x14], eax ; VA=0052FDD4
+c3_at 0xedce, 3, mov edx, dword [byte ebp - 0x14] ; VA=0052FDD7
+c3_at 0xedd1, 3, mov eax, dword [byte ebp - 4] ; VA=0052FDDA
+c3_at 0xedd4, 5, call near 0x52f96c ; VA=0052FDDD
+c3_at 0xedd9, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FDE2
+c3_at 0xeddb, 6, je near 0x53008a ; VA=0052FDE4
+c3_at 0xede1, 1, dec esi ; VA=0052FDEA
+c3_at 0xede2, 3, cmp esi, strict byte -1 ; VA=0052FDEB
+c3_at 0xede5, 2, jne short 0x52fdc5 ; VA=0052FDEE
+c3_at 0xede7, 3, mov eax, dword [byte ebp - 4] ; VA=0052FDF0
+c3_at 0xedea, 3, mov edx, dword [byte ebp - 0x10] ; VA=0052FDF3
+c3_at 0xeded, 3, mov dword [byte eax + 0x20], edx ; VA=0052FDF6
+c3_at 0xedf0, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0052FDF9
+c3_at 0xedf3, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052FDFC
+c3_at 0xedf6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FDFF
+c3_at 0xedf8, 5, call near 0x529194 ; VA=0052FE01
+c3_at 0xedfd, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FE06
+c3_at 0xedff, 6, je near 0x53008a ; VA=0052FE08
+c3_at 0xee05, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FE0E
+c3_at 0xee08, 3, mov eax, dword [byte eax + 8] ; VA=0052FE11
+c3_at 0xee0b, 3, add dword [byte ebp - 0xc], eax ; VA=0052FE14
+c3_at 0xee0e, 5, jmp near 0x530073 ; VA=0052FE17
+c3_at 0xee13, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FE1C
+c3_at 0xee17, 3, mov ecx, dword [byte ebx + 4] ; VA=0052FE20
+c3_at 0xee1a, 5, cmp byte [byte ecx + eax + 0x38], strict byte 6 ; VA=0052FE23
+c3_at 0xee1f, 6, jne near 0x52ff06 ; VA=0052FE28
+c3_at 0xee25, 3, lea eax, [byte ebp - 0x1c] ; VA=0052FE2E
+c3_at 0xee28, 1, push eax ; VA=0052FE31
+c3_at 0xee29, 3, mov eax, dword [byte ebx + 4] ; VA=0052FE32
+c3_at 0xee2c, 4, mov ecx, dword [byte eax + edx + 0x14] ; VA=0052FE35
+c3_at 0xee30, 3, mov eax, dword [byte ebp - 4] ; VA=0052FE39
+c3_at 0xee33, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052FE3C
+c3_at 0xee35, 5, call near 0x52f644 ; VA=0052FE3E
+c3_at 0xee3a, 3, mov dword [byte ebp - 0x18], eax ; VA=0052FE43
+c3_at 0xee3d, 4, cmp dword [byte ebp - 0x18], strict byte 0 ; VA=0052FE46
+c3_at 0xee41, 6, jl near 0x53008a ; VA=0052FE4A
+c3_at 0xee47, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FE50
+c3_at 0xee4a, 5, call near 0x529180 ; VA=0052FE53
+c3_at 0xee4f, 3, mov eax, dword [byte ebp - 4] ; VA=0052FE58
+c3_at 0xee52, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FE5B
+c3_at 0xee55, 3, mov dword [byte ebp - 0x10], eax ; VA=0052FE5E
+c3_at 0xee58, 3, mov eax, dword [byte ebp - 4] ; VA=0052FE61
+c3_at 0xee5b, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052FE64
+c3_at 0xee5e, 3, mov dword [byte eax + 0x20], edx ; VA=0052FE67
+c3_at 0xee61, 3, mov esi, dword [byte edi + 8] ; VA=0052FE6A
+c3_at 0xee64, 1, dec esi ; VA=0052FE6D
+c3_at 0xee65, 3, cmp esi, strict byte 0 ; VA=0052FE6E
+c3_at 0xee68, 2, jl short 0x52feda ; VA=0052FE71
+c3_at 0xee6a, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FE73
+c3_at 0xee6d, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FE76
+c3_at 0xee6f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FE78
+c3_at 0xee71, 5, call near 0x52f28c ; VA=0052FE7A
+c3_at 0xee76, 3, mov eax, dword [byte ebp - 0x64] ; VA=0052FE7F
+c3_at 0xee79, 3, cmp eax, dword [byte ebp - 0x18] ; VA=0052FE82
+c3_at 0xee7c, 2, jl short 0x52feda ; VA=0052FE85
+c3_at 0xee7e, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FE87
+c3_at 0xee81, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FE8A
+c3_at 0xee83, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FE8C
+c3_at 0xee85, 5, call near 0x52f28c ; VA=0052FE8E
+c3_at 0xee8a, 3, mov eax, dword [byte ebp - 0x64] ; VA=0052FE93
+c3_at 0xee8d, 3, cmp eax, dword [byte ebp - 0x18] ; VA=0052FE96
+c3_at 0xee90, 2, jne short 0x52feaf ; VA=0052FE99
+c3_at 0xee92, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FE9B
+c3_at 0xee95, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FE9E
+c3_at 0xee97, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FEA0
+c3_at 0xee99, 5, call near 0x52f28c ; VA=0052FEA2
+c3_at 0xee9e, 3, mov eax, dword [byte ebp - 0x68] ; VA=0052FEA7
+c3_at 0xeea1, 3, cmp eax, dword [byte ebp - 0x1c] ; VA=0052FEAA
+c3_at 0xeea4, 2, jl short 0x52fed4 ; VA=0052FEAD
+c3_at 0xeea6, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FEAF
+c3_at 0xeea9, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FEB2
+c3_at 0xeeab, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FEB4
+c3_at 0xeead, 5, call near 0x52f28c ; VA=0052FEB6
+c3_at 0xeeb2, 3, mov eax, dword [byte ebp - 0x6c] ; VA=0052FEBB
+c3_at 0xeeb5, 3, mov dword [byte ebp - 0x14], eax ; VA=0052FEBE
+c3_at 0xeeb8, 3, mov edx, dword [byte ebp - 0x14] ; VA=0052FEC1
+c3_at 0xeebb, 3, mov eax, dword [byte ebp - 4] ; VA=0052FEC4
+c3_at 0xeebe, 5, call near 0x52f96c ; VA=0052FEC7
+c3_at 0xeec3, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FECC
+c3_at 0xeec5, 6, je near 0x53008a ; VA=0052FECE
+c3_at 0xeecb, 1, dec esi ; VA=0052FED4
+c3_at 0xeecc, 3, cmp esi, strict byte -1 ; VA=0052FED5
+c3_at 0xeecf, 2, jne short 0x52fe73 ; VA=0052FED8
+c3_at 0xeed1, 3, mov eax, dword [byte ebp - 4] ; VA=0052FEDA
+c3_at 0xeed4, 3, mov edx, dword [byte ebp - 0x10] ; VA=0052FEDD
+c3_at 0xeed7, 3, mov dword [byte eax + 0x20], edx ; VA=0052FEE0
+c3_at 0xeeda, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0052FEE3
+c3_at 0xeedd, 3, mov edx, dword [byte ebp - 0xc] ; VA=0052FEE6
+c3_at 0xeee0, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FEE9
+c3_at 0xeee2, 5, call near 0x529194 ; VA=0052FEEB
+c3_at 0xeee7, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FEF0
+c3_at 0xeee9, 6, je near 0x53008a ; VA=0052FEF2
+c3_at 0xeeef, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FEF8
+c3_at 0xeef2, 3, mov eax, dword [byte eax + 8] ; VA=0052FEFB
+c3_at 0xeef5, 3, add dword [byte ebp - 0xc], eax ; VA=0052FEFE
+c3_at 0xeef8, 5, jmp near 0x530073 ; VA=0052FF01
+c3_at 0xeefd, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FF06
+c3_at 0xef01, 3, mov ecx, dword [byte ebx + 4] ; VA=0052FF0A
+c3_at 0xef04, 5, cmp byte [byte ecx + eax + 0x38], strict byte 7 ; VA=0052FF0D
+c3_at 0xef09, 6, jne near 0x530073 ; VA=0052FF12
+c3_at 0xef0f, 3, lea eax, [byte ebp - 0x1c] ; VA=0052FF18
+c3_at 0xef12, 1, push eax ; VA=0052FF1B
+c3_at 0xef13, 3, mov eax, dword [byte ebx + 4] ; VA=0052FF1C
+c3_at 0xef16, 4, mov ecx, dword [byte eax + edx + 0x14] ; VA=0052FF1F
+c3_at 0xef1a, 3, mov eax, dword [byte ebp - 4] ; VA=0052FF23
+c3_at 0xef1d, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=0052FF26
+c3_at 0xef1f, 5, call near 0x52f644 ; VA=0052FF28
+c3_at 0xef24, 3, mov dword [byte ebp - 0x18], eax ; VA=0052FF2D
+c3_at 0xef27, 4, cmp dword [byte ebp - 0x18], strict byte 0 ; VA=0052FF30
+c3_at 0xef2b, 6, jl near 0x53008a ; VA=0052FF34
+c3_at 0xef31, 3, mov eax, dword [byte ebp + 0x10] ; VA=0052FF3A
+c3_at 0xef34, 5, call near 0x529180 ; VA=0052FF3D
+c3_at 0xef39, 3, mov eax, dword [byte ebp - 4] ; VA=0052FF42
+c3_at 0xef3c, 5, call near 0x530e4c ; VA=0052FF45
+c3_at 0xef41, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0052FF4A
+c3_at 0xef43, 4, imul eax, dword [byte ebp - 0xc], strict byte 0x39 ; VA=0052FF4C
+c3_at 0xef47, 3, mov edx, dword [byte ebx + 4] ; VA=0052FF50
+c3_at 0xef4a, 1, push esi ; VA=0052FF53
+c3_at 0xef4b, 1, push edi ; VA=0052FF54
+c3_at 0xef4c, 3, lea esi, [edx + eax] ; VA=0052FF55
+c3_at 0xef4f, 3, lea edi, [byte ebp - 0x5e] ; VA=0052FF58
+c3_at 0xef52, 5, mov ecx, strict dword 0xe ; VA=0052FF5B
+c3_at 0xef57, 2, db 0xf3,0xa5 ; VA=0052FF60 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xef59, 1, db 0xa4 ; VA=0052FF62 OPAQUE-INSTRUCTION: NASM rejects encoding: invalid combination of opcode and operands
+c3_at 0xef5a, 1, pop edi ; VA=0052FF63
+c3_at 0xef5b, 1, pop esi ; VA=0052FF64
+c3_at 0xef5c, 3, mov eax, dword [byte ebp - 0x4a] ; VA=0052FF65
+c3_at 0xef5f, 3, mov dword [byte ebp - 0x24], eax ; VA=0052FF68
+c3_at 0xef62, 3, mov dword [byte ebp - 0x4a], esi ; VA=0052FF6B
+c3_at 0xef65, 3, lea edx, [byte ebp - 0x5e] ; VA=0052FF6E
+c3_at 0xef68, 3, mov ecx, dword [byte ebp - 0xc] ; VA=0052FF71
+c3_at 0xef6b, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0052FF74
+c3_at 0xef6d, 5, call near 0x529268 ; VA=0052FF76
+c3_at 0xef72, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FF7B
+c3_at 0xef74, 6, je near 0x53008a ; VA=0052FF7D
+c3_at 0xef7a, 3, mov eax, dword [byte ebp - 4] ; VA=0052FF83
+c3_at 0xef7d, 3, mov eax, dword [byte eax + 0x20] ; VA=0052FF86
+c3_at 0xef80, 3, mov dword [byte ebp - 0x10], eax ; VA=0052FF89
+c3_at 0xef83, 3, mov eax, dword [byte ebp - 4] ; VA=0052FF8C
+c3_at 0xef86, 3, mov edx, dword [byte ebp + 0x10] ; VA=0052FF8F
+c3_at 0xef89, 3, mov dword [byte eax + 0x20], edx ; VA=0052FF92
+c3_at 0xef8c, 3, mov eax, dword [byte ebp - 4] ; VA=0052FF95
+c3_at 0xef8f, 5, call near 0x530e4c ; VA=0052FF98
+c3_at 0xef94, 3, mov dword [byte ebp - 0x20], eax ; VA=0052FF9D
+c3_at 0xef97, 3, mov edx, dword [byte ebp - 0x20] ; VA=0052FFA0
+c3_at 0xef9a, 3, mov eax, dword [byte ebp - 4] ; VA=0052FFA3
+c3_at 0xef9d, 5, call near 0x530f90 ; VA=0052FFA6
+c3_at 0xefa2, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FFAB
+c3_at 0xefa4, 6, je near 0x53008a ; VA=0052FFAD
+c3_at 0xefaa, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FFB3
+c3_at 0xefac, 3, mov eax, dword [byte ebp - 4] ; VA=0052FFB5
+c3_at 0xefaf, 5, call near 0x530e8c ; VA=0052FFB8
+c3_at 0xefb4, 2, c3rr 0x84, al, al ; test al, al ; VA=0052FFBD
+c3_at 0xefb6, 6, je near 0x53008a ; VA=0052FFBF
+c3_at 0xefbc, 3, mov esi, dword [byte edi + 8] ; VA=0052FFC5
+c3_at 0xefbf, 1, dec esi ; VA=0052FFC8
+c3_at 0xefc0, 3, cmp esi, strict byte 0 ; VA=0052FFC9
+c3_at 0xefc3, 2, jl short 0x530031 ; VA=0052FFCC
+c3_at 0xefc5, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FFCE
+c3_at 0xefc8, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FFD1
+c3_at 0xefca, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FFD3
+c3_at 0xefcc, 5, call near 0x52f28c ; VA=0052FFD5
+c3_at 0xefd1, 3, mov eax, dword [byte ebp - 0x64] ; VA=0052FFDA
+c3_at 0xefd4, 3, cmp eax, dword [byte ebp - 0x18] ; VA=0052FFDD
+c3_at 0xefd7, 2, jl short 0x530031 ; VA=0052FFE0
+c3_at 0xefd9, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FFE2
+c3_at 0xefdc, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FFE5
+c3_at 0xefde, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FFE7
+c3_at 0xefe0, 5, call near 0x52f28c ; VA=0052FFE9
+c3_at 0xefe5, 3, mov eax, dword [byte ebp - 0x64] ; VA=0052FFEE
+c3_at 0xefe8, 3, cmp eax, dword [byte ebp - 0x18] ; VA=0052FFF1
+c3_at 0xefeb, 2, jne short 0x53000a ; VA=0052FFF4
+c3_at 0xefed, 3, lea ecx, [byte ebp - 0x6c] ; VA=0052FFF6
+c3_at 0xeff0, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0052FFF9
+c3_at 0xeff2, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0052FFFB
+c3_at 0xeff4, 5, call near 0x52f28c ; VA=0052FFFD
+c3_at 0xeff9, 3, mov eax, dword [byte ebp - 0x68] ; VA=00530002
+c3_at 0xeffc, 3, cmp eax, dword [byte ebp - 0x1c] ; VA=00530005
+c3_at 0xefff, 2, jl short 0x53002b ; VA=00530008
+c3_at 0xf001, 3, lea ecx, [byte ebp - 0x6c] ; VA=0053000A
+c3_at 0xf004, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=0053000D
+c3_at 0xf006, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0053000F
+c3_at 0xf008, 5, call near 0x52f28c ; VA=00530011
+c3_at 0xf00d, 3, mov eax, dword [byte ebp - 0x6c] ; VA=00530016
+c3_at 0xf010, 3, mov dword [byte ebp - 0x14], eax ; VA=00530019
+c3_at 0xf013, 3, mov edx, dword [byte ebp - 0x14] ; VA=0053001C
+c3_at 0xf016, 3, mov eax, dword [byte ebp - 4] ; VA=0053001F
+c3_at 0xf019, 5, call near 0x52f96c ; VA=00530022
+c3_at 0xf01e, 2, c3rr 0x84, al, al ; test al, al ; VA=00530027
+c3_at 0xf020, 2, je short 0x53008a ; VA=00530029
+c3_at 0xf022, 1, dec esi ; VA=0053002B
+c3_at 0xf023, 3, cmp esi, strict byte -1 ; VA=0053002C
+c3_at 0xf026, 2, jne short 0x52ffce ; VA=0053002F
+c3_at 0xf028, 3, mov edx, dword [byte ebp - 0x24] ; VA=00530031
+c3_at 0xf02b, 3, mov eax, dword [byte ebp - 4] ; VA=00530034
+c3_at 0xf02e, 5, call near 0x530f90 ; VA=00530037
+c3_at 0xf033, 2, c3rr 0x84, al, al ; test al, al ; VA=0053003C
+c3_at 0xf035, 2, je short 0x53008a ; VA=0053003E
+c3_at 0xf037, 3, mov edx, dword [byte ebp - 0x20] ; VA=00530040
+c3_at 0xf03a, 3, mov eax, dword [byte ebp - 4] ; VA=00530043
+c3_at 0xf03d, 5, call near 0x530e8c ; VA=00530046
+c3_at 0xf042, 2, c3rr 0x84, al, al ; test al, al ; VA=0053004B
+c3_at 0xf044, 2, je short 0x53008a ; VA=0053004D
+c3_at 0xf046, 3, mov eax, dword [byte ebp - 4] ; VA=0053004F
+c3_at 0xf049, 3, mov edx, dword [byte ebp - 0x10] ; VA=00530052
+c3_at 0xf04c, 3, mov dword [byte eax + 0x20], edx ; VA=00530055
+c3_at 0xf04f, 3, mov edx, dword [byte ebp - 0xc] ; VA=00530058
+c3_at 0xf052, 1, inc edx ; VA=0053005B
+c3_at 0xf053, 3, mov ecx, dword [byte ebp + 0x10] ; VA=0053005C
+c3_at 0xf056, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053005F
+c3_at 0xf058, 5, call near 0x529194 ; VA=00530061
+c3_at 0xf05d, 2, c3rr 0x84, al, al ; test al, al ; VA=00530066
+c3_at 0xf05f, 2, je short 0x53008a ; VA=00530068
+c3_at 0xf061, 3, mov eax, dword [byte ebp + 0x10] ; VA=0053006A
+c3_at 0xf064, 3, mov eax, dword [byte eax + 8] ; VA=0053006D
+c3_at 0xf067, 3, add dword [byte ebp - 0xc], eax ; VA=00530070
+c3_at 0xf06a, 3, inc dword [byte ebp - 0xc] ; VA=00530073
+c3_at 0xf06d, 3, mov eax, dword [byte ebp - 0xc] ; VA=00530076
+c3_at 0xf070, 3, cmp eax, dword [byte ebx + 8] ; VA=00530079
+c3_at 0xf073, 6, jl near 0x52fbf5 ; VA=0053007C
+c3_at 0xf079, 4, cmp dword [byte edi + 0xc], strict byte 0 ; VA=00530082
+c3_at 0xf07d, 4, sete byte [byte ebp - 5] ; VA=00530086
+c3_at 0xf081, 3, mov al, byte [byte ebp - 5] ; VA=0053008A
+c3_at 0xf084, 1, pop edi ; VA=0053008D
+c3_at 0xf085, 1, pop esi ; VA=0053008E
+c3_at 0xf086, 1, pop ebx ; VA=0053008F
+c3_at 0xf087, 2, c3rr 0x8b, esp, ebp ; mov esp, ebp ; VA=00530090
+c3_at 0xf089, 1, pop ebp ; VA=00530092
+c3_at 0xf08a, 3, ret 0xc ; VA=00530093
+opaque 0xf08d, 0x12f496, 0x2
+c3_at 0xf08f, 1, push ebx ; VA=00530098
+c3_at 0xf090, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530099
+c3_at 0xf092, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=0053009B
+c3_at 0xf094, 3, mov dword [byte ebx + 0x1c], eax ; VA=0053009D
+c3_at 0xf097, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=005300A0
+c3_at 0xf099, 3, mov dword [byte ebx + 0x20], eax ; VA=005300A2
+c3_at 0xf09c, 3, mov eax, dword [byte ebx + 0x18] ; VA=005300A5
+c3_at 0xf09f, 5, call near 0x52e738 ; VA=005300A8
+c3_at 0xf0a4, 3, mov eax, dword [byte ebx + 0x24] ; VA=005300AD
+c3_at 0xf0a7, 2, mov edx, dword [eax] ; VA=005300B0
+c3_at 0xf0a9, 3, call dword [byte edx + 0x4c] ; VA=005300B2
+c3_at 0xf0ac, 1, pop ebx ; VA=005300B5
+c3_at 0xf0ad, 1, ret ; VA=005300B6
+opaque 0xf0ae, 0x12f4b7, 0x1
+c3_at 0xf0af, 1, push ebx ; VA=005300B8
+c3_at 0xf0b0, 1, push esi ; VA=005300B9
+c3_at 0xf0b1, 1, push edi ; VA=005300BA
+c3_at 0xf0b2, 3, add esp, strict byte -8 ; VA=005300BB
+c3_at 0xf0b5, 3, mov dword [esp], ecx ; VA=005300BE
+c3_at 0xf0b8, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=005300C1
+c3_at 0xf0ba, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005300C3
+c3_at 0xf0bc, 5, mov byte [byte esp + 4], strict byte 0 ; VA=005300C5
+c3_at 0xf0c1, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=005300CA
+c3_at 0xf0c3, 6, je near 0x530167 ; VA=005300CC
+c3_at 0xf0c9, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=005300D2
+c3_at 0xf0cb, 2, mov dl, strict byte 1 ; VA=005300D4
+c3_at 0xf0cd, 5, mov eax, dword [dword 0x52f028] ; VA=005300D6
+c3_at 0xf0d2, 5, call near 0x52f2b8 ; VA=005300DB
+c3_at 0xf0d7, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=005300E0
+c3_at 0xf0d9, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=005300E2
+c3_at 0xf0db, 3, mov eax, dword [byte ebx + 0x24] ; VA=005300E4
+c3_at 0xf0de, 5, call near 0x89dd90 ; VA=005300E7
+c3_at 0xf0e3, 3, mov ecx, dword [esp] ; VA=005300EC
+c3_at 0xf0e6, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=005300EF
+c3_at 0xf0e8, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005300F1
+c3_at 0xf0ea, 2, mov edi, dword [eax] ; VA=005300F3
+c3_at 0xf0ec, 3, call dword [byte edi + 0x48] ; VA=005300F5
+c3_at 0xf0ef, 2, c3rr 0x84, al, al ; test al, al ; VA=005300F8
+c3_at 0xf0f1, 2, je short 0x530167 ; VA=005300FA
+c3_at 0xf0f3, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=005300FC
+c3_at 0xf0f5, 3, mov eax, dword [byte ebx + 0x18] ; VA=005300FE
+c3_at 0xf0f8, 5, call near 0x52e74c ; VA=00530101
+c3_at 0xf0fd, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00530106
+c3_at 0xf0ff, 3, mov dword [byte ebx + 0x1c], edi ; VA=00530108
+c3_at 0xf102, 3, mov dword [byte ebx + 0x20], edi ; VA=0053010B
+c3_at 0xf105, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053010E
+c3_at 0xf107, 5, call near 0x52f560 ; VA=00530110
+c3_at 0xf10c, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530115
+c3_at 0xf10e, 2, je short 0x530162 ; VA=00530117
+c3_at 0xf110, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530119
+c3_at 0xf112, 5, call near 0x534c80 ; VA=0053011B
+c3_at 0xf117, 2, c3rr 0x84, al, al ; test al, al ; VA=00530120
+c3_at 0xf119, 2, jne short 0x530135 ; VA=00530122
+c3_at 0xf11b, 2, push strict byte 0 ; VA=00530124
+c3_at 0xf11d, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530126
+c3_at 0xf11f, 5, mov edx, strict dword 0x53017c ; VA=00530128
+c3_at 0xf124, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053012D
+c3_at 0xf126, 2, mov ebx, dword [eax] ; VA=0053012F
+c3_at 0xf128, 2, call dword [ebx] ; VA=00530131
+c3_at 0xf12a, 2, jmp short 0x530167 ; VA=00530133
+c3_at 0xf12c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530135
+c3_at 0xf12e, 5, call near 0x52f560 ; VA=00530137
+c3_at 0xf133, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0053013C
+c3_at 0xf135, 4, test byte [byte ebx + 0x10], strict byte 0x40 ; VA=0053013E
+c3_at 0xf139, 3, setne cl ; VA=00530142
+c3_at 0xf13c, 3, mov eax, dword [byte ebx + 0x20] ; VA=00530145
+c3_at 0xf13f, 5, call near 0x52aee4 ; VA=00530148
+c3_at 0xf144, 2, c3rr 0x84, al, al ; test al, al ; VA=0053014D
+c3_at 0xf146, 2, jne short 0x530162 ; VA=0053014F
+c3_at 0xf148, 2, push strict byte 0 ; VA=00530151
+c3_at 0xf14a, 5, mov edx, strict dword 0x53017c ; VA=00530153
+c3_at 0xf14f, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530158
+c3_at 0xf151, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053015A
+c3_at 0xf153, 2, mov ebx, dword [eax] ; VA=0053015C
+c3_at 0xf155, 2, call dword [ebx] ; VA=0053015E
+c3_at 0xf157, 2, jmp short 0x530167 ; VA=00530160
+c3_at 0xf159, 5, mov byte [byte esp + 4], strict byte 1 ; VA=00530162
+c3_at 0xf15e, 4, mov al, byte [byte esp + 4] ; VA=00530167
+c3_at 0xf162, 1, pop ecx ; VA=0053016B
+c3_at 0xf163, 1, pop edx ; VA=0053016C
+c3_at 0xf164, 1, pop edi ; VA=0053016D
+c3_at 0xf165, 1, pop esi ; VA=0053016E
+c3_at 0xf166, 1, pop ebx ; VA=0053016F
+c3_at 0xf167, 1, ret ; VA=00530170
+opaque 0xf168, 0x12f571, 0x4b
+c3_at 0xf1b3, 1, push ebx ; VA=005301BC
+c3_at 0xf1b4, 1, push esi ; VA=005301BD
+c3_at 0xf1b5, 1, push edi ; VA=005301BE
+c3_at 0xf1b6, 1, push ebp ; VA=005301BF
+c3_at 0xf1b7, 3, add esp, strict byte -0xc ; VA=005301C0
+c3_at 0xf1ba, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005301C3
+c3_at 0xf1bc, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005301C5
+c3_at 0xf1be, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005301C7
+c3_at 0xf1c0, 5, call near 0x52f550 ; VA=005301C9
+c3_at 0xf1c5, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=005301CE
+c3_at 0xf1c7, 6, je near 0x53032e ; VA=005301D0
+c3_at 0xf1cd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005301D6
+c3_at 0xf1cf, 5, call near 0x52f588 ; VA=005301D8
+c3_at 0xf1d4, 3, mov eax, dword [byte eax + 8] ; VA=005301DD
+c3_at 0xf1d7, 4, cmp dword [byte eax + 0xc], strict byte 0 ; VA=005301E0
+c3_at 0xf1db, 2, jle short 0x5301fa ; VA=005301E4
+c3_at 0xf1dd, 2, push strict byte 0 ; VA=005301E6
+c3_at 0xf1df, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005301E8
+c3_at 0xf1e1, 5, mov edx, strict dword 0x530340 ; VA=005301EA
+c3_at 0xf1e6, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005301EF
+c3_at 0xf1e8, 2, mov esi, dword [eax] ; VA=005301F1
+c3_at 0xf1ea, 2, call dword [esi] ; VA=005301F3
+c3_at 0xf1ec, 5, jmp near 0x53032e ; VA=005301F5
+c3_at 0xf1f1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005301FA
+c3_at 0xf1f3, 5, call near 0x52f560 ; VA=005301FC
+c3_at 0xf1f8, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530201
+c3_at 0xf1fa, 2, je short 0x530233 ; VA=00530203
+c3_at 0xf1fc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530205
+c3_at 0xf1fe, 5, call near 0x534a04 ; VA=00530207
+c3_at 0xf203, 2, c3rr 0x84, al, al ; test al, al ; VA=0053020C
+c3_at 0xf205, 6, je near 0x53032e ; VA=0053020E
+c3_at 0xf20b, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530214
+c3_at 0xf20d, 5, call near 0x534cb4 ; VA=00530216
+c3_at 0xf212, 2, c3rr 0x84, al, al ; test al, al ; VA=0053021B
+c3_at 0xf214, 2, jne short 0x530233 ; VA=0053021D
+c3_at 0xf216, 2, push strict byte 0 ; VA=0053021F
+c3_at 0xf218, 5, mov edx, strict dword 0x530340 ; VA=00530221
+c3_at 0xf21d, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530226
+c3_at 0xf21f, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530228
+c3_at 0xf221, 2, mov esi, dword [eax] ; VA=0053022A
+c3_at 0xf223, 2, call dword [esi] ; VA=0053022C
+c3_at 0xf225, 5, jmp near 0x53032e ; VA=0053022E
+c3_at 0xf22a, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530233
+c3_at 0xf22c, 5, call near 0x52f550 ; VA=00530235
+c3_at 0xf231, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=0053023A
+c3_at 0xf233, 3, mov eax, dword [byte esi + 0x18] ; VA=0053023C
+c3_at 0xf236, 5, call near 0x52e79c ; VA=0053023F
+c3_at 0xf23b, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530244
+c3_at 0xf23d, 3, mov dword [byte esi + 0x1c], ebx ; VA=00530246
+c3_at 0xf240, 3, mov dword [byte esi + 0x20], ebx ; VA=00530249
+c3_at 0xf243, 4, cmp dword [byte esi + 0x1c], strict byte 0 ; VA=0053024C
+c3_at 0xf247, 2, je short 0x530259 ; VA=00530250
+c3_at 0xf249, 2, mov bl, strict byte 1 ; VA=00530252
+c3_at 0xf24b, 5, jmp near 0x53032e ; VA=00530254
+c3_at 0xf250, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530259
+c3_at 0xf252, 2, mov edx, dword [eax] ; VA=0053025B
+c3_at 0xf254, 3, call dword [byte edx + 0x20] ; VA=0053025D
+c3_at 0xf257, 2, mov dl, strict byte 1 ; VA=00530260
+c3_at 0xf259, 5, mov eax, dword [dword 0x528f28] ; VA=00530262
+c3_at 0xf25e, 5, call near 0x5290e0 ; VA=00530267
+c3_at 0xf263, 4, mov dword [byte esp + 8], eax ; VA=0053026C
+c3_at 0xf267, 2, mov dl, strict byte 1 ; VA=00530270
+c3_at 0xf269, 5, mov eax, dword [dword 0x52f114] ; VA=00530272
+c3_at 0xf26e, 5, call near 0x404544 ; VA=00530277
+c3_at 0xf273, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=0053027C
+c3_at 0xf275, 2, mov bl, strict byte 1 ; VA=0053027E
+c3_at 0xf277, 3, mov eax, dword [byte esi + 0x18] ; VA=00530280
+c3_at 0xf27a, 5, call near 0x52e9ec ; VA=00530283
+c3_at 0xf27f, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=00530288
+c3_at 0xf281, 1, dec ebp ; VA=0053028A
+c3_at 0xf282, 2, c3rr 0x85, ebp, ebp ; test ebp, ebp ; VA=0053028B
+c3_at 0xf284, 2, jl short 0x5302e3 ; VA=0053028D
+c3_at 0xf286, 1, inc ebp ; VA=0053028F
+c3_at 0xf287, 8, mov dword [byte esp + 4], strict dword 0 ; VA=00530290
+c3_at 0xf28f, 4, mov edx, dword [byte esp + 4] ; VA=00530298
+c3_at 0xf293, 3, mov eax, dword [byte esi + 0x18] ; VA=0053029C
+c3_at 0xf296, 5, call near 0x52e9d8 ; VA=0053029F
+c3_at 0xf29b, 3, mov dword [byte esi + 0x1c], eax ; VA=005302A4
+c3_at 0xf29e, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=005302A7
+c3_at 0xf2a0, 3, mov dword [esp], eax ; VA=005302A9
+c3_at 0xf2a3, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005302AC
+c3_at 0xf2a5, 5, call near 0x52f2ac ; VA=005302AE
+c3_at 0xf2aa, 4, mov eax, dword [byte esp + 8] ; VA=005302B3
+c3_at 0xf2ae, 1, push eax ; VA=005302B7
+c3_at 0xf2af, 2, push strict byte 0 ; VA=005302B8
+c3_at 0xf2b1, 4, lea eax, [byte esp + 8] ; VA=005302BA
+c3_at 0xf2b5, 1, push eax ; VA=005302BE
+c3_at 0xf2b6, 3, mov ecx, dword [byte esi + 0x1c] ; VA=005302BF
+c3_at 0xf2b9, 2, c3rr 0x8b, edx, edi ; mov edx, edi ; VA=005302C2
+c3_at 0xf2bb, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005302C4
+c3_at 0xf2bd, 5, call near 0x52fbac ; VA=005302C6
+c3_at 0xf2c2, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005302CB
+c3_at 0xf2c4, 3, mov eax, dword [byte esi + 0x1c] ; VA=005302CD
+c3_at 0xf2c7, 3, mov eax, dword [byte eax + 0x10] ; VA=005302D0
+c3_at 0xf2ca, 2, mov edx, dword [eax] ; VA=005302D3
+c3_at 0xf2cc, 3, call dword [byte edx + 0x4c] ; VA=005302D5
+c3_at 0xf2cf, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005302D8
+c3_at 0xf2d1, 2, je short 0x5302e3 ; VA=005302DA
+c3_at 0xf2d3, 4, inc dword [byte esp + 4] ; VA=005302DC
+c3_at 0xf2d7, 1, dec ebp ; VA=005302E0
+c3_at 0xf2d8, 2, jne short 0x530298 ; VA=005302E1
+c3_at 0xf2da, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=005302E3
+c3_at 0xf2dc, 3, mov dword [byte esi + 0x1c], eax ; VA=005302E5
+c3_at 0xf2df, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005302E8
+c3_at 0xf2e1, 5, call near 0x404574 ; VA=005302EA
+c3_at 0xf2e6, 4, mov eax, dword [byte esp + 8] ; VA=005302EF
+c3_at 0xf2ea, 5, call near 0x404574 ; VA=005302F3
+c3_at 0xf2ef, 2, c3rr 0x84, bl, bl ; test bl, bl ; VA=005302F8
+c3_at 0xf2f1, 2, jne short 0x53030d ; VA=005302FA
+c3_at 0xf2f3, 2, push strict byte 0 ; VA=005302FC
+c3_at 0xf2f5, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005302FE
+c3_at 0xf2f7, 5, mov edx, strict dword 0x530388 ; VA=00530300
+c3_at 0xf2fc, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530305
+c3_at 0xf2fe, 2, mov esi, dword [eax] ; VA=00530307
+c3_at 0xf300, 2, call dword [esi] ; VA=00530309
+c3_at 0xf302, 2, jmp short 0x53032e ; VA=0053030B
+c3_at 0xf304, 3, mov eax, dword [byte esi + 0x18] ; VA=0053030D
+c3_at 0xf307, 5, call near 0x52e7bc ; VA=00530310
+c3_at 0xf30c, 2, c3rr 0x84, al, al ; test al, al ; VA=00530315
+c3_at 0xf30e, 2, jne short 0x53032c ; VA=00530317
+c3_at 0xf310, 2, push strict byte 0 ; VA=00530319
+c3_at 0xf312, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0053031B
+c3_at 0xf314, 5, mov edx, strict dword 0x5303b8 ; VA=0053031D
+c3_at 0xf319, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530322
+c3_at 0xf31b, 2, mov ebx, dword [eax] ; VA=00530324
+c3_at 0xf31d, 2, call dword [ebx] ; VA=00530326
+c3_at 0xf31f, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530328
+c3_at 0xf321, 2, jmp short 0x53032e ; VA=0053032A
+c3_at 0xf323, 2, mov bl, strict byte 1 ; VA=0053032C
+c3_at 0xf325, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053032E
+c3_at 0xf327, 3, add esp, strict byte 0xc ; VA=00530330
+c3_at 0xf32a, 1, pop ebp ; VA=00530333
+c3_at 0xf32b, 1, pop edi ; VA=00530334
+c3_at 0xf32c, 1, pop esi ; VA=00530335
+c3_at 0xf32d, 1, pop ebx ; VA=00530336
+c3_at 0xf32e, 1, ret ; VA=00530337
+opaque 0xf32f, 0x12f738, 0xa0
+c3_at 0xf3cf, 1, push ebp ; VA=005303D8
+c3_at 0xf3d0, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=005303D9
+c3_at 0xf3d2, 1, push ecx ; VA=005303DB
+c3_at 0xf3d3, 1, push ebx ; VA=005303DC
+c3_at 0xf3d4, 1, push esi ; VA=005303DD
+c3_at 0xf3d5, 1, push edi ; VA=005303DE
+c3_at 0xf3d6, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=005303DF
+c3_at 0xf3d8, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=005303E1
+c3_at 0xf3da, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005303E3
+c3_at 0xf3dc, 4, mov byte [byte ebp - 1], strict byte 0 ; VA=005303E5
+c3_at 0xf3e0, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005303E9
+c3_at 0xf3e2, 5, call near 0x52f550 ; VA=005303EB
+c3_at 0xf3e7, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=005303F0
+c3_at 0xf3e9, 2, je short 0x530434 ; VA=005303F2
+c3_at 0xf3eb, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005303F4
+c3_at 0xf3ed, 5, call near 0x52f588 ; VA=005303F6
+c3_at 0xf3f2, 3, mov eax, dword [byte eax + 8] ; VA=005303FB
+c3_at 0xf3f5, 4, cmp dword [byte eax + 0xc], strict byte 0 ; VA=005303FE
+c3_at 0xf3f9, 2, jg short 0x530434 ; VA=00530402
+c3_at 0xf3fb, 3, mov al, byte [byte ebp + 8] ; VA=00530404
+c3_at 0xf3fe, 1, push eax ; VA=00530407
+c3_at 0xf3ff, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530408
+c3_at 0xf401, 5, call near 0x52f550 ; VA=0053040A
+c3_at 0xf406, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=0053040F
+c3_at 0xf408, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530411
+c3_at 0xf40a, 2, mov esi, dword [eax] ; VA=00530413
+c3_at 0xf40c, 3, call dword [byte esi + 0x44] ; VA=00530415
+c3_at 0xf40f, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00530418
+c3_at 0xf411, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0053041A
+c3_at 0xf413, 2, je short 0x530434 ; VA=0053041C
+c3_at 0xf415, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053041E
+c3_at 0xf417, 5, call near 0x52f550 ; VA=00530420
+c3_at 0xf41c, 3, mov ecx, dword [byte eax + 0x44] ; VA=00530425
+c3_at 0xf41f, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530428
+c3_at 0xf421, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=0053042A
+c3_at 0xf423, 5, call near 0x5300b8 ; VA=0053042C
+c3_at 0xf428, 3, mov byte [byte ebp - 1], al ; VA=00530431
+c3_at 0xf42b, 3, mov al, byte [byte ebp - 1] ; VA=00530434
+c3_at 0xf42e, 1, pop edi ; VA=00530437
+c3_at 0xf42f, 1, pop esi ; VA=00530438
+c3_at 0xf430, 1, pop ebx ; VA=00530439
+c3_at 0xf431, 1, pop ecx ; VA=0053043A
+c3_at 0xf432, 1, pop ebp ; VA=0053043B
+c3_at 0xf433, 3, ret 4 ; VA=0053043C
+opaque 0xf436, 0x12f83f, 0x1
+c3_at 0xf437, 1, push ebx ; VA=00530440
+c3_at 0xf438, 1, push esi ; VA=00530441
+c3_at 0xf439, 1, push edi ; VA=00530442
+c3_at 0xf43a, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00530443
+c3_at 0xf43c, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530445
+c3_at 0xf43e, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530447
+c3_at 0xf440, 5, call near 0x52f560 ; VA=00530449
+c3_at 0xf445, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0053044E
+c3_at 0xf447, 2, je short 0x5304a8 ; VA=00530450
+c3_at 0xf449, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530452
+c3_at 0xf44b, 5, call near 0x52f588 ; VA=00530454
+c3_at 0xf450, 3, mov eax, dword [byte eax + 8] ; VA=00530459
+c3_at 0xf453, 4, cmp dword [byte eax + 0xc], strict byte 0 ; VA=0053045C
+c3_at 0xf457, 2, jle short 0x530473 ; VA=00530460
+c3_at 0xf459, 2, push strict byte 0 ; VA=00530462
+c3_at 0xf45b, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530464
+c3_at 0xf45d, 5, mov edx, strict dword 0x5304b8 ; VA=00530466
+c3_at 0xf462, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0053046B
+c3_at 0xf464, 2, mov esi, dword [eax] ; VA=0053046D
+c3_at 0xf466, 2, call dword [esi] ; VA=0053046F
+c3_at 0xf468, 2, jmp short 0x5304a8 ; VA=00530471
+c3_at 0xf46a, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530473
+c3_at 0xf46c, 5, call near 0x534a04 ; VA=00530475
+c3_at 0xf471, 2, c3rr 0x84, al, al ; test al, al ; VA=0053047A
+c3_at 0xf473, 2, je short 0x5304a8 ; VA=0053047C
+c3_at 0xf475, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0053047E
+c3_at 0xf477, 5, call near 0x534cb4 ; VA=00530480
+c3_at 0xf47c, 2, c3rr 0x84, al, al ; test al, al ; VA=00530485
+c3_at 0xf47e, 2, je short 0x5304a8 ; VA=00530487
+c3_at 0xf480, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530489
+c3_at 0xf482, 5, call near 0x52f560 ; VA=0053048B
+c3_at 0xf487, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=00530490
+c3_at 0xf489, 3, mov eax, dword [byte edi + 0x18] ; VA=00530492
+c3_at 0xf48c, 5, call near 0x52e79c ; VA=00530495
+c3_at 0xf491, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0053049A
+c3_at 0xf493, 3, mov dword [byte edi + 0x1c], esi ; VA=0053049C
+c3_at 0xf496, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=0053049F
+c3_at 0xf498, 2, je short 0x5304a8 ; VA=005304A1
+c3_at 0xf49a, 3, mov dword [byte edi + 0x20], esi ; VA=005304A3
+c3_at 0xf49d, 2, mov bl, strict byte 1 ; VA=005304A6
+c3_at 0xf49f, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005304A8
+c3_at 0xf4a1, 1, pop edi ; VA=005304AA
+c3_at 0xf4a2, 1, pop esi ; VA=005304AB
+c3_at 0xf4a3, 1, pop ebx ; VA=005304AC
+c3_at 0xf4a4, 1, ret ; VA=005304AD
+opaque 0xf4a5, 0x12f8ae, 0x4a
+c3_at 0xf4ef, 1, push ebx ; VA=005304F8
+c3_at 0xf4f0, 1, push esi ; VA=005304F9
+c3_at 0xf4f1, 1, push edi ; VA=005304FA
+c3_at 0xf4f2, 1, push ebp ; VA=005304FB
+c3_at 0xf4f3, 1, push ecx ; VA=005304FC
+c3_at 0xf4f4, 3, mov dword [esp], ecx ; VA=005304FD
+c3_at 0xf4f7, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=00530500
+c3_at 0xf4f9, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=00530502
+c3_at 0xf4fb, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530504
+c3_at 0xf4fd, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530506
+c3_at 0xf4ff, 5, call near 0x52f5a8 ; VA=00530508
+c3_at 0xf504, 2, c3rr 0x84, al, al ; test al, al ; VA=0053050D
+c3_at 0xf506, 6, je near 0x5305cd ; VA=0053050F
+c3_at 0xf50c, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=00530515
+c3_at 0xf50e, 2, jne short 0x53052d ; VA=00530517
+c3_at 0xf510, 2, push strict byte 0 ; VA=00530519
+c3_at 0xf512, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0053051B
+c3_at 0xf514, 5, mov edx, strict dword 0x5305e0 ; VA=0053051D
+c3_at 0xf519, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530522
+c3_at 0xf51b, 2, mov esi, dword [eax] ; VA=00530524
+c3_at 0xf51d, 2, call dword [esi] ; VA=00530526
+c3_at 0xf51f, 5, jmp near 0x5305cd ; VA=00530528
+c3_at 0xf524, 3, mov eax, dword [byte ebp + 0x20] ; VA=0053052D
+c3_at 0xf527, 1, push eax ; VA=00530530
+c3_at 0xf528, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=00530531
+c3_at 0xf52a, 2, mov dl, strict byte 1 ; VA=00530533
+c3_at 0xf52c, 5, mov eax, dword [dword 0x52f08c] ; VA=00530535
+c3_at 0xf531, 5, call near 0x52f388 ; VA=0053053A
+c3_at 0xf536, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=0053053F
+c3_at 0xf538, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530541
+c3_at 0xf53a, 2, jne short 0x530556 ; VA=00530543
+c3_at 0xf53c, 2, push strict byte 0 ; VA=00530545
+c3_at 0xf53e, 5, mov edx, strict dword 0x5305e0 ; VA=00530547
+c3_at 0xf543, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0053054C
+c3_at 0xf545, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0053054E
+c3_at 0xf547, 2, mov esi, dword [eax] ; VA=00530550
+c3_at 0xf549, 2, call dword [esi] ; VA=00530552
+c3_at 0xf54b, 2, jmp short 0x5305cd ; VA=00530554
+c3_at 0xf54d, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530556
+c3_at 0xf54f, 5, call near 0x52f588 ; VA=00530558
+c3_at 0xf554, 3, mov eax, dword [byte eax + 8] ; VA=0053055D
+c3_at 0xf557, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530560
+c3_at 0xf559, 5, call near 0x89dd90 ; VA=00530562
+c3_at 0xf55e, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530567
+c3_at 0xf560, 5, call near 0x52f42c ; VA=00530569
+c3_at 0xf565, 3, mov dword [byte ebp + 0x20], eax ; VA=0053056E
+c3_at 0xf568, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530571
+c3_at 0xf56a, 2, mov edx, dword [eax] ; VA=00530573
+c3_at 0xf56c, 3, call dword [byte edx + 4] ; VA=00530575
+c3_at 0xf56f, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530578
+c3_at 0xf571, 2, jne short 0x5305cb ; VA=0053057A
+c3_at 0xf573, 4, test byte [byte edi + 0x11], strict byte 8 ; VA=0053057C
+c3_at 0xf577, 2, je short 0x5305cb ; VA=00530580
+c3_at 0xf579, 3, mov eax, dword [esp] ; VA=00530582
+c3_at 0xf57c, 5, call near 0x51f270 ; VA=00530585
+c3_at 0xf581, 2, c3rr 0x84, al, al ; test al, al ; VA=0053058A
+c3_at 0xf583, 2, jne short 0x5305a2 ; VA=0053058C
+c3_at 0xf585, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0053058E
+c3_at 0xf587, 5, call near 0x52f550 ; VA=00530590
+c3_at 0xf58c, 5, mov edx, strict dword 0x530628 ; VA=00530595
+c3_at 0xf591, 5, call near 0x51fcc8 ; VA=0053059A
+c3_at 0xf596, 3, mov dword [esp], eax ; VA=0053059F
+c3_at 0xf599, 3, mov esi, dword [esp] ; VA=005305A2
+c3_at 0xf59c, 3, mov eax, dword [byte esi + 0x18] ; VA=005305A5
+c3_at 0xf59f, 3, cmp eax, dword [byte edi + 8] ; VA=005305A8
+c3_at 0xf5a2, 2, je short 0x5305be ; VA=005305AB
+c3_at 0xf5a4, 2, push strict byte 0 ; VA=005305AD
+c3_at 0xf5a6, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005305AF
+c3_at 0xf5a8, 5, mov edx, strict dword 0x530638 ; VA=005305B1
+c3_at 0xf5ad, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005305B6
+c3_at 0xf5af, 2, mov esi, dword [eax] ; VA=005305B8
+c3_at 0xf5b1, 2, call dword [esi] ; VA=005305BA
+c3_at 0xf5b3, 2, jmp short 0x5305cd ; VA=005305BC
+c3_at 0xf5b5, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=005305BE
+c3_at 0xf5b7, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005305C0
+c3_at 0xf5b9, 5, call near 0x5308f0 ; VA=005305C2
+c3_at 0xf5be, 2, c3rr 0x84, al, al ; test al, al ; VA=005305C7
+c3_at 0xf5c0, 2, je short 0x5305cd ; VA=005305C9
+c3_at 0xf5c2, 2, mov bl, strict byte 1 ; VA=005305CB
+c3_at 0xf5c4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005305CD
+c3_at 0xf5c6, 1, pop edx ; VA=005305CF
+c3_at 0xf5c7, 1, pop ebp ; VA=005305D0
+c3_at 0xf5c8, 1, pop edi ; VA=005305D1
+c3_at 0xf5c9, 1, pop esi ; VA=005305D2
+c3_at 0xf5ca, 1, pop ebx ; VA=005305D3
+c3_at 0xf5cb, 1, ret ; VA=005305D4
+opaque 0xf5cc, 0x12f9d5, 0x97
+c3_at 0xf663, 1, push ebx ; VA=0053066C
+c3_at 0xf664, 1, push esi ; VA=0053066D
+c3_at 0xf665, 1, push edi ; VA=0053066E
+c3_at 0xf666, 1, push ebp ; VA=0053066F
+c3_at 0xf667, 3, add esp, strict byte -0xc ; VA=00530670
+c3_at 0xf66a, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00530673
+c3_at 0xf66c, 4, mov byte [esp], strict byte 0 ; VA=00530675
+c3_at 0xf670, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530679
+c3_at 0xf672, 5, call near 0x52f560 ; VA=0053067B
+c3_at 0xf677, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530680
+c3_at 0xf679, 6, je near 0x5307e7 ; VA=00530682
+c3_at 0xf67f, 4, mov byte [esp], strict byte 1 ; VA=00530688
+c3_at 0xf683, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=0053068C
+c3_at 0xf685, 5, call near 0x52f588 ; VA=0053068E
+c3_at 0xf68a, 3, mov eax, dword [byte eax + 8] ; VA=00530693
+c3_at 0xf68d, 5, call near 0x89e560 ; VA=00530696
+c3_at 0xf692, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=0053069B
+c3_at 0xf694, 2, c3rr 0x85, ebx, ebx ; test ebx, ebx ; VA=0053069D
+c3_at 0xf696, 2, jne short 0x5306b9 ; VA=0053069F
+c3_at 0xf698, 4, mov byte [esp], strict byte 0 ; VA=005306A1
+c3_at 0xf69c, 2, push strict byte 0 ; VA=005306A5
+c3_at 0xf69e, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005306A7
+c3_at 0xf6a0, 5, mov edx, strict dword 0x5307fc ; VA=005306A9
+c3_at 0xf6a5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005306AE
+c3_at 0xf6a7, 2, mov esi, dword [eax] ; VA=005306B0
+c3_at 0xf6a9, 2, call dword [esi] ; VA=005306B2
+c3_at 0xf6ab, 5, jmp near 0x5307e0 ; VA=005306B4
+c3_at 0xf6b0, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005306B9
+c3_at 0xf6b2, 5, call near 0x52f40c ; VA=005306BB
+c3_at 0xf6b7, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=005306C0
+c3_at 0xf6b9, 2, je short 0x5306dc ; VA=005306C2
+c3_at 0xf6bb, 4, mov byte [esp], strict byte 0 ; VA=005306C4
+c3_at 0xf6bf, 2, push strict byte 0 ; VA=005306C8
+c3_at 0xf6c1, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005306CA
+c3_at 0xf6c3, 5, mov edx, strict dword 0x530840 ; VA=005306CC
+c3_at 0xf6c8, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005306D1
+c3_at 0xf6ca, 2, mov esi, dword [eax] ; VA=005306D3
+c3_at 0xf6cc, 2, call dword [esi] ; VA=005306D5
+c3_at 0xf6ce, 5, jmp near 0x5307e0 ; VA=005306D7
+c3_at 0xf6d3, 3, mov eax, dword [byte ebx + 4] ; VA=005306DC
+c3_at 0xf6d6, 5, call near 0x520f94 ; VA=005306DF
+c3_at 0xf6db, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005306E4
+c3_at 0xf6dd, 1, dec esi ; VA=005306E6
+c3_at 0xf6de, 3, cmp esi, strict byte 0 ; VA=005306E7
+c3_at 0xf6e1, 2, jl short 0x53071f ; VA=005306EA
+c3_at 0xf6e3, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=005306EC
+c3_at 0xf6e5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005306EE
+c3_at 0xf6e7, 5, call near 0x52f418 ; VA=005306F0
+c3_at 0xf6ec, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=005306F5
+c3_at 0xf6ee, 3, mov eax, dword [byte ebx + 0xc] ; VA=005306F7
+c3_at 0xf6f1, 5, call near 0x529188 ; VA=005306FA
+c3_at 0xf6f6, 2, c3rr 0x84, al, al ; test al, al ; VA=005306FF
+c3_at 0xf6f8, 2, jne short 0x530719 ; VA=00530701
+c3_at 0xf6fa, 4, mov byte [esp], strict byte 0 ; VA=00530703
+c3_at 0xf6fe, 2, push strict byte 0 ; VA=00530707
+c3_at 0xf700, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530709
+c3_at 0xf702, 5, mov edx, strict dword 0x530884 ; VA=0053070B
+c3_at 0xf707, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530710
+c3_at 0xf709, 2, mov ebp, dword [eax] ; VA=00530712
+c3_at 0xf70b, 3, call dword [byte ebp] ; VA=00530714
+c3_at 0xf70e, 2, jmp short 0x53071f ; VA=00530717
+c3_at 0xf710, 1, dec esi ; VA=00530719
+c3_at 0xf711, 3, cmp esi, strict byte -1 ; VA=0053071A
+c3_at 0xf714, 2, jne short 0x5306ec ; VA=0053071D
+c3_at 0xf716, 3, mov eax, dword [byte ebx + 0xc] ; VA=0053071F
+c3_at 0xf719, 3, mov dword [byte edi + 0x20], eax ; VA=00530722
+c3_at 0xf71c, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530725
+c3_at 0xf71e, 3, mov dword [byte edi + 0x28], eax ; VA=00530727
+c3_at 0xf721, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=0053072A
+c3_at 0xf723, 3, mov eax, dword [byte ebx + 4] ; VA=0053072C
+c3_at 0xf726, 4, cmp dword [byte eax + 0x3c], strict byte 0 ; VA=0053072F
+c3_at 0xf72a, 2, je short 0x5307b4 ; VA=00530733
+c3_at 0xf72c, 3, mov eax, dword [byte ebx + 4] ; VA=00530735
+c3_at 0xf72f, 3, mov eax, dword [byte eax + 0x3c] ; VA=00530738
+c3_at 0xf732, 5, call near 0x5202ec ; VA=0053073B
+c3_at 0xf737, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530740
+c3_at 0xf739, 2, jne short 0x530753 ; VA=00530742
+c3_at 0xf73b, 3, mov eax, dword [byte ebx + 4] ; VA=00530744
+c3_at 0xf73e, 3, mov eax, dword [byte eax + 0x3c] ; VA=00530747
+c3_at 0xf741, 5, call near 0x5202f8 ; VA=0053074A
+c3_at 0xf746, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=0053074F
+c3_at 0xf748, 2, je short 0x530781 ; VA=00530751
+c3_at 0xf74a, 3, mov eax, dword [byte ebx + 4] ; VA=00530753
+c3_at 0xf74d, 3, mov eax, dword [byte eax + 0x3c] ; VA=00530756
+c3_at 0xf750, 1, push eax ; VA=00530759
+c3_at 0xf751, 2, push strict byte 0 ; VA=0053075A
+c3_at 0xf753, 4, lea ecx, [byte esp + 0xc] ; VA=0053075C
+c3_at 0xf757, 3, or edx, strict byte 0xffffffff ; VA=00530760
+c3_at 0xf75a, 3, or eax, strict byte 0xffffffff ; VA=00530763
+c3_at 0xf75d, 5, call near 0x407e5c ; VA=00530766
+c3_at 0xf762, 4, lea eax, [byte esp + 0xc] ; VA=0053076B
+c3_at 0xf766, 1, push eax ; VA=0053076F
+c3_at 0xf767, 6, mov ecx, dword [dword 0x5308c4] ; VA=00530770
+c3_at 0xf76d, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=00530776
+c3_at 0xf76f, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530778
+c3_at 0xf771, 5, call near 0x530c48 ; VA=0053077A
+c3_at 0xf776, 2, jmp short 0x530790 ; VA=0053077F
+c3_at 0xf778, 3, mov eax, dword [byte ebx + 4] ; VA=00530781
+c3_at 0xf77b, 3, mov edx, dword [byte eax + 0x3c] ; VA=00530784
+c3_at 0xf77e, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530787
+c3_at 0xf780, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530789
+c3_at 0xf782, 5, call near 0x530d0c ; VA=0053078B
+c3_at 0xf787, 3, mov eax, dword [byte edi + 0x28] ; VA=00530790
+c3_at 0xf78a, 5, call near 0x51f254 ; VA=00530793
+c3_at 0xf78f, 2, c3rr 0x84, al, al ; test al, al ; VA=00530798
+c3_at 0xf791, 2, jne short 0x5307b1 ; VA=0053079A
+c3_at 0xf793, 4, mov byte [esp], strict byte 0 ; VA=0053079C
+c3_at 0xf797, 2, push strict byte 0 ; VA=005307A0
+c3_at 0xf799, 5, mov edx, strict dword 0x530884 ; VA=005307A2
+c3_at 0xf79e, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005307A7
+c3_at 0xf7a0, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005307A9
+c3_at 0xf7a2, 2, mov esi, dword [eax] ; VA=005307AB
+c3_at 0xf7a4, 2, call dword [esi] ; VA=005307AD
+c3_at 0xf7a6, 2, jmp short 0x5307e0 ; VA=005307AF
+c3_at 0xf7a8, 3, mov esi, dword [byte edi + 0x28] ; VA=005307B1
+c3_at 0xf7ab, 1, push esi ; VA=005307B4
+c3_at 0xf7ac, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005307B5
+c3_at 0xf7ae, 5, call near 0x52f560 ; VA=005307B7
+c3_at 0xf7b3, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=005307BC
+c3_at 0xf7b5, 3, mov eax, dword [byte edi + 0x20] ; VA=005307BE
+c3_at 0xf7b8, 3, mov ecx, dword [byte ebx + 4] ; VA=005307C1
+c3_at 0xf7bb, 5, call near 0x52a4e8 ; VA=005307C4
+c3_at 0xf7c0, 2, c3rr 0x84, al, al ; test al, al ; VA=005307C9
+c3_at 0xf7c2, 2, jne short 0x5307e0 ; VA=005307CB
+c3_at 0xf7c4, 4, mov byte [esp], strict byte 0 ; VA=005307CD
+c3_at 0xf7c8, 2, push strict byte 0 ; VA=005307D1
+c3_at 0xf7ca, 5, mov edx, strict dword 0x530884 ; VA=005307D3
+c3_at 0xf7cf, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005307D8
+c3_at 0xf7d1, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005307DA
+c3_at 0xf7d3, 2, mov esi, dword [eax] ; VA=005307DC
+c3_at 0xf7d5, 2, call dword [esi] ; VA=005307DE
+c3_at 0xf7d7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005307E0
+c3_at 0xf7d9, 5, call near 0x404574 ; VA=005307E2
+c3_at 0xf7de, 3, mov al, byte [esp] ; VA=005307E7
+c3_at 0xf7e1, 3, add esp, strict byte 0xc ; VA=005307EA
+c3_at 0xf7e4, 1, pop ebp ; VA=005307ED
+c3_at 0xf7e5, 1, pop edi ; VA=005307EE
+c3_at 0xf7e6, 1, pop esi ; VA=005307EF
+c3_at 0xf7e7, 1, pop ebx ; VA=005307F0
+c3_at 0xf7e8, 1, ret ; VA=005307F1
+opaque 0xf7e9, 0x12fbf2, 0xd6
+c3_at 0xf8bf, 1, push ebx ; VA=005308C8
+c3_at 0xf8c0, 1, push esi ; VA=005308C9
+c3_at 0xf8c1, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=005308CA
+c3_at 0xf8c3, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=005308CC
+c3_at 0xf8c5, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=005308CE
+c3_at 0xf8c7, 5, call near 0x52f588 ; VA=005308D0
+c3_at 0xf8cc, 3, mov eax, dword [byte eax + 8] ; VA=005308D5
+c3_at 0xf8cf, 5, call near 0x89dfcc ; VA=005308D8
+c3_at 0xf8d4, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=005308DD
+c3_at 0xf8d6, 2, je short 0x5308e8 ; VA=005308DF
+c3_at 0xf8d8, 5, call near 0x52f40c ; VA=005308E1
+c3_at 0xf8dd, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005308E6
+c3_at 0xf8df, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005308E8
+c3_at 0xf8e1, 1, pop esi ; VA=005308EA
+c3_at 0xf8e2, 1, pop ebx ; VA=005308EB
+c3_at 0xf8e3, 1, ret ; VA=005308EC
+opaque 0xf8e4, 0x12fced, 0x3
+c3_at 0xf8e7, 1, push ebx ; VA=005308F0
+c3_at 0xf8e8, 1, push esi ; VA=005308F1
+c3_at 0xf8e9, 1, push edi ; VA=005308F2
+c3_at 0xf8ea, 1, push ebp ; VA=005308F3
+c3_at 0xf8eb, 2, c3rr 0x8b, edi, edx ; mov edi, edx ; VA=005308F4
+c3_at 0xf8ed, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=005308F6
+c3_at 0xf8ef, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=005308F8
+c3_at 0xf8f1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005308FA
+c3_at 0xf8f3, 5, call near 0x52f5a8 ; VA=005308FC
+c3_at 0xf8f8, 2, c3rr 0x84, al, al ; test al, al ; VA=00530901
+c3_at 0xf8fa, 6, je near 0x530aaf ; VA=00530903
+c3_at 0xf900, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530909
+c3_at 0xf902, 5, call near 0x51f270 ; VA=0053090B
+c3_at 0xf907, 2, c3rr 0x84, al, al ; test al, al ; VA=00530910
+c3_at 0xf909, 2, jne short 0x530928 ; VA=00530912
+c3_at 0xf90b, 2, push strict byte 0 ; VA=00530914
+c3_at 0xf90d, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530916
+c3_at 0xf90f, 5, mov edx, strict dword 0x530ac0 ; VA=00530918
+c3_at 0xf914, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0053091D
+c3_at 0xf916, 2, mov esi, dword [eax] ; VA=0053091F
+c3_at 0xf918, 2, call dword [esi] ; VA=00530921
+c3_at 0xf91a, 5, jmp near 0x530aaf ; VA=00530923
+c3_at 0xf91f, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530928
+c3_at 0xf921, 5, call near 0x52f588 ; VA=0053092A
+c3_at 0xf926, 3, mov eax, dword [byte eax + 8] ; VA=0053092F
+c3_at 0xf929, 5, call near 0x89dfcc ; VA=00530932
+c3_at 0xf92e, 2, c3rr 0x8b, ebp, eax ; mov ebp, eax ; VA=00530937
+c3_at 0xf930, 2, c3rr 0x85, ebp, ebp ; test ebp, ebp ; VA=00530939
+c3_at 0xf932, 2, jne short 0x530951 ; VA=0053093B
+c3_at 0xf934, 2, push strict byte 0 ; VA=0053093D
+c3_at 0xf936, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=0053093F
+c3_at 0xf938, 5, mov edx, strict dword 0x530b00 ; VA=00530941
+c3_at 0xf93d, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530946
+c3_at 0xf93f, 2, mov esi, dword [eax] ; VA=00530948
+c3_at 0xf941, 2, call dword [esi] ; VA=0053094A
+c3_at 0xf943, 5, jmp near 0x530aaf ; VA=0053094C
+c3_at 0xf948, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530951
+c3_at 0xf94a, 5, call near 0x52f40c ; VA=00530953
+c3_at 0xf94f, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530958
+c3_at 0xf951, 2, jne short 0x530970 ; VA=0053095A
+c3_at 0xf953, 2, push strict byte 0 ; VA=0053095C
+c3_at 0xf955, 5, mov edx, strict dword 0x530ac0 ; VA=0053095E
+c3_at 0xf95a, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530963
+c3_at 0xf95c, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530965
+c3_at 0xf95e, 2, mov esi, dword [eax] ; VA=00530967
+c3_at 0xf960, 2, call dword [esi] ; VA=00530969
+c3_at 0xf962, 5, jmp near 0x530aaf ; VA=0053096B
+c3_at 0xf967, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530970
+c3_at 0xf969, 5, call near 0x52f40c ; VA=00530972
+c3_at 0xf96e, 3, mov eax, dword [byte eax + 0x18] ; VA=00530977
+c3_at 0xf971, 3, mov edx, dword [byte edi + 0x18] ; VA=0053097A
+c3_at 0xf974, 2, mov ecx, dword [eax] ; VA=0053097D
+c3_at 0xf976, 3, call dword [byte ecx + 0x28] ; VA=0053097F
+c3_at 0xf979, 2, c3rr 0x84, al, al ; test al, al ; VA=00530982
+c3_at 0xf97b, 2, jne short 0x53099a ; VA=00530984
+c3_at 0xf97d, 2, push strict byte 0 ; VA=00530986
+c3_at 0xf97f, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530988
+c3_at 0xf981, 5, mov edx, strict dword 0x530b44 ; VA=0053098A
+c3_at 0xf986, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=0053098F
+c3_at 0xf988, 2, mov esi, dword [eax] ; VA=00530991
+c3_at 0xf98a, 2, call dword [esi] ; VA=00530993
+c3_at 0xf98c, 5, jmp near 0x530aaf ; VA=00530995
+c3_at 0xf991, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=0053099A
+c3_at 0xf993, 5, call near 0x52f40c ; VA=0053099C
+c3_at 0xf998, 3, mov eax, dword [byte eax + 0x18] ; VA=005309A1
+c3_at 0xf99b, 5, call near 0x51f34c ; VA=005309A4
+c3_at 0xf9a0, 2, c3rr 0x84, al, al ; test al, al ; VA=005309A9
+c3_at 0xf9a2, 2, jne short 0x5309cd ; VA=005309AB
+c3_at 0xf9a4, 3, mov eax, dword [byte edi + 0x18] ; VA=005309AD
+c3_at 0xf9a7, 5, call near 0x51f34c ; VA=005309B0
+c3_at 0xf9ac, 2, c3rr 0x84, al, al ; test al, al ; VA=005309B5
+c3_at 0xf9ae, 2, je short 0x5309cd ; VA=005309B7
+c3_at 0xf9b0, 2, push strict byte 0 ; VA=005309B9
+c3_at 0xf9b2, 5, mov edx, strict dword 0x530b44 ; VA=005309BB
+c3_at 0xf9b7, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=005309C0
+c3_at 0xf9b9, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=005309C2
+c3_at 0xf9bb, 2, mov esi, dword [eax] ; VA=005309C4
+c3_at 0xf9bd, 2, call dword [esi] ; VA=005309C6
+c3_at 0xf9bf, 5, jmp near 0x530aaf ; VA=005309C8
+c3_at 0xf9c4, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=005309CD
+c3_at 0xf9c6, 5, call near 0x52f40c ; VA=005309CF
+c3_at 0xf9cb, 4, test byte [byte eax + 0x10], strict byte 0x10 ; VA=005309D4
+c3_at 0xf9cf, 6, je near 0x530a61 ; VA=005309D8
+c3_at 0xf9d5, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=005309DE
+c3_at 0xf9d7, 5, call near 0x51f254 ; VA=005309E0
+c3_at 0xf9dc, 2, c3rr 0x84, al, al ; test al, al ; VA=005309E5
+c3_at 0xf9de, 2, je short 0x5309fa ; VA=005309E7
+c3_at 0xf9e0, 4, test byte [byte edi + 0x11], strict byte 2 ; VA=005309E9
+c3_at 0xf9e4, 2, je short 0x530a1d ; VA=005309ED
+c3_at 0xf9e6, 4, test byte [byte edi + 0x10], strict byte 0x10 ; VA=005309EF
+c3_at 0xf9ea, 3, setne al ; VA=005309F3
+c3_at 0xf9ed, 2, c3rr 0x84, al, al ; test al, al ; VA=005309F6
+c3_at 0xf9ef, 2, jne short 0x530a1d ; VA=005309F8
+c3_at 0xf9f1, 3, mov eax, dword [byte ebp + 4] ; VA=005309FA
+c3_at 0xf9f4, 4, test byte [byte eax + 0x11], strict byte 8 ; VA=005309FD
+c3_at 0xf9f8, 2, je short 0x530a09 ; VA=00530A01
+c3_at 0xf9fa, 4, cmp dword [byte ebp + 0x10], strict byte 0 ; VA=00530A03
+c3_at 0xf9fe, 2, je short 0x530a1d ; VA=00530A07
+c3_at 0xfa00, 2, push strict byte 0 ; VA=00530A09
+c3_at 0xfa02, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530A0B
+c3_at 0xfa04, 5, mov edx, strict dword 0x530b80 ; VA=00530A0D
+c3_at 0xfa09, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530A12
+c3_at 0xfa0b, 2, mov esi, dword [eax] ; VA=00530A14
+c3_at 0xfa0d, 2, call dword [esi] ; VA=00530A16
+c3_at 0xfa0f, 5, jmp near 0x530aaf ; VA=00530A18
+c3_at 0xfa14, 4, test byte [byte edi + 0x10], strict byte 8 ; VA=00530A1D
+c3_at 0xfa18, 2, je short 0x530a41 ; VA=00530A21
+c3_at 0xfa1a, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530A23
+c3_at 0xfa1c, 5, call near 0x52f40c ; VA=00530A25
+c3_at 0xfa21, 4, test byte [byte eax + 0x10], strict byte 8 ; VA=00530A2A
+c3_at 0xfa25, 2, jne short 0x530a41 ; VA=00530A2E
+c3_at 0xfa27, 2, push strict byte 0 ; VA=00530A30
+c3_at 0xfa29, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530A32
+c3_at 0xfa2b, 5, mov edx, strict dword 0x530bd4 ; VA=00530A34
+c3_at 0xfa30, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530A39
+c3_at 0xfa32, 2, mov esi, dword [eax] ; VA=00530A3B
+c3_at 0xfa34, 2, call dword [esi] ; VA=00530A3D
+c3_at 0xfa36, 2, jmp short 0x530aaf ; VA=00530A3F
+c3_at 0xfa38, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530A41
+c3_at 0xfa3a, 5, call near 0x52f40c ; VA=00530A43
+c3_at 0xfa3f, 3, mov eax, dword [byte eax + 0x18] ; VA=00530A48
+c3_at 0xfa42, 3, cmp eax, dword [byte edi + 0x18] ; VA=00530A4B
+c3_at 0xfa45, 2, je short 0x530a61 ; VA=00530A4E
+c3_at 0xfa47, 2, push strict byte 0 ; VA=00530A50
+c3_at 0xfa49, 5, mov edx, strict dword 0x530b44 ; VA=00530A52
+c3_at 0xfa4e, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530A57
+c3_at 0xfa50, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530A59
+c3_at 0xfa52, 2, mov esi, dword [eax] ; VA=00530A5B
+c3_at 0xfa54, 2, call dword [esi] ; VA=00530A5D
+c3_at 0xfa56, 2, jmp short 0x530aaf ; VA=00530A5F
+c3_at 0xfa58, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530A61
+c3_at 0xfa5a, 5, call near 0x52f40c ; VA=00530A63
+c3_at 0xfa5f, 3, mov eax, dword [byte eax + 0x18] ; VA=00530A68
+c3_at 0xfa62, 1, push eax ; VA=00530A6B
+c3_at 0xfa63, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530A6C
+c3_at 0xfa65, 5, call near 0x52f40c ; VA=00530A6E
+c3_at 0xfa6a, 4, test byte [byte eax + 0x10], strict byte 0x10 ; VA=00530A73
+c3_at 0xfa6e, 3, setne al ; VA=00530A77
+c3_at 0xfa71, 1, push eax ; VA=00530A7A
+c3_at 0xfa72, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530A7B
+c3_at 0xfa74, 5, call near 0x52f560 ; VA=00530A7D
+c3_at 0xfa79, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=00530A82
+c3_at 0xfa7b, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=00530A84
+c3_at 0xfa7d, 3, mov eax, dword [byte esi + 0x20] ; VA=00530A86
+c3_at 0xfa80, 5, call near 0x52a980 ; VA=00530A89
+c3_at 0xfa85, 2, c3rr 0x84, al, al ; test al, al ; VA=00530A8E
+c3_at 0xfa87, 2, jne short 0x530aa3 ; VA=00530A90
+c3_at 0xfa89, 2, push strict byte 0 ; VA=00530A92
+c3_at 0xfa8b, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530A94
+c3_at 0xfa8d, 5, mov edx, strict dword 0x530c0c ; VA=00530A96
+c3_at 0xfa92, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530A9B
+c3_at 0xfa94, 2, mov esi, dword [eax] ; VA=00530A9D
+c3_at 0xfa96, 2, call dword [esi] ; VA=00530A9F
+c3_at 0xfa98, 2, jmp short 0x530aaf ; VA=00530AA1
+c3_at 0xfa9a, 2, c3rr 0x8b, eax, ebp ; mov eax, ebp ; VA=00530AA3
+c3_at 0xfa9c, 5, call near 0x52f42c ; VA=00530AA5
+c3_at 0xfaa1, 3, mov dword [byte esi + 0x20], eax ; VA=00530AAA
+c3_at 0xfaa4, 2, mov bl, strict byte 1 ; VA=00530AAD
+c3_at 0xfaa6, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530AAF
+c3_at 0xfaa8, 1, pop ebp ; VA=00530AB1
+c3_at 0xfaa9, 1, pop edi ; VA=00530AB2
+c3_at 0xfaaa, 1, pop esi ; VA=00530AB3
+c3_at 0xfaab, 1, pop ebx ; VA=00530AB4
+c3_at 0xfaac, 1, ret ; VA=00530AB5
+opaque 0xfaad, 0x12feb6, 0x192
+c3_at 0xfc3f, 1, push ebp ; VA=00530C48
+c3_at 0xfc40, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00530C49
+c3_at 0xfc42, 1, push ecx ; VA=00530C4B
+c3_at 0xfc43, 1, push ebx ; VA=00530C4C
+c3_at 0xfc44, 1, push esi ; VA=00530C4D
+c3_at 0xfc45, 3, mov dword [byte ebp - 4], ecx ; VA=00530C4E
+c3_at 0xfc48, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530C51
+c3_at 0xfc4a, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530C53
+c3_at 0xfc4c, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530C55
+c3_at 0xfc4e, 3, mov dword [byte ebx + 0x28], eax ; VA=00530C57
+c3_at 0xfc51, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530C5A
+c3_at 0xfc53, 5, call near 0x52f5a8 ; VA=00530C5C
+c3_at 0xfc58, 2, c3rr 0x84, al, al ; test al, al ; VA=00530C61
+c3_at 0xfc5a, 2, jne short 0x530c69 ; VA=00530C63
+c3_at 0xfc5c, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=00530C65
+c3_at 0xfc5e, 2, jmp short 0x530c92 ; VA=00530C67
+c3_at 0xfc60, 3, mov eax, dword [byte ebp + 0x10] ; VA=00530C69
+c3_at 0xfc63, 1, push eax ; VA=00530C6C
+c3_at 0xfc64, 3, mov eax, dword [byte ebp + 0xc] ; VA=00530C6D
+c3_at 0xfc67, 1, push eax ; VA=00530C70
+c3_at 0xfc68, 3, mov eax, dword [byte ebp + 8] ; VA=00530C71
+c3_at 0xfc6b, 1, push eax ; VA=00530C74
+c3_at 0xfc6c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530C75
+c3_at 0xfc6e, 5, call near 0x52f550 ; VA=00530C77
+c3_at 0xfc73, 1, push eax ; VA=00530C7C
+c3_at 0xfc74, 6, mov ecx, dword [dword 0x530cc4] ; VA=00530C7D
+c3_at 0xfc7a, 2, not ecx ; VA=00530C83
+c3_at 0xfc7c, 3, and ecx, dword [byte ebp - 4] ; VA=00530C85
+c3_at 0xfc7f, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530C88
+c3_at 0xfc81, 1, pop eax ; VA=00530C8A
+c3_at 0xfc82, 2, mov esi, dword [eax] ; VA=00530C8B
+c3_at 0xfc84, 3, call dword [byte esi + 0x2c] ; VA=00530C8D
+c3_at 0xfc87, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00530C90
+c3_at 0xfc89, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530C92
+c3_at 0xfc8b, 2, je short 0x530cba ; VA=00530C94
+c3_at 0xfc8d, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530C96
+c3_at 0xfc8f, 3, mov eax, dword [byte ebx + 0x20] ; VA=00530C98
+c3_at 0xfc92, 5, call near 0x52d2f0 ; VA=00530C9B
+c3_at 0xfc97, 2, c3rr 0x84, al, al ; test al, al ; VA=00530CA0
+c3_at 0xfc99, 2, jne short 0x530cb7 ; VA=00530CA2
+c3_at 0xfc9b, 2, push strict byte 0 ; VA=00530CA4
+c3_at 0xfc9d, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530CA6
+c3_at 0xfc9f, 5, mov edx, strict dword 0x530cd0 ; VA=00530CA8
+c3_at 0xfca4, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530CAD
+c3_at 0xfca6, 2, mov ebx, dword [eax] ; VA=00530CAF
+c3_at 0xfca8, 2, call dword [ebx] ; VA=00530CB1
+c3_at 0xfcaa, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=00530CB3
+c3_at 0xfcac, 2, jmp short 0x530cba ; VA=00530CB5
+c3_at 0xfcae, 3, mov dword [byte ebx + 0x28], esi ; VA=00530CB7
+c3_at 0xfcb1, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530CBA
+c3_at 0xfcb3, 1, pop esi ; VA=00530CBC
+c3_at 0xfcb4, 1, pop ebx ; VA=00530CBD
+c3_at 0xfcb5, 1, pop ecx ; VA=00530CBE
+c3_at 0xfcb6, 1, pop ebp ; VA=00530CBF
+c3_at 0xfcb7, 3, ret 0xc ; VA=00530CC0
+opaque 0xfcba, 0x1300c3, 0x49
+c3_at 0xfd03, 1, push ebp ; VA=00530D0C
+c3_at 0xfd04, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00530D0D
+c3_at 0xfd06, 3, add esp, strict byte -0x18 ; VA=00530D0F
+c3_at 0xfd09, 1, push ebx ; VA=00530D12
+c3_at 0xfd0a, 1, push esi ; VA=00530D13
+c3_at 0xfd0b, 1, push edi ; VA=00530D14
+c3_at 0xfd0c, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530D15
+c3_at 0xfd0e, 3, mov dword [byte ebp - 0x10], ebx ; VA=00530D17
+c3_at 0xfd11, 3, mov dword [byte ebp - 0x14], ebx ; VA=00530D1A
+c3_at 0xfd14, 3, mov dword [byte ebp - 0x18], ebx ; VA=00530D1D
+c3_at 0xfd17, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=00530D20
+c3_at 0xfd19, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530D22
+c3_at 0xfd1b, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530D24
+c3_at 0xfd1d, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530D26
+c3_at 0xfd1f, 1, push ebp ; VA=00530D28
+c3_at 0xfd20, 5, push strict dword 0x530ded ; VA=00530D29
+c3_at 0xfd25, 3, push dword fs:[eax] ; VA=00530D2E
+c3_at 0xfd28, 3, mov dword fs:[eax], esp ; VA=00530D31
+c3_at 0xfd2b, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530D34
+c3_at 0xfd2d, 3, mov dword [byte ebx + 0x28], eax ; VA=00530D36
+c3_at 0xfd30, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530D39
+c3_at 0xfd32, 6, je near 0x530dc9 ; VA=00530D3B
+c3_at 0xfd38, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530D41
+c3_at 0xfd3a, 5, call near 0x52f560 ; VA=00530D43
+c3_at 0xfd3f, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530D48
+c3_at 0xfd41, 2, je short 0x530dc9 ; VA=00530D4A
+c3_at 0xfd43, 5, mov eax, dword [dword 0x530e00] ; VA=00530D4C
+c3_at 0xfd48, 3, mov dword [byte ebp - 4], eax ; VA=00530D51
+c3_at 0xfd4b, 2, c3rr 0x85, edi, edi ; test edi, edi ; VA=00530D54
+c3_at 0xfd4d, 2, je short 0x530d5c ; VA=00530D56
+c3_at 0xfd4f, 4, or dword [byte ebp - 4], strict byte 0x10 ; VA=00530D58
+c3_at 0xfd53, 1, push esi ; VA=00530D5C
+c3_at 0xfd54, 2, push strict byte 0 ; VA=00530D5D
+c3_at 0xfd56, 3, lea ecx, [byte ebp - 0xc] ; VA=00530D5F
+c3_at 0xfd59, 3, or edx, strict byte 0xffffffff ; VA=00530D62
+c3_at 0xfd5c, 3, or eax, strict byte 0xffffffff ; VA=00530D65
+c3_at 0xfd5f, 5, call near 0x407e5c ; VA=00530D68
+c3_at 0xfd64, 3, lea eax, [byte ebp - 0xc] ; VA=00530D6D
+c3_at 0xfd67, 1, push eax ; VA=00530D70
+c3_at 0xfd68, 5, push strict dword 0x530e0c ; VA=00530D71
+c3_at 0xfd6d, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530D76
+c3_at 0xfd6f, 5, call near 0x52f560 ; VA=00530D78
+c3_at 0xfd74, 3, mov eax, dword [byte eax + 0x68] ; VA=00530D7D
+c3_at 0xfd77, 3, lea edx, [byte ebp - 0x14] ; VA=00530D80
+c3_at 0xfd7a, 5, call near 0x40c758 ; VA=00530D83
+c3_at 0xfd7f, 3, push dword [byte ebp - 0x14] ; VA=00530D88
+c3_at 0xfd82, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530D8B
+c3_at 0xfd84, 5, call near 0x52f560 ; VA=00530D8D
+c3_at 0xfd89, 3, mov eax, dword [byte eax + 0x68] ; VA=00530D92
+c3_at 0xfd8c, 5, call near 0x51f980 ; VA=00530D95
+c3_at 0xfd91, 3, lea edx, [byte ebp - 0x18] ; VA=00530D9A
+c3_at 0xfd94, 5, call near 0x40c758 ; VA=00530D9D
+c3_at 0xfd99, 3, push dword [byte ebp - 0x18] ; VA=00530DA2
+c3_at 0xfd9c, 3, lea eax, [byte ebp - 0x10] ; VA=00530DA5
+c3_at 0xfd9f, 5, mov edx, strict dword 3 ; VA=00530DA8
+c3_at 0xfda4, 5, call near 0x405780 ; VA=00530DAD
+c3_at 0xfda9, 3, mov eax, dword [byte ebp - 0x10] ; VA=00530DB2
+c3_at 0xfdac, 1, push eax ; VA=00530DB5
+c3_at 0xfdad, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530DB6
+c3_at 0xfdaf, 5, call near 0x52f550 ; VA=00530DB8
+c3_at 0xfdb4, 3, mov ecx, dword [byte ebp - 4] ; VA=00530DBD
+c3_at 0xfdb7, 1, pop edx ; VA=00530DC0
+c3_at 0xfdb8, 2, mov esi, dword [eax] ; VA=00530DC1
+c3_at 0xfdba, 3, call dword [byte esi + 0x2c] ; VA=00530DC3
+c3_at 0xfdbd, 3, mov dword [byte ebx + 0x28], eax ; VA=00530DC6
+c3_at 0xfdc0, 4, cmp dword [byte ebx + 0x28], strict byte 0 ; VA=00530DC9
+c3_at 0xfdc4, 3, setne al ; VA=00530DCD
+c3_at 0xfdc7, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530DD0
+c3_at 0xfdc9, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530DD2
+c3_at 0xfdcb, 1, pop edx ; VA=00530DD4
+c3_at 0xfdcc, 1, pop ecx ; VA=00530DD5
+c3_at 0xfdcd, 1, pop ecx ; VA=00530DD6
+c3_at 0xfdce, 3, mov dword fs:[eax], edx ; VA=00530DD7
+c3_at 0xfdd1, 5, push strict dword 0x530df4 ; VA=00530DDA
+c3_at 0xfdd6, 3, lea eax, [byte ebp - 0x18] ; VA=00530DDF
+c3_at 0xfdd9, 5, mov edx, strict dword 3 ; VA=00530DE2
+c3_at 0xfdde, 5, call near 0x405424 ; VA=00530DE7
+c3_at 0xfde3, 1, ret ; VA=00530DEC
+opaque 0xfde4, 0x1301ed, 0x27
+c3_at 0xfe0b, 1, push ebx ; VA=00530E14
+c3_at 0xfe0c, 1, push esi ; VA=00530E15
+c3_at 0xfe0d, 1, push edi ; VA=00530E16
+c3_at 0xfe0e, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=00530E17
+c3_at 0xfe10, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530E19
+c3_at 0xfe12, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530E1B
+c3_at 0xfe14, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530E1D
+c3_at 0xfe16, 5, call near 0x52f550 ; VA=00530E1F
+c3_at 0xfe1b, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530E24
+c3_at 0xfe1d, 2, je short 0x530e40 ; VA=00530E26
+c3_at 0xfe1f, 1, push edi ; VA=00530E28
+c3_at 0xfe20, 1, push esi ; VA=00530E29
+c3_at 0xfe21, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530E2A
+c3_at 0xfe23, 5, call near 0x52f550 ; VA=00530E2C
+c3_at 0xfe28, 6, mov ecx, dword [dword 0x530e48] ; VA=00530E31
+c3_at 0xfe2e, 2, c3rr 0x33, edx, edx ; xor edx, edx ; VA=00530E37
+c3_at 0xfe30, 2, mov ebx, dword [eax] ; VA=00530E39
+c3_at 0xfe32, 3, call dword [byte ebx + 0x38] ; VA=00530E3B
+c3_at 0xfe35, 2, jmp short 0x530e42 ; VA=00530E3E
+c3_at 0xfe37, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530E40
+c3_at 0xfe39, 1, pop edi ; VA=00530E42
+c3_at 0xfe3a, 1, pop esi ; VA=00530E43
+c3_at 0xfe3b, 1, pop ebx ; VA=00530E44
+c3_at 0xfe3c, 1, ret ; VA=00530E45
+opaque 0xfe3d, 0x130246, 0x6
+c3_at 0xfe43, 1, push ebx ; VA=00530E4C
+c3_at 0xfe44, 1, push esi ; VA=00530E4D
+c3_at 0xfe45, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530E4E
+c3_at 0xfe47, 2, c3rr 0x33, esi, esi ; xor esi, esi ; VA=00530E50
+c3_at 0xfe49, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530E52
+c3_at 0xfe4b, 5, call near 0x52f560 ; VA=00530E54
+c3_at 0xfe50, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530E59
+c3_at 0xfe52, 2, je short 0x530e82 ; VA=00530E5B
+c3_at 0xfe54, 5, mov eax, dword [dword 0x530e88] ; VA=00530E5D
+c3_at 0xfe59, 1, push eax ; VA=00530E62
+c3_at 0xfe5a, 1, push ebx ; VA=00530E63
+c3_at 0xfe5b, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530E64
+c3_at 0xfe5d, 2, mov dl, strict byte 1 ; VA=00530E66
+c3_at 0xfe5f, 5, mov eax, dword [dword 0x51eef4] ; VA=00530E68
+c3_at 0xfe64, 5, call near 0x520b24 ; VA=00530E6D
+c3_at 0xfe69, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00530E72
+c3_at 0xfe6b, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530E74
+c3_at 0xfe6d, 2, je short 0x530e82 ; VA=00530E76
+c3_at 0xfe6f, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530E78
+c3_at 0xfe71, 3, mov eax, dword [byte ebx + 0x24] ; VA=00530E7A
+c3_at 0xfe74, 5, call near 0x89dd90 ; VA=00530E7D
+c3_at 0xfe79, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00530E82
+c3_at 0xfe7b, 1, pop esi ; VA=00530E84
+c3_at 0xfe7c, 1, pop ebx ; VA=00530E85
+c3_at 0xfe7d, 1, ret ; VA=00530E86
+opaque 0xfe7e, 0x130287, 0x5
+c3_at 0xfe83, 1, push ebx ; VA=00530E8C
+c3_at 0xfe84, 1, push esi ; VA=00530E8D
+c3_at 0xfe85, 1, push edi ; VA=00530E8E
+c3_at 0xfe86, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530E8F
+c3_at 0xfe88, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00530E91
+c3_at 0xfe8a, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530E93
+c3_at 0xfe8c, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530E95
+c3_at 0xfe8e, 5, call near 0x52f5a8 ; VA=00530E97
+c3_at 0xfe93, 2, c3rr 0x84, al, al ; test al, al ; VA=00530E9C
+c3_at 0xfe95, 2, je short 0x530eb5 ; VA=00530E9E
+c3_at 0xfe97, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530EA0
+c3_at 0xfe99, 2, je short 0x530eb5 ; VA=00530EA2
+c3_at 0xfe9b, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530EA4
+c3_at 0xfe9d, 3, mov dword [byte edi + 0x28], eax ; VA=00530EA6
+c3_at 0xfea0, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530EA9
+c3_at 0xfea2, 3, mov eax, dword [byte edi + 0x20] ; VA=00530EAB
+c3_at 0xfea5, 5, call near 0x52c76c ; VA=00530EAE
+c3_at 0xfeaa, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530EB3
+c3_at 0xfeac, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530EB5
+c3_at 0xfeae, 1, pop edi ; VA=00530EB7
+c3_at 0xfeaf, 1, pop esi ; VA=00530EB8
+c3_at 0xfeb0, 1, pop ebx ; VA=00530EB9
+c3_at 0xfeb1, 1, ret ; VA=00530EBA
+opaque 0xfeb2, 0x1302bb, 0x1
+c3_at 0xfeb3, 1, push ebp ; VA=00530EBC
+c3_at 0xfeb4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00530EBD
+c3_at 0xfeb6, 1, push ebx ; VA=00530EBF
+c3_at 0xfeb7, 1, push esi ; VA=00530EC0
+c3_at 0xfeb8, 2, c3rr 0x8b, esi, ecx ; mov esi, ecx ; VA=00530EC1
+c3_at 0xfeba, 2, c3rr 0x8b, ebx, edx ; mov ebx, edx ; VA=00530EC3
+c3_at 0xfebc, 3, mov eax, dword [byte esi + 0x18] ; VA=00530EC5
+c3_at 0xfebf, 2, c3rr 0x8b, edx, ebx ; mov edx, ebx ; VA=00530EC8
+c3_at 0xfec1, 5, call near 0x51fc50 ; VA=00530ECA
+c3_at 0xfec6, 2, c3rr 0x85, eax, eax ; test eax, eax ; VA=00530ECF
+c3_at 0xfec8, 3, setne al ; VA=00530ED1
+c3_at 0xfecb, 1, pop esi ; VA=00530ED4
+c3_at 0xfecc, 1, pop ebx ; VA=00530ED5
+c3_at 0xfecd, 1, pop ebp ; VA=00530ED6
+c3_at 0xfece, 3, ret 4 ; VA=00530ED7
+opaque 0xfed1, 0x1302da, 0x2
+c3_at 0xfed3, 1, push ebp ; VA=00530EDC
+c3_at 0xfed4, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00530EDD
+c3_at 0xfed6, 3, add esp, strict byte -8 ; VA=00530EDF
+c3_at 0xfed9, 1, push ebx ; VA=00530EE2
+c3_at 0xfeda, 1, push esi ; VA=00530EE3
+c3_at 0xfedb, 1, push edi ; VA=00530EE4
+c3_at 0xfedc, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=00530EE5
+c3_at 0xfede, 3, mov dword [byte ebp - 4], edx ; VA=00530EE7
+c3_at 0xfee1, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530EEA
+c3_at 0xfee3, 4, mov byte [byte ebp - 5], strict byte 0 ; VA=00530EEC
+c3_at 0xfee7, 3, mov eax, dword [byte edi + 0x18] ; VA=00530EF0
+c3_at 0xfeea, 3, mov edx, dword [byte ebp - 4] ; VA=00530EF3
+c3_at 0xfeed, 5, call near 0x51fc50 ; VA=00530EF6
+c3_at 0xfef2, 2, c3rr 0x8b, esi, eax ; mov esi, eax ; VA=00530EFB
+c3_at 0xfef4, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530EFD
+c3_at 0xfef6, 2, jne short 0x530f12 ; VA=00530EFF
+c3_at 0xfef8, 2, push strict byte 0 ; VA=00530F01
+c3_at 0xfefa, 2, c3rr 0x33, ecx, ecx ; xor ecx, ecx ; VA=00530F03
+c3_at 0xfefc, 5, mov edx, strict dword 0x530f58 ; VA=00530F05
+c3_at 0xff01, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530F0A
+c3_at 0xff03, 2, mov ebx, dword [eax] ; VA=00530F0C
+c3_at 0xff05, 2, call dword [ebx] ; VA=00530F0E
+c3_at 0xff07, 2, jmp short 0x530f44 ; VA=00530F10
+c3_at 0xff09, 2, c3rr 0x8b, ecx, edi ; mov ecx, edi ; VA=00530F12
+c3_at 0xff0b, 2, c3rr 0x8b, edx, esi ; mov edx, esi ; VA=00530F14
+c3_at 0xff0d, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530F16
+c3_at 0xff0f, 5, call near 0x5304f8 ; VA=00530F18
+c3_at 0xff14, 2, c3rr 0x84, al, al ; test al, al ; VA=00530F1D
+c3_at 0xff16, 2, je short 0x530f44 ; VA=00530F1F
+c3_at 0xff18, 4, cmp dword [byte ebp + 8], strict byte 0 ; VA=00530F21
+c3_at 0xff1c, 2, je short 0x530f35 ; VA=00530F25
+c3_at 0xff1e, 3, mov edx, dword [byte ebp + 8] ; VA=00530F27
+c3_at 0xff21, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530F2A
+c3_at 0xff23, 5, call near 0x5308f0 ; VA=00530F2C
+c3_at 0xff28, 2, c3rr 0x84, al, al ; test al, al ; VA=00530F31
+c3_at 0xff2a, 2, je short 0x530f44 ; VA=00530F33
+c3_at 0xff2c, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530F35
+c3_at 0xff2e, 5, call near 0x53066c ; VA=00530F37
+c3_at 0xff33, 2, c3rr 0x84, al, al ; test al, al ; VA=00530F3C
+c3_at 0xff35, 2, je short 0x530f44 ; VA=00530F3E
+c3_at 0xff37, 4, mov byte [byte ebp - 5], strict byte 1 ; VA=00530F40
+c3_at 0xff3b, 3, mov al, byte [byte ebp - 5] ; VA=00530F44
+c3_at 0xff3e, 1, pop edi ; VA=00530F47
+c3_at 0xff3f, 1, pop esi ; VA=00530F48
+c3_at 0xff40, 1, pop ebx ; VA=00530F49
+c3_at 0xff41, 1, pop ecx ; VA=00530F4A
+c3_at 0xff42, 1, pop ecx ; VA=00530F4B
+c3_at 0xff43, 1, pop ebp ; VA=00530F4C
+c3_at 0xff44, 3, ret 4 ; VA=00530F4D
+opaque 0xff47, 0x130350, 0x40
+c3_at 0xff87, 1, push ebx ; VA=00530F90
+c3_at 0xff88, 1, push esi ; VA=00530F91
+c3_at 0xff89, 1, push edi ; VA=00530F92
+c3_at 0xff8a, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530F93
+c3_at 0xff8c, 2, c3rr 0x8b, edi, eax ; mov edi, eax ; VA=00530F95
+c3_at 0xff8e, 2, c3rr 0x33, ebx, ebx ; xor ebx, ebx ; VA=00530F97
+c3_at 0xff90, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530F99
+c3_at 0xff92, 5, call near 0x52f5a8 ; VA=00530F9B
+c3_at 0xff97, 2, c3rr 0x84, al, al ; test al, al ; VA=00530FA0
+c3_at 0xff99, 2, je short 0x530fc0 ; VA=00530FA2
+c3_at 0xff9b, 2, c3rr 0x85, esi, esi ; test esi, esi ; VA=00530FA4
+c3_at 0xff9d, 2, je short 0x530fc0 ; VA=00530FA6
+c3_at 0xff9f, 3, mov dword [byte edi + 0x28], esi ; VA=00530FA8
+c3_at 0xffa2, 2, c3rr 0x8b, eax, edi ; mov eax, edi ; VA=00530FAB
+c3_at 0xffa4, 5, call near 0x52f560 ; VA=00530FAD
+c3_at 0xffa9, 2, c3rr 0x8b, edx, eax ; mov edx, eax ; VA=00530FB2
+c3_at 0xffab, 2, c3rr 0x8b, ecx, esi ; mov ecx, esi ; VA=00530FB4
+c3_at 0xffad, 3, mov eax, dword [byte edi + 0x20] ; VA=00530FB6
+c3_at 0xffb0, 5, call near 0x52c7c4 ; VA=00530FB9
+c3_at 0xffb5, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530FBE
+c3_at 0xffb7, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530FC0
+c3_at 0xffb9, 1, pop edi ; VA=00530FC2
+c3_at 0xffba, 1, pop esi ; VA=00530FC3
+c3_at 0xffbb, 1, pop ebx ; VA=00530FC4
+c3_at 0xffbc, 1, ret ; VA=00530FC5
+opaque 0xffbd, 0x1303c6, 0x2
+c3_at 0xffbf, 1, push ebp ; VA=00530FC8
+c3_at 0xffc0, 2, c3rr 0x8b, ebp, esp ; mov ebp, esp ; VA=00530FC9
+c3_at 0xffc2, 1, push ecx ; VA=00530FCB
+c3_at 0xffc3, 5, mov ecx, strict dword 0xa ; VA=00530FCC
+c3_at 0xffc8, 2, push strict byte 0 ; VA=00530FD1
+c3_at 0xffca, 2, push strict byte 0 ; VA=00530FD3
+c3_at 0xffcc, 1, dec ecx ; VA=00530FD5
+c3_at 0xffcd, 2, jne short 0x530fd1 ; VA=00530FD6
+c3_at 0xffcf, 1, push ecx ; VA=00530FD8
+c3_at 0xffd0, 3, xchg dword [byte ebp - 4], ecx ; VA=00530FD9
+c3_at 0xffd3, 1, push ebx ; VA=00530FDC
+c3_at 0xffd4, 1, push esi ; VA=00530FDD
+c3_at 0xffd5, 1, push edi ; VA=00530FDE
+c3_at 0xffd6, 2, c3rr 0x8b, edi, ecx ; mov edi, ecx ; VA=00530FDF
+c3_at 0xffd8, 2, c3rr 0x8b, esi, edx ; mov esi, edx ; VA=00530FE1
+c3_at 0xffda, 2, c3rr 0x8b, ebx, eax ; mov ebx, eax ; VA=00530FE3
+c3_at 0xffdc, 2, c3rr 0x33, eax, eax ; xor eax, eax ; VA=00530FE5
+c3_at 0xffde, 1, push ebp ; VA=00530FE7
+c3_at 0xffdf, 5, push strict dword 0x53130a ; VA=00530FE8
+c3_at 0xffe4, 3, push dword fs:[eax] ; VA=00530FED
+c3_at 0xffe7, 3, mov dword fs:[eax], esp ; VA=00530FF0
+c3_at 0xffea, 4, mov byte [byte ebp - 1], strict byte 0 ; VA=00530FF3
+c3_at 0xffee, 2, c3rr 0x8b, eax, ebx ; mov eax, ebx ; VA=00530FF7
+c3_at 0xfff0, 5, call near 0x52f5a8 ; VA=00530FF9
+c3_at 0xfff5, 2, c3rr 0x84, al, al ; test al, al ; VA=00530FFE
+c3_at 0xfff7, 6, je near 0x5312e9 ; VA=00531000
+c3_at 0xfffd, 2, c3rr 0x8b, eax, esi ; mov eax, esi ; VA=00531006
+c3_at 0xffff, 5, call near 0x51f270 ; VA=00531008
