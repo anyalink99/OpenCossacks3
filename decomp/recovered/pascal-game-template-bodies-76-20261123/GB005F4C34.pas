@@ -1,0 +1,247 @@
+unit GB005F4C34;
+interface
+type
+TVec4 = record X, Y, Z, W: Single; end;
+TPR = record A, B: Integer; end;
+TIt = class(TObject)
+  F4: Single;
+  F8: Single;
+  FC: Single;
+  F10: Single;
+  F14: Integer;
+  F18: Boolean;
+end;
+TL = class(TObject)
+  Pad0: array[0..7] of Byte;
+  FC: Integer;
+end;
+T34 = class(TObject)
+  function dep_004F0D48(const S: AnsiString): TObject;
+end;
+T86 = class(TObject)
+  Pad0: array[0..$2F] of Byte;
+  F34: T34;
+end;
+TV = class(TObject)
+  Pad0: array[0..$187] of Byte;
+  F18C: Integer;
+  F190: Integer;
+  Pad1: array[0..$E7] of Byte;
+  F27C: Integer;
+  Pad2: array[0..$2F] of Byte;
+  F2B0: TL;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44; virtual;
+  procedure V45; virtual;
+  procedure V46; virtual;
+  procedure V47; virtual;
+  procedure V48; virtual;
+  procedure V49; virtual;
+  procedure V50; virtual;
+  procedure V51; virtual;
+  procedure V52; virtual;
+  procedure V53; virtual;
+  procedure V54; virtual;
+  procedure V55; virtual;
+  procedure V56; virtual;
+  procedure V57; virtual;
+  procedure V58; virtual;
+  procedure V59; virtual;
+  procedure V60; virtual;
+  procedure V61; virtual;
+  procedure V62; virtual;
+  procedure V63; virtual;
+  procedure V64; virtual;
+  procedure V65; virtual;
+  procedure V66; virtual;
+  procedure V67; virtual;
+  procedure V68; virtual;
+  procedure V69; virtual;
+  procedure V70; virtual;
+  procedure V71; virtual;
+  procedure V72; virtual;
+  procedure V73; virtual;
+  procedure V74; virtual;
+  procedure V75; virtual;
+  procedure V76; virtual;
+  procedure V77; virtual;
+  procedure V78; virtual;
+  procedure V79; virtual;
+  procedure V80; virtual;
+  procedure V81; virtual;
+  procedure V82(const P: TPR; V: TVec4; X, Y: Single; const S: AnsiString; A, B, C, D: Integer); virtual;
+  function dep_005F6178(I: Integer): TIt;
+  function dep_0086C8C4: T86;
+  procedure dep_0086CA14(const P: TPR; R: TObject; const V: TVec4; A, B, C, D: Single);
+  procedure sub_005F4C34(const P: TPR; V: TVec4; X, Y: Single; S: AnsiString);
+end;
+function dep_00414A6C(const Sub, S: AnsiString; Offset: Integer): Integer;
+implementation
+procedure TV.V0; begin end;
+procedure TV.V1; begin end;
+procedure TV.V2; begin end;
+procedure TV.V3; begin end;
+procedure TV.V4; begin end;
+procedure TV.V5; begin end;
+procedure TV.V6; begin end;
+procedure TV.V7; begin end;
+procedure TV.V8; begin end;
+procedure TV.V9; begin end;
+procedure TV.V10; begin end;
+procedure TV.V11; begin end;
+procedure TV.V12; begin end;
+procedure TV.V13; begin end;
+procedure TV.V14; begin end;
+procedure TV.V15; begin end;
+procedure TV.V16; begin end;
+procedure TV.V17; begin end;
+procedure TV.V18; begin end;
+procedure TV.V19; begin end;
+procedure TV.V20; begin end;
+procedure TV.V21; begin end;
+procedure TV.V22; begin end;
+procedure TV.V23; begin end;
+procedure TV.V24; begin end;
+procedure TV.V25; begin end;
+procedure TV.V26; begin end;
+procedure TV.V27; begin end;
+procedure TV.V28; begin end;
+procedure TV.V29; begin end;
+procedure TV.V30; begin end;
+procedure TV.V31; begin end;
+procedure TV.V32; begin end;
+procedure TV.V33; begin end;
+procedure TV.V34; begin end;
+procedure TV.V35; begin end;
+procedure TV.V36; begin end;
+procedure TV.V37; begin end;
+procedure TV.V38; begin end;
+procedure TV.V39; begin end;
+procedure TV.V40; begin end;
+procedure TV.V41; begin end;
+procedure TV.V42; begin end;
+procedure TV.V43; begin end;
+procedure TV.V44; begin end;
+procedure TV.V45; begin end;
+procedure TV.V46; begin end;
+procedure TV.V47; begin end;
+procedure TV.V48; begin end;
+procedure TV.V49; begin end;
+procedure TV.V50; begin end;
+procedure TV.V51; begin end;
+procedure TV.V52; begin end;
+procedure TV.V53; begin end;
+procedure TV.V54; begin end;
+procedure TV.V55; begin end;
+procedure TV.V56; begin end;
+procedure TV.V57; begin end;
+procedure TV.V58; begin end;
+procedure TV.V59; begin end;
+procedure TV.V60; begin end;
+procedure TV.V61; begin end;
+procedure TV.V62; begin end;
+procedure TV.V63; begin end;
+procedure TV.V64; begin end;
+procedure TV.V65; begin end;
+procedure TV.V66; begin end;
+procedure TV.V67; begin end;
+procedure TV.V68; begin end;
+procedure TV.V69; begin end;
+procedure TV.V70; begin end;
+procedure TV.V71; begin end;
+procedure TV.V72; begin end;
+procedure TV.V73; begin end;
+procedure TV.V74; begin end;
+procedure TV.V75; begin end;
+procedure TV.V76; begin end;
+procedure TV.V77; begin end;
+procedure TV.V78; begin end;
+procedure TV.V79; begin end;
+procedure TV.V80; begin end;
+procedure TV.V81; begin end;
+procedure TV.V82(const P: TPR; V: TVec4; X, Y: Single; const S: AnsiString; A, B, C, D: Integer); begin end;
+function TV.dep_005F6178(I: Integer): TIt; begin Result := nil; end;
+function TV.dep_0086C8C4: T86; begin Result := nil; end;
+procedure TV.dep_0086CA14(const P: TPR; R: TObject; const V: TVec4; A, B, C, D: Single); begin end;
+function T34.dep_004F0D48(const S: AnsiString): TObject; begin Result := nil; end;
+function dep_00414A6C(const Sub, S: AnsiString; Offset: Integer): Integer; begin Result := 0; end;
+procedure TV.sub_005F4C34(const P: TPR; V: TVec4; X, Y: Single; S: AnsiString);
+var J, E: Integer; V2: TVec4; Start: Integer; It: TIt; R: TObject;
+begin
+  if F2B0.FC > 0 then
+  begin
+    J := 0;
+    Start := 1;
+    E := dep_00414A6C(#9, S, 1);
+    while (Length(S) >= E) and (Start < Length(S)) do
+    begin
+      if E < 1 then
+        E := Length(S) + 1;
+      It := dep_005F6178(J);
+      V2.X := It.F4 * V.X;
+      V2.Y := It.F8 * V.Y;
+      V2.Z := It.FC * V.Z;
+      V2.W := It.F10 * V.W;
+      if not It.F18 then
+        V82(P, V2, X, Y, Copy(S, Start, E - Start), It.F14, F27C, 0, 0)
+      else
+      begin
+        R := dep_0086C8C4.F34.dep_004F0D48(Copy(S, Start, E - Start));
+        if R <> nil then
+          dep_0086CA14(P, R, V2, F18C + X, F190 + Y, It.F14, F27C);
+      end;
+      X := It.F14 + X;
+      Start := E + 1;
+      E := dep_00414A6C(#9, S, Start);
+      Inc(J);
+      if J >= F2B0.FC then
+        J := F2B0.FC - 1;
+    end;
+  end
+  else
+    V82(P, V, X, Y, S, -1, F27C, 0, 0);
+end;
+end.

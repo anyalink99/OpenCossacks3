@@ -1,0 +1,131 @@
+unit GB004CF7EC;
+interface
+type
+TVec4 = record X, Y, Z, W: Single; end;
+TSA = array[0..2] of AnsiString;
+TN = class(TObject)
+  procedure dep_00895F10(var V: Single; const Name: AnsiString);
+  procedure dep_00895F6C(var S: AnsiString; const Name: AnsiString);
+  procedure dep_00895DFC(var B: Boolean; const Name: AnsiString);
+  procedure dep_0089667C(var V: TVec4; const Name: AnsiString; N: Integer);
+  procedure dep_00896550(var V: TVec4; const Name: AnsiString; N: Integer);
+end;
+TCo = class(TObject)
+  Pad0: array[0..$13] of Byte;
+  F18: TVec4;
+  procedure dep_004E9A90(const V: TVec4);
+end;
+TPo = class(TObject)
+  Pad0: array[0..$17] of Byte;
+  F1C: TVec4;
+  procedure dep_00890CD0(const V: TVec4);
+end;
+TV = class(TObject)
+  F4: Integer;
+  F8: AnsiString;
+  Pad0: array[0..$37] of Byte;
+  F44: TPo;
+  Pad1: array[0..$5B] of Byte;
+  FA4: TPo;
+  FA8: Single;
+  FAC: Single;
+  FB0: Single;
+  FB4: Single;
+  FB8: Single;
+  FBC: Boolean;
+  Pad2: array[0..2] of Byte;
+  FC0: TCo;
+  FC4: TCo;
+  FC8: TCo;
+  FCC: Byte;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6(const S: AnsiString); virtual;
+  procedure dep_004CF78C(V: Single);
+  procedure dep_004CF7AC(V: Single);
+  procedure dep_004CF7CC(V: Single);
+  procedure dep_004CF6F4(V: Single);
+  procedure dep_004CF6D4(V: Single);
+  procedure dep_004CF74C(V: Integer);
+  procedure dep_004CF69C(B: Boolean);
+  function sub_004CF7EC(Node: TN): Boolean;
+end;
+var
+  dep_008F4DC8: TSA;
+function dep_00895358(const A: array of AnsiString; const S: AnsiString; Def: Integer): Integer;
+implementation
+procedure TN.dep_00895F10(var V: Single; const Name: AnsiString); begin end;
+procedure TN.dep_00895F6C(var S: AnsiString; const Name: AnsiString); begin end;
+procedure TN.dep_00895DFC(var B: Boolean; const Name: AnsiString); begin end;
+procedure TN.dep_0089667C(var V: TVec4; const Name: AnsiString; N: Integer); begin end;
+procedure TN.dep_00896550(var V: TVec4; const Name: AnsiString; N: Integer); begin end;
+procedure TCo.dep_004E9A90(const V: TVec4); begin end;
+procedure TPo.dep_00890CD0(const V: TVec4); begin end;
+procedure TV.V0; begin end;
+procedure TV.V1; begin end;
+procedure TV.V2; begin end;
+procedure TV.V3; begin end;
+procedure TV.V4; begin end;
+procedure TV.V5; begin end;
+procedure TV.V6(const S: AnsiString); begin end;
+procedure TV.dep_004CF78C(V: Single); begin end;
+procedure TV.dep_004CF7AC(V: Single); begin end;
+procedure TV.dep_004CF7CC(V: Single); begin end;
+procedure TV.dep_004CF6F4(V: Single); begin end;
+procedure TV.dep_004CF6D4(V: Single); begin end;
+procedure TV.dep_004CF74C(V: Integer); begin end;
+procedure TV.dep_004CF69C(B: Boolean); begin end;
+function dep_00895358(const A: array of AnsiString; const S: AnsiString; Def: Integer): Integer; begin Result := 0; end;
+function TV.sub_004CF7EC(Node: TN): Boolean;
+var V: Single; S: AnsiString; B: Boolean; Vec: TVec4;
+begin
+  Result := False;
+  if Node <> nil then
+  begin
+    V := FB0;
+    Node.dep_00895F10(V, 'constattenuation');
+    dep_004CF78C(V);
+    V := FB4;
+    Node.dep_00895F10(V, 'linearattenuation');
+    dep_004CF7AC(V);
+    V := FB8;
+    Node.dep_00895F10(V, 'quadraticattenuation');
+    dep_004CF7CC(V);
+    V := FAC;
+    Node.dep_00895F10(V, 'spotcutoff');
+    dep_004CF6F4(V);
+    S := dep_008F4DC8[FCC];
+    Node.dep_00895F6C(S, 'lightstyle');
+    dep_004CF74C(dep_00895358(dep_008F4DC8, S, FCC));
+    B := FBC;
+    Node.dep_00895DFC(B, 'shining');
+    dep_004CF69C(B);
+    Vec := FC0.F18;
+    Node.dep_0089667C(Vec, 'ambient', 4);
+    FC0.dep_004E9A90(Vec);
+    Vec := FC4.F18;
+    Node.dep_0089667C(Vec, 'diffuse', 4);
+    FC4.dep_004E9A90(Vec);
+    Vec := FC8.F18;
+    Node.dep_0089667C(Vec, 'specular', 4);
+    FC8.dep_004E9A90(Vec);
+    Vec := F44.F1C;
+    Node.dep_00896550(Vec, 'position', 4);
+    F44.dep_00890CD0(Vec);
+    Vec := FA4.F1C;
+    Node.dep_00896550(Vec, 'spotdirection', 4);
+    FA4.dep_00890CD0(Vec);
+    V := FA8;
+    Node.dep_00895F10(V, 'spotexponent');
+    dep_004CF6D4(V);
+    S := F8;
+    Node.dep_00895F6C(S, 'name');
+    V6(S);
+    Result := True;
+  end;
+end;
+end.
