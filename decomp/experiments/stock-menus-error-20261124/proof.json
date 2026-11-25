@@ -1,0 +1,138 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 28,
+  "functions": [
+    {
+      "class_witness": {
+        "compiled_class": "EMenuError",
+        "compiled_header": 4464648,
+        "compiled_instance_size": 12,
+        "kind": "vmt_header_by_renamed_class_and_size",
+        "native_class": "EMenuError",
+        "native_header": 4717148,
+        "native_instance_size": 12
+      },
+      "code": "538bd8e8f0ffffff508bcbb201a108204400e8f984fcffe9d808fcff",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1f55df724766ec5c3fca4014f20dfc30688bf18628cccb809261f98c609734f8",
+      "compiled_va": 4468592,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 28
+      },
+      "indexed_bytes": 28,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        1,
+        2,
+        2,
+        5,
+        5,
+        5
+      ],
+      "native": "538bd8e8f0ffffff508bcbb201a15cfa4700e8b504f9ffe97443f8ff",
+      "native_chunks": [
+        {
+          "end": 4721120,
+          "start": 4721092
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 28
+      },
+      "native_sha256": "9ed09cd32c1693f673f89b9e94685a492a8274fa74bb3cfd7560aa523c9f5d5d",
+      "native_va": 4721092,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4468584,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f0ffffff",
+          "native_target": 4721084,
+          "offset": 4,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4464648,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "5cfa4700",
+          "native_target": 4717148,
+          "offset": 14,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4240512,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b504f9ff",
+          "native_target": 4263568,
+          "offset": 19,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208740,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7443f8ff",
+          "native_target": 4214100,
+          "offset": 24,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "retained_return_addr": {
+        "code": "8b442408c3",
+        "compiled": 4468584,
+        "native": 4721084
+      },
+      "schema": 1,
+      "size": 28,
+      "source": {
+        "declaration": "procedure Error(ResStr: PResStringRec);",
+        "first_body_line": 456,
+        "last_body_line": 458,
+        "map_lines": [
+          456,
+          457
+        ],
+        "path": "pascal-fast-vcl-129/Menus.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Menus.Error",
+      "va": 4721092
+    }
+  ],
+  "indexed_bytes": 28,
+  "module": "stock-menus-error-20261124",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}

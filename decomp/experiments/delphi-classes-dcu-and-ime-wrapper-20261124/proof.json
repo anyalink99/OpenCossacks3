@@ -1,0 +1,753 @@
+{
+  "accepted_count": 8,
+  "full_native_bytes": 109,
+  "functions": [
+    {
+      "code": "5333c9eb01413b48087d088b58043b148b75f23b4808750383c9ff8bc15bc3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "fdcd53c6a95c547c0f15b911c7ee5a2353939dc043d5c28e323e8c6849089086",
+      "compiled_va": 4295648,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 31
+      },
+      "indexed_bytes": 31,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "name": "TList.IndexOf",
+      "native": "5333c9eb01413b48087d088b58043b148b75f23b4808750383c9ff8bc15bc3",
+      "native_chunks": [
+        {
+          "end": 4345291,
+          "start": 4345260
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 31
+      },
+      "native_sha256": "fdcd53c6a95c547c0f15b911c7ee5a2353939dc043d5c28e323e8c6849089086",
+      "native_va": 4345260,
+      "operand_witnesses": [
+        {
+          "compiled_va": 4299116,
+          "kind": "accepted_caller",
+          "native_sha256": "54bf20e1df2c49493b6a157d4727cbef3955e13d4d37b21dcf19cd1f1442d20a",
+          "operand_offset": 12,
+          "source": "decomp/experiments/fast-classes-103/proof.json",
+          "va": 4348540
+        },
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4345260,
+          "symbol": "Classes.TList.IndexOf"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4295654,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "01",
+          "native_target": 4345266,
+          "offset": 4,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295667,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4345279,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295653,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f2",
+          "native_target": 4345265,
+          "offset": 18,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295675,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03",
+          "native_target": 4345287,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 31,
+      "source": {
+        "declaration": "function TList.IndexOf(Item: Pointer): Integer;",
+        "end_line": 2853,
+        "file": "Classes.pas",
+        "first_line": 2844,
+        "map_lines": [
+          2845,
+          2846,
+          2847,
+          2848,
+          2849,
+          2850,
+          2851
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TList.IndexOf",
+      "va": 4345260
+    },
+    {
+      "code": "8b40088b4008c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165",
+      "compiled_va": 4299904,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 7
+      },
+      "indexed_bytes": 7,
+      "instruction_sizes": [
+        3,
+        3,
+        1
+      ],
+      "name": "TCollection.GetCount",
+      "native": "8b40088b4008c3",
+      "native_chunks": [
+        {
+          "end": 4349411,
+          "start": 4349404
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 7
+      },
+      "native_sha256": "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165",
+      "native_va": 4349404,
+      "operand_witnesses": [
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4349404,
+          "symbol": "Classes.TCollection.GetCount"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [],
+      "schema": 1,
+      "size": 7,
+      "source": {
+        "declaration": "function TCollection.GetCount: Integer;",
+        "end_line": 3821,
+        "file": "Classes.pas",
+        "first_line": 3816,
+        "map_lines": [
+          3818,
+          3819
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TCollection.GetCount",
+      "va": 4349404
+    },
+    {
+      "code": "8b4014c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+      "compiled_va": 4304880,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 4
+      },
+      "indexed_bytes": 4,
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "name": "TStringList.GetCount",
+      "native": "8b4014c3",
+      "native_chunks": [
+        {
+          "end": 4356316,
+          "start": 4356312
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 4
+      },
+      "native_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+      "native_va": 4356312,
+      "operand_witnesses": [
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4356312,
+          "symbol": "Classes.TStringList.GetCount"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [],
+      "schema": 1,
+      "size": 4,
+      "source": {
+        "declaration": "function TStringList.GetCount: Integer;",
+        "end_line": 4692,
+        "file": "Classes.pas",
+        "first_line": 4687,
+        "map_lines": [
+          4689,
+          4690
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TStringList.GetCount",
+      "va": 4356312
+    },
+    {
+      "code": "895004894808c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "8d1708a0e5d1d48b947732b4353e0059b852f317ba99a54b350b0c7311b57517",
+      "compiled_va": 4307096,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 7
+      },
+      "indexed_bytes": 7,
+      "instruction_sizes": [
+        3,
+        3,
+        1
+      ],
+      "name": "TCustomMemoryStream.SetPointer",
+      "native": "895004894808c3",
+      "native_chunks": [
+        {
+          "end": 4358991,
+          "start": 4358984
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 7
+      },
+      "native_sha256": "8d1708a0e5d1d48b947732b4353e0059b852f317ba99a54b350b0c7311b57517",
+      "native_va": 4358984,
+      "operand_witnesses": [
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4358984,
+          "symbol": "Classes.TCustomMemoryStream.SetPointer"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [],
+      "schema": 1,
+      "size": 7,
+      "source": {
+        "declaration": "procedure TCustomMemoryStream.SetPointer(Ptr: Pointer; Size: Longint);",
+        "end_line": 5139,
+        "file": "Classes.pas",
+        "first_line": 5133,
+        "map_lines": [
+          5135,
+          5136,
+          5137
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TCustomMemoryStream.SetPointer",
+      "va": 4358984
+    },
+    {
+      "code": "895018c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "54ce09eab45fef73c4d4ed5b370ed98e043d3ffe553e8ebd404c305d6dd22a3b",
+      "compiled_va": 4308304,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 4
+      },
+      "indexed_bytes": 4,
+      "instruction_sizes": [
+        3,
+        1
+      ],
+      "name": "TFiler.SetRoot",
+      "native": "895018c3",
+      "native_chunks": [
+        {
+          "end": 4360552,
+          "start": 4360548
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 4
+      },
+      "native_sha256": "54ce09eab45fef73c4d4ed5b370ed98e043d3ffe553e8ebd404c305d6dd22a3b",
+      "native_va": 4360548,
+      "operand_witnesses": [
+        {
+          "compiled_va": 4320488,
+          "kind": "accepted_caller",
+          "native_sha256": "8cba3dd3e4638ab84b367fc00231323b9c69511050406e94a286edceef73f04f",
+          "operand_offset": 11,
+          "source": "decomp/experiments/fast-classes-103/proof.json",
+          "va": 4372752
+        },
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4360548,
+          "symbol": "Classes.TFiler.SetRoot"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [],
+      "schema": 1,
+      "size": 4,
+      "source": {
+        "declaration": "procedure TFiler.SetRoot(Value: TComponent);",
+        "end_line": 5437,
+        "file": "Classes.pas",
+        "first_line": 5410,
+        "map_lines": [
+          5412,
+          5413
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TFiler.SetRoot",
+      "va": 4360548
+    },
+    {
+      "code": "b10185c0740b3bd074098b400485c075f533c98bc1c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "7413f9e1915d7b3910d793fba4c1ed1f0350a7c27221e2f01e91f49d062aa212",
+      "compiled_va": 4325972,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "name": "OwnedBy",
+      "native": "b10185c0740b3bd074098b400485c075f533c98bc1c3",
+      "native_chunks": [
+        {
+          "end": 4378318,
+          "start": 4378296
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 22
+      },
+      "native_sha256": "7413f9e1915d7b3910d793fba4c1ed1f0350a7c27221e2f01e91f49d062aa212",
+      "native_va": 4378296,
+      "operand_witnesses": [
+        {
+          "compiled_va": 4325996,
+          "kind": "accepted_caller",
+          "native_sha256": "81c6fc424b5b660feb697cf6316db0eff220a5d61567db5020bcc68819a55b6d",
+          "operand_offset": 110,
+          "source": "decomp/experiments/fast-classes-103/proof.json",
+          "va": 4378320
+        },
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4378296,
+          "symbol": "Classes.OwnedBy"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4325989,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 4378313,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4325991,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 4378315,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4325978,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f5",
+          "native_target": 4378302,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 22,
+      "source": {
+        "declaration": "function OwnedBy(Component, Owner: TComponent): Boolean;",
+        "end_line": 7749,
+        "file": "Classes.pas",
+        "first_line": 7738,
+        "map_lines": [
+          7740,
+          7741,
+          7742,
+          7745,
+          7746,
+          7747
+        ],
+        "parent": "procedure TWriter.WriteProperty(Instance: TPersistent; PropInfo: PPropInfo);",
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.OwnedBy",
+      "va": 4378296
+    },
+    {
+      "code": "8b501085d274048b4208c333c0c3",
+      "compiled_finally_handlers": [
+        4208424
+      ],
+      "compiled_sha256": "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb",
+      "compiled_va": 4332264,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 14
+      },
+      "indexed_bytes": 14,
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "name": "TComponent.GetComponentCount",
+      "native": "8b501085d274048b4208c333c0c3",
+      "native_chunks": [
+        {
+          "end": 4385266,
+          "start": 4385252
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 14
+      },
+      "native_sha256": "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb",
+      "native_va": 4385252,
+      "operand_witnesses": [
+        {
+          "compiled_va": 4332280,
+          "kind": "accepted_caller",
+          "native_sha256": "b46d41b8e8e2fb2042fe228e9f4b6e52013b284e0dae207ed5b492b903d3fea9",
+          "operand_offset": 37,
+          "source": "decomp/experiments/fast-classes-103/proof.json",
+          "va": 4385352
+        },
+        {
+          "kind": "named_DCU_slot",
+          "native_va": 4385252,
+          "symbol": "Classes.TComponent.GetComponentCount"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4332275,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4385263,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 14,
+      "source": {
+        "declaration": "function TComponent.GetComponentCount: Integer;",
+        "end_line": 10067,
+        "file": "Classes.pas",
+        "first_line": 10060,
+        "map_lines": [
+          10062,
+          10063,
+          10064,
+          10065
+        ],
+        "parent": null,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TComponent.GetComponentCount",
+      "va": 4385252
+    },
+    {
+      "code": "833d64534c0000740850ff15ec6b4c00c333c0c3",
+      "compiled_finally_handlers": [
+        4209076
+      ],
+      "compiled_sha256": "626a2691cc5fae469c25a8ce98fad48463865da720021756dd51df73c5cd845e",
+      "compiled_va": 4884488,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        7,
+        2,
+        1,
+        6,
+        1,
+        2,
+        1
+      ],
+      "name": "Imm32IsIME",
+      "native": "833d803f8f0000740850ff15e8009000c333c0c3",
+      "native_chunks": [
+        {
+          "end": 4812984,
+          "start": 4812964
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 20
+      },
+      "native_sha256": "cc5922dc9fa2c3b6eace8c7222ebd9c1a7c3d3829cd9daea045dd1b445537e68",
+      "native_va": 4812964,
+      "operand_witnesses": [
+        {
+          "compiled_va": 4800452,
+          "kind": "accepted_caller",
+          "native_sha256": "bbcf6facedc55ed55d0a49cfe2c9618e6316a1927839adedb71debcaebd40e60",
+          "operand_offset": 119,
+          "source": "decomp/experiments/bulk-vcl-storage-20261121/proof.json",
+          "va": 4695312
+        },
+        {
+          "compiled_target": 5002084,
+          "compiled_va": 4883532,
+          "native_sha256": "436f9af1165aaad8c9f73c4f1e444628d029a42597b99930084237a9cbeebd3a",
+          "native_target": 9387904,
+          "operand_offset": 108,
+          "source": "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+          "symbol": "controls.imm32dll",
+          "va": 4812100
+        },
+        {
+          "compiled_target": 5008364,
+          "compiled_va": 4883532,
+          "native_sha256": "436f9af1165aaad8c9f73c4f1e444628d029a42597b99930084237a9cbeebd3a",
+          "native_target": 9437416,
+          "operand_offset": 310,
+          "source": "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+          "symbol": "controls._immisime",
+          "va": 4812100
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 5002084,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "803f8f00",
+          "native_target": 9387904,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4884505,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4812981,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5008364,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "e8009000",
+          "native_target": 9437416,
+          "offset": 12,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 20,
+      "source": {
+        "declaration": "function Imm32IsIME(hKl: HKL): Boolean;",
+        "end_line": 10836,
+        "file": "Controls.pas",
+        "first_line": 10828,
+        "map_lines": [
+          10830,
+          10831,
+          10833,
+          10834
+        ],
+        "parent": null,
+        "path": "pascal-vcl-142/Controls.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Controls.Imm32IsIME",
+      "va": 4812964
+    }
+  ],
+  "indexed_bytes": 109,
+  "module": "delphi-classes-dcu-and-ime-wrapper-20261124",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}

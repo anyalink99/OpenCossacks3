@@ -1,0 +1,1194 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/combined-main-20261122/proof.json": "38b3e2e8385044b51daea9317c836e1603c57db447d4059bb370cb2256ac587c",
+    "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json": "8d78bad7c515cb64bf682f76b54b693beac0dcc40820e07e75c40810b4480ab1",
+    "decomp/experiments/controls-paired-20261119/proof.json": "323ec00ab55ed313f427a9fb05ac399fa041e7a233f72ca8e47bfbbe939142ff",
+    "decomp/experiments/delphi-library-resource-table-storage-20261124/resource_tables.py": "0ebe405237fc5d6cadabbe4c72cd0f63cb47e27658faa9764920ba0b506070c5",
+    "decomp/experiments/delphi-resource-array-initial-storage-20261124/verify.py": "2f255f1070b9a2cbf907117dda0d1c86acaa516cb7649bda6232d84da1104440",
+    "decomp/experiments/delphi-vcl-ordinal-and-initial-state-20261124/cases.json": "e4881d0b957acbbd3d1151461cbe96426c4c27905b87a7ef092b0ea84cef1465",
+    "decomp/experiments/delphi-vcl-ordinal-and-initial-state-20261124/declarations.json": "a61a0242d3ffd6f58ec0ec18b43b6402ef096992ecd592db207a8b872a645f62",
+    "decomp/experiments/delphi-vcl-ordinal-and-initial-state-20261124/physical.py": "fdfbb43f3ab6911e2cdfa1e899d9eaf55a6ce7578dbfd911bd35f57b7a6ebb2c",
+    "decomp/experiments/delphi-vcl-ordinal-and-initial-state-20261124/verify.py": "c4b727d2144622a3498dcd06e9efaad2340a7684da4fbcd965c38b1950abeb35",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json": "7765c3e592098416384ffc7065668da67944990e8ae5253dfcdff4ceebba2e50",
+    "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json": "470ef1ef08174f896faf3ee0ea4d96e0224c4120a93fc7d5ee1bebe85ccc6601",
+    "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "77f9df2ec2f082983f5fbbba0d9acf9a184f0635c715aba2eb7de1bb7257aee6",
+    "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json": "7ebf2dfc90a9312e4cf89d084f4253e9dc256001c610fad2ff4d65da04086ec8",
+    "decomp/experiments/vcl-dock-tree-20261120/proof.json": "adc1360685dadcdb70edb7cc2138ca20d577fb8e1c4e28be7e73f4d1fd2d3dea",
+    "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json": "32b0a08cd7bd6ec9c778d24136251d09baf51d5ab7d6e073b3dbf511410d8f43",
+    "decomp/experiments/vcl-ime-edit-20261119/proof.json": "f00bc44c45b0da9221a92e9d5b9c3e7cb717689d4a5e09134b3f614ab9b85762",
+    "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json": "6344068f0b035687877ea0d79cc25d0e68131d806d901be81a0505679e8abe5b",
+    "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "565654c0dab17d4e7223c3e708fab84900a9097cc783ea1a0e59ddd3150ea192",
+    "decomp/experiments/vcl-speed-button-paint-20261119/proof.json": "91c64b9217aaa9a3945d700b26e70eca31336097a810ce6dbe53a4d4b099a9d0",
+    "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "dae6972f8121e295bd41c87250ca0c56af6356765acecf6f7780d482c6ba1cc5",
+    "decomp/experiments/vcl-window-creation-hints-20261119/proof.json": "2ccb8179b501968376e58526c8ff76a80ccab9d21324ab7a89a5c2d256bcf1da",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "decomp/recovered/pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "decomp/recovered/pascal-fast-vcl-129/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-vcl-129/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-vcl-129/Clipbrd.pas": "68a94b27af5f369b1a2e91774d8abd6f32e94430a3e9e30cc86242e8f49839ef",
+    "decomp/recovered/pascal-fast-vcl-129/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-vcl-129/HelpIntfs.pas": "5222f9ee3b45667cef21e120cf991d4831ec6c0fd13d0968802eed2625223439",
+    "decomp/recovered/pascal-fast-vcl-129/ListActns.pas": "b6bf1901790205891ceb64c63317dab4fd85d82d4cf173e8f9227b13de89916d",
+    "decomp/recovered/pascal-fast-vcl-129/MaskUtils.pas": "bb3165daf857b34a81e8ce895eaa330f752c96ca7122e3e71738dfed0cdbae47",
+    "decomp/recovered/pascal-fast-vcl-129/Menus.pas": "b3223008b8d57bf63516ba505598be158d925d4c11dc9ec6b2b39191fe0dcb5c",
+    "decomp/recovered/pascal-fast-vcl-129/RTLProbe129.dpr": "6e0b2ad58c652395cb8ce8670dda55773ec76cf43600046096bd334e7086d8ec",
+    "decomp/recovered/pascal-fast-vcl-129/Registry.pas": "2dbfddc77aa7084e194c35b4f885c4b2dda87a5bce58ffc8e3b3225208c0cc18",
+    "decomp/recovered/pascal-fast-vcl-129/ToolWin.pas": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc",
+    "decomp/recovered/pascal-library-vcl-drag-and-undock-20261121/DragProbe.dpr": "fc46ebf0b332b0ed9a6b399b895f39f79e10e9ce7c42fc3d142fbff05ea2c723",
+    "decomp/recovered/pascal-list-action-controls/ListActionProbe.dpr": "511a32cf40aaf7ed84ce5644d1eab8c4fe3e285ad9303d54f80b8dc4d2475200",
+    "decomp/recovered/pascal-vcl-142/AppEvnts.pas": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79",
+    "decomp/recovered/pascal-vcl-142/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-vcl-142/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "decomp/recovered/pascal-vcl-142/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707",
+    "decomp/recovered/pascal-vcl-142/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+    "decomp/recovered/pascal-vcl-142/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+    "decomp/recovered/pascal-vcl-142/OleServer.pas": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106",
+    "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+    "decomp/recovered/pascal-vcl-142/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "decomp/recovered/pascal-vcl-142/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246",
+    "decomp/recovered/pascal-vcl-142/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+    "decomp/recovered/pascal-vcl-142/VCLProbe142.dpr": "1fed2edfd874837a6e7d45d83aa3a6973afe99240daf8a7617675e98f570b696",
+    "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+    "decomp/recovered/pascal-vcl-window-graphics/VCLWindowGraphicsProbe.dpr": "2e607ce39fccf57c598797434d2fae162957f8b6212ce1518d5805648451c06e",
+    "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/reference/delphi7/Source/Vcl/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "decomp/reference/delphi7/Source/Vcl/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/reference/delphi7/Source/Vcl/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/reference/delphi7/Source/Vcl/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/reference/delphi7/Source/Vcl/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/reference/delphi7/Source/Vcl/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "decomp/reference/delphi7/Source/Vcl/Menus.pas": "b3223008b8d57bf63516ba505598be158d925d4c11dc9ec6b2b39191fe0dcb5c",
+    "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/fixed_image.py": "f76052d163856a1c51047ced7527e6b4899ef45ea1d58157b44842fe557d6fd1",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-vcl-ordinal-and-initial-state-20261124",
+  "physical_bytes": 112,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "substitution": {
+    "control_sha256": "119771982bef771bc1d07876fa956c11aadb23c22528c0d1c928a7d21f7192f8",
+    "inverted_bytes": 112,
+    "restored_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+  },
+  "tables": [
+    {
+      "compiled_va": 4338792,
+      "file_offset": 5186480,
+      "size": 8,
+      "source": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "classes.wakemainthread",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "scalar",
+        "symbol": "classes.wakemainthread",
+        "type": "TNotifyEvent",
+        "va": 9384368,
+        "value": "nil",
+        "width": 4,
+        "witness": {
+          "caller": 4382976,
+          "carrier": "fast-rtl-123",
+          "layer": "stock-classes-thread-dispatch-20261124-frames",
+          "operand": 166,
+          "source": "decomp/recovered/pascal-fast-rtl-123/Classes.pas",
+          "stock": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+          "sym": null
+        }
+      },
+      "va": 9384368,
+      "values": [
+        0,
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4382976,
+          "compiled_caller": 4330204,
+          "compiled_sha256": "b31db40ea01887c62b7ba015e7a991387c68b6c2ab32dc5326be0d89b8698abb",
+          "compiled_symbol": "classes.tthread.synchronize",
+          "native_sha256": "e7a25dd0e883a115185375658e0b82f371a1dd8b17d8477522cfdd52fba32027",
+          "offset": 166,
+          "proof_sources": [
+            "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 4338812,
+      "file_offset": 5186500,
+      "size": 4,
+      "source": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "classes.synclist",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "classes.synclist",
+        "type": "TList",
+        "va": 9384388,
+        "value": "nil",
+        "width": 4,
+        "witness": {
+          "caller": 4388348,
+          "carrier": "fast-rtl-123",
+          "layer": "delphi-wide-unit-lifecycle-20261121-01",
+          "operand": 116,
+          "source": "decomp/recovered/pascal-fast-rtl-123/Classes.pas",
+          "stock": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+          "sym": "classes.classes"
+        }
+      },
+      "va": 9384388,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4388348,
+          "compiled_caller": 4334444,
+          "compiled_sha256": "8da471baffcb1a44975e5693157ad0f9c8d64eb9ac33d8bed467315a9638b190",
+          "compiled_symbol": "classes.finalization",
+          "native_sha256": "77eb42ed3b515c09a8441d37c06ee2f87be8e77846530c5a0f6119339dfedc87",
+          "offset": 116,
+          "proof_sources": [
+            "decomp/experiments/combined-main-20261122/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 4588792,
+      "file_offset": 5186620,
+      "size": 1,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.ddbsonly",
+      "typed_declaration": {
+        "size": 1,
+        "storage_type": "scalar",
+        "symbol": "graphics.ddbsonly",
+        "type": "Boolean",
+        "va": 9384508,
+        "value": "False",
+        "width": 1,
+        "witness": {
+          "caller": 4419632,
+          "carrier": "static-list-notifications",
+          "layer": "stock-vcl-address-witnesses-20261124",
+          "operand": 61,
+          "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+          "sym": "Graphics.TBitmap.Create"
+        }
+      },
+      "va": 9384508,
+      "values": [
+        0
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4419632,
+          "compiled_caller": 4356232,
+          "compiled_sha256": "8044ee27d008c47332295cf5505de3ed95c4ffe37546098832e92d88666aa5cc",
+          "compiled_symbol": "graphics.tbitmap.create",
+          "native_sha256": "3d180a2fc4362824af86d1e8526330f63fe96b60dde4c69805fcafff0bf86433",
+          "offset": 61,
+          "proof_sources": [
+            "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5003120,
+      "file_offset": 5187232,
+      "size": 4,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.fillstyles",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "ordinal_array",
+        "symbol": "graphics.fillstyles",
+        "type": "Word",
+        "va": 9385120,
+        "value": [
+          "FLOODFILLSURFACE",
+          "FLOODFILLBORDER"
+        ],
+        "width": 2,
+        "witness": {
+          "caller": 4400908,
+          "carrier": "delphi-dialog-and-canvas-20261121-01",
+          "layer": "delphi-dialog-and-canvas-20261121-01",
+          "operand": 41,
+          "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+          "sym": "Graphics.TCanvas.FloodFill"
+        }
+      },
+      "va": 9385120,
+      "values": [
+        1,
+        0
+      ],
+      "width": 2,
+      "witnesses": [
+        {
+          "accepted_caller": 4400908,
+          "compiled_caller": 4349652,
+          "compiled_sha256": "dcedc168ab4bee6d0a7d43881900425b3c1717bd90029bb5102dd236ab2121eb",
+          "compiled_symbol": "graphics.tcanvas.floodfill",
+          "native_sha256": "28e5bba8015e96e5cc61f11026cdf904afdc02e712fbeb51a12a171372f56155",
+          "offset": 41,
+          "proof_sources": [
+            "decomp/experiments/combined-main-20261122/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 4999068,
+      "file_offset": 5187292,
+      "size": 2,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.palsize",
+      "typed_declaration": {
+        "size": 2,
+        "storage_type": "ordinal_array",
+        "symbol": "graphics.palsize",
+        "type": "Byte",
+        "va": 9385180,
+        "value": [
+          "sizeof(TRGBQuad)",
+          "sizeof(TRGBTriple)"
+        ],
+        "width": 1,
+        "witness": {
+          "caller": 4425992,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-resource-palette-controls-20261119",
+          "operand": 646,
+          "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+          "sym": "Graphics.TBitmap.WriteStream"
+        }
+      },
+      "va": 9385180,
+      "values": [
+        4,
+        3
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4425992,
+          "compiled_caller": 4372432,
+          "compiled_sha256": "d6d47098ef4a60b073515ff3133bd99ab02a73daf0d63cc2cd88930a9464793a",
+          "compiled_symbol": "graphics.tbitmap.writestream",
+          "native_sha256": "bd36f7edc366ad9668683f55e10f401ccf82cc580a683fa58e4933d57ffc5b9e",
+          "offset": 646,
+          "proof_sources": [
+            "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 4999188,
+      "file_offset": 5187412,
+      "size": 1,
+      "source": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "dialogs.forcecurrentdirectory",
+      "typed_declaration": {
+        "size": 1,
+        "storage_type": "scalar",
+        "symbol": "dialogs.forcecurrentdirectory",
+        "type": "Boolean",
+        "va": 9385300,
+        "value": "False",
+        "width": 1,
+        "witness": {
+          "caller": 4452512,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-file-find-dialogs-20261120",
+          "operand": 259,
+          "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Dialogs.pas",
+          "sym": "Dialogs.TOpenDialog.DoExecute"
+        }
+      },
+      "va": 9385300,
+      "values": [
+        0
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4452512,
+          "compiled_caller": 4406200,
+          "compiled_sha256": "b5fb40030a4080f442d891fc5d66730b1eb0ca452fa358538446c13542750fa3",
+          "compiled_symbol": "dialogs.topendialog.doexecute",
+          "native_sha256": "8ecf25922af023fe76ebfa0c7ef42f341ce0fd3d25e445de5fc26d0ae81d56b7",
+          "offset": 259,
+          "proof_sources": [
+            "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5000128,
+      "file_offset": 5188184,
+      "size": 4,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.buttoncount",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "buttons.buttoncount",
+        "type": "Integer",
+        "va": 9386072,
+        "value": "0",
+        "width": 4,
+        "witness": {
+          "caller": 4489920,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-button-and-trackbar-state-20261120",
+          "operand": 13,
+          "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas",
+          "sym": "Buttons.TSpeedButton.Destroy"
+        }
+      },
+      "va": 9386072,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4489920,
+          "compiled_caller": 4479380,
+          "compiled_sha256": "48cc850d2611c0f3799b6002544a5260b110b1b3c15cc9361860021a33587116",
+          "compiled_symbol": "buttons.tspeedbutton.destroy",
+          "native_sha256": "7dbc91938d07766fae9850b7787ff5555b7cf56ec694754cea461d51ad3b3db5",
+          "offset": 13,
+          "proof_sources": [
+            "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5000132,
+      "file_offset": 5188188,
+      "size": 8,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.downstyles",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "buttons.downstyles",
+        "type": "Integer",
+        "va": 9386076,
+        "value": [
+          "BDR_RAISEDINNER",
+          "BDR_SUNKENOUTER"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4489976,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-speed-button-paint-20261119",
+          "operand": 761,
+          "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas",
+          "sym": "Buttons.TSpeedButton.Paint"
+        }
+      },
+      "va": 9386076,
+      "values": [
+        4,
+        2
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4489976,
+          "compiled_caller": 4479436,
+          "compiled_sha256": "36da8cc79521d1dfefa8290468cd3f9c3792072ba7db1d6c30c4b0ea5cf79803",
+          "compiled_symbol": "buttons.tspeedbutton.paint",
+          "native_sha256": "7cfacb52bab30f3386ab2113f7dd08332c3aba9c00a55949abc04cb8484bcdc7",
+          "offset": 761,
+          "proof_sources": [
+            "decomp/experiments/vcl-speed-button-paint-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5000140,
+      "file_offset": 5188196,
+      "size": 8,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.fillstyles",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "buttons.fillstyles",
+        "type": "Integer",
+        "va": 9386084,
+        "value": [
+          "BF_MIDDLE",
+          "0"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4489976,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-speed-button-paint-20261119",
+          "operand": 734,
+          "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas",
+          "sym": "Buttons.TSpeedButton.Paint"
+        }
+      },
+      "va": 9386084,
+      "values": [
+        2048,
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4489976,
+          "compiled_caller": 4479436,
+          "compiled_sha256": "36da8cc79521d1dfefa8290468cd3f9c3792072ba7db1d6c30c4b0ea5cf79803",
+          "compiled_symbol": "buttons.tspeedbutton.paint",
+          "native_sha256": "7cfacb52bab30f3386ab2113f7dd08332c3aba9c00a55949abc04cb8484bcdc7",
+          "offset": 734,
+          "proof_sources": [
+            "decomp/experiments/vcl-speed-button-paint-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5000800,
+      "file_offset": 5188640,
+      "size": 1,
+      "source": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "comctrls.initdone",
+      "typed_declaration": {
+        "size": 1,
+        "storage_type": "scalar",
+        "symbol": "comctrls.initdone",
+        "type": "Boolean",
+        "va": 9386528,
+        "value": "False",
+        "width": 1,
+        "witness": {
+          "caller": 4581184,
+          "carrier": "official-vcl-142",
+          "layer": "comctrls-hook-lifecycle-20261119",
+          "operand": 53,
+          "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/ComCtrls.pas",
+          "sym": "ComCtrls.ReleaseToolMenuHooks"
+        }
+      },
+      "va": 9386528,
+      "values": [
+        0
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4581184,
+          "compiled_caller": 4656372,
+          "compiled_sha256": "dc89526a954a560c1b67f2f74579b051d24dddf18f4c7c4f0f280b90bac65c71",
+          "compiled_symbol": "comctrls.releasetoolmenuhooks",
+          "native_sha256": "c905fca77422666b3809300d7b23b5e3afd26df4f79b644c455990e30325c1a4",
+          "offset": 53,
+          "proof_sources": [
+            "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001092,
+      "file_offset": 5188780,
+      "size": 8,
+      "source": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "stdctrls.borderstyles",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "stdctrls.borderstyles",
+        "type": "DWORD",
+        "va": 9386668,
+        "value": [
+          "0",
+          "WS_BORDER"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4623212,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-ime-edit-20261119",
+          "operand": 48,
+          "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas",
+          "sym": "StdCtrls.TCustomEdit.CreateParams"
+        }
+      },
+      "va": 9386668,
+      "values": [
+        0,
+        8388608
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4623212,
+          "compiled_caller": 4727968,
+          "compiled_sha256": "fb262842d92e05c321bfd994cd51a31ff9d8199c7bb75da8cc3a973c333f4b74",
+          "compiled_symbol": "stdctrls.tcustomedit.createparams",
+          "native_sha256": "1e486f7e6ce568fe0d38dc0545a1dce5e2b681fd99d07be7a00a9b8052855093",
+          "offset": 48,
+          "proof_sources": [
+            "decomp/experiments/vcl-ime-edit-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001116,
+      "file_offset": 5188804,
+      "size": 8,
+      "source": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "stdctrls.passwords",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "stdctrls.passwords",
+        "type": "DWORD",
+        "va": 9386692,
+        "value": [
+          "0",
+          "ES_PASSWORD"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4623212,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-ime-edit-20261119",
+          "operand": 68,
+          "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas",
+          "sym": "StdCtrls.TCustomEdit.CreateParams"
+        }
+      },
+      "va": 9386692,
+      "values": [
+        0,
+        32
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4623212,
+          "compiled_caller": 4727968,
+          "compiled_sha256": "fb262842d92e05c321bfd994cd51a31ff9d8199c7bb75da8cc3a973c333f4b74",
+          "compiled_symbol": "stdctrls.tcustomedit.createparams",
+          "native_sha256": "1e486f7e6ce568fe0d38dc0545a1dce5e2b681fd99d07be7a00a9b8052855093",
+          "offset": 68,
+          "proof_sources": [
+            "decomp/experiments/vcl-ime-edit-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001124,
+      "file_offset": 5188812,
+      "size": 8,
+      "source": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "stdctrls.readonlys",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "stdctrls.readonlys",
+        "type": "DWORD",
+        "va": 9386700,
+        "value": [
+          "0",
+          "ES_READONLY"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4623212,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-ime-edit-20261119",
+          "operand": 83,
+          "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas",
+          "sym": "StdCtrls.TCustomEdit.CreateParams"
+        }
+      },
+      "va": 9386700,
+      "values": [
+        0,
+        2048
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4623212,
+          "compiled_caller": 4727968,
+          "compiled_sha256": "fb262842d92e05c321bfd994cd51a31ff9d8199c7bb75da8cc3a973c333f4b74",
+          "compiled_symbol": "stdctrls.tcustomedit.createparams",
+          "native_sha256": "1e486f7e6ce568fe0d38dc0545a1dce5e2b681fd99d07be7a00a9b8052855093",
+          "offset": 83,
+          "proof_sources": [
+            "decomp/experiments/vcl-ime-edit-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001144,
+      "file_offset": 5188832,
+      "size": 8,
+      "source": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "stdctrls.hideselections",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "stdctrls.hideselections",
+        "type": "DWORD",
+        "va": 9386720,
+        "value": [
+          "ES_NOHIDESEL",
+          "0"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4623212,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-ime-edit-20261119",
+          "operand": 113,
+          "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas",
+          "sym": "StdCtrls.TCustomEdit.CreateParams"
+        }
+      },
+      "va": 9386720,
+      "values": [
+        256,
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4623212,
+          "compiled_caller": 4727968,
+          "compiled_sha256": "fb262842d92e05c321bfd994cd51a31ff9d8199c7bb75da8cc3a973c333f4b74",
+          "compiled_symbol": "stdctrls.tcustomedit.createparams",
+          "native_sha256": "1e486f7e6ce568fe0d38dc0545a1dce5e2b681fd99d07be7a00a9b8052855093",
+          "offset": 113,
+          "proof_sources": [
+            "decomp/experiments/vcl-ime-edit-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001152,
+      "file_offset": 5188840,
+      "size": 8,
+      "source": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "stdctrls.oemconverts",
+      "typed_declaration": {
+        "size": 8,
+        "storage_type": "ordinal_array",
+        "symbol": "stdctrls.oemconverts",
+        "type": "DWORD",
+        "va": 9386728,
+        "value": [
+          "0",
+          "ES_OEMCONVERT"
+        ],
+        "width": 4,
+        "witness": {
+          "caller": 4623212,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-ime-edit-20261119",
+          "operand": 128,
+          "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas",
+          "sym": "StdCtrls.TCustomEdit.CreateParams"
+        }
+      },
+      "va": 9386728,
+      "values": [
+        0,
+        1024
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4623212,
+          "compiled_caller": 4727968,
+          "compiled_sha256": "fb262842d92e05c321bfd994cd51a31ff9d8199c7bb75da8cc3a973c333f4b74",
+          "compiled_symbol": "stdctrls.tcustomedit.createparams",
+          "native_sha256": "1e486f7e6ce568fe0d38dc0545a1dce5e2b681fd99d07be7a00a9b8052855093",
+          "offset": 128,
+          "proof_sources": [
+            "decomp/experiments/vcl-ime-edit-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001772,
+      "file_offset": 5189436,
+      "size": 1,
+      "source": "pascal-vcl-142/Forms.pas",
+      "symbol": "forms.appvisible",
+      "typed_declaration": {
+        "size": 1,
+        "storage_type": "scalar",
+        "symbol": "forms.appvisible",
+        "type": "Boolean",
+        "va": 9387324,
+        "value": "False",
+        "width": 1,
+        "witness": {
+          "caller": 4707028,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-window-control-tables-20261119",
+          "operand": 29,
+          "source": "decomp/recovered/pascal-vcl-142/Forms.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Forms.pas",
+          "sym": "Forms.SetVisible"
+        }
+      },
+      "va": 9387324,
+      "values": [
+        0
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4707028,
+          "compiled_caller": 4811320,
+          "compiled_sha256": "125f43b79bf03b1d06f4c350ee35f3b18b8305bee7cc5bf944a4b8f71db6af84",
+          "compiled_symbol": "forms.setvisible",
+          "native_sha256": "b303d87af03e360506dabfd4d04fb0b6e1abde5105bde53c506b4aa51f1f925e",
+          "offset": 29,
+          "proof_sources": [
+            "decomp/experiments/vcl-window-control-tables-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 4557840,
+      "file_offset": 5189492,
+      "size": 3,
+      "source": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "menus.citemautoflagtoboolean",
+      "typed_declaration": {
+        "size": 3,
+        "storage_type": "ordinal_array",
+        "symbol": "menus.citemautoflagtoboolean",
+        "type": "Boolean",
+        "va": 9387380,
+        "value": [
+          "True",
+          "False",
+          "True"
+        ],
+        "width": 1,
+        "witness": {
+          "caller": 4736576,
+          "carrier": "fast-vcl-129",
+          "layer": "vcl-menu-inherited-flags-20261119",
+          "operand": 38,
+          "source": "decomp/recovered/pascal-fast-vcl-129/Menus.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Menus.pas",
+          "sym": "Menus.TMenuItem.GetAutoHotkeys"
+        }
+      },
+      "va": 9387380,
+      "values": [
+        1,
+        0,
+        1
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4736576,
+          "compiled_caller": 4483912,
+          "compiled_sha256": "cc1f73321274fe4544f4764512ea45f41ccab911cefdab3351f0f1c8895968ff",
+          "compiled_symbol": "menus.tmenuitem.getautohotkeys",
+          "native_sha256": "89cbb28988c290e03237aef0d6566fdce6cb795af934c9d3a759662679b4d42b",
+          "offset": 38,
+          "proof_sources": [
+            "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001780,
+      "file_offset": 5189712,
+      "size": 4,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.animatewindowproc",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "controls.animatewindowproc",
+        "type": "TAnimateWindowProc",
+        "va": 9387600,
+        "value": "nil",
+        "width": 4,
+        "witness": {
+          "caller": 4798876,
+          "carrier": "library-vcl-drag-and-undock-20261121",
+          "layer": "stock-controls-hintwindow-activate-20261124",
+          "operand": 273,
+          "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+          "sym": "Controls.THintWindow.ActivateHint"
+        }
+      },
+      "va": 9387600,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4798876,
+          "compiled_caller": 4870176,
+          "compiled_sha256": "9d763e954d6f16644ced9fbc6f8c664cd90083ba0e26ef8f8f67438f1132d02c",
+          "compiled_symbol": "controls.thintwindow.activatehint",
+          "native_sha256": "608bdf46090f388b63711c99ebbfd5808f6953c6024f2dfa60bae8863f9c6efe",
+          "offset": 273,
+          "proof_sources": [
+            "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001784,
+      "file_offset": 5189716,
+      "size": 4,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.creationcontrol",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "controls.creationcontrol",
+        "type": "TWinControl",
+        "va": 9387604,
+        "value": "nil",
+        "width": 4,
+        "witness": {
+          "caller": 4780764,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-window-creation-hints-20261119",
+          "operand": 275,
+          "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+          "sym": "Controls.TWinControl.CreateWnd"
+        }
+      },
+      "va": 9387604,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4780764,
+          "compiled_caller": 4852064,
+          "compiled_sha256": "a1480e80621532c6ef6971cf1ccbd233d051733fd57b0406878458e94d815879",
+          "compiled_symbol": "controls.twincontrol.createwnd",
+          "native_sha256": "d438fe79bce1431081d05c6798cbf173d9e51f7b3ed2d46210c7bf05f2af9775",
+          "offset": 275,
+          "proof_sources": [
+            "decomp/experiments/vcl-window-creation-hints-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5001976,
+      "file_offset": 5189908,
+      "size": 4,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.capturecontrol",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "controls.capturecontrol",
+        "type": "TControl",
+        "va": 9387796,
+        "value": "nil",
+        "width": 4,
+        "witness": {
+          "caller": 4754652,
+          "carrier": "official-vcl-142",
+          "layer": "controls-paired-20261119",
+          "operand": 11,
+          "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+          "sym": "Controls.SetCaptureControl"
+        }
+      },
+      "va": 9387796,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4754652,
+          "compiled_caller": 4825604,
+          "compiled_sha256": "677a837a62192d884900d93c5dc5974b599435a2625e56db1f06ae0ecfdf164c",
+          "compiled_symbol": "controls.setcapturecontrol",
+          "native_sha256": "cda71240257d8ae0c481200d1b072c7c20f729b46ae584bf6d44e8b534e62cf7",
+          "offset": 11,
+          "proof_sources": [
+            "decomp/experiments/controls-paired-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5002064,
+      "file_offset": 5189996,
+      "size": 7,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.makelast",
+      "typed_declaration": {
+        "size": 7,
+        "storage_type": "ordinal_array",
+        "symbol": "controls.makelast",
+        "type": "Boolean",
+        "va": 9387884,
+        "value": [
+          "False",
+          "False",
+          "True",
+          "False",
+          "True",
+          "False",
+          "False"
+        ],
+        "width": 1,
+        "witness": {
+          "caller": 4803364,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-dock-tree-20261120",
+          "operand": 464,
+          "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+          "sym": "Controls.TDockTree.InsertControl"
+        }
+      },
+      "va": 9387884,
+      "values": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 4803364,
+          "compiled_caller": 4874796,
+          "compiled_sha256": "fd0c886c883da0ee5334149f8ae3a66d34e2ce77c4a95f5654f1b4ad874da792",
+          "compiled_symbol": "controls.tdocktree.insertcontrol",
+          "native_sha256": "fb47264eb7360787c532b6eb4cdc96d83bbf9b017a83fc4d5174b4223d21a850",
+          "offset": 464,
+          "proof_sources": [
+            "decomp/experiments/vcl-dock-tree-20261120/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5002084,
+      "file_offset": 5190016,
+      "size": 4,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.imm32dll",
+      "typed_declaration": {
+        "size": 4,
+        "storage_type": "scalar",
+        "symbol": "controls.imm32dll",
+        "type": "THandle",
+        "va": 9387904,
+        "value": "0",
+        "width": 4,
+        "witness": {
+          "caller": 4812984,
+          "carrier": "official-vcl-142",
+          "layer": "controls-paired-20261119",
+          "operand": 115,
+          "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+          "sym": "Controls.DoneControls"
+        }
+      },
+      "va": 9387904,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_caller": 4812984,
+          "compiled_caller": 4884508,
+          "compiled_sha256": "a6ad221388eea4f4f9164898cb0542aff411366d06dade09418f7c387a6683b8",
+          "compiled_symbol": "controls.donecontrols",
+          "native_sha256": "e1e95bee62e7e107d2a89478027bd17c230e7bccff2e5f03961fa602c00f961a",
+          "offset": 115,
+          "proof_sources": [
+            "decomp/experiments/controls-paired-20261119/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5002380,
+      "file_offset": 5204828,
+      "size": 2,
+      "source": "pascal-vcl-142/Grids.pas",
+      "symbol": "grids.spaindexmask",
+      "typed_declaration": {
+        "size": 2,
+        "storage_type": "ordinal_array",
+        "symbol": "grids.spaindexmask",
+        "type": "Byte",
+        "va": 9402716,
+        "value": [
+          "15",
+          "255"
+        ],
+        "width": 1,
+        "witness": {
+          "caller": 6223472,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-component-constructors-20261120",
+          "operand": 39,
+          "source": "decomp/recovered/pascal-vcl-142/Grids.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Grids.pas",
+          "sym": "Grids.TSparsePointerArray.Create"
+        }
+      },
+      "va": 9402716,
+      "values": [
+        15,
+        255
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 6223472,
+          "compiled_caller": 4970020,
+          "compiled_sha256": "3017dfee28d448e48831fe9c9a6397b5430c9464f83abb02bd01392ac75d4977",
+          "compiled_symbol": "grids.tsparsepointerarray.create",
+          "native_sha256": "e52518d2c3fe6cacbbe132938f26ce4525201ac649a82dd80de53266333b92d6",
+          "offset": 39,
+          "proof_sources": [
+            "decomp/experiments/combined-main-20261122/proof.json"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled_va": 5002384,
+      "file_offset": 5204832,
+      "size": 2,
+      "source": "pascal-vcl-142/Grids.pas",
+      "symbol": "grids.spasecshift",
+      "typed_declaration": {
+        "size": 2,
+        "storage_type": "ordinal_array",
+        "symbol": "grids.spasecshift",
+        "type": "Byte",
+        "va": 9402720,
+        "value": [
+          "4",
+          "8"
+        ],
+        "width": 1,
+        "witness": {
+          "caller": 6223472,
+          "carrier": "official-vcl-142",
+          "layer": "vcl-component-constructors-20261120",
+          "operand": 63,
+          "source": "decomp/recovered/pascal-vcl-142/Grids.pas",
+          "stock": "decomp/reference/delphi7/Source/Vcl/Grids.pas",
+          "sym": "Grids.TSparsePointerArray.Create"
+        }
+      },
+      "va": 9402720,
+      "values": [
+        4,
+        8
+      ],
+      "width": 1,
+      "witnesses": [
+        {
+          "accepted_caller": 6223472,
+          "compiled_caller": 4970020,
+          "compiled_sha256": "3017dfee28d448e48831fe9c9a6397b5430c9464f83abb02bd01392ac75d4977",
+          "compiled_symbol": "grids.tsparsepointerarray.create",
+          "native_sha256": "e52518d2c3fe6cacbbe132938f26ce4525201ac649a82dd80de53266333b92d6",
+          "offset": 63,
+          "proof_sources": [
+            "decomp/experiments/combined-main-20261122/proof.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

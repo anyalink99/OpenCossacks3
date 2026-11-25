@@ -1,0 +1,827 @@
+{
+  "methods": [
+    {
+      "type": "TGetVirtualItemEvent",
+      "kind": "procedure",
+      "unit": "ListActns",
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TCustomListAction"
+        ],
+        [
+          "const",
+          "Index",
+          "Integer"
+        ],
+        [
+          "var",
+          "Value",
+          "String"
+        ],
+        [
+          "var",
+          "ImageIndex",
+          "Integer"
+        ],
+        [
+          "var",
+          "Data",
+          "Pointer"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        2,
+        1,
+        1,
+        1
+      ],
+      "address": 4500512,
+      "anchors": [
+        {
+          "class_name": "TVirtualListAction",
+          "class_vmt": 4500724,
+          "class_typeinfo": 4500844,
+          "prop": "OnGetItem",
+          "prop_va": 4501239,
+          "pointer_cell": 4500508,
+          "unit": "ListActns"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4500513,
+          "size": 21,
+          "text": "TGetVirtualItemEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303137
+        },
+        {
+          "va": 4500537,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303161
+        },
+        {
+          "va": 4500544,
+          "size": 18,
+          "text": "TCustomListAction",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303168
+        },
+        {
+          "va": 4500563,
+          "size": 6,
+          "text": "Index",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303187
+        },
+        {
+          "va": 4500569,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303193
+        },
+        {
+          "va": 4500578,
+          "size": 6,
+          "text": "Value",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303202
+        },
+        {
+          "va": 4500584,
+          "size": 7,
+          "text": "String",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303208
+        },
+        {
+          "va": 4500592,
+          "size": 11,
+          "text": "ImageIndex",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303216
+        },
+        {
+          "va": 4500603,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303227
+        },
+        {
+          "va": 4500612,
+          "size": 5,
+          "text": "Data",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303236
+        },
+        {
+          "va": 4500617,
+          "size": 8,
+          "text": "Pointer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 303241
+        }
+      ]
+    },
+    {
+      "type": "TListCompareEvent",
+      "kind": "function",
+      "unit": "ListActns",
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "parameters": [
+        [
+          "",
+          "List",
+          "TListControlItems"
+        ],
+        [
+          "",
+          "Item1",
+          "TListControlItem"
+        ],
+        [
+          "",
+          "Item2",
+          "TListControlItem"
+        ]
+      ],
+      "result": "Integer",
+      "flags": [
+        8,
+        8,
+        8
+      ],
+      "address": 4499696,
+      "anchors": [
+        {
+          "class_name": "TListControlItems",
+          "class_vmt": 4499892,
+          "class_typeinfo": 4499960,
+          "prop": "OnCompare",
+          "prop_va": 4500076,
+          "pointer_cell": 4499692,
+          "unit": "ListActns"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4499697,
+          "size": 18,
+          "text": "TListCompareEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302321
+        },
+        {
+          "va": 4499718,
+          "size": 5,
+          "text": "List",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302342
+        },
+        {
+          "va": 4499723,
+          "size": 18,
+          "text": "TListControlItems",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302347
+        },
+        {
+          "va": 4499742,
+          "size": 6,
+          "text": "Item1",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302366
+        },
+        {
+          "va": 4499748,
+          "size": 17,
+          "text": "TListControlItem",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302372
+        },
+        {
+          "va": 4499766,
+          "size": 6,
+          "text": "Item2",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302390
+        },
+        {
+          "va": 4499772,
+          "size": 17,
+          "text": "TListControlItem",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302396
+        },
+        {
+          "va": 4499789,
+          "size": 8,
+          "text": "Integer",
+          "role": "return_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302413
+        }
+      ]
+    },
+    {
+      "type": "TCanResizeEvent",
+      "kind": "procedure",
+      "unit": "Controls",
+      "source": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TObject"
+        ],
+        [
+          "var",
+          "NewWidth",
+          "Integer"
+        ],
+        [
+          "var",
+          "NewHeight",
+          "Integer"
+        ],
+        [
+          "var",
+          "Resize",
+          "Boolean"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        1,
+        1,
+        1
+      ],
+      "address": 4747104,
+      "anchors": [
+        {
+          "class_name": "TPanel",
+          "class_vmt": 4463636,
+          "class_typeinfo": 4463852,
+          "prop": "OnCanResize",
+          "prop_va": 4465107,
+          "pointer_cell": 4747100,
+          "unit": "ExtCtrls"
+        },
+        {
+          "class_name": "TScrollBox",
+          "class_vmt": 4657368,
+          "class_typeinfo": 4657612,
+          "prop": "OnCanResize",
+          "prop_va": 4658758,
+          "pointer_cell": 4747100,
+          "unit": "Forms"
+        },
+        {
+          "class_name": "TForm",
+          "class_vmt": 4661468,
+          "class_typeinfo": 4661724,
+          "prop": "OnCanResize",
+          "prop_va": 4663655,
+          "pointer_cell": 4747100,
+          "unit": "Forms"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4747105,
+          "size": 16,
+          "text": "TCanResizeEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549729
+        },
+        {
+          "va": 4747124,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549748
+        },
+        {
+          "va": 4747131,
+          "size": 8,
+          "text": "TObject",
+          "role": "param_type",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549755
+        },
+        {
+          "va": 4747140,
+          "size": 9,
+          "text": "NewWidth",
+          "role": "param_name",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549764
+        },
+        {
+          "va": 4747149,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549773
+        },
+        {
+          "va": 4747158,
+          "size": 10,
+          "text": "NewHeight",
+          "role": "param_name",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549782
+        },
+        {
+          "va": 4747168,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549792
+        },
+        {
+          "va": 4747177,
+          "size": 7,
+          "text": "Resize",
+          "role": "param_name",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549801
+        },
+        {
+          "va": 4747184,
+          "size": 8,
+          "text": "Boolean",
+          "role": "param_type",
+          "chunk": "asm/00_00481002_library_resources.asm",
+          "file_offset": 549808
+        }
+      ]
+    },
+    {
+      "type": "TGetItemEvent",
+      "kind": "procedure",
+      "unit": "ListActns",
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TCustomListAction"
+        ],
+        [
+          "const",
+          "Index",
+          "Integer"
+        ],
+        [
+          "var",
+          "Item",
+          "TListControlItem"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        2,
+        9
+      ],
+      "address": 4501396,
+      "anchors": [
+        {
+          "class_name": "TStaticListAction",
+          "class_vmt": 4501752,
+          "class_typeinfo": 4501876,
+          "prop": "OnGetItem",
+          "prop_va": 4502302,
+          "pointer_cell": 4501392,
+          "unit": "ListActns"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4501397,
+          "size": 14,
+          "text": "TGetItemEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304021
+        },
+        {
+          "va": 4501414,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304038
+        },
+        {
+          "va": 4501421,
+          "size": 18,
+          "text": "TCustomListAction",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304045
+        },
+        {
+          "va": 4501440,
+          "size": 6,
+          "text": "Index",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304064
+        },
+        {
+          "va": 4501446,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304070
+        },
+        {
+          "va": 4501455,
+          "size": 5,
+          "text": "Item",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304079
+        },
+        {
+          "va": 4501460,
+          "size": 17,
+          "text": "TListControlItem",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 304084
+        }
+      ]
+    },
+    {
+      "type": "TCanResizeEvent",
+      "kind": "procedure",
+      "unit": "ExtCtrls",
+      "source": "decomp/reference/delphi7/Source/Vcl/ExtCtrls.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TObject"
+        ],
+        [
+          "var",
+          "NewSize",
+          "Integer"
+        ],
+        [
+          "var",
+          "Accept",
+          "Boolean"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        1,
+        1
+      ],
+      "address": 4465920,
+      "anchors": [
+        {
+          "class_name": "TSplitter",
+          "class_vmt": 4466156,
+          "class_typeinfo": 4466356,
+          "prop": "OnCanResize",
+          "prop_va": 4466768,
+          "pointer_cell": 4465916,
+          "unit": "ExtCtrls"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4465921,
+          "size": 16,
+          "text": "TCanResizeEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268545
+        },
+        {
+          "va": 4465940,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268564
+        },
+        {
+          "va": 4465947,
+          "size": 8,
+          "text": "TObject",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268571
+        },
+        {
+          "va": 4465956,
+          "size": 8,
+          "text": "NewSize",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268580
+        },
+        {
+          "va": 4465964,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268588
+        },
+        {
+          "va": 4465973,
+          "size": 7,
+          "text": "Accept",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268597
+        },
+        {
+          "va": 4465980,
+          "size": 8,
+          "text": "Boolean",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 268604
+        }
+      ]
+    },
+    {
+      "type": "TItemSelectedEvent",
+      "kind": "procedure",
+      "unit": "ListActns",
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TCustomListAction"
+        ],
+        [
+          "",
+          "Control",
+          "TControl"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        8
+      ],
+      "address": 4500192,
+      "anchors": [
+        {
+          "class_name": "TVirtualListAction",
+          "class_vmt": 4500724,
+          "class_typeinfo": 4500844,
+          "prop": "OnItemSelected",
+          "prop_va": 4501316,
+          "pointer_cell": 4500188,
+          "unit": "ListActns"
+        },
+        {
+          "class_name": "TStaticListAction",
+          "class_vmt": 4501752,
+          "class_typeinfo": 4501876,
+          "prop": "OnItemSelected",
+          "prop_va": 4502338,
+          "pointer_cell": 4500188,
+          "unit": "ListActns"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4500193,
+          "size": 19,
+          "text": "TItemSelectedEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302817
+        },
+        {
+          "va": 4500215,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302839
+        },
+        {
+          "va": 4500222,
+          "size": 18,
+          "text": "TCustomListAction",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302846
+        },
+        {
+          "va": 4500241,
+          "size": 8,
+          "text": "Control",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302865
+        },
+        {
+          "va": 4500249,
+          "size": 9,
+          "text": "TControl",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302873
+        }
+      ]
+    },
+    {
+      "type": "TGetItemCountEvent",
+      "kind": "procedure",
+      "unit": "ListActns",
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TCustomListAction"
+        ],
+        [
+          "var",
+          "Count",
+          "Integer"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8,
+        1
+      ],
+      "address": 4500116,
+      "anchors": [
+        {
+          "class_name": "TVirtualListAction",
+          "class_vmt": 4500724,
+          "class_typeinfo": 4500844,
+          "prop": "OnGetItemCount",
+          "prop_va": 4501275,
+          "pointer_cell": 4500112,
+          "unit": "ListActns"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4500117,
+          "size": 19,
+          "text": "TGetItemCountEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302741
+        },
+        {
+          "va": 4500139,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302763
+        },
+        {
+          "va": 4500146,
+          "size": 18,
+          "text": "TCustomListAction",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302770
+        },
+        {
+          "va": 4500165,
+          "size": 6,
+          "text": "Count",
+          "role": "param_name",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302789
+        },
+        {
+          "va": 4500171,
+          "size": 8,
+          "text": "Integer",
+          "role": "param_type",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+          "file_offset": 302795
+        }
+      ]
+    },
+    {
+      "type": "TNotifyEvent",
+      "kind": "procedure",
+      "unit": "Classes",
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "parameters": [
+        [
+          "",
+          "Sender",
+          "TObject"
+        ]
+      ],
+      "result": null,
+      "flags": [
+        8
+      ],
+      "address": 4333012,
+      "anchors": [
+        {
+          "class_name": "TCommonDialog",
+          "class_vmt": 4447960,
+          "class_typeinfo": 4448076,
+          "prop": "OnClose",
+          "prop_va": 4448181,
+          "pointer_cell": 4333008,
+          "unit": "Dialogs"
+        },
+        {
+          "class_name": "TCommonDialog",
+          "class_vmt": 4447960,
+          "class_typeinfo": 4448076,
+          "prop": "OnShow",
+          "prop_va": 4448215,
+          "pointer_cell": 4333008,
+          "unit": "Dialogs"
+        },
+        {
+          "class_name": "TOpenDialog",
+          "class_vmt": 4448940,
+          "class_typeinfo": 4449108,
+          "prop": "OnFolderChange",
+          "prop_va": 4449460,
+          "pointer_cell": 4333008,
+          "unit": "Dialogs"
+        }
+      ],
+      "fields": [
+        {
+          "va": 4333013,
+          "size": 13,
+          "text": "TNotifyEvent",
+          "role": "type_name",
+          "chunk": "asm/00_00421002.asm",
+          "file_offset": 135637
+        },
+        {
+          "va": 4333029,
+          "size": 7,
+          "text": "Sender",
+          "role": "param_name",
+          "chunk": "asm/00_00421002.asm",
+          "file_offset": 135653
+        },
+        {
+          "va": 4333036,
+          "size": 8,
+          "text": "TObject",
+          "role": "param_type",
+          "chunk": "asm/00_00421002.asm",
+          "file_offset": 135660
+        }
+      ]
+    }
+  ]
+}

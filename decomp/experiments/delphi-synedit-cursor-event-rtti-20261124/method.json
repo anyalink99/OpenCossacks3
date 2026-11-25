@@ -1,0 +1,99 @@
+{
+  "type": "TMouseCursorEvent",
+  "kind": "procedure",
+  "unit": "SynEdit",
+  "source": "decomp/recovered/pascal-synedit78/upstream/SynEdit.pas",
+  "parameters": [
+    [
+      "",
+      "Sender",
+      "TObject"
+    ],
+    [
+      "const",
+      "aLineCharPos",
+      "TBufferCoord"
+    ],
+    [
+      "var",
+      "aCursor",
+      "TCursor"
+    ]
+  ],
+  "result": null,
+  "flags": [
+    8,
+    18,
+    1
+  ],
+  "address": 9085156,
+  "anchors": [
+    {
+      "class_name": "TSynEdit",
+      "class_vmt": 9086604,
+      "class_typeinfo": 9086972,
+      "prop": "OnMouseCursor",
+      "prop_va": 9089666,
+      "pointer_cell": 9085152,
+      "unit": "SynEdit"
+    }
+  ],
+  "fields": [
+    {
+      "va": 9085157,
+      "size": 18,
+      "text": "TMouseCursorEvent",
+      "role": "type_name",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887781
+    },
+    {
+      "va": 9085178,
+      "size": 7,
+      "text": "Sender",
+      "role": "param_name",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887802
+    },
+    {
+      "va": 9085185,
+      "size": 8,
+      "text": "TObject",
+      "role": "param_type",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887809
+    },
+    {
+      "va": 9085194,
+      "size": 13,
+      "text": "aLineCharPos",
+      "role": "param_name",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887818
+    },
+    {
+      "va": 9085207,
+      "size": 13,
+      "text": "TBufferCoord",
+      "role": "param_type",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887831
+    },
+    {
+      "va": 9085221,
+      "size": 8,
+      "text": "aCursor",
+      "role": "param_name",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887845
+    },
+    {
+      "va": 9085229,
+      "size": 8,
+      "text": "TCursor",
+      "role": "param_type",
+      "chunk": "asm/00_008a1032.asm",
+      "file_offset": 4887853
+    }
+  ]
+}

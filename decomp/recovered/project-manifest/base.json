@@ -790,6 +790,7 @@
       "file_offset": 1024,
       "instructions": 18995,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 331,
       "reassembled_bytes": 51183,
       "reassembled_instructions": 18840,
@@ -1558,9 +1559,29 @@
           "value": "0.0"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 64740,
+          "size": 2,
+          "text": ".",
+          "type": "PAnsiChar"
+        }
+      ],
       "source_sha256": "d31785ba7f522ee4f34741e7d836b59a12d5d6190752756d9d6af6e09812d190",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
+        {
+          "offset": 28649,
+          "size": 5,
+          "text": "HWND",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40681,
+          "size": 10,
+          "text": "TFileName",
+          "type": "ShortString"
+        },
         {
           "offset": 47792,
           "size": 13,
@@ -1655,6 +1676,14 @@
           "offset": 64312,
           "size": 10,
           "text": "e",
+          "type": "AnsiString"
+        }
+      ],
+      "source_typed_fields": [
+        {
+          "offset": 58148,
+          "size": 11,
+          "text": "gg",
           "type": "AnsiString"
         }
       ],
@@ -1889,6 +1918,7 @@
       "file_offset": 66561,
       "instructions": 13037,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 137,
       "reassembled_bytes": 38419,
       "reassembled_instructions": 12993,
@@ -2736,6 +2766,26 @@
           "value": "0.0"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 5771,
+          "size": 20,
+          "text": "GetDiskFreeSpaceExA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 64751,
+          "size": 14,
+          "text": "False",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64767,
+          "size": 13,
+          "text": "True",
+          "type": "AnsiString"
+        }
+      ],
       "source_sha256": "545b83b0897b76b877b0ef7186149334b01c0303691fe123f4049d183c188ba6",
       "source_strings": [
         {
@@ -2845,6 +2895,14 @@
           "size": 11,
           "text": "0x",
           "type": "AnsiString"
+        }
+      ],
+      "source_typed_fields": [
+        {
+          "offset": 4203,
+          "ranges": [],
+          "size": 32,
+          "type": "ByteCharSet"
         }
       ],
       "va": 4263937
@@ -3083,6 +3141,7 @@
       "file_offset": 132098,
       "instructions": 15510,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 123,
       "reassembled_bytes": 39996,
       "reassembled_instructions": 15465,
@@ -5210,9 +5269,137 @@
           "value": "1002"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 58638,
+          "size": 13,
+          "text": "TPUtilWindow",
+          "type": "PAnsiChar"
+        }
+      ],
       "source_sha256": "d2e562e30dedcce0913b246a83ae2d99803b863c0802c431b6850443fde52255",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
+        {
+          "offset": 3095,
+          "size": 11,
+          "text": "TAlignment",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3119,
+          "size": 14,
+          "text": "taLeftJustify",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3133,
+          "size": 15,
+          "text": "taRightJustify",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3148,
+          "size": 9,
+          "text": "taCenter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3157,
+          "size": 8,
+          "text": "Classes",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3211,
+          "size": 10,
+          "text": "TBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3234,
+          "size": 14,
+          "text": "bdLeftToRight",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3248,
+          "size": 14,
+          "text": "bdRightToLeft",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3262,
+          "size": 21,
+          "text": "bdRightToLeftNoAlign",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3283,
+          "size": 25,
+          "text": "bdRightToLeftReadingOnly",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3308,
+          "size": 8,
+          "text": "Classes",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3431,
+          "size": 13,
+          "text": "THelpContext",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3459,
+          "size": 10,
+          "text": "THelpType",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3482,
+          "size": 10,
+          "text": "htKeyword",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3492,
+          "size": 10,
+          "text": "htContext",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3502,
+          "size": 8,
+          "text": "Classes",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3515,
+          "size": 10,
+          "text": "TShortCut",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3539,
+          "size": 13,
+          "text": "TNotifyEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3555,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3562,
+          "size": 8,
+          "text": "TObject",
+          "type": "ShortString"
+        },
         {
           "offset": 5352,
           "size": 12,
@@ -5778,6 +5965,80 @@
           "type": "ShortString"
         }
       ],
+      "source_typed_fields": [
+        {
+          "offset": 65318,
+          "size": 16,
+          "text": "clBlack",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65334,
+          "size": 17,
+          "text": "clMaroon",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65354,
+          "size": 16,
+          "text": "clGreen",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65370,
+          "size": 16,
+          "text": "clOlive",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65386,
+          "size": 15,
+          "text": "clNavy",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65402,
+          "size": 17,
+          "text": "clPurple",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65422,
+          "size": 15,
+          "text": "clTeal",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65438,
+          "size": 15,
+          "text": "clGray",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65454,
+          "size": 17,
+          "text": "clSilver",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65474,
+          "size": 14,
+          "text": "clRed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65490,
+          "size": 15,
+          "text": "clLime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65506,
+          "size": 17,
+          "text": "clYellow",
+          "type": "AnsiString"
+        }
+      ],
       "va": 4329474
     },
     {
@@ -6309,6 +6570,7 @@
       "file_offset": 197634,
       "instructions": 14214,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 258,
       "reassembled_bytes": 38386,
       "reassembled_instructions": 14110,
@@ -8917,6 +9179,446 @@
           "value": "0400"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 36562,
+          "size": 11,
+          "text": "USER32.DLL",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 39438,
+          "size": 21,
+          "text": "InitCommonControlsEx",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45562,
+          "size": 13,
+          "text": "comctl32.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45578,
+          "size": 17,
+          "text": "InitializeFlatSB",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45598,
+          "size": 19,
+          "text": "UninitializeFlatSB",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45618,
+          "size": 21,
+          "text": "FlatSB_GetScrollProp",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45642,
+          "size": 21,
+          "text": "FlatSB_SetScrollProp",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45666,
+          "size": 23,
+          "text": "FlatSB_EnableScrollBar",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45690,
+          "size": 21,
+          "text": "FlatSB_ShowScrollBar",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45714,
+          "size": 22,
+          "text": "FlatSB_GetScrollRange",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45738,
+          "size": 21,
+          "text": "FlatSB_GetScrollInfo",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45762,
+          "size": 20,
+          "text": "FlatSB_GetScrollPos",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45782,
+          "size": 20,
+          "text": "FlatSB_SetScrollPos",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45802,
+          "size": 21,
+          "text": "FlatSB_SetScrollInfo",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45826,
+          "size": 22,
+          "text": "FlatSB_SetScrollRange",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48334,
+          "size": 12,
+          "text": "uxtheme.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48346,
+          "size": 14,
+          "text": "OpenThemeData",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48362,
+          "size": 15,
+          "text": "CloseThemeData",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48378,
+          "size": 20,
+          "text": "DrawThemeBackground",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48398,
+          "size": 14,
+          "text": "DrawThemeText",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48414,
+          "size": 30,
+          "text": "GetThemeBackgroundContentRect",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48446,
+          "size": 17,
+          "text": "GetThemePartSize",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48466,
+          "size": 19,
+          "text": "GetThemeTextExtent",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48486,
+          "size": 20,
+          "text": "GetThemeTextMetrics",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48506,
+          "size": 25,
+          "text": "GetThemeBackgroundRegion",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48534,
+          "size": 23,
+          "text": "HitTestThemeBackground",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48558,
+          "size": 14,
+          "text": "DrawThemeEdge",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48574,
+          "size": 14,
+          "text": "DrawThemeIcon",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48590,
+          "size": 19,
+          "text": "IsThemePartDefined",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48610,
+          "size": 38,
+          "text": "IsThemeBackgroundPartiallyTransparent",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48650,
+          "size": 14,
+          "text": "GetThemeColor",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48666,
+          "size": 15,
+          "text": "GetThemeMetric",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48682,
+          "size": 15,
+          "text": "GetThemeString",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48698,
+          "size": 13,
+          "text": "GetThemeBool",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48714,
+          "size": 12,
+          "text": "GetThemeInt",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48726,
+          "size": 18,
+          "text": "GetThemeEnumValue",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48746,
+          "size": 17,
+          "text": "GetThemePosition",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48766,
+          "size": 13,
+          "text": "GetThemeFont",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48782,
+          "size": 13,
+          "text": "GetThemeRect",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48798,
+          "size": 16,
+          "text": "GetThemeMargins",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48814,
+          "size": 16,
+          "text": "GetThemeIntList",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48830,
+          "size": 23,
+          "text": "GetThemePropertyOrigin",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48854,
+          "size": 15,
+          "text": "SetWindowTheme",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48870,
+          "size": 17,
+          "text": "GetThemeFilename",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48890,
+          "size": 17,
+          "text": "GetThemeSysColor",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48910,
+          "size": 22,
+          "text": "GetThemeSysColorBrush",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48934,
+          "size": 16,
+          "text": "GetThemeSysBool",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48950,
+          "size": 16,
+          "text": "GetThemeSysSize",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48966,
+          "size": 16,
+          "text": "GetThemeSysFont",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 48982,
+          "size": 18,
+          "text": "GetThemeSysString",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49002,
+          "size": 15,
+          "text": "GetThemeSysInt",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49018,
+          "size": 14,
+          "text": "IsThemeActive",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49034,
+          "size": 12,
+          "text": "IsAppThemed",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49046,
+          "size": 15,
+          "text": "GetWindowTheme",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49062,
+          "size": 25,
+          "text": "EnableThemeDialogTexture",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49090,
+          "size": 28,
+          "text": "IsThemeDialogTextureEnabled",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49118,
+          "size": 22,
+          "text": "GetThemeAppProperties",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49142,
+          "size": 22,
+          "text": "SetThemeAppProperties",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49166,
+          "size": 20,
+          "text": "GetCurrentThemeName",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49186,
+          "size": 30,
+          "text": "GetThemeDocumentationProperty",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49218,
+          "size": 26,
+          "text": "DrawThemeParentBackground",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49246,
+          "size": 14,
+          "text": "EnableTheming",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 62542,
+          "size": 12,
+          "text": "Yes",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62554,
+          "size": 11,
+          "text": "No",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62566,
+          "size": 11,
+          "text": "OK",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62578,
+          "size": 15,
+          "text": "Cancel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62594,
+          "size": 14,
+          "text": "Abort",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62610,
+          "size": 14,
+          "text": "Retry",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62626,
+          "size": 15,
+          "text": "Ignore",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62642,
+          "size": 12,
+          "text": "All",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62654,
+          "size": 16,
+          "text": "NoToAll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62670,
+          "size": 17,
+          "text": "YesToAll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62690,
+          "size": 13,
+          "text": "Help",
+          "type": "AnsiString"
+        }
+      ],
       "source_sha256": "298efcf618cfb8dac9bd818f0d8271887354f8934e33e9f1f838b8c4e0e41510",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -9383,6 +10085,350 @@
           "type": "AnsiString"
         }
       ],
+      "source_typed_fields": [
+        {
+          "offset": 6,
+          "size": 18,
+          "text": "clFuchsia",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26,
+          "size": 15,
+          "text": "clAqua",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42,
+          "size": 16,
+          "text": "clWhite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 58,
+          "size": 21,
+          "text": "clMoneyGreen",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 82,
+          "size": 18,
+          "text": "clSkyBlue",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 102,
+          "size": 16,
+          "text": "clCream",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 118,
+          "size": 18,
+          "text": "clMedGray",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 138,
+          "size": 23,
+          "text": "clActiveBorder",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 162,
+          "size": 24,
+          "text": "clActiveCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 186,
+          "size": 23,
+          "text": "clAppWorkSpace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 210,
+          "size": 21,
+          "text": "clBackground",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 234,
+          "size": 18,
+          "text": "clBtnFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 254,
+          "size": 23,
+          "text": "clBtnHighlight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 278,
+          "size": 20,
+          "text": "clBtnShadow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 298,
+          "size": 18,
+          "text": "clBtnText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 318,
+          "size": 22,
+          "text": "clCaptionText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 342,
+          "size": 18,
+          "text": "clDefault",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 362,
+          "size": 32,
+          "text": "clGradientActiveCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 394,
+          "size": 34,
+          "text": "clGradientInactiveCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 430,
+          "size": 19,
+          "text": "clGrayText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 450,
+          "size": 20,
+          "text": "clHighlight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 470,
+          "size": 24,
+          "text": "clHighlightText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 494,
+          "size": 19,
+          "text": "clHotLight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 514,
+          "size": 25,
+          "text": "clInactiveBorder",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 542,
+          "size": 26,
+          "text": "clInactiveCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 570,
+          "size": 30,
+          "text": "clInactiveCaptionText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 602,
+          "size": 17,
+          "text": "clInfoBk",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 622,
+          "size": 19,
+          "text": "clInfoText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 642,
+          "size": 15,
+          "text": "clMenu",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 658,
+          "size": 18,
+          "text": "clMenuBar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 678,
+          "size": 24,
+          "text": "clMenuHighlight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 702,
+          "size": 19,
+          "text": "clMenuText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 722,
+          "size": 15,
+          "text": "clNone",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 738,
+          "size": 20,
+          "text": "clScrollBar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 758,
+          "size": 21,
+          "text": "cl3DDkShadow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 782,
+          "size": 18,
+          "text": "cl3DLight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 802,
+          "size": 17,
+          "text": "clWindow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 822,
+          "size": 22,
+          "text": "clWindowFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 846,
+          "size": 21,
+          "text": "clWindowText",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1006,
+          "size": 21,
+          "text": "ANSI_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1030,
+          "size": 24,
+          "text": "DEFAULT_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1054,
+          "size": 23,
+          "text": "SYMBOL_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1078,
+          "size": 20,
+          "text": "MAC_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1098,
+          "size": 25,
+          "text": "SHIFTJIS_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1126,
+          "size": 24,
+          "text": "HANGEUL_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1150,
+          "size": 22,
+          "text": "JOHAB_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1174,
+          "size": 23,
+          "text": "GB2312_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1198,
+          "size": 28,
+          "text": "CHINESEBIG5_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1226,
+          "size": 22,
+          "text": "GREEK_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1250,
+          "size": 24,
+          "text": "TURKISH_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1274,
+          "size": 23,
+          "text": "HEBREW_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1298,
+          "size": 23,
+          "text": "ARABIC_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1322,
+          "size": 23,
+          "text": "BALTIC_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1346,
+          "size": 24,
+          "text": "RUSSIAN_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1370,
+          "size": 21,
+          "text": "THAI_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1394,
+          "size": 27,
+          "text": "EASTEUROPE_CHARSET",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 1422,
+          "size": 20,
+          "text": "OEM_CHARSET",
+          "type": "AnsiString"
+        }
+      ],
       "va": 4395010
     },
     {
@@ -9515,6 +10561,7 @@
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 6334,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 24,
       "reassembled_bytes": 17841,
       "reassembled_instructions": 6310,
@@ -11054,6 +12101,14 @@
           "value": "1.821688003622262e-43"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 35286,
+          "size": 12,
+          "text": "DLGTEMPLATE",
+          "type": "PAnsiChar"
+        }
+      ],
       "source_sha256": "6e7c631d211a78eab7d5fd10b2cbba8e6381660af6b968976f36f6b5db7ffce1",
       "source_strings": [
         {
@@ -11726,6 +12781,48 @@
           "offset": 5333,
           "size": 9,
           "text": "OnUnDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5375,
+          "size": 16,
+          "text": "TCanResizeEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5394,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5401,
+          "size": 8,
+          "text": "TObject",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5410,
+          "size": 8,
+          "text": "NewSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5418,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5427,
+          "size": 7,
+          "text": "Accept",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5434,
+          "size": 8,
+          "text": "Boolean",
           "type": "ShortString"
         },
         {
@@ -12797,6 +13894,90 @@
           "type": "ShortString"
         },
         {
+          "offset": 39075,
+          "size": 19,
+          "text": "TListItemsSortType",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39107,
+          "size": 7,
+          "text": "stNone",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39114,
+          "size": 7,
+          "text": "stData",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39121,
+          "size": 7,
+          "text": "stText",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39128,
+          "size": 7,
+          "text": "stBoth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39135,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39151,
+          "size": 18,
+          "text": "TListCompareEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39172,
+          "size": 5,
+          "text": "List",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39177,
+          "size": 18,
+          "text": "TListControlItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39196,
+          "size": 6,
+          "text": "Item1",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39202,
+          "size": 17,
+          "text": "TListControlItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39220,
+          "size": 6,
+          "text": "Item2",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39226,
+          "size": 17,
+          "text": "TListControlItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39243,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
           "offset": 39390,
           "size": 18,
           "text": "TListControlItems",
@@ -12833,6 +14014,66 @@
           "type": "ShortString"
         },
         {
+          "offset": 39571,
+          "size": 19,
+          "text": "TGetItemCountEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39593,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39600,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39619,
+          "size": 6,
+          "text": "Count",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39625,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39647,
+          "size": 19,
+          "text": "TItemSelectedEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39669,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39676,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39695,
+          "size": 8,
+          "text": "Control",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39703,
+          "size": 9,
+          "text": "TControl",
+          "type": "ShortString"
+        },
+        {
           "offset": 39894,
           "size": 18,
           "text": "TCustomListAction",
@@ -12848,6 +14089,72 @@
           "offset": 39947,
           "size": 10,
           "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39967,
+          "size": 21,
+          "text": "TGetVirtualItemEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39991,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39998,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40017,
+          "size": 6,
+          "text": "Index",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40023,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40032,
+          "size": 6,
+          "text": "Value",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40038,
+          "size": 7,
+          "text": "String",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40046,
+          "size": 11,
+          "text": "ImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40057,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40066,
+          "size": 5,
+          "text": "Data",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40071,
+          "size": 8,
+          "text": "Pointer",
           "type": "ShortString"
         },
         {
@@ -12950,6 +14257,48 @@
           "offset": 40837,
           "size": 7,
           "text": "OnHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40851,
+          "size": 14,
+          "text": "TGetItemEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40868,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40875,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40894,
+          "size": 6,
+          "text": "Index",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40900,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40909,
+          "size": 5,
+          "text": "Item",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40914,
+          "size": 17,
+          "text": "TListControlItem",
           "type": "ShortString"
         },
         {
@@ -15362,6 +16711,7 @@
       "file_offset": 328706,
       "instructions": 12085,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 87,
       "reassembled_bytes": 34410,
       "reassembled_instructions": 12035,
@@ -17560,6 +18910,20 @@
           "value": "0000"
         }
       ],
+      "source_operand_fields": [
+        {
+          "offset": 59390,
+          "size": 10,
+          "text": "ole32.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 59402,
+          "size": 15,
+          "text": "CoInitializeEx",
+          "type": "PAnsiChar"
+        }
+      ],
       "source_sha256": "4b7ab02a83bed318fabc22a3f3157e91488351c5947fb1a5d535f001d5882568",
       "source_strings": [
         {
@@ -17742,6 +19106,7 @@
       "file_offset": 394242,
       "instructions": 6878,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 27,
       "reassembled_bytes": 19684,
       "reassembled_instructions": 6854,
@@ -19632,6 +20997,62 @@
           "type": "AnsiString",
           "va": 4646392,
           "value": "\\"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 31774,
+          "size": 5,
+          "text": "EDIT",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 39750,
+          "size": 9,
+          "text": "COMBOBOX",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 44010,
+          "size": 7,
+          "text": "BUTTON",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 44966,
+          "size": 7,
+          "text": "BUTTON",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 49790,
+          "size": 8,
+          "text": "LISTBOX",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 52942,
+          "size": 7,
+          "text": "STATIC",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 56042,
+          "size": 16,
+          "text": "JumpID(\"\",\"%s\")",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 56654,
+          "size": 11,
+          "text": "MS_WINHELP",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 56746,
+          "size": 7,
+          "text": "#32770",
+          "type": "PAnsiChar"
         }
       ],
       "source_sha256": "29ee0f9cffa763b68fe0eb49c1dc3e61c7c8a822dcf142ba30bba5c4ab846a26",
@@ -23261,6 +24682,7 @@
       "file_offset": 459778,
       "instructions": 11687,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 51,
       "reassembled_bytes": 32932,
       "reassembled_instructions": 11657,
@@ -25113,6 +26535,68 @@
           "type": "Bytes",
           "va": 4721232,
           "value": "00"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 25654,
+          "size": 10,
+          "text": "MDICLIENT",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 38602,
+          "size": 55,
+          "text": "System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 38658,
+          "size": 12,
+          "text": "layout text",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 41426,
+          "size": 13,
+          "text": "TApplication",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 45418,
+          "size": 19,
+          "text": "RegisterAutomation",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 52662,
+          "size": 11,
+          "text": "User32.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 52674,
+          "size": 27,
+          "text": "SetLayeredWindowAttributes",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 52910,
+          "size": 15,
+          "text": "TaskbarCreated",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 59806,
+          "size": 18,
+          "text": "ImageList_WriteEx",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 63834,
+          "size": 45,
+          "text": "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+          "type": "AnsiString"
         }
       ],
       "source_sha256": "498a470a575a0ceed916456f88324fa342b0c6230a9016dd3d934203d716df8d",
@@ -27037,6 +28521,7 @@
       "file_offset": 525314,
       "instructions": 16447,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 146,
       "reassembled_bytes": 44802,
       "reassembled_instructions": 16338,
@@ -29640,6 +31125,60 @@
           "type": "ShortString"
         },
         {
+          "offset": 24415,
+          "size": 16,
+          "text": "TCanResizeEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24434,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24441,
+          "size": 8,
+          "text": "TObject",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24450,
+          "size": 9,
+          "text": "NewWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24459,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24468,
+          "size": 10,
+          "text": "NewHeight",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24478,
+          "size": 8,
+          "text": "Integer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24487,
+          "size": 7,
+          "text": "Resize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24494,
+          "size": 8,
+          "text": "Boolean",
+          "type": "ShortString"
+        },
+        {
           "offset": 25704,
           "size": 9,
           "text": "TControl",
@@ -29946,6 +31485,140 @@
           "type": "AnsiString"
         }
       ],
+      "source_typed_fields": [
+        {
+          "offset": 31258,
+          "size": 18,
+          "text": "crDefault",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31278,
+          "size": 16,
+          "text": "crArrow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31294,
+          "size": 16,
+          "text": "crCross",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31310,
+          "size": 16,
+          "text": "crIBeam",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31326,
+          "size": 19,
+          "text": "crSizeNESW",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31346,
+          "size": 17,
+          "text": "crSizeNS",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31366,
+          "size": 19,
+          "text": "crSizeNWSE",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31386,
+          "size": 17,
+          "text": "crSizeWE",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31406,
+          "size": 18,
+          "text": "crUpArrow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31426,
+          "size": 20,
+          "text": "crHourGlass",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31446,
+          "size": 15,
+          "text": "crDrag",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31462,
+          "size": 17,
+          "text": "crNoDrop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31482,
+          "size": 17,
+          "text": "crHSplit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31502,
+          "size": 17,
+          "text": "crVSplit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31522,
+          "size": 20,
+          "text": "crMultiDrag",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31542,
+          "size": 18,
+          "text": "crSQLWait",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31562,
+          "size": 13,
+          "text": "crNo",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31578,
+          "size": 19,
+          "text": "crAppStart",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31598,
+          "size": 15,
+          "text": "crHelp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31614,
+          "size": 20,
+          "text": "crHandPoint",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31634,
+          "size": 18,
+          "text": "crSizeAll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 31654,
+          "size": 15,
+          "text": "crSize",
+          "type": "AnsiString"
+        }
+      ],
       "va": 4722690
     },
     {
@@ -30167,6 +31840,7 @@
       "file_offset": 590850,
       "instructions": 16158,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 52,
       "reassembled_bytes": 51200,
       "reassembled_instructions": 16116,
@@ -31083,6 +32757,98 @@
           "type": "Single",
           "va": 4797800,
           "value": "3.6734198463196485e-40"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 24246,
+          "size": 7,
+          "text": "USER32",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24254,
+          "size": 16,
+          "text": "WINNLSEnableIME",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24270,
+          "size": 10,
+          "text": "imm32.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24282,
+          "size": 14,
+          "text": "ImmGetContext",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24298,
+          "size": 18,
+          "text": "ImmReleaseContext",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24318,
+          "size": 23,
+          "text": "ImmGetConversionStatus",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24342,
+          "size": 23,
+          "text": "ImmSetConversionStatus",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24366,
+          "size": 17,
+          "text": "ImmSetOpenStatus",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24386,
+          "size": 24,
+          "text": "ImmSetCompositionWindow",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24410,
+          "size": 23,
+          "text": "ImmSetCompositionFontA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24434,
+          "size": 25,
+          "text": "ImmGetCompositionStringA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24462,
+          "size": 9,
+          "text": "ImmIsIME",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 24474,
+          "size": 13,
+          "text": "ImmNotifyIME",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 25330,
+          "size": 7,
+          "text": "USER32",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 25338,
+          "size": 14,
+          "text": "AnimateWindow",
+          "type": "PAnsiChar"
         }
       ],
       "source_sha256": "6ebfb9eceef1ac59ee82cef970c08eb73dadf9f366b47dc3c139d8bf5061e882",
@@ -58347,6 +60113,7 @@
       "file_offset": 1704978,
       "instructions": 9163,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 60,
       "reassembled_bytes": 26660,
       "reassembled_instructions": 9120,
@@ -59437,6 +61204,32 @@
           "type": "Bytes",
           "va": 5949328,
           "value": "00"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 42934,
+          "size": 4,
+          "text": "tcp",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 56446,
+          "size": 11,
+          "text": "WS2_32.DLL",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 56458,
+          "size": 19,
+          "text": "WS2_32.DLL",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56478,
+          "size": 11,
+          "text": "WSAStartup",
+          "type": "PAnsiChar"
         }
       ],
       "source_sha256": "fb669c2f9d0a226d8d2cfc473a38d21da70695f7f7a86d65d9cb4c04c6b359a3",
@@ -69594,6 +71387,7 @@
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12202,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 127,
       "reassembled_bytes": 34971,
       "reassembled_instructions": 12123,
@@ -72838,6 +74632,50 @@
           "type": "Single",
           "va": 6351024,
           "value": "0.0"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 22929,
+          "size": 10,
+          "text": "ole32.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 22941,
+          "size": 19,
+          "text": "CoCreateInstanceEx",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 22961,
+          "size": 15,
+          "text": "CoInitializeEx",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 22977,
+          "size": 22,
+          "text": "CoAddRefServerProcess",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 23001,
+          "size": 23,
+          "text": "CoReleaseServerProcess",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 23025,
+          "size": 21,
+          "text": "CoResumeClassObjects",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 23049,
+          "size": 22,
+          "text": "CoSuspendClassObjects",
+          "type": "PAnsiChar"
         }
       ],
       "source_sha256": "915cb71daca0f9b99f6f81bb46389871aef26a39d48fb555c05bc85e6751263a",
@@ -143441,6 +145279,7 @@
       "file_offset": 4850738,
       "instructions": 12391,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 54,
       "reassembled_bytes": 35328,
       "reassembled_instructions": 12353,
@@ -146920,6 +148759,48 @@
           "type": "AnsiString"
         },
         {
+          "offset": 37043,
+          "size": 18,
+          "text": "TMouseCursorEvent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37064,
+          "size": 7,
+          "text": "Sender",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37071,
+          "size": 8,
+          "text": "TObject",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37080,
+          "size": 13,
+          "text": "aLineCharPos",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37093,
+          "size": 13,
+          "text": "TBufferCoord",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37107,
+          "size": 8,
+          "text": "aCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 37115,
+          "size": 8,
+          "text": "TCursor",
+          "type": "ShortString"
+        },
+        {
           "offset": 38322,
           "size": 15,
           "text": "TCustomSynEdit",
@@ -147454,6 +149335,20 @@
           "type": "ShortString"
         }
       ],
+      "source_typed_fields": [
+        {
+          "offset": 44510,
+          "size": 23,
+          "text": "SynEditWrapped",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44538,
+          "size": 20,
+          "text": "Courier New",
+          "type": "AnsiString"
+        }
+      ],
       "va": 9048114
     },
     {
@@ -147550,6 +149445,7 @@
       "file_offset": 4916275,
       "instructions": 11198,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 31,
       "reassembled_bytes": 34923,
       "reassembled_instructions": 11181,
@@ -149084,6 +150980,638 @@
           "offset": 63441,
           "size": 25,
           "text": "Pattern is empty",
+          "type": "AnsiString"
+        }
+      ],
+      "source_typed_fields": [
+        {
+          "offset": 52073,
+          "size": 11,
+          "text": "If",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52133,
+          "size": 11,
+          "text": "Do",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52145,
+          "size": 12,
+          "text": "And",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52185,
+          "size": 11,
+          "text": "As",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52225,
+          "size": 11,
+          "text": "Of",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52289,
+          "size": 12,
+          "text": "End",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52301,
+          "size": 11,
+          "text": "In",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52341,
+          "size": 12,
+          "text": "Far",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52389,
+          "size": 14,
+          "text": "Cdecl",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52481,
+          "size": 11,
+          "text": "Is",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52493,
+          "size": 13,
+          "text": "Read",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52509,
+          "size": 13,
+          "text": "Case",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52553,
+          "size": 11,
+          "text": "on",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52633,
+          "size": 14,
+          "text": "Label",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52649,
+          "size": 12,
+          "text": "Mod",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52661,
+          "size": 13,
+          "text": "File",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52869,
+          "size": 12,
+          "text": "Nil",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52881,
+          "size": 11,
+          "text": "To",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52893,
+          "size": 12,
+          "text": "Div",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52933,
+          "size": 14,
+          "text": "Begin",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52977,
+          "size": 13,
+          "text": "Near",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53041,
+          "size": 12,
+          "text": "For",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53053,
+          "size": 12,
+          "text": "Shl",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53093,
+          "size": 15,
+          "text": "Packed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53157,
+          "size": 13,
+          "text": "Else",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53173,
+          "size": 12,
+          "text": "Var",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53221,
+          "size": 14,
+          "text": "Final",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53293,
+          "size": 12,
+          "text": "Set",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53305,
+          "size": 16,
+          "text": "package",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53349,
+          "size": 12,
+          "text": "Shr",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53397,
+          "size": 15,
+          "text": "Sealed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53441,
+          "size": 13,
+          "text": "Then",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53485,
+          "size": 12,
+          "text": "Not",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53545,
+          "size": 15,
+          "text": "Pascal",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53561,
+          "size": 14,
+          "text": "Raise",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53605,
+          "size": 14,
+          "text": "Class",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53649,
+          "size": 15,
+          "text": "Object",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53721,
+          "size": 14,
+          "text": "Index",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53737,
+          "size": 12,
+          "text": "Out",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53817,
+          "size": 13,
+          "text": "Goto",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53833,
+          "size": 14,
+          "text": "While",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53849,
+          "size": 12,
+          "text": "Xor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53897,
+          "size": 17,
+          "text": "Safecall",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53945,
+          "size": 13,
+          "text": "With",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 53997,
+          "size": 15,
+          "text": "Dispid",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54121,
+          "size": 15,
+          "text": "Public",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54137,
+          "size": 15,
+          "text": "Record",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54153,
+          "size": 14,
+          "text": "Array",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54169,
+          "size": 12,
+          "text": "Try",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54181,
+          "size": 15,
+          "text": "Inline",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54273,
+          "size": 13,
+          "text": "Unit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54289,
+          "size": 13,
+          "text": "Uses",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54305,
+          "size": 15,
+          "text": "Helper",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54349,
+          "size": 15,
+          "text": "Repeat",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54393,
+          "size": 13,
+          "text": "Type",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54477,
+          "size": 16,
+          "text": "Default",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54493,
+          "size": 16,
+          "text": "Dynamic",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54509,
+          "size": 16,
+          "text": "Message",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54581,
+          "size": 16,
+          "text": "Stdcall",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54597,
+          "size": 14,
+          "text": "Const",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54641,
+          "size": 15,
+          "text": "Except",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54693,
+          "size": 14,
+          "text": "Write",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54737,
+          "size": 14,
+          "text": "Until",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54781,
+          "size": 16,
+          "text": "Finally",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54881,
+          "size": 15,
+          "text": "Stored",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54897,
+          "size": 18,
+          "text": "Interface",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54917,
+          "size": 19,
+          "text": "deprecated",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 54965,
+          "size": 17,
+          "text": "Abstract",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55033,
+          "size": 16,
+          "text": "Forward",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55049,
+          "size": 16,
+          "text": "Library",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55093,
+          "size": 15,
+          "text": "String",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55137,
+          "size": 16,
+          "text": "Program",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55201,
+          "size": 15,
+          "text": "Downto",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55217,
+          "size": 16,
+          "text": "Private",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55289,
+          "size": 17,
+          "text": "overload",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55309,
+          "size": 18,
+          "text": "Inherited",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55489,
+          "size": 17,
+          "text": "Absolute",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55509,
+          "size": 17,
+          "text": "contains",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55577,
+          "size": 18,
+          "text": "Published",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55597,
+          "size": 17,
+          "text": "Override",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55653,
+          "size": 18,
+          "text": "Threadvar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55729,
+          "size": 15,
+          "text": "Export",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55745,
+          "size": 18,
+          "text": "Nodefault",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55849,
+          "size": 18,
+          "text": "Automated",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55925,
+          "size": 17,
+          "text": "Register",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55945,
+          "size": 17,
+          "text": "platform",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55993,
+          "size": 17,
+          "text": "Function",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56041,
+          "size": 16,
+          "text": "Virtual",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56085,
+          "size": 18,
+          "text": "Procedure",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56133,
+          "size": 18,
+          "text": "Protected",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56189,
+          "size": 17,
+          "text": "Operator",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56245,
+          "size": 17,
+          "text": "requires",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56297,
+          "size": 16,
+          "text": "Exports",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56357,
+          "size": 19,
+          "text": "Implements",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56413,
+          "size": 22,
+          "text": "Dispinterface",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56473,
+          "size": 20,
+          "text": "Reintroduce",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56525,
+          "size": 17,
+          "text": "Property",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56581,
+          "size": 21,
+          "text": "Finalization",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56649,
+          "size": 18,
+          "text": "Writeonly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56697,
+          "size": 19,
+          "text": "Destructor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56765,
+          "size": 20,
+          "text": "Constructor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56785,
+          "size": 23,
+          "text": "Implementation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56837,
+          "size": 23,
+          "text": "Initialization",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56929,
+          "size": 23,
+          "text": "Resourcestring",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56953,
+          "size": 23,
+          "text": "Stringresource",
           "type": "AnsiString"
         }
       ],
@@ -153974,6 +156502,7 @@
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 6798,
       "literal_constants_proof": "pascal-literal-constants-20261125",
+      "niotid_fields_proof": "niotid-chunk-fields-20261124",
       "opaque_instruction_bytes": 50,
       "reassembled_bytes": 19538,
       "reassembled_instructions": 6776,
@@ -154888,6 +157417,32 @@
           "type": "Bytes",
           "va": 9314804,
           "value": "01"
+        }
+      ],
+      "source_operand_fields": [
+        {
+          "offset": 13504,
+          "size": 28,
+          "text": "TntUnicodeVcl.DestroyWindow",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 13848,
+          "size": 73,
+          "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13924,
+          "size": 80,
+          "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'(),-./:?",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14004,
+          "size": 29,
+          "text": "!\"#$%&*;<=>@[]^_`{|}",
+          "type": "AnsiString"
         }
       ],
       "source_sha256": "6edd2f37f60fb9df3b46039d2781308e934cfab5ec1eecafa3a94a8c8ff5cc10",
@@ -157437,6 +159992,709 @@
       "source": "relocations-2/composed_relocation_records_2.asm",
       "source_sha256": "4533e9caa9838718c1929f5c3c9303859d5685a9067d079f64d00712e1e30ce5",
       "va": 9498624
+    },
+    {
+      "baseline_sha256": "e80c17959aa1bcfdf9a3b1c6e6aeea2011e9e0457c516cabb956f2d51e4ad19c",
+      "fallbacks": [],
+      "file_offset": 5187568,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 20,
+      "source": "asm/delphi_resource_array_008f35f0.asm",
+      "source_sha256": "0479baf7b83ba6291e01625e5128784caea4c0f2a3c4c5ffc0d86170d1b20bf8",
+      "va": 9385456
+    },
+    {
+      "baseline_sha256": "2cb1950b51855f9e6347889f2445c3184905c1bc8e6dc2906672e10a452bea2f",
+      "fallbacks": [],
+      "file_offset": 5187652,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 44,
+      "source": "asm/delphi_resource_array_008f3644.asm",
+      "source_sha256": "e268d7de72ba427800485ce3ea542a937682f0de681df6d97043ec52ca1aa588",
+      "va": 9385540
+    },
+    {
+      "baseline_sha256": "834a709ba2534ebe3ee1397fd4f7bd288b2acc1d20a08d6c862dcd99b6f04400",
+      "fallbacks": [],
+      "file_offset": 5189496,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 72,
+      "source": "asm/delphi_resource_array_008f3d78.asm",
+      "source_sha256": "9bffa7ca4df2cba8bf493d825729f1944098426754450a1e162a65124c4387af",
+      "va": 9387384
+    },
+    {
+      "baseline_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+      "fallbacks": [],
+      "file_offset": 5204728,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 36,
+      "source": "asm/delphi_resource_array_008f78f8.asm",
+      "source_sha256": "6cff6da6c91263c80f13c3c2ec7303cf2e82807a87d0568a98babb6893490735",
+      "va": 9402616
+    },
+    {
+      "baseline_sha256": "100931d85590c69f35f02592db522238ed3c4182692e163faf6294b15c78324f",
+      "fallbacks": [],
+      "file_offset": 5189140,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "resource_import_table_proof": "delphi-vcl-caption-and-hint-imports-20261124",
+      "size": 4,
+      "source": "asm/delphi_hint_window_class.asm",
+      "source_sha256": "278e38e2b586668f2dc2287db8fe65d4694d78211af0cc2511323a2dd01dbbb2",
+      "va": 9387028
+    },
+    {
+      "baseline_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "fallbacks": [],
+      "file_offset": 5183976,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_rtl_initial_array_008f27e8.asm",
+      "source_sha256": "57fd5b91da0df4655df0e5eccb6e4007867cb81720b70c7925cb6dc1f296175e",
+      "va": 9381864
+    },
+    {
+      "baseline_sha256": "4fb4c4f032b17152ff19348f69bc1a8cb04d8f0d7521fd6c8b33825b6b669778",
+      "fallbacks": [],
+      "file_offset": 5184140,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_rtl_initial_array_008f288c.asm",
+      "source_sha256": "419e0ea161b8b0c5944f5878cc343d4ae75b7b977ea026ada85f33c9d1f7a45d",
+      "va": 9382028
+    },
+    {
+      "baseline_sha256": "dbed72b507113ded0f92c2757efe8c1d4f0bf2bc8076ae8e5474daf07b816983",
+      "fallbacks": [],
+      "file_offset": 5184180,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 152,
+      "source": "asm/delphi_rtl_initial_array_008f28b4.asm",
+      "source_sha256": "220ed6c6ec4eac1ea7b16dfdf33eb744bf8b66927ad0c4e804796fa957ba7e99",
+      "va": 9382068
+    },
+    {
+      "baseline_sha256": "2400b2ddbc836ca851cbee44d89060e93604a92efa2094ae75bd3786aea68ce2",
+      "fallbacks": [],
+      "file_offset": 5184332,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 56,
+      "source": "asm/delphi_rtl_initial_array_008f294c.asm",
+      "source_sha256": "86068f1fa12fdb5dc406b02775f558d27b91cf9d188aca4da20d264632d243ae",
+      "va": 9382220
+    },
+    {
+      "baseline_sha256": "fa96e0b7cb500b9295d2a0db2719affa6dc6929a68573aa86369b6b92011edd5",
+      "fallbacks": [],
+      "file_offset": 5184388,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 176,
+      "source": "asm/delphi_rtl_initial_array_008f2984.asm",
+      "source_sha256": "0ec88e35cd586567e881ef581c031d0863b0cfcbc12e2c2c1fd6b2573e0aeebb",
+      "va": 9382276
+    },
+    {
+      "baseline_sha256": "82ccf108f9ca67fa06288e172d2a39b1b7bedac155b5dbbe18538a549f0dc38f",
+      "fallbacks": [],
+      "file_offset": 5188136,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 44,
+      "source": "asm/delphi_rtl_initial_array_008f3828.asm",
+      "source_sha256": "b64da016a17b72c5ff3ae9a930888249fbb26ae9c9e5c19c48810feadc8e0581",
+      "va": 9386024
+    },
+    {
+      "baseline_sha256": "31c595560a3e5627d2d3cf3ba6a3e04a3d422ec75e9a99012d5317928e2fcb87",
+      "fallbacks": [],
+      "file_offset": 5184008,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 48,
+      "source": "asm/delphi_sysutils_numeric_008f2808.asm",
+      "source_sha256": "7fc989549bf8ed895726292345d76d70901f39af8140d20d264640579e988374",
+      "va": 9381896
+    },
+    {
+      "baseline_sha256": "bd91f85ef7bc0bc96cc25433601236f8bdb16350ed2dba64da77209bbcc8c236",
+      "fallbacks": [],
+      "file_offset": 5184108,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_sysutils_numeric_008f286c.asm",
+      "source_sha256": "cd53f693369fd679baa2e50d7eb3396267b278c9aae334ba8d2335d28b7c09e7",
+      "va": 9381996
+    },
+    {
+      "baseline_sha256": "a10c6ce6a0f5f730b152047ba1ed8d5961aff2a46d2e1180813d55541f831ad5",
+      "fallbacks": [],
+      "file_offset": 5184120,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 20,
+      "source": "asm/delphi_sysutils_numeric_008f2878.asm",
+      "source_sha256": "32e737d12cdf85e23747daa90607f165e2d7ba3e7114d8efc50028e5d6a1b77f",
+      "va": 9382008
+    },
+    {
+      "baseline_sha256": "a23331a713380e5438b74613a5ebdde13aa2396b94f750589326da50b680017e",
+      "fallbacks": [],
+      "file_offset": 5184176,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_sysutils_numeric_008f28b0.asm",
+      "source_sha256": "02f050eb8f31fe132026c406aed976ccf681db6a17f63f99a67401ad75120bee",
+      "va": 9382064
+    },
+    {
+      "baseline_sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90",
+      "fallbacks": [],
+      "file_offset": 5183984,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 20,
+      "source": "asm/delphi_sysutils_state_008f27f0.asm",
+      "source_sha256": "73e2bea8537a29b6aaf1454f74e9a9f87ca50358633449a53f8c99c9e23b90a9",
+      "va": 9381872
+    },
+    {
+      "baseline_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "fallbacks": [],
+      "file_offset": 5184056,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 32,
+      "source": "asm/delphi_sysutils_state_008f2838.asm",
+      "source_sha256": "8e96d58397b6b433e8c81a8fa6a04367bad980be0c9aea796ce83f1766989edd",
+      "va": 9381944
+    },
+    {
+      "baseline_sha256": "2cc2fbc9fd94e9578d4d3da504a210a5989b1a31fe567b5432a4df8b282dfd8c",
+      "fallbacks": [],
+      "file_offset": 5184088,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_sysutils_state_008f2858.asm",
+      "source_sha256": "1e00221fd8925dc4ba546f4ae99007db5926c47a8b34a0949bf524ca20916082",
+      "va": 9381976
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5184096,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_sysutils_state_008f2860.asm",
+      "source_sha256": "fd5959b1585647bcc2129339243bbfc8a084b66d288ff1f8b7c8cad2d97ccbe1",
+      "va": 9381984
+    },
+    {
+      "baseline_sha256": "261835b334a8fd2a2926ae429f57f5a4f1511fa1c1db2b986ef9059790256e9a",
+      "fallbacks": [],
+      "file_offset": 5184100,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_sysutils_state_008f2864.asm",
+      "source_sha256": "e92ff3e22fe8cfde7c005b3c7dd400572352ca79921263f3876bdd58b0a40970",
+      "va": 9381988
+    },
+    {
+      "baseline_sha256": "b8523d45c844e8cae7dc46f8190929206ba50d667b639265f7cf1c474ffcf7bf",
+      "fallbacks": [],
+      "file_offset": 5184564,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_sysutils_state_008f2a34.asm",
+      "source_sha256": "a8760fd1ec4555e85e1921adfde82b63488f9d1cc6db01dfc84a531c027ec1fb",
+      "va": 9382452
+    },
+    {
+      "baseline_sha256": "b8d10b463c9f0986804fc265298e103fdf9f88a1765512bfbd9b969b3d6e744d",
+      "fallbacks": [],
+      "file_offset": 5186536,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 40,
+      "source": "asm/delphi_vcl_initial_008f31e8.asm",
+      "source_sha256": "cc8df50dd77a8c7e054452b9eefc3136720d52d0d0c80829ed59e0647df43235",
+      "va": 9384424
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5187268,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_initial_008f34c4.asm",
+      "source_sha256": "4594599804cfe4570538962096a6d8527aa06fbfd341ffc525eddb0f0f39a4db",
+      "va": 9385156
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5187272,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_initial_008f34c8.asm",
+      "source_sha256": "3163418c9fe7066cb60cd0f8b9b63daa6a7369c805526c814af86a14c935f7f7",
+      "va": 9385160
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5187416,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_initial_008f3558.asm",
+      "source_sha256": "f42d9dde4652c080b2d5a716d02f97cd129d24455080689e6edf5f18492baf6d",
+      "va": 9385304
+    },
+    {
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "fallbacks": [],
+      "file_offset": 5187420,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 2,
+      "source": "asm/delphi_vcl_initial_008f355c.asm",
+      "source_sha256": "314e1e978ff8dded322f1f04d5587d174be8aaf346179006d615a716bb67bc43",
+      "va": 9385308
+    },
+    {
+      "baseline_sha256": "dab598d28ce57ba9ebd111f8cd294ba10d888b561fe2756566b4f0faa4121951",
+      "fallbacks": [],
+      "file_offset": 5187608,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 44,
+      "source": "asm/delphi_vcl_initial_008f3618.asm",
+      "source_sha256": "ad800c53dcc0db7eaeee432c313fd770e3bb07ac33e60408f6752c6eb996c844",
+      "va": 9385496
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5189144,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_initial_008f3c18.asm",
+      "source_sha256": "dd8e8b96e4de3efed637a871ea23bb8b13d47204566e27423f9e08da6df4119c",
+      "va": 9387032
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5189152,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_initial_008f3c20.asm",
+      "source_sha256": "133351738305fd2c394c799cac36ff91c25447ec0142a0284badd9c8a1f64b9f",
+      "va": 9387040
+    },
+    {
+      "baseline_sha256": "a20aace916179a9e11b3589b6b45b3cf4e0a7ecbd112b911d99c2f4a5f15e1aa",
+      "fallbacks": [],
+      "file_offset": 5189396,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 40,
+      "source": "asm/delphi_vcl_initial_008f3d14.asm",
+      "source_sha256": "7007b92f577fe414940636d09228c00cba8393a188524f571645341801ff5ce8",
+      "va": 9387284
+    },
+    {
+      "baseline_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "fallbacks": [],
+      "file_offset": 5186480,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f31b0.asm",
+      "source_sha256": "d1699f870401722174b2af131e16dfcf5ce60a2e70ffeb7ef17252e8030a47e9",
+      "va": 9384368
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5186500,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f31c4.asm",
+      "source_sha256": "da520d2ca56fb76eed07ddf9c3a59df1701941c5c8bcd4d1e5ec5e2267d6bf69",
+      "va": 9384388
+    },
+    {
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "fallbacks": [],
+      "file_offset": 5186620,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 1,
+      "source": "asm/delphi_ui_ord_008f323c.asm",
+      "source_sha256": "2d70d866cd9786b6dc8b465436d8d3dfc2dbfc396dc73f7650b6d598cfb5a4bb",
+      "va": 9384508
+    },
+    {
+      "baseline_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "fallbacks": [],
+      "file_offset": 5187232,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f34a0.asm",
+      "source_sha256": "9c86dd5f95efe3deb6f77d79304d90b5f6eba342477dda98a4453308d0738144",
+      "va": 9385120
+    },
+    {
+      "baseline_sha256": "62c5e5f8411632eb7f39af424dd25eaf942f18fd47264f72462ba9b498ffd337",
+      "fallbacks": [],
+      "file_offset": 5187292,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 2,
+      "source": "asm/delphi_ui_ord_008f34dc.asm",
+      "source_sha256": "8b570a6a571a9f934f351fdfaf1b8de132a1c69e376d9ca5f2a1c43d562865b5",
+      "va": 9385180
+    },
+    {
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "fallbacks": [],
+      "file_offset": 5187412,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 1,
+      "source": "asm/delphi_ui_ord_008f3554.asm",
+      "source_sha256": "c8379d2ba08bcad4f199af8431415aa44ee3f98edd348208b3e2e3932f41c152",
+      "va": 9385300
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5188184,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f3858.asm",
+      "source_sha256": "ed5c391e94e8a45465354071d93df54fa1988fbd165f49b7ad7274481e8ca8bc",
+      "va": 9386072
+    },
+    {
+      "baseline_sha256": "4f9fe0685bdf4ceba1148f85eec2f482d24fe4d3ef625e4b8f21512a790f35c5",
+      "fallbacks": [],
+      "file_offset": 5188188,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f385c.asm",
+      "source_sha256": "f87058ea3b839df41efa7eedf171ffd0cf80e99ad9c543cbb329825e4f8c83ef",
+      "va": 9386076
+    },
+    {
+      "baseline_sha256": "8191cd68605104a22123bf9c69bf764bd7afb3053626cdb1eec15185dc20f1d8",
+      "fallbacks": [],
+      "file_offset": 5188196,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3864.asm",
+      "source_sha256": "ded1121e2909740c1320fe53680b160bce2516ec53d3a5e5f35702ef6769aebd",
+      "va": 9386084
+    },
+    {
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "fallbacks": [],
+      "file_offset": 5188640,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 1,
+      "source": "asm/delphi_ui_ord_008f3a20.asm",
+      "source_sha256": "3255e3b09c1dc791089451b5e3ff5fc71ffcd4ae4fefd1bb3876a3ce49197738",
+      "va": 9386528
+    },
+    {
+      "baseline_sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188",
+      "fallbacks": [],
+      "file_offset": 5188780,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3aac.asm",
+      "source_sha256": "8f87a0c9c7715d954a305b31c8012e7a24eeec6dd74c36da14fa995865bf700a",
+      "va": 9386668
+    },
+    {
+      "baseline_sha256": "f976b84a6792a2ba0959787a04b09482a1b8c68d44c7aefe7751b1b66629e0dd",
+      "fallbacks": [],
+      "file_offset": 5188804,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3ac4.asm",
+      "source_sha256": "0493fd9ab8143f2d1d7a475a863052df1ddf415be51230a06875d05ef7544509",
+      "va": 9386692
+    },
+    {
+      "baseline_sha256": "a35ffc7906347f2497cb66ab04abf16fb27d3f81a85f9ab9e556adda77b64b3e",
+      "fallbacks": [],
+      "file_offset": 5188812,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3acc.asm",
+      "source_sha256": "17191b04072107a07209fa02e60957a678ead5eeb5ce4211b5cb77aaef2a07cd",
+      "va": 9386700
+    },
+    {
+      "baseline_sha256": "2e22fd435060cd5d3cf5e3ef39f79e198b35bd2c4af31974db36601b3a2f4c91",
+      "fallbacks": [],
+      "file_offset": 5188832,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3ae0.asm",
+      "source_sha256": "2b3f66f400e8199af28a21210d9591bc07e8b04d77aa073de7bdf4a95e853f5b",
+      "va": 9386720
+    },
+    {
+      "baseline_sha256": "ba4c2184969f64b5ae56cb8dc6e006847a035b05ca46cf40d7f87297cd21ee5c",
+      "fallbacks": [],
+      "file_offset": 5188840,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_ui_ord_008f3ae8.asm",
+      "source_sha256": "62f6eecd31d22adc2b71b42b749021369eb98f39ce36f3561e82dca9b2707886",
+      "va": 9386728
+    },
+    {
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "fallbacks": [],
+      "file_offset": 5189436,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 1,
+      "source": "asm/delphi_ui_ord_008f3d3c.asm",
+      "source_sha256": "d205f6f24f39b0cb300abf0f5a3cf509868364f226e35662a078d07421e309b7",
+      "va": 9387324
+    },
+    {
+      "baseline_sha256": "85f90dfea1d8027e1463e5ca971a250110a20df0119d204a74220bc63516d15b",
+      "fallbacks": [],
+      "file_offset": 5189492,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 3,
+      "source": "asm/delphi_ui_ord_008f3d74.asm",
+      "source_sha256": "05d27fd43fb797342b7b86d551866e11efaf4a5c00068e0b66e732ddd866424c",
+      "va": 9387380
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5189712,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f3e50.asm",
+      "source_sha256": "8529be2d4f002688471aef0e48df79835e30aab74f0ab9411acdbb2b88e39653",
+      "va": 9387600
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5189716,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f3e54.asm",
+      "source_sha256": "2a9a3a394e73b665f9dd2c8cb4a1394c4dc7d89bfc5efe1267db8d9fed1817a2",
+      "va": 9387604
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5189908,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f3f14.asm",
+      "source_sha256": "9d627a448919e6e48abe48339d3888ab1ec4055e406ba3a84e48fe1fb0730b0f",
+      "va": 9387796
+    },
+    {
+      "baseline_sha256": "67a3a8b6de38885e249f2ea84eff331e143e3d4b3b54698c41f90f7b00b9dc44",
+      "fallbacks": [],
+      "file_offset": 5189996,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 7,
+      "source": "asm/delphi_ui_ord_008f3f6c.asm",
+      "source_sha256": "b6fcaa78bfd9ab8b00edf2779343903014f176354911d6d077313422b264538a",
+      "va": 9387884
+    },
+    {
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "fallbacks": [],
+      "file_offset": 5190016,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_ui_ord_008f3f80.asm",
+      "source_sha256": "ddad9483c4fedbb2c31cfca4de9f84c92ed8a3a1d6ec1a6c5fd01109fe7f2759",
+      "va": 9387904
+    },
+    {
+      "baseline_sha256": "48c5450fb1e339467e4a978d4b8813620502972d8de03600609cee031cc53059",
+      "fallbacks": [],
+      "file_offset": 5204828,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 2,
+      "source": "asm/delphi_ui_ord_008f795c.asm",
+      "source_sha256": "95ec0dbc512eddefcd251337ce5015343aef884856afb3dc1bb788f55a9079aa",
+      "va": 9402716
+    },
+    {
+      "baseline_sha256": "d6eb61185349af5834ca3f40c31b06cd74bcb64cb16feece4cc369b7c31245ec",
+      "fallbacks": [],
+      "file_offset": 5204832,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 2,
+      "source": "asm/delphi_ui_ord_008f7960.asm",
+      "source_sha256": "74f6f488c2f3e7def3a5679765769d96e0bf42ee32f80db7054c020908104404",
+      "va": 9402720
     }
   ],
   "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",

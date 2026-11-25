@@ -1,0 +1,377 @@
+{
+  "claim": "Stock Delphi source at independently owned Classes and IME routine intervals",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe123.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "fdcd53c6a95c547c0f15b911c7ee5a2353939dc043d5c28e323e8c6849089086",
+      "file_offset": 147884,
+      "indexed_bytes": 31,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "fdcd53c6a95c547c0f15b911c7ee5a2353939dc043d5c28e323e8c6849089086",
+        "compiled_va": 4295648,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          3,
+          2,
+          3,
+          3,
+          2,
+          3,
+          2,
+          3,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "fdcd53c6a95c547c0f15b911c7ee5a2353939dc043d5c28e323e8c6849089086",
+        "native_va": 4345260,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4295654,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4345266,
+            "offset": 4,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4295667,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4345279,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4295653,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f2",
+            "native_target": 4345265,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4295675,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 4345287,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 31
+      },
+      "map_symbol": "Classes.TList.IndexOf",
+      "name": "TList.IndexOf",
+      "size": 31,
+      "unit": "Classes",
+      "va": 4345260
+    },
+    {
+      "baseline_sha256": "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165",
+      "file_offset": 152028,
+      "indexed_bytes": 7,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165",
+        "compiled_va": 4299904,
+        "instruction_sizes": [
+          3,
+          3,
+          1
+        ],
+        "native_sha256": "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165",
+        "native_va": 4349404,
+        "patches": [],
+        "schema": 1,
+        "size": 7
+      },
+      "map_symbol": "Classes.TCollection.GetCount",
+      "name": "TCollection.GetCount",
+      "size": 7,
+      "unit": "Classes",
+      "va": 4349404
+    },
+    {
+      "baseline_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+      "file_offset": 158936,
+      "indexed_bytes": 4,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+        "compiled_va": 4304880,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
+        "native_va": 4356312,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "map_symbol": "Classes.TStringList.GetCount",
+      "name": "TStringList.GetCount",
+      "size": 4,
+      "unit": "Classes",
+      "va": 4356312
+    },
+    {
+      "baseline_sha256": "8d1708a0e5d1d48b947732b4353e0059b852f317ba99a54b350b0c7311b57517",
+      "file_offset": 161608,
+      "indexed_bytes": 7,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "8d1708a0e5d1d48b947732b4353e0059b852f317ba99a54b350b0c7311b57517",
+        "compiled_va": 4307096,
+        "instruction_sizes": [
+          3,
+          3,
+          1
+        ],
+        "native_sha256": "8d1708a0e5d1d48b947732b4353e0059b852f317ba99a54b350b0c7311b57517",
+        "native_va": 4358984,
+        "patches": [],
+        "schema": 1,
+        "size": 7
+      },
+      "map_symbol": "Classes.TCustomMemoryStream.SetPointer",
+      "name": "TCustomMemoryStream.SetPointer",
+      "size": 7,
+      "unit": "Classes",
+      "va": 4358984
+    },
+    {
+      "baseline_sha256": "54ce09eab45fef73c4d4ed5b370ed98e043d3ffe553e8ebd404c305d6dd22a3b",
+      "file_offset": 163172,
+      "indexed_bytes": 4,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "54ce09eab45fef73c4d4ed5b370ed98e043d3ffe553e8ebd404c305d6dd22a3b",
+        "compiled_va": 4308304,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "54ce09eab45fef73c4d4ed5b370ed98e043d3ffe553e8ebd404c305d6dd22a3b",
+        "native_va": 4360548,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "map_symbol": "Classes.TFiler.SetRoot",
+      "name": "TFiler.SetRoot",
+      "size": 4,
+      "unit": "Classes",
+      "va": 4360548
+    },
+    {
+      "baseline_sha256": "7413f9e1915d7b3910d793fba4c1ed1f0350a7c27221e2f01e91f49d062aa212",
+      "file_offset": 180920,
+      "indexed_bytes": 22,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "7413f9e1915d7b3910d793fba4c1ed1f0350a7c27221e2f01e91f49d062aa212",
+        "compiled_va": 4325972,
+        "instruction_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "7413f9e1915d7b3910d793fba4c1ed1f0350a7c27221e2f01e91f49d062aa212",
+        "native_va": 4378296,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4325989,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4378313,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4325991,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 4378315,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4325978,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f5",
+            "native_target": 4378302,
+            "offset": 16,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "Classes.OwnedBy",
+      "name": "OwnedBy",
+      "size": 22,
+      "unit": "Classes",
+      "va": 4378296
+    },
+    {
+      "baseline_sha256": "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb",
+      "file_offset": 187876,
+      "indexed_bytes": 14,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208424
+        ],
+        "compiled_sha256": "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb",
+        "compiled_va": 4332264,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "0f5ba2c4e74d1603ab786076dc76c09c3a667359d30dcdf16d043056e0402dcb",
+        "native_va": 4385252,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4332275,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4385263,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "Classes.TComponent.GetComponentCount",
+      "name": "TComponent.GetComponentCount",
+      "size": 14,
+      "unit": "Classes",
+      "va": 4385252
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-classes-dcu-and-ime-wrapper-20261124-classes",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe123.dll",
+  "source_directory": "pascal-fast-rtl-123",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/RTLProbe123.dpr",
+      "sha256": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    }
+  ]
+}

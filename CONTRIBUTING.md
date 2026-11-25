@@ -171,6 +171,34 @@ core venv; guarded `run -- ... python ...` также выбирает этот 
 `doctor` разделяет build-ready, analysis-ready и требования runtime. Он не
 авторизует Git/Codex и не обещает возможность запуска игры. Запись на remote
 подтверждается фактическим успешным claim/push, а не наличием настроенного URL.
+
+### Компиляторы Borland C/C++ для C-слоёв
+
+Без них полная смешанная сборка, а значит и checkpoint, останавливается. В снимок
+они не входят. `setup` и `doctor` их не устанавливают и не проверяют. Сборка ищет
+их по переменной окружения, а без неё — в `.local/tools/…` этого checkout или
+любого родительского каталога. Каждый запуск сверяет закреплённые SHA-256
+компиляторов и заголовков. Копия с другими байтами отвергается; не подменяйте её
+другой версией.
+
+| Компилятор | Слои | Откуда взять | Куда положить |
+|---|---|---|---|
+| Borland C++ 5.0 (`bcc32.exe`, `tlink32.exe`) | zlib 1.0.4 (OMF Borland 5.0) | Официальной загрузки у правообладателя нет. Проект закрепил архив GitHub [earthsiege2/borland-cpp-ide @ 68856aab](https://codeload.github.com/earthsiege2/borland-cpp-ide/zip/68856aab0269a3f2ccc314c2b54380ed3979bf12): zip 119 МБ, SHA-256 `4b11deed…7745`, в комментарии zip — коммит. | `.local/tools/bc50` (каталоги `Bin`, `Include`, `Lib`) или `COSSACKS_BC50_ROOT` |
+| Borland C++ 5.6 из C++Builder 6 (`bcc32.exe` + `Include`) | ядро JPEG 6b, zlib на BCC 5.6 | Официальный образ Embarcadero [bcb_6_ent_en_disk1.iso](https://altd.embarcadero.com/download/C++Builder6/english/ent/bcb_6_ent_en_disk1.iso): 659 МБ, проверенная копия имела SHA-256 `93a7052c…0a04`. Закреплены `bcc32.exe` (`b6132ef6…`) и заголовки. | `.local/tools/bcb6/Install/program files/Borland/CBuilder6` (из образа нужны только `Bin` и `Include`) или `COSSACKS_BCB6_ROOT` |
+
+Распакуйте Borland C++ 5.0 проверяющей функцией проекта: она сверяет хеш архива,
+коммит, `bcc32.exe` и `tlink32.exe` и извлекает только `Bin`, `Include` и `Lib`.
+Из образа C++Builder 6 достаточно извлечь два каталога:
+
+```powershell
+& ".\.local\recovery-venv\Scripts\python.exe" -c "import sys; sys.path.insert(0,'decomp/experiments/zlib-104'); from pathlib import Path; from compare_bc50_source import extract_tools; extract_tools(Path(r'PATH_TO_ZIP'), Path('.local/tools/bc50'))"
+& "C:\Program Files\7-Zip\7z.exe" x -o".local\tools\bcb6" PATH_TO_ISO "Install\program files\Borland\CBuilder6\Bin\*" "Install\program files\Borland\CBuilder6\Include\*"
+```
+
+Держите checkout на коротком пути (например, `C:\ni24`). На длинном пути
+`DCC32.EXE` падает с 0xC0000005 без вывода, когда у носителя длинные пути поиска
+(носитель Dialogs).
+
 Точные команды общей сборки:
 
 ```powershell

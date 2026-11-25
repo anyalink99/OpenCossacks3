@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    branch_fields = 'niotid-chunk-fields-20261124'
+    if any(r.get('niotid_fields_proof') == branch_fields for r in manifest['chunks']):
+        adapter = load_storage_adapter(branch_fields, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield branch_fields, adapter
+        return
     literals = 'pascal-literal-constants-20261125'
     if any(r.get('literal_constants_proof') == literals for r in manifest['chunks']):
         adapter = load_storage_adapter(literals, read)
@@ -202,6 +213,12 @@ def _storage_adapters(manifest, read):
                                ('asm/resource_fields_', 'resource-section-20261122'),
                                ('asm/initialized_data_', 'data-section-20261122'),
                                ('asm/delphi_extctrls_color_table_', 'delphi-extctrls-color-storage-20261122'),
+                               ('asm/delphi_resource_array_', 'delphi-resource-array-initial-storage-20261124'),
+                               ('asm/delphi_rtl_initial_array_', 'delphi-sysutils-and-buttons-initial-arrays-20261124'),
+                               ('asm/delphi_sysutils_numeric_', 'delphi-sysutils-calendar-file-constants-20261124'),
+                               ('asm/delphi_sysutils_state_', 'delphi-sysutils-pe-initial-state-20261124'),
+                               ('asm/delphi_vcl_initial_', 'delphi-vcl-initial-window-storage-20261124'),
+                               ('asm/delphi_ui_ord_', 'delphi-vcl-ordinal-and-initial-state-20261124'),
                                ('asm/delphi_managed_string_storage_', 'delphi-managed-string-storage-20261122'),
                                ('asm/delphi_dialogs_panel_data_', 'delphi-dialogs-panel-data-20261122'),
                                ('asm/delphi_vcl_ordinal_options_', 'delphi-vcl-ordinal-options-20261122'),

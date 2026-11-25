@@ -1,0 +1,481 @@
+{
+  "targets": [
+    {
+      "symbol": "classes.wakemainthread",
+      "va": 9384368,
+      "size": 8,
+      "type": "TNotifyEvent",
+      "value": "nil",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "stock-classes-thread-dispatch-20261124-frames",
+        "carrier": "fast-rtl-123",
+        "sym": null,
+        "caller": 4382976,
+        "operand": 166,
+        "source": "decomp/recovered/pascal-fast-rtl-123/Classes.pas",
+        "stock": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas"
+      }
+    },
+    {
+      "symbol": "classes.synclist",
+      "va": 9384388,
+      "size": 4,
+      "type": "TList",
+      "value": "nil",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "delphi-wide-unit-lifecycle-20261121-01",
+        "carrier": "fast-rtl-123",
+        "sym": "classes.classes",
+        "caller": 4388348,
+        "operand": 116,
+        "source": "decomp/recovered/pascal-fast-rtl-123/Classes.pas",
+        "stock": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas"
+      }
+    },
+    {
+      "symbol": "graphics.ddbsonly",
+      "va": 9384508,
+      "size": 1,
+      "type": "Boolean",
+      "value": "False",
+      "storage_type": "scalar",
+      "width": 1,
+      "witness": {
+        "layer": "stock-vcl-address-witnesses-20261124",
+        "carrier": "static-list-notifications",
+        "sym": "Graphics.TBitmap.Create",
+        "caller": 4419632,
+        "operand": 61,
+        "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas"
+      }
+    },
+    {
+      "symbol": "graphics.fillstyles",
+      "va": 9385120,
+      "size": 4,
+      "type": "Word",
+      "value": [
+        "FLOODFILLSURFACE",
+        "FLOODFILLBORDER"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 2,
+      "witness": {
+        "layer": "delphi-dialog-and-canvas-20261121-01",
+        "carrier": "delphi-dialog-and-canvas-20261121-01",
+        "sym": "Graphics.TCanvas.FloodFill",
+        "caller": 4400908,
+        "operand": 41,
+        "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas"
+      }
+    },
+    {
+      "symbol": "graphics.palsize",
+      "va": 9385180,
+      "size": 2,
+      "type": "Byte",
+      "value": [
+        "sizeof(TRGBQuad)",
+        "sizeof(TRGBTriple)"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-resource-palette-controls-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Graphics.TBitmap.WriteStream",
+        "caller": 4425992,
+        "operand": 646,
+        "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Graphics.pas"
+      }
+    },
+    {
+      "symbol": "dialogs.forcecurrentdirectory",
+      "va": 9385300,
+      "size": 1,
+      "type": "Boolean",
+      "value": "False",
+      "storage_type": "scalar",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-file-find-dialogs-20261120",
+        "carrier": "official-vcl-142",
+        "sym": "Dialogs.TOpenDialog.DoExecute",
+        "caller": 4452512,
+        "operand": 259,
+        "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Dialogs.pas"
+      }
+    },
+    {
+      "symbol": "buttons.buttoncount",
+      "va": 9386072,
+      "size": 4,
+      "type": "Integer",
+      "value": "0",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-button-and-trackbar-state-20261120",
+        "carrier": "official-vcl-142",
+        "sym": "Buttons.TSpeedButton.Destroy",
+        "caller": 4489920,
+        "operand": 13,
+        "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas"
+      }
+    },
+    {
+      "symbol": "buttons.downstyles",
+      "va": 9386076,
+      "size": 8,
+      "type": "Integer",
+      "value": [
+        "BDR_RAISEDINNER",
+        "BDR_SUNKENOUTER"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-speed-button-paint-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Buttons.TSpeedButton.Paint",
+        "caller": 4489976,
+        "operand": 761,
+        "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas"
+      }
+    },
+    {
+      "symbol": "buttons.fillstyles",
+      "va": 9386084,
+      "size": 8,
+      "type": "Integer",
+      "value": [
+        "BF_MIDDLE",
+        "0"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-speed-button-paint-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Buttons.TSpeedButton.Paint",
+        "caller": 4489976,
+        "operand": 734,
+        "source": "decomp/recovered/pascal-vcl-142/Buttons.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Buttons.pas"
+      }
+    },
+    {
+      "symbol": "comctrls.initdone",
+      "va": 9386528,
+      "size": 1,
+      "type": "Boolean",
+      "value": "False",
+      "storage_type": "scalar",
+      "width": 1,
+      "witness": {
+        "layer": "comctrls-hook-lifecycle-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "ComCtrls.ReleaseToolMenuHooks",
+        "caller": 4581184,
+        "operand": 53,
+        "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/ComCtrls.pas"
+      }
+    },
+    {
+      "symbol": "stdctrls.borderstyles",
+      "va": 9386668,
+      "size": 8,
+      "type": "DWORD",
+      "value": [
+        "0",
+        "WS_BORDER"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-ime-edit-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "StdCtrls.TCustomEdit.CreateParams",
+        "caller": 4623212,
+        "operand": 48,
+        "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas"
+      }
+    },
+    {
+      "symbol": "stdctrls.passwords",
+      "va": 9386692,
+      "size": 8,
+      "type": "DWORD",
+      "value": [
+        "0",
+        "ES_PASSWORD"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-ime-edit-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "StdCtrls.TCustomEdit.CreateParams",
+        "caller": 4623212,
+        "operand": 68,
+        "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas"
+      }
+    },
+    {
+      "symbol": "stdctrls.readonlys",
+      "va": 9386700,
+      "size": 8,
+      "type": "DWORD",
+      "value": [
+        "0",
+        "ES_READONLY"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-ime-edit-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "StdCtrls.TCustomEdit.CreateParams",
+        "caller": 4623212,
+        "operand": 83,
+        "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas"
+      }
+    },
+    {
+      "symbol": "stdctrls.hideselections",
+      "va": 9386720,
+      "size": 8,
+      "type": "DWORD",
+      "value": [
+        "ES_NOHIDESEL",
+        "0"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-ime-edit-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "StdCtrls.TCustomEdit.CreateParams",
+        "caller": 4623212,
+        "operand": 113,
+        "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas"
+      }
+    },
+    {
+      "symbol": "stdctrls.oemconverts",
+      "va": 9386728,
+      "size": 8,
+      "type": "DWORD",
+      "value": [
+        "0",
+        "ES_OEMCONVERT"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-ime-edit-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "StdCtrls.TCustomEdit.CreateParams",
+        "caller": 4623212,
+        "operand": 128,
+        "source": "decomp/recovered/pascal-vcl-142/StdCtrls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/StdCtrls.pas"
+      }
+    },
+    {
+      "symbol": "forms.appvisible",
+      "va": 9387324,
+      "size": 1,
+      "type": "Boolean",
+      "value": "False",
+      "storage_type": "scalar",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-window-control-tables-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Forms.SetVisible",
+        "caller": 4707028,
+        "operand": 29,
+        "source": "decomp/recovered/pascal-vcl-142/Forms.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Forms.pas"
+      }
+    },
+    {
+      "symbol": "menus.citemautoflagtoboolean",
+      "va": 9387380,
+      "size": 3,
+      "type": "Boolean",
+      "value": [
+        "True",
+        "False",
+        "True"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-menu-inherited-flags-20261119",
+        "carrier": "fast-vcl-129",
+        "sym": "Menus.TMenuItem.GetAutoHotkeys",
+        "caller": 4736576,
+        "operand": 38,
+        "source": "decomp/recovered/pascal-fast-vcl-129/Menus.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Menus.pas"
+      }
+    },
+    {
+      "symbol": "controls.animatewindowproc",
+      "va": 9387600,
+      "size": 4,
+      "type": "TAnimateWindowProc",
+      "value": "nil",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "stock-controls-hintwindow-activate-20261124",
+        "carrier": "library-vcl-drag-and-undock-20261121",
+        "sym": "Controls.THintWindow.ActivateHint",
+        "caller": 4798876,
+        "operand": 273,
+        "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas"
+      }
+    },
+    {
+      "symbol": "controls.creationcontrol",
+      "va": 9387604,
+      "size": 4,
+      "type": "TWinControl",
+      "value": "nil",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "vcl-window-creation-hints-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Controls.TWinControl.CreateWnd",
+        "caller": 4780764,
+        "operand": 275,
+        "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas"
+      }
+    },
+    {
+      "symbol": "controls.capturecontrol",
+      "va": 9387796,
+      "size": 4,
+      "type": "TControl",
+      "value": "nil",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "controls-paired-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Controls.SetCaptureControl",
+        "caller": 4754652,
+        "operand": 11,
+        "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas"
+      }
+    },
+    {
+      "symbol": "controls.makelast",
+      "va": 9387884,
+      "size": 7,
+      "type": "Boolean",
+      "value": [
+        "False",
+        "False",
+        "True",
+        "False",
+        "True",
+        "False",
+        "False"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-dock-tree-20261120",
+        "carrier": "official-vcl-142",
+        "sym": "Controls.TDockTree.InsertControl",
+        "caller": 4803364,
+        "operand": 464,
+        "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas"
+      }
+    },
+    {
+      "symbol": "controls.imm32dll",
+      "va": 9387904,
+      "size": 4,
+      "type": "THandle",
+      "value": "0",
+      "storage_type": "scalar",
+      "width": 4,
+      "witness": {
+        "layer": "controls-paired-20261119",
+        "carrier": "official-vcl-142",
+        "sym": "Controls.DoneControls",
+        "caller": 4812984,
+        "operand": 115,
+        "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Controls.pas"
+      }
+    },
+    {
+      "symbol": "grids.spaindexmask",
+      "va": 9402716,
+      "size": 2,
+      "type": "Byte",
+      "value": [
+        "15",
+        "255"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-component-constructors-20261120",
+        "carrier": "official-vcl-142",
+        "sym": "Grids.TSparsePointerArray.Create",
+        "caller": 6223472,
+        "operand": 39,
+        "source": "decomp/recovered/pascal-vcl-142/Grids.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Grids.pas"
+      }
+    },
+    {
+      "symbol": "grids.spasecshift",
+      "va": 9402720,
+      "size": 2,
+      "type": "Byte",
+      "value": [
+        "4",
+        "8"
+      ],
+      "storage_type": "ordinal_array",
+      "width": 1,
+      "witness": {
+        "layer": "vcl-component-constructors-20261120",
+        "carrier": "official-vcl-142",
+        "sym": "Grids.TSparsePointerArray.Create",
+        "caller": 6223472,
+        "operand": 63,
+        "source": "decomp/recovered/pascal-vcl-142/Grids.pas",
+        "stock": "decomp/reference/delphi7/Source/Vcl/Grids.pas"
+      }
+    }
+  ]
+}

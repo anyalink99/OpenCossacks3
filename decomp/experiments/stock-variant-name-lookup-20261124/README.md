@@ -1,0 +1,9 @@
+# Stock Delphi 7 variant lookup by class name
+
+The string overload of `Variants.FindCustomVariantType` at `0042087C` contributes 231 unique bytes. The frozen index covers 185 bytes and the complete cleanup paths account for the other 46. The original Delphi source is compiled under its existing `C3StockVariants` unit alias. Both overloads are kept by typed entry points in [VariantNameLookup.dpr](../../recovered/pascal-stock-variant-name/VariantNameLookup.dpr).
+
+The register ABI takes a borrowed AnsiString and an output class-reference slot. The search holds the Variants critical section while reading the custom-type array. Success stores a borrowed instance and returns true. The caller retains ownership of the input string. The critical section, type array, invalid sentinel, and the runtime string and object operations remain native dependencies. Their addresses come from corresponding fields in the independently accepted [numeric overload](../fast-script-98af/proof.json), typed MAP symbols and import identities. Each cell is checked against every matching donor operand. No data or donor bytes receive credit.
+
+[verify.py](verify.py) compiles the carrier, identifies the overload by source lines and MAP, checks both complete CFGs and replays all 26 address fields. The installed ledger and interval ownership are checked separately. Reproduce the body proof under the VA claim with the compiler-path wrapper in `decomp/experiments/validation-catalog-122`.
+
+For a bounded lookup change, edit [C3StockVariants.pas](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas), keep the register ABI and fixed slot, rebuild the mixed EXE following the [build guide](../../recovered/README.md), and exercise registered, missing and case-varied class names during component-stream input. Source-edit and in-game checks are pending.

@@ -1,0 +1,1482 @@
+{
+  "arrays": {
+    "DefLongDayNames": {
+      "compiled": 4338192,
+      "consumer_hash": "dc850aa278464d059bac71cc0c7cb96df0becce334c67ea7d5c77568e09d039d",
+      "consumer_operand": 207,
+      "consumer_va": 4261524,
+      "member": 0,
+      "native": 9382192,
+      "resources": [
+        "SLongDayNameSun",
+        "SLongDayNameMon",
+        "SLongDayNameTue",
+        "SLongDayNameWed",
+        "SLongDayNameThu",
+        "SLongDayNameFri",
+        "SLongDayNameSat"
+      ],
+      "stride": 4
+    },
+    "DefLongMonthNames": {
+      "compiled": 4338116,
+      "consumer_hash": "dc850aa278464d059bac71cc0c7cb96df0becce334c67ea7d5c77568e09d039d",
+      "consumer_operand": 94,
+      "consumer_va": 4261524,
+      "member": 0,
+      "native": 9382116,
+      "resources": [
+        "SLongMonthNameJan",
+        "SLongMonthNameFeb",
+        "SLongMonthNameMar",
+        "SLongMonthNameApr",
+        "SLongMonthNameMay",
+        "SLongMonthNameJun",
+        "SLongMonthNameJul",
+        "SLongMonthNameAug",
+        "SLongMonthNameSep",
+        "SLongMonthNameOct",
+        "SLongMonthNameNov",
+        "SLongMonthNameDec"
+      ],
+      "stride": 4
+    },
+    "DefShortDayNames": {
+      "compiled": 4338164,
+      "consumer_hash": "dc850aa278464d059bac71cc0c7cb96df0becce334c67ea7d5c77568e09d039d",
+      "consumer_operand": 170,
+      "consumer_va": 4261524,
+      "member": 0,
+      "native": 9382164,
+      "resources": [
+        "SShortDayNameSun",
+        "SShortDayNameMon",
+        "SShortDayNameTue",
+        "SShortDayNameWed",
+        "SShortDayNameThu",
+        "SShortDayNameFri",
+        "SShortDayNameSat"
+      ],
+      "stride": 4
+    },
+    "DefShortMonthNames": {
+      "compiled": 4338068,
+      "consumer_hash": "dc850aa278464d059bac71cc0c7cb96df0becce334c67ea7d5c77568e09d039d",
+      "consumer_operand": 59,
+      "consumer_va": 4261524,
+      "member": 0,
+      "native": 9382068,
+      "resources": [
+        "SShortMonthNameJan",
+        "SShortMonthNameFeb",
+        "SShortMonthNameMar",
+        "SShortMonthNameApr",
+        "SShortMonthNameMay",
+        "SShortMonthNameJun",
+        "SShortMonthNameJul",
+        "SShortMonthNameAug",
+        "SShortMonthNameSep",
+        "SShortMonthNameOct",
+        "SShortMonthNameNov",
+        "SShortMonthNameDec"
+      ],
+      "stride": 4
+    },
+    "ErrorMap": {
+      "compiled": 4338220,
+      "consumer_hash": "d81b1bb3eb2ced4a899445be0ada5df4d2116206274c6650df648f519ca69c18",
+      "consumer_operand": 71,
+      "consumer_va": 4272012,
+      "member": 4,
+      "native": 9382220,
+      "resources": [
+        "SFileNotFound",
+        "SInvalidFilename",
+        "STooManyOpenFiles",
+        "SAccessDenied",
+        "SEndOfFile",
+        "SDiskFull",
+        "SInvalidInput"
+      ],
+      "stride": 8
+    },
+    "ExceptMap": {
+      "compiled": 4338276,
+      "consumer_hash": "d81b1bb3eb2ced4a899445be0ada5df4d2116206274c6650df648f519ca69c18",
+      "consumer_operand": 50,
+      "consumer_va": 4272012,
+      "member": 4,
+      "native": 9382276,
+      "resources": [
+        "SDivByZero",
+        "SRangeError",
+        "SIntOverflow",
+        "SInvalidOp",
+        "SZeroDivide",
+        "SOverflow",
+        "SUnderflow",
+        "SInvalidCast",
+        "SAccessViolationNoArg",
+        "SPrivilege",
+        "SControlC",
+        "SStackOverflow",
+        "SInvalidVarCast",
+        "SInvalidVarOp",
+        "SDispatchError",
+        "SVarArrayCreate",
+        "SVarInvalid",
+        "SVarArrayBounds",
+        "SAssertionFailed",
+        "SExternalException",
+        "SIntfCastError",
+        "SSafecallException"
+      ],
+      "stride": 8
+    },
+    "FormatErrorStrs": {
+      "compiled": 4338028,
+      "consumer_hash": "bcb485a9ac21fac555c2fde234e806f94715fb51137ed128ed1e04b77ab5873a",
+      "consumer_operand": 70,
+      "consumer_va": 4249952,
+      "member": 0,
+      "native": 9382028,
+      "resources": [
+        "SInvalidFormat",
+        "SArgumentMissing"
+      ],
+      "stride": 4
+    }
+  },
+  "descriptor_delta": 19000,
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/combined-main-20261122/proof.json": "38b3e2e8385044b51daea9317c836e1603c57db447d4059bb370cb2256ac587c",
+    "decomp/experiments/delphi-library-resource-table-storage-20261124/resource_tables.py": "0ebe405237fc5d6cadabbe4c72cd0f63cb47e27658faa9764920ba0b506070c5",
+    "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "7bab95c5c72a9ba67dddfae9de7d4093375f77a4f2dca00ec6e2b48179953be2",
+    "decomp/experiments/delphi-sysutils-resource-import-storage-20261124/cases.json": "35fb001a90ff6c929d9a26ffbf26184ecccb80e6212ffdbeec0811d649674fde",
+    "decomp/experiments/delphi-sysutils-resource-import-storage-20261124/physical.py": "ecd9a00e9215ec52c9291edf321f8303cabb73efe5570dbcdd22c38dd6f2ef22",
+    "decomp/experiments/delphi-sysutils-resource-import-storage-20261124/verify.py": "cc36f068e8ade13999489be5fe9b75012a5e40003d9d1f3ba4c2d67fc646ac8a",
+    "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "7f1f26be2c82911071ecca51ba30a7c82c3203786c115595aea9bd59737c9e44",
+    "decomp/experiments/delphi-unit-import-tables-20261121/imports_scope.py": "d773b1d6f870184e91f351199aaaec4abf277b1a9f1d810acf4858c802f1bbb2",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/rtl-core-20261116/proof.json": "43a931fc8b5bf4e845dce04b89744d5606e1d14b3f03c5f07eacb172ce39d6de",
+    "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "7cec0eb736a8235c5983ad863e91e2e4a726bca8c568898721e59ad43edc4eaa",
+    "decomp/recovered/asm/00_00411001.asm": "560365150868227e2b171f9a8a7bc0de7049b1bb646547c9b99321862b296825",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "decomp/recovered/pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "decomp/reference/delphi7/Source/Rtl/Sys/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/d7_unit_lifecycle.py": "1e17773ad957505422bb676a34aec79000b1cc37bb55f693f3da5316feba7f36",
+    "decomp/toolchain/c3/fixed_image.py": "f76052d163856a1c51047ced7527e6b4899ef45ea1d58157b44842fe557d6fd1",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "lifecycle": [
+    {
+      "compiled_sha256": "bd7d35d2e22313ebc22eff9020cce9bd1e7f360d2d8a145a00b2a23159187d6f",
+      "compiled_va": 4250936,
+      "instructions": 33,
+      "native_sha256": "dcb4a87ff26b5f09d024b2149ae301edc0422d043bf5ac48e1f9fe5f9b7ea7bd",
+      "patches": 19,
+      "size": 113,
+      "va": 4272396
+    },
+    {
+      "compiled_sha256": "34a1c0afd65f45daa411c131de346cb06f3193fb16b0199578d44b9834e43949",
+      "compiled_va": 4250552,
+      "instructions": 84,
+      "native_sha256": "d81b1bb3eb2ced4a899445be0ada5df4d2116206274c6650df648f519ca69c18",
+      "patches": 62,
+      "size": 382,
+      "va": 4272012
+    }
+  ],
+  "module": "delphi-sysutils-resource-import-storage-20261124",
+  "physical_bytes": 720,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "previous_chunk": {
+    "baseline_sha256": "449a20d32b3cef4107983cb2445d7a38a19325e6cfa04cd1c043899a159c1d9b",
+    "fallbacks": [
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 2,
+        "va": 4267718
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 2,
+        "va": 4267899
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4303381
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4306131
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4307554
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4308111
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4308881
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4309353
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4309357
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4310767
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4312209
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4313705
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4313738
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4314079
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4314308
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4314343
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4315528
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4315561
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4315889
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4316118
+      },
+      {
+        "reason": "NASM rejects encoding: symbol `xword' not defined",
+        "size": 3,
+        "va": 4316153
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 8,
+        "va": 4317171
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 2,
+        "va": 4321853
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4322577
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4323559
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4323625
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4323941
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4324007
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4324285
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 7,
+        "va": 4324351
+      },
+      {
+        "reason": "NASM selects another encoding; original bytes retained explicitly",
+        "size": 3,
+        "va": 4325032
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326285
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326286
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326287
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326288
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326404
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326405
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326406
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326407
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326423
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326424
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326425
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 1,
+        "va": 4326426
+      },
+      {
+        "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+        "size": 2,
+        "va": 4329387
+      }
+    ],
+    "file_offset": 66561,
+    "instructions": 13037,
+    "opaque_instruction_bytes": 137,
+    "reassembled_bytes": 38419,
+    "reassembled_instructions": 12993,
+    "size": 65537,
+    "source": "asm/00_00411001.asm",
+    "source_sha256": "560365150868227e2b171f9a8a7bc0de7049b1bb646547c9b99321862b296825",
+    "source_strings": [
+      {
+        "offset": 2891,
+        "size": 10,
+        "text": "\\",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4963,
+        "size": 10,
+        "text": "0",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4975,
+        "size": 15,
+        "text": "m/d/yy",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4991,
+        "size": 21,
+        "text": "mmmm d, yyyy",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5015,
+        "size": 11,
+        "text": "am",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5027,
+        "size": 11,
+        "text": "pm",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5039,
+        "size": 10,
+        "text": "h",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5051,
+        "size": 11,
+        "text": "hh",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5063,
+        "size": 14,
+        "text": " AMPM",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5079,
+        "size": 14,
+        "text": "AMPM ",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5095,
+        "size": 12,
+        "text": ":mm",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5107,
+        "size": 15,
+        "text": ":mm:ss",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 8575,
+        "size": 11,
+        "text": "0x",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 62235,
+        "size": 15,
+        "text": "String",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 62251,
+        "size": 12,
+        "text": "Any",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 62263,
+        "size": 15,
+        "text": "Array ",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 62279,
+        "size": 15,
+        "text": "ByRef ",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65075,
+        "size": 11,
+        "text": "0x",
+        "type": "AnsiString"
+      }
+    ],
+    "va": 4263937
+  },
+  "source": "pascal-fast-rtl-123/SysUtils.pas",
+  "substitution": {
+    "control_sha256": "a5b77a228436a099c6fb256b7f907e055ee57a20da54af13309d20f4fd66380e",
+    "inverted_bytes": 720,
+    "restored_sha256": "29c1115b868ff325d75ce2aebd8e45416d1769eb40d377c666d8f24d154b9199"
+  },
+  "tables": [
+    {
+      "compiled_table": 4249832,
+      "digest": "7c2baba35d7bf9170756b24a27ca7169b83bfcb2aa7a71810079611591a8dfc6",
+      "entries": [
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219668,
+          "compiled_import": 4339244,
+          "index": 21,
+          "languages": {
+            "0": "Exception in safecall method"
+          },
+          "native_descriptor": 4238668,
+          "native_import": 9422452,
+          "resource": "SSafecallException"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219660,
+          "compiled_import": 4339100,
+          "index": 20,
+          "languages": {
+            "0": "Interface not supported"
+          },
+          "native_descriptor": 4238660,
+          "native_import": 9421284,
+          "resource": "SIntfCastError"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219644,
+          "compiled_import": 4338900,
+          "index": 19,
+          "languages": {
+            "0": "External exception %x"
+          },
+          "native_descriptor": 4238644,
+          "native_import": 9419508,
+          "resource": "SExternalException"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219652,
+          "compiled_import": 4339292,
+          "index": 18,
+          "languages": {
+            "0": "Assertion failed"
+          },
+          "native_descriptor": 4238652,
+          "native_import": 9422776,
+          "resource": "SAssertionFailed"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219540,
+          "compiled_import": 4339316,
+          "index": 17,
+          "languages": {
+            "0": "Variant or safe array index out of bounds"
+          },
+          "native_descriptor": 4238540,
+          "native_import": 9423048,
+          "resource": "SVarArrayBounds"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219612,
+          "compiled_import": 4338992,
+          "index": 16,
+          "languages": {
+            "0": "Invalid argument"
+          },
+          "native_descriptor": 4238612,
+          "native_import": 9420476,
+          "resource": "SVarInvalid"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219532,
+          "compiled_import": 4339080,
+          "index": 15,
+          "languages": {
+            "0": "Error creating variant or safe array"
+          },
+          "native_descriptor": 4238532,
+          "native_import": 9421184,
+          "resource": "SVarArrayCreate"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219508,
+          "compiled_import": 4338864,
+          "index": 14,
+          "languages": {
+            "0": "Variant method calls not supported"
+          },
+          "native_descriptor": 4238508,
+          "native_import": 9419260,
+          "resource": "SDispatchError"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219564,
+          "compiled_import": 4339128,
+          "index": 13,
+          "languages": {
+            "0": "Invalid variant operation"
+          },
+          "native_descriptor": 4238564,
+          "native_import": 9421552,
+          "resource": "SInvalidVarOp"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219556,
+          "compiled_import": 4339168,
+          "index": 12,
+          "languages": {
+            "0": "Invalid variant type conversion"
+          },
+          "native_descriptor": 4238556,
+          "native_import": 9421944,
+          "resource": "SInvalidVarCast"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219444,
+          "compiled_import": 4339048,
+          "index": 11,
+          "languages": {
+            "0": "Stack overflow"
+          },
+          "native_descriptor": 4238444,
+          "native_import": 9420988,
+          "resource": "SStackOverflow"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219452,
+          "compiled_import": 4339056,
+          "index": 10,
+          "languages": {
+            "0": "Control-C hit"
+          },
+          "native_descriptor": 4238452,
+          "native_import": 9421024,
+          "resource": "SControlC"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219460,
+          "compiled_import": 4339380,
+          "index": 9,
+          "languages": {
+            "0": "Privileged instruction"
+          },
+          "native_descriptor": 4238460,
+          "native_import": 9423648,
+          "resource": "SPrivilege"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219436,
+          "compiled_import": 4339052,
+          "index": 8,
+          "languages": {
+            "0": "Access violation"
+          },
+          "native_descriptor": 4238436,
+          "native_import": 9421004,
+          "resource": "SAccessViolationNoArg"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219420,
+          "compiled_import": 4339448,
+          "index": 7,
+          "languages": {
+            "0": "Invalid class typecast"
+          },
+          "native_descriptor": 4238420,
+          "native_import": 9424200,
+          "resource": "SInvalidCast"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219404,
+          "compiled_import": 4339224,
+          "index": 6,
+          "languages": {
+            "0": "Floating point underflow"
+          },
+          "native_descriptor": 4238404,
+          "native_import": 9422280,
+          "resource": "SUnderflow"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219396,
+          "compiled_import": 4339196,
+          "index": 5,
+          "languages": {
+            "0": "Floating point overflow"
+          },
+          "native_descriptor": 4238396,
+          "native_import": 9422120,
+          "resource": "SOverflow"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219388,
+          "compiled_import": 4339456,
+          "index": 4,
+          "languages": {
+            "0": "Floating point division by zero"
+          },
+          "native_descriptor": 4238388,
+          "native_import": 9424256,
+          "resource": "SZeroDivide"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219380,
+          "compiled_import": 4339424,
+          "index": 3,
+          "languages": {
+            "0": "Invalid floating point operation"
+          },
+          "native_descriptor": 4238380,
+          "native_import": 9423876,
+          "resource": "SInvalidOp"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219372,
+          "compiled_import": 4339068,
+          "index": 2,
+          "languages": {
+            "0": "Integer overflow"
+          },
+          "native_descriptor": 4238372,
+          "native_import": 9421080,
+          "resource": "SIntOverflow"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219364,
+          "compiled_import": 4339388,
+          "index": 1,
+          "languages": {
+            "0": "Range check error"
+          },
+          "native_descriptor": 4238364,
+          "native_import": 9423668,
+          "resource": "SRangeError"
+        },
+        {
+          "addend": 0,
+          "array": "ExceptMap",
+          "compiled_descriptor": 4219356,
+          "compiled_import": 4339396,
+          "index": 0,
+          "languages": {
+            "0": "Division by zero"
+          },
+          "native_descriptor": 4238356,
+          "native_import": 9423728,
+          "resource": "SDivByZero"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219348,
+          "compiled_import": 4338976,
+          "index": 6,
+          "languages": {
+            "0": "Invalid numeric input"
+          },
+          "native_descriptor": 4238348,
+          "native_import": 9420412,
+          "resource": "SInvalidInput"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219340,
+          "compiled_import": 4338936,
+          "index": 5,
+          "languages": {
+            "0": "Disk full"
+          },
+          "native_descriptor": 4238340,
+          "native_import": 9420044,
+          "resource": "SDiskFull"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219332,
+          "compiled_import": 4339192,
+          "index": 4,
+          "languages": {
+            "0": "Read beyond end of file"
+          },
+          "native_descriptor": 4238332,
+          "native_import": 9422068,
+          "resource": "SEndOfFile"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219324,
+          "compiled_import": 4339288,
+          "index": 3,
+          "languages": {
+            "0": "File access denied"
+          },
+          "native_descriptor": 4238324,
+          "native_import": 9422748,
+          "resource": "SAccessDenied"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219316,
+          "compiled_import": 4338876,
+          "index": 2,
+          "languages": {
+            "0": "Too many open files"
+          },
+          "native_descriptor": 4238316,
+          "native_import": 9419296,
+          "resource": "STooManyOpenFiles"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219308,
+          "compiled_import": 4339376,
+          "index": 1,
+          "languages": {
+            "0": "Invalid filename"
+          },
+          "native_descriptor": 4238308,
+          "native_import": 9423644,
+          "resource": "SInvalidFilename"
+        },
+        {
+          "addend": 0,
+          "array": "ErrorMap",
+          "compiled_descriptor": 4219300,
+          "compiled_import": 4339064,
+          "index": 0,
+          "languages": {
+            "0": "File not found"
+          },
+          "native_descriptor": 4238300,
+          "native_import": 9421068,
+          "resource": "SFileNotFound"
+        }
+      ],
+      "loader": {
+        "compiled": 4209460,
+        "native": 4215012
+      },
+      "size": 236,
+      "stride": 8,
+      "symbol": "ExceptionResourceTable",
+      "va": 4271292
+    },
+    {
+      "compiled_table": 4250068,
+      "digest": "256cdd01c3584982578e40a92e8a0e26e122380f8d37bcf079ec57e3fe3c733a",
+      "entries": [
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4220012,
+          "compiled_import": 4339360,
+          "index": 6,
+          "languages": {
+            "0": "Saturday"
+          },
+          "native_descriptor": 4239012,
+          "native_import": 9423544,
+          "resource": "SLongDayNameSat"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4220004,
+          "compiled_import": 4338908,
+          "index": 5,
+          "languages": {
+            "0": "Friday"
+          },
+          "native_descriptor": 4239004,
+          "native_import": 9419524,
+          "resource": "SLongDayNameFri"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4219996,
+          "compiled_import": 4339276,
+          "index": 4,
+          "languages": {
+            "0": "Thursday"
+          },
+          "native_descriptor": 4238996,
+          "native_import": 9422684,
+          "resource": "SLongDayNameThu"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4219988,
+          "compiled_import": 4338888,
+          "index": 3,
+          "languages": {
+            "0": "Wednesday"
+          },
+          "native_descriptor": 4238988,
+          "native_import": 9419312,
+          "resource": "SLongDayNameWed"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4219980,
+          "compiled_import": 4338952,
+          "index": 2,
+          "languages": {
+            "0": "Tuesday"
+          },
+          "native_descriptor": 4238980,
+          "native_import": 9420236,
+          "resource": "SLongDayNameTue"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4219972,
+          "compiled_import": 4338944,
+          "index": 1,
+          "languages": {
+            "0": "Monday"
+          },
+          "native_descriptor": 4238972,
+          "native_import": 9420204,
+          "resource": "SLongDayNameMon"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongDayNames",
+          "compiled_descriptor": 4219964,
+          "compiled_import": 4338916,
+          "index": 0,
+          "languages": {
+            "0": "Sunday"
+          },
+          "native_descriptor": 4238964,
+          "native_import": 9419652,
+          "resource": "SLongDayNameSun"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219956,
+          "compiled_import": 4339060,
+          "index": 6,
+          "languages": {
+            "0": "Sat"
+          },
+          "native_descriptor": 4238956,
+          "native_import": 9421064,
+          "resource": "SShortDayNameSat"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219948,
+          "compiled_import": 4339220,
+          "index": 5,
+          "languages": {
+            "0": "Fri"
+          },
+          "native_descriptor": 4238948,
+          "native_import": 9422276,
+          "resource": "SShortDayNameFri"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219940,
+          "compiled_import": 4338948,
+          "index": 4,
+          "languages": {
+            "0": "Thu"
+          },
+          "native_descriptor": 4238940,
+          "native_import": 9420220,
+          "resource": "SShortDayNameThu"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219932,
+          "compiled_import": 4339184,
+          "index": 3,
+          "languages": {
+            "0": "Wed"
+          },
+          "native_descriptor": 4238932,
+          "native_import": 9422028,
+          "resource": "SShortDayNameWed"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219924,
+          "compiled_import": 4339312,
+          "index": 2,
+          "languages": {
+            "0": "Tue"
+          },
+          "native_descriptor": 4238924,
+          "native_import": 9423012,
+          "resource": "SShortDayNameTue"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219916,
+          "compiled_import": 4339304,
+          "index": 1,
+          "languages": {
+            "0": "Mon"
+          },
+          "native_descriptor": 4238916,
+          "native_import": 9422960,
+          "resource": "SShortDayNameMon"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortDayNames",
+          "compiled_descriptor": 4219908,
+          "compiled_import": 4339236,
+          "index": 0,
+          "languages": {
+            "0": "Sun"
+          },
+          "native_descriptor": 4238908,
+          "native_import": 9422380,
+          "resource": "SShortDayNameSun"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219900,
+          "compiled_import": 4339044,
+          "index": 11,
+          "languages": {
+            "0": "December"
+          },
+          "native_descriptor": 4238900,
+          "native_import": 9420984,
+          "resource": "SLongMonthNameDec"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219892,
+          "compiled_import": 4339012,
+          "index": 10,
+          "languages": {
+            "0": "November"
+          },
+          "native_descriptor": 4238892,
+          "native_import": 9420680,
+          "resource": "SLongMonthNameNov"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219884,
+          "compiled_import": 4338884,
+          "index": 9,
+          "languages": {
+            "0": "October"
+          },
+          "native_descriptor": 4238884,
+          "native_import": 9419308,
+          "resource": "SLongMonthNameOct"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219876,
+          "compiled_import": 4339300,
+          "index": 8,
+          "languages": {
+            "0": "September"
+          },
+          "native_descriptor": 4238876,
+          "native_import": 9422916,
+          "resource": "SLongMonthNameSep"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219868,
+          "compiled_import": 4339152,
+          "index": 7,
+          "languages": {
+            "0": "August"
+          },
+          "native_descriptor": 4238868,
+          "native_import": 9421740,
+          "resource": "SLongMonthNameAug"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219860,
+          "compiled_import": 4339004,
+          "index": 6,
+          "languages": {
+            "0": "July"
+          },
+          "native_descriptor": 4238860,
+          "native_import": 9420600,
+          "resource": "SLongMonthNameJul"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219852,
+          "compiled_import": 4339124,
+          "index": 5,
+          "languages": {
+            "0": "June"
+          },
+          "native_descriptor": 4238852,
+          "native_import": 9421548,
+          "resource": "SLongMonthNameJun"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219844,
+          "compiled_import": 4339208,
+          "index": 4,
+          "languages": {
+            "0": "May"
+          },
+          "native_descriptor": 4238844,
+          "native_import": 9422168,
+          "resource": "SLongMonthNameMay"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219836,
+          "compiled_import": 4339140,
+          "index": 3,
+          "languages": {
+            "0": "April"
+          },
+          "native_descriptor": 4238836,
+          "native_import": 9421620,
+          "resource": "SLongMonthNameApr"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219828,
+          "compiled_import": 4339024,
+          "index": 2,
+          "languages": {
+            "0": "March"
+          },
+          "native_descriptor": 4238828,
+          "native_import": 9420832,
+          "resource": "SLongMonthNameMar"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219820,
+          "compiled_import": 4338880,
+          "index": 1,
+          "languages": {
+            "0": "February"
+          },
+          "native_descriptor": 4238820,
+          "native_import": 9419304,
+          "resource": "SLongMonthNameFeb"
+        },
+        {
+          "addend": 0,
+          "array": "DefLongMonthNames",
+          "compiled_descriptor": 4219812,
+          "compiled_import": 4339088,
+          "index": 0,
+          "languages": {
+            "0": "January"
+          },
+          "native_descriptor": 4238812,
+          "native_import": 9421212,
+          "resource": "SLongMonthNameJan"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219804,
+          "compiled_import": 4339400,
+          "index": 11,
+          "languages": {
+            "0": "Dec"
+          },
+          "native_descriptor": 4238804,
+          "native_import": 9423744,
+          "resource": "SShortMonthNameDec"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219796,
+          "compiled_import": 4339348,
+          "index": 10,
+          "languages": {
+            "0": "Nov"
+          },
+          "native_descriptor": 4238796,
+          "native_import": 9423440,
+          "resource": "SShortMonthNameNov"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219788,
+          "compiled_import": 4339180,
+          "index": 9,
+          "languages": {
+            "0": "Oct"
+          },
+          "native_descriptor": 4238788,
+          "native_import": 9422024,
+          "resource": "SShortMonthNameOct"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219780,
+          "compiled_import": 4338972,
+          "index": 8,
+          "languages": {
+            "0": "Sep"
+          },
+          "native_descriptor": 4238780,
+          "native_import": 9420408,
+          "resource": "SShortMonthNameSep"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219772,
+          "compiled_import": 4338892,
+          "index": 7,
+          "languages": {
+            "0": "Aug"
+          },
+          "native_descriptor": 4238772,
+          "native_import": 9419356,
+          "resource": "SShortMonthNameAug"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219764,
+          "compiled_import": 4339340,
+          "index": 6,
+          "languages": {
+            "0": "Jul"
+          },
+          "native_descriptor": 4238764,
+          "native_import": 9423356,
+          "resource": "SShortMonthNameJul"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219756,
+          "compiled_import": 4339472,
+          "index": 5,
+          "languages": {
+            "0": "Jun"
+          },
+          "native_descriptor": 4238756,
+          "native_import": 9424368,
+          "resource": "SShortMonthNameJun"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219748,
+          "compiled_import": 4338920,
+          "index": 4,
+          "languages": {
+            "0": "May"
+          },
+          "native_descriptor": 4238748,
+          "native_import": 9419744,
+          "resource": "SShortMonthNameMay"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219740,
+          "compiled_import": 4338860,
+          "index": 3,
+          "languages": {
+            "0": "Apr"
+          },
+          "native_descriptor": 4238740,
+          "native_import": 9419256,
+          "resource": "SShortMonthNameApr"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219732,
+          "compiled_import": 4339368,
+          "index": 2,
+          "languages": {
+            "0": "Mar"
+          },
+          "native_descriptor": 4238732,
+          "native_import": 9423584,
+          "resource": "SShortMonthNameMar"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219724,
+          "compiled_import": 4339176,
+          "index": 1,
+          "languages": {
+            "0": "Feb"
+          },
+          "native_descriptor": 4238724,
+          "native_import": 9422020,
+          "resource": "SShortMonthNameFeb"
+        },
+        {
+          "addend": 0,
+          "array": "DefShortMonthNames",
+          "compiled_descriptor": 4219716,
+          "compiled_import": 4339432,
+          "index": 0,
+          "languages": {
+            "0": "Jan"
+          },
+          "native_descriptor": 4238716,
+          "native_import": 9424040,
+          "resource": "SShortMonthNameJan"
+        },
+        {
+          "addend": 0,
+          "array": "FormatErrorStrs",
+          "compiled_descriptor": 4219500,
+          "compiled_import": 4339072,
+          "index": 1,
+          "languages": {
+            "0": "No argument for format '%s'"
+          },
+          "native_descriptor": 4238500,
+          "native_import": 9421136,
+          "resource": "SArgumentMissing"
+        },
+        {
+          "addend": 0,
+          "array": "FormatErrorStrs",
+          "compiled_descriptor": 4219492,
+          "compiled_import": 4338980,
+          "index": 0,
+          "languages": {
+            "0": "Format '%s' invalid or incompatible with argument"
+          },
+          "native_descriptor": 4238492,
+          "native_import": 9420436,
+          "resource": "SInvalidFormat"
+        }
+      ],
+      "loader": {
+        "compiled": 4209500,
+        "native": 4215052
+      },
+      "size": 484,
+      "stride": 12,
+      "symbol": "CalendarResourceTable",
+      "va": 4271528
+    }
+  ]
+}

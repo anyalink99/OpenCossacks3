@@ -1,0 +1,1745 @@
+{
+  "functions": [],
+  "groups": {
+    "asm/00_00421002.asm": [
+      {
+        "offset": 65318,
+        "size": 16,
+        "text": "clBlack",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65334,
+        "size": 17,
+        "text": "clMaroon",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65354,
+        "size": 16,
+        "text": "clGreen",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65370,
+        "size": 16,
+        "text": "clOlive",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65386,
+        "size": 15,
+        "text": "clNavy",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65402,
+        "size": 17,
+        "text": "clPurple",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65422,
+        "size": 15,
+        "text": "clTeal",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65438,
+        "size": 15,
+        "text": "clGray",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65454,
+        "size": 17,
+        "text": "clSilver",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65474,
+        "size": 14,
+        "text": "clRed",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65490,
+        "size": 15,
+        "text": "clLime",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 65506,
+        "size": 17,
+        "text": "clYellow",
+        "type": "AnsiString"
+      }
+    ],
+    "asm/00_00431002_dialog_resources.asm": [
+      {
+        "offset": 6,
+        "size": 18,
+        "text": "clFuchsia",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 26,
+        "size": 15,
+        "text": "clAqua",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 42,
+        "size": 16,
+        "text": "clWhite",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 58,
+        "size": 21,
+        "text": "clMoneyGreen",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 82,
+        "size": 18,
+        "text": "clSkyBlue",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 102,
+        "size": 16,
+        "text": "clCream",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 118,
+        "size": 18,
+        "text": "clMedGray",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 138,
+        "size": 23,
+        "text": "clActiveBorder",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 162,
+        "size": 24,
+        "text": "clActiveCaption",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 186,
+        "size": 23,
+        "text": "clAppWorkSpace",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 210,
+        "size": 21,
+        "text": "clBackground",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 234,
+        "size": 18,
+        "text": "clBtnFace",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 254,
+        "size": 23,
+        "text": "clBtnHighlight",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 278,
+        "size": 20,
+        "text": "clBtnShadow",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 298,
+        "size": 18,
+        "text": "clBtnText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 318,
+        "size": 22,
+        "text": "clCaptionText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 342,
+        "size": 18,
+        "text": "clDefault",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 362,
+        "size": 32,
+        "text": "clGradientActiveCaption",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 394,
+        "size": 34,
+        "text": "clGradientInactiveCaption",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 430,
+        "size": 19,
+        "text": "clGrayText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 450,
+        "size": 20,
+        "text": "clHighlight",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 470,
+        "size": 24,
+        "text": "clHighlightText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 494,
+        "size": 19,
+        "text": "clHotLight",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 514,
+        "size": 25,
+        "text": "clInactiveBorder",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 542,
+        "size": 26,
+        "text": "clInactiveCaption",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 570,
+        "size": 30,
+        "text": "clInactiveCaptionText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 602,
+        "size": 17,
+        "text": "clInfoBk",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 622,
+        "size": 19,
+        "text": "clInfoText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 642,
+        "size": 15,
+        "text": "clMenu",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 658,
+        "size": 18,
+        "text": "clMenuBar",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 678,
+        "size": 24,
+        "text": "clMenuHighlight",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 702,
+        "size": 19,
+        "text": "clMenuText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 722,
+        "size": 15,
+        "text": "clNone",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 738,
+        "size": 20,
+        "text": "clScrollBar",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 758,
+        "size": 21,
+        "text": "cl3DDkShadow",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 782,
+        "size": 18,
+        "text": "cl3DLight",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 802,
+        "size": 17,
+        "text": "clWindow",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 822,
+        "size": 22,
+        "text": "clWindowFrame",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 846,
+        "size": 21,
+        "text": "clWindowText",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1006,
+        "size": 21,
+        "text": "ANSI_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1030,
+        "size": 24,
+        "text": "DEFAULT_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1054,
+        "size": 23,
+        "text": "SYMBOL_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1078,
+        "size": 20,
+        "text": "MAC_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1098,
+        "size": 25,
+        "text": "SHIFTJIS_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1126,
+        "size": 24,
+        "text": "HANGEUL_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1150,
+        "size": 22,
+        "text": "JOHAB_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1174,
+        "size": 23,
+        "text": "GB2312_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1198,
+        "size": 28,
+        "text": "CHINESEBIG5_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1226,
+        "size": 22,
+        "text": "GREEK_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1250,
+        "size": 24,
+        "text": "TURKISH_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1274,
+        "size": 23,
+        "text": "HEBREW_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1298,
+        "size": 23,
+        "text": "ARABIC_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1322,
+        "size": 23,
+        "text": "BALTIC_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1346,
+        "size": 24,
+        "text": "RUSSIAN_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1370,
+        "size": 21,
+        "text": "THAI_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1394,
+        "size": 27,
+        "text": "EASTEUROPE_CHARSET",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 1422,
+        "size": 20,
+        "text": "OEM_CHARSET",
+        "type": "AnsiString"
+      }
+    ]
+  },
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/decomp.py": "6b35d573ba86fc5eb9e084d960023c11eff530517b6972c0eaef049428822828",
+    "decomp/experiments/data-section-20261122/proof.json": "e5887627d8de683c1db2fd7925999de0a530ce4c68ad07d6230a551f9a3d11ac",
+    "decomp/experiments/delphi-graphics-identifier-names-20261124/cases.json": "3a382389a98f0da6f458115f8e100c7bcfcc37d7c3848ebf8c1a346da4d573c6",
+    "decomp/experiments/delphi-graphics-identifier-names-20261124/physical.py": "027906d4c8859cb003e1cea6d665eb37a411d3129943460993424d536c2f67ed",
+    "decomp/experiments/delphi-graphics-identifier-names-20261124/verify.py": "7818dd7773c05c1cf3afdbbc9c5fc6270b01132ffcd68da2fee9342aa2b70437",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json": "1cbb069c68668292e0a246169c2e102cca50bb13040081cc12ebd23a766ac984",
+    "decomp/recovered/asm/00_00421002.asm": "670c3c875a0ab65a83737366110fb75ed48550e8c7c3aa17a5dfed77dbc0af89",
+    "decomp/recovered/asm/00_00431002_dialog_resources.asm": "90b7472ac77279f198f77fb101cba16e56244f57600bc4f1e52b7c8172892ee2",
+    "decomp/recovered/asm/initialized_data_008f3240.asm": "81ea5b42ec6605ae0e20d7b65df5b8efbd4eb3b8cd50d655015a9c1892192691",
+    "decomp/recovered/pascal-vcl-142/AppEvnts.pas": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79",
+    "decomp/recovered/pascal-vcl-142/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-vcl-142/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "decomp/recovered/pascal-vcl-142/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707",
+    "decomp/recovered/pascal-vcl-142/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+    "decomp/recovered/pascal-vcl-142/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+    "decomp/recovered/pascal-vcl-142/OleServer.pas": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106",
+    "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+    "decomp/recovered/pascal-vcl-142/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "decomp/recovered/pascal-vcl-142/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246",
+    "decomp/recovered/pascal-vcl-142/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+    "decomp/recovered/pascal-vcl-142/VCLProbe142.dpr": "1fed2edfd874837a6e7d45d83aa3a6973afe99240daf8a7617675e98f570b696",
+    "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+    "decomp/recovered/tools/nasm.exe": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c",
+    "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/toolchain/c3/operand_storage_fields.py": "6318d981e60afc0b55376e190b5c2cd9621af82deba8738d4bddf28ae6f0b65f",
+    "decomp/toolchain/c3/typed_opaque_fields.py": "eb9685aa8ce4efe52a57ac98cbc347e1dcbc241556819498e3cbd1d44613d914",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-graphics-identifier-names-20261124",
+  "objects": [
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4342952,
+      "field": {
+        "offset": 65318,
+        "size": 16,
+        "text": "clBlack",
+        "type": "AnsiString"
+      },
+      "file_offset": 197416,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBlack",
+      "table_index": 0,
+      "text": "clBlack",
+      "va": 4394792,
+      "value": 0
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4342968,
+      "field": {
+        "offset": 65334,
+        "size": 17,
+        "text": "clMaroon",
+        "type": "AnsiString"
+      },
+      "file_offset": 197432,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMaroon",
+      "table_index": 1,
+      "text": "clMaroon",
+      "va": 4394808,
+      "value": 128
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4342988,
+      "field": {
+        "offset": 65354,
+        "size": 16,
+        "text": "clGreen",
+        "type": "AnsiString"
+      },
+      "file_offset": 197452,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clGreen",
+      "table_index": 2,
+      "text": "clGreen",
+      "va": 4394828,
+      "value": 32768
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343004,
+      "field": {
+        "offset": 65370,
+        "size": 16,
+        "text": "clOlive",
+        "type": "AnsiString"
+      },
+      "file_offset": 197468,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clOlive",
+      "table_index": 3,
+      "text": "clOlive",
+      "va": 4394844,
+      "value": 32896
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343020,
+      "field": {
+        "offset": 65386,
+        "size": 15,
+        "text": "clNavy",
+        "type": "AnsiString"
+      },
+      "file_offset": 197484,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clNavy",
+      "table_index": 4,
+      "text": "clNavy",
+      "va": 4394860,
+      "value": 8388608
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343036,
+      "field": {
+        "offset": 65402,
+        "size": 17,
+        "text": "clPurple",
+        "type": "AnsiString"
+      },
+      "file_offset": 197500,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clPurple",
+      "table_index": 5,
+      "text": "clPurple",
+      "va": 4394876,
+      "value": 8388736
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343056,
+      "field": {
+        "offset": 65422,
+        "size": 15,
+        "text": "clTeal",
+        "type": "AnsiString"
+      },
+      "file_offset": 197520,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clTeal",
+      "table_index": 6,
+      "text": "clTeal",
+      "va": 4394896,
+      "value": 8421376
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343072,
+      "field": {
+        "offset": 65438,
+        "size": 15,
+        "text": "clGray",
+        "type": "AnsiString"
+      },
+      "file_offset": 197536,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clGray",
+      "table_index": 7,
+      "text": "clGray",
+      "va": 4394912,
+      "value": 8421504
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343088,
+      "field": {
+        "offset": 65454,
+        "size": 17,
+        "text": "clSilver",
+        "type": "AnsiString"
+      },
+      "file_offset": 197552,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clSilver",
+      "table_index": 8,
+      "text": "clSilver",
+      "va": 4394928,
+      "value": 12632256
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343108,
+      "field": {
+        "offset": 65474,
+        "size": 14,
+        "text": "clRed",
+        "type": "AnsiString"
+      },
+      "file_offset": 197572,
+      "size": 14,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clRed",
+      "table_index": 9,
+      "text": "clRed",
+      "va": 4394948,
+      "value": 255
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343124,
+      "field": {
+        "offset": 65490,
+        "size": 15,
+        "text": "clLime",
+        "type": "AnsiString"
+      },
+      "file_offset": 197588,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clLime",
+      "table_index": 10,
+      "text": "clLime",
+      "va": 4394964,
+      "value": 65280
+    },
+    {
+      "chunk": "asm/00_00421002.asm",
+      "compiled_header": 4343140,
+      "field": {
+        "offset": 65506,
+        "size": 17,
+        "text": "clYellow",
+        "type": "AnsiString"
+      },
+      "file_offset": 197604,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clYellow",
+      "table_index": 11,
+      "text": "clYellow",
+      "va": 4394980,
+      "value": 65535
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343176,
+      "field": {
+        "offset": 6,
+        "size": 18,
+        "text": "clFuchsia",
+        "type": "AnsiString"
+      },
+      "file_offset": 197640,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clFuchsia",
+      "table_index": 13,
+      "text": "clFuchsia",
+      "va": 4395016,
+      "value": 16711935
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343196,
+      "field": {
+        "offset": 26,
+        "size": 15,
+        "text": "clAqua",
+        "type": "AnsiString"
+      },
+      "file_offset": 197660,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clAqua",
+      "table_index": 14,
+      "text": "clAqua",
+      "va": 4395036,
+      "value": 16776960
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343212,
+      "field": {
+        "offset": 42,
+        "size": 16,
+        "text": "clWhite",
+        "type": "AnsiString"
+      },
+      "file_offset": 197676,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clWhite",
+      "table_index": 15,
+      "text": "clWhite",
+      "va": 4395052,
+      "value": 16777215
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343228,
+      "field": {
+        "offset": 58,
+        "size": 21,
+        "text": "clMoneyGreen",
+        "type": "AnsiString"
+      },
+      "file_offset": 197692,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMoneyGreen",
+      "table_index": 16,
+      "text": "clMoneyGreen",
+      "va": 4395068,
+      "value": 12639424
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343252,
+      "field": {
+        "offset": 82,
+        "size": 18,
+        "text": "clSkyBlue",
+        "type": "AnsiString"
+      },
+      "file_offset": 197716,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clSkyBlue",
+      "table_index": 17,
+      "text": "clSkyBlue",
+      "va": 4395092,
+      "value": 15780518
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343272,
+      "field": {
+        "offset": 102,
+        "size": 16,
+        "text": "clCream",
+        "type": "AnsiString"
+      },
+      "file_offset": 197736,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clCream",
+      "table_index": 18,
+      "text": "clCream",
+      "va": 4395112,
+      "value": 15793151
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343288,
+      "field": {
+        "offset": 118,
+        "size": 18,
+        "text": "clMedGray",
+        "type": "AnsiString"
+      },
+      "file_offset": 197752,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMedGray",
+      "table_index": 19,
+      "text": "clMedGray",
+      "va": 4395128,
+      "value": 10789024
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343308,
+      "field": {
+        "offset": 138,
+        "size": 23,
+        "text": "clActiveBorder",
+        "type": "AnsiString"
+      },
+      "file_offset": 197772,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clActiveBorder",
+      "table_index": 20,
+      "text": "clActiveBorder",
+      "va": 4395148,
+      "value": 4278190090
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343332,
+      "field": {
+        "offset": 162,
+        "size": 24,
+        "text": "clActiveCaption",
+        "type": "AnsiString"
+      },
+      "file_offset": 197796,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clActiveCaption",
+      "table_index": 21,
+      "text": "clActiveCaption",
+      "va": 4395172,
+      "value": 4278190082
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343356,
+      "field": {
+        "offset": 186,
+        "size": 23,
+        "text": "clAppWorkSpace",
+        "type": "AnsiString"
+      },
+      "file_offset": 197820,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clAppWorkSpace",
+      "table_index": 22,
+      "text": "clAppWorkSpace",
+      "va": 4395196,
+      "value": 4278190092
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343380,
+      "field": {
+        "offset": 210,
+        "size": 21,
+        "text": "clBackground",
+        "type": "AnsiString"
+      },
+      "file_offset": 197844,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBackground",
+      "table_index": 23,
+      "text": "clBackground",
+      "va": 4395220,
+      "value": 4278190081
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343404,
+      "field": {
+        "offset": 234,
+        "size": 18,
+        "text": "clBtnFace",
+        "type": "AnsiString"
+      },
+      "file_offset": 197868,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBtnFace",
+      "table_index": 24,
+      "text": "clBtnFace",
+      "va": 4395244,
+      "value": 4278190095
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343424,
+      "field": {
+        "offset": 254,
+        "size": 23,
+        "text": "clBtnHighlight",
+        "type": "AnsiString"
+      },
+      "file_offset": 197888,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBtnHighlight",
+      "table_index": 25,
+      "text": "clBtnHighlight",
+      "va": 4395264,
+      "value": 4278190100
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343448,
+      "field": {
+        "offset": 278,
+        "size": 20,
+        "text": "clBtnShadow",
+        "type": "AnsiString"
+      },
+      "file_offset": 197912,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBtnShadow",
+      "table_index": 26,
+      "text": "clBtnShadow",
+      "va": 4395288,
+      "value": 4278190096
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343468,
+      "field": {
+        "offset": 298,
+        "size": 18,
+        "text": "clBtnText",
+        "type": "AnsiString"
+      },
+      "file_offset": 197932,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clBtnText",
+      "table_index": 27,
+      "text": "clBtnText",
+      "va": 4395308,
+      "value": 4278190098
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343488,
+      "field": {
+        "offset": 318,
+        "size": 22,
+        "text": "clCaptionText",
+        "type": "AnsiString"
+      },
+      "file_offset": 197952,
+      "size": 22,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clCaptionText",
+      "table_index": 28,
+      "text": "clCaptionText",
+      "va": 4395328,
+      "value": 4278190089
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343512,
+      "field": {
+        "offset": 342,
+        "size": 18,
+        "text": "clDefault",
+        "type": "AnsiString"
+      },
+      "file_offset": 197976,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clDefault",
+      "table_index": 29,
+      "text": "clDefault",
+      "va": 4395352,
+      "value": 536870912
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343532,
+      "field": {
+        "offset": 362,
+        "size": 32,
+        "text": "clGradientActiveCaption",
+        "type": "AnsiString"
+      },
+      "file_offset": 197996,
+      "size": 32,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clGradientActiveCaption",
+      "table_index": 30,
+      "text": "clGradientActiveCaption",
+      "va": 4395372,
+      "value": 4278190107
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343564,
+      "field": {
+        "offset": 394,
+        "size": 34,
+        "text": "clGradientInactiveCaption",
+        "type": "AnsiString"
+      },
+      "file_offset": 198028,
+      "size": 34,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clGradientInactiveCaption",
+      "table_index": 31,
+      "text": "clGradientInactiveCaption",
+      "va": 4395404,
+      "value": 4278190108
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343600,
+      "field": {
+        "offset": 430,
+        "size": 19,
+        "text": "clGrayText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198064,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clGrayText",
+      "table_index": 32,
+      "text": "clGrayText",
+      "va": 4395440,
+      "value": 4278190097
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343620,
+      "field": {
+        "offset": 450,
+        "size": 20,
+        "text": "clHighlight",
+        "type": "AnsiString"
+      },
+      "file_offset": 198084,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clHighlight",
+      "table_index": 33,
+      "text": "clHighlight",
+      "va": 4395460,
+      "value": 4278190093
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343640,
+      "field": {
+        "offset": 470,
+        "size": 24,
+        "text": "clHighlightText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198104,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clHighlightText",
+      "table_index": 34,
+      "text": "clHighlightText",
+      "va": 4395480,
+      "value": 4278190094
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343664,
+      "field": {
+        "offset": 494,
+        "size": 19,
+        "text": "clHotLight",
+        "type": "AnsiString"
+      },
+      "file_offset": 198128,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clHotLight",
+      "table_index": 35,
+      "text": "clHotLight",
+      "va": 4395504,
+      "value": 4278190106
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343684,
+      "field": {
+        "offset": 514,
+        "size": 25,
+        "text": "clInactiveBorder",
+        "type": "AnsiString"
+      },
+      "file_offset": 198148,
+      "size": 25,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clInactiveBorder",
+      "table_index": 36,
+      "text": "clInactiveBorder",
+      "va": 4395524,
+      "value": 4278190091
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343712,
+      "field": {
+        "offset": 542,
+        "size": 26,
+        "text": "clInactiveCaption",
+        "type": "AnsiString"
+      },
+      "file_offset": 198176,
+      "size": 26,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clInactiveCaption",
+      "table_index": 37,
+      "text": "clInactiveCaption",
+      "va": 4395552,
+      "value": 4278190083
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343740,
+      "field": {
+        "offset": 570,
+        "size": 30,
+        "text": "clInactiveCaptionText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198204,
+      "size": 30,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clInactiveCaptionText",
+      "table_index": 38,
+      "text": "clInactiveCaptionText",
+      "va": 4395580,
+      "value": 4278190099
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343772,
+      "field": {
+        "offset": 602,
+        "size": 17,
+        "text": "clInfoBk",
+        "type": "AnsiString"
+      },
+      "file_offset": 198236,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clInfoBk",
+      "table_index": 39,
+      "text": "clInfoBk",
+      "va": 4395612,
+      "value": 4278190104
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343792,
+      "field": {
+        "offset": 622,
+        "size": 19,
+        "text": "clInfoText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198256,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clInfoText",
+      "table_index": 40,
+      "text": "clInfoText",
+      "va": 4395632,
+      "value": 4278190103
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343812,
+      "field": {
+        "offset": 642,
+        "size": 15,
+        "text": "clMenu",
+        "type": "AnsiString"
+      },
+      "file_offset": 198276,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMenu",
+      "table_index": 41,
+      "text": "clMenu",
+      "va": 4395652,
+      "value": 4278190084
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343828,
+      "field": {
+        "offset": 658,
+        "size": 18,
+        "text": "clMenuBar",
+        "type": "AnsiString"
+      },
+      "file_offset": 198292,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMenuBar",
+      "table_index": 42,
+      "text": "clMenuBar",
+      "va": 4395668,
+      "value": 4278190110
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343848,
+      "field": {
+        "offset": 678,
+        "size": 24,
+        "text": "clMenuHighlight",
+        "type": "AnsiString"
+      },
+      "file_offset": 198312,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMenuHighlight",
+      "table_index": 43,
+      "text": "clMenuHighlight",
+      "va": 4395688,
+      "value": 4278190109
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343872,
+      "field": {
+        "offset": 702,
+        "size": 19,
+        "text": "clMenuText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198336,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clMenuText",
+      "table_index": 44,
+      "text": "clMenuText",
+      "va": 4395712,
+      "value": 4278190087
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343892,
+      "field": {
+        "offset": 722,
+        "size": 15,
+        "text": "clNone",
+        "type": "AnsiString"
+      },
+      "file_offset": 198356,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clNone",
+      "table_index": 45,
+      "text": "clNone",
+      "va": 4395732,
+      "value": 536870911
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343908,
+      "field": {
+        "offset": 738,
+        "size": 20,
+        "text": "clScrollBar",
+        "type": "AnsiString"
+      },
+      "file_offset": 198372,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clScrollBar",
+      "table_index": 46,
+      "text": "clScrollBar",
+      "va": 4395748,
+      "value": 4278190080
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343928,
+      "field": {
+        "offset": 758,
+        "size": 21,
+        "text": "cl3DDkShadow",
+        "type": "AnsiString"
+      },
+      "file_offset": 198392,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.cl3DDkShadow",
+      "table_index": 47,
+      "text": "cl3DDkShadow",
+      "va": 4395768,
+      "value": 4278190101
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343952,
+      "field": {
+        "offset": 782,
+        "size": 18,
+        "text": "cl3DLight",
+        "type": "AnsiString"
+      },
+      "file_offset": 198416,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.cl3DLight",
+      "table_index": 48,
+      "text": "cl3DLight",
+      "va": 4395792,
+      "value": 4278190102
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343972,
+      "field": {
+        "offset": 802,
+        "size": 17,
+        "text": "clWindow",
+        "type": "AnsiString"
+      },
+      "file_offset": 198436,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clWindow",
+      "table_index": 49,
+      "text": "clWindow",
+      "va": 4395812,
+      "value": 4278190085
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4343992,
+      "field": {
+        "offset": 822,
+        "size": 22,
+        "text": "clWindowFrame",
+        "type": "AnsiString"
+      },
+      "file_offset": 198456,
+      "size": 22,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clWindowFrame",
+      "table_index": 50,
+      "text": "clWindowFrame",
+      "va": 4395832,
+      "value": 4278190086
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344016,
+      "field": {
+        "offset": 846,
+        "size": 21,
+        "text": "clWindowText",
+        "type": "AnsiString"
+      },
+      "file_offset": 198480,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Colors.clWindowText",
+      "table_index": 51,
+      "text": "clWindowText",
+      "va": 4395856,
+      "value": 4278190088
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344212,
+      "field": {
+        "offset": 1006,
+        "size": 21,
+        "text": "ANSI_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198640,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.ANSI_CHARSET",
+      "table_index": 0,
+      "text": "ANSI_CHARSET",
+      "va": 4396016,
+      "value": 0
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344236,
+      "field": {
+        "offset": 1030,
+        "size": 24,
+        "text": "DEFAULT_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198664,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.DEFAULT_CHARSET",
+      "table_index": 1,
+      "text": "DEFAULT_CHARSET",
+      "va": 4396040,
+      "value": 1
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344260,
+      "field": {
+        "offset": 1054,
+        "size": 23,
+        "text": "SYMBOL_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198688,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.SYMBOL_CHARSET",
+      "table_index": 2,
+      "text": "SYMBOL_CHARSET",
+      "va": 4396064,
+      "value": 2
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344284,
+      "field": {
+        "offset": 1078,
+        "size": 20,
+        "text": "MAC_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198712,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.MAC_CHARSET",
+      "table_index": 3,
+      "text": "MAC_CHARSET",
+      "va": 4396088,
+      "value": 77
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344304,
+      "field": {
+        "offset": 1098,
+        "size": 25,
+        "text": "SHIFTJIS_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198732,
+      "size": 25,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.SHIFTJIS_CHARSET",
+      "table_index": 4,
+      "text": "SHIFTJIS_CHARSET",
+      "va": 4396108,
+      "value": 128
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344332,
+      "field": {
+        "offset": 1126,
+        "size": 24,
+        "text": "HANGEUL_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198760,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.HANGEUL_CHARSET",
+      "table_index": 5,
+      "text": "HANGEUL_CHARSET",
+      "va": 4396136,
+      "value": 129
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344356,
+      "field": {
+        "offset": 1150,
+        "size": 22,
+        "text": "JOHAB_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198784,
+      "size": 22,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.JOHAB_CHARSET",
+      "table_index": 6,
+      "text": "JOHAB_CHARSET",
+      "va": 4396160,
+      "value": 130
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344380,
+      "field": {
+        "offset": 1174,
+        "size": 23,
+        "text": "GB2312_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198808,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.GB2312_CHARSET",
+      "table_index": 7,
+      "text": "GB2312_CHARSET",
+      "va": 4396184,
+      "value": 134
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344404,
+      "field": {
+        "offset": 1198,
+        "size": 28,
+        "text": "CHINESEBIG5_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198832,
+      "size": 28,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.CHINESEBIG5_CHARSET",
+      "table_index": 8,
+      "text": "CHINESEBIG5_CHARSET",
+      "va": 4396208,
+      "value": 136
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344432,
+      "field": {
+        "offset": 1226,
+        "size": 22,
+        "text": "GREEK_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198860,
+      "size": 22,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.GREEK_CHARSET",
+      "table_index": 9,
+      "text": "GREEK_CHARSET",
+      "va": 4396236,
+      "value": 161
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344456,
+      "field": {
+        "offset": 1250,
+        "size": 24,
+        "text": "TURKISH_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198884,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.TURKISH_CHARSET",
+      "table_index": 10,
+      "text": "TURKISH_CHARSET",
+      "va": 4396260,
+      "value": 162
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344480,
+      "field": {
+        "offset": 1274,
+        "size": 23,
+        "text": "HEBREW_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198908,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.HEBREW_CHARSET",
+      "table_index": 11,
+      "text": "HEBREW_CHARSET",
+      "va": 4396284,
+      "value": 177
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344504,
+      "field": {
+        "offset": 1298,
+        "size": 23,
+        "text": "ARABIC_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198932,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.ARABIC_CHARSET",
+      "table_index": 12,
+      "text": "ARABIC_CHARSET",
+      "va": 4396308,
+      "value": 178
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344528,
+      "field": {
+        "offset": 1322,
+        "size": 23,
+        "text": "BALTIC_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198956,
+      "size": 23,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.BALTIC_CHARSET",
+      "table_index": 13,
+      "text": "BALTIC_CHARSET",
+      "va": 4396332,
+      "value": 186
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344552,
+      "field": {
+        "offset": 1346,
+        "size": 24,
+        "text": "RUSSIAN_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 198980,
+      "size": 24,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.RUSSIAN_CHARSET",
+      "table_index": 14,
+      "text": "RUSSIAN_CHARSET",
+      "va": 4396356,
+      "value": 204
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344576,
+      "field": {
+        "offset": 1370,
+        "size": 21,
+        "text": "THAI_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 199004,
+      "size": 21,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.THAI_CHARSET",
+      "table_index": 15,
+      "text": "THAI_CHARSET",
+      "va": 4396380,
+      "value": 222
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344600,
+      "field": {
+        "offset": 1394,
+        "size": 27,
+        "text": "EASTEUROPE_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 199028,
+      "size": 27,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.EASTEUROPE_CHARSET",
+      "table_index": 16,
+      "text": "EASTEUROPE_CHARSET",
+      "va": 4396404,
+      "value": 238
+    },
+    {
+      "chunk": "asm/00_00431002_dialog_resources.asm",
+      "compiled_header": 4344628,
+      "field": {
+        "offset": 1422,
+        "size": 20,
+        "text": "OEM_CHARSET",
+        "type": "AnsiString"
+      },
+      "file_offset": 199056,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.FontCharsets.OEM_CHARSET",
+      "table_index": 17,
+      "text": "OEM_CHARSET",
+      "va": 4396432,
+      "value": 255
+    }
+  ],
+  "physical_bytes": 1414,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "substitution": {
+    "control_sha256": "a41531f6c2491eca15efbbfc316362acac29ecb4d3e9ae2737eea9474021ae6a",
+    "inverted_bytes": 1414,
+    "restored_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+  },
+  "table_witnesses": [
+    {
+      "accepted_proof": "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json",
+      "body": 4395932,
+      "body_sha256": "57ee43a63ffe3ce0249302e91f034208cfb108bf692aad4114d193f5370d11bb",
+      "compiled_table": 4998412,
+      "native_table": 9384512,
+      "operand": 3,
+      "symbol": "Graphics.ColorToIdent"
+    },
+    {
+      "accepted_proof": "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json",
+      "body": 4396452,
+      "body_sha256": "d65c0f9957e959c2a78a294575b25eb5a55ccc9a92dd4f5d71288522913fbb54",
+      "compiled_table": 4998828,
+      "native_table": 9384928,
+      "operand": 3,
+      "symbol": "Graphics.CharsetToIdent"
+    }
+  ],
+  "uninstalled": {
+    "reason": "existing_assembly_chunk_boundary",
+    "size": 15,
+    "symbol": "Graphics.Colors.clBlue",
+    "va": 4395000
+  }
+}
