@@ -19,5 +19,36 @@ base = wave2.base
 base.route.prior.checkpoint.growth.tooling.INVENTORY = HERE / 'reviewed-inputs.json'
 base.process.SCRIPT = base.legacy.old.SCRIPT = (HERE / 'runner.py').relative_to(base.ROOT).as_posix()
 
+# This batch changes chunk rows only through five composed source-data overlays. Peeling them from
+# the new manifest, outermost first, must give exactly the previous rows; the wave-2 metadata check
+# then runs unchanged on the result.
+OVERLAYS = ('pascal-literal-constants-20261125', 'enum-typeinfo-20261125', 'linker-alignment-fill-2-20261125',
+            'linker-alignment-fill-20261125', 'pascal-operand-relocations-2-20261125')
+
+
+def peel(manifest):
+    read = lambda path: (base.ROOT / path).read_bytes()
+    for name in OVERLAYS:
+        spec = importlib.util.spec_from_file_location('_overlay_' + name.replace('-', '_'),
+                                                      HERE.parent / name / 'physical.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        manifest = module.prior_manifest(read, manifest)
+    return manifest
+
+
+wave2_metadata = base.process.p.metadata
+
+
+def metadata(old, new, old_ledger, ledger):
+    if old['chunks'] != new['chunks']:
+        if peel(new)['chunks'] != old['chunks']:
+            raise ValueError('Unreviewed chunk replacement outside the 2026-11-25 source data overlays')
+        old = dict(old, chunks=new['chunks'])
+    return wave2_metadata(old, new, old_ledger, ledger)
+
+
+base.process.p.metadata = metadata
+
 if __name__ == '__main__':
     base.process.main()
