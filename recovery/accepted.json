@@ -296,6 +296,8 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json": "decomp/experiments/game-template-bodies-7-20261123/verify.py",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json": "decomp/experiments/game-template-bodies-8-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json": "decomp/experiments/game-template-bodies-FlagLookup-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json": "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/verify.py",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json": "decomp/experiments/game-template-bodies-OSWEffects-20261125/verify.py",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json": "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyBand-20261125/verify.py",
@@ -1284,6 +1286,8 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
@@ -117578,6 +117582,20 @@
       "va": 5383820
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
+        "recovered/project.json:set1153"
+      ],
+      "ranges": [
+        [
+          5383880,
+          5388433
+        ]
+      ],
+      "va": 5383880
+    },
+    {
       "indexed_ranges": [
         [
           5411004,
@@ -178424,6 +178442,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          6379620,
+          6379716
+        ]
+      ],
+      "va": 6379620
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/game-template-bodies-36-20261123/proof.json",
         "recovered/project.json:set1052"
       ],
@@ -180334,6 +180366,25 @@
         ]
       ],
       "va": 6424972
+    },
+    {
+      "indexed_ranges": [
+        [
+          6425052,
+          6425127
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          6425052,
+          6425127
+        ]
+      ],
+      "va": 6425052
     },
     {
       "indexed_ranges": [],
@@ -249035,6 +249086,20 @@
       "va": 7127336
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          7127596,
+          7127729
+        ]
+      ],
+      "va": 7127596
+    },
+    {
       "indexed_ranges": [
         [
           7128800,
@@ -250345,6 +250410,20 @@
       "va": 7136248
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          7140040,
+          7140814
+        ]
+      ],
+      "va": 7140040
+    },
+    {
       "indexed_ranges": [
         [
           7154364,
@@ -251093,6 +251172,20 @@
         ]
       ],
       "va": 7170764
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          7172608,
+          7172771
+        ]
+      ],
+      "va": 7172608
     },
     {
       "indexed_ranges": [],
@@ -304307,6 +304400,20 @@
       "va": 8336996
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          8337828,
+          8338722
+        ]
+      ],
+      "va": 8337828
+    },
+    {
       "indexed_ranges": [
         [
           8356444,
@@ -304884,6 +304991,20 @@
         ]
       ],
       "va": 8367300
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          8368480,
+          8369218
+        ]
+      ],
+      "va": 8368480
     },
     {
       "indexed_ranges": [],
@@ -305640,6 +305761,20 @@
         ]
       ],
       "va": 8390648
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          8390720,
+          8390819
+        ]
+      ],
+      "va": 8390720
     },
     {
       "indexed_ranges": [],
@@ -331966,6 +332101,20 @@
         ]
       ],
       "va": 8908772
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
+        "recovered/project.json:set1154"
+      ],
+      "ranges": [
+        [
+          8908888,
+          8908984
+        ]
+      ],
+      "va": 8908888
     },
     {
       "indexed_ranges": [],
@@ -370623,11 +370772,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 55.11774428494311,
-    "full_proved_bytes": 2011323,
-    "indexed_bytes": 1652021,
-    "outside_index_bytes": 359302,
-    "unique_bodies": 20332,
-    "unique_indexed_bodies": 16588
+    "byte_percentage": 55.12024657203351,
+    "full_proved_bytes": 2018944,
+    "indexed_bytes": 1652096,
+    "outside_index_bytes": 366848,
+    "unique_bodies": 20342,
+    "unique_indexed_bodies": 16589
   }
 }
