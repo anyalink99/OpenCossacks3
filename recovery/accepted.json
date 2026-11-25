@@ -296,6 +296,7 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json": "decomp/experiments/game-template-bodies-7-20261123/verify.py",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json": "decomp/experiments/game-template-bodies-8-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyBand-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyColor-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamDispatch-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamEvents-20261124/verify.py",
@@ -1278,6 +1279,7 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json",
@@ -139385,6 +139387,82 @@
         ]
       ],
       "va": 5816980
+    },
+    {
+      "indexed_ranges": [
+        [
+          5817052,
+          5817627
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
+        "recovered/project.json:set1146"
+      ],
+      "ranges": [
+        [
+          5817052,
+          5817627
+        ]
+      ],
+      "va": 5817052
+    },
+    {
+      "indexed_ranges": [
+        [
+          5817648,
+          5817870
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
+        "recovered/project.json:set1146"
+      ],
+      "ranges": [
+        [
+          5817648,
+          5817870
+        ]
+      ],
+      "va": 5817648
+    },
+    {
+      "indexed_ranges": [
+        [
+          5817872,
+          5818447
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
+        "recovered/project.json:set1146"
+      ],
+      "ranges": [
+        [
+          5817872,
+          5818447
+        ]
+      ],
+      "va": 5817872
+    },
+    {
+      "indexed_ranges": [
+        [
+          5818468,
+          5818722
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
+        "recovered/project.json:set1146"
+      ],
+      "ranges": [
+        [
+          5818468,
+          5818722
+        ]
+      ],
+      "va": 5818468
     },
     {
       "indexed_ranges": [
@@ -367999,11 +368077,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 54.687517724533556,
-    "full_proved_bytes": 1993757,
-    "indexed_bytes": 1639126,
+    "byte_percentage": 54.74176730865344,
+    "full_proved_bytes": 1995383,
+    "indexed_bytes": 1640752,
     "outside_index_bytes": 354631,
-    "unique_bodies": 20190,
-    "unique_indexed_bodies": 16464
+    "unique_bodies": 20194,
+    "unique_indexed_bodies": 16468
   }
 }

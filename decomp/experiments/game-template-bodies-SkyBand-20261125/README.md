@@ -1,0 +1,7 @@
+# Sky dome latitude bands
+
+The two public methods tessellate a latitude band into stacks. Each stack gets interpolated end colors and angles. The poles use triangle fans and intermediate stacks use triangle strips. DrawWithAlpha overrides the alpha of both colors before interpolation. Game coordinates put the vertical component in Y. Both cap loops increase from zero through Slices. The object and the two color holders are borrowed from the game.
+
+The implementation adapts TSkyDomeBand.BuildList from GLScene's 2003-12-31 archive at dff14200aa4d761a9bffe068a6c0e464f471f9ef. donor.json records the archive, member and checksums. Changes cover the vertical coordinate, pole ordering, packed game object views and the second method's alpha override. Each nested renderer takes its enclosing method's static link. Parent and nested routines have separate detailed MAP symbols and owned native ranges. OpenGL drawing calls and the scalar/vector math functions remain native boundaries.
+
+Run `python decomp/experiments/game-template-bodies-SkyBand-20261125/verify.py` from the root to compile the Pascal module and verify MAP/CFG, ABI, relocations and byte replay for all four functions. To change tessellation or alpha handling, edit SkyDomeBands.pas and use the source-edit full build in CONTRIBUTING.md. Rendering the poles and intermediate bands, including the alpha override, remains a pending runtime check.
