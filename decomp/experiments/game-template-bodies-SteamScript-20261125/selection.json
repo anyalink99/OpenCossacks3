@@ -1,0 +1,709 @@
+[
+  {
+    "idr_name": "SteamwrapSetMiniDumpComment",
+    "size": 36,
+    "symbol": "SteamScriptExports.SteamwrapSetMiniDumpComment",
+    "unit": "SteamScriptExports",
+    "va": 7310384
+  },
+  {
+    "idr_name": "SteamwrapGetSecondsSinceAppActive",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetSecondsSinceAppActive",
+    "unit": "SteamScriptExports",
+    "va": 7310920
+  },
+  {
+    "idr_name": "SteamwrapGetSecondsSinceComputerActive",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetSecondsSinceComputerActive",
+    "unit": "SteamScriptExports",
+    "va": 7310944
+  },
+  {
+    "idr_name": "SteamwrapGetServerRealTime",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetServerRealTime",
+    "unit": "SteamScriptExports",
+    "va": 7311288
+  },
+  {
+    "idr_name": "SteamwrapGetIPCountry",
+    "size": 49,
+    "symbol": "SteamScriptExports.SteamwrapGetIPCountry",
+    "unit": "SteamScriptExports",
+    "va": 7311312
+  },
+  {
+    "idr_name": "SteamwrapGetCurrentBatteryPower",
+    "size": 28,
+    "symbol": "SteamScriptExports.SteamwrapGetCurrentBatteryPower",
+    "unit": "SteamScriptExports",
+    "va": 7311460
+  },
+  {
+    "idr_name": "SteamwrapGetAppID",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetAppID",
+    "unit": "SteamScriptExports",
+    "va": 7311488
+  },
+  {
+    "idr_name": "SteamwrapIsAPICallCompleted",
+    "size": 45,
+    "symbol": "SteamScriptExports.SteamwrapIsAPICallCompleted",
+    "unit": "SteamScriptExports",
+    "va": 7311544
+  },
+  {
+    "idr_name": "SteamwrapGetAPICallFailureReason",
+    "size": 44,
+    "symbol": "SteamScriptExports.SteamwrapGetAPICallFailureReason",
+    "unit": "SteamScriptExports",
+    "va": 7311592
+  },
+  {
+    "idr_name": "SteamwrapGetAPICallResult",
+    "size": 59,
+    "symbol": "SteamScriptExports.SteamwrapGetAPICallResult",
+    "unit": "SteamScriptExports",
+    "va": 7311636
+  },
+  {
+    "idr_name": "SteamwrapGetIPCCallCount",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetIPCCallCount",
+    "unit": "SteamScriptExports",
+    "va": 7311696
+  },
+  {
+    "idr_name": "SteamwrapSetWarningMessageHook",
+    "size": 31,
+    "symbol": "SteamScriptExports.SteamwrapSetWarningMessageHook",
+    "unit": "SteamScriptExports",
+    "va": 7311720
+  },
+  {
+    "idr_name": "SteamwrapIsOverlayEnabled",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsOverlayEnabled",
+    "unit": "SteamScriptExports",
+    "va": 7311752
+  },
+  {
+    "idr_name": "SteamwrapOverlayNeedsPresent",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapOverlayNeedsPresent",
+    "unit": "SteamScriptExports",
+    "va": 7311776
+  },
+  {
+    "idr_name": "SteamwrapShowGamepadTextInput",
+    "size": 136,
+    "symbol": "SteamScriptExports.SteamwrapShowGamepadTextInput",
+    "unit": "SteamScriptExports",
+    "va": 7311800
+  },
+  {
+    "idr_name": "SteamwrapGetEnteredGamepadTextLength",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetEnteredGamepadTextLength",
+    "unit": "SteamScriptExports",
+    "va": 7311936
+  },
+  {
+    "idr_name": "SteamwrapGetEnteredGamepadTextInput",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapGetEnteredGamepadTextInput",
+    "unit": "SteamScriptExports",
+    "va": 7311960
+  },
+  {
+    "idr_name": "SteamwrapGetSteamUILanguage",
+    "size": 49,
+    "symbol": "SteamScriptExports.SteamwrapGetSteamUILanguage",
+    "unit": "SteamScriptExports",
+    "va": 7312064
+  },
+  {
+    "idr_name": "SteamwrapIsSteamRunningInVR",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsSteamRunningInVR",
+    "unit": "SteamScriptExports",
+    "va": 7312116
+  },
+  {
+    "idr_name": "SteamwrapGetSteamUser",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetSteamUser",
+    "unit": "SteamScriptExports",
+    "va": 7312140
+  },
+  {
+    "idr_name": "SteamwrapIsLoggedOn",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsLoggedOn",
+    "unit": "SteamScriptExports",
+    "va": 7312164
+  },
+  {
+    "idr_name": "SteamwrapGetSteamID",
+    "size": 71,
+    "symbol": "SteamScriptExports.SteamwrapGetSteamID",
+    "unit": "SteamScriptExports",
+    "va": 7312312
+  },
+  {
+    "idr_name": "SteamwrapInitiateGameConnection",
+    "size": 64,
+    "symbol": "SteamScriptExports.SteamwrapInitiateGameConnection",
+    "unit": "SteamScriptExports",
+    "va": 7312496
+  },
+  {
+    "idr_name": "SteamwrapTerminateGameConnection",
+    "size": 38,
+    "symbol": "SteamScriptExports.SteamwrapTerminateGameConnection",
+    "unit": "SteamScriptExports",
+    "va": 7312560
+  },
+  {
+    "idr_name": "SteamwrapTrackAppUsageEvent",
+    "size": 101,
+    "symbol": "SteamScriptExports.SteamwrapTrackAppUsageEvent",
+    "unit": "SteamScriptExports",
+    "va": 7312600
+  },
+  {
+    "idr_name": "SteamwrapGetUserDataFolder",
+    "size": 61,
+    "symbol": "SteamScriptExports.SteamwrapGetUserDataFolder",
+    "unit": "SteamScriptExports",
+    "va": 7312704
+  },
+  {
+    "idr_name": "SteamwrapStartVoiceRecording",
+    "size": 20,
+    "symbol": "SteamScriptExports.SteamwrapStartVoiceRecording",
+    "unit": "SteamScriptExports",
+    "va": 7312768
+  },
+  {
+    "idr_name": "SteamwrapStopVoiceRecording",
+    "size": 20,
+    "symbol": "SteamScriptExports.SteamwrapStopVoiceRecording",
+    "unit": "SteamScriptExports",
+    "va": 7312788
+  },
+  {
+    "idr_name": "SteamwrapGetVoiceOptimalSampleRate",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetVoiceOptimalSampleRate",
+    "unit": "SteamScriptExports",
+    "va": 7312996
+  },
+  {
+    "idr_name": "SteamwrapBeginAuthSession",
+    "size": 52,
+    "symbol": "SteamScriptExports.SteamwrapBeginAuthSession",
+    "unit": "SteamScriptExports",
+    "va": 7313068
+  },
+  {
+    "idr_name": "SteamwrapEndAuthSession",
+    "size": 37,
+    "symbol": "SteamScriptExports.SteamwrapEndAuthSession",
+    "unit": "SteamScriptExports",
+    "va": 7313120
+  },
+  {
+    "idr_name": "SteamwrapCancelAuthTicket",
+    "size": 31,
+    "symbol": "SteamScriptExports.SteamwrapCancelAuthTicket",
+    "unit": "SteamScriptExports",
+    "va": 7313160
+  },
+  {
+    "idr_name": "SteamwrapUserHasLicenseForApp",
+    "size": 48,
+    "symbol": "SteamScriptExports.SteamwrapUserHasLicenseForApp",
+    "unit": "SteamScriptExports",
+    "va": 7313192
+  },
+  {
+    "idr_name": "SteamwrapIsBehindNAT",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsBehindNAT",
+    "unit": "SteamScriptExports",
+    "va": 7313240
+  },
+  {
+    "idr_name": "SteamwrapAdvertiseGame",
+    "size": 46,
+    "symbol": "SteamScriptExports.SteamwrapAdvertiseGame",
+    "unit": "SteamScriptExports",
+    "va": 7313264
+  },
+  {
+    "idr_name": "SteamwrapRequestEncryptedAppTicket",
+    "size": 68,
+    "symbol": "SteamScriptExports.SteamwrapRequestEncryptedAppTicket",
+    "unit": "SteamScriptExports",
+    "va": 7313312
+  },
+  {
+    "idr_name": "SteamwrapGetPlayerSteamLevel",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetPlayerSteamLevel",
+    "unit": "SteamScriptExports",
+    "va": 7313472
+  },
+  {
+    "idr_name": "SteamwrapRequestCurrentStats",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapRequestCurrentStats",
+    "unit": "SteamScriptExports",
+    "va": 7313496
+  },
+  {
+    "idr_name": "SteamwrapGetStatInt32",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapGetStatInt32",
+    "unit": "SteamScriptExports",
+    "va": 7313520
+  },
+  {
+    "idr_name": "SteamwrapGetStatFloat",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapGetStatFloat",
+    "unit": "SteamScriptExports",
+    "va": 7313624
+  },
+  {
+    "idr_name": "SteamwrapSetStatInt32",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapSetStatInt32",
+    "unit": "SteamScriptExports",
+    "va": 7313728
+  },
+  {
+    "idr_name": "SteamwrapSetStatFloat",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapSetStatFloat",
+    "unit": "SteamScriptExports",
+    "va": 7313832
+  },
+  {
+    "idr_name": "SteamwrapUpdateAvgRateStat",
+    "size": 112,
+    "symbol": "SteamScriptExports.SteamwrapUpdateAvgRateStat",
+    "unit": "SteamScriptExports",
+    "va": 7313936
+  },
+  {
+    "idr_name": "SteamwrapGetAchievement",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievement",
+    "unit": "SteamScriptExports",
+    "va": 7314048
+  },
+  {
+    "idr_name": "SteamwrapSetAchievement",
+    "size": 97,
+    "symbol": "SteamScriptExports.SteamwrapSetAchievement",
+    "unit": "SteamScriptExports",
+    "va": 7314152
+  },
+  {
+    "idr_name": "SteamwrapClearAchievement",
+    "size": 97,
+    "symbol": "SteamScriptExports.SteamwrapClearAchievement",
+    "unit": "SteamScriptExports",
+    "va": 7314252
+  },
+  {
+    "idr_name": "SteamwrapGetAchievementAndUnlockTime",
+    "size": 107,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievementAndUnlockTime",
+    "unit": "SteamScriptExports",
+    "va": 7314352
+  },
+  {
+    "idr_name": "SteamwrapStoreStats",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapStoreStats",
+    "unit": "SteamScriptExports",
+    "va": 7314460
+  },
+  {
+    "idr_name": "SteamwrapGetAchievementIcon",
+    "size": 97,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievementIcon",
+    "unit": "SteamScriptExports",
+    "va": 7314484
+  },
+  {
+    "idr_name": "SteamwrapGetAchievementDisplayAttribute",
+    "size": 134,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievementDisplayAttribute",
+    "unit": "SteamScriptExports",
+    "va": 7314584
+  },
+  {
+    "idr_name": "SteamwrapIndicateAchievementProgress",
+    "size": 107,
+    "symbol": "SteamScriptExports.SteamwrapIndicateAchievementProgress",
+    "unit": "SteamScriptExports",
+    "va": 7314720
+  },
+  {
+    "idr_name": "SteamwrapGetNumAchievements",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetNumAchievements",
+    "unit": "SteamScriptExports",
+    "va": 7314828
+  },
+  {
+    "idr_name": "SteamwrapGetAchievementName",
+    "size": 54,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievementName",
+    "unit": "SteamScriptExports",
+    "va": 7314852
+  },
+  {
+    "idr_name": "SteamwrapGetUserStatInt32",
+    "size": 119,
+    "symbol": "SteamScriptExports.SteamwrapGetUserStatInt32",
+    "unit": "SteamScriptExports",
+    "va": 7314980
+  },
+  {
+    "idr_name": "SteamwrapGetUserStatFloat",
+    "size": 119,
+    "symbol": "SteamScriptExports.SteamwrapGetUserStatFloat",
+    "unit": "SteamScriptExports",
+    "va": 7315100
+  },
+  {
+    "idr_name": "SteamwrapGetUserAchievement",
+    "size": 119,
+    "symbol": "SteamScriptExports.SteamwrapGetUserAchievement",
+    "unit": "SteamScriptExports",
+    "va": 7315220
+  },
+  {
+    "idr_name": "SteamwrapGetUserAchievementAndUnlockTime",
+    "size": 123,
+    "symbol": "SteamScriptExports.SteamwrapGetUserAchievementAndUnlockTime",
+    "unit": "SteamScriptExports",
+    "va": 7315340
+  },
+  {
+    "idr_name": "SteamwrapFindOrCreateLeaderboard",
+    "size": 126,
+    "symbol": "SteamScriptExports.SteamwrapFindOrCreateLeaderboard",
+    "unit": "SteamScriptExports",
+    "va": 7315500
+  },
+  {
+    "idr_name": "SteamwrapFindLeaderboard",
+    "size": 116,
+    "symbol": "SteamScriptExports.SteamwrapFindLeaderboard",
+    "unit": "SteamScriptExports",
+    "va": 7315628
+  },
+  {
+    "idr_name": "SteamwrapGetLeaderboardName",
+    "size": 75,
+    "symbol": "SteamScriptExports.SteamwrapGetLeaderboardName",
+    "unit": "SteamScriptExports",
+    "va": 7315744
+  },
+  {
+    "idr_name": "SteamwrapGetLeaderboardEntryCount",
+    "size": 50,
+    "symbol": "SteamScriptExports.SteamwrapGetLeaderboardEntryCount",
+    "unit": "SteamScriptExports",
+    "va": 7315820
+  },
+  {
+    "idr_name": "SteamwrapGetLeaderboardSortMethod",
+    "size": 54,
+    "symbol": "SteamScriptExports.SteamwrapGetLeaderboardSortMethod",
+    "unit": "SteamScriptExports",
+    "va": 7315872
+  },
+  {
+    "idr_name": "SteamwrapGetLeaderboardDisplayType",
+    "size": 54,
+    "symbol": "SteamScriptExports.SteamwrapGetLeaderboardDisplayType",
+    "unit": "SteamScriptExports",
+    "va": 7315928
+  },
+  {
+    "idr_name": "SteamwrapGetDownloadedLeaderboardEntry",
+    "size": 88,
+    "symbol": "SteamScriptExports.SteamwrapGetDownloadedLeaderboardEntry",
+    "unit": "SteamScriptExports",
+    "va": 7316152
+  },
+  {
+    "idr_name": "SteamwrapGetNumberOfCurrentPlayers",
+    "size": 55,
+    "symbol": "SteamScriptExports.SteamwrapGetNumberOfCurrentPlayers",
+    "unit": "SteamScriptExports",
+    "va": 7316416
+  },
+  {
+    "idr_name": "SteamwrapRequestGlobalAchievementPercentages",
+    "size": 55,
+    "symbol": "SteamScriptExports.SteamwrapRequestGlobalAchievementPercentages",
+    "unit": "SteamScriptExports",
+    "va": 7316472
+  },
+  {
+    "idr_name": "SteamwrapGetMostAchievedAchievementInfo",
+    "size": 69,
+    "symbol": "SteamScriptExports.SteamwrapGetMostAchievedAchievementInfo",
+    "unit": "SteamScriptExports",
+    "va": 7316528
+  },
+  {
+    "idr_name": "SteamwrapGetAchievementAchievedPercent",
+    "size": 103,
+    "symbol": "SteamScriptExports.SteamwrapGetAchievementAchievedPercent",
+    "unit": "SteamScriptExports",
+    "va": 7316600
+  },
+  {
+    "idr_name": "SteamwrapRequestGlobalStats",
+    "size": 60,
+    "symbol": "SteamScriptExports.SteamwrapRequestGlobalStats",
+    "unit": "SteamScriptExports",
+    "va": 7316704
+  },
+  {
+    "idr_name": "SteamwrapGetGlobalStatInt64",
+    "size": 122,
+    "symbol": "SteamScriptExports.SteamwrapGetGlobalStatInt64",
+    "unit": "SteamScriptExports",
+    "va": 7316764
+  },
+  {
+    "idr_name": "SteamwrapGetGlobalStatDouble",
+    "size": 122,
+    "symbol": "SteamScriptExports.SteamwrapGetGlobalStatDouble",
+    "unit": "SteamScriptExports",
+    "va": 7316888
+  },
+  {
+    "idr_name": "SteamwrapGetGlobalStatHistoryInt64",
+    "size": 126,
+    "symbol": "SteamScriptExports.SteamwrapGetGlobalStatHistoryInt64",
+    "unit": "SteamScriptExports",
+    "va": 7317012
+  },
+  {
+    "idr_name": "SteamwrapGetGlobalStatHistoryDouble",
+    "size": 126,
+    "symbol": "SteamScriptExports.SteamwrapGetGlobalStatHistoryDouble",
+    "unit": "SteamScriptExports",
+    "va": 7317140
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetPersonaName",
+    "size": 49,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetPersonaName",
+    "unit": "SteamScriptExports",
+    "va": 7317268
+  },
+  {
+    "idr_name": "SteamwrapFriendsSetPersonaName",
+    "size": 40,
+    "symbol": "SteamScriptExports.SteamwrapFriendsSetPersonaName",
+    "unit": "SteamScriptExports",
+    "va": 7317320
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetPersonaState",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetPersonaState",
+    "unit": "SteamScriptExports",
+    "va": 7317360
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendByIndex",
+    "size": 81,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendByIndex",
+    "unit": "SteamScriptExports",
+    "va": 7317420
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendRelationship",
+    "size": 51,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendRelationship",
+    "unit": "SteamScriptExports",
+    "va": 7317504
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendPersonaState",
+    "size": 51,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendPersonaState",
+    "unit": "SteamScriptExports",
+    "va": 7317556
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendPersonaName",
+    "size": 75,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendPersonaName",
+    "unit": "SteamScriptExports",
+    "va": 7317608
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendGamePlayed",
+    "size": 76,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendGamePlayed",
+    "unit": "SteamScriptExports",
+    "va": 7317684
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetFriendPersonaNameHistory",
+    "size": 79,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetFriendPersonaNameHistory",
+    "unit": "SteamScriptExports",
+    "va": 7317760
+  },
+  {
+    "idr_name": "SteamwrapFriendsGetPlayerNickname",
+    "size": 75,
+    "symbol": "SteamScriptExports.SteamwrapFriendsGetPlayerNickname",
+    "unit": "SteamScriptExports",
+    "va": 7317840
+  },
+  {
+    "idr_name": "SteamwrapFriendsHasFriend",
+    "size": 55,
+    "symbol": "SteamScriptExports.SteamwrapFriendsHasFriend",
+    "unit": "SteamScriptExports",
+    "va": 7317916
+  },
+  {
+    "idr_name": "SteamwrapIsSubscribed",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsSubscribed",
+    "unit": "SteamScriptExports",
+    "va": 7317972
+  },
+  {
+    "idr_name": "SteamwrapIsLowViolence",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsLowViolence",
+    "unit": "SteamScriptExports",
+    "va": 7317996
+  },
+  {
+    "idr_name": "SteamwrapIsCybercafe",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsCybercafe",
+    "unit": "SteamScriptExports",
+    "va": 7318020
+  },
+  {
+    "idr_name": "SteamwrapIsVACBanned",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsVACBanned",
+    "unit": "SteamScriptExports",
+    "va": 7318044
+  },
+  {
+    "idr_name": "SteamwrapGetCurrentGameLanguage",
+    "size": 49,
+    "symbol": "SteamScriptExports.SteamwrapGetCurrentGameLanguage",
+    "unit": "SteamScriptExports",
+    "va": 7318068
+  },
+  {
+    "idr_name": "SteamwrapGetAvailableGameLanguages",
+    "size": 49,
+    "symbol": "SteamScriptExports.SteamwrapGetAvailableGameLanguages",
+    "unit": "SteamScriptExports",
+    "va": 7318120
+  },
+  {
+    "idr_name": "SteamwrapIsSubscribedFromFreeWeekend",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapIsSubscribedFromFreeWeekend",
+    "unit": "SteamScriptExports",
+    "va": 7318280
+  },
+  {
+    "idr_name": "SteamwrapGetDLCCount",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapGetDLCCount",
+    "unit": "SteamScriptExports",
+    "va": 7318304
+  },
+  {
+    "idr_name": "SteamwrapGetDLCDataByIndex",
+    "size": 73,
+    "symbol": "SteamScriptExports.SteamwrapGetDLCDataByIndex",
+    "unit": "SteamScriptExports",
+    "va": 7318328
+  },
+  {
+    "idr_name": "SteamwrapRequestAppProofOfPurchaseKey",
+    "size": 31,
+    "symbol": "SteamScriptExports.SteamwrapRequestAppProofOfPurchaseKey",
+    "unit": "SteamScriptExports",
+    "va": 7318468
+  },
+  {
+    "idr_name": "SteamwrapGetCurrentBetaName",
+    "size": 61,
+    "symbol": "SteamScriptExports.SteamwrapGetCurrentBetaName",
+    "unit": "SteamScriptExports",
+    "va": 7318500
+  },
+  {
+    "idr_name": "SteamwrapGetAppInstallDir",
+    "size": 65,
+    "symbol": "SteamScriptExports.SteamwrapGetAppInstallDir",
+    "unit": "SteamScriptExports",
+    "va": 7318648
+  },
+  {
+    "idr_name": "SteamwrapGetAppOwner",
+    "size": 71,
+    "symbol": "SteamScriptExports.SteamwrapGetAppOwner",
+    "unit": "SteamScriptExports",
+    "va": 7318752
+  },
+  {
+    "idr_name": "SteamwrapGetLaunchQueryParam",
+    "size": 59,
+    "symbol": "SteamScriptExports.SteamwrapGetLaunchQueryParam",
+    "unit": "SteamScriptExports",
+    "va": 7318824
+  },
+  {
+    "idr_name": "SteamwrapAppListGetNumInstalledApps",
+    "size": 23,
+    "symbol": "SteamScriptExports.SteamwrapAppListGetNumInstalledApps",
+    "unit": "SteamScriptExports",
+    "va": 7318884
+  },
+  {
+    "idr_name": "SteamwrapAppListGetAppName",
+    "size": 66,
+    "symbol": "SteamScriptExports.SteamwrapAppListGetAppName",
+    "unit": "SteamScriptExports",
+    "va": 7318952
+  },
+  {
+    "idr_name": "SteamwrapAppListGetAppInstallDir",
+    "size": 66,
+    "symbol": "SteamScriptExports.SteamwrapAppListGetAppInstallDir",
+    "unit": "SteamScriptExports",
+    "va": 7319020
+  }
+]
