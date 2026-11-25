@@ -20,7 +20,7 @@ MODULE = HERE.name
 BASE = f'decomp/experiments/{MODULE}/'
 OPS = 'decomp/experiments/pascal-operand-relocations-20261124/'
 OLD_ASM = 'asm/composed_relocation_records.asm'
-NEW_ASM = 'asm/composed_relocation_records_2.asm'
+NEW_ASM = 'relocations-2/composed_relocation_records_2.asm'
 TAG = 'relocations2_proof'
 LINE = re.compile(r'^opaque (0x[0-9a-f]+), (0x[0-9a-f]+), (0x[0-9a-f]+)$')
 

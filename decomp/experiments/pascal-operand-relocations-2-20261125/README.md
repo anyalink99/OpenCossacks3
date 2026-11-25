@@ -1,7 +1,7 @@
 # Relocation words for later Pascal bodies and source data pointers
 
 Three kinds of PE `HIGHLOW` words are composed into a copy of the .reloc assembly
-(`asm/composed_relocation_records_2.asm`); the original composed assembly stays unchanged for
+(`relocations-2/composed_relocation_records_2.asm`); the original composed assembly stays unchanged for
 the earlier proofs.
 
 | Kind | Words | Bytes | Derivation |
