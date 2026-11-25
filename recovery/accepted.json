@@ -297,12 +297,14 @@
     "decomp/experiments/game-template-bodies-8-20261123/proof.json": "decomp/experiments/game-template-bodies-8-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json": "decomp/experiments/game-template-bodies-OSWEffects-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json": "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyBand-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyColor-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamDispatch-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamEvents-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamScalars-20261124/verify.py",
+    "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/verify.py",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json": "decomp/experiments/game-template-bodies-XCover-20261124/verify.py",
     "decomp/experiments/geometry-math-56/edit-demo.json": "decomp/experiments/geometry-math-56/edit_demo.py",
     "decomp/experiments/geometry-math-56/proof.json": "decomp/experiments/geometry-math-56/verify.py",
@@ -1282,12 +1284,14 @@
     "decomp/experiments/game-template-bodies-8-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json",
+    "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json",
     "decomp/experiments/geometry-math-56/edit-demo.json",
     "decomp/experiments/geometry-math-56/proof.json",
@@ -132001,6 +132005,67 @@
     {
       "indexed_ranges": [
         [
+          5694124,
+          5694164
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
+        "recovered/project.json:set1150"
+      ],
+      "ranges": [
+        [
+          5694124,
+          5694164
+        ]
+      ],
+      "va": 5694124
+    },
+    {
+      "indexed_ranges": [
+        [
+          5694164,
+          5695638
+        ],
+        [
+          5695648,
+          5695670
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
+        "recovered/project.json:set1151"
+      ],
+      "ranges": [
+        [
+          5694164,
+          5695687
+        ]
+      ],
+      "va": 5694164
+    },
+    {
+      "indexed_ranges": [
+        [
+          5698888,
+          5699780
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5698888,
+          5699794
+        ]
+      ],
+      "va": 5698888
+    },
+    {
+      "indexed_ranges": [
+        [
           5700600,
           5700628
         ]
@@ -132035,6 +132100,25 @@
         ]
       ],
       "va": 5700628
+    },
+    {
+      "indexed_ranges": [
+        [
+          5700640,
+          5701190
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5700640,
+          5701204
+        ]
+      ],
+      "va": 5700640
     },
     {
       "indexed_ranges": [
@@ -132077,6 +132161,25 @@
     {
       "indexed_ranges": [
         [
+          5701828,
+          5702032
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5701828,
+          5702046
+        ]
+      ],
+      "va": 5701828
+    },
+    {
+      "indexed_ranges": [
+        [
           5702156,
           5702184
         ]
@@ -132115,6 +132218,25 @@
     {
       "indexed_ranges": [
         [
+          5702196,
+          5702342
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5702196,
+          5702355
+        ]
+      ],
+      "va": 5702196
+    },
+    {
+      "indexed_ranges": [
+        [
           5702396,
           5702424
         ]
@@ -132149,6 +132271,25 @@
         ]
       ],
       "va": 5702424
+    },
+    {
+      "indexed_ranges": [
+        [
+          5702436,
+          5702950
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5702436,
+          5702964
+        ]
+      ],
+      "va": 5702436
     },
     {
       "indexed_ranges": [
@@ -368561,11 +368702,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 54.79181305046146,
-    "full_proved_bytes": 2001150,
-    "indexed_bytes": 1642252,
-    "outside_index_bytes": 358898,
-    "unique_bodies": 20224,
-    "unique_indexed_bodies": 16480
+    "byte_percentage": 54.919996877145714,
+    "full_proved_bytes": 2005088,
+    "indexed_bytes": 1646094,
+    "outside_index_bytes": 358994,
+    "unique_bodies": 20231,
+    "unique_indexed_bodies": 16487
   }
 }

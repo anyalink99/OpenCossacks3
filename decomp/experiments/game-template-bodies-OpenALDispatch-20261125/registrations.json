@@ -1,0 +1,536 @@
+[
+  {
+    "name": "alEnable",
+    "site": 5694289,
+    "slot": 9450608,
+    "string": 5695708
+  },
+  {
+    "name": "alDisable",
+    "site": 5694304,
+    "slot": 9450612,
+    "string": 5695720
+  },
+  {
+    "name": "alIsEnabled",
+    "site": 5694319,
+    "slot": 9450616,
+    "string": 5695732
+  },
+  {
+    "name": "alHint",
+    "site": 5694334,
+    "slot": 9450620,
+    "string": 5695744
+  },
+  {
+    "name": "alGetBooleanv",
+    "site": 5694349,
+    "slot": 9450624,
+    "string": 5695752
+  },
+  {
+    "name": "alGetIntegerv",
+    "site": 5694364,
+    "slot": 9450628,
+    "string": 5695768
+  },
+  {
+    "name": "alGetFloatv",
+    "site": 5694379,
+    "slot": 9450632,
+    "string": 5695784
+  },
+  {
+    "name": "alGetDoublev",
+    "site": 5694394,
+    "slot": 9450636,
+    "string": 5695796
+  },
+  {
+    "name": "alGetString",
+    "site": 5694409,
+    "slot": 9450640,
+    "string": 5695812
+  },
+  {
+    "name": "alGetBoolean",
+    "site": 5694424,
+    "slot": 9450644,
+    "string": 5695824
+  },
+  {
+    "name": "alGetInteger",
+    "site": 5694439,
+    "slot": 9450648,
+    "string": 5695840
+  },
+  {
+    "name": "alGetFloat",
+    "site": 5694454,
+    "slot": 9450652,
+    "string": 5695856
+  },
+  {
+    "name": "alGetDouble",
+    "site": 5694469,
+    "slot": 9450656,
+    "string": 5695868
+  },
+  {
+    "name": "alGetError",
+    "site": 5694484,
+    "slot": 9450660,
+    "string": 5695880
+  },
+  {
+    "name": "alIsExtensionPresent",
+    "site": 5694499,
+    "slot": 9450664,
+    "string": 5695892
+  },
+  {
+    "name": "alGetEnumValue",
+    "site": 5694514,
+    "slot": 9450672,
+    "string": 5695916
+  },
+  {
+    "name": "alListenerf",
+    "site": 5694529,
+    "slot": 9450676,
+    "string": 5695932
+  },
+  {
+    "name": "alListener3f",
+    "site": 5694544,
+    "slot": 9450680,
+    "string": 5695944
+  },
+  {
+    "name": "alListenerfv",
+    "site": 5694559,
+    "slot": 9450684,
+    "string": 5695960
+  },
+  {
+    "name": "alListeneri",
+    "site": 5694574,
+    "slot": 9450688,
+    "string": 5695976
+  },
+  {
+    "name": "alListener3i",
+    "site": 5694589,
+    "slot": 9450692,
+    "string": 5695988
+  },
+  {
+    "name": "alListeneriv",
+    "site": 5694604,
+    "slot": 9450696,
+    "string": 5696004
+  },
+  {
+    "name": "alGetListeneriv",
+    "site": 5694619,
+    "slot": 9450700,
+    "string": 5696020
+  },
+  {
+    "name": "alGetListenerfv",
+    "site": 5694634,
+    "slot": 9450704,
+    "string": 5696036
+  },
+  {
+    "name": "alGenSources",
+    "site": 5694649,
+    "slot": 9450708,
+    "string": 5696052
+  },
+  {
+    "name": "alDeleteSources",
+    "site": 5694664,
+    "slot": 9450712,
+    "string": 5696068
+  },
+  {
+    "name": "alIsSource",
+    "site": 5694679,
+    "slot": 9450716,
+    "string": 5696084
+  },
+  {
+    "name": "alSourcei",
+    "site": 5694694,
+    "slot": 9450720,
+    "string": 5696096
+  },
+  {
+    "name": "alSource3i",
+    "site": 5694709,
+    "slot": 9450724,
+    "string": 5696108
+  },
+  {
+    "name": "alSourceiv",
+    "site": 5694724,
+    "slot": 9450728,
+    "string": 5696120
+  },
+  {
+    "name": "alSourcef",
+    "site": 5694739,
+    "slot": 9450732,
+    "string": 5696132
+  },
+  {
+    "name": "alSource3f",
+    "site": 5694754,
+    "slot": 9450736,
+    "string": 5696144
+  },
+  {
+    "name": "alSourcefv",
+    "site": 5694769,
+    "slot": 9450740,
+    "string": 5696156
+  },
+  {
+    "name": "alGetSourcei",
+    "site": 5694784,
+    "slot": 9450744,
+    "string": 5696168
+  },
+  {
+    "name": "alGetSource3i",
+    "site": 5694799,
+    "slot": 9450748,
+    "string": 5696184
+  },
+  {
+    "name": "alGetSourceiv",
+    "site": 5694814,
+    "slot": 9450752,
+    "string": 5696200
+  },
+  {
+    "name": "alGetSourcef",
+    "site": 5694829,
+    "slot": 9450756,
+    "string": 5696216
+  },
+  {
+    "name": "alGetSource3f",
+    "site": 5694844,
+    "slot": 9450760,
+    "string": 5696232
+  },
+  {
+    "name": "alGetSourcefv",
+    "site": 5694859,
+    "slot": 9450764,
+    "string": 5696248
+  },
+  {
+    "name": "alSourcePlay",
+    "site": 5694874,
+    "slot": 9450768,
+    "string": 5696264
+  },
+  {
+    "name": "alSourcePause",
+    "site": 5694889,
+    "slot": 9450772,
+    "string": 5696280
+  },
+  {
+    "name": "alSourceStop",
+    "site": 5694904,
+    "slot": 9450776,
+    "string": 5696296
+  },
+  {
+    "name": "alSourceRewind",
+    "site": 5694919,
+    "slot": 9450780,
+    "string": 5696312
+  },
+  {
+    "name": "alSourcePlayv",
+    "site": 5694934,
+    "slot": 9450784,
+    "string": 5696328
+  },
+  {
+    "name": "alSourceStopv",
+    "site": 5694949,
+    "slot": 9450788,
+    "string": 5696344
+  },
+  {
+    "name": "alSourceRewindv",
+    "site": 5694964,
+    "slot": 9450792,
+    "string": 5696360
+  },
+  {
+    "name": "alSourcePausev",
+    "site": 5694979,
+    "slot": 9450796,
+    "string": 5696376
+  },
+  {
+    "name": "alGenBuffers",
+    "site": 5694994,
+    "slot": 9450808,
+    "string": 5696392
+  },
+  {
+    "name": "alDeleteBuffers",
+    "site": 5695009,
+    "slot": 9450812,
+    "string": 5696408
+  },
+  {
+    "name": "alIsBuffer",
+    "site": 5695024,
+    "slot": 9450816,
+    "string": 5696424
+  },
+  {
+    "name": "alBufferData",
+    "site": 5695039,
+    "slot": 9450820,
+    "string": 5696436
+  },
+  {
+    "name": "alBufferi",
+    "site": 5695054,
+    "slot": 9450824,
+    "string": 5696452
+  },
+  {
+    "name": "alBuffer3i",
+    "site": 5695069,
+    "slot": 9450828,
+    "string": 5696464
+  },
+  {
+    "name": "alBufferiv",
+    "site": 5695084,
+    "slot": 9450832,
+    "string": 5696476
+  },
+  {
+    "name": "alBufferf",
+    "site": 5695099,
+    "slot": 9450836,
+    "string": 5696488
+  },
+  {
+    "name": "alBuffer3f",
+    "site": 5695114,
+    "slot": 9450840,
+    "string": 5696500
+  },
+  {
+    "name": "alBufferfv",
+    "site": 5695129,
+    "slot": 9450844,
+    "string": 5696512
+  },
+  {
+    "name": "alGetBufferi",
+    "site": 5695144,
+    "slot": 9450848,
+    "string": 5696524
+  },
+  {
+    "name": "alGetBuffer3i",
+    "site": 5695159,
+    "slot": 9450852,
+    "string": 5696540
+  },
+  {
+    "name": "alGetBufferiv",
+    "site": 5695174,
+    "slot": 9450856,
+    "string": 5696556
+  },
+  {
+    "name": "alGetBufferf",
+    "site": 5695189,
+    "slot": 9450860,
+    "string": 5696572
+  },
+  {
+    "name": "alGetBuffer3f",
+    "site": 5695204,
+    "slot": 9450864,
+    "string": 5696588
+  },
+  {
+    "name": "alGetBufferfv",
+    "site": 5695219,
+    "slot": 9450868,
+    "string": 5696604
+  },
+  {
+    "name": "alSourceQueueBuffers",
+    "site": 5695234,
+    "slot": 9450800,
+    "string": 5696620
+  },
+  {
+    "name": "alSourceUnqueueBuffers",
+    "site": 5695249,
+    "slot": 9450804,
+    "string": 5696644
+  },
+  {
+    "name": "alDistanceModel",
+    "site": 5695264,
+    "slot": 9450872,
+    "string": 5696668
+  },
+  {
+    "name": "alDopplerFactor",
+    "site": 5695279,
+    "slot": 9450876,
+    "string": 5696684
+  },
+  {
+    "name": "alDopplerVelocity",
+    "site": 5695294,
+    "slot": 9450880,
+    "string": 5696700
+  },
+  {
+    "name": "alSpeedOfSound",
+    "site": 5695309,
+    "slot": 9450884,
+    "string": 5696720
+  },
+  {
+    "name": "alcCreateContext",
+    "site": 5695324,
+    "slot": 9450888,
+    "string": 5696736
+  },
+  {
+    "name": "alcMakeContextCurrent",
+    "site": 5695339,
+    "slot": 9450892,
+    "string": 5696756
+  },
+  {
+    "name": "alcProcessContext",
+    "site": 5695354,
+    "slot": 9450896,
+    "string": 5696780
+  },
+  {
+    "name": "alcSuspendContext",
+    "site": 5695369,
+    "slot": 9450900,
+    "string": 5696800
+  },
+  {
+    "name": "alcDestroyContext",
+    "site": 5695384,
+    "slot": 9450904,
+    "string": 5696820
+  },
+  {
+    "name": "alcGetError",
+    "site": 5695399,
+    "slot": 9450924,
+    "string": 5696840
+  },
+  {
+    "name": "alcGetCurrentContext",
+    "site": 5695414,
+    "slot": 9450908,
+    "string": 5696852
+  },
+  {
+    "name": "alcOpenDevice",
+    "site": 5695429,
+    "slot": 9450916,
+    "string": 5696876
+  },
+  {
+    "name": "alcCloseDevice",
+    "site": 5695444,
+    "slot": 9450920,
+    "string": 5696892
+  },
+  {
+    "name": "alcIsExtensionPresent",
+    "site": 5695459,
+    "slot": 9450928,
+    "string": 5696908
+  },
+  {
+    "name": "alcGetProcAddress",
+    "site": 5695474,
+    "slot": 9450932,
+    "string": 5696932
+  },
+  {
+    "name": "alcGetEnumValue",
+    "site": 5695489,
+    "slot": 9450936,
+    "string": 5696952
+  },
+  {
+    "name": "alcGetContextsDevice",
+    "site": 5695504,
+    "slot": 9450912,
+    "string": 5696968
+  },
+  {
+    "name": "alcGetString",
+    "site": 5695519,
+    "slot": 9450940,
+    "string": 5696992
+  },
+  {
+    "name": "alcGetIntegerv",
+    "site": 5695534,
+    "slot": 9450944,
+    "string": 5697008
+  },
+  {
+    "name": "alcCaptureOpenDevice",
+    "site": 5695549,
+    "slot": 9450948,
+    "string": 5697024
+  },
+  {
+    "name": "alcCaptureCloseDevice",
+    "site": 5695564,
+    "slot": 9450952,
+    "string": 5697048
+  },
+  {
+    "name": "alcCaptureStart",
+    "site": 5695579,
+    "slot": 9450956,
+    "string": 5697072
+  },
+  {
+    "name": "alcCaptureStop",
+    "site": 5695594,
+    "slot": 9450960,
+    "string": 5697088
+  },
+  {
+    "name": "alcCaptureSamples",
+    "site": 5695609,
+    "slot": 9450964,
+    "string": 5697104
+  }
+]
