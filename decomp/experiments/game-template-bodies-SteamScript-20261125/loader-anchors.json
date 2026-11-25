@@ -1,0 +1,911 @@
+[
+  {
+    "va": 7310384,
+    "cell": 9424000,
+    "slot": 9455976,
+    "loader_store": 7262930,
+    "export_name_va": 7270548,
+    "export_name": "System_SetMiniDumpComment",
+    "registration": "procedure SteamwrapSetMiniDumpComment(const msg: string)"
+  },
+  {
+    "va": 7310920,
+    "cell": 9420904,
+    "slot": 9456152,
+    "loader_store": 7263590,
+    "export_name_va": 7272028,
+    "export_name": "SteamUtils_GetSecondsSinceAppActive",
+    "registration": "function SteamwrapGetSecondsSinceAppActive: integer"
+  },
+  {
+    "va": 7310944,
+    "cell": 9420900,
+    "slot": 9456156,
+    "loader_store": 7263605,
+    "export_name_va": 7272064,
+    "export_name": "SteamUtils_GetSecondsSinceComputerActive",
+    "registration": "function SteamwrapGetSecondsSinceComputerActive: integer"
+  },
+  {
+    "va": 7311288,
+    "cell": 9421596,
+    "slot": 9456164,
+    "loader_store": 7263635,
+    "export_name_va": 7272140,
+    "export_name": "SteamUtils_GetServerRealTime",
+    "registration": "function SteamwrapGetServerRealTime: integer"
+  },
+  {
+    "va": 7311312,
+    "cell": 9422644,
+    "slot": 9456168,
+    "loader_store": 7263650,
+    "export_name_va": 7272172,
+    "export_name": "SteamUtils_GetIPCountry",
+    "registration": "function SteamwrapGetIPCountry: string"
+  },
+  {
+    "va": 7311460,
+    "cell": 9423812,
+    "slot": 9456184,
+    "loader_store": 7263710,
+    "export_name_va": 7272272,
+    "export_name": "SteamUtils_GetCurrentBatteryPower",
+    "registration": "function SteamwrapGetCurrentBatteryPower: integer"
+  },
+  {
+    "va": 7311488,
+    "cell": 9422548,
+    "slot": 9456188,
+    "loader_store": 7263725,
+    "export_name_va": 7272308,
+    "export_name": "SteamUtils_GetAppID",
+    "registration": "function SteamwrapGetAppID: integer"
+  },
+  {
+    "va": 7311544,
+    "cell": 9422416,
+    "slot": 9456196,
+    "loader_store": 7263755,
+    "export_name_va": 7272372,
+    "export_name": "SteamUtils_IsAPICallCompleted",
+    "registration": "function SteamwrapIsAPICallCompleted(const steamapicall: pointer; var failed: boolean): boolean"
+  },
+  {
+    "va": 7311592,
+    "cell": 9422184,
+    "slot": 9456200,
+    "loader_store": 7263770,
+    "export_name_va": 7272404,
+    "export_name": "SteamUtils_GetAPICallFailureReason",
+    "registration": "function SteamwrapGetAPICallFailureReason(const steamapicall: pointer): integer"
+  },
+  {
+    "va": 7311636,
+    "cell": 9423560,
+    "slot": 9456204,
+    "loader_store": 7263785,
+    "export_name_va": 7272440,
+    "export_name": "SteamUtils_GetAPICallResult",
+    "registration": "function SteamwrapGetAPICallResult(const steamapicall: pointer; var callback: pointer; ccallback, callbackexpected: integer; var failed: boolean): boolean"
+  },
+  {
+    "va": 7311696,
+    "cell": 9421688,
+    "slot": 9456208,
+    "loader_store": 7263800,
+    "export_name_va": 7272468,
+    "export_name": "SteamUtils_GetIPCCallCount",
+    "registration": "function SteamwrapGetIPCCallCount: integer"
+  },
+  {
+    "va": 7311720,
+    "cell": 9422936,
+    "slot": 9456212,
+    "loader_store": 7263815,
+    "export_name_va": 7272496,
+    "export_name": "SteamUtils_SetWarningMessageHook",
+    "registration": "procedure SteamwrapSetWarningMessageHook(fn: pointer)"
+  },
+  {
+    "va": 7311752,
+    "cell": 9422112,
+    "slot": 9456216,
+    "loader_store": 7263830,
+    "export_name_va": 7272532,
+    "export_name": "SteamUtils_IsOverlayEnabled",
+    "registration": "function SteamwrapIsOverlayEnabled: boolean"
+  },
+  {
+    "va": 7311776,
+    "cell": 9424120,
+    "slot": 9456220,
+    "loader_store": 7263845,
+    "export_name_va": 7272560,
+    "export_name": "SteamUtils_OverlayNeedsPresent",
+    "registration": "function SteamwrapOverlayNeedsPresent: boolean"
+  },
+  {
+    "va": 7311800,
+    "cell": 9420068,
+    "slot": 9456224,
+    "loader_store": 7263860,
+    "export_name_va": 7272592,
+    "export_name": "SteamUtils_ShowGamepadTextInput",
+    "registration": "function SteamwrapShowGamepadTextInput(inputmode, lineinputmode: integer; description: string; charmax: integer; existingtext: string): boolean"
+  },
+  {
+    "va": 7311936,
+    "cell": 9423428,
+    "slot": 9456228,
+    "loader_store": 7263875,
+    "export_name_va": 7272624,
+    "export_name": "SteamUtils_GetEnteredGamepadTextLength",
+    "registration": "function SteamwrapGetEnteredGamepadTextLength: integer"
+  },
+  {
+    "va": 7311960,
+    "cell": 9420736,
+    "slot": 9456232,
+    "loader_store": 7263890,
+    "export_name_va": 7272664,
+    "export_name": "SteamUtils_GetEnteredGamepadTextInput",
+    "registration": "function SteamwrapGetEnteredGamepadTextInput(text: string; ctext: integer): boolean"
+  },
+  {
+    "va": 7312064,
+    "cell": 9420064,
+    "slot": 9456236,
+    "loader_store": 7263905,
+    "export_name_va": 7272704,
+    "export_name": "SteamUtils_GetSteamUILanguage",
+    "registration": "function SteamwrapGetSteamUILanguage: string"
+  },
+  {
+    "va": 7312116,
+    "cell": 9421440,
+    "slot": 9456240,
+    "loader_store": 7263920,
+    "export_name_va": 7272736,
+    "export_name": "SteamUtils_IsSteamRunningInVR",
+    "registration": "function SteamwrapIsSteamRunningInVR: boolean"
+  },
+  {
+    "va": 7312140,
+    "cell": 9420088,
+    "slot": 9456244,
+    "loader_store": 7263935,
+    "export_name_va": 7272768,
+    "export_name": "SteamUser_GetSteamUser",
+    "registration": "function SteamwrapGetSteamUser: integer"
+  },
+  {
+    "va": 7312164,
+    "cell": 9421472,
+    "slot": 9456248,
+    "loader_store": 7263950,
+    "export_name_va": 7272792,
+    "export_name": "SteamUser_IsLoggedOn",
+    "registration": "function SteamwrapIsLoggedOn: boolean"
+  },
+  {
+    "va": 7312312,
+    "cell": 9419376,
+    "slot": 9456252,
+    "loader_store": 7263965,
+    "export_name_va": 7272816,
+    "export_name": "SteamUser_GetSteamID",
+    "registration": "procedure SteamwrapGetSteamID(var steamid: pointer)"
+  },
+  {
+    "va": 7312496,
+    "cell": 9422444,
+    "slot": 9456256,
+    "loader_store": 7263980,
+    "export_name_va": 7272840,
+    "export_name": "SteamUser_InitiateGameConnection",
+    "registration": "function SteamwrapInitiateGameConnection(var authblob: pointer; maxauthblob: integer; const steamidgameserver: pointer; ipserver, portserver: integer; secure: boolean): integer"
+  },
+  {
+    "va": 7312560,
+    "cell": 9420452,
+    "slot": 9456260,
+    "loader_store": 7263995,
+    "export_name_va": 7272876,
+    "export_name": "SteamUser_TerminateGameConnection",
+    "registration": "procedure SteamwrapTerminateGameConnection(ipserver, portserver: integer)"
+  },
+  {
+    "va": 7312600,
+    "cell": 9419608,
+    "slot": 9456264,
+    "loader_store": 7264010,
+    "export_name_va": 7272912,
+    "export_name": "SteamUser_TrackAppUsageEvent",
+    "registration": "procedure SteamwrapTrackAppUsageEvent(const gameid: pointer; appusageevent: integer; extrainfo: string)"
+  },
+  {
+    "va": 7312704,
+    "cell": 9421648,
+    "slot": 9456268,
+    "loader_store": 7264025,
+    "export_name_va": 7272944,
+    "export_name": "SteamUser_GetUserDataFolder",
+    "registration": "function SteamwrapGetUserDataFolder(var buffer: string; cbuffer: integer): boolean"
+  },
+  {
+    "va": 7312768,
+    "cell": 9422792,
+    "slot": 9456272,
+    "loader_store": 7264040,
+    "export_name_va": 7272972,
+    "export_name": "SteamUser_StartVoiceRecording",
+    "registration": "procedure SteamwrapStartVoiceRecording"
+  },
+  {
+    "va": 7312788,
+    "cell": 9421468,
+    "slot": 9456276,
+    "loader_store": 7264055,
+    "export_name_va": 7273004,
+    "export_name": "SteamUser_StopVoiceRecording",
+    "registration": "procedure SteamwrapStopVoiceRecording"
+  },
+  {
+    "va": 7312996,
+    "cell": 9424076,
+    "slot": 9456292,
+    "loader_store": 7264115,
+    "export_name_va": 7273112,
+    "export_name": "SteamUser_GetVoiceOptimalSampleRate",
+    "registration": "function SteamwrapGetVoiceOptimalSampleRate: integer"
+  },
+  {
+    "va": 7313068,
+    "cell": 9419868,
+    "slot": 9456300,
+    "loader_store": 7264145,
+    "export_name_va": 7273180,
+    "export_name": "SteamUser_BeginAuthSession",
+    "registration": "function SteamwrapBeginAuthSession(const authticket: pointer; cauthticket: integer; const steamid: pointer): integer"
+  },
+  {
+    "va": 7313120,
+    "cell": 9424276,
+    "slot": 9456304,
+    "loader_store": 7264160,
+    "export_name_va": 7273208,
+    "export_name": "SteamUser_EndAuthSession",
+    "registration": "procedure SteamwrapEndAuthSession(const steamid: pointer)"
+  },
+  {
+    "va": 7313160,
+    "cell": 9421952,
+    "slot": 9456308,
+    "loader_store": 7264175,
+    "export_name_va": 7273236,
+    "export_name": "SteamUser_CancelAuthTicket",
+    "registration": "procedure SteamwrapCancelAuthTicket(authticket: integer)"
+  },
+  {
+    "va": 7313192,
+    "cell": 9421108,
+    "slot": 9456312,
+    "loader_store": 7264190,
+    "export_name_va": 7273264,
+    "export_name": "SteamUser_UserHasLicenseForApp",
+    "registration": "function SteamwrapUserHasLicenseForApp(const steamid: pointer; appid: integer): integer"
+  },
+  {
+    "va": 7313240,
+    "cell": 9420332,
+    "slot": 9456316,
+    "loader_store": 7264205,
+    "export_name_va": 7273296,
+    "export_name": "SteamUser_IsBehindNAT",
+    "registration": "function SteamwrapIsBehindNAT: boolean"
+  },
+  {
+    "va": 7313264,
+    "cell": 9420732,
+    "slot": 9456320,
+    "loader_store": 7264220,
+    "export_name_va": 7273320,
+    "export_name": "SteamUser_AdvertiseGame",
+    "registration": "procedure SteamwrapAdvertiseGame(steamidgameserver: pointer; ipserver: integer; portserver: integer)"
+  },
+  {
+    "va": 7313312,
+    "cell": 9419328,
+    "slot": 9456324,
+    "loader_store": 7264235,
+    "export_name_va": 7273344,
+    "export_name": "SteamUser_RequestEncryptedAppTicket",
+    "registration": "procedure SteamwrapRequestEncryptedAppTicket(var datatoinclude: pointer; cdatatoinclude: integer; var steamapicall: pointer)"
+  },
+  {
+    "va": 7313472,
+    "cell": 9423240,
+    "slot": 9456336,
+    "loader_store": 7264280,
+    "export_name_va": 7273440,
+    "export_name": "SteamUser_GetPlayerSteamLevel",
+    "registration": "function SteamwrapGetPlayerSteamLevel: integer"
+  },
+  {
+    "va": 7313496,
+    "cell": 9423144,
+    "slot": 9456476,
+    "loader_store": 7264805,
+    "export_name_va": 7274508,
+    "export_name": "SteamUserStats_RequestCurrentStats",
+    "registration": "function SteamwrapRequestCurrentStats: boolean"
+  },
+  {
+    "va": 7313520,
+    "cell": 9420992,
+    "slot": 9456480,
+    "loader_store": 7264820,
+    "export_name_va": 7274544,
+    "export_name": "SteamUserStats_GetStatInt32",
+    "registration": "function SteamwrapGetStatInt32(name: string; var data: integer): boolean"
+  },
+  {
+    "va": 7313624,
+    "cell": 9423140,
+    "slot": 9456484,
+    "loader_store": 7264835,
+    "export_name_va": 7274572,
+    "export_name": "SteamUserStats_GetStatFloat",
+    "registration": "function SteamwrapGetStatFloat(name: string; var data: float): boolean"
+  },
+  {
+    "va": 7313728,
+    "cell": 9423792,
+    "slot": 9456488,
+    "loader_store": 7264850,
+    "export_name_va": 7274600,
+    "export_name": "SteamUserStats_SetStatInt32",
+    "registration": "function SteamwrapSetStatInt32(name: string; data: integer): boolean"
+  },
+  {
+    "va": 7313832,
+    "cell": 9420656,
+    "slot": 9456492,
+    "loader_store": 7264865,
+    "export_name_va": 7274628,
+    "export_name": "SteamUserStats_SetStatFloat",
+    "registration": "function SteamwrapSetStatFloat(name: string; data: float): boolean"
+  },
+  {
+    "va": 7313936,
+    "cell": 9422572,
+    "slot": 9456496,
+    "loader_store": 7264880,
+    "export_name_va": 7274656,
+    "export_name": "SteamUserStats_UpdateAvgRateStat",
+    "registration": "function SteamwrapUpdateAvgRateStat(name: string; countthissession, sessionlength: float): boolean"
+  },
+  {
+    "va": 7314048,
+    "cell": 9423924,
+    "slot": 9456500,
+    "loader_store": 7264895,
+    "export_name_va": 7274692,
+    "export_name": "SteamUserStats_GetAchievement",
+    "registration": "function SteamwrapGetAchievement(name: string; var achieved: boolean): boolean"
+  },
+  {
+    "va": 7314152,
+    "cell": 9421404,
+    "slot": 9456504,
+    "loader_store": 7264910,
+    "export_name_va": 7274724,
+    "export_name": "SteamUserStats_SetAchievement",
+    "registration": "function SteamwrapSetAchievement(name: string): boolean"
+  },
+  {
+    "va": 7314252,
+    "cell": 9420652,
+    "slot": 9456508,
+    "loader_store": 7264925,
+    "export_name_va": 7274756,
+    "export_name": "SteamUserStats_ClearAchievement",
+    "registration": "function SteamwrapClearAchievement(name: string): boolean"
+  },
+  {
+    "va": 7314352,
+    "cell": 9424336,
+    "slot": 9456512,
+    "loader_store": 7264940,
+    "export_name_va": 7274788,
+    "export_name": "SteamUserStats_GetAchievementAndUnlockTime",
+    "registration": "function SteamwrapGetAchievementAndUnlockTime(name: string; var achieved: boolean; var unlocktime: integer): boolean"
+  },
+  {
+    "va": 7314460,
+    "cell": 9420104,
+    "slot": 9456516,
+    "loader_store": 7264955,
+    "export_name_va": 7274832,
+    "export_name": "SteamUserStats_StoreStats",
+    "registration": "function SteamwrapStoreStats: boolean"
+  },
+  {
+    "va": 7314484,
+    "cell": 9422004,
+    "slot": 9456520,
+    "loader_store": 7264970,
+    "export_name_va": 7274860,
+    "export_name": "SteamUserStats_GetAchievementIcon",
+    "registration": "function SteamwrapGetAchievementIcon(name: string): integer"
+  },
+  {
+    "va": 7314584,
+    "cell": 9423760,
+    "slot": 9456524,
+    "loader_store": 7264985,
+    "export_name_va": 7274896,
+    "export_name": "SteamUserStats_GetAchievementDisplayAttribute",
+    "registration": "function SteamwrapGetAchievementDisplayAttribute(name, key: string): string"
+  },
+  {
+    "va": 7314720,
+    "cell": 9424320,
+    "slot": 9456528,
+    "loader_store": 7265000,
+    "export_name_va": 7274944,
+    "export_name": "SteamUserStats_IndicateAchievementProgress",
+    "registration": "function SteamwrapIndicateAchievementProgress(name: string; curprogress, maxprogress: integer): boolean"
+  },
+  {
+    "va": 7314828,
+    "cell": 9421560,
+    "slot": 9456532,
+    "loader_store": 7265015,
+    "export_name_va": 7274988,
+    "export_name": "SteamUserStats_GetNumAchievements",
+    "registration": "function SteamwrapGetNumAchievements: integer"
+  },
+  {
+    "va": 7314852,
+    "cell": 9422824,
+    "slot": 9456536,
+    "loader_store": 7265030,
+    "export_name_va": 7275024,
+    "export_name": "SteamUserStats_GetAchievementName",
+    "registration": "function SteamwrapGetAchievementName(achievement: integer): string"
+  },
+  {
+    "va": 7314980,
+    "cell": 9420144,
+    "slot": 9456544,
+    "loader_store": 7265060,
+    "export_name_va": 7275092,
+    "export_name": "SteamUserStats_GetUserStatInt32",
+    "registration": "function SteamwrapGetUserStatInt32(const steamiduser: pointer; name: string; var data: integer): boolean"
+  },
+  {
+    "va": 7315100,
+    "cell": 9422248,
+    "slot": 9456548,
+    "loader_store": 7265075,
+    "export_name_va": 7275124,
+    "export_name": "SteamUserStats_GetUserStatFloat",
+    "registration": "function SteamwrapGetUserStatFloat(const steamiduser: pointer; name: string; var data: float): boolean"
+  },
+  {
+    "va": 7315220,
+    "cell": 9423020,
+    "slot": 9456552,
+    "loader_store": 7265090,
+    "export_name_va": 7275156,
+    "export_name": "SteamUserStats_GetUserAchievement",
+    "registration": "function SteamwrapGetUserAchievement(const steamiduser: pointer; name: string; var achieved: boolean): boolean"
+  },
+  {
+    "va": 7315340,
+    "cell": 9423424,
+    "slot": 9456556,
+    "loader_store": 7265105,
+    "export_name_va": 7275192,
+    "export_name": "SteamUserStats_GetUserAchievementAndUnlockTime",
+    "registration": "function SteamwrapGetUserAchievementAndUnlockTime(const steamiduser: pointer; name: string; var achieved: boolean; var unlocktime: integer): boolean"
+  },
+  {
+    "va": 7315500,
+    "cell": 9422412,
+    "slot": 9456564,
+    "loader_store": 7265135,
+    "export_name_va": 7275272,
+    "export_name": "SteamUserStats_FindOrCreateLeaderboard",
+    "registration": "procedure SteamwrapFindOrCreateLeaderboard(leaderboardname: string; leaderboardsortmethod: integer; leaderboarddisplaytype: integer; var steamapicall: pointer)"
+  },
+  {
+    "va": 7315628,
+    "cell": 9421052,
+    "slot": 9456568,
+    "loader_store": 7265150,
+    "export_name_va": 7275312,
+    "export_name": "SteamUserStats_FindLeaderboard",
+    "registration": "procedure SteamwrapFindLeaderboard(leaderboardname: string; var steamapicall: pointer)"
+  },
+  {
+    "va": 7315744,
+    "cell": 9420252,
+    "slot": 9456572,
+    "loader_store": 7265165,
+    "export_name_va": 7275344,
+    "export_name": "SteamUserStats_GetLeaderboardName",
+    "registration": "function SteamwrapGetLeaderboardName(const steamleaderboard: pointer): string"
+  },
+  {
+    "va": 7315820,
+    "cell": 9419280,
+    "slot": 9456576,
+    "loader_store": 7265180,
+    "export_name_va": 7275380,
+    "export_name": "SteamUserStats_GetLeaderboardEntryCount",
+    "registration": "function SteamwrapGetLeaderboardEntryCount(const steamleaderboard: pointer): integer"
+  },
+  {
+    "va": 7315872,
+    "cell": 9424164,
+    "slot": 9456580,
+    "loader_store": 7265195,
+    "export_name_va": 7275420,
+    "export_name": "SteamUserStats_GetLeaderboardSortMethod",
+    "registration": "function SteamwrapGetLeaderboardSortMethod(const steamleaderboard: pointer): integer"
+  },
+  {
+    "va": 7315928,
+    "cell": 9421964,
+    "slot": 9456584,
+    "loader_store": 7265210,
+    "export_name_va": 7275460,
+    "export_name": "SteamUserStats_GetLeaderboardDisplayType",
+    "registration": "function SteamwrapGetLeaderboardDisplayType(const steamleaderboard: pointer): integer"
+  },
+  {
+    "va": 7316152,
+    "cell": 9422568,
+    "slot": 9456596,
+    "loader_store": 7265255,
+    "export_name_va": 7275600,
+    "export_name": "SteamUserStats_GetDownloadedLeaderboardEntry",
+    "registration": "function SteamwrapGetDownloadedLeaderboardEntry(const steamleaderboardentries: pointer; index: integer; var leaderboardentry: pointer; var details: integer; detailsmax: integer): boolean"
+  },
+  {
+    "va": 7316416,
+    "cell": 9421788,
+    "slot": 9456608,
+    "loader_store": 7265300,
+    "export_name_va": 7275724,
+    "export_name": "SteamUserStats_GetNumberOfCurrentPlayers",
+    "registration": "procedure SteamwrapGetNumberOfCurrentPlayers(var steamapicall: pointer)"
+  },
+  {
+    "va": 7316472,
+    "cell": 9421272,
+    "slot": 9456612,
+    "loader_store": 7265315,
+    "export_name_va": 7275768,
+    "export_name": "SteamUserStats_RequestGlobalAchievementPercentages",
+    "registration": "procedure SteamwrapRequestGlobalAchievementPercentages(var steamapicall: pointer)"
+  },
+  {
+    "va": 7316528,
+    "cell": 9423808,
+    "slot": 9456616,
+    "loader_store": 7265330,
+    "export_name_va": 7275820,
+    "export_name": "SteamUserStats_GetMostAchievedAchievementInfo",
+    "registration": "function SteamwrapGetMostAchievedAchievementInfo(var name: string; namebuflen: integer; var percent: float; var achieved: boolean): integer"
+  },
+  {
+    "va": 7316600,
+    "cell": 9421752,
+    "slot": 9456624,
+    "loader_store": 7265360,
+    "export_name_va": 7275920,
+    "export_name": "SteamUserStats_GetAchievementAchievedPercent",
+    "registration": "function SteamwrapGetAchievementAchievedPercent(name: string; var percent: float): boolean"
+  },
+  {
+    "va": 7316704,
+    "cell": 9422060,
+    "slot": 9456628,
+    "loader_store": 7265375,
+    "export_name_va": 7275968,
+    "export_name": "SteamUserStats_RequestGlobalStats",
+    "registration": "procedure SteamwrapRequestGlobalStats(historydays: integer; var steamapicall: pointer)"
+  },
+  {
+    "va": 7316764,
+    "cell": 9422468,
+    "slot": 9456632,
+    "loader_store": 7265390,
+    "export_name_va": 7276004,
+    "export_name": "SteamUserStats_GetGlobalStatInt64",
+    "registration": "function SteamwrapGetGlobalStatInt64(statname: string; var data: pointer): boolean"
+  },
+  {
+    "va": 7316888,
+    "cell": 9424088,
+    "slot": 9456636,
+    "loader_store": 7265405,
+    "export_name_va": 7276040,
+    "export_name": "SteamUserStats_GetGlobalStatDouble",
+    "registration": "function SteamwrapGetGlobalStatDouble(statname: string; var data: pointer): boolean"
+  },
+  {
+    "va": 7317012,
+    "cell": 9419552,
+    "slot": 9456640,
+    "loader_store": 7265420,
+    "export_name_va": 7276076,
+    "export_name": "SteamUserStats_GetGlobalStatHistoryInt64",
+    "registration": "function SteamwrapGetGlobalStatHistoryInt64(statname: string; var data: pointer; cdata: integer): integer"
+  },
+  {
+    "va": 7317140,
+    "cell": 9421092,
+    "slot": 9456644,
+    "loader_store": 7265435,
+    "export_name_va": 7276120,
+    "export_name": "SteamUserStats_GetGlobalStatHistoryDouble",
+    "registration": "function SteamwrapGetGlobalStatHistoryDouble(statname: string; var data: pointer; cdata: integer): integer"
+  },
+  {
+    "va": 7317268,
+    "cell": 9419344,
+    "slot": 9457576,
+    "loader_store": 7268930,
+    "export_name_va": 7284528,
+    "export_name": "SteamFriends_GetPersonaName",
+    "registration": "function SteamwrapFriendsGetPersonaName: string"
+  },
+  {
+    "va": 7317320,
+    "cell": 9422084,
+    "slot": 9457580,
+    "loader_store": 7268945,
+    "export_name_va": 7284556,
+    "export_name": "SteamFriends_SetPersonaName",
+    "registration": "function SteamwrapFriendsSetPersonaName(var name: string): integer"
+  },
+  {
+    "va": 7317360,
+    "cell": 9421188,
+    "slot": 9457584,
+    "loader_store": 7268960,
+    "export_name_va": 7284584,
+    "export_name": "SteamFriends_GetPersonaState",
+    "registration": "function SteamwrapFriendsGetPersonaState: integer"
+  },
+  {
+    "va": 7317420,
+    "cell": 9422516,
+    "slot": 9457592,
+    "loader_store": 7268990,
+    "export_name_va": 7284644,
+    "export_name": "SteamFriends_GetFriendByIndex",
+    "registration": "procedure SteamwrapFriendsGetFriendByIndex(friendindex, friendflags: integer; var steamid: pointer)"
+  },
+  {
+    "va": 7317504,
+    "cell": 9421568,
+    "slot": 9457596,
+    "loader_store": 7269005,
+    "export_name_va": 7284676,
+    "export_name": "SteamFriends_GetFriendRelationship",
+    "registration": "function SteamwrapFriendsGetFriendRelationship(const friendid: pointer): integer"
+  },
+  {
+    "va": 7317556,
+    "cell": 9421120,
+    "slot": 9457600,
+    "loader_store": 7269020,
+    "export_name_va": 7284712,
+    "export_name": "SteamFriends_GetFriendPersonaState",
+    "registration": "function SteamwrapFriendsGetFriendPersonaState(const friendid: pointer): integer"
+  },
+  {
+    "va": 7317608,
+    "cell": 9419320,
+    "slot": 9457604,
+    "loader_store": 7269035,
+    "export_name_va": 7284748,
+    "export_name": "SteamFriends_GetFriendPersonaName",
+    "registration": "function SteamwrapFriendsGetFriendPersonaName(const friendid: pointer): string"
+  },
+  {
+    "va": 7317684,
+    "cell": 9423360,
+    "slot": 9457608,
+    "loader_store": 7269050,
+    "export_name_va": 7284784,
+    "export_name": "SteamFriends_GetFriendGamePlayed",
+    "registration": "function SteamwrapFriendsGetFriendGamePlayed(const friendid: pointer; var friendgameinfo: pointer): boolean"
+  },
+  {
+    "va": 7317760,
+    "cell": 9421504,
+    "slot": 9457612,
+    "loader_store": 7269065,
+    "export_name_va": 7284820,
+    "export_name": "SteamFriends_GetFriendPersonaNameHistory",
+    "registration": "function SteamwrapFriendsGetFriendPersonaNameHistory(const friendid: pointer; personanamenum: integer): string"
+  },
+  {
+    "va": 7317840,
+    "cell": 9424392,
+    "slot": 9457616,
+    "loader_store": 7269080,
+    "export_name_va": 7284864,
+    "export_name": "SteamFriends_GetPlayerNickname",
+    "registration": "function SteamwrapFriendsGetPlayerNickname(const playerid: pointer): string"
+  },
+  {
+    "va": 7317916,
+    "cell": 9424240,
+    "slot": 9457620,
+    "loader_store": 7269095,
+    "export_name_va": 7284896,
+    "export_name": "SteamFriends_HasFriend",
+    "registration": "function SteamwrapFriendsHasFriend(const friendid: pointer; friendflags: integer): boolean"
+  },
+  {
+    "va": 7317972,
+    "cell": 9421832,
+    "slot": 9457844,
+    "loader_store": 7269935,
+    "export_name_va": 7286860,
+    "export_name": "SteamApps_IsSubscribed",
+    "registration": "function SteamwrapIsSubscribed: boolean"
+  },
+  {
+    "va": 7317996,
+    "cell": 9421784,
+    "slot": 9457848,
+    "loader_store": 7269950,
+    "export_name_va": 7286884,
+    "export_name": "SteamApps_IsLowViolence",
+    "registration": "function SteamwrapIsLowViolence: boolean"
+  },
+  {
+    "va": 7318020,
+    "cell": 9422820,
+    "slot": 9457852,
+    "loader_store": 7269965,
+    "export_name_va": 7286908,
+    "export_name": "SteamApps_IsCybercafe",
+    "registration": "function SteamwrapIsCybercafe: boolean"
+  },
+  {
+    "va": 7318044,
+    "cell": 9419588,
+    "slot": 9457856,
+    "loader_store": 7269980,
+    "export_name_va": 7286932,
+    "export_name": "SteamApps_IsVACBanned",
+    "registration": "function SteamwrapIsVACBanned: boolean"
+  },
+  {
+    "va": 7318068,
+    "cell": 9424116,
+    "slot": 9457860,
+    "loader_store": 7269995,
+    "export_name_va": 7286956,
+    "export_name": "SteamApps_GetCurrentGameLanguage",
+    "registration": "function SteamwrapGetCurrentGameLanguage: string"
+  },
+  {
+    "va": 7318120,
+    "cell": 9421592,
+    "slot": 9457864,
+    "loader_store": 7270010,
+    "export_name_va": 7286992,
+    "export_name": "SteamApps_GetAvailableGameLanguages",
+    "registration": "function SteamwrapGetAvailableGameLanguages: string"
+  },
+  {
+    "va": 7318280,
+    "cell": 9421048,
+    "slot": 9457880,
+    "loader_store": 7270070,
+    "export_name_va": 7287124,
+    "export_name": "SteamApps_IsSubscribedFromFreeWeekend",
+    "registration": "function SteamwrapIsSubscribedFromFreeWeekend: boolean"
+  },
+  {
+    "va": 7318304,
+    "cell": 9422964,
+    "slot": 9457884,
+    "loader_store": 7270085,
+    "export_name_va": 7287164,
+    "export_name": "SteamApps_GetDLCCount",
+    "registration": "function SteamwrapGetDLCCount: integer"
+  },
+  {
+    "va": 7318328,
+    "cell": 9423040,
+    "slot": 9457888,
+    "loader_store": 7270100,
+    "export_name_va": 7287188,
+    "export_name": "SteamApps_GetDLCDataByIndex",
+    "registration": "function SteamwrapGetDLCDataByIndex(idlc: integer; var appid: integer; var isavailable: boolean; var name: string; namepbuffersize: integer): boolean"
+  },
+  {
+    "va": 7318468,
+    "cell": 9422640,
+    "slot": 9457900,
+    "loader_store": 7270145,
+    "export_name_va": 7287264,
+    "export_name": "SteamApps_RequestAppProofOfPurchaseKey",
+    "registration": "procedure SteamwrapRequestAppProofOfPurchaseKey(appid: integer)"
+  },
+  {
+    "va": 7318500,
+    "cell": 9421088,
+    "slot": 9457904,
+    "loader_store": 7270160,
+    "export_name_va": 7287304,
+    "export_name": "SteamApps_GetCurrentBetaName",
+    "registration": "function SteamwrapGetCurrentBetaName(var name: string; namepbuffersize: integer): boolean"
+  },
+  {
+    "va": 7318648,
+    "cell": 9423312,
+    "slot": 9457916,
+    "loader_store": 7270205,
+    "export_name_va": 7287400,
+    "export_name": "SteamApps_GetAppInstallDir",
+    "registration": "function SteamwrapGetAppInstallDir(appid: integer; var folder: string; folderpbuffersize: integer): integer"
+  },
+  {
+    "va": 7318752,
+    "cell": 9419432,
+    "slot": 9457924,
+    "loader_store": 7270235,
+    "export_name_va": 7287456,
+    "export_name": "SteamApps_GetAppOwner",
+    "registration": "procedure SteamwrapGetAppOwner(var steamid: pointer)"
+  },
+  {
+    "va": 7318824,
+    "cell": 9422108,
+    "slot": 9457928,
+    "loader_store": 7270250,
+    "export_name_va": 7287480,
+    "export_name": "SteamApps_GetLaunchQueryParam",
+    "registration": "function SteamwrapGetLaunchQueryParam(var key: string): string"
+  },
+  {
+    "va": 7318884,
+    "cell": 9422564,
+    "slot": 9457932,
+    "loader_store": 7270265,
+    "export_name_va": 7287512,
+    "export_name": "SteamAppList_GetNumInstalledApps",
+    "registration": "function SteamwrapAppListGetNumInstalledApps: integer"
+  },
+  {
+    "va": 7318952,
+    "cell": 9421684,
+    "slot": 9457940,
+    "loader_store": 7270295,
+    "export_name_va": 7287580,
+    "export_name": "SteamAppList_GetAppName",
+    "registration": "function SteamwrapAppListGetAppName(nappid: integer; var name: string; namemax: integer): integer"
+  },
+  {
+    "va": 7319020,
+    "cell": 9421344,
+    "slot": 9457944,
+    "loader_store": 7270310,
+    "export_name_va": 7287604,
+    "export_name": "SteamAppList_GetAppInstallDir",
+    "registration": "function SteamwrapAppListGetAppInstallDir(nappid: integer; var directory: string; namemax: integer): integer"
+  }
+]
