@@ -296,6 +296,7 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json": "decomp/experiments/game-template-bodies-7-20261123/verify.py",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json": "decomp/experiments/game-template-bodies-8-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json": "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/verify.py",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json": "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamDispatch-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/verify.py",
@@ -1280,6 +1281,7 @@
     "decomp/experiments/game-template-bodies-7-20261123/proof.json",
     "decomp/experiments/game-template-bodies-8-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamEventRecords-20261124/proof.json",
@@ -117568,6 +117570,20 @@
         ]
       ],
       "va": 5383820
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          5383880,
+          5388433
+        ]
+      ],
+      "va": 5383880
     },
     {
       "indexed_ranges": [
@@ -368241,10 +368257,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 54.70530064478934,
-    "full_proved_bytes": 1998653,
+    "full_proved_bytes": 2003206,
     "indexed_bytes": 1639659,
-    "outside_index_bytes": 358994,
-    "unique_bodies": 20207,
+    "outside_index_bytes": 363547,
+    "unique_bodies": 20208,
     "unique_indexed_bodies": 16463
   }
 }
