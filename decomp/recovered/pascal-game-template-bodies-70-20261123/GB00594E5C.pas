@@ -1,0 +1,100 @@
+unit GB00594E5C;
+interface
+type
+TP00594E5C = class(TObject)
+  Pad0: array[0..7] of Byte;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure Assign(Source: TObject); virtual;
+end;
+TC00594480 = class(TP00594E5C)
+  FC: AnsiString;
+  F10: AnsiString;
+  F14: Integer;
+  F18: Integer;
+  F1C: Integer;
+  F20: Byte;
+  F21: Byte;
+  F22: Byte;
+  F23: Byte;
+  F24: Byte;
+  F28: Integer;
+  F2C: Integer;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Integer;
+  F54: Integer;
+  F58: Integer;
+  F5C: Byte;
+  F5E: Word;
+  F60: Word;
+  F62: Word;
+  F64: Word;
+  F68: Integer;
+  F6C: Integer;
+  F70: Integer;
+  F74: TP00594E5C;
+  F78: Integer;
+  F7C: Integer;
+  F80: Integer;
+  procedure dep_00595074(V: Integer);
+  procedure Assign(Source: TObject); override;
+end;
+implementation
+procedure TP00594E5C.V0;
+begin end;
+procedure TP00594E5C.V1;
+begin end;
+procedure TP00594E5C.Assign(Source: TObject);
+begin end;
+procedure TC00594480.dep_00595074(V: Integer);
+begin end;
+procedure TC00594480.Assign(Source: TObject);
+begin
+  inherited Assign(Source);
+  if Source is TC00594480 then
+    with TC00594480(Source) do begin
+      Self.FC := FC;
+      Self.F10 := F10;
+      Self.F14 := F14;
+      Self.F18 := F18;
+      Self.F1C := F1C;
+      Self.F20 := F20;
+      Self.F21 := F21;
+      Self.F22 := F22;
+      Self.F23 := F23;
+      Self.F24 := F24;
+      Self.F28 := F28;
+      Self.F2C := F2C;
+      Self.F30 := F30;
+      Self.F34 := F34;
+      Self.F38 := F38;
+      Self.F3C := F3C;
+      Self.F40 := F40;
+      Self.F44 := F44;
+      Self.F48 := F48;
+      Self.F4C := F4C;
+      Self.F50 := F50;
+      Self.F54 := F54;
+      Self.F58 := F58;
+      Self.F5C := F5C;
+      Self.F5E := F5E;
+      Self.F60 := F60;
+      Self.F62 := F62;
+      Self.F64 := F64;
+      Self.F68 := F68;
+      Self.dep_00595074(F6C);
+      Self.F78 := F78;
+      Self.F7C := F7C;
+      Self.F80 := F80;
+      Self.F70 := F70;
+      Self.F74.Assign(Source);
+    end;
+end;
+end.

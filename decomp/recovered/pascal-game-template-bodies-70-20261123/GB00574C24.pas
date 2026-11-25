@@ -1,0 +1,95 @@
+unit GB00574C24;
+{$G+}
+interface
+uses GC00574C24;
+type
+TS8 = set of 0..7;
+TD00574944 = class(TObject) constructor dep_00574944; end; TD00574944C = class of TD00574944;
+TP00574C24 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14(P0: Integer); virtual;
+  constructor Create;
+end;
+TV00574C24 = class(TP00574C24)
+  Pad0: array[0..55] of Byte;
+  F3C: TS8;
+  Pad1: array[0..166] of Byte;
+  FE4: TD00574944;
+  FE8: Integer;
+  FEC: Integer;
+  FF0: Integer;
+  FF4: Integer;
+  FF8: Boolean;
+  FFC: Single;
+  F100: Single;
+  F104: Single;
+  F108: Single;
+  F10C: Single;
+  F110: Single;
+  F114: Single;
+  F118: Single;
+  F11C: Single;
+  F120: Single;
+  F124: Single;
+  F128: TVec;
+  constructor Create;
+end;
+var dep_00574390: TD00574944C;
+implementation
+constructor TD00574944.dep_00574944;
+begin end;
+procedure TP00574C24.V0; begin end;
+procedure TP00574C24.V1; begin end;
+procedure TP00574C24.V2; begin end;
+procedure TP00574C24.V3; begin end;
+procedure TP00574C24.V4; begin end;
+procedure TP00574C24.V5; begin end;
+procedure TP00574C24.V6; begin end;
+procedure TP00574C24.V7; begin end;
+procedure TP00574C24.V8; begin end;
+procedure TP00574C24.V9; begin end;
+procedure TP00574C24.V10; begin end;
+procedure TP00574C24.V11; begin end;
+procedure TP00574C24.V12; begin end;
+procedure TP00574C24.V13; begin end;
+procedure TP00574C24.V14(P0: Integer); begin end;
+constructor TP00574C24.Create;
+begin end;
+constructor TV00574C24.Create;
+begin
+  inherited Create;
+  F3C := F3C + [0];
+  V14(0);
+  FE8 := 0;
+  FEC := 0;
+  FE4 := dep_00574390.dep_00574944;
+  FF0 := 0;
+  FF4 := 0;
+  FF8 := False;
+  FFC := 0;
+  F100 := 0;
+  F104 := 2.0;
+  F108 := 1.3;
+  F10C := 0;
+  F110 := 1.3;
+  F114 := 0;
+  F118 := 2.0;
+  F11C := 0;
+  F120 := 0;
+  F124 := 0;
+  F128 := dep_008F4A98;
+end;
+end.

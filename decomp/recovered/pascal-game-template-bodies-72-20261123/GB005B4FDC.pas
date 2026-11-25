@@ -1,0 +1,123 @@
+unit GB005B4FDC;
+interface
+type
+TEv = procedure(Sender: TObject) of object;
+TD0089DD0C = class(TObject) constructor dep_0089DD0C; end; TD0089DD0CC = class of TD0089DD0C;
+TD005B2BB8 = class(TObject)
+  Pad0: array[0..$98-5] of Byte;
+  F98: TEv;
+  constructor dep_005B2BB8(AOwner: TObject);
+end; TD005B2BB8C = class of TD005B2BB8;
+TD005B2650 = class(TObject) constructor dep_005B2650(AOwner: TObject); end; TD005B2650C = class of TD005B2650;
+TD005AD72C = class(TObject)
+  constructor dep_005AD72C(AOwner: TObject);
+  procedure dep_005AD70C(E: TEv);
+end; TD005AD72CC = class of TD005AD72C;
+TD005AD394 = class(TObject)
+  Pad0: array[0..$88-5] of Byte;
+  F88: TEv;
+  constructor dep_005AD394(AOwner: TObject);
+end; TD005AD394C = class of TD005AD394;
+TD008958C4 = class(TObject) constructor dep_008958C4(AOwner: TObject); end; TD008958C4C = class of TD008958C4;
+TD005BB228 = class(TObject) constructor dep_005BB228; end; TD005BB228C = class of TD005BB228;
+TW20 = class(TObject)
+  Pad0: array[0..$10-5] of Byte;
+  F10: Integer;
+end;
+TW24 = class(TObject)
+  Pad0: array[0..$10-5] of Byte;
+  F10: AnsiString;
+  Pad1: array[0..$1C-$14-1] of Byte;
+  F1C: Integer;
+end;
+TV005B4FDC = class(TObject)
+  F4: TD005AD72C;
+  F8: TD005AD394;
+  FC: TD005B2BB8;
+  F10: TD005B2650;
+  F14: TD0089DD0C;
+  F18: TD0089DD0C;
+  F1C: Boolean;
+  F20: TW20;
+  F24: TW24;
+  Pad0: array[0..$70-$28-1] of Byte;
+  F70: TObject;
+  F74: TD008958C4;
+  Pad1: array[0..$C4-$78-1] of Byte;
+  FC4: TD005BB228;
+  FC8: Boolean;
+  FC9: Boolean;
+  FCC: Integer;
+  FD0: Integer;
+  FD4: Boolean;
+  FD8: Integer;
+  FDC: Integer;
+  FE0: Integer;
+  procedure V0; virtual; procedure V1; virtual; procedure V2; virtual; procedure V3; virtual;
+  procedure V4; virtual; procedure V5; virtual; procedure V6; virtual; procedure V7; virtual;
+  procedure V8; virtual; procedure V9; virtual; procedure V10; virtual;
+  function V11: TW20; virtual;
+  function V12: TW24; virtual;
+  procedure dep_005B7278(I: Integer);
+  procedure dep_005B7298(I: Integer);
+  procedure dep_005BA80C(Sender: TObject);
+  procedure dep_005B72EC(Sender: TObject);
+  constructor Create(AOwner: TObject);
+end;
+var dep_0089D1DC: TD0089DD0CC; dep_005B2998: TD005B2BB8C; dep_005B3078: TD005B2650C; dep_005AAA70: TD005AD72CC;
+  dep_005AA720: TD005AD394C; dep_00894DBC: TD008958C4C; dep_005B4C48: TD005BB228C;
+function dep_005A3D98: Integer;
+function dep_005A3DA0: AnsiString;
+implementation
+constructor TD0089DD0C.dep_0089DD0C; begin end;
+constructor TD005B2BB8.dep_005B2BB8(AOwner: TObject); begin end;
+constructor TD005B2650.dep_005B2650(AOwner: TObject); begin end;
+constructor TD005AD72C.dep_005AD72C(AOwner: TObject); begin end;
+procedure TD005AD72C.dep_005AD70C(E: TEv); begin end;
+constructor TD005AD394.dep_005AD394(AOwner: TObject); begin end;
+constructor TD008958C4.dep_008958C4(AOwner: TObject); begin end;
+constructor TD005BB228.dep_005BB228; begin end;
+procedure TV005B4FDC.V0; begin end; procedure TV005B4FDC.V1; begin end; procedure TV005B4FDC.V2; begin end;
+procedure TV005B4FDC.V3; begin end; procedure TV005B4FDC.V4; begin end; procedure TV005B4FDC.V5; begin end;
+procedure TV005B4FDC.V6; begin end; procedure TV005B4FDC.V7; begin end; procedure TV005B4FDC.V8; begin end;
+procedure TV005B4FDC.V9; begin end; procedure TV005B4FDC.V10; begin end;
+function TV005B4FDC.V11: TW20; begin Result := nil; end;
+function TV005B4FDC.V12: TW24; begin Result := nil; end;
+procedure TV005B4FDC.dep_005B7278(I: Integer); begin end;
+procedure TV005B4FDC.dep_005B7298(I: Integer); begin end;
+procedure TV005B4FDC.dep_005BA80C(Sender: TObject); begin end;
+procedure TV005B4FDC.dep_005B72EC(Sender: TObject); begin end;
+function dep_005A3D98: Integer; begin Result := 0; end;
+function dep_005A3DA0: AnsiString; begin Result := ''; end;
+constructor TV005B4FDC.Create(AOwner: TObject);
+begin
+  F70 := AOwner;
+  F20 := V11;
+  F24 := V12;
+  F1C := False;
+  F14 := dep_0089D1DC.dep_0089DD0C;
+  F18 := dep_0089D1DC.dep_0089DD0C;
+  FC := dep_005B2998.dep_005B2BB8(nil);
+  F10 := dep_005B3078.dep_005B2650(nil);
+  F4 := dep_005AAA70.dep_005AD72C(nil);
+  F8 := dep_005AA720.dep_005AD394(nil);
+  dep_005B7278($7B23);
+  dep_005B7298($7B24);
+  FC.F98 := dep_005BA80C;
+  F8.F88 := dep_005B72EC;
+  F4.dep_005AD70C(dep_005B72EC);
+  F20.F10 := dep_005A3D98;
+  F24.F1C := dep_005A3D98;
+  F24.F10 := dep_005A3DA0;
+  F74 := dep_00894DBC.dep_008958C4(nil);
+  FC4 := dep_005B4C48.dep_005BB228;
+  FC8 := True;
+  FC9 := False;
+  FCC := 0;
+  FD0 := 0;
+  FD4 := False;
+  FD8 := 0;
+  FDC := 0;
+  FE0 := 0;
+end;
+end.

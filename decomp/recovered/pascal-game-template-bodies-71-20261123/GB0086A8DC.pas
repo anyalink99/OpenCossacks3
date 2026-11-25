@@ -1,0 +1,187 @@
+//sym TV0086A8DC.sub_0086A8DC
+//keep ["TC0086724C"]
+unit GB0086A8DC;
+interface
+type
+TS = set of 0..7;
+TB = class(TObject)
+  Pad0: array[0..95] of Byte;
+  F64: Boolean;
+  Pad1: array[0..82] of Byte;
+  FB8: Integer;
+  FBC: Integer;
+  Pad2: array[0..175] of Byte;
+  F170: TS;
+  procedure V0; virtual;
+procedure V1; virtual;
+procedure V2; virtual;
+procedure V3; virtual;
+procedure V4; virtual;
+procedure V5; virtual;
+procedure V6; virtual;
+procedure V7; virtual;
+procedure V8; virtual;
+procedure V9; virtual;
+procedure V10; virtual;
+procedure V11; virtual;
+procedure V12; virtual;
+procedure V13; virtual;
+procedure V14; virtual;
+procedure V15; virtual;
+procedure V16; virtual;
+procedure V17; virtual;
+procedure V18; virtual;
+procedure V19; virtual;
+procedure V20; virtual;
+procedure V21; virtual;
+procedure V22; virtual;
+procedure V23; virtual;
+procedure V24; virtual;
+procedure V25; virtual;
+procedure V26; virtual;
+procedure V27; virtual;
+procedure V28; virtual;
+procedure V29; virtual;
+procedure V30; virtual;
+procedure V31; virtual;
+procedure V32; virtual;
+procedure V33; virtual;
+procedure V34; virtual;
+procedure V35; virtual;
+procedure V36; virtual;
+procedure V37; virtual;
+procedure V38; virtual;
+procedure V39; virtual;
+procedure V40; virtual;
+procedure V41; virtual;
+procedure V42; virtual;
+procedure V43; virtual;
+procedure V44; virtual;
+procedure V45; virtual;
+procedure V46; virtual;
+procedure V47; virtual;
+procedure V48; virtual;
+procedure V49; virtual;
+procedure V50; virtual;
+procedure V51; virtual;
+procedure V52; virtual;
+procedure V53; virtual;
+procedure V54; virtual;
+procedure V55; virtual;
+procedure V56; virtual;
+procedure V57; virtual;
+procedure V58; virtual;
+procedure V59; virtual;
+  procedure V60(Shift: TS; X, Y: Integer); virtual;
+  procedure V61(Shift: TS; X, Y: Integer); virtual;
+  procedure V62(Shift: TS; X, Y: Integer); virtual;
+  procedure V63; virtual; procedure V64; virtual; procedure V65; virtual; procedure V66; virtual;
+  procedure V67; virtual; procedure V68; virtual; procedure V69; virtual; procedure V70; virtual;
+  procedure V71; virtual; procedure V72; virtual;
+  function V73(A: Integer; Shift: TS; X, Y: Integer): Boolean; virtual;
+end;
+TC0086724C = class(TB)
+end;
+TV0086A8DC = class(TB)
+  function dep_004C9D90: Integer;
+  function dep_004C9D70(I: Integer): TObject;
+  function dep_0086A5B4(X, Y: Integer): Boolean;
+  function sub_0086A8DC(A: Integer; Shift: TS; X, Y: Integer): Boolean;
+end;
+var dep_0090527C: TB; dep_009052A0: Integer; dep_009052A4: Integer; dep_009052A8: ByteBool;
+implementation
+procedure TB.V0; begin end;
+procedure TB.V1; begin end;
+procedure TB.V2; begin end;
+procedure TB.V3; begin end;
+procedure TB.V4; begin end;
+procedure TB.V5; begin end;
+procedure TB.V6; begin end;
+procedure TB.V7; begin end;
+procedure TB.V8; begin end;
+procedure TB.V9; begin end;
+procedure TB.V10; begin end;
+procedure TB.V11; begin end;
+procedure TB.V12; begin end;
+procedure TB.V13; begin end;
+procedure TB.V14; begin end;
+procedure TB.V15; begin end;
+procedure TB.V16; begin end;
+procedure TB.V17; begin end;
+procedure TB.V18; begin end;
+procedure TB.V19; begin end;
+procedure TB.V20; begin end;
+procedure TB.V21; begin end;
+procedure TB.V22; begin end;
+procedure TB.V23; begin end;
+procedure TB.V24; begin end;
+procedure TB.V25; begin end;
+procedure TB.V26; begin end;
+procedure TB.V27; begin end;
+procedure TB.V28; begin end;
+procedure TB.V29; begin end;
+procedure TB.V30; begin end;
+procedure TB.V31; begin end;
+procedure TB.V32; begin end;
+procedure TB.V33; begin end;
+procedure TB.V34; begin end;
+procedure TB.V35; begin end;
+procedure TB.V36; begin end;
+procedure TB.V37; begin end;
+procedure TB.V38; begin end;
+procedure TB.V39; begin end;
+procedure TB.V40; begin end;
+procedure TB.V41; begin end;
+procedure TB.V42; begin end;
+procedure TB.V43; begin end;
+procedure TB.V44; begin end;
+procedure TB.V45; begin end;
+procedure TB.V46; begin end;
+procedure TB.V47; begin end;
+procedure TB.V48; begin end;
+procedure TB.V49; begin end;
+procedure TB.V50; begin end;
+procedure TB.V51; begin end;
+procedure TB.V52; begin end;
+procedure TB.V53; begin end;
+procedure TB.V54; begin end;
+procedure TB.V55; begin end;
+procedure TB.V56; begin end;
+procedure TB.V57; begin end;
+procedure TB.V58; begin end;
+procedure TB.V59; begin end;
+procedure TB.V60(Shift: TS; X, Y: Integer); begin end;
+procedure TB.V61(Shift: TS; X, Y: Integer); begin end;
+procedure TB.V62(Shift: TS; X, Y: Integer); begin end;
+procedure TB.V63; begin end; procedure TB.V64; begin end; procedure TB.V65; begin end; procedure TB.V66; begin end;
+procedure TB.V67; begin end; procedure TB.V68; begin end; procedure TB.V69; begin end; procedure TB.V70; begin end;
+procedure TB.V71; begin end; procedure TB.V72; begin end;
+function TB.V73(A: Integer; Shift: TS; X, Y: Integer): Boolean; begin Result := False; end;
+function TV0086A8DC.dep_004C9D90: Integer; begin Result := 0; end;
+function TV0086A8DC.dep_004C9D70(I: Integer): TObject; begin Result := nil; end;
+function TV0086A8DC.dep_0086A5B4(X, Y: Integer): Boolean; begin Result := False; end;
+function TV0086A8DC.sub_0086A8DC(A: Integer; Shift: TS; X, Y: Integer): Boolean;
+var S2: TS; I: Integer;
+begin
+  Result := F64;
+  if Result then begin
+    S2 := Shift - [0, 1, 2, 6];
+    if (dep_0090527C <> nil) and (S2 <> []) then begin
+      if (3 in dep_0090527C.F170) and dep_009052A8 then begin
+        dep_0090527C.FB8 := X - dep_009052A0;
+        dep_0090527C.FBC := Y - dep_009052A4;
+      end else
+        dep_0090527C.V60(Shift, X, Y);
+      Exit;
+    end;
+    for I := dep_004C9D90 - 1 downto 0 do
+      if (dep_004C9D70(I) is TC0086724C) and TC0086724C(dep_004C9D70(I)).V73(A, Shift, X, Y) then Exit;
+    Result := (0 in F170) and dep_0086A5B4(X, Y);
+    if Result then begin
+      if dep_0090527C <> Self then V61(Shift, X, Y);
+      V60(Shift, X, Y);
+    end else if dep_0090527C = Self then
+      V62(Shift, X, Y);
+  end;
+end;
+end.
