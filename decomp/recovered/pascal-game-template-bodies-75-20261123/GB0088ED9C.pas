@@ -1,0 +1,110 @@
+//binds {"GB0088ED9C.TP0088ED9C.Create": 4212036}
+unit GB0088ED9C;
+{$G+}
+interface
+uses GC0088ED9C;
+type
+TS = set of 0..7;
+TP0088ED9C = class(TObject)
+  constructor Create;
+end;
+TV0088ED9C = class(TP0088ED9C)
+  Pad0: array[0..$B8-5] of Byte;
+  FB8: Boolean;
+  FB9: Boolean;
+  Pad1: array[0..1] of Byte;
+  FBC: Integer;
+  FC0: Integer;
+  FC4: array[0..7] of Integer;
+  FE4: Integer;
+  FE8: array[0..7] of Integer;
+  F108: TS;
+  F109: TS;
+  Pad2: array[0..1] of Byte;
+  F10C: Integer;
+  F110: Integer;
+  F114: Byte;
+  F115: Byte;
+  Pad3: array[0..1] of Byte;
+  F118: Double;
+  F120: Double;
+  F128: Boolean;
+  Pad4: array[0..6] of Byte;
+  F130: Boolean;
+  F131: Boolean;
+  F132: Boolean;
+  F133: Boolean;
+  F134: Single;
+  F138: Integer;
+  F13C: Word;
+  F13E: Boolean;
+  F140: Integer;
+  F144: Integer;
+  F148, F149, F14A, F14B, F14C: Boolean;
+  F150: Integer;
+  F154: Integer;
+  Pad5: array[0..$168-$158-1] of Byte;
+  F168: Single;
+  F16C: Byte;
+  F16D: Boolean;
+  F170: Integer;
+  F174: Integer;
+  F178, F179, F17A: Boolean;
+  F17C: Integer;
+  F180: TR0088ED9C;
+  F190: Single;
+  constructor Create;
+end;
+implementation
+constructor TP0088ED9C.Create; begin end;
+constructor TV0088ED9C.Create;
+var I: Integer;
+begin
+  inherited Create;
+  F109 := [];
+  F108 := [];
+  FE4 := 0;
+  FB8 := True;
+  FC0 := 0;
+  FBC := 0;
+  F10C := -1;
+  FB9 := False;
+  for I := 0 to 7 do begin
+    FE8[I] := 0;
+    FC4[I] := 0;
+  end;
+  F114 := 1;
+  F115 := 2;
+  F118 := 0;
+  F120 := 1;
+  F128 := True;
+  F130 := True;
+  F131 := True;
+  F132 := False;
+  F133 := False;
+  F134 := 1;
+  F138 := 1;
+  F13C := $FFFF;
+  F13E := True;
+  F140 := 0;
+  F144 := 0;
+  F148 := False;
+  F149 := False;
+  F14A := False;
+  F14B := False;
+  F14C := False;
+  F150 := $408;
+  F154 := $1602;
+  F168 := 1;
+  F16C := 3;
+  F16D := True;
+  F170 := -1;
+  F174 := 0;
+  F178 := False;
+  F179 := False;
+  F17A := False;
+  F17C := 0;
+  F180 := dep_008F4B04;
+  F190 := 1;
+end;
+end.
