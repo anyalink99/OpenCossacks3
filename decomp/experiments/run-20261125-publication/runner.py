@@ -50,5 +50,18 @@ def metadata(old, new, old_ledger, ledger):
 
 base.process.p.metadata = metadata
 
+wave2_command = base.process.command
+
+
+def command(args, root, log, timings, phase):
+    # The wave-2 transition test reviews the predecessor state; run it there, plus this batch's checks.
+    if phase == 'tooling_test' and Path(str(args[-1])).as_posix().endswith(wave2.round2.TRANSITION):
+        script = HERE / 'transition_test.py'
+        return base.command([args[0], str(wave2.round2.TEST_SPEED), str(script)], root, log, timings, phase)
+    return wave2_command(args, root, log, timings, phase)
+
+
+base.process.command = command
+
 if __name__ == '__main__':
     base.process.main()

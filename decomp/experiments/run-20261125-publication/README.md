@@ -25,3 +25,11 @@ Neighbour checks that need the inventory or a compiler run separately:
 `linker-alignment-fill-2-20261125/verify.py`, `pascal-operand-relocations-2-20261125/verify.py`,
 `enum-typeinfo-20261125/verify.py` (all passed on 9dd28ba6). Edited images and runtime behavior are
 pending.
+
+The route keeps the wave-2 checks and reviews this batch's change explicitly:
+
+- metadata: chunk rows may change only through the five overlays; peeling them (literals,
+  enumerations, fill batch 2, fill batch 1, relocations) must give exactly the previous rows;
+- [transition_test.py](transition_test.py) replaces the wave-2 transition test: it runs that test
+  unchanged on the predecessor state (overlays peeled, router without the two new lines), then the
+  inventory neighbour checks, the Delphi 7 enumeration compile and the C relocation compile.
