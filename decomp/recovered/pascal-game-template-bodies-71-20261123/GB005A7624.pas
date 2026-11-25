@@ -1,0 +1,117 @@
+//sym TV005A7624.sub_005A7624
+unit GB005A7624;
+interface
+type
+TN = class(TObject)
+  function dep_00896A8C(const Name: AnsiString; Def: Integer): Integer;
+  function dep_00896BAC(const Name, Def: AnsiString): AnsiString;
+end;
+TV005A7624 = class(TObject)
+  Pad0: array[0..611] of Byte;
+  F268: AnsiString;
+  F26C: AnsiString;
+  Pad1: array[0..7] of Byte;
+  F278: Integer;
+  F27C: Char;
+  F280: Integer;
+  F284: AnsiString;
+  procedure V0; virtual;
+procedure V1; virtual;
+procedure V2; virtual;
+procedure V3; virtual;
+procedure V4; virtual;
+procedure V5; virtual;
+procedure V6; virtual;
+procedure V7; virtual;
+procedure V8; virtual;
+procedure V9; virtual;
+procedure V10; virtual;
+procedure V11; virtual;
+procedure V12; virtual;
+procedure V13; virtual;
+procedure V14; virtual;
+procedure V15; virtual;
+procedure V16; virtual;
+procedure V17; virtual;
+procedure V18; virtual;
+procedure V19; virtual;
+procedure V20; virtual;
+procedure V21; virtual;
+procedure V22; virtual;
+procedure V23; virtual;
+procedure V24; virtual;
+procedure V25; virtual;
+procedure V26; virtual;
+procedure V27; virtual;
+procedure V28; virtual;
+procedure V29; virtual;
+procedure V30; virtual;
+procedure V31; virtual;
+procedure V32; virtual;
+procedure V33; virtual;
+  procedure V34; virtual;
+  procedure dep_0086C244(R: TN; Reset: Boolean);
+  procedure sub_005A7624(R: TN; Reset: Boolean);
+end;
+implementation
+procedure TV005A7624.V0; begin end;
+procedure TV005A7624.V1; begin end;
+procedure TV005A7624.V2; begin end;
+procedure TV005A7624.V3; begin end;
+procedure TV005A7624.V4; begin end;
+procedure TV005A7624.V5; begin end;
+procedure TV005A7624.V6; begin end;
+procedure TV005A7624.V7; begin end;
+procedure TV005A7624.V8; begin end;
+procedure TV005A7624.V9; begin end;
+procedure TV005A7624.V10; begin end;
+procedure TV005A7624.V11; begin end;
+procedure TV005A7624.V12; begin end;
+procedure TV005A7624.V13; begin end;
+procedure TV005A7624.V14; begin end;
+procedure TV005A7624.V15; begin end;
+procedure TV005A7624.V16; begin end;
+procedure TV005A7624.V17; begin end;
+procedure TV005A7624.V18; begin end;
+procedure TV005A7624.V19; begin end;
+procedure TV005A7624.V20; begin end;
+procedure TV005A7624.V21; begin end;
+procedure TV005A7624.V22; begin end;
+procedure TV005A7624.V23; begin end;
+procedure TV005A7624.V24; begin end;
+procedure TV005A7624.V25; begin end;
+procedure TV005A7624.V26; begin end;
+procedure TV005A7624.V27; begin end;
+procedure TV005A7624.V28; begin end;
+procedure TV005A7624.V29; begin end;
+procedure TV005A7624.V30; begin end;
+procedure TV005A7624.V31; begin end;
+procedure TV005A7624.V32; begin end;
+procedure TV005A7624.V33; begin end;
+procedure TV005A7624.V34; begin end;
+procedure TV005A7624.dep_0086C244(R: TN; Reset: Boolean); begin end;
+function TN.dep_00896A8C(const Name: AnsiString; Def: Integer): Integer; begin Result := 0; end;
+function TN.dep_00896BAC(const Name, Def: AnsiString): AnsiString; begin Result := ''; end;
+procedure TV005A7624.sub_005A7624(R: TN; Reset: Boolean);
+var S: AnsiString;
+begin
+  if R <> nil then begin
+    V34;
+    if Reset then begin
+      F278 := 0;
+      F27C := '|';
+      F280 := 0;
+      F284 := '';
+    end;
+    F278 := R.dep_00896A8C('SelStart', F278);
+    S := R.dep_00896BAC('EditChar', F27C);
+    if Length(S) > 0 then F27C := S[1];
+    F280 := R.dep_00896A8C('MaxLength', F280);
+    F284 := R.dep_00896BAC('EditFilter', F284);
+    F268 := R.dep_00896BAC('NormalMat', F268);
+    F26C := R.dep_00896BAC('HoverMat', F26C);
+    dep_0086C244(R, Reset);
+    V34;
+  end;
+end;
+end.

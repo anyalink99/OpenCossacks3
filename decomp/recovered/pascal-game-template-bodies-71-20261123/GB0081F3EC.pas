@@ -1,0 +1,100 @@
+unit GB0081F3EC;
+//META {"symbol": "GB0081F3EC.TV0081F3EC.Create", "keep": "@TV0081F3EC.Create"}
+interface
+type
+TVec3 = record X, Y, Z: Single; end;
+TEv = procedure(Sender: TObject) of object;
+TP = class(TObject)
+  Pad0: array[0..$7B] of Byte;
+  F80: TEv;
+  F88: TEv;
+  Pad1: array[0..7] of Byte;
+  F98: TObject;
+end;
+TD0089DD0C = class(TObject)
+  Pad0: array[0..$13] of Byte;
+  F18: Boolean;
+  constructor dep_0089DD0C;
+end;
+TD0089DD0CC = class of TD0089DD0C;
+TV0081F3EC = class(TObject)
+  F4: TObject;
+  F8: TD0089DD0C;
+  FC: TP;
+  F10: Single;
+  F14: Single;
+  F18: Single;
+  F1C: Single;
+  F20: Single;
+  F24: Single;
+  F28: Boolean;
+  Pad0: array[0..2] of Byte;
+  F2C: TD0089DD0C;
+  F30: Boolean;
+  F31: Boolean;
+  F32: Boolean;
+  Pad1: array[0..0] of Byte;
+  F34: TVec3;
+  F40: TVec3;
+  F4C: Single;
+  F50: Single;
+  F54: Single;
+  F58: Single;
+  F5C: Single;
+  F60: Single;
+  Pad2: array[0..$B] of Byte;
+  F70: Single;
+  F74: Single;
+  Pad3: array[0..3] of Byte;
+  F7C: set of 0..7;
+  procedure dep_0081F3DC(Sender: TObject);
+  procedure dep_0081F3E4(Sender: TObject);
+  procedure dep_008202A0;
+  constructor Create(A: TD0089DD0C; P: TP);
+end;
+var dep_0089D1DC: TD0089DD0CC;
+function dep_004A2144(X, Y, Z: Single): TVec3;
+implementation
+constructor TD0089DD0C.dep_0089DD0C; begin end;
+procedure TV0081F3EC.dep_0081F3DC(Sender: TObject); begin end;
+procedure TV0081F3EC.dep_0081F3E4(Sender: TObject); begin end;
+procedure TV0081F3EC.dep_008202A0; begin end;
+function dep_004A2144(X, Y, Z: Single): TVec3; begin Result.X := 0; end;
+constructor TV0081F3EC.Create(A: TD0089DD0C; P: TP);
+begin
+  inherited Create;
+  F4 := A;
+  FC := P;
+  FC.F88 := dep_0081F3DC;
+  FC.F80 := dep_0081F3E4;
+  A := dep_0089D1DC.dep_0089DD0C;
+  F8 := A;
+  A.F18 := False;
+  F10 := 0;
+  F14 := 0;
+  F28 := False;
+  A := dep_0089D1DC.dep_0089DD0C;
+  F2C := A;
+  A.F18 := False;
+  FC.F98 := Self;
+  F30 := False;
+  F31 := False;
+  F32 := False;
+  F34 := dep_004A2144(-0.5, -0.5, -0.5);
+  F40 := dep_004A2144(0.5, 0.5, 0.5);
+  F4C := 1;
+  F50 := 0;
+  F7C := [];
+  F18 := 0;
+  F1C := 0;
+  F20 := 0;
+  F24 := 0;
+  F54 := 0;
+  F58 := 0;
+  F5C := 0;
+  F60 := 0;
+  F70 := 0;
+  F74 := 0;
+  dep_008202A0;
+end;
+end.
