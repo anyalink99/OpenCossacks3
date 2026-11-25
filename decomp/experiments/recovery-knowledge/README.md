@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Для восьми методов TXColorTableInterface компилятор Delphi 7 воспроизводит обе ветви смешивания, если передавать результаты функций-векторов прямо во внешний вызов. Цвет по умолчанию задаётся отношениями байтовых компонентов к 255, а указатель последнего канала лежит по невыровненному смещению $41 в packed view. [Исходник и доказательство](../game-template-bodies-SkyColor-20261125/README.md).
+
 - В CreateAVObject типизированный слот Pointer восстанавливает нативный кадр. Сопоставляйте оба Delphi алиаса GetModuleFileNameA через конкретный операнд и PE import. Четыре TResStringRec определяются по именам SysConst и всем языкам. [Proof](../delphi-sysutils-av-object-20261124/README.md).
 
 - Для версии Forms с раздельной обработкой помощи два колбэка из Delphi InvokeHelp выносятся в DoOnHelp. Принятый доступ к Screen и Application подтверждает их адреса. В HelpContext учитывайте весь finally после старой границы. [Proof](../delphi-stock-forms-help-events-20261124/README.md).
