@@ -75,5 +75,31 @@ def command(args, root, log, timings, phase):
 
 base.process.command = command
 
+# The branch's verifiers pin repository-relative inputs (verify.py included): in inputs-sha256.json,
+# or for the data experiments in proof.json `inputs`. Same contract as session-publication-20261122.
+import json  # noqa: E402
+
+previous_pins = base.legacy.old.pins
+programs = json.loads((HERE / 'proof-inputs.json').read_bytes())
+
+
+def pins(root, script, tracked, checked=None):
+    if script not in programs:
+        return previous_pins(root, script, tracked, checked)
+    inventory = programs[script]
+    base.process.require(inventory in tracked and script in tracked, 'Uncommitted verifier input inventory: ' + script)
+    raw = base.legacy.old.safe_file(root, inventory, checked).read_bytes()
+    entries = json.loads(raw)
+    if inventory.endswith('/proof.json'):
+        entries = entries['inputs']
+    base.process.require(isinstance(entries, dict) and script in entries, 'Missing verifier input: ' + script)
+    for name, digest in entries.items():
+        base.process.require(name in tracked and base.process.sha(base.legacy.old.safe_file(root, name, checked).read_bytes()) == digest,
+                             'Proof pin mismatch: ' + name)
+    return dict(manifest=inventory, sha256=base.process.sha(raw), count=len(entries))
+
+
+base.legacy.old.pins = pins
+
 if __name__ == '__main__':
     base.process.main()
