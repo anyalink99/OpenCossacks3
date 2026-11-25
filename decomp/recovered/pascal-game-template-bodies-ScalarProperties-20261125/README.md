@@ -1,0 +1,3 @@
+# Named scalar properties
+
+These game object and effect methods use case-insensitive lookup, read or assign a named floating-point property on the original object or its child. A method with no source default preserves the original unspecified result for an unknown property. The accepted source describes borrowed views at the observed offsets. No view allocates or frees the game object. Delegated getters retain their native targets. Edit the corresponding Scalar Pascal unit to change its lookup. The full mixed build and source-edit instructions are in CONTRIBUTING.md. Edited execution remains pending.

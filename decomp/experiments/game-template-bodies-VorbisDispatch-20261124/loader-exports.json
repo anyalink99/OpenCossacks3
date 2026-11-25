@@ -1,0 +1,662 @@
+[
+  {
+    "va": 5698888,
+    "ranges": [
+      [
+        5698888,
+        5699794
+      ]
+    ],
+    "lib": "Ogg",
+    "exports": [
+      {
+        "export": "oggpack_writeinit",
+        "literal": 5699796,
+        "store": 5698977,
+        "slot": 9451144
+      },
+      {
+        "export": "oggpack_reset",
+        "literal": 5699816,
+        "store": 5698995,
+        "slot": 9451148
+      },
+      {
+        "export": "oggpack_writeclear",
+        "literal": 5699832,
+        "store": 5699013,
+        "slot": 9451152
+      },
+      {
+        "export": "oggpack_readinit",
+        "literal": 5699852,
+        "store": 5699031,
+        "slot": 9451156
+      },
+      {
+        "export": "oggpack_write",
+        "literal": 5699872,
+        "store": 5699049,
+        "slot": 9451160
+      },
+      {
+        "export": "oggpack_look",
+        "literal": 5699888,
+        "store": 5699067,
+        "slot": 9451164
+      },
+      {
+        "export": "oggpack_look_huff",
+        "literal": 5699904,
+        "store": 5699085,
+        "slot": 9451168
+      },
+      {
+        "export": "oggpack_look1",
+        "literal": 5699924,
+        "store": 5699103,
+        "slot": 9451172
+      },
+      {
+        "export": "oggpack_adv",
+        "literal": 5699940,
+        "store": 5699121,
+        "slot": 9451176
+      },
+      {
+        "export": "oggpack_adv_huff",
+        "literal": 5699952,
+        "store": 5699139,
+        "slot": 9451180
+      },
+      {
+        "export": "oggpack_adv1",
+        "literal": 5699972,
+        "store": 5699157,
+        "slot": 9451184
+      },
+      {
+        "export": "oggpack_read",
+        "literal": 5699988,
+        "store": 5699175,
+        "slot": 9451188
+      },
+      {
+        "export": "oggpack_read1",
+        "literal": 5700004,
+        "store": 5699193,
+        "slot": 9451192
+      },
+      {
+        "export": "oggpack_bytes",
+        "literal": 5700020,
+        "store": 5699211,
+        "slot": 9451196
+      },
+      {
+        "export": "oggpack_bits",
+        "literal": 5700036,
+        "store": 5699229,
+        "slot": 9451200
+      },
+      {
+        "export": "oggpack_get_buffer",
+        "literal": 5700052,
+        "store": 5699247,
+        "slot": 9451204
+      },
+      {
+        "export": "ogg_stream_packetin",
+        "literal": 5700072,
+        "store": 5699265,
+        "slot": 9451208
+      },
+      {
+        "export": "ogg_stream_pageout",
+        "literal": 5700092,
+        "store": 5699283,
+        "slot": 9451212
+      },
+      {
+        "export": "ogg_stream_flush",
+        "literal": 5700112,
+        "store": 5699301,
+        "slot": 9451216
+      },
+      {
+        "export": "ogg_sync_init",
+        "literal": 5700132,
+        "store": 5699319,
+        "slot": 9451220
+      },
+      {
+        "export": "ogg_sync_clear",
+        "literal": 5700148,
+        "store": 5699337,
+        "slot": 9451224
+      },
+      {
+        "export": "ogg_sync_reset",
+        "literal": 5700164,
+        "store": 5699355,
+        "slot": 9451228
+      },
+      {
+        "export": "ogg_sync_destroy",
+        "literal": 5700180,
+        "store": 5699373,
+        "slot": 9451232
+      },
+      {
+        "export": "ogg_sync_buffer",
+        "literal": 5700200,
+        "store": 5699391,
+        "slot": 9451236
+      },
+      {
+        "export": "ogg_sync_wrote",
+        "literal": 5700216,
+        "store": 5699409,
+        "slot": 9451240
+      },
+      {
+        "export": "ogg_sync_pageseek",
+        "literal": 5700232,
+        "store": 5699427,
+        "slot": 9451244
+      },
+      {
+        "export": "ogg_sync_pageout",
+        "literal": 5700252,
+        "store": 5699445,
+        "slot": 9451248
+      },
+      {
+        "export": "ogg_stream_pagein",
+        "literal": 5700272,
+        "store": 5699463,
+        "slot": 9451252
+      },
+      {
+        "export": "ogg_stream_packetout",
+        "literal": 5700292,
+        "store": 5699481,
+        "slot": 9451256
+      },
+      {
+        "export": "ogg_stream_packetpeek",
+        "literal": 5700316,
+        "store": 5699499,
+        "slot": 9451260
+      },
+      {
+        "export": "ogg_stream_init",
+        "literal": 5700340,
+        "store": 5699517,
+        "slot": 9451264
+      },
+      {
+        "export": "ogg_stream_clear",
+        "literal": 5700356,
+        "store": 5699535,
+        "slot": 9451268
+      },
+      {
+        "export": "ogg_stream_reset",
+        "literal": 5700376,
+        "store": 5699553,
+        "slot": 9451272
+      },
+      {
+        "export": "ogg_stream_destroy",
+        "literal": 5700396,
+        "store": 5699571,
+        "slot": 9451276
+      },
+      {
+        "export": "ogg_stream_eos",
+        "literal": 5700416,
+        "store": 5699589,
+        "slot": 9451280
+      },
+      {
+        "export": "ogg_page_version",
+        "literal": 5700432,
+        "store": 5699607,
+        "slot": 9451284
+      },
+      {
+        "export": "ogg_page_continued",
+        "literal": 5700452,
+        "store": 5699625,
+        "slot": 9451288
+      },
+      {
+        "export": "ogg_page_bos",
+        "literal": 5700472,
+        "store": 5699643,
+        "slot": 9451292
+      },
+      {
+        "export": "ogg_page_eos",
+        "literal": 5700488,
+        "store": 5699661,
+        "slot": 9451296
+      },
+      {
+        "export": "ogg_page_granulepos",
+        "literal": 5700504,
+        "store": 5699679,
+        "slot": 9451300
+      },
+      {
+        "export": "ogg_page_serialno",
+        "literal": 5700524,
+        "store": 5699697,
+        "slot": 9451304
+      },
+      {
+        "export": "ogg_page_pageno",
+        "literal": 5700544,
+        "store": 5699715,
+        "slot": 9451308
+      },
+      {
+        "export": "ogg_page_packets",
+        "literal": 5700560,
+        "store": 5699733,
+        "slot": 9451312
+      },
+      {
+        "export": "ogg_packet_clear",
+        "literal": 5700580,
+        "store": 5699751,
+        "slot": 9451316
+      }
+    ]
+  },
+  {
+    "va": 5700640,
+    "ranges": [
+      [
+        5700640,
+        5701204
+      ]
+    ],
+    "lib": "Vorbis",
+    "exports": [
+      {
+        "export": "vorbis_info_init",
+        "literal": 5701204,
+        "store": 5700729,
+        "slot": 9451320
+      },
+      {
+        "export": "vorbis_info_clear",
+        "literal": 5701224,
+        "store": 5700747,
+        "slot": 9451324
+      },
+      {
+        "export": "vorbis_comment_init",
+        "literal": 5701244,
+        "store": 5700765,
+        "slot": 9451328
+      },
+      {
+        "export": "vorbis_comment_add",
+        "literal": 5701264,
+        "store": 5700783,
+        "slot": 9451332
+      },
+      {
+        "export": "vorbis_comment_add_tag",
+        "literal": 5701284,
+        "store": 5700801,
+        "slot": 9451336
+      },
+      {
+        "export": "vorbis_comment_query",
+        "literal": 5701308,
+        "store": 5700819,
+        "slot": 9451340
+      },
+      {
+        "export": "vorbis_comment_query_count",
+        "literal": 5701332,
+        "store": 5700837,
+        "slot": 9451344
+      },
+      {
+        "export": "vorbis_comment_clear",
+        "literal": 5701360,
+        "store": 5700855,
+        "slot": 9451348
+      },
+      {
+        "export": "vorbis_block_init",
+        "literal": 5701384,
+        "store": 5700873,
+        "slot": 9451352
+      },
+      {
+        "export": "vorbis_block_clear",
+        "literal": 5701404,
+        "store": 5700891,
+        "slot": 9451356
+      },
+      {
+        "export": "vorbis_dsp_clear",
+        "literal": 5701424,
+        "store": 5700909,
+        "slot": 9451360
+      },
+      {
+        "export": "vorbis_analysis_init",
+        "literal": 5701444,
+        "store": 5700927,
+        "slot": 9451364
+      },
+      {
+        "export": "vorbis_commentheader_out",
+        "literal": 5701468,
+        "store": 5700945,
+        "slot": 9451368
+      },
+      {
+        "export": "vorbis_analysis_headerout",
+        "literal": 5701496,
+        "store": 5700963,
+        "slot": 9451372
+      },
+      {
+        "export": "vorbis_analysis_buffer",
+        "literal": 5701524,
+        "store": 5700981,
+        "slot": 9451376
+      },
+      {
+        "export": "vorbis_analysis_wrote",
+        "literal": 5701548,
+        "store": 5700999,
+        "slot": 9451380
+      },
+      {
+        "export": "vorbis_analysis_blockout",
+        "literal": 5701572,
+        "store": 5701017,
+        "slot": 9451384
+      },
+      {
+        "export": "vorbis_analysis",
+        "literal": 5701600,
+        "store": 5701035,
+        "slot": 9451388
+      },
+      {
+        "export": "vorbis_synthesis_headerin",
+        "literal": 5701616,
+        "store": 5701053,
+        "slot": 9451392
+      },
+      {
+        "export": "vorbis_synthesis_init",
+        "literal": 5701644,
+        "store": 5701071,
+        "slot": 9451396
+      },
+      {
+        "export": "vorbis_synthesis",
+        "literal": 5701668,
+        "store": 5701089,
+        "slot": 9451400
+      },
+      {
+        "export": "vorbis_synthesis_blockin",
+        "literal": 5701688,
+        "store": 5701107,
+        "slot": 9451404
+      },
+      {
+        "export": "vorbis_synthesis_pcmout",
+        "literal": 5701716,
+        "store": 5701125,
+        "slot": 9451408
+      },
+      {
+        "export": "vorbis_synthesis_read",
+        "literal": 5701740,
+        "store": 5701143,
+        "slot": 9451412
+      },
+      {
+        "export": "vorbis_packet_blocksize",
+        "literal": 5701764,
+        "store": 5701161,
+        "slot": 9451416
+      }
+    ]
+  },
+  {
+    "va": 5701828,
+    "ranges": [
+      [
+        5701828,
+        5702046
+      ]
+    ],
+    "lib": "VCEdit",
+    "exports": [
+      {
+        "export": "vcedit_new_state",
+        "literal": 5702048,
+        "store": 5701913,
+        "slot": 9451420
+      },
+      {
+        "export": "vcedit_clear",
+        "literal": 5702068,
+        "store": 5701931,
+        "slot": 9451424
+      },
+      {
+        "export": "vcedit_comments",
+        "literal": 5702084,
+        "store": 5701949,
+        "slot": 9451428
+      },
+      {
+        "export": "vcedit_open_callbacks",
+        "literal": 5702100,
+        "store": 5701967,
+        "slot": 9451432
+      },
+      {
+        "export": "vcedit_write",
+        "literal": 5702124,
+        "store": 5701985,
+        "slot": 9451436
+      },
+      {
+        "export": "vcedit_error",
+        "literal": 5702140,
+        "store": 5702003,
+        "slot": 9451440
+      }
+    ]
+  },
+  {
+    "va": 5702196,
+    "ranges": [
+      [
+        5702196,
+        5702355
+      ]
+    ],
+    "lib": "VorbisEnc",
+    "exports": [
+      {
+        "export": "vorbis_encode_init",
+        "literal": 5702356,
+        "store": 5702292,
+        "slot": 9451444
+      },
+      {
+        "export": "vorbis_encode_ctl",
+        "literal": 5702376,
+        "store": 5702313,
+        "slot": 9451448
+      }
+    ]
+  },
+  {
+    "va": 5702436,
+    "ranges": [
+      [
+        5702436,
+        5702964
+      ]
+    ],
+    "lib": "VorbisFile",
+    "exports": [
+      {
+        "export": "ov_clear",
+        "literal": 5702964,
+        "store": 5702525,
+        "slot": 9451452
+      },
+      {
+        "export": "ov_open_callbacks",
+        "literal": 5702976,
+        "store": 5702543,
+        "slot": 9451456
+      },
+      {
+        "export": "ov_test_callbacks",
+        "literal": 5702996,
+        "store": 5702561,
+        "slot": 9451460
+      },
+      {
+        "export": "ov_test_open",
+        "literal": 5703016,
+        "store": 5702579,
+        "slot": 9451464
+      },
+      {
+        "export": "ov_bitrate",
+        "literal": 5703032,
+        "store": 5702597,
+        "slot": 9451468
+      },
+      {
+        "export": "ov_bitrate_instant",
+        "literal": 5703044,
+        "store": 5702615,
+        "slot": 9451472
+      },
+      {
+        "export": "ov_streams",
+        "literal": 5703064,
+        "store": 5702633,
+        "slot": 9451476
+      },
+      {
+        "export": "ov_seekable",
+        "literal": 5703076,
+        "store": 5702651,
+        "slot": 9451480
+      },
+      {
+        "export": "ov_serialnumber",
+        "literal": 5703088,
+        "store": 5702669,
+        "slot": 9451484
+      },
+      {
+        "export": "ov_raw_total",
+        "literal": 5703104,
+        "store": 5702687,
+        "slot": 9451488
+      },
+      {
+        "export": "ov_pcm_total",
+        "literal": 5703120,
+        "store": 5702705,
+        "slot": 9451492
+      },
+      {
+        "export": "ov_time_total",
+        "literal": 5703136,
+        "store": 5702723,
+        "slot": 9451496
+      },
+      {
+        "export": "ov_raw_seek",
+        "literal": 5703152,
+        "store": 5702741,
+        "slot": 9451500
+      },
+      {
+        "export": "ov_pcm_seek",
+        "literal": 5703164,
+        "store": 5702759,
+        "slot": 9451504
+      },
+      {
+        "export": "ov_pcm_seek_page",
+        "literal": 5703176,
+        "store": 5702777,
+        "slot": 9451508
+      },
+      {
+        "export": "ov_time_seek",
+        "literal": 5703196,
+        "store": 5702795,
+        "slot": 9451512
+      },
+      {
+        "export": "ov_time_seek_page",
+        "literal": 5703212,
+        "store": 5702813,
+        "slot": 9451516
+      },
+      {
+        "export": "ov_raw_tell",
+        "literal": 5703232,
+        "store": 5702831,
+        "slot": 9451520
+      },
+      {
+        "export": "ov_pcm_tell",
+        "literal": 5703244,
+        "store": 5702849,
+        "slot": 9451524
+      },
+      {
+        "export": "ov_time_tell",
+        "literal": 5703256,
+        "store": 5702867,
+        "slot": 9451528
+      },
+      {
+        "export": "ov_info",
+        "literal": 5703272,
+        "store": 5702885,
+        "slot": 9451532
+      },
+      {
+        "export": "ov_comment",
+        "literal": 5703280,
+        "store": 5702903,
+        "slot": 9451536
+      },
+      {
+        "export": "ov_read",
+        "literal": 5703292,
+        "store": 5702921,
+        "slot": 9451540
+      }
+    ]
+  }
+]

@@ -53,6 +53,39 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    layout = 'tx64-registry-storage-20261125'
+    if any(r['source'].startswith('tx64_registry/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(layout, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed TX64 registry chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield layout, adapter
+        return
+    layout = 'published-property-bindings-20261125'
+    if any(r['source'].startswith('property_bindings/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(layout, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed property chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield layout, adapter
+        return
+    layout = 'compiler-layout-residual-20261125'
+    if any(r['source'].startswith('compiler_layout/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(layout, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed compiler layout chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield layout, adapter
+        return
     branch_fields = 'niotid-chunk-fields-20261124'
     if any(r.get('niotid_fields_proof') == branch_fields for r in manifest['chunks']):
         adapter = load_storage_adapter(branch_fields, read)

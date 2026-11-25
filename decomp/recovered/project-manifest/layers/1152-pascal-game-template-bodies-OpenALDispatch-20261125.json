@@ -1,0 +1,150 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesOpenALDispatch.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1c12fb5528bfb88edd5f53d3aa52376dde414783690fdc074de02129a9a32c7c",
+      "file_offset": 1496748,
+      "indexed_bytes": 40,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ef41dd67059c0b5940dba78ffb1a9bb2462740c67cfecbb7bc6b78bdf033c7fa",
+        "compiled_va": 4207868,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          7,
+          2,
+          1,
+          6,
+          1,
+          2,
+          2,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "1c12fb5528bfb88edd5f53d3aa52376dde414783690fdc074de02129a9a32c7c",
+        "native_va": 5694124,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4220524,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "ac349000",
+            "native_target": 9450668,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207890,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 5694146,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4220524,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "ac349000",
+            "native_target": 9450668,
+            "offset": 17,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207906,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 5694162,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4220520,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "606f8f00",
+            "native_target": 9400160,
+            "offset": 28,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207796,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ea9fe9ff",
+            "native_target": 4227772,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 40
+      },
+      "map_symbol": "OpenALDispatch.ResolveExport",
+      "name": "ResolveExport",
+      "size": 40,
+      "unit": "OpenALDispatch",
+      "va": 5694124
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-OpenALDispatch-20261125",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesOpenALDispatch.dll",
+  "source_directory": "pascal-game-template-bodies-OpenALDispatch-20261125",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-OpenALDispatch-20261125/GameTemplateBodiesOpenALDispatch.dpr",
+      "sha256": "abf1ba4036384d3a7e582c858a4c58a5d6ef8d4285629aa1e66d0c3b3714e881"
+    },
+    {
+      "path": "pascal-game-template-bodies-OpenALDispatch-20261125/OpenALDispatch.pas",
+      "sha256": "53f4221a9c36fe562c30753c7295da27f71e9dc5bca767c272cefd4a62abb19a"
+    }
+  ]
+}
