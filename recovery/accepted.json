@@ -303,6 +303,7 @@
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamEvents-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamScalars-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamScript-20261125/proof.json": "decomp/experiments/game-template-bodies-SteamScript-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json": "decomp/experiments/game-template-bodies-TerrainBorders-20261125/verify.py",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json": "decomp/experiments/game-template-bodies-XCover-20261124/verify.py",
     "decomp/experiments/geometry-math-56/edit-demo.json": "decomp/experiments/geometry-math-56/edit_demo.py",
     "decomp/experiments/geometry-math-56/proof.json": "decomp/experiments/geometry-math-56/verify.py",
@@ -1288,6 +1289,7 @@
     "decomp/experiments/game-template-bodies-SteamEvents-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamScript-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json",
     "decomp/experiments/geometry-math-56/edit-demo.json",
     "decomp/experiments/geometry-math-56/proof.json",
@@ -285208,6 +285210,44 @@
     {
       "indexed_ranges": [
         [
+          7832572,
+          7832716
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7832572,
+          7832716
+        ]
+      ],
+      "va": 7832572
+    },
+    {
+      "indexed_ranges": [
+        [
+          7832716,
+          7835586
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7832716,
+          7835586
+        ]
+      ],
+      "va": 7832716
+    },
+    {
+      "indexed_ranges": [
+        [
           7835596,
           7835835
         ]
@@ -285261,6 +285301,25 @@
         ]
       ],
       "va": 7835876
+    },
+    {
+      "indexed_ranges": [
+        [
+          7836060,
+          7836209
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7836060,
+          7836209
+        ]
+      ],
+      "va": 7836060
     },
     {
       "indexed_ranges": [
@@ -285555,6 +285614,270 @@
         ]
       ],
       "va": 7845604
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7897660,
+          7897934
+        ]
+      ],
+      "va": 7897660
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7897940,
+          7898214
+        ]
+      ],
+      "va": 7897940
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7898220,
+          7898494
+        ]
+      ],
+      "va": 7898220
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7898500,
+          7898771
+        ]
+      ],
+      "va": 7898500
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7898780,
+          7899054
+        ]
+      ],
+      "va": 7898780
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7899060,
+          7899334
+        ]
+      ],
+      "va": 7899060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7899340,
+          7899611
+        ]
+      ],
+      "va": 7899340
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7899620,
+          7899894
+        ]
+      ],
+      "va": 7899620
+    },
+    {
+      "indexed_ranges": [
+        [
+          7899900,
+          7899961
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7899900,
+          7899961
+        ]
+      ],
+      "va": 7899900
+    },
+    {
+      "indexed_ranges": [
+        [
+          7899964,
+          7900025
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7899964,
+          7900025
+        ]
+      ],
+      "va": 7899964
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900028,
+          7900089
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900028,
+          7900089
+        ]
+      ],
+      "va": 7900028
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900092,
+          7900153
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900092,
+          7900153
+        ]
+      ],
+      "va": 7900092
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900156,
+          7900217
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900156,
+          7900217
+        ]
+      ],
+      "va": 7900156
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900220,
+          7900281
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900220,
+          7900281
+        ]
+      ],
+      "va": 7900220
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900284,
+          7900345
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900284,
+          7900345
+        ]
+      ],
+      "va": 7900284
+    },
+    {
+      "indexed_ranges": [
+        [
+          7900348,
+          7900409
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+        "recovered/project.json:set1149"
+      ],
+      "ranges": [
+        [
+          7900348,
+          7900409
+        ]
+      ],
+      "va": 7900348
     },
     {
       "indexed_ranges": [
@@ -370228,11 +370551,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 54.98956045825885,
-    "full_proved_bytes": 2003118,
-    "indexed_bytes": 1648179,
-    "outside_index_bytes": 354939,
-    "unique_bodies": 20307,
-    "unique_indexed_bodies": 16581
+    "byte_percentage": 55.11137179381955,
+    "full_proved_bytes": 2008955,
+    "indexed_bytes": 1651830,
+    "outside_index_bytes": 357125,
+    "unique_bodies": 20326,
+    "unique_indexed_bodies": 16592
   }
 }
