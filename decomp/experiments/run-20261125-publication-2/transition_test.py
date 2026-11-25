@@ -68,8 +68,11 @@ class NewSourceData(unittest.TestCase):
         self.run_script(HERE.parent / 'enum-typeinfo-20261125/verify.py')
 
     def test_branch_data(self):
+        # Same DCC path transport the proof workers use (validation-process-123/workers.py): the
+        # branch's typed-storage compiles exceed Delphi 7's absolute search-path limit in deep checkouts.
+        transport = HERE.parent / 'validation-catalog-122/compiler_paths.py'
         for name in BRANCH_DATA:
-            self.run_script(HERE.parent / name / 'verify.py')
+            self.run_script(transport, HERE.parent / name / 'verify.py')
 
 
 
