@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    layout = 'asset-property-keys-20261125'
+    if any(r.get('asset_property_keys_proof') == layout for r in manifest['chunks']):
+        adapter = load_storage_adapter(layout, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed asset key chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield layout, adapter
+        return
     alignment4 = 'linker-alignment-fill-4-20261126'
     if any(r.get('alignment_fill4_proof') == alignment4 for r in manifest['chunks']):
         adapter = load_storage_adapter(alignment4, read)
