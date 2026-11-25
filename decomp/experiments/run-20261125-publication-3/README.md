@@ -11,7 +11,8 @@ DCC path transport, data checks, catalog, canonical EXE, ledger, coverage map):
   data; the chunk transition peels exactly these two overlays (`batch.json`), and
   [rules_check.py](rules_check.py) checks both against a fresh physical inventory.
 
-The only changed historical input is the physical inventory's adapter chain (`reviewed-inputs.json`).
+Changed historical inputs (`reviewed-inputs.json`): the physical inventory's adapter chain, and the lifter probe, which now
+bounds bodies with `d7_frames_bounds_v2`.
 
     python decomp/experiments/run-20261125-publication-3/runner.py validate --claim UUID --cache CACHE
 
