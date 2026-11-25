@@ -1,0 +1,1336 @@
+{
+  "files": {
+    "CONTRIBUTING.md": {
+      "after": "e6639e5a1df53295b56ff08065177b3fb7a95246",
+      "before": "54748a852e50379cad407e36ceba490bb1288dfb"
+    },
+    "decomp/decomp.py": {
+      "after": "e7a22f2eabe5cf5d92bf3e36e9d98a319462c9d2",
+      "before": "f1734d07aad875bca8df70b2e8214153b10827cd"
+    },
+    "decomp/experiments/native-index-audit-20261116/physical/inventory.py": {
+      "after": "3b0fb30ad4befebe9c62301ef47ab7320f6801a0",
+      "before": "feb82077afce73262dbd2647f1e74c143499351f"
+    },
+    "decomp/experiments/native-index-integration-20261122/catalog.py": {
+      "after": "5bfe508117b1ef6e7e4c37519000961336c9e802",
+      "before": "5bfe508117b1ef6e7e4c37519000961336c9e802"
+    },
+    "decomp/experiments/native-index-integration-20261122/generate.py": {
+      "after": "e846d0cde94fd75a3830930f12a33f7bad05c6cc",
+      "before": "e846d0cde94fd75a3830930f12a33f7bad05c6cc"
+    },
+    "decomp/experiments/native-index-integration-20261122/test_generate.py": {
+      "after": "8167653b7edee2b15e2413656b8525e72fe763ab",
+      "before": "8167653b7edee2b15e2413656b8525e72fe763ab"
+    },
+    "decomp/experiments/recovery-iteration-126/baseline.py": {
+      "after": "b6e42c01a0734787224e9088a5115b690040a671",
+      "before": "133c7f2b7e96d6baab2575e96c201663c09cb4f5"
+    },
+    "decomp/experiments/recovery-knowledge/README.md": {
+      "after": "178dc28853da460d939ab49f4c8f4d4415a8a995",
+      "before": "178dc28853da460d939ab49f4c8f4d4415a8a995"
+    },
+    "decomp/experiments/run-20261124-publication/README.md": {
+      "after": "5c6717f287f0fa25423e949218b19208b7f232ae",
+      "before": "4fed40a0496bf99de2ef44c2e7f2c6c14339fb53"
+    },
+    "decomp/experiments/run-20261124-publication/reviewed-inputs.json": {
+      "after": "f10eb45b5419bbc3ac0273f459f2083ac47ecf57",
+      "before": "607bc31e6ce5319d8738bcc1dac171fe579b864a"
+    },
+    "decomp/experiments/semantic-coverage-map/README.md": {
+      "after": "98ef06383eae2baf8d786b2835269a4ed0555dff",
+      "before": "786d020b3363753747728fec60facbca051eff29"
+    },
+    "decomp/experiments/semantic-coverage-map/build.py": {
+      "after": "cd684971c3a692b18d011ab6e2db7ad2e5e5f7fe",
+      "before": "cd684971c3a692b18d011ab6e2db7ad2e5e5f7fe"
+    },
+    "decomp/experiments/semantic-coverage-map/map.html": {
+      "after": "1708a6a0b89e699420186c6ddc6de8d088fb68e5",
+      "before": "afd36005851f44312e8722d91d77e6c9d9004840"
+    },
+    "decomp/experiments/semantic-coverage-map/preview.py": {
+      "after": "678eb296f6b35519289c65d1b2bc15002d86542c",
+      "before": "1ec687cf19a067d8f930be3f9a5acfe101fd3259"
+    },
+    "decomp/recovered/.gitattributes": {
+      "after": "ba8d8fb604d1d472bbb8fee4e9631d53ce65bcad",
+      "before": null
+    },
+    "decomp/recovered/asm/00_004b1005_gl_exports.asm": {
+      "after": "9958ee0070d2b747e26bdc250ba37e49ea061fe1",
+      "before": null
+    },
+    "decomp/recovered/asm/00_006e101f_steam_exports.asm": {
+      "after": "6df772f7b0305d2b25fb91fb8885d2ac6b3d0b5b",
+      "before": null
+    },
+    "decomp/recovered/asm/00_006f101f_steam_exports.asm": {
+      "after": "d858d39b07466a9a6e0fecc8917ff44075cfda00",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00401000.asm": {
+      "after": "83f58d0289c17a04b6fa720345d64dc016392d20",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00411001.asm": {
+      "after": "12e2c13e15801c5bf844f380cadaf808e9d5a926",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00421002.asm": {
+      "after": "5e7f5bc4cfe2ff23125a6fca4f84a71415c75196",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00431002.asm": {
+      "after": "4347f31da6e1632edceb4f8a7f9b79cbf17ab682",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00441002.asm": {
+      "after": "4d8ec91deb1e6dc8e62a42174713d895832032b1",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00451002.asm": {
+      "after": "ac0593ef002b904f6b5db7b5ca718565e0c2d944",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00461002.asm": {
+      "after": "72a10d3e16303e53bf6ccf5ddb305c5e847c584f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00471002.asm": {
+      "after": "6ed099ff643af98a735d34a317358b11f6eeb0d4",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00481002.asm": {
+      "after": "3923aaaa59b9aa7a7037550a1e4bd14ed4d145eb",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00491002.asm": {
+      "after": "0eed4ae134788e48cbf95c77723b751f9f4bb300",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004a1002.asm": {
+      "after": "fe1ee0dec703c52eef35a6a26246bfd6a7400398",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004b1005.asm": {
+      "after": "48931a337e1c79c5b6e075137c637c9c88a3a5f0",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004c1005.asm": {
+      "after": "11b0a20ae199f388fd3aeb530b003fa9eda5634b",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004d1005.asm": {
+      "after": "1e9a2647f4384edc9d3de5374668dda02142f32e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004e1005.asm": {
+      "after": "64752594e36102201a85c97cd64ca5369fa72807",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_004f1005.asm": {
+      "after": "eaf6fc9599d2d9207745aef46d86622634fe69b1",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00501008.asm": {
+      "after": "05cc04d8756b789db3d379fef8b3208e24d1ff29",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00511008.asm": {
+      "after": "94972dab6be1f3401642159e1a768407c7070449",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00521009.asm": {
+      "after": "59844fa2d2b73b677ff744be118480de4753c995",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0053100d.asm": {
+      "after": "e2f932aaf7b7a932b275bd472b2a8a7fe1bcaa54",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0054100f.asm": {
+      "after": "799ed14a4099c8fa9f823561b6318028d63a6dc4",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0055100f.asm": {
+      "after": "c18578bc76237f7bfaec8232296343ad489b2c60",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00561010.asm": {
+      "after": "dbd64b35b8b5de92b0a346e08fc1bce060167b02",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00571010.asm": {
+      "after": "108f7c65f7b470f145d849df902b8cde0b81592c",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00581011.asm": {
+      "after": "32f3909db4557cd0bc06f615f0e5b6a320c56fd3",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00591011.asm": {
+      "after": "0359459019ccc68896fed92d0a641be679b33981",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_005a1012.asm": {
+      "after": "ea9fe4d88ae2a4adf7f3ddf3dd65673bde1cbe5f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_005b1012.asm": {
+      "after": "b8a95853dbb4d8dbc9a2112b5cdc19c2f80d795e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_005d1014.asm": {
+      "after": "a9c418ab43f848a447e166febe1b9f35cd0cb2a9",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_005e1014.asm": {
+      "after": "ab01d07cc2cabde744faedbec95abee74c0bdd37",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_005f1015.asm": {
+      "after": "ec86e85a41738989a7178063b4fea426819d3c9c",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00601017.asm": {
+      "after": "b56a2b0aa28b197ee9646e425cdfd9c935223af9",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00611017.asm": {
+      "after": "e8054aa02140a169b76d64ac68dda515cc4fb358",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_006b101d.asm": {
+      "after": "cd5e6b4dc61155a66c80294a84c9da5e09da2522",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_006c101d.asm": {
+      "after": "4c78ad883f3bfa5be059f44a5848966337c6e902",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_006e101f.asm": {
+      "after": "873021b7bea5a832654f124d37177d444e10908d",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_006f101f.asm": {
+      "after": "9fc1447683596f259a4c1d7e6e3ba9949c8c1332",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0070101f.asm": {
+      "after": "80b7f3d6b0895cecd99c948b17c728bc5887b253",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0071101f.asm": {
+      "after": "98a2eeb4d3874ae5b1259372148cea844e0b824a",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00721021.asm": {
+      "after": "77325489cc76041d6b3d5beb6f8b7486f7c9a3cb",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00731023.asm": {
+      "after": "6a642818539e45e6046315ecd753cc2d72873bc7",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00741023.asm": {
+      "after": "a15e18771c62263941b979dafc03baee9ca0b1ea",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00751025.asm": {
+      "after": "9b822e9cdeb432ec6a2c6443dcee973c458fc09b",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00761025.asm": {
+      "after": "ad8850db288a46eb4b40521565cbca733dd7d475",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00771026.asm": {
+      "after": "59d84cfd78536e64bb9d38ebf7b268a8f952da10",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00781026.asm": {
+      "after": "b33ec328a93176685e79971ae284ef67f8286c4f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00791026.asm": {
+      "after": "9a82682943b24fe3297f9e304279289617272599",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007a1026.asm": {
+      "after": "3286af66034a767b8337f6b13aa32ca590a14b95",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007b1026.asm": {
+      "after": "02f2f871d927d2adec358fd2841874bc26302b14",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007c1026.asm": {
+      "after": "a3fa2fd806dd8f6bb906d7508cc825d1cf916c7d",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007d1027.asm": {
+      "after": "e127a951f2619ba8f264ae23260ab44abde1190e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007e102b.asm": {
+      "after": "09f3e0504fa7923f22b84d2e9eba86dbc37ef7b8",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_007f102d.asm": {
+      "after": "664b8be10c43430bdd96ab5a3d9e534e8a269ebd",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0080102d.asm": {
+      "after": "347c3c9648aa509ce4a14d0847c1e1366267643e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0081102e.asm": {
+      "after": "e3e2442a4cbd4096df58a9cd45a524f65aebef06",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0082102e.asm": {
+      "after": "925692b261b56ec5f35deb4c3443dbcd3be79730",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0083102e.asm": {
+      "after": "b8cd35d09a6c706d4bdfd94826e320af4d7f90c6",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_0084102e.asm": {
+      "after": "2b79b5815869a748cfe476aaed8e9c448b384564",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00851032.asm": {
+      "after": "e8deb078f5ecec7280f861170751823ee64905c4",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00861032.asm": {
+      "after": "5558322dc585577b4e541eb525754b229230fda7",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00871032.asm": {
+      "after": "5edc1c47ac120bfe1fc24bf886d0a059c86c42af",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00881032.asm": {
+      "after": "5ac5e6d03ee5f27db4787d76baf5516b88112d67",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_00891032.asm": {
+      "after": "514e998c06eca09fa7f2c731f8cc24601e820986",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_008a1032.asm": {
+      "after": "bc6d49c3b5840f1d5939d2a3aaaf51cf0c7eb367",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_008b1033.asm": {
+      "after": "a2031eac98f24417efecdcc65363e724077587b5",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_008c1034.asm": {
+      "after": "f1ac624bea23f2581a8bfcab770e817353e93194",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_008d1034.asm": {
+      "after": "007bb660317906ec41ed8375304b3def6b3f328e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_reflection_008e1034.asm": {
+      "after": "fb334356dffa79cf4e03140fd737ed250e1b727a",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00401000.asm": {
+      "after": "e3b5d0ed51602ff8ccbe363cee6c706aae808900",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00411001.asm": {
+      "after": "2d618bd6392eec7c6fc5eb83e0b818e612f5d1d2",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00421002.asm": {
+      "after": "2bdce06df039990205bfccab056cfe52d385fa59",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00431002.asm": {
+      "after": "10d44db380457065e05d714416454d9addbb656c",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00441002.asm": {
+      "after": "608bd448877a2ca33c978946164fcfe8da48cc52",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00451002.asm": {
+      "after": "785da41ef5d43678ca4a3ff0b86e4c10ad718054",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00461002.asm": {
+      "after": "2a7eb503af3965a6450ed37e75dd1597c02b810b",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00471002.asm": {
+      "after": "d1db46cc59a32433f3b9b19d21991872c45deff9",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00481002.asm": {
+      "after": "5c899020c804a9225b2299a5900fc3f625143c87",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00491002.asm": {
+      "after": "5acb011fb60d5c9ddcd5ee8a48fce67333a459b0",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004a1002.asm": {
+      "after": "4cba13f91977493d3afd2b6a09b107991a01a992",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004b1005.asm": {
+      "after": "e9ea19230172b7235f351d6f2b6fa3b0f09ff342",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004c1005.asm": {
+      "after": "e873faf7599928c02dcfc0c7ded97d0d299ac8d8",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004d1005.asm": {
+      "after": "1beda1bd2bac39c49bfba75a935d52dc1d88b2d0",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004e1005.asm": {
+      "after": "d29c2cbe75d8b64b968a678c5a8278df93c45d77",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_004f1005.asm": {
+      "after": "22d0551c7622cdbf6e6e5796625d6bfeb326ce14",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00501008.asm": {
+      "after": "aa91f0859fc63870f8422952efa5e5bcb822acc1",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00511008.asm": {
+      "after": "5c99840b71ebc9c8ea2e2b3162fbc6349b7e8935",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00521009.asm": {
+      "after": "b45ce1696082e8f38c2902a694b349513ee37150",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0053100d.asm": {
+      "after": "dd2b46fa3491ee37747024ff99f108df6cf5e2a3",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0054100f.asm": {
+      "after": "bfe2e89c30ee43dd44d8b200900f0baa32087e71",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0055100f.asm": {
+      "after": "f6514a888d00d01b91cf3c4345785a5910c37b56",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00561010.asm": {
+      "after": "7c8e95177e22dbde30c7dae37f5aa9ef0e64d787",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00571010.asm": {
+      "after": "64c2d2d58b4c8656904232e944406a6bc201ca40",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00581011.asm": {
+      "after": "44fbfc0233e07ed5e2f04ea4a1600465356787a2",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00591011.asm": {
+      "after": "40bf658de64a167a6a55349ac9e3a2341b36a0e0",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_005a1012.asm": {
+      "after": "66dddeae9b90b73f7c73a9f41d7e10963adf226f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_005b1012.asm": {
+      "after": "d12151c41ed08009784eacb89ee7ea04428f1782",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_005d1014.asm": {
+      "after": "3e43938fac45962e0b135bc8ac174c3ba3d9b9b3",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_005e1014.asm": {
+      "after": "754766718fb0cc2dc3731b45bbfff05abc30da77",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_005f1015.asm": {
+      "after": "2a47dd3121482f9f0f112db98a4352886ec50347",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00601017.asm": {
+      "after": "e2674ff324a2af65fc3b00acbedb97ff64f7fa17",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00611017.asm": {
+      "after": "8bffdc0b3471dbffbc4ab37b926e39fa50ec4e71",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_006b101d.asm": {
+      "after": "b3ae065d10e94cd08ab3899fa0d33ca7ded35829",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_006c101d.asm": {
+      "after": "4f68c77788f211e04053b4f957a68cb3175aef55",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_006e101f.asm": {
+      "after": "ad5ee5410aa6b88299e882f14ec4d4cb5e5b2dbe",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_006f101f.asm": {
+      "after": "f8ba69dcecdf3396d95834aa75ea0c2a48c7032c",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0070101f.asm": {
+      "after": "7d963336e33c8c5886bb2c629e5a5bfe7d597506",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0071101f.asm": {
+      "after": "7d0adbd9d612cbc321bdb19811c98cbfaf55b632",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00721021.asm": {
+      "after": "3516964b6ed53ce88c21ecb5586fa0a726a5372e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00731023.asm": {
+      "after": "9a19816af156a72288c5849fe2414688be90856f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00741023.asm": {
+      "after": "ecdb0be89abdedfb886c7ad1917f25e27bbd4e16",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00751025.asm": {
+      "after": "947c75ce2a210274109369a1d57c42ea49ff7ff6",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00761025.asm": {
+      "after": "5dda9ed258d0621e32bba15f92af4314d7cd02ef",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00771026.asm": {
+      "after": "01bb3766097e199bad39d232fcd8275e5b7883a1",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00781026.asm": {
+      "after": "c138c49261001bf8e8c4248fc20fbc93ab52b91e",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00791026.asm": {
+      "after": "a6358a9bf5658acbb0d4a68438a169a4d9be0ee1",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007a1026.asm": {
+      "after": "6991ed01ac24c207e5a214f6f990b7aa80c3d1e8",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007b1026.asm": {
+      "after": "d3475564c0b9334072c5fb54aa9e32f193408afa",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007c1026.asm": {
+      "after": "52f06313a1eb5aab36b0fb56966f54dcd4523b0a",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007d1027.asm": {
+      "after": "5e2a43ca65cad8e70d78890f27b8155ef5711ff4",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007e102b.asm": {
+      "after": "c9e638e31af4dc16dcee23e4f07d266267c33e05",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_007f102d.asm": {
+      "after": "6d2c4e144cd5db4ef56748e157b026566e37a206",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0080102d.asm": {
+      "after": "f9840039d2522eeb847fc363a0025d25e0464037",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0081102e.asm": {
+      "after": "25bd3983227d6eb1b38341164ef7a1848566a45f",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0082102e.asm": {
+      "after": "06aaa89c720047f0cc1f929b0db92354aad10137",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0083102e.asm": {
+      "after": "aac9499e3c833fef88194ff32fe7c65eb4ad4718",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_0084102e.asm": {
+      "after": "1fc68af4bfca42b408a5395fab4126169362f82d",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00851032.asm": {
+      "after": "d220323b9035debfe151208594a3398b5f6269b8",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00861032.asm": {
+      "after": "6a034b194ab2a114857aa1d25c4427b38f2a2ac8",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00871032.asm": {
+      "after": "b1bdef738f484a7fec5d4c6908ea23da3ff72e20",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00881032.asm": {
+      "after": "11f2baf6de329062af8404d08d922245db5f60cb",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_00891032.asm": {
+      "after": "2bab27ce373a25e2ad0aa0dcc820f1ff99874c1a",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_008a1032.asm": {
+      "after": "3eea04078c3d1dc558e9853c9f742e06549db9e5",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_008b1033.asm": {
+      "after": "a3812e016e4a86b946681e4b283006bc87bbf990",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_008c1034.asm": {
+      "after": "60086c989d22a025bcb4f7b8d3b89eece8005718",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_008d1034.asm": {
+      "after": "e772e997a9f9846bd6b0927b345893979abbb813",
+      "before": null
+    },
+    "decomp/recovered/asm/class_storage_008e1034.asm": {
+      "after": "e1ade489646829e5de954ce30054b8c20499377a",
+      "before": null
+    },
+    "decomp/recovered/asm/composed_relocation_records.asm": {
+      "after": "c3f8957a3311dd32f771b1c378dd034505d87e52",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_hint_window_class.asm": {
+      "after": "14224c2a7ab70762cf45213e42d8a75f58528081",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_resource_array_008f35f0.asm": {
+      "after": "92adaa0ade64fad31025e7394708402059d31995",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_resource_array_008f3644.asm": {
+      "after": "8eb24d537454aa434ab34f8274b9dd78780f158d",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_resource_array_008f3d78.asm": {
+      "after": "7f8c8a985c9a3529e916fda4ab86eaafd3df9a61",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_resource_array_008f78f8.asm": {
+      "after": "95201b73b964a31ca7ab05b12b27248ada92474d",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f27e8.asm": {
+      "after": "1fd15bf04ff518745e8865fcdbbabdb5145f3b45",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f288c.asm": {
+      "after": "7b80695df21daf5218109b6a200606cdcd17e9a4",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f28b4.asm": {
+      "after": "296091f56b1b1658cf1a5f65609f427efb67c30c",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f294c.asm": {
+      "after": "814f63f1dea57520a553827c58b7aab07c2359bd",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f2984.asm": {
+      "after": "092b7fcfacef6d01dde122a9bb42429b5c72cc38",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_rtl_initial_array_008f3828.asm": {
+      "after": "0c8bb50fd419543dda831656569bd9d364cf82d2",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_numeric_008f2808.asm": {
+      "after": "fa903d0f44704ad13ba4af32e8af9d66b8bdaf79",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_numeric_008f286c.asm": {
+      "after": "9d0c1a4f68cd234b3de0e3be215532e8bb9995eb",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_numeric_008f2878.asm": {
+      "after": "1bc67c74f74163ab6c246a44dc8173a3c23a057c",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_numeric_008f28b0.asm": {
+      "after": "2353c522fa744564539e4066254f6c91cee9ca8f",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f27f0.asm": {
+      "after": "e57bc8c09f54b6ab54178858e8d47d8006a575b9",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f2838.asm": {
+      "after": "2cea765a601a957e4c794688872244e20ae3af32",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f2858.asm": {
+      "after": "9dadeec3193f1fe894e032788998a2b7f6209ec8",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f2860.asm": {
+      "after": "fa45e5cc51aaaefa96d1192863749548a288addc",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f2864.asm": {
+      "after": "14c149e653735cbdd082c2d47c487099d369cfcb",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_sysutils_state_008f2a34.asm": {
+      "after": "f4dd878af0739666b64dea8b83a764f07ab35b55",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f31b0.asm": {
+      "after": "194bda5dc2a517d91f09ce506e2fcc2e3952c248",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f31c4.asm": {
+      "after": "ee34bf92905381fca65324dea9c31017b71a43b8",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f323c.asm": {
+      "after": "e7604f4ddecfe7f52fa2a6cc0f1c3cd44b459b56",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f34a0.asm": {
+      "after": "a8dc1dbf9bf9b1ad819e4c81cc62ed9ea7aae65b",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f34dc.asm": {
+      "after": "c4c7ccb75c566569aee08983a9742975efbda167",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3554.asm": {
+      "after": "7b23624fc047e22d9e872928eef277db3c7226ba",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3858.asm": {
+      "after": "11f667f8671da480ec944ef75b332c594336636f",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f385c.asm": {
+      "after": "43bbc173ce5804f934c77987974777c5f4674cd5",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3864.asm": {
+      "after": "1efc2a41b0ae4d23c8cebfa9f5a93b23e89822c3",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3a20.asm": {
+      "after": "9d7cf170bed630d24930723327a25a3d7adb68d3",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3aac.asm": {
+      "after": "29e7c05c10381a8a5f174a7890a5e4ade89f82ff",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3ac4.asm": {
+      "after": "09929bb5b6972257f2d82a161324a21646d0c11d",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3acc.asm": {
+      "after": "03dc459503cdb54e406c7be703ac95a2122d1b77",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3ae0.asm": {
+      "after": "b1d3e6a44b536f0bfe81d320721ffdab852541ae",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3ae8.asm": {
+      "after": "1d86cac38f2a59778ad5cbb61e5f31f7ec33d987",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3d3c.asm": {
+      "after": "937f2d94164be8b78ed1c72c8e9a513c337b0236",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3d74.asm": {
+      "after": "a4b12282e62ecbcae3b68d4c770b0b319661259f",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3e50.asm": {
+      "after": "a6369f6e2dc0df04c8dd7202cc6fe3f0a869e5a6",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3e54.asm": {
+      "after": "453fd2973c9067d993dfeb77662c8bd5d531767f",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3f14.asm": {
+      "after": "50584a1115a10b1f23555a4a7dfb79754a70f444",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3f6c.asm": {
+      "after": "db937936d8052de4e24dc39bdd660836d3d3c2df",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f3f80.asm": {
+      "after": "f9c723567c13c733427bcb52c3df4750c7fd02a4",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f795c.asm": {
+      "after": "f75dc218e278367dd50fa4a27efba4e76d149538",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_ui_ord_008f7960.asm": {
+      "after": "3028b4547e0bad360c5010659b757f3593737472",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f31e8.asm": {
+      "after": "503f3e704a670990437367397d6775ae2be41493",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f34c4.asm": {
+      "after": "ac56dab895695d453ea5ef2007874d599e413e61",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f34c8.asm": {
+      "after": "5cab9c5d3c1e69d7c82182cc456faf5e022a7e53",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f3558.asm": {
+      "after": "00e830f8eb2c43c1f6fb32406ea5aff5a1592cfd",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f355c.asm": {
+      "after": "221f8f334b6ad6bea24ba780b490429569f0d64a",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f3618.asm": {
+      "after": "fcb929f62be60909a65f81ee4e4d2fc9c39eb50f",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f3c18.asm": {
+      "after": "9b8a9263e85c57e440da7da34b5fd439c34b4b2e",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f3c20.asm": {
+      "after": "40e1e12b278a6d85605bec1a0293b6d9c1aaa06d",
+      "before": null
+    },
+    "decomp/recovered/asm/delphi_vcl_initial_008f3d14.asm": {
+      "after": "be125310434bb7cfaac04aed405425e2d42e56ee",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00411001.asm": {
+      "after": "cdb0305d917f3c959a2dabaa7676924ff40b1640",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00421002.asm": {
+      "after": "6fc5f967b8ff7127bd643c64bae096e621166ebb",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00431002.asm": {
+      "after": "d0aa65e7e0589a782e332cd12ae0da2f633ee6d4",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00441002.asm": {
+      "after": "a01dd181310399535266a877cccbadf694b320e2",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00451002.asm": {
+      "after": "c32f4fc1152d426a587be81154ce0a028c44886f",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00461002.asm": {
+      "after": "51fbd624c13b0e7374d83c3217cd7939a86454b2",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00471002.asm": {
+      "after": "f8b4eaba9f68a6ebd45e784921f35b74fad81eee",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00481002.asm": {
+      "after": "a15786e99677073d232a23afce2c2c7bd88e5e61",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00491002.asm": {
+      "after": "2ff60f9c573a13f29819a90acc2a3c371fcf2da1",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004a1002.asm": {
+      "after": "3e976481d3b1e086c47983c66c91eab7a86c256c",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004b1005.asm": {
+      "after": "c5d2df421889f4a0b8d5c2fe02479b4dfb6d2130",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004c1005.asm": {
+      "after": "ab9bae4587053152f9cd37eb0344f7148036eb74",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004d1005.asm": {
+      "after": "335ac574f018a60aaa0c18d4ad3d60805a3c806a",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004e1005.asm": {
+      "after": "fd5d62119e4c84568804f2b564759656861bc227",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_004f1005.asm": {
+      "after": "309cb2bc65674acd8bd4c6e14bb56842a5e4959a",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00501008.asm": {
+      "after": "ecab785662c7da67ae44a55d8dfe987ea4a2bb07",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00511008.asm": {
+      "after": "5a632b1cca6b3ae34d896a99f4b8fe0ad74447e5",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00521009.asm": {
+      "after": "0bb035e039cafd8ab4d552c3af4a0886d1997370",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0053100d.asm": {
+      "after": "ff9125c48a70f64f9fa9ee55a4e911a791c0d16a",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0054100f.asm": {
+      "after": "2ec33fffd12d49dcbd05765c72046efd9d208250",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0055100f.asm": {
+      "after": "073c73b2def8ca9d3393f6b20e114f6ecc056073",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00561010.asm": {
+      "after": "e05341b9aa8e40a83dbaaa4eb1e080570cdde2e1",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00571010.asm": {
+      "after": "e4b7e28c1cb93e2bf0989fd433f64335ec44e038",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00581011.asm": {
+      "after": "8087c16fbb9064a6dec315c2316d0df2c71d8dde",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00591011.asm": {
+      "after": "4fe16c413732936d3612e86e306a7bf5a85f8167",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_005a1012.asm": {
+      "after": "cb21954b5aa52e9e57a1f085cccbbf2d4a7b9da8",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_005b1012.asm": {
+      "after": "789a63268a306bc5b8811db1bc79695332ebcda1",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_005d1014.asm": {
+      "after": "7d40434bada97bac68c3da7f65b9c1dbd093164a",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_005e1014.asm": {
+      "after": "cf9165e1405fbe3d6999eec2fbe77dec1c1debf8",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_005f1015.asm": {
+      "after": "7899ba424e780e1bde904582283885f9086d49fc",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00601017.asm": {
+      "after": "936aef1ed1b8447ced1b99d3004850d5a141c9b6",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00611017.asm": {
+      "after": "6f1855d4f37e842115a9e0a92581ab093b0edfcb",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_006b101d.asm": {
+      "after": "18e57c4afc3e3d62f09902456287923b74f7a7d6",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_006c101d.asm": {
+      "after": "b621e925d4429498e46fbf58266c5ca514d19904",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_006e101f.asm": {
+      "after": "61da5ea73f8525183a1a3f4067304061a8d3a0af",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_006f101f.asm": {
+      "after": "bdbb41fc97ee01642b13f5e810f91addab1b588c",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0070101f.asm": {
+      "after": "14f10c4981672195c9acdf05bdbf234477466a03",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0071101f.asm": {
+      "after": "6ff766d74d689c38613a0c1a5e2f75383a0fe2b5",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00721021.asm": {
+      "after": "b06f37597df3e4496a08c998f2b3cb9f9f10b4f7",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00731023.asm": {
+      "after": "09599c2fc13eea03a85cbc4a54638959f1a038c6",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00741023.asm": {
+      "after": "95bb8e8b5b4b9c77f2f1f687bba980a81da5fd87",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00751025.asm": {
+      "after": "379eb1f3d94ac82758c7716163b2ac0514a38d87",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00761025.asm": {
+      "after": "04432d86748e4b0fd832493716d5b997a78873ad",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00771026.asm": {
+      "after": "9e3dedff578c498bbee21f433bea8477fa4527eb",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00781026.asm": {
+      "after": "d32d627cc381ea15fe34dec4f46bb0f5f7d3ce52",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00791026.asm": {
+      "after": "dcec08b3879a09bb136847fe83a36cc54f82cf8a",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_007a1026.asm": {
+      "after": "7dee7e8bd7e1098076df4ab3b68edc5c35b611e3",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_007c1026.asm": {
+      "after": "14e6354aeb2dd8003f8664080415b8ba87dc1494",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_007d1027.asm": {
+      "after": "3769ff196075ee79f08a78a2877e3d71784f2ac3",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_007e102b.asm": {
+      "after": "735b797408ea17023a854cdb5c01733922d9ab0f",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_007f102d.asm": {
+      "after": "06170035a3cae5cd095bca5923fbdd9ffb63bcaa",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0080102d.asm": {
+      "after": "70f3ea213d97e54c2b151653f670e27b82033384",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0081102e.asm": {
+      "after": "fec6c1916211396b5fe340b3c75adaf0af7d5d3e",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0082102e.asm": {
+      "after": "3129ef01cb80be13aa84391a9245b98d563d4cb8",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0083102e.asm": {
+      "after": "a0341644c4567839f439ff8a9243efc19a5f46be",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_0084102e.asm": {
+      "after": "85a74aab68c0c1f3319e61ef3c42eeaec8a930c2",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00851032.asm": {
+      "after": "acf484cf6eaadf921f9b7f5b2589105af2adedf1",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00861032.asm": {
+      "after": "66802ce35990b04b797d17ed14881335f66077c0",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00871032.asm": {
+      "after": "383e9d1dfce44f40c3a757c601ad1b44c1ee9894",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00881032.asm": {
+      "after": "9a4f6d309da60cb6a00e6251b40e7446da8ee43d",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_00891032.asm": {
+      "after": "7673d2f88f36eee447f3e4078cdbb620f13a5767",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_008a1032.asm": {
+      "after": "2a985261ac16f27563a19fb687053a29fa88ee86",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_008b1033.asm": {
+      "after": "592417cbeb021738a2009953d3034a6f96aaaec3",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_008c1034.asm": {
+      "after": "8f23dc96b7cd63ed5f6dca9c92fe7b4383427cbc",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_008d1034.asm": {
+      "after": "c741867259776df29b983485219d4228a28ddc81",
+      "before": null
+    },
+    "decomp/recovered/asm/inherited_slots_008e1034.asm": {
+      "after": "bd87e455e076be8a2dba70689f818a7c67a860c6",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00401000.asm": {
+      "after": "932b0755c1d7ecd829ac3e7fb697afdc5d8e4692",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00411001.asm": {
+      "after": "25db0b254513d3abcc649a91387cd4abdc176472",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00421002.asm": {
+      "after": "a86fd02ed0f654c0a08fff41eec9b46f30776d4f",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00431002.asm": {
+      "after": "d7cba683ef06b73d25d84af3f817875c4d53a00a",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00441002.asm": {
+      "after": "4395563ddca2eeaf91c9b9b761e244065ca9cf3f",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00451002.asm": {
+      "after": "3e0a1a152fb1ae4a889d7efab20293c02168b201",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00461002.asm": {
+      "after": "a020a19e8fd03c57f316bda620092081d46ccbe3",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00471002.asm": {
+      "after": "e044a7c5ebdffa279046d4bd546223419ff44ddf",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_00481002.asm": {
+      "after": "9a52f0b0700ea3d66ce44c49a997dcec3c42873d",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_004d1005.asm": {
+      "after": "9f2532ad42fc503ffbdf457e8a17a3c9427b2e91",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_005a1012.asm": {
+      "after": "fbe2f60fd3cd62d54e0141db5f184fedede5bdbb",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_005b1012.asm": {
+      "after": "c76d6749920455988aaeadd6d6a63164f1ec7727",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_005e1014.asm": {
+      "after": "df21f3b1427f53d02752f4dd8922a08d78db4afe",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_008a1032.asm": {
+      "after": "37758b0e1151e084986ed0c1d4babf8ca0397b58",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_008b1033.asm": {
+      "after": "3d388517f33224b7f225bd59d1e48fe4810a0e24",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_008c1034.asm": {
+      "after": "2e67f232cadcb3974cb2bd8e2171bdb9dc8b3734",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_008d1034.asm": {
+      "after": "32e64ce1e7f314c32b21c493cc2002593639f585",
+      "before": null
+    },
+    "decomp/recovered/asm/rtti_fields_008e1034.asm": {
+      "after": "c290a26ef7624a3764152dca577ff08b751e8b74",
+      "before": null
+    },
+    "decomp/recovered/asm/vmt_relocation_records.asm": {
+      "after": "e0d03176d1cb7f0f6e814e6712fa04a23086bcc8",
+      "before": null
+    },
+    "decomp/toolchain/c3/.gitattributes": {
+      "after": "07bb649ffb7f82d5d604e5d68a92e124567bc4c2",
+      "before": null
+    },
+    "decomp/toolchain/c3/alignment_fill_install.py": {
+      "after": "04c72fdf38a903bb5100eadbe1ee7184c61536a7",
+      "before": null
+    },
+    "decomp/toolchain/c3/combined_source_install.py": {
+      "after": "5ac19b633a2846908a1f4323819e4f823c6211d8",
+      "before": "4155368e328f766940ffd1d45968b2cde35435cc"
+    },
+    "decomp/toolchain/c3/zlib104_source_install.py": {
+      "after": "4cbdec9443776e1cfdcd85af5a2fd5b9911b89fc",
+      "before": null
+    },
+    "docs/recovery-progress-history/plot.py": {
+      "after": "82d5c6d34552eb691fe7a1221b1253e963f79f23",
+      "before": "a4d871cc704ecc0846c98a4ce632dac29401e629"
+    },
+    "recovery/knowledge.json": {
+      "after": "e6309fc910341c59676e1bec80303beacc1b4c46",
+      "before": "b120ab3db742e4ca9c1a464377825d5a1b425730"
+    },
+    "tools/checkpoint_prepare.py": {
+      "after": "ef34311d7be10306811915661021338ab1bc2324",
+      "before": "6aa24b6870fc9dba834f96be05fd206d49494ca0"
+    },
+    "tools/d7_lifter/README.md": {
+      "after": "94b3f26c0883cb538a4eb2af2bf3d1e5936cf6f8",
+      "before": "936003a77665ac7f76bf47fb31e6a73889aff6fc"
+    },
+    "tools/d7_lifter/accepted.py": {
+      "after": "7286ee286b469d74d3577bc3bea182f9941d420e",
+      "before": null
+    },
+    "tools/d7_lifter/callee.py": {
+      "after": "19c1e00369333a1418cf63f184cef5b846a14420",
+      "before": null
+    },
+    "tools/d7_lifter/cells.py": {
+      "after": "77c1653c9407142b466d7d99c195d36ad084edf0",
+      "before": "036f417d697c2de1d2495e91249ff9b725c2cd35"
+    },
+    "tools/d7_lifter/check_frozen.py": {
+      "after": "0c99d6fa26907fda88bd741c160ce36446fffe88",
+      "before": null
+    },
+    "tools/d7_lifter/class_resolver.py": {
+      "after": "d75c695c8902351946cfc3a13ecd57c56d6cb952",
+      "before": null
+    },
+    "tools/d7_lifter/classify.py": {
+      "after": "4089bc29986fd69e515327b0ba2097fb87d2e7b7",
+      "before": null
+    },
+    "tools/d7_lifter/drive.py": {
+      "after": "86126a85d1650b03e8c8f5021340af37c2f245ba",
+      "before": "bfc4330d5e7540cc9cd9655c1c787e880a8a2652"
+    },
+    "tools/d7_lifter/finalize.sh": {
+      "after": "4b3189dab9dab31f158a5246f022d3db5b9b679b",
+      "before": "7eb3606baf9c8259fbe902e68f17e541f9ef1075"
+    },
+    "tools/d7_lifter/fpu.py": {
+      "after": "d913070b2a849ad83182bc3d6561b391e1f77fbd",
+      "before": "90dea43a5060fef07f4863ae6d1654592f909710"
+    },
+    "tools/d7_lifter/gen_br.py": {
+      "after": "037b059dee82c653e1e85d521218f266db373f47",
+      "before": "402ee03109965083d10702e50348c093b4f17321"
+    },
+    "tools/d7_lifter/gen_ctor2.py": {
+      "after": "84972f8f8a779fe3f0e4df1f6aa44cc2241fb711",
+      "before": "3190c951386e0ae22001364b0aa4224c28c1217e"
+    },
+    "tools/d7_lifter/gen_dtor.py": {
+      "after": "2750b7649393817752c9dd4664e3369ebfa41362",
+      "before": null
+    },
+    "tools/d7_lifter/gen_fin.py": {
+      "after": "ea9bd235a01e363eae68b113ab1447de95637045",
+      "before": null
+    },
+    "tools/d7_lifter/gen_frame.py": {
+      "after": "46bf87400a9d708d726a80b04f9adbc877b1b071",
+      "before": "3855a717e37967a7d0ce3c6d7e99660dba07551c"
+    },
+    "tools/d7_lifter/gen_init.py": {
+      "after": "c9a2311c5daf5acdcedaa9ce105b34b4b395cc89",
+      "before": null
+    },
+    "tools/d7_lifter/gen_meth.py": {
+      "after": "225eb1dc8fc3e67b59e01176aa75c1f4ef7702e2",
+      "before": "41c4f55976872e387cf758e699d92f780c07bde3"
+    },
+    "tools/d7_lifter/gen_try.py": {
+      "after": "56f26ed323d1f265947e44f5d6725719974c2364",
+      "before": "b635d53e6b3fb4d7d43122ee2c0e41bdb4edb903"
+    },
+    "tools/d7_lifter/image.py": {
+      "after": "3c151c75ab65e29a1ae705c79665f47a3bc6c042",
+      "before": null
+    },
+    "tools/d7_lifter/mismatch.py": {
+      "after": "7346e8a543b185ce3e0f61a6d8c1debc25c9fcb0",
+      "before": null
+    },
+    "tools/d7_lifter/pack.py": {
+      "after": "6fa799b7b13eaa1209b95df6c7d84ff115b0891b",
+      "before": "e8f33881da8e3b63c116f959d4a89950134b7676"
+    },
+    "tools/d7_lifter/permute.py": {
+      "after": "076004957da8f2f693c26a67509a416fb1878461",
+      "before": null
+    },
+    "tools/d7_lifter/pool.py": {
+      "after": "5e6c4ec18ef423537fe247a4b8cb95b2138a8b12",
+      "before": null
+    },
+    "tools/d7_lifter/pool_ext.py": {
+      "after": "28e070284944aa2cea92090fc515a016d6c90a14",
+      "before": null
+    },
+    "tools/d7_lifter/probe.py": {
+      "after": "d3c7805f3b8585c49acdcff2cd13bf5e1db393dc",
+      "before": "c0f925b81df9083717b032e57aa3e1b6b0993e16"
+    },
+    "tools/recovery_class_oracle.py": {
+      "after": "22c85aac1077430b9775102aa684e2beb67ac13a",
+      "before": null
+    },
+    "tools/recovery_data.py": {
+      "after": "36fb2390ae437d9d61b87611b8b17fa1c5d7387c",
+      "before": "59920e79eda3b6adec36dd59060cea112a38d477"
+    },
+    "tools/recovery_fast_validate.py": {
+      "after": "3b84ac02868c64bdf805471d50feddcc16634504",
+      "before": "3b84ac02868c64bdf805471d50feddcc16634504"
+    },
+    "tools/recovery_preflight.py": {
+      "after": "e2444c6fe694df1cdcb2c66fd9439be651496c43",
+      "before": "733fa90ed587f56d9d28ab594b9c20630c546ec9"
+    },
+    "tools/recovery_scan_candidates.py": {
+      "after": "1f2c7909c6840e31be7894041975707a764747d5",
+      "before": "1f2c7909c6840e31be7894041975707a764747d5"
+    },
+    "tools/test_native_index_integration.py": {
+      "after": "cf4be12a2ce2fbc8ce8f24887a6c26b63e1bce54",
+      "before": "cf4be12a2ce2fbc8ce8f24887a6c26b63e1bce54"
+    },
+    "tools/test_recovery_preflight_reuse.py": {
+      "after": "95431499bdff73e94d19280d422f84eed88034ab",
+      "before": "95431499bdff73e94d19280d422f84eed88034ab"
+    }
+  }
+}
