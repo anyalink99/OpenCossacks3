@@ -1,0 +1,6 @@
+# Named Delphi type declarations shared by the game and editor
+The independently linked editor identifies named Delphi types by kind, name and RTTI self cell. Class declarations additionally require the same Pascal unit, immediate parent, instance size and ordered list of published names. The verifier separately indexes VMT self pointers and class-name pointers in both images and checks their TypeInfo backlinks. The original images use different addresses for every credited type cell.
+
+types.json declares each type, named unit and class ancestry. placements.json resolves the external type cells and VMTs of the game build. The producer emits length-prefixed Pascal identifiers, TTypeKind ordinals from TypInfo.pas, self and class references, parent references, and local property counts from the declaration list. The wire layout is also exercised by the fresh Delphi 7 witness shared with editor-published-schema-20261126. Executable instructions, existing property descriptors and runtime behaviour receive no credit here.
+
+Run types_from_editor.py with the pinned editor working copy (or --editor FILE). Run verify.py on the immediate installed manifest view to invert the selected bytes and replay the affected NASM chunks. No editor or opaque input bytes are used to calculate the installed field values.
