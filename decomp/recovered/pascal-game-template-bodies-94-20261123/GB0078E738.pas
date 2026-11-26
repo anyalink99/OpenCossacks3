@@ -1,0 +1,80 @@
+unit GB0078E738;
+interface
+type
+TV = class(TObject)
+  procedure v0; virtual;
+  procedure v1; virtual;
+  procedure v2; virtual;
+  procedure v3; virtual;
+  procedure v4; virtual;
+  procedure v5; virtual;
+  procedure v6; virtual;
+  procedure v7; virtual;
+  procedure v8; virtual;
+  procedure v9; virtual;
+  procedure v10; virtual;
+  procedure v11; virtual;
+  procedure v12; virtual;
+  procedure v13; virtual;
+  procedure v14; virtual;
+  procedure v15; virtual;
+  procedure v16; virtual;
+  procedure v17; virtual;
+  procedure m; virtual;
+end;
+TX = class(TObject)
+  F4: Integer; F8: Integer; FC: Integer;
+  F10: TObject; F14: TObject; F18: TObject;
+  Pad0: array[0..$24-$1C-1] of Byte;
+  F24: TObject; F28: TObject;
+  Pad1: array[0..$30-$2C-1] of Byte;
+  F30: TObject;
+  Pad2: array[0..$48-$34-1] of Byte;
+  F48: TObject;
+  Pad3: array[0..$68-$4C-1] of Byte;
+  F68: TObject; F6C: TObject;
+  F70: Integer;
+  F74: TV; F78: TV;
+  procedure dep_0078EDBC;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV.v0; begin end;
+procedure TV.v1; begin end;
+procedure TV.v2; begin end;
+procedure TV.v3; begin end;
+procedure TV.v4; begin end;
+procedure TV.v5; begin end;
+procedure TV.v6; begin end;
+procedure TV.v7; begin end;
+procedure TV.v8; begin end;
+procedure TV.v9; begin end;
+procedure TV.v10; begin end;
+procedure TV.v11; begin end;
+procedure TV.v12; begin end;
+procedure TV.v13; begin end;
+procedure TV.v14; begin end;
+procedure TV.v15; begin end;
+procedure TV.v16; begin end;
+procedure TV.v17; begin end;
+procedure TV.m; begin end;
+procedure TX.dep_0078EDBC; begin end;
+destructor TX.Destroy;
+begin
+  F78.m;
+  F74.m;
+  dep_0078EDBC;
+  F68.Destroy;
+  F6C.Destroy;
+  F30.Destroy;
+  F10.Destroy;
+  F14.Destroy;
+  F18.Destroy;
+  F24.Destroy;
+  F28.Destroy;
+  F48.Destroy;
+  F74.Destroy;
+  F78.Destroy;
+  inherited Destroy;
+end;
+end.
