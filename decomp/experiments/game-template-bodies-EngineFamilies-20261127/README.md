@@ -1,0 +1,5 @@
+# Engine and script operations
+
+The script compiler emits arithmetic and comparison instructions from operand types. The height-field routines compute UV coordinates and interpolate terrain samples. The lens flare routine and the animation child behaviour retain their native rendering and scene-object bindings. The Thor effect publishes vector coordinates selected by property name. The recursive traversal, string-operation dispatcher and game object helper retain caller-owned arguments.
+
+The accepted sibling implementations and compiler proofs are listed in siblings.json. Source declarations describe borrowed native object layouts. The game retains ownership of objects, strings and external methods. verify.py compiles the edited units with Delphi 7, checks MAP entries and the full control-flow graph, resolves the native references and verifies every installed byte. The off-index methods have additional virtual-slot and interval checks. To test a change to a unit, follow the source-edit EXE workflow in CONTRIBUTING.md. Source-edit and runtime exercises are pending.
