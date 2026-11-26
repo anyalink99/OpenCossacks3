@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    derived = 'typed-static-string-layout-20261126'
+    if any(row['source'].startswith('static_strings/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(derived, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed typed-static-string-layout-20261126 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield derived, adapter
+        return
     derived = 'winsock-export-pchars-20261126'
     if any(row['source'].startswith('winsock_export_names/chunk_') for row in manifest['chunks']):
         adapter = load_storage_adapter(derived, read)
