@@ -1,0 +1,111 @@
+unit GB006D5868;
+interface
+type
+TQ = record
+  Pad0: array[0..$102-1] of Byte;
+  F102: Boolean;
+end;
+TOb = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38(var Q: TQ; B: Boolean; C: Integer); virtual;
+end;
+TX = class(TObject)
+  Pad0: array[0..$10-5] of Byte;
+  F10: Boolean;
+  procedure dep_006D549C(var Q: TQ);
+  procedure dep_006D4C78(var Q: TQ);
+  function dep_004CC5C8: TOb;
+  procedure M(A: Integer; var Q: TQ);
+end;
+implementation
+procedure TOb.V0; begin end;
+procedure TOb.V1; begin end;
+procedure TOb.V2; begin end;
+procedure TOb.V3; begin end;
+procedure TOb.V4; begin end;
+procedure TOb.V5; begin end;
+procedure TOb.V6; begin end;
+procedure TOb.V7; begin end;
+procedure TOb.V8; begin end;
+procedure TOb.V9; begin end;
+procedure TOb.V10; begin end;
+procedure TOb.V11; begin end;
+procedure TOb.V12; begin end;
+procedure TOb.V13; begin end;
+procedure TOb.V14; begin end;
+procedure TOb.V15; begin end;
+procedure TOb.V16; begin end;
+procedure TOb.V17; begin end;
+procedure TOb.V18; begin end;
+procedure TOb.V19; begin end;
+procedure TOb.V20; begin end;
+procedure TOb.V21; begin end;
+procedure TOb.V22; begin end;
+procedure TOb.V23; begin end;
+procedure TOb.V24; begin end;
+procedure TOb.V25; begin end;
+procedure TOb.V26; begin end;
+procedure TOb.V27; begin end;
+procedure TOb.V28; begin end;
+procedure TOb.V29; begin end;
+procedure TOb.V30; begin end;
+procedure TOb.V31; begin end;
+procedure TOb.V32; begin end;
+procedure TOb.V33; begin end;
+procedure TOb.V34; begin end;
+procedure TOb.V35; begin end;
+procedure TOb.V36; begin end;
+procedure TOb.V37; begin end;
+procedure TOb.V38(var Q: TQ; B: Boolean; C: Integer); begin end;
+procedure TX.dep_006D549C(var Q: TQ); begin end;
+procedure TX.dep_006D4C78(var Q: TQ); begin end;
+function TX.dep_004CC5C8: TOb; begin Result := nil; end;
+procedure TX.M(A: Integer; var Q: TQ);
+var O: TOb;
+begin
+  if F10 then dep_006D549C(Q)
+  else if not Q.F102 then begin
+    dep_006D4C78(Q);
+    O := dep_004CC5C8;
+    if O <> nil then O.V38(Q, True, 0);
+    dep_006D549C(Q);
+  end;
+end;
+end.
