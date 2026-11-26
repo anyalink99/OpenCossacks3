@@ -1,0 +1,120 @@
+library GameTemplateBodies92;
+uses
+  GB00830B48,
+  GB004D139C,
+  GB00407704,
+  GB00553588,
+  GB00618F68,
+  GB004F8CE4,
+  GB005F9ED8,
+  GB008ECF98,
+  GB00830F34,
+  GB007EE04C,
+  GB008321A4,
+  GB007164F4,
+  GB006BC80C,
+  GB007FF020,
+  GB0072344C,
+  GB0088D440,
+  GB005DC27C,
+  GB0088958C,
+  GB0040F11C,
+  GB006A94E0,
+  GB005781F0,
+  GB0075D7C0,
+  GB00614EE4,
+  GB004F7554,
+  GB00797AD8,
+  GB006A96BC,
+  GB0053D314,
+  GB007827E4,
+  GB0085F740,
+  GB007FF218,
+  GB00744B50,
+  GB0085B184,
+  GB00618FB8,
+  GB0079B5B0,
+  GB0075D81C,
+  GB007CB48C,
+  GB004188A8,
+  GB00706C68,
+  GB007215B0,
+  GB005F9B94,
+  GB00542170,
+  GB0084B69C,
+  GB007B5CE0,
+  GB0084C514,
+  GB0084C5A4,
+  GB005D1EFC,
+  GB0077CA80,
+  GB0085F558,
+  GB00744BFC,
+  GB006509C0,
+  GB005111A0,
+  GB00552870,
+  GB00578238,
+  GB00799C1C,
+  GB007CD2E8;
+var Keep: array[0..59] of Pointer;
+begin
+  Keep[0] := @GB00830B48.TP.Outer;
+  Keep[1] := @GB004D139C.TP.Outer;
+  Keep[2] := @GB00407704.sub_00407704;
+  Keep[3] := @GB00553588.TP.Outer;
+  Keep[4] := @GB00618F68.Outer;
+  Keep[5] := @GB004F8CE4.TP.Outer;
+  Keep[6] := @GB005F9ED8.Outer;
+  Keep[7] := @GB008ECF98.TP.Outer;
+  Keep[8] := @GB00830F34.TP.Outer;
+  Keep[9] := @GB007EE04C.TP.Outer;
+  Keep[10] := @GB008321A4.TP.Outer;
+  Keep[11] := @GB007164F4.Outer;
+  Keep[12] := @GB006BC80C.sub_006BC80C;
+  Keep[13] := @GB007FF020.TP.Outer;
+  Keep[14] := @GB0072344C.TP.Outer;
+  Keep[15] := @GB0088D440.TP.sub_0088D440;
+  Keep[16] := @GB005DC27C.TP.sub_005DC27C;
+  Keep[17] := @GB0088958C.Outer;
+  Keep[18] := @GB0040F11C.Outer;
+  Keep[19] := @GB006A94E0.Outer;
+  Keep[20] := @GB005781F0.Outer;
+  Keep[21] := @GB0075D7C0.Outer;
+  Keep[22] := @GB00614EE4.Outer;
+  Keep[23] := @GB004F7554.Outer;
+  Keep[24] := @GB00797AD8.Outer;
+  Keep[25] := @GB006A96BC.Outer;
+  Keep[26] := @GB0053D314.Outer;
+  Keep[27] := @GB007827E4.Outer;
+  Keep[28] := @GB0085F740.Outer;
+  Keep[29] := @GB007FF218.Outer;
+  Keep[30] := @GB00744B50.TX.sub_00744B50;
+  Keep[31] := @GB0085B184.TX.sub_0085B184;
+  Keep[32] := @GB00618FB8.TX.sub_00618FB8;
+  Keep[33] := @GB0079B5B0.TX.sub_0079B5B0;
+  Keep[34] := @GB0075D81C.TObj.sub_0075D81C;
+  Keep[35] := @GB007CB48C.Outer;
+  Keep[36] := @GB004188A8.Outer;
+  Keep[37] := @GB00706C68.Outer;
+  Keep[38] := @GB007215B0.Outer;
+  Keep[39] := @GB005F9B94.Outer;
+  Keep[40] := @GB00542170.Outer;
+  Keep[41] := @GB0084B69C.Outer;
+  Keep[42] := @GB007B5CE0.Outer;
+  Keep[43] := @GB0084C514.Outer;
+  Keep[44] := @GB0084C5A4.Outer;
+  Keep[45] := @GB005D1EFC.Outer;
+  Keep[46] := @GB0077CA80.Outer;
+  Keep[47] := @GB0085F558.Outer;
+  Keep[48] := @GB00744BFC.sub_00744BFC;
+  Keep[49] := @GB006509C0.sub_006509C0;
+  Keep[50] := @GB005111A0.Outer;
+  Keep[51] := @GB00552870.Outer;
+  Keep[52] := @GB00578238.sub_00578238;
+  Keep[53] := @GB00799C1C.TS.sub_00799C1C;
+  Keep[54] := @GB007CD2E8.Outer;
+  Keep[55] := Pointer(GB0075D7C0.TC00894E68);
+  Keep[56] := Pointer(GB00614EE4.TC007C3160);
+  Keep[57] := Pointer(GB007827E4.TC004BF33C);
+  Keep[58] := Pointer(GB00618FB8.TC007C3160);
+  Keep[59] := Pointer(GB0075D81C.TC00894E68);
+end.
