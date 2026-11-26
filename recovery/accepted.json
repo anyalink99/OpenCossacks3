@@ -308,6 +308,7 @@
     "decomp/experiments/game-template-bodies-80-20261123/proof.json": "decomp/experiments/game-template-bodies-80-20261123/verify.py",
     "decomp/experiments/game-template-bodies-81-20261123/proof.json": "decomp/experiments/game-template-bodies-81-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-ClassicFormations-20261126/proof.json": "decomp/experiments/game-template-bodies-ClassicFormations-20261126/verify.py",
     "decomp/experiments/game-template-bodies-DebugGeometry-20261125/proof.json": "decomp/experiments/game-template-bodies-DebugGeometry-20261125/verify.py",
     "decomp/experiments/game-template-bodies-DebugSphere-20261125/proof.json": "decomp/experiments/game-template-bodies-DebugSphere-20261125/verify.py",
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json": "decomp/experiments/game-template-bodies-Digests-20261125/verify.py",
@@ -1320,6 +1321,7 @@
     "decomp/experiments/game-template-bodies-80-20261123/proof.json",
     "decomp/experiments/game-template-bodies-81-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-ClassicFormations-20261126/proof.json",
     "decomp/experiments/game-template-bodies-DebugGeometry-20261125/proof.json",
     "decomp/experiments/game-template-bodies-DebugSphere-20261125/proof.json",
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json",
@@ -307867,6 +307869,39 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/game-template-bodies-ClassicFormations-20261126/proof.json",
+        "recovered/project.json:set1177"
+      ],
+      "ranges": [
+        [
+          7988264,
+          7988975
+        ]
+      ],
+      "va": 7988264
+    },
+    {
+      "indexed_ranges": [
+        [
+          7988976,
+          7989690
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-ClassicFormations-20261126/proof.json",
+        "recovered/project.json:set1177"
+      ],
+      "ranges": [
+        [
+          7988976,
+          7989690
+        ]
+      ],
+      "va": 7988976
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/game-template-bodies-71-20261123/proof.json",
         "recovered/project.json:set1146"
       ],
@@ -399221,11 +399256,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 67.94059770630356,
-    "full_proved_bytes": 2478801,
-    "indexed_bytes": 2036355,
-    "outside_index_bytes": 442446,
-    "unique_bodies": 21887,
-    "unique_indexed_bodies": 17944
+    "byte_percentage": 67.96441947940417,
+    "full_proved_bytes": 2480226,
+    "indexed_bytes": 2037069,
+    "outside_index_bytes": 443157,
+    "unique_bodies": 21889,
+    "unique_indexed_bodies": 17945
   }
 }
