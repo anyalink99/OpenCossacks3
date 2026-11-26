@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    derived = 'pascal-operand-relocations-6-20261127'
+    if any(row['source'].startswith('pascal_operand_relocations_27/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(derived, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed pascal-operand-relocations-6-20261127 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield derived, adapter
+        return
     ansi3 = 'installed-ansi-literals-3-20261126'
     if any(r.get('installed_ansi_literal3_proof') == ansi3 for r in manifest['chunks']):
         adapter = load_storage_adapter(ansi3, read)
