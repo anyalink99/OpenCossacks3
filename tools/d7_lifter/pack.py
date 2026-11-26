@@ -22,6 +22,11 @@ for _f in final.split(','):
     for _g in json.loads(Path(_f).read_bytes()):
         if _g['va'] not in _seen:
             _seen.add(_g['va']); items.append(_g)
+# dcc32 stops with "Line too long (more than 1023 characters)": report it here, before the round's build
+_long = [hex(g['va']) for g in items
+         for t in [g['text'], *g.get('extra', {}).values()] if any(len(l) > 1023 for l in t.splitlines())]
+if _long:
+    raise SystemExit('pack: source lines over 1023 characters (wrap them at spaces outside strings): ' + ', '.join(sorted(set(_long))))
 _profiles = {g.get('profile') for g in items}
 if len(_profiles) > 1:
     raise SystemExit('pack: rows with a proof profile (try/except) need a round of their own: ' + repr(sorted(map(str, _profiles))))
