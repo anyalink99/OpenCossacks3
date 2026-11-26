@@ -26,9 +26,22 @@ def dump(name, value):
 
 def installed(reader):
     ledger = {f["va"] for f in json.loads(reader("recovery/accepted.json"))["functions"]}
-    project = json.loads(reader("decomp/recovered/project.json"))
+    prefix = "decomp/recovered/"
+    bundle = json.loads(reader(prefix + "project-manifest.json"))
+    require(bundle["format"] == "cossacks-project-manifest-v1", "Wrong project manifest format")
+
+    def part(ref):
+        path = ref["path"]
+        require(re.fullmatch(r"project-manifest/(?:layers/[A-Za-z0-9_.-]+|base)\.json", path),
+                "Invalid declaration path")
+        raw = reader(prefix + path)
+        require(hashlib.sha256(raw).hexdigest() == ref["sha256"], "Changed declaration shard: " + path)
+        return json.loads(raw)
+
+    project = part(bundle["base"])
     symbols = defaultdict(set)
-    for layer in project["pascal_layers"]:
+    for ref in bundle["pascal_layers"]:
+        layer = part(ref)
         if layer.get("origin") != "recovered_pascal":
             continue
         for f in layer["functions"]:
