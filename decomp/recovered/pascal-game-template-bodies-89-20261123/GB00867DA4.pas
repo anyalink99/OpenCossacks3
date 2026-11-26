@@ -1,0 +1,86 @@
+unit GB00867DA4;
+interface
+type
+TG = class(TObject)
+  procedure w0; virtual; abstract;
+  procedure w1; virtual; abstract;
+  procedure w2; virtual; abstract;
+  procedure w3; virtual; abstract;
+  procedure w4; virtual; abstract;
+  procedure w5; virtual; abstract;
+  procedure w6; virtual; abstract;
+  procedure w7; virtual; abstract;
+  procedure w8; virtual; abstract;
+  procedure w9; virtual; abstract;
+  procedure w10; virtual; abstract;
+  procedure w11; virtual; abstract;
+  procedure w12; virtual; abstract;
+  procedure w13; virtual; abstract;
+  procedure w14; virtual; abstract;
+  procedure w15; virtual; abstract;
+  procedure w16; virtual; abstract;
+  procedure w17; virtual; abstract;
+  procedure w18; virtual; abstract;
+  procedure w19; virtual; abstract;
+  procedure w20; virtual; abstract;
+  procedure w21; virtual; abstract;
+  procedure w22; virtual; abstract;
+  procedure w23; virtual; abstract;
+  procedure w24; virtual; abstract;
+  procedure w25; virtual; abstract;
+  procedure w26; virtual; abstract;
+  procedure w27; virtual; abstract;
+  procedure w28; virtual; abstract;
+  procedure w29; virtual; abstract;
+  procedure w30; virtual; abstract;
+  procedure w31; virtual; abstract;
+  procedure w32; virtual; abstract;
+  procedure w33; virtual; abstract;
+  procedure w34; virtual; abstract;
+  procedure w35; virtual; abstract;
+  procedure w36; virtual; abstract;
+  procedure w37; virtual; abstract;
+  procedure w38; virtual; abstract;
+  procedure w39; virtual; abstract;
+  procedure w40; virtual; abstract;
+  procedure w41; virtual; abstract;
+  procedure w42; virtual; abstract;
+  procedure w43; virtual; abstract;
+  procedure w44; virtual; abstract;
+  procedure w45; virtual; abstract;
+  procedure w46; virtual; abstract;
+  procedure w47; virtual; abstract;
+  procedure w48; virtual; abstract;
+  procedure w49; virtual; abstract;
+  procedure w50; virtual; abstract;
+  procedure w51; virtual; abstract;
+  procedure w52; virtual; abstract;
+  procedure w53; virtual; abstract;
+  procedure w54; virtual; abstract;
+  procedure w55; virtual; abstract;
+  procedure w56; virtual; abstract;
+  procedure w57; virtual; abstract;
+  procedure w58; virtual; abstract;
+  procedure w59; virtual; abstract;
+  procedure w60; virtual; abstract;
+  procedure w61; virtual; abstract;
+  procedure w62; virtual; abstract;
+  procedure w63; virtual; abstract;
+  procedure w64; virtual; abstract;
+  procedure w65; virtual; abstract;
+  procedure w66; virtual; abstract;
+  procedure w67; virtual; abstract;
+  procedure w68; virtual; abstract;
+  procedure w69; virtual; abstract;
+  procedure V118(O: TObject; A: Integer); virtual; abstract;
+end;
+TX = class(TObject)
+  procedure sub_00867DA4(A: Integer);
+end;
+var dep_00905284: TG;
+implementation
+procedure TX.sub_00867DA4(A: Integer);
+begin
+  if dep_00905284 <> nil then dep_00905284.V118(Self, A);
+end;
+end.
