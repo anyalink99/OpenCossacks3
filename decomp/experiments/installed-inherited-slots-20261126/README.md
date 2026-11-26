@@ -1,0 +1,6 @@
+# Inherited virtual methods linked to installed Pascal
+The source table names 343 parent method bindings and 3,771 inherited virtual slots. For each slot the generator walks the named Delphi class hierarchy, follows the inherited slot number and resolves the parent binding in the installed Pascal MAP and accepted ledger. A binding must resolve to a single address. Changing a source binding regenerates downstream pointers. The generator emits named NASM symbols for the mixed build.
+
+The native witness checks both VMT self cells, the length-prefixed class names, the parent indirection from the Delphi 7 System declaration, matching virtual method ordinals and relocated four-byte fields in the parent and child tables. The independent damaged-input replay inverts all 15,084 selected bytes and assembles the 64 affected chunks. The parent pointers serve only as evidence. The emitted values come from Pascal symbols. Source ownership covers the child fields once.
+
+Run inheritance.py to check the declarations and verify.py to reassemble the manifest view immediately following this layer. A full checkpoint on a composed tree authenticates intervening layers before replay. Runtime behaviour following an edited method or changed class hierarchy is pending.
