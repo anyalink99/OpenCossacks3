@@ -1,0 +1,7 @@
+# Delphi script compiler relational operators
+
+The six source routines compile equality, inequality and ordered comparisons for ds script expressions. Each validates two borrowed expression objects and their types, attempts an overloaded operation and otherwise emits the operator-specific instruction into the compiler output. The compiler owns the output object and current expression. The Pascal views are borrowed. Native methods at the declared boundaries provide type lookup, validation, literal creation and instruction emission. Their probe implementations only supply link symbols and receive no source credit.
+
+The two-character tokens use the Delphi 7 immutable AnsiString representation when a helper receives the payload address directly. The record declares the reference count, length and text. The exact linker verifies the native and compiled literal header, contents and terminator. One-character tokens are passed as AnsiString. The pinned Variants map supplies VarClr and VarFromBool. Each full body contains its compiler-generated finalizer, exception thunk and trailing register restore and ret 4, totaling 393 bytes.
+
+Edit the routines in DsExpressions.pas and run this experiment's build.py and verify.py for byte-preserving changes. Follow CONTRIBUTING.md for the combined whole-image rebuild and byte comparison. Changes to type eligibility, operator selection and emission are possible source edits. Edited full-image and script compilation behavior tests are pending.
