@@ -92,7 +92,7 @@ def execute(head, cache, nonce):
             and receipt["whole_file_byte_exact"] and receipt["sha256"] == common.BASELINE, "Canonical receipt differs")
     step("ledger", "tools/recovery.py", "ledger", "--check")
     step("map", "decomp/experiments/checkpoint-speed-20261124/map_speed.py", OUTPUT, "--snapshot",
-           OUTPUT / "index.html", "--accepted-base", BASE)
+           OUTPUT / "index.html", "--physical", OUTPUT / "physical", "--accepted-base", BASE)
     census = json.loads((OUTPUT / "summary.json").read_bytes())
     require(census["revision"] == head[:12] and census["source"] == batch["source_bytes"]
             and census["ledger_sha256"] == hashlib.sha256(ledger_file.read_bytes()).hexdigest(),

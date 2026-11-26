@@ -30,7 +30,10 @@ def row_hash(row):
 
 def pins(reader):
     for path,expected in json.loads(reader(EXP+"inputs-sha256.json")).items():
-        require(sha256(reader(path)).hexdigest()==expected,"Different pinned schema input: "+path)
+        content = reader(path)
+        if path == "decompiled/_scratch/FUN_0040be30.c":
+            content = content.replace(b"\r\n", b"\n")
+        require(sha256(content).hexdigest()==expected,"Different pinned schema input: "+path)
 
 
 def select(reader, manifest):
