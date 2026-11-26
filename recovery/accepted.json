@@ -309,6 +309,7 @@
     "decomp/experiments/game-template-bodies-81-20261123/proof.json": "decomp/experiments/game-template-bodies-81-20261123/verify.py",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json": "decomp/experiments/game-template-bodies-9-20261123/verify.py",
     "decomp/experiments/game-template-bodies-DebugGeometry-20261125/proof.json": "decomp/experiments/game-template-bodies-DebugGeometry-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-DebugSphere-20261125/proof.json": "decomp/experiments/game-template-bodies-DebugSphere-20261125/verify.py",
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json": "decomp/experiments/game-template-bodies-Digests-20261125/verify.py",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json": "decomp/experiments/game-template-bodies-FlagLookup-20261125/verify.py",
     "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json": "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/verify.py",
@@ -1316,6 +1317,7 @@
     "decomp/experiments/game-template-bodies-81-20261123/proof.json",
     "decomp/experiments/game-template-bodies-9-20261123/proof.json",
     "decomp/experiments/game-template-bodies-DebugGeometry-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-DebugSphere-20261125/proof.json",
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
     "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
@@ -272432,6 +272434,25 @@
     {
       "indexed_ranges": [
         [
+          7258980,
+          7259749
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-DebugSphere-20261125/proof.json",
+        "recovered/project.json:set1172"
+      ],
+      "ranges": [
+        [
+          7258980,
+          7259749
+        ]
+      ],
+      "va": 7258980
+    },
+    {
+      "indexed_ranges": [
+        [
           7259752,
           7259907
         ]
@@ -398770,11 +398791,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 67.70001114351851,
-    "full_proved_bytes": 2469733,
-    "indexed_bytes": 2029144,
+    "byte_percentage": 67.72566792715209,
+    "full_proved_bytes": 2470502,
+    "indexed_bytes": 2029913,
     "outside_index_bytes": 440589,
-    "unique_bodies": 21863,
-    "unique_indexed_bodies": 17923
+    "unique_bodies": 21864,
+    "unique_indexed_bodies": 17924
   }
 }
