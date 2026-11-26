@@ -50924,6 +50924,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "12efb109af13e0510e75b37eb51f4a3cab7b30663885f90a9ad739f0f4008815",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -53100,6 +53101,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 51832,
+          "size": 13,
+          "text": "self",
+          "type": "AnsiString"
+        },
+        {
           "offset": 59100,
           "size": 15,
           "text": "sizeof",
@@ -53223,6 +53230,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "41c3305402b5a52a0a0e6952de6ed12c591313bd45a420c02d14d955034280ad",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -53761,6 +53769,18 @@
           "offset": 5363,
           "size": 14,
           "text": "modrm",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 32855,
+          "size": 65,
+          "text": "Out of range: Line: %d, Column: %d, Array: %s, Index: %d",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 32923,
+          "size": 22,
+          "text": "Runtime-error",
           "type": "AnsiString"
         },
         {
@@ -70800,6 +70820,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "2e4c4e2f5397d73afd79ffc808ad8e446e3c63bfd6008b502ae10aa737c4b88c",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -72460,6 +72481,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 25846,
+          "size": 30,
+          "text": "TXLan.OnSocketConnect",
+          "type": "AnsiString"
+        },
+        {
           "offset": 26174,
           "size": 33,
           "text": "TXLan.OnSocketDisconnect",
@@ -72469,6 +72496,12 @@
           "offset": 36778,
           "size": 11,
           "text": "id",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37194,
+          "size": 41,
+          "text": "setsockopt TCP_NODELAY error: %d",
           "type": "AnsiString"
         },
         {
@@ -86269,6 +86302,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "93a6345ab1114fafb72e08ffca2affac0959059ce846eb0888f0041c32e453a7",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -88964,6 +88998,270 @@
           "type": "AnsiString"
         },
         {
+          "offset": 41245,
+          "size": 19,
+          "text": "PitchAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41265,
+          "size": 18,
+          "text": "RollAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41285,
+          "size": 18,
+          "text": "TurnAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41305,
+          "size": 19,
+          "text": "WavingAmpX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41325,
+          "size": 19,
+          "text": "WavingAmpY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41345,
+          "size": 19,
+          "text": "WavingAmpZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41365,
+          "size": 20,
+          "text": "WavingFreqX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41385,
+          "size": 20,
+          "text": "WavingFreqY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41405,
+          "size": 20,
+          "text": "WavingFreqZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41425,
+          "size": 18,
+          "text": "WaveTimeX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41445,
+          "size": 18,
+          "text": "WaveTimeY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41465,
+          "size": 18,
+          "text": "WaveTimeZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41485,
+          "size": 19,
+          "text": "OffsetTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41505,
+          "size": 24,
+          "text": "StartPathTravel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41529,
+          "size": 18,
+          "text": "StartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41549,
+          "size": 20,
+          "text": "PathsNodesX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41569,
+          "size": 20,
+          "text": "PathsNodesY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41589,
+          "size": 20,
+          "text": "PathsNodesZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41609,
+          "size": 29,
+          "text": "PathsNodesPitchAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41641,
+          "size": 28,
+          "text": "PathsNodesTurnAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41669,
+          "size": 28,
+          "text": "PathsNodesRollAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41697,
+          "size": 25,
+          "text": "PathsNodesScaleX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41725,
+          "size": 25,
+          "text": "PathsNodesScaleY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41753,
+          "size": 25,
+          "text": "PathsNodesScaleZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41781,
+          "size": 24,
+          "text": "PathsNodesSpeed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42701,
+          "size": 20,
+          "text": "WaveSinCosX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42721,
+          "size": 20,
+          "text": "WaveSinCosY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42741,
+          "size": 20,
+          "text": "WaveSinCosZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42761,
+          "size": 31,
+          "text": "OnStatePathTravelStart",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42793,
+          "size": 30,
+          "text": "OnStatePathTravelStop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42825,
+          "size": 36,
+          "text": "OnStateAllPathTravelledOver",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42861,
+          "size": 29,
+          "text": "MovementPathPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42893,
+          "size": 26,
+          "text": "MovementPathScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42921,
+          "size": 27,
+          "text": "MovementPathRotate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42949,
+          "size": 24,
+          "text": "StartPathTravel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42973,
+          "size": 23,
+          "text": "StopPathTravel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42997,
+          "size": 16,
+          "text": "AddPath",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43013,
+          "size": 19,
+          "text": "ClearPaths",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43033,
+          "size": 19,
+          "text": "DeletePath",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43053,
+          "size": 18,
+          "text": "PathsName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43073,
+          "size": 28,
+          "text": "PathsPathSplineMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43101,
+          "size": 21,
+          "text": "PathsAddNode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43125,
+          "size": 24,
+          "text": "PathsClearNodes",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43149,
+          "size": 24,
+          "text": "PathsDeleteNode",
+          "type": "AnsiString"
+        },
+        {
           "offset": 43473,
           "size": 16,
           "text": "Enabled",
@@ -89123,6 +89421,264 @@
           "offset": 46529,
           "size": 28,
           "text": "PathsPathSplineMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50401,
+          "size": 18,
+          "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50421,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50437,
+          "size": 19,
+          "text": "PitchAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50457,
+          "size": 18,
+          "text": "RollAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50477,
+          "size": 18,
+          "text": "TurnAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50497,
+          "size": 19,
+          "text": "WavingAmpX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50517,
+          "size": 19,
+          "text": "WavingAmpY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50537,
+          "size": 19,
+          "text": "WavingAmpZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50557,
+          "size": 20,
+          "text": "WavingFreqX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50577,
+          "size": 20,
+          "text": "WavingFreqY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50597,
+          "size": 20,
+          "text": "WavingFreqZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50617,
+          "size": 18,
+          "text": "WaveTimeX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50637,
+          "size": 18,
+          "text": "WaveTimeY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50657,
+          "size": 18,
+          "text": "WaveTimeZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50677,
+          "size": 20,
+          "text": "WaveSinCosX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50697,
+          "size": 20,
+          "text": "WaveSinCosY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50717,
+          "size": 20,
+          "text": "WaveSinCosZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50737,
+          "size": 16,
+          "text": "Enabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50753,
+          "size": 29,
+          "text": "ForceMatrixOnDestroy",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50785,
+          "size": 31,
+          "text": "OnStatePathTravelStart",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50817,
+          "size": 30,
+          "text": "OnStatePathTravelStop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50849,
+          "size": 36,
+          "text": "OnStateAllPathTravelledOver",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50885,
+          "size": 29,
+          "text": "MovementPathPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50917,
+          "size": 26,
+          "text": "MovementPathScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50945,
+          "size": 27,
+          "text": "MovementPathRotate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50973,
+          "size": 14,
+          "text": "Paths",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 50989,
+          "size": 10,
+          "text": "*",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51001,
+          "size": 23,
+          "text": "PathSplineMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51025,
+          "size": 18,
+          "text": "StartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51045,
+          "size": 15,
+          "text": "looped",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51061,
+          "size": 17,
+          "text": "ShowPath",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51081,
+          "size": 14,
+          "text": "Nodes",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51097,
+          "size": 10,
+          "text": "X",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51109,
+          "size": 10,
+          "text": "Y",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51121,
+          "size": 10,
+          "text": "Z",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51133,
+          "size": 15,
+          "text": "ScaleX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51149,
+          "size": 15,
+          "text": "ScaleY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51165,
+          "size": 15,
+          "text": "ScaleZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51181,
+          "size": 14,
+          "text": "Speed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51197,
+          "size": 25,
+          "text": "CurrentNodeIndex",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51225,
+          "size": 26,
+          "text": "AutoStartNextPath",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51253,
+          "size": 24,
+          "text": "ActivePathIndex",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51277,
+          "size": 19,
+          "text": "OffsetTime",
           "type": "AnsiString"
         },
         {
@@ -89862,6 +90418,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "e8abca69931a5b10f11262b40c3be8570167a74ec7e4c2d9aef2177d1794601f",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -93342,6 +93899,156 @@
           "type": "AnsiString"
         },
         {
+          "offset": 34787,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34803,
+          "size": 25,
+          "text": "DoCleanOnDestroy",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34831,
+          "size": 14,
+          "text": "Clear",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34847,
+          "size": 14,
+          "text": "Clean",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34863,
+          "size": 15,
+          "text": "Decals",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34879,
+          "size": 12,
+          "text": "Get",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34891,
+          "size": 12,
+          "text": "New",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34903,
+          "size": 12,
+          "text": "Lib",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34915,
+          "size": 18,
+          "text": "PositionX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34935,
+          "size": 18,
+          "text": "PositionZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34955,
+          "size": 14,
+          "text": "Width",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34971,
+          "size": 15,
+          "text": "Height",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 34987,
+          "size": 19,
+          "text": "TexOffset0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35007,
+          "size": 19,
+          "text": "TexOffset1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35027,
+          "size": 21,
+          "text": "ScaleFactor0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35051,
+          "size": 21,
+          "text": "ScaleFactor1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35075,
+          "size": 18,
+          "text": "TexScale0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35095,
+          "size": 18,
+          "text": "TexScale1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35115,
+          "size": 21,
+          "text": "TexRollAngle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35139,
+          "size": 16,
+          "text": "Epsilon",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35155,
+          "size": 24,
+          "text": "TexRotateEnable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35179,
+          "size": 23,
+          "text": "TexScaleEnable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35203,
+          "size": 24,
+          "text": "TexOffsetEnable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35227,
+          "size": 26,
+          "text": "TexOffsetByRotate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35255,
+          "size": 24,
+          "text": "LibMaterialName",
+          "type": "AnsiString"
+        },
+        {
           "offset": 35631,
           "size": 18,
           "text": "ClassName",
@@ -93427,6 +94134,24 @@
         },
         {
           "offset": 37151,
+          "size": 18,
+          "text": "DelayTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37327,
+          "size": 18,
+          "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37347,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37363,
           "size": 18,
           "text": "DelayTime",
           "type": "AnsiString"
@@ -113553,6 +114278,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "0e4aee44fac12b9001483482bf84ba8aa68da39ef39d1f71748ef781c60a0866",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -117706,6 +118432,234 @@
           "type": "AnsiString"
         },
         {
+          "offset": 40303,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40319,
+          "size": 30,
+          "text": "OnInStartReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40351,
+          "size": 28,
+          "text": "OnInEndReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40379,
+          "size": 31,
+          "text": "OnOutStartReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40411,
+          "size": 29,
+          "text": "OnOutEndReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40443,
+          "size": 30,
+          "text": "OnInEndReachedDisable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40475,
+          "size": 33,
+          "text": "OnInEndReachedFreeEffect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40511,
+          "size": 32,
+          "text": "OnInEndReachedFreeOwner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40543,
+          "size": 31,
+          "text": "OnOutEndReachedDisable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40575,
+          "size": 34,
+          "text": "OnOutEndReachedFreeEffect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40611,
+          "size": 33,
+          "text": "OnOutEndReachedFreeOwner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40647,
+          "size": 32,
+          "text": "OnInEndReachedInvisible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40679,
+          "size": 33,
+          "text": "OnOutEndReachedInvisible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40715,
+          "size": 18,
+          "text": "InEnabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40735,
+          "size": 19,
+          "text": "OutEnabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40755,
+          "size": 20,
+          "text": "InStartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40775,
+          "size": 18,
+          "text": "InEndTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40795,
+          "size": 21,
+          "text": "InStartAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40819,
+          "size": 19,
+          "text": "InEndAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40839,
+          "size": 21,
+          "text": "OutStartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40863,
+          "size": 19,
+          "text": "OutEndTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40883,
+          "size": 22,
+          "text": "OutStartAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40907,
+          "size": 20,
+          "text": "OutEndAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40927,
+          "size": 25,
+          "text": "IgnoreFrameBlend",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40955,
+          "size": 21,
+          "text": "AnimNameOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40979,
+          "size": 20,
+          "text": "AnimIndOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 40999,
+          "size": 23,
+          "text": "AnimStartFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41023,
+          "size": 21,
+          "text": "AnimEndFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41047,
+          "size": 15,
+          "text": "ZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41063,
+          "size": 18,
+          "text": "UseZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41083,
+          "size": 17,
+          "text": "UseBlend",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41103,
+          "size": 17,
+          "text": "UseAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41123,
+          "size": 17,
+          "text": "UseColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41143,
+          "size": 16,
+          "text": "UseCull",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41159,
+          "size": 22,
+          "text": "UseOwnerAlpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41183,
+          "size": 14,
+          "text": "Color",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41199,
+          "size": 23,
+          "text": "RenderDeferred",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41223,
+          "size": 17,
+          "text": "Deferred",
+          "type": "AnsiString"
+        },
+        {
           "offset": 41915,
           "size": 18,
           "text": "ClassName",
@@ -119012,6 +119966,318 @@
           "size": 15,
           "text": "Delete",
           "type": "AnsiString"
+        },
+        {
+          "offset": 63727,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63743,
+          "size": 18,
+          "text": "DeltaTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63763,
+          "size": 19,
+          "text": "DeltaSleep",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63783,
+          "size": 19,
+          "text": "LifeColors",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63803,
+          "size": 19,
+          "text": "UseAmbient",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63823,
+          "size": 19,
+          "text": "UseDiffuse",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63843,
+          "size": 20,
+          "text": "UseEmission",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63863,
+          "size": 20,
+          "text": "UseSpecular",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63883,
+          "size": 24,
+          "text": "UseAlphaChannel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63907,
+          "size": 21,
+          "text": "UseShininess",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63931,
+          "size": 21,
+          "text": "UseTexOffset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63955,
+          "size": 20,
+          "text": "UseTexScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63975,
+          "size": 20,
+          "text": "UseShaderID",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 63995,
+          "size": 21,
+          "text": "UseBlendMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64019,
+          "size": 17,
+          "text": "UseColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64039,
+          "size": 30,
+          "text": "UseJustColorIfNoLight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64071,
+          "size": 21,
+          "text": "UseFrontFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64095,
+          "size": 20,
+          "text": "UseBackFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64115,
+          "size": 21,
+          "text": "UseIgnoreFog",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64139,
+          "size": 22,
+          "text": "UseNoLighting",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64163,
+          "size": 20,
+          "text": "UseCullFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64183,
+          "size": 18,
+          "text": "CurrIndex",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64203,
+          "size": 15,
+          "text": "Enable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64219,
+          "size": 13,
+          "text": "Loop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64235,
+          "size": 21,
+          "text": "LoopBackward",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64259,
+          "size": 23,
+          "text": "BounceBackward",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64283,
+          "size": 15,
+          "text": "ZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64299,
+          "size": 14,
+          "text": "ZTest",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64315,
+          "size": 24,
+          "text": "TexScrollOffset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64339,
+          "size": 25,
+          "text": "TexScrollCurrent",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64367,
+          "size": 22,
+          "text": "TexScrollTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64391,
+          "size": 23,
+          "text": "TexScrollDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64415,
+          "size": 28,
+          "text": "OnStartReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64443,
+          "size": 26,
+          "text": "OnEndReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64471,
+          "size": 28,
+          "text": "OnEndReachedDisable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64499,
+          "size": 31,
+          "text": "OnEndReachedFreeEffect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64531,
+          "size": 30,
+          "text": "OnEndReachedFreeOwner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64563,
+          "size": 30,
+          "text": "OnEndReachedInvisible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64595,
+          "size": 29,
+          "text": "OnChangeReachedState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64627,
+          "size": 25,
+          "text": "ReachObjIsParent",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64655,
+          "size": 23,
+          "text": "ReachObjUniqId",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64679,
+          "size": 27,
+          "text": "ReachObjPlayerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64707,
+          "size": 27,
+          "text": "ReachObjCustomName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64735,
+          "size": 19,
+          "text": "RootUniqId",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64755,
+          "size": 23,
+          "text": "RootPlayerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64779,
+          "size": 23,
+          "text": "RootCustomName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64803,
+          "size": 17,
+          "text": "ShaderID",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64823,
+          "size": 21,
+          "text": "BlendingMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64847,
+          "size": 20,
+          "text": "FaceCulling",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64867,
+          "size": 23,
+          "text": "RenderDeferred",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64891,
+          "size": 17,
+          "text": "Deferred",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64911,
+          "size": 22,
+          "text": "UseOwnerAlpha",
+          "type": "AnsiString"
         }
       ],
       "va": 7082013
@@ -119023,6 +120289,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "a88f3618564bd9b6c5c159dbf5fb398ada240897f771b10c4eb4b38b4d6d7bc6",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -121915,6 +123182,180 @@
           "type": "AnsiString"
         },
         {
+          "offset": 13603,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13619,
+          "size": 21,
+          "text": "Multitexture",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13643,
+          "size": 24,
+          "text": "MapTexCoordMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13667,
+          "size": 24,
+          "text": "LibMaterialName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13691,
+          "size": 16,
+          "text": "Ambient",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13707,
+          "size": 16,
+          "text": "Diffuse",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13723,
+          "size": 17,
+          "text": "Emission",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13743,
+          "size": 17,
+          "text": "Specular",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13763,
+          "size": 21,
+          "text": "AlphaChannel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13787,
+          "size": 18,
+          "text": "Shininess",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13807,
+          "size": 14,
+          "text": "Color",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13823,
+          "size": 21,
+          "text": "BlendingMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13847,
+          "size": 20,
+          "text": "FaceCulling",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13867,
+          "size": 19,
+          "text": "UseAmbient",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13887,
+          "size": 19,
+          "text": "UseDiffuse",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13907,
+          "size": 20,
+          "text": "UseEmission",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13927,
+          "size": 20,
+          "text": "UseSpecular",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13947,
+          "size": 24,
+          "text": "UseAlphaChannel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13971,
+          "size": 21,
+          "text": "UseShininess",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13995,
+          "size": 21,
+          "text": "UseBlendMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14019,
+          "size": 17,
+          "text": "UseColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14039,
+          "size": 30,
+          "text": "UseJustColorIfNoLight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14071,
+          "size": 21,
+          "text": "UseFrontFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14095,
+          "size": 20,
+          "text": "UseBackFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14115,
+          "size": 21,
+          "text": "UseIgnoreFog",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14139,
+          "size": 22,
+          "text": "UseNoLighting",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14163,
+          "size": 20,
+          "text": "UseCullFace",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14183,
+          "size": 23,
+          "text": "RenderDeferred",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14207,
+          "size": 17,
+          "text": "Deferred",
+          "type": "AnsiString"
+        },
+        {
           "offset": 14831,
           "size": 18,
           "text": "ClassName",
@@ -123238,6 +124679,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "fe938474d96b89af1e56c3d87e9d11872aaafd122cc36e5e47cfc65f799daa40",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -124021,6 +125463,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 13805,
+          "size": 44,
+          "text": "[Steamwrap - Error] UpdateCallbacks",
+          "type": "AnsiString"
+        },
+        {
           "offset": 18765,
           "size": 17,
           "text": "DMScript",
@@ -124548,6 +125996,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "a34d5d7c2cd553f5724beacdd0e6bd99686e8851d23522caf6739a997a2ab653",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -126937,6 +128386,18 @@
           "type": "AnsiString"
         },
         {
+          "offset": 24673,
+          "size": 36,
+          "text": "OnException: MouseWheelDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25697,
+          "size": 28,
+          "text": "OnException: Resize",
+          "type": "AnsiString"
+        },
+        {
           "offset": 29537,
           "size": 19,
           "text": "editor.exe",
@@ -127068,6 +128529,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "25ea7a9bfab67c2d6d67d15ec4abfb4928af51399c9756cb0affae683b837624",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -128536,6 +129998,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 29031,
+          "size": 33,
+          "text": "Smoothing castle terrain",
+          "type": "AnsiString"
+        },
+        {
           "offset": 35231,
           "size": 12,
           "text": "Red",
@@ -128919,6 +130387,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "d30427a4e34a0b3a7c16303a13cd6aecefca6e5065a22560d15ab040e71941e8",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -129996,6 +131465,12 @@
           "offset": 11029,
           "size": 47,
           "text": "TXRecordManager.BeginSynch in progress",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 20217,
+          "size": 40,
+          "text": "OnException: DoLanClientConnect",
           "type": "AnsiString"
         },
         {
@@ -132087,6 +133562,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "6257df6c85445d3b1a678292c0c18b5bde601b905c30117f6a8a32808595482f",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -135051,6 +136527,24 @@
           "offset": 14231,
           "size": 16,
           "text": "Scaling",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45483,
+          "size": 36,
+          "text": "TXPattern.Stand()-pattern: ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45519,
+          "size": 40,
+          "text": ", failed to create gameobject: ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45559,
+          "size": 10,
+          "text": " ",
           "type": "AnsiString"
         },
         {
@@ -142832,6 +144326,7 @@
     },
     {
       "baseline_sha256": "07edef74b0a5d733ad098a612c2c9e1791001077fae8747c5c9ca522cc031e7b",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -143235,6 +144730,12 @@
       "source_sha256": "22a096f8bf69b600c9567a66b01470aa1f93edd916790fa5668c7f1f3175aced",
       "source_strings": [
         {
+          "offset": 2486,
+          "size": 14,
+          "text": "group",
+          "type": "AnsiString"
+        },
+        {
           "offset": 3322,
           "size": 21,
           "text": "%d - %s - %s",
@@ -143251,6 +144752,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "9f7d4a6ec2dc35b393a1dff0cdfd044817d7ef99b7d9656e6cc8fb26f4352420",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -145955,6 +147457,12 @@
           "offset": 21294,
           "size": 18,
           "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24054,
+          "size": 10,
+          "text": ".",
           "type": "AnsiString"
         },
         {
@@ -148985,6 +150493,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "7802c05527491b3284266154715f4e2f6e0f55e2767b9df27b9ca42038e3d362",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -150198,6 +151707,162 @@
           "type": "AnsiString"
         },
         {
+          "offset": 8187,
+          "size": 17,
+          "text": "Rotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8207,
+          "size": 18,
+          "text": "FrameRate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8227,
+          "size": 18,
+          "text": "StartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8247,
+          "size": 17,
+          "text": "LifeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8267,
+          "size": 16,
+          "text": "EndTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8283,
+          "size": 18,
+          "text": "BirthTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8303,
+          "size": 17,
+          "text": "CurrTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8323,
+          "size": 19,
+          "text": "StartPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8343,
+          "size": 17,
+          "text": "EndPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8363,
+          "size": 13,
+          "text": "Turn",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8379,
+          "size": 19,
+          "text": "StartScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8399,
+          "size": 22,
+          "text": "StartRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8423,
+          "size": 17,
+          "text": "EndScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8443,
+          "size": 20,
+          "text": "EndRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8463,
+          "size": 18,
+          "text": "SleepTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8483,
+          "size": 17,
+          "text": "TurnTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8503,
+          "size": 18,
+          "text": "TurnDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8523,
+          "size": 25,
+          "text": "AlphaStartFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8551,
+          "size": 23,
+          "text": "AlphaEndFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8575,
+          "size": 18,
+          "text": "AlphaTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8595,
+          "size": 19,
+          "text": "AlphaDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8615,
+          "size": 19,
+          "text": "AlphaPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8635,
+          "size": 21,
+          "text": "AnimFadeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8659,
+          "size": 28,
+          "text": "PolygonOffsetFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8687,
+          "size": 27,
+          "text": "PolygonOffsetUnits",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 8715,
+          "size": 28,
+          "text": "AnimationsFrameRate",
+          "type": "AnsiString"
+        },
+        {
           "offset": 10007,
           "size": 19,
           "text": "StartColor",
@@ -150459,6 +152124,162 @@
           "offset": 12207,
           "size": 28,
           "text": "AxisAlignedToCamera",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15059,
+          "size": 17,
+          "text": "Rotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15079,
+          "size": 18,
+          "text": "FrameRate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15099,
+          "size": 18,
+          "text": "StartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15119,
+          "size": 17,
+          "text": "LifeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15139,
+          "size": 16,
+          "text": "EndTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15155,
+          "size": 18,
+          "text": "BirthTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15175,
+          "size": 17,
+          "text": "CurrTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15195,
+          "size": 19,
+          "text": "StartPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15215,
+          "size": 17,
+          "text": "EndPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15235,
+          "size": 13,
+          "text": "Turn",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15251,
+          "size": 19,
+          "text": "StartScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15271,
+          "size": 22,
+          "text": "StartRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15295,
+          "size": 17,
+          "text": "EndScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15315,
+          "size": 20,
+          "text": "EndRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15335,
+          "size": 18,
+          "text": "SleepTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15355,
+          "size": 17,
+          "text": "TurnTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15375,
+          "size": 18,
+          "text": "TurnDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15395,
+          "size": 25,
+          "text": "AlphaStartFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15423,
+          "size": 23,
+          "text": "AlphaEndFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15447,
+          "size": 18,
+          "text": "AlphaTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15467,
+          "size": 19,
+          "text": "AlphaDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15487,
+          "size": 19,
+          "text": "AlphaPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15507,
+          "size": 21,
+          "text": "AnimFadeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15531,
+          "size": 28,
+          "text": "PolygonOffsetFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15559,
+          "size": 27,
+          "text": "PolygonOffsetUnits",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15587,
+          "size": 28,
+          "text": "AnimationsFrameRate",
           "type": "AnsiString"
         },
         {
@@ -151464,6 +153285,528 @@
           "type": "AnsiString"
         },
         {
+          "offset": 45431,
+          "size": 17,
+          "text": "Position",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45451,
+          "size": 14,
+          "text": "Scale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45467,
+          "size": 18,
+          "text": "Direction",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45487,
+          "size": 11,
+          "text": "Up",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45499,
+          "size": 22,
+          "text": "StartPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45523,
+          "size": 20,
+          "text": "EndPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45543,
+          "size": 17,
+          "text": "TexScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45563,
+          "size": 18,
+          "text": "TexScroll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45583,
+          "size": 18,
+          "text": "TexOffset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45603,
+          "size": 25,
+          "text": "CurrTimePosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51391,
+          "size": 18,
+          "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51411,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51427,
+          "size": 22,
+          "text": "LibSourceName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51451,
+          "size": 23,
+          "text": "LibManagerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51475,
+          "size": 14,
+          "text": "Width",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51491,
+          "size": 15,
+          "text": "Height",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51507,
+          "size": 17,
+          "text": "Rotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51527,
+          "size": 21,
+          "text": "AlphaChannel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51551,
+          "size": 17,
+          "text": "NoZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51571,
+          "size": 16,
+          "text": "NoZTest",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51587,
+          "size": 16,
+          "text": "MirrorU",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51603,
+          "size": 16,
+          "text": "MirrorV",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51619,
+          "size": 19,
+          "text": "StartColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51639,
+          "size": 18,
+          "text": "LifeColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51659,
+          "size": 17,
+          "text": "EndColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51679,
+          "size": 21,
+          "text": "UseLifeColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51703,
+          "size": 24,
+          "text": "LibMaterialName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51727,
+          "size": 18,
+          "text": "StartTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51747,
+          "size": 19,
+          "text": "StartPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51767,
+          "size": 17,
+          "text": "LifeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51787,
+          "size": 16,
+          "text": "EndTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51803,
+          "size": 17,
+          "text": "EndPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51823,
+          "size": 18,
+          "text": "BirthTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51843,
+          "size": 17,
+          "text": "CurrTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51863,
+          "size": 23,
+          "text": "OnEndTimeState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51887,
+          "size": 22,
+          "text": "OnEndTimeFree",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51911,
+          "size": 22,
+          "text": "OnEndTimeHide",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51935,
+          "size": 25,
+          "text": "OnEndTimeDisable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51963,
+          "size": 27,
+          "text": "OnEndTimeFreeOwner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51991,
+          "size": 16,
+          "text": "Unscale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52007,
+          "size": 17,
+          "text": "Unrotate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52027,
+          "size": 19,
+          "text": "Unposition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52047,
+          "size": 15,
+          "text": "UseTLF",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52063,
+          "size": 16,
+          "text": "UseAnim",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52079,
+          "size": 24,
+          "text": "AnimIgnoreBlend",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52103,
+          "size": 21,
+          "text": "AnimNameOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52127,
+          "size": 20,
+          "text": "AnimIndOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52147,
+          "size": 23,
+          "text": "AnimStartFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52171,
+          "size": 21,
+          "text": "AnimEndFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52195,
+          "size": 21,
+          "text": "AnimFadeTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52219,
+          "size": 17,
+          "text": "TimeLoop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52239,
+          "size": 25,
+          "text": "TimeLoopBackward",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52267,
+          "size": 27,
+          "text": "TimeBounceBackward",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52295,
+          "size": 17,
+          "text": "Position",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52315,
+          "size": 14,
+          "text": "Scale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52331,
+          "size": 18,
+          "text": "Direction",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52351,
+          "size": 11,
+          "text": "Up",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52363,
+          "size": 16,
+          "text": "Visible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52379,
+          "size": 13,
+          "text": "Turn",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52395,
+          "size": 18,
+          "text": "LerpScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52415,
+          "size": 21,
+          "text": "LerpRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52439,
+          "size": 19,
+          "text": "StartScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52459,
+          "size": 22,
+          "text": "StartRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52483,
+          "size": 17,
+          "text": "EndScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52503,
+          "size": 20,
+          "text": "EndRotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52523,
+          "size": 18,
+          "text": "SleepTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52543,
+          "size": 22,
+          "text": "StartPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52567,
+          "size": 20,
+          "text": "EndPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52587,
+          "size": 21,
+          "text": "LerpPosition",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52611,
+          "size": 19,
+          "text": "LerpAround",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52631,
+          "size": 17,
+          "text": "TexScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52651,
+          "size": 18,
+          "text": "TexScroll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52671,
+          "size": 18,
+          "text": "TexOffset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52691,
+          "size": 17,
+          "text": "TurnTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52711,
+          "size": 18,
+          "text": "TurnDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52731,
+          "size": 19,
+          "text": "ScrollTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52751,
+          "size": 20,
+          "text": "ScrollDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52771,
+          "size": 25,
+          "text": "AlphaStartFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52799,
+          "size": 23,
+          "text": "AlphaEndFactor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52823,
+          "size": 18,
+          "text": "AlphaTime",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52843,
+          "size": 19,
+          "text": "AlphaDelta",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52863,
+          "size": 19,
+          "text": "AlphaPower",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52883,
+          "size": 19,
+          "text": "AlphaReset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52903,
+          "size": 22,
+          "text": "AlphaDisabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52927,
+          "size": 23,
+          "text": "AlphaInvisible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52951,
+          "size": 16,
+          "text": "Enabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60395,
+          "size": 35,
+          "text": "Slices must be more than0!",
+          "type": "AnsiString"
+        },
+        {
           "offset": 62443,
           "size": 21,
           "text": "AtmosphereFX",
@@ -151648,6 +153991,54 @@
           "size": 17,
           "text": "Position",
           "type": "AnsiString"
+        },
+        {
+          "offset": 65379,
+          "size": 22,
+          "text": "LibSourceName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65403,
+          "size": 23,
+          "text": "LibManagerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65427,
+          "size": 12,
+          "text": "Sun",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65439,
+          "size": 15,
+          "text": "SunUID",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65455,
+          "size": 22,
+          "text": "SunPlayerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65479,
+          "size": 22,
+          "text": "SunCustomName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65503,
+          "size": 15,
+          "text": "Slices",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65519,
+          "size": 16,
+          "text": "Opacity",
+          "type": "AnsiString"
         }
       ],
       "va": 8327213
@@ -151661,6 +154052,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "5c34ef9646fa87bf572fa6777885dcf6715863ca0279c6ef0cb441f52c51609d",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -153214,6 +155606,60 @@
       "source_sha256": "3a7e57d123652ae9a3ce9f0bb310f7be7d831071504bd42cfed3412f2c3b2cbb",
       "source_strings": [
         {
+          "offset": 27,
+          "size": 21,
+          "text": "PlanetRadius",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 51,
+          "size": 20,
+          "text": "LowAtmColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 71,
+          "size": 21,
+          "text": "HighAtmColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 95,
+          "size": 21,
+          "text": "BlendingMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 119,
+          "size": 17,
+          "text": "Position",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 139,
+          "size": 16,
+          "text": "Visible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 155,
+          "size": 16,
+          "text": "Unscale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 171,
+          "size": 17,
+          "text": "Unrotate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 191,
+          "size": 19,
+          "text": "Unposition",
+          "type": "AnsiString"
+        },
+        {
           "offset": 855,
           "size": 18,
           "text": "ClassName",
@@ -153619,6 +156065,186 @@
           "offset": 13339,
           "size": 21,
           "text": "AnimNameOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16163,
+          "size": 18,
+          "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16183,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16199,
+          "size": 22,
+          "text": "LibSourceName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16223,
+          "size": 23,
+          "text": "LibManagerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16247,
+          "size": 18,
+          "text": "VertLimit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16267,
+          "size": 18,
+          "text": "TimeLimit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16287,
+          "size": 20,
+          "text": "MinDistance",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16307,
+          "size": 14,
+          "text": "Alpha",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16323,
+          "size": 18,
+          "text": "AlphaFade",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16343,
+          "size": 16,
+          "text": "UVScale",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16359,
+          "size": 18,
+          "text": "MarkStyle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16379,
+          "size": 18,
+          "text": "MarkWidth",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16399,
+          "size": 16,
+          "text": "Enabled",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16415,
+          "size": 15,
+          "text": "ZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16431,
+          "size": 14,
+          "text": "ZTest",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16447,
+          "size": 24,
+          "text": "LibMaterialName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16471,
+          "size": 17,
+          "text": "Position",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16491,
+          "size": 18,
+          "text": "Direction",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16511,
+          "size": 11,
+          "text": "Up",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16523,
+          "size": 17,
+          "text": "UVRepeat",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16543,
+          "size": 15,
+          "text": "Finish",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16559,
+          "size": 16,
+          "text": "UseDiff",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16575,
+          "size": 16,
+          "text": "Diffuse",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16591,
+          "size": 15,
+          "text": "UseTLF",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16607,
+          "size": 16,
+          "text": "UseAnim",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16623,
+          "size": 24,
+          "text": "AnimIgnoreBlend",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16647,
+          "size": 21,
+          "text": "AnimNameOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16671,
+          "size": 20,
+          "text": "AnimIndOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16691,
+          "size": 23,
+          "text": "AnimStartFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16715,
+          "size": 21,
+          "text": "AnimEndFrame",
           "type": "AnsiString"
         },
         {
@@ -156673,6 +159299,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "afcf18fff73891a40a00b8ddeb9545d2f77fa786ec4a90e06e461b8230430015",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -159197,6 +161824,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 57378,
+          "size": 13,
+          "text": "Mesh",
+          "type": "AnsiString"
+        },
+        {
           "offset": 57930,
           "size": 25,
           "text": "MaterialProperty",
@@ -159705,6 +162338,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "cb0bf54ae3de3fc1329798795ae5a3f3ca96682bdce8b5c3115f2e377e77d226",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -162360,6 +164994,168 @@
           "offset": 17510,
           "size": 17,
           "text": "StateRun",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18310,
+          "size": 19,
+          "text": "DefaultCmd",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18330,
+          "size": 12,
+          "text": "Cmd",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18342,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18358,
+          "size": 11,
+          "text": "ID",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18370,
+          "size": 19,
+          "text": "ButtonName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18390,
+          "size": 15,
+          "text": "Enable",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18406,
+          "size": 16,
+          "text": "Visible",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18422,
+          "size": 28,
+          "text": "NeedTargetArrowLine",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18450,
+          "size": 30,
+          "text": "NeedTargetStretchLine",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18482,
+          "size": 23,
+          "text": "NeedTargetUnit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18506,
+          "size": 31,
+          "text": "NeedTargetPlayableUnit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18538,
+          "size": 29,
+          "text": "NeedTargetFriendUnit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18570,
+          "size": 28,
+          "text": "NeedTargetEnemyUnit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18598,
+          "size": 26,
+          "text": "NeedTargetTerrain",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18626,
+          "size": 24,
+          "text": "NeedTargetWater",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18650,
+          "size": 22,
+          "text": "NeedTargetSky",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18674,
+          "size": 20,
+          "text": "ParentIndex",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18694,
+          "size": 17,
+          "text": "Priority",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18714,
+          "size": 20,
+          "text": "HasChildren",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18734,
+          "size": 15,
+          "text": "HotKey",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18750,
+          "size": 18,
+          "text": "StateName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18770,
+          "size": 17,
+          "text": "StateRun",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18790,
+          "size": 13,
+          "text": "Hint",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18806,
+          "size": 20,
+          "text": "Description",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18826,
+          "size": 38,
+          "text": "NeedTargetClassificationUnits",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18866,
+          "size": 32,
+          "text": "NeedTargetBaseNameUnits",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18898,
+          "size": 34,
+          "text": "NeedChildrenBaseNameUnits",
           "type": "AnsiString"
         },
         {
@@ -168943,6 +171739,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "b8796b197ba40d1932884faa9206c03cd17f5ccfa81cd1c4b88b6b1e99c0f80e",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -171790,6 +174587,150 @@
           "offset": 57978,
           "size": 25,
           "text": "OnCalcPointState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60694,
+          "size": 18,
+          "text": "ClassName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60714,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60730,
+          "size": 22,
+          "text": "LibSourceName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60754,
+          "size": 23,
+          "text": "LibManagerName",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60778,
+          "size": 23,
+          "text": "TargetObjChild",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60802,
+          "size": 21,
+          "text": "TargetObjUID",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60826,
+          "size": 24,
+          "text": "TargetObjCustom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60850,
+          "size": 24,
+          "text": "TargetObjPlayer",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60874,
+          "size": 15,
+          "text": "Target",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60890,
+          "size": 15,
+          "text": "Offset",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60906,
+          "size": 17,
+          "text": "GlowSize",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60926,
+          "size": 17,
+          "text": "CoreSize",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60946,
+          "size": 16,
+          "text": "Vibrate",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60962,
+          "size": 17,
+          "text": "Wildness",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 60982,
+          "size": 19,
+          "text": "InnerColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61002,
+          "size": 19,
+          "text": "OuterColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61022,
+          "size": 18,
+          "text": "CoreColor",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61042,
+          "size": 13,
+          "text": "Core",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61058,
+          "size": 13,
+          "text": "Glow",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61074,
+          "size": 15,
+          "text": "ZWrite",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61090,
+          "size": 14,
+          "text": "ZTest",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61106,
+          "size": 25,
+          "text": "OnCalcPointState",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61134,
+          "size": 25,
+          "text": "CoreBlendingMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61162,
+          "size": 25,
+          "text": "GlowBlendingMode",
           "type": "AnsiString"
         }
       ],
@@ -174933,6 +177874,7 @@
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "8a1cd9c309796a358d92a5a4e623b7f68a68772ab10fd417cba309c1ab0113af",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -177747,6 +180689,12 @@
       ],
       "source_sha256": "50269168c642669907effeee71707ce568e1a81ef5f231203f524bd1b50e77aa",
       "source_strings": [
+        {
+          "offset": 578,
+          "size": 10,
+          "text": "\u0000",
+          "type": "AnsiString"
+        },
         {
           "offset": 3738,
           "size": 20,
@@ -186397,6 +189345,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "e21e84c0ca8cfa71003a21b9c6324f180900305895301d0bb2be238e49e1859b",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -187208,6 +190157,24 @@
           "offset": 15252,
           "size": 22,
           "text": "Delete state?",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 17572,
+          "size": 18,
+          "text": "state : [",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 17592,
+          "size": 11,
+          "text": "] ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 17604,
+          "size": 18,
+          "text": "Compiled.",
           "type": "AnsiString"
         },
         {
