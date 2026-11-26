@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    fixups = 'editor-operand-relocations-20261126'
+    if any(r['source'].startswith('editor_witness_relocations/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(fixups, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different editor-witnessed relocation chunk")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield fixups, adapter
+        return
     derived = 'reachable-operand-relocations-20261126'
     if any(r['source'].startswith('reachable_fixups/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(derived, read)
