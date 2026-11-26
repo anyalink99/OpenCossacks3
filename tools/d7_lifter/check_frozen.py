@@ -16,6 +16,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def committed_as_is(path):
+    """True when the file's bytes equal its blob at HEAD (a file committed with CRLF stays CRLF in every
+    checkout, so its pin matches; only CRLF introduced by the working copy breaks the pin)."""
+    import subprocess
+    rel = path.relative_to(ROOT).as_posix()
+    blob = subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=ROOT, capture_output=True)
+    return blob.returncode == 0 and blob.stdout == path.read_bytes()
+
+
 def main():
     bad = []
     pins = sorted((ROOT / 'decomp/experiments').glob('game-template-bodies-*/inputs-sha256.json'))
@@ -26,7 +35,8 @@ def main():
                 bad.append((pin.parent.name, rel, 'missing'))
             elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 bad.append((pin.parent.name, rel, 'changed'))
-            elif b'\r\n' in path.read_bytes() and path.suffix in ('.py', '.md', '.pas', '.dpr', '.json'):
+            elif b'\r\n' in path.read_bytes() and path.suffix in ('.py', '.md', '.pas', '.dpr', '.json') \
+                    and not committed_as_is(path):
                 bad.append((pin.parent.name, rel, 'has CRLF line ends (Git commits LF: the pin will not match a checkout)'))
     for round_, rel, why in bad:
         print(f'{round_}: {rel} {why} since the round was frozen', file=sys.stderr)
