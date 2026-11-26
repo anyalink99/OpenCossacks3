@@ -1,0 +1,162 @@
+unit GB005A9488;
+interface
+type
+TD008986C0 = class(TObject)
+  constructor dep_008986C0;
+  function dep_008990CC(P: TObject): Boolean;
+  function dep_008990A4(I: Integer): TObject;
+end;
+TD008986C0C = class of TD008986C0;
+TN = class(TObject)
+  function dep_00896BAC(const Name, Def: AnsiString): AnsiString;
+  function dep_008959F8(const Name: AnsiString): TObject;
+end;
+TX = class(TObject)
+  Pad0: array[0..$178-$4-1] of Byte;
+  F178: TObject;
+  Pad1: array[0..$274-$17C-1] of Byte;
+  F274: Integer;
+  procedure w0; virtual;
+  procedure w1; virtual;
+  procedure w2; virtual;
+  procedure w3; virtual;
+  procedure w4; virtual;
+  procedure w5; virtual;
+  procedure w6; virtual;
+  procedure w7; virtual;
+  procedure w8; virtual;
+  procedure w9; virtual;
+  procedure w10; virtual;
+  procedure w11; virtual;
+  procedure w12; virtual;
+  procedure w13; virtual;
+  procedure w14; virtual;
+  procedure w15; virtual;
+  procedure w16; virtual;
+  procedure w17; virtual;
+  procedure w18; virtual;
+  procedure w19; virtual;
+  procedure w20; virtual;
+  procedure w21; virtual;
+  procedure w22; virtual;
+  procedure w23; virtual;
+  procedure w24; virtual;
+  procedure w25; virtual;
+  procedure w26; virtual;
+  procedure w27; virtual;
+  procedure w28; virtual;
+  procedure w29; virtual;
+  procedure v78; virtual;
+  procedure w31; virtual;
+  procedure w32; virtual;
+  procedure w33; virtual;
+  procedure w34; virtual;
+  procedure w35; virtual;
+  procedure w36; virtual;
+  procedure w37; virtual;
+  procedure w38; virtual;
+  procedure w39; virtual;
+  procedure w40; virtual;
+  procedure w41; virtual;
+  procedure w42; virtual;
+  procedure w43; virtual;
+  procedure w44; virtual;
+  procedure w45; virtual;
+  procedure w46; virtual;
+  procedure w47; virtual;
+  procedure w48; virtual;
+  procedure w49; virtual;
+  procedure w50; virtual;
+  procedure w51; virtual;
+  procedure w52; virtual;
+  procedure vD4(A: TObject; B: Integer); virtual;
+  procedure dep_0086C244(P: TN; B: Boolean);
+  procedure dep_005A91C4(A: TObject; X: TX);
+  procedure sub_005A9488(P: TN; B: Boolean);
+end;
+var
+  dep_00894E68: TD008986C0C;
+implementation
+constructor TD008986C0.dep_008986C0; begin end;
+function TD008986C0.dep_008990CC(P: TObject): Boolean; begin Result := False; end;
+function TD008986C0.dep_008990A4(I: Integer): TObject; begin Result := nil; end;
+function TN.dep_00896BAC(const Name, Def: AnsiString): AnsiString; begin end;
+function TN.dep_008959F8(const Name: AnsiString): TObject; begin Result := nil; end;
+procedure TX.w0; begin end;
+procedure TX.w1; begin end;
+procedure TX.w2; begin end;
+procedure TX.w3; begin end;
+procedure TX.w4; begin end;
+procedure TX.w5; begin end;
+procedure TX.w6; begin end;
+procedure TX.w7; begin end;
+procedure TX.w8; begin end;
+procedure TX.w9; begin end;
+procedure TX.w10; begin end;
+procedure TX.w11; begin end;
+procedure TX.w12; begin end;
+procedure TX.w13; begin end;
+procedure TX.w14; begin end;
+procedure TX.w15; begin end;
+procedure TX.w16; begin end;
+procedure TX.w17; begin end;
+procedure TX.w18; begin end;
+procedure TX.w19; begin end;
+procedure TX.w20; begin end;
+procedure TX.w21; begin end;
+procedure TX.w22; begin end;
+procedure TX.w23; begin end;
+procedure TX.w24; begin end;
+procedure TX.w25; begin end;
+procedure TX.w26; begin end;
+procedure TX.w27; begin end;
+procedure TX.w28; begin end;
+procedure TX.w29; begin end;
+procedure TX.v78; begin end;
+procedure TX.w31; begin end;
+procedure TX.w32; begin end;
+procedure TX.w33; begin end;
+procedure TX.w34; begin end;
+procedure TX.w35; begin end;
+procedure TX.w36; begin end;
+procedure TX.w37; begin end;
+procedure TX.w38; begin end;
+procedure TX.w39; begin end;
+procedure TX.w40; begin end;
+procedure TX.w41; begin end;
+procedure TX.w42; begin end;
+procedure TX.w43; begin end;
+procedure TX.w44; begin end;
+procedure TX.w45; begin end;
+procedure TX.w46; begin end;
+procedure TX.w47; begin end;
+procedure TX.w48; begin end;
+procedure TX.w49; begin end;
+procedure TX.w50; begin end;
+procedure TX.w51; begin end;
+procedure TX.w52; begin end;
+procedure TX.vD4(A: TObject; B: Integer); begin end;
+procedure TX.dep_0086C244(P: TN; B: Boolean); begin end;
+procedure TX.dep_005A91C4(A: TObject; X: TX); begin end;
+procedure TX.sub_005A9488(P: TN; B: Boolean);
+var S: AnsiString; L: TD008986C0;
+begin
+  if B then
+  begin
+    F274 := 0;
+    v78;
+  end;
+  if P <> nil then
+  begin
+    dep_0086C244(P, B);
+    S := P.dep_00896BAC('Inherited', '');
+    if S <> '' then
+    begin
+      L := dep_00894E68.dep_008986C0;
+      if L.dep_008990CC(F178) then vD4(L.dep_008990A4(0), 0);
+      L.Free;
+    end;
+    dep_005A91C4(P.dep_008959F8('setup'), Self);
+  end;
+end;
+end.

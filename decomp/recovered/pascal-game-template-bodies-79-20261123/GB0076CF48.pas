@@ -1,0 +1,150 @@
+unit GB0076CF48;
+interface
+type
+TBase = class(TObject)
+  procedure V00; virtual;
+  procedure V01; virtual;
+  procedure V02; virtual;
+  procedure V03; virtual;
+  procedure V04; virtual;
+  procedure V05; virtual;
+  procedure V06; virtual;
+  procedure V07; virtual;
+  procedure V08; virtual;
+  procedure V09; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44(V: Integer); virtual;
+  procedure V45(V: Integer); virtual;
+end;
+TS = class(TObject)
+  function dep_004D1860: Integer;
+  function dep_004D1868: Integer;
+end;
+TQ = class(TObject)
+  Pad0: array[0..$50-$4-1] of Byte;
+  F50: TS;
+end;
+TX = class(TObject)
+  procedure dep_00863A38(V: Integer);
+end;
+TV0076CF48 = class(TBase)
+  Pad0: array[0..$5C-$4-1] of Byte;
+  F5C: TQ;
+  Pad1: array[0..$A8-$60-1] of Byte;
+  FA8: Integer;
+  FAC: Integer;
+  Pad2: array[0..$2B0-$B0-1] of Byte;
+  F2B0, F2B4, F2B8: TBase;
+  Pad3: array[0..$2C0-$2BC-1] of Byte;
+  F2C0: TX;
+  Pad4: array[0..$2E4-$2C4-1] of Byte;
+  F2E4: Pointer;
+  procedure dep_0076C95C;
+  procedure sub_0076CF48;
+end;
+implementation
+procedure TBase.V00; begin end;
+procedure TBase.V01; begin end;
+procedure TBase.V02; begin end;
+procedure TBase.V03; begin end;
+procedure TBase.V04; begin end;
+procedure TBase.V05; begin end;
+procedure TBase.V06; begin end;
+procedure TBase.V07; begin end;
+procedure TBase.V08; begin end;
+procedure TBase.V09; begin end;
+procedure TBase.V10; begin end;
+procedure TBase.V11; begin end;
+procedure TBase.V12; begin end;
+procedure TBase.V13; begin end;
+procedure TBase.V14; begin end;
+procedure TBase.V15; begin end;
+procedure TBase.V16; begin end;
+procedure TBase.V17; begin end;
+procedure TBase.V18; begin end;
+procedure TBase.V19; begin end;
+procedure TBase.V20; begin end;
+procedure TBase.V21; begin end;
+procedure TBase.V22; begin end;
+procedure TBase.V23; begin end;
+procedure TBase.V24; begin end;
+procedure TBase.V25; begin end;
+procedure TBase.V26; begin end;
+procedure TBase.V27; begin end;
+procedure TBase.V28; begin end;
+procedure TBase.V29; begin end;
+procedure TBase.V30; begin end;
+procedure TBase.V31; begin end;
+procedure TBase.V32; begin end;
+procedure TBase.V33; begin end;
+procedure TBase.V34; begin end;
+procedure TBase.V35; begin end;
+procedure TBase.V36; begin end;
+procedure TBase.V37; begin end;
+procedure TBase.V38; begin end;
+procedure TBase.V39; begin end;
+procedure TBase.V40; begin end;
+procedure TBase.V41; begin end;
+procedure TBase.V42; begin end;
+procedure TBase.V43; begin end;
+procedure TBase.V44(V: Integer); begin end;
+procedure TBase.V45(V: Integer); begin end;
+function TS.dep_004D1860: Integer; begin Result := 0; end;
+function TS.dep_004D1868: Integer; begin Result := 0; end;
+procedure TX.dep_00863A38(V: Integer); begin end;
+procedure TV0076CF48.dep_0076C95C; begin end;
+procedure TV0076CF48.sub_0076CF48;
+var L: TQ;
+begin
+  L := F5C;
+  if (L <> nil) and (L.F50 <> nil) then
+  begin
+    V44(L.F50.dep_004D1860);
+    V45(F5C.F50.dep_004D1868);
+  end;
+  F2B0.V44(FA8);
+  F2B0.V45(FAC);
+  F2B4.V44(FA8);
+  F2B4.V45(FAC);
+  F2B8.V44(FA8);
+  F2B8.V45(FAC);
+  if (F2E4 <> nil) and (F2C0 <> nil) then
+  begin
+    F2C0.dep_00863A38(Integer(F2E4));
+    dep_0076C95C;
+  end;
+end;
+end.
