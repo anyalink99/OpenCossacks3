@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    ansi2 = 'installed-ansi-literals-2-20261126'
+    if any(r.get('installed_ansi_literal2_proof') == ansi2 for r in manifest['chunks']):
+        adapter = load_storage_adapter(ansi2, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed string chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield ansi2, adapter
+        return
     alignment4 = 'linker-alignment-fill-4-20261126'
     if any(r.get('alignment_fill4_proof') == alignment4 for r in manifest['chunks']):
         adapter = load_storage_adapter(alignment4, read)
