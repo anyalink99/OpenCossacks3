@@ -1,0 +1,5 @@
+# HDR tone-map shader initialization
+
+TXPHDRToneMapShader.Create delegates to the OSW shader constructor, clears twenty handle slots and eighty managed AnsiString slots, and sets tone-map parameters, a white color, a three-component curve and option flags. Native class metadata identifies the eighty string offsets and the 604-byte instance. The Pascal classes describe the borrowed layout for this method. Create objects through the native class and owner API.
+
+The parent constructor, white-color cell and three-component defaults remain native boundaries. The Pascal carrier declares the white vector as four Singles and the default curve as three Singles. The verifier checks their native initialized values and the compiled and native curve-copy instructions before binding the two nonzero array-member offsets. The constructor alone receives code credit. Edits to the default settings are supported by this source layout. Run build.py and verify.py from this experiment for byte-preserving edits, and use CONTRIBUTING.md for a whole-image checkpoint. Changed-source full-image and game behavior checks are pending.
