@@ -296,7 +296,21 @@ def case_prove(g,at,va,up):
     import d7_case_link as C
     sy=code_symbols(text,cc,g['unit'],allow_methods=True)
     cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
-    code,_,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c]);raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+    try:raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+    except Exception as e:
+        # inline record copies (movsd/rep movsd/movsb) in a case body: the same accepted profile admitting those copies
+        if 'case_opcode' not in str(e) and 'case_unregistered_segment' not in str(e):raise
+        import d7_case_record_copy as C
+        raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+    code,cshape,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c])
+    if len(code)==len(raw):
+        # the binding passes decode instructions: give them views with table cells and gaps as nops, as the round
+        # build's case rule does (the proof below runs on the real bytes and compares every table cell)
+        keep=bytearray(len(code))
+        for o,s in cshape['instructions']:keep[o:o+s]=b'\x01'*s
+        vc=bytes(x if keep[i] else 0x90 for i,x in enumerate(code));vr=bytes(x if keep[i] else 0x90 for i,x in enumerate(raw))
+        for f in (literal_bindings,cell_bindings,float_bindings,vmt_bindings,typeinfo_bindings,tconst_bindings):f(cc,at,vc,n,va,vr,bind)
+        _lobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);_tiobj.bindings(cc,at,vc,n,va,vr,bind,_NREL)
     C.prove(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
     return C.PROFILE
 def mdiff(code,at,raw,va):
