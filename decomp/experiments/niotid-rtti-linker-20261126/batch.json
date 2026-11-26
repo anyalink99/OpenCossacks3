@@ -1,0 +1,17 @@
+{
+  "data_checks": [
+    "decomp/experiments/niotid-rtti-linker-20261126/check_data.py"
+  ],
+  "data_overlays": [
+    "declared-rtti-relocations-20261126"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "declared-rtti-relocations-20261126": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 3972011
+}
