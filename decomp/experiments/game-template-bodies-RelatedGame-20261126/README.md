@@ -1,0 +1,9 @@
+# Game routines recovered from related Pascal implementations
+
+The world viewer calculates terrain height from triangle planes and sample offsets. The geometry and LOD routines solve a three-vector system and transform hit data through the proxy and its source actor. The scroll control sets two layer blend modes, and the particle routine finds an existing effect or creates a class-specific effect. Four XML readers select CastleSchemeLists, CastleColorMaps, DonjonColorMaps and CastlePatternLists and pass their child nodes to the respective native item readers. The remaining units implement a constructor, a dispatcher and a vector-angle calculation.
+
+The units preserve register and stack argument order, including caller-owned vector output parameters. The class declarations provide borrowed field layouts for existing native objects. The game owns lists and child objects and retains its existing loading, destruction and allocation paths. External method bodies are resolved to the named target entries in targets.json. Companion declarations and carrier scaffolding receive no byte credit.
+
+For each row, siblings.json identifies the accepted source, entry and proof used as a starting point. Changes include the world viewer map offset, named XML keys, difference in particle class, vector helper and the GUI blend rules. The verifier recompiles every new unit with Delphi 7, checks the MAP and complete CFG, applies its relocation bindings, compares all installed bytes and checks ownership against the index and project.
+
+Run verify.py from this experiment under the recovery claim. For a source edit, change one selected Pascal routine and use the full EXE source-edit workflow in CONTRIBUTING.md. Suitable runtime exercises include sampling terrain from the viewer, loading each XML list and changing the scrollbar blend state. Edited full-image and runtime behavior remain pending.

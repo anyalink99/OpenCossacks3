@@ -1,0 +1,7 @@
+# Dynamic audio loader export names
+
+The seven Windows audio library loaders take 416 distinct NUL-terminated ASCII strings from their installed Pascal source files. They occupy 8,777 bytes in the CODE section. FMOD accounts for 226 export names and its default DLL name. OpenAL supplies 89 names, and the five Ogg and Vorbis loaders supply another 100. Padding between the strings stays with its prior owner.
+
+`producer.fields(reader)` parses the actual Pascal string arguments. The FMOD records link each named procedure and its assigned slot to the compiled and native relocations. The Vorbis and OpenAL records check the pointer and store operands at the call sites certified by their loader verifiers. Stored constant bytes in older proofs serve only as comparisons. Every emitted byte comes from Pascal spelling and the PAnsiChar terminator.
+
+`verify.py --install` derives assembly from the current manifest, splits just the affected opaque reads, reassembles every affected chunk after inverting all 8,777 original bytes, and checks its output against the complete original chunk. A subsequent `verify.py` repeats the checks against the installed assembly and reports the exact physical ownership intervals. The original imported functions, function-pointer slots and mutable handles keep their prior ownership. The default gaming audio devices and installed game are untouched. Rebuilding an edited symbol name and exercising it through an isolated loader remains pending.

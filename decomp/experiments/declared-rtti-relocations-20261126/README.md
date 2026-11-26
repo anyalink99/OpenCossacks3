@@ -1,0 +1,4 @@
+# PE relocations of declared Delphi RTTI pointer members
+The installed game/editor property and type schema models identify 3,598 non-null four-byte image pointers. The compiler/loader contract places one PE32 HIGHLOW record at each field. The NASM expression generates the 12-bit displacement from the named field address and sets the relocation type to 3. The original relocation catalog supplies placement evidence. It supplies no word values to the emitter.
+
+The 2,015 property type cells contribute 4,030 bytes. The 1,583 type header, VMT and parent references contribute 3,166 bytes. Every selected word was physically unowned in publication 309d55d3. Earlier VMT and startup words remain with their owners. Run verify.py to check source-derived pointer values, independent PE page/field placement, and poisoned NASM replay of the entire relocation chunk. A changed image layout requires relinking. Runtime after edits is pending.
