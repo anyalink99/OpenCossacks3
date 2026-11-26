@@ -53,6 +53,28 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    alignment5 = 'linker-alignment-fill-5-20261126'
+    if any(r.get('alignment_fill5_proof') == alignment5 for r in manifest['chunks']):
+        adapter = load_storage_adapter(alignment5, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed alignment chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield alignment5, adapter
+        return
+    relocations5 = 'pascal-operand-relocations-5-20261126'
+    if any(r.get('relocations5_proof') == relocations5 for r in manifest['chunks']):
+        adapter = load_storage_adapter(relocations5, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed relocation chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield relocations5, adapter
+        return
     layout = 'asset-property-keys-20261125'
     if any(r.get('asset_property_keys_proof') == layout for r in manifest['chunks']):
         adapter = load_storage_adapter(layout, read)
