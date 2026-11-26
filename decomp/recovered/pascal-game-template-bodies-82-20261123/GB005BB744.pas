@@ -1,0 +1,25 @@
+unit GB005BB744;
+interface
+type
+TSArr = array[0..0] of Single;
+PSArr = ^TSArr;
+TX = class(TObject)
+  Pad0: array[0..$A8-5] of Byte;
+  FA8: Integer;
+  Pad1: array[0..$210-$AC-1] of Byte;
+  F210: Byte;
+  Pad2: array[0..$218-$211-1] of Byte;
+  F218: PSArr;
+  F21C: Integer;
+  procedure sub_005BB744(D: Double);
+end;
+implementation
+procedure TX.sub_005BB744(D: Double);
+begin
+  if F210 = 1 then begin
+    F218^[F21C] := D;
+    Inc(F21C);
+    if F21C >= FA8 then F21C := 0;
+  end;
+end;
+end.
