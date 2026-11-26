@@ -285,6 +285,15 @@ def except_prove(g,at,va,up):
         except Exception as ee:
             if os.environ.get('DBGEX'):print('  import',m,repr(ee)[:160])
     return None
+def case_prove(g,at,va,up):
+    """Discovery: a body with a guarded dense case table (jmp [reg*4 + table] with the table after the code) by the
+    accepted d7_case_link profile (d7-guarded-dense-case-v1). Extents come from the profile's own CFG walk."""
+    import d7_case_link as C
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    code,_,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c]);raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+    C.prove(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+    return C.PROFILE
 def mdiff(code,at,raw,va):
     """First difference between compiled and native instructions (addresses masked), for the
     mismatch classifier (classify.py)."""
@@ -315,6 +324,10 @@ for g in items:
             r.update(ok=True,size=up-va,profile=prof)
     except Exception as e:
         prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e)) else None
+        if not prof and 'indirect_jump_or_call' in str(e):
+            try:prof=case_prove(g,at,va,up)
+            except Exception as ec:
+                if os.environ.get('DBGEX'):print('  case',repr(ec)[:200])
         if prof:
             r.update(ok=True,size=up-va,profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])
