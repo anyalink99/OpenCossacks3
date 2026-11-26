@@ -1,0 +1,90 @@
+unit GB005A82A0;
+interface
+type
+TC6 = class(TObject)
+  Pad0: array[0..$C6-4-1] of Byte;
+  FC6: Boolean;
+end;
+TP005A82A0 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  function V27(C: TClass): TC6; virtual;
+  constructor Create(AOwner: TObject);
+end;
+TV005A82A0 = class(TP005A82A0)
+  Pad0: array[0..$268-4-1] of Byte;
+  F268: TC6;
+  F26C: TC6;
+  F270: TC6;
+  F274: Integer;
+  F278: Integer;
+  constructor Create(AOwner: TObject);
+end;
+var dep_0057D4EC: TClass;
+implementation
+procedure TP005A82A0.V0; begin end;
+procedure TP005A82A0.V1; begin end;
+procedure TP005A82A0.V2; begin end;
+procedure TP005A82A0.V3; begin end;
+procedure TP005A82A0.V4; begin end;
+procedure TP005A82A0.V5; begin end;
+procedure TP005A82A0.V6; begin end;
+procedure TP005A82A0.V7; begin end;
+procedure TP005A82A0.V8; begin end;
+procedure TP005A82A0.V9; begin end;
+procedure TP005A82A0.V10; begin end;
+procedure TP005A82A0.V11; begin end;
+procedure TP005A82A0.V12; begin end;
+procedure TP005A82A0.V13; begin end;
+procedure TP005A82A0.V14; begin end;
+procedure TP005A82A0.V15; begin end;
+procedure TP005A82A0.V16; begin end;
+procedure TP005A82A0.V17; begin end;
+procedure TP005A82A0.V18; begin end;
+procedure TP005A82A0.V19; begin end;
+procedure TP005A82A0.V20; begin end;
+procedure TP005A82A0.V21; begin end;
+procedure TP005A82A0.V22; begin end;
+procedure TP005A82A0.V23; begin end;
+procedure TP005A82A0.V24; begin end;
+procedure TP005A82A0.V25; begin end;
+procedure TP005A82A0.V26; begin end;
+function TP005A82A0.V27(C: TClass): TC6; begin end;
+constructor TP005A82A0.Create(AOwner: TObject); begin end;
+constructor TV005A82A0.Create(AOwner: TObject);
+begin
+  inherited Create(AOwner);
+  F278 := 10;
+  F268 := V27(dep_0057D4EC);
+  F268.FC6 := True;
+  F26C := V27(dep_0057D4EC);
+  F26C.FC6 := True;
+  F270 := V27(dep_0057D4EC);
+  F270.FC6 := True;
+end;
+end.
