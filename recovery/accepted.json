@@ -345,6 +345,7 @@
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json": "decomp/experiments/game-template-bodies-FlagLookup-20261125/verify.py",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json": "decomp/experiments/game-template-bodies-FormationFlanks-20261126/verify.py",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json": "decomp/experiments/game-template-bodies-HdrTone-20261126/verify.py",
+    "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json": "decomp/experiments/game-template-bodies-MiniMapRender-20261127/verify.py",
     "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json": "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/verify.py",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json": "decomp/experiments/game-template-bodies-OSWEffects-20261125/verify.py",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json": "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/verify.py",
@@ -1389,6 +1390,7 @@
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json",
+    "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json",
     "decomp/experiments/game-template-bodies-MnemonicRegistry-20261125/proof.json",
     "decomp/experiments/game-template-bodies-OSWEffects-20261125/proof.json",
     "decomp/experiments/game-template-bodies-OpenALDispatch-20261125/proof.json",
@@ -331045,6 +331047,60 @@
     {
       "indexed_ranges": [
         [
+          7811276,
+          7812673
+        ],
+        [
+          7812775,
+          7813184
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json",
+        "recovered/project.json:set1209"
+      ],
+      "ranges": [
+        [
+          7811276,
+          7813184
+        ]
+      ],
+      "va": 7811276
+    },
+    {
+      "indexed_ranges": [
+        [
+          7813192,
+          7813360
+        ],
+        [
+          7813370,
+          7813410
+        ],
+        [
+          7813420,
+          7814764
+        ],
+        [
+          7814833,
+          7815077
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json",
+        "recovered/project.json:set1209"
+      ],
+      "ranges": [
+        [
+          7813192,
+          7815077
+        ]
+      ],
+      "va": 7813192
+    },
+    {
+      "indexed_ranges": [
+        [
           7815088,
           7815117
         ]
@@ -444014,11 +444070,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 78.88243187606805,
-    "full_proved_bytes": 2953918,
-    "indexed_bytes": 2364310,
-    "outside_index_bytes": 589608,
-    "unique_bodies": 24434,
-    "unique_indexed_bodies": 19619
+    "byte_percentage": 79.00260838406304,
+    "full_proved_bytes": 2957711,
+    "indexed_bytes": 2367912,
+    "outside_index_bytes": 589799,
+    "unique_bodies": 24436,
+    "unique_indexed_bodies": 19621
   }
 }
