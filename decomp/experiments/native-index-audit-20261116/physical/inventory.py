@@ -53,6 +53,28 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    derived = 'reachable-operand-relocations-20261126'
+    if any(r['source'].startswith('reachable_fixups/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(derived, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed reachable operand relocation chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield derived, adapter
+        return
+    derived = 'installed-inherited-slots-20261126'
+    if any(r['source'].startswith('inherited_slots/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(derived, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed inherited slot chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield derived, adapter
+        return
     strings = 'compiled-pascal-string-storage-20261126'
     if any(r.get('compiled_pascal_string_storage_26') == strings for r in manifest['chunks']):
         adapter = load_storage_adapter(strings, read)
