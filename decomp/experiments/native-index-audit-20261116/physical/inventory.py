@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    pages = 'declared-linker-page-headers-20261126'
+    if any(r['source'].startswith('delphi_linker_pages/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(pages, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different PE page header source")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield pages, adapter
+        return
     derived = 'editor-published-schema-20261126'
     if any(r['source'].startswith('published_schema/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(derived, read)
