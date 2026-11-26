@@ -1,0 +1,144 @@
+unit GB0059EAD4;
+interface
+type
+TSt = set of 0..7;
+TN = class(TObject) function dep_00896A8C(const S: string; D: Integer): Integer; function dep_00896B1C(const S: string; D: Single): Single; function dep_008967B4(const S: string; D: Boolean): Boolean; function dep_008959F8(const S: string): TN; end;
+TD008986C0 = class(TObject) constructor dep_008986C0; procedure dep_0089917C(const S: string); function dep_008990A4(I: Integer): TN; end;
+TD008986C0C = class of TD008986C0;
+TS004ED970 = class(TObject) procedure dep_004ED970(N: TN); end;
+TS00580284 = class(TObject) procedure dep_00580284(N: TN); end;
+TB8 = class(TObject) Pad0: array[0..$E0-$4-1] of Byte; FE0: Boolean; Pad1: array[0..$E8-$E1-1] of Byte; FE8: TS00580284; FEC: TS00580284; FF0: TS00580284; FF4: TS00580284; FF8: TS00580284; FFC: Boolean;
+  procedure dep_00581FD0(X: Integer); procedure dep_00581FE0(X: Integer); procedure dep_00581FF0(X: Single); procedure dep_00582024(X: Integer); procedure dep_00582034(X: Single); procedure dep_00582068(X: Single); procedure dep_00582080(X: Integer); procedure dep_00582090(X: Integer); procedure dep_0058219C(X: Boolean); procedure dep_005821B4(X: TSt);
+  procedure V0; virtual; abstract; procedure V1; virtual; abstract; procedure V2; virtual; abstract; procedure V3; virtual; abstract; procedure V4; virtual; abstract; procedure V5; virtual; abstract; procedure V6; virtual; abstract; procedure V7; virtual; abstract; procedure V8; virtual; abstract; procedure V9; virtual; abstract; procedure V10; virtual; abstract; procedure V11; virtual; abstract; procedure V12; virtual; abstract; procedure V13; virtual; abstract; procedure V38(B: Boolean); virtual; abstract; end;
+TBC = class(TObject) Pad0: array[0..$A0-$4-1] of Byte; FA0: Integer; Pad1: array[0..$C0-$A4-1] of Byte; FC0: TS004ED970; FC4: TS004ED970; FC8: TS004ED970; FCC: TS004ED970; FD0: TS004ED970; FD4: TS004ED970; FD8: TS004ED970; FDC: TS004ED970; Pad2: array[0..$E4-$E0-1] of Byte; FE4: TS004ED970; FE8: TS004ED970; Pad3: array[0..$F4-$EC-1] of Byte; FF4: Single; FF8: Single; FFC: Single; F100: Single; F104: Single; F108: Single; F10C: Single; F110: Single; F114: Single; F118: Single; F11C: Single; F120: Single; F124: Single; F128: Single; F12C: Single; F130: Single; F134: Single; F138: Single; F13C: Single; F140: Single; F144: Single; F148: Single; F14C: Single; F150: Single; F154: Single; F158: Single; F15C: Single; F160: Single; F164: Single; F168: Single; F16C: Single; F170: Single; F174: Single; F178: Single; F17C: Single; F180: Single; F184: Single; F188: Single;
+  procedure dep_0058253C(X: Integer); procedure dep_0058449C(X: Integer); procedure dep_00582564(X: Integer); procedure dep_0058257C(X: Boolean);
+  procedure V0; virtual; abstract; procedure V1; virtual; abstract; procedure V2; virtual; abstract; procedure V3; virtual; abstract; procedure V4; virtual; abstract; procedure V5; virtual; abstract; procedure V6; virtual; abstract; procedure V7; virtual; abstract; procedure V8; virtual; abstract; procedure V9; virtual; abstract; procedure V10; virtual; abstract; procedure V11; virtual; abstract; procedure V12; virtual; abstract; procedure V13; virtual; abstract; procedure V38(B: Boolean); virtual; abstract; end;
+TX = class(TObject) Pad0: array[0..$B8-5] of Byte; FB8: TB8; FBC: TBC;
+  procedure dep_0059E038(B: Boolean);
+  procedure sub_0059EAD4(const FN: string);
+end;
+var dep_00894E68: TD008986C0C;
+implementation
+function TN.dep_00896A8C(const S: string; D: Integer): Integer; begin Result := 0; end;
+function TN.dep_00896B1C(const S: string; D: Single): Single; begin Result := 0; end;
+function TN.dep_008967B4(const S: string; D: Boolean): Boolean; begin Result := False; end;
+function TN.dep_008959F8(const S: string): TN; begin Result := nil; end;
+constructor TD008986C0.dep_008986C0; begin end;
+procedure TD008986C0.dep_0089917C(const S: string); begin end;
+function TD008986C0.dep_008990A4(I: Integer): TN; begin Result := nil; end;
+procedure TX.dep_0059E038(B: Boolean); begin end;
+procedure TS004ED970.dep_004ED970(N: TN); begin end;
+procedure TS00580284.dep_00580284(N: TN); begin end;
+procedure TB8.dep_00581FD0(X: Integer); begin end;
+procedure TB8.dep_00581FE0(X: Integer); begin end;
+procedure TB8.dep_00581FF0(X: Single); begin end;
+procedure TB8.dep_00582024(X: Integer); begin end;
+procedure TB8.dep_00582034(X: Single); begin end;
+procedure TB8.dep_00582068(X: Single); begin end;
+procedure TB8.dep_00582080(X: Integer); begin end;
+procedure TB8.dep_00582090(X: Integer); begin end;
+procedure TB8.dep_0058219C(X: Boolean); begin end;
+procedure TB8.dep_005821B4(X: TSt); begin end;
+procedure TBC.dep_0058253C(X: Integer); begin end;
+procedure TBC.dep_0058449C(X: Integer); begin end;
+procedure TBC.dep_00582564(X: Integer); begin end;
+procedure TBC.dep_0058257C(X: Boolean); begin end;
+procedure TX.sub_0059EAD4(const FN: string);
+var St: TSt; Doc: TD008986C0; N, C: TN;
+begin
+  Doc := dep_00894E68.dep_008986C0;
+  Doc.dep_0089917C(FN);
+  N := Doc.dep_008990A4(0);
+  if N <> nil then begin
+    FB8.dep_00581FD0(N.dep_00896A8C('size', 50));
+    FB8.dep_00581FE0(N.dep_00896A8C('seed', 50));
+    FB8.dep_00581FF0(N.dep_00896B1C('squeeze', 1));
+    FB8.dep_00582024(N.dep_00896A8C('numstreaks', 4));
+    FB8.dep_00582034(N.dep_00896B1C('streakwidth', 1));
+    FB8.dep_00582068(N.dep_00896B1C('streakangle', 0));
+    FB8.dep_00582080(N.dep_00896A8C('numsecs', 4));
+    FB8.dep_00582090(N.dep_00896A8C('resolution', 640));
+    FB8.dep_0058219C(N.dep_008967B4('autoztest', True));
+    FB8.FE0 := N.dep_008967B4('flareisnotoccluded', True);
+    St := [];
+    C := N.dep_008959F8('flareelement');
+    if C <> nil then begin
+      if C.dep_008967B4('feGlow', False) then
+      St := St + [0];
+      if C.dep_008967B4('feRing', False) then
+      St := St + [1];
+      if C.dep_008967B4('feStreaks', False) then
+      St := St + [2];
+      if C.dep_008967B4('feRays', False) then
+      St := St + [3];
+      if C.dep_008967B4('feSecondaries', False) then
+      St := St + [4];
+    end;
+    FB8.dep_005821B4(St);
+    FB8.FFC := N.dep_008967B4('dynamic', True);
+    FB8.V38(N.dep_008967B4('visible', True));
+    FB8.FE8.dep_00580284(N.dep_008959F8('glowgradient'));
+    FB8.FEC.dep_00580284(N.dep_008959F8('ringgradient'));
+    FB8.FF0.dep_00580284(N.dep_008959F8('streaksgradient'));
+    FB8.FF4.dep_00580284(N.dep_008959F8('raysgradient'));
+    FB8.FF8.dep_00580284(N.dep_008959F8('secondariesgradient'));
+    FBC.dep_0058253C(N.dep_00896A8C('texturedsize', 50));
+    FBC.dep_0058449C(N.dep_00896A8C('texturedseed', 50));
+    FBC.dep_00582564(N.dep_00896A8C('texturednumsecs', 4));
+    FBC.dep_0058257C(N.dep_008967B4('texturedautoztest', True));
+    FBC.V38(N.dep_008967B4('texturedvisible', True));
+    FBC.FE4.dep_004ED970(N.dep_008959F8('imgglow'));
+    FBC.FE8.dep_004ED970(N.dep_008959F8('imgglowsec'));
+    FBC.FDC.dep_004ED970(N.dep_008959F8('imgrays'));
+    FBC.FC0.dep_004ED970(N.dep_008959F8('imgsecondaries'));
+    FBC.FC4.dep_004ED970(N.dep_008959F8('imgsec0'));
+    FBC.FC8.dep_004ED970(N.dep_008959F8('imgsec1'));
+    FBC.FCC.dep_004ED970(N.dep_008959F8('imgsec2'));
+    FBC.FD0.dep_004ED970(N.dep_008959F8('imgsec3'));
+    FBC.FD4.dep_004ED970(N.dep_008959F8('imgsec4'));
+    FBC.FD8.dep_004ED970(N.dep_008959F8('imgsec5'));
+    FBC.FF4 := N.dep_00896B1C('GlowScaleX', 1);
+    FBC.FF8 := N.dep_00896B1C('GlowScaleY', 1);
+    FBC.FFC := N.dep_00896B1C('GlowSecScaleX', 1);
+    FBC.F100 := N.dep_00896B1C('GlowSecScaleY', 1);
+    FBC.F104 := N.dep_00896B1C('RaysScaleX', 1);
+    FBC.F108 := N.dep_00896B1C('RaysScaleY', 1);
+    FBC.F10C := N.dep_00896B1C('RingScaleX', 1);
+    FBC.F110 := N.dep_00896B1C('RingScaleY', 1);
+    FBC.F114 := N.dep_00896B1C('RingMulX', 1.1);
+    FBC.F118 := N.dep_00896B1C('RingMulY', 1.1);
+    FBC.F11C := N.dep_00896B1C('SecondariesScaleX', 1);
+    FBC.F120 := N.dep_00896B1C('SecondariesScaleY', 1);
+    FBC.F12C := N.dep_00896B1C('Sec0ScaleX', 1);
+    FBC.F130 := N.dep_00896B1C('Sec0ScaleY', 1);
+    FBC.F134 := N.dep_00896B1C('Sec0MulX', 1.15);
+    FBC.F138 := N.dep_00896B1C('Sec0MulY', 1.15);
+    FBC.F13C := N.dep_00896B1C('Sec1ScaleX', 1);
+    FBC.F140 := N.dep_00896B1C('Sec1ScaleY', 1);
+    FBC.F144 := N.dep_00896B1C('Sec1MulX', 1.2);
+    FBC.F148 := N.dep_00896B1C('Sec1MulY', 1.2);
+    FBC.F14C := N.dep_00896B1C('Sec2ScaleX', 1);
+    FBC.F150 := N.dep_00896B1C('Sec2ScaleY', 1);
+    FBC.F154 := N.dep_00896B1C('Sec2MulX', 1.25);
+    FBC.F158 := N.dep_00896B1C('Sec2MulY', 1.25);
+    FBC.F15C := N.dep_00896B1C('Sec3ScaleX', 1);
+    FBC.F160 := N.dep_00896B1C('Sec3ScaleY', 1);
+    FBC.F164 := N.dep_00896B1C('Sec3MulX', 1.3);
+    FBC.F168 := N.dep_00896B1C('Sec3MulY', 1.3);
+    FBC.F16C := N.dep_00896B1C('Sec4ScaleX', 1);
+    FBC.F170 := N.dep_00896B1C('Sec4ScaleY', 1);
+    FBC.F174 := N.dep_00896B1C('Sec4MulX', 1.35);
+    FBC.F178 := N.dep_00896B1C('Sec4MulY', 1.35);
+    FBC.F17C := N.dep_00896B1C('Sec5ScaleX', 1);
+    FBC.F180 := N.dep_00896B1C('Sec5ScaleY', 1);
+    FBC.F184 := N.dep_00896B1C('Sec5MulX', 1.4);
+    FBC.F188 := N.dep_00896B1C('Sec5MulY', 1.4);
+    FBC.FA0 := N.dep_00896A8C('InterpolationTime', 300);
+    FBC.F124 := N.dep_00896B1C('OffsetX', 0);
+    FBC.F128 := N.dep_00896B1C('OffsetY', 0);
+    dep_0059E038(N.dep_008967B4('lensflaretextured', True));
+  end;
+  Doc.Free;
+end;
+
+end.
