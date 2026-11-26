@@ -1,0 +1,127 @@
+{
+  "data_checks": [
+    "decomp/experiments/niotid-coverage-20261126/check_data.py"
+  ],
+  "data_overlays": [
+    "asset-property-keys-20261125",
+    "pascal-operand-relocations-5-20261126",
+    "linker-alignment-fill-5-20261126",
+    "compiled-pascal-string-storage-20261126",
+    "installed-inherited-slots-20261126",
+    "reachable-operand-relocations-20261126",
+    "editor-operand-relocations-20261126",
+    "editor-published-schema-20261126",
+    "declared-linker-page-headers-20261126",
+    "editor-type-declarations-20261126",
+    "delphi-unit-startup-table-20261126",
+    "audio-export-pchars-20261126",
+    "ds-diagnostic-storage-20261126",
+    "winsock-export-pchars-20261126",
+    "typed-static-string-layout-20261126"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "asset-property-keys-20261125": [
+      [
+        "schema.py"
+      ],
+      [
+        "verify.py"
+      ],
+      [
+        "transition_test.py"
+      ]
+    ],
+    "audio-export-pchars-20261126": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-pascal-string-storage-20261126": [
+      [
+        "verify.py"
+      ]
+    ],
+    "declared-linker-page-headers-20261126": [
+      [
+        "verify.py"
+      ]
+    ],
+    "delphi-unit-startup-table-20261126": [
+      [
+        "verify.py"
+      ]
+    ],
+    "ds-diagnostic-storage-20261126": [
+      [
+        "verify.py"
+      ]
+    ],
+    "editor-operand-relocations-20261126": [
+      [
+        "witness.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "editor-published-schema-20261126": [
+      [
+        "declarations.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "editor-type-declarations-20261126": [
+      [
+        "types_from_editor.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "installed-inherited-slots-20261126": [
+      [
+        "inheritance.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-5-20261126": [
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "pascal-operand-relocations-5-20261126": [
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "reachable-operand-relocations-20261126": [
+      [
+        "operands.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "typed-static-string-layout-20261126": [
+      [
+        "layout.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "winsock-export-pchars-20261126": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 3964815
+}

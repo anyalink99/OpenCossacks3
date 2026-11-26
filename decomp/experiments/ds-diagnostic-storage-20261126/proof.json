@@ -1,0 +1,72 @@
+{
+  "chunks": [
+    {
+      "new_row": "b5060b279425a8bf46181da1a6c7dc0988a797d16e7e7b30fb77fcb8cc5eb7e8",
+      "new_source": "ds_diagnostic_storage/chunk_00521009.asm",
+      "old_row": "05037b84d952201287567442224ee7452dba93213c77d1c94d2e77afd561dc01",
+      "old_sha256": "64504627ad364e526d7a448828f9b61a8e59c385af4c18de663df3960f3062e3",
+      "old_source": "type_declarations/chunk_00521009.asm"
+    },
+    {
+      "new_row": "c656a1b31e01dc19067683ac4737038eac83339b08db7f7e7dc6fccb995286a6",
+      "new_source": "ds_diagnostic_storage/chunk_0053100d.asm",
+      "old_row": "413167939277f5342e29afa89fba0b875a3de926879189aeb69b3e364d824682",
+      "old_sha256": "b2ec910ee75d03a6790f964eb9655afab85c6b8c27aaf7e7469fc9cde17ca887",
+      "old_source": "type_declarations/chunk_0053100d.asm"
+    }
+  ],
+  "fields": 87,
+  "groups": {
+    "diagnostic": 5374
+  },
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "physical_bytes": 5374,
+  "witness": {
+    "compiled_records": {
+      "InternalCanTCreateProgram": "0142ab6956f8bf15cfa8bcb3cab8fa2b26dd4f9efad38135997dd55666023f41",
+      "InternalCanTExit": "4e734b6ea2337110c78a241141a87f6039ac011e9c16eb6d96ef5fb8c1f5ad52",
+      "InternalCanTPassArgument": "5608c022cc967c5425eefa250b24b728fb13f0a14b7f621fa694ba42df0363a8",
+      "InternalInvalidFunctionCall": "51e31fde248d59061c037adda94ade7a3ccac04cf7b937cd1686f21296952192",
+      "InternalInvalidRecordUsage": "c420bc1cebc580c6e47ac75b5bc690c4271ed68a49c28d7f8ca481456f866ddf",
+      "InternalMemoryOut": "0ef0d0c8c05cfc0da15e856f7dc100b13105df781f9361c550e16c90a4fea0d2",
+      "InternalParserFlowCorrupted": "cc4fce023394df5b2843b7af5abc3f5e28ef7790042a36bbaf41aca09091270d",
+      "InternalUnknownErrorCategory": "acb89e9dbb11c17555e74c2769493afda56aafb9792ef897f3970f00689177c6",
+      "SyntaxAlignSizeExpected": "58c3dc73ff56e4dd678912aa9c3254079727ce9f453d6168035e8f9ced20ec55",
+      "SyntaxBeginExpected": "03f97377abfc092908d9ef0cc22571cc798d06a30c3f23121f8ecb74996bc75c",
+      "SyntaxBooleanTypeExpected": "7dd0910a7c26d08dce78af5b7113c21b6e0c1607a56f52d7e72d06686e6bae7a",
+      "SyntaxCanTCreateVariableS": "a6fa2172804b2426de5b7bb2319ebd56636af8374696cc9be3f2f7f5b6570da3",
+      "SyntaxCanTPassArgumentVariableExpected": "f1f3162380018b3fc4bc88017cac4412cf39da995c5c71e4b2c3f75576f329c5",
+      "SyntaxCanTPassFunctionArgument": "ffcbba9fb57ba0f332a93e5311952c53d96279cd35ef1ab96631c995b648e1e5",
+      "SyntaxClosebracketExpected": "cf88db1cee84b72aa3066143c9fe2aa6391ea2441f8a4cbbae4e16671cc3805f",
+      "SyntaxCloseparenExpected": "242588f79ecb2af9f2b690bc001af9e5288e85dce31e8d22f6bf04ebf43951a7",
+      "SyntaxCompilationError": "70f98d270c37a9dfd351471be3b9b40a7bbf59de82c453ff21df4ca626060d64",
+      "SyntaxExpressionExpected": "4d1bda60e6a83661224f9202f3968ea4019cba3bf40a49a0807e3b13bca850c0",
+      "SyntaxIntegerExpected": "582c00734b5c564a2d4ad1e2c709ddd2d2d0d0289a2360e21af5c1c405223e05",
+      "SyntaxIntegerTypeExpected": "78a3ae15174b493c71b0d396d883e2e2dfdb5d271917860df197ec3f9f05dd53",
+      "SyntaxInvalidArgument": "7c31d101b961413d7fe6d3402a36d10799f3d433605646dd82208d85b3c4fdd3",
+      "SyntaxInvalidExpression": "ef5c7eae6a32867c15b7bb604057b0fcbc6b7ec398a2fa655e5f75250ef0136c",
+      "SyntaxInvalidLoopDeclaration": "c4f2cbe77bb026720d5f30cb9c80e5caf7972374b1fbe614d302e32d473d2ae5",
+      "SyntaxInvalidPackeSize": "bb2e20b3e6d4e0415f0ba4a7ef07a48d3c963c3532f1692c6f9c8b32e0ce1658",
+      "SyntaxInvalidSelf": "91d8beca37cf683d8ad13887f3263d2a19b3dcffcc54dcb9b4adc45ae035bd16",
+      "SyntaxInvalidType": "7e7edff24cb13d635b3c97acef82032643489ded031f4c78a7fd8c85519f4dfa",
+      "SyntaxInvalidTypeDeclaraion": "b05bb238b125f233f5d3bbee331d681defaca0ffcb7a4c886e2207cffd9e9645",
+      "SyntaxNameExpected": "164bc52cb104481139cf9e080043b88c22fe52805661e5e2366e7feda586241e",
+      "SyntaxNameRedeclaration": "293f342613142b5f63326968c8cbe80df5a291addadbc09acc8341055a512fac",
+      "SyntaxNotEnoughArguments": "65685d6acf0fbd831794056eb2d8cb53ee8feb3166f477b0300f4afefe25c07c",
+      "SyntaxOpenparenExpected": "b14c83b942525cc84ea25a128b3e8bd2867ad377a0bc93b86b3c18c35197a229",
+      "SyntaxReadOnly": "b46d93dc64f7825f240b2e12ce8b585af99f9dc05f4b86db2f9229b498f45fd3",
+      "SyntaxSemicolonExpected": "42b546388dce51b8f67fa9534253c521140663cb54b19e5604564597038a66ea",
+      "SyntaxUnknownErrorCategory": "f2ddce56a3a8555f4d6eb9c1d6e3fe4ae0223b3a7bdc52a667993a82bc226b96",
+      "SyntaxUnknownLoopName": "dfa772c6c720ede7b29153a4621cb337fedaa85018c497db73d998e3e13928ad",
+      "SyntaxUnknownName": "72400b80b207f72068285148a050122e8b4a3970a223d8b16486f76e1c733269",
+      "SyntaxUnknownToken": "1a23c192fe0241a6575255bb9569cfc1684bca4af8adc997ffb7c8af641823d7",
+      "SyntaxVariableExpected": "bef3e040b01862b089c4af91d6ba7d10b4f0c485e542510103f48dd19313e336",
+      "SyntaxZeroDevision": "4cf42b11ee6813d4550ad774752717ca4f1d99ecab8f1516c0b0b1d57daff3a5"
+    },
+    "compiler": "Delphi 7",
+    "distinct_formats": 39,
+    "editor_sha256": "1ff4020ccbd77db59eba20fb349f82083d4f658733ead904c267d09afc7887e1",
+    "game_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "native_owners": 35
+  }
+}

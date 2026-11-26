@@ -1,0 +1,7 @@
+# Indy WinSock dispatch names
+
+The Windows network stack resolves 112 dispatch entries through the 12-byte records in `IdWinsock2.WS2StubTable`. Each record contains the resolver stub, the writable function-pointer cell, and the PAnsiChar export name. The Pascal declarations supply the spelling, and their ordinal stubs fix the order. The ANSI branch of the original declaration is selected. The trailing space in `WSACreateEvent ` is part of its compiled name. `locations.json` contains the 112 destination file offsets in ordinal order.
+
+The accepted Indy service-lookup proof identifies the native table and its dispatcher independently. The verifier checks every HIGHLOW field, distinct function-pointer cell, stub ordinal, relative dispatcher call, pointer-to-file mapping and name terminator. Twelve entries share their ASCII names with explicit ANSI variants. There are 100 distinct strings and 1,537 physical bytes after deduplication. The table, dispatcher and slots keep their previous routes.
+
+Run `verify.py --install` against the materialized current manifest. It inverts all 1,537 bytes in a private input and reassembles each affected NASM chunk from the Pascal-derived strings. `verify.py` checks the installed route and full chunk byte equality. A deliberate change to an export name requires matching updated loader evidence and an isolated network initialization test. Edited runtime behavior remains pending.
