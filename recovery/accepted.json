@@ -359,6 +359,7 @@
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamScalars-20261124/verify.py",
     "decomp/experiments/game-template-bodies-SteamScript-20261125/proof.json": "decomp/experiments/game-template-bodies-SteamScript-20261125/verify.py",
     "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json": "decomp/experiments/game-template-bodies-TerrainBorders-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-TerrainBorders-20261127/proof.json": "decomp/experiments/game-template-bodies-TerrainBorders-20261127/verify.py",
     "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/verify.py",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json": "decomp/experiments/game-template-bodies-XCover-20261124/verify.py",
     "decomp/experiments/geometry-math-56/edit-demo.json": "decomp/experiments/geometry-math-56/edit_demo.py",
@@ -1401,6 +1402,7 @@
     "decomp/experiments/game-template-bodies-SteamScalars-20261124/proof.json",
     "decomp/experiments/game-template-bodies-SteamScript-20261125/proof.json",
     "decomp/experiments/game-template-bodies-TerrainBorders-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-TerrainBorders-20261127/proof.json",
     "decomp/experiments/game-template-bodies-VorbisDispatch-20261124/proof.json",
     "decomp/experiments/game-template-bodies-XCover-20261124/proof.json",
     "decomp/experiments/geometry-math-56/edit-demo.json",
@@ -332662,6 +332664,20 @@
       "va": 7850624
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-TerrainBorders-20261127/proof.json",
+        "recovered/project.json:set1207"
+      ],
+      "ranges": [
+        [
+          7851072,
+          7874523
+        ]
+      ],
+      "va": 7851072
+    },
+    {
       "indexed_ranges": [
         [
           7874532,
@@ -443978,10 +443994,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 78.82601364313649,
-    "full_proved_bytes": 2928776,
+    "full_proved_bytes": 2952227,
     "indexed_bytes": 2362619,
-    "outside_index_bytes": 566157,
-    "unique_bodies": 24432,
+    "outside_index_bytes": 589608,
+    "unique_bodies": 24433,
     "unique_indexed_bodies": 19618
   }
 }
