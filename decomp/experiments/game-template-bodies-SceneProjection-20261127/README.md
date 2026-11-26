@@ -1,0 +1,5 @@
+# Scene projection with explicit scale factors
+
+OSWScene.sub_004CD798 sets up the projection for the supplied rectangle, pixel dimensions, resolution, focal length and separate horizontal and vertical scale factors. Its far-plane offset comes from the camera object. The related method at 0x004CD334 uses values stored on that object for three of those parameters. The Pascal implementation preserves orthographic, event-driven and matrix-based paths and calls the existing native OpenGL dispatch wrappers. The rectangle and camera are borrowed. The native game retains their ownership and the callbacks.
+
+The starting Pascal implementation and exact proof are in game-template-bodies-79-20261123. Run verify.py to compile the new implementation and check the generated MAP, complete CFG, relocated operands, interval ownership and exact native bytes. To change projection behavior, edit GB004CD798.pas and follow the source-edit EXE workflow in CONTRIBUTING.md. Edited-image and runtime comparisons are pending.

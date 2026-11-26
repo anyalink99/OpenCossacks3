@@ -352,6 +352,7 @@
     "decomp/experiments/game-template-bodies-PropertyStreams-20261125/proof.json": "decomp/experiments/game-template-bodies-PropertyStreams-20261125/verify.py",
     "decomp/experiments/game-template-bodies-RelatedGame-20261126/proof.json": "decomp/experiments/game-template-bodies-RelatedGame-20261126/verify.py",
     "decomp/experiments/game-template-bodies-ScalarProperties-20261125/proof.json": "decomp/experiments/game-template-bodies-ScalarProperties-20261125/verify.py",
+    "decomp/experiments/game-template-bodies-SceneProjection-20261127/proof.json": "decomp/experiments/game-template-bodies-SceneProjection-20261127/verify.py",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyBand-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json": "decomp/experiments/game-template-bodies-SkyColor-20261125/verify.py",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json": "decomp/experiments/game-template-bodies-SteamDispatch-20261124/verify.py",
@@ -1396,6 +1397,7 @@
     "decomp/experiments/game-template-bodies-PropertyStreams-20261125/proof.json",
     "decomp/experiments/game-template-bodies-RelatedGame-20261126/proof.json",
     "decomp/experiments/game-template-bodies-ScalarProperties-20261125/proof.json",
+    "decomp/experiments/game-template-bodies-SceneProjection-20261127/proof.json",
     "decomp/experiments/game-template-bodies-SkyBand-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SkyColor-20261125/proof.json",
     "decomp/experiments/game-template-bodies-SteamDispatch-20261124/proof.json",
@@ -94173,6 +94175,25 @@
         ]
       ],
       "va": 5034804
+    },
+    {
+      "indexed_ranges": [
+        [
+          5035928,
+          5036994
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-SceneProjection-20261127/proof.json",
+        "recovered/project.json:set1209"
+      ],
+      "ranges": [
+        [
+          5035928,
+          5036994
+        ]
+      ],
+      "va": 5035928
     },
     {
       "indexed_ranges": [
@@ -444194,11 +444215,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 78.90782174907866,
-    "full_proved_bytes": 2955146,
-    "indexed_bytes": 2365071,
+    "byte_percentage": 78.94338758959022,
+    "full_proved_bytes": 2956212,
+    "indexed_bytes": 2366137,
     "outside_index_bytes": 590075,
-    "unique_bodies": 24444,
-    "unique_indexed_bodies": 19627
+    "unique_bodies": 24445,
+    "unique_indexed_bodies": 19628
   }
 }
