@@ -1,0 +1,240 @@
+unit GB006D024C;
+{$G+}
+interface
+uses GC006D024C;
+type
+TVec3 = record X, Y, Z: Single; end;
+TObj = class
+  function dep_007CCD38(const S: AnsiString; B: Boolean): TObj;
+end;
+TK = class function dep_00828528(N: Integer): TObj; end;
+TH = class function dep_0078F998(const A, B: AnsiString): TObj; end;
+TG = class
+  Pad: array[0..$60-5] of Byte; F60: TH;
+  function dep_00710238: TK;
+end;
+TLst = class
+  function dep_008959B0: Integer;
+  function dep_00895D5C(I: Integer): TObject;
+end;
+TR = class
+  function dep_00896BAC(const N, Def: AnsiString): AnsiString;
+  function dep_00896B1C(const N: AnsiString; Def: Single): Single;
+  function dep_008959F8(const N: AnsiString): TLst;
+  function dep_008967B4(const N: AnsiString; Def: Boolean): Boolean;
+  function dep_00896A8C(const N: AnsiString; Def: Integer): Integer;
+  function dep_008974F4(const N: AnsiString; const Def: TVec3; Cnt: Integer): TVec3;
+  function dep_0089847C(const N: AnsiString): Boolean;
+end;
+TQ = class procedure dep_006CC82C(O: TObject); end;
+TC007C3160 = class(TObject) end;
+TB = class
+  procedure v0; virtual; abstract;
+  procedure v1; virtual; abstract;
+  procedure v2; virtual; abstract;
+  procedure V3(const S: AnsiString); virtual; abstract;
+end;
+TX = class(TB)
+  Pad4: Integer;
+  F8: AnsiString;
+  FC: Boolean;
+  F10: Single;
+  F14: Single;
+  Pad18: array[0..7] of Byte;
+  F20: Integer;
+  F24: Byte;
+  F25: Byte;
+  F28: Integer;
+  F2C, F2D, F2E, F2F, F30, F31: Boolean;
+  F34: TVec3;
+  F40: TVec3;
+  F4C: Single;
+  F50: Single;
+  F54: AnsiString;
+  F58: AnsiString;
+  F5C, F5D, F5E, F5F: Boolean;
+  F60: AnsiString;
+  F64: TObj;
+  Pad68: array[0..$13C-$68-1] of Byte;
+  F13C: Integer;
+  F140: Boolean;
+  function dep_006CD348: Boolean;
+  procedure dep_006CD350(B: Boolean);
+  function dep_006CD368: Boolean;
+  procedure dep_006CD370(B: Boolean);
+  function dep_006CD388: Boolean;
+  procedure dep_006CD390(B: Boolean);
+  function dep_006CD3A8: Boolean;
+  procedure dep_006CD3B0(B: Boolean);
+  function dep_006CD3C8: Boolean;
+  procedure dep_006CD3D0(B: Boolean);
+  function dep_006CD3E8: Boolean;
+  procedure dep_006CD3F0(B: Boolean);
+  function dep_006CD408: Boolean;
+  procedure dep_006CD410(B: Boolean);
+  function dep_006CD428: Boolean;
+  procedure dep_006CD430(B: Boolean);
+  function dep_006CD448: Boolean;
+  procedure dep_006CD450(B: Boolean);
+  function dep_006CD468: Boolean;
+  procedure dep_006CD470(B: Boolean);
+  function dep_006CD488: Boolean;
+  procedure dep_006CD490(B: Boolean);
+  function dep_006CD4A8: Boolean;
+  procedure dep_006CD4B0(B: Boolean);
+  function dep_006CD4C8: Boolean;
+  procedure dep_006CD4D0(B: Boolean);
+  function dep_006CD4E4: Boolean;
+  procedure dep_006CD4EC(B: Boolean);
+  function dep_006CD500: Boolean;
+  procedure dep_006CD508(B: Boolean);
+  function dep_006CD520: Boolean;
+  procedure dep_006CD528(B: Boolean);
+  function dep_006CD540: Boolean;
+  procedure dep_006CD548(B: Boolean);
+  procedure dep_006D2B50;
+  function dep_006D2B14: TQ;
+  function dep_004CC5C8: TObject;
+  procedure dep_004CC92C(B: Boolean);
+  procedure dep_006CCD78(B: Boolean);
+  function sub_006D024C(P1: TR): Boolean;
+end;
+var dep_008FC414: ^TG;
+function dep_00895358(const Names: array of AnsiString; const S: AnsiString; Def: Integer): Byte;
+implementation
+function TObj.dep_007CCD38(const S: AnsiString; B: Boolean): TObj; begin Result := nil; end;
+function TK.dep_00828528(N: Integer): TObj; begin Result := nil; end;
+function TH.dep_0078F998(const A, B: AnsiString): TObj; begin Result := nil; end;
+function TG.dep_00710238: TK; begin Result := nil; end;
+function TLst.dep_008959B0: Integer; begin Result := 0; end;
+function TLst.dep_00895D5C(I: Integer): TObject; begin Result := nil; end;
+function TR.dep_00896BAC(const N, Def: AnsiString): AnsiString; begin end;
+function TR.dep_00896B1C(const N: AnsiString; Def: Single): Single; begin Result := 0; end;
+function TR.dep_008959F8(const N: AnsiString): TLst; begin Result := nil; end;
+function TR.dep_008967B4(const N: AnsiString; Def: Boolean): Boolean; begin Result := False; end;
+function TR.dep_00896A8C(const N: AnsiString; Def: Integer): Integer; begin Result := 0; end;
+function TR.dep_008974F4(const N: AnsiString; const Def: TVec3; Cnt: Integer): TVec3; begin end;
+function TR.dep_0089847C(const N: AnsiString): Boolean; begin Result := False; end;
+procedure TQ.dep_006CC82C(O: TObject); begin end;
+function TX.dep_006CD348: Boolean; begin Result := False; end;
+procedure TX.dep_006CD350(B: Boolean); begin end;
+function TX.dep_006CD368: Boolean; begin Result := False; end;
+procedure TX.dep_006CD370(B: Boolean); begin end;
+function TX.dep_006CD388: Boolean; begin Result := False; end;
+procedure TX.dep_006CD390(B: Boolean); begin end;
+function TX.dep_006CD3A8: Boolean; begin Result := False; end;
+procedure TX.dep_006CD3B0(B: Boolean); begin end;
+function TX.dep_006CD3C8: Boolean; begin Result := False; end;
+procedure TX.dep_006CD3D0(B: Boolean); begin end;
+function TX.dep_006CD3E8: Boolean; begin Result := False; end;
+procedure TX.dep_006CD3F0(B: Boolean); begin end;
+function TX.dep_006CD408: Boolean; begin Result := False; end;
+procedure TX.dep_006CD410(B: Boolean); begin end;
+function TX.dep_006CD428: Boolean; begin Result := False; end;
+procedure TX.dep_006CD430(B: Boolean); begin end;
+function TX.dep_006CD448: Boolean; begin Result := False; end;
+procedure TX.dep_006CD450(B: Boolean); begin end;
+function TX.dep_006CD468: Boolean; begin Result := False; end;
+procedure TX.dep_006CD470(B: Boolean); begin end;
+function TX.dep_006CD488: Boolean; begin Result := False; end;
+procedure TX.dep_006CD490(B: Boolean); begin end;
+function TX.dep_006CD4A8: Boolean; begin Result := False; end;
+procedure TX.dep_006CD4B0(B: Boolean); begin end;
+function TX.dep_006CD4C8: Boolean; begin Result := False; end;
+procedure TX.dep_006CD4D0(B: Boolean); begin end;
+function TX.dep_006CD4E4: Boolean; begin Result := False; end;
+procedure TX.dep_006CD4EC(B: Boolean); begin end;
+function TX.dep_006CD500: Boolean; begin Result := False; end;
+procedure TX.dep_006CD508(B: Boolean); begin end;
+function TX.dep_006CD520: Boolean; begin Result := False; end;
+procedure TX.dep_006CD528(B: Boolean); begin end;
+function TX.dep_006CD540: Boolean; begin Result := False; end;
+procedure TX.dep_006CD548(B: Boolean); begin end;
+procedure TX.dep_006D2B50; begin end;
+function TX.dep_006D2B14: TQ; begin Result := nil; end;
+function TX.dep_004CC5C8: TObject; begin Result := nil; end;
+procedure TX.dep_004CC92C(B: Boolean); begin end;
+procedure TX.dep_006CCD78(B: Boolean); begin end;
+function dep_00895358(const Names: array of AnsiString; const S: AnsiString; Def: Integer): Byte; begin Result := 0; end;
+function TX.sub_006D024C(P1: TR): Boolean;
+var I: Integer; B: Boolean; S1, S2: AnsiString; N2: Integer; S3, S4: AnsiString;
+  Item: TObject; List: TLst; N1: Integer; X: TObj;
+begin
+  if P1 <> nil then begin
+    V3(P1.dep_00896BAC('Name', F8));
+    F10 := P1.dep_00896B1C('DeltaTime', F10);
+    F14 := P1.dep_00896B1C('DeltaSleep', F14);
+    List := P1.dep_008959F8('LifeColors');
+    if List <> nil then begin
+      dep_006D2B50;
+      for I := 0 to List.dep_008959B0 - 1 do begin
+        Item := List.dep_00895D5C(I);
+        dep_006D2B14.dep_006CC82C(Item);
+      end;
+    end;
+    dep_006CD350(P1.dep_008967B4('UseAmbient', dep_006CD348));
+    dep_006CD370(P1.dep_008967B4('UseDiffuse', dep_006CD368));
+    dep_006CD390(P1.dep_008967B4('UseEmission', dep_006CD388));
+    dep_006CD3B0(P1.dep_008967B4('UseSpecular', dep_006CD3A8));
+    dep_006CD3D0(P1.dep_008967B4('UseAlphaChannel', dep_006CD3C8));
+    dep_006CD3F0(P1.dep_008967B4('UseShininess', dep_006CD3E8));
+    dep_006CD410(P1.dep_008967B4('UseTexOffset', dep_006CD408));
+    dep_006CD430(P1.dep_008967B4('UseTexScale', dep_006CD428));
+    dep_006CD450(P1.dep_008967B4('UseShaderID', dep_006CD448));
+    dep_006CD470(P1.dep_008967B4('UseBlendMode', dep_006CD468));
+    dep_006CD490(P1.dep_008967B4('UseColor', dep_006CD488));
+    dep_006CD4B0(P1.dep_008967B4('UseJustColorIfNoLight', dep_006CD4A8));
+    dep_006CD4D0(P1.dep_008967B4('UseFrontFace', dep_006CD4C8));
+    dep_006CD4EC(P1.dep_008967B4('UseBackFace', dep_006CD4E4));
+    dep_006CD508(P1.dep_008967B4('UseIgnoreFog', dep_006CD500));
+    dep_006CD528(P1.dep_008967B4('UseNoLighting', dep_006CD520));
+    dep_006CD548(P1.dep_008967B4('UseCullFace', dep_006CD540));
+    F28 := P1.dep_00896A8C('CurrIndex', F28);
+    F2C := P1.dep_008967B4('Enable', F2C);
+    F2D := P1.dep_008967B4('Loop', F2D);
+    F2E := P1.dep_008967B4('LoopBackward', F2E);
+    F2F := P1.dep_008967B4('BounceBackward', F2F);
+    F30 := P1.dep_008967B4('ZWrite', F30);
+    F31 := P1.dep_008967B4('ZTest', F31);
+    F34 := P1.dep_008974F4('TexScrollOffset', F34, 3);
+    F40 := P1.dep_008974F4('TexScrollCurrent', F40, 3);
+    F4C := P1.dep_00896B1C('TexScrollTime', F4C);
+    F50 := P1.dep_00896B1C('TexScrollDelta', F50);
+    F54 := P1.dep_00896BAC('OnStartReachedState', F54);
+    F58 := P1.dep_00896BAC('OnEndReachedState', F58);
+    F5C := P1.dep_008967B4('OnEndReachedDisable', F5C);
+    F5D := P1.dep_008967B4('OnEndReachedFreeEffect', F5D);
+    F5E := P1.dep_008967B4('OnEndReachedFreeOwner', F5E);
+    F5F := P1.dep_008967B4('OnEndReachedInvisible', F5F);
+    F60 := P1.dep_00896BAC('OnChangeReachedState', F60);
+    F64 := nil;
+    B := P1.dep_008967B4('ReachObjIsParent', False);
+    N1 := P1.dep_00896A8C('ReachObjUniqId', 0); N1 := N1; N1 := N1; N1 := N1;
+    S1 := P1.dep_00896BAC('ReachObjPlayerName', '');
+    S2 := P1.dep_00896BAC('ReachObjCustomName', '');
+    N2 := P1.dep_00896A8C('RootUniqId', 0);
+    S3 := P1.dep_00896BAC('RootPlayerName', '');
+    S4 := P1.dep_00896BAC('RootCustomName', '');
+    if (dep_004CC5C8 <> nil) and (dep_004CC5C8 is TC007C3160) then begin
+      if B then begin
+        if N1 > 0 then F64 := dep_008FC414^.dep_00710238.dep_00828528(N1)
+        else if S2 <> '' then F64 := dep_008FC414^.F60.dep_0078F998(S1, S2);
+      end else begin
+        if N2 > 0 then X := dep_008FC414^.dep_00710238.dep_00828528(N2)
+        else if S4 <> '' then X := dep_008FC414^.F60.dep_0078F998(S3, S4)
+        else X := nil;
+        if (X <> nil) and (S2 <> '') then F64 := X.dep_007CCD38(S2, True);
+      end;
+    end;
+    F20 := P1.dep_00896A8C('ShaderID', F20);
+    F24 := dep_00895358(dep_008F5A78, P1.dep_00896BAC('BlendingMode', ''), F24);
+    F25 := dep_00895358(dep_008F5A90, P1.dep_00896BAC('FaceCulling', ''), F25);
+    if P1.dep_0089847C('RenderDeferred') then dep_004CC92C(P1.dep_008967B4('RenderDeferred', FC))
+    else dep_004CC92C(P1.dep_008967B4('Deferred', FC));
+    dep_006CCD78(P1.dep_008967B4('UseOwnerAlpha', F140));
+    F13C := 0;
+    Result := True;
+  end else
+    Result := False;
+end;
+end.
