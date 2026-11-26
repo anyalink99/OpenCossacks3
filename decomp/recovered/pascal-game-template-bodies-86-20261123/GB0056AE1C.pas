@@ -12,6 +12,6 @@ function sub_0056AE1C(Handle: Cardinal; FunctionName: PChar): Pointer;
 begin
   Result := dep_004082BC(Handle, FunctionName);
   if Result = nil then
-    dep_0040535C('Failed to find ' + FunctionName + ' in ' + FMOD_DLL, 'D:\project\cossacks.src\classes\oswbase\fmod\fmoddyn.pas', $240);
+    dep_0040535C('Failed to find ' + FunctionName + ' in'#32 + FMOD_DLL, 'D:\project\cossacks.src\classes\oswbase\fmod\fmoddyn.pas', $240);
 end;
 end.
