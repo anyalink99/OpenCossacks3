@@ -1,0 +1,104 @@
+unit GB0053DAB8;
+interface
+type
+TFO = set of (o0, o1, o2, o3);
+TV0 = class(TObject)
+  procedure V00; virtual;
+  procedure V01; virtual;
+  procedure V02; virtual;
+  procedure V03; virtual;
+  procedure V04; virtual;
+  procedure V05; virtual;
+  procedure V06; virtual;
+  procedure V07; virtual;
+  procedure V08; virtual;
+  procedure V09; virtual;
+  procedure V0A; virtual;
+  procedure V0B; virtual;
+  procedure V0C; virtual;
+  procedure V0D; virtual;
+  procedure V0E; virtual;
+  procedure V0F; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+end;
+TV = class(TV0)
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V1A; virtual;
+  procedure V1B; virtual;
+  procedure V1C; virtual;
+  procedure V1D; virtual;
+  procedure V1E; virtual;
+  procedure V1F; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure StructureChanged; virtual;
+end;
+TOSWFlatText = class(TV)
+  Pad0: array[0..$B8-5] of Byte;
+  FB8: TFO;
+  procedure SetOptions(V: TFO);
+end;
+implementation
+procedure TV0.V00; begin end;
+procedure TV0.V01; begin end;
+procedure TV0.V02; begin end;
+procedure TV0.V03; begin end;
+procedure TV0.V04; begin end;
+procedure TV0.V05; begin end;
+procedure TV0.V06; begin end;
+procedure TV0.V07; begin end;
+procedure TV0.V08; begin end;
+procedure TV0.V09; begin end;
+procedure TV0.V0A; begin end;
+procedure TV0.V0B; begin end;
+procedure TV0.V0C; begin end;
+procedure TV0.V0D; begin end;
+procedure TV0.V0E; begin end;
+procedure TV0.V0F; begin end;
+procedure TV0.V10; begin end;
+procedure TV0.V11; begin end;
+procedure TV0.V12; begin end;
+procedure TV0.V13; begin end;
+procedure TV.V14; begin end;
+procedure TV.V15; begin end;
+procedure TV.V16; begin end;
+procedure TV.V17; begin end;
+procedure TV.V18; begin end;
+procedure TV.V19; begin end;
+procedure TV.V1A; begin end;
+procedure TV.V1B; begin end;
+procedure TV.V1C; begin end;
+procedure TV.V1D; begin end;
+procedure TV.V1E; begin end;
+procedure TV.V1F; begin end;
+procedure TV.V20; begin end;
+procedure TV.V21; begin end;
+procedure TV.V22; begin end;
+procedure TV.V23; begin end;
+procedure TV.V24; begin end;
+procedure TV.V25; begin end;
+procedure TV.V26; begin end;
+procedure TV.V27; begin end;
+procedure TV.StructureChanged; begin end;
+procedure TOSWFlatText.SetOptions(V: TFO);
+begin
+  if V <> FB8 then begin
+    FB8 := V;
+    StructureChanged;
+  end;
+end;
+end.

@@ -1,0 +1,154 @@
+unit GB008CF7BC;
+//sym TfrmDebug.MenuItemHighLightClick
+interface
+type
+TSt = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  function GetObject(I: Integer): TObject; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure PutObject(I: Integer; O: TObject); virtual;
+end;
+TLB = class(TObject)
+  Pad: array[0..$218-5] of Byte;
+  F218: TSt;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure Refresh; virtual;
+  procedure W32; virtual;
+  procedure W33; virtual;
+  procedure W34; virtual;
+  procedure W35; virtual;
+  procedure W36; virtual;
+  procedure W37; virtual;
+  procedure W38; virtual;
+  procedure W39; virtual;
+  procedure W40; virtual;
+  procedure W41; virtual;
+  procedure W42; virtual;
+  procedure W43; virtual;
+  procedure W44; virtual;
+  procedure W45; virtual;
+  procedure W46; virtual;
+  procedure W47; virtual;
+  procedure W48; virtual;
+  procedure W49; virtual;
+  procedure W50; virtual;
+  function ItemIndex: Integer; virtual;
+end;
+TfrmDebug = class(TObject)
+  Pad: array[0..$2F8-5] of Byte;
+  F2F8: TLB;
+  procedure MenuItemHighLightClick(Sender: TObject);
+end;
+var
+  dep_008FB83C: array[0..8] of Integer;
+  dep_008FB860: Integer;
+implementation
+procedure TSt.V0; begin end;
+procedure TSt.V1; begin end;
+procedure TSt.V2; begin end;
+procedure TSt.V3; begin end;
+procedure TSt.V4; begin end;
+procedure TSt.V5; begin end;
+function TSt.GetObject(I: Integer): TObject; begin Result := nil; end;
+procedure TSt.V7; begin end;
+procedure TSt.V8; begin end;
+procedure TSt.PutObject(I: Integer; O: TObject); begin end;
+procedure TLB.V0; begin end;
+procedure TLB.V1; begin end;
+procedure TLB.V2; begin end;
+procedure TLB.V3; begin end;
+procedure TLB.V4; begin end;
+procedure TLB.V5; begin end;
+procedure TLB.V6; begin end;
+procedure TLB.V7; begin end;
+procedure TLB.V8; begin end;
+procedure TLB.V9; begin end;
+procedure TLB.V10; begin end;
+procedure TLB.V11; begin end;
+procedure TLB.V12; begin end;
+procedure TLB.V13; begin end;
+procedure TLB.V14; begin end;
+procedure TLB.V15; begin end;
+procedure TLB.V16; begin end;
+procedure TLB.V17; begin end;
+procedure TLB.V18; begin end;
+procedure TLB.V19; begin end;
+procedure TLB.V20; begin end;
+procedure TLB.V21; begin end;
+procedure TLB.V22; begin end;
+procedure TLB.V23; begin end;
+procedure TLB.V24; begin end;
+procedure TLB.V25; begin end;
+procedure TLB.V26; begin end;
+procedure TLB.V27; begin end;
+procedure TLB.V28; begin end;
+procedure TLB.V29; begin end;
+procedure TLB.V30; begin end;
+procedure TLB.Refresh; begin end;
+procedure TLB.W32; begin end;
+procedure TLB.W33; begin end;
+procedure TLB.W34; begin end;
+procedure TLB.W35; begin end;
+procedure TLB.W36; begin end;
+procedure TLB.W37; begin end;
+procedure TLB.W38; begin end;
+procedure TLB.W39; begin end;
+procedure TLB.W40; begin end;
+procedure TLB.W41; begin end;
+procedure TLB.W42; begin end;
+procedure TLB.W43; begin end;
+procedure TLB.W44; begin end;
+procedure TLB.W45; begin end;
+procedure TLB.W46; begin end;
+procedure TLB.W47; begin end;
+procedure TLB.W48; begin end;
+procedure TLB.W49; begin end;
+procedure TLB.W50; begin end;
+function TLB.ItemIndex: Integer; begin Result := 0; end;
+procedure TfrmDebug.MenuItemHighLightClick(Sender: TObject);
+begin
+  if F2F8.ItemIndex > 0 then begin
+    if F2F8.F218.GetObject(F2F8.ItemIndex) = TObject(@dep_008FB860) then
+      F2F8.F218.PutObject(F2F8.ItemIndex, TObject(@dep_008FB83C))
+    else
+      F2F8.F218.PutObject(F2F8.ItemIndex, TObject(@dep_008FB860));
+    F2F8.Refresh;
+  end;
+end;
+end.

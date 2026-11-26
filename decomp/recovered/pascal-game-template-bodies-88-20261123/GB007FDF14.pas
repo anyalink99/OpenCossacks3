@@ -1,0 +1,113 @@
+unit GB007FDF14;
+interface
+type
+TRec = record A, B, C: Integer; end;
+TV0 = class(TObject)
+  procedure V00; virtual;
+  procedure V01; virtual;
+  procedure V02; virtual;
+  procedure V03; virtual;
+  procedure V04; virtual;
+  procedure V05; virtual;
+  procedure V06; virtual;
+  procedure V07; virtual;
+  procedure V08; virtual;
+  procedure V09; virtual;
+  procedure V0A; virtual;
+  procedure V0B; virtual;
+  procedure V0C; virtual;
+  procedure V0D; virtual;
+  procedure V0E; virtual;
+  procedure V0F; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+end;
+TV = class(TV0)
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V1A; virtual;
+  procedure V1B; virtual;
+  procedure V1C; virtual;
+  procedure V1D; virtual;
+  procedure V1E; virtual;
+  procedure V1F; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure M38(const P: TRec; B: Boolean; C: Integer); virtual;
+end;
+TQ = class(TV)
+  Pad0: array[0..$64-5] of Byte;
+  F64: Boolean;
+  Pad1: array[0..$178-$65-1] of Byte;
+  F178: Single;
+end;
+TX = class(TObject)
+  Pad0: array[0..$14-5] of Byte;
+  F14: TQ;
+  function dep_004CC5D8: Boolean;
+  function dep_004CCB68: Single;
+  procedure sub_007FDF14(A: Integer; const P: TRec);
+end;
+function dep_004A6E64(A, B, C: Single): Single;
+implementation
+procedure TV0.V00; begin end;
+procedure TV0.V01; begin end;
+procedure TV0.V02; begin end;
+procedure TV0.V03; begin end;
+procedure TV0.V04; begin end;
+procedure TV0.V05; begin end;
+procedure TV0.V06; begin end;
+procedure TV0.V07; begin end;
+procedure TV0.V08; begin end;
+procedure TV0.V09; begin end;
+procedure TV0.V0A; begin end;
+procedure TV0.V0B; begin end;
+procedure TV0.V0C; begin end;
+procedure TV0.V0D; begin end;
+procedure TV0.V0E; begin end;
+procedure TV0.V0F; begin end;
+procedure TV0.V10; begin end;
+procedure TV0.V11; begin end;
+procedure TV0.V12; begin end;
+procedure TV.V13; begin end;
+procedure TV.V14; begin end;
+procedure TV.V15; begin end;
+procedure TV.V16; begin end;
+procedure TV.V17; begin end;
+procedure TV.V18; begin end;
+procedure TV.V19; begin end;
+procedure TV.V1A; begin end;
+procedure TV.V1B; begin end;
+procedure TV.V1C; begin end;
+procedure TV.V1D; begin end;
+procedure TV.V1E; begin end;
+procedure TV.V1F; begin end;
+procedure TV.V20; begin end;
+procedure TV.V21; begin end;
+procedure TV.V22; begin end;
+procedure TV.V23; begin end;
+procedure TV.V24; begin end;
+procedure TV.V25; begin end;
+procedure TV.M38(const P: TRec; B: Boolean; C: Integer); begin end;
+function TX.dep_004CC5D8: Boolean; begin Result := False; end;
+function TX.dep_004CCB68: Single; begin Result := 0; end;
+function dep_004A6E64(A, B, C: Single): Single; begin Result := 0; end;
+procedure TX.sub_007FDF14(A: Integer; const P: TRec);
+begin
+  if F14.F64 and dep_004CC5D8 then begin
+    F14.F178 := dep_004A6E64(dep_004CCB68, 0, 1);
+    F14.M38(P, True, 0);
+    F14.F178 := 1;
+  end;
+end;
+end.

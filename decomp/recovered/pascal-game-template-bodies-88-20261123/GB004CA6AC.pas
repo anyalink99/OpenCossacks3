@@ -1,0 +1,156 @@
+unit GB004CA6AC;
+//sym TX.sub_004CA6AC
+interface
+type
+TA = record D: array[0..5] of Integer; end;
+TM = record D: array[0..3] of Integer; end;
+TB = record D: array[0..15] of Integer; end;
+TC = record D: array[0..2] of Integer; end;
+TOb = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  function V23: TA; virtual;
+  function dep_004CC268: TB;
+end;
+TPL = array[0..1000] of TOb;
+PPL = ^TPL;
+TL = class(TObject)
+  F4: Integer;
+  F8: PPL;
+  FC: Integer;
+end;
+TF = class(TObject)
+  function dep_00890D28: TC;
+end;
+TP = class(TObject)
+  procedure dep_004C4ED0(const M: TM);
+  procedure dep_004C4DD8(const A: TA);
+  procedure dep_004C5284(const C: TC);
+end;
+TX = class(TObject)
+  Pad: array[0..$50-5] of Byte;
+  F50: TF;
+  Pad2: array[0..$60-$54-1] of Byte;
+  F60: TL;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  function V21: TM; virtual;
+  procedure sub_004CA6AC(P: TP);
+end;
+procedure dep_004C4F4C(var A: TA; const B: TB);
+implementation
+procedure TOb.V0; begin end;
+procedure TOb.V1; begin end;
+procedure TOb.V2; begin end;
+procedure TOb.V3; begin end;
+procedure TOb.V4; begin end;
+procedure TOb.V5; begin end;
+procedure TOb.V6; begin end;
+procedure TOb.V7; begin end;
+procedure TOb.V8; begin end;
+procedure TOb.V9; begin end;
+procedure TOb.V10; begin end;
+procedure TOb.V11; begin end;
+procedure TOb.V12; begin end;
+procedure TOb.V13; begin end;
+procedure TOb.V14; begin end;
+procedure TOb.V15; begin end;
+procedure TOb.V16; begin end;
+procedure TOb.V17; begin end;
+procedure TOb.V18; begin end;
+procedure TOb.V19; begin end;
+procedure TOb.V20; begin end;
+procedure TOb.V21; begin end;
+procedure TOb.V22; begin end;
+function TOb.V23: TA; begin end;
+function TOb.dep_004CC268: TB; begin end;
+function TF.dep_00890D28: TC; begin end;
+procedure TP.dep_004C4ED0(const M: TM); begin end;
+procedure TP.dep_004C4DD8(const A: TA); begin end;
+procedure TP.dep_004C5284(const C: TC); begin end;
+procedure TX.V0; begin end;
+procedure TX.V1; begin end;
+procedure TX.V2; begin end;
+procedure TX.V3; begin end;
+procedure TX.V4; begin end;
+procedure TX.V5; begin end;
+procedure TX.V6; begin end;
+procedure TX.V7; begin end;
+procedure TX.V8; begin end;
+procedure TX.V9; begin end;
+procedure TX.V10; begin end;
+procedure TX.V11; begin end;
+procedure TX.V12; begin end;
+procedure TX.V13; begin end;
+procedure TX.V14; begin end;
+procedure TX.V15; begin end;
+procedure TX.V16; begin end;
+procedure TX.V17; begin end;
+procedure TX.V18; begin end;
+procedure TX.V19; begin end;
+procedure TX.V20; begin end;
+function TX.V21: TM; begin end;
+procedure dep_004C4F4C(var A: TA; const B: TB); begin end;
+procedure TX.sub_004CA6AC(P: TP);
+var
+  A: TA;
+  M: TM;
+  B: TB;
+  C: TC;
+  I: Integer;
+  O: TOb;
+begin
+  M := V21;
+  P.dep_004C4ED0(M);
+  if F60 <> nil then
+    for I := 0 to F60.FC - 1 do begin
+      O := F60.F8^[I];
+      A := O.V23;
+      B := O.dep_004CC268;
+      dep_004C4F4C(A, B);
+      P.dep_004C4DD8(A);
+    end;
+  C := F50.dep_00890D28;
+  P.dep_004C5284(C);
+end;
+end.

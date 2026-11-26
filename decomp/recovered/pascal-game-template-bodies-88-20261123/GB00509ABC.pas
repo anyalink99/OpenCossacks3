@@ -1,0 +1,133 @@
+unit GB00509ABC;
+//sym TX.sub_00509ABC
+interface
+type
+TVec3 = record X, Y, Z: Single; end;
+TOb = class(TObject)
+  procedure dep_004FB3C4(const V: TVec3);
+end;
+TX = class(TObject)
+  Pad: array[0..$C7-5] of Byte;
+  FC7: set of 0..7;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44; virtual;
+  procedure V45; virtual;
+  procedure V46; virtual;
+  function GetO: TOb; virtual;
+  function dep_00509834: TVec3;
+  procedure dep_00509758(var A, B: TVec3);
+  procedure sub_00509ABC;
+end;
+function dep_004A3564(const R: TVec3): TVec3;
+implementation
+procedure TX.V0; begin end;
+procedure TX.V1; begin end;
+procedure TX.V2; begin end;
+procedure TX.V3; begin end;
+procedure TX.V4; begin end;
+procedure TX.V5; begin end;
+procedure TX.V6; begin end;
+procedure TX.V7; begin end;
+procedure TX.V8; begin end;
+procedure TX.V9; begin end;
+procedure TX.V10; begin end;
+procedure TX.V11; begin end;
+procedure TX.V12; begin end;
+procedure TX.V13; begin end;
+procedure TX.V14; begin end;
+procedure TX.V15; begin end;
+procedure TX.V16; begin end;
+procedure TX.V17; begin end;
+procedure TX.V18; begin end;
+procedure TX.V19; begin end;
+procedure TX.V20; begin end;
+procedure TX.V21; begin end;
+procedure TX.V22; begin end;
+procedure TX.V23; begin end;
+procedure TX.V24; begin end;
+procedure TX.V25; begin end;
+procedure TX.V26; begin end;
+procedure TX.V27; begin end;
+procedure TX.V28; begin end;
+procedure TX.V29; begin end;
+procedure TX.V30; begin end;
+procedure TX.V31; begin end;
+procedure TX.V32; begin end;
+procedure TX.V33; begin end;
+procedure TX.V34; begin end;
+procedure TX.V35; begin end;
+procedure TX.V36; begin end;
+procedure TX.V37; begin end;
+procedure TX.V38; begin end;
+procedure TX.V39; begin end;
+procedure TX.V40; begin end;
+procedure TX.V41; begin end;
+procedure TX.V42; begin end;
+procedure TX.V43; begin end;
+procedure TX.V44; begin end;
+procedure TX.V45; begin end;
+procedure TX.V46; begin end;
+function TX.GetO: TOb; begin Result := nil; end;
+procedure TOb.dep_004FB3C4(const V: TVec3); begin end;
+function TX.dep_00509834: TVec3; begin end;
+procedure TX.dep_00509758(var A, B: TVec3); begin end;
+function dep_004A3564(const R: TVec3): TVec3; begin end;
+procedure TX.sub_00509ABC;
+var
+  V, A, B: TVec3;
+begin
+  if 3 in FC7 then begin
+
+    V := dep_004A3564(dep_00509834);
+  end else begin
+    dep_00509758(A, B);
+    if 0 in FC7 then V.X := (A.X + B.X) * -0.5 else V.X := 0;
+    if 1 in FC7 then V.Y := (A.Y + B.Y) * -0.5 else V.Y := 0;
+    if 2 in FC7 then V.Z := (A.Z + B.Z) * -0.5 else V.Z := 0;
+  end;
+  GetO.dep_004FB3C4(V);
+end;
+end.

@@ -1,0 +1,82 @@
+unit GB00551788;
+interface
+type
+TQ = class(TObject)
+  Pad0: array[0..$20-5] of Byte;
+  F20: Boolean;
+end;
+TXBaseActor = class(TObject)
+  Pad0: array[0..$E4-5] of Byte;
+  FE4: Integer;
+  FE8: Integer;
+  FEC: Byte;
+  Pad1: array[0..2] of Byte;
+  FF0: Integer;
+  FF4: Integer;
+  FF8: Boolean;
+  Pad2: array[0..2] of Byte;
+  FFC: Integer;
+  F100: Integer;
+  F104: Boolean;
+  Pad3: array[0..2] of Byte;
+  F108: Integer;
+  F10C: Integer;
+  F110: Integer;
+  F114: Integer;
+  F118: Integer;
+  F11C: Integer;
+  F120: Integer;
+  F124: Integer;
+  F128: Integer;
+  F12C: Integer;
+  F130: Byte;
+  Pad4: array[0..2] of Byte;
+  F134: Integer;
+  F138: Integer;
+  F13C: Integer;
+  F140: Byte;
+  Pad5: array[0..2] of Byte;
+  F144: TQ;
+  F148: Boolean;
+  Pad6: array[0..2] of Byte;
+  F14C: Integer;
+  F150: Integer;
+  procedure dep_00509CAC(A: Integer);
+  procedure sub_00551788;
+end;
+const dep_00551884: Byte = 0;
+implementation
+procedure TXBaseActor.dep_00509CAC(A: Integer); begin end;
+procedure TXBaseActor.sub_00551788;
+begin
+  FE4 := 0;
+  FE8 := 0;
+  FEC := 2;
+  FF0 := 0;
+  FF4 := 0;
+  FF8 := False;
+  FFC := 100;
+  F100 := 100;
+  F104 := False;
+  F108 := 0;
+  F10C := F108;
+  F110 := 0;
+  F114 := F110;
+  F118 := 0;
+  F11C := F118;
+  F120 := 0;
+  F124 := -1;
+  F128 := -1;
+  F12C := -1;
+  F130 := dep_00551884;
+  F134 := -1;
+  F138 := 0;
+  F13C := F138;
+  F140 := dep_00551884;
+  dep_00509CAC(0);
+  F144.F20 := True;
+  F148 := False;
+  F14C := 1;
+  F150 := -1;
+end;
+end.
