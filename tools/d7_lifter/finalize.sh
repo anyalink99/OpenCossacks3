@@ -34,6 +34,7 @@ python -c "import json;d=json.load(open('$STATE/claim-$R.json'));assert d.get('s
 $V $E/build.py | tail -1
 $V $E/verify.py --freeze | tail -1
 $V $E/verify.py | tail -1
+python tools/d7_lifter/audit_inputs.py game-template-bodies-$R-$DATE | tail -1  # the checkpoint builder must classify the new layer (see audit_inputs.py)
 python tools/d7_lifter/check_frozen.py | tail -1  # pins must match the files as committed (LF), and no frozen round edited
 python tools/project_manifest.py pack >/dev/null
 python tools/project_manifest.py check | tail -1
