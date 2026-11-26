@@ -1,0 +1,51 @@
+{
+  "data_checks": [
+    "decomp/experiments/niotid-coverage-20261127/check_data.py"
+  ],
+  "data_overlays": [
+    "pascal-operand-relocations-6-20261127",
+    "installed-ansi-literals-4-20261127",
+    "inherited-method-pointers-20261127",
+    "linker-alignment-fill-6-20261127",
+    "detached-class-property-schema-20261127"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "detached-class-property-schema-20261127": [
+      [
+        "declarations.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "inherited-method-pointers-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "installed-ansi-literals-4-20261127": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-6-20261127": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "pascal-operand-relocations-6-20261127": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 4530481
+}
