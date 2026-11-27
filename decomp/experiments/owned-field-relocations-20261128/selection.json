@@ -1,0 +1,4268 @@
+{
+"fields": [
+[
+4242168,
+"source_owned_data TThreadLocalCounter.Destroy = GB004126C8b.TX.Destroy (declar @0x40baf8"
+],
+[
+4436800,
+"source_owned_data THelpManager.Destroy = HelpIntfs.THelpManager.Destroy (decla @0x43b340"
+],
+[
+4646148,
+"source_owned_data TWinHelpViewer.Destroy = WinHelpViewer.TWinHelpViewer.Destro @0x46e504"
+],
+[
+4743728,
+"source_owned_data TDragObject.AfterConstruction = Controls.TDragObject.AfterCo @0x486230"
+],
+[
+4743732,
+"source_owned_data TDragObject.BeforeDestruction = Controls.TDragObject.BeforeD @0x486234"
+],
+[
+4743892,
+"source_owned_data TBaseDragControlObject.AfterConstruction = Controls.TDragObj @0x4862d4"
+],
+[
+4743896,
+"source_owned_data TBaseDragControlObject.BeforeDestruction = Controls.TDragObj @0x4862d8"
+],
+[
+4744088,
+"source_owned_data TDragControlObject.AfterConstruction = Controls.TDragObject. @0x486398"
+],
+[
+4744092,
+"source_owned_data TDragControlObject.BeforeDestruction = Controls.TDragObject. @0x48639c"
+],
+[
+4744228,
+"source_owned_data TDragControlObjectEx.AfterConstruction = Controls.TDragObjec @0x486424"
+],
+[
+4744372,
+"source_owned_data TDragDockObject.AfterConstruction = Controls.TDragObject.Aft @0x4864b4"
+],
+[
+4744376,
+"source_owned_data TDragDockObject.BeforeDestruction = Controls.TDragObject.Bef @0x4864b8"
+],
+[
+4744568,
+"source_owned_data TDragDockObjectEx.AfterConstruction = Controls.TDragObject.A @0x486578"
+],
+[
+4859334,
+"installed_pascal VectorSubtract4Into @0x4a25c6"
+],
+[
+4859918,
+"installed_pascal CombineVector4 @0x4a280e"
+],
+[
+4860269,
+"installed_pascal VectorCombine @0x4a296d"
+],
+[
+4862606,
+"installed_pascal NormalizeVector3 @0x4a328e"
+],
+[
+4863002,
+"installed_pascal NormalizeVector4 @0x4a341a"
+],
+[
+4868118,
+"installed_pascal VectorTransform4 @0x4a4816"
+],
+[
+4870199,
+"installed_pascal NormalizeMatrix @0x4a5037"
+],
+[
+4870364,
+"installed_pascal InvertMatrix @0x4a50dc"
+],
+[
+4870386,
+"installed_pascal InvertMatrix @0x4a50f2"
+],
+[
+4870526,
+"installed_pascal AnglePreservingMatrixInvert @0x4a517e"
+],
+[
+4870544,
+"installed_pascal AnglePreservingMatrixInvert @0x4a5190"
+],
+[
+4872820,
+"installed_pascal PointSegmentClosestPoint @0x4a5a74"
+],
+[
+4872848,
+"installed_pascal PointSegmentClosestPoint @0x4a5a90"
+],
+[
+4873128,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5ba8"
+],
+[
+4873207,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5bf7"
+],
+[
+4873273,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5c39"
+],
+[
+4873294,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5c4e"
+],
+[
+4873375,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5c9f"
+],
+[
+4873440,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5ce0"
+],
+[
+4873475,
+"installed_pascal SegmentSegmentClosestPoint @0x4a5d03"
+],
+[
+4873779,
+"installed_pascal NormalizeQuaternion @0x4a5e33"
+],
+[
+4873818,
+"installed_pascal NormalizeQuaternion @0x4a5e5a"
+],
+[
+4874174,
+"installed_pascal QuaternionToMatrix @0x4a5fbe"
+],
+[
+4874180,
+"installed_pascal QuaternionToMatrix @0x4a5fc4"
+],
+[
+4874197,
+"installed_pascal QuaternionToMatrix @0x4a5fd5"
+],
+[
+4874215,
+"installed_pascal QuaternionToMatrix @0x4a5fe7"
+],
+[
+4874238,
+"installed_pascal QuaternionToMatrix @0x4a5ffe"
+],
+[
+4874256,
+"installed_pascal QuaternionToMatrix @0x4a6010"
+],
+[
+4874262,
+"installed_pascal QuaternionToMatrix @0x4a6016"
+],
+[
+4874280,
+"installed_pascal QuaternionToMatrix @0x4a6028"
+],
+[
+4874303,
+"installed_pascal QuaternionToMatrix @0x4a603f"
+],
+[
+4874321,
+"installed_pascal QuaternionToMatrix @0x4a6051"
+],
+[
+4874339,
+"installed_pascal QuaternionToMatrix @0x4a6063"
+],
+[
+4874345,
+"installed_pascal QuaternionToMatrix @0x4a6069"
+],
+[
+4879675,
+"installed_pascal RayCastPlaneIntersect @0x4a753b"
+],
+[
+4879708,
+"installed_pascal RayCastPlaneIntersect @0x4a755c"
+],
+[
+4879864,
+"installed_pascal RayCastTriangleIntersect @0x4a75f8"
+],
+[
+4879910,
+"installed_pascal RayCastTriangleIntersect @0x4a7626"
+],
+[
+4879924,
+"installed_pascal RayCastTriangleIntersect @0x4a7634"
+],
+[
+4879976,
+"installed_pascal RayCastTriangleIntersect @0x4a7668"
+],
+[
+4879993,
+"installed_pascal RayCastTriangleIntersect @0x4a7679"
+],
+[
+4880035,
+"installed_pascal RayCastTriangleIntersect @0x4a76a3"
+],
+[
+4880318,
+"installed_pascal RayCastSphereIntersect @0x4a77be"
+],
+[
+4881422,
+"installed_pascal IntersectLinePlane @0x4a7c0e"
+],
+[
+4881436,
+"installed_pascal IntersectLinePlane @0x4a7c1c"
+],
+[
+4978840,
+"source_owned_data TOSWContextManager.Destroy = GB004C1BE8.TX.Destroy (declared @0x4bf898"
+],
+[
+4997617,
+"installed_pascal RegisterOSWCollectionItemClass @0x4c41f1"
+],
+[
+4997637,
+"installed_pascal RegisterOSWCollectionItemClass @0x4c4205"
+],
+[
+4997644,
+"installed_pascal RegisterOSWCollectionItemClass @0x4c420c"
+],
+[
+4997660,
+"installed_pascal RegisterOSWCollectionItemClass @0x4c421c"
+],
+[
+4997677,
+"installed_pascal UnregisterOSWCollectionItemClass @0x4c422d"
+],
+[
+4997687,
+"installed_pascal UnregisterOSWCollectionItemClass @0x4c4237"
+],
+[
+4997703,
+"installed_pascal UnregisterOSWCollectionItemClass @0x4c4247"
+],
+[
+4997739,
+"installed_pascal FindOSWCollectionItemClass @0x4c426b"
+],
+[
+4997756,
+"installed_pascal FindOSWCollectionItemClass @0x4c427c"
+],
+[
+4997764,
+"installed_pascal FindOSWCollectionItemClass @0x4c4284"
+],
+[
+4997782,
+"installed_pascal FindOSWCollectionItemClass @0x4c4296"
+],
+[
+4997833,
+"installed_pascal FindOSWCollectionItemClass @0x4c42c9"
+],
+[
+4997860,
+"installed_pascal FindOSWCollectionItemClass @0x4c42e4"
+],
+[
+4997922,
+"installed_pascal TOSWCollectionItem_Create @0x4c4322"
+],
+[
+4997995,
+"installed_pascal TOSWCollectionItem_Create @0x4c436b"
+],
+[
+4998122,
+"installed_pascal TOSWCollectionItem_Assign @0x4c43ea"
+],
+[
+4998303,
+"installed_pascal TOSWCollectionItem_ReadFromFiler @0x4c449f"
+],
+[
+4998350,
+"installed_pascal TOSWCollectionItem_ReadFromFiler @0x4c44ce"
+],
+[
+4998402,
+"installed_pascal TOSWCollectionItem_GetNamePath @0x4c4502"
+],
+[
+4998467,
+"installed_pascal TOSWCollectionItem_GetNamePath @0x4c4543"
+],
+[
+4998496,
+"installed_pascal TOSWCollectionItem_GetNamePath @0x4c4560"
+],
+[
+4998782,
+"installed_pascal TOSWCollection_Destroy @0x4c467e"
+],
+[
+4998793,
+"installed_pascal TOSWCollection_Destroy @0x4c4689"
+],
+[
+4998799,
+"installed_pascal TOSWCollection_Destroy @0x4c468f"
+],
+[
+4999066,
+"installed_pascal TOSWCollection_WriteToFiler @0x4c479a"
+],
+[
+4999095,
+"installed_pascal TOSWCollection_WriteToFiler @0x4c47b7"
+],
+[
+4999277,
+"installed_pascal TOSWCollection_WriteToFiler @0x4c486d"
+],
+[
+4999306,
+"installed_pascal TOSWCollection_WriteToFiler @0x4c488a"
+],
+[
+4999355,
+"installed_pascal TOSWCollection_ReadFromFiler @0x4c48bb"
+],
+[
+4999392,
+"installed_pascal TOSWCollection_ReadFromFiler @0x4c48e0"
+],
+[
+4999510,
+"installed_pascal TOSWCollection_ReadFromFiler @0x4c4956"
+],
+[
+4999554,
+"installed_pascal TOSWCollection_ReadFromFiler @0x4c4982"
+],
+[
+4999585,
+"installed_pascal TOSWCollection_ItemsClass @0x4c49a1"
+],
+[
+4999641,
+"installed_pascal TOSWCollection_GetNamePath @0x4c49d9"
+],
+[
+4999724,
+"installed_pascal TOSWCollection_GetNamePath @0x4c4a2c"
+],
+[
+4999745,
+"installed_pascal TOSWCollection_GetNamePath @0x4c4a41"
+],
+[
+5000515,
+"installed_pascal OSWCollection.finalization @0x4c4d43"
+],
+[
+5000535,
+"installed_pascal OSWCollection.finalization @0x4c4d57"
+],
+[
+5000543,
+"installed_pascal OSWCollection.finalization @0x4c4d5f"
+],
+[
+5000555,
+"installed_pascal OSWCollection.finalization @0x4c4d6b"
+],
+[
+5000568,
+"installed_pascal OSWCollection.finalization @0x4c4d78"
+],
+[
+5000604,
+"installed_pascal SetPlanBB @0x4c4d9c"
+],
+[
+5000626,
+"installed_pascal SetPlanBB @0x4c4db2"
+],
+[
+5003903,
+"installed_pascal OSWGeometryBB.finalization @0x4c5a7f"
+],
+[
+5003928,
+"installed_pascal OSWGeometryBB.finalization @0x4c5a98"
+],
+[
+5144018,
+"source_owned_data OSWTexture.TOSWMipmapControl.BaseLevel.type @0x4e7dd2"
+],
+[
+5144054,
+"source_owned_data OSWTexture.TOSWMipmapControl.MaxLevel.type @0x4e7df6"
+],
+[
+5144089,
+"source_owned_data OSWTexture.TOSWMipmapControl.MinLOD.type @0x4e7e19"
+],
+[
+5144122,
+"source_owned_data OSWTexture.TOSWMipmapControl.MaxLOD.type @0x4e7e3a"
+],
+[
+5190612,
+"source_owned_data TOctree.Destroy = GB004F41E4.TX.Destroy (declared) @0x4f33d4"
+],
+[
+5269702,
+"installed_pascal sub_005067A4 @0x5068c6"
+],
+[
+5269718,
+"installed_pascal sub_005067A4 @0x5068d6"
+],
+[
+5269734,
+"installed_pascal sub_005067A4 @0x5068e6"
+],
+[
+5269750,
+"installed_pascal sub_005067A4 @0x5068f6"
+],
+[
+5269766,
+"installed_pascal sub_005067A4 @0x506906"
+],
+[
+5269782,
+"installed_pascal sub_005067A4 @0x506916"
+],
+[
+5269942,
+"installed_pascal sub_005067A4 @0x5069b6"
+],
+[
+5285624,
+"source_owned_data TASAPHandler.Destroy = GLCadencer.TASAPHandler.Destroy (decl @0x50a6f8"
+],
+[
+5484088,
+"source_owned_data TFontFamily.Destroy = GB0053C14C.TX.Destroy (declared) @0x53ae38"
+],
+[
+5518098,
+"source_owned_data XMaterialLibraryContainer.TXMaterialLibraryContainer.Materia @0x543312"
+],
+[
+5520316,
+"source_owned_data TXTileBlock.Destroy = GB0054424C.TX.Destroy (declared) @0x543bbc"
+],
+[
+5520395,
+"source_owned_data XTile.TXTileBlock.TileBlockName.type @0x543c0b"
+],
+[
+5520435,
+"source_owned_data XTile.TXTileBlock.Path.type @0x543c33"
+],
+[
+5520466,
+"source_owned_data XTile.TXTileBlock.LibMatIndex.type @0x543c52"
+],
+[
+5520504,
+"source_owned_data XTile.TXTileBlock.AlphaLibMatIndex.type @0x543c78"
+],
+[
+5520547,
+"source_owned_data XTile.TXTileBlock.TileScheme.type @0x543ca3"
+],
+[
+5520584,
+"source_owned_data XTile.TXTileBlock.TileType.type @0x543cc8"
+],
+[
+5520619,
+"source_owned_data XTile.TXTileBlock.MaterialLibrary.type @0x543ceb"
+],
+[
+5520661,
+"source_owned_data XTile.TXTileBlock.TileWidth.type @0x543d15"
+],
+[
+5520697,
+"source_owned_data XTile.TXTileBlock.TileHeight.type @0x543d39"
+],
+[
+5520734,
+"source_owned_data XTile.TXTileBlock.XOffset.type @0x543d5e"
+],
+[
+5520768,
+"source_owned_data XTile.TXTileBlock.YOffset.type @0x543d80"
+],
+[
+5520802,
+"source_owned_data XTile.TXTileBlock.Rows.type @0x543da2"
+],
+[
+5520833,
+"source_owned_data XTile.TXTileBlock.Cols.type @0x543dc1"
+],
+[
+5520864,
+"source_owned_data XTile.TXTileBlock.TileSize.type @0x543de0"
+],
+[
+5520899,
+"source_owned_data XTile.TXTileBlock.AlphaRows.type @0x543e03"
+],
+[
+5520935,
+"source_owned_data XTile.TXTileBlock.AlphaCols.type @0x543e27"
+],
+[
+5520971,
+"source_owned_data XTile.TXTileBlock.AlphaTileSize.type @0x543e4b"
+],
+[
+5521011,
+"source_owned_data XTile.TXTileBlock.AngleX.type @0x543e73"
+],
+[
+5521044,
+"source_owned_data XTile.TXTileBlock.AngleZ.type @0x543e94"
+],
+[
+5530544,
+"source_owned_data TXShaderLOD.Destroy = GB00546648.TX.Destroy (declared) @0x5463b0"
+],
+[
+5530632,
+"source_owned_data TXShaderLODList.Destroy = GB00546A54.TX.Destroy (declared) @0x546408"
+],
+[
+5530864,
+"source_owned_data TXRenderShaderLODList.Destroy = GB005475E0.TX.Destroy (decla @0x5464f0"
+],
+[
+5569372,
+"source_owned_data TFileMD2.Destroy = C3MD2Reader.TFileMD2.Destroy (declared) @0x54fb5c"
+],
+[
+5571436,
+"source_owned_data TFileOSM.Destroy = GB005503E4.TX.Destroy (declared) @0x55036c"
+],
+[
+5590268,
+"source_owned_data TLWObjectFile.Destroy = C3LWObjects.TLWObjectFile.Destroy (d @0x554cfc"
+],
+[
+5590532,
+"source_owned_data TLWContentDir.Destroy = C3LWObjects.TLWContentDir.Destroy (d @0x554e04"
+],
+[
+5636064,
+"source_owned_data TXLODActorItem.Destroy = GB00560BA4.TX.Destroy (declared) @0x55ffe0"
+],
+[
+5636154,
+"source_owned_data XLODActor.TXLODActorItem.ItemIndex.type @0x56003a"
+],
+[
+5636190,
+"source_owned_data XLODActor.TXLODActorItem.FileName.type @0x56005e"
+],
+[
+5636225,
+"source_owned_data XLODActor.TXLODActorItem.DistanceMin.type @0x560081"
+],
+[
+5636263,
+"source_owned_data XLODActor.TXLODActorItem.DistanceMax.type @0x5600a7"
+],
+[
+5636301,
+"source_owned_data XLODActor.TXLODActorItem.ScaleFrames.type @0x5600cd"
+],
+[
+5636339,
+"source_owned_data XLODActor.TXLODActorItem.MeshObjectsData.type @0x5600f3"
+],
+[
+5636381,
+"source_owned_data XLODActor.TXLODActorItem.TangentSpace.type @0x56011d"
+],
+[
+5636420,
+"source_owned_data XLODActor.TXLODActorItem.TangentSpaceFake.type @0x560144"
+],
+[
+5636463,
+"source_owned_data XLODActor.TXLODActorItem.BinormalsTexCoordIndex.type @0x56016f"
+],
+[
+5636512,
+"source_owned_data XLODActor.TXLODActorItem.TangentsTexCoordIndex.type @0x5601a0"
+],
+[
+5636560,
+"source_owned_data XLODActor.TXLODActorItem.WeightsTexCoordIndex.type @0x5601d0"
+],
+[
+5636607,
+"source_owned_data XLODActor.TXLODActorItem.MatIndicesTexCoordIndex.type @0x5601ff"
+],
+[
+5636657,
+"source_owned_data XLODActor.TXLODActorItem.TangentSpaceFileName.type @0x560231"
+],
+[
+5636776,
+"source_owned_data TXLODActorCollection.Destroy = GB005617B0.TX.Destroy (declar @0x5602a8"
+],
+[
+5636868,
+"source_owned_data XLODActor.TXLODActorCollection.ActorName.type @0x560304"
+],
+[
+5636904,
+"source_owned_data XLODActor.TXLODActorCollection.CollectionIndex.type @0x560328"
+],
+[
+5636946,
+"source_owned_data XLODActor.TXLODActorCollection.ImposterBuilder.type @0x560352"
+],
+[
+5636988,
+"source_owned_data XLODActor.TXLODActorCollection.Impostored.type @0x56037c"
+],
+[
+5637025,
+"source_owned_data XLODActor.TXLODActorCollection.ImposterFrame.type @0x5603a1"
+],
+[
+5719000,
+"source_owned_data TXLODDataList.Destroy = GB00574988.TX.Destroy (declared) @0x5743d8"
+],
+[
+5719444,
+"source_owned_data TXCoverMeshLibrary.Destroy = GB00575BC8.TX.Destroy (declared @0x574594"
+],
+[
+5719584,
+"source_owned_data TXCoverObj.Destroy = GB00575D54.TX.Destroy (declared) @0x574620"
+],
+[
+5719672,
+"source_owned_data TXCoverObjLibrary.Destroy = GB005760C0.TX.Destroy (declared) @0x574678"
+],
+[
+5719768,
+"source_owned_data TXCoverLibrary.Destroy = GB005761F4.TX.Destroy (declared) @0x5746d8"
+],
+[
+5719900,
+"source_owned_data TXCoverManager.Destroy = GB00576660.TX.Destroy (declared) @0x57475c"
+],
+[
+5719979,
+"source_owned_data XCover.TXCoverManager.MatLib.type @0x5747ab"
+],
+[
+5720012,
+"source_owned_data XCover.TXCoverManager.MatLibFile.type @0x5747cc"
+],
+[
+5720049,
+"source_owned_data XCover.TXCoverManager.DepthMax.type @0x5747f1"
+],
+[
+5720084,
+"source_owned_data XCover.TXCoverManager.DepthMax2.type @0x574814"
+],
+[
+5720120,
+"source_owned_data XCover.TXCoverManager.CoverLibrary.type @0x574838"
+],
+[
+5720159,
+"source_owned_data XCover.TXCoverManager.CoverMeshLibrary.type @0x57485f"
+],
+[
+5720202,
+"source_owned_data XCover.TXCoverManager.TwoSideLightLerp.type @0x57488a"
+],
+[
+5720245,
+"source_owned_data XCover.TXCoverManager.BackLightLerpFactor.type @0x5748b5"
+],
+[
+5720291,
+"source_owned_data XCover.TXCoverManager.AdvanceMode.type @0x5748e3"
+],
+[
+5728836,
+"source_owned_data TXSeasonSet.Destroy = GB00576D74.TX.Destroy (declared) @0x576a44"
+],
+[
+5728909,
+"source_owned_data XSeason.TXSeasonSet.SetName.type @0x576a8d"
+],
+[
+5728943,
+"source_owned_data XSeason.TXSeasonSet.DefaultIndex.type @0x576aaf"
+],
+[
+5728982,
+"source_owned_data XSeason.TXSeasonSet.DefaultSeason.type @0x576ad6"
+],
+[
+5729022,
+"source_owned_data XSeason.TXSeasonSet.TerrainSetLibrary.type @0x576afe"
+],
+[
+5729066,
+"source_owned_data XSeason.TXSeasonSet.SeasonSetLibrary.type @0x576b2a"
+],
+[
+5729268,
+"source_owned_data XSeason.TXSeasonSetLibrary.TerrainSetLibrary.type @0x576bf4"
+],
+[
+5729312,
+"source_owned_data XSeason.TXSeasonSetLibrary.NULLSet.type @0x576c20"
+],
+[
+5729346,
+"source_owned_data XSeason.TXSeasonSetLibrary.DefaultIndex.type @0x576c42"
+],
+[
+5729385,
+"source_owned_data XSeason.TXSeasonSetLibrary.DefaultSet.type @0x576c69"
+],
+[
+5756092,
+"source_owned_data TXButtonVisibleProperties.Destroy = GB0057D9C0.TX.Destroy (d @0x57d4bc"
+],
+[
+5785036,
+"source_owned_data TXStaticColorTables.Destroy = GB00585940.TX.Destroy (declare @0x5845cc"
+],
+[
+5785204,
+"source_owned_data TXColorTable.Destroy = GB00585AC0.TX.Destroy (declared) @0x584674"
+],
+[
+5785312,
+"source_owned_data TXColorTableInterface.Destroy = GB0058825C.TX.Destroy (decla @0x5846e0"
+],
+[
+5785407,
+"source_owned_data XColorTable.TXColorTableInterface.DateTimeManager.type @0x58473f"
+],
+[
+5785449,
+"source_owned_data XColorTable.TXColorTableInterface.FileName.type @0x584769"
+],
+[
+5785484,
+"source_owned_data XColorTable.TXColorTableInterface.StaticTables.type @0x58478c"
+],
+[
+5785523,
+"source_owned_data XColorTable.TXColorTableInterface.CurrTableInd.type @0x5847b3"
+],
+[
+5785562,
+"source_owned_data XColorTable.TXColorTableInterface.CurrTable.type @0x5847da"
+],
+[
+5785598,
+"source_owned_data XColorTable.TXColorTableInterface.CurrTableName.type @0x5847fe"
+],
+[
+5785638,
+"source_owned_data XColorTable.TXColorTableInterface.LightPatterns.type @0x584826"
+],
+[
+5815440,
+"source_owned_data TXSkyDomeBand.Destroy = GB0058C25C.TX.Destroy (declared) @0x58bc90"
+],
+[
+5815500,
+"source_owned_data XSkyDome.TXSkyDomeBand.StartAngleUV.type @0x58bccc"
+],
+[
+5815539,
+"source_owned_data XSkyDome.TXSkyDomeBand.StopAngleUV.type @0x58bcf3"
+],
+[
+5815577,
+"source_owned_data XSkyDome.TXSkyDomeBand.StartAngle.type @0x58bd19"
+],
+[
+5815614,
+"source_owned_data XSkyDome.TXSkyDomeBand.StartColor.type @0x58bd3e"
+],
+[
+5815651,
+"source_owned_data XSkyDome.TXSkyDomeBand.StopAngle.type @0x58bd63"
+],
+[
+5815687,
+"source_owned_data XSkyDome.TXSkyDomeBand.StopColor.type @0x58bd87"
+],
+[
+5815723,
+"source_owned_data XSkyDome.TXSkyDomeBand.Slices.type @0x58bdab"
+],
+[
+5815756,
+"source_owned_data XSkyDome.TXSkyDomeBand.Stacks.type @0x58bdcc"
+],
+[
+5826344,
+"source_owned_data TXAir.Destroy = GB0058E798.TX.Destroy (declared) @0x58e728"
+],
+[
+5843016,
+"source_owned_data TXLightSourceManager.Destroy = GB00592A0C.TX.Destroy (declar @0x592848"
+],
+[
+5843118,
+"source_owned_data XLightSourceManager.TXLightSourceManager.Count.type @0x5928ae"
+],
+[
+5843150,
+"source_owned_data XLightSourceManager.TXLightSourceManager.Scene.type @0x5928ce"
+],
+[
+5843182,
+"source_owned_data XLightSourceManager.TXLightSourceManager.FileName.type @0x5928ee"
+],
+[
+5843217,
+"source_owned_data XLightSourceManager.TXLightSourceManager.MainIndex.type @0x592911"
+],
+[
+5843253,
+"source_owned_data XLightSourceManager.TXLightSourceManager.ShadowIndex.type @0x592935"
+],
+[
+5843291,
+"source_owned_data XLightSourceManager.TXLightSourceManager.LensFlareIndex.type @0x59295b"
+],
+[
+5843332,
+"source_owned_data XLightSourceManager.TXLightSourceManager.MoonIndex.type @0x592984"
+],
+[
+5843368,
+"source_owned_data XLightSourceManager.TXLightSourceManager.Attached.type @0x5929a8"
+],
+[
+5852304,
+"source_owned_data TXParticleCubeManager.Destroy = GB00596C94.TX.Destroy (decla @0x594c90"
+],
+[
+5852414,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.Air.type @0x594cfe"
+],
+[
+5852444,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.FileName.type @0x594d1c"
+],
+[
+5852479,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.Count.type @0x594d3f"
+],
+[
+5852511,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.Visible.type @0x594d5f"
+],
+[
+5852545,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.MaterialLibraryInte @0x594d81"
+],
+[
+5852596,
+"source_owned_data XSedimentInterface.TXParticleCubeManager.MaterialLibraryFile @0x594db4"
+],
+[
+5879480,
+"source_owned_data TXTerrainDataLite.Destroy = GB0059B724.TX.Destroy (declared) @0x59b6b8"
+],
+[
+5979276,
+"source_owned_data TXPackage.Destroy = GB005B3DA0.TX.Destroy (declared) @0x5b3c8c"
+],
+[
+5979380,
+"source_owned_data TXPackageWriter.Destroy = GB005B3DA0.TX.Destroy (inherited f @0x5b3cf4"
+],
+[
+6099576,
+"source_owned_data TXPHDR.Destroy = GB005D19D4.TX.Destroy (declared) @0x5d1278"
+],
+[
+6099646,
+"source_owned_data XPHDR.TXPHDR.HDRSupport.type @0x5d12be"
+],
+[
+6099683,
+"source_owned_data XPHDR.TXPHDR.DOFSupport.type @0x5d12e3"
+],
+[
+6099720,
+"source_owned_data XPHDR.TXPHDR.Enabled.type @0x5d1308"
+],
+[
+6099754,
+"source_owned_data XPHDR.TXPHDR.Applyed.type @0x5d132a"
+],
+[
+6099788,
+"source_owned_data XPHDR.TXPHDR.DOFEnabled.type @0x5d134c"
+],
+[
+6099825,
+"source_owned_data XPHDR.TXPHDR.ContrastEnabled.type @0x5d1371"
+],
+[
+6099867,
+"source_owned_data XPHDR.TXPHDR.GammaEnabled.type @0x5d139b"
+],
+[
+6099906,
+"source_owned_data XPHDR.TXPHDR.SSAOEnabled.type @0x5d13c2"
+],
+[
+6099944,
+"source_owned_data XPHDR.TXPHDR.FXAAEnabled.type @0x5d13e8"
+],
+[
+6099982,
+"source_owned_data XPHDR.TXPHDR.GaussShader.type @0x5d140e"
+],
+[
+6100020,
+"source_owned_data XPHDR.TXPHDR.FilterShader.type @0x5d1434"
+],
+[
+6100059,
+"source_owned_data XPHDR.TXPHDR.ToneMapShader.type @0x5d145b"
+],
+[
+6100099,
+"source_owned_data XPHDR.TXPHDR.NumPassesBlur.type @0x5d1483"
+],
+[
+6100139,
+"source_owned_data XPHDR.TXPHDR.NumPassesHDRBlur.type @0x5d14ab"
+],
+[
+6100182,
+"source_owned_data XPHDR.TXPHDR.TexTarget.type @0x5d14d6"
+],
+[
+6100218,
+"source_owned_data XPHDR.TXPHDR.FSAAReallocationNeeded.type @0x5d14fa"
+],
+[
+6100267,
+"source_owned_data XPHDR.TXPHDR.BlurTextureReallocationNeeded.type @0x5d152b"
+],
+[
+6100323,
+"source_owned_data XPHDR.TXPHDR.BaseTextureReallocationNeeded.type @0x5d1563"
+],
+[
+6100379,
+"source_owned_data XPHDR.TXPHDR.DepthTextureReallocationNeeded.type @0x5d159b"
+],
+[
+6100436,
+"source_owned_data XPHDR.TXPHDR.PHDRCollection.type @0x5d15d4"
+],
+[
+6100477,
+"source_owned_data XPHDR.TXPHDR.MaterialLibrary.type @0x5d15fd"
+],
+[
+6100519,
+"source_owned_data XPHDR.TXPHDR.MaterialLibraryFileName.type @0x5d1627"
+],
+[
+6100569,
+"source_owned_data XPHDR.TXPHDR.ShaderLibFileName.type @0x5d1659"
+],
+[
+6100688,
+"source_owned_data TXPHDRItem.Destroy = GB005D3F90.TX.Destroy (declared) @0x5d16d0"
+],
+[
+6100804,
+"source_owned_data TXPHDRCollection.Destroy = GB005D5FA0.TX.Destroy (declared) @0x5d1744"
+],
+[
+6100868,
+"source_owned_data XPHDR.TXPHDRCollection.CurrentHDRIndex.type @0x5d1784"
+],
+[
+6100910,
+"source_owned_data XPHDR.TXPHDRCollection.HDR.type @0x5d17ae"
+],
+[
+6100940,
+"source_owned_data XPHDR.TXPHDRCollection.LightShader.type @0x5d17cc"
+],
+[
+6100978,
+"source_owned_data XPHDR.TXPHDRCollection.LightPatterns.type @0x5d17f2"
+],
+[
+6121400,
+"source_owned_data TXGroupSelectionViewer.Destroy = GB005D8930.TX.Destroy (decl @0x5d67b8"
+],
+[
+6150520,
+"source_owned_data TXLocaleTableList.Destroy = GB005DDF24.TX.Destroy (declared) @0x5dd978"
+],
+[
+6154440,
+"source_owned_data TXWideTableList.Destroy = GB005DEEA0.TX.Destroy (declared) @0x5de8c8"
+],
+[
+6156856,
+"source_owned_data TXTileSeason.Destroy = GB005DF398.TX.Destroy (declared) @0x5df238"
+],
+[
+6156996,
+"source_owned_data TXTileSeasonLibrary.Destroy = GB005DF578.TX.Destroy (declare @0x5df2c4"
+],
+[
+6157089,
+"source_owned_data XTileSeason.TXTileSeasonLibrary.Count.type @0x5df321"
+],
+[
+6161984,
+"source_owned_data TXResult.Destroy = GB005E0B74.TX.Destroy (declared) @0x5e0640"
+],
+[
+6162232,
+"source_owned_data TXResults.Destroy = GB005E17D4.TX.Destroy (declared) @0x5e0738"
+],
+[
+6162320,
+"source_owned_data TXQuery.Destroy = GB005E1CA8.TX.Destroy (declared) @0x5e0790"
+],
+[
+6162504,
+"source_owned_data TXQueries.Destroy = GB005E2588.TX.Destroy (declared) @0x5e0848"
+],
+[
+6365212,
+"source_owned_data TXCondBehavNode.Destroy = GB0061622C.TX.Destroy (declared) @0x61201c"
+],
+[
+6365332,
+"source_owned_data TXCondBehavList.Destroy = GB00617384.TX.Destroy (declared) @0x612094"
+],
+[
+7362344,
+"source_owned_data TXSerialProcInfo.Destroy = GB0070EB14.TX.Destroy (declared) @0x705728"
+],
+[
+7441593,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.Terrain.type @0x718cb9"
+],
+[
+7441627,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.Project.type @0x718cdb"
+],
+[
+7441661,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileCoverFileName.type @0x718cfd"
+],
+[
+7441705,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.HeightDataFileName.type @0x718d29"
+],
+[
+7441750,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.SurfaceFileName.type @0x718d56"
+],
+[
+7441792,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.DepthDataFileName.type @0x718d80"
+],
+[
+7441836,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileSmoothListFileName.type @0x718dac"
+],
+[
+7441885,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownTypesFileName.type @0x718ddd"
+],
+[
+7441929,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.FractionsFileName.type @0x718e09"
+],
+[
+7441973,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.GlobalCoverFileName.type @0x718e35"
+],
+[
+7442019,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.DecalPositionsFileName.type @0x718e63"
+],
+[
+7442068,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.UnpreparedRiversFileName.typ @0x718e94"
+],
+[
+7442119,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverMapFileName.type @0x718ec7"
+],
+[
+7442162,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestPatternsFileName.type @0x718ef2"
+],
+[
+7442211,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestMapFileName.type @0x718f23"
+],
+[
+7442255,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileChallengeFileName.type @0x718f4f"
+],
+[
+7442303,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestTileChallengeFileName. @0x718f7f"
+],
+[
+7442357,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverKeyPointsFileName.type @0x718fb5"
+],
+[
+7442406,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.OutputDataFileName.type @0x718fe6"
+],
+[
+7442451,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MinHeight.type @0x719013"
+],
+[
+7442487,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MaxHeight.type @0x719037"
+],
+[
+7442523,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MaxDepth.type @0x71905b"
+],
+[
+7442558,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MapWidth.type @0x71907e"
+],
+[
+7442593,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MapHeight.type @0x7190a1"
+],
+[
+7442629,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.SharpFactor.type @0x7190c5"
+],
+[
+7442667,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.SmoothPasses.type @0x7190eb"
+],
+[
+7442706,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileSmoothPasses.type @0x719112"
+],
+[
+7442749,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownFailCount.type @0x71913d"
+],
+[
+7442789,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownPlayerName.type @0x719165"
+],
+[
+7442830,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownPlayerRace.type @0x71918e"
+],
+[
+7442871,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestPlayerName.type @0x7191b7"
+],
+[
+7442914,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestPlayerRace.type @0x7191e2"
+],
+[
+7442957,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BridgePlayerName.type @0x71920d"
+],
+[
+7443000,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BridgePlayerRace.type @0x719238"
+],
+[
+7443043,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownRoadName.type @0x719263"
+],
+[
+7443082,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.VillageRoadName.type @0x71928a"
+],
+[
+7443124,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddWater.type @0x7192b4"
+],
+[
+7443161,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsGenerateTerrain.type @0x7192d9"
+],
+[
+7443205,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddPatterns.type @0x719305"
+],
+[
+7443245,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddTowns.type @0x71932d"
+],
+[
+7443282,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddRoads.type @0x719352"
+],
+[
+7443319,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddRivers.type @0x719377"
+],
+[
+7443357,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsResetHeightField.type @0x71939d"
+],
+[
+7443402,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.IsAddForest.type @0x7193ca"
+],
+[
+7443440,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.NoIntersect.type @0x7193f0"
+],
+[
+7443478,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.UpdateTerrain.type @0x719416"
+],
+[
+7443518,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.LoadRivers.type @0x71943e"
+],
+[
+7443555,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.GetRiverPoints.type @0x719463"
+],
+[
+7443596,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RoadFactor.type @0x71948c"
+],
+[
+7443633,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterBlocks.type @0x7194b1"
+],
+[
+7443671,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterOffset.type @0x7194d7"
+],
+[
+7443709,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterSmoothPasses.type @0x7194fd"
+],
+[
+7443753,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterSmoothFactor.type @0x719529"
+],
+[
+7443797,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterSmoothRadius.type @0x719555"
+],
+[
+7443841,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverPointsDistance.type @0x719581"
+],
+[
+7443887,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterCollisionTag.type @0x7195af"
+],
+[
+7443931,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverMinPlateauRadius.type @0x7195db"
+],
+[
+7443979,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverPlateauFactor.type @0x71960b"
+],
+[
+7444024,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverDepthFactor.type @0x719638"
+],
+[
+7444067,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverSmRadiusFactor.type @0x719663"
+],
+[
+7444113,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverSmPassesFactor.type @0x719691"
+],
+[
+7444159,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileChallengeFactor.type @0x7196bf"
+],
+[
+7444205,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.FieldsRedColor.type @0x7196ed"
+],
+[
+7444246,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownSmoothRadiusFactor.type @0x719716"
+],
+[
+7444295,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownSmoothFactor.type @0x719747"
+],
+[
+7444338,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownSmoothPasses.type @0x719772"
+],
+[
+7444381,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.StraightRoadDistance.type @0x71979d"
+],
+[
+7444428,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MinBridgeDistance.type @0x7197cc"
+],
+[
+7444472,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RoadFailCount.type @0x7197f8"
+],
+[
+7444512,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BridgeCollapseDist.type @0x719820"
+],
+[
+7444557,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.MinBridgeAngle.type @0x71984d"
+],
+[
+7444598,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverDecalCurve.type @0x719876"
+],
+[
+7444640,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RoadWaterFactor.type @0x7198a0"
+],
+[
+7444682,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RoadTerrainMaxAngle.type @0x7198ca"
+],
+[
+7444728,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RandKey.type @0x7198f8"
+],
+[
+7444762,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileMapSchemes.type @0x71991a"
+],
+[
+7444803,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileSmoothList.type @0x719943"
+],
+[
+7444844,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownTypes.type @0x71996c"
+],
+[
+7444880,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.Fractions.type @0x719990"
+],
+[
+7444916,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.AllTowns.type @0x7199b4"
+],
+[
+7444951,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.GlobalCover.type @0x7199d7"
+],
+[
+7444989,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownTrackNodes.type @0x7199fd"
+],
+[
+7445030,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestPlayer.type @0x719a26"
+],
+[
+7445069,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BridgePlayer.type @0x719a4d"
+],
+[
+7445108,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ConnectedIndices.type @0x719a74"
+],
+[
+7445151,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.UnconnectedIndices.type @0x719a9f"
+],
+[
+7445196,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TownPositionsList.type @0x719acc"
+],
+[
+7445240,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverPositionsList.type @0x719af8"
+],
+[
+7445285,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TmpList.type @0x719b25"
+],
+[
+7445319,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.DecalSetManager.type @0x719b47"
+],
+[
+7445361,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverColor.type @0x719b71"
+],
+[
+7445398,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.EndRiverColor.type @0x719b96"
+],
+[
+7445438,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BgColor.type @0x719bbe"
+],
+[
+7445472,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.UnrecognizedColor.type @0x719be0"
+],
+[
+7445516,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverColors.type @0x719c0c"
+],
+[
+7445554,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverKeyPoints.type @0x719c32"
+],
+[
+7445595,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BridgeInfoList.type @0x719c5b"
+],
+[
+7445636,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.LastBridgeIndex.type @0x719c84"
+],
+[
+7445678,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.LastDecalIndex.type @0x719cae"
+],
+[
+7445719,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterMinY.type @0x719cd7"
+],
+[
+7445755,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.WaterMaxY.type @0x719cfb"
+],
+[
+7445791,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverDecalFirstInd.type @0x719d1f"
+],
+[
+7445836,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.RiverDecalLastInd.type @0x719d4c"
+],
+[
+7445880,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestPatterns.type @0x719d78"
+],
+[
+7445921,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.TileChallengeList.type @0x719da1"
+],
+[
+7445965,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.ForestTileChallengeList.type @0x719dcd"
+],
+[
+7446015,
+"source_owned_data XGlobalMap.TXGlobalMapGenerator.BitMap.type @0x719dff"
+],
+[
+7455020,
+"source_owned_data TXGlobalParams.Destroy = GB0071CDD4.TX.Destroy (declared) @0x71c12c"
+],
+[
+7455170,
+"source_owned_data XMapGenerator.TXGlobalParams.Parent.type @0x71c1c2"
+],
+[
+7455203,
+"source_owned_data XMapGenerator.TXGlobalParams.Size.type @0x71c1e3"
+],
+[
+7455234,
+"source_owned_data XMapGenerator.TXGlobalParams.StartRange.type @0x71c202"
+],
+[
+7455271,
+"source_owned_data XMapGenerator.TXGlobalParams.Sharpness.type @0x71c227"
+],
+[
+7455307,
+"source_owned_data XMapGenerator.TXGlobalParams.TileChangeFactor.type @0x71c24b"
+],
+[
+7455350,
+"source_owned_data XMapGenerator.TXGlobalParams.FrequencyFactor.type @0x71c276"
+],
+[
+7455392,
+"source_owned_data XMapGenerator.TXGlobalParams.CellsResolution.type @0x71c2a0"
+],
+[
+7455434,
+"source_owned_data XMapGenerator.TXGlobalParams.FailStandCount.type @0x71c2ca"
+],
+[
+7455475,
+"source_owned_data XMapGenerator.TXGlobalParams.DefaultMapSize.type @0x71c2f3"
+],
+[
+7455516,
+"source_owned_data XMapGenerator.TXGlobalParams.TileSmoothPasses.type @0x71c31c"
+],
+[
+7455559,
+"source_owned_data XMapGenerator.TXGlobalParams.TileSmoothListFileName.type @0x71c347"
+],
+[
+7455608,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlesFileName.type @0x71c378"
+],
+[
+7455650,
+"source_owned_data XMapGenerator.TXGlobalParams.PatternPlayerName.type @0x71c3a2"
+],
+[
+7455694,
+"source_owned_data XMapGenerator.TXGlobalParams.PatternPlayerRace.type @0x71c3ce"
+],
+[
+7455738,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlePlayerName.type @0x71c3fa"
+],
+[
+7455781,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlePlayerRace.type @0x71c425"
+],
+[
+7455824,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlePatternsPlayerName.type @0x71c450"
+],
+[
+7455875,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlePatternsPlayerRace.type @0x71c483"
+],
+[
+7455926,
+"source_owned_data XMapGenerator.TXGlobalParams.IsAddCastles.type @0x71c4b6"
+],
+[
+7455965,
+"source_owned_data XMapGenerator.TXGlobalParams.CastlePlateauFactor.type @0x71c4dd"
+],
+[
+7456011,
+"source_owned_data XMapGenerator.TXGlobalParams.CastleTypeName.type @0x71c50b"
+],
+[
+7456052,
+"source_owned_data XMapGenerator.TXGlobalParams.AllCellsResolution.type @0x71c534"
+],
+[
+7456097,
+"source_owned_data XMapGenerator.TXGlobalParams.MinCellIndex.type @0x71c561"
+],
+[
+7456136,
+"source_owned_data XMapGenerator.TXGlobalParams.MaxCellIndex.type @0x71c588"
+],
+[
+7456854,
+"source_owned_data XMapGenerator.TXMapGenerator.GlobalParams.type @0x71c856"
+],
+[
+7456893,
+"source_owned_data XMapGenerator.TXMapGenerator.TerrainParamsCollection.type @0x71c87d"
+],
+[
+7456943,
+"source_owned_data XMapGenerator.TXMapGenerator.HillPoints.type @0x71c8af"
+],
+[
+7456980,
+"source_owned_data XMapGenerator.TXMapGenerator.Project.type @0x71c8d4"
+],
+[
+7457014,
+"source_owned_data XMapGenerator.TXMapGenerator.Terrain.type @0x71c8f6"
+],
+[
+7457048,
+"source_owned_data XMapGenerator.TXMapGenerator.RandKey.type @0x71c918"
+],
+[
+7457082,
+"source_owned_data XMapGenerator.TXMapGenerator.FinalWidth.type @0x71c93a"
+],
+[
+7457119,
+"source_owned_data XMapGenerator.TXMapGenerator.FinalHeight.type @0x71c95f"
+],
+[
+7457157,
+"source_owned_data XMapGenerator.TXMapGenerator.Delta.type @0x71c985"
+],
+[
+7457189,
+"source_owned_data XMapGenerator.TXMapGenerator.BorderEnabled.type @0x71c9a5"
+],
+[
+7457229,
+"source_owned_data XMapGenerator.TXMapGenerator.MinHeightOnMap.type @0x71c9cd"
+],
+[
+7457270,
+"source_owned_data XMapGenerator.TXMapGenerator.MPatternCount.type @0x71c9f6"
+],
+[
+7457310,
+"source_owned_data XMapGenerator.TXMapGenerator.BPatternCount.type @0x71ca1e"
+],
+[
+7457350,
+"source_owned_data XMapGenerator.TXMapGenerator.MapPatFactor.type @0x71ca46"
+],
+[
+7457389,
+"source_owned_data XMapGenerator.TXMapGenerator.BorderPatFactor.type @0x71ca6d"
+],
+[
+7457431,
+"source_owned_data XMapGenerator.TXMapGenerator.ClimaticZonesCollection.type @0x71ca97"
+],
+[
+7457481,
+"source_owned_data XMapGenerator.TXMapGenerator.ClimaticZoneParamsList.type @0x71cac9"
+],
+[
+7457530,
+"source_owned_data XMapGenerator.TXMapGenerator.TileSmoothList.type @0x71cafa"
+],
+[
+7457571,
+"source_owned_data XMapGenerator.TXMapGenerator.PatternList.type @0x71cb23"
+],
+[
+7457609,
+"source_owned_data XMapGenerator.TXMapGenerator.CastlePositions.type @0x71cb49"
+],
+[
+7457651,
+"source_owned_data XMapGenerator.TXMapGenerator.CastleGenerator.type @0x71cb73"
+],
+[
+7457693,
+"source_owned_data XMapGenerator.TXMapGenerator.DecalSetManager.type @0x71cb9d"
+],
+[
+7457735,
+"source_owned_data XMapGenerator.TXMapGenerator.ConnectedIndices.type @0x71cbc7"
+],
+[
+7457778,
+"source_owned_data XMapGenerator.TXMapGenerator.UnconnectedIndices.type @0x71cbf2"
+],
+[
+7457823,
+"source_owned_data XMapGenerator.TXMapGenerator.PositionPercent.type @0x71cc1f"
+],
+[
+7457865,
+"source_owned_data XMapGenerator.TXMapGenerator.OnProgressMapGenPositionChange. @0x71cc49"
+],
+[
+7457922,
+"source_owned_data XMapGenerator.TXMapGenerator.PatternPlayer.type @0x71cc82"
+],
+[
+7457962,
+"source_owned_data XMapGenerator.TXMapGenerator.CastlePlayer.type @0x71ccaa"
+],
+[
+7458001,
+"source_owned_data XMapGenerator.TXMapGenerator.CastlePatternsPlayer.type @0x71ccd1"
+],
+[
+7505172,
+"source_owned_data TXCastleBlock.Destroy = GB0072956C.TX.Destroy (declared) @0x728514"
+],
+[
+7506332,
+"source_owned_data TXDonjonColor.Destroy = GB00729EE8.TX.Destroy (declared) @0x72899c"
+],
+[
+7508504,
+"source_owned_data TXCastleGenerator.Destroy = GB0072ACF8.TX.Destroy (declared) @0x729218"
+],
+[
+7530776,
+"source_owned_data TXPatternLocalZone.Destroy = GB0073015C.TX.Destroy (declared @0x72e918"
+],
+[
+7531124,
+"source_owned_data TXPatternCover.Destroy = GB00730468.TX.Destroy (declared) @0x72ea74"
+],
+[
+7572072,
+"source_owned_data TXMap.Destroy = GB007397F4.TX.Destroy (declared) @0x738a68"
+],
+[
+7572152,
+"source_owned_data XMap.TXMap.Project.type @0x738ab8"
+],
+[
+7572186,
+"source_owned_data XMap.TXMap.World.type @0x738ada"
+],
+[
+7572218,
+"source_owned_data XMap.TXMap.SeasonSet.type @0x738afa"
+],
+[
+7572254,
+"source_owned_data XMap.TXMap.Width.type @0x738b1e"
+],
+[
+7572286,
+"source_owned_data XMap.TXMap.Height.type @0x738b3e"
+],
+[
+7572319,
+"source_owned_data XMap.TXMap.WorldResolution.type @0x738b5f"
+],
+[
+7572361,
+"source_owned_data XMap.TXMap.SpacePartitionStep.type @0x738b89"
+],
+[
+7572406,
+"source_owned_data XMap.TXMap.RenderTree.type @0x738bb6"
+],
+[
+7572443,
+"source_owned_data XMap.TXMap.SpacePartition.type @0x738bdb"
+],
+[
+7572484,
+"source_owned_data XMap.TXMap.Terrain.type @0x738c04"
+],
+[
+7572518,
+"source_owned_data XMap.TXMap.WaterFields.type @0x738c26"
+],
+[
+7572556,
+"source_owned_data XMap.TXMap.CameraList.type @0x738c4c"
+],
+[
+7572593,
+"source_owned_data XMap.TXMap.Resource.type @0x738c71"
+],
+[
+7572628,
+"source_owned_data XMap.TXMap.DecalManager.type @0x738c94"
+],
+[
+7572667,
+"source_owned_data XMap.TXMap.WaterManager.type @0x738cbb"
+],
+[
+7572706,
+"source_owned_data XMap.TXMap.CoverManager.type @0x738ce2"
+],
+[
+7572745,
+"source_owned_data XMap.TXMap.PHDRCollection.type @0x738d09"
+],
+[
+7572786,
+"source_owned_data XMap.TXMap.TriggerManager.type @0x738d32"
+],
+[
+7572827,
+"source_owned_data XMap.TXMap.AIRegionManager.type @0x738d5b"
+],
+[
+7572869,
+"source_owned_data XMap.TXMap.CameraTrackList.type @0x738d85"
+],
+[
+7572911,
+"source_owned_data XMap.TXMap.SoundVolumes.type @0x738daf"
+],
+[
+7572950,
+"source_owned_data XMap.TXMap.AmbientSound.type @0x738dd6"
+],
+[
+7572989,
+"source_owned_data XMap.TXMap.StateMachine.type @0x738dfd"
+],
+[
+7573028,
+"source_owned_data XMap.TXMap.InitState.type @0x738e24"
+],
+[
+7573064,
+"source_owned_data XMap.TXMap.SaveState.type @0x738e48"
+],
+[
+7573100,
+"source_owned_data XMap.TXMap.LoadState.type @0x738e6c"
+],
+[
+7573136,
+"source_owned_data XMap.TXMap.LoadFullState.type @0x738e90"
+],
+[
+7573176,
+"source_owned_data XMap.TXMap.StateMachineStore.type @0x738eb8"
+],
+[
+7573220,
+"source_owned_data XMap.TXMap.StackStore.type @0x738ee4"
+],
+[
+7573257,
+"source_owned_data XMap.TXMap.StateMachineReset.type @0x738f09"
+],
+[
+7573301,
+"source_owned_data XMap.TXMap.BaseControl.type @0x738f35"
+],
+[
+7573339,
+"source_owned_data XMap.TXMap.PBarActiveLoadIndex.type @0x738f5b"
+],
+[
+7573385,
+"source_owned_data XMap.TXMap.PBarActiveSaveIndex.type @0x738f89"
+],
+[
+7573431,
+"source_owned_data XMap.TXMap.UniqueId.type @0x738fb7"
+],
+[
+7573466,
+"source_owned_data XMap.TXMap.InfoStruct.type @0x738fda"
+],
+[
+7573503,
+"source_owned_data XMap.TXMap.InfoStructStore.type @0x738fff"
+],
+[
+7573545,
+"source_owned_data XMap.TXMap.InfoStructReset.type @0x739029"
+],
+[
+7584744,
+"source_owned_data TXEditManager.Destroy = GB0073C2E8.TX.Destroy (declared) @0x73bbe8"
+],
+[
+7584924,
+"source_owned_data TXGameManager.Destroy = GB00740A48.TX.Destroy (declared) @0x73bc9c"
+],
+[
+7584984,
+"source_owned_data XManager.TXGameManager.IsMouseNavigationMode.type @0x73bcd8"
+],
+[
+7585032,
+"source_owned_data XManager.TXGameManager.GuiBaseControl.type @0x73bd08"
+],
+[
+7585073,
+"source_owned_data XManager.TXGameManager.Terrain.type @0x73bd31"
+],
+[
+7585107,
+"source_owned_data XManager.TXGameManager.SelectionBrush.type @0x73bd53"
+],
+[
+7585148,
+"source_owned_data XManager.TXGameManager.ArrowBrush.type @0x73bd7c"
+],
+[
+7585185,
+"source_owned_data XManager.TXGameManager.StretchBrush.type @0x73bda1"
+],
+[
+7585224,
+"source_owned_data XManager.TXGameManager.UserStretchGroups.type @0x73bdc8"
+],
+[
+7585268,
+"source_owned_data XManager.TXGameManager.PickedObjects.type @0x73bdf4"
+],
+[
+7585308,
+"source_owned_data XManager.TXGameManager.RenderTree.type @0x73be1c"
+],
+[
+7585345,
+"source_owned_data XManager.TXGameManager.CameraList.type @0x73be41"
+],
+[
+7585382,
+"source_owned_data XManager.TXGameManager.GUICommands.type @0x73be66"
+],
+[
+7585420,
+"source_owned_data XManager.TXGameManager.GUICommand.type @0x73be8c"
+],
+[
+7585457,
+"source_owned_data XManager.TXGameManager.GUICommandTargetObject.type @0x73beb1"
+],
+[
+7585506,
+"source_owned_data XManager.TXGameManager.GUICommandTargetPosition.type @0x73bee2"
+],
+[
+7585557,
+"source_owned_data XManager.TXGameManager.GUIGameCursor.type @0x73bf15"
+],
+[
+7585597,
+"source_owned_data XManager.TXGameManager.Players.type @0x73bf3d"
+],
+[
+7585631,
+"source_owned_data XManager.TXGameManager.Player.type @0x73bf5f"
+],
+[
+7585664,
+"source_owned_data XManager.TXGameManager.DirectPlayer.type @0x73bf80"
+],
+[
+7585703,
+"source_owned_data XManager.TXGameManager.Groups.type @0x73bfa7"
+],
+[
+7585736,
+"source_owned_data XManager.TXGameManager.ShiftState.type @0x73bfc8"
+],
+[
+7585773,
+"source_owned_data XManager.TXGameManager.CameraControlMode.type @0x73bfed"
+],
+[
+7585817,
+"source_owned_data XManager.TXGameManager.CameraControlMouseWheelRotate.type @0x73c019"
+],
+[
+7585873,
+"source_owned_data XManager.TXGameManager.CameraControlMouseWheelDistance.type @0x73c051"
+],
+[
+7585931,
+"source_owned_data XManager.TXGameManager.PickingMode.type @0x73c08b"
+],
+[
+7585969,
+"source_owned_data XManager.TXGameManager.PickFrustum.type @0x73c0b1"
+],
+[
+7586007,
+"source_owned_data XManager.TXGameManager.RestrictSelection.type @0x73c0d7"
+],
+[
+7586051,
+"source_owned_data XManager.TXGameManager.FormationSLogic.type @0x73c103"
+],
+[
+7586093,
+"source_owned_data XManager.TXGameManager.UseTargetBrush.type @0x73c12d"
+],
+[
+7586134,
+"source_owned_data XManager.TXGameManager.ShowStretchBrush.type @0x73c156"
+],
+[
+7586177,
+"source_owned_data XManager.TXGameManager.EventBrushStarted.type @0x73c181"
+],
+[
+7586221,
+"source_owned_data XManager.TXGameManager.StretchGameObject.type @0x73c1ad"
+],
+[
+7586265,
+"source_owned_data XManager.TXGameManager.StretchBrushLocked.type @0x73c1d9"
+],
+[
+7586310,
+"source_owned_data XManager.TXGameManager.StretchBrushLockedOffset.type @0x73c206"
+],
+[
+7586361,
+"source_owned_data XManager.TXGameManager.RayTraceList.type @0x73c239"
+],
+[
+7586400,
+"source_owned_data XManager.TXGameManager.RebuildGUICommands.type @0x73c260"
+],
+[
+7621912,
+"source_owned_data TXWallConstructor.Destroy = GB00745220.TX.Destroy (declared) @0x744d18"
+],
+[
+7622012,
+"source_owned_data XWallConstructor.TXWallConstructor.Project.type @0x744d7c"
+],
+[
+7622046,
+"source_owned_data XWallConstructor.TXWallConstructor.PreviousTowerCustomName.t @0x744d9e"
+],
+[
+7622096,
+"source_owned_data XWallConstructor.TXWallConstructor.CurrentTowerCustomName.ty @0x744dd0"
+],
+[
+7622145,
+"source_owned_data XWallConstructor.TXWallConstructor.Players.type @0x744e01"
+],
+[
+7622179,
+"source_owned_data XWallConstructor.TXWallConstructor.CastleTypes.type @0x744e23"
+],
+[
+7622217,
+"source_owned_data XWallConstructor.TXWallConstructor.Castles.type @0x744e49"
+],
+[
+7622251,
+"source_owned_data XWallConstructor.TXWallConstructor.CurrentCastle.type @0x744e6b"
+],
+[
+7622291,
+"source_owned_data XWallConstructor.TXWallConstructor.CurrentMainWallBlock.type @0x744e93"
+],
+[
+7622338,
+"source_owned_data XWallConstructor.TXWallConstructor.CurrentMainWallBlockType. @0x744ec2"
+],
+[
+7622389,
+"source_owned_data XWallConstructor.TXWallConstructor.TowerBlock.type @0x744ef5"
+],
+[
+7622426,
+"source_owned_data XWallConstructor.TXWallConstructor.DefaultCastleType.type @0x744f1a"
+],
+[
+7622470,
+"source_owned_data XWallConstructor.TXWallConstructor.DefaultTowerType.type @0x744f46"
+],
+[
+7622513,
+"source_owned_data XWallConstructor.TXWallConstructor.DefaultWallType.type @0x744f71"
+],
+[
+7622555,
+"source_owned_data XWallConstructor.TXWallConstructor.DefaultGatesType.type @0x744f9b"
+],
+[
+7622598,
+"source_owned_data XWallConstructor.TXWallConstructor.ConstructorMode.type @0x744fc6"
+],
+[
+7622640,
+"source_owned_data XWallConstructor.TXWallConstructor.ChangedPositionCount.type @0x744ff0"
+],
+[
+7622687,
+"source_owned_data XWallConstructor.TXWallConstructor.AddWalls.type @0x74501f"
+],
+[
+7622722,
+"source_owned_data XWallConstructor.TXWallConstructor.AddedTower.type @0x745042"
+],
+[
+7622759,
+"source_owned_data XWallConstructor.TXWallConstructor.SetRelativeObjectAngle.ty @0x745067"
+],
+[
+7622808,
+"source_owned_data XWallConstructor.TXWallConstructor.RelativeObjectAngle.type @0x745098"
+],
+[
+7622854,
+"source_owned_data XWallConstructor.TXWallConstructor.SetRelativeWallAngle.type @0x7450c6"
+],
+[
+7622901,
+"source_owned_data XWallConstructor.TXWallConstructor.RelativeWallAngle.type @0x7450f5"
+],
+[
+7622945,
+"source_owned_data XWallConstructor.TXWallConstructor.ModifyPosition.type @0x745121"
+],
+[
+7622986,
+"source_owned_data XWallConstructor.TXWallConstructor.Walls.type @0x74514a"
+],
+[
+7639044,
+"source_owned_data TXCastleWallCell.Destroy = GB0074B7F8.TX.Destroy (declared) @0x749004"
+],
+[
+7649444,
+"source_owned_data TXResource.Destroy = GB0074ECA8.TX.Destroy (declared) @0x74b8a4"
+],
+[
+7650062,
+"source_owned_data XResource.TXResource.Name.type @0x74bb0e"
+],
+[
+7650093,
+"source_owned_data XResource.TXResource.FileName.type @0x74bb2d"
+],
+[
+7650128,
+"source_owned_data XResource.TXResource.DirPath.type @0x74bb50"
+],
+[
+7650162,
+"source_owned_data XResource.TXResource.Project.type @0x74bb72"
+],
+[
+7650196,
+"source_owned_data XResource.TXResource.ProfileName.type @0x74bb94"
+],
+[
+7650234,
+"source_owned_data XResource.TXResource.Map.type @0x74bbba"
+],
+[
+7650264,
+"source_owned_data XResource.TXResource.Scene.type @0x74bbd8"
+],
+[
+7650296,
+"source_owned_data XResource.TXResource.Render.type @0x74bbf8"
+],
+[
+7650329,
+"source_owned_data XResource.TXResource.RenderTree.type @0x74bc19"
+],
+[
+7650366,
+"source_owned_data XResource.TXResource.CursorLayer.type @0x74bc3e"
+],
+[
+7650404,
+"source_owned_data XResource.TXResource.Terrain.type @0x74bc64"
+],
+[
+7650438,
+"source_owned_data XResource.TXResource.DecalManager.type @0x74bc86"
+],
+[
+7650477,
+"source_owned_data XResource.TXResource.Races.type @0x74bcad"
+],
+[
+7650509,
+"source_owned_data XResource.TXResource.RacesFileName.type @0x74bccd"
+],
+[
+7650549,
+"source_owned_data XResource.TXResource.SceneCliffCollection.type @0x74bcf5"
+],
+[
+7650596,
+"source_owned_data XResource.TXResource.SceneObjectCollection.type @0x74bd24"
+],
+[
+7650644,
+"source_owned_data XResource.TXResource.Environment.type @0x74bd54"
+],
+[
+7650682,
+"source_owned_data XResource.TXResource.EnvironmentFileName.type @0x74bd7a"
+],
+[
+7650728,
+"source_owned_data XResource.TXResource.DecalCollection.type @0x74bda8"
+],
+[
+7650770,
+"source_owned_data XResource.TXResource.DecalCollectionFileName.type @0x74bdd2"
+],
+[
+7650820,
+"source_owned_data XResource.TXResource.DecalCollectionMaterialFileName.type @0x74be04"
+],
+[
+7650878,
+"source_owned_data XResource.TXResource.ButtonCollection.type @0x74be3e"
+],
+[
+7650921,
+"source_owned_data XResource.TXResource.ButtonCollectionFileName.type @0x74be69"
+],
+[
+7650972,
+"source_owned_data XResource.TXResource.ButtonCollectionMaterialFileName.type @0x74be9c"
+],
+[
+7651031,
+"source_owned_data XResource.TXResource.TileBlockLibrary.type @0x74bed7"
+],
+[
+7651074,
+"source_owned_data XResource.TXResource.TileBlocksLibMatFileName.type @0x74bf02"
+],
+[
+7651125,
+"source_owned_data XResource.TXResource.TileBlockLibraryFileName.type @0x74bf35"
+],
+[
+7651176,
+"source_owned_data XResource.TXResource.CliffBlockSetLibrary.type @0x74bf68"
+],
+[
+7651223,
+"source_owned_data XResource.TXResource.CliffBlockSetLibraryFileName.type @0x74bf97"
+],
+[
+7651278,
+"source_owned_data XResource.TXResource.CliffBlockSetLibraryMaterialsFileName.t @0x74bfce"
+],
+[
+7651342,
+"source_owned_data XResource.TXResource.WaterLibraryFileName.type @0x74c00e"
+],
+[
+7651389,
+"source_owned_data XResource.TXResource.CoverManagerFileName.type @0x74c03d"
+],
+[
+7651436,
+"source_owned_data XResource.TXResource.BloomCollectionFileName.type @0x74c06c"
+],
+[
+7651486,
+"source_owned_data XResource.TXResource.TerrainSetlibrary.type @0x74c09e"
+],
+[
+7651530,
+"source_owned_data XResource.TXResource.TerrainSetlibraryFileName.type @0x74c0ca"
+],
+[
+7651582,
+"source_owned_data XResource.TXResource.SeasonSetLibrary.type @0x74c0fe"
+],
+[
+7651625,
+"source_owned_data XResource.TXResource.SeasonSetLibraryFileName.type @0x74c129"
+],
+[
+7651676,
+"source_owned_data XResource.TXResource.SoundManagerFileName.type @0x74c15c"
+],
+[
+7651723,
+"source_owned_data XResource.TXResource.SoundLibraryCollection.type @0x74c18b"
+],
+[
+7651772,
+"source_owned_data XResource.TXResource.SoundLibraryCollectionFileName.type @0x74c1bc"
+],
+[
+7651829,
+"source_owned_data XResource.TXResource.SoundLibraryAmbientName.type @0x74c1f5"
+],
+[
+7651879,
+"source_owned_data XResource.TXResource.SoundLibraryVolumesName.type @0x74c227"
+],
+[
+7651929,
+"source_owned_data XResource.TXResource.SoundLibraryAmbient.type @0x74c259"
+],
+[
+7651975,
+"source_owned_data XResource.TXResource.SoundLibraryVolumes.type @0x74c287"
+],
+[
+7652021,
+"source_owned_data XResource.TXResource.PFXCollection.type @0x74c2b5"
+],
+[
+7652061,
+"source_owned_data XResource.TXResource.PFXCollectionFileName.type @0x74c2dd"
+],
+[
+7652109,
+"source_owned_data XResource.TXResource.PFXSourceLibrary.type @0x74c30d"
+],
+[
+7652152,
+"source_owned_data XResource.TXResource.PFXSourceLibraryFileName.type @0x74c338"
+],
+[
+7652203,
+"source_owned_data XResource.TXResource.MaterialLibraryInterfaceCollection.type @0x74c36b"
+],
+[
+7652264,
+"source_owned_data XResource.TXResource.MaterialLibraryInterfaceCollectionFileN @0x74c3a8"
+],
+[
+7652333,
+"source_owned_data XResource.TXResource.LODActorLibrary.type @0x74c3ed"
+],
+[
+7652375,
+"source_owned_data XResource.TXResource.LODActorLibraryFileName.type @0x74c417"
+],
+[
+7652425,
+"source_owned_data XResource.TXResource.LODActorAnimationGroupsRuleFileName.typ @0x74c449"
+],
+[
+7652487,
+"source_owned_data XResource.TXResource.MiniMap.type @0x74c487"
+],
+[
+7652521,
+"source_owned_data XResource.TXResource.MiniMapFileName.type @0x74c4a9"
+],
+[
+7652563,
+"source_owned_data XResource.TXResource.BaseControl.type @0x74c4d3"
+],
+[
+7652601,
+"source_owned_data XResource.TXResource.BaseControlFileName.type @0x74c4f9"
+],
+[
+7652647,
+"source_owned_data XResource.TXResource.GenMapZonesFileName.type @0x74c527"
+],
+[
+7652693,
+"source_owned_data XResource.TXResource.GenClimaticZonesFileName.type @0x74c555"
+],
+[
+7652744,
+"source_owned_data XResource.TXResource.GenMapObjectsSettingsFileName.type @0x74c588"
+],
+[
+7652800,
+"source_owned_data XResource.TXResource.GenConfigFileName.type @0x74c5c0"
+],
+[
+7652844,
+"source_owned_data XResource.TXResource.TileGroupsFileName.type @0x74c5ec"
+],
+[
+7652889,
+"source_owned_data XResource.TXResource.TileSubgroupsFileName.type @0x74c619"
+],
+[
+7652937,
+"source_owned_data XResource.TXResource.ObjectGroupsFileName.type @0x74c649"
+],
+[
+7652984,
+"source_owned_data XResource.TXResource.ZoneTilesFileName.type @0x74c678"
+],
+[
+7653028,
+"source_owned_data XResource.TXResource.GenTerrainGlobalParamsFileName.type @0x74c6a4"
+],
+[
+7653085,
+"source_owned_data XResource.TXResource.GenTerrainLocalParamsFileName.type @0x74c6dd"
+],
+[
+7653141,
+"source_owned_data XResource.TXResource.MapCoverCollectionFileName.type @0x74c715"
+],
+[
+7653194,
+"source_owned_data XResource.TXResource.CursorsFileName.type @0x74c74a"
+],
+[
+7653236,
+"source_owned_data XResource.TXResource.CursorsCollection.type @0x74c774"
+],
+[
+7653280,
+"source_owned_data XResource.TXResource.FontCollectionFileName.type @0x74c7a0"
+],
+[
+7653329,
+"source_owned_data XResource.TXResource.FontCollection.type @0x74c7d1"
+],
+[
+7653370,
+"source_owned_data XResource.TXResource.WideFontCollectionFileName.type @0x74c7fa"
+],
+[
+7653423,
+"source_owned_data XResource.TXResource.WideFontCollection.type @0x74c82f"
+],
+[
+7653468,
+"source_owned_data XResource.TXResource.ProgressBarCollectionFileName.type @0x74c85c"
+],
+[
+7653524,
+"source_owned_data XResource.TXResource.ProgressBarCollection.type @0x74c894"
+],
+[
+7653572,
+"source_owned_data XResource.TXResource.CastleTypesFileName.type @0x74c8c4"
+],
+[
+7653618,
+"source_owned_data XResource.TXResource.CastleVariationsFileName.type @0x74c8f2"
+],
+[
+7653669,
+"source_owned_data XResource.TXResource.TileCollisionTagCollection.type @0x74c925"
+],
+[
+7653722,
+"source_owned_data XResource.TXResource.TileCollisionTagCollectionFileName.type @0x74c95a"
+],
+[
+7653783,
+"source_owned_data XResource.TXResource.AngleCollisionTagCollection.type @0x74c997"
+],
+[
+7653837,
+"source_owned_data XResource.TXResource.AngleCollisionTagCollectionFileName.typ @0x74c9cd"
+],
+[
+7653899,
+"source_owned_data XResource.TXResource.SelectionBrushFileName.type @0x74ca0b"
+],
+[
+7653948,
+"source_owned_data XResource.TXResource.StretchBrushFileName.type @0x74ca3c"
+],
+[
+7653995,
+"source_owned_data XResource.TXResource.ArrowBrushFileName.type @0x74ca6b"
+],
+[
+7654040,
+"source_owned_data XResource.TXResource.CameraElasticFileName.type @0x74ca98"
+],
+[
+7654088,
+"source_owned_data XResource.TXResource.ProgressBarLoadName.type @0x74cac8"
+],
+[
+7654134,
+"source_owned_data XResource.TXResource.ProgressBarSaveName.type @0x74caf6"
+],
+[
+7654180,
+"source_owned_data XResource.TXResource.BrushMaterialLibrary.type @0x74cb24"
+],
+[
+7654227,
+"source_owned_data XResource.TXResource.BrushMaterialLibraryFileName.type @0x74cb53"
+],
+[
+7654282,
+"source_owned_data XResource.TXResource.UserStateMachineFileName.type @0x74cb8a"
+],
+[
+7654333,
+"source_owned_data XResource.TXResource.LocaleTable.type @0x74cbbd"
+],
+[
+7654371,
+"source_owned_data XResource.TXResource.LocaleTableFileName.type @0x74cbe3"
+],
+[
+7654417,
+"source_owned_data XResource.TXResource.WideTable.type @0x74cc11"
+],
+[
+7654453,
+"source_owned_data XResource.TXResource.WideTableFileName.type @0x74cc35"
+],
+[
+7654497,
+"source_owned_data XResource.TXResource.LocaleTableList.type @0x74cc61"
+],
+[
+7654539,
+"source_owned_data XResource.TXResource.LocaleTableListFileName.type @0x74cc8b"
+],
+[
+7654589,
+"source_owned_data XResource.TXResource.WideTableList.type @0x74ccbd"
+],
+[
+7654629,
+"source_owned_data XResource.TXResource.WideTableListFileName.type @0x74cce5"
+],
+[
+7654677,
+"source_owned_data XResource.TXResource.LightShaderFileName.type @0x74cd15"
+],
+[
+7654723,
+"source_owned_data XResource.TXResource.DMScriptGlobalFileName.type @0x74cd43"
+],
+[
+7654772,
+"source_owned_data XResource.TXResource.AnimationsLibrary.type @0x74cd74"
+],
+[
+7654816,
+"source_owned_data XResource.TXResource.TrackPointLibrary.type @0x74cda0"
+],
+[
+7654860,
+"source_owned_data XResource.TXResource.GUITextureLibrary.type @0x74cdcc"
+],
+[
+7654904,
+"source_owned_data XResource.TXResource.PFXMaterialLibrary.type @0x74cdf8"
+],
+[
+7654949,
+"source_owned_data XResource.TXResource.PFXMaterialLibraryFileName.type @0x74ce25"
+],
+[
+7655002,
+"source_owned_data XResource.TXResource.PHDRMaterialLibraryFileName.type @0x74ce5a"
+],
+[
+7655056,
+"source_owned_data XResource.TXResource.PHDRShaderLibFileName.type @0x74ce90"
+],
+[
+7655104,
+"source_owned_data XResource.TXResource.PreviewVideoLibraryFileName.type @0x74cec0"
+],
+[
+7655158,
+"source_owned_data XResource.TXResource.PatternCollection.type @0x74cef6"
+],
+[
+7655202,
+"source_owned_data XResource.TXResource.PatternCollectionFileName.type @0x74cf22"
+],
+[
+7655254,
+"source_owned_data XResource.TXResource.PatternRootDir.type @0x74cf56"
+],
+[
+7655295,
+"source_owned_data XResource.TXResource.PatternRootExt.type @0x74cf7f"
+],
+[
+7655336,
+"source_owned_data XResource.TXResource.TileSeasonLibrary.type @0x74cfa8"
+],
+[
+7655380,
+"source_owned_data XResource.TXResource.TileSeasonLibraryFileName.type @0x74cfd4"
+],
+[
+7655432,
+"source_owned_data XResource.TXResource.DecalSetListFileName.type @0x74d008"
+],
+[
+7655479,
+"source_owned_data XResource.TXResource.RiverDecalManagerFileName.type @0x74d037"
+],
+[
+7655531,
+"source_owned_data XResource.TXResource.LightPatternsLibrary.type @0x74d06b"
+],
+[
+7655578,
+"source_owned_data XResource.TXResource.LightPatternsLibraryFileName.type @0x74d09a"
+],
+[
+7655633,
+"source_owned_data XResource.TXResource.MapStateMachineFileName.type @0x74d0d1"
+],
+[
+7655683,
+"source_owned_data XResource.TXResource.MapInitState.type @0x74d103"
+],
+[
+7655722,
+"source_owned_data XResource.TXResource.MapSaveState.type @0x74d12a"
+],
+[
+7655761,
+"source_owned_data XResource.TXResource.MapLoadState.type @0x74d151"
+],
+[
+7655800,
+"source_owned_data XResource.TXResource.MapLoadFullState.type @0x74d178"
+],
+[
+7655843,
+"source_owned_data XResource.TXResource.MapStateMachineStore.type @0x74d1a3"
+],
+[
+7655890,
+"source_owned_data XResource.TXResource.MapStackStore.type @0x74d1d2"
+],
+[
+7655930,
+"source_owned_data XResource.TXResource.MapStateMachineReset.type @0x74d1fa"
+],
+[
+7655977,
+"source_owned_data XResource.TXResource.MapInfoStructStore.type @0x74d229"
+],
+[
+7656022,
+"source_owned_data XResource.TXResource.MapInfoStructReset.type @0x74d256"
+],
+[
+7656067,
+"source_owned_data XResource.TXResource.OnLoadScriptFileName.type @0x74d283"
+],
+[
+7656114,
+"source_owned_data XResource.TXResource.HelloScreenLocale.type @0x74d2b2"
+],
+[
+7656158,
+"source_owned_data XResource.TXResource.DisplayMode.type @0x74d2de"
+],
+[
+7656196,
+"source_owned_data XResource.TXResource.GlobalMapSettingsFileName.type @0x74d304"
+],
+[
+7656248,
+"source_owned_data XResource.TXResource.DecalSetManager.type @0x74d338"
+],
+[
+7685440,
+"source_owned_data TXPattern.Destroy = GB00754DD8.TX.Destroy (declared) @0x754540"
+],
+[
+7685584,
+"source_owned_data TXPatternCollection.Destroy = GB0075D0B0.TX.Destroy (declare @0x7545d0"
+],
+[
+7724337,
+"source_owned_data XPicked.TXPickedObjects.SpacePartition.type @0x75dd31"
+],
+[
+7724378,
+"source_owned_data XPicked.TXPickedObjects.Objects.type @0x75dd5a"
+],
+[
+7724412,
+"source_owned_data XPicked.TXPickedObjects.PickedList.type @0x75dd7c"
+],
+[
+7724449,
+"source_owned_data XPicked.TXPickedObjects.PickGroups.type @0x75dda1"
+],
+[
+7724486,
+"source_owned_data XPicked.TXPickedObjects.PickGameManagerPlayer.type @0x75ddc6"
+],
+[
+7724534,
+"source_owned_data XPicked.TXPickedObjects.PickPlayableObject.type @0x75ddf6"
+],
+[
+7724579,
+"source_owned_data XPicked.TXPickedObjects.EnableEvent.type @0x75de23"
+],
+[
+7724777,
+"source_owned_data XPicked.TXPickedGameObjects.GuiBaseControl.type @0x75dee9"
+],
+[
+7740900,
+"source_owned_data TLOSData.Destroy = GB007621C8.TX.Destroy (declared) @0x761de4"
+],
+[
+7741080,
+"source_owned_data TFOWLerpData.Destroy = GB00762D50.TX.Destroy (declared) @0x761e98"
+],
+[
+7903196,
+"source_owned_data TXArmy.Destroy = GB00789CA0.TX.Destroy (declared) @0x7897dc"
+],
+[
+7903308,
+"source_owned_data TXArmies.Destroy = GB0078A0CC.TX.Destroy (declared) @0x78984c"
+],
+[
+7903688,
+"source_owned_data TXPlayer.Destroy = GB0078E738.TX.Destroy (declared) @0x7899c8"
+],
+[
+7903860,
+"source_owned_data TXProgressSection.Destroy = GB0078D9DC.TX.Destroy (declared) @0x789a74"
+],
+[
+7903956,
+"source_owned_data TXProgressPartition.Destroy = GB0078DF94.TX.Destroy (declare @0x789ad4"
+],
+[
+7934492,
+"source_owned_data TXStretchGroupInfo.Destroy = GB00792260.TX.Destroy (declared @0x79121c"
+],
+[
+8005220,
+"source_owned_data TXScenario.Destroy = GB007A4930.TX.Destroy (declared) @0x7a2664"
+],
+[
+8005328,
+"source_owned_data TXScenarioList.Destroy = GB007A4E04.TX.Destroy (declared) @0x7a26d0"
+],
+[
+8016198,
+"source_owned_data XCamera.TXCameraList.MapW.type @0x7a5146"
+],
+[
+8016229,
+"source_owned_data XCamera.TXCameraList.MapH.type @0x7a5165"
+],
+[
+8016260,
+"source_owned_data XCamera.TXCameraList.Project.type @0x7a5184"
+],
+[
+8016294,
+"source_owned_data XCamera.TXCameraList.SmoothingChange.type @0x7a51a6"
+],
+[
+8016336,
+"source_owned_data XCamera.TXCameraList.SmoothingTime.type @0x7a51d0"
+],
+[
+8016376,
+"source_owned_data XCamera.TXCameraList.DistToGroups.type @0x7a51f8"
+],
+[
+8016415,
+"source_owned_data XCamera.TXCameraList.MainCamera.type @0x7a521f"
+],
+[
+8127452,
+"source_owned_data TXGameObjectsGrid.Destroy = GB007C04BC.TX.Destroy (declared) @0x7c03dc"
+],
+[
+8220932,
+"source_owned_data TXWorld.Destroy = C3PoolLifetime.TPool.Destroy (declared) @0x7d7104"
+],
+[
+8282700,
+"source_owned_data TXLightSourceDataList.Destroy = GB007E6DBC.TX.Destroy (decla @0x7e624c"
+],
+[
+8282856,
+"source_owned_data TXLensFlareData.Destroy = GB007E7988.TX.Destroy (declared) @0x7e62e8"
+],
+[
+8282968,
+"source_owned_data TXLensFlareDataList.Destroy = GB007E8994.TX.Destroy (declare @0x7e6358"
+],
+[
+8332647,
+"installed_pascal sub_007F254C @0x7f2567"
+],
+[
+8332658,
+"installed_pascal sub_007F254C @0x7f2572"
+],
+[
+8332721,
+"installed_pascal sub_007F254C @0x7f25b1"
+],
+[
+8332752,
+"installed_pascal sub_007F254C @0x7f25d0"
+],
+[
+8332783,
+"installed_pascal sub_007F254C @0x7f25ef"
+],
+[
+8332825,
+"installed_pascal sub_007F254C @0x7f2619"
+],
+[
+8332849,
+"installed_pascal sub_007F254C @0x7f2631"
+],
+[
+8332873,
+"installed_pascal sub_007F254C @0x7f2649"
+],
+[
+8332897,
+"installed_pascal sub_007F254C @0x7f2661"
+],
+[
+8332929,
+"installed_pascal sub_007F254C @0x7f2681"
+],
+[
+8332961,
+"installed_pascal sub_007F254C @0x7f26a1"
+],
+[
+8332993,
+"installed_pascal sub_007F254C @0x7f26c1"
+],
+[
+8333092,
+"installed_pascal sub_007F254C @0x7f2724"
+],
+[
+8333123,
+"installed_pascal sub_007F254C @0x7f2743"
+],
+[
+8333148,
+"installed_pascal sub_007F254C @0x7f275c"
+],
+[
+8333173,
+"installed_pascal sub_007F254C @0x7f2775"
+],
+[
+8333204,
+"installed_pascal sub_007F254C @0x7f2794"
+],
+[
+8333235,
+"installed_pascal sub_007F254C @0x7f27b3"
+],
+[
+8333266,
+"installed_pascal sub_007F254C @0x7f27d2"
+],
+[
+8333298,
+"installed_pascal sub_007F254C @0x7f27f2"
+],
+[
+8333330,
+"installed_pascal sub_007F254C @0x7f2812"
+],
+[
+8333362,
+"installed_pascal sub_007F254C @0x7f2832"
+],
+[
+8333394,
+"installed_pascal sub_007F254C @0x7f2852"
+],
+[
+8333419,
+"installed_pascal sub_007F254C @0x7f286b"
+],
+[
+8333498,
+"installed_pascal sub_007F254C @0x7f28ba"
+],
+[
+8333526,
+"installed_pascal sub_007F254C @0x7f28d6"
+],
+[
+8333554,
+"installed_pascal sub_007F254C @0x7f28f2"
+],
+[
+8333582,
+"installed_pascal sub_007F254C @0x7f290e"
+],
+[
+8333616,
+"installed_pascal sub_007F254C @0x7f2930"
+],
+[
+8410623,
+"source_owned_data XDecalSet.TXDecalInfo.Name.type @0x8055ff"
+],
+[
+8410654,
+"source_owned_data XDecalSet.TXDecalInfo.Decal.type @0x80561e"
+],
+[
+8410686,
+"source_owned_data XDecalSet.TXDecalInfo.StartShift.type @0x80563e"
+],
+[
+8410723,
+"source_owned_data XDecalSet.TXDecalInfo.EndShift.type @0x805663"
+],
+[
+8410758,
+"source_owned_data XDecalSet.TXDecalInfo.StartDepth.type @0x805686"
+],
+[
+8410795,
+"source_owned_data XDecalSet.TXDecalInfo.EndDepth.type @0x8056ab"
+],
+[
+8410830,
+"source_owned_data XDecalSet.TXDecalInfo.StartTurnShift.type @0x8056ce"
+],
+[
+8410871,
+"source_owned_data XDecalSet.TXDecalInfo.EndTurnShift.type @0x8056f7"
+],
+[
+8410910,
+"source_owned_data XDecalSet.TXDecalInfo.StartTurnDepth.type @0x80571e"
+],
+[
+8410951,
+"source_owned_data XDecalSet.TXDecalInfo.EndTurnDepth.type @0x805747"
+],
+[
+8410990,
+"source_owned_data XDecalSet.TXDecalInfo.StartAngle.type @0x80576e"
+],
+[
+8411027,
+"source_owned_data XDecalSet.TXDecalInfo.EndAngle.type @0x805793"
+],
+[
+8411062,
+"source_owned_data XDecalSet.TXDecalInfo.MaxRandomAngle.type @0x8057b6"
+],
+[
+8411103,
+"source_owned_data XDecalSet.TXDecalInfo.Switch.type @0x8057df"
+],
+[
+8411136,
+"source_owned_data XDecalSet.TXDecalInfo.Frequency.type @0x805800"
+],
+[
+8413300,
+"source_owned_data TXDecalSetManager.Destroy = GB0080820C.TX.Destroy (declared) @0x806074"
+],
+[
+8413369,
+"source_owned_data XDecalSet.TXDecalSetManager.Project.type @0x8060b9"
+],
+[
+8413403,
+"source_owned_data XDecalSet.TXDecalSetManager.PrevDecalInfo.type @0x8060db"
+],
+[
+8413443,
+"source_owned_data XDecalSet.TXDecalSetManager.NeedRotate.type @0x806103"
+],
+[
+8413480,
+"source_owned_data XDecalSet.TXDecalSetManager.DecalList.type @0x806128"
+],
+[
+8413516,
+"source_owned_data XDecalSet.TXDecalSetManager.DecalInfoList.type @0x80614c"
+],
+[
+8413556,
+"source_owned_data XDecalSet.TXDecalSetManager.RiverDecalInfoList.type @0x806174"
+],
+[
+8413601,
+"source_owned_data XDecalSet.TXDecalSetManager.SwitchedList.type @0x8061a1"
+],
+[
+8413640,
+"source_owned_data XDecalSet.TXDecalSetManager.DecalSetList.type @0x8061c8"
+],
+[
+8413679,
+"source_owned_data XDecalSet.TXDecalSetManager.RiverDecalSetList.type @0x8061ef"
+],
+[
+8413723,
+"source_owned_data XDecalSet.TXDecalSetManager.GlobalMapGen.type @0x80621b"
+],
+[
+8413762,
+"source_owned_data XDecalSet.TXDecalSetManager.BridgeAdded.type @0x806242"
+],
+[
+8413800,
+"source_owned_data XDecalSet.TXDecalSetManager.BridgeInfo.type @0x806268"
+],
+[
+8413837,
+"source_owned_data XDecalSet.TXDecalSetManager.RandKey.type @0x80628d"
+],
+[
+8429095,
+"source_owned_data XDecal.TXDecalManager.DecalCollection.type @0x809e27"
+],
+[
+8429137,
+"source_owned_data XDecal.TXDecalManager.Parent.type @0x809e51"
+],
+[
+8429170,
+"source_owned_data XDecal.TXDecalManager.Count.type @0x809e72"
+],
+[
+8429202,
+"source_owned_data XDecal.TXDecalManager.Map.type @0x809e92"
+],
+[
+8429232,
+"source_owned_data XDecal.TXDecalManager.SeasonType.type @0x809eb0"
+],
+[
+8429269,
+"source_owned_data XDecal.TXDecalManager.UniqID.type @0x809ed5"
+],
+[
+8463416,
+"source_owned_data TXHeightFieldCacheInfo.Destroy = GB0081A978.TX.Destroy (decl @0x812438"
+],
+[
+8463552,
+"source_owned_data TXHeightFieldFaceGroup.Destroy = GB0081A8B0.TX.Destroy (decl @0x8124c0"
+],
+[
+8463652,
+"source_owned_data TXHeightFieldSector.Destroy = GB008187AC.TX.Destroy (declare @0x812524"
+],
+[
+8514720,
+"source_owned_data TXSpaceChild.Destroy = GB0081F54C.TX.Destroy (declared) @0x81eca0"
+],
+[
+8554708,
+"source_owned_data TXViewFrustum.Destroy = GB0082AB38.TX.Destroy (declared) @0x8288d4"
+],
+[
+8567276,
+"source_owned_data TXCollisionInertia.Destroy = GB0082BB6C.TX.Destroy (declared @0x82b9ec"
+],
+[
+8574152,
+"source_owned_data TXTerrainSet.Destroy = GB0082E244.TX.Destroy (declared) @0x82d4c8"
+],
+[
+8574231,
+"source_owned_data XTerrainData.TXTerrainSet.SetName.type @0x82d517"
+],
+[
+8574265,
+"source_owned_data XTerrainData.TXTerrainSet.MaterialLibrary.type @0x82d539"
+],
+[
+8574307,
+"source_owned_data XTerrainData.TXTerrainSet.NULLTileBlock.type @0x82d563"
+],
+[
+8574347,
+"source_owned_data XTerrainData.TXTerrainSet.NULLCliffBlockSet.type @0x82d58b"
+],
+[
+8574391,
+"source_owned_data XTerrainData.TXTerrainSet.DefaultIndex.type @0x82d5b7"
+],
+[
+8574430,
+"source_owned_data XTerrainData.TXTerrainSet.DefaultTileBlock.type @0x82d5de"
+],
+[
+8574473,
+"source_owned_data XTerrainData.TXTerrainSet.DefaultCliffBlockSet.type @0x82d609"
+],
+[
+8598968,
+"source_owned_data TXSoundManager.Destroy = GB008354CC.TX.Destroy (declared) @0x8335b8"
+],
+[
+8599027,
+"source_owned_data XSound.TXSoundManager.SoundInterface.type @0x8335f3"
+],
+[
+8599068,
+"source_owned_data XSound.TXSoundManager.ActiveManager.type @0x83361c"
+],
+[
+8599108,
+"source_owned_data XSound.TXSoundManager.Active.type @0x833644"
+],
+[
+8599141,
+"source_owned_data XSound.TXSoundManager.MaxChannels.type @0x833665"
+],
+[
+8599179,
+"source_owned_data XSound.TXSoundManager.MasterVolume.type @0x83368b"
+],
+[
+8599218,
+"source_owned_data XSound.TXSoundManager.Listener.type @0x8336b2"
+],
+[
+8599253,
+"source_owned_data XSound.TXSoundManager.Environment.type @0x8336d5"
+],
+[
+8599291,
+"source_owned_data XSound.TXSoundManager.OutputFrequency.type @0x8336fb"
+],
+[
+8599333,
+"source_owned_data XSound.TXSoundManager.UpdateFrequency.type @0x833725"
+],
+[
+8599375,
+"source_owned_data XSound.TXSoundManager.DistanceFactor.type @0x83374f"
+],
+[
+8599416,
+"source_owned_data XSound.TXSoundManager.RollOffFactor.type @0x833778"
+],
+[
+8599456,
+"source_owned_data XSound.TXSoundManager.DopplerFactor.type @0x8337a0"
+],
+[
+8599496,
+"source_owned_data XSound.TXSoundManager.HeightFactor.type @0x8337c8"
+],
+[
+8599535,
+"source_owned_data XSound.TXSoundManager.ScaleFactor.type @0x8337ef"
+],
+[
+8613094,
+"source_owned_data XProperty.TXMainProperty.CustomName.type @0x836ce6"
+],
+[
+8613131,
+"source_owned_data XProperty.TXMainProperty.RaceName.type @0x836d0b"
+],
+[
+8613166,
+"source_owned_data XProperty.TXMainProperty.BaseName.type @0x836d2e"
+],
+[
+8613201,
+"source_owned_data XProperty.TXMainProperty.PlayerID.type @0x836d51"
+],
+[
+8613236,
+"source_owned_data XProperty.TXMainProperty.PlayerName.type @0x836d74"
+],
+[
+8613273,
+"source_owned_data XProperty.TXMainProperty.Priority.type @0x836d99"
+],
+[
+8613308,
+"source_owned_data XProperty.TXMainProperty.PlayableObject.type @0x836dbc"
+],
+[
+8613349,
+"source_owned_data XProperty.TXMainProperty.StaticObject.type @0x836de5"
+],
+[
+8613388,
+"source_owned_data XProperty.TXMainProperty.TargetObject.type @0x836e0c"
+],
+[
+8613595,
+"source_owned_data XProperty.TXDebugProperty.DebugShowAxes.type @0x836edb"
+],
+[
+8613635,
+"source_owned_data XProperty.TXDebugProperty.DebugShowBoundingBox.type @0x836f03"
+],
+[
+8613856,
+"source_owned_data XProperty.TXDesignProperty.VisibleAtDesignTime.type @0x836fe0"
+],
+[
+8613902,
+"source_owned_data XProperty.TXDesignProperty.DesignPriority.type @0x83700e"
+],
+[
+8614140,
+"source_owned_data XProperty.TXStringProperty.CategorieName.type @0x8370fc"
+],
+[
+8614180,
+"source_owned_data XProperty.TXStringProperty.Description.type @0x837124"
+],
+[
+8614218,
+"source_owned_data XProperty.TXStringProperty.Classification.type @0x83714a"
+],
+[
+8614259,
+"source_owned_data XProperty.TXStringProperty.StringTag.type @0x837173"
+],
+[
+8614479,
+"source_owned_data XProperty.TXCollisionMaskProperty.Priority.type @0x83724f"
+],
+[
+8614514,
+"source_owned_data XProperty.TXCollisionMaskProperty.NullPriority.type @0x837272"
+],
+[
+8614553,
+"source_owned_data XProperty.TXCollisionMaskProperty.Rotate.type @0x837299"
+],
+[
+8614586,
+"source_owned_data XProperty.TXCollisionMaskProperty.ScaleFactor.type @0x8372ba"
+],
+[
+8614624,
+"source_owned_data XProperty.TXCollisionMaskProperty.Reflect.type @0x8372e0"
+],
+[
+8614658,
+"source_owned_data XProperty.TXCollisionMaskProperty.Mask.type @0x837302"
+],
+[
+8614689,
+"source_owned_data XProperty.TXCollisionMaskProperty.TransformMaskOptions.type @0x837321"
+],
+[
+8614736,
+"source_owned_data XProperty.TXCollisionMaskProperty.TransformChildrenMaskOptio @0x837350"
+],
+[
+8614791,
+"source_owned_data XProperty.TXCollisionMaskProperty.LayerOptions.type @0x837387"
+],
+[
+8614830,
+"source_owned_data XProperty.TXCollisionMaskProperty.Options.type @0x8373ae"
+],
+[
+8614864,
+"source_owned_data XProperty.TXCollisionMaskProperty.ChildrenOptions.type @0x8373d0"
+],
+[
+8614906,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestTypeOption.type @0x8373fa"
+],
+[
+8614947,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestPriorityOption.type @0x837423"
+],
+[
+8614992,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestClassificationUnitOpti @0x837450"
+],
+[
+8615047,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestClassificationUnitList @0x837487"
+],
+[
+8615100,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestBaseNameUnitOption.typ @0x8374bc"
+],
+[
+8615149,
+"source_owned_data XProperty.TXCollisionMaskProperty.TestBaseNameUnitList.type @0x8374ed"
+],
+[
+8615619,
+"source_owned_data XProperty.TXActorProperty.LODActorName.type @0x8376c3"
+],
+[
+8615658,
+"source_owned_data XProperty.TXActorProperty.RandomMeshName.type @0x8376ea"
+],
+[
+8615699,
+"source_owned_data XProperty.TXActorProperty.UseParentTLFToPosition.type @0x837713"
+],
+[
+8615748,
+"source_owned_data XProperty.TXActorProperty.DefaultMeshName.type @0x837744"
+],
+[
+8615790,
+"source_owned_data XProperty.TXActorProperty.CountUseableMeshes.type @0x83776e"
+],
+[
+8616162,
+"source_owned_data XProperty.TXMaterialProperty.MeshMaterialsCount.type @0x8378e2"
+],
+[
+8616458,
+"source_owned_data XProperty.TXStateMachineProperty.Active.type @0x837a0a"
+],
+[
+8616491,
+"source_owned_data XProperty.TXStateMachineProperty.StateMachine.type @0x837a2b"
+],
+[
+8616530,
+"source_owned_data XProperty.TXStateMachineProperty.InitStateName.type @0x837a52"
+],
+[
+8616570,
+"source_owned_data XProperty.TXStateMachineProperty.DestroyStateName.type @0x837a7a"
+],
+[
+8616613,
+"source_owned_data XProperty.TXStateMachineProperty.DesignInitStateName.type @0x837aa5"
+],
+[
+8616659,
+"source_owned_data XProperty.TXStateMachineProperty.ProgressOption.type @0x837ad3"
+],
+[
+8616700,
+"source_owned_data XProperty.TXStateMachineProperty.ProgressChildOption.type @0x837afc"
+],
+[
+8616746,
+"source_owned_data XProperty.TXStateMachineProperty.Interval.type @0x837b2a"
+],
+[
+8616781,
+"source_owned_data XProperty.TXStateMachineProperty.BeforeSaveStateName.type @0x837b4d"
+],
+[
+8616827,
+"source_owned_data XProperty.TXStateMachineProperty.BeforeSaveStateIndex.type @0x837b7b"
+],
+[
+8616874,
+"source_owned_data XProperty.TXStateMachineProperty.AfterLoadStateName.type @0x837baa"
+],
+[
+8616919,
+"source_owned_data XProperty.TXStateMachineProperty.AfterLoadStateIndex.type @0x837bd7"
+],
+[
+8616965,
+"source_owned_data XProperty.TXStateMachineProperty.InLoadStateName.type @0x837c05"
+],
+[
+8617007,
+"source_owned_data XProperty.TXStateMachineProperty.InLoadStateIndex.type @0x837c2f"
+],
+[
+8617050,
+"source_owned_data XProperty.TXStateMachineProperty.TagChangedStateName.type @0x837c5a"
+],
+[
+8617096,
+"source_owned_data XProperty.TXStateMachineProperty.TagChangedStateIndex.type @0x837c88"
+],
+[
+8617679,
+"source_owned_data XProperty.TXSoundProperty.SoundLibraryName.type @0x837ecf"
+],
+[
+8617722,
+"source_owned_data XProperty.TXSoundProperty.SoundSourceName.type @0x837efa"
+],
+[
+8617764,
+"source_owned_data XProperty.TXSoundProperty.SoundRadius.type @0x837f24"
+],
+[
+8617802,
+"source_owned_data XProperty.TXSoundProperty.SoundVolume.type @0x837f4a"
+],
+[
+8618053,
+"source_owned_data XProperty.TXPFXProperty.LibSourceID.type @0x838045"
+],
+[
+8618091,
+"source_owned_data XProperty.TXPFXProperty.LibSourceName.type @0x83806b"
+],
+[
+8618131,
+"source_owned_data XProperty.TXPFXProperty.LibManagerName.type @0x838093"
+],
+[
+8618172,
+"source_owned_data XProperty.TXPFXProperty.BehaviourClass.type @0x8380bc"
+],
+[
+8618213,
+"source_owned_data XProperty.TXPFXProperty.BehaviourStruct.type @0x8380e5"
+],
+[
+8618255,
+"source_owned_data XProperty.TXPFXProperty.EffectClass.type @0x83810f"
+],
+[
+8618293,
+"source_owned_data XProperty.TXPFXProperty.EffectStruct.type @0x838135"
+],
+[
+8618332,
+"source_owned_data XProperty.TXPFXProperty.BehavioursStored.type @0x83815c"
+],
+[
+8618375,
+"source_owned_data XProperty.TXPFXProperty.EffectsStored.type @0x838187"
+],
+[
+8618415,
+"source_owned_data XProperty.TXPFXProperty.Effects.type @0x8381af"
+],
+[
+8618449,
+"source_owned_data XProperty.TXPFXProperty.Behaviours.type @0x8381d1"
+],
+[
+8618486,
+"source_owned_data XProperty.TXPFXProperty.RunProg.type @0x8381f6"
+],
+[
+8618520,
+"source_owned_data XProperty.TXPFXProperty.RunCode.type @0x838218"
+],
+[
+8618776,
+"source_owned_data XProperty.TXFrameAnimationProperty.DefaultFrameAnimationName @0x838318"
+],
+[
+8618828,
+"source_owned_data XProperty.TXFrameAnimationProperty.DefaultFrameAnimationMode @0x83834c"
+],
+[
+8618880,
+"source_owned_data XProperty.TXFrameAnimationProperty.FrameAnimationSynchronize @0x838380"
+],
+[
+8618938,
+"source_owned_data XProperty.TXFrameAnimationProperty.FrameAnimationSwitchChild @0x8383ba"
+],
+[
+8618993,
+"source_owned_data XProperty.TXFrameAnimationProperty.DefaultFrameAnimationCycl @0x8383f1"
+],
+[
+8619047,
+"source_owned_data XProperty.TXFrameAnimationProperty.FrameAnimationCyclesLibNa @0x838427"
+],
+[
+8619101,
+"source_owned_data XProperty.TXFrameAnimationProperty.RandomOffsetFrameAnimatio @0x83845d"
+],
+[
+8619160,
+"source_owned_data XProperty.TXFrameAnimationProperty.RandomOffsetFrameAnimatio @0x838498"
+],
+[
+8619750,
+"source_owned_data XProperty.TXDispersitionProperty.RandomDispersition.type @0x8386e6"
+],
+[
+8619795,
+"source_owned_data XProperty.TXDispersitionProperty.DefaultDispersition.type @0x838713"
+],
+[
+8619841,
+"source_owned_data XProperty.TXDispersitionProperty.MaxDispersition.type @0x838741"
+],
+[
+8620546,
+"source_owned_data XProperty.TXAutoChildrenProperty.MeshList.type @0x838a02"
+],
+[
+8620581,
+"source_owned_data XProperty.TXAutoChildrenProperty.Custom.type @0x838a25"
+],
+[
+8620819,
+"source_owned_data XProperty.TXSelectionProperty.SelectionOption.type @0x838b13"
+],
+[
+8620861,
+"source_owned_data XProperty.TXSelectionProperty.SelectionSize.type @0x838b3d"
+],
+[
+8620901,
+"source_owned_data XProperty.TXSelectionProperty.SelectionOffsetY.type @0x838b65"
+],
+[
+8620944,
+"source_owned_data XProperty.TXSelectionProperty.SelectionAutoScale.type @0x838b90"
+],
+[
+8620989,
+"source_owned_data XProperty.TXSelectionProperty.SelectionTerrainCollide.type @0x838bbd"
+],
+[
+8621039,
+"source_owned_data XProperty.TXSelectionProperty.SelectionWidth.type @0x838bef"
+],
+[
+8621080,
+"source_owned_data XProperty.TXSelectionProperty.SelectionColor.type @0x838c18"
+],
+[
+8621121,
+"source_owned_data XProperty.TXSelectionProperty.MaterialName.type @0x838c41"
+],
+[
+8621160,
+"source_owned_data XProperty.TXSelectionProperty.MaterialLibraryName.type @0x838c68"
+],
+[
+8621206,
+"source_owned_data XProperty.TXSelectionProperty.Material.type @0x838c96"
+],
+[
+8621431,
+"source_owned_data XProperty.TXDecalProperty.RandomDecal.type @0x838d77"
+],
+[
+8621469,
+"source_owned_data XProperty.TXDecalProperty.DefaultDecalName.type @0x838d9d"
+],
+[
+8621512,
+"source_owned_data XProperty.TXDecalProperty.AutoDestroyDecal.type @0x838dc8"
+],
+[
+8621555,
+"source_owned_data XProperty.TXDecalProperty.DecalLibraryNames.type @0x838df3"
+],
+[
+8621766,
+"source_owned_data XProperty.TXCmdsProperty.Cmds.type @0x838ec6"
+],
+[
+8621872,
+"source_owned_data TXProperties.Destroy = GB00846280.TX.Destroy (declared) @0x838f30"
+],
+[
+8621932,
+"source_owned_data XProperty.TXProperties.Owner.type @0x838f6c"
+],
+[
+8621964,
+"source_owned_data XProperty.TXProperties.MainProperty.type @0x838f8c"
+],
+[
+8622003,
+"source_owned_data XProperty.TXProperties.DebugProperty.type @0x838fb3"
+],
+[
+8622043,
+"source_owned_data XProperty.TXProperties.DesignProperty.type @0x838fdb"
+],
+[
+8622084,
+"source_owned_data XProperty.TXProperties.StringProperty.type @0x839004"
+],
+[
+8622125,
+"source_owned_data XProperty.TXProperties.CollisionMaskProperty.type @0x83902d"
+],
+[
+8622173,
+"source_owned_data XProperty.TXProperties.CollisionMeshProperty.type @0x83905d"
+],
+[
+8622221,
+"source_owned_data XProperty.TXProperties.ActorProperty.type @0x83908d"
+],
+[
+8622261,
+"source_owned_data XProperty.TXProperties.MaterialProperty.type @0x8390b5"
+],
+[
+8622304,
+"source_owned_data XProperty.TXProperties.StateMachineProperty.type @0x8390e0"
+],
+[
+8622351,
+"source_owned_data XProperty.TXProperties.MoveProperty.type @0x83910f"
+],
+[
+8622390,
+"source_owned_data XProperty.TXProperties.RotateProperty.type @0x839136"
+],
+[
+8622431,
+"source_owned_data XProperty.TXProperties.SoundProperty.type @0x83915f"
+],
+[
+8622471,
+"source_owned_data XProperty.TXProperties.PFXProperty.type @0x839187"
+],
+[
+8622509,
+"source_owned_data XProperty.TXProperties.FrameAnimationProperty.type @0x8391ad"
+],
+[
+8622558,
+"source_owned_data XProperty.TXProperties.ScaleProperty.type @0x8391de"
+],
+[
+8622598,
+"source_owned_data XProperty.TXProperties.DirectionUpProperty.type @0x839206"
+],
+[
+8622644,
+"source_owned_data XProperty.TXProperties.DispersitionProperty.type @0x839234"
+],
+[
+8622691,
+"source_owned_data XProperty.TXProperties.OffsetProperty.type @0x839263"
+],
+[
+8622732,
+"source_owned_data XProperty.TXProperties.AutoChildrenProperty.type @0x83928c"
+],
+[
+8622779,
+"source_owned_data XProperty.TXProperties.SelectionProperty.type @0x8392bb"
+],
+[
+8622823,
+"source_owned_data XProperty.TXProperties.DecalProperty.type @0x8392e7"
+],
+[
+8622863,
+"source_owned_data XProperty.TXProperties.CmdsProperty.type @0x83930f"
+],
+[
+8622902,
+"source_owned_data XProperty.TXProperties.StateMachineLibrary.type @0x839336"
+],
+[
+8690028,
+"source_owned_data TXCollisionMask.Destroy = GB0084A028.TX.Destroy (declared) @0x84996c"
+],
+[
+8690116,
+"source_owned_data XCollisionMask.TXCollisionMask.Width.type @0x8499c4"
+],
+[
+8690148,
+"source_owned_data XCollisionMask.TXCollisionMask.Height.type @0x8499e4"
+],
+[
+8690181,
+"source_owned_data XCollisionMask.TXCollisionMask.Reflect.type @0x849a05"
+],
+[
+8690215,
+"source_owned_data XCollisionMask.TXCollisionMask.OnChange.type @0x849a27"
+],
+[
+8690324,
+"source_owned_data TXCollisionInterface.Destroy = GB0084A448.TX.Destroy (declar @0x849a94"
+],
+[
+8690405,
+"source_owned_data XCollisionMask.TXCollisionInterface.World.type @0x849ae5"
+],
+[
+8690437,
+"source_owned_data XCollisionMask.TXCollisionInterface.Mask.type @0x849b05"
+],
+[
+8690468,
+"source_owned_data XCollisionMask.TXCollisionInterface.Path.type @0x849b24"
+],
+[
+8690499,
+"source_owned_data XCollisionMask.TXCollisionInterface.GameObject.type @0x849b43"
+],
+[
+8690536,
+"source_owned_data XCollisionMask.TXCollisionInterface.Priority.type @0x849b68"
+],
+[
+8690571,
+"source_owned_data XCollisionMask.TXCollisionInterface.NullPriority.type @0x849b8b"
+],
+[
+8690610,
+"source_owned_data XCollisionMask.TXCollisionInterface.Rotate.type @0x849bb2"
+],
+[
+8690643,
+"source_owned_data XCollisionMask.TXCollisionInterface.ScaleFactor.type @0x849bd3"
+],
+[
+8690681,
+"source_owned_data XCollisionMask.TXCollisionInterface.TransformMaskOptions.typ @0x849bf9"
+],
+[
+8690728,
+"source_owned_data XCollisionMask.TXCollisionInterface.LayerOptions.type @0x849c28"
+],
+[
+8690767,
+"source_owned_data XCollisionMask.TXCollisionInterface.Options.type @0x849c4f"
+],
+[
+8690801,
+"source_owned_data XCollisionMask.TXCollisionInterface.TestTypeOption.type @0x849c71"
+],
+[
+8690842,
+"source_owned_data XCollisionMask.TXCollisionInterface.TestPriorityOption.type @0x849c9a"
+],
+[
+8690887,
+"source_owned_data XCollisionMask.TXCollisionInterface.TestUnitOption.type @0x849cc7"
+],
+[
+8690928,
+"source_owned_data XCollisionMask.TXCollisionInterface.IsStanding.type @0x849cf0"
+],
+[
+8690965,
+"source_owned_data XCollisionMask.TXCollisionInterface.Failed.type @0x849d15"
+],
+[
+8690998,
+"source_owned_data XCollisionMask.TXCollisionInterface.OnFailed.type @0x849d36"
+],
+[
+8709592,
+"source_owned_data TXCliffBlockSet.Destroy = GB0084FE4C.TX.Destroy (declared) @0x84e5d8"
+],
+[
+8709728,
+"source_owned_data XCliff.TXCliffBlockSet.CliffBlockSetName.type @0x84e660"
+],
+[
+8709772,
+"source_owned_data XCliff.TXCliffBlockSet.CurrentLibMatName.type @0x84e68c"
+],
+[
+8709816,
+"source_owned_data XCliff.TXCliffBlockSet.SummerLibMatName.type @0x84e6b8"
+],
+[
+8709859,
+"source_owned_data XCliff.TXCliffBlockSet.AutumnLibMatName.type @0x84e6e3"
+],
+[
+8709902,
+"source_owned_data XCliff.TXCliffBlockSet.WinterLibMatName.type @0x84e70e"
+],
+[
+8709945,
+"source_owned_data XCliff.TXCliffBlockSet.SpringLibMatName.type @0x84e739"
+],
+[
+8709988,
+"source_owned_data XCliff.TXCliffBlockSet.CliffBlockSetLibrary.type @0x84e764"
+],
+[
+8710035,
+"source_owned_data XCliff.TXCliffBlockSet.MaterialLibrary.type @0x84e793"
+],
+[
+8710077,
+"source_owned_data XCliff.TXCliffBlockSet.Loaded.type @0x84e7bd"
+],
+[
+8710110,
+"source_owned_data XCliff.TXCliffBlockSet.BScale.type @0x84e7de"
+],
+[
+8710143,
+"source_owned_data XCliff.TXCliffBlockSet.CScale.type @0x84e7ff"
+],
+[
+8710176,
+"source_owned_data XCliff.TXCliffBlockSet.MarginX.type @0x84e820"
+],
+[
+8710210,
+"source_owned_data XCliff.TXCliffBlockSet.MarginY.type @0x84e842"
+],
+[
+8710244,
+"source_owned_data XCliff.TXCliffBlockSet.MarginZ.type @0x84e864"
+],
+[
+8710463,
+"source_owned_data XCliff.TXCliffBlockSetLibrary.SeasonSetLibrary.type @0x84e93f"
+],
+[
+8710506,
+"source_owned_data XCliff.TXCliffBlockSetLibrary.NULLCliffBlockSet.type @0x84e96a"
+],
+[
+8723004,
+"source_owned_data TXWaterManager.Destroy = GB00851F94.TX.Destroy (declared) @0x851a3c"
+],
+[
+8723136,
+"source_owned_data TXWaterItem.Destroy = GB00852F20.TX.Destroy (declared) @0x851ac0"
+],
+[
+8723276,
+"source_owned_data TXWaterCollection.Destroy = GB0085340C.TX.Destroy (declared) @0x851b4c"
+],
+[
+8748360,
+"source_owned_data TXDynamicUniforms.Destroy = GB00858E54.TX.Destroy (declared) @0x857d48"
+],
+[
+8748504,
+"source_owned_data TXShaderUniform.Destroy = GB0085923C.TX.Destroy (declared) @0x857dd8"
+],
+[
+8748616,
+"source_owned_data TXCustomShader.Destroy = GB00859A3C.TX.Destroy (declared) @0x857e48"
+],
+[
+8748725,
+"source_owned_data XLightShader.TXCustomShader.ProgramHandle.type @0x857eb5"
+],
+[
+8748765,
+"source_owned_data XLightShader.TXCustomShader.UniformsCount.type @0x857edd"
+],
+[
+8748805,
+"source_owned_data XLightShader.TXCustomShader.VertexProgram.type @0x857f05"
+],
+[
+8748845,
+"source_owned_data XLightShader.TXCustomShader.FragmentProgram.type @0x857f2d"
+],
+[
+8748887,
+"source_owned_data XLightShader.TXCustomShader.UsedTexLevels.type @0x857f57"
+],
+[
+8748927,
+"source_owned_data XLightShader.TXCustomShader.ShaderRegisters.type @0x857f7f"
+],
+[
+8748969,
+"source_owned_data XLightShader.TXCustomShader.VertexProgramFileName.type @0x857fa9"
+],
+[
+8749017,
+"source_owned_data XLightShader.TXCustomShader.FragmentProgramFileName.type @0x857fd9"
+],
+[
+8749067,
+"source_owned_data XLightShader.TXCustomShader.TangentSpace.type @0x85800b"
+],
+[
+8749106,
+"source_owned_data XLightShader.TXCustomShader.BoneMatrices.type @0x858032"
+],
+[
+8749145,
+"source_owned_data XLightShader.TXCustomShader.BoneMatricesCount.type @0x858059"
+],
+[
+8749189,
+"source_owned_data XLightShader.TXCustomShader.Decal.type @0x858085"
+],
+[
+8749221,
+"source_owned_data XLightShader.TXCustomShader.Applied.type @0x8580a5"
+],
+[
+8749255,
+"source_owned_data XLightShader.TXCustomShader.ULShadowColor.type @0x8580c7"
+],
+[
+8749295,
+"source_owned_data XLightShader.TXCustomShader.ULEyePos.type @0x8580ef"
+],
+[
+8749330,
+"source_owned_data XLightShader.TXCustomShader.ULCameraMVM.type @0x858112"
+],
+[
+8749368,
+"source_owned_data XLightShader.TXCustomShader.ULFogMode.type @0x858138"
+],
+[
+8749404,
+"source_owned_data XLightShader.TXCustomShader.ULShadowed.type @0x85815c"
+],
+[
+8749441,
+"source_owned_data XLightShader.TXCustomShader.ULTexShadow.type @0x858181"
+],
+[
+8749479,
+"source_owned_data XLightShader.TXCustomShader.ULVertexColor.type @0x8581a7"
+],
+[
+8749519,
+"source_owned_data XLightShader.TXCustomShader.ULNewTime.type @0x8581cf"
+],
+[
+8749555,
+"source_owned_data XLightShader.TXCustomShader.ULTexGen.type @0x8581f3"
+],
+[
+8749590,
+"source_owned_data XLightShader.TXCustomShader.ULShadowSize.type @0x858216"
+],
+[
+8749629,
+"source_owned_data XLightShader.TXCustomShader.ULPostProc.type @0x85823d"
+],
+[
+8749740,
+"source_owned_data TXCustomShaderLibrary.Destroy = GB0085A7D4.TX.Destroy (decla @0x8582ac"
+],
+[
+8764404,
+"source_owned_data TXPath.Destroy = GB0085BE98.TX.Destroy (declared) @0x85bbf4"
+],
+[
+8780124,
+"source_owned_data TXTrigger.Destroy = GB0085FEA4.TX.Destroy (declared) @0x85f95c"
+],
+[
+8791108,
+"source_owned_data TXStateMachineArgs.Destroy = GB00866184.TX.Destroy (declared @0x862444"
+],
+[
+8791204,
+"source_owned_data TXStateMachine.Destroy = GB008627B8.TX.Destroy (declared) @0x8624a4"
+],
+[
+8837569,
+"source_owned_data XAnimation.TXAnimationCycleItem.AnimationName.type @0x86d9c1"
+],
+[
+8837609,
+"source_owned_data XAnimation.TXAnimationCycleItem.NumberCycle.type @0x86d9e9"
+],
+[
+8837647,
+"source_owned_data XAnimation.TXAnimationCycleItem.AnimationIndex.type @0x86da0f"
+],
+[
+8837688,
+"source_owned_data XAnimation.TXAnimationCycleItem.Action.type @0x86da38"
+],
+[
+8837721,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointMoveStep.type @0x86da59"
+],
+[
+8837766,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointTurnStep.type @0x86da86"
+],
+[
+8837811,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointIdleName.type @0x86dab3"
+],
+[
+8837856,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointPreset.type @0x86dae0"
+],
+[
+8837899,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointPresetName.type @0x86db0b"
+],
+[
+8837946,
+"source_owned_data XAnimation.TXAnimationCycleItem.TrackPointMode.type @0x86db3a"
+],
+[
+8837987,
+"source_owned_data XAnimation.TXAnimationCycleItem.ExecuteStateName.type @0x86db63"
+],
+[
+8838030,
+"source_owned_data XAnimation.TXAnimationCycleItem.ExecuteStateIndex.type @0x86db8e"
+],
+[
+8838074,
+"source_owned_data XAnimation.TXAnimationCycleItem.OwnerCycles.type @0x86dbba"
+],
+[
+8838732,
+"source_owned_data TXAnimationController.Destroy = GB0086F5C4.TX.Destroy (decla @0x86de4c"
+],
+[
+8853916,
+"source_owned_data TXTrackPointPreset.Destroy = GB008720D8.TX.Destroy (declared @0x87199c"
+],
+[
+8854152,
+"source_owned_data TXTrackPointLibrary.Destroy = GB00872668.TX.Destroy (declare @0x871a88"
+],
+[
+8858292,
+"source_owned_data TXDateTimeManager.Destroy = GB00872D28.TX.Destroy (declared) @0x872ab4"
+],
+[
+8858384,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Enabled.type @0x872b10"
+],
+[
+8858418,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Year.type @0x872b32"
+],
+[
+8858449,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Month.type @0x872b51"
+],
+[
+8858481,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Day.type @0x872b71"
+],
+[
+8858511,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Hour.type @0x872b8f"
+],
+[
+8858542,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Minute.type @0x872bae"
+],
+[
+8858575,
+"source_owned_data XDateTimeManager.TXDateTimeManager.Second.type @0x872bcf"
+],
+[
+8858608,
+"source_owned_data XDateTimeManager.TXDateTimeManager.CurrentDateTime.type @0x872bf0"
+],
+[
+8858650,
+"source_owned_data XDateTimeManager.TXDateTimeManager.DeltaTime.type @0x872c1a"
+],
+[
+8858686,
+"source_owned_data XDateTimeManager.TXDateTimeManager.SpeedFactor.type @0x872c3e"
+],
+[
+8858724,
+"source_owned_data XDateTimeManager.TXDateTimeManager.NormalSpeedFactor.type @0x872c64"
+],
+[
+8858768,
+"source_owned_data XDateTimeManager.TXDateTimeManager.CurrentIntervalFactor.typ @0x872c90"
+],
+[
+8858816,
+"source_owned_data XDateTimeManager.TXDateTimeManager.FileName.type @0x872cc0"
+],
+[
+8885360,
+"source_owned_data TListSPTR.Destroy = GB008799E0.TX.Destroy (declared) @0x879470"
+],
+[
+8968316,
+"source_owned_data TDDSImage32.Destroy = GB0088E448.TX.Destroy (declared) @0x88d87c"
+],
+[
+8987392,
+"source_owned_data TOSWModLib.Destroy = GB00892A5C.TX.Destroy (declared) @0x892300"
+],
+[
+8987500,
+"source_owned_data TOSWModLibrary.Destroy = GB008934BC.TX.Destroy (declared) @0x89236c"
+],
+[
+8987676,
+"source_owned_data TOSWModDat.Destroy = GB00894490.TX.Destroy (declared) @0x89241c"
+],
+[
+8998672,
+"source_owned_data TReferParser.Destroy = C3OSWGraph.TReferParser.Destroy (decl @0x894f10"
+],
+[
+9033680,
+"installed_pascal TPersistentObject_Assign @0x89d7d0"
+],
+[
+9033735,
+"installed_pascal TPersistentObject_Assign @0x89d807"
+],
+[
+9034141,
+"installed_pascal TPersistentObject_SaveToStream @0x89d99d"
+],
+[
+9034177,
+"installed_pascal TPersistentObject_SaveToStream @0x89d9c1"
+],
+[
+9034256,
+"installed_pascal TPersistentObject_SaveToStream @0x89da10"
+],
+[
+9034285,
+"installed_pascal TPersistentObject_SaveToStream @0x89da2d"
+],
+[
+9034350,
+"installed_pascal TPersistentObject_LoadFromStream @0x89da6e"
+],
+[
+9034386,
+"installed_pascal TPersistentObject_LoadFromStream @0x89da92"
+],
+[
+9034497,
+"installed_pascal TPersistentObject_LoadFromStream @0x89db01"
+],
+[
+9034512,
+"installed_pascal TPersistentObject_LoadFromStream @0x89db10"
+],
+[
+9034545,
+"installed_pascal TPersistentObject_LoadFromStream @0x89db31"
+],
+[
+9034574,
+"installed_pascal TPersistentObject_LoadFromStream @0x89db4e"
+],
+[
+9034660,
+"installed_pascal TPersistentObject_SaveToFile @0x89dba4"
+],
+[
+9034691,
+"installed_pascal TPersistentObject_SaveToFile @0x89dbc3"
+],
+[
+9034764,
+"installed_pascal TPersistentObject_LoadFromFile @0x89dc0c"
+],
+[
+9034795,
+"installed_pascal TPersistentObject_LoadFromFile @0x89dc2b"
+],
+[
+9034860,
+"installed_pascal TPersistentObject_SaveToString @0x89dc6c"
+],
+[
+9034905,
+"installed_pascal TPersistentObject_SaveToString @0x89dc99"
+],
+[
+9034963,
+"installed_pascal TPersistentObject_LoadFromString @0x89dcd3"
+],
+[
+9034994,
+"installed_pascal TPersistentObject_LoadFromString @0x89dcf2"
+],
+[
+9038418,
+"installed_pascal TBinaryWriter_WriteListBegin @0x89ea52"
+],
+[
+9038438,
+"installed_pascal TBinaryWriter_WriteListEnd @0x89ea66"
+],
+[
+9045460,
+"source_owned_data TheFontsInfoManager.Destroy = SynTextDrawer.TheFontsInfoMana @0x8a05d4"
+],
+[
+9060232,
+"source_owned_data TSynInternalImage.Destroy = SynEditMiscClasses.TSynInternalI @0x8a3f88"
+],
+[
+9078336,
+"source_owned_data TMethodList.Destroy = SynEditKbdHandler.TMethodList.Destroy  @0x8a8640"
+],
+[
+9078424,
+"source_owned_data TSynEditKbdHandler.Destroy = SynEditKbdHandler.TSynEditKbdHa @0x8a8698"
+],
+[
+9080096,
+"source_owned_data TSynWordWrapPlugin.Destroy = SynEditWordWrap.TSynWordWrapPlu @0x8a8d20"
+],
+[
+9250040,
+"source_owned_data TXHardwareInfo.Destroy = GB008D2594.TX.Destroy (declared) @0x8d24f8"
+]
+]
+}

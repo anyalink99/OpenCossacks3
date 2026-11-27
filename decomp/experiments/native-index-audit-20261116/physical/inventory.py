@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    ownedrel = 'owned-field-relocations-20261128'
+    if any(r['source'].startswith('owned_field_relocations_28/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(ownedrel, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different owned-field relocation chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield ownedrel, adapter
+        return
     hdr28 = 'vmt-header-pointers-20261128'
     if any(r['source'].startswith('vmt_header_pointers_28/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(hdr28, read)
