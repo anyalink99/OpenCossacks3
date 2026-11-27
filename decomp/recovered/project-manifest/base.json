@@ -40325,6 +40325,7 @@
       "va": 4853762
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "baseline_sha256": "9c5e1c301122a9722daac0a9f7ac9a6812f873b32a91911c052456e5e320365b",
@@ -40470,6 +40471,13 @@
           "offset": 63241,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 63490,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -48705,6 +48713,7 @@
       "baseline_sha256": "80a13983212862f33028f1444a1cc4756493462ea4c3bea439c8bffe8ef5c9b1",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
+      "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -49791,7 +49800,7 @@
       "reassembled_bytes": 50167,
       "reassembled_instructions": 16744,
       "size": 65539,
-      "source": "vmt_header_pointers_28/chunk_004f1005.asm",
+      "source": "vmt_method_slots_28/chunk_004f1005.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -51120,7 +51129,7 @@
           "value": "0.0"
         }
       ],
-      "source_sha256": "86a927b0331583fd995d47b6ce07e40d4ffacdbd86beea7eefaa447c3fbf25ee",
+      "source_sha256": "14a704dbec68a9f7030aaeae7fc5424478e0a41c3d4d83de9245d2bd644db48a",
       "source_strings": [
         {
           "offset": 3503,
@@ -51207,6 +51216,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 29431,
+          "size": 10,
+          "text": " ",
+          "type": "AnsiString"
+        },
+        {
           "offset": 44735,
           "size": 24,
           "text": "boneMatrices[0]",
@@ -51216,6 +51231,7 @@
       "va": 5181445
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -53843,6 +53859,20 @@
         },
         {
           "fill": "code",
+          "next": "code",
+          "offset": 20185,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 20629,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
           "offset": 20767,
           "size": 1
         },
@@ -53911,6 +53941,20 @@
           "fill": "code",
           "offset": 22413,
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 22425,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24151,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -53995,6 +54039,20 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 27659,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 29325,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 29406,
           "prev": "code",
           "size": 2
@@ -54031,6 +54089,13 @@
           "offset": 29801,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 32610,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -55336,6 +55401,7 @@
       "va": 5246984
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -55824,6 +55890,13 @@
           "fill": "code",
           "next": "code",
           "offset": 1630,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 1742,
           "prev": "code",
           "size": 2
         },
@@ -61442,7 +61515,7 @@
       "reassembled_bytes": 52101,
       "reassembled_instructions": 18004,
       "size": 65538,
-      "source": "vmt_header_pointers_28/chunk_0053100d.asm",
+      "source": "vmt_method_slots_28/chunk_0053100d.asm",
       "source_alignment_fill": [
         {
           "fill": "zero",
@@ -62533,7 +62606,7 @@
           "va": 5498800
         }
       ],
-      "source_sha256": "675c0e0023c83750616f19bbdde8e0328f9f31d77f72148c9dbb569beb6a9125",
+      "source_sha256": "4f5b47641188d488cba4ed5dbb5673dda8bc4596ae36ea00750a8e60e5fa324e",
       "source_strings": [
         {
           "offset": 783,
@@ -66235,7 +66308,7 @@
       "reassembled_bytes": 38800,
       "reassembled_instructions": 13138,
       "size": 65537,
-      "source": "vmt_header_pointers_28/chunk_0055100f.asm",
+      "source": "vmt_method_slots_28/chunk_0055100f.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -67972,7 +68045,7 @@
           "value": "1.0"
         }
       ],
-      "source_sha256": "3f3a6266bb82ea83aa86c989a09feef82ebc0ae8b5ac0e14c4613d3017b48cc7",
+      "source_sha256": "f9c659e198820c0766893d666edb90ff97ca12b02d961de5a075d247df73a42a",
       "source_strings": [
         {
           "offset": 753,
@@ -83952,7 +84025,7 @@
       "reassembled_bytes": 36384,
       "reassembled_instructions": 12503,
       "size": 65536,
-      "source": "vmt_header_pointers_28/chunk_005b1012.asm",
+      "source": "vmt_method_slots_28/chunk_005b1012.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -85554,7 +85627,7 @@
           "value": "65535.0"
         }
       ],
-      "source_sha256": "d4f958745db559c039ae81745233f47a7799c787c13ff0b6ec8cb1bd0bbeb3fb",
+      "source_sha256": "654736feb284a3a20bfa9df2d4c9d26c15172a74b16a8ffcdcffdd1ae0ddb93c",
       "source_strings": [
         {
           "offset": 334,
@@ -86508,6 +86581,7 @@
       "va": 6033426
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -87996,6 +88070,13 @@
           "offset": 20537,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 20855,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -98555,6 +98636,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "6fa911999a76cd8c350d61160dfe256c03aa09b0c3fccd9ae84fdb921bedc71d",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -102941,6 +103023,18 @@
           "type": "AnsiString"
         },
         {
+          "offset": 26733,
+          "size": 76,
+          "text": "\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26809,
+          "size": 24,
+          "text": "DisableNXShowUI",
+          "type": "AnsiString"
+        },
+        {
           "offset": 50821,
           "size": 28,
           "text": "pi=3.14159265358979",
@@ -103178,6 +103272,7 @@
       "va": 6295575
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -103495,6 +103590,13 @@
           "offset": 14166,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 14515,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -137420,6 +137522,7 @@
       "va": 7016477
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -139712,6 +139815,20 @@
           "fill": "code",
           "offset": 16442,
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 16584,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 16805,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -151272,6 +151389,7 @@
       "va": 7147549
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "baseline_sha256": "9da1ca13cdda679ffefb44859f465ae40cafbb706e9239c3c2e4bb4d747d014a",
@@ -151844,6 +151962,13 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 44302,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 44591,
           "prev": "code",
           "size": 2
@@ -151996,6 +152121,7 @@
       "va": 7213087
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
@@ -152010,6 +152136,13 @@
       "size": 65536,
       "source": "vmt_header_pointers_28/chunk_006f101f.asm",
       "source_alignment_fill": [
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 12604,
+          "prev": "code",
+          "size": 1
+        },
         {
           "fill": "code",
           "next": "code",
@@ -152035,6 +152168,20 @@
           "fill": "code",
           "next": "code",
           "offset": 31130,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 31202,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 31630,
           "prev": "code",
           "size": 3
         },
@@ -152120,6 +152267,13 @@
           "next": "string",
           "offset": 32570,
           "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 32662,
+          "prev": "code",
           "size": 3
         },
         {
@@ -152433,6 +152587,13 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 36283,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 36476,
           "prev": "code",
           "size": 1
@@ -152490,6 +152651,27 @@
           "fill": "code",
           "next": "code",
           "offset": 37303,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 37359,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 37527,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 37791,
           "prev": "code",
           "size": 2
         },
@@ -172108,6 +172290,7 @@
       "va": 7737381
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -172918,6 +173101,13 @@
           "fill": "code",
           "offset": 33609,
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 33732,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -178670,6 +178860,7 @@
       "va": 7999526
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "baseline_sha256": "07edef74b0a5d733ad098a612c2c9e1791001077fae8747c5c9ca522cc031e7b",
@@ -179114,6 +179305,27 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 3876,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 3885,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 7193,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 8168,
           "prev": "code",
           "size": 2
@@ -179177,6 +179389,20 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 17403,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 17416,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 18897,
           "prev": "code",
           "size": 1
@@ -179194,6 +179420,34 @@
           "offset": 21973,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 52968,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 52977,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 53035,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 53048,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -184457,7 +184711,7 @@
       "reassembled_bytes": 38863,
       "reassembled_instructions": 12188,
       "size": 65538,
-      "source": "vmt_header_pointers_28/chunk_007e102b.asm",
+      "source": "vmt_method_slots_28/chunk_007e102b.asm",
       "source_alignment_fill": [
         {
           "fill": "zero",
@@ -185987,7 +186241,7 @@
           "value": "cdccccccccccccccfebf"
         }
       ],
-      "source_sha256": "ab90434b0b95de2675fbd16ac5bdc4264c2e57354d9dbc3e2ac0279fc8955914",
+      "source_sha256": "d70f43fa3a85ba1f63fe72738efc568387cf55d4fe80e92a541cfc7b5a6c0693",
       "source_strings": [
         {
           "offset": 15205,
@@ -186077,6 +186331,7 @@
       "va": 8261675
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -186088,6 +186343,7 @@
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
+      "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -186255,7 +186511,7 @@
       "reassembled_bytes": 14052,
       "reassembled_instructions": 4549,
       "size": 65536,
-      "source": "vmt_header_pointers_28/chunk_007f102d.asm",
+      "source": "vmt_method_slots_28/chunk_007f102d.asm",
       "source_alignment_fill": [
         {
           "fill": "zero",
@@ -186426,6 +186682,146 @@
           "fill": "zero",
           "offset": 5318,
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6452,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6478,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6498,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6516,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6562,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6584,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6608,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6632,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6722,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6752,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6782,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6812,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6845,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6874,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6905,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6936,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6970,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7032,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7065,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7161,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -188508,6 +188904,20 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 29392,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 29578,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 29594,
           "prev": "code",
           "size": 1
@@ -188636,6 +189046,13 @@
           "offset": 32760,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 35613,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -190714,7 +191131,7 @@
           "value": "ae47e17a14ae4781ff3f"
         }
       ],
-      "source_sha256": "8b3cc4a1fde4cd8024b092912f29671262f74dfe0a3c469de4cf39361d2613dd",
+      "source_sha256": "a83b2819b9bfa2f26c6e1fd346f5743833ad3745613326fc8fd77c6c1be60496",
       "source_strings": [
         {
           "offset": 2431,
@@ -190942,6 +191359,168 @@
           "offset": 5379,
           "size": 28,
           "text": "AxisAlignedToCamera",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6435,
+          "size": 17,
+          "text": "Interval",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6455,
+          "size": 23,
+          "text": "AnimationIndex",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6479,
+          "size": 19,
+          "text": "PixelRatio",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6499,
+          "size": 17,
+          "text": "Rotation",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6519,
+          "size": 20,
+          "text": "AnimIndOnly",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6539,
+          "size": 23,
+          "text": "AnimStartFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6563,
+          "size": 21,
+          "text": "AnimEndFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6587,
+          "size": 21,
+          "text": "AxisAlignedX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6611,
+          "size": 21,
+          "text": "AxisAlignedY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6635,
+          "size": 28,
+          "text": "AxisAlignedToCamDir",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6663,
+          "size": 28,
+          "text": "AxisAlignedToCamEul",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6691,
+          "size": 31,
+          "text": "AnimationsCurrentFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6723,
+          "size": 29,
+          "text": "AnimationsStartFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6755,
+          "size": 27,
+          "text": "AnimationsEndFrame",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6783,
+          "size": 29,
+          "text": "AnimationsFrameWidth",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6815,
+          "size": 30,
+          "text": "AnimationsFrameHeight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6847,
+          "size": 27,
+          "text": "AnimationsInterval",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6875,
+          "size": 30,
+          "text": "AnimationsMarginsLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6907,
+          "size": 29,
+          "text": "AnimationsMarginsTop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6939,
+          "size": 31,
+          "text": "AnimationsMarginsRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6971,
+          "size": 32,
+          "text": "AnimationsMarginsBottom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7003,
+          "size": 29,
+          "text": "AnimationsImageWidth",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7035,
+          "size": 30,
+          "text": "AnimationsImageHeight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7067,
+          "size": 32,
+          "text": "AnimationsFramesOffsetX",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7099,
+          "size": 32,
+          "text": "AnimationsFramesOffsetY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7131,
+          "size": 30,
+          "text": "AnimationsFramesWidth",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 7163,
+          "size": 31,
+          "text": "AnimationsFramesHeight",
           "type": "AnsiString"
         },
         {
@@ -195364,6 +195943,7 @@
       "va": 8327213
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -195378,6 +195958,7 @@
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
+      "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -195840,7 +196421,7 @@
       "reassembled_bytes": 40295,
       "reassembled_instructions": 12978,
       "size": 65537,
-      "source": "vmt_header_pointers_28/chunk_0080102d.asm",
+      "source": "vmt_method_slots_28/chunk_0080102d.asm",
       "source_alignment_fill": [
         {
           "fill": "zero",
@@ -196177,6 +196758,13 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 10360,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 10505,
           "prev": "code",
           "size": 2
@@ -196399,6 +196987,27 @@
           "offset": 13446,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13625,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13644,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13665,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -197411,6 +198020,13 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 37562,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 41401,
           "prev": "code",
           "size": 2
@@ -197915,7 +198531,7 @@
           "value": "2.0"
         }
       ],
-      "source_sha256": "4f267bc927fcd54df5f45148cea78535499b6e36b12a6ea79853972a97a5ffae",
+      "source_sha256": "de18fe1d4ffb800e48eb6832612812008bb74f7b8035a476e9eb0e6060414cec",
       "source_strings": [
         {
           "offset": 27,
@@ -198401,6 +199017,24 @@
           "offset": 13447,
           "size": 16,
           "text": "Diffuse",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13627,
+          "size": 17,
+          "text": "Position",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13647,
+          "size": 18,
+          "text": "Direction",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13667,
+          "size": 11,
+          "text": "Up",
           "type": "AnsiString"
         },
         {
@@ -199259,6 +199893,7 @@
       "va": 8392749
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
@@ -201089,9 +201724,23 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 6055,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 6883,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 9121,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -201187,9 +201836,37 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 30459,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 30472,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 30643,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 30701,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 30709,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -201229,9 +201906,30 @@
         {
           "fill": "code",
           "next": "code",
+          "offset": 40040,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
           "offset": 42749,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 43251,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 43279,
+          "prev": "code",
+          "size": 3
         },
         {
           "fill": "code",
@@ -201279,6 +201977,34 @@
           "fill": "code",
           "next": "code",
           "offset": 55229,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 55844,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 55863,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 55872,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 55881,
           "prev": "code",
           "size": 1
         },
@@ -201414,6 +202140,20 @@
           "offset": 58811,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 60308,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 60317,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -207465,6 +208205,7 @@
       "va": 8589358
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -209382,12 +210123,138 @@
         },
         {
           "fill": "code",
+          "next": "code",
+          "offset": 23987,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24043,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24163,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24219,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24419,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24475,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24507,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24563,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24595,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24651,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24683,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24739,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
           "offset": 24883,
           "size": 3
         },
         {
           "fill": "code",
           "offset": 24915,
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 24947,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 25003,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 25035,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 25091,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 25123,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 25179,
+          "prev": "code",
           "size": 3
         },
         {
@@ -211744,6 +212611,7 @@
       "va": 8654894
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -214077,6 +214945,13 @@
           "offset": 38817,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 38912,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -225369,6 +226244,7 @@
       "va": 8851506
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -226349,7 +227225,7 @@
       "reassembled_bytes": 32578,
       "reassembled_instructions": 11200,
       "size": 65536,
-      "source": "vmt_header_pointers_28/chunk_00881032.asm",
+      "source": "vmt_method_slots_28/chunk_00881032.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -227603,6 +228479,13 @@
           "offset": 33868,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 34179,
+          "prev": "code",
+          "size": 3
         },
         {
           "fill": "code",
@@ -228948,7 +229831,7 @@
           "value": "Coordinates"
         }
       ],
-      "source_sha256": "b4d6194bc5f50eebb096862ee0d517b09caf123e77a307bd083876f8397aec99",
+      "source_sha256": "bc103165b5f43111ec7b6739dc58891e08a7b023158a73ccbe7defa25aace784",
       "source_strings": [
         {
           "offset": 9658,
@@ -242373,6 +243256,7 @@
       "va": 9113651
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
@@ -243904,6 +244788,20 @@
           "offset": 61373,
           "prev": "string",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 61435,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 61770,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
@@ -249640,6 +250538,7 @@
       "va": 9244724
     },
     {
+      "alignment_fill10_proof": "linker-alignment-fill-10-20261128",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -249652,6 +250551,7 @@
       "baseline_sha256": "d49a616e1a503420cc7740c5c2ad0c28805c3ca2cd29ab6539b1de2dab3bbaec",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
+      "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -251007,6 +251907,188 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 44527,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44569,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44582,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44594,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44622,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44638,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44655,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44673,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44694,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44711,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44725,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44741,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44759,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44778,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44795,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44810,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44825,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44861,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44886,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44931,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44998,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45014,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45038,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45061,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45075,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45103,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 46265,
           "prev": "code",
           "size": 3
@@ -252345,6 +253427,222 @@
           "offset": 41372,
           "size": 22,
           "text": "hardware.info",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44528,
+          "size": 18,
+          "text": "ScrollBox",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44556,
+          "size": 13,
+          "text": "Name",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44572,
+          "size": 10,
+          "text": "_",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44584,
+          "size": 10,
+          "text": ".",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44596,
+          "size": 12,
+          "text": "Gui",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44608,
+          "size": 14,
+          "text": "Class",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44624,
+          "size": 14,
+          "text": "label",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44640,
+          "size": 15,
+          "text": "Tahoma",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44656,
+          "size": 17,
+          "text": "bevelbox",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44676,
+          "size": 18,
+          "text": "bevelline",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44696,
+          "size": 15,
+          "text": "button",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44712,
+          "size": 13,
+          "text": "edit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44728,
+          "size": 13,
+          "text": "list",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44744,
+          "size": 15,
+          "text": "slider",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44760,
+          "size": 18,
+          "text": "screenres",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44780,
+          "size": 15,
+          "text": "Height",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44796,
+          "size": 14,
+          "text": "Width",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44812,
+          "size": 13,
+          "text": "Left",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44828,
+          "size": 12,
+          "text": "Top",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44840,
+          "size": 21,
+          "text": "LabelCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44864,
+          "size": 22,
+          "text": "ButtonCaption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44888,
+          "size": 19,
+          "text": "values.max",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44912,
+          "size": 19,
+          "text": "values.min",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44932,
+          "size": 16,
+          "text": "Caption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44948,
+          "size": 16,
+          "text": "caption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44964,
+          "size": 16,
+          "text": "_scrres",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 44980,
+          "size": 18,
+          "text": "Frequency",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45000,
+          "size": 14,
+          "text": "Index",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45016,
+          "size": 12,
+          "text": " x ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45028,
+          "size": 10,
+          "text": " ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45040,
+          "size": 21,
+          "text": "MaxFrequency",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45064,
+          "size": 11,
+          "text": "HZ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45076,
+          "size": 12,
+          "text": "WS ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45088,
+          "size": 15,
+          "text": "Values",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45104,
+          "size": 12,
+          "text": "key",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 45116,
+          "size": 14,
+          "text": "value",
           "type": "AnsiString"
         },
         {
@@ -255084,8 +256382,8 @@
       "relocations4_proof": "pascal-operand-relocations-4-20261126",
       "relocations5_proof": "pascal-operand-relocations-5-20261126",
       "size": 248320,
-      "source": "owned_field_relocations_28/chunk_0090f000.asm",
-      "source_sha256": "548d1b429294c88745af080324bf09da2ab01aeed0f091c3e97b090e1ce25da4",
+      "source": "pascal_operand_relocations_28/chunk_0090f000.asm",
+      "source_sha256": "b9de2039d2385ac69c2c83ab8ee927cf4d631244735a90da4dd83816109fb7ee",
       "va": 9498624
     },
     {
