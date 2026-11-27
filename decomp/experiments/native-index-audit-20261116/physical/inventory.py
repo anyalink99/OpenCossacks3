@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    alignzero = 'data-alignment-zero-fill-20261127'
+    if any(r['source'].startswith('data_alignment_zero_27/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(alignzero, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different zero alignment source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield alignzero, adapter
+        return
     align9 = 'linker-alignment-fill-9-20261127'
     if any(r.get('alignment_fill9_proof') == align9 for r in manifest['chunks']):
         adapter = load_storage_adapter(align9, read)
