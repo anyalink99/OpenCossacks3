@@ -7,6 +7,8 @@ the first failing step, often after 15 minutes. This runs the route's cheap step
 (warm) tree in a few minutes, in the route's own order, so a missing artifact or an unclassifiable
 input shows up before the window is claimed:
 
+  0. every link-proof profile in the layers is one an installed layer at BASE already carries
+     (tools/d7_lifter/installed_profiles.py): the whole-image installer has no replay for a new one;
   1. canonical input audit of every game-template layer (tools/d7_lifter/audit_inputs.py);
   2. the route's data checks (`batch.json` data_checks), which also write the physical inventory;
   3. physical numerator == `batch.json` source_bytes;
@@ -56,6 +58,13 @@ def main(route, cache=None):
     batch = json.loads((route / 'batch.json').read_bytes())
     base, output = route_constants(route / 'runner.py')
     step('project materialize', 'tools/project_manifest.py', 'materialize')
+    print('-- installed profiles', flush=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from installed_profiles import new_profiles
+    fresh = new_profiles(base)
+    if fresh:
+        raise SystemExit('precheck failed: link-proof profiles without an installed replay at BASE: '
+                         + '; '.join(f'{k} ({", ".join(v)})' for k, v in sorted(fresh.items())))
     step('input audit', 'tools/d7_lifter/audit_inputs.py')
     for check in batch['data_checks']:
         step('data ' + Path(check).name, check)

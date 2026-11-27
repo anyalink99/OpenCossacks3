@@ -28,6 +28,12 @@ _long = [hex(g['va']) for g in items
 if _long:
     raise SystemExit('pack: source lines over 1023 characters (wrap them at spaces outside strings): ' + ', '.join(sorted(set(_long))))
 _profiles = {g.get('profile') for g in items}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from installed_profiles import installed as _installed
+_uninstallable = sorted(p for p in _profiles - {None} if p not in _installed() and p != 'd7-large-body-bounds-v1')
+if _uninstallable:
+    # the whole-image installer has no replay for these: the round would fail late in the full EXE build
+    raise SystemExit('pack: no installed replay for proof profile(s) ' + ', '.join(_uninstallable) + ' (see installed_profiles.py)')
 if len(_profiles) > 1:
     raise SystemExit('pack: rows with a proof profile (try/except) need a round of their own: ' + repr(sorted(map(str, _profiles))))
 E = ROOT / f'decomp/experiments/game-template-bodies-{rnd}-{DATE}'
