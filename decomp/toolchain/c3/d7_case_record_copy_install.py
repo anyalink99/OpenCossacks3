@@ -6,19 +6,24 @@ profile has no replay there: the fixed-slot installer hands unknown profiles to 
 (`nested_profile_version_changed`). This head keeps the whole chain unchanged and adds one dedicated-layer extension,
 the accepted pattern of d7_regexpr_switch_install: the generic dedicated-layer installer of d7_switch_install,
 specialized with this profile and the profile's own replay (d7_case_record_copy, the SHA-pinned d7_case_link source with
-only the three copy encodings admitted). Layers with such rows must hold only rows of this profile, MAP-owned; every
+only the three copy encodings admitted), and likewise for d7-guarded-dense-case-copy-cmc-v1 (d7_case_cmc: the same
+profile with `cmc` also admitted). Layers with such rows must hold only rows of this profile, MAP-owned; every
 other layer is installed by the unchanged chain.
 """
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
+import d7_case_cmc
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
 _extend = specialize(switch_installer.extend_builder, PROFILE=PROFILE, replay=replay)
+# the same dedicated-layer installer for the record-copy case profile with `cmc` admitted (d7_case_cmc)
+_extend_cmc = specialize(switch_installer.extend_builder, PROFILE=d7_case_cmc.PROFILE, replay=d7_case_cmc.replay)
+PROFILES = (PROFILE, d7_case_cmc.PROFILE)
 
 
 def extend_builder(builder, compile_fn):
-    return _extend(previous.extend_builder(builder, compile_fn), compile_fn)
+    return _extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn)
 
 
 mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)

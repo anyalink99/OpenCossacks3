@@ -310,7 +310,12 @@ def case_prove(g,at,va,up):
         # inline record copies (movsd/rep movsd/movsb) in a case body: the same accepted profile admitting those copies
         if 'case_opcode' not in str(e) and 'case_unregistered_segment' not in str(e):raise
         import d7_case_record_copy as C
-        raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+        try:raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+        except Exception as e2:
+            # `cmc` (Boolean->ByteBool) in a case body: the record-copy profile with cmc admitted
+            if 'case_opcode' not in str(e2):raise
+            import d7_case_cmc as C
+            raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
     code,cshape,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c])
     if len(code)==len(raw):
         # the binding passes decode instructions: give them views with table cells and gaps as nops, as the round
