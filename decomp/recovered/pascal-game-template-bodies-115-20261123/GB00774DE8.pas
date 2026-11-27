@@ -1,0 +1,208 @@
+unit GB00774DE8;
+interface
+type
+TCol = array[0..3] of Single;
+PCol = ^TCol;
+TP2 = procedure(A, B: Integer); stdcall;
+TP0 = procedure; stdcall;
+TSm = 0..31;
+TSt = set of TSm;
+PGS = ^TGS;
+TGS = record
+  Pad0: array[0..$8C-1] of Byte;
+  F8C: TSt;
+  Pad1: array[0..$150-$90-1] of Byte;
+  F150: Integer;
+  F154: Integer;
+end;
+TP = record
+  Pad0: array[0..$64-1] of Byte;
+  F64: PGS;
+end;
+TItem = class(TObject)
+  Pad0: array[0..$18-5] of Byte;
+  F18: Integer;
+  F1C: Integer;
+end;
+PItems = ^TItems;
+TItems = array[0..1000] of TItem;
+TG = class(TObject)
+  F4: Integer;
+  F8: Integer;
+  FC: Integer;
+  F10: PItems;
+end;
+TF118 = class(TObject)
+  Pad0: array[0..$B4-5] of Byte;
+  FB4: TCol;
+  FC4: Boolean;
+  Pad1: array[0..$C8-$C5-1] of Byte;
+  FC8: TG;
+end;
+TF180 = class(TObject)
+  Pad0: array[0..$118-5] of Byte;
+  F118: TF118;
+  function dep_005DB29C: Boolean;
+end;
+TD004AA3F8 = class(TObject)
+  F4: Integer;
+  F8: Integer;
+  Pad0: array[0..$19-$C-1] of Byte;
+  F19: Boolean;
+  Pad1: array[0..$24-$1A-1] of Byte;
+  F24: Pointer;
+  constructor dep_004AA3F8;
+  procedure dep_004A96A4(B: Boolean);
+  procedure dep_004A96C4;
+  procedure dep_004AA480(X, Y: Single);
+end;
+TD004AA3F8C = class of TD004AA3F8;
+TX = class(TObject)
+  Pad0: array[0..$A8-5] of Byte;
+  FA8: Single;
+  FAC: Single;
+  Pad1: array[0..$180-$B0-1] of Byte;
+  F180: TF180;
+  Pad2: array[0..$204-$184-1] of Byte;
+  F204: Integer;
+  F208: Integer;
+  Pad3: array[0..$210-$20C-1] of Byte;
+  F210: Single;
+  F214: Single;
+  F218: Single;
+  Pad4: array[0..$244-$21C-1] of Byte;
+  F244: TD004AA3F8;
+  procedure sub_00774DE8(var P: TP);
+end;
+var dep_004A8C8C: TD004AA3F8C;
+var dep_008FBBEC: PBoolean;
+var dep_008FC854: PInteger;
+var dep_008FC240: PInteger;
+function dep_004A6BA4(A, B: Extended): Single;
+procedure dep_004AFBBC(N: Cardinal; P: PCol); stdcall;
+procedure dep_004AFCA4(P: PCol); stdcall;
+procedure dep_004AFCCC(N: Cardinal); stdcall;
+procedure dep_004AFCC4(N: Cardinal); stdcall;
+procedure dep_004AFEB4(S, T, D: Integer; P: Pointer); stdcall;
+procedure dep_004AFB74(M, F, C: Integer); stdcall;
+procedure dep_0088EFE8(var G: TGS; C: Byte);
+procedure dep_0088EF90(var G: TGS; C: Byte);
+procedure dep_0088F0E0(var G: TGS; C: Byte; B: Boolean);
+procedure dep_0088FC8C(var G: TGS; A, B: Integer);
+implementation
+function TF180.dep_005DB29C: Boolean; begin Result := False; end;
+constructor TD004AA3F8.dep_004AA3F8; begin end;
+procedure TD004AA3F8.dep_004A96A4(B: Boolean); begin end;
+procedure TD004AA3F8.dep_004A96C4; begin end;
+procedure TD004AA3F8.dep_004AA480(X, Y: Single); begin end;
+function dep_004A6BA4(A, B: Extended): Single; begin Result := 0; end;
+procedure dep_004AFBBC(N: Cardinal; P: PCol); stdcall; begin end;
+procedure dep_004AFCA4(P: PCol); stdcall; begin end;
+procedure dep_004AFCCC(N: Cardinal); stdcall; begin end;
+procedure dep_004AFCC4(N: Cardinal); stdcall; begin end;
+procedure dep_004AFEB4(S, T, D: Integer; P: Pointer); stdcall; begin end;
+procedure dep_004AFB74(M, F, C: Integer); stdcall; begin end;
+procedure dep_0088EFE8(var G: TGS; C: Byte); begin end;
+procedure dep_0088EF90(var G: TGS; C: Byte); begin end;
+procedure dep_0088F0E0(var G: TGS; C: Byte; B: Boolean); begin end;
+procedure dep_0088FC8C(var G: TGS; A, B: Integer); begin end;
+procedure TX.sub_00774DE8(var P: TP);
+var A0, A1, A2, A3, C1, C0, R0, R1, R2, R3, N0, N1, N2, N3: Single;
+  S38, S3C, S40, S44, S48, S4C, S50, S54, Q0, Q1, Q2, Q3: Single;
+  L68, L6C, L70, L74, L78, L7C, L80, L84, L88, L8C: Single;
+  L90, L94: Integer; B0, B1, B2, B3: Boolean; Col: TCol;
+  G: TG; I, J: Integer;
+begin
+  G := TG(F180);
+  if G = nil then Exit;
+  if not TF180(G).dep_005DB29C then Exit;
+  if F180.F118.FC8.F4 = 0 then Exit;
+  if not F180.F118.FC4 then Exit;
+  J := Integer(F180.F118);
+  G := TF118(J).FC8;
+  begin
+    if F244 = nil then begin
+      F244 := dep_004A8C8C.dep_004AA3F8;
+      F244.F19 := False;
+      F244.dep_004A96A4(False);
+    end;
+    F244.dep_004A96C4;
+    L80 := dep_004A6BA4(FA8 / F204, FAC / F208);
+    L8C := F210 * 0.5;
+    L84 := (F214 - 0.5) * FA8 * F210 / L80;
+    L88 := (0.5 - F218) * FAC * F210 / L80;
+    L70 := -F204 * 0.5;
+    L74 := -F208 * 0.5;
+    L78 := F204 / G.F8;
+    L7C := F208 / G.FC;
+    L68 := FA8 / G.F8 * L8C;
+    L6C := FAC / G.FC * L8C;
+    C1 := 1;
+    C0 := 0;
+    R0 := C0 * L68;
+    R1 := C1 * L68;
+    R2 := -C1 * L6C;
+    R3 := C0 * L6C;
+    N0 := -R0;
+    N1 := -R1;
+    N2 := -R2;
+    N3 := -R3;
+    S38 := R0 + R2;
+    S3C := R1 + R3;
+    S40 := R2 + N0;
+    S44 := R3 + N1;
+    S48 := N0 + N2;
+    S4C := N1 + N3;
+    S50 := R0 + N2;
+    S54 := R1 + N3;
+    dep_004AFBBC($B00, @Col);
+    with P.F64^ do begin
+      B0 := 20 in F8C;
+      B1 := 8 in P.F64^.F8C;
+      B2 := 2 in P.F64^.F8C;
+      B3 := 3 in P.F64^.F8C;
+      L90 := F150;
+      L94 := F154;
+    end;
+    dep_004AFCA4(@TF118(J).FB4);
+  end;
+  dep_0088EFE8(P.F64^, 20);
+  dep_0088EFE8(P.F64^, 8);
+  dep_0088EFE8(P.F64^, 2);
+  dep_0088FC8C(P.F64^, $408, $1602);
+  dep_0088EF90(P.F64^, 3);
+  I := 0;
+  while I < G.F4 do begin
+    J := G.F10^[I].F1C;
+    if G.F10^[I].F18 = 0 then begin
+      Q0 := ((I mod G.F8) + 0.5) * L78 + L70;
+      Q1 := ((I div G.F8) + 0.5) * L7C + L74;
+      Q2 := ((J mod G.F8) + 0.5) * L78 + L70;
+      Q3 := ((J div G.F8) + 0.5) * L7C + L74;
+      A0 := (Q0 * F210 - L84) * L80;
+      A1 := (-Q1 * F210 + L88) * L80;
+      A2 := (Q2 * F210 - L84) * L80;
+      A3 := (-Q3 * F210 + L88) * L80;
+      F244.dep_004AA480(A0 + S38, A1 + S3C);
+      F244.dep_004AA480(A0 + S40, A1 + S44);
+      F244.dep_004AA480(A2 + S48, A3 + S4C);
+      F244.dep_004AA480(A2 + S50, A3 + S54);
+    end;
+    I := J + 1;
+  end;
+  if F244.F8 > 0 then begin
+    dep_004AFCCC($8074);
+    dep_004AFEB4(2, $1406, 0, F244.F24);
+    if dep_008FBBEC^ then TP2(dep_008FC854^ + 0)(0, F244.F8);
+    dep_004AFB74(7, 0, F244.F8);
+    if dep_008FBBEC^ then TP0(dep_008FC240^ + 0);
+    dep_004AFCC4($8074);
+  end;
+  dep_0088F0E0(P.F64^, 3, B3);
+  dep_0088FC8C(P.F64^, L90, L94);
+  dep_0088F0E0(P.F64^, 2, B2);
+  dep_0088F0E0(P.F64^, 8, B1);
+  dep_0088F0E0(P.F64^, 20, B0);
+  dep_004AFCA4(@Col);
+end;
+end.

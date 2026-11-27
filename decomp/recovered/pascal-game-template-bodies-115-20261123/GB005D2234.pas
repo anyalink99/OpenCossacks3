@@ -1,0 +1,201 @@
+unit GB005D2234;
+interface
+{$G+}
+uses GC005D2234;
+type
+TMT = procedure(T: Cardinal; S, U: Single); stdcall;
+PMT = ^Integer;
+TAT = procedure(T: Cardinal); stdcall;
+PAT = ^Integer;
+TSm = 0..31;
+TSt = set of TSm;
+PGS = ^TGS;
+TGS = record
+  Pad0: array[0..$8C-1] of Byte;
+  F8C: TSt;
+end;
+TTex = class(TObject)
+  Pad0: array[0..$8-5] of Byte;
+  F8: Integer;
+end;
+TTO = class(TObject)
+  Pad0: array[0..$18-5] of Byte;
+  F18: TTex;
+  procedure v0; virtual; abstract;
+  procedure v1; virtual; abstract;
+  procedure v2; virtual; abstract;
+  procedure v3; virtual; abstract;
+  procedure v4; virtual; abstract;
+  procedure V5; virtual; abstract;
+  function dep_004ED140: Boolean;
+end;
+TF18 = class(TObject)
+  function dep_004EF158: TTO;
+end;
+TF230 = class(TObject)
+  Pad0: array[0..$18-5] of Byte;
+  F18: TF18;
+end;
+TFC = class(TObject)
+  Pad0: array[0..$230-5] of Byte;
+  F230: TF230;
+end;
+TP = record
+  Pad0: array[0..$3C-1] of Byte;
+  F3C: Integer;
+  F40: Integer;
+  Pad1: array[0..$64-$44-1] of Byte;
+  F64: PGS;
+end;
+TX = class(TObject)
+  Pad0: array[0..$C-5] of Byte;
+  FC: TFC;
+  F10: TTex;
+  F14: TTex;
+  Pad1: array[0..$1C-$18-1] of Byte;
+  F1C: TTex;
+  F20: TTex;
+  Pad2: array[0..$44-$24-1] of Byte;
+  F44: Integer;
+  F48: Integer;
+  Pad3: array[0..$64-$4C-1] of Byte;
+  F64: Cardinal;
+  function dep_005D3124: Boolean;
+  function dep_005D316C: Boolean;
+  function dep_005D31A8: Boolean;
+  procedure sub_005D2234(var P: TP);
+end;
+function dep_0088FD34(var G: TGS; T: Cardinal): Byte;
+procedure dep_0088F1B8(var G: TGS; A: TFC; var B: TP; C: TX);
+procedure dep_0088F244(var G: TGS; A: TFC; var B: TP);
+procedure dep_004AFD74(M: Cardinal); stdcall;
+procedure dep_0088F8A8(var G: TGS; I: Integer; T: Cardinal; N: Integer);
+procedure dep_0088F0E0(var G: TGS; C: Byte; B: Boolean);
+procedure dep_0088EF90(var G: TGS; C: Byte);
+procedure dep_0088EFE8(var G: TGS; C: Byte);
+procedure dep_004AFDCC; stdcall;
+procedure dep_004AFD4C; stdcall;
+procedure dep_004AFDBC; stdcall;
+procedure dep_004AFDEC(X, Y, Z: Single); stdcall;
+procedure dep_004AFB8C(A: Cardinal); stdcall;
+procedure dep_004AFB6C(A: Cardinal); stdcall;
+procedure dep_004AFC6C(A: Cardinal); stdcall;
+procedure dep_004AFE7C(X, Y: Single); stdcall;
+procedure dep_004AFCD4; stdcall;
+implementation
+procedure dep_004AFD74(M: Cardinal); stdcall; begin end;
+procedure dep_004AFDCC; stdcall; begin end;
+procedure dep_004AFD4C; stdcall; begin end;
+procedure dep_004AFDBC; stdcall; begin end;
+procedure dep_004AFDEC(X, Y, Z: Single); stdcall; begin end;
+procedure dep_004AFB8C(A: Cardinal); stdcall; begin end;
+procedure dep_004AFB6C(A: Cardinal); stdcall; begin end;
+procedure dep_004AFC6C(A: Cardinal); stdcall; begin end;
+procedure dep_004AFE7C(X, Y: Single); stdcall; begin end;
+procedure dep_004AFCD4; stdcall; begin end;
+function TTO.dep_004ED140: Boolean; begin Result := False; end;
+function TF18.dep_004EF158: TTO; begin Result := nil; end;
+function TX.dep_005D3124: Boolean; begin Result := False; end;
+function TX.dep_005D316C: Boolean; begin Result := False; end;
+function TX.dep_005D31A8: Boolean; begin Result := False; end;
+function dep_0088FD34(var G: TGS; T: Cardinal): Byte; begin Result := 0; end;
+procedure dep_0088EFE8(var G: TGS; C: Byte); begin end;
+procedure dep_0088EF90(var G: TGS; C: Byte); begin end;
+procedure dep_0088F0E0(var G: TGS; C: Byte; B: Boolean); begin end;
+procedure dep_0088F8A8(var G: TGS; I: Integer; T: Cardinal; N: Integer); begin end;
+procedure dep_0088F1B8(var G: TGS; A: TFC; var B: TP; C: TX); begin end;
+procedure dep_0088F244(var G: TGS; A: TFC; var B: TP); begin end;
+procedure TX.sub_005D2234(var P: TP);
+var S0, S1, S2, S3: Boolean; U: Byte;
+begin
+  if not dep_005D3124 then Exit;
+  dep_004AFD74($1700);
+  dep_004AFDCC;
+  dep_004AFD4C;
+  dep_004AFDEC(2 / P.F3C, 2 / P.F40, 1);
+  dep_004AFD74($1701);
+  dep_004AFDCC;
+  dep_004AFD4C;
+  S0 := 5 in P.F64^.F8C;
+  S1 := 8 in P.F64^.F8C;
+  S2 := 2 in P.F64^.F8C;
+  U := dep_0088FD34(P.F64^, F64);
+  S3 := U in P.F64^.F8C;
+  dep_0088EFE8(P.F64^, 5);
+  dep_0088EFE8(P.F64^, 8);
+  dep_0088EF90(P.F64^, 2);
+  dep_0088EF90(P.F64^, U);
+  dep_00902170($84C0);
+  dep_0088F8A8(P.F64^, 0, F64, F10.F8);
+  dep_0088EF90(P.F64^, U);
+  dep_00902170($84C1);
+  dep_0088F8A8(P.F64^, 1, F64, F1C.F8);
+  dep_004AFB8C(F64);
+  dep_00902170($84C2);
+  dep_0088F8A8(P.F64^, 2, F64, F20.F8);
+  dep_004AFB8C(F64);
+  if dep_005D316C then begin
+    dep_00902170($84C3);
+    dep_0088F8A8(P.F64^, 3, F64, F14.F8);
+    dep_004AFB8C(F64);
+  end;
+  if dep_005D31A8 and (FC.F230 <> nil) then begin
+    if not FC.F230.F18.dep_004EF158.dep_004ED140 then
+      FC.F230.F18.dep_004EF158.V5;
+    dep_00902170($84C4);
+    dep_0088F8A8(P.F64^, 4, F64, FC.F230.F18.dep_004EF158.F18.F8);
+    dep_004AFB8C(F64);
+  end;
+  dep_0088F1B8(P.F64^, FC, P, Self);
+  dep_004AFC6C(7);
+  dep_009021A0($84C0, 1, 0);
+  dep_009021A0($84C1, 1, 0);
+  dep_009021A0($84C2, 1, 0);
+  if dep_005D316C then dep_009021A0($84C3, 1, 0);
+  dep_004AFE7C(F44 * 0.5, -F48 * 0.5);
+  dep_009021A0($84C0, 1, 1);
+  dep_009021A0($84C1, 1, 1);
+  dep_009021A0($84C2, 1, 1);
+  if dep_005D316C then dep_009021A0($84C3, 1, 1);
+  dep_004AFE7C(F44 * 0.5, F48 * 0.5);
+  dep_009021A0($84C0, 0, 1);
+  dep_009021A0($84C1, 0, 1);
+  dep_009021A0($84C2, 0, 1);
+  if dep_005D316C then dep_009021A0($84C3, 0, 1);
+  dep_004AFE7C(-F44 * 0.5, F48 * 0.5);
+  dep_009021A0($84C0, 0, 0);
+  dep_009021A0($84C1, 0, 0);
+  dep_009021A0($84C2, 0, 0);
+  if dep_005D316C then dep_009021A0($84C3, 0, 0);
+  dep_004AFE7C(-F44 * 0.5, -F48 * 0.5);
+  dep_004AFCD4;
+  dep_0088F244(P.F64^, FC, P);
+  if dep_005D31A8 and (FC.F230 <> nil) then begin
+    dep_00902170($84C4);
+    dep_0088F8A8(P.F64^, 4, F64, 0);
+    dep_004AFB6C(F64);
+  end;
+  if dep_005D316C then begin
+    dep_00902170($84C3);
+    dep_0088F8A8(P.F64^, 3, F64, 0);
+    dep_004AFB6C(F64);
+  end;
+  dep_00902170($84C2);
+  dep_0088F8A8(P.F64^, 2, F64, 0);
+  dep_004AFB6C(F64);
+  dep_00902170($84C1);
+  dep_0088F8A8(P.F64^, 1, F64, 0);
+  dep_004AFB6C(F64);
+  dep_00902170($84C0);
+  dep_0088F8A8(P.F64^, 0, F64, 0);
+  dep_0088EFE8(P.F64^, U);
+  dep_0088F0E0(P.F64^, U, S3);
+  dep_0088F0E0(P.F64^, 2, S2);
+  dep_0088F0E0(P.F64^, 8, S1);
+  dep_0088F0E0(P.F64^, 5, S0);
+  dep_004AFD74($1701);
+  dep_004AFDBC;
+  dep_004AFD74($1700);
+  dep_004AFDBC;
+end;
+end.
