@@ -13,7 +13,11 @@ from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-EXE_BYTES = 5_768_048
+# Primary binary since 27 November 2026: the official DRM-free release (the Steam image without its SteamStub `.bind`
+# section, decomp/experiments/drm-free-reference-20261127). Every day is recomputed against it (schema 3).
+EXE_BYTES = 5_621_248
+# The mixed manifest still builds the Steam image (5,768,048 bytes); the primary image is derived from it.
+MANIFEST_BYTES = 5_768_048
 INDEX_BYTES = 2_997_258
 BINARY = "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
 INDEX = "decomp/reference/native_ranges.json"
@@ -22,7 +26,7 @@ RECOVERED = "decomp/recovered/"
 SOURCE_DATA = RECOVERED + "source-data.json"
 REPORT = "docs/recovery-progress-history/"
 # Bump when the snapshot calculation or CSV columns change.
-SNAPSHOT_SCHEMA = 2
+SNAPSHOT_SCHEMA = 3
 FIRST_COLLECTOR = "d9559869f1eb304d71eff923431dd7ef76782aa2"
 DAY_COLUMNS = {"date", "snapshot_commit", "snapshot_on_date", "daily_delta_bytes", "daily_delta_pp"}
 COVERAGE_INPUTS = (
@@ -204,7 +208,7 @@ class History:
                 raise ValueError(f"Unexpected ledger baseline: {commit}")
             if len(accepted) != len(ledger["functions"]):
                 raise ValueError(f"Duplicate accepted VA: {commit}")
-        if project is not None and (project["original_size"], project["original_sha256"]) != (EXE_BYTES, BINARY):
+        if project is not None and (project["original_size"], project["original_sha256"]) != (MANIFEST_BYTES, BINARY):
             raise ValueError(f"Unexpected manifest baseline: {commit}")
 
         code_intervals = []

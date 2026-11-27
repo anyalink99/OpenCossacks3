@@ -337,6 +337,12 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
     spec = importlib.util.spec_from_file_location('prior', EXP / 'exe-inventory-20261116/inventory.py')
     prior = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(prior)
+    # The map covers the primary binary: the official DRM-free release, the Steam image without its SteamStub `.bind`
+    # section (drm-free-reference-20261127). Its bytes are the inventory's bytes before the wrapper, at the same
+    # offsets; the wrapper's rows are left out (they must be unowned: `.bind` is not part of the game).
+    target = json.loads((EXP/'drm-free-reference-20261127/target.json').read_bytes())
+    summary = dict(summary, file_bytes=target['primary']['size'],
+                   sections=[s for s in summary['sections'] if s['name'] != target['wrapper_section']])
     sections = summary['sections']
     blob = (ROOT/'decomp/game/cossacks.exe').read_bytes()
     api, evidence, registrars, sites, literals = api_bindings(sections, blob)
@@ -387,7 +393,11 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
         writer.writerow(['file_start','file_end','bytes','VA','section','category','basis','source_bytes','physical_kind','availability','hint','tier','owner_VA','symbol'])
         for r in csv.DictReader(src):
             low, high = int(r['file_start'],16), int(r['file_end'],16)
-            if cursor != low or high <= low:
+            if low >= size:
+                if r['source_availability'] != 'no_accepted_pascal' or r['section'] != target['wrapper_section']:
+                    raise ValueError('Owned or non-wrapper bytes after the primary binary')
+                continue
+            if cursor != low or high <= low or high > size:
                 raise ValueError('Physical gap/overlap')
             base = int(r['va_start'],16) if r['va_start'] else None
             while cursor < high:
