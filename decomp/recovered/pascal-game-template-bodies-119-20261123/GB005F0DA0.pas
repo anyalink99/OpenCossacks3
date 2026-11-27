@@ -1,0 +1,226 @@
+unit GB005F0DA0;
+interface
+type
+TS16 = set of 0..15;
+TS8 = set of 0..7;
+TRows = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+end;
+TX = class(TObject)
+  constructor dep_00474E04(AOwner: TObject);
+  function dep_0042E8C8(const S: AnsiString): TObject;
+  procedure dep_00479174;
+end;
+TXC = class of TX;
+TG = class(TX)
+  Pad0: array[0..579] of Byte;
+  F248: TS16;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6(const S: AnsiString); virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26(P: TObject); virtual;
+  constructor dep_005F0398(AOwner: TObject);
+  procedure dep_0048B020(B: Byte);
+  procedure dep_0048BA54(B: Boolean);
+  procedure dep_005EE3C0(I: Integer);
+  procedure dep_005F08D4(C, R: Integer; const S: AnsiString);
+  procedure dep_005EE6C0(S: TS16);
+  procedure dep_0048BCD4(C: Integer);
+  procedure dep_005EE4C8(I: Integer);
+  procedure dep_005EE504(I: Integer);
+  procedure dep_005EE41C(A, B: Integer);
+  procedure dep_005EE750(I: Integer);
+  function dep_005F08CC(I: Integer): TRows;
+end;
+TGC = class of TG;
+TIt = class(TObject)
+  Pad0: array[0..15] of Byte;
+  F14: AnsiString;
+  F18: Cardinal;
+  Pad1: array[0..27] of Byte;
+  F38, F40, F48, F50, F58: Double;
+end;
+TL = class(TObject)
+  F4: Pointer;
+  F8: Integer;
+  function dep_00424D50(I: Integer): TIt;
+end;
+TV005F0DA0 = class(TObject)
+  Pad0: array[0..19] of Byte;
+  F18: TL;
+  F1C: TX;
+  procedure sub_005F0DA0;
+end;
+var dep_00472090: TXC; dep_005E8C5C: TGC;
+procedure dep_004768D4(const O; B: Byte);
+function dep_0043A1F4(A, B: Integer): Integer;
+function dep_0040C758(V: Integer): AnsiString;
+function dep_0040C928(V: Int64): AnsiString;
+function dep_0040DDF8(const Fmt: AnsiString; const Args: array of const): AnsiString;
+implementation
+procedure TRows.V0; begin end;
+procedure TRows.V1; begin end;
+procedure TRows.V2; begin end;
+procedure TRows.V3; begin end;
+procedure TRows.V4; begin end;
+procedure TRows.V5; begin end;
+procedure TRows.V6; begin end;
+procedure TRows.V7; begin end;
+procedure TRows.V8; begin end;
+procedure TRows.V9; begin end;
+procedure TRows.V10; begin end;
+procedure TRows.V11; begin end;
+procedure TRows.V12; begin end;
+procedure TRows.V13; begin end;
+procedure TRows.V14; begin end;
+procedure TRows.V15; begin end;
+procedure TRows.V16; begin end;
+procedure TRows.V17; begin end;
+procedure TG.V0; begin end;
+procedure TG.V1; begin end;
+procedure TG.V2; begin end;
+procedure TG.V3; begin end;
+procedure TG.V4; begin end;
+procedure TG.V5; begin end;
+procedure TG.V6(const S: AnsiString); begin end;
+procedure TG.V26(P: TObject); begin end;
+procedure TG.V7; begin end;
+procedure TG.V8; begin end;
+procedure TG.V9; begin end;
+procedure TG.V10; begin end;
+procedure TG.V11; begin end;
+procedure TG.V12; begin end;
+procedure TG.V13; begin end;
+procedure TG.V14; begin end;
+procedure TG.V15; begin end;
+procedure TG.V16; begin end;
+procedure TG.V17; begin end;
+procedure TG.V18; begin end;
+procedure TG.V19; begin end;
+procedure TG.V20; begin end;
+procedure TG.V21; begin end;
+procedure TG.V22; begin end;
+procedure TG.V23; begin end;
+procedure TG.V24; begin end;
+procedure TG.V25; begin end;
+
+constructor TG.dep_005F0398(AOwner: TObject); begin end;
+procedure TG.dep_0048B020(B: Byte); begin end;
+procedure TG.dep_0048BA54(B: Boolean); begin end;
+procedure TG.dep_005EE3C0(I: Integer); begin end;
+procedure TG.dep_005F08D4(C, R: Integer; const S: AnsiString); begin end;
+procedure TG.dep_005EE6C0(S: TS16); begin end;
+procedure TG.dep_0048BCD4(C: Integer); begin end;
+procedure TG.dep_005EE4C8(I: Integer); begin end;
+procedure TG.dep_005EE504(I: Integer); begin end;
+procedure TG.dep_005EE41C(A, B: Integer); begin end;
+procedure TG.dep_005EE750(I: Integer); begin end;
+function TG.dep_005F08CC(I: Integer): TRows; begin Result := nil; end;
+constructor TX.dep_00474E04(AOwner: TObject); begin end;
+procedure dep_004768D4(const O; B: Byte); begin end;
+function TX.dep_0042E8C8(const S: AnsiString): TObject; begin Result := nil; end;
+procedure TX.dep_00479174; begin end;
+function TL.dep_00424D50(I: Integer): TIt; begin Result := nil; end;
+function dep_0043A1F4(A, B: Integer): Integer; begin Result := 0; end;
+function dep_0040C758(V: Integer): AnsiString; begin Result := ''; end;
+function dep_0040C928(V: Int64): AnsiString; begin Result := ''; end;
+function dep_0040DDF8(const Fmt: AnsiString; const Args: array of const): AnsiString; begin Result := ''; end;
+procedure TV005F0DA0.sub_005F0DA0;
+var
+  T: TG;
+  G: TG;
+  N, I: Integer;
+  It: TIt;
+begin
+  if F1C = nil then
+  begin
+    T := TG(dep_00472090.dep_00474E04(nil));
+    F1C := T;
+    dep_004768D4(PInteger(T)^, 3);
+    T := dep_005E8C5C.dep_005F0398(F1C);
+    with T do
+    begin
+      V6('StringGrid');
+      V26(F1C);
+      dep_0048B020(5);
+      dep_0048BA54(True);
+      dep_005EE3C0(8);
+      dep_005F08D4(0, 0, '');
+      dep_005F08D4(1, 0, 'name');
+      dep_005F08D4(2, 0, 'MinTime');
+      dep_005F08D4(3, 0, 'MaxTime');
+      dep_005F08D4(4, 0, 'AvgTime');
+      dep_005F08D4(5, 0, 'TotalTime');
+      dep_005F08D4(6, 0, 'Count');
+      dep_005F08D4(7, 0, '% Usage');
+      dep_005EE6C0(F248 + [7, 12, 14]);
+      dep_0048BCD4(Integer($FF000005));
+      dep_005EE4C8(100);
+      dep_005EE504(16);
+      dep_005EE41C(0, 23);
+    end;
+  end;
+  G := TG(F1C.dep_0042E8C8('StringGrid'));
+  G.dep_005EE750(dep_0043A1F4(F18.F8, 1) + 1);
+  G.dep_005F08CC(1).V17;
+  N := 0;
+  for I := 0 to F18.F8 - 1 do
+  begin
+    It := F18.dep_00424D50(I);
+    if It.F18 > 0 then
+    begin
+      Inc(N);
+      G.dep_005F08D4(0, N, dep_0040C758(N - 1));
+      G.dep_005F08D4(1, N, It.F14);
+      G.dep_005F08D4(2, N, dep_0040DDF8('%0.5f', [It.F48]));
+      G.dep_005F08D4(3, N, dep_0040DDF8('%0.5f', [It.F40]));
+      G.dep_005F08D4(4, N, dep_0040DDF8('%0.5f', [It.F50]));
+      G.dep_005F08D4(5, N, dep_0040DDF8('%0.5f', [It.F38]));
+      G.dep_005F08D4(6, N, dep_0040C928(It.F18));
+      G.dep_005F08D4(7, N, dep_0040DDF8('%0.5f%%', [It.F58 * 100]));
+    end;
+  end;
+  G.dep_005EE750(dep_0043A1F4(2, N + 1));
+  F1C.dep_00479174;
+end;
+end.
