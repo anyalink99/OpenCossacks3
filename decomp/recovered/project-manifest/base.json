@@ -45544,6 +45544,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "3eaadf85d48fa18917f2452d08174ff805de814906acda212cd049f2c88905a2",
@@ -46067,6 +46068,20 @@
           "next": "code",
           "offset": 22581,
           "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23154,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23185,
+          "prev": "string",
           "size": 2
         },
         {
@@ -48218,6 +48233,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "80a13983212862f33028f1444a1cc4756493462ea4c3bea439c8bffe8ef5c9b1",
@@ -49344,6 +49360,20 @@
           "offset": 3520,
           "prev": "string",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 3561,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 3585,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -50726,6 +50756,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "5bc76459a8732151239c8e11477eba116a31e0d557877c62383e4302557d099d",
@@ -53849,6 +53880,20 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 48549,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48571,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 48611,
           "prev": "string",
           "size": 1
@@ -53857,6 +53902,13 @@
           "fill": "zero",
           "next": "string",
           "offset": 48729,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48753,
           "prev": "string",
           "size": 3
         },
@@ -54058,6 +54110,13 @@
           "fill": "code",
           "next": "code",
           "offset": 51225,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51869,
           "prev": "code",
           "size": 3
         },
@@ -54795,6 +54854,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "12efb109af13e0510e75b37eb51f4a3cab7b30663885f90a9ad739f0f4008815",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -56285,9 +56345,72 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 44822,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44835,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 44846,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 44989,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46110,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46122,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46134,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47126,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47138,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47150,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -56580,6 +56703,125 @@
           "offset": 53262,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55621,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55655,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55666,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55691,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55702,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55715,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55726,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55739,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55750,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55763,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55778,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55795,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55842,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55861,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55882,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55895,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 55923,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -58002,6 +58244,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "41c3305402b5a52a0a0e6952de6ed12c591313bd45a420c02d14d955034280ad",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -58461,11 +58704,88 @@
           "size": 1
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34477,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34496,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34516,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34536,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34556,
+          "prev": "string",
+          "size": 3
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 34633,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34913,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 34929,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 35681,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 36454,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 36481,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 36640,
+          "prev": "code",
+          "size": 3
         },
         {
           "fill": "zero",
@@ -58477,8 +58797,120 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 37232,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 37249,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 37650,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 37665,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 37832,
           "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 38094,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39184,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39212,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39237,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39253,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39269,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40152,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40168,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40188,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40213,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40632,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40648,
+          "prev": "string",
           "size": 3
         },
         {
@@ -58540,6 +58972,55 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 42674,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42729,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42753,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43660,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43717,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43741,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43762,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 45125,
           "prev": "code",
           "size": 2
@@ -58582,6 +59063,48 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 46198,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46213,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46230,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46730,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46745,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46762,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 46933,
           "prev": "code",
           "size": 2
@@ -58590,6 +59113,48 @@
           "fill": "zero",
           "next": "string",
           "offset": 47137,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48068,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48130,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48144,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48641,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48654,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48945,
           "prev": "code",
           "size": 2
         },
@@ -58634,6 +59199,27 @@
           "offset": 49954,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50502,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50529,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50544,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "zero",
@@ -58771,6 +59357,34 @@
           "offset": 55880,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56588,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56604,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56621,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56637,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -58944,6 +59558,27 @@
           "offset": 61614,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62324,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62373,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62996,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -59753,6 +60388,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "5dfd71eb7d8f9a96644d431d2046f58ecaaebe3cbd4f8a83952f80ba7493c5bf",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -60121,6 +60757,41 @@
       "source": "inherited_slots_27/chunk_0053100d.asm",
       "source_alignment_fill": [
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 782,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1482,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 3758,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 3816,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 5529,
+          "prev": "code",
+          "size": 2
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 7464,
@@ -60252,6 +60923,20 @@
           "offset": 13981,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14273,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14700,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -60667,6 +61352,13 @@
           "size": 3
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48817,
+          "prev": "code",
+          "size": 2
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 48936,
@@ -60728,6 +61420,13 @@
           "fill": "code",
           "offset": 49553,
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51374,
+          "prev": "code",
+          "size": 1
         },
         {
           "fill": "code",
@@ -61502,6 +62201,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "41fddfa410186e5d67218646569808df87eb4facc0df96801479da3fa9b104cd",
@@ -62163,6 +62863,13 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 10567,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 10731,
           "prev": "string",
           "size": 2
@@ -62498,6 +63205,34 @@
           "fill": "zero",
           "next": "string",
           "offset": 16682,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 18284,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 18295,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 18458,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 18502,
           "prev": "string",
           "size": 3
         },
@@ -66746,6 +67481,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "7f01fcd301138a26efaf513b7b0cb3c8959db84113cdfed3ab24abb9c35b8aa2",
@@ -67766,6 +68502,27 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 11858,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 11885,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 11913,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 11935,
           "prev": "string",
           "size": 1
@@ -67909,6 +68666,41 @@
           "offset": 12697,
           "prev": "string",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 12746,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 12766,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 12779,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 12797,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 12814,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -69155,6 +69947,34 @@
           "fill": "zero",
           "offset": 64591,
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 65015,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 65173,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 65233,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 65289,
+          "prev": "string",
+          "size": 3
         }
       ],
       "source_sha256": "66dd11cb765a81b750de9cd7ffc241f4e8b68f77bedf748a6d4aae7bbfb7a238",
@@ -76807,6 +77627,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "bdf6c946b6cf5626fc79461f3475298da56d62b3e45f542020c0cd750e4f1fe7",
@@ -77617,6 +78438,34 @@
           "size": 1
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13078,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13114,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13125,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13221,
+          "prev": "string",
+          "size": 2
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 13305,
@@ -77683,6 +78532,13 @@
           "offset": 17590,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 17781,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -82149,6 +83005,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "2e4c4e2f5397d73afd79ffc808ad8e446e3c63bfd6008b502ae10aa737c4b88c",
@@ -83215,6 +84072,13 @@
           "offset": 18240,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 19291,
+          "prev": "code",
+          "size": 3
         },
         {
           "fill": "code",
@@ -84323,6 +85187,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "da2975f152ab8774f5071a08288ff2dc7719d2f8ec98601d534dc37b69092927",
@@ -86080,6 +86945,20 @@
           "size": 3
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41471,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41506,
+          "prev": "string",
+          "size": 2
+        },
+        {
           "fill": "code",
           "offset": 41566,
           "size": 2
@@ -86123,6 +87002,13 @@
           "offset": 44459,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46881,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -92099,6 +92985,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "82456b1e370bced719967e4b85befac399d495a25ab08ff9db65fc1555fc7fc6",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -92596,6 +93483,41 @@
       "size": 65538,
       "source": "inherited_slots_27/chunk_005f1015.asm",
       "source_alignment_fill": [
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 330,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 350,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 364,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 433,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 449,
+          "prev": "string",
+          "size": 2
+        },
         {
           "fill": "code",
           "next": "code",
@@ -100847,6 +101769,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "93a6345ab1114fafb72e08ffca2affac0959059ce846eb0888f0041c32e453a7",
@@ -103050,6 +103973,118 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 45176,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45195,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45215,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45236,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45256,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45276,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45355,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45375,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45395,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45416,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45435,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45458,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45550,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45634,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45662,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 45690,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 46259,
           "prev": "code",
           "size": 2
@@ -103095,6 +104130,230 @@
           "offset": 46527,
           "prev": "string",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48370,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48392,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48411,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48431,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48452,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48472,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48492,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48571,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48591,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48611,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48718,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48752,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48783,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48850,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48879,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48908,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48923,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48948,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48967,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48984,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49002,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49019,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49031,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49043,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49055,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49072,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49088,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49104,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49119,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49146,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49175,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49220,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "zero",
@@ -103356,6 +104615,97 @@
         {
           "fill": "zero",
           "offset": 53634,
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54640,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54654,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54671,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54690,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54711,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54731,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54752,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54771,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54791,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54806,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54830,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54910,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 54938,
+          "prev": "string",
           "size": 3
         },
         {
@@ -107786,6 +109136,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "e8abca69931a5b10f11262b40c3be8570167a74ec7e4c2d9aef2177d1794601f",
@@ -109808,6 +111159,34 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 32724,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 32741,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 32760,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 32789,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 33036,
           "prev": "code",
           "size": 3
@@ -110287,6 +111666,153 @@
           "offset": 40164,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40968,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40994,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41033,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41056,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41074,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41093,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41116,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41140,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41178,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41198,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42008,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42029,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42044,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42070,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42101,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42118,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42137,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42160,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42184,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42222,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42242,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -142352,6 +143878,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "a88f3618564bd9b6c5c159dbf5fb398ada240897f771b10c4eb4b38b4d6d7bc6",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -142999,6 +144526,293 @@
       "size": 65538,
       "source": "asm/00_006d101d_script_decls.asm",
       "source_alignment_fill": [
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 805,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 820,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 841,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 862,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 882,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 893,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 914,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 934,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1020,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1044,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1108,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1128,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1161,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1184,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1228,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1253,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1293,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1310,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1324,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1348,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1374,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1390,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1405,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1456,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1481,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1506,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1561,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1622,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1653,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1685,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1716,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1744,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1770,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1798,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1826,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1846,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1870,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1894,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1912,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1936,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 1976,
+          "prev": "string",
+          "size": 3
+        },
         {
           "fill": "code",
           "next": "code",
@@ -149604,6 +151418,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "fe938474d96b89af1e56c3d87e9d11872aaafd122cc36e5e47cfc65f799daa40",
@@ -150052,6 +151867,27 @@
           "next": "code",
           "offset": 23676,
           "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 24855,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 24867,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 24880,
+          "prev": "string",
           "size": 1
         },
         {
@@ -151431,6 +153267,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "a34d5d7c2cd553f5724beacdd0e6bd99686e8851d23522caf6739a997a2ab653",
@@ -152035,6 +153872,20 @@
           "offset": 1218,
           "prev": "string",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 2400,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 2432,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "zero",
@@ -154341,6 +156192,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "25ea7a9bfab67c2d6d67d15ec4abfb4928af51399c9756cb0affae683b837624",
@@ -155067,6 +156919,20 @@
           "size": 2
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 17496,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 18973,
+          "prev": "code",
+          "size": 2
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 19518,
@@ -155100,6 +156966,27 @@
           "offset": 21604,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23016,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23178,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23210,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -164703,6 +166590,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "846e9e1545f7baff640485175ddcf8292495bfbf0bb6c3b2da5ec3810eb833dc",
@@ -166118,6 +168006,41 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 40225,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40246,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40264,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40280,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40296,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 40618,
           "prev": "string",
           "size": 1
@@ -166431,6 +168354,76 @@
           "offset": 49634,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49740,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49753,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49872,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49885,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50004,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50017,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50136,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50149,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50268,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50281,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -167310,6 +169303,20 @@
           "next": "code",
           "offset": 61610,
           "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61710,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61738,
+          "prev": "string",
           "size": 1
         },
         {
@@ -169581,6 +171588,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "41d052753077412c3579348db20461be35945a14bd1f1fa5068b78b3a282dab4",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -170675,6 +172683,13 @@
           "offset": 61397,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62179,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "zero",
@@ -171979,6 +173994,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "7f84a7caef521245d7b92c3d4e37e185f131716c5884102bdac3fee0fd9695c2",
@@ -172771,6 +174787,181 @@
           "offset": 9100,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9924,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9944,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9965,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10024,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10064,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10103,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10144,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10176,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10193,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10209,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10228,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10248,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10273,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10355,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10384,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10469,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10492,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10513,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10533,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10581,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10613,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10665,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10695,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10729,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 10757,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "zero",
@@ -182093,6 +184284,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "7802c05527491b3284266154715f4e2f6e0f55e2767b9df27b9ca42038e3d362",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -182267,6 +184459,20 @@
       "size": 65536,
       "source": "inherited_slots_27/chunk_007f102d.asm",
       "source_alignment_fill": [
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 2441,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 2453,
+          "prev": "string",
+          "size": 2
+        },
         {
           "fill": "code",
           "next": "code",
@@ -182586,6 +184792,69 @@
         },
         {
           "fill": "zero",
+          "next": "string",
+          "offset": 9433,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9456,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9509,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9534,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9557,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9604,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9660,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9688,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9749,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
           "offset": 10006,
           "size": 1
         },
@@ -182799,6 +185068,160 @@
           "offset": 12146,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13238,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13256,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13282,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13302,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13320,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13390,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13412,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13436,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13460,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13550,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13580,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13610,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13640,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13673,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13702,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13733,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13764,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13798,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13860,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13893,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13925,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14021,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -183034,6 +185457,20 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 16886,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 16905,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 17337,
           "prev": "code",
           "size": 2
@@ -183070,6 +185507,1196 @@
           "fill": "zero",
           "next": "string",
           "offset": 17429,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21409,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21434,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21454,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21476,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21498,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21516,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21538,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21598,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21645,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21662,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21682,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21700,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21721,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21752,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21781,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21798,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21818,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21856,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21882,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21905,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21926,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21944,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21996,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22013,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22033,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22046,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22084,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22137,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22172,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22194,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22210,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22272,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22318,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22340,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22364,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22384,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22424,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22446,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22465,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22485,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22504,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22524,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22561,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22580,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22606,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22624,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22652,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22682,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22705,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22729,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22756,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22786,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22810,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22834,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22861,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22910,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22928,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22944,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22965,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22988,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23010,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23033,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23052,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23093,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23117,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23160,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23182,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23200,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23221,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23248,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23274,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23293,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23314,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23334,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23354,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23377,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23402,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23460,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23484,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23609,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23621,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23633,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 23645,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26468,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26489,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26504,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26529,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26554,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26574,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26585,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26608,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26630,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26648,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26670,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26730,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26777,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26794,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26814,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26832,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26853,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26884,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26913,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26930,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26950,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 26988,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27014,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27037,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27058,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27076,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27128,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27145,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27165,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27178,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27216,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27269,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27304,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27326,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27342,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27404,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27450,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27472,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27496,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27516,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27556,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27578,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27597,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27617,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27636,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27656,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27693,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27712,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27738,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27756,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27784,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27814,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27837,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27861,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27888,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27918,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27942,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27966,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 27993,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28042,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28060,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28076,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28097,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28120,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28142,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28165,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28184,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28225,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28249,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28292,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28314,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28332,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28353,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28380,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28406,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28425,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28446,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28466,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28486,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28509,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28534,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28592,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28616,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28741,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28753,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28765,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 28777,
           "prev": "string",
           "size": 2
         },
@@ -184006,6 +187633,433 @@
           "offset": 45601,
           "prev": "string",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48166,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48189,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48214,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48229,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48246,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48264,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48288,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48308,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48378,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48397,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48416,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48440,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48485,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48506,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48524,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48560,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48581,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48600,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48626,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48649,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48673,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48700,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48730,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48764,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48786,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48802,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48864,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48910,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48932,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48956,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48976,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49004,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49034,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49052,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49069,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49089,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49102,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49132,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49153,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49176,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49198,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49221,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49240,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49281,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49305,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49348,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49370,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49388,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49409,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49429,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49448,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49469,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49490,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49536,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49562,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49581,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49602,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49622,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49642,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49665,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49690,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "zero",
@@ -189518,6 +193572,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "5c34ef9646fa87bf572fa6777885dcf6715863ca0279c6ef0cb441f52c51609d",
@@ -190400,6 +194455,20 @@
         },
         {
           "fill": "zero",
+          "next": "string",
+          "offset": 11892,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 11913,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
           "offset": 12162,
           "size": 1
         },
@@ -190510,6 +194579,146 @@
           "offset": 13313,
           "prev": "string",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 13446,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14832,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14857,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14882,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14901,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14921,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14957,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 14977,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15013,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15033,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15066,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15081,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15124,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15145,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15158,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15176,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15194,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15242,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15304,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15350,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "zero",
@@ -196119,6 +200328,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "afcf18fff73891a40a00b8ddeb9545d2f77fa786ec4a90e06e461b8230430015",
@@ -197601,6 +201811,90 @@
           "size": 2
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40719,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40743,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40761,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40795,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40843,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40883,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40907,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 40973,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41001,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41039,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41077,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41109,
+          "prev": "string",
+          "size": 1
+        },
+        {
           "fill": "code",
           "offset": 41151,
           "size": 3
@@ -197977,6 +202271,328 @@
           "fill": "zero",
           "next": "string",
           "offset": 46077,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47744,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47771,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47791,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47815,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47839,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47864,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47896,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47928,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47959,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 47988,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48069,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48117,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48141,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48193,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48212,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48232,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48249,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48276,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48300,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48367,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48393,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48417,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48440,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48472,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48503,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48561,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48584,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48613,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48641,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48665,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48691,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48751,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48779,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48839,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48867,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48927,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48957,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 48988,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49029,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49061,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49089,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49120,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49153,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49181,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49212,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49245,
           "prev": "string",
           "size": 1
         },
@@ -208404,6 +213020,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "42c595bcc1b9cecc6677df6118ee9c2f0fb1c0e7e0a5d9564ddcc9da242560f8",
@@ -210206,6 +214823,13 @@
           "fill": "code",
           "next": "code",
           "offset": 15415,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 15631,
           "prev": "code",
           "size": 3
         },
@@ -213310,6 +217934,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "b8796b197ba40d1932884faa9206c03cd17f5ccfa81cd1c4b88b6b1e99c0f80e",
@@ -215622,6 +220247,468 @@
           "size": 1
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49169,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49192,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49217,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49255,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49277,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49297,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49360,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49384,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49400,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49429,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49477,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49516,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49529,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49603,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49631,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49660,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49688,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49761,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49785,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49808,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49832,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49851,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49871,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49893,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49911,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49929,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49944,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49967,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 49996,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50057,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50076,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 50097,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51040,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51060,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51075,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51100,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51125,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51163,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51185,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51205,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51268,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51292,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51308,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51337,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51385,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51424,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51437,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51511,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51539,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51568,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51596,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51669,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51693,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51716,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51740,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51759,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51779,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51801,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51819,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51837,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51852,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51875,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51904,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51965,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 51984,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 52005,
+          "prev": "string",
+          "size": 1
+        },
+        {
           "fill": "code",
           "offset": 52064,
           "size": 2
@@ -215912,6 +220999,153 @@
           "fill": "zero",
           "next": "string",
           "offset": 57975,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 58409,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 58425,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59520,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59544,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59569,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59593,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59615,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59681,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59697,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59715,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59735,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59771,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59793,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59813,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59832,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59847,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59863,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59881,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59896,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59923,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 59951,
           "prev": "string",
           "size": 3
         },
@@ -217908,6 +223142,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "ca1ec66ad741079a0533039b0bf580d600173f8ff6aaae2b78e61c1e6f7a6b80",
@@ -219755,7 +224990,42 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 21331,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 21353,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 21501,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22048,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22131,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22153,
           "prev": "string",
           "size": 1
         },
@@ -220316,6 +225586,132 @@
           "offset": 41533,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42859,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42884,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42909,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42924,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42947,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42964,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 42999,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43141,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43193,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43251,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43275,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43299,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43325,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43353,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43403,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43443,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43467,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 43543,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "zero",
@@ -222521,6 +227917,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "8a1cd9c309796a358d92a5a4e623b7f68a68772ab10fd417cba309c1ab0113af",
@@ -223653,6 +229050,13 @@
           "offset": 8897,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 9052,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -225422,6 +230826,34 @@
           "offset": 60532,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61829,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61844,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61860,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61889,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -234655,6 +240087,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "e21e84c0ca8cfa71003a21b9c6324f180900305895301d0bb2be238e49e1859b",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -235169,6 +240602,62 @@
           "size": 2
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22493,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22510,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22525,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22543,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22558,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22575,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22602,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 22638,
+          "prev": "string",
+          "size": 2
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 24254,
@@ -235270,6 +240759,20 @@
           "fill": "zero",
           "next": "string",
           "offset": 29979,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 31174,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 31195,
           "prev": "string",
           "size": 1
         },
@@ -235481,6 +240984,27 @@
         {
           "fill": "code",
           "offset": 39442,
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41213,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41231,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 41242,
+          "prev": "string",
           "size": 2
         },
         {
@@ -235816,6 +241340,20 @@
           "fill": "zero",
           "next": "string",
           "offset": 57454,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 57630,
+          "prev": "code",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 57642,
           "prev": "string",
           "size": 2
         },
@@ -236934,6 +242472,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "0b87f372bac6da41a7d36fa494213ba719b8f4caed06563a0b1968a3c340ec80",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -237357,6 +242896,202 @@
           "offset": 5601,
           "prev": "code",
           "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 6967,
+          "prev": "code",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7033,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7049,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7065,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7095,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7111,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7143,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7163,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7187,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7205,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7245,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7267,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7286,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7309,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7387,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7413,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7446,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7477,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7541,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7566,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7591,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7615,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7642,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7665,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7699,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7722,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7751,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 7778,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "zero",
@@ -241553,6 +247288,7 @@
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "baseline_sha256": "d49a616e1a503420cc7740c5c2ad0c28805c3ca2cd29ab6539b1de2dab3bbaec",
@@ -242788,6 +248524,27 @@
         {
           "fill": "zero",
           "next": "string",
+          "offset": 39691,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39706,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 39727,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
           "offset": 39801,
           "prev": "code",
           "size": 3
@@ -242858,6 +248615,90 @@
           "fill": "zero",
           "next": "string",
           "offset": 40803,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46265,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46286,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46303,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46317,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46355,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46371,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46414,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46429,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46447,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46461,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46481,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 46503,
           "prev": "string",
           "size": 1
         },
@@ -242951,6 +248792,27 @@
           "size": 3
         },
         {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56375,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56482,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 56553,
+          "prev": "string",
+          "size": 3
+        },
+        {
           "fill": "code",
           "next": "code",
           "offset": 56807,
@@ -242963,6 +248825,251 @@
           "offset": 56894,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60265,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60291,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60379,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60438,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60479,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60510,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60535,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60557,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60581,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60605,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60630,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60735,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60755,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60855,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60869,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60885,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60901,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60917,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60933,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60949,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60965,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60982,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 60999,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61014,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61031,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61046,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61063,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61077,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61094,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61109,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61126,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61145,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61166,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61197,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 61291,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -242998,6 +249105,20 @@
           "offset": 61835,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62661,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 62685,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
