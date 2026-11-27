@@ -1,0 +1,25 @@
+"""Install guarded dense-case bodies with inline record copies (d7-guarded-dense-case-record-copy-v1) beside the frozen
+installer chain.
+
+The canonical builder of iteration 126 ends at zlib104_source_install. A row whose link proof names the record-copy case
+profile has no replay there: the fixed-slot installer hands unknown profiles to nested_save_link, which refuses them
+(`nested_profile_version_changed`). This head keeps the whole chain unchanged and adds one dedicated-layer extension,
+the accepted pattern of d7_regexpr_switch_install: the generic dedicated-layer installer of d7_switch_install,
+specialized with this profile and the profile's own replay (d7_case_record_copy, the SHA-pinned d7_case_link source with
+only the three copy encodings admitted). Layers with such rows must hold only rows of this profile, MAP-owned; every
+other layer is installed by the unchanged chain.
+"""
+import d7_switch_install as switch_installer
+import zlib104_source_install as previous
+from d7_case_record_copy import PROFILE, replay
+from d7_regexpr_switch import specialize
+
+_extend = specialize(switch_installer.extend_builder, PROFILE=PROFILE, replay=replay)
+
+
+def extend_builder(builder, compile_fn):
+    return _extend(previous.extend_builder(builder, compile_fn), compile_fn)
+
+
+mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)
+source_data_backend = specialize(previous.source_data_backend, extend_builder=extend_builder)

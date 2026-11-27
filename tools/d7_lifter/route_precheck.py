@@ -60,8 +60,14 @@ def main(route, cache=None):
     step('project materialize', 'tools/project_manifest.py', 'materialize')
     print('-- installed profiles', flush=True)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from installed_profiles import new_profiles
+    from installed_profiles import new_profiles, installed
     fresh = new_profiles(base)
+    from installed_profiles import EXTENSIONS, installed as _at
+    runner_text = (route / 'runner.py').read_text(encoding='utf-8')
+    for profile in sorted(set(EXTENSIONS) & (installed() - _at(base))):
+        entry = EXTENSIONS[profile][1]
+        if entry.split('/')[-2] not in runner_text:
+            raise SystemExit(f'precheck failed: layers carry {profile}; the route must build the image through {entry}')
     if fresh:
         raise SystemExit('precheck failed: link-proof profiles without an installed replay at BASE: '
                          + '; '.join(f'{k} ({", ".join(v)})' for k, v in sorted(fresh.items())))

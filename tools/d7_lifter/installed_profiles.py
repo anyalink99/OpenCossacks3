@@ -14,6 +14,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 LAYERS = 'decomp/recovered/project-manifest/layers'
+# Profiles replayed by a later canonical builder iteration (its chain head), not by any installed layer yet. A route whose
+# layers carry one must build the whole image through that iteration's build entry (route_precheck checks the runner).
+EXTENSIONS = {
+    'd7-guarded-dense-case-record-copy-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                                             'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+}
 
 
 def _profiles(layers):
@@ -37,9 +43,14 @@ def installed(base=None):
                                                check=True).stdout) for n in names if n.endswith('.json'))
 
 
+def extensions():
+    """Extension profiles whose installer head and build entry exist in the working tree."""
+    return {k: v for k, v in EXTENSIONS.items() if all((ROOT / f).is_file() for f in v)}
+
+
 def new_profiles(base):
     """{profile: [layer files]} for profiles in the working tree's layers that no layer at `base` carries."""
-    known, out = installed(base), {}
+    known, out = installed(base) | set(extensions()), {}
     for p in sorted((ROOT / LAYERS).glob('*.json')):
         for profile in _profiles([json.loads(p.read_bytes())]) - known:
             out.setdefault(profile, []).append(p.name)
