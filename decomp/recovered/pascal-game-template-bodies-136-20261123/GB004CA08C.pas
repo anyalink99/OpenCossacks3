@@ -1,0 +1,116 @@
+unit GB004CA08C;
+interface
+type
+TM = array[0..15] of Single;
+TB = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  class function VAC: Boolean; virtual;
+end;
+TS = class(TB) public
+  FPad: array[0..$53] of Byte; F58: TS;
+  function dep_004C9FA0(A: Integer; B, C: Byte): TM;
+  function sub_004CA08C(A: Integer; B, C: Byte): TM;
+end;
+function dep_004A4438(const X, Y: TM): TM;
+implementation
+procedure TB.V0; begin end;
+procedure TB.V1; begin end;
+procedure TB.V2; begin end;
+procedure TB.V3; begin end;
+procedure TB.V4; begin end;
+procedure TB.V5; begin end;
+procedure TB.V6; begin end;
+procedure TB.V7; begin end;
+procedure TB.V8; begin end;
+procedure TB.V9; begin end;
+procedure TB.V10; begin end;
+procedure TB.V11; begin end;
+procedure TB.V12; begin end;
+procedure TB.V13; begin end;
+procedure TB.V14; begin end;
+procedure TB.V15; begin end;
+procedure TB.V16; begin end;
+procedure TB.V17; begin end;
+procedure TB.V18; begin end;
+procedure TB.V19; begin end;
+procedure TB.V20; begin end;
+procedure TB.V21; begin end;
+procedure TB.V22; begin end;
+procedure TB.V23; begin end;
+procedure TB.V24; begin end;
+procedure TB.V25; begin end;
+procedure TB.V26; begin end;
+procedure TB.V27; begin end;
+procedure TB.V28; begin end;
+procedure TB.V29; begin end;
+procedure TB.V30; begin end;
+procedure TB.V31; begin end;
+procedure TB.V32; begin end;
+procedure TB.V33; begin end;
+procedure TB.V34; begin end;
+procedure TB.V35; begin end;
+procedure TB.V36; begin end;
+procedure TB.V37; begin end;
+procedure TB.V38; begin end;
+procedure TB.V39; begin end;
+procedure TB.V40; begin end;
+procedure TB.V41; begin end;
+procedure TB.V42; begin end;
+class function TB.VAC: Boolean; begin Result := False; end;
+function TS.dep_004C9FA0(A: Integer; B, C: Byte): TM; begin end;
+function dep_004A4438(const X, Y: TM): TM; begin end;
+function TS.sub_004CA08C(A: Integer; B, C: Byte): TM;
+var O: TS;
+begin
+
+  A := A; A := A; A := A;
+  O := F58;
+  O := O;
+  if (O <> nil) and not O.VAC then begin
+    Result := dep_004A4438(dep_004C9FA0(A, B, C), F58.sub_004CA08C(A * 1, Byte(B * 1), C));
+  end else
+    Result := dep_004C9FA0(A, B, C);
+end;
+end.
