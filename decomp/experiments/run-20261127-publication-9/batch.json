@@ -1,0 +1,70 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261127-publication-9/check_data.py"
+  ],
+  "data_overlays": [
+    "linker-alignment-fill-7-20261127",
+    "installed-ansi-literals-5-20261127",
+    "pascal-operand-relocations-7-20261127",
+    "linker-alignment-fill-8-20261127",
+    "inherited-method-pointers-2-20261127",
+    "declared-method-pointers-20261127",
+    "pascal-literal-constants-2-20261127",
+    "vmt-method-slots-20261127"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "linker-alignment-fill-7-20261127": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "installed-ansi-literals-5-20261127": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-7-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-8-20261127": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "inherited-method-pointers-2-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "declared-method-pointers-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-literal-constants-2-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-20261127": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 5059430
+}
