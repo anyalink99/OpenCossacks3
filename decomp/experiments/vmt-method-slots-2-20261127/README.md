@@ -1,0 +1,3 @@
+# Virtual method slots of installed Pascal bodies (batch 4)
+
+57 VMT method pointers (228 bytes, 26 declared, 2 standard negative slots) of methods installed late on 2026-11-27 (rounds 149-157). The rule, checks and replay are those of [vmt-method-slots-20261127](../vmt-method-slots-20261127/README.md) (each slot names exactly one accepted Pascal symbol; class identity, parent indirection, HIGHLOW and declaring class checked; NASM replay of all affected chunks); this batch uses the chunk prefix `vmt_method_slots_27b/` and symbol prefix `C3Slot27b_`. `python slots.py --discover INVENTORY_DIR` selected the slots from the inventory after those rounds; `verify.py` replays the manifest view right after this layer. Source-edit and runtime checks are pending.

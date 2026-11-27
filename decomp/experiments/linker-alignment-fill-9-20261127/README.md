@@ -1,0 +1,4 @@
+# Alignment between declared items (batch 9)
+222 gaps contribute 462 bytes, next to the template-round bodies installed late on 2026-11-27 (rounds 149-157) and the strings, relocation words and VMT slots of that evening's data batches. The rule, producer and checks are those of batch 6: each right-hand item begins at an installed Pascal procedure or a typed string declaration, each previous item ends at the gap in the physical inventory, and the fill is the Delphi code padding (or zeros before a string). Intervals reserved by other participants are omitted ([excluded-reservations.json](excluded-reservations.json), 39 gaps).
+
+Run replay.py on this layer's materialized manifest to compile both witnesses, invert all selected gaps and exercise the production emitter. Run verify.py INVENTORY_DIR on the final physical inventory to check every owner and its immediate neighbours. Inventory after this batch: 5,113,142 bytes owned (verify: 222 fills, 0 failing).
