@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    hdr28 = 'vmt-header-pointers-20261128'
+    if any(r['source'].startswith('vmt_header_pointers_28/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(hdr28, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different VMT header pointer source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield hdr28, adapter
+        return
     alignzero = 'data-alignment-zero-fill-20261127'
     if any(r['source'].startswith('data_alignment_zero_27/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(alignzero, read)
