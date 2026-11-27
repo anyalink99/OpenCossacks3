@@ -261,12 +261,18 @@ def tconst_bindings(cc,at,code,n,va,raw,bind):
         except Exception:continue
         bind[ct]=nt
 import d7_large_bounds as _large
+import d7_cmc_bounds as _cmc
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
         # bodies over the frozen walk's resource limits (8 KB / 4096 instructions), or with a movsb record-copy tail:
         # the same frozen proof under d7-large-body-bounds-v1
-        if any(k in str(e) for k in _large.ERRORS):return _large.bounded(pe,at,up,h)[0]
+        if any(k in str(e) for k in _large.ERRORS):
+            try:return _large.bounded(pe,at,up,h)[0]
+            except Exception as e2:
+                # `cmc` (Boolean->ByteBool compare): the same bounds with cmc admitted, d7-large-body-cmc-bounds-v1
+                if not any(k in str(e2) for k in _cmc.ERRORS):raise
+                return _cmc.bounded(pe,at,up,h)[0]
         if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e):raise
         return frames.bounded(pe,at,up,(h,))[0]
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
