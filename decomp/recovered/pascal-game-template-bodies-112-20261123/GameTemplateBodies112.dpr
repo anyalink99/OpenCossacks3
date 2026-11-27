@@ -1,0 +1,45 @@
+library GameTemplateBodies112;
+uses
+  GB0079CAD8,
+  GB00825714,
+  GB005DAB28;
+var Keep: array[0..36] of Pointer;
+begin
+  Keep[0] := @GB0079CAD8.TS.sub_0079CAD8;
+  Keep[1] := @GB00825714.TX.sub_00825714;
+  Keep[2] := @GB005DAB28.TS.sub_005DAB28;
+  Keep[3] := Pointer(GB005DAB28.TC0059CA7C);
+  Keep[4] := Pointer(GB005DAB28.TC0081AFDC);
+  Keep[5] := Pointer(GB005DAB28.TC0077768C);
+  Keep[6] := Pointer(GB005DAB28.TC0080CB40);
+  Keep[7] := Pointer(GB005DAB28.TC00873958);
+  Keep[8] := Pointer(GB005DAB28.TC005D68D8);
+  Keep[9] := Pointer(GB005DAB28.TC005D96DC);
+  Keep[10] := Pointer(GB005DAB28.TC0081EDE0);
+  Keep[11] := Pointer(GB005DAB28.TC007A509C);
+  Keep[12] := Pointer(GB005DAB28.TC00510EC8);
+  Keep[13] := Pointer(GB005DAB28.TC0076B38C);
+  Keep[14] := Pointer(GB005DAB28.TC00769990);
+  Keep[15] := Pointer(GB005DAB28.TC00567538);
+  Keep[16] := Pointer(GB005DAB28.TC00833040);
+  Keep[17] := Pointer(GB005DAB28.TC00776554);
+  Keep[18] := Pointer(GB005DAB28.TC00764B78);
+  Keep[19] := Pointer(GB005DAB28.TC00765BF0);
+  Keep[20] := Pointer(GB005DAB28.TC005BBD5C);
+  Keep[21] := Pointer(GB005DAB28.TC00599C2C);
+  Keep[22] := Pointer(GB005DAB28.TC007914C4);
+  Keep[23] := Pointer(GB005DAB28.TC00881784);
+  Keep[24] := Pointer(GB005DAB28.TC0087E320);
+  Keep[25] := Pointer(GB005DAB28.TC00879738);
+  Keep[26] := Pointer(GB005DAB28.TC008852B4);
+  Keep[27] := Pointer(GB005DAB28.TC0080207C);
+  Keep[28] := Pointer(GB005DAB28.TC007FECD4);
+  Keep[29] := Pointer(GB005DAB28.TC00887978);
+  Keep[30] := Pointer(GB005DAB28.TC007F8B58);
+  Keep[31] := Pointer(GB005DAB28.TC007ECCDC);
+  Keep[32] := Pointer(GB005DAB28.TC00761EAC);
+  Keep[33] := Pointer(GB005DAB28.TC0077164C);
+  Keep[34] := Pointer(GB005DAB28.TC005BB374);
+  Keep[35] := Pointer(GB005DAB28.TC004C8384);
+  Keep[36] := Pointer(GB005DAB28.TC005A60A8);
+end.

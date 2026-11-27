@@ -1,0 +1,473 @@
+unit GB005DAB28;
+interface
+type
+TQ = class;
+TV = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14(B: Boolean); virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  function V27(C: TClass): TV; virtual;
+  function V28(C: TClass): TV; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44(I: Integer); virtual;
+  procedure V45; virtual;
+  procedure V46; virtual;
+  procedure V47; virtual;
+  procedure V48; virtual;
+  procedure V49; virtual;
+  procedure V50; virtual;
+  procedure V51; virtual;
+  procedure V52; virtual;
+  procedure V53; virtual;
+  procedure V54; virtual;
+  procedure V55; virtual;
+  procedure V56; virtual;
+  procedure V57; virtual;
+  procedure V58; virtual;
+  procedure V59; virtual;
+  procedure V60; virtual;
+  procedure V61; virtual;
+  procedure V62; virtual;
+  procedure V63; virtual;
+  procedure V64; virtual;
+  procedure V65; virtual;
+  procedure V66; virtual;
+  procedure V67; virtual;
+  procedure V68; virtual;
+  procedure V69; virtual;
+  procedure V70; virtual;
+  procedure V71; virtual;
+  procedure V72; virtual;
+  procedure V73; virtual;
+  procedure V74; virtual;
+  procedure V75; virtual;
+  procedure V76; virtual;
+  procedure V77; virtual;
+  procedure V78; virtual;
+  procedure V79; virtual;
+  procedure V80(const S: string); virtual;
+end;
+TQ = class(TV)
+  F4: Integer;
+  Pad0: array[0..151] of Byte;
+  FA0: TObject;
+  FA4: TObject;
+  FA8: TQ;
+  Pad1: array[0..3] of Byte;
+  FB0: Integer;
+  Pad2: array[0..7] of Byte;
+  FBC: Byte;
+  Pad3: array[0..6] of Byte;
+  FC4: TObject;
+  FC8: TQ;
+  FCC: TQ;
+  Pad4: array[0..11] of Byte;
+  FDC: TObject;
+  Pad5: array[0..7] of Byte;
+  FE8: TObject;
+  Pad6: array[0..39] of Byte;
+  F114: TObject;
+  Pad7: array[0..3] of Byte;
+  F11C: TQ;
+  Pad8: array[0..87] of Byte;
+  F178: TObject;
+  Pad9: array[0..19] of Byte;
+  F190: TObject;
+  F194: TObject;
+  F198: TObject;
+  F19C: TObject;
+  F1A0: TObject;
+  F1A4: TObject;
+  Pad10: array[0..107] of Byte;
+  F214: TQ;
+  procedure dep_0080CFCC(B: Boolean);
+  procedure dep_0077A8E0;
+  procedure dep_004CC3C0(B: Boolean);
+  procedure dep_004CC3B4(B: Boolean);
+  procedure dep_00867D9C;
+  procedure dep_007775E4(P: TQ);
+  procedure dep_007778D4(P: TObject);
+  procedure dep_00771CEC(P: TV);
+  procedure dep_00771CDC(P: TQ);
+  procedure dep_007761F0(P: TObject);
+  procedure dep_0076B7B4(P: TQ);
+  procedure dep_004E9BF0(R, G, B, A: Single);
+end;
+TW = class(TV)
+  Pad0: array[0..167] of Byte;
+  FAC: Integer;
+  Pad1: array[0..7] of Byte;
+  FB8: Integer;
+  FBC: Integer;
+  Pad2: array[0..339] of Byte;
+  F214: TQ;
+  Pad3: array[0..15] of Byte;
+  F228: Single;
+  procedure dep_005BB784(B: Boolean);
+  procedure V80(const S: string); override;
+end;
+TC0059CA7C = class(TObject)
+end;
+TC0081AFDC = class(TObject)
+end;
+TC0077768C = class(TObject)
+end;
+TC0080CB40 = class(TObject)
+end;
+TC00873958 = class(TObject)
+end;
+TC005D68D8 = class(TObject)
+end;
+TC005D96DC = class(TObject)
+end;
+TC0081EDE0 = class(TObject)
+end;
+TC007A509C = class(TQ)
+  constructor dep_007A9E14(AOwner: TQ);
+end;
+TC00510EC8 = class(TObject)
+end;
+TC0076B38C = class(TObject)
+end;
+TC00769990 = class(TObject)
+end;
+TC00567538 = class(TObject)
+end;
+TC00833040 = class(TObject)
+end;
+TC00776554 = class(TObject)
+end;
+TC00764B78 = class(TObject)
+end;
+TC00765BF0 = class(TObject)
+end;
+TC005BBD5C = class(TObject)
+end;
+TC00599C2C = class(TObject)
+end;
+TC007914C4 = class(TObject)
+end;
+TC00881784 = class(TObject)
+end;
+TC0087E320 = class(TObject)
+end;
+TC00879738 = class(TObject)
+end;
+TC008852B4 = class(TObject)
+end;
+TC0080207C = class(TObject)
+end;
+TC007FECD4 = class(TObject)
+end;
+TC00887978 = class(TObject)
+end;
+TC007F8B58 = class(TObject)
+end;
+TC007ECCDC = class(TObject)
+end;
+TC00761EAC = class(TObject)
+end;
+TC0077164C = class(TObject)
+end;
+TC005BB374 = class(TObject)
+end;
+TC004C8384 = class(TObject)
+end;
+TC005A60A8 = class(TObject)
+end;
+TS = class(TV)
+  Pad0: array[0..159] of Byte;
+  FA4: TQ;
+  FA8: TQ;
+  FAC: TQ;
+  FB0: TQ;
+  FB4: TQ;
+  FB8: TQ;
+  FBC: TQ;
+  FC0: TQ;
+  FC4: TQ;
+  FC8: TQ;
+  FCC: TQ;
+  FD0: TQ;
+  FD4: TQ;
+  FD8: TQ;
+  FDC: TQ;
+  FE0: TQ;
+  FE4: TQ;
+  FE8: TQ;
+  FEC: TQ;
+  FF0: TQ;
+  FF4: TQ;
+  FF8: TQ;
+  FFC: TQ;
+  F100: TQ;
+  F104: TQ;
+  F108: TQ;
+  F10C: TQ;
+  F110: TQ;
+  F114: TQ;
+  F118: TQ;
+  F11C: TQ;
+  F120: TQ;
+  F124: TW;
+  F128: TW;
+  F12C: TW;
+  F130: Integer;
+  F134: Integer;
+  F138: TQ;
+  F13C: TQ;
+  F140: TQ;
+  F144: TQ;
+  F148: TQ;
+  F14C: TQ;
+  F150: TQ;
+  F154: TQ;
+  F158: TQ;
+  procedure sub_005DAB28;
+end;
+implementation
+procedure TV.V0; begin end;
+procedure TV.V1; begin end;
+procedure TV.V2; begin end;
+procedure TV.V3; begin end;
+procedure TV.V4; begin end;
+procedure TV.V5; begin end;
+procedure TV.V6; begin end;
+procedure TV.V7; begin end;
+procedure TV.V8; begin end;
+procedure TV.V9; begin end;
+procedure TV.V10; begin end;
+procedure TV.V11; begin end;
+procedure TV.V12; begin end;
+procedure TV.V13; begin end;
+procedure TV.V14(B: Boolean); begin end;
+procedure TV.V15; begin end;
+procedure TV.V16; begin end;
+procedure TV.V17; begin end;
+procedure TV.V18; begin end;
+procedure TV.V19; begin end;
+procedure TV.V20; begin end;
+procedure TV.V21; begin end;
+procedure TV.V22; begin end;
+procedure TV.V23; begin end;
+procedure TV.V24; begin end;
+procedure TV.V25; begin end;
+procedure TV.V26; begin end;
+function TV.V27(C: TClass): TV; begin Result := nil; end;
+function TV.V28(C: TClass): TV; begin Result := nil; end;
+procedure TV.V29; begin end;
+procedure TV.V30; begin end;
+procedure TV.V31; begin end;
+procedure TV.V32; begin end;
+procedure TV.V33; begin end;
+procedure TV.V34; begin end;
+procedure TV.V35; begin end;
+procedure TV.V36; begin end;
+procedure TV.V37; begin end;
+procedure TV.V38; begin end;
+procedure TV.V39; begin end;
+procedure TV.V40; begin end;
+procedure TV.V41; begin end;
+procedure TV.V42; begin end;
+procedure TV.V43; begin end;
+procedure TV.V44(I: Integer); begin end;
+procedure TV.V45; begin end;
+procedure TV.V46; begin end;
+procedure TV.V47; begin end;
+procedure TV.V48; begin end;
+procedure TV.V49; begin end;
+procedure TV.V50; begin end;
+procedure TV.V51; begin end;
+procedure TV.V52; begin end;
+procedure TV.V53; begin end;
+procedure TV.V54; begin end;
+procedure TV.V55; begin end;
+procedure TV.V56; begin end;
+procedure TV.V57; begin end;
+procedure TV.V58; begin end;
+procedure TV.V59; begin end;
+procedure TV.V60; begin end;
+procedure TV.V61; begin end;
+procedure TV.V62; begin end;
+procedure TV.V63; begin end;
+procedure TV.V64; begin end;
+procedure TV.V65; begin end;
+procedure TV.V66; begin end;
+procedure TV.V67; begin end;
+procedure TV.V68; begin end;
+procedure TV.V69; begin end;
+procedure TV.V70; begin end;
+procedure TV.V71; begin end;
+procedure TV.V72; begin end;
+procedure TV.V73; begin end;
+procedure TV.V74; begin end;
+procedure TV.V75; begin end;
+procedure TV.V76; begin end;
+procedure TV.V77; begin end;
+procedure TV.V78; begin end;
+procedure TV.V79; begin end;
+procedure TV.V80(const S: string); begin end;
+procedure TQ.dep_0080CFCC(B: Boolean); begin end;
+procedure TQ.dep_0077A8E0; begin end;
+procedure TQ.dep_004CC3C0(B: Boolean); begin end;
+procedure TQ.dep_004CC3B4(B: Boolean); begin end;
+procedure TQ.dep_00867D9C; begin end;
+procedure TQ.dep_007775E4(P: TQ); begin end;
+procedure TQ.dep_007778D4(P: TObject); begin end;
+procedure TQ.dep_00771CEC(P: TV); begin end;
+procedure TQ.dep_00771CDC(P: TQ); begin end;
+procedure TQ.dep_007761F0(P: TObject); begin end;
+procedure TQ.dep_0076B7B4(P: TQ); begin end;
+procedure TQ.dep_004E9BF0(R, G, B, A: Single); begin end;
+procedure TW.dep_005BB784(B: Boolean); begin end;
+procedure TW.V80(const S: string); begin end;
+constructor TC007A509C.dep_007A9E14(AOwner: TQ); begin end;
+procedure TS.sub_005DAB28;
+var
+  L: TQ;
+begin
+  FB8 := TQ(V28(TC0059CA7C));
+  FB8.FC8.F4 := FB8.FB0;
+  FC4 := TQ(V27(TC0081AFDC));
+  FC4.FBC := 1;
+  F144 := TQ(FC4.V27(TC0077768C));
+  FB8.FCC := F144;
+  F150 := F144.F11C;
+  FB4 := TQ(FC4.V27(TC0080CB40));
+  FB4.dep_0080CFCC(False);
+  FB4.FCC.F178 := FC4;
+  FB4.FE8 := F150;
+  F150.F114 := FB4;
+  F150.dep_0077A8E0;
+  F158 := TQ(V27(TC00873958));
+  F158.V14(False);
+  F158.dep_004CC3C0(True);
+  FE8 := TQ(FC4.V27(TC005D68D8));
+  FE8.V14(True);
+  FEC := TQ(FC4.V27(TC005D96DC));
+  FEC.V14(True);
+  FB0 := TQ(FC4.V27(TC0081EDE0));
+  FB4.FDC := FB0;
+  FC4.F194 := F144;
+  FC4.F198 := FB4;
+  FC4.F19C := FE8;
+  FC4.F1A0 := FEC;
+  FC4.F1A4 := FB0;
+  FAC := TQ(V27(TC00873958));
+  FBC := TC007A509C.dep_007A9E14(FAC);
+  FC0 := TQ(FBC.F11C.V27(TC00873958));
+  FC8 := TQ(F158.V27(TC00510EC8));
+  FCC := TQ(F158.V27(TC0076B38C));
+  FCC.dep_004CC3C0(True);
+  FCC.dep_004CC3B4(True);
+  FCC.V14(False);
+  FCC.dep_00867D9C;
+  F13C := TQ(F158.V27(TC00769990));
+  F13C.dep_004CC3C0(True);
+  F13C.dep_004CC3B4(True);
+  F13C.V14(False);
+  FA4 := TQ(V27(TC00567538));
+  FA8 := TQ(V27(TC00567538));
+  FD4 := TQ(F158.V27(TC00833040));
+  FD8 := TQ(F158.V27(TC00776554));
+  FD8.V14(False);
+  FD8.dep_007775E4(FB4);
+  FDC := TQ(F158.V27(TC00764B78));
+  FDC.V14(False);
+  FDC.FC4 := FB4;
+  FE0 := TQ(F158.V27(TC00765BF0));
+  FE0.V14(False);
+  FE0.FA0 := FB4;
+  FE4 := TQ(F158.V27(TC005BBD5C));
+  FE4.V14(False);
+  FE4.FA4 := FB4;
+  FF0 := TQ(F158.V27(TC00599C2C));
+  FF0.V14(False);
+  F138 := TQ(F158.V27(TC007914C4));
+  F138.V14(False);
+  F144.dep_007778D4(Self);
+  FFC := TQ(V27(TC00881784));
+  F100 := TQ(V27(TC0087E320));
+  F104 := TQ(V27(TC00879738));
+  FF8 := TQ(V27(TC008852B4));
+  F108 := TQ(V27(TC0080207C));
+  F10C := TQ(V27(TC007FECD4));
+  FF4 := TQ(V27(TC00887978));
+  F110 := TQ(V27(TC007F8B58));
+  F114 := TQ(V27(TC007ECCDC));
+  F114.FA4 := FC4.F190;
+  F118 := TQ(F158.V27(TC00761EAC));
+  F11C := TQ(V27(TC0077164C));
+  F124 := TW(TQ(F158.V27(TC005BB374)));
+  F124.V44(400);
+  F124.FB8 := 10;
+  F124.FBC := 10;
+  F124.V80('Engine ');
+  F124.V14(False);
+  F128 := TW(TQ(F158.V27(TC005BB374)));
+  F128.V44(400);
+  F128.dep_005BB784(True);
+  F128.FB8 := 10;
+  F128.FBC := F124.FBC + F124.FAC + 10;
+  F128.F214.FA8.dep_004E9BF0(1, 0, 0, 0.6);
+  F128.V80('Renderer ');
+  F128.V14(False);
+  F12C := TW(TQ(F158.V27(TC005BB374)));
+  F12C.V44(400);
+  F12C.dep_005BB784(True);
+  F12C.FB8 := 10;
+  F12C.FBC := F128.FBC + F128.FAC + 10;
+  F12C.F214.FA8.dep_004E9BF0(0, 1, 0, 0.6);
+  F12C.V80('Progress ');
+  F12C.F228 := 50;
+  F12C.V14(False);
+  F130 := 0;
+  F134 := 0;
+  L := TQ(V27(TC004C8384));
+  F120 := TQ(V27(TC005A60A8));
+  F11C.dep_00771CEC(L);
+  F11C.dep_00771CDC(FC4);
+  F11C.dep_007761F0(Self);
+  FCC.dep_0076B7B4(F11C);
+end;
+
+
+end.
