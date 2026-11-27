@@ -1,0 +1,302 @@
+unit GB005A91C4;
+interface
+type
+TR = class(TObject)
+  Pad0: array[0..$14-5] of Byte;
+  F14: AnsiString;
+  function dep_00896BAC(const Name, Def: AnsiString): AnsiString;
+  function dep_008959F8(const Name: AnsiString): TR;
+  function dep_008959B0: Integer;
+  function dep_00895D5C(I: Integer): TR;
+end;
+TY = class(TObject)
+  Pad0: array[0..$C-5] of Byte;
+  FC: Integer;
+end;
+TX = class(TObject)
+  function dep_005A4E78: TObject;
+end;
+TJ = class(TObject)
+  function dep_005A566C(A: Integer): TX;
+end;
+TK = class(TObject)
+  function dep_005A4734(A: Integer): TY;
+end;
+TQ1 = class(TObject)
+  Pad0: array[0..$38-5] of Byte;
+  F38: TObject;
+end;
+TQ = class(TObject)
+  Pad0: array[0..$1C-5] of Byte;
+  F1C: TQ1;
+end;
+TCB = class(TObject)
+  Pad0: array[0..$174-5] of Byte;
+  F174: AnsiString;
+  Pad1: array[0..$198-$178-1] of Byte;
+  F198: Integer;
+  Pad2: array[0..$1BC-$19C-1] of Byte;
+  F1BC: Integer;
+  Pad3: array[0..$26C-$1C0-1] of Byte;
+  F26C: TK;
+  F270: TJ;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  function V27(K: TCB): TCB; virtual;
+  function dep_00869D10(const S: AnsiString): TCB;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44; virtual;
+  procedure V45; virtual;
+  procedure V46; virtual;
+  procedure V47; virtual;
+  procedure V48; virtual;
+  procedure V49; virtual;
+  procedure V50; virtual;
+  procedure V51; virtual;
+  procedure V52; virtual;
+  procedure V53(N: TR; X: Integer); virtual;
+  procedure V54; virtual;
+  procedure V55; virtual;
+  procedure V56; virtual;
+  procedure V57; virtual;
+  procedure V58; virtual;
+  procedure V59; virtual;
+  procedure V60; virtual;
+  procedure V61; virtual;
+  procedure V62; virtual;
+  procedure V63; virtual;
+  procedure V64; virtual;
+  procedure V65; virtual;
+  procedure V66; virtual;
+  procedure V67; virtual;
+  procedure V68; virtual;
+  procedure V69; virtual;
+  procedure V70; virtual;
+  procedure V71; virtual;
+  procedure V72; virtual;
+  procedure V73; virtual;
+  procedure V74; virtual;
+  procedure V75; virtual;
+  procedure V76; virtual;
+  procedure V77; virtual;
+  procedure V78(A: Integer); virtual;
+  procedure V79(A: TObject); virtual;
+  procedure V80; virtual;
+  procedure V81; virtual;
+  procedure V82; virtual;
+  procedure V83; virtual;
+  procedure V84; virtual;
+  procedure V85; virtual;
+  procedure V86; virtual;
+  procedure V87; virtual;
+  procedure V88; virtual;
+  procedure V89; virtual;
+  procedure V90(A: TObject); virtual;
+end;
+TC005A8E28 = class(TCB)
+  procedure dep_005A9D14(A: TQ);
+end;
+TC00867804 = class(TCB)
+end;
+TC00867434 = class(TCB)
+  procedure V78(A: Integer); override;
+end;
+TV = class(TObject)
+  Pad0: array[0..$268-5] of Byte;
+  F268: TQ;
+  F26C: TK;
+  F270: TJ;
+  procedure sub_005A91C4(R: TR; P: TCB);
+end;
+function dep_00867F78(const S: AnsiString): TCB;
+procedure dep_0057E844(A: TQ; C: TCB; const S: AnsiString);
+implementation
+function TR.dep_00896BAC(const Name, Def: AnsiString): AnsiString; begin Result := ''; end;
+function TR.dep_008959F8(const Name: AnsiString): TR; begin Result := nil; end;
+function TR.dep_008959B0: Integer; begin Result := 0; end;
+function TR.dep_00895D5C(I: Integer): TR; begin Result := nil; end;
+function TX.dep_005A4E78: TObject; begin Result := nil; end;
+function TJ.dep_005A566C(A: Integer): TX; begin Result := nil; end;
+function TK.dep_005A4734(A: Integer): TY; begin Result := nil; end;
+procedure TCB.V0; begin  end;
+procedure TCB.V1; begin  end;
+procedure TCB.V2; begin  end;
+procedure TCB.V3; begin  end;
+procedure TCB.V4; begin  end;
+procedure TCB.V5; begin  end;
+procedure TCB.V6; begin  end;
+procedure TCB.V7; begin  end;
+procedure TCB.V8; begin  end;
+procedure TCB.V9; begin  end;
+procedure TCB.V10; begin  end;
+procedure TCB.V11; begin  end;
+procedure TCB.V12; begin  end;
+procedure TCB.V13; begin  end;
+procedure TCB.V14; begin  end;
+procedure TCB.V15; begin  end;
+procedure TCB.V16; begin  end;
+procedure TCB.V17; begin  end;
+procedure TCB.V18; begin  end;
+procedure TCB.V19; begin  end;
+procedure TCB.V20; begin  end;
+procedure TCB.V21; begin  end;
+procedure TCB.V22; begin  end;
+procedure TCB.V23; begin  end;
+procedure TCB.V24; begin  end;
+procedure TCB.V25; begin  end;
+procedure TCB.V26; begin  end;
+function TCB.V27(K: TCB): TCB; begin Result := nil; end;
+function TCB.dep_00869D10(const S: AnsiString): TCB; begin Result := nil; end;
+procedure TCB.V28; begin  end;
+procedure TCB.V29; begin  end;
+procedure TCB.V30; begin  end;
+procedure TCB.V31; begin  end;
+procedure TCB.V32; begin  end;
+procedure TCB.V33; begin  end;
+procedure TCB.V34; begin  end;
+procedure TCB.V35; begin  end;
+procedure TCB.V36; begin  end;
+procedure TCB.V37; begin  end;
+procedure TCB.V38; begin  end;
+procedure TCB.V39; begin  end;
+procedure TCB.V40; begin  end;
+procedure TCB.V41; begin  end;
+procedure TCB.V42; begin  end;
+procedure TCB.V43; begin  end;
+procedure TCB.V44; begin  end;
+procedure TCB.V45; begin  end;
+procedure TCB.V46; begin  end;
+procedure TCB.V47; begin  end;
+procedure TCB.V48; begin  end;
+procedure TCB.V49; begin  end;
+procedure TCB.V50; begin  end;
+procedure TCB.V51; begin  end;
+procedure TCB.V52; begin  end;
+procedure TCB.V53(N: TR; X: Integer); begin  end;
+procedure TCB.V54; begin  end;
+procedure TCB.V55; begin  end;
+procedure TCB.V56; begin  end;
+procedure TCB.V57; begin  end;
+procedure TCB.V58; begin  end;
+procedure TCB.V59; begin  end;
+procedure TCB.V60; begin  end;
+procedure TCB.V61; begin  end;
+procedure TCB.V62; begin  end;
+procedure TCB.V63; begin  end;
+procedure TCB.V64; begin  end;
+procedure TCB.V65; begin  end;
+procedure TCB.V66; begin  end;
+procedure TCB.V67; begin  end;
+procedure TCB.V68; begin  end;
+procedure TCB.V69; begin  end;
+procedure TCB.V70; begin  end;
+procedure TCB.V71; begin  end;
+procedure TCB.V72; begin  end;
+procedure TCB.V73; begin  end;
+procedure TCB.V74; begin  end;
+procedure TCB.V75; begin  end;
+procedure TCB.V76; begin  end;
+procedure TCB.V77; begin  end;
+procedure TCB.V78(A: Integer); begin  end;
+procedure TCB.V79(A: TObject); begin  end;
+procedure TCB.V80; begin  end;
+procedure TCB.V81; begin  end;
+procedure TCB.V82; begin  end;
+procedure TCB.V83; begin  end;
+procedure TCB.V84; begin  end;
+procedure TCB.V85; begin  end;
+procedure TCB.V86; begin  end;
+procedure TCB.V87; begin  end;
+procedure TCB.V88; begin  end;
+procedure TCB.V89; begin  end;
+procedure TCB.V90(A: TObject); begin  end;
+procedure TC005A8E28.dep_005A9D14(A: TQ); begin end;
+function dep_00867F78(const S: AnsiString): TCB; begin Result := nil; end;
+procedure dep_0057E844(A: TQ; C: TCB; const S: AnsiString); begin end;
+procedure TC00867434.V78(A: Integer); begin end;
+procedure TV.sub_005A91C4(R: TR; P: TCB);
+var  Y: TY; I: Integer; S: AnsiString; N: TR; C: TCB; X: TX;
+begin
+  if R <> nil then
+    for I := 0 to R.dep_008959B0 - 1 do begin
+      N := R.dep_00895D5C(I);
+      if N.F14 = '*' then begin
+        S := N.dep_00896BAC('name', '');
+        if S <> '' then C := P.dep_00869D10(S) else C := nil;
+        if C = nil then begin
+          C := dep_00867F78(N.dep_00896BAC('class', ''));
+          if C = nil then Continue;
+          C := P.V27(C);
+          C.F174 := N.dep_00896BAC('name', '');
+        end;
+        N := N.dep_008959F8('setup');
+        if N <> nil then begin
+          S := N.dep_00896BAC('inherited', '');
+          if C is TC005A8E28 then
+            with TC005A8E28(C) do begin
+              dep_005A9D14(Self.F268);
+              F26C := Self.F26C;
+              F270 := Self.F270;
+            end;
+          if C is TC00867804 then C.V90(F268.F1C.F38);
+          if S <> '' then dep_0057E844(F268, C, S);
+          C.V53(N, 0);
+          if C is TC00867434 then begin
+            if F270 <> nil then begin
+              X := F270.dep_005A566C(C.F1BC);
+              if X <> nil then C.V79(X.dep_005A4E78);
+            end;
+            if F26C <> nil then if C.F198 = 0 then begin
+              with TC00867434(C) do begin
+                Y := Self.F26C.dep_005A4734(F1BC);
+                if Y <> nil then V78(Y.FC);
+              end;
+            end;
+          end;
+          sub_005A91C4(N.dep_008959F8('setup'), C);
+        end;
+      end;
+    end;
+end;
+
+end.

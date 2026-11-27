@@ -1,0 +1,27 @@
+library GameTemplateBodies156;
+uses
+  GB0053EEDC,
+  GB007D47AH,
+  GB0055CE0H,
+  GB00716634,
+  GB0051641C,
+  GB004CBD38,
+  GB004188D4,
+  GB00406BA4,
+  GB005A91C4;
+var Keep: array[0..12] of Pointer;
+begin
+  Keep[0] := @GB0053EEDC.TP.sub_0053EEDC;
+  Keep[1] := @GB007D47AH.TV007D47A8.sub_007D47A8;
+  Keep[2] := @GB0055CE0H.TImp.sub_0055CE08;
+  Keep[3] := @GB00716634.TX.sub_00716634;
+  Keep[4] := @GB0051641C.TV0051641C.sub_0051641C;
+  Keep[5] := @GB004CBD38.TV.sub_004CBD38;
+  Keep[6] := @GB004188D4.sub_004188D4;
+  Keep[7] := @GB00406BA4.DynArraySetLength;
+  Keep[8] := @GB005A91C4.TV.sub_005A91C4;
+  Keep[9] := Pointer(GB00716634.TC007C3160);
+  Keep[10] := Pointer(GB005A91C4.TC005A8E28);
+  Keep[11] := Pointer(GB005A91C4.TC00867804);
+  Keep[12] := Pointer(GB005A91C4.TC00867434);
+end.
