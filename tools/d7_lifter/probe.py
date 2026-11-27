@@ -265,19 +265,33 @@ def tconst_bindings(cc,at,code,n,va,raw,bind):
         bind[ct]=nt
 import d7_large_bounds as _large
 import d7_cmc_bounds as _cmc
+import d7_near_finally_link as _near
+_NEAR=set()
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
         # bodies over the frozen walk's resource limits (8 KB / 4096 instructions), or with a movsb record-copy tail:
         # the same frozen proof under d7-large-body-bounds-v1
+        # a finally block whose handler thunk jumps back with a near jmp (cleanup > 127 bytes back): d7-near-finally-v1
+        if any(k in str(e) for k in _near.ERRORS):
+            try:r=_near.bounded(pe,at,up,h)[0]
+            except Exception as en:
+                if 'frame' not in str(en):raise
+                r=_near.bounded_frames(pe,at,up,(h,))[0]  # several finally frames
+            _NEAR.add(at);return r
         if any(k in str(e) for k in _large.ERRORS):
             try:return _large.bounded(pe,at,up,h)[0]
             except Exception as e2:
                 # `cmc` (Boolean->ByteBool compare): the same bounds with cmc admitted, d7-large-body-cmc-bounds-v1
-                if not any(k in str(e2) for k in _cmc.ERRORS):raise
-                return _cmc.bounded(pe,at,up,h)[0]
+                if any(k in str(e2) for k in _cmc.ERRORS):return _cmc.bounded(pe,at,up,h)[0]
+                if 'frame' not in str(e2):raise
+                e=e2  # several finally frames: the frame-aware walks below
         if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e):raise
-        return frames.bounded(pe,at,up,(h,))[0]
+        try:return frames.bounded(pe,at,up,(h,))[0]
+        except Exception as e3:
+            # several finally frames, one with a near back jmp in its handler thunk: d7-near-finally-v1
+            if not any(k in str(e3) for k in _near.FRAMES_ERRORS):raise
+            r=_near.bounded_frames(pe,at,up,(h,))[0];_NEAR.add(at);return r
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
 _XSIZE={}
@@ -351,8 +365,12 @@ for g in items:
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
         if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL)
         try:
-            p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
-            r.update(ok=True,size=len(raw))
+            if va in _NEAR:
+                p=_near.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+                r.update(ok=True,size=len(raw),profile=_near.PROFILE)
+            else:
+                p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+                r.update(ok=True,size=len(raw))
         except Exception as e0:
             # try/except frames: the accepted exception link profiles (strict, with their own replay)
             if 'regex62' not in str(e0) and 'frames_' not in str(e0) and 'size' not in str(e0):raise

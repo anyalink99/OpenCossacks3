@@ -13,17 +13,21 @@ other layer is installed by the unchanged chain.
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
 import d7_case_cmc
+import d7_near_finally_link
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
 _extend = specialize(switch_installer.extend_builder, PROFILE=PROFILE, replay=replay)
 # the same dedicated-layer installer for the record-copy case profile with `cmc` admitted (d7_case_cmc)
 _extend_cmc = specialize(switch_installer.extend_builder, PROFILE=d7_case_cmc.PROFILE, replay=d7_case_cmc.replay)
-PROFILES = (PROFILE, d7_case_cmc.PROFILE)
+# and for ordinary bodies whose finally handler thunk jumps back with a near jmp (d7_near_finally_link)
+_extend_near = specialize(switch_installer.extend_builder, PROFILE=d7_near_finally_link.PROFILE,
+                          replay=d7_near_finally_link.replay)
+PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE)
 
 
 def extend_builder(builder, compile_fn):
-    return _extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn)
+    return _extend_near(_extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn), compile_fn)
 
 
 mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)
