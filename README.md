@@ -11,13 +11,13 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Установлено **4 435 099 / 5 768 048 байт всего EXE (76,890812975%)**. Из них 2 820 956 байт порождает Pascal, 107 820 — C и 1 506 323 — описания данных.
+Установлено **4 530 481 / 5 768 048 байт всего EXE (78,544439991%)**. Из них 2 853 876 байт порождает Pascal, 107 820 — C и 1 568 785 — описания данных.
 
 [Карта покрытия EXE](decomp/experiments/semantic-coverage-map/index.html)
 
-[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=9f031492308f)](decomp/experiments/semantic-coverage-map/README.md)
+[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=46f6abdbd8b7)](decomp/experiments/semantic-coverage-map/README.md)
 
-[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=530255fe1c4c)](docs/recovery-progress-history/README.md)
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=2b0af61abac7)](docs/recovery-progress-history/README.md)
 
 ### Этапы к цели
 
