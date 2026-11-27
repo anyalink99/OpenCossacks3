@@ -27,6 +27,11 @@ _long = [hex(g['va']) for g in items
          for t in [g['text'], *g.get('extra', {}).values()] if any(len(l) > 1023 for l in t.splitlines())]
 if _long:
     raise SystemExit('pack: source lines over 1023 characters (wrap them at spaces outside strings): ' + ', '.join(sorted(set(_long))))
+# inline assembler is not Pascal recovery: a unit with an `asm` block gets no source credit, refuse it before the build
+_strip = lambda t: re.sub(r"'[^'\n]*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*", ' ', t, flags=re.S)
+_asm = sorted(hex(g['va']) for g in items for t in [g['text'], *g.get('extra', {}).values()] if re.search(r'\basm\b', _strip(t), re.I))
+if _asm:
+    raise SystemExit('pack: inline asm in unit(s) ' + ', '.join(_asm) + ' (assembler gets no Pascal credit)')
 _profiles = {g.get('profile') for g in items}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from installed_profiles import installed as _installed, extensions as _extensions
