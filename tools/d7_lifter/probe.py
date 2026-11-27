@@ -280,6 +280,7 @@ def bound2(pe,at,up,h):
         return frames.bounded(pe,at,up,(h,))[0]
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
+_XSIZE={}
 def except_prove(g,at,va,up):
     """Discovery: prove a body with try/except frames by the accepted d7_except_link profiles."""
     import importlib
@@ -290,12 +291,15 @@ def except_prove(g,at,va,up):
         try:
             sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
             for cup in sorted({cend,at+(up-va)}):
-                try:
-                    code=_ib(cc,at,cup-at);raw=_ib(n,va,up-va)
-                    rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
-                    L.replay(code,at,cc,va,rc);return L.PROFILE
-                except Exception as ee:
-                    if os.environ.get('DBGEX'):print('  ',m,hex(cup-at),repr(ee)[:160])
+                # the native extent: the index row's end, or the compiled body's length when the profile's own closed
+                # walk ends the native body there (the row's tail then belongs to whatever follows)
+                for nlen in sorted({up-va,cup-at}):
+                    try:
+                        code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
+                        rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
+                        L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
+                    except Exception as ee:
+                        if os.environ.get('DBGEX'):print('  ',m,hex(cup-at),hex(nlen),repr(ee)[:160])
         except Exception as ee:
             if os.environ.get('DBGEX'):print('  import',m,repr(ee)[:160])
     return None
@@ -354,7 +358,7 @@ for g in items:
             if 'regex62' not in str(e0) and 'frames_' not in str(e0) and 'size' not in str(e0):raise
             prof=except_prove(g,at,va,up)
             if not prof:raise
-            r.update(ok=True,size=up-va,profile=prof)
+            r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof)
     except Exception as e:
         prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e)) else None
         if not prof and 'indirect_jump_or_call' in str(e):
@@ -362,7 +366,7 @@ for g in items:
             except Exception as ec:
                 if os.environ.get('DBGEX'):print('  case',repr(ec)[:200])
         if prof:
-            r.update(ok=True,size=up-va,profile=prof);res.append(r);continue
+            r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])
         try:r['diff']=mdiff(code,at,raw,va)
         except Exception:pass
