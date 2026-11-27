@@ -130,7 +130,10 @@ if _cal:
 bind={names['System.@HandleFinally']:0x404d1c}
 sys.path.insert(0,str(ROOT/'tools'))
 from recovery_scan_inputs import names_and_bounds
-_ids=names_and_bounds()[0]
+# the frozen IDR map swaps the Initialize*/AddRef* record/array helpers and leaves _FinalizeArray unnamed: apply the
+# checked RTL identity revision (tools/d7_lifter/rtl_identity.py)
+import rtl_identity as _rtl
+_ids=_rtl.apply(names_and_bounds()[0])
 for q in entries:
     if q['segment']==1 and (q['symbol'].startswith('System.') or q['symbol'].startswith('@')):
         v=_ids.get(('system.'+q['symbol'] if q['symbol'].startswith('@') else q['symbol']).casefold(),set())

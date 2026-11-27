@@ -1,0 +1,12 @@
+{
+  "about": "Corrected System RTL helper identities over the frozen derived/cossacks_idr.map (IDR swapped the Initialize*/AddRef* families and left _FinalizeArray unnamed). Keys are casefolded MAP labels; null removes a label that names no linked routine.",
+  "names": {
+    "system.@initializerecord": 4219220,
+    "system.@initializearray": 4219268,
+    "system.@initialize": 4219416,
+    "system.@finalizearray": 4219504,
+    "system.@addrefrecord": 4219752,
+    "system.@addrefarray": 4219824,
+    "system.@addref": null
+  }
+}
