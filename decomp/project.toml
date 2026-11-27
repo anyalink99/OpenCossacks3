@@ -4,6 +4,15 @@ source = "source"
 cache = ".local"
 database = "C:/re/projects_ro/cossacks.gpr"
 
+# Primary target since 27 November 2026: the official DRM-free release (the Steam image without its SteamStub
+# `.bind` section). `setup` derives it from the reference binary below; see
+# experiments/drm-free-reference-20261127. `[target]` stays the Steam image the whole-file build reproduces.
+[primary]
+binary = "game-g/cossacks.exe"
+build = "2.0.0.1199-drm-free"
+sha256 = "60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178"
+size = 5621248
+
 [target]
 build = "2.0.0.1199-steam"
 sha256 = "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"

@@ -6,6 +6,15 @@ RPC_REV='5b5cb7ba4666215122718ce1ac5a1299ea3db722'
 RPC_URL='https://codeload.github.com/cellebrite-labs/ghidra-rpc/zip/'+RPC_REV
 RPC_SHA='f06bf9dd00b9977a8cf1fdf823ead734913ded6b2a23c81d49aca81714fe48f3'
 BINARY_SHA='1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040'
+# Primary target since 27 November 2026: the official DRM-free release, the Steam image without its SteamStub `.bind`
+# section. It is derived from the pinned Steam reference by the described header edits and checked by its hash.
+PRIMARY='decomp/game-g/cossacks.exe'
+PRIMARY_SHA='60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178'
+def primary_image(root):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('_drm_free_reference',Path(root)/'decomp/experiments/drm-free-reference-20261127/verify.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.strip_wrapper((Path(root)/'decomp/game/cossacks.exe').read_bytes())[0]
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def config_path(root):return Path(root)/'.local/recovery-config.json'
 def load_config(root):
@@ -26,6 +35,12 @@ def setup(root,ghidra_install=None,uv=None,reference=None,install_rpc=False,skip
         if sha(source)!=BINARY_SHA:raise ValueError('Reference EXE does not match the pinned private snapshot')
         binary.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,binary)
     if sha(binary)!=BINARY_SHA:raise ValueError('Existing reference EXE changed; it was not overwritten')
+    primary=root/PRIMARY
+    if not primary.exists():
+        image=primary_image(root)
+        if hashlib.sha256(image).hexdigest()!=PRIMARY_SHA:raise ValueError('Derived DRM-free image differs from the pinned primary target')
+        primary.parent.mkdir(parents=True,exist_ok=True);primary.write_bytes(image)
+    if sha(primary)!=PRIMARY_SHA:raise ValueError('Existing primary DRM-free EXE changed; it was not overwritten')
     if ghidra_install:config['ghidra_install']=str(Path(ghidra_install).resolve())
     if ghidra_project:config['ghidra_project']=str(Path(ghidra_project).resolve())
     if uv:config['uv']=str(Path(uv).resolve())
@@ -75,6 +90,7 @@ def doctor(root):
     add('delphi_snapshot',not failures,failures or 'Pinned private compiler/DCUs/support files')
     binary=root/'decomp/game/cossacks.exe'
     add('reference_exe',binary.exists()and sha(binary)==BINARY_SHA,'Run setup to materialize the already included pinned baseline, or supply --reference-exe')
+    add('primary_exe',(root/PRIMARY).exists()and sha(root/PRIMARY)==PRIMARY_SHA,'Run setup to derive the primary DRM-free target from the reference EXE')
     index=root/'decomp/reference/native_ranges.json';accepted=root/'recovery/accepted.json'
     ledger=json.loads(accepted.read_bytes())if accepted.exists()else{}
     add('accepted_ledger',ledger.get('index_sha256')==sha(index),'Versioned source-only ledger; sync before work')

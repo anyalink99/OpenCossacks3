@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "primary": {
+    "path": "decomp/game-g/cossacks.exe",
+    "build": "2.0.0.1199-drm-free",
+    "sha256": "60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178",
+    "size": 5621248
+  },
+  "historical": {
+    "path": "decomp/game/cossacks.exe",
+    "build": "2.0.0.1199-steam",
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "size": 5768048
+  },
+  "wrapper_section": ".bind",
+  "delphi_entry_rva": "0x4F1A08",
+  "residual_section_record": {
+    "virtual_address": "0x56C000",
+    "pointer_to_raw_data": "0x55C600",
+    "characteristics": "0x50000040"
+  }
+}
