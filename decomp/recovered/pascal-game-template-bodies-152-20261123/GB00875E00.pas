@@ -1,0 +1,255 @@
+unit GB00875E00;
+interface
+type
+TV3 = record X, Y, Z: Single; end;
+PV3 = ^TV3;
+TV4 = record X, Y, Z, W: Single; end;
+TM = array[0..15] of Single;
+TTex = procedure(S, T: Single); stdcall;
+PTex = ^TTex;
+TOV = class(TObject)
+  Pad0: array[0..$13] of Byte;
+  F18: TV4;
+end;
+TO1C = class(TObject)
+  Pad0: array[0..$17] of Byte;
+  F1C: TOV;
+end;
+TO44 = class(TObject)
+  function dep_00890D28: TV3;
+end;
+TO64 = object
+  Pad0: array[0..$8B] of Byte;
+  F8C: Byte;
+  F8D: Byte;
+  Pad1: array[0..$85] of Byte;
+  F114: Boolean;
+  procedure dep_0088F8F0(const M: TM);
+  procedure dep_0088FAF8(B: Boolean);
+  procedure dep_0088F148(A: Byte);
+  procedure dep_0088F0E0(A: Byte; B: Boolean);
+  procedure dep_0088F650(A: Integer; const V: TV4);
+  procedure dep_0088F5C0(A: Integer; const V: TV4);
+end;
+PO64 = ^TO64;
+TP = class(TObject)
+  Pad0: array[0..$5F] of Byte;
+  F64: PO64;
+end;
+TV00875E00 = class(TObject)
+  Pad0: array[0..$3F] of Byte;
+  F44: TO44;
+  Pad1: array[0..$5F] of Byte;
+  FA8: Single;
+  FAC: Single;
+  FB0: Single;
+  Pad2: array[0..$3] of Byte;
+  FB8: Single;
+  FBC: Boolean;
+  FBD: Boolean;
+  FBE: Boolean;
+  FBF: Boolean;
+  FC0: Boolean;
+  FC1: Boolean;
+  FC2: Boolean;
+  Pad3: array[0..$0] of Byte;
+  FC4: Single;
+  FC8: Single;
+  FCC: TOV;
+  FD0: Single;
+  FD4: Single;
+  FD8: TOV;
+  FDC: Single;
+  FE0: Single;
+  FE4: Single;
+  FE8: TOV;
+  FEC: Single;
+  FF0: Single;
+  FF4: Single;
+  FF8: Single;
+  Pad4: array[0..$13] of Byte;
+  F110: TV3;
+  F11C: TV3;
+  F128: Boolean;
+  F129: Boolean;
+  Pad5: array[0..$1] of Byte;
+  F12C: TV3;
+  Pad6: array[0..$B] of Byte;
+  F144: TV3;
+  Pad7: array[0..$F] of Byte;
+  F160: Single;
+  F164: Single;
+  F168: Single;
+  F16C: Single;
+  F170: Single;
+  Pad8: array[0..$3] of Byte;
+  F178: Single;
+  function dep_00876C74: TO1C;
+  procedure sub_00875E00(P: TP);
+end;
+function dep_004A3858(const A, B: TV3): Boolean;
+function dep_004A21C8(const V: TV3; W: Single): TV4;
+function dep_004A3E30(const A, B: TV4): TM;
+function dep_004A2504(const A, B: TV3): TV3;
+function dep_004A6410(X, Y: Single): Single;
+function dep_004A2DB0(const A, B: TV4; T: Single): TV4;
+function dep_004A2B6C(A, B, T: Single): Single;
+function dep_004A2C00(const A, B: TV3; T: Single): TV3;
+function dep_004A6E64(X, A, B: Single): Single;
+function dep_004A31FC(const V: TV3): Single;
+procedure dep_004A35D4(var V: TV3; S: Single);
+function dep_004A2144(X, Y, Z: Single): TV3;
+function dep_004A569C(const A, B, C: TV3): TV3;
+procedure dep_004AFD74(M: Cardinal); stdcall;
+procedure dep_004AFDCC; stdcall;
+procedure dep_004AFDBC; stdcall;
+procedure dep_004AFCA4(P: Pointer); stdcall;
+procedure dep_004AFBBC(N: Cardinal; P: Pointer); stdcall;
+procedure dep_004AFDE4(A, X, Y, Z: Single); stdcall;
+procedure dep_004AFE74(X, Y, Z: Single); stdcall;
+procedure dep_004AFC6C(A: Cardinal); stdcall;
+procedure dep_004AFD94(P: Pointer); stdcall;
+procedure dep_004AFE9C(P: Pointer); stdcall;
+procedure dep_004AFCD4; stdcall;
+var dep_008FBA84: PV3; dep_008FC308: PV3; dep_008FBB5C: ^Integer;
+implementation
+function TO44.dep_00890D28: TV3; begin end;
+procedure TO64.dep_0088F8F0(const M: TM); begin end;
+procedure TO64.dep_0088FAF8(B: Boolean); begin end;
+procedure TO64.dep_0088F148(A: Byte); begin end;
+procedure TO64.dep_0088F0E0(A: Byte; B: Boolean); begin end;
+procedure TO64.dep_0088F650(A: Integer; const V: TV4); begin end;
+procedure TO64.dep_0088F5C0(A: Integer; const V: TV4); begin end;
+function TV00875E00.dep_00876C74: TO1C; begin Result := nil; end;
+function dep_004A3858(const A, B: TV3): Boolean; begin Result := False; end;
+function dep_004A21C8(const V: TV3; W: Single): TV4; begin end;
+function dep_004A3E30(const A, B: TV4): TM; begin end;
+function dep_004A2504(const A, B: TV3): TV3; begin end;
+function dep_004A6410(X, Y: Single): Single; begin Result := 0; end;
+function dep_004A2DB0(const A, B: TV4; T: Single): TV4; begin end;
+function dep_004A2B6C(A, B, T: Single): Single; begin Result := 0; end;
+function dep_004A2C00(const A, B: TV3; T: Single): TV3; begin end;
+function dep_004A6E64(X, A, B: Single): Single; begin Result := 0; end;
+function dep_004A31FC(const V: TV3): Single; begin Result := 0; end;
+procedure dep_004A35D4(var V: TV3; S: Single); begin end;
+function dep_004A2144(X, Y, Z: Single): TV3; begin end;
+function dep_004A569C(const A, B, C: TV3): TV3; begin end;
+procedure dep_004AFD74(M: Cardinal); stdcall; begin end;
+procedure dep_004AFDCC; stdcall; begin end;
+procedure dep_004AFDBC; stdcall; begin end;
+procedure dep_004AFCA4(P: Pointer); stdcall; begin end;
+procedure dep_004AFBBC(N: Cardinal; P: Pointer); stdcall; begin end;
+procedure dep_004AFDE4(A, X, Y, Z: Single); stdcall; begin end;
+procedure dep_004AFE74(X, Y, Z: Single); stdcall; begin end;
+procedure dep_004AFC6C(A: Cardinal); stdcall; begin end;
+procedure dep_004AFD94(P: Pointer); stdcall; begin end;
+procedure dep_004AFE9C(P: Pointer); stdcall; begin end;
+procedure dep_004AFCD4; stdcall; begin end;
+procedure TV00875E00.sub_00875E00(P: TP);
+var S0, S4, S8, SC, S10: Single; U0, V0, I14, I18: Integer; B1C, B1D: ByteBool;
+  R, U: TV3; M38, M78: TM; VB8: TV4; VC8, VD4, VE0, VEC, VF8, V104, V110, V11C: TV3;
+  O: PO64;
+begin
+  if not dep_004A3858(dep_008FBA84^, F12C) or not dep_004A3858(dep_008FC308^, F144) then begin
+    dep_004AFD74($1702);
+    dep_004AFDCC;
+    dep_004AFD74($1700);
+    M78 := dep_004A3E30(dep_004A21C8(F12C, 1), dep_004A21C8(F144, 0));
+    P.F64^.dep_0088F8F0(M78);
+  end;
+  if FBE then begin
+    O := P.F64;
+    B1D := O^.F114;
+    O^.dep_0088FAF8(False);
+  end;
+  if FBF then begin
+    O := P.F64;
+    B1C := (O^.F8C and $20) <> 0;
+    O^.dep_0088F148(5);
+  end;
+  if FC0 then VB8 := FD8.F18 else VB8 := dep_00876C74.F1C.F18;
+  if FB8 <> 1 then VB8.W := FB8;
+  S0 := FA8 * 0.5;
+  S4 := FAC * 0.5;
+  SC := FB0;
+  if F128 then begin
+    V110 := dep_004A2504(F110, F44.dep_00890D28);
+    V11C := dep_004A2504(F11C, F44.dep_00890D28);
+    V104 := dep_008FC308^;
+  end;
+  if (FD0 > 0) and (FF8 - FF4 < FD0) then begin
+    S8 := dep_004A6410((FF8 - FF4) / FD0, FD4);
+    VB8 := dep_004A2DB0(FCC.F18, VB8, S8);
+    if FC1 and (FC4 <> 1) then begin
+      S0 := dep_004A2B6C(S0 * FC4, S0, S8);
+      S4 := dep_004A2B6C(S4 * FC4, S4, S8);
+    end;
+    if FC2 and (FC8 <> SC) then SC := dep_004A2B6C(FC8, SC, S8);
+    if F128 then V104 := dep_004A2C00(V110, V104, S8);
+  end else if (FEC > 0) and (FF8 - FF4 > FD0 + FDC) then begin
+    S8 := dep_004A6410((FF8 - (FF4 + FD0 + FDC)) / FEC, FF0);
+    VB8 := dep_004A2DB0(VB8, FE8.F18, S8);
+    if FC1 and (FE0 <> 1) then begin
+      S0 := dep_004A2B6C(S0, S0 * FE0, S8);
+      S4 := dep_004A2B6C(S4, S4 * FE0, S8);
+    end;
+    if FC2 and (FE4 <> SC) then SC := dep_004A2B6C(SC, FE4, S8);
+    if F128 then V104 := dep_004A2C00(V104, V11C, S8);
+  end;
+  if F168 > 0 then begin
+    S10 := dep_004A2B6C(F160, F164, dep_004A6410(dep_004A6E64(F16C, 0, 1), F170));
+    VB8.W := VB8.W * S10;
+  end;
+  VB8.W := VB8.W * F178;
+  if (P.F64^.F8D and 1) <> 0 then begin
+    P.F64^.dep_0088F650($404, VB8);
+    P.F64^.dep_0088F5C0($404, VB8);
+  end else dep_004AFCA4(@VB8);
+  dep_004AFBBC($BA6, @M38);
+  R.X := M38[0];
+  U.X := M38[1];
+  R.Y := M38[4];
+  U.Y := M38[5];
+  R.Z := M38[8];
+  U.Z := M38[9];
+  dep_004A35D4(R, S0 / dep_004A31FC(R));
+  dep_004A35D4(U, S4 / dep_004A31FC(U));
+  if FBC then begin U0 := 1; I14 := 0; end else begin U0 := 0; I14 := 1; end;
+  if FBD then begin V0 := 1; I18 := 0; end else begin V0 := 0; I18 := 1; end;
+  if (SC <> 0) or F128 then dep_004AFDCC;
+  if F129 then begin
+    if SC <> 0 then dep_004AFDE4(SC, M38[2], M38[6], M38[10]);
+    if F128 then dep_004AFE74(V104.X, V104.Y, V104.Z);
+  end else begin
+    if F128 then dep_004AFE74(V104.X, V104.Y, V104.Z);
+    if SC <> 0 then dep_004AFDE4(SC, M38[2], M38[6], M38[10]);
+  end;
+  VD4 := dep_004A2144(R.X + U.X, R.Y + U.Y, R.Z + U.Z);
+  VE0 := dep_004A2144(-R.X + U.X, -R.Y + U.Y, -R.Z + U.Z);
+  VEC := dep_004A2144(-R.X - U.X, -R.Y - U.Y, -R.Z - U.Z);
+  VF8 := dep_004A2144(R.X - U.X, R.Y - U.Y, R.Z - U.Z);
+  VC8 := dep_004A569C(VD4, VE0, VEC);
+  dep_004AFC6C(7);
+  TTex(dep_008FBB5C^ + 0)(I14, I18);
+  dep_004AFD94(@VC8);
+  dep_004AFE9C(@VD4);
+  TTex(dep_008FBB5C^ + 0)(U0, I18);
+  dep_004AFD94(@VC8);
+  dep_004AFE9C(@VE0);
+  TTex(dep_008FBB5C^ + 0)(U0, V0);
+  dep_004AFD94(@VC8);
+  dep_004AFE9C(@VEC);
+  TTex(dep_008FBB5C^ + 0)(I14, V0);
+  dep_004AFD94(@VC8);
+  dep_004AFE9C(@VF8);
+  dep_004AFCD4;
+  if (SC <> 0) or F128 then dep_004AFDBC;
+  if FBF then P.F64^.dep_0088F0E0(5, B1C);
+  if FBE then P.F64^.dep_0088FAF8(B1D);
+  if not dep_004A3858(dep_008FBA84^, F12C) or not dep_004A3858(dep_008FC308^, F144) then begin
+    dep_004AFD74($1702);
+    dep_004AFDBC;
+    dep_004AFD74($1700);
+  end;
+end;
+end.
