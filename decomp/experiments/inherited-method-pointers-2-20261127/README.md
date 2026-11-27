@@ -1,0 +1,5 @@
+# Inherited Delphi virtual methods (batch 2)
+
+After template rounds 113-148, 43 unambiguous parent method bindings cover 1,267 more inherited virtual slots (5,068 bytes). A parent binding may now also name a ledger body of the base Pascal project, not only of a recovered Pascal layer; the name must still resolve to exactly one accepted address (`declared.installed` of [declared-method-pointers-20261127](../declared-method-pointers-20261127/README.md)). The rule, emitter and replay are those of [batch 1](../inherited-method-pointers-20261127/README.md); slots reserved by other participants were checked and none overlap.
+
+From the repository root, run `python decomp/experiments/inherited-method-pointers-2-20261127/verify.py`: it checks the class identities, the parent relation, the HIGHLOW sites and every parent binding, then inverts all selected bytes and reassembles the 42 affected chunks. `--discover INVENTORY_DIR` (through `physical.inheritance.verify`) regenerates the selection. Source-edit and runtime checks are pending.

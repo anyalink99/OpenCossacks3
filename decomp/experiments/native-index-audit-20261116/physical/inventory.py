@@ -53,6 +53,39 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    lit2 = 'pascal-literal-constants-2-20261127'
+    if any(r.get('literal_constants2_proof') == lit2 for r in manifest['chunks']):
+        adapter = load_storage_adapter(lit2, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield lit2, adapter
+        return
+    declared27 = 'declared-method-pointers-20261127'
+    if any(r['source'].startswith('declared_slots_27/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(declared27, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different declared VMT source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield declared27, adapter
+        return
+    derived27b = 'inherited-method-pointers-2-20261127'
+    if any(r['source'].startswith('inherited_slots_27b/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(derived27b, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different inherited VMT source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield derived27b, adapter
+        return
     align8 = 'linker-alignment-fill-8-20261127'
     if any(r.get('alignment_fill8_proof') == align8 for r in manifest['chunks']):
         adapter = load_storage_adapter(align8, read)
