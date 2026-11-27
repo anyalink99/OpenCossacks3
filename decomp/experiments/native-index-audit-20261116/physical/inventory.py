@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    slots27 = 'vmt-method-slots-20261127'
+    if any(r['source'].startswith('vmt_method_slots_27/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(slots27, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different VMT method slot source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield slots27, adapter
+        return
     lit2 = 'pascal-literal-constants-2-20261127'
     if any(r.get('literal_constants2_proof') == lit2 for r in manifest['chunks']):
         adapter = load_storage_adapter(lit2, read)
