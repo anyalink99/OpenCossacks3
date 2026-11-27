@@ -1,0 +1,246 @@
+unit GB0076A6A0;
+interface
+type
+TB = class(TObject)
+  procedure V00; virtual;
+  procedure V01; virtual;
+  procedure V02; virtual;
+  procedure V03; virtual;
+  procedure V04; virtual;
+  procedure V05; virtual;
+  procedure V06; virtual;
+  procedure V07; virtual;
+  procedure V08; virtual;
+  procedure V09; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32; virtual;
+  procedure V33; virtual;
+  procedure V34; virtual;
+  procedure V35; virtual;
+  procedure V36; virtual;
+  procedure V37; virtual;
+  procedure V38; virtual;
+  procedure V39; virtual;
+  procedure V40; virtual;
+  procedure V41; virtual;
+  procedure V42; virtual;
+  procedure V43; virtual;
+  procedure V44; virtual;
+  procedure V45; virtual;
+  procedure V46; virtual;
+  procedure V47; virtual;
+  procedure V48; virtual;
+  procedure V49; virtual;
+  procedure V50; virtual;
+  procedure V51; virtual;
+  procedure V52; virtual;
+  procedure V53; virtual;
+  procedure V54; virtual;
+  procedure V55; virtual;
+  procedure V56; virtual;
+  procedure V57; virtual;
+  procedure V58; virtual;
+  procedure V59; virtual;
+  procedure V60; virtual;
+  procedure V61; virtual;
+  procedure V62; virtual;
+  procedure V63; virtual;
+  procedure V64; virtual;
+  procedure V65; virtual;
+  procedure V66; virtual;
+  procedure V67; virtual;
+  procedure V68; virtual;
+  procedure V69; virtual;
+  procedure V70; virtual;
+  procedure V71; virtual;
+  procedure V72; virtual;
+  procedure V73; virtual;
+  procedure V74; virtual;
+  procedure V75; virtual;
+  procedure V76; virtual;
+  procedure V77; virtual;
+  procedure V78; virtual;
+  procedure V79; virtual;
+  procedure V80; virtual;
+  procedure V81(const S: WideString); virtual;
+  function dep_004C9D90: Integer;
+  function dep_004C9D70(I: Integer): TB;
+end;
+TC00867434 = class(TB) end;
+TIt = class(TObject)
+  function dep_008955EC: WideString;
+end;
+TL = class(TObject)
+  function dep_008959B0: Integer;
+  function dep_00895D5C(I: Integer): TIt;
+end;
+TDict = class(TObject)
+  function dep_005DED98(const S: string): WideString;
+  function dep_005DDBE8(const S: string): string;
+  function dep_005DE2D8(const S: string): string;
+end;
+T50 = class(TObject)
+  Pad0: array[0..$138-5] of Byte; F138: TDict; F13C: TDict; F140: TDict;
+end;
+T294 = class(TObject)
+  Pad0: array[0..$50-5] of Byte; F50: T50;
+end;
+TQ = class(TObject)
+  Pad0: array[0..$294-5] of Byte; F294: T294;
+end;
+TPB = class(TObject)
+  procedure V00; virtual;
+  procedure V01; virtual;
+  procedure V02; virtual;
+  procedure V03; virtual;
+  procedure V04(T: Single); virtual;
+end;
+TXProgressBarTypeRandomTextW = class(TPB)
+  F4: TB; F8, FC: Integer; F10: TQ; F14: TL; F18: Boolean;
+  procedure V04(T: Single); override;
+end;
+function dep_004A698C(X: Single): Integer;
+function dep_004A6A5C(X: Single): Integer;
+procedure dep_00405BA8(D: Pointer; const S: WideString);
+implementation
+procedure TB.V00; begin end;
+procedure TB.V01; begin end;
+procedure TB.V02; begin end;
+procedure TB.V03; begin end;
+procedure TB.V04; begin end;
+procedure TB.V05; begin end;
+procedure TB.V06; begin end;
+procedure TB.V07; begin end;
+procedure TB.V08; begin end;
+procedure TB.V09; begin end;
+procedure TB.V10; begin end;
+procedure TB.V11; begin end;
+procedure TB.V12; begin end;
+procedure TB.V13; begin end;
+procedure TB.V14; begin end;
+procedure TB.V15; begin end;
+procedure TB.V16; begin end;
+procedure TB.V17; begin end;
+procedure TB.V18; begin end;
+procedure TB.V19; begin end;
+procedure TB.V20; begin end;
+procedure TB.V21; begin end;
+procedure TB.V22; begin end;
+procedure TB.V23; begin end;
+procedure TB.V24; begin end;
+procedure TB.V25; begin end;
+procedure TB.V26; begin end;
+procedure TB.V27; begin end;
+procedure TB.V28; begin end;
+procedure TB.V29; begin end;
+procedure TB.V30; begin end;
+procedure TB.V31; begin end;
+procedure TB.V32; begin end;
+procedure TB.V33; begin end;
+procedure TB.V34; begin end;
+procedure TB.V35; begin end;
+procedure TB.V36; begin end;
+procedure TB.V37; begin end;
+procedure TB.V38; begin end;
+procedure TB.V39; begin end;
+procedure TB.V40; begin end;
+procedure TB.V41; begin end;
+procedure TB.V42; begin end;
+procedure TB.V43; begin end;
+procedure TB.V44; begin end;
+procedure TB.V45; begin end;
+procedure TB.V46; begin end;
+procedure TB.V47; begin end;
+procedure TB.V48; begin end;
+procedure TB.V49; begin end;
+procedure TB.V50; begin end;
+procedure TB.V51; begin end;
+procedure TB.V52; begin end;
+procedure TB.V53; begin end;
+procedure TB.V54; begin end;
+procedure TB.V55; begin end;
+procedure TB.V56; begin end;
+procedure TB.V57; begin end;
+procedure TB.V58; begin end;
+procedure TB.V59; begin end;
+procedure TB.V60; begin end;
+procedure TB.V61; begin end;
+procedure TB.V62; begin end;
+procedure TB.V63; begin end;
+procedure TB.V64; begin end;
+procedure TB.V65; begin end;
+procedure TB.V66; begin end;
+procedure TB.V67; begin end;
+procedure TB.V68; begin end;
+procedure TB.V69; begin end;
+procedure TB.V70; begin end;
+procedure TB.V71; begin end;
+procedure TB.V72; begin end;
+procedure TB.V73; begin end;
+procedure TB.V74; begin end;
+procedure TB.V75; begin end;
+procedure TB.V76; begin end;
+procedure TB.V77; begin end;
+procedure TB.V78; begin end;
+procedure TB.V79; begin end;
+procedure TB.V80; begin end;
+procedure TB.V81(const S: WideString); begin end;
+function TB.dep_004C9D90: Integer; begin Result := 0; end;
+function TB.dep_004C9D70(I: Integer): TB; begin Result := nil; end;
+function TIt.dep_008955EC: WideString; begin Result := ''; end;
+function TL.dep_008959B0: Integer; begin Result := 0; end;
+function TL.dep_00895D5C(I: Integer): TIt; begin Result := nil; end;
+function TDict.dep_005DED98(const S: string): WideString; begin Result := ''; end;
+function TDict.dep_005DDBE8(const S: string): string; begin Result := ''; end;
+function TDict.dep_005DE2D8(const S: string): string; begin Result := ''; end;
+procedure TPB.V00; begin end; procedure TPB.V01; begin end; procedure TPB.V02; begin end; procedure TPB.V03; begin end;
+procedure TPB.V04(T: Single); begin end;
+function dep_004A698C(X: Single): Integer; begin Result := 0; end;
+function dep_004A6A5C(X: Single): Integer; begin Result := 0; end;
+procedure dep_00405BA8(D: Pointer; const S: WideString); begin end;
+procedure TXProgressBarTypeRandomTextW.V04(T: Single);
+var S: WideString; I, J: Integer;
+begin
+  if F14 = nil then Exit;
+  I := dep_004A698C(T * 100);
+  if (I >= F8) and (I <= FC) then begin
+    if not F18 and (F4 is TC00867434) and (F14.dep_008959B0 > 0) then begin
+      S := F14.dep_00895D5C(dep_004A6A5C((F14.dep_008959B0 - 0.9) * Random)).dep_008955EC;
+      if (F10 <> nil) and (F10.F294 <> nil) then begin
+        if F10.F294.F50.F140.dep_005DED98(string(S)) <> '' then
+          dep_00405BA8(@S, F10.F294.F50.F140.dep_005DED98(string(S)))
+        else if F10.F294.F50.F138.dep_005DDBE8(string(S)) <> '' then
+          S := F10.F294.F50.F138.dep_005DDBE8(string(S));
+        S := F10.F294.F50.F13C.dep_005DE2D8(string(S));
+      end;
+      F4.V81(S);
+      for J := F4.dep_004C9D90 - 1 downto 0 do
+        if F4.dep_004C9D70(J) is TC00867434 then
+          F4.dep_004C9D70(J).V81(S);
+    end;
+    F18 := True;
+  end else
+    F18 := False;
+end;
+end.
