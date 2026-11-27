@@ -59,6 +59,8 @@ python decomp/decomp.py mixed build --project recovered
 ## Что проверено
 
 - Эталон Steam 2.0.0.1199: 5 768 048 байт; SHA-256 закреплён в `project.toml`.
+  Последняя секция `.bind` (146 800 байт, точка входа PE `0x96C310`) — обёртка SteamStub (DRM Valve),
+  наложенная инструментом Steamworks после сборки Delphi; подробности в [docs/mixed-build.md](docs/mixed-build.md#секция-bind-steamstub).
 - Из существующей Ghidra-базы экспортировано 21 059 функций. Экспорт read-only,
   без повторного анализа; SHA базы должен совпасть с SHA бинаря.
 - По конкретным указателям методов RTTI добавлено 1295 маленьких входов функций,
