@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v10:case-finally'
+_PV='probe-cache-v11:case-retry'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -363,7 +363,16 @@ def case_prove(g,at,va,up):
             if 'case_opcode' not in str(e2):raise
             import d7_case_cmc as C
             raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
-    return _case_finish(C,g,at,va,up,cu,raw)
+    try:return _case_finish(C,g,at,va,up,cu,raw)
+    except Exception as e3:
+        # the native table bytes may decode as instructions under the first profile while the compiled body's frame
+        # needs the table-aware one: retry two-level v2 and the case-finally profile on both sides
+        if 'case_unregistered_segment' not in str(e3) and 'case_table_location_or_relocation' not in str(e3):raise
+        import d7_case_byte_link_v2 as C2, d7_case_finally_link as C3
+        for CX in (C2,C3):
+            try:return _case_finish(CX,g,at,va,up,cu,CX.bounded(n,va,up,[0x404d1c])[0])
+            except Exception as e4:
+                if CX is C3:raise
 def _case_finish(C,g,at,va,up,cu,raw):
     code,cshape,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c])
     if len(code)==len(raw):
