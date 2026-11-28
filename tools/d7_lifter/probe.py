@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v17:frames-v3'
+_PV='probe-cache-v18:basm-bounds'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -282,7 +282,7 @@ import d7_btr_bounds as _btr
 import d7_near_finally_link as _near
 import d7_import_thunk_link as _thunk
 _NEAR=set()
-def bound2(pe,at,up,h):
+def _bound2_core(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
         # bodies over the frozen walk's resource limits (8 KB / 4096 instructions), or with a movsb record-copy tail:
@@ -313,6 +313,14 @@ def bound2(pe,at,up,h):
             # several finally frames, one with a near back jmp in its handler thunk: d7-near-finally-v1
             if not any(k in str(e3) for k in _near.FRAMES_ERRORS):raise
             r=_near.bounded_frames(pe,at,up,(h,))[0];_NEAR.add(at);return r
+import d7_basm_bounds as _basm
+def bound2(pe,at,up,h):
+    # BASM bodies (source since 2026-11-28): the assembler instruction set, string instructions and tail jumps, when
+    # every Pascal bounds profile refuses the body for one of those reasons (d7-basm-bounds-v1)
+    try:return _bound2_core(pe,at,up,h)
+    except Exception as e:
+        if not any(k in str(e) for k in ('opcode','external_jump','unregistered_segment')):raise
+        return _basm.bounded(pe,at,up,h)[0]
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
 _XSIZE={}
