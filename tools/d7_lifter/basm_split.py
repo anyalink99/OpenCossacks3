@@ -16,7 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 LAYERS = ROOT / 'decomp/recovered/project-manifest/layers'
 _STRIP = re.compile(r"'[^'\n]*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*", re.S)
-_HEAD = re.compile(r'^\s*(?:class\s+)?(?:procedure|function|constructor|destructor)\s+([\w.]+)', re.I | re.M)
+_HEAD = re.compile(r'^[ \t]*(?:class\s+)?(?:procedure|function|constructor|destructor)\s+([\w.]+)', re.I | re.M)
 
 
 def _bodies(text):
