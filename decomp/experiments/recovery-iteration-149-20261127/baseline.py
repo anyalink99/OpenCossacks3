@@ -225,7 +225,7 @@ def main():
                  'd7_regexpr_first_set.py', 'd7_regexpr_first_set_install.py',
                  'd7_regexpr_raise.py', 'd7_regexpr_raise_install.py',
                  'typed_opaque_fields.py', 'typed_opaque_install.py', 'combined_source_install.py', 'zlib104_source_install.py',
-                 'd7_case_link.py', 'd7_case_record_copy.py', 'd7_case_cmc.py', 'd7_near_finally_link.py', 'd7_import_thunk_link.py', 'd7_case_byte_link.py', 'd7_case_byte_link_v2.py', 'd7_cmc_bounds.py', 'd7_large_bounds.py', 'd7_case_record_copy_install.py',
+                 'd7_case_link.py', 'd7_case_record_copy.py', 'd7_case_cmc.py', 'd7_near_finally_link.py', 'd7_import_thunk_link.py', 'd7_case_byte_link.py', 'd7_case_byte_link_v2.py', 'd7_case_finally_link.py', 'seh_supplement.py', 'recovery_seh.py', 'd7_cmc_bounds.py', 'd7_large_bounds.py', 'd7_case_record_copy_install.py',
                  'd7_except_sparse_cfg.py', 'd7_except_sparse_link.py', 'd7_except_sparse_install.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
