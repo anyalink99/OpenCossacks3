@@ -412,7 +412,7 @@ for g in items:
             if not prof:raise
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof)
     except Exception as e:
-        prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e)) else None
+        prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e) or 'graph_indirect_control_flow' in str(e)) else None
         if not prof and ('indirect_jump_or_call' in str(e) or 'graph_indirect_control_flow' in str(e)):
             try:prof=case_prove(g,at,va,up)
             except Exception as ec:
