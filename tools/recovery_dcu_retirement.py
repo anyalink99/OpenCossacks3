@@ -20,9 +20,7 @@ def routine(symbol):
     """Routine part of a MAP symbol; units may be renamed source copies (Variants -> C3StockVariants)."""
     if not symbol or '.' not in symbol:
         raise ValueError('Replacement needs a qualified MAP symbol')
-    name = symbol.split('.', 1)[1].casefold()
-    # System's compiler helpers are `_Name` in System.pas and `@Name` in the MAP (System.@LStrClr): one routine
-    return '_' + name[1:] if name.startswith('@') else name
+    return symbol.split('.', 1)[1].casefold()
 
 
 def exchange(old, retained, appended):

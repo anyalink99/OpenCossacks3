@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 from recovery_coordination import Repository, Refusal
-from recovery_dcu_retirement import normalize_previous
+from recovery_dcu_retirement_v2 import normalize_previous  # v2: System helpers @Name == _Name (v1 is pinned)
 from recovery_unicode_transition import normalize_unicode_previous
 
 # Versioned narrative paths from validation-policy-80 and fast119.  A new
