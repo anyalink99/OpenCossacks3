@@ -20,6 +20,7 @@ import d7_case_byte_link
 import d7_case_byte_link_v2
 import d7_case_finally_link
 import d7_except_procvar_link
+import d7_except_dead_tail_link
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -44,15 +45,18 @@ _extend_casefin = specialize(switch_installer.extend_builder, PROFILE=d7_case_fi
 # and for exception frames with calls through a relocated absolute procedure variable (d7_except_procvar_link)
 _extend_exprocvar = specialize(switch_installer.extend_builder, PROFILE=d7_except_procvar_link.PROFILE,
                                replay=d7_except_procvar_link.replay)
+# and for exception frames with the compiler's unreachable DoneExcept / post-table jmp tails (d7_except_dead_tail_link)
+_extend_exdead = specialize(switch_installer.extend_builder, PROFILE=d7_except_dead_tail_link.PROFILE,
+                            replay=d7_except_dead_tail_link.replay)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,
             d7_case_byte_link.PROFILE, d7_case_byte_link_v2.PROFILE, d7_case_finally_link.PROFILE,
-            d7_except_procvar_link.PROFILE)
+            d7_except_procvar_link.PROFILE, d7_except_dead_tail_link.PROFILE)
 
 
 def extend_builder(builder, compile_fn):
     chain = _extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn)
     chain = _extend_two2(_extend_two(_extend_thunk(_extend_near(chain, compile_fn), compile_fn), compile_fn), compile_fn)
-    return _extend_exprocvar(_extend_casefin(chain, compile_fn), compile_fn)
+    return _extend_exdead(_extend_exprocvar(_extend_casefin(chain, compile_fn), compile_fn), compile_fn)
 
 
 mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)

@@ -33,6 +33,8 @@ EXTENSIONS = {
                                    'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     'd7-except-procvar-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                              'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    'd7-except-dead-tail-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                               'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
 }
 
 
