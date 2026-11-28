@@ -28,7 +28,7 @@ def main():
         work=Path(work)
         def run(path,*args):
             subprocess.run([sys.executable,str(path),*map(str,args)],cwd=ROOT,check=True)
-        inventory=ROOT/'.local/coverage28p10/physical'
+        inventory=ROOT/'.local/coverage29p11/physical'
         run(HERE.parent/'native-index-audit-20261116/physical/inventory.py','--output',inventory)
         with (inventory/'summary.json').open(encoding='utf-8') as f:
             total=json.load(f)['primary_metric']['numerator']
