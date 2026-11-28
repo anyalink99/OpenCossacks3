@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v16:except-procvar'
+_PV='probe-cache-v17:frames-v3'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -154,7 +154,7 @@ for g in items:
             assert bind.setdefault(a,v)==v,s
         else:
             assert bind.setdefault(names[s],v)==v,s
-import d7_frames_bounds_v2 as frames
+import d7_frames_bounds_v3 as frames  # v3: constructor flag test within the first 64 bytes
 # interior fields of dep_ globals: typed-symbol spans for the prover (tools/d7_lifter/dep_spans.py)
 from dep_spans import dep_spans as _dep_spans
 SPANS=_dep_spans(entries)
