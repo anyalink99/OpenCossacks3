@@ -1,0 +1,136 @@
+unit GB00773FD0TB15;
+interface
+type
+TB = class(TObject)
+  procedure Q00;
+  procedure Q01;
+  procedure Q02;
+  procedure Q03;
+  procedure Q04;
+  procedure Q05;
+  procedure Q06;
+  procedure Q07;
+  procedure Q08;
+  procedure Q09;
+  procedure Q10;
+  procedure Q11;
+  procedure Q12;
+  procedure Q13;
+  procedure Q14;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V50(P: TObject); virtual;
+end;
+TR = class(TObject)
+  function dep_004C25FC(N: Integer): TB;
+end;
+TF = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  class function V30: Integer; virtual;
+  procedure V34; virtual;
+  function V38(N: Integer): TR; virtual;
+end;
+TM = class(TObject)
+  Pad0: array[0..$24-5] of Byte;
+  F24: TF;
+end;
+TA = class(TObject)
+  function dep_004EF158: TM;
+end;
+TX = class(TObject)
+  Pad0: array[0..$A0-5] of Byte;
+  FA0: TA;
+  procedure sub_00773FD0(P: TObject);
+end;
+implementation
+procedure TB.Q00; begin end;
+procedure TB.Q01; begin end;
+procedure TB.Q02; begin end;
+procedure TB.Q03; begin end;
+procedure TB.Q04; begin end;
+procedure TB.Q05; begin end;
+procedure TB.Q06; begin end;
+procedure TB.Q07; begin end;
+procedure TB.Q08; begin end;
+procedure TB.Q09; begin end;
+procedure TB.Q10; begin end;
+procedure TB.Q11; begin end;
+procedure TB.Q12; begin end;
+procedure TB.Q13; begin end;
+procedure TB.Q14; begin end;
+procedure TB.V0; begin end;
+procedure TB.V1; begin end;
+procedure TB.V2; begin end;
+procedure TB.V3; begin end;
+procedure TB.V4; begin end;
+procedure TB.V5; begin end;
+procedure TB.V6; begin end;
+procedure TB.V7; begin end;
+procedure TB.V8; begin end;
+procedure TB.V9; begin end;
+procedure TB.V10; begin end;
+procedure TB.V11; begin end;
+procedure TB.V12; begin end;
+procedure TB.V13; begin end;
+procedure TB.V14; begin end;
+procedure TB.V15; begin end;
+procedure TB.V16; begin end;
+procedure TB.V17; begin end;
+procedure TB.V18; begin end;
+procedure TB.V19; begin end;
+procedure TB.V50(P: TObject); begin end;
+function TR.dep_004C25FC(N: Integer): TB; begin Result := nil; end;
+procedure TF.V0; begin end;
+procedure TF.V1; begin end;
+procedure TF.V2; begin end;
+procedure TF.V3; begin end;
+procedure TF.V4; begin end;
+procedure TF.V5; begin end;
+procedure TF.V6; begin end;
+procedure TF.V7; begin end;
+procedure TF.V8; begin end;
+procedure TF.V9; begin end;
+procedure TF.V10; begin end;
+procedure TF.V11; begin end;
+class function TF.V30: Integer; begin Result := 0; end;
+procedure TF.V34; begin end;
+function TF.V38(N: Integer): TR; begin Result := nil; end;
+function TA.dep_004EF158: TM; begin Result := nil; end;
+procedure TX.sub_00773FD0(P: TObject);
+var B: TB;
+begin
+  with FA0.dep_004EF158.F24.V38(FA0.dep_004EF158.F24.V30).dep_004C25FC(0) do begin
+    V50(P);
+    Destroy;
+  end;
+end;
+end.

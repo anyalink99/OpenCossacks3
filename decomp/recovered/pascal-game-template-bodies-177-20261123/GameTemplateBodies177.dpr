@@ -1,0 +1,40 @@
+library GameTemplateBodies177;
+uses
+  GB00818690,
+  GB0088CF08a,
+  GB004CB720p60,
+  GB00567A74p60,
+  GB004CD0F4p40,
+  GB0080A294n10,
+  GB004F7544p20,
+  GB00773FD0TB15,
+  GB007C4DB0f35,
+  GB008C1940cTT20,
+  GB50C250aS,
+  GB7FDFyX,
+  GB0075C228,
+  GB004D2BC4,
+  GB0050C140,
+  GB0050C15C,
+  GB0057B7FCA;
+var Keep: array[0..17] of Pointer;
+begin
+  Keep[0] := @GB00818690.TX.sub_00818690;
+  Keep[1] := @GB0088CF08a.TX.SetColorMode;
+  Keep[2] := @GB004CB720p60.TX.sub_004CB720;
+  Keep[3] := @GB00567A74p60.TX.SetLODActor;
+  Keep[4] := @GB004CD0F4p40.TX.SetMaterial;
+  Keep[5] := @GB0080A294n10.TX.sub_0080A294;
+  Keep[6] := @GB004F7544p20.TX.sub_004F7544;
+  Keep[7] := @GB00773FD0TB15.TX.sub_00773FD0;
+  Keep[8] := @GB007C4DB0f35.TV007C4DB0.sub_007C4DB0;
+  Keep[9] := @GB008C1940cTT20.TV008C1940.M;
+  Keep[10] := @GB50C250aS.TX.SetPointLightImage;
+  Keep[11] := @GB7FDFyX.TX.sub_007FDF74;
+  Keep[12] := @GB0075C228.TX.sub_0075C228;
+  Keep[13] := @GB004D2BC4.TX.SetWidth;
+  Keep[14] := @GB0050C140.TX.SetNoiseScale;
+  Keep[15] := @GB0050C15C.TX.SetNoiseAmplitude;
+  Keep[16] := @GB0057B7FCA.TX.SetScreenDepth;
+  Keep[17] := Pointer(GB00818690.TC0080CB40);
+end.
