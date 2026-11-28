@@ -1,0 +1,153 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261128-publication-10/check_data.py"
+  ],
+  "data_overlays": [
+    "installed-ansi-literals-6-20261127",
+    "pascal-operand-relocations-8-20261127",
+    "vmt-method-slots-2-20261127",
+    "linker-alignment-fill-9-20261127",
+    "data-alignment-zero-fill-20261127",
+    "vmt-header-pointers-20261128",
+    "owned-field-relocations-20261128",
+    "installed-ansi-literals-7-20261128",
+    "pascal-operand-relocations-9-20261128",
+    "vmt-method-slots-3-20261128",
+    "linker-alignment-fill-10-20261128",
+    "installed-ansi-literals-8-20261128",
+    "pascal-operand-relocations-10-20261128",
+    "vmt-method-slots-4-20261128",
+    "linker-alignment-fill-11-20261128",
+    "installed-ansi-literals-9-20261128",
+    "pascal-operand-relocations-11-20261128",
+    "vmt-method-slots-5-20261128",
+    "linker-alignment-fill-12-20261128"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "installed-ansi-literals-6-20261127": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-8-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-2-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-9-20261127": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "data-alignment-zero-fill-20261127": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-header-pointers-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "installed-ansi-literals-7-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-9-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-3-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-10-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "installed-ansi-literals-8-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-10-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-4-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-11-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "installed-ansi-literals-9-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-11-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-5-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-12-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ]
+  },
+  "source_bytes": 5237289
+}
