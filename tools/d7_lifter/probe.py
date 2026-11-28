@@ -265,6 +265,7 @@ def tconst_bindings(cc,at,code,n,va,raw,bind):
         bind[ct]=nt
 import d7_large_bounds as _large
 import d7_cmc_bounds as _cmc
+import d7_btr_bounds as _btr
 import d7_near_finally_link as _near
 _NEAR=set()
 def bound2(pe,at,up,h):
@@ -283,7 +284,12 @@ def bound2(pe,at,up,h):
             try:return _large.bounded(pe,at,up,h)[0]
             except Exception as e2:
                 # `cmc` (Boolean->ByteBool compare): the same bounds with cmc admitted, d7-large-body-cmc-bounds-v1
-                if any(k in str(e2) for k in _cmc.ERRORS):return _cmc.bounded(pe,at,up,h)[0]
+                if any(k in str(e2) for k in _cmc.ERRORS):
+                    try:return _cmc.bounded(pe,at,up,h)[0]
+                    except Exception as e4:
+                        # `btr` (Exclude on a set): d7-large-body-btr-bounds-v1
+                        if not any(k in str(e4) for k in _btr.ERRORS):raise
+                        return _btr.bounded(pe,at,up,h)[0]
                 if 'frame' not in str(e2):raise
                 e=e2  # several finally frames: the frame-aware walks below
         if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e):raise

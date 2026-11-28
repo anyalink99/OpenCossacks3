@@ -35,7 +35,7 @@ if _asm:
 _profiles = {g.get('profile') for g in items}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from installed_profiles import installed as _installed, extensions as _extensions
-_uninstallable = sorted(p for p in _profiles - {None} if p not in _installed() | set(_extensions()) and p not in ('d7-large-body-bounds-v1', 'd7-large-body-cmc-bounds-v1'))
+_uninstallable = sorted(p for p in _profiles - {None} if p not in _installed() | set(_extensions()) and p not in ('d7-large-body-bounds-v1', 'd7-large-body-cmc-bounds-v1', 'd7-large-body-btr-bounds-v1'))
 if _uninstallable:
     # the whole-image installer has no replay for these: the round would fail late in the full EXE build
     raise SystemExit('pack: no installed replay for proof profile(s) ' + ', '.join(_uninstallable) + ' (see installed_profiles.py)')
