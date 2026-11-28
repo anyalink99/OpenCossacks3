@@ -402,6 +402,8 @@
     "decomp/experiments/game-template-bodies-EngineFamilies-20261127/proof.json": "decomp/experiments/game-template-bodies-EngineFamilies-20261127/verify.py",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json": "decomp/experiments/game-template-bodies-FlagLookup-20261125/verify.py",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json": "decomp/experiments/game-template-bodies-FormationFlanks-20261126/verify.py",
+    "decomp/experiments/game-template-bodies-FreshDonorArithmetic-20261128/proof.json": "decomp/experiments/game-template-bodies-FreshDonorArithmetic-20261128/verify.py",
+    "decomp/experiments/game-template-bodies-FreshDonorNetSessions-20261128/proof.json": "decomp/experiments/game-template-bodies-FreshDonorNetSessions-20261128/verify.py",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json": "decomp/experiments/game-template-bodies-HdrTone-20261126/verify.py",
     "decomp/experiments/game-template-bodies-LwoSurface-20261128/proof.json": "decomp/experiments/game-template-bodies-LwoSurface-20261128/verify.py",
     "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json": "decomp/experiments/game-template-bodies-MiniMapRender-20261127/verify.py",
@@ -1507,6 +1509,8 @@
     "decomp/experiments/game-template-bodies-EngineFamilies-20261127/proof.json",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json",
+    "decomp/experiments/game-template-bodies-FreshDonorArithmetic-20261128/proof.json",
+    "decomp/experiments/game-template-bodies-FreshDonorNetSessions-20261128/proof.json",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json",
     "decomp/experiments/game-template-bodies-LwoSurface-20261128/proof.json",
     "decomp/experiments/game-template-bodies-MiniMapRender-20261127/proof.json",
@@ -148476,6 +148480,25 @@
         ]
       ],
       "va": 5429188
+    },
+    {
+      "indexed_ranges": [
+        [
+          5429200,
+          5429221
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FreshDonorArithmetic-20261128/proof.json",
+        "recovered/project.json:set1270"
+      ],
+      "ranges": [
+        [
+          5429200,
+          5429221
+        ]
+      ],
+      "va": 5429200
     },
     {
       "indexed_ranges": [],
@@ -342556,6 +342579,34 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/game-template-bodies-FreshDonorNetSessions-20261128/proof.json",
+        "recovered/project.json:set1271"
+      ],
+      "ranges": [
+        [
+          7561452,
+          7561618
+        ]
+      ],
+      "va": 7561452
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FreshDonorNetSessions-20261128/proof.json",
+        "recovered/project.json:set1271"
+      ],
+      "ranges": [
+        [
+          7561652,
+          7561818
+        ]
+      ],
+      "va": 7561652
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/game-template-bodies-48-20261123/proof.json",
         "recovered/project.json:set1063"
       ],
@@ -376633,6 +376684,25 @@
         ]
       ],
       "va": 8121028
+    },
+    {
+      "indexed_ranges": [
+        [
+          8121068,
+          8121107
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FreshDonorArithmetic-20261128/proof.json",
+        "recovered/project.json:set1270"
+      ],
+      "ranges": [
+        [
+          8121068,
+          8121107
+        ]
+      ],
+      "va": 8121068
     },
     {
       "indexed_ranges": [
@@ -482727,11 +482797,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 94.45176224402437,
-    "full_proved_bytes": 3593428,
-    "indexed_bytes": 2830963,
-    "outside_index_bytes": 762465,
-    "unique_bodies": 26540,
-    "unique_indexed_bodies": 21370
+    "byte_percentage": 94.45376407369669,
+    "full_proved_bytes": 3593820,
+    "indexed_bytes": 2831023,
+    "outside_index_bytes": 762797,
+    "unique_bodies": 26544,
+    "unique_indexed_bodies": 21372
   }
 }
