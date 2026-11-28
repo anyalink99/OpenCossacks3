@@ -1,0 +1,106 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesFreshDonorArithmetic.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "9fa745fb516e655a5085c42b4ec2faf076589647ca26b0a38c652fa17d357a69",
+      "file_offset": 3923692,
+      "indexed_bytes": 39,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9fa745fb516e655a5085c42b4ec2faf076589647ca26b0a38c652fa17d357a69",
+        "compiled_va": 4207704,
+        "instruction_sizes": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          4,
+          4,
+          6,
+          3,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "9fa745fb516e655a5085c42b4ec2faf076589647ca26b0a38c652fa17d357a69",
+        "native_va": 8121068,
+        "patches": [],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "GB007BEAECH.TX.sub_007BEAEC",
+      "name": "sub_007BEAEC",
+      "size": 39,
+      "unit": "GB007BEAECH",
+      "va": 8121068
+    },
+    {
+      "baseline_sha256": "0e9bd077827271cdfb57362e36e7582cf92eba57d4fe6fe3ab19440800a08411",
+      "file_offset": 1231824,
+      "indexed_bytes": 21,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0e9bd077827271cdfb57362e36e7582cf92eba57d4fe6fe3ab19440800a08411",
+        "compiled_va": 4207800,
+        "instruction_sizes": [
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "0e9bd077827271cdfb57362e36e7582cf92eba57d4fe6fe3ab19440800a08411",
+        "native_va": 5429200,
+        "patches": [],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "GB0052D7D0.sub_0052D7D0",
+      "name": "sub_0052D7D0",
+      "size": 21,
+      "unit": "GB0052D7D0",
+      "va": 5429200
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-FreshDonorArithmetic-20261128",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesFreshDonorArithmetic.dll",
+  "source_directory": "pascal-game-template-bodies-FreshDonorArithmetic-20261128",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-FreshDonorArithmetic-20261128/GB0052D7D0.pas",
+      "sha256": "38e4438c0a9b4eb80106373b45f8b3badf73fa01c9ed89087f2a1f82f5bbf003"
+    },
+    {
+      "path": "pascal-game-template-bodies-FreshDonorArithmetic-20261128/GB007BEAECH.pas",
+      "sha256": "557723ef7dbd415723a0d557aa5c1da56c7cbee6441a946938ec8d47b8b0ad62"
+    },
+    {
+      "path": "pascal-game-template-bodies-FreshDonorArithmetic-20261128/GameTemplateBodiesFreshDonorArithmetic.dpr",
+      "sha256": "10a938433f683a4204d3beaafd6ccdc62eb70d554682b83c5f2b1f9f346c9f2e"
+    }
+  ]
+}
