@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v11:case-retry'
+_PV='probe-cache-v12:unique-unlink-frames'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -304,7 +304,7 @@ def bound2(pe,at,up,h):
                 if 'frame' not in str(e2):raise
                 e=e2  # several finally frames: the frame-aware walks below
         # calls through a relocated absolute procedure variable (`call dword ptr [abs]`): the frame-aware walk admits them
-        if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e) and 'indirect_jump_or_call' not in str(e):raise
+        if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e) and 'indirect_jump_or_call' not in str(e) and 'unique_unlink' not in str(e):raise
         try:return frames.bounded(pe,at,up,(h,))[0]
         except Exception as e3:
             # several finally frames, one with a near back jmp in its handler thunk: d7-near-finally-v1
