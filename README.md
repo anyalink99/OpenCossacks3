@@ -11,16 +11,13 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Установлено **5 237 289 / 5 621 248 байт (93,169506131%)** основного бинарника — официального DRM-free EXE
-`decomp/game-g/cossacks.exe` (Steam-образ без обёртки SteamStub `.bind`;
-[переход](decomp/experiments/drm-free-reference-20261127/README.md)). Из них 3 484 505 байт порождает Pascal, 107 820 —
-C и 1 644 964 — описания данных. Историческая метрика всего Steam-файла с `.bind`: 5 237 289 / 5 768 048 (90,798290860%).
+Установлено **5 285 149 / 5 621 248 байт (94,020918486%)** основного DRM-free EXE. Из них 3 488 201 байт порождает Pascal, 107 820 — C и 1 689 128 — описания данных. Историческая метрика всего Steam-файла с разделом .bind составляет 5 285 149 / 5 768 048 байт (91,628034302%). [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
 
 [Карта покрытия EXE](decomp/experiments/semantic-coverage-map/index.html)
 
-[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=46f6abdbd8b7)](decomp/experiments/semantic-coverage-map/README.md)
+[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=2fb5c080e760)](decomp/experiments/semantic-coverage-map/README.md)
 
-[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=2b0af61abac7)](docs/recovery-progress-history/README.md)
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=066347bd5d1f)](docs/recovery-progress-history/README.md)
 
 ### Этапы к цели
 
