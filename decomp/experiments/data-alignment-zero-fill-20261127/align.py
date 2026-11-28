@@ -36,7 +36,7 @@ def code_section(reader):
 
 
 def emit(reader):
-    native = reader("decomp/game/cossacks.exe")
+    native = (ROOT / "decomp/game/cossacks.exe").read_bytes()  # untracked closed input (hash-pinned by the inventory): not readable through a git reader
     code = code_section(reader)
     entries = []
     for off, size, after in json.loads(reader(EXP + "selection.json"))["gaps"]:

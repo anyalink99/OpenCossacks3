@@ -39,7 +39,7 @@ def abi(reader):
 
 
 def layout(reader):
-    native = reader("decomp/game/cossacks.exe")
+    native = (ROOT / "decomp/game/cossacks.exe").read_bytes()  # untracked closed input (hash-pinned by the inventory): not readable through a git reader
     project = json.loads(reader("decomp/recovered/project-manifest/base.json"))
     code, = (s for s in project["sections"] if s["name"] == "CODE")
     rsec, = (s for s in project["sections"] if s["name"] == ".reloc")
