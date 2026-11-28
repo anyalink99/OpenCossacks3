@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    records28 = 'linked-resource-descriptors-20261128'
+    if any(row['source'].startswith('resource_string_records_28/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(records28, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different resource string descriptor chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield records28, adapter
+        return
     typed_ansi = 'editor-typed-ansistrings-20261128'
     if any(row['source'].startswith('editor_typed_ansistrings_28/chunk_') for row in manifest['chunks']):
         adapter = load_storage_adapter(typed_ansi, read)

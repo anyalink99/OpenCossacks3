@@ -1,0 +1,10 @@
+bits 32
+    dd 0x511ec0 ; Table_008F5D20[0]
+    dd 0x511ed0 ; Table_008F5D20[1]
+    dd 0x511ee4 ; Table_008F5D28[0]
+    dd 0x511ef8 ; Table_008F5D28[1]
+    dd 0x511f0c ; Table_008F5D30[0]
+    dd 0x511f1c ; Table_008F5D30[1]
+    dd 0x511f2c ; Table_008F5D38[0]
+    dd 0x511f3c ; Table_008F5D38[1]
+    dd 0x511f4c ; Table_008F5D38[2]
