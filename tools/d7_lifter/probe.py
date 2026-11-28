@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v7:procvar-calls'
+_PV='probe-cache-v8:two-level-case'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -343,6 +343,11 @@ def case_prove(g,at,va,up):
     cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
     try:raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
     except Exception as e:
+        # two-level tables (byte index table, then the jump table) or bts/btr (Include/Exclude) in a case body:
+        # d7-guarded-two-level-case-v1 (d7_case_link with those admitted, beside copies and cmc)
+        if 'case_table_location_or_relocation' in str(e) or 'bts' in str(e) or 'btr' in str(e):
+            import d7_case_byte_link as C
+            return _case_finish(C,g,at,va,up,cu,C.bounded(n,va,up,[0x404d1c])[0])
         # inline record copies (movsd/rep movsd/movsb) in a case body: the same accepted profile admitting those copies
         if 'case_opcode' not in str(e) and 'case_unregistered_segment' not in str(e):raise
         import d7_case_record_copy as C
@@ -352,6 +357,8 @@ def case_prove(g,at,va,up):
             if 'case_opcode' not in str(e2):raise
             import d7_case_cmc as C
             raw,_,_,_=C.bounded(n,va,up,[0x404d1c])
+    return _case_finish(C,g,at,va,up,cu,raw)
+def _case_finish(C,g,at,va,up,cu,raw):
     code,cshape,_,_=C.bounded(cc,at,cu,[k for k,v in bind.items() if v==0x404d1c])
     if len(code)==len(raw):
         # the binding passes decode instructions: give them views with table cells and gaps as nops, as the round
@@ -405,7 +412,7 @@ for g in items:
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof)
     except Exception as e:
         prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e)) else None
-        if not prof and 'indirect_jump_or_call' in str(e):
+        if not prof and ('indirect_jump_or_call' in str(e) or 'graph_indirect_control_flow' in str(e)):
             try:prof=case_prove(g,at,va,up)
             except Exception as ec:
                 if os.environ.get('DBGEX'):print('  case',repr(ec)[:200])
