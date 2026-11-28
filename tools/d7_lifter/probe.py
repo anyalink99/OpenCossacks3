@@ -141,9 +141,19 @@ for q in entries:
 for q in entries:
     mm=re.match(r'[\w.]+\.dep_([0-9A-F]{8})$',q['symbol'],re.I)
     if mm:bind[q['address']]=int(mm.group(1),16)
+# an overloaded stock routine (several MAP entries under one name, e.g. SysUtils.Format) binds only to the one compiled
+# overload whose instruction stream matches the native routine (tools/d7_lifter/overloads.py), as the round build does
+import overloads as _ovl
+_many={}
+for q in entries:_many.setdefault(q['symbol'],set()).add(q['address'])
 for g in items:
     for s,v in g.get('binds',{}).items():
-        assert bind.setdefault(names[s],v)==v,s
+        if len(_many.get(s,()))>1:
+            a=_ovl.pick(cc,n,entries,sorted(_many[s]),v)
+            assert a is not None,('overload not resolved by body',s)
+            assert bind.setdefault(a,v)==v,s
+        else:
+            assert bind.setdefault(names[s],v)==v,s
 import d7_frames_bounds_v2 as frames
 import d7_literal_objects as _lobj
 import d7_typeinfo_objects as _tiobj
