@@ -176,7 +176,7 @@ def warm(head, cache, workers, fast=False, build=True, runner=None):
             run([sys.executable, str(speed.relative_to(tree)),
                  str(transition)], 'test-assembly.log')
         # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
-        run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', str(work / 'map')], 'map.log')
+        run([sys.executable, 'decomp/experiments/map-speed-2-20261128/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
         shutil.rmtree(physical, ignore_errors=True)
         run([sys.executable, 'decomp/experiments/native-index-audit-20261116/physical/inventory.py', '--output', str(physical)],

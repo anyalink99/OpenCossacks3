@@ -82,7 +82,7 @@ def main(route, cache=None):
         raise SystemExit(f'physical numerator {total} != batch source_bytes {batch["source_bytes"]}')
     step('catalog', 'decomp/experiments/native-index-integration-20261122/generate.py', '--check')
     step('ledger', 'tools/recovery.py', 'ledger', '--check')
-    step('map', 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', output, '--snapshot', output / 'index.html',
+    step('map', 'decomp/experiments/map-speed-2-20261128/map_speed.py', output, '--snapshot', output / 'index.html',
          '--physical', output / 'physical', '--accepted-base', base)
     stale = []
     for name, tracked in (('index.html', 'decomp/experiments/semantic-coverage-map/index.html'),

@@ -95,7 +95,7 @@ def execute(head, cache, nonce):
     require(receipt["route"] == "canonical-cache95" and receipt["request_nonce"] == nonce
             and receipt["whole_file_byte_exact"] and receipt["sha256"] == common.BASELINE, "Canonical receipt differs")
     step("ledger", "tools/recovery.py", "ledger", "--check")
-    step("map", "decomp/experiments/checkpoint-speed-20261124/map_speed.py", OUTPUT, "--snapshot",
+    step("map", "decomp/experiments/map-speed-2-20261128/map_speed.py", OUTPUT, "--snapshot",
            OUTPUT / "index.html", "--physical", OUTPUT / "physical", "--accepted-base", BASE)
     census = json.loads((OUTPUT / "summary.json").read_bytes())
     require(census["revision"] == head[:12] and census["source"] == batch["source_bytes"]
