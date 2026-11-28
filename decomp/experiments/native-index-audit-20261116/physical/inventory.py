@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    typed_ansi = 'editor-typed-ansistrings-20261128'
+    if any(row['source'].startswith('editor_typed_ansistrings_28/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(typed_ansi, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed editor AnsiString chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield typed_ansi, adapter
+        return
     detached_types = 'detached-class-type-headers-20261128'
     if any(row['source'].startswith('detached_type_headers_28/chunk_') for row in manifest['chunks']):
         adapter = load_storage_adapter(detached_types, read)
