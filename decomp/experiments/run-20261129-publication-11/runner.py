@@ -2,7 +2,7 @@
 
 The rounds carry the extension profiles of builder iteration 149 (two-level case v1/v2, case in finally, except with
 procedure-variable calls, besides the earlier ones): the whole EXE is built through its chain head, the checkpoint-speed-3
-entry. Round 202 retires 38 stock-DCU slots for proved RTL sources (recovery_dcu_retirement)."""
+entry. Round 202 retires 38 stock-DCU slots for proved RTL sources (recovery_dcu_retirement_v2 on the pinned v1)."""
 import argparse
 import hashlib
 import importlib.util
@@ -27,6 +27,15 @@ def load(name, path):
 
 
 common = load("combined_checkpoint", HERE.parent / "combined-53-20261124/checkpoint.py")
+
+# The manifest transition of this route retires DCU slots by recovery_dcu_retirement_v2 (System `@Name` is `_Name`):
+# the historical transition chain imports `normalize_previous` from the SHA-pinned v1 module at call time, so the v1
+# module object carries the v2 exchange in this process only; v1's file stays unchanged.
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import recovery_dcu_retirement as dcu_v1  # noqa: E402
+import recovery_dcu_retirement_v2 as dcu_v2  # noqa: E402
+dcu_v1.normalize_previous = dcu_v2.normalize_previous
 ninth = load("ninth_route", HERE.parent / "run-20261127-publication-9/runner.py")
 previous = ninth.previous
 base = previous.base
