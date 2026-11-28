@@ -1,0 +1,12 @@
+unit GB0043C54C;
+interface
+type
+  TX = class
+  public
+    procedure M;
+  end;
+implementation
+procedure TX.M;
+begin
+end;
+end.
