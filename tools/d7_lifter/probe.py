@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v12:unique-unlink-frames'
+_PV='probe-cache-v13:typeinfo-v2'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -156,7 +156,7 @@ for g in items:
             assert bind.setdefault(names[s],v)==v,s
 import d7_frames_bounds_v2 as frames
 import d7_literal_objects as _lobj
-import d7_typeinfo_objects as _tiobj
+import d7_typeinfo_objects_v2 as _tiobj  # v2: class, interface and method-pointer TypeInfo kinds too
 
 from address_link import image_bytes as _ib, relocation_types as _rt
 _NREL=None
