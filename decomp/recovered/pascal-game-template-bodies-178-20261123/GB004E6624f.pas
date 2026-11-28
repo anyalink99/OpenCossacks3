@@ -1,0 +1,135 @@
+unit GB004E6624f;
+interface
+type
+TQ = class(TObject)
+  procedure P00; virtual;
+  procedure P01; virtual;
+  procedure P02; virtual;
+  procedure P03; virtual;
+  procedure P04; virtual;
+  procedure P05; virtual;
+  procedure P06; virtual;
+  procedure P07; virtual;
+  procedure P08; virtual;
+  procedure P09; virtual;
+  procedure P10; virtual;
+  procedure P11; virtual;
+  procedure P12; virtual;
+  procedure P13; virtual;
+  procedure P14; virtual;
+  procedure P15; virtual;
+  procedure P16; virtual;
+  procedure P17; virtual;
+  procedure P18; virtual;
+  procedure P19; virtual;
+  procedure P20; virtual;
+  procedure S00;
+  procedure S01;
+  procedure S02;
+  procedure S03;
+  procedure S04;
+  procedure S05;
+  procedure S06;
+  procedure S07;
+  procedure S08;
+  procedure S09;
+  procedure S10;
+  procedure S11;
+  procedure S12;
+  procedure S13;
+  procedure S14;
+  procedure S15;
+  procedure S16;
+  procedure S17;
+  procedure S18;
+  procedure S19;
+  procedure S20;
+  procedure S21;
+  procedure S22;
+  procedure S23;
+  procedure S24;
+  procedure S25;
+  procedure S26;
+  procedure S27;
+  procedure S28;
+  procedure S29;
+  procedure V54(Src: TObject); virtual;
+end;
+TX = class(TObject)
+  function sub_004E6624(Name: Pointer; Dest: TQ; Src: TObject): Boolean;
+end;
+function dep_004C32FC(A, B, C: Pointer): TObject;
+implementation
+function dep_004C32FC(A, B, C: Pointer): TObject; begin Result := nil; end;
+procedure TQ.P00; begin end;
+procedure TQ.P01; begin end;
+procedure TQ.P02; begin end;
+procedure TQ.P03; begin end;
+procedure TQ.P04; begin end;
+procedure TQ.P05; begin end;
+procedure TQ.P06; begin end;
+procedure TQ.P07; begin end;
+procedure TQ.P08; begin end;
+procedure TQ.P09; begin end;
+procedure TQ.P10; begin end;
+procedure TQ.P11; begin end;
+procedure TQ.P12; begin end;
+procedure TQ.P13; begin end;
+procedure TQ.P14; begin end;
+procedure TQ.P15; begin end;
+procedure TQ.P16; begin end;
+procedure TQ.P17; begin end;
+procedure TQ.P18; begin end;
+procedure TQ.P19; begin end;
+procedure TQ.P20; begin end;
+procedure TQ.S00; begin end;
+procedure TQ.S01; begin end;
+procedure TQ.S02; begin end;
+procedure TQ.S03; begin end;
+procedure TQ.S04; begin end;
+procedure TQ.S05; begin end;
+procedure TQ.S06; begin end;
+procedure TQ.S07; begin end;
+procedure TQ.S08; begin end;
+procedure TQ.S09; begin end;
+procedure TQ.S10; begin end;
+procedure TQ.S11; begin end;
+procedure TQ.S12; begin end;
+procedure TQ.S13; begin end;
+procedure TQ.S14; begin end;
+procedure TQ.S15; begin end;
+procedure TQ.S16; begin end;
+procedure TQ.S17; begin end;
+procedure TQ.S18; begin end;
+procedure TQ.S19; begin end;
+procedure TQ.S20; begin end;
+procedure TQ.S21; begin end;
+procedure TQ.S22; begin end;
+procedure TQ.S23; begin end;
+procedure TQ.S24; begin end;
+procedure TQ.S25; begin end;
+procedure TQ.S26; begin end;
+procedure TQ.S27; begin end;
+procedure TQ.S28; begin end;
+procedure TQ.S29; begin end;
+procedure TQ.V54(Src: TObject); begin end;
+function TX.sub_004E6624(Name: Pointer; Dest: TQ; Src: TObject): Boolean;
+var Tmp, S: TObject;
+begin
+  S := Src;
+  Result := False;
+  if Dest <> nil then begin
+  if S = nil then begin
+    Tmp := dep_004C32FC(Name, nil, nil);
+    S := Tmp;
+  end else
+    Tmp := nil;
+  try
+    Dest.V54(S);
+    Result := True;
+  finally
+    Tmp.Free;
+  end;
+  end;
+end;
+end.
