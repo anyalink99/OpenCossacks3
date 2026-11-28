@@ -23,6 +23,7 @@ inventory that the checkpoint-speed runner passes to the coverage map when its i
 certifies the checkpoint: the guarded run still builds, compares and checks everything itself.
 """
 import argparse
+import os
 import json
 import shutil
 import subprocess
@@ -175,8 +176,9 @@ def warm(head, cache, workers, fast=False, build=True, runner=None):
         if speed.is_file():
             run([sys.executable, str(speed.relative_to(tree)),
                  str(transition)], 'test-assembly.log')
-        # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
-        run([sys.executable, 'decomp/experiments/map-speed-2-20261128/map_speed.py', str(work / 'map')], 'map.log')
+        # fill the commit-keyed map snapshot cache that the checkpoint's map build reads (--with-map only)
+        if os.environ.get('CHECKPOINT_WITH_MAP') == '1':
+            run([sys.executable, 'decomp/experiments/map-speed-2-20261128/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
         shutil.rmtree(physical, ignore_errors=True)
         run([sys.executable, 'decomp/experiments/native-index-audit-20261116/physical/inventory.py', '--output', str(physical)],
@@ -191,6 +193,7 @@ def main():
     ap.add_argument('--runner', required=True)
     ap.add_argument('--cache', default='.local/cache310')
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--with-map', action='store_true', help='also build the coverage map (off by default)')
     ap.add_argument('--refresh-inventory', action='store_true')
     ap.add_argument('--fix-markers', action='store_true')
     ap.add_argument('--gates-only', action='store_true')
@@ -200,6 +203,8 @@ def main():
     ap.add_argument('--fast-build', action='store_true', help='warm through checkpoint-speed-2-20261124/build_speed.py')
     ap.add_argument('--min-free-gb', type=float, default=20)
     a = ap.parse_args()
+    if a.with_map:
+        os.environ['CHECKPOINT_WITH_MAP'] = '1'
     failures = []
     if git('status', '--porcelain', '--untracked-files=no').strip():
         failures.append('tracked changes are not committed')

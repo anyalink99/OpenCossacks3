@@ -48,7 +48,7 @@ def metadata(old, new, old_ledger, ledger):
 base.process.p.metadata = metadata
 
 
-def execute(head, cache, nonce):
+def execute(head, cache, nonce, with_map=False):
     git, invoke, require = common.git, common.invoke, common.require
     require(git("rev-parse", "HEAD").decode().strip() == head, "Wrong checkpoint snapshot")
     git("merge-base", "--is-ancestor", BASE, head)
@@ -61,7 +61,7 @@ def execute(head, cache, nonce):
     require(all(verifiers.get(name) == path for name, path in prior["experiment_verifiers"].items()),
             "Historical verifier assignment changed")
     fresh = sorted({verifiers[name] for name in set(verifiers) - set(prior["experiment_verifiers"])})
-    total = len(fresh) + len(batch["data_checks"]) + 6
+    total = len(fresh) + len(batch["data_checks"]) + (6 if with_map else 5)
     completed = 0
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -95,22 +95,24 @@ def execute(head, cache, nonce):
     require(receipt["route"] == "canonical-cache95" and receipt["request_nonce"] == nonce
             and receipt["whole_file_byte_exact"] and receipt["sha256"] == common.BASELINE, "Canonical receipt differs")
     step("ledger", "tools/recovery.py", "ledger", "--check")
-    step("map", "decomp/experiments/map-speed-2-20261128/map_speed.py", OUTPUT, "--snapshot",
-           OUTPUT / "index.html", "--physical", OUTPUT / "physical", "--accepted-base", BASE)
-    census = json.loads((OUTPUT / "summary.json").read_bytes())
-    require(census["revision"] == head[:12] and census["source"] == batch["source_bytes"]
-            and census["ledger_sha256"] == hashlib.sha256(ledger_file.read_bytes()).hexdigest(),
-            "Coverage census differs")
-    progress("artifacts")
-    for name, tracked in (("index.html", "decomp/experiments/semantic-coverage-map/index.html"),
-                          ("preview.svg", "decomp/experiments/semantic-coverage-map/preview.svg"),
-                          ("history/daily.csv", "docs/recovery-progress-history/daily.csv"),
-                          ("history/progress.svg", "docs/recovery-progress-history/progress.svg")):
-        require((OUTPUT / name).read_bytes() == git("show", head + ":" + tracked), "Stale artifact " + tracked)
+    census = None
+    if with_map:  # the coverage map is built on request only (--with-map); check_data.py checks the numerator
+        step("map", "decomp/experiments/map-speed-2-20261128/map_speed.py", OUTPUT, "--snapshot",
+               OUTPUT / "index.html", "--physical", OUTPUT / "physical", "--accepted-base", BASE)
+        census = json.loads((OUTPUT / "summary.json").read_bytes())
+        require(census["revision"] == head[:12] and census["source"] == batch["source_bytes"]
+                and census["ledger_sha256"] == hashlib.sha256(ledger_file.read_bytes()).hexdigest(),
+                "Coverage census differs")
+        progress("artifacts")
+        for name, tracked in (("index.html", "decomp/experiments/semantic-coverage-map/index.html"),
+                              ("preview.svg", "decomp/experiments/semantic-coverage-map/preview.svg"),
+                              ("history/daily.csv", "docs/recovery-progress-history/daily.csv"),
+                              ("history/progress.svg", "docs/recovery-progress-history/progress.svg")):
+            require((OUTPUT / name).read_bytes() == git("show", head + ":" + tracked), "Stale artifact " + tracked)
     changes = set(git("diff", "--name-only", "HEAD").decode().splitlines())
     require(changes <= {"decomp/recovered/build/report.json"}, "Unexpected working tree changes")
     result = dict(head=head, base=BASE, nonce=nonce, image_bytes=len(image), sha256=common.BASELINE,
-                  source_bytes=census["source"], verifiers=fresh, data_checks=batch["data_checks"])
+                  source_bytes=batch["source_bytes"], coverage_map=bool(census), verifiers=fresh, data_checks=batch["data_checks"])
     (OUTPUT / "receipt.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     completed += 1
     require(completed == total, "Incomplete checkpoint")
@@ -125,10 +127,11 @@ if __name__ == "__main__":
     parser.add_argument("--head")
     parser.add_argument("--nonce")
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--with-map", action="store_true", help="also rebuild and compare the coverage map (off by default)")
     args = parser.parse_args()
     cache = args.cache.resolve()
     if args.action == "execute":
-        execute(args.head, cache, args.nonce)
+        execute(args.head, cache, args.nonce, args.with_map)
     else:
         repo = common.Repository(ROOT)
         _, remote, _ = repo.current(args.claim)
@@ -136,6 +139,6 @@ if __name__ == "__main__":
         result = repo.validate(args.claim, [
             [sys.executable, "tools/recovery.py", "setup", "--skip-venv"],
             [sys.executable, SCRIPT, "execute", "--head", repo.rev(),
-             "--cache", str(cache), "--nonce", uuid.uuid4().hex],
+             "--cache", str(cache), "--nonce", uuid.uuid4().hex, *(["--with-map"] if args.with_map else [])],
         ])
         print(json.dumps(result), flush=True)

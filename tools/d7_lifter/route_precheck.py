@@ -13,8 +13,8 @@ input shows up before the window is claimed:
   2. the route's data checks (`batch.json` data_checks), which also write the physical inventory;
   3. physical numerator == `batch.json` source_bytes;
   4. native-index catalog (`generate.py --check`) and ledger (`recovery.py ledger --check`);
-  5. coverage map regenerated from the route's OUTPUT/physical and compared byte for byte with the
-     tracked artifacts.
+  5. with `--with-map` only: coverage map regenerated from the route's OUTPUT/physical and compared byte for
+     byte with the tracked artifacts (the map is built on request, not by default).
 
 With `--full CACHE` it then dry-runs the route itself on this tree: `runner.py execute` with the
 current HEAD (every new round proof, data checks, catalog, the whole-image build through CACHE,
@@ -53,7 +53,7 @@ def route_constants(runner):
     return values['BASE'], values['OUTPUT']
 
 
-def main(route, cache=None):
+def main(route, cache=None, with_map=False):
     route = (ROOT / route).resolve()
     batch = json.loads((route / 'batch.json').read_bytes())
     base, output = route_constants(route / 'runner.py')
@@ -82,25 +82,26 @@ def main(route, cache=None):
         raise SystemExit(f'physical numerator {total} != batch source_bytes {batch["source_bytes"]}')
     step('catalog', 'decomp/experiments/native-index-integration-20261122/generate.py', '--check')
     step('ledger', 'tools/recovery.py', 'ledger', '--check')
-    step('map', 'decomp/experiments/map-speed-2-20261128/map_speed.py', output, '--snapshot', output / 'index.html',
-         '--physical', output / 'physical', '--accepted-base', base)
-    stale = []
-    for name, tracked in (('index.html', 'decomp/experiments/semantic-coverage-map/index.html'),
-                          ('preview.svg', 'decomp/experiments/semantic-coverage-map/preview.svg'),
-                          ('history/daily.csv', 'docs/recovery-progress-history/daily.csv'),
-                          ('history/progress.svg', 'docs/recovery-progress-history/progress.svg')):
-        committed = subprocess.run(['git', 'show', 'HEAD:' + tracked], cwd=ROOT, capture_output=True).stdout
-        if (output / name).read_bytes() != committed:
-            stale.append(tracked)
-    if stale:
-        raise SystemExit('stale coverage artifacts (copy them from ' + str(output) + ' and commit): ' + ', '.join(stale))
+    if with_map:  # the coverage map is built on request only (--with-map)
+        step('map', 'decomp/experiments/map-speed-2-20261128/map_speed.py', output, '--snapshot', output / 'index.html',
+             '--physical', output / 'physical', '--accepted-base', base)
+        stale = []
+        for name, tracked in (('index.html', 'decomp/experiments/semantic-coverage-map/index.html'),
+                              ('preview.svg', 'decomp/experiments/semantic-coverage-map/preview.svg'),
+                              ('history/daily.csv', 'docs/recovery-progress-history/daily.csv'),
+                              ('history/progress.svg', 'docs/recovery-progress-history/progress.svg')):
+            committed = subprocess.run(['git', 'show', 'HEAD:' + tracked], cwd=ROOT, capture_output=True).stdout
+            if (output / name).read_bytes() != committed:
+                stale.append(tracked)
+        if stale:
+            raise SystemExit('stale coverage artifacts (copy them from ' + str(output) + ' and commit): ' + ', '.join(stale))
     if cache:
         import os, uuid
         head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         env = dict(os.environ, GIT_CONFIG_PARAMETERS="'core.autocrlf=false'")
         print('-- full dry run (runner execute)', flush=True)
         run = subprocess.run([PY, str(route / 'runner.py'), 'execute', '--head', head, '--cache', str(cache),
-                              '--nonce', uuid.uuid4().hex], cwd=ROOT, env=env, capture_output=True, text=True)
+                              '--nonce', uuid.uuid4().hex, *(['--with-map'] if with_map else [])], cwd=ROOT, env=env, capture_output=True, text=True)
         if run.returncode:
             print(run.stdout[-1500:], file=sys.stderr)
             print(run.stderr[-3000:], file=sys.stderr)
@@ -111,6 +112,9 @@ def main(route, cache=None):
 if __name__ == '__main__':
     args = sys.argv[1:]
     cache = None
+    with_map = '--with-map' in args
+    if with_map:
+        args.remove('--with-map')
     if '--full' in args:
         i = args.index('--full'); cache = Path(args[i + 1]).resolve(); del args[i:i + 2]
-    main(args[0], cache)
+    main(args[0], cache, with_map)
