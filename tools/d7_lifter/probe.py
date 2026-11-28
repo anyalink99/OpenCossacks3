@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v13:typeinfo-v2'
+_PV='probe-cache-v14:dep-spans'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -155,6 +155,9 @@ for g in items:
         else:
             assert bind.setdefault(names[s],v)==v,s
 import d7_frames_bounds_v2 as frames
+# interior fields of dep_ globals: typed-symbol spans for the prover (tools/d7_lifter/dep_spans.py)
+from dep_spans import dep_spans as _dep_spans
+SPANS=_dep_spans(entries)
 import d7_literal_objects as _lobj
 import d7_typeinfo_objects_v2 as _tiobj  # v2: class, interface and method-pointer TypeInfo kinds too
 
@@ -383,7 +386,7 @@ def _case_finish(C,g,at,va,up,cu,raw):
         vc=bytes(x if keep[i] else 0x90 for i,x in enumerate(code));vr=bytes(x if keep[i] else 0x90 for i,x in enumerate(raw))
         for f in (literal_bindings,cell_bindings,float_bindings,vmt_bindings,typeinfo_bindings,tconst_bindings):f(cc,at,vc,n,va,vr,bind)
         _lobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);_tiobj.bindings(cc,at,vc,n,va,vr,bind,_NREL)
-    C.prove(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+    C.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
     return C.PROFILE
 def mdiff(code,at,raw,va):
     """First difference between compiled and native instructions (addresses masked), for the
@@ -414,10 +417,10 @@ for g in items:
         if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL)
         try:
             if va in _NEAR:
-                p=_near.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+                p=_near.prove_body(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
                 r.update(ok=True,size=len(raw),profile=_near.PROFILE)
             else:
-                p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+                p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
                 r.update(ok=True,size=len(raw))
         except Exception as e0:
             # try/except frames: the accepted exception link profiles (strict, with their own replay)
