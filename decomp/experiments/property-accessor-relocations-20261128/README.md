@@ -1,0 +1,5 @@
+# Relocations of direct Delphi property accessors
+
+3182 bytes of PE HIGHLOW entries are generated from the location and role of read, write and stored accessors in TPropInfo. The selection names the unit, class, property and role. The fixture independently links direct methods in Delphi 7 and identifies their addresses in the detailed MAP. The game and the separately linked editor must agree on the class, parent, instance size, total and ordered properties and the selected property type. Each direct method has a different linked address in the two executables. The adapter emits the relocation word from the property record address and role offset. Its position is checked against the PE block.
+
+Run `python decomp/experiments/property-accessor-relocations-20261128/verify.py` on the materialized project. The checker recompiles the fixture, compares declarations in both images, and reassembles each affected chunk with inverted input bytes. The target methods and their addresses remain separate ownership obligations. Edited layout and runtime checks are pending.

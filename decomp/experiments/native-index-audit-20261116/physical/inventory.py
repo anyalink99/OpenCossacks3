@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    accessors28 = 'property-accessor-relocations-20261128'
+    if any(row['source'].startswith('direct_accessor_fixups_28/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(accessors28, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different direct property accessor relocation chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield accessors28, adapter
+        return
     imports28 = 'declared-import-names-20261128'
     if any(row['source'].startswith('external_import_names_28/chunk_') for row in manifest['chunks']):
         adapter = load_storage_adapter(imports28, read)
