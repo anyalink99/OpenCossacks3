@@ -23,6 +23,9 @@ EXTENSIONS = {
                                           'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     'd7-near-finally-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                            'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    'd7-import-thunk-v1': ('decomp/toolchain/c3/d7_import_thunk_link.py',
+                           'decomp/toolchain/c3/d7_case_record_copy_install.py',
+                           'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
 }
 
 

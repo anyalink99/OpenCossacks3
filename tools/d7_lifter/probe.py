@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v5:literal-objects'
+_PV='probe-cache-v6:import-thunks'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -277,6 +277,7 @@ import d7_large_bounds as _large
 import d7_cmc_bounds as _cmc
 import d7_btr_bounds as _btr
 import d7_near_finally_link as _near
+import d7_import_thunk_link as _thunk
 _NEAR=set()
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
@@ -375,6 +376,14 @@ DBG=set(os.environ.get('DBG','').split(','))
 res=[]
 for g in items:
     va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit'])
+    if g.get('profile')==_thunk.PROFILE:
+        # an `external` routine thunk jmp [IAT cell]: d7-import-thunk-v1 (same import in both images' directories)
+        try:
+            code=_ib(cc,at,6);raw=_ib(n,va,6);rc=_thunk.prove(code,at,cc,raw,va,n)
+            assert _thunk.replay(code,at,cc,va,rc)==raw
+            r.update(ok=True,size=6,profile=_thunk.PROFILE)
+        except Exception as e:r.update(ok=False,error=repr(e)[:200])
+        res.append(r);continue
     try:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']

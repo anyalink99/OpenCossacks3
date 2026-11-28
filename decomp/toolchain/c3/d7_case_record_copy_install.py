@@ -14,6 +14,7 @@ import d7_switch_install as switch_installer
 import zlib104_source_install as previous
 import d7_case_cmc
 import d7_near_finally_link
+import d7_import_thunk_link
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -23,11 +24,15 @@ _extend_cmc = specialize(switch_installer.extend_builder, PROFILE=d7_case_cmc.PR
 # and for ordinary bodies whose finally handler thunk jumps back with a near jmp (d7_near_finally_link)
 _extend_near = specialize(switch_installer.extend_builder, PROFILE=d7_near_finally_link.PROFILE,
                           replay=d7_near_finally_link.replay)
-PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE)
+# and for `external` routine thunks `jmp [IAT cell]` (d7_import_thunk_link)
+_extend_thunk = specialize(switch_installer.extend_builder, PROFILE=d7_import_thunk_link.PROFILE,
+                           replay=d7_import_thunk_link.replay)
+PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE)
 
 
 def extend_builder(builder, compile_fn):
-    return _extend_near(_extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn), compile_fn)
+    chain = _extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn)
+    return _extend_thunk(_extend_near(chain, compile_fn), compile_fn)
 
 
 mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)
