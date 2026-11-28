@@ -10,7 +10,7 @@ implementations in source order, and the bodies show which is which:
     @FinalizeRecord, @VarClr, @Finalize, @VarAddRef) increase in the same order;
   - _Initialize is `mov ecx, 1; jmp _InitializeArray` and _Finalize is `mov ecx, 1; jmp _FinalizeArray`;
   - _InitializeRecord and _AddRefRecord walk the record's managed fields and call their Array helper with ecx = 1.
-`decomp/reference/rtl-identity-revision-20261127/revision.json` records the corrected names; `apply(named)` applies them
+`decomp/experiments/rtl-identity-revision-20261127/revision.json` records the corrected names; `apply(named)` applies them
 to a casefolded name -> {va} table (as recovery_scan_inputs.names_and_bounds and the round builds' idr_names return).
 The frozen map and the proofs that pinned it are unchanged; only new probes and rounds that apply the revision use it.
 """
@@ -20,7 +20,7 @@ import re
 import struct
 
 ROOT = Path(__file__).resolve().parents[2]
-REVISION = ROOT / 'decomp/reference/rtl-identity-revision-20261127/revision.json'
+REVISION = ROOT / 'decomp/experiments/rtl-identity-revision-20261127/revision.json'
 SYSTEM = ROOT / 'decomp/reference/delphi7/Source/Rtl/Sys/System.pas'
 ORDER = ('_InitializeRecord', '_InitializeArray', '_Initialize', '_FinalizeRecord', '_VarClr', '_FinalizeArray',
          '_Finalize', '_AddRefRecord', '_VarAddRef', '_AddRefArray')
