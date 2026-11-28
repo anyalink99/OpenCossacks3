@@ -1,0 +1,3 @@
+# Delphi Pascal operand relocations (batch 11)
+
+885 PE HIGHLOW words occupy 1,770 previously unowned bytes: the relocation records of absolute operand fields in the template-round bodies installed on 2026-11-28 (rounds 166-168). Selection uses the absolute fields in accepted Pascal procedure link proofs (operands.py of the first batch) and checks the actual relocation slot and site; producer and verifier are those of batch 6 with the chunk prefix `pascal_operand_relocations_28c/`. Words inside other participants' active claims are left out. The verifier regenerates the relocation chunk with its selected bytes poisoned and assembles the result for a byte comparison. Run verify.py on the installed manifest.
