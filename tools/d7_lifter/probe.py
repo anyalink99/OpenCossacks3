@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v15:typeinfo-v3'
+_PV='probe-cache-v16:except-procvar'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -321,7 +321,7 @@ def except_prove(g,at,va,up):
     import importlib
     crt={k:names[v] for k,v in RT_NAMES.items() if v in names}
     for k,v in crt.items():bind.setdefault(v,NATIVE_RT[k])
-    for m in ('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4'):
+    for m in ('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4','d7_except_procvar_link'):
         L=importlib.import_module(m)
         try:
             sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
