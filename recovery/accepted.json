@@ -400,6 +400,7 @@
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json": "decomp/experiments/game-template-bodies-Digests-20261125/verify.py",
     "decomp/experiments/game-template-bodies-DsExpressions-20261126/proof.json": "decomp/experiments/game-template-bodies-DsExpressions-20261126/verify.py",
     "decomp/experiments/game-template-bodies-EngineFamilies-20261127/proof.json": "decomp/experiments/game-template-bodies-EngineFamilies-20261127/verify.py",
+    "decomp/experiments/game-template-bodies-FastCodeDispatch-20261128/proof.json": "decomp/experiments/game-template-bodies-FastCodeDispatch-20261128/verify.py",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json": "decomp/experiments/game-template-bodies-FlagLookup-20261125/verify.py",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json": "decomp/experiments/game-template-bodies-FormationFlanks-20261126/verify.py",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json": "decomp/experiments/game-template-bodies-HdrTone-20261126/verify.py",
@@ -1505,6 +1506,7 @@
     "decomp/experiments/game-template-bodies-Digests-20261125/proof.json",
     "decomp/experiments/game-template-bodies-DsExpressions-20261126/proof.json",
     "decomp/experiments/game-template-bodies-EngineFamilies-20261127/proof.json",
+    "decomp/experiments/game-template-bodies-FastCodeDispatch-20261128/proof.json",
     "decomp/experiments/game-template-bodies-FlagLookup-20261125/proof.json",
     "decomp/experiments/game-template-bodies-FormationFlanks-20261126/proof.json",
     "decomp/experiments/game-template-bodies-HdrTone-20261126/proof.json",
@@ -20130,6 +20132,20 @@
         ]
       ],
       "va": 4290816
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-FastCodeDispatch-20261128/proof.json",
+        "recovered/project.json:set1270"
+      ],
+      "ranges": [
+        [
+          4290864,
+          4292977
+        ]
+      ],
+      "va": 4290864
     },
     {
       "indexed_ranges": [],
@@ -482728,10 +482744,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 94.45176224402437,
-    "full_proved_bytes": 3593428,
+    "full_proved_bytes": 3595541,
     "indexed_bytes": 2830963,
-    "outside_index_bytes": 762465,
-    "unique_bodies": 26540,
+    "outside_index_bytes": 764578,
+    "unique_bodies": 26541,
     "unique_indexed_bodies": 21370
   }
 }
