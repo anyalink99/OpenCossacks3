@@ -17,8 +17,6 @@ record-copy and `cmc` admissions of d7_case_cmc unchanged, and admits exactly th
   where M = max byte + 1 (2..256 bytes, 1..256 cells); T = B + N + 1 carries the relocation on the jmp's displacement;
 * `bts`/`btr` (Include/Exclude on a set variable: bit operations without control flow, as d7_btr_bounds admits)
   are admitted beside the copies and `cmc`;
-* a direct `jmp` right after a table that no path reaches (Delphi's jump past a case without `else`) is code of
-  the body when its target is an instruction of the body;
 * both tables are data in the coverage map (no instruction or edge may enter them), the mov is part of the guarded
   dispatch (no edge may enter it), and the mov's operand to B is an internal table address in the strict proof.
 
@@ -81,19 +79,6 @@ _SHAPE_NEW = ("'count':t['count'],'targets':[q-start for q in t['targets']],"
 _OFFSETS_OLD = "    table_offsets = {t['offset'] for t in left_shape['tables']}\n"
 _OFFSETS_NEW = ("    table_offsets = {t['offset'] for t in left_shape['tables']} | "
                 "{t['bytes'][0] for t in left_shape['tables'] if t.get('bytes')}\n")
-# Delphi 7 ends a case statement without `else` that is followed by more code with a direct `jmp` to the statement
-# after the case, emitted right after the jump table although no path reaches it (the guard's `ja` goes there
-# directly). Both images carry that jmp; it is admitted as code of the body only when it is a direct jmp right after a
-# table whose target is an instruction of the body, so the coverage map and the strict proof own its bytes.
-_DEAD_OLD = " if not tables:raise a.LinkFailure('case_table_required')\n"
-_DEAD_NEW = (" if not tables:raise a.LinkFailure('case_table_required')\n"
-             " for t0,t in sorted(tables.items()):\n"
-             "  after=t0+4*t['count']\n"
-             "  if after in seen or after>=upper:continue\n"
-             "  j=next(md.disasm(raw[after-start:],after,count=1),None)\n"
-             "  if j is None or j.mnemonic!='jmp' or j.operands[0].type!=X86_OP_IMM or after+j.size>upper:continue\n"
-             "  dst=j.operands[0].imm&0xffffffff\n"
-             "  if dst in seen:seen[after]=j;edges.append((after,dst))\n")
 _LOW8_OLD = "PROFILE='d7-guarded-dense-case-v1'\n"
 EDITS = ((CMC.EDITS[0][0], CMC.EDITS[0][1].replace(repr(CMC.PROFILE), repr(PROFILE)) +
           "from capstone.x86_const import X86_REG_EAX,X86_REG_ECX,X86_REG_EDX,X86_REG_EBX,X86_REG_AL,X86_REG_CL,X86_REG_DL,X86_REG_BL\n"
@@ -102,7 +87,7 @@ EDITS = ((CMC.EDITS[0][0], CMC.EDITS[0][1].replace(repr(CMC.PROFILE), repr(PROFI
          (CMC.EDITS[1][0], CMC.EDITS[1][1].replace("and not copy:raise a.LinkFailure('case_opcode'",
                                                   "and not copy and i.mnemonic not in SETBITS:raise a.LinkFailure('case_opcode'")),
          (_INIT_OLD, _INIT_NEW), (_DISPATCH_OLD, _DISPATCH_NEW), (_COUNT_OLD, _COUNT_NEW), (_TABLE_OLD, _TABLE_NEW),
-         (_COVER_OLD, _COVER_NEW), (_SHAPE_OLD, _SHAPE_NEW), (_OFFSETS_OLD, _OFFSETS_NEW), (_DEAD_OLD, _DEAD_NEW))
+         (_COVER_OLD, _COVER_NEW), (_SHAPE_OLD, _SHAPE_NEW), (_OFFSETS_OLD, _OFFSETS_NEW))
 assert CMC.EDITS[0][0] == _LOW8_OLD
 
 

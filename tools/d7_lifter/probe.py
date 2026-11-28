@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v8:two-level-case'
+_PV='probe-cache-v9:two-level-case-v2'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -345,9 +345,9 @@ def case_prove(g,at,va,up):
     except Exception as e:
         # two-level tables (byte index table, then the jump table) or bts/btr (Include/Exclude) in a case body:
         # d7-guarded-two-level-case-v1 (d7_case_link with those admitted, beside copies and cmc)
-        # (also the dead `jmp` past a case without else right after the table: case_unowned_gap)
+        # (also the dead `jmp` past a case without else right after the table: case_unowned_gap, v2 of the profile)
         if 'case_table_location_or_relocation' in str(e) or 'bts' in str(e) or 'btr' in str(e) or 'case_unowned_gap' in str(e):
-            import d7_case_byte_link as C
+            import d7_case_byte_link_v2 as C
             return _case_finish(C,g,at,va,up,cu,C.bounded(n,va,up,[0x404d1c])[0])
         # inline record copies (movsd/rep movsd/movsb) in a case body: the same accepted profile admitting those copies
         if 'case_opcode' not in str(e) and 'case_unregistered_segment' not in str(e):raise
