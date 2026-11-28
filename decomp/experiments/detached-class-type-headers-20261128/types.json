@@ -1,0 +1,1797 @@
+{
+ "tkClass.Exception": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "Exception",
+  "published": [],
+  "unit": "SysUtils"
+ },
+ "tkClass.TBaseDragControlObject": {
+  "ancestor": "tkClass.TDragObject",
+  "kind": "tkClass",
+  "name": "TBaseDragControlObject",
+  "published": [],
+  "unit": "Controls"
+ },
+ "tkClass.TCustomVariantType": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TCustomVariantType",
+  "published": [],
+  "unit": "Variants"
+ },
+ "tkClass.TCustomWinSocket": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TCustomWinSocket",
+  "published": [],
+  "unit": "ScktComp"
+ },
+ "tkClass.TDSBaseObject": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TDSBaseObject",
+  "published": [],
+  "unit": "dsBase"
+ },
+ "tkClass.TDSFunction": {
+  "ancestor": "tkClass.TDSLabel",
+  "kind": "tkClass",
+  "name": "TDSFunction",
+  "published": [],
+  "unit": "dsBase"
+ },
+ "tkClass.TDSLabel": {
+  "ancestor": "tkClass.TDSTypeBase",
+  "kind": "tkClass",
+  "name": "TDSLabel",
+  "published": [],
+  "unit": "dsBase"
+ },
+ "tkClass.TDSProgram": {
+  "ancestor": "tkClass.TDSTypeCompileBase",
+  "kind": "tkClass",
+  "name": "TDSProgram",
+  "published": [],
+  "unit": "dsProgram"
+ },
+ "tkClass.TDSTypeBase": {
+  "ancestor": "tkClass.TDSBaseObject",
+  "kind": "tkClass",
+  "name": "TDSTypeBase",
+  "published": [],
+  "unit": "dsBase"
+ },
+ "tkClass.TDSTypeCompileBase": {
+  "ancestor": "tkClass.TDSFunction",
+  "kind": "tkClass",
+  "name": "TDSTypeCompileBase",
+  "published": [],
+  "unit": "dsBase"
+ },
+ "tkClass.TDragDockObject": {
+  "ancestor": "tkClass.TBaseDragControlObject",
+  "kind": "tkClass",
+  "name": "TDragDockObject",
+  "published": [],
+  "unit": "Controls"
+ },
+ "tkClass.TDragObject": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TDragObject",
+  "published": [],
+  "unit": "Controls"
+ },
+ "tkClass.TImposter": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TImposter",
+  "published": [],
+  "unit": "OSWImposter"
+ },
+ "tkClass.TList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TList",
+  "published": [],
+  "unit": "Classes"
+ },
+ "tkClass.TOSWContextHandle": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWContextHandle",
+  "published": [],
+  "unit": "OSWContext"
+ },
+ "tkClass.TOSWDataSampleBase": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWDataSampleBase",
+  "published": [],
+  "unit": "OSWSound"
+ },
+ "tkClass.TOSWGLSLHandle": {
+  "ancestor": "tkClass.TOSWContextHandle",
+  "kind": "tkClass",
+  "name": "TOSWGLSLHandle",
+  "published": [],
+  "unit": "OSWContext"
+ },
+ "tkClass.TOSWMipmapControl": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWMipmapControl",
+  "published": [
+   "BaseLevel",
+   "MaxLevel",
+   "MinLOD",
+   "MaxLOD"
+  ],
+  "unit": "OSWTexture"
+ },
+ "tkClass.TOSWModLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWModLibrary",
+  "published": [],
+  "unit": "OSWMod"
+ },
+ "tkClass.TOSWPakCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWPakCollection",
+  "published": [],
+  "unit": "OSWPak"
+ },
+ "tkClass.TOSWParserStruct": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWParserStruct",
+  "published": [],
+  "unit": "OSWSerializer"
+ },
+ "tkClass.TOSWProgramHandle": {
+  "ancestor": "tkClass.TOSWGLSLHandle",
+  "kind": "tkClass",
+  "name": "TOSWProgramHandle",
+  "published": [],
+  "unit": "OSWContext"
+ },
+ "tkClass.TOSWShaderTexEx": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWShaderTexEx",
+  "published": [],
+  "unit": "OSWTexture"
+ },
+ "tkClass.TOSWSoundManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TOSWSoundManager",
+  "published": [],
+  "unit": "OSWSound"
+ },
+ "tkClass.TOSWTextureHandle": {
+  "ancestor": "tkClass.TOSWContextHandle",
+  "kind": "tkClass",
+  "name": "TOSWTextureHandle",
+  "published": [],
+  "unit": "OSWContext"
+ },
+ "tkClass.TServerClientThread": {
+  "ancestor": "tkClass.TThread",
+  "kind": "tkClass",
+  "name": "TServerClientThread",
+  "published": [],
+  "unit": "ScktComp"
+ },
+ "tkClass.TServerClientWinSocket": {
+  "ancestor": "tkClass.TCustomWinSocket",
+  "kind": "tkClass",
+  "name": "TServerClientWinSocket",
+  "published": [],
+  "unit": "ScktComp"
+ },
+ "tkClass.TStream": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TStream",
+  "published": [],
+  "unit": "Classes"
+ },
+ "tkClass.TSynEditMark": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TSynEditMark",
+  "published": [],
+  "unit": "SynEdit"
+ },
+ "tkClass.TThread": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TThread",
+  "published": [],
+  "unit": "Classes"
+ },
+ "tkClass.TXActorProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXActorProperty",
+  "published": [
+   "LODActorName",
+   "RandomMeshName",
+   "UseParentTLFToPosition",
+   "DefaultMeshName",
+   "CountUseableMeshes"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXAir": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXAir",
+  "published": [],
+  "unit": "XAir"
+ },
+ "tkClass.TXAmbientThreadCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXAmbientThreadCollection",
+  "published": [],
+  "unit": "XSound"
+ },
+ "tkClass.TXAnimationCycleItem": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXAnimationCycleItem",
+  "published": [
+   "AnimationName",
+   "NumberCycle",
+   "AnimationIndex",
+   "Action",
+   "TrackPointMoveStep",
+   "TrackPointTurnStep",
+   "TrackPointIdleName",
+   "TrackPointPreset",
+   "TrackPointPresetName",
+   "TrackPointMode",
+   "ExecuteStateName",
+   "ExecuteStateIndex",
+   "OwnerCycles"
+  ],
+  "unit": "XAnimation"
+ },
+ "tkClass.TXAnimationCycles": {
+  "ancestor": "tkClass.TXAnimationCycleItem",
+  "kind": "tkClass",
+  "name": "TXAnimationCycles",
+  "published": [],
+  "unit": "XAnimation"
+ },
+ "tkClass.TXAnimationsLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXAnimationsLibrary",
+  "published": [],
+  "unit": "XAnimation"
+ },
+ "tkClass.TXAutoChildrenProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXAutoChildrenProperty",
+  "published": [
+   "MeshList",
+   "Custom"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXBaseProperty": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXBaseProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXCameraList": {
+  "ancestor": "tkClass.TList",
+  "kind": "tkClass",
+  "name": "TXCameraList",
+  "published": [
+   "MapW",
+   "MapH",
+   "Project",
+   "SmoothingChange",
+   "SmoothingTime",
+   "DistToGroups",
+   "MainCamera"
+  ],
+  "unit": "XCamera"
+ },
+ "tkClass.TXCastleGenerator": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCastleGenerator",
+  "published": [],
+  "unit": "XCastleGenerator"
+ },
+ "tkClass.TXCastleWallCell": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCastleWallCell",
+  "published": [],
+  "unit": "XCastleCollection"
+ },
+ "tkClass.TXCliffBlockSet": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCliffBlockSet",
+  "published": [
+   "CliffBlockSetName",
+   "CurrentLibMatName",
+   "SummerLibMatName",
+   "AutumnLibMatName",
+   "WinterLibMatName",
+   "SpringLibMatName",
+   "CliffBlockSetLibrary",
+   "MaterialLibrary",
+   "Loaded",
+   "BScale",
+   "CScale",
+   "MarginX",
+   "MarginY",
+   "MarginZ"
+  ],
+  "unit": "XCliff"
+ },
+ "tkClass.TXCliffBlockSetLibrary": {
+  "ancestor": "tkClass.TList",
+  "kind": "tkClass",
+  "name": "TXCliffBlockSetLibrary",
+  "published": [
+   "SeasonSetLibrary",
+   "NULLCliffBlockSet"
+  ],
+  "unit": "XCliff"
+ },
+ "tkClass.TXCmdsProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXCmdsProperty",
+  "published": [
+   "Cmds"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXCollisionInterface": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCollisionInterface",
+  "published": [
+   "World",
+   "Mask",
+   "Path",
+   "GameObject",
+   "Priority",
+   "NullPriority",
+   "Rotate",
+   "ScaleFactor",
+   "TransformMaskOptions",
+   "LayerOptions",
+   "Options",
+   "TestTypeOption",
+   "TestPriorityOption",
+   "TestUnitOption",
+   "IsStanding",
+   "Failed",
+   "OnFailed"
+  ],
+  "unit": "XCollisionMask"
+ },
+ "tkClass.TXCollisionMask": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCollisionMask",
+  "published": [
+   "Width",
+   "Height",
+   "Reflect",
+   "OnChange"
+  ],
+  "unit": "XCollisionMask"
+ },
+ "tkClass.TXCollisionMaskProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXCollisionMaskProperty",
+  "published": [
+   "Priority",
+   "NullPriority",
+   "Rotate",
+   "ScaleFactor",
+   "Reflect",
+   "Mask",
+   "TransformMaskOptions",
+   "TransformChildrenMaskOptions",
+   "LayerOptions",
+   "Options",
+   "ChildrenOptions",
+   "TestTypeOption",
+   "TestPriorityOption",
+   "TestClassificationUnitOption",
+   "TestClassificationUnitList",
+   "TestBaseNameUnitOption",
+   "TestBaseNameUnitList"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXCollisionMeshProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXCollisionMeshProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXColorTableInterface": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXColorTableInterface",
+  "published": [
+   "DateTimeManager",
+   "FileName",
+   "StaticTables",
+   "CurrTableInd",
+   "CurrTable",
+   "CurrTableName",
+   "LightPatterns"
+  ],
+  "unit": "XColorTable"
+ },
+ "tkClass.TXColorTableItem": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXColorTableItem",
+  "published": [],
+  "unit": "XColorTable"
+ },
+ "tkClass.TXCoverLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCoverLibrary",
+  "published": [],
+  "unit": "XCover"
+ },
+ "tkClass.TXCoverManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCoverManager",
+  "published": [
+   "MatLib",
+   "MatLibFile",
+   "DepthMax",
+   "DepthMax2",
+   "CoverLibrary",
+   "CoverMeshLibrary",
+   "TwoSideLightLerp",
+   "BackLightLerpFactor",
+   "AdvanceMode"
+  ],
+  "unit": "XCover"
+ },
+ "tkClass.TXCoverMeshLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCoverMeshLibrary",
+  "published": [],
+  "unit": "XCover"
+ },
+ "tkClass.TXCustomShader": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCustomShader",
+  "published": [
+   "ProgramHandle",
+   "UniformsCount",
+   "VertexProgram",
+   "FragmentProgram",
+   "UsedTexLevels",
+   "ShaderRegisters",
+   "VertexProgramFileName",
+   "FragmentProgramFileName",
+   "TangentSpace",
+   "BoneMatrices",
+   "BoneMatricesCount",
+   "Decal",
+   "Applied",
+   "ULShadowColor",
+   "ULEyePos",
+   "ULCameraMVM",
+   "ULFogMode",
+   "ULShadowed",
+   "ULTexShadow",
+   "ULVertexColor",
+   "ULNewTime",
+   "ULTexGen",
+   "ULShadowSize",
+   "ULPostProc"
+  ],
+  "unit": "XLightShader"
+ },
+ "tkClass.TXCustomShaderEnv": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCustomShaderEnv",
+  "published": [],
+  "unit": "XLightShader"
+ },
+ "tkClass.TXCustomShaderLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXCustomShaderLibrary",
+  "published": [],
+  "unit": "XLightShader"
+ },
+ "tkClass.TXDateTimeManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXDateTimeManager",
+  "published": [
+   "Enabled",
+   "Year",
+   "Month",
+   "Day",
+   "Hour",
+   "Minute",
+   "Second",
+   "CurrentDateTime",
+   "DeltaTime",
+   "SpeedFactor",
+   "NormalSpeedFactor",
+   "CurrentIntervalFactor",
+   "FileName"
+  ],
+  "unit": "XDateTimeManager"
+ },
+ "tkClass.TXDebugProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXDebugProperty",
+  "published": [
+   "DebugShowAxes",
+   "DebugShowBoundingBox"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXDecalInfo": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXDecalInfo",
+  "published": [
+   "Name",
+   "Decal",
+   "StartShift",
+   "EndShift",
+   "StartDepth",
+   "EndDepth",
+   "StartTurnShift",
+   "EndTurnShift",
+   "StartTurnDepth",
+   "EndTurnDepth",
+   "StartAngle",
+   "EndAngle",
+   "MaxRandomAngle",
+   "Switch",
+   "Frequency"
+  ],
+  "unit": "XDecalSet"
+ },
+ "tkClass.TXDecalManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXDecalManager",
+  "published": [
+   "DecalCollection",
+   "Parent",
+   "Count",
+   "Map",
+   "SeasonType",
+   "UniqID"
+  ],
+  "unit": "XDecal"
+ },
+ "tkClass.TXDecalProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXDecalProperty",
+  "published": [
+   "RandomDecal",
+   "DefaultDecalName",
+   "AutoDestroyDecal",
+   "DecalLibraryNames"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXDecalSetManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXDecalSetManager",
+  "published": [
+   "Project",
+   "PrevDecalInfo",
+   "NeedRotate",
+   "DecalList",
+   "DecalInfoList",
+   "RiverDecalInfoList",
+   "SwitchedList",
+   "DecalSetList",
+   "RiverDecalSetList",
+   "GlobalMapGen",
+   "BridgeAdded",
+   "BridgeInfo",
+   "RandKey"
+  ],
+  "unit": "XDecalSet"
+ },
+ "tkClass.TXDesignProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXDesignProperty",
+  "published": [
+   "VisibleAtDesignTime",
+   "DesignPriority"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXDirectionUpProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXDirectionUpProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXDispersitionProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXDispersitionProperty",
+  "published": [
+   "RandomDispersition",
+   "DefaultDispersition",
+   "MaxDispersition"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXDynamicUniforms": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXDynamicUniforms",
+  "published": [],
+  "unit": "XLightShader"
+ },
+ "tkClass.TXEditManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXEditManager",
+  "published": [],
+  "unit": "XManager"
+ },
+ "tkClass.TXFormationLogicBase": {
+  "ancestor": "tkClass.TXStretchLogicBase",
+  "kind": "tkClass",
+  "name": "TXFormationLogicBase",
+  "published": [],
+  "unit": "XStretchBrush"
+ },
+ "tkClass.TXFrameAnimationProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXFrameAnimationProperty",
+  "published": [
+   "DefaultFrameAnimationName",
+   "DefaultFrameAnimationMode",
+   "FrameAnimationSynchronizeOption",
+   "FrameAnimationSwitchChildren",
+   "DefaultFrameAnimationCycles",
+   "FrameAnimationCyclesLibName",
+   "RandomOffsetFrameAnimationCycles",
+   "RandomOffsetFrameAnimation"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXGameManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXGameManager",
+  "published": [
+   "IsMouseNavigationMode",
+   "GuiBaseControl",
+   "Terrain",
+   "SelectionBrush",
+   "ArrowBrush",
+   "StretchBrush",
+   "UserStretchGroups",
+   "PickedObjects",
+   "RenderTree",
+   "CameraList",
+   "GUICommands",
+   "GUICommand",
+   "GUICommandTargetObject",
+   "GUICommandTargetPosition",
+   "GUIGameCursor",
+   "Players",
+   "Player",
+   "DirectPlayer",
+   "Groups",
+   "ShiftState",
+   "CameraControlMode",
+   "CameraControlMouseWheelRotate",
+   "CameraControlMouseWheelDistance",
+   "PickingMode",
+   "PickFrustum",
+   "RestrictSelection",
+   "FormationSLogic",
+   "UseTargetBrush",
+   "ShowStretchBrush",
+   "EventBrushStarted",
+   "StretchGameObject",
+   "StretchBrushLocked",
+   "StretchBrushLockedOffset",
+   "RayTraceList",
+   "RebuildGUICommands"
+  ],
+  "unit": "XManager"
+ },
+ "tkClass.TXGameObjectsGrid": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXGameObjectsGrid",
+  "published": [],
+  "unit": "XGameObjectsGrid"
+ },
+ "tkClass.TXGlobalMapGenerator": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXGlobalMapGenerator",
+  "published": [
+   "Terrain",
+   "Project",
+   "TileCoverFileName",
+   "HeightDataFileName",
+   "SurfaceFileName",
+   "DepthDataFileName",
+   "TileSmoothListFileName",
+   "TownTypesFileName",
+   "FractionsFileName",
+   "GlobalCoverFileName",
+   "DecalPositionsFileName",
+   "UnpreparedRiversFileName",
+   "RiverMapFileName",
+   "ForestPatternsFileName",
+   "ForestMapFileName",
+   "TileChallengeFileName",
+   "ForestTileChallengeFileName",
+   "RiverKeyPointsFileName",
+   "OutputDataFileName",
+   "MinHeight",
+   "MaxHeight",
+   "MaxDepth",
+   "MapWidth",
+   "MapHeight",
+   "SharpFactor",
+   "SmoothPasses",
+   "TileSmoothPasses",
+   "TownFailCount",
+   "TownPlayerName",
+   "TownPlayerRace",
+   "ForestPlayerName",
+   "ForestPlayerRace",
+   "BridgePlayerName",
+   "BridgePlayerRace",
+   "TownRoadName",
+   "VillageRoadName",
+   "IsAddWater",
+   "IsGenerateTerrain",
+   "IsAddPatterns",
+   "IsAddTowns",
+   "IsAddRoads",
+   "IsAddRivers",
+   "IsResetHeightField",
+   "IsAddForest",
+   "NoIntersect",
+   "UpdateTerrain",
+   "LoadRivers",
+   "GetRiverPoints",
+   "RoadFactor",
+   "WaterBlocks",
+   "WaterOffset",
+   "WaterSmoothPasses",
+   "WaterSmoothFactor",
+   "WaterSmoothRadius",
+   "RiverPointsDistance",
+   "WaterCollisionTag",
+   "RiverMinPlateauRadius",
+   "RiverPlateauFactor",
+   "RiverDepthFactor",
+   "RiverSmRadiusFactor",
+   "RiverSmPassesFactor",
+   "TileChallengeFactor",
+   "FieldsRedColor",
+   "TownSmoothRadiusFactor",
+   "TownSmoothFactor",
+   "TownSmoothPasses",
+   "StraightRoadDistance",
+   "MinBridgeDistance",
+   "RoadFailCount",
+   "BridgeCollapseDist",
+   "MinBridgeAngle",
+   "RiverDecalCurve",
+   "RoadWaterFactor",
+   "RoadTerrainMaxAngle",
+   "RandKey",
+   "TileMapSchemes",
+   "TileSmoothList",
+   "TownTypes",
+   "Fractions",
+   "AllTowns",
+   "GlobalCover",
+   "TownTrackNodes",
+   "ForestPlayer",
+   "BridgePlayer",
+   "ConnectedIndices",
+   "UnconnectedIndices",
+   "TownPositionsList",
+   "RiverPositionsList",
+   "TmpList",
+   "DecalSetManager",
+   "RiverColor",
+   "EndRiverColor",
+   "BgColor",
+   "UnrecognizedColor",
+   "RiverColors",
+   "RiverKeyPoints",
+   "BridgeInfoList",
+   "LastBridgeIndex",
+   "LastDecalIndex",
+   "WaterMinY",
+   "WaterMaxY",
+   "RiverDecalFirstInd",
+   "RiverDecalLastInd",
+   "ForestPatterns",
+   "TileChallengeList",
+   "ForestTileChallengeList",
+   "BitMap"
+  ],
+  "unit": "XGlobalMap"
+ },
+ "tkClass.TXGlobalParams": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXGlobalParams",
+  "published": [
+   "Parent",
+   "Size",
+   "StartRange",
+   "Sharpness",
+   "TileChangeFactor",
+   "FrequencyFactor",
+   "CellsResolution",
+   "FailStandCount",
+   "DefaultMapSize",
+   "TileSmoothPasses",
+   "TileSmoothListFileName",
+   "CastlesFileName",
+   "PatternPlayerName",
+   "PatternPlayerRace",
+   "CastlePlayerName",
+   "CastlePlayerRace",
+   "CastlePatternsPlayerName",
+   "CastlePatternsPlayerRace",
+   "IsAddCastles",
+   "CastlePlateauFactor",
+   "CastleTypeName",
+   "AllCellsResolution",
+   "MinCellIndex",
+   "MaxCellIndex"
+  ],
+  "unit": "XMapGenerator"
+ },
+ "tkClass.TXGroupSelectionViewer": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXGroupSelectionViewer",
+  "published": [],
+  "unit": "XGroupDataViewer"
+ },
+ "tkClass.TXHeightFieldSector": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXHeightFieldSector",
+  "published": [],
+  "unit": "XHeightField"
+ },
+ "tkClass.TXLODActorCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLODActorCollection",
+  "published": [
+   "ActorName",
+   "CollectionIndex",
+   "ImposterBuilder",
+   "Impostored",
+   "ImposterFrame"
+  ],
+  "unit": "XLODActor"
+ },
+ "tkClass.TXLODActorItem": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLODActorItem",
+  "published": [
+   "ItemIndex",
+   "FileName",
+   "DistanceMin",
+   "DistanceMax",
+   "ScaleFrames",
+   "MeshObjectsData",
+   "TangentSpace",
+   "TangentSpaceFake",
+   "BinormalsTexCoordIndex",
+   "TangentsTexCoordIndex",
+   "WeightsTexCoordIndex",
+   "MatIndicesTexCoordIndex",
+   "TangentSpaceFileName"
+  ],
+  "unit": "XLODActor"
+ },
+ "tkClass.TXLan": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLan",
+  "published": [],
+  "unit": "XLan"
+ },
+ "tkClass.TXLanManager": {
+  "ancestor": "tkClass.TXLan",
+  "kind": "tkClass",
+  "name": "TXLanManager",
+  "published": [],
+  "unit": "XLanManager"
+ },
+ "tkClass.TXLensFlareDataList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLensFlareDataList",
+  "published": [],
+  "unit": "XLightPatterns"
+ },
+ "tkClass.TXLightSourceDataList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLightSourceDataList",
+  "published": [],
+  "unit": "XLightPatterns"
+ },
+ "tkClass.TXLightSourceManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLightSourceManager",
+  "published": [
+   "Count",
+   "Scene",
+   "FileName",
+   "MainIndex",
+   "ShadowIndex",
+   "LensFlareIndex",
+   "MoonIndex",
+   "Attached"
+  ],
+  "unit": "XLightSourceManager"
+ },
+ "tkClass.TXLocaleTable": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLocaleTable",
+  "published": [],
+  "unit": "XLocaleTable"
+ },
+ "tkClass.TXLocaleTableList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXLocaleTableList",
+  "published": [],
+  "unit": "XLocaleTable"
+ },
+ "tkClass.TXMainProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXMainProperty",
+  "published": [
+   "CustomName",
+   "RaceName",
+   "BaseName",
+   "PlayerID",
+   "PlayerName",
+   "Priority",
+   "PlayableObject",
+   "StaticObject",
+   "TargetObject"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXMap": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXMap",
+  "published": [
+   "Project",
+   "World",
+   "SeasonSet",
+   "Width",
+   "Height",
+   "WorldResolution",
+   "SpacePartitionStep",
+   "RenderTree",
+   "SpacePartition",
+   "Terrain",
+   "WaterFields",
+   "CameraList",
+   "Resource",
+   "DecalManager",
+   "WaterManager",
+   "CoverManager",
+   "PHDRCollection",
+   "TriggerManager",
+   "AIRegionManager",
+   "CameraTrackList",
+   "SoundVolumes",
+   "AmbientSound",
+   "StateMachine",
+   "InitState",
+   "SaveState",
+   "LoadState",
+   "LoadFullState",
+   "StateMachineStore",
+   "StackStore",
+   "StateMachineReset",
+   "BaseControl",
+   "PBarActiveLoadIndex",
+   "PBarActiveSaveIndex",
+   "UniqueId",
+   "InfoStruct",
+   "InfoStructStore",
+   "InfoStructReset"
+  ],
+  "unit": "XMap"
+ },
+ "tkClass.TXMapGenerator": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXMapGenerator",
+  "published": [
+   "GlobalParams",
+   "TerrainParamsCollection",
+   "HillPoints",
+   "Project",
+   "Terrain",
+   "RandKey",
+   "FinalWidth",
+   "FinalHeight",
+   "Delta",
+   "BorderEnabled",
+   "MinHeightOnMap",
+   "MPatternCount",
+   "BPatternCount",
+   "MapPatFactor",
+   "BorderPatFactor",
+   "ClimaticZonesCollection",
+   "ClimaticZoneParamsList",
+   "TileSmoothList",
+   "PatternList",
+   "CastlePositions",
+   "CastleGenerator",
+   "DecalSetManager",
+   "ConnectedIndices",
+   "UnconnectedIndices",
+   "PositionPercent",
+   "OnProgressMapGenPositionChange",
+   "PatternPlayer",
+   "CastlePlayer",
+   "CastlePatternsPlayer"
+  ],
+  "unit": "XMapGenerator"
+ },
+ "tkClass.TXMaterialLibraryContainer": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXMaterialLibraryContainer",
+  "published": [
+   "MaterialLibrary"
+  ],
+  "unit": "XMaterialLibraryContainer"
+ },
+ "tkClass.TXMaterialProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXMaterialProperty",
+  "published": [
+   "MeshMaterialsCount"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXMeshObjectsData": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXMeshObjectsData",
+  "published": [],
+  "unit": "XMeshObjectsLibrary"
+ },
+ "tkClass.TXMeshObjectsLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXMeshObjectsLibrary",
+  "published": [],
+  "unit": "XMeshObjectsLibrary"
+ },
+ "tkClass.TXMoveProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXMoveProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXOffsetProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXOffsetProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXPFXProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXPFXProperty",
+  "published": [
+   "LibSourceID",
+   "LibSourceName",
+   "LibManagerName",
+   "BehaviourClass",
+   "BehaviourStruct",
+   "EffectClass",
+   "EffectStruct",
+   "BehavioursStored",
+   "EffectsStored",
+   "Effects",
+   "Behaviours",
+   "RunProg",
+   "RunCode"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXPHDR": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPHDR",
+  "published": [
+   "HDRSupport",
+   "DOFSupport",
+   "Enabled",
+   "Applyed",
+   "DOFEnabled",
+   "ContrastEnabled",
+   "GammaEnabled",
+   "SSAOEnabled",
+   "FXAAEnabled",
+   "GaussShader",
+   "FilterShader",
+   "ToneMapShader",
+   "NumPassesBlur",
+   "NumPassesHDRBlur",
+   "TexTarget",
+   "FSAAReallocationNeeded",
+   "BlurTextureReallocationNeeded",
+   "BaseTextureReallocationNeeded",
+   "DepthTextureReallocationNeeded",
+   "PHDRCollection",
+   "MaterialLibrary",
+   "MaterialLibraryFileName",
+   "ShaderLibFileName"
+  ],
+  "unit": "XPHDR"
+ },
+ "tkClass.TXPHDRCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPHDRCollection",
+  "published": [
+   "CurrentHDRIndex",
+   "HDR",
+   "LightShader",
+   "LightPatterns"
+  ],
+  "unit": "XPHDR"
+ },
+ "tkClass.TXParticleCubeManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXParticleCubeManager",
+  "published": [
+   "Air",
+   "FileName",
+   "Count",
+   "Visible",
+   "MaterialLibraryInterface",
+   "MaterialLibraryFileName"
+  ],
+  "unit": "XSedimentInterface"
+ },
+ "tkClass.TXPath": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPath",
+  "published": [],
+  "unit": "XPath"
+ },
+ "tkClass.TXPatternCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPatternCollection",
+  "published": [],
+  "unit": "XPattern"
+ },
+ "tkClass.TXPickedGameObjects": {
+  "ancestor": "tkClass.TXPickedObjects",
+  "kind": "tkClass",
+  "name": "TXPickedGameObjects",
+  "published": [
+   "GuiBaseControl"
+  ],
+  "unit": "XPicked"
+ },
+ "tkClass.TXPickedObjects": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPickedObjects",
+  "published": [
+   "SpacePartition",
+   "Objects",
+   "PickedList",
+   "PickGroups",
+   "PickGameManagerPlayer",
+   "PickPlayableObject",
+   "EnableEvent"
+  ],
+  "unit": "XPicked"
+ },
+ "tkClass.TXPlayer": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXPlayer",
+  "published": [],
+  "unit": "XPlayer"
+ },
+ "tkClass.TXProperties": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXProperties",
+  "published": [
+   "Owner",
+   "MainProperty",
+   "DebugProperty",
+   "DesignProperty",
+   "StringProperty",
+   "CollisionMaskProperty",
+   "CollisionMeshProperty",
+   "ActorProperty",
+   "MaterialProperty",
+   "StateMachineProperty",
+   "MoveProperty",
+   "RotateProperty",
+   "SoundProperty",
+   "PFXProperty",
+   "FrameAnimationProperty",
+   "ScaleProperty",
+   "DirectionUpProperty",
+   "DispersitionProperty",
+   "OffsetProperty",
+   "AutoChildrenProperty",
+   "SelectionProperty",
+   "DecalProperty",
+   "CmdsProperty",
+   "StateMachineLibrary"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXRecordManager": {
+  "ancestor": "tkClass.TXLanManager",
+  "kind": "tkClass",
+  "name": "TXRecordManager",
+  "published": [],
+  "unit": "XRecordManager"
+ },
+ "tkClass.TXResource": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXResource",
+  "published": [
+   "Name",
+   "FileName",
+   "DirPath",
+   "Project",
+   "ProfileName",
+   "Map",
+   "Scene",
+   "Render",
+   "RenderTree",
+   "CursorLayer",
+   "Terrain",
+   "DecalManager",
+   "Races",
+   "RacesFileName",
+   "SceneCliffCollection",
+   "SceneObjectCollection",
+   "Environment",
+   "EnvironmentFileName",
+   "DecalCollection",
+   "DecalCollectionFileName",
+   "DecalCollectionMaterialFileName",
+   "ButtonCollection",
+   "ButtonCollectionFileName",
+   "ButtonCollectionMaterialFileName",
+   "TileBlockLibrary",
+   "TileBlocksLibMatFileName",
+   "TileBlockLibraryFileName",
+   "CliffBlockSetLibrary",
+   "CliffBlockSetLibraryFileName",
+   "CliffBlockSetLibraryMaterialsFileName",
+   "WaterLibraryFileName",
+   "CoverManagerFileName",
+   "BloomCollectionFileName",
+   "TerrainSetlibrary",
+   "TerrainSetlibraryFileName",
+   "SeasonSetLibrary",
+   "SeasonSetLibraryFileName",
+   "SoundManagerFileName",
+   "SoundLibraryCollection",
+   "SoundLibraryCollectionFileName",
+   "SoundLibraryAmbientName",
+   "SoundLibraryVolumesName",
+   "SoundLibraryAmbient",
+   "SoundLibraryVolumes",
+   "PFXCollection",
+   "PFXCollectionFileName",
+   "PFXSourceLibrary",
+   "PFXSourceLibraryFileName",
+   "MaterialLibraryInterfaceCollection",
+   "MaterialLibraryInterfaceCollectionFileName",
+   "LODActorLibrary",
+   "LODActorLibraryFileName",
+   "LODActorAnimationGroupsRuleFileName",
+   "MiniMap",
+   "MiniMapFileName",
+   "BaseControl",
+   "BaseControlFileName",
+   "GenMapZonesFileName",
+   "GenClimaticZonesFileName",
+   "GenMapObjectsSettingsFileName",
+   "GenConfigFileName",
+   "TileGroupsFileName",
+   "TileSubgroupsFileName",
+   "ObjectGroupsFileName",
+   "ZoneTilesFileName",
+   "GenTerrainGlobalParamsFileName",
+   "GenTerrainLocalParamsFileName",
+   "MapCoverCollectionFileName",
+   "CursorsFileName",
+   "CursorsCollection",
+   "FontCollectionFileName",
+   "FontCollection",
+   "WideFontCollectionFileName",
+   "WideFontCollection",
+   "ProgressBarCollectionFileName",
+   "ProgressBarCollection",
+   "CastleTypesFileName",
+   "CastleVariationsFileName",
+   "TileCollisionTagCollection",
+   "TileCollisionTagCollectionFileName",
+   "AngleCollisionTagCollection",
+   "AngleCollisionTagCollectionFileName",
+   "SelectionBrushFileName",
+   "StretchBrushFileName",
+   "ArrowBrushFileName",
+   "CameraElasticFileName",
+   "ProgressBarLoadName",
+   "ProgressBarSaveName",
+   "BrushMaterialLibrary",
+   "BrushMaterialLibraryFileName",
+   "UserStateMachineFileName",
+   "LocaleTable",
+   "LocaleTableFileName",
+   "WideTable",
+   "WideTableFileName",
+   "LocaleTableList",
+   "LocaleTableListFileName",
+   "WideTableList",
+   "WideTableListFileName",
+   "LightShaderFileName",
+   "DMScriptGlobalFileName",
+   "AnimationsLibrary",
+   "TrackPointLibrary",
+   "GUITextureLibrary",
+   "PFXMaterialLibrary",
+   "PFXMaterialLibraryFileName",
+   "PHDRMaterialLibraryFileName",
+   "PHDRShaderLibFileName",
+   "PreviewVideoLibraryFileName",
+   "PatternCollection",
+   "PatternCollectionFileName",
+   "PatternRootDir",
+   "PatternRootExt",
+   "TileSeasonLibrary",
+   "TileSeasonLibraryFileName",
+   "DecalSetListFileName",
+   "RiverDecalManagerFileName",
+   "LightPatternsLibrary",
+   "LightPatternsLibraryFileName",
+   "MapStateMachineFileName",
+   "MapInitState",
+   "MapSaveState",
+   "MapLoadState",
+   "MapLoadFullState",
+   "MapStateMachineStore",
+   "MapStackStore",
+   "MapStateMachineReset",
+   "MapInfoStructStore",
+   "MapInfoStructReset",
+   "OnLoadScriptFileName",
+   "HelloScreenLocale",
+   "DisplayMode",
+   "GlobalMapSettingsFileName",
+   "DecalSetManager"
+  ],
+  "unit": "XResource"
+ },
+ "tkClass.TXRotateProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXRotateProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXScaleProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXScaleProperty",
+  "published": [],
+  "unit": "XProperty"
+ },
+ "tkClass.TXSeasonSet": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXSeasonSet",
+  "published": [
+   "SetName",
+   "DefaultIndex",
+   "DefaultSeason",
+   "TerrainSetLibrary",
+   "SeasonSetLibrary"
+  ],
+  "unit": "XSeason"
+ },
+ "tkClass.TXSeasonSetLibrary": {
+  "ancestor": "tkClass.TList",
+  "kind": "tkClass",
+  "name": "TXSeasonSetLibrary",
+  "published": [
+   "TerrainSetLibrary",
+   "NULLSet",
+   "DefaultIndex",
+   "DefaultSet"
+  ],
+  "unit": "XSeason"
+ },
+ "tkClass.TXSelectionProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXSelectionProperty",
+  "published": [
+   "SelectionOption",
+   "SelectionSize",
+   "SelectionOffsetY",
+   "SelectionAutoScale",
+   "SelectionTerrainCollide",
+   "SelectionWidth",
+   "SelectionColor",
+   "MaterialName",
+   "MaterialLibraryName",
+   "Material"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXShaderLODList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXShaderLODList",
+  "published": [],
+  "unit": "XShaderLOD"
+ },
+ "tkClass.TXSkyDomeBand": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXSkyDomeBand",
+  "published": [
+   "StartAngleUV",
+   "StopAngleUV",
+   "StartAngle",
+   "StartColor",
+   "StopAngle",
+   "StopColor",
+   "Slices",
+   "Stacks"
+  ],
+  "unit": "XSkyDome"
+ },
+ "tkClass.TXSoundManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXSoundManager",
+  "published": [
+   "SoundInterface",
+   "ActiveManager",
+   "Active",
+   "MaxChannels",
+   "MasterVolume",
+   "Listener",
+   "Environment",
+   "OutputFrequency",
+   "UpdateFrequency",
+   "DistanceFactor",
+   "RollOffFactor",
+   "DopplerFactor",
+   "HeightFactor",
+   "ScaleFactor"
+  ],
+  "unit": "XSound"
+ },
+ "tkClass.TXSoundProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXSoundProperty",
+  "published": [
+   "SoundLibraryName",
+   "SoundSourceName",
+   "SoundRadius",
+   "SoundVolume"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXStateMachine": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXStateMachine",
+  "published": [],
+  "unit": "XStateMachine"
+ },
+ "tkClass.TXStateMachineLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXStateMachineLibrary",
+  "published": [],
+  "unit": "XStateMachineLibrary"
+ },
+ "tkClass.TXStateMachineProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXStateMachineProperty",
+  "published": [
+   "Active",
+   "StateMachine",
+   "InitStateName",
+   "DestroyStateName",
+   "DesignInitStateName",
+   "ProgressOption",
+   "ProgressChildOption",
+   "Interval",
+   "BeforeSaveStateName",
+   "BeforeSaveStateIndex",
+   "AfterLoadStateName",
+   "AfterLoadStateIndex",
+   "InLoadStateName",
+   "InLoadStateIndex",
+   "TagChangedStateName",
+   "TagChangedStateIndex"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXStaticColorTables": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXStaticColorTables",
+  "published": [],
+  "unit": "XColorTable"
+ },
+ "tkClass.TXStretchGroupCollection": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXStretchGroupCollection",
+  "published": [],
+  "unit": "XStretchBrush"
+ },
+ "tkClass.TXStretchLogicBase": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXStretchLogicBase",
+  "published": [],
+  "unit": "XStretchBrush"
+ },
+ "tkClass.TXStringProperty": {
+  "ancestor": "tkClass.TXBaseProperty",
+  "kind": "tkClass",
+  "name": "TXStringProperty",
+  "published": [
+   "CategorieName",
+   "Description",
+   "Classification",
+   "StringTag"
+  ],
+  "unit": "XProperty"
+ },
+ "tkClass.TXTerrainData": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTerrainData",
+  "published": [],
+  "unit": "XTerrainData"
+ },
+ "tkClass.TXTerrainSet": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTerrainSet",
+  "published": [
+   "SetName",
+   "MaterialLibrary",
+   "NULLTileBlock",
+   "NULLCliffBlockSet",
+   "DefaultIndex",
+   "DefaultTileBlock",
+   "DefaultCliffBlockSet"
+  ],
+  "unit": "XTerrainData"
+ },
+ "tkClass.TXTileBlock": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTileBlock",
+  "published": [
+   "TileBlockName",
+   "Path",
+   "LibMatIndex",
+   "AlphaLibMatIndex",
+   "TileScheme",
+   "TileType",
+   "MaterialLibrary",
+   "TileWidth",
+   "TileHeight",
+   "XOffset",
+   "YOffset",
+   "Rows",
+   "Cols",
+   "TileSize",
+   "AlphaRows",
+   "AlphaCols",
+   "AlphaTileSize",
+   "AngleX",
+   "AngleZ"
+  ],
+  "unit": "XTile"
+ },
+ "tkClass.TXTileSeasonLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTileSeasonLibrary",
+  "published": [
+   "Count"
+  ],
+  "unit": "XTileSeason"
+ },
+ "tkClass.TXTopZone": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTopZone",
+  "published": [],
+  "unit": "XTopology"
+ },
+ "tkClass.TXTrackPointLibrary": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTrackPointLibrary",
+  "published": [],
+  "unit": "XTrackPointPreset"
+ },
+ "tkClass.TXTrackPointPreset": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXTrackPointPreset",
+  "published": [],
+  "unit": "XTrackPointPreset"
+ },
+ "tkClass.TXUserProfile": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXUserProfile",
+  "published": [],
+  "unit": "XUserProfile"
+ },
+ "tkClass.TXViewFrustum": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXViewFrustum",
+  "published": [],
+  "unit": "XViewFrustum"
+ },
+ "tkClass.TXWallConstructor": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWallConstructor",
+  "published": [
+   "Project",
+   "PreviousTowerCustomName",
+   "CurrentTowerCustomName",
+   "Players",
+   "CastleTypes",
+   "Castles",
+   "CurrentCastle",
+   "CurrentMainWallBlock",
+   "CurrentMainWallBlockType",
+   "TowerBlock",
+   "DefaultCastleType",
+   "DefaultTowerType",
+   "DefaultWallType",
+   "DefaultGatesType",
+   "ConstructorMode",
+   "ChangedPositionCount",
+   "AddWalls",
+   "AddedTower",
+   "SetRelativeObjectAngle",
+   "RelativeObjectAngle",
+   "SetRelativeWallAngle",
+   "RelativeWallAngle",
+   "ModifyPosition",
+   "Walls"
+  ],
+  "unit": "XWallConstructor"
+ },
+ "tkClass.TXWaterFields": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWaterFields",
+  "published": [],
+  "unit": "XWaterField"
+ },
+ "tkClass.TXWaterManager": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWaterManager",
+  "published": [],
+  "unit": "XWater"
+ },
+ "tkClass.TXWideTable": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWideTable",
+  "published": [],
+  "unit": "XWideTable"
+ },
+ "tkClass.TXWideTableList": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWideTableList",
+  "published": [],
+  "unit": "XWideTable"
+ },
+ "tkClass.TXWorld": {
+  "ancestor": "tkClass.TObject",
+  "kind": "tkClass",
+  "name": "TXWorld",
+  "published": [],
+  "unit": "XWorld"
+ }
+}

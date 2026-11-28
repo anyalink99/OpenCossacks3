@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    detached_types = 'detached-class-type-headers-20261128'
+    if any(row['source'].startswith('detached_type_headers_28/chunk_') for row in manifest['chunks']):
+        adapter = load_storage_adapter(detached_types, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed detached RTTI chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield detached_types, adapter
+        return
     align12 = 'linker-alignment-fill-12-20261128'
     if any(r.get('alignment_fill12_proof') == align12 for r in manifest['chunks']):
         adapter = load_storage_adapter(align12, read)
