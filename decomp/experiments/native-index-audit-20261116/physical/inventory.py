@@ -53,6 +53,50 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    align13 = 'linker-alignment-fill-13-20261128'
+    if any(r.get('alignment_fill13_proof') == align13 for r in manifest['chunks']):
+        adapter = load_storage_adapter(align13, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed alignment chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield align13, adapter
+        return
+    slots28d = 'vmt-method-slots-6-20261128'
+    if any(r['source'].startswith('vmt_method_slots_28d/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(slots28d, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different VMT method slot source chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield slots28d, adapter
+        return
+    reloc12 = 'pascal-operand-relocations-12-20261128'
+    if any(r['source'].startswith('pascal_operand_relocations_28d/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(reloc12, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed operand relocation chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield reloc12, adapter
+        return
+    ansi10 = 'installed-ansi-literals-10-20261128'
+    if any(r.get('compiled_pascal_string_storage_28d') == ansi10 for r in manifest['chunks']):
+        adapter = load_storage_adapter(ansi10, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed string chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield ansi10, adapter
+        return
     derived = 'editor-typeinfo-signatures-20261128'
     if any(row['source'].startswith('editor_typeinfo_signatures_28/chunk_') for row in manifest['chunks']):
         adapter = load_storage_adapter(derived, read)
