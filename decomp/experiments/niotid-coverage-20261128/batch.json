@@ -1,0 +1,59 @@
+{
+  "data_checks": [
+    "decomp/experiments/niotid-coverage-20261128/check_data.py"
+  ],
+  "data_overlays": [
+    "declared-import-names-20261128",
+    "property-accessor-relocations-20261128",
+    "detached-class-type-headers-20261128",
+    "editor-typed-ansistrings-20261128",
+    "linked-resource-descriptors-20261128",
+    "editor-typeinfo-signatures-20261128"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "declared-import-names-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "detached-class-type-headers-20261128": [
+      [
+        "discover.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "editor-typed-ansistrings-20261128": [
+      [
+        "discover.py"
+      ],
+      [
+        "compile.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "editor-typeinfo-signatures-20261128": [
+      [
+        "discover.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "linked-resource-descriptors-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "property-accessor-relocations-20261128": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 5285149
+}
