@@ -1,0 +1,104 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261129-publication-11/check_data.py"
+  ],
+  "data_overlays": [
+    "installed-ansi-literals-10-20261128",
+    "pascal-operand-relocations-12-20261128",
+    "vmt-method-slots-6-20261128",
+    "linker-alignment-fill-13-20261128",
+    "installed-ansi-literals-11-20261128",
+    "pascal-operand-relocations-13-20261128",
+    "vmt-method-slots-7-20261128",
+    "linker-alignment-fill-14-20261128",
+    "installed-ansi-literals-12-20261128",
+    "pascal-operand-relocations-14-20261128",
+    "vmt-method-slots-8-20261128",
+    "linker-alignment-fill-15-20261128"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "installed-ansi-literals-10-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-12-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-6-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-13-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "installed-ansi-literals-11-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-13-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-7-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-14-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "installed-ansi-literals-12-20261128": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-14-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-8-20261128": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-15-20261128": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ]
+  },
+  "source_bytes": 5357443
+}
