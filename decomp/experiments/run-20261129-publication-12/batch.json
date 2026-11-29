@@ -1,0 +1,98 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261129-publication-12/check_data.py"
+  ],
+  "data_overlays": [
+    "pascal-literal-constants-3-20261129",
+    "linker-alignment-fill-16-20261129",
+    "pascal-operand-relocations-15-20261129",
+    "installed-ansi-literals-13-20261129",
+    "pascal-literal-constants-4-20261129",
+    "pascal-literal-constants-5-20261129",
+    "linker-alignment-fill-17-20261129",
+    "pascal-operand-relocations-16-20261129",
+    "vmt-method-slots-9-20261129",
+    "linker-alignment-fill-18-20261129",
+    "pascal-operand-relocations-17-20261129",
+    "vmt-method-slots-10-20261129"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "pascal-literal-constants-3-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-16-20261129": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "pascal-operand-relocations-15-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "installed-ansi-literals-13-20261129": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-literal-constants-4-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-literal-constants-5-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-17-20261129": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "pascal-operand-relocations-16-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-9-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-18-20261129": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "pascal-operand-relocations-17-20261129": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-10-20261129": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "source_bytes": 5446285
+}
