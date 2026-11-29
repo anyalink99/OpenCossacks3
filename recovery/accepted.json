@@ -372,6 +372,7 @@
     "decomp/experiments/game-template-bodies-228-20261123/proof.json": "decomp/experiments/game-template-bodies-228-20261123/verify.py",
     "decomp/experiments/game-template-bodies-229-20261123/proof.json": "decomp/experiments/game-template-bodies-229-20261123/verify.py",
     "decomp/experiments/game-template-bodies-23-20261123/proof.json": "decomp/experiments/game-template-bodies-23-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-230-20261123/proof.json": "decomp/experiments/game-template-bodies-230-20261123/verify.py",
     "decomp/experiments/game-template-bodies-24-20261123/proof.json": "decomp/experiments/game-template-bodies-24-20261123/verify.py",
     "decomp/experiments/game-template-bodies-25-20261123/proof.json": "decomp/experiments/game-template-bodies-25-20261123/verify.py",
     "decomp/experiments/game-template-bodies-26-20261123/proof.json": "decomp/experiments/game-template-bodies-26-20261123/verify.py",
@@ -1542,6 +1543,7 @@
     "decomp/experiments/game-template-bodies-228-20261123/proof.json",
     "decomp/experiments/game-template-bodies-229-20261123/proof.json",
     "decomp/experiments/game-template-bodies-23-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-230-20261123/proof.json",
     "decomp/experiments/game-template-bodies-24-20261123/proof.json",
     "decomp/experiments/game-template-bodies-25-20261123/proof.json",
     "decomp/experiments/game-template-bodies-26-20261123/proof.json",
@@ -178306,6 +178308,20 @@
         ]
       ],
       "va": 5691904
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-230-20261123/proof.json",
+        "recovered/project.json:set1335"
+      ],
+      "ranges": [
+        [
+          5691956,
+          5692608
+        ]
+      ],
+      "va": 5691956
     },
     {
       "indexed_ranges": [],
@@ -479915,6 +479931,34 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/game-template-bodies-230-20261123/proof.json",
+        "recovered/project.json:set1335"
+      ],
+      "ranges": [
+        [
+          9229128,
+          9229710
+        ]
+      ],
+      "va": 9229128
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-230-20261123/proof.json",
+        "recovered/project.json:set1335"
+      ],
+      "ranges": [
+        [
+          9229808,
+          9230455
+        ]
+      ],
+      "va": 9229808
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/game-template-bodies-87-20261123/proof.json",
         "recovered/project.json:set1182"
       ],
@@ -496016,10 +496060,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 96.93393094621818,
-    "full_proved_bytes": 3691901,
+    "full_proved_bytes": 3693782,
     "indexed_bytes": 2905360,
-    "outside_index_bytes": 786541,
-    "unique_bodies": 27234,
+    "outside_index_bytes": 788422,
+    "unique_bodies": 27237,
     "unique_indexed_bodies": 21988
   }
 }
