@@ -352,6 +352,7 @@
     "decomp/experiments/game-template-bodies-21-20261123/proof.json": "decomp/experiments/game-template-bodies-21-20261123/verify.py",
     "decomp/experiments/game-template-bodies-210-20261123/proof.json": "decomp/experiments/game-template-bodies-210-20261123/verify.py",
     "decomp/experiments/game-template-bodies-211-20261123/proof.json": "decomp/experiments/game-template-bodies-211-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-212-20261123/proof.json": "decomp/experiments/game-template-bodies-212-20261123/verify.py",
     "decomp/experiments/game-template-bodies-22-20261123/proof.json": "decomp/experiments/game-template-bodies-22-20261123/verify.py",
     "decomp/experiments/game-template-bodies-23-20261123/proof.json": "decomp/experiments/game-template-bodies-23-20261123/verify.py",
     "decomp/experiments/game-template-bodies-24-20261123/proof.json": "decomp/experiments/game-template-bodies-24-20261123/verify.py",
@@ -1504,6 +1505,7 @@
     "decomp/experiments/game-template-bodies-21-20261123/proof.json",
     "decomp/experiments/game-template-bodies-210-20261123/proof.json",
     "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-212-20261123/proof.json",
     "decomp/experiments/game-template-bodies-22-20261123/proof.json",
     "decomp/experiments/game-template-bodies-23-20261123/proof.json",
     "decomp/experiments/game-template-bodies-24-20261123/proof.json",
@@ -350088,6 +350090,37 @@
     {
       "indexed_ranges": [
         [
+          7557808,
+          7558778
+        ],
+        [
+          7558810,
+          7559028
+        ],
+        [
+          7559060,
+          7559278
+        ],
+        [
+          7559310,
+          7559610
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-212-20261123/proof.json",
+        "recovered/project.json:set1317"
+      ],
+      "ranges": [
+        [
+          7557808,
+          7559627
+        ]
+      ],
+      "va": 7557808
+    },
+    {
+      "indexed_ranges": [
+        [
           7559664,
           7560033
         ]
@@ -492504,11 +492537,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 96.30008494430577,
-    "full_proved_bytes": 3664794,
-    "indexed_bytes": 2886362,
-    "outside_index_bytes": 778432,
-    "unique_bodies": 27048,
-    "unique_indexed_bodies": 21825
+    "byte_percentage": 96.35700363465541,
+    "full_proved_bytes": 3666613,
+    "indexed_bytes": 2888068,
+    "outside_index_bytes": 778545,
+    "unique_bodies": 27049,
+    "unique_indexed_bodies": 21826
   }
 }
