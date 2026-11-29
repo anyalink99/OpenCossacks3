@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v19:except-dead-tail'
+_PV='probe-cache-v20:except-bindings'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -339,6 +339,8 @@ def except_prove(g,at,va,up):
                 for nlen in sorted({up-va,cup-at}):
                     try:
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
+                        # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
+                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
                     except Exception as ee:
