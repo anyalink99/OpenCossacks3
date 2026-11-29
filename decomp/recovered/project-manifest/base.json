@@ -19,6 +19,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "ec4edaeb617852cbee5016a8d395cc7927ab9404981c429b51ee5d4c85fe009f",
       "fallbacks": [
         {
@@ -6221,6 +6222,280 @@
           "size": 2
         }
       ],
+      "source_attested_literals": [
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
+            "proof_sha256": "bc062bfc2c94768059da9e4ba0eb9c0f57a28e8101db34f2a007a9dcf765b338"
+          },
+          "binding": [
+            4211680,
+            25
+          ],
+          "offset": 13432,
+          "size": 28,
+          "target": 4211832,
+          "type": "Bytes",
+          "va": 4211832,
+          "value": "534f4654574152455c556e69636f726e5c556e69636f725c52544c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
+            "proof_sha256": "bc062bfc2c94768059da9e4ba0eb9c0f57a28e8101db34f2a007a9dcf765b338"
+          },
+          "binding": [
+            4211680,
+            77
+          ],
+          "offset": 13460,
+          "size": 13,
+          "target": 4211860,
+          "type": "Bytes",
+          "va": 4211860,
+          "value": "4650554d61736b56616c756500"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-83-20261123/proof.json",
+            "proof_sha256": "3731f84794d6fb3a816558c1f0fb93728c86128e627208bac05076ed75c4d9db"
+          },
+          "binding": [
+            4223408,
+            48
+          ],
+          "offset": 25588,
+          "size": 25,
+          "target": 4223988,
+          "type": "Bytes",
+          "va": 4223988,
+          "value": "536f6674776172655c556e69636f726e5c4c6f63616c657300"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-83-20261123/proof.json",
+            "proof_sha256": "3731f84794d6fb3a816558c1f0fb93728c86128e627208bac05076ed75c4d9db"
+          },
+          "binding": [
+            4223408,
+            108
+          ],
+          "offset": 25616,
+          "size": 32,
+          "target": 4224016,
+          "type": "Bytes",
+          "va": 4224016,
+          "value": "536f6674776172655c556e69636f726e5c556e69636f725c4c6f63616c657300"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235680,
+            9
+          ],
+          "offset": 37320,
+          "size": 30,
+          "target": 4235720,
+          "type": "Bytes",
+          "va": 4235720,
+          "value": "4d4d204f7065726174696f6e20616674657220756e696e7374616c6c2e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235680,
+            21
+          ],
+          "offset": 37352,
+          "size": 64,
+          "target": 4235752,
+          "type": "Bytes",
+          "va": 4235752,
+          "value": "466173744d4d206861732064657465637465642061204765744d656d2063616c6c20616674657220466173744d4d2077617320756e696e7374616c6c65642e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235816,
+            9
+          ],
+          "offset": 37456,
+          "size": 30,
+          "target": 4235856,
+          "type": "Bytes",
+          "va": 4235856,
+          "value": "4d4d204f7065726174696f6e20616674657220756e696e7374616c6c2e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235816,
+            21
+          ],
+          "offset": 37488,
+          "size": 65,
+          "target": 4235888,
+          "type": "Bytes",
+          "va": 4235888,
+          "value": "466173744d4d20686173206465746563746564206120467265654d656d2063616c6c20616674657220466173744d4d2077617320756e696e7374616c6c65642e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235956,
+            9
+          ],
+          "offset": 37596,
+          "size": 30,
+          "target": 4235996,
+          "type": "Bytes",
+          "va": 4235996,
+          "value": "4d4d204f7065726174696f6e20616674657220756e696e7374616c6c2e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json",
+            "proof_sha256": "a2d564d193a11e24dca9d7187c0f38b1da91a36cdb2f96e62cf8f3c0c8c34097"
+          },
+          "binding": [
+            4235956,
+            21
+          ],
+          "offset": 37628,
+          "size": 68,
+          "target": 4236028,
+          "type": "Bytes",
+          "va": 4236028,
+          "value": "466173744d4d206861732064657465637465642061205265616c6c6f634d656d2063616c6c20616674657220466173744d4d2077617320756e696e7374616c6c65642e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            21
+          ],
+          "offset": 38324,
+          "size": 19,
+          "target": 4236724,
+          "type": "Bytes",
+          "va": 4236724,
+          "value": "416c726561647920696e7374616c6c65642e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            33
+          ],
+          "offset": 38344,
+          "size": 30,
+          "target": 4236744,
+          "type": "Bytes",
+          "va": 4236744,
+          "value": "466173744d4d3420697320616c726561647920696e7374616c6c65642e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            56
+          ],
+          "offset": 38376,
+          "size": 69,
+          "target": 4236776,
+          "type": "Bytes",
+          "va": 4236776,
+          "value": "43616e6e6f7420696e7374616c6c20466173744d4d34202d20416e6f74686572206d656d6f7279206d616e6167657220697320616c726561647920696e7374616c6c656400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            68
+          ],
+          "offset": 38448,
+          "size": 237,
+          "target": 4236848,
+          "type": "Bytes",
+          "va": 4236848,
+          "value": "466173744d4d342063616e6e6f7420626520696e7374616c6c65642073696e636520616e6f74686572207468697264207061727479206d656d6f7279206d616e616765722068617320616c726561647920696e7374616c6c656420697473656c662e0d0a496620796f752077616e7420746f2075736520466173744d4d342c20706c65617365206d616b652073757265207468617420466173744d4d342e70617320697320746865207665727920666972737420756e697420696e20746865202275736573220d0a73656374696f6e206f6620796f75722070726f6a6563742773202e6470722066696c652e00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            104
+          ],
+          "offset": 38688,
+          "size": 59,
+          "target": 4237088,
+          "type": "Bytes",
+          "va": 4237088,
+          "value": "43616e6e6f7420696e7374616c6c20466173744d4d34202d204d656d6f72792068617320616c7265616479206265656e20616c6c6f636174656400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            4236584,
+            116
+          ],
+          "offset": 38748,
+          "size": 487,
+          "target": 4237148,
+          "type": "Bytes",
+          "va": 4237148,
+          "value": "466173744d4d342063616e6e6f7420696e7374616c6c2073696e6365206d656d6f72792068617320616c7265616479206265656e20616c6c6f6361746564207468726f756768207468652064656661756c74206d656d6f7279206d616e616765722e0d0a466173744d4d342e706173204d5553542062652074686520666972737420756e697420696e20796f75722070726f6a6563742773202e6470722066696c652c206f7468657277697365206d656d6f7279206d617920626520616c6c6f63617465640d0a7468726f756768207468652064656661756c74206d656d6f7279206d616e61676572206265666f726520466173744d4d34206761696e7320636f6e74726f6c2e200d0a0d0a496620796f7520617265207573696e6720616e20657863657074696f6e2074726170706572206c696b65204d616445786365707420286f7220616e7920746f6f6c2074686174206d6f6469666965732074686520756e697420696e697469616c697a6174696f6e206f72646572292c0d0a676f20696e746f2069747320636f6e66696775726174696f6e207061676520616e6420656e7375726520746861742074686520466173744d4d342e70617320756e697420697320696e697469616c697a6564206265666f726520616e79206f7468657220756e69742e00"
+        }
+      ],
       "source_literal_constants": [
         {
           "binding": [
@@ -6387,6 +6662,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "449a20d32b3cef4107983cb2445d7a38a19325e6cfa04cd1c043899a159c1d9b",
       "fallbacks": [
         {
@@ -8119,6 +8395,467 @@
           "offset": 65160,
           "prev": "code",
           "size": 3
+        }
+      ],
+      "source_attested_literals": [
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-FastCodeSystemResolvers-20261128/proof.json",
+            "proof_sha256": "91d4670a757834127eb1f6e24e5e8dcfea5b4e3b2979cb003798027f41352cb4"
+          },
+          "binding": [
+            4293440,
+            10
+          ],
+          "offset": 29591,
+          "size": 20,
+          "target": 4293528,
+          "type": "Bytes",
+          "va": 4293528,
+          "value": "47657450726f63657373444550506f6c69637900"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-FastCodeSystemResolvers-20261128/proof.json",
+            "proof_sha256": "91d4670a757834127eb1f6e24e5e8dcfea5b4e3b2979cb003798027f41352cb4"
+          },
+          "binding": [
+            4293440,
+            15
+          ],
+          "offset": 29611,
+          "size": 13,
+          "target": 4293548,
+          "type": "Bytes",
+          "va": 4293548,
+          "value": "6b65726e656c33322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-FastCodeSystemResolvers-20261128/proof.json",
+            "proof_sha256": "91d4670a757834127eb1f6e24e5e8dcfea5b4e3b2979cb003798027f41352cb4"
+          },
+          "binding": [
+            4293440,
+            36
+          ],
+          "offset": 29627,
+          "size": 20,
+          "target": 4293564,
+          "type": "Bytes",
+          "va": 4293564,
+          "value": "53657450726f63657373444550506f6c69637900"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-FastCodeSystemResolvers-20261128/proof.json",
+            "proof_sha256": "91d4670a757834127eb1f6e24e5e8dcfea5b4e3b2979cb003798027f41352cb4"
+          },
+          "binding": [
+            4293440,
+            62
+          ],
+          "offset": 29647,
+          "size": 19,
+          "target": 4293584,
+          "type": "Bytes",
+          "va": 4293584,
+          "value": "47657453797374656d444550506f6c69637900"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            5
+          ],
+          "offset": 31435,
+          "size": 13,
+          "target": 4295372,
+          "type": "Bytes",
+          "va": 4295372,
+          "value": "6f6c6561757433322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            24
+          ],
+          "offset": 31451,
+          "size": 20,
+          "target": 4295388,
+          "type": "Bytes",
+          "va": 4295388,
+          "value": "56617269616e744368616e676554797065457800"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            46
+          ],
+          "offset": 31471,
+          "size": 7,
+          "target": 4295408,
+          "type": "Bytes",
+          "va": 4295408,
+          "value": "5661724e656700"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            68
+          ],
+          "offset": 31479,
+          "size": 7,
+          "target": 4295416,
+          "type": "Bytes",
+          "va": 4295416,
+          "value": "5661724e6f7400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            90
+          ],
+          "offset": 31487,
+          "size": 7,
+          "target": 4295424,
+          "type": "Bytes",
+          "va": 4295424,
+          "value": "56617241646400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            112
+          ],
+          "offset": 31495,
+          "size": 7,
+          "target": 4295432,
+          "type": "Bytes",
+          "va": 4295432,
+          "value": "56617253756200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            134
+          ],
+          "offset": 31503,
+          "size": 7,
+          "target": 4295440,
+          "type": "Bytes",
+          "va": 4295440,
+          "value": "5661724d756c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            156
+          ],
+          "offset": 31511,
+          "size": 7,
+          "target": 4295448,
+          "type": "Bytes",
+          "va": 4295448,
+          "value": "56617244697600"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            178
+          ],
+          "offset": 31519,
+          "size": 8,
+          "target": 4295456,
+          "type": "Bytes",
+          "va": 4295456,
+          "value": "5661724964697600"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            200
+          ],
+          "offset": 31527,
+          "size": 7,
+          "target": 4295464,
+          "type": "Bytes",
+          "va": 4295464,
+          "value": "5661724d6f6400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            222
+          ],
+          "offset": 31535,
+          "size": 7,
+          "target": 4295472,
+          "type": "Bytes",
+          "va": 4295472,
+          "value": "566172416e6400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            244
+          ],
+          "offset": 31543,
+          "size": 6,
+          "target": 4295480,
+          "type": "Bytes",
+          "va": 4295480,
+          "value": "5661724f7200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            266
+          ],
+          "offset": 31551,
+          "size": 7,
+          "target": 4295488,
+          "type": "Bytes",
+          "va": 4295488,
+          "value": "566172586f7200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            288
+          ],
+          "offset": 31559,
+          "size": 7,
+          "target": 4295496,
+          "type": "Bytes",
+          "va": 4295496,
+          "value": "566172436d7000"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            310
+          ],
+          "offset": 31567,
+          "size": 13,
+          "target": 4295504,
+          "type": "Bytes",
+          "va": 4295504,
+          "value": "566172493446726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            332
+          ],
+          "offset": 31583,
+          "size": 13,
+          "target": 4295520,
+          "type": "Bytes",
+          "va": 4295520,
+          "value": "566172523446726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            354
+          ],
+          "offset": 31599,
+          "size": 13,
+          "target": 4295536,
+          "type": "Bytes",
+          "va": 4295536,
+          "value": "566172523846726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            376
+          ],
+          "offset": 31615,
+          "size": 15,
+          "target": 4295552,
+          "type": "Bytes",
+          "va": 4295552,
+          "value": "5661724461746546726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            398
+          ],
+          "offset": 31631,
+          "size": 13,
+          "target": 4295568,
+          "type": "Bytes",
+          "va": 4295568,
+          "value": "566172437946726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            420
+          ],
+          "offset": 31647,
+          "size": 15,
+          "target": 4295584,
+          "type": "Bytes",
+          "va": 4295584,
+          "value": "566172426f6f6c46726f6d53747200"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            442
+          ],
+          "offset": 31663,
+          "size": 14,
+          "target": 4295600,
+          "type": "Bytes",
+          "va": 4295600,
+          "value": "5661724273747246726f6d437900"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            464
+          ],
+          "offset": 31679,
+          "size": 16,
+          "target": 4295616,
+          "type": "Bytes",
+          "va": 4295616,
+          "value": "5661724273747246726f6d4461746500"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-156-20261123/proof.json",
+            "proof_sha256": "7a32c8c57a61b8590dc840b34270b9987b7b0776d74db7daca5aaba0597edb20"
+          },
+          "binding": [
+            4294868,
+            486
+          ],
+          "offset": 31695,
+          "size": 16,
+          "target": 4295632,
+          "type": "Bytes",
+          "va": 4295632,
+          "value": "5661724273747246726f6d426f6f6c00"
         }
       ],
       "source_literal_constants": [
@@ -32781,6 +33518,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "52167f08e9b6fd207aa3d694cad33c142c7ec0490ee2bbfeee5bb1451e75b596",
       "fallbacks": [
         {
@@ -34883,6 +35621,25 @@
           "fill": "code",
           "offset": 65479,
           "size": 3
+        }
+      ],
+      "source_attested_literals": [
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-116-20261123/proof.json",
+            "proof_sha256": "214f404e761199d59f8d971883d71515a71d8e2c44b7eba01fd751b269078ef3"
+          },
+          "binding": [
+            4698596,
+            217
+          ],
+          "offset": 41942,
+          "size": 9,
+          "target": 4699096,
+          "type": "Bytes",
+          "va": 4699096,
+          "value": "4d41494e49434f4e00"
         }
       ],
       "source_literal_constants": [
@@ -47837,6 +48594,7 @@
       "alignment_fill12_proof": "linker-alignment-fill-12-20261128",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "9c5e1c301122a9722daac0a9f7ac9a6812f873b32a91911c052456e5e320365b",
       "compiled_pascal_string_storage_28c": "installed-ansi-literals-9-20261128",
       "fallbacks": [
@@ -48030,6 +48788,25 @@
           "offset": 64634,
           "prev": "string",
           "size": 1
+        }
+      ],
+      "source_attested_literals": [
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-90-20261123/proof.json",
+            "proof_sha256": "379404a47b5ea9ddd83c3a33d4ab3e12cfea66b29895fe4ad1b2e7b7b325c6a5"
+          },
+          "binding": [
+            4971652,
+            1
+          ],
+          "offset": 52367,
+          "size": 20,
+          "target": 4971668,
+          "type": "Bytes",
+          "va": 4971668,
+          "value": "676c526573697a65427566666572734d45534100"
         }
       ],
       "source_literal_constants": [
@@ -73355,6 +74132,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "5dfd71eb7d8f9a96644d431d2046f58ecaaebe3cbd4f8a83952f80ba7493c5bf",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
@@ -75010,6 +75788,23 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-131-20261123/proof.json",
+            "proof_sha256": "d70d2b91f7884d2bf5683e1964efd8924867a6df01faaa946a4c0873bdb2bb39"
+          },
+          "binding": [
+            5467212,
+            479
+          ],
+          "offset": 25283,
+          "size": 2,
+          "target": 5468880,
+          "type": "Bytes",
+          "va": 5468880,
+          "value": "f000"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-131-20261123/proof.json",
             "proof_sha256": "d70d2b91f7884d2bf5683e1964efd8924867a6df01faaa946a4c0873bdb2bb39"
@@ -75183,6 +75978,23 @@
           "type": "Single",
           "va": 5490908,
           "value": "0.5"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-125-20261123/proof.json",
+            "proof_sha256": "71a6407932604fe898f2de1e78078141cb0baf009d225fd89db42855868cea20"
+          },
+          "binding": [
+            5491628,
+            123
+          ],
+          "offset": 48859,
+          "size": 32,
+          "target": 5492456,
+          "type": "Bytes",
+          "va": 5492456,
+          "value": "0002000001000000000000000000000000000000000000000000000000000000"
         },
         {
           "attestation": {
@@ -75946,6 +76758,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "41fddfa410186e5d67218646569808df87eb4facc0df96801479da3fa9b104cd",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
@@ -78030,6 +78843,23 @@
           "type": "Single",
           "va": 5509324,
           "value": "0.0"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json",
+            "proof_sha256": "870387484ae590f50da84d36562c977e94b4ea7db0fc783349baadc8f798e1ab"
+          },
+          "binding": [
+            5510140,
+            20
+          ],
+          "offset": 1053,
+          "size": 21,
+          "target": 5510188,
+          "type": "Bytes",
+          "va": 5510188,
+          "value": "466f6e74204d616e61676572204d65737361676500"
         },
         {
           "attestation": {
@@ -81929,6 +82759,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "7f01fcd301138a26efaf513b7b0cb3c8959db84113cdfed3ab24abb9c35b8aa2",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
@@ -84601,6 +85432,23 @@
         },
         {
           "attestation": {
+            "list": "float_bindings",
+            "proof": "decomp/experiments/game-template-bodies-214-20261123/proof.json",
+            "proof_sha256": "cd8f6b7b0c3483b3723513397a22867533e68d4c54a844cb054653e3bc7b4541"
+          },
+          "binding": [
+            5657096,
+            24
+          ],
+          "offset": 17128,
+          "size": 4,
+          "target": 5657336,
+          "type": "Single",
+          "va": 5657336,
+          "value": "1.0"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-133-20261123/proof.json",
             "proof_sha256": "d1fb1be74db7b7606b5f9d702151d83a6b66be9ad0993065e944547e461e567b"
@@ -84758,6 +85606,771 @@
           "type": "Single",
           "va": 5693564,
           "value": "1.0"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            39
+          ],
+          "offset": 57620,
+          "size": 7,
+          "target": 5697828,
+          "type": "Bytes",
+          "va": 5697828,
+          "value": "454158322e3000"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            55
+          ],
+          "offset": 57628,
+          "size": 7,
+          "target": 5697836,
+          "type": "Bytes",
+          "va": 5697836,
+          "value": "45415853657400"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            70
+          ],
+          "offset": 57636,
+          "size": 7,
+          "target": 5697844,
+          "type": "Bytes",
+          "va": 5697844,
+          "value": "45415847657400"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            85
+          ],
+          "offset": 57644,
+          "size": 8,
+          "target": 5697852,
+          "type": "Bytes",
+          "va": 5697852,
+          "value": "4541582d52414d00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            101
+          ],
+          "offset": 57652,
+          "size": 17,
+          "target": 5697860,
+          "type": "Bytes",
+          "va": 5697860,
+          "value": "4541585365744275666665724d6f646500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            114
+          ],
+          "offset": 57672,
+          "size": 17,
+          "target": 5697880,
+          "type": "Bytes",
+          "va": 5697880,
+          "value": "4541584765744275666665724d6f646500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            127
+          ],
+          "offset": 57692,
+          "size": 16,
+          "target": 5697900,
+          "type": "Bytes",
+          "va": 5697900,
+          "value": "414c5f4541585f52414d5f53495a4500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            144
+          ],
+          "offset": 57708,
+          "size": 16,
+          "target": 5697916,
+          "type": "Bytes",
+          "va": 5697916,
+          "value": "414c5f4541585f52414d5f4652454500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            161
+          ],
+          "offset": 57724,
+          "size": 21,
+          "target": 5697932,
+          "type": "Bytes",
+          "va": 5697932,
+          "value": "414c5f53544f524147455f4155544f4d4154494300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            178
+          ],
+          "offset": 57748,
+          "size": 20,
+          "target": 5697956,
+          "type": "Bytes",
+          "va": 5697956,
+          "value": "414c5f53544f524147455f484152445741524500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            195
+          ],
+          "offset": 57768,
+          "size": 22,
+          "target": 5697976,
+          "type": "Bytes",
+          "va": 5697976,
+          "value": "414c5f53544f524147455f41434345535349424c4500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            212
+          ],
+          "offset": 57792,
+          "size": 12,
+          "target": 5698000,
+          "type": "Bytes",
+          "va": 5698000,
+          "value": "414c435f4558545f45465800"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            249
+          ],
+          "offset": 57804,
+          "size": 13,
+          "target": 5698012,
+          "type": "Bytes",
+          "va": 5698012,
+          "value": "616c47656e4566666563747300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            262
+          ],
+          "offset": 57820,
+          "size": 16,
+          "target": 5698028,
+          "type": "Bytes",
+          "va": 5698028,
+          "value": "616c44656c6574654566666563747300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            275
+          ],
+          "offset": 57836,
+          "size": 11,
+          "target": 5698044,
+          "type": "Bytes",
+          "va": 5698044,
+          "value": "616c497345666665637400"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            288
+          ],
+          "offset": 57848,
+          "size": 10,
+          "target": 5698056,
+          "type": "Bytes",
+          "va": 5698056,
+          "value": "616c4566666563746900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            301
+          ],
+          "offset": 57860,
+          "size": 11,
+          "target": 5698068,
+          "type": "Bytes",
+          "va": 5698068,
+          "value": "616c456666656374697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            314
+          ],
+          "offset": 57872,
+          "size": 10,
+          "target": 5698080,
+          "type": "Bytes",
+          "va": 5698080,
+          "value": "616c4566666563746600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            327
+          ],
+          "offset": 57884,
+          "size": 11,
+          "target": 5698092,
+          "type": "Bytes",
+          "va": 5698092,
+          "value": "616c456666656374667600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            340
+          ],
+          "offset": 57896,
+          "size": 13,
+          "target": 5698104,
+          "type": "Bytes",
+          "va": 5698104,
+          "value": "616c4765744566666563746900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            353
+          ],
+          "offset": 57912,
+          "size": 14,
+          "target": 5698120,
+          "type": "Bytes",
+          "va": 5698120,
+          "value": "616c476574456666656374697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            366
+          ],
+          "offset": 57928,
+          "size": 13,
+          "target": 5698136,
+          "type": "Bytes",
+          "va": 5698136,
+          "value": "616c4765744566666563746600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            379
+          ],
+          "offset": 57944,
+          "size": 14,
+          "target": 5698152,
+          "type": "Bytes",
+          "va": 5698152,
+          "value": "616c476574456666656374667600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            392
+          ],
+          "offset": 57960,
+          "size": 13,
+          "target": 5698168,
+          "type": "Bytes",
+          "va": 5698168,
+          "value": "616c47656e46696c7465727300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            405
+          ],
+          "offset": 57976,
+          "size": 16,
+          "target": 5698184,
+          "type": "Bytes",
+          "va": 5698184,
+          "value": "616c44656c65746546696c7465727300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            418
+          ],
+          "offset": 57992,
+          "size": 11,
+          "target": 5698200,
+          "type": "Bytes",
+          "va": 5698200,
+          "value": "616c497346696c74657200"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            431
+          ],
+          "offset": 58004,
+          "size": 10,
+          "target": 5698212,
+          "type": "Bytes",
+          "va": 5698212,
+          "value": "616c46696c7465726900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            444
+          ],
+          "offset": 58016,
+          "size": 11,
+          "target": 5698224,
+          "type": "Bytes",
+          "va": 5698224,
+          "value": "616c46696c746572697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            457
+          ],
+          "offset": 58028,
+          "size": 10,
+          "target": 5698236,
+          "type": "Bytes",
+          "va": 5698236,
+          "value": "616c46696c7465726600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            470
+          ],
+          "offset": 58040,
+          "size": 11,
+          "target": 5698248,
+          "type": "Bytes",
+          "va": 5698248,
+          "value": "616c46696c746572667600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            483
+          ],
+          "offset": 58052,
+          "size": 13,
+          "target": 5698260,
+          "type": "Bytes",
+          "va": 5698260,
+          "value": "616c47657446696c7465726900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            496
+          ],
+          "offset": 58068,
+          "size": 14,
+          "target": 5698276,
+          "type": "Bytes",
+          "va": 5698276,
+          "value": "616c47657446696c746572697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            509
+          ],
+          "offset": 58084,
+          "size": 13,
+          "target": 5698292,
+          "type": "Bytes",
+          "va": 5698292,
+          "value": "616c47657446696c7465726600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            522
+          ],
+          "offset": 58100,
+          "size": 14,
+          "target": 5698308,
+          "type": "Bytes",
+          "va": 5698308,
+          "value": "616c47657446696c746572667600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            535
+          ],
+          "offset": 58116,
+          "size": 26,
+          "target": 5698324,
+          "type": "Bytes",
+          "va": 5698324,
+          "value": "616c47656e417578696c69617279456666656374536c6f747300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            548
+          ],
+          "offset": 58144,
+          "size": 29,
+          "target": 5698352,
+          "type": "Bytes",
+          "va": 5698352,
+          "value": "616c44656c657465417578696c69617279456666656374536c6f747300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            561
+          ],
+          "offset": 58176,
+          "size": 24,
+          "target": 5698384,
+          "type": "Bytes",
+          "va": 5698384,
+          "value": "616c4973417578696c69617279456666656374536c6f7400"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            574
+          ],
+          "offset": 58200,
+          "size": 23,
+          "target": 5698408,
+          "type": "Bytes",
+          "va": 5698408,
+          "value": "616c417578696c69617279456666656374536c6f746900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            587
+          ],
+          "offset": 58224,
+          "size": 24,
+          "target": 5698432,
+          "type": "Bytes",
+          "va": 5698432,
+          "value": "616c417578696c69617279456666656374536c6f74697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            600
+          ],
+          "offset": 58248,
+          "size": 23,
+          "target": 5698456,
+          "type": "Bytes",
+          "va": 5698456,
+          "value": "616c417578696c69617279456666656374536c6f746600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            613
+          ],
+          "offset": 58272,
+          "size": 24,
+          "target": 5698480,
+          "type": "Bytes",
+          "va": 5698480,
+          "value": "616c417578696c69617279456666656374536c6f74667600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            626
+          ],
+          "offset": 58296,
+          "size": 26,
+          "target": 5698504,
+          "type": "Bytes",
+          "va": 5698504,
+          "value": "616c476574417578696c69617279456666656374536c6f746900"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            639
+          ],
+          "offset": 58324,
+          "size": 27,
+          "target": 5698532,
+          "type": "Bytes",
+          "va": 5698532,
+          "value": "616c476574417578696c69617279456666656374536c6f74697600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            652
+          ],
+          "offset": 58352,
+          "size": 26,
+          "target": 5698560,
+          "type": "Bytes",
+          "va": 5698560,
+          "value": "616c476574417578696c69617279456666656374536c6f746600"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            5697124,
+            665
+          ],
+          "offset": 58380,
+          "size": 27,
+          "target": 5698588,
+          "type": "Bytes",
+          "va": 5698588,
+          "value": "616c476574417578696c69617279456666656374536c6f74667600"
         }
       ],
       "source_sha256": "ad2dfbb46931c33f861ea7899a537a578690bbb209359c66e51b5e413d58ee79",
@@ -85879,6 +87492,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "f5394edf1b6e59864864798c1f09d573d9d159df0cd3f592be5f7f1e0442cfc5",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_29a": "installed-ansi-literals-13-20261129",
@@ -89555,6 +91169,23 @@
           "type": "Single",
           "va": 5742196,
           "value": "2.2420775429197073e-44"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-97-20261123/proof.json",
+            "proof_sha256": "6510d2703871614c9fbc1f51dbef53c6cfe99663e4a70eab7d16038aa21c4489"
+          },
+          "binding": [
+            5748048,
+            106
+          ],
+          "offset": 42444,
+          "size": 14,
+          "target": 5748188,
+          "type": "Bytes",
+          "va": 5748188,
+          "value": "5368656c6c5f54726179576e6400"
         },
         {
           "attestation": {
@@ -112997,6 +114628,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "82456b1e370bced719967e4b85befac399d495a25ab08ff9db65fc1555fc7fc6",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
@@ -116868,6 +118500,57 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-90-20261123/proof.json",
+            "proof_sha256": "379404a47b5ea9ddd83c3a33d4ab3e12cfea66b29895fe4ad1b2e7b7b325c6a5"
+          },
+          "binding": [
+            6265708,
+            3
+          ],
+          "offset": 35687,
+          "size": 9,
+          "target": 6265724,
+          "type": "Bytes",
+          "va": 6265724,
+          "value": "53656e644b65797300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-209-20261123/proof.json",
+            "proof_sha256": "c3e14a31f38826c1d6da45b04a4b3d8daf212b31a80e5d7965e3b6d65165ec95"
+          },
+          "binding": [
+            6266684,
+            389
+          ],
+          "offset": 37427,
+          "size": 9,
+          "target": 6267464,
+          "type": "Bytes",
+          "va": 6267464,
+          "value": "4e6f20436c6f736500"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-209-20261123/proof.json",
+            "proof_sha256": "c3e14a31f38826c1d6da45b04a4b3d8daf212b31a80e5d7965e3b6d65165ec95"
+          },
+          "binding": [
+            6266684,
+            701
+          ],
+          "offset": 37443,
+          "size": 16,
+          "target": 6267480,
+          "type": "Bytes",
+          "va": 6267480,
+          "value": "496e76616c6964204b65794e616d6500"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-72-20261123/proof.json",
             "proof_sha256": "d9097e37e8436ebe336c869254151439c39ba9fb5eee52f7192a332c05d1212b"
@@ -117604,6 +119287,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "6fa911999a76cd8c350d61160dfe256c03aa09b0c3fccd9ae84fdb921bedc71d",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_28": "installed-ansi-literals-7-20261128",
@@ -122072,6 +123756,482 @@
           "type": "Bytes",
           "va": 6313004,
           "value": "0ad7a3703d0ad7a3f83f"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            16
+          ],
+          "offset": 20757,
+          "size": 13,
+          "target": 6316332,
+          "type": "Bytes",
+          "va": 6316332,
+          "value": "6b65726e656c33322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            37
+          ],
+          "offset": 20773,
+          "size": 25,
+          "target": 6316348,
+          "type": "Bytes",
+          "va": 6316348,
+          "value": "437265617465546f6f6c68656c703332536e617073686f7400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            55
+          ],
+          "offset": 20801,
+          "size": 16,
+          "target": 6316376,
+          "type": "Bytes",
+          "va": 6316376,
+          "value": "4865617033324c697374466972737400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            73
+          ],
+          "offset": 20817,
+          "size": 15,
+          "target": 6316392,
+          "type": "Bytes",
+          "va": 6316392,
+          "value": "4865617033324c6973744e65787400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            91
+          ],
+          "offset": 20833,
+          "size": 12,
+          "target": 6316408,
+          "type": "Bytes",
+          "va": 6316408,
+          "value": "486561703332466972737400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            109
+          ],
+          "offset": 20845,
+          "size": 11,
+          "target": 6316420,
+          "type": "Bytes",
+          "va": 6316420,
+          "value": "4865617033324e65787400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            127
+          ],
+          "offset": 20857,
+          "size": 28,
+          "target": 6316432,
+          "type": "Bytes",
+          "va": 6316432,
+          "value": "546f6f6c68656c7033325265616450726f636573734d656d6f727900"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            145
+          ],
+          "offset": 20885,
+          "size": 15,
+          "target": 6316460,
+          "type": "Bytes",
+          "va": 6316460,
+          "value": "50726f636573733332466972737400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            163
+          ],
+          "offset": 20901,
+          "size": 14,
+          "target": 6316476,
+          "type": "Bytes",
+          "va": 6316476,
+          "value": "50726f6365737333324e65787400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            181
+          ],
+          "offset": 20917,
+          "size": 16,
+          "target": 6316492,
+          "type": "Bytes",
+          "va": 6316492,
+          "value": "50726f63657373333246697273745700"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            199
+          ],
+          "offset": 20933,
+          "size": 15,
+          "target": 6316508,
+          "type": "Bytes",
+          "va": 6316508,
+          "value": "50726f6365737333324e6578745700"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            217
+          ],
+          "offset": 20949,
+          "size": 14,
+          "target": 6316524,
+          "type": "Bytes",
+          "va": 6316524,
+          "value": "5468726561643332466972737400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            235
+          ],
+          "offset": 20965,
+          "size": 13,
+          "target": 6316540,
+          "type": "Bytes",
+          "va": 6316540,
+          "value": "54687265616433324e65787400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            253
+          ],
+          "offset": 20981,
+          "size": 14,
+          "target": 6316556,
+          "type": "Bytes",
+          "va": 6316556,
+          "value": "4d6f64756c653332466972737400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            271
+          ],
+          "offset": 20997,
+          "size": 13,
+          "target": 6316572,
+          "type": "Bytes",
+          "va": 6316572,
+          "value": "4d6f64756c6533324e65787400"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            289
+          ],
+          "offset": 21013,
+          "size": 15,
+          "target": 6316588,
+          "type": "Bytes",
+          "va": 6316588,
+          "value": "4d6f64756c65333246697273745700"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            6315984,
+            307
+          ],
+          "offset": 21029,
+          "size": 14,
+          "target": 6316604,
+          "type": "Bytes",
+          "va": 6316604,
+          "value": "4d6f64756c6533324e6578745700"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-179-20261123/proof.json",
+            "proof_sha256": "98bf15c614ffb6fe7788c0a40a39a447a8d82a88108188235d940f1e1dc3af50"
+          },
+          "binding": [
+            6323280,
+            10
+          ],
+          "offset": 27741,
+          "size": 21,
+          "target": 6323316,
+          "type": "Bytes",
+          "va": 6323316,
+          "value": "476c6f62616c4d656d6f7279537461747573457800"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-179-20261123/proof.json",
+            "proof_sha256": "98bf15c614ffb6fe7788c0a40a39a447a8d82a88108188235d940f1e1dc3af50"
+          },
+          "binding": [
+            6323280,
+            15
+          ],
+          "offset": 27765,
+          "size": 13,
+          "target": 6323340,
+          "type": "Bytes",
+          "va": 6323340,
+          "value": "6b65726e656c33322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-173-20261123/proof.json",
+            "proof_sha256": "7b2691eb60a175c473391d147c2217effe25c9fa5cb4662758668ae371b54ae0"
+          },
+          "binding": [
+            6323356,
+            13
+          ],
+          "offset": 27865,
+          "size": 23,
+          "target": 6323440,
+          "type": "Bytes",
+          "va": 6323440,
+          "value": "53657450726f6365737344706941776172656e65737300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6323984,
+            56
+          ],
+          "offset": 28713,
+          "size": 18,
+          "target": 6324288,
+          "type": "Bytes",
+          "va": 6324288,
+          "value": "4d6f6e69746f7246726f6d57696e646f7700"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6323984,
+            61
+          ],
+          "offset": 28733,
+          "size": 11,
+          "target": 6324308,
+          "type": "Bytes",
+          "va": 6324308,
+          "value": "7573657233322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6323984,
+            143
+          ],
+          "offset": 28745,
+          "size": 11,
+          "target": 6324320,
+          "type": "Bytes",
+          "va": 6324320,
+          "value": "7368636f72652e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6323984,
+            203
+          ],
+          "offset": 28757,
+          "size": 17,
+          "target": 6324332,
+          "type": "Bytes",
+          "va": 6324332,
+          "value": "476574447069466f724d6f6e69746f7200"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6324352,
+            40
+          ],
+          "offset": 29053,
+          "size": 17,
+          "target": 6324628,
+          "type": "Bytes",
+          "va": 6324628,
+          "value": "4d6f6e69746f7246726f6d506f696e7400"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6324352,
+            45
+          ],
+          "offset": 29073,
+          "size": 11,
+          "target": 6324648,
+          "type": "Bytes",
+          "va": 6324648,
+          "value": "7573657233322e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6324352,
+            89
+          ],
+          "offset": 29085,
+          "size": 11,
+          "target": 6324660,
+          "type": "Bytes",
+          "va": 6324660,
+          "value": "7368636f72652e646c6c00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-211-20261123/proof.json",
+            "proof_sha256": "75e1899941328f3ae31eaa6e4b481e1eaa270c4b6ccfd4c119ce34db641c63de"
+          },
+          "binding": [
+            6324352,
+            178
+          ],
+          "offset": 29097,
+          "size": 17,
+          "target": 6324672,
+          "type": "Bytes",
+          "va": 6324672,
+          "value": "476574447069466f724d6f6e69746f7200"
         },
         {
           "attestation": {
@@ -149910,6 +152070,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "2ae9fa563ea93c1dfad39b0fb03839c90419c716e5c645b63abf70dfa433452b",
       "fallbacks": [
         {
@@ -153745,6 +155906,23 @@
           "type": "Single",
           "va": 6986996,
           "value": "6.0"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json",
+            "proof_sha256": "c015fc55c1137cc9108480a341c2b0e27be7c5b80c441e68ec0926ff949452d4"
+          },
+          "binding": [
+            6996768,
+            26
+          ],
+          "offset": 45883,
+          "size": 5,
+          "target": 6996824,
+          "type": "Bytes",
+          "va": 6996824,
+          "value": "6f70656e00"
         }
       ],
       "source_literal_constants": [
@@ -171991,6 +174169,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "9da1ca13cdda679ffefb44859f465ae40cafbb706e9239c3c2e4bb4d747d014a",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "fallbacks": [
@@ -172717,6 +174896,57 @@
           "type": "Bytes",
           "va": 7260192,
           "value": "08"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-218-20261123/proof.json",
+            "proof_sha256": "1dc83d5f336ac8876da5244c924eb6a657e60d804c92e18dd075925022dd02a2"
+          },
+          "binding": [
+            7261344,
+            155
+          ],
+          "offset": 48545,
+          "size": 10,
+          "target": 7261632,
+          "type": "Bytes",
+          "va": 7261632,
+          "value": "496e6974537465616d00"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-218-20261123/proof.json",
+            "proof_sha256": "1dc83d5f336ac8876da5244c924eb6a657e60d804c92e18dd075925022dd02a2"
+          },
+          "binding": [
+            7261344,
+            175
+          ],
+          "offset": 48557,
+          "size": 25,
+          "target": 7261644,
+          "type": "Bytes",
+          "va": 7261644,
+          "value": "537465616d54726967676572416368696576656d656e747300"
+        },
+        {
+          "attestation": {
+            "list": "pchar_bindings",
+            "proof": "decomp/experiments/game-template-bodies-218-20261123/proof.json",
+            "proof_sha256": "1dc83d5f336ac8876da5244c924eb6a657e60d804c92e18dd075925022dd02a2"
+          },
+          "binding": [
+            7261344,
+            195
+          ],
+          "offset": 48585,
+          "size": 23,
+          "target": 7261672,
+          "type": "Bytes",
+          "va": 7261672,
+          "value": "537465616d436c656172416368696576656d656e747300"
         }
       ],
       "source_sha256": "52798572b50ae49ad8db8dbc0c2686ce4f03f07938a744c5f2e65ed8ac7cb8cd",
@@ -196102,6 +198332,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "56690ebc697e302ec19309c6b3751dbbd915fabd7c437974f0843966a0967f5c",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
       "compiled_pascal_string_storage_28b": "installed-ansi-literals-8-20261128",
@@ -197718,6 +199949,23 @@
           "type": "Single",
           "va": 7847604,
           "value": "1.0"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-152-20261123/proof.json",
+            "proof_sha256": "95326dd0fa9619bb75026666d93106dab280cfec0793c465b07e46501479491c"
+          },
+          "binding": [
+            7847608,
+            25
+          ],
+          "offset": 45598,
+          "size": 32,
+          "target": 7848516,
+          "type": "Bytes",
+          "va": 7848516,
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
         },
         {
           "attestation": {
@@ -279347,6 +281595,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "e21e84c0ca8cfa71003a21b9c6324f180900305895301d0bb2be238e49e1859b",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27": "installed-ansi-literals-4-20261127",
@@ -281352,6 +283601,23 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            9192792,
+            98
+          ],
+          "offset": 13928,
+          "size": 13,
+          "target": 9193116,
+          "type": "Bytes",
+          "va": 9193116,
+          "value": "46696c65206368616e67656400"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json",
             "proof_sha256": "be6fedf058a0ed93523e5d964c02ee0dfffd1c5ee6176b252056fd8c094a44e5"
@@ -281704,6 +283970,23 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+            "proof_sha256": "8975e666e2e66efb4de896331681c7eb13f7651bee0ec1e0b16c81f6f38fab0f"
+          },
+          "binding": [
+            9208736,
+            221
+          ],
+          "offset": 29992,
+          "size": 17,
+          "target": 9209180,
+          "type": "Bytes",
+          "va": 9209180,
+          "value": "5573656420736f757263652066696c6500"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-114-20261123/proof.json",
             "proof_sha256": "2885d3357553521d1dea53fa1a6e1f40abba67449c36e5f2ad77c3ee60dd4e7b"
@@ -281720,6 +284003,23 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-114-20261123/proof.json",
+            "proof_sha256": "2885d3357553521d1dea53fa1a6e1f40abba67449c36e5f2ad77c3ee60dd4e7b"
+          },
+          "binding": [
+            9209200,
+            327
+          ],
+          "offset": 31208,
+          "size": 17,
+          "target": 9210396,
+          "type": "Bytes",
+          "va": 9210396,
+          "value": "5573656420736f757263652066696c6500"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-81-20261123/proof.json",
             "proof_sha256": "cc5350b612eeb1f0140093be543eb78ee3d077c04b95532d9c33bcfdb1c9acd5"
@@ -281733,6 +284033,23 @@
           "type": "Bytes",
           "va": 9214040,
           "value": "04"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+            "proof_sha256": "871fc7d3486c431e7381f104af7d291b3938104ab359a6953015614b926a75ad"
+          },
+          "binding": [
+            9225128,
+            125
+          ],
+          "offset": 46236,
+          "size": 32,
+          "target": 9225424,
+          "type": "Bytes",
+          "va": 9225424,
+          "value": "000000000040ff03feffffaffeffff070000000000000000ffff7fffffff7fff"
         },
         {
           "attestation": {
@@ -287486,6 +289803,7 @@
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
+      "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "d49a616e1a503420cc7740c5c2ad0c28805c3ca2cd29ab6539b1de2dab3bbaec",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
@@ -289812,6 +292130,40 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            9350324,
+            29
+          ],
+          "offset": 40128,
+          "size": 13,
+          "target": 9350388,
+          "type": "Bytes",
+          "va": 9350388,
+          "value": "636f737361636b732e65786500"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+            "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
+          },
+          "binding": [
+            9350324,
+            34
+          ],
+          "offset": 40144,
+          "size": 5,
+          "target": 9350404,
+          "type": "Bytes",
+          "va": 9350404,
+          "value": "6f70656e00"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
             "proof_sha256": "bc45b904c3c14b377c6af5fb1cad4b71eedb480afb49ac815806e48617cf07c8"
@@ -290004,6 +292356,40 @@
         },
         {
           "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json",
+            "proof_sha256": "f5bd100dfb08811fc22a7fbd23bd5d6fd4a816ac3b82b61aaefbb4695c3baf78"
+          },
+          "binding": [
+            9367156,
+            919
+          ],
+          "offset": 60812,
+          "size": 11,
+          "target": 9371072,
+          "type": "Bytes",
+          "va": 9371072,
+          "value": "7570646174652e65786500"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json",
+            "proof_sha256": "f5bd100dfb08811fc22a7fbd23bd5d6fd4a816ac3b82b61aaefbb4695c3baf78"
+          },
+          "binding": [
+            9367156,
+            924
+          ],
+          "offset": 60824,
+          "size": 11,
+          "target": 9371084,
+          "type": "Bytes",
+          "va": 9371084,
+          "value": "7570646174652e62696e00"
+        },
+        {
+          "attestation": {
             "list": "tconst_bindings",
             "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json",
             "proof_sha256": "f5bd100dfb08811fc22a7fbd23bd5d6fd4a816ac3b82b61aaefbb4695c3baf78"
@@ -290017,6 +292403,23 @@
           "type": "Bytes",
           "va": 9371520,
           "value": "0300"
+        },
+        {
+          "attestation": {
+            "list": "literal_object_bindings",
+            "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json",
+            "proof_sha256": "f5bd100dfb08811fc22a7fbd23bd5d6fd4a816ac3b82b61aaefbb4695c3baf78"
+          },
+          "binding": [
+            9367156,
+            2331
+          ],
+          "offset": 61264,
+          "size": 5,
+          "target": 9371524,
+          "type": "Bytes",
+          "va": 9371524,
+          "value": "6f70656e00"
         }
       ],
       "source_literal_constants": [

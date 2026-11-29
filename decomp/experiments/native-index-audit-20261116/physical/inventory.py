@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    lit4 = 'pascal-literal-constants-4-20261129'
+    if any(r.get('attested_literals4_proof') == lit4 for r in manifest['chunks']):
+        adapter = load_storage_adapter(lit4, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different attested literal chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield lit4, adapter
+        return
     ansi13 = 'installed-ansi-literals-13-20261129'
     if any(r.get('compiled_pascal_string_storage_29a') == ansi13 for r in manifest['chunks']):
         adapter = load_storage_adapter(ansi13, read)
