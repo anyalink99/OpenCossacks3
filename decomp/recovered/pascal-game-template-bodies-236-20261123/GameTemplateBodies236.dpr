@@ -1,0 +1,41 @@
+library GameTemplateBodies236;
+uses
+  GB0051A1E0_P10,
+  GB00652244_P10,
+  GB006AEAC0_P10,
+  GB0075FBA0_P10,
+  GB00877F38_P11,
+  GB0084D648_P11,
+  GB0084D080_P11,
+  GB0055817C_P11,
+  GB0086A67C_P8C,
+  GB008C2178_P8F,
+  GB0055EE04_P9,
+  GB00815868_P9;
+var Keep: array[0..23] of Pointer;
+begin
+  Keep[0] := @GB0051A1E0_P10.TDSUnit.dep_0051A1E0;
+  Keep[1] := @GB00652244_P10.GetGameObjectRayCastAABBByHandle;
+  Keep[2] := @GB006AEAC0_P10.GetAvailableResolutionsToActiveParser;
+  Keep[3] := @GB0075FBA0_P10.TC0075E9E4.Assign;
+  Keep[4] := @GB00877F38_P11.TOSWLines.BuildList;
+  Keep[5] := @GB0084D648_P11.TXStamp.Apply;
+  Keep[6] := @GB0084D080_P11.TXStamp.Remove;
+  Keep[7] := @GB0055817C_P11.TOSWOSSVectorFile.LoadFromStream;
+  Keep[8] := @GB0086A67C_P8C.TC0086724C.MouseDown;
+  Keep[9] := @GB008C2178_P8F.TXFrmTools.SetControlValue;
+  Keep[10] := @GB0055EE04_P9.TStaticImposter.sub_0055EE04;
+  Keep[11] := @GB00815868_P9.TXHeightField.sub_00815868;
+  Keep[12] := Pointer(GB0051A1E0_P10.TC00519184);
+  Keep[13] := Pointer(GB00652244_P10.TC0081EC58);
+  Keep[14] := Pointer(GB0075FBA0_P10.TC0075E9E4);
+  Keep[15] := Pointer(GB0086A67C_P8C.TC0086724C);
+  Keep[16] := Pointer(GB008C2178_P8F.TC00462A8C);
+  Keep[17] := Pointer(GB008C2178_P8F.TC00465994);
+  Keep[18] := Pointer(GB008C2178_P8F.TC004644C8);
+  Keep[19] := Pointer(GB008C2178_P8F.TC004650D4);
+  Keep[20] := Pointer(GB008C2178_P8F.TC00446A70);
+  Keep[21] := Pointer(GB008C2178_P8F.TC004621F0);
+  Keep[22] := Pointer(GB008C2178_P8F.TC00467068);
+  Keep[23] := Pointer(GB008C2178_P8F.TC00463560);
+end.
