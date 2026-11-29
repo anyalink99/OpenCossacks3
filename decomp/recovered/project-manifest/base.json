@@ -85881,6 +85881,7 @@
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
       "baseline_sha256": "f5394edf1b6e59864864798c1f09d573d9d159df0cd3f592be5f7f1e0442cfc5",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
+      "compiled_pascal_string_storage_29a": "installed-ansi-literals-13-20261129",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -89752,6 +89753,12 @@
           "offset": 164,
           "size": 27,
           "text": "Unknown Ogg error.",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 692,
+          "size": 21,
+          "text": "openal32.dll",
           "type": "AnsiString"
         },
         {
@@ -182182,6 +182189,7 @@
       "compiled_pascal_string_storage_27b": "installed-ansi-literals-5-20261127",
       "compiled_pascal_string_storage_27c": "installed-ansi-literals-6-20261127",
       "compiled_pascal_string_storage_28d": "installed-ansi-literals-10-20261128",
+      "compiled_pascal_string_storage_29a": "installed-ansi-literals-13-20261129",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -184356,6 +184364,30 @@
           "offset": 11029,
           "size": 47,
           "text": "TXRecordManager.BeginSynch in progress",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16305,
+          "size": 26,
+          "text": "Invalid action id",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16333,
+          "size": 30,
+          "text": "Invalid action format",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 16365,
+          "size": 42,
+          "text": "OnException: ActionExecutePackage",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18861,
+          "size": 29,
+          "text": "Invalid synch action",
           "type": "AnsiString"
         },
         {
@@ -245290,6 +245322,7 @@
       "baseline_sha256": "fd0fa884188da7be11dc211506599de6efc851803a084526e96dd19a87af1029",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
       "compiled_pascal_string_storage_27c": "installed-ansi-literals-6-20261127",
+      "compiled_pascal_string_storage_29a": "installed-ansi-literals-13-20261129",
       "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
@@ -248910,6 +248943,12 @@
           "offset": 35094,
           "size": 16,
           "text": "value.3",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35938,
+          "size": 12,
+          "text": " - ",
           "type": "AnsiString"
         },
         {
@@ -279315,6 +279354,7 @@
       "compiled_pascal_string_storage_28b": "installed-ansi-literals-8-20261128",
       "compiled_pascal_string_storage_28c": "installed-ansi-literals-9-20261128",
       "compiled_pascal_string_storage_28e": "installed-ansi-literals-11-20261128",
+      "compiled_pascal_string_storage_29a": "installed-ansi-literals-13-20261129",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -282209,6 +282249,30 @@
           "offset": 55220,
           "size": 229,
           "text": "----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56184,
+          "size": 10,
+          "text": "[",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56196,
+          "size": 18,
+          "text": "nn:ss:zzz",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56216,
+          "size": 17,
+          "text": "] TOTAL[",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 56236,
+          "size": 11,
+          "text": "] ",
           "type": "AnsiString"
         },
         {
