@@ -1,0 +1,84 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies245.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "5295b0d8c2a9b9d68df8719cd7fdfd9382574304fe4f5383052db3c01a3d8b71",
+      "file_offset": 4672308,
+      "indexed_bytes": 0,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5295b0d8c2a9b9d68df8719cd7fdfd9382574304fe4f5383052db3c01a3d8b71",
+        "compiled_va": 4267828,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          6,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          6,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "5295b0d8c2a9b9d68df8719cd7fdfd9382574304fe4f5383052db3c01a3d8b71",
+        "native_va": 8869684,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4267859,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "11",
+            "native_target": 8869715,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 34
+      },
+      "map_symbol": "GB00875734_RA2.TOSWDummyCube.SetEdgeColor",
+      "name": "SetEdgeColor",
+      "size": 34,
+      "unit": "GB00875734_RA2",
+      "va": 8869684
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-245-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies245.dll",
+  "source_directory": "pascal-game-template-bodies-245-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-245-20261123/GB00875734_RA2.pas",
+      "sha256": "93a14755f5bb5821be3cab310834ab47f331298cb7db52d96bffef39cbf95f01"
+    },
+    {
+      "path": "pascal-game-template-bodies-245-20261123/GameTemplateBodies245.dpr",
+      "sha256": "6ab31e7051288940fec3730f418b6a2ae5da6992cb0a2786650ac38022904456"
+    }
+  ]
+}
