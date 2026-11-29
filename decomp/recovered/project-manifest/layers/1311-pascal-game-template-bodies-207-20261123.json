@@ -1,0 +1,1694 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies207.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "695f9ef4b7f4e31f5ba79fe8ab98acf008b0fa7269cb97e30d893ed6441248fd",
+      "file_offset": 2849836,
+      "indexed_bytes": 73,
+      "instructions": 35,
+      "link_proof": {
+        "cfg_profile": "d7-except-complete-multiframe-v1",
+        "compiled_graph": {
+          "completions": [
+            [
+              71,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              66,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              24,
+              "fallthrough"
+            ],
+            [
+              24,
+              26,
+              "fallthrough"
+            ],
+            [
+              26,
+              29,
+              "fallthrough"
+            ],
+            [
+              29,
+              34,
+              "fallthrough"
+            ],
+            [
+              34,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              40,
+              "fallthrough"
+            ],
+            [
+              40,
+              45,
+              "fallthrough"
+            ],
+            [
+              45,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              50,
+              "fallthrough"
+            ],
+            [
+              50,
+              51,
+              "fallthrough"
+            ],
+            [
+              51,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              58,
+              59,
+              "fallthrough"
+            ],
+            [
+              59,
+              60,
+              "fallthrough"
+            ],
+            [
+              60,
+              61,
+              "fallthrough"
+            ],
+            [
+              61,
+              64,
+              "fallthrough"
+            ],
+            [
+              64,
+              76,
+              "direct"
+            ],
+            [
+              66,
+              71,
+              "runtime_dispatch"
+            ],
+            [
+              71,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              77,
+              "fallthrough"
+            ],
+            [
+              77,
+              78,
+              "fallthrough"
+            ],
+            [
+              78,
+              79,
+              "fallthrough"
+            ],
+            [
+              79,
+              80,
+              "fallthrough"
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                71
+              ],
+              "handler": 66,
+              "registration": 6,
+              "resume": 76,
+              "role": "any",
+              "unlink": 56
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              24,
+              2
+            ],
+            [
+              26,
+              3
+            ],
+            [
+              29,
+              5
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              35,
+              5
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              45,
+              2
+            ],
+            [
+              47,
+              3
+            ],
+            [
+              50,
+              1
+            ],
+            [
+              51,
+              5
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              1
+            ],
+            [
+              59,
+              1
+            ],
+            [
+              60,
+              1
+            ],
+            [
+              61,
+              3
+            ],
+            [
+              64,
+              2
+            ],
+            [
+              66,
+              5
+            ],
+            [
+              71,
+              5
+            ],
+            [
+              76,
+              1
+            ],
+            [
+              77,
+              1
+            ],
+            [
+              78,
+              1
+            ],
+            [
+              79,
+              1
+            ],
+            [
+              80,
+              3
+            ]
+          ],
+          "size": 83,
+          "tables": []
+        },
+        "compiled_runtimes": {
+          "any": 4205108,
+          "done": 4205548,
+          "exit_finally": 4205596,
+          "finally": 4205408,
+          "raise": 4205464
+        },
+        "compiled_sha256": "6c13aa6a0a333fdd7cb3fbf13bc407f23479d17901187865fa564420f72db329",
+        "compiled_va": 4208704,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          5,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          5,
+          1,
+          5,
+          5,
+          2,
+          3,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_graph": {
+          "completions": [
+            [
+              71,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              66,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              24,
+              "fallthrough"
+            ],
+            [
+              24,
+              26,
+              "fallthrough"
+            ],
+            [
+              26,
+              29,
+              "fallthrough"
+            ],
+            [
+              29,
+              34,
+              "fallthrough"
+            ],
+            [
+              34,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              40,
+              "fallthrough"
+            ],
+            [
+              40,
+              45,
+              "fallthrough"
+            ],
+            [
+              45,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              50,
+              "fallthrough"
+            ],
+            [
+              50,
+              51,
+              "fallthrough"
+            ],
+            [
+              51,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              58,
+              59,
+              "fallthrough"
+            ],
+            [
+              59,
+              60,
+              "fallthrough"
+            ],
+            [
+              60,
+              61,
+              "fallthrough"
+            ],
+            [
+              61,
+              64,
+              "fallthrough"
+            ],
+            [
+              64,
+              76,
+              "direct"
+            ],
+            [
+              66,
+              71,
+              "runtime_dispatch"
+            ],
+            [
+              71,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              77,
+              "fallthrough"
+            ],
+            [
+              77,
+              78,
+              "fallthrough"
+            ],
+            [
+              78,
+              79,
+              "fallthrough"
+            ],
+            [
+              79,
+              80,
+              "fallthrough"
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                71
+              ],
+              "handler": 66,
+              "registration": 6,
+              "resume": 76,
+              "role": "any",
+              "unlink": 56
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              24,
+              2
+            ],
+            [
+              26,
+              3
+            ],
+            [
+              29,
+              5
+            ],
+            [
+              34,
+              1
+            ],
+            [
+              35,
+              5
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              45,
+              2
+            ],
+            [
+              47,
+              3
+            ],
+            [
+              50,
+              1
+            ],
+            [
+              51,
+              5
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              1
+            ],
+            [
+              59,
+              1
+            ],
+            [
+              60,
+              1
+            ],
+            [
+              61,
+              3
+            ],
+            [
+              64,
+              2
+            ],
+            [
+              66,
+              5
+            ],
+            [
+              71,
+              5
+            ],
+            [
+              76,
+              1
+            ],
+            [
+              77,
+              1
+            ],
+            [
+              78,
+              1
+            ],
+            [
+              79,
+              1
+            ],
+            [
+              80,
+              3
+            ]
+          ],
+          "size": 83,
+          "tables": []
+        },
+        "native_runtimes": {
+          "any": 4213352,
+          "done": 4214224,
+          "exit_finally": 4214272,
+          "finally": 4214044,
+          "raise": 4214140,
+          "typed": 4213652
+        },
+        "native_sha256": "695f9ef4b7f4e31f5ba79fe8ab98acf008b0fa7269cb97e30d893ed6441248fd",
+        "native_va": 7047212,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208770,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "6e886b00",
+            "native_target": 7047278,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207124,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72d0d4ff",
+            "native_target": 4217024,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "80886b00",
+            "native_target": 7047296,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4216416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "acc68f00",
+            "native_target": 9422508,
+            "offset": 41,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d853d8ff",
+            "native_target": 4447292,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208780,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 7047288,
+            "offset": 65,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205108,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f5c1d4ff",
+            "native_target": 4213352,
+            "offset": 67,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205548,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "58c5d4ff",
+            "native_target": 4214224,
+            "offset": 72,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "size": 83
+      },
+      "map_symbol": "GB006B882C.sub_006B882C",
+      "name": "sub_006B882C",
+      "size": 83,
+      "unit": "GB006B882C",
+      "va": 7047212
+    },
+    {
+      "baseline_sha256": "bb7f01645031f3cfa4392f531dd637bf6ec909fe7fac43824e9b2366db8bd5aa",
+      "file_offset": 3168388,
+      "indexed_bytes": 58,
+      "instructions": 32,
+      "link_proof": {
+        "cfg_profile": "d7-except-complete-multiframe-v1",
+        "compiled_graph": {
+          "completions": [
+            [
+              58,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              51,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              24,
+              "fallthrough"
+            ],
+            [
+              24,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              37,
+              "fallthrough"
+            ],
+            [
+              37,
+              39,
+              "fallthrough"
+            ],
+            [
+              37,
+              41,
+              "direct"
+            ],
+            [
+              39,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              43,
+              "fallthrough"
+            ],
+            [
+              43,
+              44,
+              "fallthrough"
+            ],
+            [
+              44,
+              45,
+              "fallthrough"
+            ],
+            [
+              45,
+              46,
+              "fallthrough"
+            ],
+            [
+              46,
+              49,
+              "fallthrough"
+            ],
+            [
+              49,
+              63,
+              "direct"
+            ],
+            [
+              51,
+              56,
+              "runtime_dispatch"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              58,
+              63,
+              "fallthrough"
+            ],
+            [
+              63,
+              65,
+              "fallthrough"
+            ],
+            [
+              65,
+              66,
+              "fallthrough"
+            ],
+            [
+              66,
+              67,
+              "fallthrough"
+            ],
+            [
+              67,
+              68,
+              "fallthrough"
+            ],
+            [
+              68,
+              69,
+              "fallthrough"
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                56
+              ],
+              "handler": 51,
+              "registration": 6,
+              "resume": 63,
+              "role": "any",
+              "unlink": 41
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              30,
+              5
+            ],
+            [
+              35,
+              2
+            ],
+            [
+              37,
+              2
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              1
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              3
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              51,
+              5
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              5
+            ],
+            [
+              63,
+              2
+            ],
+            [
+              65,
+              1
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              67,
+              1
+            ],
+            [
+              68,
+              1
+            ],
+            [
+              69,
+              1
+            ]
+          ],
+          "size": 70,
+          "tables": []
+        },
+        "compiled_runtimes": {
+          "any": 4205108,
+          "done": 4205548,
+          "exit_finally": 4205596,
+          "finally": 4205408,
+          "raise": 4205464
+        },
+        "compiled_sha256": "be123f6cba471b02cb02518542bf2093d9e1a3a6fd2b95986a530a0971a5075e",
+        "compiled_va": 4208940,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          5,
+          3,
+          3,
+          2,
+          2,
+          6,
+          5,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_graph": {
+          "completions": [
+            [
+              58,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              51,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              24,
+              "fallthrough"
+            ],
+            [
+              24,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              37,
+              "fallthrough"
+            ],
+            [
+              37,
+              39,
+              "fallthrough"
+            ],
+            [
+              37,
+              41,
+              "direct"
+            ],
+            [
+              39,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              43,
+              "fallthrough"
+            ],
+            [
+              43,
+              44,
+              "fallthrough"
+            ],
+            [
+              44,
+              45,
+              "fallthrough"
+            ],
+            [
+              45,
+              46,
+              "fallthrough"
+            ],
+            [
+              46,
+              49,
+              "fallthrough"
+            ],
+            [
+              49,
+              63,
+              "direct"
+            ],
+            [
+              51,
+              56,
+              "runtime_dispatch"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              58,
+              63,
+              "fallthrough"
+            ],
+            [
+              63,
+              65,
+              "fallthrough"
+            ],
+            [
+              65,
+              66,
+              "fallthrough"
+            ],
+            [
+              66,
+              67,
+              "fallthrough"
+            ],
+            [
+              67,
+              68,
+              "fallthrough"
+            ],
+            [
+              68,
+              69,
+              "fallthrough"
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                56
+              ],
+              "handler": 51,
+              "registration": 6,
+              "resume": 63,
+              "role": "any",
+              "unlink": 41
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              24,
+              6
+            ],
+            [
+              30,
+              5
+            ],
+            [
+              35,
+              2
+            ],
+            [
+              37,
+              2
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              1
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              3
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              51,
+              5
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              5
+            ],
+            [
+              63,
+              2
+            ],
+            [
+              65,
+              1
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              67,
+              1
+            ],
+            [
+              68,
+              1
+            ],
+            [
+              69,
+              1
+            ]
+          ],
+          "size": 70,
+          "tables": []
+        },
+        "native_runtimes": {
+          "any": 4213352,
+          "done": 4214224,
+          "exit_finally": 4214272,
+          "finally": 4214044,
+          "raise": 4214140,
+          "typed": 4213652
+        },
+        "native_sha256": "bb7f01645031f3cfa4392f531dd637bf6ec909fe7fac43824e9b2366db8bd5aa",
+        "native_va": 7365764,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208991,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "b7647000",
+            "native_target": 7365815,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4208852,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "808d4e00",
+            "native_target": 5148032,
+            "offset": 26,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204680,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "65e2cfff",
+            "native_target": 4212492,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208981,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 7365805,
+            "offset": 38,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209003,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 7365827,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205108,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ace5cfff",
+            "native_target": 4213352,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205548,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0de9cfff",
+            "native_target": 4214224,
+            "offset": 59,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "size": 70
+      },
+      "map_symbol": "GB00706484.TX.sub_00706484",
+      "name": "sub_00706484",
+      "size": 70,
+      "unit": "GB00706484",
+      "va": 7365764
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-207-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies207.dll",
+  "source_directory": "pascal-game-template-bodies-207-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-207-20261123/GB006B882C.pas",
+      "sha256": "fa6d9db75dd887a6aa5dff4ac36395286cf49ca739040f8091a6782fefe5feab"
+    },
+    {
+      "path": "pascal-game-template-bodies-207-20261123/GB00706484.pas",
+      "sha256": "436c6532a5ee1567f5bbe14e9aa295003808130a67e4f45f43e1d7516e844c5b"
+    },
+    {
+      "path": "pascal-game-template-bodies-207-20261123/GameTemplateBodies207.dpr",
+      "sha256": "d2b464f6dda285b181d6072e8e01a9404eff2a26d6968c7a52d25db926eb1a80"
+    }
+  ]
+}
