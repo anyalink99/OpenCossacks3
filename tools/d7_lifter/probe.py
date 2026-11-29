@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v20:except-bindings'
+_PV='probe-cache-v21:pchar'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -193,6 +193,23 @@ def literal_bindings(cc,at,code,n,va,raw,bind):
             if not 0<ln<4096:continue
             if _ib(n,nt-8,ln+9)!=_ib(cc,ct-8,ln+9):continue
         except Exception:continue
+        bind.setdefault(ct,nt)
+def pchar_bindings(cc,at,code,n,va,raw,bind):
+    """PChar literals after the body: a compiled operand binds to the native operand at the same field when both
+    targets lie at the same distance past their body end (under 256 bytes) and both NUL-terminated strings, terminator
+    included, are identical (the round rule add_pchar_rule does the same)."""
+    global _NREL
+    if _NREL is None:_NREL=set(_rt(n))
+    crel=set(_rt(cc))
+    for off in range(len(raw)-3):
+        if va+off not in _NREL or at+off not in crel:continue
+        nt=int.from_bytes(raw[off:off+4],'little');ct=int.from_bytes(code[off:off+4],'little')
+        dn,dc=nt-(va+len(raw)),ct-(at+len(code))
+        if not(0<=dn<256 and dn==dc):continue
+        try:nb,cb=_ib(n,nt,256),_ib(cc,ct,256)
+        except Exception:continue
+        e=nb.find(bytes(1))
+        if e<=0 or nb[:e+1]!=cb[:e+1]:continue
         bind.setdefault(ct,nt)
 def cell_bindings(cc,at,code,n,va,raw,bind):
     """Imported-data cells ({$G+}): bind a compiled cell operand to the native cell operand at the
@@ -355,7 +372,7 @@ def except_prove(g,at,va,up):
                     try:
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
                         # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
-                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
+                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
                         if os.environ.get('DBGSHAPE') and m==os.environ.get('DBGSHAPE_MODULE','d7_except_dead_tail_link'):_shape_diff(L,code,at,raw,va,crt)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
@@ -440,7 +457,7 @@ for g in items:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
-        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL)
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL)
         try:
             if va in _NEAR:
                 p=_near.prove_body(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
