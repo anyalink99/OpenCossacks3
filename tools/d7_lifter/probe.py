@@ -196,7 +196,7 @@ def literal_bindings(cc,at,code,n,va,raw,bind):
         bind.setdefault(ct,nt)
 def pchar_bindings(cc,at,code,n,va,raw,bind):
     """PChar literals after the body: a compiled operand binds to the native operand at the same field when both
-    targets lie at the same distance past their body end (under 256 bytes) and both NUL-terminated strings, terminator
+    targets lie at the same distance past their body end (under 4096 bytes) and both NUL-terminated strings, terminator
     included, are identical (the round rule add_pchar_rule does the same)."""
     global _NREL
     if _NREL is None:_NREL=set(_rt(n))
@@ -205,7 +205,7 @@ def pchar_bindings(cc,at,code,n,va,raw,bind):
         if va+off not in _NREL or at+off not in crel:continue
         nt=int.from_bytes(raw[off:off+4],'little');ct=int.from_bytes(code[off:off+4],'little')
         dn,dc=nt-(va+len(raw)),ct-(at+len(code))
-        if not(0<=dn<256 and dn==dc):continue
+        if not(0<=dn<4096 and dn==dc):continue
         try:nb,cb=_ib(n,nt,256),_ib(cc,ct,256)
         except Exception:continue
         e=nb.find(bytes(1))
