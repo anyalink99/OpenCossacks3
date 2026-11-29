@@ -324,6 +324,21 @@ def bound2(pe,at,up,h):
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
 _XSIZE={}
+def _shape_diff(L,code,at,raw,va,crt):
+    """DBGSHAPE=1: the differences between the compiled and native walks of one exception profile (edges, instruction
+    sizes, frame states) at one extent pair, as byte offsets from the body start. Diagnostics only."""
+    try:
+        lb,ls,_,_=L.bounded(cc,at,at+len(code),crt);rb,rs,_,_=L.bounded(n,va,va+len(raw),NATIVE_RT)
+    except Exception as e:
+        print('   SHAPE',hex(va),len(code),len(raw),'walk',repr(e)[:120]);return
+    out={}
+    for k in set(ls)|set(rs):
+        a,b=ls.get(k),rs.get(k)
+        if a==b:continue
+        if isinstance(a,list) and isinstance(b,list):
+            sa={json.dumps(x) for x in a};sb={json.dumps(x) for x in b};out[k]=(sorted(sa-sb)[:6],sorted(sb-sa)[:6])
+        else:out[k]=(str(a)[:80],str(b)[:80])
+    print('   SHAPE',hex(va),len(code),len(raw),'extent_ok',lb==code and rb==raw,out)
 def except_prove(g,at,va,up):
     """Discovery: prove a body with try/except frames by the accepted d7_except_link profiles."""
     import importlib
@@ -341,6 +356,7 @@ def except_prove(g,at,va,up):
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
                         # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
                         if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
+                        if os.environ.get('DBGSHAPE') and m==os.environ.get('DBGSHAPE_MODULE','d7_except_dead_tail_link'):_shape_diff(L,code,at,raw,va,crt)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
                     except Exception as ee:
