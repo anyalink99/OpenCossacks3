@@ -1,0 +1,357 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 129,
+  "functions": [
+    {
+      "bounds": "d7-frames-opcodes-v1",
+      "code": "558bec83c4f4538bd852e8d9ffffff8945f433c05568a638400064ff30648920d97dfe33c055688838400064ff306489208bc3e844fbffff50e8b6ffffff8945f833c05a5959648910688f384000dbe2d96dfec3e977f4ffffebf333c05a595964891068ad3840008b45f450e877ffffffc3e959f4ffffebef8b45f85b8be55dc3",
+      "compiled_finally_handlers": [
+        4205828
+      ],
+      "compiled_sha256": "afab5965a7681a96ca2a3d8bcf91a0dfb6c82065690e9d3f0b870aecbaf7d73b",
+      "compiled_va": 4208692,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [
+          {
+            "cleanup": 104,
+            "continuation": 121,
+            "handler": 114,
+            "register": "eax",
+            "registration": 18,
+            "runtime": 4205828,
+            "unlink": 91
+          },
+          {
+            "cleanup": 78,
+            "continuation": 91,
+            "handler": 84,
+            "register": "eax",
+            "registration": 35,
+            "runtime": 4205828,
+            "unlink": 65
+          }
+        ],
+        "profile": "d7-frames-opcodes-v1",
+        "size": 129
+      },
+      "idr_name": "sysutils.SafeLoadLibrary_00412C38",
+      "indexed_bytes": 84,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        5,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        5,
+        1,
+        5,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        1,
+        5,
+        1,
+        5,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "GB00412C38_V1.SafeLoadLibrary",
+      "name": "SafeLoadLibrary",
+      "native": "558bec83c4f4538bd852e8ad57ffff8945f433c05568aa2c410064ff30648920d97dfe33c055688c2c410064ff306489208bc3e8502cffff50e8f656ffff8945f833c05a595964891068932c4100dbe2d96dfec3e98b20ffffebf333c05a595964891068b12c41008b45f450e84b57ffffc3e96d20ffffebef8b45f85b8be55dc3",
+      "native_chunks": [
+        {
+          "end": 4271289,
+          "start": 4271160
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [
+          {
+            "cleanup": 104,
+            "continuation": 121,
+            "handler": 114,
+            "register": "eax",
+            "registration": 18,
+            "runtime": 4214044,
+            "unlink": 91
+          },
+          {
+            "cleanup": 78,
+            "continuation": 91,
+            "handler": 84,
+            "register": "eax",
+            "registration": 35,
+            "runtime": 4214044,
+            "unlink": 65
+          }
+        ],
+        "profile": "d7-frames-opcodes-v1",
+        "size": 129
+      },
+      "native_sha256": "16bc8c5ab48a30d03c2d694acdabe2107fbd544a726fab2b12f60a60d142a4c2",
+      "outside_index_bytes": 45,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4208668,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ad57ffff",
+          "native_target": 4228084,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208806,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "aa2c4100",
+          "native_target": 4271274,
+          "offset": 22,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208776,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "8c2c4100",
+          "native_target": 4271244,
+          "offset": 39,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207536,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "502cffff",
+          "native_target": 4217024,
+          "offset": 52,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208680,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f656ffff",
+          "native_target": 4227948,
+          "offset": 58,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208783,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "932c4100",
+          "native_target": 4271251,
+          "offset": 74,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4205828,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8b20ffff",
+          "native_target": 4214044,
+          "offset": 85,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208770,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f3",
+          "native_target": 4271238,
+          "offset": 90,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208813,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "b12c4100",
+          "native_target": 4271281,
+          "offset": 100,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208668,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4b57ffff",
+          "native_target": 4228084,
+          "offset": 109,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4205828,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6d20ffff",
+          "native_target": 4214044,
+          "offset": 115,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208796,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ef",
+          "native_target": 4271264,
+          "offset": 120,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 129,
+      "status": "full_pascal_exact",
+      "symbol": "GB00412C38_V1.SafeLoadLibrary",
+      "va": 4271160
+    }
+  ],
+  "indexed_bytes": 84,
+  "literal_bindings": [],
+  "literal_object_bindings": [
+    {
+      "compiled_va": 4208813,
+      "native_va": 4271281,
+      "profile": "d7-literal-objects-v1",
+      "size": 11
+    }
+  ],
+  "module": "game-template-bodies-284-20261123",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4227948,
+      "prefix_sha256": "69344bba540189a0e43e6736fd03d8608f7d2e4e46a8509b2b686992384489eb",
+      "source_credit": 0,
+      "symbol": "GB00412C38_V1.dep_0040836C"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4228084,
+      "prefix_sha256": "e4509e4c4655fd6aa226f95629f85779986365f80fd9be35c0022c1f7d3f7e11",
+      "source_credit": 0,
+      "symbol": "GB00412C38_V1.dep_004083F4"
+    }
+  ],
+  "outside_index_bytes": 45,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "runtime_bindings": {
+    "System.@HandleFinally": 4214044,
+    "System.@LStrToPChar": 4217024
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-284-20261123/GB00412C38_V1.pas": "653966b47f138d0525f7a4807c1d2dfd76d0d053f93f33d9aaea7e1513146485",
+    "pascal-game-template-bodies-284-20261123/GameTemplateBodies284.dpr": "57a629f3e18b3b7b971a45a0a30d6ca04307b870b018a2f7d83b8cc9eec79cfd"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
