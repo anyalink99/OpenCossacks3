@@ -12614,59 +12614,6 @@
       "va": 7607608
     },
     {
-      "baseline_sha256": "295f4d89c36fd874599fdbba6bf579afbc0f3446c1934ec8674b3034d5b22cbf",
-      "file_offset": 1110736,
-      "indexed_bytes": 35,
-      "instructions": 16,
-      "link_proof": {
-        "compiled_finally_handlers": [],
-        "compiled_sha256": "295f4d89c36fd874599fdbba6bf579afbc0f3446c1934ec8674b3034d5b22cbf",
-        "compiled_va": 4234748,
-        "instruction_sizes": [
-          1,
-          1,
-          5,
-          3,
-          2,
-          3,
-          3,
-          2,
-          3,
-          3,
-          3,
-          1,
-          2,
-          1,
-          1,
-          1
-        ],
-        "native_sha256": "295f4d89c36fd874599fdbba6bf579afbc0f3446c1934ec8674b3034d5b22cbf",
-        "native_va": 5308112,
-        "patches": [
-          {
-            "access_width": 0,
-            "compiled_target": 4234758,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "ea",
-            "native_target": 5308122,
-            "offset": 31,
-            "relative": true,
-            "width": 1
-          }
-        ],
-        "schema": 1,
-        "size": 35
-      },
-      "map_symbol": "GB0050FED0.sub_0050FED0",
-      "name": "sub_0050FED0",
-      "size": 35,
-      "unit": "GB0050FED0",
-      "va": 5308112
-    },
-    {
       "baseline_sha256": "1c9199eadf608378e6fa8067ee68b63865b0f0fb1801e290477847b43210038a",
       "file_offset": 1093164,
       "indexed_bytes": 34,
@@ -13888,58 +13835,6 @@
       "size": 39,
       "unit": "GB007BEAC4H",
       "va": 8121028
-    },
-    {
-      "baseline_sha256": "b66fa4ecd2c088abcd9c97455e0893ad736ee0ff67f5d21067148091db0a6257",
-      "file_offset": 1318156,
-      "indexed_bytes": 40,
-      "instructions": 15,
-      "link_proof": {
-        "compiled_finally_handlers": [],
-        "compiled_sha256": "b66fa4ecd2c088abcd9c97455e0893ad736ee0ff67f5d21067148091db0a6257",
-        "compiled_va": 4239660,
-        "instruction_sizes": [
-          1,
-          1,
-          3,
-          2,
-          3,
-          6,
-          2,
-          3,
-          6,
-          2,
-          2,
-          6,
-          1,
-          1,
-          1
-        ],
-        "native_sha256": "b66fa4ecd2c088abcd9c97455e0893ad736ee0ff67f5d21067148091db0a6257",
-        "native_va": 5515532,
-        "patches": [
-          {
-            "access_width": 0,
-            "compiled_target": 4239697,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "13",
-            "native_target": 5515569,
-            "offset": 17,
-            "relative": true,
-            "width": 1
-          }
-        ],
-        "schema": 1,
-        "size": 40
-      },
-      "map_symbol": "GB0054290CC.TX.SetOptions",
-      "name": "SetOptions",
-      "size": 40,
-      "unit": "GB0054290CC",
-      "va": 5515532
     },
     {
       "baseline_sha256": "f20a2bbed027f6bb21ef2d6fcf30c51f3fe4760f37d6748aa8387ce6fc829272",
