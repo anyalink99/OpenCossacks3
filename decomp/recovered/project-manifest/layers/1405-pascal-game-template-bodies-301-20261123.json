@@ -1,0 +1,181 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "dcu_retirement": {
+    "exchange": "recovery_dcu_retirement_v2",
+    "retires": [
+      {
+        "layer": "pascal-stock-rtl",
+        "va": 4212084
+      },
+      {
+        "layer": "pascal-stock-rtl",
+        "va": 4345888
+      },
+      {
+        "layer": "pascal-stock-rtl",
+        "va": 4347780
+      },
+      {
+        "layer": "pascal-stock-rtl",
+        "va": 4350168
+      }
+    ],
+    "schema": 1
+  },
+  "entry_point": "GameTemplateBodies301.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
+      "file_offset": 14708,
+      "indexed_bytes": 12,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
+        "compiled_va": 4216416,
+        "instruction_sizes": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
+        "native_va": 4212084,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216427,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 4212095,
+            "offset": 3,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 12
+      },
+      "map_symbol": "GB00404574_X2.TObject.Free",
+      "name": "Free",
+      "size": 12,
+      "unit": "GB00404574_X2",
+      "va": 4212084
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 152792,
+      "indexed_bytes": 1,
+      "instructions": 1,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "compiled_va": 4260572,
+        "instruction_sizes": [
+          1
+        ],
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "native_va": 4350168,
+        "patches": [],
+        "schema": 1,
+        "size": 1
+      },
+      "map_symbol": "GB004260D8_X2.TCollection.Update",
+      "name": "Update",
+      "size": 1,
+      "unit": "GB004260D8_X2",
+      "va": 4350168
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 148512,
+      "indexed_bytes": 1,
+      "instructions": 1,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "compiled_va": 4283748,
+        "instruction_sizes": [
+          1
+        ],
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "native_va": 4345888,
+        "patches": [],
+        "schema": 1,
+        "size": 1
+      },
+      "map_symbol": "GB00425020_I4.TList.Notify",
+      "name": "Notify",
+      "size": 1,
+      "unit": "GB00425020_I4",
+      "va": 4345888
+    },
+    {
+      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "file_offset": 150404,
+      "indexed_bytes": 1,
+      "instructions": 1,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "compiled_va": 4284208,
+        "instruction_sizes": [
+          1
+        ],
+        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+        "native_va": 4347780,
+        "patches": [],
+        "schema": 1,
+        "size": 1
+      },
+      "map_symbol": "GB00425784_IDX1.TPersistent.DefineProperties",
+      "name": "DefineProperties",
+      "size": 1,
+      "unit": "GB00425784_IDX1",
+      "va": 4347780
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-301-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies301.dll",
+  "source_directory": "pascal-game-template-bodies-301-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-301-20261123/GB00404574_X2.pas",
+      "sha256": "374156466038aed0fda51d1b5f68c3a216910926023c3d208577eff308525493"
+    },
+    {
+      "path": "pascal-game-template-bodies-301-20261123/GB00425020_I4.pas",
+      "sha256": "9f777454099979ccc322897822f79fb84ab7f38eda6ce2b673cb9f7b2aa40f21"
+    },
+    {
+      "path": "pascal-game-template-bodies-301-20261123/GB00425784_IDX1.pas",
+      "sha256": "a27d8b7702950ac5714ff770df0b081240f0604669846377ab5cf21c0ac82879"
+    },
+    {
+      "path": "pascal-game-template-bodies-301-20261123/GB004260D8_X2.pas",
+      "sha256": "65a09f6936bbaf0465838bba2e9e82731a7f2a25b1f1ac5252ea6e1acf6ba5a9"
+    },
+    {
+      "path": "pascal-game-template-bodies-301-20261123/GameTemplateBodies301.dpr",
+      "sha256": "786917870a1a134fc876c1e1c37bac182f70b174cb756a38a38fa20b1644099c"
+    }
+  ]
+}

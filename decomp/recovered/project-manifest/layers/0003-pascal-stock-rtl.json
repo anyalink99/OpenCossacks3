@@ -9,84 +9,6 @@
   "entry_point": "LibraryProbe.dpr",
   "functions": [
     {
-      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "file_offset": 152792,
-      "instructions": 1,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "compiled_va": 4280156,
-        "instruction_sizes": [
-          1
-        ],
-        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "native_va": 4350168,
-        "patches": [],
-        "schema": 1,
-        "size": 1
-      },
-      "map_symbol": "Classes.TCollection.Update",
-      "name": "Classes.TCollection.Update",
-      "origin": "stock_dcu",
-      "size": 1,
-      "unit": "Classes",
-      "va": 4350168
-    },
-    {
-      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "file_offset": 148512,
-      "instructions": 1,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "compiled_va": 4278236,
-        "instruction_sizes": [
-          1
-        ],
-        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "native_va": 4345888,
-        "patches": [],
-        "schema": 1,
-        "size": 1
-      },
-      "map_symbol": "Classes.TList.Notify",
-      "name": "Classes.TList.Notify",
-      "origin": "stock_dcu",
-      "size": 1,
-      "unit": "Classes",
-      "va": 4345888
-    },
-    {
-      "baseline_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-      "file_offset": 150404,
-      "instructions": 1,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "compiled_va": 4278760,
-        "instruction_sizes": [
-          1
-        ],
-        "native_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
-        "native_va": 4347780,
-        "patches": [],
-        "schema": 1,
-        "size": 1
-      },
-      "map_symbol": "Classes.TPersistent.DefineProperties",
-      "name": "Classes.TPersistent.DefineProperties",
-      "origin": "stock_dcu",
-      "size": 1,
-      "unit": "Classes",
-      "va": 4347780
-    },
-    {
       "baseline_sha256": "3b7551421d570e4fa571bbf79476b862ad1f39e714f04a68a792c18b8c7020cb",
       "file_offset": 19144,
       "instructions": 30,
@@ -232,51 +154,6 @@
       "size": 68,
       "unit": "System",
       "va": 4216520
-    },
-    {
-      "baseline_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
-      "file_offset": 14708,
-      "instructions": 6,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
-        "compiled_va": 4206320,
-        "instruction_sizes": [
-          2,
-          2,
-          2,
-          2,
-          3,
-          1
-        ],
-        "native_sha256": "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae",
-        "native_va": 4212084,
-        "patches": [
-          {
-            "access_width": 0,
-            "compiled_target": 4206331,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "07",
-            "native_target": 4212095,
-            "offset": 3,
-            "relative": true,
-            "width": 1
-          }
-        ],
-        "schema": 1,
-        "size": 12
-      },
-      "map_symbol": "System.TObject.Free",
-      "name": "System.TObject.Free",
-      "origin": "stock_dcu",
-      "size": 12,
-      "unit": "System",
-      "va": 4212084
     },
     {
       "baseline_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
