@@ -95,6 +95,7 @@ b = b.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}').replace(f'Ga
 (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
 v = (B / 'verify.py').read_text(encoding='utf-8')
 v = re.sub(r'^COUNT, BYTES = \d+, \d+', f'COUNT, BYTES = {count}, {size}', v.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}'), flags=re.M)
+(E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
 if os.environ.get('TOOLCHAIN', 'delphi70') == 'delphi71':
     # Delphi 7.1 Update compiler set (tools/d7_lifter/toolchain71.py) for the round's compile and its installed layer
     def one(text, old, new):
