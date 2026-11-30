@@ -1,0 +1,8645 @@
+{
+  "accepted_count": 2,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [
+    {
+      "binding_profile": "d7-data-refs-v1",
+      "class_name": "EOleException",
+      "compiled_va": 4283372,
+      "kind": "class_ref",
+      "native_va": 6317048,
+      "native_vmt": 6317124,
+      "native_vmt_sha256": "290e89ae0ca3dc1b5e185f681b4ce511b4681262ea39fb94617a05da0e86080c",
+      "profile_rule": "d7-data-refs-v1"
+    },
+    {
+      "binding_profile": "d7-data-refs-v1",
+      "compiled_va": 4289516,
+      "kind": "resstring_import_cell",
+      "native_record": 4328584,
+      "native_va": 9419276,
+      "profile_rule": "d7-data-refs-v1",
+      "texts_sha256": "bc2983453c0504796e258ce86ba6518e3bb3a5d895ac7120008d34344ce17f0c"
+    }
+  ],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 879,
+  "functions": [
+    {
+      "bounds": "d7-except-combo-v1",
+      "code": "558bec83c4f85356578bf98bf28945fc8b5d0833c055683c5a410064ff306489208b45fc8a40292c0172130f843a010000fec80f84c6010000e9e101000084db75148b45fcc64029018b45fc33d289501ce9c901000085f60f84960000008b45fc837844007510b800040000e85712ffff8b55fc89424468000400008b45fc8b4044508bc6e816e6feff5068030400008b45fce854feffff50e872fdffff8bf88b45fc89782c85ff0f94c083e07fba6c5a4100e830feffff8b45fc83c04c8b5514e8a2e1feff8b45fc668b5510668950508b45fc8b550c8950548b45fc8858528b45fcc640290133c05a5959648910e97501000085ff741f8b45fcc64029018bc7e89ae5feff50e8f4fcffff8b55fc89421ce908010000c745f8560400008d45f850b1068b55fc8b45fc66befeffe885d7feff8b45fc8b50048b45fc8b08ff5108837df80074178b0dec734100b201a180564100e86748ffffe88edafeff33c05a5959648910e9fe000000837d140074748b45fc837844007510b800040000e84411ffff8b55fc89424468000400008b45fc8b40445068845a41008b4514e8fde4feff5068030400008b45fce83bfdffff50e861fcffff8bd88b45fc89582c85db0f94c083e07fba905a4100e817fdffff8b45fcc640290233c05a5959648910e9840000008b45fcc6402902668b451050e802fcffff8b55fc6689421aeb208b45fcc640290084db740a8b45fce8defcffffeb0b8b550c8b45fce8d5fcffff8b45fc80782900741a8b451450668b4510508b450c50538bcf8bd68b45fce8befdffff33c05a5959648910eb1de937d8feff8b45fc8b50048b45fc8b08ff5108e8b0d9feffe8ffd9feff5f5e5b59595dc21000",
+      "compiled_sha256": "139f9d688832be6d1ebc52ac376b8eb8f3b6d4a29715bf3b5be3b389b907d1f8",
+      "compiled_va": 4282352,
+      "idr_name": "sub_005AB07C",
+      "indexed_bytes": 597,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        6,
+        2,
+        6,
+        5,
+        2,
+        2,
+        3,
+        4,
+        3,
+        2,
+        3,
+        5,
+        2,
+        6,
+        3,
+        4,
+        2,
+        5,
+        5,
+        3,
+        3,
+        5,
+        3,
+        3,
+        1,
+        2,
+        5,
+        1,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        5,
+        5,
+        3,
+        3,
+        3,
+        5,
+        3,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        2,
+        2,
+        3,
+        4,
+        2,
+        5,
+        1,
+        5,
+        3,
+        3,
+        5,
+        7,
+        3,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        3,
+        3,
+        3,
+        2,
+        3,
+        4,
+        2,
+        6,
+        2,
+        5,
+        5,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        4,
+        2,
+        3,
+        4,
+        2,
+        5,
+        5,
+        3,
+        3,
+        5,
+        3,
+        3,
+        1,
+        5,
+        3,
+        5,
+        1,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        5,
+        5,
+        3,
+        4,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        4,
+        4,
+        1,
+        5,
+        3,
+        4,
+        2,
+        3,
+        4,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        3,
+        5,
+        3,
+        4,
+        2,
+        3,
+        1,
+        4,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        3,
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "GB005AB07C_X2.TCustomWinSocket.AsyncInitSocket",
+      "name": "AsyncInitSocket",
+      "native": "558bec83c4f85356578bf98bf28945fc8b5d0833c05568c8b25a0064ff306489208b45fc8a40292c0172130f843a010000fec80f84c6010000e9e101000084db75148b45fcc64029018b45fc33d289501ce9c901000085f60f84960000008b45fc837844007510b800040000e86b0be6ff8b55fc89424468000400008b45fc8b4044508bc6e8baa7e5ff5068030400008b45fce8f404000050e8de7effff8bf88b45fc89782c85ff0f94c083e07fbaf8b25a00e85cfcffff8b45fc83c04c8b5514e812a3e5ff8b45fc668b5510668950508b45fc8b550c8950548b45fc8858528b45fcc640290133c05a5959648910e97501000085ff741f8b45fcc64029018bc7e83ea7e5ff50e8007effff8b55fc89421ce908010000c745f8560400008d45f850b1068b55fc8b45fc66befeffe8cd95e5ff8b45fc8b50048b45fc8b08ff5108837df80074178b0d0cba8f00b201a1749e5a00e8bb5ce6ffe87a9be5ff33c05a5959648910e9fe000000837d140074748b45fc837844007510b800040000e8580ae6ff8b55fc89424468000400008b45fc8b4044506810b35a008b4514e8a1a6e5ff5068030400008b45fce8db03000050e8cd7dffff8bd88b45fc89582c85db0f94c083e07fba1cb35a00e843fbffff8b45fcc640290233c05a5959648910e9840000008b45fcc6402902668b451050e80e7dffff8b55fc6689421aeb208b45fcc640290084db740a8b45fce80e030000eb0b8b550c8b45fce8810200008b45fc80782900741a8b451450668b4510508b450c50538bcf8bd68b45fce8befdffff33c05a5959648910eb1de99b97e5ff8b45fc8b50048b45fc8b08ff5108e89c9ae5ffe8eb9ae5ff5f5e5b59595dc21000",
+      "native_chunks": [
+        {
+          "end": 5944046,
+          "start": 5943420
+        }
+      ],
+      "native_sha256": "65218542291a426e983965678c13deaf65b124ad4e46918a47d8ce9d0f9984c8",
+      "outside_index_bytes": 29,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4282940,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "c8b25a00",
+          "native_target": 5944008,
+          "offset": 23,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282414,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 5943482,
+          "offset": 42,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282715,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3a010000",
+          "native_target": 5943783,
+          "offset": 45,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282863,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c6010000",
+          "native_target": 5943931,
+          "offset": 53,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282895,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e1010000",
+          "native_target": 5943963,
+          "offset": 58,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282438,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 5943506,
+          "offset": 65,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282895,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c9010000",
+          "native_target": 5943963,
+          "offset": 82,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282596,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "96000000",
+          "native_target": 5943664,
+          "offset": 90,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282471,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 5943539,
+          "offset": 102,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4221624,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6b0be6ff",
+          "native_target": 4242520,
+          "offset": 109,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210320,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "baa7e5ff",
+          "native_target": 4217024,
+          "offset": 134,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282076,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f4040000",
+          "native_target": 5944840,
+          "offset": 148,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4281856,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "de7effff",
+          "native_target": 5910520,
+          "offset": 154,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282988,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "f8b25a00",
+          "native_target": 5944056,
+          "offset": 175,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282072,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5cfcffff",
+          "native_target": 5942672,
+          "offset": 180,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209240,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12a3e5ff",
+          "native_target": 4215892,
+          "offset": 194,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282969,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "75010000",
+          "native_target": 5944037,
+          "offset": 240,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282631,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1f",
+          "native_target": 5943699,
+          "offset": 247,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210320,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3ea7e5ff",
+          "native_target": 4217024,
+          "offset": 258,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4281840,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "007effff",
+          "native_target": 5910408,
+          "offset": 264,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282895,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08010000",
+          "native_target": 5943963,
+          "offset": 275,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206760,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cd95e5ff",
+          "native_target": 4212604,
+          "offset": 303,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282702,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17",
+          "native_target": 5943770,
+          "offset": 326,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4289516,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "0cba8f00",
+          "native_target": 9419276,
+          "offset": 329,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4281984,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "749e5a00",
+          "native_target": 5938804,
+          "offset": 336,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4235696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "bb5ce6ff",
+          "native_target": 4263568,
+          "offset": 341,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7a9be5ff",
+          "native_target": 4214100,
+          "offset": 346,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282969,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fe000000",
+          "native_target": 5944037,
+          "offset": 359,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282837,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "74",
+          "native_target": 5943905,
+          "offset": 368,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282746,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 5943814,
+          "offset": 377,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4221624,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "580ae6ff",
+          "native_target": 4242520,
+          "offset": 384,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4283012,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "10b35a00",
+          "native_target": 5944080,
+          "offset": 407,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210320,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a1a6e5ff",
+          "native_target": 4217024,
+          "offset": 415,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282076,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "db030000",
+          "native_target": 5944840,
+          "offset": 429,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4281864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cd7dffff",
+          "native_target": 5910528,
+          "offset": 435,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4283024,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "1cb35a00",
+          "native_target": 5944092,
+          "offset": 456,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282072,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "43fbffff",
+          "native_target": 5942672,
+          "offset": 461,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282969,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "84000000",
+          "native_target": 5944037,
+          "offset": 481,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4281832,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e7dffff",
+          "native_target": 5910400,
+          "offset": 498,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282895,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "20",
+          "native_target": 5943963,
+          "offset": 510,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282884,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 5943952,
+          "offset": 521,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282080,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e030000",
+          "native_target": 5944732,
+          "offset": 526,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282895,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 5943963,
+          "offset": 531,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282084,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "81020000",
+          "native_target": 5944604,
+          "offset": 539,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282930,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "native_target": 5943998,
+          "offset": 551,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282352,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "befdffff",
+          "native_target": 5943420,
+          "offset": 574,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4282969,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1d",
+          "native_target": 5944037,
+          "offset": 587,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207224,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9b97e5ff",
+          "native_target": 4213352,
+          "offset": 589,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9c9ae5ff",
+          "native_target": 4214140,
+          "offset": 608,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207704,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "eb9ae5ff",
+          "native_target": 4214224,
+          "offset": 613,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "receipt": {
+        "cfg_profile": "d7-except-combo-v1",
+        "compiled_graph": {
+          "alternate_unlinks": [
+            [
+              236,
+              19,
+              617
+            ],
+            [
+              355,
+              19,
+              617
+            ],
+            [
+              477,
+              19,
+              617
+            ]
+          ],
+          "branch_tables": [],
+          "combo": {
+            "ctor_pops": [],
+            "dead_unlinks": [],
+            "noreturn_jumps": [],
+            "recursive_calls": [
+              573
+            ]
+          },
+          "completions": [
+            [
+              607,
+              "raise"
+            ],
+            [
+              612,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              7,
+              "fallthrough"
+            ],
+            [
+              7,
+              8,
+              "fallthrough"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              11,
+              "fallthrough"
+            ],
+            [
+              11,
+              13,
+              "fallthrough"
+            ],
+            [
+              13,
+              16,
+              "fallthrough"
+            ],
+            [
+              16,
+              19,
+              "fallthrough"
+            ],
+            [
+              19,
+              21,
+              "fallthrough"
+            ],
+            [
+              19,
+              588,
+              "registered_exception"
+            ],
+            [
+              21,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              33,
+              "fallthrough"
+            ],
+            [
+              33,
+              36,
+              "fallthrough"
+            ],
+            [
+              36,
+              39,
+              "fallthrough"
+            ],
+            [
+              39,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              43,
+              "fallthrough"
+            ],
+            [
+              41,
+              62,
+              "direct"
+            ],
+            [
+              43,
+              49,
+              "fallthrough"
+            ],
+            [
+              43,
+              363,
+              "direct"
+            ],
+            [
+              49,
+              51,
+              "fallthrough"
+            ],
+            [
+              51,
+              57,
+              "fallthrough"
+            ],
+            [
+              51,
+              511,
+              "direct"
+            ],
+            [
+              57,
+              543,
+              "direct"
+            ],
+            [
+              62,
+              64,
+              "fallthrough"
+            ],
+            [
+              64,
+              66,
+              "fallthrough"
+            ],
+            [
+              64,
+              86,
+              "direct"
+            ],
+            [
+              66,
+              69,
+              "fallthrough"
+            ],
+            [
+              69,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              78,
+              "fallthrough"
+            ],
+            [
+              78,
+              81,
+              "fallthrough"
+            ],
+            [
+              81,
+              543,
+              "direct"
+            ],
+            [
+              86,
+              88,
+              "fallthrough"
+            ],
+            [
+              88,
+              94,
+              "fallthrough"
+            ],
+            [
+              88,
+              244,
+              "direct"
+            ],
+            [
+              94,
+              97,
+              "fallthrough"
+            ],
+            [
+              97,
+              101,
+              "fallthrough"
+            ],
+            [
+              101,
+              103,
+              "fallthrough"
+            ],
+            [
+              101,
+              119,
+              "direct"
+            ],
+            [
+              103,
+              108,
+              "fallthrough"
+            ],
+            [
+              108,
+              113,
+              "fallthrough"
+            ],
+            [
+              113,
+              116,
+              "fallthrough"
+            ],
+            [
+              116,
+              119,
+              "fallthrough"
+            ],
+            [
+              119,
+              124,
+              "fallthrough"
+            ],
+            [
+              124,
+              127,
+              "fallthrough"
+            ],
+            [
+              127,
+              130,
+              "fallthrough"
+            ],
+            [
+              130,
+              131,
+              "fallthrough"
+            ],
+            [
+              131,
+              133,
+              "fallthrough"
+            ],
+            [
+              133,
+              138,
+              "fallthrough"
+            ],
+            [
+              138,
+              139,
+              "fallthrough"
+            ],
+            [
+              139,
+              144,
+              "fallthrough"
+            ],
+            [
+              144,
+              147,
+              "fallthrough"
+            ],
+            [
+              147,
+              152,
+              "fallthrough"
+            ],
+            [
+              152,
+              153,
+              "fallthrough"
+            ],
+            [
+              153,
+              158,
+              "fallthrough"
+            ],
+            [
+              158,
+              160,
+              "fallthrough"
+            ],
+            [
+              160,
+              163,
+              "fallthrough"
+            ],
+            [
+              163,
+              166,
+              "fallthrough"
+            ],
+            [
+              166,
+              168,
+              "fallthrough"
+            ],
+            [
+              168,
+              171,
+              "fallthrough"
+            ],
+            [
+              171,
+              174,
+              "fallthrough"
+            ],
+            [
+              174,
+              179,
+              "fallthrough"
+            ],
+            [
+              179,
+              184,
+              "fallthrough"
+            ],
+            [
+              184,
+              187,
+              "fallthrough"
+            ],
+            [
+              187,
+              190,
+              "fallthrough"
+            ],
+            [
+              190,
+              193,
+              "fallthrough"
+            ],
+            [
+              193,
+              198,
+              "fallthrough"
+            ],
+            [
+              198,
+              201,
+              "fallthrough"
+            ],
+            [
+              201,
+              205,
+              "fallthrough"
+            ],
+            [
+              205,
+              209,
+              "fallthrough"
+            ],
+            [
+              209,
+              212,
+              "fallthrough"
+            ],
+            [
+              212,
+              215,
+              "fallthrough"
+            ],
+            [
+              215,
+              218,
+              "fallthrough"
+            ],
+            [
+              218,
+              221,
+              "fallthrough"
+            ],
+            [
+              221,
+              224,
+              "fallthrough"
+            ],
+            [
+              224,
+              227,
+              "fallthrough"
+            ],
+            [
+              227,
+              231,
+              "fallthrough"
+            ],
+            [
+              231,
+              233,
+              "fallthrough"
+            ],
+            [
+              233,
+              234,
+              "fallthrough"
+            ],
+            [
+              234,
+              235,
+              "fallthrough"
+            ],
+            [
+              235,
+              236,
+              "fallthrough"
+            ],
+            [
+              236,
+              239,
+              "fallthrough"
+            ],
+            [
+              239,
+              617,
+              "direct"
+            ],
+            [
+              244,
+              246,
+              "fallthrough"
+            ],
+            [
+              246,
+              248,
+              "fallthrough"
+            ],
+            [
+              246,
+              279,
+              "direct"
+            ],
+            [
+              248,
+              251,
+              "fallthrough"
+            ],
+            [
+              251,
+              255,
+              "fallthrough"
+            ],
+            [
+              255,
+              257,
+              "fallthrough"
+            ],
+            [
+              257,
+              262,
+              "fallthrough"
+            ],
+            [
+              262,
+              263,
+              "fallthrough"
+            ],
+            [
+              263,
+              268,
+              "fallthrough"
+            ],
+            [
+              268,
+              271,
+              "fallthrough"
+            ],
+            [
+              271,
+              274,
+              "fallthrough"
+            ],
+            [
+              274,
+              543,
+              "direct"
+            ],
+            [
+              279,
+              286,
+              "fallthrough"
+            ],
+            [
+              286,
+              289,
+              "fallthrough"
+            ],
+            [
+              289,
+              290,
+              "fallthrough"
+            ],
+            [
+              290,
+              292,
+              "fallthrough"
+            ],
+            [
+              292,
+              295,
+              "fallthrough"
+            ],
+            [
+              295,
+              298,
+              "fallthrough"
+            ],
+            [
+              298,
+              302,
+              "fallthrough"
+            ],
+            [
+              302,
+              307,
+              "fallthrough"
+            ],
+            [
+              307,
+              310,
+              "fallthrough"
+            ],
+            [
+              310,
+              313,
+              "fallthrough"
+            ],
+            [
+              313,
+              316,
+              "fallthrough"
+            ],
+            [
+              316,
+              318,
+              "fallthrough"
+            ],
+            [
+              318,
+              321,
+              "fallthrough"
+            ],
+            [
+              321,
+              325,
+              "fallthrough"
+            ],
+            [
+              325,
+              327,
+              "fallthrough"
+            ],
+            [
+              325,
+              350,
+              "direct"
+            ],
+            [
+              327,
+              333,
+              "fallthrough"
+            ],
+            [
+              333,
+              335,
+              "fallthrough"
+            ],
+            [
+              335,
+              340,
+              "fallthrough"
+            ],
+            [
+              340,
+              345,
+              "fallthrough"
+            ],
+            [
+              345,
+              350,
+              "fallthrough"
+            ],
+            [
+              350,
+              352,
+              "fallthrough"
+            ],
+            [
+              352,
+              353,
+              "fallthrough"
+            ],
+            [
+              353,
+              354,
+              "fallthrough"
+            ],
+            [
+              354,
+              355,
+              "fallthrough"
+            ],
+            [
+              355,
+              358,
+              "fallthrough"
+            ],
+            [
+              358,
+              617,
+              "direct"
+            ],
+            [
+              363,
+              367,
+              "fallthrough"
+            ],
+            [
+              367,
+              369,
+              "fallthrough"
+            ],
+            [
+              367,
+              485,
+              "direct"
+            ],
+            [
+              369,
+              372,
+              "fallthrough"
+            ],
+            [
+              372,
+              376,
+              "fallthrough"
+            ],
+            [
+              376,
+              378,
+              "fallthrough"
+            ],
+            [
+              376,
+              394,
+              "direct"
+            ],
+            [
+              378,
+              383,
+              "fallthrough"
+            ],
+            [
+              383,
+              388,
+              "fallthrough"
+            ],
+            [
+              388,
+              391,
+              "fallthrough"
+            ],
+            [
+              391,
+              394,
+              "fallthrough"
+            ],
+            [
+              394,
+              399,
+              "fallthrough"
+            ],
+            [
+              399,
+              402,
+              "fallthrough"
+            ],
+            [
+              402,
+              405,
+              "fallthrough"
+            ],
+            [
+              405,
+              406,
+              "fallthrough"
+            ],
+            [
+              406,
+              411,
+              "fallthrough"
+            ],
+            [
+              411,
+              414,
+              "fallthrough"
+            ],
+            [
+              414,
+              419,
+              "fallthrough"
+            ],
+            [
+              419,
+              420,
+              "fallthrough"
+            ],
+            [
+              420,
+              425,
+              "fallthrough"
+            ],
+            [
+              425,
+              428,
+              "fallthrough"
+            ],
+            [
+              428,
+              433,
+              "fallthrough"
+            ],
+            [
+              433,
+              434,
+              "fallthrough"
+            ],
+            [
+              434,
+              439,
+              "fallthrough"
+            ],
+            [
+              439,
+              441,
+              "fallthrough"
+            ],
+            [
+              441,
+              444,
+              "fallthrough"
+            ],
+            [
+              444,
+              447,
+              "fallthrough"
+            ],
+            [
+              447,
+              449,
+              "fallthrough"
+            ],
+            [
+              449,
+              452,
+              "fallthrough"
+            ],
+            [
+              452,
+              455,
+              "fallthrough"
+            ],
+            [
+              455,
+              460,
+              "fallthrough"
+            ],
+            [
+              460,
+              465,
+              "fallthrough"
+            ],
+            [
+              465,
+              468,
+              "fallthrough"
+            ],
+            [
+              468,
+              472,
+              "fallthrough"
+            ],
+            [
+              472,
+              474,
+              "fallthrough"
+            ],
+            [
+              474,
+              475,
+              "fallthrough"
+            ],
+            [
+              475,
+              476,
+              "fallthrough"
+            ],
+            [
+              476,
+              477,
+              "fallthrough"
+            ],
+            [
+              477,
+              480,
+              "fallthrough"
+            ],
+            [
+              480,
+              617,
+              "direct"
+            ],
+            [
+              485,
+              488,
+              "fallthrough"
+            ],
+            [
+              488,
+              492,
+              "fallthrough"
+            ],
+            [
+              492,
+              496,
+              "fallthrough"
+            ],
+            [
+              496,
+              497,
+              "fallthrough"
+            ],
+            [
+              497,
+              502,
+              "fallthrough"
+            ],
+            [
+              502,
+              505,
+              "fallthrough"
+            ],
+            [
+              505,
+              509,
+              "fallthrough"
+            ],
+            [
+              509,
+              543,
+              "direct"
+            ],
+            [
+              511,
+              514,
+              "fallthrough"
+            ],
+            [
+              514,
+              518,
+              "fallthrough"
+            ],
+            [
+              518,
+              520,
+              "fallthrough"
+            ],
+            [
+              520,
+              522,
+              "fallthrough"
+            ],
+            [
+              520,
+              532,
+              "direct"
+            ],
+            [
+              522,
+              525,
+              "fallthrough"
+            ],
+            [
+              525,
+              530,
+              "fallthrough"
+            ],
+            [
+              530,
+              543,
+              "direct"
+            ],
+            [
+              532,
+              535,
+              "fallthrough"
+            ],
+            [
+              535,
+              538,
+              "fallthrough"
+            ],
+            [
+              538,
+              543,
+              "fallthrough"
+            ],
+            [
+              543,
+              546,
+              "fallthrough"
+            ],
+            [
+              546,
+              550,
+              "fallthrough"
+            ],
+            [
+              550,
+              552,
+              "fallthrough"
+            ],
+            [
+              550,
+              578,
+              "direct"
+            ],
+            [
+              552,
+              555,
+              "fallthrough"
+            ],
+            [
+              555,
+              556,
+              "fallthrough"
+            ],
+            [
+              556,
+              560,
+              "fallthrough"
+            ],
+            [
+              560,
+              561,
+              "fallthrough"
+            ],
+            [
+              561,
+              564,
+              "fallthrough"
+            ],
+            [
+              564,
+              565,
+              "fallthrough"
+            ],
+            [
+              565,
+              566,
+              "fallthrough"
+            ],
+            [
+              566,
+              568,
+              "fallthrough"
+            ],
+            [
+              568,
+              570,
+              "fallthrough"
+            ],
+            [
+              570,
+              573,
+              "fallthrough"
+            ],
+            [
+              573,
+              578,
+              "fallthrough"
+            ],
+            [
+              578,
+              580,
+              "fallthrough"
+            ],
+            [
+              580,
+              581,
+              "fallthrough"
+            ],
+            [
+              581,
+              582,
+              "fallthrough"
+            ],
+            [
+              582,
+              583,
+              "fallthrough"
+            ],
+            [
+              583,
+              586,
+              "fallthrough"
+            ],
+            [
+              586,
+              617,
+              "direct"
+            ],
+            [
+              588,
+              593,
+              "runtime_dispatch"
+            ],
+            [
+              593,
+              596,
+              "fallthrough"
+            ],
+            [
+              596,
+              599,
+              "fallthrough"
+            ],
+            [
+              599,
+              602,
+              "fallthrough"
+            ],
+            [
+              602,
+              604,
+              "fallthrough"
+            ],
+            [
+              604,
+              607,
+              "fallthrough"
+            ],
+            [
+              607,
+              612,
+              "fallthrough"
+            ],
+            [
+              612,
+              617,
+              "fallthrough"
+            ],
+            [
+              617,
+              618,
+              "fallthrough"
+            ],
+            [
+              618,
+              619,
+              "fallthrough"
+            ],
+            [
+              619,
+              620,
+              "fallthrough"
+            ],
+            [
+              620,
+              621,
+              "fallthrough"
+            ],
+            [
+              621,
+              622,
+              "fallthrough"
+            ],
+            [
+              622,
+              623,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              30,
+              [],
+              null,
+              []
+            ],
+            [
+              236,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              355,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              477,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              583,
+              [],
+              null,
+              [
+                19
+              ]
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                593
+              ],
+              "handler": 588,
+              "registration": 19,
+              "resume": 617,
+              "role": "any",
+              "unlink": 578
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              33,
+              3
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              6
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              51,
+              6
+            ],
+            [
+              57,
+              5
+            ],
+            [
+              62,
+              2
+            ],
+            [
+              64,
+              2
+            ],
+            [
+              66,
+              3
+            ],
+            [
+              69,
+              4
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              76,
+              2
+            ],
+            [
+              78,
+              3
+            ],
+            [
+              81,
+              5
+            ],
+            [
+              86,
+              2
+            ],
+            [
+              88,
+              6
+            ],
+            [
+              94,
+              3
+            ],
+            [
+              97,
+              4
+            ],
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              5
+            ],
+            [
+              108,
+              5
+            ],
+            [
+              113,
+              3
+            ],
+            [
+              116,
+              3
+            ],
+            [
+              119,
+              5
+            ],
+            [
+              124,
+              3
+            ],
+            [
+              127,
+              3
+            ],
+            [
+              130,
+              1
+            ],
+            [
+              131,
+              2
+            ],
+            [
+              133,
+              5
+            ],
+            [
+              138,
+              1
+            ],
+            [
+              139,
+              5
+            ],
+            [
+              144,
+              3
+            ],
+            [
+              147,
+              5
+            ],
+            [
+              152,
+              1
+            ],
+            [
+              153,
+              5
+            ],
+            [
+              158,
+              2
+            ],
+            [
+              160,
+              3
+            ],
+            [
+              163,
+              3
+            ],
+            [
+              166,
+              2
+            ],
+            [
+              168,
+              3
+            ],
+            [
+              171,
+              3
+            ],
+            [
+              174,
+              5
+            ],
+            [
+              179,
+              5
+            ],
+            [
+              184,
+              3
+            ],
+            [
+              187,
+              3
+            ],
+            [
+              190,
+              3
+            ],
+            [
+              193,
+              5
+            ],
+            [
+              198,
+              3
+            ],
+            [
+              201,
+              4
+            ],
+            [
+              205,
+              4
+            ],
+            [
+              209,
+              3
+            ],
+            [
+              212,
+              3
+            ],
+            [
+              215,
+              3
+            ],
+            [
+              218,
+              3
+            ],
+            [
+              221,
+              3
+            ],
+            [
+              224,
+              3
+            ],
+            [
+              227,
+              4
+            ],
+            [
+              231,
+              2
+            ],
+            [
+              233,
+              1
+            ],
+            [
+              234,
+              1
+            ],
+            [
+              235,
+              1
+            ],
+            [
+              236,
+              3
+            ],
+            [
+              239,
+              5
+            ],
+            [
+              244,
+              2
+            ],
+            [
+              246,
+              2
+            ],
+            [
+              248,
+              3
+            ],
+            [
+              251,
+              4
+            ],
+            [
+              255,
+              2
+            ],
+            [
+              257,
+              5
+            ],
+            [
+              262,
+              1
+            ],
+            [
+              263,
+              5
+            ],
+            [
+              268,
+              3
+            ],
+            [
+              271,
+              3
+            ],
+            [
+              274,
+              5
+            ],
+            [
+              279,
+              7
+            ],
+            [
+              286,
+              3
+            ],
+            [
+              289,
+              1
+            ],
+            [
+              290,
+              2
+            ],
+            [
+              292,
+              3
+            ],
+            [
+              295,
+              3
+            ],
+            [
+              298,
+              4
+            ],
+            [
+              302,
+              5
+            ],
+            [
+              307,
+              3
+            ],
+            [
+              310,
+              3
+            ],
+            [
+              313,
+              3
+            ],
+            [
+              316,
+              2
+            ],
+            [
+              318,
+              3
+            ],
+            [
+              321,
+              4
+            ],
+            [
+              325,
+              2
+            ],
+            [
+              327,
+              6
+            ],
+            [
+              333,
+              2
+            ],
+            [
+              335,
+              5
+            ],
+            [
+              340,
+              5
+            ],
+            [
+              345,
+              5
+            ],
+            [
+              350,
+              2
+            ],
+            [
+              352,
+              1
+            ],
+            [
+              353,
+              1
+            ],
+            [
+              354,
+              1
+            ],
+            [
+              355,
+              3
+            ],
+            [
+              358,
+              5
+            ],
+            [
+              363,
+              4
+            ],
+            [
+              367,
+              2
+            ],
+            [
+              369,
+              3
+            ],
+            [
+              372,
+              4
+            ],
+            [
+              376,
+              2
+            ],
+            [
+              378,
+              5
+            ],
+            [
+              383,
+              5
+            ],
+            [
+              388,
+              3
+            ],
+            [
+              391,
+              3
+            ],
+            [
+              394,
+              5
+            ],
+            [
+              399,
+              3
+            ],
+            [
+              402,
+              3
+            ],
+            [
+              405,
+              1
+            ],
+            [
+              406,
+              5
+            ],
+            [
+              411,
+              3
+            ],
+            [
+              414,
+              5
+            ],
+            [
+              419,
+              1
+            ],
+            [
+              420,
+              5
+            ],
+            [
+              425,
+              3
+            ],
+            [
+              428,
+              5
+            ],
+            [
+              433,
+              1
+            ],
+            [
+              434,
+              5
+            ],
+            [
+              439,
+              2
+            ],
+            [
+              441,
+              3
+            ],
+            [
+              444,
+              3
+            ],
+            [
+              447,
+              2
+            ],
+            [
+              449,
+              3
+            ],
+            [
+              452,
+              3
+            ],
+            [
+              455,
+              5
+            ],
+            [
+              460,
+              5
+            ],
+            [
+              465,
+              3
+            ],
+            [
+              468,
+              4
+            ],
+            [
+              472,
+              2
+            ],
+            [
+              474,
+              1
+            ],
+            [
+              475,
+              1
+            ],
+            [
+              476,
+              1
+            ],
+            [
+              477,
+              3
+            ],
+            [
+              480,
+              5
+            ],
+            [
+              485,
+              3
+            ],
+            [
+              488,
+              4
+            ],
+            [
+              492,
+              4
+            ],
+            [
+              496,
+              1
+            ],
+            [
+              497,
+              5
+            ],
+            [
+              502,
+              3
+            ],
+            [
+              505,
+              4
+            ],
+            [
+              509,
+              2
+            ],
+            [
+              511,
+              3
+            ],
+            [
+              514,
+              4
+            ],
+            [
+              518,
+              2
+            ],
+            [
+              520,
+              2
+            ],
+            [
+              522,
+              3
+            ],
+            [
+              525,
+              5
+            ],
+            [
+              530,
+              2
+            ],
+            [
+              532,
+              3
+            ],
+            [
+              535,
+              3
+            ],
+            [
+              538,
+              5
+            ],
+            [
+              543,
+              3
+            ],
+            [
+              546,
+              4
+            ],
+            [
+              550,
+              2
+            ],
+            [
+              552,
+              3
+            ],
+            [
+              555,
+              1
+            ],
+            [
+              556,
+              4
+            ],
+            [
+              560,
+              1
+            ],
+            [
+              561,
+              3
+            ],
+            [
+              564,
+              1
+            ],
+            [
+              565,
+              1
+            ],
+            [
+              566,
+              2
+            ],
+            [
+              568,
+              2
+            ],
+            [
+              570,
+              3
+            ],
+            [
+              573,
+              5
+            ],
+            [
+              578,
+              2
+            ],
+            [
+              580,
+              1
+            ],
+            [
+              581,
+              1
+            ],
+            [
+              582,
+              1
+            ],
+            [
+              583,
+              3
+            ],
+            [
+              586,
+              2
+            ],
+            [
+              588,
+              5
+            ],
+            [
+              593,
+              3
+            ],
+            [
+              596,
+              3
+            ],
+            [
+              599,
+              3
+            ],
+            [
+              602,
+              2
+            ],
+            [
+              604,
+              3
+            ],
+            [
+              607,
+              5
+            ],
+            [
+              612,
+              5
+            ],
+            [
+              617,
+              1
+            ],
+            [
+              618,
+              1
+            ],
+            [
+              619,
+              1
+            ],
+            [
+              620,
+              1
+            ],
+            [
+              621,
+              1
+            ],
+            [
+              622,
+              1
+            ],
+            [
+              623,
+              3
+            ]
+          ],
+          "size": 626,
+          "tables": []
+        },
+        "compiled_runtimes": {
+          "after_construction": 4206952,
+          "any": 4207224,
+          "class_create": 4206864,
+          "done": 4207704,
+          "exit_finally": 4207752,
+          "finally": 4207524,
+          "raise": 4207620,
+          "raise_except": 4207580
+        },
+        "compiled_sha256": "139f9d688832be6d1ebc52ac376b8eb8f3b6d4a29715bf3b5be3b389b907d1f8",
+        "compiled_va": 4282352,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          6,
+          2,
+          6,
+          5,
+          2,
+          2,
+          3,
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          6,
+          3,
+          4,
+          2,
+          5,
+          5,
+          3,
+          3,
+          5,
+          3,
+          3,
+          1,
+          2,
+          5,
+          1,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          5,
+          5,
+          3,
+          3,
+          3,
+          5,
+          3,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          2,
+          2,
+          3,
+          4,
+          2,
+          5,
+          1,
+          5,
+          3,
+          3,
+          5,
+          7,
+          3,
+          1,
+          2,
+          3,
+          3,
+          4,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          4,
+          2,
+          6,
+          2,
+          5,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          4,
+          2,
+          3,
+          4,
+          2,
+          5,
+          5,
+          3,
+          3,
+          5,
+          3,
+          3,
+          1,
+          5,
+          3,
+          5,
+          1,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          5,
+          5,
+          3,
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          4,
+          4,
+          1,
+          5,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          2,
+          3,
+          5,
+          2,
+          3,
+          3,
+          5,
+          3,
+          4,
+          2,
+          3,
+          1,
+          4,
+          1,
+          3,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_graph": {
+          "alternate_unlinks": [
+            [
+              236,
+              19,
+              617
+            ],
+            [
+              355,
+              19,
+              617
+            ],
+            [
+              477,
+              19,
+              617
+            ]
+          ],
+          "branch_tables": [],
+          "combo": {
+            "ctor_pops": [],
+            "dead_unlinks": [],
+            "noreturn_jumps": [],
+            "recursive_calls": [
+              573
+            ]
+          },
+          "completions": [
+            [
+              607,
+              "raise"
+            ],
+            [
+              612,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              7,
+              "fallthrough"
+            ],
+            [
+              7,
+              8,
+              "fallthrough"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              11,
+              "fallthrough"
+            ],
+            [
+              11,
+              13,
+              "fallthrough"
+            ],
+            [
+              13,
+              16,
+              "fallthrough"
+            ],
+            [
+              16,
+              19,
+              "fallthrough"
+            ],
+            [
+              19,
+              21,
+              "fallthrough"
+            ],
+            [
+              19,
+              588,
+              "registered_exception"
+            ],
+            [
+              21,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              33,
+              "fallthrough"
+            ],
+            [
+              33,
+              36,
+              "fallthrough"
+            ],
+            [
+              36,
+              39,
+              "fallthrough"
+            ],
+            [
+              39,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              43,
+              "fallthrough"
+            ],
+            [
+              41,
+              62,
+              "direct"
+            ],
+            [
+              43,
+              49,
+              "fallthrough"
+            ],
+            [
+              43,
+              363,
+              "direct"
+            ],
+            [
+              49,
+              51,
+              "fallthrough"
+            ],
+            [
+              51,
+              57,
+              "fallthrough"
+            ],
+            [
+              51,
+              511,
+              "direct"
+            ],
+            [
+              57,
+              543,
+              "direct"
+            ],
+            [
+              62,
+              64,
+              "fallthrough"
+            ],
+            [
+              64,
+              66,
+              "fallthrough"
+            ],
+            [
+              64,
+              86,
+              "direct"
+            ],
+            [
+              66,
+              69,
+              "fallthrough"
+            ],
+            [
+              69,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              78,
+              "fallthrough"
+            ],
+            [
+              78,
+              81,
+              "fallthrough"
+            ],
+            [
+              81,
+              543,
+              "direct"
+            ],
+            [
+              86,
+              88,
+              "fallthrough"
+            ],
+            [
+              88,
+              94,
+              "fallthrough"
+            ],
+            [
+              88,
+              244,
+              "direct"
+            ],
+            [
+              94,
+              97,
+              "fallthrough"
+            ],
+            [
+              97,
+              101,
+              "fallthrough"
+            ],
+            [
+              101,
+              103,
+              "fallthrough"
+            ],
+            [
+              101,
+              119,
+              "direct"
+            ],
+            [
+              103,
+              108,
+              "fallthrough"
+            ],
+            [
+              108,
+              113,
+              "fallthrough"
+            ],
+            [
+              113,
+              116,
+              "fallthrough"
+            ],
+            [
+              116,
+              119,
+              "fallthrough"
+            ],
+            [
+              119,
+              124,
+              "fallthrough"
+            ],
+            [
+              124,
+              127,
+              "fallthrough"
+            ],
+            [
+              127,
+              130,
+              "fallthrough"
+            ],
+            [
+              130,
+              131,
+              "fallthrough"
+            ],
+            [
+              131,
+              133,
+              "fallthrough"
+            ],
+            [
+              133,
+              138,
+              "fallthrough"
+            ],
+            [
+              138,
+              139,
+              "fallthrough"
+            ],
+            [
+              139,
+              144,
+              "fallthrough"
+            ],
+            [
+              144,
+              147,
+              "fallthrough"
+            ],
+            [
+              147,
+              152,
+              "fallthrough"
+            ],
+            [
+              152,
+              153,
+              "fallthrough"
+            ],
+            [
+              153,
+              158,
+              "fallthrough"
+            ],
+            [
+              158,
+              160,
+              "fallthrough"
+            ],
+            [
+              160,
+              163,
+              "fallthrough"
+            ],
+            [
+              163,
+              166,
+              "fallthrough"
+            ],
+            [
+              166,
+              168,
+              "fallthrough"
+            ],
+            [
+              168,
+              171,
+              "fallthrough"
+            ],
+            [
+              171,
+              174,
+              "fallthrough"
+            ],
+            [
+              174,
+              179,
+              "fallthrough"
+            ],
+            [
+              179,
+              184,
+              "fallthrough"
+            ],
+            [
+              184,
+              187,
+              "fallthrough"
+            ],
+            [
+              187,
+              190,
+              "fallthrough"
+            ],
+            [
+              190,
+              193,
+              "fallthrough"
+            ],
+            [
+              193,
+              198,
+              "fallthrough"
+            ],
+            [
+              198,
+              201,
+              "fallthrough"
+            ],
+            [
+              201,
+              205,
+              "fallthrough"
+            ],
+            [
+              205,
+              209,
+              "fallthrough"
+            ],
+            [
+              209,
+              212,
+              "fallthrough"
+            ],
+            [
+              212,
+              215,
+              "fallthrough"
+            ],
+            [
+              215,
+              218,
+              "fallthrough"
+            ],
+            [
+              218,
+              221,
+              "fallthrough"
+            ],
+            [
+              221,
+              224,
+              "fallthrough"
+            ],
+            [
+              224,
+              227,
+              "fallthrough"
+            ],
+            [
+              227,
+              231,
+              "fallthrough"
+            ],
+            [
+              231,
+              233,
+              "fallthrough"
+            ],
+            [
+              233,
+              234,
+              "fallthrough"
+            ],
+            [
+              234,
+              235,
+              "fallthrough"
+            ],
+            [
+              235,
+              236,
+              "fallthrough"
+            ],
+            [
+              236,
+              239,
+              "fallthrough"
+            ],
+            [
+              239,
+              617,
+              "direct"
+            ],
+            [
+              244,
+              246,
+              "fallthrough"
+            ],
+            [
+              246,
+              248,
+              "fallthrough"
+            ],
+            [
+              246,
+              279,
+              "direct"
+            ],
+            [
+              248,
+              251,
+              "fallthrough"
+            ],
+            [
+              251,
+              255,
+              "fallthrough"
+            ],
+            [
+              255,
+              257,
+              "fallthrough"
+            ],
+            [
+              257,
+              262,
+              "fallthrough"
+            ],
+            [
+              262,
+              263,
+              "fallthrough"
+            ],
+            [
+              263,
+              268,
+              "fallthrough"
+            ],
+            [
+              268,
+              271,
+              "fallthrough"
+            ],
+            [
+              271,
+              274,
+              "fallthrough"
+            ],
+            [
+              274,
+              543,
+              "direct"
+            ],
+            [
+              279,
+              286,
+              "fallthrough"
+            ],
+            [
+              286,
+              289,
+              "fallthrough"
+            ],
+            [
+              289,
+              290,
+              "fallthrough"
+            ],
+            [
+              290,
+              292,
+              "fallthrough"
+            ],
+            [
+              292,
+              295,
+              "fallthrough"
+            ],
+            [
+              295,
+              298,
+              "fallthrough"
+            ],
+            [
+              298,
+              302,
+              "fallthrough"
+            ],
+            [
+              302,
+              307,
+              "fallthrough"
+            ],
+            [
+              307,
+              310,
+              "fallthrough"
+            ],
+            [
+              310,
+              313,
+              "fallthrough"
+            ],
+            [
+              313,
+              316,
+              "fallthrough"
+            ],
+            [
+              316,
+              318,
+              "fallthrough"
+            ],
+            [
+              318,
+              321,
+              "fallthrough"
+            ],
+            [
+              321,
+              325,
+              "fallthrough"
+            ],
+            [
+              325,
+              327,
+              "fallthrough"
+            ],
+            [
+              325,
+              350,
+              "direct"
+            ],
+            [
+              327,
+              333,
+              "fallthrough"
+            ],
+            [
+              333,
+              335,
+              "fallthrough"
+            ],
+            [
+              335,
+              340,
+              "fallthrough"
+            ],
+            [
+              340,
+              345,
+              "fallthrough"
+            ],
+            [
+              345,
+              350,
+              "fallthrough"
+            ],
+            [
+              350,
+              352,
+              "fallthrough"
+            ],
+            [
+              352,
+              353,
+              "fallthrough"
+            ],
+            [
+              353,
+              354,
+              "fallthrough"
+            ],
+            [
+              354,
+              355,
+              "fallthrough"
+            ],
+            [
+              355,
+              358,
+              "fallthrough"
+            ],
+            [
+              358,
+              617,
+              "direct"
+            ],
+            [
+              363,
+              367,
+              "fallthrough"
+            ],
+            [
+              367,
+              369,
+              "fallthrough"
+            ],
+            [
+              367,
+              485,
+              "direct"
+            ],
+            [
+              369,
+              372,
+              "fallthrough"
+            ],
+            [
+              372,
+              376,
+              "fallthrough"
+            ],
+            [
+              376,
+              378,
+              "fallthrough"
+            ],
+            [
+              376,
+              394,
+              "direct"
+            ],
+            [
+              378,
+              383,
+              "fallthrough"
+            ],
+            [
+              383,
+              388,
+              "fallthrough"
+            ],
+            [
+              388,
+              391,
+              "fallthrough"
+            ],
+            [
+              391,
+              394,
+              "fallthrough"
+            ],
+            [
+              394,
+              399,
+              "fallthrough"
+            ],
+            [
+              399,
+              402,
+              "fallthrough"
+            ],
+            [
+              402,
+              405,
+              "fallthrough"
+            ],
+            [
+              405,
+              406,
+              "fallthrough"
+            ],
+            [
+              406,
+              411,
+              "fallthrough"
+            ],
+            [
+              411,
+              414,
+              "fallthrough"
+            ],
+            [
+              414,
+              419,
+              "fallthrough"
+            ],
+            [
+              419,
+              420,
+              "fallthrough"
+            ],
+            [
+              420,
+              425,
+              "fallthrough"
+            ],
+            [
+              425,
+              428,
+              "fallthrough"
+            ],
+            [
+              428,
+              433,
+              "fallthrough"
+            ],
+            [
+              433,
+              434,
+              "fallthrough"
+            ],
+            [
+              434,
+              439,
+              "fallthrough"
+            ],
+            [
+              439,
+              441,
+              "fallthrough"
+            ],
+            [
+              441,
+              444,
+              "fallthrough"
+            ],
+            [
+              444,
+              447,
+              "fallthrough"
+            ],
+            [
+              447,
+              449,
+              "fallthrough"
+            ],
+            [
+              449,
+              452,
+              "fallthrough"
+            ],
+            [
+              452,
+              455,
+              "fallthrough"
+            ],
+            [
+              455,
+              460,
+              "fallthrough"
+            ],
+            [
+              460,
+              465,
+              "fallthrough"
+            ],
+            [
+              465,
+              468,
+              "fallthrough"
+            ],
+            [
+              468,
+              472,
+              "fallthrough"
+            ],
+            [
+              472,
+              474,
+              "fallthrough"
+            ],
+            [
+              474,
+              475,
+              "fallthrough"
+            ],
+            [
+              475,
+              476,
+              "fallthrough"
+            ],
+            [
+              476,
+              477,
+              "fallthrough"
+            ],
+            [
+              477,
+              480,
+              "fallthrough"
+            ],
+            [
+              480,
+              617,
+              "direct"
+            ],
+            [
+              485,
+              488,
+              "fallthrough"
+            ],
+            [
+              488,
+              492,
+              "fallthrough"
+            ],
+            [
+              492,
+              496,
+              "fallthrough"
+            ],
+            [
+              496,
+              497,
+              "fallthrough"
+            ],
+            [
+              497,
+              502,
+              "fallthrough"
+            ],
+            [
+              502,
+              505,
+              "fallthrough"
+            ],
+            [
+              505,
+              509,
+              "fallthrough"
+            ],
+            [
+              509,
+              543,
+              "direct"
+            ],
+            [
+              511,
+              514,
+              "fallthrough"
+            ],
+            [
+              514,
+              518,
+              "fallthrough"
+            ],
+            [
+              518,
+              520,
+              "fallthrough"
+            ],
+            [
+              520,
+              522,
+              "fallthrough"
+            ],
+            [
+              520,
+              532,
+              "direct"
+            ],
+            [
+              522,
+              525,
+              "fallthrough"
+            ],
+            [
+              525,
+              530,
+              "fallthrough"
+            ],
+            [
+              530,
+              543,
+              "direct"
+            ],
+            [
+              532,
+              535,
+              "fallthrough"
+            ],
+            [
+              535,
+              538,
+              "fallthrough"
+            ],
+            [
+              538,
+              543,
+              "fallthrough"
+            ],
+            [
+              543,
+              546,
+              "fallthrough"
+            ],
+            [
+              546,
+              550,
+              "fallthrough"
+            ],
+            [
+              550,
+              552,
+              "fallthrough"
+            ],
+            [
+              550,
+              578,
+              "direct"
+            ],
+            [
+              552,
+              555,
+              "fallthrough"
+            ],
+            [
+              555,
+              556,
+              "fallthrough"
+            ],
+            [
+              556,
+              560,
+              "fallthrough"
+            ],
+            [
+              560,
+              561,
+              "fallthrough"
+            ],
+            [
+              561,
+              564,
+              "fallthrough"
+            ],
+            [
+              564,
+              565,
+              "fallthrough"
+            ],
+            [
+              565,
+              566,
+              "fallthrough"
+            ],
+            [
+              566,
+              568,
+              "fallthrough"
+            ],
+            [
+              568,
+              570,
+              "fallthrough"
+            ],
+            [
+              570,
+              573,
+              "fallthrough"
+            ],
+            [
+              573,
+              578,
+              "fallthrough"
+            ],
+            [
+              578,
+              580,
+              "fallthrough"
+            ],
+            [
+              580,
+              581,
+              "fallthrough"
+            ],
+            [
+              581,
+              582,
+              "fallthrough"
+            ],
+            [
+              582,
+              583,
+              "fallthrough"
+            ],
+            [
+              583,
+              586,
+              "fallthrough"
+            ],
+            [
+              586,
+              617,
+              "direct"
+            ],
+            [
+              588,
+              593,
+              "runtime_dispatch"
+            ],
+            [
+              593,
+              596,
+              "fallthrough"
+            ],
+            [
+              596,
+              599,
+              "fallthrough"
+            ],
+            [
+              599,
+              602,
+              "fallthrough"
+            ],
+            [
+              602,
+              604,
+              "fallthrough"
+            ],
+            [
+              604,
+              607,
+              "fallthrough"
+            ],
+            [
+              607,
+              612,
+              "fallthrough"
+            ],
+            [
+              612,
+              617,
+              "fallthrough"
+            ],
+            [
+              617,
+              618,
+              "fallthrough"
+            ],
+            [
+              618,
+              619,
+              "fallthrough"
+            ],
+            [
+              619,
+              620,
+              "fallthrough"
+            ],
+            [
+              620,
+              621,
+              "fallthrough"
+            ],
+            [
+              621,
+              622,
+              "fallthrough"
+            ],
+            [
+              622,
+              623,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              30,
+              [],
+              null,
+              []
+            ],
+            [
+              236,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              355,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              477,
+              [],
+              null,
+              [
+                19
+              ]
+            ],
+            [
+              583,
+              [],
+              null,
+              [
+                19
+              ]
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                593
+              ],
+              "handler": 588,
+              "registration": 19,
+              "resume": 617,
+              "role": "any",
+              "unlink": 578
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              33,
+              3
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              6
+            ],
+            [
+              49,
+              2
+            ],
+            [
+              51,
+              6
+            ],
+            [
+              57,
+              5
+            ],
+            [
+              62,
+              2
+            ],
+            [
+              64,
+              2
+            ],
+            [
+              66,
+              3
+            ],
+            [
+              69,
+              4
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              76,
+              2
+            ],
+            [
+              78,
+              3
+            ],
+            [
+              81,
+              5
+            ],
+            [
+              86,
+              2
+            ],
+            [
+              88,
+              6
+            ],
+            [
+              94,
+              3
+            ],
+            [
+              97,
+              4
+            ],
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              5
+            ],
+            [
+              108,
+              5
+            ],
+            [
+              113,
+              3
+            ],
+            [
+              116,
+              3
+            ],
+            [
+              119,
+              5
+            ],
+            [
+              124,
+              3
+            ],
+            [
+              127,
+              3
+            ],
+            [
+              130,
+              1
+            ],
+            [
+              131,
+              2
+            ],
+            [
+              133,
+              5
+            ],
+            [
+              138,
+              1
+            ],
+            [
+              139,
+              5
+            ],
+            [
+              144,
+              3
+            ],
+            [
+              147,
+              5
+            ],
+            [
+              152,
+              1
+            ],
+            [
+              153,
+              5
+            ],
+            [
+              158,
+              2
+            ],
+            [
+              160,
+              3
+            ],
+            [
+              163,
+              3
+            ],
+            [
+              166,
+              2
+            ],
+            [
+              168,
+              3
+            ],
+            [
+              171,
+              3
+            ],
+            [
+              174,
+              5
+            ],
+            [
+              179,
+              5
+            ],
+            [
+              184,
+              3
+            ],
+            [
+              187,
+              3
+            ],
+            [
+              190,
+              3
+            ],
+            [
+              193,
+              5
+            ],
+            [
+              198,
+              3
+            ],
+            [
+              201,
+              4
+            ],
+            [
+              205,
+              4
+            ],
+            [
+              209,
+              3
+            ],
+            [
+              212,
+              3
+            ],
+            [
+              215,
+              3
+            ],
+            [
+              218,
+              3
+            ],
+            [
+              221,
+              3
+            ],
+            [
+              224,
+              3
+            ],
+            [
+              227,
+              4
+            ],
+            [
+              231,
+              2
+            ],
+            [
+              233,
+              1
+            ],
+            [
+              234,
+              1
+            ],
+            [
+              235,
+              1
+            ],
+            [
+              236,
+              3
+            ],
+            [
+              239,
+              5
+            ],
+            [
+              244,
+              2
+            ],
+            [
+              246,
+              2
+            ],
+            [
+              248,
+              3
+            ],
+            [
+              251,
+              4
+            ],
+            [
+              255,
+              2
+            ],
+            [
+              257,
+              5
+            ],
+            [
+              262,
+              1
+            ],
+            [
+              263,
+              5
+            ],
+            [
+              268,
+              3
+            ],
+            [
+              271,
+              3
+            ],
+            [
+              274,
+              5
+            ],
+            [
+              279,
+              7
+            ],
+            [
+              286,
+              3
+            ],
+            [
+              289,
+              1
+            ],
+            [
+              290,
+              2
+            ],
+            [
+              292,
+              3
+            ],
+            [
+              295,
+              3
+            ],
+            [
+              298,
+              4
+            ],
+            [
+              302,
+              5
+            ],
+            [
+              307,
+              3
+            ],
+            [
+              310,
+              3
+            ],
+            [
+              313,
+              3
+            ],
+            [
+              316,
+              2
+            ],
+            [
+              318,
+              3
+            ],
+            [
+              321,
+              4
+            ],
+            [
+              325,
+              2
+            ],
+            [
+              327,
+              6
+            ],
+            [
+              333,
+              2
+            ],
+            [
+              335,
+              5
+            ],
+            [
+              340,
+              5
+            ],
+            [
+              345,
+              5
+            ],
+            [
+              350,
+              2
+            ],
+            [
+              352,
+              1
+            ],
+            [
+              353,
+              1
+            ],
+            [
+              354,
+              1
+            ],
+            [
+              355,
+              3
+            ],
+            [
+              358,
+              5
+            ],
+            [
+              363,
+              4
+            ],
+            [
+              367,
+              2
+            ],
+            [
+              369,
+              3
+            ],
+            [
+              372,
+              4
+            ],
+            [
+              376,
+              2
+            ],
+            [
+              378,
+              5
+            ],
+            [
+              383,
+              5
+            ],
+            [
+              388,
+              3
+            ],
+            [
+              391,
+              3
+            ],
+            [
+              394,
+              5
+            ],
+            [
+              399,
+              3
+            ],
+            [
+              402,
+              3
+            ],
+            [
+              405,
+              1
+            ],
+            [
+              406,
+              5
+            ],
+            [
+              411,
+              3
+            ],
+            [
+              414,
+              5
+            ],
+            [
+              419,
+              1
+            ],
+            [
+              420,
+              5
+            ],
+            [
+              425,
+              3
+            ],
+            [
+              428,
+              5
+            ],
+            [
+              433,
+              1
+            ],
+            [
+              434,
+              5
+            ],
+            [
+              439,
+              2
+            ],
+            [
+              441,
+              3
+            ],
+            [
+              444,
+              3
+            ],
+            [
+              447,
+              2
+            ],
+            [
+              449,
+              3
+            ],
+            [
+              452,
+              3
+            ],
+            [
+              455,
+              5
+            ],
+            [
+              460,
+              5
+            ],
+            [
+              465,
+              3
+            ],
+            [
+              468,
+              4
+            ],
+            [
+              472,
+              2
+            ],
+            [
+              474,
+              1
+            ],
+            [
+              475,
+              1
+            ],
+            [
+              476,
+              1
+            ],
+            [
+              477,
+              3
+            ],
+            [
+              480,
+              5
+            ],
+            [
+              485,
+              3
+            ],
+            [
+              488,
+              4
+            ],
+            [
+              492,
+              4
+            ],
+            [
+              496,
+              1
+            ],
+            [
+              497,
+              5
+            ],
+            [
+              502,
+              3
+            ],
+            [
+              505,
+              4
+            ],
+            [
+              509,
+              2
+            ],
+            [
+              511,
+              3
+            ],
+            [
+              514,
+              4
+            ],
+            [
+              518,
+              2
+            ],
+            [
+              520,
+              2
+            ],
+            [
+              522,
+              3
+            ],
+            [
+              525,
+              5
+            ],
+            [
+              530,
+              2
+            ],
+            [
+              532,
+              3
+            ],
+            [
+              535,
+              3
+            ],
+            [
+              538,
+              5
+            ],
+            [
+              543,
+              3
+            ],
+            [
+              546,
+              4
+            ],
+            [
+              550,
+              2
+            ],
+            [
+              552,
+              3
+            ],
+            [
+              555,
+              1
+            ],
+            [
+              556,
+              4
+            ],
+            [
+              560,
+              1
+            ],
+            [
+              561,
+              3
+            ],
+            [
+              564,
+              1
+            ],
+            [
+              565,
+              1
+            ],
+            [
+              566,
+              2
+            ],
+            [
+              568,
+              2
+            ],
+            [
+              570,
+              3
+            ],
+            [
+              573,
+              5
+            ],
+            [
+              578,
+              2
+            ],
+            [
+              580,
+              1
+            ],
+            [
+              581,
+              1
+            ],
+            [
+              582,
+              1
+            ],
+            [
+              583,
+              3
+            ],
+            [
+              586,
+              2
+            ],
+            [
+              588,
+              5
+            ],
+            [
+              593,
+              3
+            ],
+            [
+              596,
+              3
+            ],
+            [
+              599,
+              3
+            ],
+            [
+              602,
+              2
+            ],
+            [
+              604,
+              3
+            ],
+            [
+              607,
+              5
+            ],
+            [
+              612,
+              5
+            ],
+            [
+              617,
+              1
+            ],
+            [
+              618,
+              1
+            ],
+            [
+              619,
+              1
+            ],
+            [
+              620,
+              1
+            ],
+            [
+              621,
+              1
+            ],
+            [
+              622,
+              1
+            ],
+            [
+              623,
+              3
+            ]
+          ],
+          "size": 626,
+          "tables": []
+        },
+        "native_runtimes": {
+          "after_construction": 4213060,
+          "any": 4213352,
+          "class_create": 4212972,
+          "done": 4214224,
+          "exit_finally": 4214272,
+          "finally": 4214044,
+          "raise": 4214140,
+          "raise_except": 4214100,
+          "typed": 4213652
+        },
+        "native_sha256": "65218542291a426e983965678c13deaf65b124ad4e46918a47d8ce9d0f9984c8",
+        "native_va": 5943420,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4282940,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "c8b25a00",
+            "native_target": 5944008,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282414,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13",
+            "native_target": 5943482,
+            "offset": 42,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282715,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3a010000",
+            "native_target": 5943783,
+            "offset": 45,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282863,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c6010000",
+            "native_target": 5943931,
+            "offset": 53,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282895,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e1010000",
+            "native_target": 5943963,
+            "offset": 58,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282438,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 5943506,
+            "offset": 65,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282895,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c9010000",
+            "native_target": 5943963,
+            "offset": 82,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282596,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "96000000",
+            "native_target": 5943664,
+            "offset": 90,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282471,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 5943539,
+            "offset": 102,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4221624,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6b0be6ff",
+            "native_target": 4242520,
+            "offset": 109,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "baa7e5ff",
+            "native_target": 4217024,
+            "offset": 134,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282076,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f4040000",
+            "native_target": 5944840,
+            "offset": 148,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4281856,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "de7effff",
+            "native_target": 5910520,
+            "offset": 154,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282988,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "f8b25a00",
+            "native_target": 5944056,
+            "offset": 175,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282072,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5cfcffff",
+            "native_target": 5942672,
+            "offset": 180,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209240,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12a3e5ff",
+            "native_target": 4215892,
+            "offset": 194,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282969,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "75010000",
+            "native_target": 5944037,
+            "offset": 240,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282631,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f",
+            "native_target": 5943699,
+            "offset": 247,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3ea7e5ff",
+            "native_target": 4217024,
+            "offset": 258,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4281840,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "007effff",
+            "native_target": 5910408,
+            "offset": 264,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282895,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08010000",
+            "native_target": 5943963,
+            "offset": 275,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cd95e5ff",
+            "native_target": 4212604,
+            "offset": 303,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282702,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "17",
+            "native_target": 5943770,
+            "offset": 326,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4289516,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "0cba8f00",
+            "native_target": 9419276,
+            "offset": 329,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4281984,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "749e5a00",
+            "native_target": 5938804,
+            "offset": 336,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4235696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb5ce6ff",
+            "native_target": 4263568,
+            "offset": 341,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207580,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7a9be5ff",
+            "native_target": 4214100,
+            "offset": 346,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282969,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fe000000",
+            "native_target": 5944037,
+            "offset": 359,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282837,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "74",
+            "native_target": 5943905,
+            "offset": 368,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282746,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 5943814,
+            "offset": 377,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4221624,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "580ae6ff",
+            "native_target": 4242520,
+            "offset": 384,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4283012,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "10b35a00",
+            "native_target": 5944080,
+            "offset": 407,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a1a6e5ff",
+            "native_target": 4217024,
+            "offset": 415,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282076,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "db030000",
+            "native_target": 5944840,
+            "offset": 429,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4281864,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cd7dffff",
+            "native_target": 5910528,
+            "offset": 435,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4283024,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "1cb35a00",
+            "native_target": 5944092,
+            "offset": 456,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282072,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "43fbffff",
+            "native_target": 5942672,
+            "offset": 461,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282969,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "84000000",
+            "native_target": 5944037,
+            "offset": 481,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4281832,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e7dffff",
+            "native_target": 5910400,
+            "offset": 498,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282895,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20",
+            "native_target": 5943963,
+            "offset": 510,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282884,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 5943952,
+            "offset": 521,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282080,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e030000",
+            "native_target": 5944732,
+            "offset": 526,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282895,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 5943963,
+            "offset": 531,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "81020000",
+            "native_target": 5944604,
+            "offset": 539,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282930,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1a",
+            "native_target": 5943998,
+            "offset": 551,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282352,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "befdffff",
+            "native_target": 5943420,
+            "offset": 574,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4282969,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1d",
+            "native_target": 5944037,
+            "offset": 587,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207224,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9b97e5ff",
+            "native_target": 4213352,
+            "offset": 589,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207620,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9c9ae5ff",
+            "native_target": 4214140,
+            "offset": 608,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eb9ae5ff",
+            "native_target": 4214224,
+            "offset": 613,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "size": 626
+      },
+      "size": 626,
+      "status": "full_pascal_exact",
+      "symbol": "GB005AB07C_X2.TCustomWinSocket.AsyncInitSocket",
+      "va": 5943420
+    },
+    {
+      "bounds": "d7-except-combo-v1",
+      "code": "558bec33c9515151515151515153568bf28bd833c05568a46a410064ff3064892033c08945ec8d45fce8fae7feff506a00e8b6ffffff85c075438d45f8e80ed6feff508b45fc508b00ff50108d45f4e8fcd5feff508b45fc508b00ff50148d45f0e8ead5feff508b45fc508b00ff50188d45ec508b45fc508b00ff501c56538d45e88b55f8e84ed2feff8b45e8508d45e48b55f0e83fd2feff8b45e4508b45ec508d45e08b55f4e82cd2feff8b4de0b201a1ec5b4100e855f3ffffe968c9feff33c05a595964891068ab6a41008d45e0ba03000000e89acffeff8d45f0ba03000000e881d5feff8d45fce839e7feffc3e9fbc8feffebd65e5b8be55dc3",
+      "compiled_sha256": "59bb6f66037c11fd20b5d8c2dc2a1b5c46ba3a985ccb2514e946a48220300325",
+      "compiled_va": 4286900,
+      "idr_name": "ComObj.SafeCallError",
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        3,
+        3,
+        5,
+        1,
+        2,
+        5,
+        2,
+        2,
+        3,
+        5,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        5,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        5,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        1,
+        3,
+        3,
+        5,
+        3,
+        1,
+        3,
+        3,
+        5,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        5,
+        3,
+        2,
+        5,
+        5,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        5,
+        5,
+        3,
+        5,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "GB00606A38_O1.SafeCallError",
+      "name": "SafeCallError",
+      "native": "558bec33c9515151515151515153568bf28bd833c05568286b600064ff3064892033c08945ec8d45fce8b60be0ff506a00e85ab1e1ff85c075438d45f8e8cef0dfff508b45fc508b00ff50108d45f4e8bcf0dfff508b45fc508b00ff50148d45f0e8aaf0dfff508b45fc508b00ff50188d45ec508b45fc508b00ff501c56538d45e88b55f8e8c6ebdfff8b45e8508d45e48b55f0e8b7ebdfff8b45e4508b45ec508d45e08b55f4e8a4ebdfff8b4de0b201a1f8636000e8ddfaffffe95ce2dfff33c05a5959648910682f6b60008d45e0ba03000000e812e9dfff8d45f0ba03000000e841f0dfff8d45fce8f50ae0ffc3e9efe1dfffebd65e5b8be55dc3",
+      "native_chunks": [
+        {
+          "end": 6318901,
+          "start": 6318648
+        }
+      ],
+      "native_sha256": "6e809594d3cd91e3be2b4214520dce2e5b901d542b3438498617314623e3bcce",
+      "outside_index_bytes": 253,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4287140,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "286b6000",
+          "native_target": 6318888,
+          "offset": 23,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4215260,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b60be0ff",
+          "native_target": 4224540,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4286880,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5ab1e1ff",
+          "native_target": 4332488,
+          "offset": 50,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4287025,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "43",
+          "native_target": 6318773,
+          "offset": 57,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210692,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cef0dfff",
+          "native_target": 4217672,
+          "offset": 62,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210692,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "bcf0dfff",
+          "native_target": 4217672,
+          "offset": 80,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210692,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aaf0dfff",
+          "native_target": 4217672,
+          "offset": 98,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c6ebdfff",
+          "native_target": 4216456,
+          "offset": 134,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b7ebdfff",
+          "native_target": 4216456,
+          "offset": 149,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a4ebdfff",
+          "native_target": 4216456,
+          "offset": 168,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4283372,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f8636000",
+          "native_target": 6317048,
+          "offset": 178,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4283844,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ddfaffff",
+          "native_target": 6317520,
+          "offset": 183,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5ce2dfff",
+          "native_target": 4214100,
+          "offset": 188,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4287147,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "2f6b6000",
+          "native_target": 6318895,
+          "offset": 201,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209192,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12e9dfff",
+          "native_target": 4215844,
+          "offset": 214,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210716,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "41f0dfff",
+          "native_target": 4217696,
+          "offset": 227,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4215260,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f50ae0ff",
+          "native_target": 4224540,
+          "offset": 235,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207524,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "efe1dfff",
+          "native_target": 4214044,
+          "offset": 241,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4287105,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d6",
+          "native_target": 6318853,
+          "offset": 246,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "receipt": {
+        "cfg_profile": "d7-except-combo-v1",
+        "compiled_graph": {
+          "alternate_unlinks": [],
+          "branch_tables": [],
+          "combo": {
+            "ctor_pops": [],
+            "dead_unlinks": [
+              [
+                19,
+                192,
+                187
+              ]
+            ],
+            "noreturn_jumps": [
+              187
+            ],
+            "recursive_calls": []
+          },
+          "completions": [],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              7,
+              "fallthrough"
+            ],
+            [
+              7,
+              8,
+              "fallthrough"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              10,
+              "fallthrough"
+            ],
+            [
+              10,
+              11,
+              "fallthrough"
+            ],
+            [
+              11,
+              12,
+              "fallthrough"
+            ],
+            [
+              12,
+              13,
+              "fallthrough"
+            ],
+            [
+              13,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              15,
+              "fallthrough"
+            ],
+            [
+              15,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              19,
+              "fallthrough"
+            ],
+            [
+              19,
+              21,
+              "fallthrough"
+            ],
+            [
+              19,
+              240,
+              "registered_exception"
+            ],
+            [
+              21,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              33,
+              "fallthrough"
+            ],
+            [
+              33,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              38,
+              "fallthrough"
+            ],
+            [
+              38,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              46,
+              "fallthrough"
+            ],
+            [
+              46,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              49,
+              "fallthrough"
+            ],
+            [
+              49,
+              54,
+              "fallthrough"
+            ],
+            [
+              54,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              56,
+              125,
+              "direct"
+            ],
+            [
+              58,
+              61,
+              "fallthrough"
+            ],
+            [
+              61,
+              66,
+              "fallthrough"
+            ],
+            [
+              66,
+              67,
+              "fallthrough"
+            ],
+            [
+              67,
+              70,
+              "fallthrough"
+            ],
+            [
+              70,
+              71,
+              "fallthrough"
+            ],
+            [
+              71,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              79,
+              "fallthrough"
+            ],
+            [
+              79,
+              84,
+              "fallthrough"
+            ],
+            [
+              84,
+              85,
+              "fallthrough"
+            ],
+            [
+              85,
+              88,
+              "fallthrough"
+            ],
+            [
+              88,
+              89,
+              "fallthrough"
+            ],
+            [
+              89,
+              91,
+              "fallthrough"
+            ],
+            [
+              91,
+              94,
+              "fallthrough"
+            ],
+            [
+              94,
+              97,
+              "fallthrough"
+            ],
+            [
+              97,
+              102,
+              "fallthrough"
+            ],
+            [
+              102,
+              103,
+              "fallthrough"
+            ],
+            [
+              103,
+              106,
+              "fallthrough"
+            ],
+            [
+              106,
+              107,
+              "fallthrough"
+            ],
+            [
+              107,
+              109,
+              "fallthrough"
+            ],
+            [
+              109,
+              112,
+              "fallthrough"
+            ],
+            [
+              112,
+              115,
+              "fallthrough"
+            ],
+            [
+              115,
+              116,
+              "fallthrough"
+            ],
+            [
+              116,
+              119,
+              "fallthrough"
+            ],
+            [
+              119,
+              120,
+              "fallthrough"
+            ],
+            [
+              120,
+              122,
+              "fallthrough"
+            ],
+            [
+              122,
+              125,
+              "fallthrough"
+            ],
+            [
+              125,
+              126,
+              "fallthrough"
+            ],
+            [
+              126,
+              127,
+              "fallthrough"
+            ],
+            [
+              127,
+              130,
+              "fallthrough"
+            ],
+            [
+              130,
+              133,
+              "fallthrough"
+            ],
+            [
+              133,
+              138,
+              "fallthrough"
+            ],
+            [
+              138,
+              141,
+              "fallthrough"
+            ],
+            [
+              141,
+              142,
+              "fallthrough"
+            ],
+            [
+              142,
+              145,
+              "fallthrough"
+            ],
+            [
+              145,
+              148,
+              "fallthrough"
+            ],
+            [
+              148,
+              153,
+              "fallthrough"
+            ],
+            [
+              153,
+              156,
+              "fallthrough"
+            ],
+            [
+              156,
+              157,
+              "fallthrough"
+            ],
+            [
+              157,
+              160,
+              "fallthrough"
+            ],
+            [
+              160,
+              161,
+              "fallthrough"
+            ],
+            [
+              161,
+              164,
+              "fallthrough"
+            ],
+            [
+              164,
+              167,
+              "fallthrough"
+            ],
+            [
+              167,
+              172,
+              "fallthrough"
+            ],
+            [
+              172,
+              175,
+              "fallthrough"
+            ],
+            [
+              175,
+              177,
+              "fallthrough"
+            ],
+            [
+              177,
+              182,
+              "fallthrough"
+            ],
+            [
+              182,
+              187,
+              "fallthrough"
+            ],
+            [
+              205,
+              208,
+              "fallthrough"
+            ],
+            [
+              208,
+              213,
+              "fallthrough"
+            ],
+            [
+              213,
+              218,
+              "fallthrough"
+            ],
+            [
+              218,
+              221,
+              "fallthrough"
+            ],
+            [
+              221,
+              226,
+              "fallthrough"
+            ],
+            [
+              226,
+              231,
+              "fallthrough"
+            ],
+            [
+              231,
+              234,
+              "fallthrough"
+            ],
+            [
+              234,
+              239,
+              "fallthrough"
+            ],
+            [
+              239,
+              247,
+              "normal_finally_resume"
+            ],
+            [
+              240,
+              245,
+              "runtime_dispatch"
+            ],
+            [
+              245,
+              205,
+              "direct"
+            ],
+            [
+              247,
+              248,
+              "fallthrough"
+            ],
+            [
+              248,
+              249,
+              "fallthrough"
+            ],
+            [
+              249,
+              251,
+              "fallthrough"
+            ],
+            [
+              251,
+              252,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              30,
+              [],
+              null,
+              []
+            ],
+            [
+              239,
+              [],
+              19,
+              []
+            ]
+          ],
+          "frames": [
+            {
+              "cleanup": 205,
+              "entries": [
+                245
+              ],
+              "handler": 240,
+              "registration": 19,
+              "resume": 247,
+              "role": "finally",
+              "unlink": 192
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              35,
+              3
+            ],
+            [
+              38,
+              3
+            ],
+            [
+              41,
+              5
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              2
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              3
+            ],
+            [
+              61,
+              5
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              67,
+              3
+            ],
+            [
+              70,
+              1
+            ],
+            [
+              71,
+              2
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              76,
+              3
+            ],
+            [
+              79,
+              5
+            ],
+            [
+              84,
+              1
+            ],
+            [
+              85,
+              3
+            ],
+            [
+              88,
+              1
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              91,
+              3
+            ],
+            [
+              94,
+              3
+            ],
+            [
+              97,
+              5
+            ],
+            [
+              102,
+              1
+            ],
+            [
+              103,
+              3
+            ],
+            [
+              106,
+              1
+            ],
+            [
+              107,
+              2
+            ],
+            [
+              109,
+              3
+            ],
+            [
+              112,
+              3
+            ],
+            [
+              115,
+              1
+            ],
+            [
+              116,
+              3
+            ],
+            [
+              119,
+              1
+            ],
+            [
+              120,
+              2
+            ],
+            [
+              122,
+              3
+            ],
+            [
+              125,
+              1
+            ],
+            [
+              126,
+              1
+            ],
+            [
+              127,
+              3
+            ],
+            [
+              130,
+              3
+            ],
+            [
+              133,
+              5
+            ],
+            [
+              138,
+              3
+            ],
+            [
+              141,
+              1
+            ],
+            [
+              142,
+              3
+            ],
+            [
+              145,
+              3
+            ],
+            [
+              148,
+              5
+            ],
+            [
+              153,
+              3
+            ],
+            [
+              156,
+              1
+            ],
+            [
+              157,
+              3
+            ],
+            [
+              160,
+              1
+            ],
+            [
+              161,
+              3
+            ],
+            [
+              164,
+              3
+            ],
+            [
+              167,
+              5
+            ],
+            [
+              172,
+              3
+            ],
+            [
+              175,
+              2
+            ],
+            [
+              177,
+              5
+            ],
+            [
+              182,
+              5
+            ],
+            [
+              187,
+              5
+            ],
+            [
+              192,
+              2
+            ],
+            [
+              194,
+              1
+            ],
+            [
+              195,
+              1
+            ],
+            [
+              196,
+              1
+            ],
+            [
+              197,
+              3
+            ],
+            [
+              200,
+              5
+            ],
+            [
+              205,
+              3
+            ],
+            [
+              208,
+              5
+            ],
+            [
+              213,
+              5
+            ],
+            [
+              218,
+              3
+            ],
+            [
+              221,
+              5
+            ],
+            [
+              226,
+              5
+            ],
+            [
+              231,
+              3
+            ],
+            [
+              234,
+              5
+            ],
+            [
+              239,
+              1
+            ],
+            [
+              240,
+              5
+            ],
+            [
+              245,
+              2
+            ],
+            [
+              247,
+              1
+            ],
+            [
+              248,
+              1
+            ],
+            [
+              249,
+              2
+            ],
+            [
+              251,
+              1
+            ],
+            [
+              252,
+              1
+            ]
+          ],
+          "size": 253,
+          "tables": []
+        },
+        "compiled_runtimes": {
+          "after_construction": 4206952,
+          "any": 4207224,
+          "class_create": 4206864,
+          "done": 4207704,
+          "exit_finally": 4207752,
+          "finally": 4207524,
+          "raise": 4207620,
+          "raise_except": 4207580
+        },
+        "compiled_sha256": "59bb6f66037c11fd20b5d8c2dc2a1b5c46ba3a985ccb2514e946a48220300325",
+        "compiled_va": 4286900,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          2,
+          3,
+          3,
+          5,
+          1,
+          2,
+          5,
+          2,
+          2,
+          3,
+          5,
+          1,
+          3,
+          1,
+          2,
+          3,
+          3,
+          5,
+          1,
+          3,
+          1,
+          2,
+          3,
+          3,
+          5,
+          1,
+          3,
+          1,
+          2,
+          3,
+          3,
+          1,
+          3,
+          1,
+          2,
+          3,
+          1,
+          1,
+          3,
+          3,
+          5,
+          3,
+          1,
+          3,
+          3,
+          5,
+          3,
+          1,
+          3,
+          1,
+          3,
+          3,
+          5,
+          3,
+          2,
+          5,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          5,
+          5,
+          3,
+          5,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_graph": {
+          "alternate_unlinks": [],
+          "branch_tables": [],
+          "combo": {
+            "ctor_pops": [],
+            "dead_unlinks": [
+              [
+                19,
+                192,
+                187
+              ]
+            ],
+            "noreturn_jumps": [
+              187
+            ],
+            "recursive_calls": []
+          },
+          "completions": [],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              7,
+              "fallthrough"
+            ],
+            [
+              7,
+              8,
+              "fallthrough"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              10,
+              "fallthrough"
+            ],
+            [
+              10,
+              11,
+              "fallthrough"
+            ],
+            [
+              11,
+              12,
+              "fallthrough"
+            ],
+            [
+              12,
+              13,
+              "fallthrough"
+            ],
+            [
+              13,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              15,
+              "fallthrough"
+            ],
+            [
+              15,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              19,
+              "fallthrough"
+            ],
+            [
+              19,
+              21,
+              "fallthrough"
+            ],
+            [
+              19,
+              240,
+              "registered_exception"
+            ],
+            [
+              21,
+              22,
+              "fallthrough"
+            ],
+            [
+              22,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              30,
+              "fallthrough"
+            ],
+            [
+              30,
+              33,
+              "fallthrough"
+            ],
+            [
+              33,
+              35,
+              "fallthrough"
+            ],
+            [
+              35,
+              38,
+              "fallthrough"
+            ],
+            [
+              38,
+              41,
+              "fallthrough"
+            ],
+            [
+              41,
+              46,
+              "fallthrough"
+            ],
+            [
+              46,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              49,
+              "fallthrough"
+            ],
+            [
+              49,
+              54,
+              "fallthrough"
+            ],
+            [
+              54,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              58,
+              "fallthrough"
+            ],
+            [
+              56,
+              125,
+              "direct"
+            ],
+            [
+              58,
+              61,
+              "fallthrough"
+            ],
+            [
+              61,
+              66,
+              "fallthrough"
+            ],
+            [
+              66,
+              67,
+              "fallthrough"
+            ],
+            [
+              67,
+              70,
+              "fallthrough"
+            ],
+            [
+              70,
+              71,
+              "fallthrough"
+            ],
+            [
+              71,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              76,
+              "fallthrough"
+            ],
+            [
+              76,
+              79,
+              "fallthrough"
+            ],
+            [
+              79,
+              84,
+              "fallthrough"
+            ],
+            [
+              84,
+              85,
+              "fallthrough"
+            ],
+            [
+              85,
+              88,
+              "fallthrough"
+            ],
+            [
+              88,
+              89,
+              "fallthrough"
+            ],
+            [
+              89,
+              91,
+              "fallthrough"
+            ],
+            [
+              91,
+              94,
+              "fallthrough"
+            ],
+            [
+              94,
+              97,
+              "fallthrough"
+            ],
+            [
+              97,
+              102,
+              "fallthrough"
+            ],
+            [
+              102,
+              103,
+              "fallthrough"
+            ],
+            [
+              103,
+              106,
+              "fallthrough"
+            ],
+            [
+              106,
+              107,
+              "fallthrough"
+            ],
+            [
+              107,
+              109,
+              "fallthrough"
+            ],
+            [
+              109,
+              112,
+              "fallthrough"
+            ],
+            [
+              112,
+              115,
+              "fallthrough"
+            ],
+            [
+              115,
+              116,
+              "fallthrough"
+            ],
+            [
+              116,
+              119,
+              "fallthrough"
+            ],
+            [
+              119,
+              120,
+              "fallthrough"
+            ],
+            [
+              120,
+              122,
+              "fallthrough"
+            ],
+            [
+              122,
+              125,
+              "fallthrough"
+            ],
+            [
+              125,
+              126,
+              "fallthrough"
+            ],
+            [
+              126,
+              127,
+              "fallthrough"
+            ],
+            [
+              127,
+              130,
+              "fallthrough"
+            ],
+            [
+              130,
+              133,
+              "fallthrough"
+            ],
+            [
+              133,
+              138,
+              "fallthrough"
+            ],
+            [
+              138,
+              141,
+              "fallthrough"
+            ],
+            [
+              141,
+              142,
+              "fallthrough"
+            ],
+            [
+              142,
+              145,
+              "fallthrough"
+            ],
+            [
+              145,
+              148,
+              "fallthrough"
+            ],
+            [
+              148,
+              153,
+              "fallthrough"
+            ],
+            [
+              153,
+              156,
+              "fallthrough"
+            ],
+            [
+              156,
+              157,
+              "fallthrough"
+            ],
+            [
+              157,
+              160,
+              "fallthrough"
+            ],
+            [
+              160,
+              161,
+              "fallthrough"
+            ],
+            [
+              161,
+              164,
+              "fallthrough"
+            ],
+            [
+              164,
+              167,
+              "fallthrough"
+            ],
+            [
+              167,
+              172,
+              "fallthrough"
+            ],
+            [
+              172,
+              175,
+              "fallthrough"
+            ],
+            [
+              175,
+              177,
+              "fallthrough"
+            ],
+            [
+              177,
+              182,
+              "fallthrough"
+            ],
+            [
+              182,
+              187,
+              "fallthrough"
+            ],
+            [
+              205,
+              208,
+              "fallthrough"
+            ],
+            [
+              208,
+              213,
+              "fallthrough"
+            ],
+            [
+              213,
+              218,
+              "fallthrough"
+            ],
+            [
+              218,
+              221,
+              "fallthrough"
+            ],
+            [
+              221,
+              226,
+              "fallthrough"
+            ],
+            [
+              226,
+              231,
+              "fallthrough"
+            ],
+            [
+              231,
+              234,
+              "fallthrough"
+            ],
+            [
+              234,
+              239,
+              "fallthrough"
+            ],
+            [
+              239,
+              247,
+              "normal_finally_resume"
+            ],
+            [
+              240,
+              245,
+              "runtime_dispatch"
+            ],
+            [
+              245,
+              205,
+              "direct"
+            ],
+            [
+              247,
+              248,
+              "fallthrough"
+            ],
+            [
+              248,
+              249,
+              "fallthrough"
+            ],
+            [
+              249,
+              251,
+              "fallthrough"
+            ],
+            [
+              251,
+              252,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              30,
+              [],
+              null,
+              []
+            ],
+            [
+              239,
+              [],
+              19,
+              []
+            ]
+          ],
+          "frames": [
+            {
+              "cleanup": 205,
+              "entries": [
+                245
+              ],
+              "handler": 240,
+              "registration": 19,
+              "resume": 247,
+              "role": "finally",
+              "unlink": 192
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              35,
+              3
+            ],
+            [
+              38,
+              3
+            ],
+            [
+              41,
+              5
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              2
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              3
+            ],
+            [
+              61,
+              5
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              67,
+              3
+            ],
+            [
+              70,
+              1
+            ],
+            [
+              71,
+              2
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              76,
+              3
+            ],
+            [
+              79,
+              5
+            ],
+            [
+              84,
+              1
+            ],
+            [
+              85,
+              3
+            ],
+            [
+              88,
+              1
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              91,
+              3
+            ],
+            [
+              94,
+              3
+            ],
+            [
+              97,
+              5
+            ],
+            [
+              102,
+              1
+            ],
+            [
+              103,
+              3
+            ],
+            [
+              106,
+              1
+            ],
+            [
+              107,
+              2
+            ],
+            [
+              109,
+              3
+            ],
+            [
+              112,
+              3
+            ],
+            [
+              115,
+              1
+            ],
+            [
+              116,
+              3
+            ],
+            [
+              119,
+              1
+            ],
+            [
+              120,
+              2
+            ],
+            [
+              122,
+              3
+            ],
+            [
+              125,
+              1
+            ],
+            [
+              126,
+              1
+            ],
+            [
+              127,
+              3
+            ],
+            [
+              130,
+              3
+            ],
+            [
+              133,
+              5
+            ],
+            [
+              138,
+              3
+            ],
+            [
+              141,
+              1
+            ],
+            [
+              142,
+              3
+            ],
+            [
+              145,
+              3
+            ],
+            [
+              148,
+              5
+            ],
+            [
+              153,
+              3
+            ],
+            [
+              156,
+              1
+            ],
+            [
+              157,
+              3
+            ],
+            [
+              160,
+              1
+            ],
+            [
+              161,
+              3
+            ],
+            [
+              164,
+              3
+            ],
+            [
+              167,
+              5
+            ],
+            [
+              172,
+              3
+            ],
+            [
+              175,
+              2
+            ],
+            [
+              177,
+              5
+            ],
+            [
+              182,
+              5
+            ],
+            [
+              187,
+              5
+            ],
+            [
+              192,
+              2
+            ],
+            [
+              194,
+              1
+            ],
+            [
+              195,
+              1
+            ],
+            [
+              196,
+              1
+            ],
+            [
+              197,
+              3
+            ],
+            [
+              200,
+              5
+            ],
+            [
+              205,
+              3
+            ],
+            [
+              208,
+              5
+            ],
+            [
+              213,
+              5
+            ],
+            [
+              218,
+              3
+            ],
+            [
+              221,
+              5
+            ],
+            [
+              226,
+              5
+            ],
+            [
+              231,
+              3
+            ],
+            [
+              234,
+              5
+            ],
+            [
+              239,
+              1
+            ],
+            [
+              240,
+              5
+            ],
+            [
+              245,
+              2
+            ],
+            [
+              247,
+              1
+            ],
+            [
+              248,
+              1
+            ],
+            [
+              249,
+              2
+            ],
+            [
+              251,
+              1
+            ],
+            [
+              252,
+              1
+            ]
+          ],
+          "size": 253,
+          "tables": []
+        },
+        "native_runtimes": {
+          "after_construction": 4213060,
+          "any": 4213352,
+          "class_create": 4212972,
+          "done": 4214224,
+          "exit_finally": 4214272,
+          "finally": 4214044,
+          "raise": 4214140,
+          "raise_except": 4214100,
+          "typed": 4213652
+        },
+        "native_sha256": "6e809594d3cd91e3be2b4214520dce2e5b901d542b3438498617314623e3bcce",
+        "native_va": 6318648,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4287140,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "286b6000",
+            "native_target": 6318888,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215260,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b60be0ff",
+            "native_target": 4224540,
+            "offset": 42,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4286880,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5ab1e1ff",
+            "native_target": 4332488,
+            "offset": 50,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287025,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "43",
+            "native_target": 6318773,
+            "offset": 57,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cef0dfff",
+            "native_target": 4217672,
+            "offset": 62,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bcf0dfff",
+            "native_target": 4217672,
+            "offset": 80,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aaf0dfff",
+            "native_target": 4217672,
+            "offset": 98,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209804,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c6ebdfff",
+            "native_target": 4216456,
+            "offset": 134,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209804,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b7ebdfff",
+            "native_target": 4216456,
+            "offset": 149,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209804,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a4ebdfff",
+            "native_target": 4216456,
+            "offset": 168,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4283372,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "f8636000",
+            "native_target": 6317048,
+            "offset": 178,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4283844,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ddfaffff",
+            "native_target": 6317520,
+            "offset": 183,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207580,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5ce2dfff",
+            "native_target": 4214100,
+            "offset": 188,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287147,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "2f6b6000",
+            "native_target": 6318895,
+            "offset": 201,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209192,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12e9dfff",
+            "native_target": 4215844,
+            "offset": 214,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210716,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "41f0dfff",
+            "native_target": 4217696,
+            "offset": 227,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215260,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f50ae0ff",
+            "native_target": 4224540,
+            "offset": 235,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207524,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "efe1dfff",
+            "native_target": 4214044,
+            "offset": 241,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287105,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d6",
+            "native_target": 6318853,
+            "offset": 246,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "size": 253
+      },
+      "size": 253,
+      "status": "full_pascal_exact",
+      "symbol": "GB00606A38_O1.SafeCallError",
+      "va": 6318648
+    }
+  ],
+  "indexed_bytes": 597,
+  "literal_bindings": [
+    {
+      "compiled_va": 4282988,
+      "native_va": 5944056,
+      "record_sha256": "7cd33e59d494830a848b67e59128091fe77460e962c4192bfad7c91e9edf2a8a"
+    },
+    {
+      "compiled_va": 4283024,
+      "native_va": 5944092,
+      "record_sha256": "a99efd28338cff648ac5f39111000d5712331234c3dfe7f70a0681d6cbe42ea3"
+    }
+  ],
+  "literal_object_bindings": [
+    {
+      "compiled_va": 4287147,
+      "native_va": 6318895,
+      "profile": "d7-literal-objects-v1",
+      "size": 9
+    }
+  ],
+  "module": "game-template-bodies-310-20261123",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 6317520,
+      "prefix_sha256": "0107ba3780b756fde0a0d9fb4da5ed22c729adc95bbc58aeef4169eac4147707",
+      "source_credit": 0,
+      "symbol": "ComObj.EOleException.Create"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5944604,
+      "prefix_sha256": "8fe531c423b1d913f284a88b69b47b8c7232a0b4c9ef56e39f0d04de63233abd",
+      "source_credit": 0,
+      "symbol": "GB005AB07C_X2.TCustomWinSocket.dep_005AB51C"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5944732,
+      "prefix_sha256": "e2542099f7ed89c54056693744d3f5cc956f94788c97aa582ed98578cb07879e",
+      "source_credit": 0,
+      "symbol": "GB005AB07C_X2.TCustomWinSocket.dep_005AB59C"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5944840,
+      "prefix_sha256": "4d4ae8adcc802693406ae9161d2fb8f3bbd68229c5c4ad5c61c4f208b71f95f6",
+      "source_credit": 0,
+      "symbol": "GB005AB07C_X2.TCustomWinSocket.dep_005AB608"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5942672,
+      "prefix_sha256": "456904216310b8ba4aef5c11a4a9a58c852e6e865699ea12b8f90922fcdc39d2",
+      "source_credit": 0,
+      "symbol": "GB005AB07C_X2.dep_005AAD90"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4332488,
+      "prefix_sha256": "350591f0ea84a1677e6cf345254cd96533d5b00a79b48cdf119bdb1d3e3f0ec0",
+      "source_credit": 0,
+      "symbol": "GB00606A38_O1.dep_00421BC8"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9426536,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "SysInit.HInstance"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4242520,
+      "prefix_sha256": "3f83dce1eb3e4e01364dd76785f91912021fa162fd6339b0eb0c52c08e6319ef",
+      "source_credit": 0,
+      "symbol": "SysUtils.AllocMem"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4263568,
+      "prefix_sha256": "9d98b2feb4dc491436109c0e7ff821b7e527109f35856365cc7f18ad206cf197",
+      "source_credit": 0,
+      "symbol": "SysUtils.Exception.CreateRes"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5910520,
+      "prefix_sha256": "2219b5d62036e737199288f114bc3ede0bf621c50b457f19e50aab65375e5c07",
+      "source_credit": 0,
+      "symbol": "WinSock.WSAAsyncGetHostByName"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5910528,
+      "prefix_sha256": "0ae8712faad76fb23ac9f815804d9bd04a7c5c2ba510f4a4b91771c5529583d1",
+      "source_credit": 0,
+      "symbol": "WinSock.WSAAsyncGetServByName"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5910400,
+      "prefix_sha256": "f92a5c57df7d65ba615b22fe4ce2fcd4b76a420156007f246703056310b7320e",
+      "source_credit": 0,
+      "symbol": "WinSock.htons"
+    },
+    {
+      "body_installed": false,
+      "native_va": 5910408,
+      "prefix_sha256": "94744012fe35eac07acfd9c2d56e03604fddbfdc73c1210610f84ac751992dd8",
+      "source_credit": 0,
+      "symbol": "WinSock.inet_addr"
+    }
+  ],
+  "outside_index_bytes": 282,
+  "pchar_bindings": [
+    {
+      "compiled_va": 4282988,
+      "native_va": 5944056,
+      "string_sha256": "50981d031457f9896695914e15cc1e00ef15f39360825f586ae3472cc549ca0e"
+    },
+    {
+      "compiled_va": 4283012,
+      "native_va": 5944080,
+      "string_sha256": "2ae37be345b90e2b642ffcb23ee44c2b31582051103ecb17662c8559920058cb"
+    },
+    {
+      "compiled_va": 4283024,
+      "native_va": 5944092,
+      "string_sha256": "1a613ec60caec1ad3eb19a8a595f2ddd9e84af066605edc8b2e615efaa457211"
+    }
+  ],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "SysUtils.AllocMem": 4242520,
+    "SysUtils.Exception.CreateRes": 4263568,
+    "System.@CallDynaInst": 4212604,
+    "System.@DoneExcept": 4214224,
+    "System.@HandleAnyException": 4213352,
+    "System.@HandleFinally": 4214044,
+    "System.@IntfClear": 4224540,
+    "System.@LStrArrayClr": 4215844,
+    "System.@LStrAsg": 4215892,
+    "System.@LStrFromWStr": 4216456,
+    "System.@LStrToPChar": 4217024,
+    "System.@RaiseAgain": 4214140,
+    "System.@RaiseExcept": 4214100,
+    "System.@WStrArrayClr": 4217696,
+    "System.@WStrClr": 4217672
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-310-20261123/GB005AB07C_X2.pas": "f09c03fe50e54edefcec2de7551eb499aecc70299fd226275a2c94f5c0ab394c",
+    "pascal-game-template-bodies-310-20261123/GB00606A38_O1.pas": "96d7502eac18724ff9a3553f395a4437e96729be7ee45320329dfda37ecbd42c",
+    "pascal-game-template-bodies-310-20261123/GameTemplateBodies310.dpr": "98d3a4d5778d3c3e04845fe1d8be431b2b17b12a167d39724ce3fbd87a2b2748"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": [
+    {
+      "compiled_class": "TC005A9E74",
+      "compiled_va": 4281984,
+      "native_va": 5938804,
+      "native_vmt_sha256": "ec94c01640f76aa21491774549e7cefdeb4639e6fe57c35fdb7ac4a9b809c515"
+    }
+  ]
+}
