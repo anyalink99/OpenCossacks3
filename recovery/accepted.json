@@ -468,6 +468,7 @@
     "decomp/experiments/game-template-bodies-314-20261123/proof.json": "decomp/experiments/game-template-bodies-314-20261123/verify.py",
     "decomp/experiments/game-template-bodies-315-20261123/proof.json": "decomp/experiments/game-template-bodies-315-20261123/verify.py",
     "decomp/experiments/game-template-bodies-316-20261123/proof.json": "decomp/experiments/game-template-bodies-316-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-317-20261123/proof.json": "decomp/experiments/game-template-bodies-317-20261123/verify.py",
     "decomp/experiments/game-template-bodies-32-20261123/proof.json": "decomp/experiments/game-template-bodies-32-20261123/verify.py",
     "decomp/experiments/game-template-bodies-33-20261123/proof.json": "decomp/experiments/game-template-bodies-33-20261123/verify.py",
     "decomp/experiments/game-template-bodies-34-20261123/proof.json": "decomp/experiments/game-template-bodies-34-20261123/verify.py",
@@ -1725,6 +1726,7 @@
     "decomp/experiments/game-template-bodies-314-20261123/proof.json",
     "decomp/experiments/game-template-bodies-315-20261123/proof.json",
     "decomp/experiments/game-template-bodies-316-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-317-20261123/proof.json",
     "decomp/experiments/game-template-bodies-32-20261123/proof.json",
     "decomp/experiments/game-template-bodies-33-20261123/proof.json",
     "decomp/experiments/game-template-bodies-34-20261123/proof.json",
@@ -79086,6 +79088,20 @@
         ]
       ],
       "va": 4683556
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-317-20261123/proof.json",
+        "recovered/project.json:set1422"
+      ],
+      "ranges": [
+        [
+          4683592,
+          4684251
+        ]
+      ],
+      "va": 4683592
     },
     {
       "indexed_ranges": [
@@ -503540,10 +503556,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 99.00806003353732,
-    "full_proved_bytes": 3785949,
+    "full_proved_bytes": 3786608,
     "indexed_bytes": 2967527,
-    "outside_index_bytes": 818422,
-    "unique_bodies": 27616,
+    "outside_index_bytes": 819081,
+    "unique_bodies": 27617,
     "unique_indexed_bodies": 22287
   }
 }
