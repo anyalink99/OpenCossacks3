@@ -1,0 +1,1627 @@
+{
+  "accepted_count": 5,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 290,
+  "functions": [
+    {
+      "bounds": "d7-basm-condjump-bounds-v1",
+      "code": "83f9400f8cefffffff530f6f4401f88d1c1183e30729d901cb83e9200f6f0c010f6f5401080f6f5c01100f6f6401180f7f6411180f7f5c11100f7f5411080f7f0c1183e9207dd50f7f4413f80f7783c1205be9a5ffffff",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c853320d35eaacace1939cc6dee287fcfc1ac4d659624675d39c4ce53b1ed5da",
+      "compiled_va": 4216416,
+      "graph": {
+        "MAP_upper": 4216504,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216408,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216444,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 83,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216412,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            4
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            5
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            5
+          ],
+          [
+            57,
+            5
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            66,
+            3
+          ],
+          [
+            69,
+            2
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            3
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            82,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 87
+      },
+      "idr_name": "?",
+      "indexed_bytes": 87,
+      "instruction_sizes": [
+        3,
+        6,
+        1,
+        5,
+        3,
+        3,
+        2,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        2,
+        5,
+        2,
+        3,
+        1,
+        5
+      ],
+      "map_symbol": "GB00413F2C_G1.Backwards_MMX",
+      "name": "Backwards_MMX",
+      "native": "83f9400f8ccbfeffff530f6f4401f88d1c1183e30729d901cb83e9200f6f0c010f6f5401080f6f5c01100f6f6401180f7f6411180f7f5c11100f7f5411080f7f0c1183e9207dd50f7f4413f80f7783c1205be9c5fcffff",
+      "native_chunks": [
+        {
+          "end": 4276099,
+          "start": 4276012
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4276099,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275712,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4276040,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 83,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275272,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            4
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            5
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            5
+          ],
+          [
+            57,
+            5
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            66,
+            3
+          ],
+          [
+            69,
+            2
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            3
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            82,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 87
+      },
+      "native_sha256": "679f82c0fdd449882231654de1889a1c7ffcc5026ac3df139490a0ef7eee2f71",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4216408,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cbfeffff",
+          "native_target": 4275712,
+          "offset": 5,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216444,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d5",
+          "native_target": 4276040,
+          "offset": 70,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216412,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c5fcffff",
+          "native_target": 4275272,
+          "offset": 83,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 87,
+      "status": "full_pascal_exact",
+      "symbol": "GB00413F2C_G1.Backwards_MMX",
+      "va": 4276012
+    },
+    {
+      "bounds": "d7-basm-condjump-bounds-v1",
+      "code": "83f9400f8eefffffff530f104401f08d1c1183e30f29d901cb83e9200f100c010f105401100f290c110f2954111083e9207de90f114413f083c1205be9bbffffff",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b49f0b0fa98590cfdf7d73ecb5681d65d0db7da6a3218a98c99f0da47220f887",
+      "compiled_va": 4216568,
+      "graph": {
+        "MAP_upper": 4216636,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216560,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216596,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216564,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            4
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            4
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            5
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 65
+      },
+      "idr_name": "?",
+      "indexed_bytes": 65,
+      "instruction_sizes": [
+        3,
+        6,
+        1,
+        5,
+        3,
+        3,
+        2,
+        2,
+        3,
+        4,
+        5,
+        4,
+        5,
+        3,
+        2,
+        5,
+        3,
+        1,
+        5
+      ],
+      "map_symbol": "GB004141F4_G1.Backwards_SSE",
+      "name": "Backwards_SSE",
+      "native": "83f9400f8e03fcffff530f104401f08d1c1183e30f29d901cb83e9200f100c010f105401100f290c110f2954111083e9207de90f114413f083c1205be913faffff",
+      "native_chunks": [
+        {
+          "end": 4276789,
+          "start": 4276724
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4276789,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275712,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4276752,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275272,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            18,
+            3
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            4
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            4
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            5
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 65
+      },
+      "native_sha256": "c04db0528863f0b410a12a2987b85edde223aa54c779b3c00846176d2bb0953a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4216560,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03fcffff",
+          "native_target": 4275712,
+          "offset": 5,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216596,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e9",
+          "native_target": 4276752,
+          "offset": 50,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13faffff",
+          "native_target": 4275272,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 65,
+      "status": "full_pascal_exact",
+      "symbol": "GB004141F4_G1.Backwards_SSE",
+      "va": 4276724
+    },
+    {
+      "bounds": "d7-basm-condjump-bounds-v1",
+      "code": "83f9400f8eefffffff53f30f6f4401f08d1c1183e30f29d901cb83e92083c700f30f6f0c01f30f6f540110660f7f0c11660f7f54111083e9207de5f30f7f4413f083c1205be9b2ffffff",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "85c2a0c3926b44d0d5748338715277a8441fd915fc1894d7fe18a7bd6d1a314f",
+      "compiled_va": 4216700,
+      "graph": {
+        "MAP_upper": 4216776,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216692,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216732,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216696,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            48,
+            6
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            6
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 74
+      },
+      "idr_name": "?",
+      "indexed_bytes": 74,
+      "instruction_sizes": [
+        3,
+        6,
+        1,
+        6,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        5,
+        6,
+        5,
+        6,
+        3,
+        2,
+        6,
+        3,
+        1,
+        5
+      ],
+      "map_symbol": "GB004144EC_G1.Backwards_SSE2",
+      "name": "Backwards_SSE2",
+      "native": "83f9400f8e0bf9ffff53f30f6f4401f08d1c1183e30f29d901cb83e92083c700f30f6f0c01f30f6f540110660f7f0c11660f7f54111083e9207de5f30f7f4413f083c1205be912f7ffff",
+      "native_chunks": [
+        {
+          "end": 4277558,
+          "start": 4277484
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4277558,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275712,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4277516,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4275272,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            48,
+            6
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            6
+          ],
+          [
+            65,
+            3
+          ],
+          [
+            68,
+            1
+          ],
+          [
+            69,
+            5
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 74
+      },
+      "native_sha256": "1ac6e305bcb06d1d2154fe76025e132b80a798221e3ff2d2824fc31ec26b641f",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4216692,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0bf9ffff",
+          "native_target": 4275712,
+          "offset": 5,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216732,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e5",
+          "native_target": 4277516,
+          "offset": 58,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12f7ffff",
+          "native_target": 4275272,
+          "offset": 70,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 74,
+      "status": "full_pascal_exact",
+      "symbol": "GB004144EC_G1.Backwards_SSE2",
+      "va": 4277484
+    },
+    {
+      "bounds": "d7-basm-condjump-bounds-v1",
+      "code": "3b5004730f8b400808c974040fab10c30fb310c383fa000f8c1bffffff50525142e836ffffff595a58ebda",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d019c6b4d67d4cf596cd704bb6da790fbeccf53609346a8ea0f200fc051f9d5d",
+      "compiled_va": 4268548,
+      "graph": {
+        "MAP_upper": 4268592,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268568,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268564,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268348,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268384,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268553,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            2
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 43
+      },
+      "idr_name": "Classes.TBits.SetBit_004255B0",
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        3,
+        1,
+        3,
+        6,
+        1,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1,
+        1,
+        2
+      ],
+      "map_symbol": "GB004255B0_V1.TBits.SetBit",
+      "name": "SetBit",
+      "native": "3b5004730f8b400808c974040fab10c30fb310c383fa000f8c1bffffff50525142e836ffffff595a58ebda",
+      "native_chunks": [
+        {
+          "end": 4347355,
+          "start": 4347312
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4347355,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347332,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347328,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347112,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347148,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347317,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            2
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 43
+      },
+      "native_sha256": "d019c6b4d67d4cf596cd704bb6da790fbeccf53609346a8ea0f200fc051f9d5d",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268568,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4347332,
+          "offset": 4,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268564,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4347328,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268348,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1bffffff",
+          "native_target": 4347112,
+          "offset": 25,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268384,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "36ffffff",
+          "native_target": 4347148,
+          "offset": 34,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268553,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "da",
+          "native_target": 4347317,
+          "offset": 42,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 43,
+      "status": "full_pascal_exact",
+      "symbol": "GB004255B0_V1.TBits.SetBit",
+      "va": 4347312
+    },
+    {
+      "bounds": "d7-basm-condjump-bounds-v1",
+      "code": "3b50040f83dfffffff8b40080fa31019c083e001c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0d2a959cc8793cd7fc9d13e76cfcf8e6cf0250e24f1e2a0db9d369aa2a1160e0",
+      "compiled_va": 4268672,
+      "graph": {
+        "MAP_upper": 4268696,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268648,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 21
+      },
+      "idr_name": "Classes.TBits.GetBit_004255DC",
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        3,
+        6,
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "map_symbol": "GB004255DC_V1.TBits.GetBit",
+      "name": "GetBit",
+      "native": "3b50040f8303ffffff8b40080fa31019c083e001c3",
+      "native_chunks": [
+        {
+          "end": 4347377,
+          "start": 4347356
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4347377,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347112,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            1
+          ]
+        ],
+        "profile": "d7-basm-condjump-bounds-v1",
+        "size": 21
+      },
+      "native_sha256": "228e7d9763ad0024023e2afa585f70ce122202e23a4c6b9b023048b792998efb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268648,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03ffffff",
+          "native_target": 4347112,
+          "offset": 5,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "GB004255DC_V1.TBits.GetBit",
+      "va": 4347356
+    }
+  ],
+  "indexed_bytes": 290,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-264-20261123",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4275272,
+      "prefix_sha256": "672070f21c2c7e49006d5e0b785a730f1890323d0ecaa6defed4ade190e0f322",
+      "source_credit": 0,
+      "symbol": "GB00413F2C_G1.dep_00413C48"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4275712,
+      "prefix_sha256": "ed6d28a04fe7e41907074c66b3a34bf234449e70f60edaffbf94e19051a900ba",
+      "source_credit": 0,
+      "symbol": "GB00413F2C_G1.dep_00413E00"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4275272,
+      "prefix_sha256": "672070f21c2c7e49006d5e0b785a730f1890323d0ecaa6defed4ade190e0f322",
+      "source_credit": 0,
+      "symbol": "GB004141F4_G1.dep_00413C48"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4275712,
+      "prefix_sha256": "ed6d28a04fe7e41907074c66b3a34bf234449e70f60edaffbf94e19051a900ba",
+      "source_credit": 0,
+      "symbol": "GB004141F4_G1.dep_00413E00"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4275272,
+      "prefix_sha256": "672070f21c2c7e49006d5e0b785a730f1890323d0ecaa6defed4ade190e0f322",
+      "source_credit": 0,
+      "symbol": "GB004144EC_G1.dep_00413C48"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4275712,
+      "prefix_sha256": "ed6d28a04fe7e41907074c66b3a34bf234449e70f60edaffbf94e19051a900ba",
+      "source_credit": 0,
+      "symbol": "GB004144EC_G1.dep_00413E00"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4347112,
+      "prefix_sha256": "cc63b7e420ad0c32887fa4ff86800522c12ec9305afc0b587a96c1036563928a",
+      "source_credit": 0,
+      "symbol": "GB004255B0_V1.TBits.Error"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4347148,
+      "prefix_sha256": "bfabf4905297c715a0aa2ba9fd1ae87b8d3ce665b3b282aa91119550a67b13d9",
+      "source_credit": 0,
+      "symbol": "GB004255B0_V1.TBits.SetSize"
+    },
+    {
+      "body_installed": false,
+      "native_va": 4347112,
+      "prefix_sha256": "cc63b7e420ad0c32887fa4ff86800522c12ec9305afc0b587a96c1036563928a",
+      "source_credit": 0,
+      "symbol": "GB004255DC_V1.TBits.Error"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-264-20261123/GB00413F2C_G1.pas": "771ac46a32855d253a963eb3894c34fd15aad02db8b7b57903146312a7b159c6",
+    "pascal-game-template-bodies-264-20261123/GB004141F4_G1.pas": "3e57d39c9bc054a60c42595b0d680af0a66989fb179753b93bea29a899ba7225",
+    "pascal-game-template-bodies-264-20261123/GB004144EC_G1.pas": "9071db25f212c035de8e0028d82fbc95adb24ec93c7e5eee67575713d164d88e",
+    "pascal-game-template-bodies-264-20261123/GB004255B0_V1.pas": "fc61d402f786a6bdbcd3edf87522fa3cf7b7fb27dcb103615c86a389216e5e64",
+    "pascal-game-template-bodies-264-20261123/GB004255DC_V1.pas": "d0078e2b1be5181fa933897e555d6a9d5a1d3bca6ceb961d0fcff34eaf0f76b9",
+    "pascal-game-template-bodies-264-20261123/GameTemplateBodies264.dpr": "081c1d83af6ad55133dabe0e8c4c62a002ab0684ad91d82f674c0861067f11a2"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}

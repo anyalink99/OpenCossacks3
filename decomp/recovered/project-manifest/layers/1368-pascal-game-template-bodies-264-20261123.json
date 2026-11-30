@@ -1,0 +1,453 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies264.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "679f82c0fdd449882231654de1889a1c7ffcc5026ac3df139490a0ef7eee2f71",
+      "file_offset": 78636,
+      "indexed_bytes": 87,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c853320d35eaacace1939cc6dee287fcfc1ac4d659624675d39c4ce53b1ed5da",
+        "compiled_va": 4216416,
+        "instruction_sizes": [
+          3,
+          6,
+          1,
+          5,
+          3,
+          3,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          3,
+          2,
+          5,
+          2,
+          3,
+          1,
+          5
+        ],
+        "native_sha256": "679f82c0fdd449882231654de1889a1c7ffcc5026ac3df139490a0ef7eee2f71",
+        "native_va": 4276012,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216408,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cbfeffff",
+            "native_target": 4275712,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216444,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d5",
+            "native_target": 4276040,
+            "offset": 70,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c5fcffff",
+            "native_target": 4275272,
+            "offset": 83,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 87
+      },
+      "map_symbol": "GB00413F2C_G1.Backwards_MMX",
+      "name": "Backwards_MMX",
+      "size": 87,
+      "unit": "GB00413F2C_G1",
+      "va": 4276012
+    },
+    {
+      "baseline_sha256": "c04db0528863f0b410a12a2987b85edde223aa54c779b3c00846176d2bb0953a",
+      "file_offset": 79348,
+      "indexed_bytes": 65,
+      "instructions": 19,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b49f0b0fa98590cfdf7d73ecb5681d65d0db7da6a3218a98c99f0da47220f887",
+        "compiled_va": 4216568,
+        "instruction_sizes": [
+          3,
+          6,
+          1,
+          5,
+          3,
+          3,
+          2,
+          2,
+          3,
+          4,
+          5,
+          4,
+          5,
+          3,
+          2,
+          5,
+          3,
+          1,
+          5
+        ],
+        "native_sha256": "c04db0528863f0b410a12a2987b85edde223aa54c779b3c00846176d2bb0953a",
+        "native_va": 4276724,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216560,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03fcffff",
+            "native_target": 4275712,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216596,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e9",
+            "native_target": 4276752,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216564,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13faffff",
+            "native_target": 4275272,
+            "offset": 61,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 65
+      },
+      "map_symbol": "GB004141F4_G1.Backwards_SSE",
+      "name": "Backwards_SSE",
+      "size": 65,
+      "unit": "GB004141F4_G1",
+      "va": 4276724
+    },
+    {
+      "baseline_sha256": "1ac6e305bcb06d1d2154fe76025e132b80a798221e3ff2d2824fc31ec26b641f",
+      "file_offset": 80108,
+      "indexed_bytes": 74,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "85c2a0c3926b44d0d5748338715277a8441fd915fc1894d7fe18a7bd6d1a314f",
+        "compiled_va": 4216700,
+        "instruction_sizes": [
+          3,
+          6,
+          1,
+          6,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          5,
+          6,
+          5,
+          6,
+          3,
+          2,
+          6,
+          3,
+          1,
+          5
+        ],
+        "native_sha256": "1ac6e305bcb06d1d2154fe76025e132b80a798221e3ff2d2824fc31ec26b641f",
+        "native_va": 4277484,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0bf9ffff",
+            "native_target": 4275712,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216732,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e5",
+            "native_target": 4277516,
+            "offset": 58,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216696,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12f7ffff",
+            "native_target": 4275272,
+            "offset": 70,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 74
+      },
+      "map_symbol": "GB004144EC_G1.Backwards_SSE2",
+      "name": "Backwards_SSE2",
+      "size": 74,
+      "unit": "GB004144EC_G1",
+      "va": 4277484
+    },
+    {
+      "baseline_sha256": "d019c6b4d67d4cf596cd704bb6da790fbeccf53609346a8ea0f200fc051f9d5d",
+      "file_offset": 149936,
+      "indexed_bytes": 43,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d019c6b4d67d4cf596cd704bb6da790fbeccf53609346a8ea0f200fc051f9d5d",
+        "compiled_va": 4268548,
+        "instruction_sizes": [
+          3,
+          2,
+          3,
+          2,
+          2,
+          3,
+          1,
+          3,
+          1,
+          3,
+          6,
+          1,
+          1,
+          1,
+          1,
+          5,
+          1,
+          1,
+          1,
+          2
+        ],
+        "native_sha256": "d019c6b4d67d4cf596cd704bb6da790fbeccf53609346a8ea0f200fc051f9d5d",
+        "native_va": 4347312,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268568,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4347332,
+            "offset": 4,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268564,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4347328,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268348,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1bffffff",
+            "native_target": 4347112,
+            "offset": 25,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268384,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "36ffffff",
+            "native_target": 4347148,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268553,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "da",
+            "native_target": 4347317,
+            "offset": 42,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "GB004255B0_V1.TBits.SetBit",
+      "name": "SetBit",
+      "size": 43,
+      "unit": "GB004255B0_V1",
+      "va": 4347312
+    },
+    {
+      "baseline_sha256": "228e7d9763ad0024023e2afa585f70ce122202e23a4c6b9b023048b792998efb",
+      "file_offset": 149980,
+      "indexed_bytes": 21,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0d2a959cc8793cd7fc9d13e76cfcf8e6cf0250e24f1e2a0db9d369aa2a1160e0",
+        "compiled_va": 4268672,
+        "instruction_sizes": [
+          3,
+          6,
+          3,
+          3,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "228e7d9763ad0024023e2afa585f70ce122202e23a4c6b9b023048b792998efb",
+        "native_va": 4347356,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268648,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03ffffff",
+            "native_target": 4347112,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "GB004255DC_V1.TBits.GetBit",
+      "name": "GetBit",
+      "size": 21,
+      "unit": "GB004255DC_V1",
+      "va": 4347356
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-264-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies264.dll",
+  "source_directory": "pascal-game-template-bodies-264-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GB00413F2C_G1.pas",
+      "sha256": "771ac46a32855d253a963eb3894c34fd15aad02db8b7b57903146312a7b159c6"
+    },
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GB004141F4_G1.pas",
+      "sha256": "3e57d39c9bc054a60c42595b0d680af0a66989fb179753b93bea29a899ba7225"
+    },
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GB004144EC_G1.pas",
+      "sha256": "9071db25f212c035de8e0028d82fbc95adb24ec93c7e5eee67575713d164d88e"
+    },
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GB004255B0_V1.pas",
+      "sha256": "fc61d402f786a6bdbcd3edf87522fa3cf7b7fb27dcb103615c86a389216e5e64"
+    },
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GB004255DC_V1.pas",
+      "sha256": "d0078e2b1be5181fa933897e555d6a9d5a1d3bca6ceb961d0fcff34eaf0f76b9"
+    },
+    {
+      "path": "pascal-game-template-bodies-264-20261123/GameTemplateBodies264.dpr",
+      "sha256": "081c1d83af6ad55133dabe0e8c4c62a002ab0684ad91d82f674c0861067f11a2"
+    }
+  ]
+}
