@@ -1,0 +1,1259 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies296.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "6622826fbc89b5f633a8a6e2069d5a3ae8d109e9f5f900febadbf517768b60d0",
+      "file_offset": 92096,
+      "indexed_bytes": 0,
+      "instructions": 46,
+      "link_proof": {
+        "cfg_profile": "d7-basm-indirect-ladder-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              21,
+              3
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              28,
+              5
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              35,
+              3
+            ],
+            [
+              38,
+              3
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              45,
+              4
+            ],
+            [
+              49,
+              5
+            ],
+            [
+              54,
+              3
+            ],
+            [
+              57,
+              2
+            ],
+            [
+              59,
+              2
+            ],
+            [
+              61,
+              1
+            ],
+            [
+              62,
+              2
+            ],
+            [
+              64,
+              2
+            ],
+            [
+              66,
+              4
+            ],
+            [
+              70,
+              3
+            ],
+            [
+              73,
+              2
+            ],
+            [
+              75,
+              7
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              84,
+              4
+            ],
+            [
+              88,
+              4
+            ],
+            [
+              92,
+              4
+            ],
+            [
+              96,
+              4
+            ],
+            [
+              100,
+              4
+            ],
+            [
+              104,
+              4
+            ],
+            [
+              108,
+              4
+            ],
+            [
+              112,
+              4
+            ],
+            [
+              116,
+              4
+            ],
+            [
+              120,
+              4
+            ],
+            [
+              124,
+              4
+            ],
+            [
+              128,
+              4
+            ],
+            [
+              132,
+              4
+            ],
+            [
+              136,
+              4
+            ],
+            [
+              140,
+              3
+            ],
+            [
+              143,
+              1
+            ],
+            [
+              144,
+              1
+            ]
+          ],
+          "ladders": [
+            {
+              "count": 16,
+              "dispatch": 82,
+              "end": false,
+              "label": 144
+            }
+          ],
+          "opaque": [],
+          "padding": [],
+          "profile": "d7-basm-indirect-ladder-v1",
+          "seh": null,
+          "size": 145,
+          "tables": []
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8c11badb1b0a5e108c25a358c57a62a7546a1ef3778ab4f1d560c9fba2d598f8",
+        "compiled_va": 4207704,
+        "native_sha256": "6622826fbc89b5f633a8a6e2069d5a3ae8d109e9f5f900febadbf517768b60d0",
+        "native_va": 4289472,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207766,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "37",
+            "native_target": 4289534,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207749,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f2",
+            "native_target": 4289517,
+            "offset": 58,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207848,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4e",
+            "native_target": 4289616,
+            "offset": 65,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207848,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "50744100",
+            "native_target": 4289616,
+            "offset": 78,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 145
+      },
+      "map_symbol": "GB004173C0_OUT2.FillChar_MMX",
+      "name": "FillChar_MMX",
+      "size": 145,
+      "unit": "GB004173C0_OUT2",
+      "va": 4289472
+    },
+    {
+      "baseline_sha256": "dfd95c3f730a3371a0526c84390d585a72404d890d21afa52fabf9ce5045b15c",
+      "file_offset": 92244,
+      "indexed_bytes": 0,
+      "instructions": 48,
+      "link_proof": {
+        "cfg_profile": "d7-basm-indirect-ladder-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              18,
+              4
+            ],
+            [
+              22,
+              3
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              4
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              39,
+              3
+            ],
+            [
+              42,
+              2
+            ],
+            [
+              44,
+              2
+            ],
+            [
+              46,
+              2
+            ],
+            [
+              48,
+              2
+            ],
+            [
+              50,
+              3
+            ],
+            [
+              53,
+              4
+            ],
+            [
+              57,
+              3
+            ],
+            [
+              60,
+              2
+            ],
+            [
+              62,
+              2
+            ],
+            [
+              64,
+              1
+            ],
+            [
+              68,
+              2
+            ],
+            [
+              70,
+              2
+            ],
+            [
+              72,
+              4
+            ],
+            [
+              76,
+              3
+            ],
+            [
+              79,
+              2
+            ],
+            [
+              81,
+              7
+            ],
+            [
+              88,
+              2
+            ],
+            [
+              92,
+              4
+            ],
+            [
+              96,
+              4
+            ],
+            [
+              100,
+              4
+            ],
+            [
+              104,
+              4
+            ],
+            [
+              108,
+              4
+            ],
+            [
+              112,
+              4
+            ],
+            [
+              116,
+              4
+            ],
+            [
+              120,
+              4
+            ],
+            [
+              124,
+              4
+            ],
+            [
+              128,
+              4
+            ],
+            [
+              132,
+              4
+            ],
+            [
+              136,
+              4
+            ],
+            [
+              140,
+              4
+            ],
+            [
+              144,
+              4
+            ],
+            [
+              148,
+              3
+            ],
+            [
+              151,
+              1
+            ],
+            [
+              152,
+              1
+            ]
+          ],
+          "ladders": [
+            {
+              "count": 16,
+              "dispatch": 88,
+              "end": false,
+              "label": 152
+            }
+          ],
+          "opaque": [],
+          "padding": [
+            [
+              65,
+              3
+            ],
+            [
+              90,
+              2
+            ]
+          ],
+          "profile": "d7-basm-indirect-ladder-v1",
+          "seh": null,
+          "size": 153,
+          "tables": []
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9960db2529ca0d1c818ff73590fe7e9ab11e20a4fa6f139e920cc340d2921dbf",
+        "compiled_va": 4207908,
+        "native_sha256": "dfd95c3f730a3371a0526c84390d585a72404d890d21afa52fabf9ce5045b15c",
+        "native_va": 4289620,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207976,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3d",
+            "native_target": 4289688,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207958,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f4",
+            "native_target": 4289670,
+            "offset": 61,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208060,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50",
+            "native_target": 4289772,
+            "offset": 71,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208060,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "ec744100",
+            "native_target": 4289772,
+            "offset": 84,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 153
+      },
+      "map_symbol": "GB00417454_OUT2.FillChar_IA32",
+      "name": "FillChar_IA32",
+      "size": 153,
+      "unit": "GB00417454_OUT2",
+      "va": 4289620
+    },
+    {
+      "baseline_sha256": "81ca55979d223935e28518caa6065097638b8f8de172ad1d9cccb4eb9f4c70f8",
+      "file_offset": 92400,
+      "indexed_bytes": 0,
+      "instructions": 50,
+      "link_proof": {
+        "cfg_profile": "d7-basm-indirect-ladder-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              21,
+              4
+            ],
+            [
+              25,
+              3
+            ],
+            [
+              28,
+              4
+            ],
+            [
+              32,
+              2
+            ],
+            [
+              34,
+              3
+            ],
+            [
+              37,
+              3
+            ],
+            [
+              40,
+              2
+            ],
+            [
+              42,
+              2
+            ],
+            [
+              44,
+              2
+            ],
+            [
+              46,
+              2
+            ],
+            [
+              48,
+              6
+            ],
+            [
+              54,
+              2
+            ],
+            [
+              56,
+              4
+            ],
+            [
+              60,
+              3
+            ],
+            [
+              63,
+              2
+            ],
+            [
+              65,
+              1
+            ],
+            [
+              66,
+              4
+            ],
+            [
+              70,
+              3
+            ],
+            [
+              73,
+              2
+            ],
+            [
+              75,
+              1
+            ],
+            [
+              76,
+              2
+            ],
+            [
+              78,
+              2
+            ],
+            [
+              80,
+              4
+            ],
+            [
+              84,
+              3
+            ],
+            [
+              87,
+              2
+            ],
+            [
+              89,
+              7
+            ],
+            [
+              96,
+              2
+            ],
+            [
+              100,
+              4
+            ],
+            [
+              104,
+              4
+            ],
+            [
+              108,
+              4
+            ],
+            [
+              112,
+              4
+            ],
+            [
+              116,
+              4
+            ],
+            [
+              120,
+              4
+            ],
+            [
+              124,
+              4
+            ],
+            [
+              128,
+              4
+            ],
+            [
+              132,
+              4
+            ],
+            [
+              136,
+              4
+            ],
+            [
+              140,
+              4
+            ],
+            [
+              144,
+              4
+            ],
+            [
+              148,
+              4
+            ],
+            [
+              152,
+              4
+            ],
+            [
+              156,
+              3
+            ],
+            [
+              159,
+              1
+            ]
+          ],
+          "ladders": [
+            {
+              "count": 16,
+              "dispatch": 96,
+              "end": true,
+              "label": 160
+            }
+          ],
+          "opaque": [],
+          "padding": [
+            [
+              98,
+              2
+            ]
+          ],
+          "profile": "d7-basm-indirect-ladder-v1",
+          "seh": null,
+          "size": 160,
+          "tables": []
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c4bbcc44cccee3e23c1b3392b9c1cc24ef0a13e829abd7c58de21b6d4e91b75e",
+        "compiled_va": 4208120,
+        "native_sha256": "81ca55979d223935e28518caa6065097638b8f8de172ad1d9cccb4eb9f4c70f8",
+        "native_va": 4289776,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208196,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "45",
+            "native_target": 4289852,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208186,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4289842,
+            "offset": 55,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208176,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f7",
+            "native_target": 4289832,
+            "offset": 64,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208186,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f7",
+            "native_target": 4289842,
+            "offset": 74,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208280,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50",
+            "native_target": 4289936,
+            "offset": 79,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208280,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "90754100",
+            "native_target": 4289936,
+            "offset": 92,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 160
+      },
+      "map_symbol": "GB004174F0_OUT2.FillChar_SSE",
+      "name": "FillChar_SSE",
+      "size": 160,
+      "unit": "GB004174F0_OUT2",
+      "va": 4289776
+    },
+    {
+      "baseline_sha256": "fdddcfe22887a8b3c91fcb186e155544fb07de4fbb1a28bacffb73490c7721c1",
+      "file_offset": 91932,
+      "indexed_bytes": 0,
+      "instructions": 49,
+      "link_proof": {
+        "cfg_profile": "d7-basm-indirect-ladder-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              27,
+              4
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              33,
+              3
+            ],
+            [
+              36,
+              3
+            ],
+            [
+              39,
+              2
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              45,
+              2
+            ],
+            [
+              47,
+              6
+            ],
+            [
+              53,
+              2
+            ],
+            [
+              55,
+              4
+            ],
+            [
+              59,
+              3
+            ],
+            [
+              62,
+              2
+            ],
+            [
+              64,
+              1
+            ],
+            [
+              65,
+              5
+            ],
+            [
+              70,
+              3
+            ],
+            [
+              73,
+              2
+            ],
+            [
+              75,
+              1
+            ],
+            [
+              76,
+              2
+            ],
+            [
+              78,
+              2
+            ],
+            [
+              80,
+              4
+            ],
+            [
+              84,
+              3
+            ],
+            [
+              87,
+              2
+            ],
+            [
+              89,
+              7
+            ],
+            [
+              96,
+              2
+            ],
+            [
+              100,
+              4
+            ],
+            [
+              104,
+              4
+            ],
+            [
+              108,
+              4
+            ],
+            [
+              112,
+              4
+            ],
+            [
+              116,
+              4
+            ],
+            [
+              120,
+              4
+            ],
+            [
+              124,
+              4
+            ],
+            [
+              128,
+              4
+            ],
+            [
+              132,
+              4
+            ],
+            [
+              136,
+              4
+            ],
+            [
+              140,
+              4
+            ],
+            [
+              144,
+              4
+            ],
+            [
+              148,
+              4
+            ],
+            [
+              152,
+              4
+            ],
+            [
+              156,
+              3
+            ],
+            [
+              159,
+              1
+            ]
+          ],
+          "ladders": [
+            {
+              "count": 16,
+              "dispatch": 96,
+              "end": true,
+              "label": 160
+            }
+          ],
+          "opaque": [],
+          "padding": [
+            [
+              98,
+              2
+            ]
+          ],
+          "profile": "d7-basm-indirect-ladder-v1",
+          "seh": null,
+          "size": 160,
+          "tables": []
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8870a1c3d42fc0e09cd3165e368432ee501475d12a660f0358cf7fc860b69fca",
+        "compiled_va": 4208340,
+        "native_sha256": "fdddcfe22887a8b3c91fcb186e155544fb07de4fbb1a28bacffb73490c7721c1",
+        "native_va": 4289308,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208416,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "45",
+            "native_target": 4289384,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208405,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4289373,
+            "offset": 54,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208395,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f7",
+            "native_target": 4289363,
+            "offset": 63,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208405,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f6",
+            "native_target": 4289373,
+            "offset": 74,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208500,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50",
+            "native_target": 4289468,
+            "offset": 79,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208500,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "bc734100",
+            "native_target": 4289468,
+            "offset": 92,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 160
+      },
+      "map_symbol": "GB0041731C_FC.FillChar_SSE",
+      "name": "FillChar_SSE",
+      "size": 160,
+      "unit": "GB0041731C_FC",
+      "va": 4289308
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-296-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies296.dll",
+  "source_directory": "pascal-game-template-bodies-296-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-296-20261123/GB0041731C_FC.pas",
+      "sha256": "9a3da2e9dd41531632fc2ce0817dcbf6ce4d96f78bffd2481aa16ac4b564b527"
+    },
+    {
+      "path": "pascal-game-template-bodies-296-20261123/GB004173C0_OUT2.pas",
+      "sha256": "2bac04897c079a8666cf7ae9c083685ad85cfa9cc1275a589c7797c27071c437"
+    },
+    {
+      "path": "pascal-game-template-bodies-296-20261123/GB00417454_OUT2.pas",
+      "sha256": "57e02024e678c3e3ade9c9dfc5601298629330c2e2d1376a49c8a747b3eddd0d"
+    },
+    {
+      "path": "pascal-game-template-bodies-296-20261123/GB004174F0_OUT2.pas",
+      "sha256": "8b3c1dc9b636d0b9bfc83352612b6f8514ba7b01b27c6863ce7374d60fda75bd"
+    },
+    {
+      "path": "pascal-game-template-bodies-296-20261123/GameTemplateBodies296.dpr",
+      "sha256": "e366cb85e2164162b79357f0fa8724f7c0fd2ce0c0cedc8ee7bd811bd18e8c73"
+    }
+  ]
+}
