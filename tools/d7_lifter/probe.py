@@ -38,6 +38,16 @@ Rules wave 2 of 2026-11-30 (RULES2, owner-approved; same composition rule):
                          dead code in jump-table bodies: NOP runs of any length, the dead end-RET after a trailing
                          table, unreachable code right after a computed jump (d7-basm-indirect-dead-v1); an in-body
                          computed store ladder `lea r,[r*2+L]; jmp r` (d7-basm-indirect-ladder-v1).
+
+Rules wave 3 of 2026-11-30 (RULES3, owner-approved; same composition rule):
+  after the exception profiles refuse: a try block ending in Break/Continue/Exit whose dead normal unlink has no jmp
+                         before the handler thunk (d7-except-dead-unlink-v1);
+  bounds step:           where the align-pad walk refuses unowned bytes, an unreachable statement right after a loop
+                         back edge (d7-dead-statement-v1: its own proof and replay);
+  unresolved image immediate: an in-body asm label used as an immediate (exception descriptor), walked as an entry
+                         with its handler thunk's continuation (d7-basm-label-entry-v1);
+  selected by the item (`profile`, never tried on a refusal): the assembler's dead end-RET after a BASM tail transfer
+                         (d7-basm-dead-end-ret-v1; discovery only until its install path exists).
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -117,7 +127,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v23:rules2-20261130'
+_PV='probe-cache-v24:rules3-20261130'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -419,6 +429,7 @@ import d7_basm_seh_bounds as _seh
 import d7_opcodes_bounds as _opb, d7_opcodes_frames as _opf
 import d7_frames_cmc as _fcmc  # rules wave 2
 import d7_plain_imm_bounds as _pi, d7_plain_imm_align_pad as _pad
+import d7_dead_statement as _dead  # rules wave 3
 # rules wave 2026-11-30: the new bounds profile a walk used, per image and body start ({(id(pe), at): profile}); the
 # proof step requires the same one on both sides (the round build asserts nprofile == cprofile)
 _BP={}
@@ -472,7 +483,11 @@ def bound2(pe,at,up,h):
             _BP[(id(pe),at)]=prof;return code
         if any(k in str(e) for k in _pad.ERRORS):
             try:code,_=_pad.bounded(pe,at,up,h)
-            except Exception:raise e
+            except Exception:
+                # rules wave 3: an unreachable statement right after a loop back edge (d7-dead-statement-v1)
+                try:code,_=_dead.bounded(pe,at,up,h)
+                except Exception:raise e
+                _BP[(id(pe),at)]=_dead.PROFILE;return code
             _BP[(id(pe),at)]=_pad.PROFILE;return code
         # rules wave 2: the `cmc` walk refusing a call through a procedure variable (`call dword ptr [abs]`, which only the
         # frame-aware walk admits): the frame-aware walk with `cmc` (d7-frames-cmc-v1), for a body that has a cmc
@@ -537,7 +552,9 @@ def except_rules_prove(g,at,va,up):
     """Rules wave: exception frames the accepted except and case profiles refuse. d7_opcodes_except
     (d7-except-opcodes-v1: the dead-tail profile with bt/bts/btr, fnclex, movsw, int3, SSE logic), then the combo
     constructs (d7-except-combo-v1, -combo-jmp-v1)."""
-    return except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up) or except_prove(g,at,va,up,('d7_except_opcodes_v2',))
+    return (except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up) or except_prove(g,at,va,up,('d7_except_opcodes_v2',))
+            # rules wave 3 (RULES3): the dead normal unlink of a try block ending in Break/Continue/Exit
+            or except_prove(g,at,va,up,('d7_except_dead_unlink',)))
 # d7-except-combo-v1 (d7_except_combo): the runtime maps gain the pinned RaiseExcept / ClassCreate / AfterConstruction
 # identities, and the native extent may also be the profile's own closed compiled walk when the bytes past the index
 # row belong to no other index row (true extent > row); d7-except-combo-jmp-v1 also admits the dead jmp after a jmp
@@ -710,6 +727,24 @@ def tls_prove(g,at,va,up,code,raw):
                 if os.environ.get('DBGEX'):print('  tls-except',hex(cup-at),hex(nlen),repr(ee)[:200])
     return None
 _RC={}
+import d7_basm_label_entry as _label  # rules wave 3
+import d7_basm_dead_end_ret as _deadret  # rules wave 3 (selected by the item's profile)
+def label_prove(g,at,va,up):
+    """Rules wave 3 (d7-basm-label-entry-v1): a BASM body with an in-body asm label used as an immediate (its exception
+    descriptor), walked with the label as an entry and its handler thunk's continuation; the native extent is the item
+    extent, the walk ends the body on both sides."""
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    hc=names['System.@HandleFinally']
+    raw,_=_label.bounded(n,va,up,0x404d1c,_label.EXCEPT_RUNTIMES)
+    code,_=_label.bounded(cc,at,cu,hc,_label.compiled_except_handlers(bind))
+    if len(code)==len(raw):_bind_views(at,code,va,raw,g['unit'])
+    p=_label.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c],source=g['text'],
+                   routine=g['symbol'][len(g['unit'])+1:],compiled_finally=hc)
+    rc=dict(cfg_profile=_label.PROFILE,compiled_except_handlers=_label.compiled_except_handlers(bind,code,at),**_proof(code,at,raw,va,p))
+    assert _label.replay(code,at,cc,va,json.loads(json.dumps(rc)))==raw
+    _XSIZE[va]=len(raw)
+    return _label.PROFILE
 def _tls_item(g):
     # the item's own units declare a bound threadvar (dep_ name or item bind)
     return bool(_tls.declared_threadvars({g['unit']:g['text'],**g.get('extra',{})},g.get('binds',{})))
@@ -753,6 +788,19 @@ for g in items:
             r.update(ok=True,size=6,profile=_thunk.PROFILE)
         except Exception as e:r.update(ok=False,error=repr(e)[:200])
         res.append(r);continue
+    if g.get('profile')==_deadret.PROFILE:
+        # rules wave 3, selected by the item: the assembler's dead end-RET after a BASM tail transfer
+        # (d7-basm-dead-end-ret-v1); the native extent is the item's, the walk owns the RET as its last byte
+        try:
+            sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+            raw,_=_deadret.bounded(n,va,va+g['size'],0x404d1c)
+            code,_=_deadret.bounded(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
+            if len(code)==len(raw):_bind_views(at,code,va,raw,g['unit'])
+            p=_deadret.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
+            assert _deadret.replay(code,at,cc,va,json.loads(json.dumps(dict(cfg_profile=_deadret.PROFILE,**_proof(code,at,raw,va,p)))))==raw
+            r.update(ok=True,size=len(raw),profile=_deadret.PROFILE)
+        except Exception as e:r.update(ok=False,error=repr(e)[:200])
+        res.append(r);continue
     try:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
@@ -776,6 +824,11 @@ for g in items:
                 # alignment filler between BASM code chunks: the rule's own proof (asm routine, same padding) and replay
                 p=_pad.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c],source=g['text'],routine=g['symbol'].split('.',1)[1])
                 assert _pad.replay(code,at,cc,va,dict(cfg_profile=_pad.PROFILE,**_proof(code,at,raw,va,p)))==raw
+                r.update(ok=True,size=len(raw),profile=nb)
+            elif nb==_dead.PROFILE:
+                # rules wave 3: dead statements after a loop back edge, the rule's own proof and replay
+                p=_dead.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
+                assert _dead.replay(code,at,cc,va,dict(cfg_profile=_dead.PROFILE,**_proof(code,at,raw,va,p)))==raw
                 r.update(ok=True,size=len(raw),profile=nb)
             elif nb in _pi.PROFILES:
                 # plain image-range immediates / loop*: the rule's pair checks, then the strict prove_body
@@ -842,6 +895,11 @@ for g in items:
             try:prof=tls_data_prove(g,at,va,up)
             except Exception as et:
                 if os.environ.get('DBGEX'):print('  tls-data',repr(et)[:200])
+        # rules wave 3: an in-body asm label used as an immediate (d7-basm-label-entry-v1)
+        if not prof and any(k in str(e) for k in _label.ERRORS):
+            try:prof=label_prove(g,at,va,up)
+            except Exception as el:
+                if os.environ.get('DBGEX'):print('  label-entry',repr(el)[:200])
         if prof:
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])

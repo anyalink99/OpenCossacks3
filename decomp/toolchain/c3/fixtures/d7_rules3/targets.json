@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "note": "RULES3 rule targets: the probe libraries GameProbe.dll/.map compiled by tools/d7_lifter/probe.py (rules wave 3) from .local/rules/RULES3/final/all_<toolchain>.json; sizes are the proved extents",
+ "targets": {
+  "delphi70": [
+   {
+    "key": "0042A928",
+    "va": 4368680,
+    "size": 812,
+    "symbol": "GB0042A928_V1.TReader.ReadRootComponent",
+    "unit": "GB0042A928_V1",
+    "binds": {
+     "GB0042A928_V1.TReader.ReadSignature": 4369680,
+     "GB0042A928_V1.GlobalNameSpace": 9436424,
+     "GB0042A928_V1.TReader.ReadStr": 4369716,
+     "GB0042A928_V1.FindClass": 4342360,
+     "GB0042A928_V1.FindUniqueName": 4368584,
+     "GB0042A928_V1.TClassFinder.Create": 4341672,
+     "SysInit.@GetTls": 4226380,
+     "GB0042A928_V1.TList.IndexOf": 4345260,
+     "GB0042A928_V1.TList.Add": 4344740,
+     "GB0042A928_V1.TList.Get": 4345168,
+     "GB0042A928_V1.GlobalFixupReferences": 4361404,
+     "GB0042A928_V1.RemoveFixupReferences": 4361828
+    },
+    "profile": "d7-except-dead-unlink-v1"
+   },
+   {
+    "key": "00810B70",
+    "va": 8457072,
+    "size": 1555,
+    "symbol": "GB00810B70_CL3.TXTerrain.RayCastIntersect",
+    "unit": "GB00810B70_CL3",
+    "binds": {},
+    "profile": "d7-dead-statement-v1"
+   }
+  ],
+  "delphi71": [
+   {
+    "key": "004048EC",
+    "va": 4212972,
+    "size": 77,
+    "symbol": "GB004048EC_I4._ClassCreate",
+    "unit": "GB004048EC_I4",
+    "binds": {},
+    "profile": "d7-basm-label-entry-v1"
+   },
+   {
+    "key": "00405B18",
+    "va": 4217624,
+    "size": 8,
+    "symbol": "GB00405B18_S71.WStrError",
+    "unit": "GB00405B18_S71",
+    "binds": {},
+    "profile": "d7-basm-dead-end-ret-v1"
+   }
+  ]
+ }
+}

@@ -41,6 +41,16 @@ _strip = lambda t: re.sub(r"'[^'\n]*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*", ' ', t, f
 _asm = sorted(hex(g['va']) for g in items for t in [g['text'], *g.get('extra', {}).values()] if re.search(r'\basm\b', _strip(t), re.I))
 if _asm:
     print('pack: BASM unit(s) ' + ', '.join(_asm))
+# rules wave 3 (RULES3): an item's proof profile is the probe's (`proved.profile`, as the RULES2/RULES3 packaging lists
+# carry it) when the item has none of its own; a stated profile must agree with it. Without the profile a row of a
+# dedicated link profile takes the ordinary path of the round build and fails there (incomplete_decode, handler_gaps,
+# graph_indirect_control_flow) although the probe proved it.
+for _g in items:
+    _p = (_g.get('proved') or {}).get('profile')
+    if _g.get('profile') is None and _p:
+        _g['profile'] = _p
+    elif _p and _g.get('profile') != _p:
+        raise SystemExit(f"pack: {_g['va']:08X} profile {_g.get('profile')} differs from its probe result {_p}")
 _profiles = {g.get('profile') for g in items}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from installed_profiles import installed as _installed, extensions as _extensions, BOUNDS_ONLY as _BOUNDS_ONLY

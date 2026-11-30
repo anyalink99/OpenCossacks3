@@ -1,0 +1,2632 @@
+
+ Start         Length     Name                   Class
+ 0001:00000000 00015734H .text                   CODE
+ 0002:00000000 000005A0H .data                   DATA
+ 0002:000005A0 000008D1H .bss                    BSS
+
+
+Detailed map of segments
+
+ 0001:00000000 000044D3 C=CODE     S=.text    G=(none)   M=System   ACBP=A9
+ 0001:000044D4 000001CC C=CODE     S=.text    G=(none)   M=SysInit  ACBP=A9
+ 0001:000046A0 00000038 C=CODE     S=.text    G=(none)   M=Types    ACBP=A9
+ 0001:000046D8 00000170 C=CODE     S=.text    G=(none)   M=Windows  ACBP=A9
+ 0001:00004848 00000038 C=CODE     S=.text    G=(none)   M=Messages ACBP=A9
+ 0001:00004880 00000308 C=CODE     S=.text    G=(none)   M=SysConst ACBP=A9
+ 0001:00004B88 00005E2C C=CODE     S=.text    G=(none)   M=SysUtils ACBP=A9
+ 0001:0000A9B4 000007FB C=CODE     S=.text    G=(none)   M=VarUtils ACBP=A9
+ 0001:0000B1B0 0000280E C=CODE     S=.text    G=(none)   M=Variants ACBP=A9
+ 0001:0000D9C0 000000A8 C=CODE     S=.text    G=(none)   M=RTLConsts ACBP=A9
+ 0001:0000DA68 000000F8 C=CODE     S=.text    G=(none)   M=TypInfo  ACBP=A9
+ 0001:0000DB60 00000038 C=CODE     S=.text    G=(none)   M=ActiveX  ACBP=A9
+ 0001:0000DB98 00003F3A C=CODE     S=.text    G=(none)   M=GB0042A928_V1 ACBP=A9
+ 0001:00011AD4 00003466 C=CODE     S=.text    G=(none)   M=Classes  ACBP=A9
+ 0001:00014F3C 00000038 C=CODE     S=.text    G=(none)   M=GC810B70_CL3 ACBP=A9
+ 0001:00014F74 000006DC C=CODE     S=.text    G=(none)   M=GB00810B70_CL3 ACBP=A9
+ 0001:00015650 000000E1 C=CODE     S=.text    G=(none)   M=GameProbe ACBP=A9
+ 0002:00000000 00000098 C=DATA     S=.data    G=DGROUP   M=System   ACBP=A9
+ 0002:00000098 00000030 C=DATA     S=.data    G=DGROUP   M=SysInit  ACBP=A9
+ 0002:000000C8 00000250 C=DATA     S=.data    G=DGROUP   M=SysUtils ACBP=A9
+ 0002:00000318 00000008 C=DATA     S=.data    G=DGROUP   M=VarUtils ACBP=A9
+ 0002:00000320 00000076 C=DATA     S=.data    G=DGROUP   M=Variants ACBP=A9
+ 0002:00000398 0000000C C=DATA     S=.data    G=DGROUP   M=TypInfo  ACBP=A9
+ 0002:000003A4 00000008 C=DATA     S=.data    G=DGROUP   M=GB0042A928_V1 ACBP=A9
+ 0002:000003AC 00000004 C=DATA     S=.data    G=DGROUP   M=Classes  ACBP=A9
+ 0002:00001000 0000065C C=BSS      S=.bss     G=DGROUP   M=System   ACBP=A9
+ 0002:0000165C 00000014 C=BSS      S=.bss     G=DGROUP   M=SysInit  ACBP=A9
+ 0002:00001670 00000004 C=BSS      S=.bss     G=DGROUP   M=Types    ACBP=A9
+ 0002:00001674 00000004 C=BSS      S=.bss     G=DGROUP   M=Windows  ACBP=A9
+ 0002:00001678 00000004 C=BSS      S=.bss     G=DGROUP   M=Messages ACBP=A9
+ 0002:0000167C 00000004 C=BSS      S=.bss     G=DGROUP   M=SysConst ACBP=A9
+ 0002:00001680 00000120 C=BSS      S=.bss     G=DGROUP   M=SysUtils ACBP=A9
+ 0002:000017A0 0000005C C=BSS      S=.bss     G=DGROUP   M=VarUtils ACBP=A9
+ 0002:000017FC 00000040 C=BSS      S=.bss     G=DGROUP   M=Variants ACBP=A9
+ 0002:0000183C 00000004 C=BSS      S=.bss     G=DGROUP   M=RTLConsts ACBP=A9
+ 0002:00001840 00000004 C=BSS      S=.bss     G=DGROUP   M=TypInfo  ACBP=A9
+ 0002:00001844 00000004 C=BSS      S=.bss     G=DGROUP   M=ActiveX  ACBP=A9
+ 0002:00001848 00000040 C=BSS      S=.bss     G=DGROUP   M=GB0042A928_V1 ACBP=A9
+ 0002:00001888 00000034 C=BSS      S=.bss     G=DGROUP   M=Classes  ACBP=A9
+ 0002:000018BC 00000008 C=BSS      S=.bss     G=DGROUP   M=GC810B70_CL3 ACBP=A9
+ 0002:000018C4 00000004 C=BSS      S=.bss     G=DGROUP   M=GB00810B70_CL3 ACBP=A9
+ 0002:000018C8 00000008 C=BSS      S=.bss     G=DGROUP   M=GameProbe ACBP=A9
+
+
+  Address         Publics by Name
+
+ 0002:000018C0       .1
+ 0002:00001668       .1
+ 0002:0000167C       .1
+ 0002:00001670       .1
+ 0002:0000183C       .1
+ 0002:00001678       .1
+ 0002:00001674       .3
+ 0002:00001844       .3
+ 0002:00001790       .35
+ 0002:00001854       .45
+ 0002:00001890       .45
+ 0002:000017F8       .5
+ 0002:000015B4       .5
+ 0002:000018C4       .52
+ 0002:00001840       .6
+ 0002:0000181C       .81
+ 0001:00001810       @AbstractError
+ 0001:0000212C       @AfterConstruction
+ 0001:0000213C       @BeforeDestruction
+ 0001:0000206C       @CallDynaInst
+ 0001:000020D4       @ClassCreate
+ 0001:00002124       @ClassDestroy
+ 0001:00001880       @Close
+ 0001:0000176C       @Copy
+ 0001:000034CC       @CopyArray
+ 0001:000033B0       @CopyRecord
+ 0001:000035C0       @DispCallByIDError
+ 0001:0000BC50       @DispInvokeError
+ 0001:0000241C       @DoneExcept
+ 0001:000037F0       @DynArrayAsg
+ 0001:000037B4       @DynArrayClear
+ 0001:000035F4       @DynArrayHigh
+ 0001:000035EC       @DynArrayLength
+ 0001:000037A8       @DynArraySetLength
+ 0001:00002504       @ExceptionHandler
+ 0001:000018D8       @FillChar
+ 0001:0000338C       @Finalize
+ 0001:000032A0       @FinalizeArray
+ 0001:00003254       @FinalizeRecord
+ 0001:00001DC8       @FpuInit
+ 0001:00001D04       @FpuMaskInit
+ 0001:00001648       @FreeMem
+ 0001:00001628       @GetMem
+ 0001:000045D4       @GetTls
+ 0001:000029B0       @Halt
+ 0001:000028D8       @Halt0
+ 0001:0000223C       @HandleAnyException
+ 0001:00002368       @HandleFinally
+ 0001:0000279C       @InitImports
+ 0001:00004620       @InitLib
+ 0001:00002774       @InitResStringImports
+ 0001:00003E58       @IntfClear
+ 0001:00003E70       @IntfCopy
+ 0001:00002018       @IsClass
+ 0001:00001CD4       @isNECWindows
+ 0001:000029EC       @LStrArrayClr
+ 0001:00002A1C       @LStrAsg
+ 0001:00002C6C       @LStrCat
+ 0001:00002CB0       @LStrCat3
+ 0001:00002D24       @LStrCatN
+ 0001:000029C8       @LStrClr
+ 0001:00002DB0       @LStrCmp
+ 0001:00002EAC       @LStrCopy
+ 0001:00002C38       @LStrFromArray
+ 0001:00002BB0       @LStrFromChar
+ 0001:00002BC0       @LStrFromPChar
+ 0001:00002AB8       @LStrFromPCharLen
+ 0001:00002BF0       @LStrFromPWChar
+ 0001:00002B24       @LStrFromPWCharLen
+ 0001:00002C2C       @LStrFromString
+ 0001:00002C50       @LStrFromWStr
+ 0001:00002A60       @LStrLAsg
+ 0001:00002C64       @LStrLen
+ 0001:00002EEC       @LStrPos
+ 0001:00002F34       @LStrSetLength
+ 0001:00002E54       @LStrToPChar
+ 0001:00002A8C       @NewAnsiString
+ 0001:00002FA0       @NewWideString
+ 0001:000019E8       @Pow10
+ 0001:000023C8       @RaiseAgain
+ 0001:000023A0       @RaiseExcept
+ 0001:00001668       @ReallocMem
+ 0001:000029BC       @RunError
+ 0001:000019CC       @SetEq
+ 0001:000026AC       @StartLib
+ 0001:00000208       @strlen
+ 0001:0000244C       @TryFinallyExit
+ 0001:00002EA4       @UniqueStringA
+ 0001:000018F8       @ValLong
+ 0001:0000D204       @VarAddRef
+ 0001:0000BF28       @VarClear
+ 0001:0000BF3C       @VarClr
+ 0001:00003288       @VarClr
+ 0001:0000C250       @VarCopy
+ 0001:00003398       @VarCopy
+ 0001:0000C57C       @VarToLStr
+ 0001:0000CCA4       @VarToWStr
+ 0001:00002FE0       @WStrArrayClr
+ 0001:00003004       @WStrAsg
+ 0001:00002FC8       @WStrClr
+ 0001:00003140       @WStrCmp
+ 0001:000031C4       @WStrCopy
+ 0001:00003114       @WStrFromLStr
+ 0001:00003028       @WStrFromPCharLen
+ 0001:000030D8       @WStrFromPWChar
+ 0001:000030B4       @WStrFromPWCharLen
+ 0001:00003134       @WStrLen
+ 0001:00003210       @WStrSetLength
+ 0001:00003124       @WStrToPWChar
+ 0001:0000173C       @_IOTest
+ 0001:000035C8       @_llmul
+ 0001:00009080       AbstractErrorHandler
+ 0002:00001028       AbstractErrorProc
+ 0002:00000148       AccessMode
+ 0001:0000DB90       ActiveX
+ 0001:00000334       AddBlockAfter
+ 0001:000109E8       AddFinished
+ 0001:00003CFC       AddModuleUnloadProc
+ 0001:00003CEC       AddModuleUnloadProc
+ 0001:00010A20       AddNotFinished
+ 0001:00005764       AllocMem
+ 0002:000015AC       AllocMemCount
+ 0002:000015B0       AllocMemSize
+ 0001:00004504       AllocTlsBuffer
+ 0001:00005874       AnsiCompareStr
+ 0001:000058AC       AnsiCompareText
+ 0001:00009874       AnsiPos
+ 0001:000058E4       AnsiSameText
+ 0001:000098AC       AnsiStrPos
+ 0001:0000994C       AnsiStrRScan
+ 0001:00009974       AnsiStrScan
+ 0001:00004290       AnsiToUtf8
+ 0001:00007074       AppendChars
+ 0001:00007438       AppendFormat
+ 0001:000070D8       AppendNumber
+ 0001:000070B8       AppendString
+ 0001:00009064       AssertErrorHandler
+ 0002:00001020       AssertErrorProc
+ 0002:00001604       avail
+ 0001:00005EA0       BackfillGetDiskFreeSpaceEx
+ 0001:0000AC44       BackupVarBoolFromStr
+ 0001:0000ADA4       BackupVarBStrFromBool
+ 0001:0000ACC4       BackupVarBStrFromCy
+ 0001:0000AD34       BackupVarBStrFromDate
+ 0001:0000ABD8       BackupVarCyFromStr
+ 0001:0000AB6C       BackupVarDateFromStr
+ 0001:0000AA28       BackupVarI4FromStr
+ 0001:0000A9D4       BackupVariantChangeTypeEx
+ 0001:0000AA94       BackupVarR4FromStr
+ 0001:0000AB00       BackupVarR8FromStr
+ 0001:0000AA10       BiUnimplemented
+ 0002:000015DC       blockDescBlockList
+ 0002:000015E0       blockDescFreeList
+ 0002:00000398       BooleanIdents
+ 0002:00000328       BooleanToStringRule
+ 0001:00005C74       BoolToStr
+ 0001:0000C304       BoolToWStrViaOS
+ 0001:00009628       ByteToCharIndex
+ 0001:00009600       ByteToCharLen
+ 0001:000095C4       ByteType
+ 0001:0000954C       ByteTypeTest
+ 0002:00001814       ChangeAnyProc
+ 0001:00002AE8       CharFromWChar
+ 0001:000097FC       CharLength
+ 0001:000047E8       CharNext
+ 0001:00000188       CharNext
+ 0001:00009710       CharToByteIndex
+ 0001:00009774       CharToByteLen
+ 0001:000047F0       CharToOemA
+ 0001:000021B8       CheckJmp
+ 0002:0000032C       CInvalidCustomVariantType
+ 0001:00014EA8       Classes
+ 0001:0000E9E4       ClassNotFound
+ 0002:00001810       ClearAnyProc
+ 0001:0000D540       ClearVariantTypeList
+ 0001:000046D8       CloseHandle
+ 0002:0000103C       CmdLine
+ 0002:00001038       CmdShow
+ 0001:0000AA1C       CmpUnimplemented
+ 0001:00000614       Commit
+ 0002:00001620       committedRoot
+ 0001:000046E0       CompareString
+ 0001:000057FC       CompareText
+ 0001:00005B9C       CompareWith
+ 0001:00008AC0       ConvertAddr
+ 0001:000071C8       ConvertEraString
+ 0001:00005740       ConvertErrorFmt
+ 0001:00007330       ConvertYearString
+ 0001:000035FC       CopyArray
+ 0001:00009680       CountChars
+ 0001:00008FA8       CreateAssertException
+ 0001:00009130       CreateAVObject
+ 0001:000046E8       CreateEvent
+ 0001:000046F0       CreateFile
+ 0001:00008ED4       CreateInOutError
+ 0002:00000384       CRelationshipToBoolean
+ 0002:00000318       CResult
+ 0002:00000140       cSimpleBoolStrs
+ 0002:00000330       CText
+ 0002:00001618       curAlloc
+ 0002:00001688       CurrencyDecimals
+ 0002:00001684       CurrencyFormat
+ 0002:00001680       CurrencyString
+ 0001:00007060       CurrentYear
+ 0001:00006BF8       CurrToStr
+ 0001:0000C294       CurrToWStrViaOS
+ 0001:0000594C       CvtInt
+ 0001:000059B8       CvtInt64
+ 0002:00000180       CWNear
+ 0002:00001689       DateSeparator
+ 0001:00007C48       DateTimeToStr
+ 0001:00007BEC       DateTimeToString
+ 0001:00006CB8       DateTimeToTimeStamp
+ 0001:0000C2CC       DateToWStrViaOS
+ 0001:00007038       DayOfWeek
+ 0002:0000017C       DCon10
+ 0002:00000024       DebugHook
+ 0002:00001687       DecimalSeparator
+ 0001:00007018       DecodeDate
+ 0001:00006ECC       DecodeDateFully
+ 0001:00006D6C       DecodeTime
+ 0001:000006A8       Decommit
+ 0001:00000CC4       DecommitFree
+ 0002:000015F4       decommittedRoot
+ 0002:00000020       Default8087CW
+ 0002:000015B8       DefaultUserCodePage
+ 0002:0000020C       DefLongDayNames
+ 0002:000001C0       DefLongMonthNames
+ 0002:000001F0       DefShortDayNames
+ 0002:00000190       DefShortMonthNames
+ 0001:00003840       DelayLoadResourceModule
+ 0001:00000364       DeleteBlock
+ 0001:000002D4       DeleteCriticalSection
+ 0001:000046F8       DeleteCriticalSection
+ 0001:00000B0C       DeleteFree
+ 0002:0000186C       dep_00422354
+ 0002:00001868       dep_00423014
+ 0001:00014F9C       dep_004A215C
+ 0001:00014F94       dep_004A2188
+ 0001:00014FC8       dep_004A21E8
+ 0001:00014FB0       dep_004A238C
+ 0001:00014FA0       dep_004A2504
+ 0001:00014FD8       dep_004A3224
+ 0001:00014F74       dep_004A3278
+ 0001:00014FA4       dep_004A3528
+ 0001:00014FD0       dep_004A35F4
+ 0001:00014F8C       dep_004A36CC
+ 0001:00014FBC       dep_004A5AD4
+ 0001:00014FB4       dep_004A5B0C
+ 0001:00014F80       dep_004A6A5C
+ 0001:00014FE4       dep_0050FBA0
+ 0002:000018BC       dep_008F5CC4
+ 0002:00000088       dig
+ 0002:00001000       DispCallByIDProc
+ 0001:00005724       DivMod
+ 0002:00001664       DllProc
+ 0001:0000945C       DoneExceptions
+ 0001:00014D6C       DoneThreadSynchronization
+ 0001:000118B4       DoneThreadSynchronization
+ 0002:000003A0       DotSep
+ 0001:0000F29C       DoWrite
+ 0001:00012DF4       DoWrite
+ 0001:00003614       DynArrayClear
+ 0001:0000361C       DynArraySetLength
+ 0001:00008EA8       EHeapException.FreeInstance
+ 0002:000017FC       EmptyParam
+ 0002:000000C8       EmptyStr
+ 0002:000000CC       EmptyWideStr
+ 0001:000002C4       EnterCriticalSection
+ 0001:00004700       EnterCriticalSection
+ 0001:00004708       EnumCalendarInfoA
+ 0001:00008734       EnumEraNames
+ 0001:00008770       EnumEraYearOffsets
+ 0002:00001750       EraNames
+ 0001:00007EC0       EraToYear
+ 0002:0000176C       EraYearOffsets
+ 0002:00000060       errCaption
+ 0001:00001730       Error
+ 0002:00000004       ErrorAddr
+ 0001:000016E4       ErrorAt
+ 0001:00008F54       ErrorHandler
+ 0002:00000228       ErrorMap
+ 0002:00001008       ErrorProc
+ 0002:000013E0       ErrOutput
+ 0002:0000100C       ExceptClsProc
+ 0001:000093C8       ExceptHandler
+ 0001:00008D1C       Exception.Create
+ 0001:00008D58       Exception.CreateFmt
+ 0001:00008DD8       Exception.CreateRes
+ 0001:00008E14       Exception.CreateResFmt
+ 0002:0000101C       ExceptionClass
+ 0001:00008ACC       ExceptionErrorMessage
+ 0002:00000260       ExceptMap
+ 0001:000016B8       ExceptObject
+ 0002:00001010       ExceptObjProc
+ 0002:00001004       ExceptProc
+ 0002:00000000       ExitCode
+ 0001:0000281C       ExitDll
+ 0002:00001040       ExitProc
+ 0001:00000190       ExitProcess
+ 0002:00001024       ExitProcessProc
+ 0001:000045B0       ExitProcessTLS
+ 0001:00004588       ExitThreadTLS
+ 0001:00005E64       ExpandFileName
+ 0001:00005E2C       ExtractFileName
+ 0002:0000178C       FalseBoolStrs
+ 0002:00000170       FCon1E18
+ 0001:00005DD4       FileClose
+ 0001:00005D18       FileCreate
+ 0001:00005D3C       FileCreate
+ 0002:00000008       FileMode
+ 0001:00005CC0       FileOpen
+ 0001:00005D44       FileRead
+ 0002:000003A4       FilerSignature
+ 0001:00005D9C       FileSeek
+ 0001:00005D70       FileWrite
+ 0001:00000BF4       FillAfterGap
+ 0001:00000BA0       FillBeforeGap
+ 0001:00000C8C       FillerSizeAfterGap
+ 0001:00000C1C       FillerSizeBeforeGap
+ 0001:00004668       Finalization
+ 0001:0000DB60       Finalization
+ 0001:00011990       Finalization
+ 0001:0000DB08       Finalization
+ 0001:0000DA30       Finalization
+ 0001:0000D89C       Finalization
+ 0001:00015650       Finalization
+ 0001:000043AC       Finalization
+ 0001:00004B50       Finalization
+ 0001:0000B170       Finalization
+ 0001:00014DF8       Finalization
+ 0001:00014F3C       Finalization
+ 0001:00015618       Finalization
+ 0001:00004848       Finalization
+ 0001:0000A7B4       Finalization
+ 0001:00004810       Finalization
+ 0001:000046A0       Finalization
+ 0001:0000360C       FinalizeArray
+ 0001:000025EC       FinalizeUnits
+ 0001:000038B0       FindBS
+ 0001:0000EAA4       FindClass
+ 0001:000001A0       FindClose
+ 0001:00000B70       FindCommitted
+ 0001:0000D7E4       FindCustomVariantType
+ 0001:000001A8       FindFirstFile
+ 0001:0000EB10       FindGlobalComponent
+ 0002:0000189C       FindGlobalComponentProcs
+ 0002:00001860       FindGlobalComponentProcs
+ 0001:00003818       FindHInstance
+ 0001:00010920       FindNestedComponent
+ 0001:0000AE38       FindProc
+ 0001:00003888       FindResourceHInstance
+ 0001:00010E44       FindUniqueName
+ 0002:0000179C       FLanguages
+ 0001:00006888       FloatToDecimal
+ 0001:00006BC8       FloatToStr
+ 0001:000065B4       FloatToText
+ 0001:00001874       Flush
+ 0002:00000184       FMSecsPerDay
+ 0001:000064B0       FmtStr
+ 0002:0000018C       Format
+ 0001:0000649C       Format
+ 0001:000060E4       FormatBuf
+ 0001:000060D8       FormatClearStr
+ 0001:0000605C       FormatError
+ 0002:00000168       FormatErrorStrs
+ 0001:00004710       FormatMessage
+ 0001:000060B4       FormatVarToStr
+ 0001:000019E0       FPower10
+ 0001:0000A4D4       FreeAndNil
+ 0001:000008DC       FreeCommitted
+ 0001:00000DFC       FreeCurAlloc
+ 0001:00014D84       FreeIntConstList
+ 0001:0001191C       FreeIntConstList
+ 0001:000001B0       FreeLibrary
+ 0001:0000055C       FreeSpace
+ 0001:0000A040       FreeTerminateProcs
+ 0001:00015708       GameProbe
+ 0001:00011A40       GB0042A928_V1
+ 0001:00015648       GB00810B70_CL3
+ 0001:00014F6C       GC810B70_CL3
+ 0001:00004718       GetACP
+ 0001:000002DC       GetBlockDesc
+ 0001:0000EA50       GetClass
+ 0001:00000278       GetCmdShow
+ 0001:000001B8       GetCommandLine
+ 0001:00000728       GetCommitted
+ 0001:000007B8       GetCommittedAt
+ 0001:00007124       GetCount
+ 0001:00004720       GetCPInfo
+ 0001:00000268       GetCurrentThreadId
+ 0001:00004728       GetCurrentThreadId
+ 0001:00007150       GetDate
+ 0001:00004730       GetDateFormat
+ 0001:00007DD8       GetDateOrder
+ 0001:00004738       GetDiskFreeSpaceA
+ 0002:0000013C       GetDiskFreeSpaceEx
+ 0001:0000203C       GetDynaMethod
+ 0001:000087E8       GetEraNamesAndYearOffsets
+ 0001:00007E6C       GetEraYearOffset
+ 0001:00009118       GetExceptionClass
+ 0001:000092FC       GetExceptionObject
+ 0001:00009C14       GetFormatSettings
+ 0001:00004740       GetFullPathName
+ 0001:00001CCC       GetKeyboardType
+ 0001:00004748       GetLastError
+ 0001:000085AC       GetLocaleChar
+ 0001:000001C0       GetLocaleInfo
+ 0001:00004758       GetLocaleInfo
+ 0001:00008560       GetLocaleStr
+ 0001:00004750       GetLocalTime
+ 0001:00004760       GetModuleFileName
+ 0001:000001C8       GetModuleFileName
+ 0001:000001D0       GetModuleHandle
+ 0001:00004768       GetModuleHandle
+ 0001:00008610       GetMonthDayNames
+ 0001:0000DA94       GetOrdProp
+ 0001:00004770       GetProcAddress
+ 0001:000001D8       GetProcAddress
+ 0001:00000480       GetSpace
+ 0001:000004E4       GetSpaceAt
+ 0001:000001E0       GetStartupInfo
+ 0001:00004778       GetStdHandle
+ 0001:00000160       GetStdHandle
+ 0001:00004780       GetStringTypeEx
+ 0001:000047F8       GetSystemMetrics
+ 0001:000001E8       GetThreadLocale
+ 0001:00004788       GetThreadLocale
+ 0001:00007188       GetTime
+ 0001:00004510       GetTlsSize
+ 0001:00000270       GetVersion
+ 0001:00004790       GetVersionEx
+ 0002:00001864       GlobalFixupList
+ 0002:000018A0       GlobalFixupList
+ 0001:00010A68       GlobalFixupReferences
+ 0002:00001848       GlobalNameSpace
+ 0002:00001888       GlobalNameSpace
+ 0002:000015C0       heapErrorCode
+ 0002:000015C4       heapLock
+ 0002:00000138       HexDisplayPrefix
+ 0002:00001660       HInstance
+ 0002:00000188       IMSecsPerDay
+ 0001:0000BCA4       InBounds
+ 0001:0000BF44       InBounds
+ 0001:0000BCD4       Increment
+ 0001:0000BF74       Increment
+ 0001:00000968       InitAllocator
+ 0002:00001630       InitContext
+ 0001:0000A060       InitDriveSpacePtr
+ 0001:000093D8       InitExceptions
+ 0001:00004798       InitializeCriticalSection
+ 0001:000002BC       InitializeCriticalSection
+ 0002:000015BC       initialized
+ 0001:00004614       InitializeModule
+ 0001:0000AE64       InitializeVarUtils
+ 0001:00009A28       InitLeadBytes
+ 0001:000094DC       InitPlatformId
+ 0001:0000455C       InitProcessTLS
+ 0001:00009AA0       InitSysLocale
+ 0001:00014D38       InitThreadSynchronization
+ 0001:00011880       InitThreadSynchronization
+ 0001:00004518       InitThreadTLS
+ 0001:0000264C       InitUnits
+ 0002:00001048       Input
+ 0001:00000D74       InsertFree
+ 0002:00001858       IntConstList
+ 0002:00001894       IntConstList
+ 0001:00000260       InterlockedDecrement
+ 0001:0000A0C8       InterlockedDecrement
+ 0001:0000A0D4       InterlockedExchange
+ 0001:0000A0DC       InterlockedExchangeAdd
+ 0001:0000A0BC       InterlockedIncrement
+ 0001:00000258       InterlockedIncrement
+ 0001:0000182C       InternalFlush
+ 0001:00000BD0       InternalFreeMem
+ 0001:00002E60       InternalUniqueString
+ 0001:00005AAC       IntToHex
+ 0001:00005998       IntToStr
+ 0001:00005A84       IntToStr
+ 0002:00001798       InvalidPointer
+ 0001:00001F10       InvokeImplGetter
+ 0001:000017B0       IOResult
+ 0002:00001044       IsConsole
+ 0001:00006DC8       IsLeapYear
+ 0002:00001034       IsLibrary
+ 0002:00001045       IsMultiThread
+ 0001:0000EB50       IsUniqueGlobalComponentName
+ 0002:0000184C       IsUniqueGlobalComponentNameProc
+ 0001:00009A88       IsWesternGroup
+ 0002:00000028       JITEnable
+ 0002:000018C8       Keep
+ 0001:00005DDC       LastDelimiter
+ 0001:00004338       LCIDToCodePage
+ 0001:000099B4       LCIDToCodePage
+ 0002:00000118       LeadBytes
+ 0001:000047A0       LeaveCriticalSection
+ 0001:000002CC       LeaveCriticalSection
+ 0002:00000030       LibModuleList
+ 0002:0000174E       ListSeparator
+ 0001:000001F0       LoadLibraryEx
+ 0001:00003A7C       LoadResourceModule
+ 0001:000042E0       LoadResString
+ 0001:000001F8       LoadString
+ 0001:00004800       LoadString
+ 0001:0000029C       LocalAlloc
+ 0001:000044D4       LocalAlloc
+ 0001:000002A4       LocalFree
+ 0001:000044DC       LocalFree
+ 0001:000085D4       LocalGetLocaleStr
+ 0002:00001690       LongDateFormat
+ 0002:00001724       LongDayNames
+ 0002:000016D8       LongMonthNames
+ 0002:000016A4       LongTimeFormat
+ 0001:000057C0       LowerCase
+ 0001:00000200       lstrcpyn
+ 0002:00001820       LVarTypes
+ 0002:00001824       LVarTypeSync
+ 0002:0000102C       MainInstance
+ 0002:00001030       MainThreadID
+ 0001:0000032C       MakeEmpty
+ 0001:000027C0       MakeErrorMessage
+ 0001:00009098       MapException
+ 0001:00002464       MapToRunError
+ 0002:00000038       MemoryManager
+ 0001:0000037C       MergeBlockAfter
+ 0001:00000E48       MergeCommit
+ 0001:00000198       MessageBox
+ 0001:00004808       MessageBox
+ 0001:00004878       Messages
+ 0002:000000A0       Module
+ 0002:0000165D       ModuleIsCpp
+ 0002:0000165C       ModuleIsLib
+ 0001:00014DF0       ModuleUnload
+ 0001:00011988       ModuleUnload
+ 0002:00000034       ModuleUnloadList
+ 0002:000000E8       MonthDays
+ 0001:000017D0       Move
+ 0001:00000210       MultiByteToWideChar
+ 0002:00001685       NegCurrFormat
+ 0001:00000ED4       NewCommit
+ 0001:00000F00       NewCommitAt
+ 0001:00009838       NextCharIndex
+ 0002:0000002C       NoErrMsg
+ 0001:000021A4       NotifyAnyExcept
+ 0001:0000218C       NotifyExcept
+ 0001:000021D8       NotifyExceptFinally
+ 0001:00003D7C       NotifyModuleUnload
+ 0001:00002168       NotifyNonDelphiException
+ 0001:0000214C       NotifyReRaise
+ 0001:00002200       NotifyTerminate
+ 0001:0000221C       NotifyUnhandled
+ 0002:00000324       NullAsStringValue
+ 0002:00000320       NullStrictConvert
+ 0002:00001794       OutOfMemory
+ 0002:00001214       Output
+ 0001:000124A4       PointerInModule
+ 0001:0000E678       PointerInModule
+ 0001:000145C0       PropValueError
+ 0001:00010D58       PropValueError
+ 0002:0000009C       PtrToNil
+ 0001:00006570       PutExponent
+ 0001:00009054       RaiseAssertException
+ 0001:00010518       RaiseException
+ 0001:00000168       RaiseException
+ 0001:00014070       RaiseException
+ 0002:00001014       RaiseExceptionProc
+ 0001:00009F94       RaiseLastOSError
+ 0001:000145A8       ReadError
+ 0001:00010D40       ReadError
+ 0001:000047A8       ReadFile
+ 0002:00001818       RefAnyProc
+ 0001:00000218       RegCloseKey
+ 0002:0000185C       RegGroups
+ 0002:00001898       RegGroups
+ 0001:00003DD8       RegisterModule
+ 0001:00000220       RegOpenKeyEx
+ 0001:00000228       RegQueryValueEx
+ 0002:00000044       reMap
+ 0002:00001614       remBytes
+ 0001:000003EC       RemoveBlock
+ 0001:00014478       RemoveFixupReferences
+ 0001:00010C10       RemoveFixupReferences
+ 0001:00014524       RemoveFixups
+ 0001:00010CBC       RemoveFixups
+ 0001:00003D1C       RemoveModuleUnloadProc
+ 0001:00003CF4       RemoveModuleUnloadProc
+ 0001:000047B0       ResetEvent
+ 0001:00001388       ResizeInPlace
+ 0001:0000F3FC       ReturnAddr
+ 0001:00012F54       ReturnAddr
+ 0001:0000EC40       ReturnAddr
+ 0001:000127B8       ReturnAddr
+ 0002:00001610       rover
+ 0001:0000DA60       RTLConsts
+ 0001:00000170       RtlUnwind
+ 0002:00001018       RTLUnwindProc
+ 0002:00000068       runErrMsg
+ 0001:000016D8       RunErrorAt
+ 0001:0000AE18       SafeArrayCreate
+ 0001:0000AE20       SafeArrayGetLBound
+ 0001:0000AE28       SafeArrayGetUBound
+ 0001:0000AE30       SafeArrayPtrOfIndex
+ 0001:00005850       SameText
+ 0001:00007C5C       ScanBlanks
+ 0001:00007DA0       ScanChar
+ 0001:00007F1C       ScanDate
+ 0001:00007C80       ScanNumber
+ 0001:00007D14       ScanString
+ 0001:00008260       ScanTime
+ 0001:00007E24       ScanToNumber
+ 0001:00000F34       SearchSmallBlocks
+ 0001:0000D510       SetClearVarToEmptyParam
+ 0001:000047B8       SetEndOfFile
+ 0001:000047C0       SetEvent
+ 0001:000025A4       SetExceptionHandler
+ 0001:000047C8       SetFilePointer
+ 0001:0000175C       SetInOutRes
+ 0001:0000D4F8       SetVarAsError
+ 0002:00000154       ShareMode
+ 0002:0000168C       ShortDateFormat
+ 0002:00001708       ShortDayNames
+ 0002:000016A8       ShortMonthNames
+ 0002:000016A0       ShortTimeFormat
+ 0001:00008C54       ShowException
+ 0001:00011454       SkipBinary
+ 0001:0001490C       SkipBinary
+ 0001:0001493C       SkipCollection
+ 0001:00011484       SkipCollection
+ 0001:000148E4       SkipList
+ 0001:0001142C       SkipList
+ 0001:00009F8C       Sleep
+ 0002:0000161C       smallTab
+ 0002:000015E4       spaceRoot
+ 0001:0000601C       StrAlloc
+ 0001:000095E8       StrByteType
+ 0001:000097D4       StrCharLength
+ 0001:00013F34       StringListCompareStrings
+ 0001:000103DC       StringListCompareStrings
+ 0001:00005F3C       StrLCopy
+ 0001:00005F14       StrLen
+ 0001:0000645C       StrLFmt
+ 0001:00005F70       StrLIComp
+ 0001:00005F2C       StrMove
+ 0001:00006030       StrNew
+ 0001:000097F4       StrNextChar
+ 0001:00005FC8       StrPos
+ 0001:00005FB4       StrScan
+ 0001:00005AD4       StrToIntDef
+ 0002:00001850       SyncEvent
+ 0002:0000188C       SyncEvent
+ 0002:000003A8       SyncList
+ 0002:000003AC       SyncList
+ 0001:00000240       SysAllocStringLen
+ 0001:00004B80       SysConst
+ 0001:00008514       SysErrorMessage
+ 0001:000011E4       SysFreeMem
+ 0001:00000250       SysFreeString
+ 0001:00001054       SysGetMem
+ 0001:00004698       SysInit
+ 0002:00001740       SysLocale
+ 0001:00001564       SysReallocMem
+ 0001:00000248       SysReAllocStringLen
+ 0001:00004400       System
+ 0001:0000A934       SysUtils
+ 0001:0000E8B8       TClassFinder.Create
+ 0001:000118CC       TComponent.FindComponent
+ 0001:0000D5AC       TCustomVariantType.BinaryOp
+ 0001:0000D5B8       TCustomVariantType.Cast
+ 0001:0000D5F0       TCustomVariantType.CastTo
+ 0001:0000D67C       TCustomVariantType.CastToOle
+ 0001:0000D638       TCustomVariantType.Compare
+ 0001:0000D644       TCustomVariantType.CompareOp
+ 0001:0000D6B8       TCustomVariantType.Destroy
+ 0001:0000D798       TCustomVariantType.DispInvoke
+ 0001:0000D744       TCustomVariantType.IsClear
+ 0001:0000D748       TCustomVariantType.LeftPromotion
+ 0001:0000D75C       TCustomVariantType.OlePromotion
+ 0001:0000D7BC       TCustomVariantType.QueryInterface
+ 0001:0000D764       TCustomVariantType.RaiseCastError
+ 0001:0000D774       TCustomVariantType.RaiseDispError
+ 0001:0000D76C       TCustomVariantType.RaiseInvalidOp
+ 0001:0000D77C       TCustomVariantType.RightPromotion
+ 0001:0000D790       TCustomVariantType.UnaryOp
+ 0001:0000D7A4       TCustomVariantType._AddRef
+ 0001:0000D7B0       TCustomVariantType._Release
+ 0002:00000314       TerminateProcList
+ 0002:00001046       Test8086
+ 0001:00006AB4       TextToFloat
+ 0001:000142AC       TFileStream.Create
+ 0001:00010754       TFileStream.Create
+ 0001:00010798       TFileStream.Create
+ 0001:000142F0       TFileStream.Create
+ 0001:000108EC       TFileStream.Destroy
+ 0001:00014444       TFileStream.Destroy
+ 0001:00010690       THandleStream.Create
+ 0001:000141E8       THandleStream.Create
+ 0001:000106CC       THandleStream.Read
+ 0001:00014224       THandleStream.Read
+ 0001:000106EC       THandleStream.Seek
+ 0001:00014244       THandleStream.Seek
+ 0001:00014270       THandleStream.SetSize
+ 0001:00014284       THandleStream.SetSize
+ 0001:00010718       THandleStream.SetSize
+ 0001:0001072C       THandleStream.SetSize
+ 0001:00014234       THandleStream.Write
+ 0001:000106DC       THandleStream.Write
+ 0002:00001686       ThousandSeparator
+ 0002:00001870       ThreadLock
+ 0002:000018A4       ThreadLock
+ 0002:00001698       TimeAMString
+ 0002:0000169C       TimePMString
+ 0002:00001694       TimeSeparator
+ 0001:00003E9C       TInterfacedObject.AfterConstruction
+ 0001:00003EA8       TInterfacedObject.BeforeDestruction
+ 0001:00003EB8       TInterfacedObject.NewInstance
+ 0001:00003EC8       TInterfacedObject.QueryInterface
+ 0001:00003EF0       TInterfacedObject._AddRef
+ 0001:00003F04       TInterfacedObject._Release
+ 0001:0001270C       TList.Add
+ 0001:0000EB94       TList.Add
+ 0001:0000EBC8       TList.Clear
+ 0001:00012740       TList.Clear
+ 0001:00012758       TList.Delete
+ 0001:0000EBE0       TList.Delete
+ 0001:0000EB74       TList.Destroy
+ 0001:000126EC       TList.Destroy
+ 0001:0000EC44       TList.Error
+ 0001:000127F4       TList.Error
+ 0001:000127BC       TList.Error
+ 0001:0000EC7C       TList.Error
+ 0001:00012848       TList.Get
+ 0001:0000ECD0       TList.Get
+ 0001:0000ECF8       TList.Grow
+ 0001:00012870       TList.Grow
+ 0001:0000ED2C       TList.IndexOf
+ 0001:00012950       TList.Notify
+ 0001:0000EDF8       TList.Notify
+ 0001:0000ED4C       TList.SetCapacity
+ 0001:000128A4       TList.SetCapacity
+ 0001:0000ED88       TList.SetCount
+ 0001:000128E0       TList.SetCount
+ 0001:000044E4       TlsAlloc
+ 0002:0000166C       tlsBuffer
+ 0001:000044EC       TlsFree
+ 0001:000044F4       TlsGetValue
+ 0002:00000098       TlsIndex
+ 0002:FFBE9014       TlsLast
+ 0002:000000B8       TlsProc
+ 0001:000044FC       TlsSetValue
+ 0001:0000A400       TMultiReadExclusiveWriteSynchronizer.BeginRead
+ 0001:0000A314       TMultiReadExclusiveWriteSynchronizer.BeginWrite
+ 0001:0000A2D0       TMultiReadExclusiveWriteSynchronizer.BlockReaders
+ 0001:0000A214       TMultiReadExclusiveWriteSynchronizer.Create
+ 0001:0000A288       TMultiReadExclusiveWriteSynchronizer.Destroy
+ 0001:0000A46C       TMultiReadExclusiveWriteSynchronizer.EndRead
+ 0001:0000A3B0       TMultiReadExclusiveWriteSynchronizer.EndWrite
+ 0001:0000A2E8       TMultiReadExclusiveWriteSynchronizer.UnblockOneWriter
+ 0001:0000A2DC       TMultiReadExclusiveWriteSynchronizer.UnblockReaders
+ 0001:0000A2F4       TMultiReadExclusiveWriteSynchronizer.WaitForReadSignal
+ 0001:0000A304       TMultiReadExclusiveWriteSynchronizer.WaitForWriteSignal
+ 0001:000020A4       TObject.AfterConstruction
+ 0001:000020A8       TObject.BeforeDestruction
+ 0001:00001DDC       TObject.ClassName
+ 0001:00001DF0       TObject.ClassNameIs
+ 0001:00001E18       TObject.ClassParent
+ 0001:00001DD4       TObject.ClassType
+ 0001:00001EF0       TObject.CleanupInstance
+ 0001:00001E5C       TObject.Create
+ 0001:000020A0       TObject.DefaultHandler
+ 0001:00001E7C       TObject.Destroy
+ 0001:000020AC       TObject.Dispatch
+ 0001:00001E8C       TObject.Free
+ 0001:00001E40       TObject.FreeInstance
+ 0001:00001F40       TObject.GetInterface
+ 0001:00001FD4       TObject.GetInterfaceEntry
+ 0001:00002084       TObject.InheritsFrom
+ 0001:00001E98       TObject.InitInstance
+ 0001:00001E54       TObject.InstanceSize
+ 0001:00001E24       TObject.NewInstance
+ 0001:00002098       TObject.SafeCallException
+ 0001:000038C4       ToLongPath
+ 0001:0000EF18       TPersistent.Assign
+ 0001:00012A70       TPersistent.Assign
+ 0001:00012A84       TPersistent.AssignError
+ 0001:0000EF2C       TPersistent.AssignError
+ 0001:00012B54       TPersistent.AssignTo
+ 0001:0000EFFC       TPersistent.AssignTo
+ 0001:00012B5C       TPersistent.DefineProperties
+ 0001:0000F004       TPersistent.DefineProperties
+ 0001:00012A44       TPersistent.Destroy
+ 0001:0000EEEC       TPersistent.Destroy
+ 0001:00012B60       TPersistent.GetNamePath
+ 0001:0000F008       TPersistent.GetNamePath
+ 0001:0000F0B8       TPersistent.GetOwner
+ 0001:00012C10       TPersistent.GetOwner
+ 0001:00008898       TranslateDateFormat
+ 0001:0000B9BC       TranslateResult
+ 0001:00010D64       TReader.CheckValue
+ 0001:000145CC       TReader.CheckValue
+ 0001:00010D88       TReader.EndOfList
+ 0001:000145F0       TReader.EndOfList
+ 0001:00014604       TReader.NextValue
+ 0001:00010D9C       TReader.NextValue
+ 0001:00010DAC       TReader.Read
+ 0001:00014614       TReader.Read
+ 0001:00014660       TReader.ReadBuffer
+ 0001:00010DF8       TReader.ReadBuffer
+ 0001:00010E34       TReader.ReadListBegin
+ 0001:0001469C       TReader.ReadListBegin
+ 0001:000146A4       TReader.ReadListEnd
+ 0001:00010E3C       TReader.ReadListEnd
+ 0001:00010EA4       TReader.ReadRootComponent
+ 0001:000111D0       TReader.ReadSignature
+ 0001:000111F4       TReader.ReadStr
+ 0001:000146AC       TReader.ReadStr
+ 0001:00011230       TReader.ReadString
+ 0001:000146E8       TReader.ReadString
+ 0001:00014888       TReader.ReadValue
+ 0001:000113D0       TReader.ReadValue
+ 0001:000112EC       TReader.ReadWideString
+ 0001:000147A4       TReader.ReadWideString
+ 0001:000116C4       TReader.SkipBytes
+ 0001:00014B7C       TReader.SkipBytes
+ 0001:00014B34       TReader.SkipProperty
+ 0001:0001167C       TReader.SkipProperty
+ 0001:0001489C       TReader.SkipSetBody
+ 0001:000113E4       TReader.SkipSetBody
+ 0001:000114E0       TReader.SkipValue
+ 0001:00014998       TReader.SkipValue
+ 0001:000123E8       TRegGroup.Create
+ 0001:0000E518       TRegGroup.Create
+ 0001:00012464       TRegGroup.Destroy
+ 0001:0000E594       TRegGroup.Destroy
+ 0001:0000E5D4       TRegGroup.GetClass
+ 0001:0000E634       TRegGroup.InGroup
+ 0001:0000E698       TRegGroup.UnregisterModuleClasses
+ 0001:000124C4       TRegGroup.UnregisterModuleClasses
+ 0001:00012568       TRegGroups.Create
+ 0001:0000E73C       TRegGroups.Create
+ 0001:0000E7B0       TRegGroups.Destroy
+ 0001:000125DC       TRegGroups.Destroy
+ 0001:0000E80C       TRegGroups.GetClass
+ 0001:00012638       TRegGroups.Lock
+ 0001:0000E850       TRegGroups.Lock
+ 0001:0000E85C       TRegGroups.Unlock
+ 0001:00012644       TRegGroups.Unlock
+ 0001:0000E868       TRegGroups.UnregisterModuleClasses
+ 0001:00012650       TRegGroups.UnregisterModuleClasses
+ 0001:000058FC       Trim
+ 0002:00001788       TrueBoolStrs
+ 0001:00006E04       TryEncodeDate
+ 0001:00006CFC       TryEncodeTime
+ 0001:00000F60       TryHarder
+ 0001:00005BD8       TryStrToBool
+ 0001:00006C9C       TryStrToCurr
+ 0001:00008488       TryStrToDateTime
+ 0001:00006C44       TryStrToFloat
+ 0001:00006C70       TryStrToFloat
+ 0001:00006C28       TryStrToFloat
+ 0001:00005AEC       TryStrToInt
+ 0001:00008454       TryStrToTime
+ 0001:00010454       TStream.GetPosition
+ 0001:00013FAC       TStream.GetPosition
+ 0001:00010474       TStream.GetSize
+ 0001:00013FCC       TStream.GetSize
+ 0001:00014140       TStream.Seek
+ 0001:000140BC       TStream.Seek
+ 0001:000105E8       TStream.Seek
+ 0001:00010564       TStream.Seek
+ 0001:0001401C       TStream.SetSize
+ 0001:00014018       TStream.SetSize
+ 0001:000104C0       TStream.SetSize
+ 0001:000104C4       TStream.SetSize
+ 0001:000141B0       TStream.WriteBuffer
+ 0001:00010658       TStream.WriteBuffer
+ 0001:0000FE7C       TStringList.Add
+ 0001:000139D4       TStringList.Add
+ 0001:0000FE88       TStringList.AddObject
+ 0001:000139E0       TStringList.AddObject
+ 0001:0000FEEC       TStringList.Changed
+ 0001:00013A44       TStringList.Changed
+ 0001:0000FF08       TStringList.Changing
+ 0001:00013A60       TStringList.Changing
+ 0001:0000FF24       TStringList.Clear
+ 0001:00013A7C       TStringList.Clear
+ 0001:00010438       TStringList.CompareStrings
+ 0001:00013F90       TStringList.CompareStrings
+ 0001:00013F58       TStringList.CustomSort
+ 0001:00010400       TStringList.CustomSort
+ 0001:00013ABC       TStringList.Delete
+ 0001:0000FF64       TStringList.Delete
+ 0001:00013978       TStringList.Destroy
+ 0001:0000FE20       TStringList.Destroy
+ 0001:0000FFD0       TStringList.Exchange
+ 0001:00013B28       TStringList.Exchange
+ 0001:00013B84       TStringList.ExchangeItems
+ 0001:0001002C       TStringList.ExchangeItems
+ 0001:00013BA8       TStringList.Find
+ 0001:00010050       TStringList.Find
+ 0001:00013C20       TStringList.Get
+ 0001:000100C8       TStringList.Get
+ 0001:00013C54       TStringList.GetCapacity
+ 0001:000100FC       TStringList.GetCapacity
+ 0001:00013C58       TStringList.GetCount
+ 0001:00010100       TStringList.GetCount
+ 0001:00013C5C       TStringList.GetObject
+ 0001:00010104       TStringList.GetObject
+ 0001:00013C84       TStringList.Grow
+ 0001:0001012C       TStringList.Grow
+ 0001:00010160       TStringList.IndexOf
+ 0001:00013CB8       TStringList.IndexOf
+ 0001:0001019C       TStringList.Insert
+ 0001:00013CF4       TStringList.Insert
+ 0001:00010200       TStringList.InsertItem
+ 0001:00013D58       TStringList.InsertItem
+ 0001:000101AC       TStringList.InsertObject
+ 0001:00013D04       TStringList.InsertObject
+ 0001:00013DD0       TStringList.Put
+ 0001:00010278       TStringList.Put
+ 0001:00013E2C       TStringList.PutObject
+ 0001:000102D4       TStringList.PutObject
+ 0001:00013E6C       TStringList.QuickSort
+ 0001:00010314       TStringList.QuickSort
+ 0001:000103A8       TStringList.SetCapacity
+ 0001:00013F00       TStringList.SetCapacity
+ 0001:000103C4       TStringList.SetUpdateState
+ 0001:00013F1C       TStringList.SetUpdateState
+ 0001:000103F0       TStringList.Sort
+ 0001:00013F48       TStringList.Sort
+ 0001:00012C44       TStrings.Add
+ 0001:0000F0EC       TStrings.Add
+ 0001:0000F110       TStrings.AddObject
+ 0001:00012C68       TStrings.AddObject
+ 0001:00012C8C       TStrings.AddStrings
+ 0001:0000F134       TStrings.AddStrings
+ 0001:00012D44       TStrings.Assign
+ 0001:0000F1EC       TStrings.Assign
+ 0001:0000F284       TStrings.BeginUpdate
+ 0001:00012DDC       TStrings.BeginUpdate
+ 0001:00013938       TStrings.CompareStrings
+ 0001:0000FDE0       TStrings.CompareStrings
+ 0001:0000F2F4       TStrings.DefineProperties
+ 0001:00012E4C       TStrings.DefineProperties
+ 0001:00012C14       TStrings.Destroy
+ 0001:0000F0BC       TStrings.Destroy
+ 0001:0000F340       TStrings.EndUpdate
+ 0001:00012E98       TStrings.EndUpdate
+ 0001:00012EAC       TStrings.Equals
+ 0001:0000F354       TStrings.Equals
+ 0001:00012F58       TStrings.Error
+ 0001:00012F90       TStrings.Error
+ 0001:0000F400       TStrings.Error
+ 0001:0000F438       TStrings.Error
+ 0001:00012FE8       TStrings.Exchange
+ 0001:0000F490       TStrings.Exchange
+ 0001:000130D0       TStrings.GetCapacity
+ 0001:0000F578       TStrings.GetCapacity
+ 0001:0000FDEC       TStrings.GetNameValueSeparator
+ 0001:00013944       TStrings.GetNameValueSeparator
+ 0001:0000F580       TStrings.GetObject
+ 0001:000130D8       TStrings.GetObject
+ 0001:000130DC       TStrings.GetText
+ 0001:0000F584       TStrings.GetText
+ 0001:00013130       TStrings.GetTextStr
+ 0001:0000F5D8       TStrings.GetTextStr
+ 0001:0000F700       TStrings.IndexOf
+ 0001:00013258       TStrings.IndexOf
+ 0001:000132E4       TStrings.IndexOfName
+ 0001:0000F78C       TStrings.IndexOfName
+ 0001:0000F860       TStrings.IndexOfObject
+ 0001:000133B8       TStrings.IndexOfObject
+ 0001:0000F894       TStrings.InsertObject
+ 0001:000133EC       TStrings.InsertObject
+ 0001:0001341C       TStrings.LoadFromFile
+ 0001:0000F8C4       TStrings.LoadFromFile
+ 0001:0000F918       TStrings.LoadFromStream
+ 0001:00013470       TStrings.LoadFromStream
+ 0001:0000F9C4       TStrings.Move
+ 0001:0001351C       TStrings.Move
+ 0001:0000FA74       TStrings.Put
+ 0001:000135CC       TStrings.Put
+ 0001:00013600       TStrings.PutObject
+ 0001:0000FAA8       TStrings.PutObject
+ 0001:00013604       TStrings.ReadData
+ 0001:0000FAAC       TStrings.ReadData
+ 0001:0000FB5C       TStrings.SaveToFile
+ 0001:000136B4       TStrings.SaveToFile
+ 0001:0000FBB4       TStrings.SaveToStream
+ 0001:0001370C       TStrings.SaveToStream
+ 0001:0000FC10       TStrings.SetCapacity
+ 0001:00013768       TStrings.SetCapacity
+ 0001:0001395C       TStrings.SetNameValueSeparator
+ 0001:0000FE04       TStrings.SetNameValueSeparator
+ 0001:0001376C       TStrings.SetStringsAdapter
+ 0001:0000FC14       TStrings.SetStringsAdapter
+ 0001:0000FC48       TStrings.SetText
+ 0001:000137A0       TStrings.SetText
+ 0001:000137F0       TStrings.SetTextStr
+ 0001:0000FC98       TStrings.SetTextStr
+ 0001:0000FD58       TStrings.SetUpdateState
+ 0001:000138B0       TStrings.SetUpdateState
+ 0001:0000FD5C       TStrings.WriteData
+ 0001:000138B4       TStrings.WriteData
+ 0001:0000EDFC       TThreadList.Create
+ 0001:00012954       TThreadList.Create
+ 0001:000129A8       TThreadList.Destroy
+ 0001:0000EE50       TThreadList.Destroy
+ 0001:00012A24       TThreadList.LockList
+ 0001:0000EECC       TThreadList.LockList
+ 0001:0000EEE0       TThreadList.UnlockList
+ 0001:00012A38       TThreadList.UnlockList
+ 0001:0000A1C4       TThreadLocalCounter.Delete
+ 0001:0000A0E4       TThreadLocalCounter.Destroy
+ 0001:0000A134       TThreadLocalCounter.HashIndex
+ 0001:0000A14C       TThreadLocalCounter.Open
+ 0001:0000A1D4       TThreadLocalCounter.Recycle
+ 0002:000000E4       TwoDigitYearCenturyWindow
+ 0001:0001170C       TWriter.Write
+ 0001:00014BC4       TWriter.Write
+ 0001:00014C10       TWriter.WriteBuffer
+ 0001:00011758       TWriter.WriteBuffer
+ 0001:00014C28       TWriter.WriteListBegin
+ 0001:00011770       TWriter.WriteListBegin
+ 0001:00011778       TWriter.WriteListEnd
+ 0001:00014C30       TWriter.WriteListEnd
+ 0001:00011780       TWriter.WriteMinStr
+ 0001:00014C38       TWriter.WriteMinStr
+ 0001:00011818       TWriter.WriteString
+ 0001:00014CD0       TWriter.WriteString
+ 0001:00014D24       TWriter.WriteValue
+ 0001:0001186C       TWriter.WriteValue
+ 0001:00014FE8       TXTerrain.dep_0080FFE0
+ 0001:00014FFC       TXTerrain.RayCastIntersect
+ 0001:000046D0       Types
+ 0001:0000DB58       TypInfo
+ 0001:00000178       UnhandledExceptionFilter
+ 0001:00003F2C       UnicodeToUtf8
+ 0001:00000A2C       UninitAllocator
+ 0001:0000AA04       UniUnimplemented
+ 0001:00003DE8       UnregisterModule
+ 0001:000126A0       UnRegisterModuleClasses
+ 0001:0000EAC4       UnRegisterModuleClasses
+ 0001:000025C4       UnsetExceptionHandler
+ 0001:00005784       UpperCase
+ 0001:000041EC       UTF8Decode
+ 0001:00004140       UTF8Encode
+ 0001:00004008       Utf8ToUnicode
+ 0002:000017AC       VarAdd
+ 0002:00000010       VarAddRefProc
+ 0002:000017C4       VarAnd
+ 0001:0000BD30       VarArrayClear
+ 0001:0000BFD0       VarArrayCopyForEach
+ 0001:0000B968       VarArrayCreateError
+ 0002:000017E8       VarBoolFromStr
+ 0002:000017F4       VarBstrFromBool
+ 0002:000017EC       VarBstrFromCy
+ 0002:000017F0       VarBstrFromDate
+ 0001:0000B788       VarCastError
+ 0001:0000B7DC       VarCastError
+ 0001:0000BEAC       VarClearDeep
+ 0002:0000000C       VarClearProc
+ 0002:000017D0       VarCmp
+ 0001:0000C19C       VarCopyCopyProc
+ 0001:0000C1A4       VarCopyDeep
+ 0002:00000014       VarCopyProc
+ 0002:000017E4       VarCyFromStr
+ 0002:000017E0       VarDateFromStr
+ 0002:0000180C       VarDispProc
+ 0002:000017B8       VarDiv
+ 0002:000017D4       VarI4FromStr
+ 0001:0000A9CC       VariantChangeType
+ 0002:000017A0       VariantChangeTypeEx
+ 0001:0000A9BC       VariantClear
+ 0001:0000A9C4       VariantCopy
+ 0001:0000A9B4       VariantInit
+ 0001:0000D914       Variants
+ 0002:000017BC       VarIDiv
+ 0001:0000B878       VarInvalidOp
+ 0002:000017C0       VarMod
+ 0002:000017B4       VarMul
+ 0002:000017A4       VarNeg
+ 0002:000017A8       VarNot
+ 0002:000017C8       VarOr
+ 0001:0000B8CC       VarOverflowError
+ 0002:000017D8       VarR4FromStr
+ 0002:000017DC       VarR8FromStr
+ 0001:0000BC1C       VarResultCheck
+ 0001:0000BC10       VarResultCheck
+ 0002:000017B0       VarSub
+ 0001:0000C494       VarToLStrAny
+ 0001:0000C4F8       VarToLStrCustom
+ 0002:00000018       VarToLStrProc
+ 0001:0000C3C8       VarToLStrViaOS
+ 0001:0000CB78       VarToWStrAny
+ 0001:0000CBDC       VarToWStrCustom
+ 0002:0000001C       VarToWStrProc
+ 0001:0000CAC0       VarToWStrViaOS
+ 0001:0000D388       VarTypeAsText
+ 0001:0000B1A0       VarUtils
+ 0002:000017CC       VarXor
+ 0001:00005B0C       VerifyBoolStrArray
+ 0001:000002AC       VirtualAlloc
+ 0001:000002B4       VirtualFree
+ 0001:00000238       VirtualQuery
+ 0001:000047D0       VirtualQuery
+ 0001:000047D8       WaitForSingleObject
+ 0001:00002B08       WCharFromChar
+ 0002:00000310       WesternGroups
+ 0001:00000230       WideCharToMultiByte
+ 0002:000000DC       Win32BuildNumber
+ 0001:0000A030       Win32Check
+ 0002:000000E0       Win32CSDVersion
+ 0002:000000D4       Win32MajorVersion
+ 0002:000000D8       Win32MinorVersion
+ 0002:000000D0       Win32Platform
+ 0001:00004840       Windows
+ 0001:0000284C       WriteErrorMessage
+ 0001:00000180       WriteFile
+ 0001:000047E0       WriteFile
+ 0001:00002F98       WStrError
+ 0001:00002FB8       WStrSet
+
+
+  Address         Publics by Value
+
+ 0002:FFBE9014       TlsLast
+ 0001:00000160       GetStdHandle
+ 0001:00000168       RaiseException
+ 0001:00000170       RtlUnwind
+ 0001:00000178       UnhandledExceptionFilter
+ 0001:00000180       WriteFile
+ 0001:00000188       CharNext
+ 0001:00000190       ExitProcess
+ 0001:00000198       MessageBox
+ 0001:000001A0       FindClose
+ 0001:000001A8       FindFirstFile
+ 0001:000001B0       FreeLibrary
+ 0001:000001B8       GetCommandLine
+ 0001:000001C0       GetLocaleInfo
+ 0001:000001C8       GetModuleFileName
+ 0001:000001D0       GetModuleHandle
+ 0001:000001D8       GetProcAddress
+ 0001:000001E0       GetStartupInfo
+ 0001:000001E8       GetThreadLocale
+ 0001:000001F0       LoadLibraryEx
+ 0001:000001F8       LoadString
+ 0001:00000200       lstrcpyn
+ 0001:00000208       @strlen
+ 0001:00000210       MultiByteToWideChar
+ 0001:00000218       RegCloseKey
+ 0001:00000220       RegOpenKeyEx
+ 0001:00000228       RegQueryValueEx
+ 0001:00000230       WideCharToMultiByte
+ 0001:00000238       VirtualQuery
+ 0001:00000240       SysAllocStringLen
+ 0001:00000248       SysReAllocStringLen
+ 0001:00000250       SysFreeString
+ 0001:00000258       InterlockedIncrement
+ 0001:00000260       InterlockedDecrement
+ 0001:00000268       GetCurrentThreadId
+ 0001:00000270       GetVersion
+ 0001:00000278       GetCmdShow
+ 0001:0000029C       LocalAlloc
+ 0001:000002A4       LocalFree
+ 0001:000002AC       VirtualAlloc
+ 0001:000002B4       VirtualFree
+ 0001:000002BC       InitializeCriticalSection
+ 0001:000002C4       EnterCriticalSection
+ 0001:000002CC       LeaveCriticalSection
+ 0001:000002D4       DeleteCriticalSection
+ 0001:000002DC       GetBlockDesc
+ 0001:0000032C       MakeEmpty
+ 0001:00000334       AddBlockAfter
+ 0001:00000364       DeleteBlock
+ 0001:0000037C       MergeBlockAfter
+ 0001:000003EC       RemoveBlock
+ 0001:00000480       GetSpace
+ 0001:000004E4       GetSpaceAt
+ 0001:0000055C       FreeSpace
+ 0001:00000614       Commit
+ 0001:000006A8       Decommit
+ 0001:00000728       GetCommitted
+ 0001:000007B8       GetCommittedAt
+ 0001:000008DC       FreeCommitted
+ 0001:00000968       InitAllocator
+ 0001:00000A2C       UninitAllocator
+ 0001:00000B0C       DeleteFree
+ 0001:00000B70       FindCommitted
+ 0001:00000BA0       FillBeforeGap
+ 0001:00000BD0       InternalFreeMem
+ 0001:00000BF4       FillAfterGap
+ 0001:00000C1C       FillerSizeBeforeGap
+ 0001:00000C8C       FillerSizeAfterGap
+ 0001:00000CC4       DecommitFree
+ 0001:00000D74       InsertFree
+ 0001:00000DFC       FreeCurAlloc
+ 0001:00000E48       MergeCommit
+ 0001:00000ED4       NewCommit
+ 0001:00000F00       NewCommitAt
+ 0001:00000F34       SearchSmallBlocks
+ 0001:00000F60       TryHarder
+ 0001:00001054       SysGetMem
+ 0001:000011E4       SysFreeMem
+ 0001:00001388       ResizeInPlace
+ 0001:00001564       SysReallocMem
+ 0001:00001628       @GetMem
+ 0001:00001648       @FreeMem
+ 0001:00001668       @ReallocMem
+ 0001:000016B8       ExceptObject
+ 0001:000016D8       RunErrorAt
+ 0001:000016E4       ErrorAt
+ 0001:00001730       Error
+ 0001:0000173C       @_IOTest
+ 0001:0000175C       SetInOutRes
+ 0001:0000176C       @Copy
+ 0001:000017B0       IOResult
+ 0001:000017D0       Move
+ 0001:00001810       @AbstractError
+ 0001:0000182C       InternalFlush
+ 0001:00001874       Flush
+ 0001:00001880       @Close
+ 0001:000018D8       @FillChar
+ 0001:000018F8       @ValLong
+ 0001:000019CC       @SetEq
+ 0001:000019E0       FPower10
+ 0001:000019E8       @Pow10
+ 0001:00001CCC       GetKeyboardType
+ 0001:00001CD4       @isNECWindows
+ 0001:00001D04       @FpuMaskInit
+ 0001:00001DC8       @FpuInit
+ 0001:00001DD4       TObject.ClassType
+ 0001:00001DDC       TObject.ClassName
+ 0001:00001DF0       TObject.ClassNameIs
+ 0001:00001E18       TObject.ClassParent
+ 0001:00001E24       TObject.NewInstance
+ 0001:00001E40       TObject.FreeInstance
+ 0001:00001E54       TObject.InstanceSize
+ 0001:00001E5C       TObject.Create
+ 0001:00001E7C       TObject.Destroy
+ 0001:00001E8C       TObject.Free
+ 0001:00001E98       TObject.InitInstance
+ 0001:00001EF0       TObject.CleanupInstance
+ 0001:00001F10       InvokeImplGetter
+ 0001:00001F40       TObject.GetInterface
+ 0001:00001FD4       TObject.GetInterfaceEntry
+ 0001:00002018       @IsClass
+ 0001:0000203C       GetDynaMethod
+ 0001:0000206C       @CallDynaInst
+ 0001:00002084       TObject.InheritsFrom
+ 0001:00002098       TObject.SafeCallException
+ 0001:000020A0       TObject.DefaultHandler
+ 0001:000020A4       TObject.AfterConstruction
+ 0001:000020A8       TObject.BeforeDestruction
+ 0001:000020AC       TObject.Dispatch
+ 0001:000020D4       @ClassCreate
+ 0001:00002124       @ClassDestroy
+ 0001:0000212C       @AfterConstruction
+ 0001:0000213C       @BeforeDestruction
+ 0001:0000214C       NotifyReRaise
+ 0001:00002168       NotifyNonDelphiException
+ 0001:0000218C       NotifyExcept
+ 0001:000021A4       NotifyAnyExcept
+ 0001:000021B8       CheckJmp
+ 0001:000021D8       NotifyExceptFinally
+ 0001:00002200       NotifyTerminate
+ 0001:0000221C       NotifyUnhandled
+ 0001:0000223C       @HandleAnyException
+ 0001:00002368       @HandleFinally
+ 0001:000023A0       @RaiseExcept
+ 0001:000023C8       @RaiseAgain
+ 0001:0000241C       @DoneExcept
+ 0001:0000244C       @TryFinallyExit
+ 0001:00002464       MapToRunError
+ 0001:00002504       @ExceptionHandler
+ 0001:000025A4       SetExceptionHandler
+ 0001:000025C4       UnsetExceptionHandler
+ 0001:000025EC       FinalizeUnits
+ 0001:0000264C       InitUnits
+ 0001:000026AC       @StartLib
+ 0001:00002774       @InitResStringImports
+ 0001:0000279C       @InitImports
+ 0001:000027C0       MakeErrorMessage
+ 0001:0000281C       ExitDll
+ 0001:0000284C       WriteErrorMessage
+ 0001:000028D8       @Halt0
+ 0001:000029B0       @Halt
+ 0001:000029BC       @RunError
+ 0001:000029C8       @LStrClr
+ 0001:000029EC       @LStrArrayClr
+ 0001:00002A1C       @LStrAsg
+ 0001:00002A60       @LStrLAsg
+ 0001:00002A8C       @NewAnsiString
+ 0001:00002AB8       @LStrFromPCharLen
+ 0001:00002AE8       CharFromWChar
+ 0001:00002B08       WCharFromChar
+ 0001:00002B24       @LStrFromPWCharLen
+ 0001:00002BB0       @LStrFromChar
+ 0001:00002BC0       @LStrFromPChar
+ 0001:00002BF0       @LStrFromPWChar
+ 0001:00002C2C       @LStrFromString
+ 0001:00002C38       @LStrFromArray
+ 0001:00002C50       @LStrFromWStr
+ 0001:00002C64       @LStrLen
+ 0001:00002C6C       @LStrCat
+ 0001:00002CB0       @LStrCat3
+ 0001:00002D24       @LStrCatN
+ 0001:00002DB0       @LStrCmp
+ 0001:00002E54       @LStrToPChar
+ 0001:00002E60       InternalUniqueString
+ 0001:00002EA4       @UniqueStringA
+ 0001:00002EAC       @LStrCopy
+ 0001:00002EEC       @LStrPos
+ 0001:00002F34       @LStrSetLength
+ 0001:00002F98       WStrError
+ 0001:00002FA0       @NewWideString
+ 0001:00002FB8       WStrSet
+ 0001:00002FC8       @WStrClr
+ 0001:00002FE0       @WStrArrayClr
+ 0001:00003004       @WStrAsg
+ 0001:00003028       @WStrFromPCharLen
+ 0001:000030B4       @WStrFromPWCharLen
+ 0001:000030D8       @WStrFromPWChar
+ 0001:00003114       @WStrFromLStr
+ 0001:00003124       @WStrToPWChar
+ 0001:00003134       @WStrLen
+ 0001:00003140       @WStrCmp
+ 0001:000031C4       @WStrCopy
+ 0001:00003210       @WStrSetLength
+ 0001:00003254       @FinalizeRecord
+ 0001:00003288       @VarClr
+ 0001:000032A0       @FinalizeArray
+ 0001:0000338C       @Finalize
+ 0001:00003398       @VarCopy
+ 0001:000033B0       @CopyRecord
+ 0001:000034CC       @CopyArray
+ 0001:000035C0       @DispCallByIDError
+ 0001:000035C8       @_llmul
+ 0001:000035EC       @DynArrayLength
+ 0001:000035F4       @DynArrayHigh
+ 0001:000035FC       CopyArray
+ 0001:0000360C       FinalizeArray
+ 0001:00003614       DynArrayClear
+ 0001:0000361C       DynArraySetLength
+ 0001:000037A8       @DynArraySetLength
+ 0001:000037B4       @DynArrayClear
+ 0001:000037F0       @DynArrayAsg
+ 0001:00003818       FindHInstance
+ 0001:00003840       DelayLoadResourceModule
+ 0001:00003888       FindResourceHInstance
+ 0001:000038B0       FindBS
+ 0001:000038C4       ToLongPath
+ 0001:00003A7C       LoadResourceModule
+ 0001:00003CEC       AddModuleUnloadProc
+ 0001:00003CF4       RemoveModuleUnloadProc
+ 0001:00003CFC       AddModuleUnloadProc
+ 0001:00003D1C       RemoveModuleUnloadProc
+ 0001:00003D7C       NotifyModuleUnload
+ 0001:00003DD8       RegisterModule
+ 0001:00003DE8       UnregisterModule
+ 0001:00003E58       @IntfClear
+ 0001:00003E70       @IntfCopy
+ 0001:00003E9C       TInterfacedObject.AfterConstruction
+ 0001:00003EA8       TInterfacedObject.BeforeDestruction
+ 0001:00003EB8       TInterfacedObject.NewInstance
+ 0001:00003EC8       TInterfacedObject.QueryInterface
+ 0001:00003EF0       TInterfacedObject._AddRef
+ 0001:00003F04       TInterfacedObject._Release
+ 0001:00003F2C       UnicodeToUtf8
+ 0001:00004008       Utf8ToUnicode
+ 0001:00004140       UTF8Encode
+ 0001:000041EC       UTF8Decode
+ 0001:00004290       AnsiToUtf8
+ 0001:000042E0       LoadResString
+ 0001:00004338       LCIDToCodePage
+ 0001:000043AC       Finalization
+ 0001:00004400       System
+ 0001:000044D4       LocalAlloc
+ 0001:000044DC       LocalFree
+ 0001:000044E4       TlsAlloc
+ 0001:000044EC       TlsFree
+ 0001:000044F4       TlsGetValue
+ 0001:000044FC       TlsSetValue
+ 0001:00004504       AllocTlsBuffer
+ 0001:00004510       GetTlsSize
+ 0001:00004518       InitThreadTLS
+ 0001:0000455C       InitProcessTLS
+ 0001:00004588       ExitThreadTLS
+ 0001:000045B0       ExitProcessTLS
+ 0001:000045D4       @GetTls
+ 0001:00004614       InitializeModule
+ 0001:00004620       @InitLib
+ 0001:00004668       Finalization
+ 0001:00004698       SysInit
+ 0001:000046A0       Finalization
+ 0001:000046D0       Types
+ 0001:000046D8       CloseHandle
+ 0001:000046E0       CompareString
+ 0001:000046E8       CreateEvent
+ 0001:000046F0       CreateFile
+ 0001:000046F8       DeleteCriticalSection
+ 0001:00004700       EnterCriticalSection
+ 0001:00004708       EnumCalendarInfoA
+ 0001:00004710       FormatMessage
+ 0001:00004718       GetACP
+ 0001:00004720       GetCPInfo
+ 0001:00004728       GetCurrentThreadId
+ 0001:00004730       GetDateFormat
+ 0001:00004738       GetDiskFreeSpaceA
+ 0001:00004740       GetFullPathName
+ 0001:00004748       GetLastError
+ 0001:00004750       GetLocalTime
+ 0001:00004758       GetLocaleInfo
+ 0001:00004760       GetModuleFileName
+ 0001:00004768       GetModuleHandle
+ 0001:00004770       GetProcAddress
+ 0001:00004778       GetStdHandle
+ 0001:00004780       GetStringTypeEx
+ 0001:00004788       GetThreadLocale
+ 0001:00004790       GetVersionEx
+ 0001:00004798       InitializeCriticalSection
+ 0001:000047A0       LeaveCriticalSection
+ 0001:000047A8       ReadFile
+ 0001:000047B0       ResetEvent
+ 0001:000047B8       SetEndOfFile
+ 0001:000047C0       SetEvent
+ 0001:000047C8       SetFilePointer
+ 0001:000047D0       VirtualQuery
+ 0001:000047D8       WaitForSingleObject
+ 0001:000047E0       WriteFile
+ 0001:000047E8       CharNext
+ 0001:000047F0       CharToOemA
+ 0001:000047F8       GetSystemMetrics
+ 0001:00004800       LoadString
+ 0001:00004808       MessageBox
+ 0001:00004810       Finalization
+ 0001:00004840       Windows
+ 0001:00004848       Finalization
+ 0001:00004878       Messages
+ 0001:00004B50       Finalization
+ 0001:00004B80       SysConst
+ 0001:00005724       DivMod
+ 0001:00005740       ConvertErrorFmt
+ 0001:00005764       AllocMem
+ 0001:00005784       UpperCase
+ 0001:000057C0       LowerCase
+ 0001:000057FC       CompareText
+ 0001:00005850       SameText
+ 0001:00005874       AnsiCompareStr
+ 0001:000058AC       AnsiCompareText
+ 0001:000058E4       AnsiSameText
+ 0001:000058FC       Trim
+ 0001:0000594C       CvtInt
+ 0001:00005998       IntToStr
+ 0001:000059B8       CvtInt64
+ 0001:00005A84       IntToStr
+ 0001:00005AAC       IntToHex
+ 0001:00005AD4       StrToIntDef
+ 0001:00005AEC       TryStrToInt
+ 0001:00005B0C       VerifyBoolStrArray
+ 0001:00005B9C       CompareWith
+ 0001:00005BD8       TryStrToBool
+ 0001:00005C74       BoolToStr
+ 0001:00005CC0       FileOpen
+ 0001:00005D18       FileCreate
+ 0001:00005D3C       FileCreate
+ 0001:00005D44       FileRead
+ 0001:00005D70       FileWrite
+ 0001:00005D9C       FileSeek
+ 0001:00005DD4       FileClose
+ 0001:00005DDC       LastDelimiter
+ 0001:00005E2C       ExtractFileName
+ 0001:00005E64       ExpandFileName
+ 0001:00005EA0       BackfillGetDiskFreeSpaceEx
+ 0001:00005F14       StrLen
+ 0001:00005F2C       StrMove
+ 0001:00005F3C       StrLCopy
+ 0001:00005F70       StrLIComp
+ 0001:00005FB4       StrScan
+ 0001:00005FC8       StrPos
+ 0001:0000601C       StrAlloc
+ 0001:00006030       StrNew
+ 0001:0000605C       FormatError
+ 0001:000060B4       FormatVarToStr
+ 0001:000060D8       FormatClearStr
+ 0001:000060E4       FormatBuf
+ 0001:0000645C       StrLFmt
+ 0001:0000649C       Format
+ 0001:000064B0       FmtStr
+ 0001:00006570       PutExponent
+ 0001:000065B4       FloatToText
+ 0001:00006888       FloatToDecimal
+ 0001:00006AB4       TextToFloat
+ 0001:00006BC8       FloatToStr
+ 0001:00006BF8       CurrToStr
+ 0001:00006C28       TryStrToFloat
+ 0001:00006C44       TryStrToFloat
+ 0001:00006C70       TryStrToFloat
+ 0001:00006C9C       TryStrToCurr
+ 0001:00006CB8       DateTimeToTimeStamp
+ 0001:00006CFC       TryEncodeTime
+ 0001:00006D6C       DecodeTime
+ 0001:00006DC8       IsLeapYear
+ 0001:00006E04       TryEncodeDate
+ 0001:00006ECC       DecodeDateFully
+ 0001:00007018       DecodeDate
+ 0001:00007038       DayOfWeek
+ 0001:00007060       CurrentYear
+ 0001:00007074       AppendChars
+ 0001:000070B8       AppendString
+ 0001:000070D8       AppendNumber
+ 0001:00007124       GetCount
+ 0001:00007150       GetDate
+ 0001:00007188       GetTime
+ 0001:000071C8       ConvertEraString
+ 0001:00007330       ConvertYearString
+ 0001:00007438       AppendFormat
+ 0001:00007BEC       DateTimeToString
+ 0001:00007C48       DateTimeToStr
+ 0001:00007C5C       ScanBlanks
+ 0001:00007C80       ScanNumber
+ 0001:00007D14       ScanString
+ 0001:00007DA0       ScanChar
+ 0001:00007DD8       GetDateOrder
+ 0001:00007E24       ScanToNumber
+ 0001:00007E6C       GetEraYearOffset
+ 0001:00007EC0       EraToYear
+ 0001:00007F1C       ScanDate
+ 0001:00008260       ScanTime
+ 0001:00008454       TryStrToTime
+ 0001:00008488       TryStrToDateTime
+ 0001:00008514       SysErrorMessage
+ 0001:00008560       GetLocaleStr
+ 0001:000085AC       GetLocaleChar
+ 0001:000085D4       LocalGetLocaleStr
+ 0001:00008610       GetMonthDayNames
+ 0001:00008734       EnumEraNames
+ 0001:00008770       EnumEraYearOffsets
+ 0001:000087E8       GetEraNamesAndYearOffsets
+ 0001:00008898       TranslateDateFormat
+ 0001:00008AC0       ConvertAddr
+ 0001:00008ACC       ExceptionErrorMessage
+ 0001:00008C54       ShowException
+ 0001:00008D1C       Exception.Create
+ 0001:00008D58       Exception.CreateFmt
+ 0001:00008DD8       Exception.CreateRes
+ 0001:00008E14       Exception.CreateResFmt
+ 0001:00008EA8       EHeapException.FreeInstance
+ 0001:00008ED4       CreateInOutError
+ 0001:00008F54       ErrorHandler
+ 0001:00008FA8       CreateAssertException
+ 0001:00009054       RaiseAssertException
+ 0001:00009064       AssertErrorHandler
+ 0001:00009080       AbstractErrorHandler
+ 0001:00009098       MapException
+ 0001:00009118       GetExceptionClass
+ 0001:00009130       CreateAVObject
+ 0001:000092FC       GetExceptionObject
+ 0001:000093C8       ExceptHandler
+ 0001:000093D8       InitExceptions
+ 0001:0000945C       DoneExceptions
+ 0001:000094DC       InitPlatformId
+ 0001:0000954C       ByteTypeTest
+ 0001:000095C4       ByteType
+ 0001:000095E8       StrByteType
+ 0001:00009600       ByteToCharLen
+ 0001:00009628       ByteToCharIndex
+ 0001:00009680       CountChars
+ 0001:00009710       CharToByteIndex
+ 0001:00009774       CharToByteLen
+ 0001:000097D4       StrCharLength
+ 0001:000097F4       StrNextChar
+ 0001:000097FC       CharLength
+ 0001:00009838       NextCharIndex
+ 0001:00009874       AnsiPos
+ 0001:000098AC       AnsiStrPos
+ 0001:0000994C       AnsiStrRScan
+ 0001:00009974       AnsiStrScan
+ 0001:000099B4       LCIDToCodePage
+ 0001:00009A28       InitLeadBytes
+ 0001:00009A88       IsWesternGroup
+ 0001:00009AA0       InitSysLocale
+ 0001:00009C14       GetFormatSettings
+ 0001:00009F8C       Sleep
+ 0001:00009F94       RaiseLastOSError
+ 0001:0000A030       Win32Check
+ 0001:0000A040       FreeTerminateProcs
+ 0001:0000A060       InitDriveSpacePtr
+ 0001:0000A0BC       InterlockedIncrement
+ 0001:0000A0C8       InterlockedDecrement
+ 0001:0000A0D4       InterlockedExchange
+ 0001:0000A0DC       InterlockedExchangeAdd
+ 0001:0000A0E4       TThreadLocalCounter.Destroy
+ 0001:0000A134       TThreadLocalCounter.HashIndex
+ 0001:0000A14C       TThreadLocalCounter.Open
+ 0001:0000A1C4       TThreadLocalCounter.Delete
+ 0001:0000A1D4       TThreadLocalCounter.Recycle
+ 0001:0000A214       TMultiReadExclusiveWriteSynchronizer.Create
+ 0001:0000A288       TMultiReadExclusiveWriteSynchronizer.Destroy
+ 0001:0000A2D0       TMultiReadExclusiveWriteSynchronizer.BlockReaders
+ 0001:0000A2DC       TMultiReadExclusiveWriteSynchronizer.UnblockReaders
+ 0001:0000A2E8       TMultiReadExclusiveWriteSynchronizer.UnblockOneWriter
+ 0001:0000A2F4       TMultiReadExclusiveWriteSynchronizer.WaitForReadSignal
+ 0001:0000A304       TMultiReadExclusiveWriteSynchronizer.WaitForWriteSignal
+ 0001:0000A314       TMultiReadExclusiveWriteSynchronizer.BeginWrite
+ 0001:0000A3B0       TMultiReadExclusiveWriteSynchronizer.EndWrite
+ 0001:0000A400       TMultiReadExclusiveWriteSynchronizer.BeginRead
+ 0001:0000A46C       TMultiReadExclusiveWriteSynchronizer.EndRead
+ 0001:0000A4D4       FreeAndNil
+ 0001:0000A7B4       Finalization
+ 0001:0000A934       SysUtils
+ 0001:0000A9B4       VariantInit
+ 0001:0000A9BC       VariantClear
+ 0001:0000A9C4       VariantCopy
+ 0001:0000A9CC       VariantChangeType
+ 0001:0000A9D4       BackupVariantChangeTypeEx
+ 0001:0000AA04       UniUnimplemented
+ 0001:0000AA10       BiUnimplemented
+ 0001:0000AA1C       CmpUnimplemented
+ 0001:0000AA28       BackupVarI4FromStr
+ 0001:0000AA94       BackupVarR4FromStr
+ 0001:0000AB00       BackupVarR8FromStr
+ 0001:0000AB6C       BackupVarDateFromStr
+ 0001:0000ABD8       BackupVarCyFromStr
+ 0001:0000AC44       BackupVarBoolFromStr
+ 0001:0000ACC4       BackupVarBStrFromCy
+ 0001:0000AD34       BackupVarBStrFromDate
+ 0001:0000ADA4       BackupVarBStrFromBool
+ 0001:0000AE18       SafeArrayCreate
+ 0001:0000AE20       SafeArrayGetLBound
+ 0001:0000AE28       SafeArrayGetUBound
+ 0001:0000AE30       SafeArrayPtrOfIndex
+ 0001:0000AE38       FindProc
+ 0001:0000AE64       InitializeVarUtils
+ 0001:0000B170       Finalization
+ 0001:0000B1A0       VarUtils
+ 0001:0000B788       VarCastError
+ 0001:0000B7DC       VarCastError
+ 0001:0000B878       VarInvalidOp
+ 0001:0000B8CC       VarOverflowError
+ 0001:0000B968       VarArrayCreateError
+ 0001:0000B9BC       TranslateResult
+ 0001:0000BC10       VarResultCheck
+ 0001:0000BC1C       VarResultCheck
+ 0001:0000BC50       @DispInvokeError
+ 0001:0000BCA4       InBounds
+ 0001:0000BCD4       Increment
+ 0001:0000BD30       VarArrayClear
+ 0001:0000BEAC       VarClearDeep
+ 0001:0000BF28       @VarClear
+ 0001:0000BF3C       @VarClr
+ 0001:0000BF44       InBounds
+ 0001:0000BF74       Increment
+ 0001:0000BFD0       VarArrayCopyForEach
+ 0001:0000C19C       VarCopyCopyProc
+ 0001:0000C1A4       VarCopyDeep
+ 0001:0000C250       @VarCopy
+ 0001:0000C294       CurrToWStrViaOS
+ 0001:0000C2CC       DateToWStrViaOS
+ 0001:0000C304       BoolToWStrViaOS
+ 0001:0000C3C8       VarToLStrViaOS
+ 0001:0000C494       VarToLStrAny
+ 0001:0000C4F8       VarToLStrCustom
+ 0001:0000C57C       @VarToLStr
+ 0001:0000CAC0       VarToWStrViaOS
+ 0001:0000CB78       VarToWStrAny
+ 0001:0000CBDC       VarToWStrCustom
+ 0001:0000CCA4       @VarToWStr
+ 0001:0000D204       @VarAddRef
+ 0001:0000D388       VarTypeAsText
+ 0001:0000D4F8       SetVarAsError
+ 0001:0000D510       SetClearVarToEmptyParam
+ 0001:0000D540       ClearVariantTypeList
+ 0001:0000D5AC       TCustomVariantType.BinaryOp
+ 0001:0000D5B8       TCustomVariantType.Cast
+ 0001:0000D5F0       TCustomVariantType.CastTo
+ 0001:0000D638       TCustomVariantType.Compare
+ 0001:0000D644       TCustomVariantType.CompareOp
+ 0001:0000D67C       TCustomVariantType.CastToOle
+ 0001:0000D6B8       TCustomVariantType.Destroy
+ 0001:0000D744       TCustomVariantType.IsClear
+ 0001:0000D748       TCustomVariantType.LeftPromotion
+ 0001:0000D75C       TCustomVariantType.OlePromotion
+ 0001:0000D764       TCustomVariantType.RaiseCastError
+ 0001:0000D76C       TCustomVariantType.RaiseInvalidOp
+ 0001:0000D774       TCustomVariantType.RaiseDispError
+ 0001:0000D77C       TCustomVariantType.RightPromotion
+ 0001:0000D790       TCustomVariantType.UnaryOp
+ 0001:0000D798       TCustomVariantType.DispInvoke
+ 0001:0000D7A4       TCustomVariantType._AddRef
+ 0001:0000D7B0       TCustomVariantType._Release
+ 0001:0000D7BC       TCustomVariantType.QueryInterface
+ 0001:0000D7E4       FindCustomVariantType
+ 0001:0000D89C       Finalization
+ 0001:0000D914       Variants
+ 0001:0000DA30       Finalization
+ 0001:0000DA60       RTLConsts
+ 0001:0000DA94       GetOrdProp
+ 0001:0000DB08       Finalization
+ 0001:0000DB58       TypInfo
+ 0001:0000DB60       Finalization
+ 0001:0000DB90       ActiveX
+ 0001:0000E518       TRegGroup.Create
+ 0001:0000E594       TRegGroup.Destroy
+ 0001:0000E5D4       TRegGroup.GetClass
+ 0001:0000E634       TRegGroup.InGroup
+ 0001:0000E678       PointerInModule
+ 0001:0000E698       TRegGroup.UnregisterModuleClasses
+ 0001:0000E73C       TRegGroups.Create
+ 0001:0000E7B0       TRegGroups.Destroy
+ 0001:0000E80C       TRegGroups.GetClass
+ 0001:0000E850       TRegGroups.Lock
+ 0001:0000E85C       TRegGroups.Unlock
+ 0001:0000E868       TRegGroups.UnregisterModuleClasses
+ 0001:0000E8B8       TClassFinder.Create
+ 0001:0000E9E4       ClassNotFound
+ 0001:0000EA50       GetClass
+ 0001:0000EAA4       FindClass
+ 0001:0000EAC4       UnRegisterModuleClasses
+ 0001:0000EB10       FindGlobalComponent
+ 0001:0000EB50       IsUniqueGlobalComponentName
+ 0001:0000EB74       TList.Destroy
+ 0001:0000EB94       TList.Add
+ 0001:0000EBC8       TList.Clear
+ 0001:0000EBE0       TList.Delete
+ 0001:0000EC40       ReturnAddr
+ 0001:0000EC44       TList.Error
+ 0001:0000EC7C       TList.Error
+ 0001:0000ECD0       TList.Get
+ 0001:0000ECF8       TList.Grow
+ 0001:0000ED2C       TList.IndexOf
+ 0001:0000ED4C       TList.SetCapacity
+ 0001:0000ED88       TList.SetCount
+ 0001:0000EDF8       TList.Notify
+ 0001:0000EDFC       TThreadList.Create
+ 0001:0000EE50       TThreadList.Destroy
+ 0001:0000EECC       TThreadList.LockList
+ 0001:0000EEE0       TThreadList.UnlockList
+ 0001:0000EEEC       TPersistent.Destroy
+ 0001:0000EF18       TPersistent.Assign
+ 0001:0000EF2C       TPersistent.AssignError
+ 0001:0000EFFC       TPersistent.AssignTo
+ 0001:0000F004       TPersistent.DefineProperties
+ 0001:0000F008       TPersistent.GetNamePath
+ 0001:0000F0B8       TPersistent.GetOwner
+ 0001:0000F0BC       TStrings.Destroy
+ 0001:0000F0EC       TStrings.Add
+ 0001:0000F110       TStrings.AddObject
+ 0001:0000F134       TStrings.AddStrings
+ 0001:0000F1EC       TStrings.Assign
+ 0001:0000F284       TStrings.BeginUpdate
+ 0001:0000F29C       DoWrite
+ 0001:0000F2F4       TStrings.DefineProperties
+ 0001:0000F340       TStrings.EndUpdate
+ 0001:0000F354       TStrings.Equals
+ 0001:0000F3FC       ReturnAddr
+ 0001:0000F400       TStrings.Error
+ 0001:0000F438       TStrings.Error
+ 0001:0000F490       TStrings.Exchange
+ 0001:0000F578       TStrings.GetCapacity
+ 0001:0000F580       TStrings.GetObject
+ 0001:0000F584       TStrings.GetText
+ 0001:0000F5D8       TStrings.GetTextStr
+ 0001:0000F700       TStrings.IndexOf
+ 0001:0000F78C       TStrings.IndexOfName
+ 0001:0000F860       TStrings.IndexOfObject
+ 0001:0000F894       TStrings.InsertObject
+ 0001:0000F8C4       TStrings.LoadFromFile
+ 0001:0000F918       TStrings.LoadFromStream
+ 0001:0000F9C4       TStrings.Move
+ 0001:0000FA74       TStrings.Put
+ 0001:0000FAA8       TStrings.PutObject
+ 0001:0000FAAC       TStrings.ReadData
+ 0001:0000FB5C       TStrings.SaveToFile
+ 0001:0000FBB4       TStrings.SaveToStream
+ 0001:0000FC10       TStrings.SetCapacity
+ 0001:0000FC14       TStrings.SetStringsAdapter
+ 0001:0000FC48       TStrings.SetText
+ 0001:0000FC98       TStrings.SetTextStr
+ 0001:0000FD58       TStrings.SetUpdateState
+ 0001:0000FD5C       TStrings.WriteData
+ 0001:0000FDE0       TStrings.CompareStrings
+ 0001:0000FDEC       TStrings.GetNameValueSeparator
+ 0001:0000FE04       TStrings.SetNameValueSeparator
+ 0001:0000FE20       TStringList.Destroy
+ 0001:0000FE7C       TStringList.Add
+ 0001:0000FE88       TStringList.AddObject
+ 0001:0000FEEC       TStringList.Changed
+ 0001:0000FF08       TStringList.Changing
+ 0001:0000FF24       TStringList.Clear
+ 0001:0000FF64       TStringList.Delete
+ 0001:0000FFD0       TStringList.Exchange
+ 0001:0001002C       TStringList.ExchangeItems
+ 0001:00010050       TStringList.Find
+ 0001:000100C8       TStringList.Get
+ 0001:000100FC       TStringList.GetCapacity
+ 0001:00010100       TStringList.GetCount
+ 0001:00010104       TStringList.GetObject
+ 0001:0001012C       TStringList.Grow
+ 0001:00010160       TStringList.IndexOf
+ 0001:0001019C       TStringList.Insert
+ 0001:000101AC       TStringList.InsertObject
+ 0001:00010200       TStringList.InsertItem
+ 0001:00010278       TStringList.Put
+ 0001:000102D4       TStringList.PutObject
+ 0001:00010314       TStringList.QuickSort
+ 0001:000103A8       TStringList.SetCapacity
+ 0001:000103C4       TStringList.SetUpdateState
+ 0001:000103DC       StringListCompareStrings
+ 0001:000103F0       TStringList.Sort
+ 0001:00010400       TStringList.CustomSort
+ 0001:00010438       TStringList.CompareStrings
+ 0001:00010454       TStream.GetPosition
+ 0001:00010474       TStream.GetSize
+ 0001:000104C0       TStream.SetSize
+ 0001:000104C4       TStream.SetSize
+ 0001:00010518       RaiseException
+ 0001:00010564       TStream.Seek
+ 0001:000105E8       TStream.Seek
+ 0001:00010658       TStream.WriteBuffer
+ 0001:00010690       THandleStream.Create
+ 0001:000106CC       THandleStream.Read
+ 0001:000106DC       THandleStream.Write
+ 0001:000106EC       THandleStream.Seek
+ 0001:00010718       THandleStream.SetSize
+ 0001:0001072C       THandleStream.SetSize
+ 0001:00010754       TFileStream.Create
+ 0001:00010798       TFileStream.Create
+ 0001:000108EC       TFileStream.Destroy
+ 0001:00010920       FindNestedComponent
+ 0001:000109E8       AddFinished
+ 0001:00010A20       AddNotFinished
+ 0001:00010A68       GlobalFixupReferences
+ 0001:00010C10       RemoveFixupReferences
+ 0001:00010CBC       RemoveFixups
+ 0001:00010D40       ReadError
+ 0001:00010D58       PropValueError
+ 0001:00010D64       TReader.CheckValue
+ 0001:00010D88       TReader.EndOfList
+ 0001:00010D9C       TReader.NextValue
+ 0001:00010DAC       TReader.Read
+ 0001:00010DF8       TReader.ReadBuffer
+ 0001:00010E34       TReader.ReadListBegin
+ 0001:00010E3C       TReader.ReadListEnd
+ 0001:00010E44       FindUniqueName
+ 0001:00010EA4       TReader.ReadRootComponent
+ 0001:000111D0       TReader.ReadSignature
+ 0001:000111F4       TReader.ReadStr
+ 0001:00011230       TReader.ReadString
+ 0001:000112EC       TReader.ReadWideString
+ 0001:000113D0       TReader.ReadValue
+ 0001:000113E4       TReader.SkipSetBody
+ 0001:0001142C       SkipList
+ 0001:00011454       SkipBinary
+ 0001:00011484       SkipCollection
+ 0001:000114E0       TReader.SkipValue
+ 0001:0001167C       TReader.SkipProperty
+ 0001:000116C4       TReader.SkipBytes
+ 0001:0001170C       TWriter.Write
+ 0001:00011758       TWriter.WriteBuffer
+ 0001:00011770       TWriter.WriteListBegin
+ 0001:00011778       TWriter.WriteListEnd
+ 0001:00011780       TWriter.WriteMinStr
+ 0001:00011818       TWriter.WriteString
+ 0001:0001186C       TWriter.WriteValue
+ 0001:00011880       InitThreadSynchronization
+ 0001:000118B4       DoneThreadSynchronization
+ 0001:000118CC       TComponent.FindComponent
+ 0001:0001191C       FreeIntConstList
+ 0001:00011988       ModuleUnload
+ 0001:00011990       Finalization
+ 0001:00011A40       GB0042A928_V1
+ 0001:000123E8       TRegGroup.Create
+ 0001:00012464       TRegGroup.Destroy
+ 0001:000124A4       PointerInModule
+ 0001:000124C4       TRegGroup.UnregisterModuleClasses
+ 0001:00012568       TRegGroups.Create
+ 0001:000125DC       TRegGroups.Destroy
+ 0001:00012638       TRegGroups.Lock
+ 0001:00012644       TRegGroups.Unlock
+ 0001:00012650       TRegGroups.UnregisterModuleClasses
+ 0001:000126A0       UnRegisterModuleClasses
+ 0001:000126EC       TList.Destroy
+ 0001:0001270C       TList.Add
+ 0001:00012740       TList.Clear
+ 0001:00012758       TList.Delete
+ 0001:000127B8       ReturnAddr
+ 0001:000127BC       TList.Error
+ 0001:000127F4       TList.Error
+ 0001:00012848       TList.Get
+ 0001:00012870       TList.Grow
+ 0001:000128A4       TList.SetCapacity
+ 0001:000128E0       TList.SetCount
+ 0001:00012950       TList.Notify
+ 0001:00012954       TThreadList.Create
+ 0001:000129A8       TThreadList.Destroy
+ 0001:00012A24       TThreadList.LockList
+ 0001:00012A38       TThreadList.UnlockList
+ 0001:00012A44       TPersistent.Destroy
+ 0001:00012A70       TPersistent.Assign
+ 0001:00012A84       TPersistent.AssignError
+ 0001:00012B54       TPersistent.AssignTo
+ 0001:00012B5C       TPersistent.DefineProperties
+ 0001:00012B60       TPersistent.GetNamePath
+ 0001:00012C10       TPersistent.GetOwner
+ 0001:00012C14       TStrings.Destroy
+ 0001:00012C44       TStrings.Add
+ 0001:00012C68       TStrings.AddObject
+ 0001:00012C8C       TStrings.AddStrings
+ 0001:00012D44       TStrings.Assign
+ 0001:00012DDC       TStrings.BeginUpdate
+ 0001:00012DF4       DoWrite
+ 0001:00012E4C       TStrings.DefineProperties
+ 0001:00012E98       TStrings.EndUpdate
+ 0001:00012EAC       TStrings.Equals
+ 0001:00012F54       ReturnAddr
+ 0001:00012F58       TStrings.Error
+ 0001:00012F90       TStrings.Error
+ 0001:00012FE8       TStrings.Exchange
+ 0001:000130D0       TStrings.GetCapacity
+ 0001:000130D8       TStrings.GetObject
+ 0001:000130DC       TStrings.GetText
+ 0001:00013130       TStrings.GetTextStr
+ 0001:00013258       TStrings.IndexOf
+ 0001:000132E4       TStrings.IndexOfName
+ 0001:000133B8       TStrings.IndexOfObject
+ 0001:000133EC       TStrings.InsertObject
+ 0001:0001341C       TStrings.LoadFromFile
+ 0001:00013470       TStrings.LoadFromStream
+ 0001:0001351C       TStrings.Move
+ 0001:000135CC       TStrings.Put
+ 0001:00013600       TStrings.PutObject
+ 0001:00013604       TStrings.ReadData
+ 0001:000136B4       TStrings.SaveToFile
+ 0001:0001370C       TStrings.SaveToStream
+ 0001:00013768       TStrings.SetCapacity
+ 0001:0001376C       TStrings.SetStringsAdapter
+ 0001:000137A0       TStrings.SetText
+ 0001:000137F0       TStrings.SetTextStr
+ 0001:000138B0       TStrings.SetUpdateState
+ 0001:000138B4       TStrings.WriteData
+ 0001:00013938       TStrings.CompareStrings
+ 0001:00013944       TStrings.GetNameValueSeparator
+ 0001:0001395C       TStrings.SetNameValueSeparator
+ 0001:00013978       TStringList.Destroy
+ 0001:000139D4       TStringList.Add
+ 0001:000139E0       TStringList.AddObject
+ 0001:00013A44       TStringList.Changed
+ 0001:00013A60       TStringList.Changing
+ 0001:00013A7C       TStringList.Clear
+ 0001:00013ABC       TStringList.Delete
+ 0001:00013B28       TStringList.Exchange
+ 0001:00013B84       TStringList.ExchangeItems
+ 0001:00013BA8       TStringList.Find
+ 0001:00013C20       TStringList.Get
+ 0001:00013C54       TStringList.GetCapacity
+ 0001:00013C58       TStringList.GetCount
+ 0001:00013C5C       TStringList.GetObject
+ 0001:00013C84       TStringList.Grow
+ 0001:00013CB8       TStringList.IndexOf
+ 0001:00013CF4       TStringList.Insert
+ 0001:00013D04       TStringList.InsertObject
+ 0001:00013D58       TStringList.InsertItem
+ 0001:00013DD0       TStringList.Put
+ 0001:00013E2C       TStringList.PutObject
+ 0001:00013E6C       TStringList.QuickSort
+ 0001:00013F00       TStringList.SetCapacity
+ 0001:00013F1C       TStringList.SetUpdateState
+ 0001:00013F34       StringListCompareStrings
+ 0001:00013F48       TStringList.Sort
+ 0001:00013F58       TStringList.CustomSort
+ 0001:00013F90       TStringList.CompareStrings
+ 0001:00013FAC       TStream.GetPosition
+ 0001:00013FCC       TStream.GetSize
+ 0001:00014018       TStream.SetSize
+ 0001:0001401C       TStream.SetSize
+ 0001:00014070       RaiseException
+ 0001:000140BC       TStream.Seek
+ 0001:00014140       TStream.Seek
+ 0001:000141B0       TStream.WriteBuffer
+ 0001:000141E8       THandleStream.Create
+ 0001:00014224       THandleStream.Read
+ 0001:00014234       THandleStream.Write
+ 0001:00014244       THandleStream.Seek
+ 0001:00014270       THandleStream.SetSize
+ 0001:00014284       THandleStream.SetSize
+ 0001:000142AC       TFileStream.Create
+ 0001:000142F0       TFileStream.Create
+ 0001:00014444       TFileStream.Destroy
+ 0001:00014478       RemoveFixupReferences
+ 0001:00014524       RemoveFixups
+ 0001:000145A8       ReadError
+ 0001:000145C0       PropValueError
+ 0001:000145CC       TReader.CheckValue
+ 0001:000145F0       TReader.EndOfList
+ 0001:00014604       TReader.NextValue
+ 0001:00014614       TReader.Read
+ 0001:00014660       TReader.ReadBuffer
+ 0001:0001469C       TReader.ReadListBegin
+ 0001:000146A4       TReader.ReadListEnd
+ 0001:000146AC       TReader.ReadStr
+ 0001:000146E8       TReader.ReadString
+ 0001:000147A4       TReader.ReadWideString
+ 0001:00014888       TReader.ReadValue
+ 0001:0001489C       TReader.SkipSetBody
+ 0001:000148E4       SkipList
+ 0001:0001490C       SkipBinary
+ 0001:0001493C       SkipCollection
+ 0001:00014998       TReader.SkipValue
+ 0001:00014B34       TReader.SkipProperty
+ 0001:00014B7C       TReader.SkipBytes
+ 0001:00014BC4       TWriter.Write
+ 0001:00014C10       TWriter.WriteBuffer
+ 0001:00014C28       TWriter.WriteListBegin
+ 0001:00014C30       TWriter.WriteListEnd
+ 0001:00014C38       TWriter.WriteMinStr
+ 0001:00014CD0       TWriter.WriteString
+ 0001:00014D24       TWriter.WriteValue
+ 0001:00014D38       InitThreadSynchronization
+ 0001:00014D6C       DoneThreadSynchronization
+ 0001:00014D84       FreeIntConstList
+ 0001:00014DF0       ModuleUnload
+ 0001:00014DF8       Finalization
+ 0001:00014EA8       Classes
+ 0001:00014F3C       Finalization
+ 0001:00014F6C       GC810B70_CL3
+ 0001:00014F74       dep_004A3278
+ 0001:00014F80       dep_004A6A5C
+ 0001:00014F8C       dep_004A36CC
+ 0001:00014F94       dep_004A2188
+ 0001:00014F9C       dep_004A215C
+ 0001:00014FA0       dep_004A2504
+ 0001:00014FA4       dep_004A3528
+ 0001:00014FB0       dep_004A238C
+ 0001:00014FB4       dep_004A5B0C
+ 0001:00014FBC       dep_004A5AD4
+ 0001:00014FC8       dep_004A21E8
+ 0001:00014FD0       dep_004A35F4
+ 0001:00014FD8       dep_004A3224
+ 0001:00014FE4       dep_0050FBA0
+ 0001:00014FE8       TXTerrain.dep_0080FFE0
+ 0001:00014FFC       TXTerrain.RayCastIntersect
+ 0001:00015618       Finalization
+ 0001:00015648       GB00810B70_CL3
+ 0001:00015650       Finalization
+ 0001:00015708       GameProbe
+ 0002:00000000       ExitCode
+ 0002:00000004       ErrorAddr
+ 0002:00000008       FileMode
+ 0002:0000000C       VarClearProc
+ 0002:00000010       VarAddRefProc
+ 0002:00000014       VarCopyProc
+ 0002:00000018       VarToLStrProc
+ 0002:0000001C       VarToWStrProc
+ 0002:00000020       Default8087CW
+ 0002:00000024       DebugHook
+ 0002:00000028       JITEnable
+ 0002:0000002C       NoErrMsg
+ 0002:00000030       LibModuleList
+ 0002:00000034       ModuleUnloadList
+ 0002:00000038       MemoryManager
+ 0002:00000044       reMap
+ 0002:00000060       errCaption
+ 0002:00000068       runErrMsg
+ 0002:00000088       dig
+ 0002:00000098       TlsIndex
+ 0002:0000009C       PtrToNil
+ 0002:000000A0       Module
+ 0002:000000B8       TlsProc
+ 0002:000000C8       EmptyStr
+ 0002:000000CC       EmptyWideStr
+ 0002:000000D0       Win32Platform
+ 0002:000000D4       Win32MajorVersion
+ 0002:000000D8       Win32MinorVersion
+ 0002:000000DC       Win32BuildNumber
+ 0002:000000E0       Win32CSDVersion
+ 0002:000000E4       TwoDigitYearCenturyWindow
+ 0002:000000E8       MonthDays
+ 0002:00000118       LeadBytes
+ 0002:00000138       HexDisplayPrefix
+ 0002:0000013C       GetDiskFreeSpaceEx
+ 0002:00000140       cSimpleBoolStrs
+ 0002:00000148       AccessMode
+ 0002:00000154       ShareMode
+ 0002:00000168       FormatErrorStrs
+ 0002:00000170       FCon1E18
+ 0002:0000017C       DCon10
+ 0002:00000180       CWNear
+ 0002:00000184       FMSecsPerDay
+ 0002:00000188       IMSecsPerDay
+ 0002:0000018C       Format
+ 0002:00000190       DefShortMonthNames
+ 0002:000001C0       DefLongMonthNames
+ 0002:000001F0       DefShortDayNames
+ 0002:0000020C       DefLongDayNames
+ 0002:00000228       ErrorMap
+ 0002:00000260       ExceptMap
+ 0002:00000310       WesternGroups
+ 0002:00000314       TerminateProcList
+ 0002:00000318       CResult
+ 0002:00000320       NullStrictConvert
+ 0002:00000324       NullAsStringValue
+ 0002:00000328       BooleanToStringRule
+ 0002:0000032C       CInvalidCustomVariantType
+ 0002:00000330       CText
+ 0002:00000384       CRelationshipToBoolean
+ 0002:00000398       BooleanIdents
+ 0002:000003A0       DotSep
+ 0002:000003A4       FilerSignature
+ 0002:000003A8       SyncList
+ 0002:000003AC       SyncList
+ 0002:00001000       DispCallByIDProc
+ 0002:00001004       ExceptProc
+ 0002:00001008       ErrorProc
+ 0002:0000100C       ExceptClsProc
+ 0002:00001010       ExceptObjProc
+ 0002:00001014       RaiseExceptionProc
+ 0002:00001018       RTLUnwindProc
+ 0002:0000101C       ExceptionClass
+ 0002:00001020       AssertErrorProc
+ 0002:00001024       ExitProcessProc
+ 0002:00001028       AbstractErrorProc
+ 0002:0000102C       MainInstance
+ 0002:00001030       MainThreadID
+ 0002:00001034       IsLibrary
+ 0002:00001038       CmdShow
+ 0002:0000103C       CmdLine
+ 0002:00001040       ExitProc
+ 0002:00001044       IsConsole
+ 0002:00001045       IsMultiThread
+ 0002:00001046       Test8086
+ 0002:00001048       Input
+ 0002:00001214       Output
+ 0002:000013E0       ErrOutput
+ 0002:000015AC       AllocMemCount
+ 0002:000015B0       AllocMemSize
+ 0002:000015B4       .5
+ 0002:000015B8       DefaultUserCodePage
+ 0002:000015BC       initialized
+ 0002:000015C0       heapErrorCode
+ 0002:000015C4       heapLock
+ 0002:000015DC       blockDescBlockList
+ 0002:000015E0       blockDescFreeList
+ 0002:000015E4       spaceRoot
+ 0002:000015F4       decommittedRoot
+ 0002:00001604       avail
+ 0002:00001610       rover
+ 0002:00001614       remBytes
+ 0002:00001618       curAlloc
+ 0002:0000161C       smallTab
+ 0002:00001620       committedRoot
+ 0002:00001630       InitContext
+ 0002:0000165C       ModuleIsLib
+ 0002:0000165D       ModuleIsCpp
+ 0002:00001660       HInstance
+ 0002:00001664       DllProc
+ 0002:00001668       .1
+ 0002:0000166C       tlsBuffer
+ 0002:00001670       .1
+ 0002:00001674       .3
+ 0002:00001678       .1
+ 0002:0000167C       .1
+ 0002:00001680       CurrencyString
+ 0002:00001684       CurrencyFormat
+ 0002:00001685       NegCurrFormat
+ 0002:00001686       ThousandSeparator
+ 0002:00001687       DecimalSeparator
+ 0002:00001688       CurrencyDecimals
+ 0002:00001689       DateSeparator
+ 0002:0000168C       ShortDateFormat
+ 0002:00001690       LongDateFormat
+ 0002:00001694       TimeSeparator
+ 0002:00001698       TimeAMString
+ 0002:0000169C       TimePMString
+ 0002:000016A0       ShortTimeFormat
+ 0002:000016A4       LongTimeFormat
+ 0002:000016A8       ShortMonthNames
+ 0002:000016D8       LongMonthNames
+ 0002:00001708       ShortDayNames
+ 0002:00001724       LongDayNames
+ 0002:00001740       SysLocale
+ 0002:0000174E       ListSeparator
+ 0002:00001750       EraNames
+ 0002:0000176C       EraYearOffsets
+ 0002:00001788       TrueBoolStrs
+ 0002:0000178C       FalseBoolStrs
+ 0002:00001790       .35
+ 0002:00001794       OutOfMemory
+ 0002:00001798       InvalidPointer
+ 0002:0000179C       FLanguages
+ 0002:000017A0       VariantChangeTypeEx
+ 0002:000017A4       VarNeg
+ 0002:000017A8       VarNot
+ 0002:000017AC       VarAdd
+ 0002:000017B0       VarSub
+ 0002:000017B4       VarMul
+ 0002:000017B8       VarDiv
+ 0002:000017BC       VarIDiv
+ 0002:000017C0       VarMod
+ 0002:000017C4       VarAnd
+ 0002:000017C8       VarOr
+ 0002:000017CC       VarXor
+ 0002:000017D0       VarCmp
+ 0002:000017D4       VarI4FromStr
+ 0002:000017D8       VarR4FromStr
+ 0002:000017DC       VarR8FromStr
+ 0002:000017E0       VarDateFromStr
+ 0002:000017E4       VarCyFromStr
+ 0002:000017E8       VarBoolFromStr
+ 0002:000017EC       VarBstrFromCy
+ 0002:000017F0       VarBstrFromDate
+ 0002:000017F4       VarBstrFromBool
+ 0002:000017F8       .5
+ 0002:000017FC       EmptyParam
+ 0002:0000180C       VarDispProc
+ 0002:00001810       ClearAnyProc
+ 0002:00001814       ChangeAnyProc
+ 0002:00001818       RefAnyProc
+ 0002:0000181C       .81
+ 0002:00001820       LVarTypes
+ 0002:00001824       LVarTypeSync
+ 0002:0000183C       .1
+ 0002:00001840       .6
+ 0002:00001844       .3
+ 0002:00001848       GlobalNameSpace
+ 0002:0000184C       IsUniqueGlobalComponentNameProc
+ 0002:00001850       SyncEvent
+ 0002:00001854       .45
+ 0002:00001858       IntConstList
+ 0002:0000185C       RegGroups
+ 0002:00001860       FindGlobalComponentProcs
+ 0002:00001864       GlobalFixupList
+ 0002:00001868       dep_00423014
+ 0002:0000186C       dep_00422354
+ 0002:00001870       ThreadLock
+ 0002:00001888       GlobalNameSpace
+ 0002:0000188C       SyncEvent
+ 0002:00001890       .45
+ 0002:00001894       IntConstList
+ 0002:00001898       RegGroups
+ 0002:0000189C       FindGlobalComponentProcs
+ 0002:000018A0       GlobalFixupList
+ 0002:000018A4       ThreadLock
+ 0002:000018BC       dep_008F5CC4
+ 0002:000018C0       .1
+ 0002:000018C4       .52
+ 0002:000018C8       Keep
+
+
+Line numbers for GB0042A928_V1(GB0042A928_V1.pas) segment .text
+
+  1783 0001:0000E518  1784 0001:0000E532  1785 0001:0000E53B  1786 0001:0000E54A
+  1787 0001:0000E559  1788 0001:0000E56A  1789 0001:0000E58C  1792 0001:0000E594
+  1793 0001:0000E59F  1794 0001:0000E5AB  1795 0001:0000E5B3  1796 0001:0000E5BB
+  1797 0001:0000E5CE  1802 0001:0000E5D4  1803 0001:0000E5DE  1805 0001:0000E5EC
+  1806 0001:0000E5F8  1807 0001:0000E606  1803 0001:0000E607  1808 0001:0000E60A
+  1809 0001:0000E617  1811 0001:0000E61B  1812 0001:0000E627  1814 0001:0000E629
+  1815 0001:0000E62D  1828 0001:0000E634  1829 0001:0000E63D  1830 0001:0000E641
+  1831 0001:0000E64F  1830 0001:0000E667  1832 0001:0000E66A  1833 0001:0000E671
+  1868 0001:0000E678  1869 0001:0000E67E  1870 0001:0000E694  1875 0001:0000E698
+  1883 0001:0000E69F  1884 0001:0000E6AB  1885 0001:0000E6C0  1883 0001:0000E6CB
+  1886 0001:0000E6D0  1887 0001:0000E6DC  1888 0001:0000E6F1  1886 0001:0000E6FC
+  1889 0001:0000E701  1890 0001:0000E711  1891 0001:0000E726  1889 0001:0000E731
+  1892 0001:0000E736  1917 0001:0000E73C  1918 0001:0000E74F  1919 0001:0000E758
+  1920 0001:0000E767  1922 0001:0000E770  1923 0001:0000E784  1924 0001:0000E78E
+  1925 0001:0000E7A9  1930 0001:0000E7B0  1931 0001:0000E7BD  1932 0001:0000E7C6
+  1933 0001:0000E7D4  1932 0001:0000E7E4  1934 0001:0000E7E7  1935 0001:0000E7EF
+  1936 0001:0000E806  1954 0001:0000E80C  1955 0001:0000E816  1956 0001:0000E818
+  1957 0001:0000E826  1959 0001:0000E830  1960 0001:0000E840  1961 0001:0000E844
+  1956 0001:0000E845  1962 0001:0000E84A  2020 0001:0000E850  2021 0001:0000E859
+  2064 0001:0000E85C  2065 0001:0000E865  2079 0001:0000E868  2080 0001:0000E870
+  2082 0001:0000E87C  2083 0001:0000E888  2084 0001:0000E891  2086 0001:0000E89A
+  2087 0001:0000E8A1  2089 0001:0000E8AB  2080 0001:0000E8AC  2090 0001:0000E8B1
+  2099 0001:0000E8B8  2100 0001:0000E8D6  2101 0001:0000E8E0  2102 0001:0000E8F2
+  2103 0001:0000E8FC  2104 0001:0000E90A  2105 0001:0000E91B  2107 0001:0000E92E
+  2108 0001:0000E93F  2109 0001:0000E94D  2110 0001:0000E95A  2105 0001:0000E95B
+  2111 0001:0000E95E  2112 0001:0000E964  2114 0001:0000E977  2115 0001:0000E988
+  2116 0001:0000E98E  2117 0001:0000E99B  2112 0001:0000E99C  2119 0001:0000E9AC
+  2121 0001:0000E9D9  2179 0001:0000E9E4  2180 0001:0000EA00  2181 0001:0000EA4B
+  2184 0001:0000EA50  2185 0001:0000EA57  2186 0001:0000EA61  2187 0001:0000EA6F
+  2189 0001:0000EA8B  2191 0001:0000EAA0  2194 0001:0000EAA4  2195 0001:0000EAA8
+  2196 0001:0000EAB1  2197 0001:0000EABE  2249 0001:0000EAC4  2250 0001:0000EACA
+  2251 0001:0000EAD4  2252 0001:0000EAE2  2254 0001:0000EAFB  2256 0001:0000EB0D
+  2475 0001:0000EB10  2476 0001:0000EB15  2477 0001:0000EB17  2479 0001:0000EB20
+  2481 0001:0000EB2F  2482 0001:0000EB41  2483 0001:0000EB45  2479 0001:0000EB46
+  2485 0001:0000EB4B  2488 0001:0000EB50  2489 0001:0000EB53  2490 0001:0000EB5C
+  2491 0001:0000EB66  2492 0001:0000EB72  2746 0001:0000EB74  2747 0001:0000EB7F
+  2748 0001:0000EB91  2751 0001:0000EB94  2752 0001:0000EB9B  2753 0001:0000EB9E
+  2754 0001:0000EBA3  2755 0001:0000EBA9  2756 0001:0000EBAF  2757 0001:0000EBB2
+  2758 0001:0000EBB6  2759 0001:0000EBC3  2762 0001:0000EBC8  2763 0001:0000EBCB
+  2764 0001:0000EBD4  2765 0001:0000EBDD  2770 0001:0000EBE0  2771 0001:0000EBE7
+  2772 0001:0000EBF0  2773 0001:0000EBFF  2774 0001:0000EC0A  2775 0001:0000EC0D
+  2776 0001:0000EC14  2778 0001:0000EC2D  2779 0001:0000EC31  2780 0001:0000EC3C
+  2786 0001:0000EC40  2787 0001:0000EC43  2789 0001:0000EC44  2790 0001:0000EC4D
+  2791 0001:0000EC76  2794 0001:0000EC7C  2795 0001:0000EC95  2796 0001:0000ECCB
+  2824 0001:0000ECD0  2825 0001:0000ECD6  2826 0001:0000ECDF  2827 0001:0000ECEE
+  2828 0001:0000ECF4  2834 0001:0000ECF8  2835 0001:0000ED00  2837 0001:0000ED0E
+  2838 0001:0000ED13  2840 0001:0000ED1A  2841 0001:0000ED1F  2842 0001:0000ED28
+  2845 0001:0000ED2C  2846 0001:0000ED2D  2848 0001:0000ED31  2847 0001:0000ED32
+  2849 0001:0000ED3F  2850 0001:0000ED44  2851 0001:0000ED49  2923 0001:0000ED4C
+  2924 0001:0000ED52  2925 0001:0000ED5F  2926 0001:0000ED6E  2928 0001:0000ED73
+  2929 0001:0000ED80  2931 0001:0000ED83  2936 0001:0000ED88  2937 0001:0000ED90
+  2938 0001:0000ED9C  2939 0001:0000EDAB  2940 0001:0000EDB0  2941 0001:0000EDB9
+  2942 0001:0000EDC0  2944 0001:0000EDD9  2945 0001:0000EDE3  2944 0001:0000EDED
+  2946 0001:0000EDF0  2947 0001:0000EDF3  3002 0001:0000EDF8  3090 0001:0000EDFC
+  3091 0001:0000EE0E  3092 0001:0000EE17  3093 0001:0000EE20  3094 0001:0000EE2F
+  3095 0001:0000EE4A  3098 0001:0000EE50  3099 0001:0000EE61  3100 0001:0000EE69
+  3101 0001:0000EE77  3102 0001:0000EE82  3104 0001:0000EE9D  3105 0001:0000EEA5
+  3107 0001:0000EEC7  3134 0001:0000EECC  3135 0001:0000EECF  3136 0001:0000EED8
+  3137 0001:0000EEDB  3151 0001:0000EEE0  3152 0001:0000EEE9  3478 0001:0000EEEC
+  3479 0001:0000EEF7  3480 0001:0000EEFE  3481 0001:0000EF15  3485 0001:0000EF18
+  3486 0001:0000EF29  3491 0001:0000EF2C  3492 0001:0000EF4E  3493 0001:0000EF52
+  3494 0001:0000EF6F  3495 0001:0000EF7C  3496 0001:0000EFE9  3500 0001:0000EFFC
+  3501 0001:0000F002  3505 0001:0000F004  3510 0001:0000F008  3511 0001:0000F02B
+  3512 0001:0000F045  3514 0001:0000F054  3515 0001:0000F06B  3516 0001:0000F071
+  3518 0001:0000F0A4  3522 0001:0000F0B8  3523 0001:0000F0BA  3977 0001:0000F0BC
+  3978 0001:0000F0C7  3979 0001:0000F0D0  3980 0001:0000F0E7  3983 0001:0000F0EC
+  3984 0001:0000F0F4  3985 0001:0000F0FD  3986 0001:0000F10A  3989 0001:0000F110
+  3990 0001:0000F117  3991 0001:0000F120  3992 0001:0000F12D  4002 0001:0000F134
+  4003 0001:0000F156  4004 0001:0000F15E  4005 0001:0000F16C  4006 0001:0000F17E
+  4005 0001:0000F1A5  4008 0001:0000F1B5  4010 0001:0000F1E2  4013 0001:0000F1EC
+  4014 0001:0000F1F7  4016 0001:0000F208  4017 0001:0000F210  4018 0001:0000F21E
+  4019 0001:0000F226  4020 0001:0000F231  4021 0001:0000F23A  4022 0001:0000F243
+  4023 0001:0000F24C  4025 0001:0000F263  4029 0001:0000F273  4030 0001:0000F27D
+  4033 0001:0000F284  4034 0001:0000F287  4035 0001:0000F296  4036 0001:0000F299
+  4041 0001:0000F29C  4042 0001:0000F2A1  4044 0001:0000F2AE  4045 0001:0000F2B0
+  4046 0001:0000F2C4  4048 0001:0000F2DB  4049 0001:0000F2ED  4051 0001:0000F2F4
+  4052 0001:0000F301  4053 0001:0000F329  4057 0001:0000F340  4058 0001:0000F343
+  4059 0001:0000F350  4064 0001:0000F354  4065 0001:0000F379  4066 0001:0000F37D
+  4067 0001:0000F387  4068 0001:0000F393  4069 0001:0000F3CA  4070 0001:0000F3F3
+  4076 0001:0000F3FC  4077 0001:0000F3FF  4079 0001:0000F400  4080 0001:0000F409
+  4081 0001:0000F432  4084 0001:0000F438  4085 0001:0000F454  4086 0001:0000F487
+  4092 0001:0000F490  4093 0001:0000F4B6  4094 0001:0000F4BE  4095 0001:0000F4CC
+  4096 0001:0000F4D9  4097 0001:0000F4E6  4098 0001:0000F500  4099 0001:0000F516
+  4100 0001:0000F523  4102 0001:0000F53D  4104 0001:0000F56F  4119 0001:0000F578
+  4120 0001:0000F57D  4178 0001:0000F580  4179 0001:0000F582  4182 0001:0000F584
+  4183 0001:0000F59A  4184 0001:0000F5D2  4191 0001:0000F5D8  4192 0001:0000F600
+  4193 0001:0000F60B  4194 0001:0000F60D  4195 0001:0000F61A  4196 0001:0000F654
+  4197 0001:0000F660  4198 0001:0000F668  4200 0001:0000F678  4201 0001:0000F686
+  4202 0001:0000F690  4204 0001:0000F694  4205 0001:0000F6A1  4207 0001:0000F6A4
+  4208 0001:0000F6AE  4210 0001:0000F6B2  4211 0001:0000F6BF  4213 0001:0000F6C2
+  4198 0001:0000F6C5  4214 0001:0000F6EA  4227 0001:0000F700  4228 0001:0000F721
+  4229 0001:0000F737  4228 0001:0000F758  4230 0001:0000F75B  4231 0001:0000F782
+  4237 0001:0000F78C  4238 0001:0000F7B2  4240 0001:0000F7C9  4241 0001:0000F7D6
+  4242 0001:0000F7F4  4243 0001:0000F81D  4238 0001:0000F820  4244 0001:0000F825
+  4245 0001:0000F859  4248 0001:0000F860  4249 0001:0000F868  4250 0001:0000F879
+  4249 0001:0000F887  4251 0001:0000F88A  4252 0001:0000F88F  4256 0001:0000F894
+  4257 0001:0000F8A2  4258 0001:0000F8AE  4259 0001:0000F8BA  4264 0001:0000F8C4
+  4265 0001:0000F8CB  4266 0001:0000F8DE  4267 0001:0000F8EC  4269 0001:0000F903
+  4271 0001:0000F913  4277 0001:0000F918  4278 0001:0000F938  4279 0001:0000F940
+  4280 0001:0000F94E  4281 0001:0000F95F  4282 0001:0000F96B  4283 0001:0000F977
+  4285 0001:0000F98F  4287 0001:0000F9BC  4293 0001:0000F9C4  4294 0001:0000F9E7
+  4296 0001:0000F9EB  4297 0001:0000F9F3  4298 0001:0000FA01  4299 0001:0000FA0E
+  4300 0001:0000FA1A  4301 0001:0000FA24  4303 0001:0000FA3F  4306 0001:0000FA6C
+  4311 0001:0000FA74  4312 0001:0000FA80  4313 0001:0000FA8B  4314 0001:0000FA94
+  4315 0001:0000FAA2  4319 0001:0000FAA8  4322 0001:0000FAAC  4323 0001:0000FACB
+  4324 0001:0000FAD3  4325 0001:0000FADB  4326 0001:0000FAE9  4327 0001:0000FAF3
+  4329 0001:0000FB22  4331 0001:0000FB32  4332 0001:0000FB57  4337 0001:0000FB5C
+  4338 0001:0000FB63  4339 0001:0000FB79  4340 0001:0000FB87  4342 0001:0000FB9E
+  4344 0001:0000FBAE  4349 0001:0000FBB4  4350 0001:0000FBCD  4351 0001:0000FBD7
+  4352 0001:0000FC08  4357 0001:0000FC10  4367 0001:0000FC14  4368 0001:0000FC1A
+  4369 0001:0000FC28  4370 0001:0000FC32  4371 0001:0000FC42  4374 0001:0000FC48
+  4375 0001:0000FC61  4376 0001:0000FC92  4382 0001:0000FC98  4383 0001:0000FCB7
+  4384 0001:0000FCBF  4385 0001:0000FCCD  4387 0001:0000FCD5  4390 0001:0000FCDB
+  4391 0001:0000FCDF  4392 0001:0000FCF0  4393 0001:0000FCFD  4394 0001:0000FD08
+  4395 0001:0000FD0E  4388 0001:0000FD14  4398 0001:0000FD26  4400 0001:0000FD53
+  4404 0001:0000FD58  4424 0001:0000FD5C  4425 0001:0000FD7E  4426 0001:0000FD86
+  4427 0001:0000FDB4  4428 0001:0000FDD9  4525 0001:0000FDE0  4526 0001:0000FDE9
+  4529 0001:0000FDEC  4530 0001:0000FDEF  4531 0001:0000FDF5  4532 0001:0000FDFE
+  4533 0001:0000FE01  4536 0001:0000FE04  4537 0001:0000FE0A  4539 0001:0000FE15
+  4540 0001:0000FE19  4542 0001:0000FE1C  4565 0001:0000FE20  4566 0001:0000FE2B
+  4567 0001:0000FE33  4568 0001:0000FE3B  4569 0001:0000FE47  4570 0001:0000FE5E
+  4571 0001:0000FE63  4572 0001:0000FE77  4575 0001:0000FE7C  4576 0001:0000FE7D
+  4577 0001:0000FE84  4580 0001:0000FE88  4581 0001:0000FE93  4582 0001:0000FE99
+  4584 0001:0000FEA1  4585 0001:0000FEB3  4587 0001:0000FEC0  4589 0001:0000FECF
+  4590 0001:0000FEE3  4593 0001:0000FEEC  4594 0001:0000FEED  4595 0001:0000FEFA
+  4596 0001:0000FF04  4599 0001:0000FF08  4600 0001:0000FF09  4601 0001:0000FF16
+  4602 0001:0000FF20  4605 0001:0000FF24  4606 0001:0000FF27  4608 0001:0000FF2D
+  4609 0001:0000FF37  4610 0001:0000FF48  4611 0001:0000FF4D  4612 0001:0000FF56
+  4614 0001:0000FF60  4617 0001:0000FF64  4618 0001:0000FF6A  4619 0001:0000FF82
+  4620 0001:0000FF8C  4621 0001:0000FF9D  4622 0001:0000FFA0  4623 0001:0000FFA7
+  4625 0001:0000FFC0  4626 0001:0000FFCA  4629 0001:0000FFD0  4630 0001:0000FFD9
+  4631 0001:0000FFF1  4632 0001:00010009  4633 0001:00010013  4634 0001:0001001E
+  4635 0001:00010028  4641 0001:0001002C  4642 0001:0001002D  4643 0001:00010033
+  4644 0001:00010039  4645 0001:0001003B  4646 0001:0001003F  4647 0001:00010041
+  4648 0001:00010044  4649 0001:0001004A  4650 0001:0001004D  4655 0001:00010050
+  4656 0001:00010060  4657 0001:00010065  4658 0001:00010067  4659 0001:0001006F
+  4661 0001:00010075  4662 0001:0001007D  4663 0001:0001008D  4665 0001:00010096
+  4666 0001:0001009D  4668 0001:000100A1  4669 0001:000100A6  4659 0001:000100AE
+  4673 0001:000100B4  4674 0001:000100BE  4677 0001:000100C8  4678 0001:000100D1
+  4679 0001:000100E9  4680 0001:000100F6  4684 0001:000100FC  4685 0001:000100FF
+  4689 0001:00010100  4690 0001:00010103  4693 0001:00010104  4694 0001:0001010A
+  4695 0001:00010122  4696 0001:00010129  4701 0001:0001012C  4702 0001:0001012D
+  4703 0001:00010143  4704 0001:0001014F  4705 0001:00010154  4706 0001:0001015D
+  4709 0001:00010160  4710 0001:00010167  4711 0001:0001017B  4712 0001:00010197
+  4715 0001:0001019C  4716 0001:000101A0  4717 0001:000101A9  4721 0001:000101AC
+  4722 0001:000101B8  4723 0001:000101CD  4724 0001:000101E5  4725 0001:000101F7
+  4728 0001:00010200  4729 0001:0001020C  4730 0001:00010216  4731 0001:00010225
+  4732 0001:0001022C  4734 0001:00010249  4736 0001:00010251  4737 0001:00010255
+  4738 0001:0001025B  4740 0001:00010264  4741 0001:00010267  4742 0001:00010271
+  4745 0001:00010278  4746 0001:00010281  4747 0001:00010296  4748 0001:000102AE
+  4749 0001:000102B8  4750 0001:000102C5  4751 0001:000102CF  4754 0001:000102D4
+  4755 0001:000102DD  4756 0001:000102F5  4757 0001:000102FF  4758 0001:00010306
+  4759 0001:00010310  4764 0001:00010314  4766 0001:00010325  4767 0001:00010328
+  4768 0001:0001032B  4770 0001:00010338  4771 0001:0001034A  4772 0001:0001035A
+  4774 0001:0001035E  4775 0001:0001036A  4776 0001:0001036F  4777 0001:00010374
+  4778 0001:00010379  4779 0001:0001037C  4780 0001:0001037D  4782 0001:0001037E
+  4783 0001:00010382  4784 0001:00010398  4785 0001:0001039B  4786 0001:000103A0
+  4789 0001:000103A8  4790 0001:000103AE  4791 0001:000103BB  4792 0001:000103BE
+  4805 0001:000103C4  4806 0001:000103D9  4809 0001:000103DC  4810 0001:000103DD
+  4812 0001:000103EE  4816 0001:000103F0  4817 0001:000103FD  4820 0001:00010400
+  4821 0001:00010406  4823 0001:00010412  4824 0001:0001041C  4825 0001:0001042A
+  4827 0001:00010434  4831 0001:00010438  4832 0001:0001043E  4834 0001:00010448
+  4835 0001:00010451  4849 0001:00010454  4850 0001:00010457  4851 0001:00010470
+  4861 0001:00010474  4862 0001:0001047A  4863 0001:0001048F  4864 0001:000104A3
+  4865 0001:000104BB  4871 0001:000104C0  4879 0001:000104C4  4885 0001:000104C9
+  4886 0001:000104EF  4887 0001:00010506  4888 0001:00010512  4893 0001:00010518
+  4894 0001:00010521  4895 0001:0001055E  4903 0001:00010564  4909 0001:00010578
+  4910 0001:00010586  4912 0001:00010592  4911 0001:0001059B  4913 0001:000105AA
+  4914 0001:000105B6  4915 0001:000105C1  4916 0001:000105C9  4917 0001:000105D0
+  4918 0001:000105E0  4921 0001:000105E8  4924 0001:000105F4  4925 0001:0001061A
+  4926 0001:00010631  4927 0001:0001064E  4936 0001:00010658  4937 0001:00010661
+  4938 0001:00010674  4939 0001:0001068B  5059 0001:00010690  5060 0001:000106A5
+  5061 0001:000106AE  5062 0001:000106C8  5066 0001:000106CC  5067 0001:000106D4
+  5068 0001:000106DB  5072 0001:000106DC  5073 0001:000106E4  5074 0001:000106EB
+  5077 0001:000106EC  5078 0001:000106F2  5079 0001:0001070F  5082 0001:00010718
+  5083 0001:0001071D  5084 0001:00010729  5087 0001:0001072C  5088 0001:00010732
+  5090 0001:00010741  5095 0001:0001074F  5100 0001:00010754  5102 0001:00010769
+  5106 0001:00010790  5109 0001:00010798  5110 0001:000107D3  5112 0001:000107DA
+  5113 0001:000107EF  5114 0001:000107F9  5118 0001:00010843  5119 0001:00010858
+  5120 0001:0001085E  5122 0001:000108E1  5125 0001:000108EC  5126 0001:000108F7
+  5127 0001:00010903  5128 0001:0001091A  5483 0001:00010920  5484 0001:00010940
+  5485 0001:00010945  5486 0001:00010949  5487 0001:0001094B  5490 0001:0001094D
+  5491 0001:00010951  5492 0001:00010960  5493 0001:0001096D  5494 0001:00010979
+  5495 0001:0001098E  5496 0001:00010990  5497 0001:00010994  5498 0001:0001099A
+  5499 0001:000109A0  5500 0001:000109A6  5488 0001:000109A8  5502 0001:000109AD
+  5503 0001:000109D0  5516 0001:000109E8  5517 0001:000109EE  5519 0001:00010A10
+  5520 0001:00010A1D  5525 0001:00010A20  5526 0001:00010A26  5527 0001:00010A33
+  5528 0001:00010A44  5529 0001:00010A55  5530 0001:00010A62  5532 0001:00010A68
+  5535 0001:00010A71  5536 0001:00010A7B  5537 0001:00010A89  5538 0001:00010A95
+  5539 0001:00010AA3  5541 0001:00010AAD  5542 0001:00010ABC  5543 0001:00010ACA
+  5544 0001:00010AD9  5545 0001:00010AE7  5547 0001:00010AEB  5549 0001:00010AF6
+  5550 0001:00010B01  5552 0001:00010B16  5554 0001:00010B1C  5555 0001:00010B27
+  5557 0001:00010B2F  5558 0001:00010B39  5559 0001:00010B42  5562 0001:00010B4B
+  5563 0001:00010B55  5546 0001:00010B56  5567 0001:00010B68  5569 0001:00010B78
+  5571 0001:00010B86  5572 0001:00010B92  5573 0001:00010BA3  5574 0001:00010BA9
+  5569 0001:00010BAA  5576 0001:00010BBA  5580 0001:00010BD7  5583 0001:00010BF6
+  5585 0001:00010C08  5641 0001:00010C10  5642 0001:00010C1F  5643 0001:00010C2C
+  5644 0001:00010C38  5645 0001:00010C46  5647 0001:00010C4F  5648 0001:00010C5A
+  5651 0001:00010C7D  5652 0001:00010C86  5654 0001:00010C8D  5645 0001:00010C8E
+  5656 0001:00010CA0  5658 0001:00010CB2  5664 0001:00010CBC  5665 0001:00010CC6
+  5666 0001:00010CCF  5667 0001:00010CDB  5668 0001:00010CE9  5670 0001:00010CF2
+  5671 0001:00010CFD  5673 0001:00010D05  5674 0001:00010D0E  5676 0001:00010D15
+  5668 0001:00010D16  5678 0001:00010D28  5680 0001:00010D3A  5706 0001:00010D40
+  5707 0001:00010D43  5708 0001:00010D56  5712 0001:00010D58  5713 0001:00010D62
+  5744 0001:00010D64  5745 0001:00010D6A  5747 0001:00010D75  5748 0001:00010D78
+  5749 0001:00010D7F  5751 0001:00010D84  5793 0001:00010D88  5794 0001:00010D8B
+  5795 0001:00010D97  5796 0001:00010D9A  5931 0001:00010D9C  5932 0001:00010D9F
+  5933 0001:00010DA6  5934 0001:00010DA9  5944 0001:00010DAC  5945 0001:00010DAD
+  5946 0001:00010DAE  5947 0001:00010DAF  5948 0001:00010DB1  5949 0001:00010DB3
+  5950 0001:00010DB5  5951 0001:00010DB7  5952 0001:00010DBA  5953 0001:00010DBD
+  5954 0001:00010DBF  5955 0001:00010DC1  5956 0001:00010DC6  5957 0001:00010DC9
+  5958 0001:00010DCB  5959 0001:00010DCD  5960 0001:00010DCF  5961 0001:00010DD0
+  5962 0001:00010DD2  5963 0001:00010DD5  5964 0001:00010DD8  5965 0001:00010DDB
+  5966 0001:00010DDD  5967 0001:00010DDF  5968 0001:00010DE2  5969 0001:00010DE3
+  5970 0001:00010DE5  5971 0001:00010DE7  5972 0001:00010DEA  5973 0001:00010DEC
+  5974 0001:00010DED  5975 0001:00010DEF  5976 0001:00010DF1  5977 0001:00010DF2
+  5978 0001:00010DF3  5979 0001:00010DF4  5982 0001:00010DF8  5983 0001:00010DFC
+  5984 0001:00010E0F  5985 0001:00010E2A  5986 0001:00010E2F  6314 0001:00010E34
+  6315 0001:00010E3B  6319 0001:00010E3C  6320 0001:00010E43  6523 0001:00010E44
+  6524 0001:00010E51  6525 0001:00010E53  6528 0001:00010E5E  6529 0001:00010E5F
+  6526 0001:00010E80  6531 0001:00010E8B  6537 0001:00010EA4  6538 0001:00010ED5
+  6539 0001:00010EDD  6540 0001:00010EE2  6541 0001:00010EEC  6542 0001:00010EFA
+  6543 0001:00010F08  6544 0001:00010F16  6546 0001:00010F1C  6547 0001:00010F39
+  6550 0001:00010F51  6551 0001:00010F57  6552 0001:00010F62  6553 0001:00010F6B
+  6555 0001:00010F78  6556 0001:00010F80  6557 0001:00010F88  6560 0001:00010FA9
+  6561 0001:00010FB2  6562 0001:00010FD0  6563 0001:00010FDE  6564 0001:00010FE7
+  6565 0001:00010FF5  6566 0001:00010FFB  6567 0001:00011006  6568 0001:00011018
+  6569 0001:00011026  6570 0001:0001103B  6571 0001:0001104C  6572 0001:00011058
+  6573 0001:00011063  6574 0001:0001106E  6575 0001:0001107C  6576 0001:00011087
+  6577 0001:0001108D  6579 0001:000110C9  6580 0001:000110DA  6583 0001:000110F7
+  6586 0001:0001110A  6590 0001:00011118  6591 0001:0001111D  6593 0001:00011134
+  6585 0001:00011152  6596 0001:00011163  6597 0001:0001116D  6598 0001:0001117B
+  6601 0001:00011192  6603 0001:000111C9  6657 0001:000111D0  6658 0001:000111D1
+  6659 0001:000111DD  6660 0001:000111F2  6665 0001:000111F4  6666 0001:000111FB
+  6667 0001:00011209  6668 0001:00011217  6669 0001:0001122C  6674 0001:00011230
+  6675 0001:0001124F  6676 0001:0001125E  6679 0001:00011274  6680 0001:00011279
+  6682 0001:0001128A  6684 0001:0001129B  6686 0001:000112AC  6688 0001:000112B1
+  6689 0001:000112BB  6691 0001:000112E4  6697 0001:000112EC  6698 0001:00011309
+  6699 0001:00011318  6702 0001:0001132E  6703 0001:00011333  6706 0001:00011344
+  6707 0001:00011353  6708 0001:0001135D  6712 0001:0001136D  6713 0001:0001137C
+  6714 0001:00011387  6715 0001:00011394  6718 0001:000113A0  6721 0001:000113CA
+  6724 0001:000113D0  6725 0001:000113D1  6726 0001:000113E0  6736 0001:000113E4
+  6737 0001:000113FA  6738 0001:00011427  6743 0001:0001142C  6744 0001:00011438
+  6745 0001:0001144A  6746 0001:00011451  6751 0001:00011454  6752 0001:0001145B
+  6753 0001:0001146E  6754 0001:0001147F  6757 0001:00011484  6760 0001:00011490
+  6761 0001:000114A4  6762 0001:000114B2  6763 0001:000114C4  6758 0001:000114CB
+  6765 0001:000114D6  6766 0001:000114DD  6768 0001:000114E0  6769 0001:000114FC
+  6771 0001:00011570  6772 0001:0001157C  6773 0001:0001158E  6774 0001:000115A0
+  6775 0001:000115B2  6776 0001:000115C4  6778 0001:000115D4  6779 0001:000115E2
+  6780 0001:000115EC  6781 0001:000115FA  6782 0001:00011603  6783 0001:00011612
+  6784 0001:00011621  6785 0001:00011630  6786 0001:0001163E  6787 0001:0001164D
+  6789 0001:00011676  6872 0001:0001167C  6873 0001:00011692  6874 0001:0001169C
+  6875 0001:000116C0  6937 0001:000116C4  6938 0001:000116D0  6939 0001:000116D4
+  6941 0001:000116DC  6942 0001:000116EA  6946 0001:000116F2  6947 0001:000116FD
+  6938 0001:000116FF  6949 0001:00011703  7083 0001:0001170C  7084 0001:0001170D
+  7085 0001:0001170E  7086 0001:0001170F  7087 0001:00011711  7088 0001:00011713
+  7089 0001:00011715  7090 0001:00011717  7091 0001:0001171A  7092 0001:0001171D
+  7093 0001:0001171F  7094 0001:00011721  7095 0001:00011726  7096 0001:00011729
+  7097 0001:0001172B  7098 0001:0001172D  7099 0001:0001172F  7100 0001:00011731
+  7101 0001:00011732  7102 0001:00011735  7103 0001:00011738  7104 0001:0001173B
+  7105 0001:0001173D  7106 0001:0001173F  7107 0001:00011742  7108 0001:00011743
+  7109 0001:00011745  7110 0001:00011747  7111 0001:0001174A  7112 0001:0001174C
+  7113 0001:0001174D  7114 0001:0001174F  7115 0001:00011751  7116 0001:00011752
+  7117 0001:00011753  7118 0001:00011754  7138 0001:00011758  7139 0001:0001175B
+  7140 0001:00011769  7141 0001:0001176E  7380 0001:00011770  7381 0001:00011777
+  7385 0001:00011778  7386 0001:0001177F  8010 0001:00011780  8011 0001:0001178A
+  8013 0001:00011795  8014 0001:0001179F  8015 0001:000117A8  8016 0001:000117B6
+  8020 0001:000117C4  8021 0001:000117CE  8023 0001:000117D7  8024 0001:000117E0
+  8027 0001:000117F0  8028 0001:000117F9  8030 0001:00011807  8032 0001:00011813
+  8035 0001:00011818  8036 0001:00011831  8037 0001:00011864  8057 0001:0001186C
+  8058 0001:00011870  8059 0001:0001187C  9238 0001:00011880  9240 0001:0001188A
+  9241 0001:0001189F  9242 0001:000118A8  9247 0001:000118AD  9251 0001:000118B4
+  9253 0001:000118BE  9258 0001:000118C9 10025 0001:000118CC 10026 0001:000118D6
+ 10027 0001:000118E2 10029 0001:000118F0 10030 0001:000118FC 10031 0001:0001190B
+ 10027 0001:0001190C 10032 0001:0001190F 10033 0001:00011913 10728 0001:0001191C
+ 10729 0001:00011922 10730 0001:0001192E 10731 0001:0001193C 10732 0001:00011947
+ 10731 0001:00011956 10734 0001:00011966 10736 0001:00011978 10737 0001:00011982
+ 10741 0001:00011988 10742 0001:0001198D 11098 0001:00011990 11099 0001:000119B3
+ 11100 0001:000119BD 11101 0001:000119C2 11102 0001:000119CB 11103 0001:000119D5
+ 11104 0001:000119E5 11105 0001:000119EF 11106 0001:000119F9 11107 0001:00011A03
+ 11108 0001:00011A0D 11109 0001:00011A12 11111 0001:00011A3B 11084 0001:00011A40
+ 11085 0001:00011A5A 11086 0001:00011A5F 11088 0001:00011A69 11093 0001:00011A88
+ 11094 0001:00011A99 11095 0001:00011AAA 11097 0001:00011AD0
+
+Line numbers for GC810B70_CL3(GC810B70_CL3.pas) segment .text
+
+    12 0001:00014F6C    12 0001:00014F73
+
+Line numbers for GB00810B70_CL3(GB00810B70_CL3.pas) segment .text
+
+   242 0001:00014F74   242 0001:00014F7D   243 0001:00014F80   243 0001:00014F85
+   244 0001:00014F8C   244 0001:00014F8F   245 0001:00014F94   245 0001:00014F97
+   246 0001:00014F9C   247 0001:00014FA0   248 0001:00014FA4   248 0001:00014FAD
+   249 0001:00014FB0   251 0001:00014FB4   251 0001:00014FB7   252 0001:00014FBC
+   252 0001:00014FC5   253 0001:00014FC8   253 0001:00014FCB   254 0001:00014FD0
+   254 0001:00014FD3   255 0001:00014FD8   255 0001:00014FE1   256 0001:00014FE4
+   256 0001:00014FE6   258 0001:00014FE8   258 0001:00014FF4   306 0001:00014FFC
+   307 0001:00015016   308 0001:0001501A   309 0001:0001502D   310 0001:00015054
+   311 0001:0001507B   312 0001:00015088   313 0001:00015095   314 0001:000150A5
+   315 0001:000150B3   316 0001:000150BF   317 0001:000150D0   318 0001:000150EB
+   319 0001:00015110   320 0001:0001512B   322 0001:00015136   323 0001:0001513E
+   324 0001:00015148   325 0001:00015158   320 0001:0001515B   326 0001:0001515E
+   327 0001:0001517B   329 0001:00015184   332 0001:0001518B   333 0001:0001518F
+   334 0001:0001519A   335 0001:000151E7   333 0001:000151EE   336 0001:000151F1
+   338 0001:000151FB   339 0001:000151FF   340 0001:00015209   341 0001:00015210
+   342 0001:0001521E   344 0001:00015226   345 0001:0001527D   347 0001:000152BA
+   348 0001:000152F3   350 0001:00015311   342 0001:00015315   351 0001:0001531E
+   352 0001:00015346   354 0001:0001534B   355 0001:0001535C   357 0001:00015374
+   358 0001:0001537E   361 0001:00015393   362 0001:000153A4   364 0001:000153B8
+   365 0001:000153C5   367 0001:000153CE   369 0001:00015409   370 0001:00015429
+   359 0001:00015436   375 0001:0001544D   377 0001:00015488   378 0001:00015494
+   380 0001:00015499   381 0001:0001549D   382 0001:000154A4   384 0001:000154AC
+   385 0001:00015503   387 0001:00015540   388 0001:00015579   390 0001:00015597
+   382 0001:0001559B   391 0001:000155A4   392 0001:000155CC   394 0001:000155CE
+   395 0001:000155DA   330 0001:000155FA   397 0001:000155FF   398 0001:00015606
+   400 0001:00015648   400 0001:0001564F
+
+Line numbers for GameProbe(GameProbe.dpr) segment .text
+
+     5 0001:00015708     6 0001:00015718     7 0001:00015722     8 0001:0001572C
+
+Bound resource files
+
+C:\Temp\dtf716D.tmp
+
+
+Program entry point at 0001:00015708

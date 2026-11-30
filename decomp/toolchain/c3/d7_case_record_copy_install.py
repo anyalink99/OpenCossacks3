@@ -24,7 +24,12 @@ Rules wave 2 of 2026-11-30 (RULES2): the same dedicated-layer extension for BASM
 in-body labels (d7_basm_indirect_call), dead code in BASM jump-table bodies (NOP runs, dead end-RET, unreachable code
 after a computed jump: d7_basm_indirect_dead), BASM bodies with an in-body computed store ladder
 (d7_basm_indirect_ladder)
-and pushad/popad/cpuid in exception frames (d7_except_opcodes_v2), each with its own replay. The RULES2 binders
+and pushad/popad/cpuid in exception frames (d7_except_opcodes_v2), each with its own replay.
+
+Rules wave 3 (RULES3): the same dedicated-layer extension for exception frames whose try block ends in Break/Continue/
+Exit, with the compiler's dead normal unlink before the handler (d7_except_dead_unlink), and for plain bodies with an
+unreachable statement right after a loop back edge (d7_dead_statement), and for BASM bodies with an in-body asm label
+used as an immediate (d7_basm_label_entry), each with its own replay. The RULES2 binders
 (d7_vmt_anyreg, d7_array_low_bound, d7_initwidestrings, d7_dep_span_extent, d7_except_spans) only bind operands of
 rows that keep their profile's link proof, replayed by the unchanged chain or the profile's own replay.
 """
@@ -53,6 +58,9 @@ import d7_basm_indirect_call
 import d7_basm_indirect_dead
 import d7_basm_indirect_ladder
 import d7_except_opcodes_v2
+import d7_except_dead_unlink
+import d7_dead_statement
+import d7_basm_label_entry
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -99,6 +107,10 @@ _RULES_WAVE = (
     (d7_basm_indirect_dead.PROFILE, d7_basm_indirect_dead.replay),          # dead code in BASM jump-table bodies
     (d7_basm_indirect_ladder.PROFILE, d7_basm_indirect_ladder.replay),      # BASM in-body computed store ladders
     (d7_except_opcodes_v2.PROFILE, d7_except_opcodes_v2.replay),            # pushad/popad/cpuid in exception frames
+    # rules wave 3 (RULES3)
+    (d7_except_dead_unlink.PROFILE, d7_except_dead_unlink.replay),          # dead normal unlink after Break/Continue/Exit
+    (d7_dead_statement.PROFILE, d7_dead_statement.replay),                  # unreachable statement after a loop back edge
+    (d7_basm_label_entry.PROFILE, d7_basm_label_entry.replay),              # BASM in-body label immediates
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,

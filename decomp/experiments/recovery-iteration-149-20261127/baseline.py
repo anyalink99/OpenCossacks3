@@ -236,7 +236,9 @@ def main():
                  'd7_opcodes_bounds.py', 'd7_opcodes_frames.py', 'd7_opcodes_except.py', 'd7_opcodes_case.py',
                  # rules wave 2 (RULES2): the head's new replays and the modules they load
                  'd7_basm_indirect_call.py', 'd7_basm_indirect_dead.py', 'd7_basm_indirect_ladder.py',
-                 'd7_except_opcodes_v2.py'):
+                 'd7_except_opcodes_v2.py',
+                 # rules wave 3 (RULES3): the head's new replays and the pinned sources they load
+                 'd7_except_dead_unlink.py', 'd7_dead_statement.py', 'd7_basm_label_entry.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

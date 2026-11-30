@@ -44,6 +44,18 @@ Rules wave 2 of 2026-11-30 (RULES2, owner-approved; `RULES2_EDITS`, applied afte
   exception branch with their own module's prove and replay (`EXCEPT_LINKS`); before, only rows of
   d7-except-complete-multiframe-v1 had a branch and the others fell to the ordinary path, which refuses them.
 
+Rules wave 3 of 2026-11-30 (RULES3, owner-approved; `RULES3_EDITS`, applied after the RULES2 edits):
+
+* new link profile d7-except-dead-unlink-v1 (the exception branch of the rules link profiles): a try/except whose
+  block ends in Break/Continue/Exit, with the compiler's dead normal unlink (no jmp) right before the handler thunk;
+* new link profile d7-basm-label-entry-v1 (its own branch of the rules link profiles): a BASM body with an in-body
+  asm label used as an immediate (its exception descriptor, `offset @desc`), the label walked as an entry and the code
+  after its handler thunk `jmp @HandleAnyException` as the runtime's continuation;
+* new ordinary profile with its own receipt d7-dead-statement-v1 (as d7-basm-align-pad-v1): an unreachable statement
+  right after a loop back edge in a plain body; the bounds step tries it where the align-pad walk refuses the
+  unowned bytes, the proof and replay are the module's, and an index entry whose chunks are separated only by the dead
+  statement takes the contiguous extent like an align-pad row.
+
 pack.py writes the program file and the build; nothing here claims, builds or installs.
 """
 import sys
@@ -604,9 +616,85 @@ RULES2_EDITS = (
 )
 
 
-def patch_build(text, rules2=True):
-    """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits); every edit
-    must match exactly once."""
+# ----------------------------------------------------------------------------------------------- rules wave 3 (RULES3)
+# link profiles of RULES3: d7-except-dead-unlink-v1 (the exception branch of the rules link profiles, selection
+# `profile`) and d7-dead-statement-v1 (an ordinary row with its own cfg_profile receipt, like d7-basm-align-pad-v1)
+RULES3_LINK_PROFILES = ('d7-except-dead-unlink-v1', 'd7-basm-label-entry-v1')
+RULES3_ORDINARY_PROFILES = ('d7-dead-statement-v1',)
+RULES3_BOUNDED_OLD = """            try:
+                code, shape = ALIGNPAD.bounded(pe, at, upper, handler)
+            except Exception:
+                raise error
+            return code, shape, ALIGNPAD.PROFILE
+"""
+RULES3_BOUNDED_NEW = """            try:
+                code, shape = ALIGNPAD.bounded(pe, at, upper, handler)
+            except Exception:
+                # rules wave 3: an unreachable statement right after a loop back edge (d7-dead-statement-v1); a rule that
+                # does not close the body leaves the walks' own refusal
+                try:
+                    code, shape = DEADST.bounded(pe, at, upper, handler)
+                except Exception:
+                    raise error
+                return code, shape, DEADST.PROFILE
+            return code, shape, ALIGNPAD.PROFILE
+"""
+RULES3_LABEL_OLD = """            else:
+                # exception frames: d7_opcodes_except, the combo constructs, threadvars in exception frames
+"""
+RULES3_LABEL_NEW = """            elif L is LABEL:
+                # rules wave 3: a BASM body with an in-body asm label used as an immediate (its exception descriptor),
+                # walked with the label as an entry on both images (d7-basm-label-entry-v1)
+                raw, nshape0 = LABEL.bounded(n, va, end, FINALLY, LABEL.EXCEPT_RUNTIMES)
+                code, cshape0 = LABEL.bounded(c, at, cend, handler, LABEL.compiled_except_handlers(bindings))
+                assert len(raw) == item['size'] and len(code) == len(raw) and nshape0['labels'] == cshape0['labels']
+                vcode, vraw = code, raw
+                found = rules_bind(at, code, va, raw, item)
+                rules2_bind(at, code, va, raw, item)
+                patches = LABEL.prove(code, at, c, raw, va, n, bindings, spans=spans, finally_handlers=[FINALLY],
+                                      source=unit_text(item), routine=item['symbol'][len(item['unit']) + 1:],
+                                      compiled_finally=handler)
+                receipt = dict(schema=1, cfg_profile=L.PROFILE, native_va=va, compiled_va=at, size=len(code),
+                               compiled_sha256=sha(code), native_sha256=sha(raw),
+                               instruction_sizes=[i.size for i in decode(code, at)], patches=patches,
+                               compiled_finally_handlers=[k for k, v in bindings.items() if v == FINALLY],
+                               compiled_except_handlers=LABEL.compiled_except_handlers(bindings, code, at))
+                sizes = receipt['instruction_sizes']
+""" + RULES3_LABEL_OLD
+RULES3_EDITS = (
+    ('import d7_frames_cmc as FCMC\n',
+     'import d7_frames_cmc as FCMC\n# rules wave 3 (RULES3, tools/d7_lifter/rules_wave.py), each SHA-pinned on its bases\n'
+     'import d7_except_dead_unlink as EXDEADU\nimport d7_dead_statement as DEADST\nimport d7_basm_label_entry as LABEL\n'),
+    ('RULES_LINK.update({L.PROFILE: L for L in (BASMICALL, BASMDEAD, BASMLADDER, EXOPC2)})  # rules wave 2\n',
+     'RULES_LINK.update({L.PROFILE: L for L in (BASMICALL, BASMDEAD, BASMLADDER, EXOPC2)})  # rules wave 2\n'
+     'RULES_LINK[EXDEADU.PROFILE] = EXDEADU  # rules wave 3: the exception branch of the rules link profiles\n'
+     'RULES_LINK[LABEL.PROFILE] = LABEL  # rules wave 3: BASM bodies with an in-body label immediate\n'),
+    (RULES3_BOUNDED_OLD, RULES3_BOUNDED_NEW),
+    (RULES3_LABEL_OLD, RULES3_LABEL_NEW),
+    ("RULES_BOUNDS = (CONDJ.PROFILE, SEH.PROFILE, OPB.PROFILE, OPF.PROFILE, ALIGNPAD.PROFILE, FCMC.PROFILE) + PLAIN.PROFILES\n",
+     "RULES_BOUNDS = (CONDJ.PROFILE, SEH.PROFILE, OPB.PROFILE, OPF.PROFILE, ALIGNPAD.PROFILE, FCMC.PROFILE,\n"
+     "                DEADST.PROFILE) + PLAIN.PROFILES  # the last: rules wave 3\n"),
+    ("        elif cprofile in PLAIN.PROFILES:\n            patches = PLAIN.prove(",
+     "        elif cprofile == DEADST.PROFILE:\n"
+     "            # rules wave 3: the same dead runs in both bodies, then the strict proof with the CFG without them\n"
+     "            patches = DEADST.prove(code, at, c, raw, va, n, bindings, spans=spans, finally_handlers=[FINALLY])\n"
+     "        elif cprofile in PLAIN.PROFILES:\n            patches = PLAIN.prove("),
+    ("        elif cprofile == ALIGNPAD.PROFILE:\n            q['receipt'] = dict(link_proof(q), cfg_profile=ALIGNPAD.PROFILE)\n",
+     "        elif cprofile == ALIGNPAD.PROFILE:\n            q['receipt'] = dict(link_proof(q), cfg_profile=ALIGNPAD.PROFILE)\n"
+     "        elif cprofile == DEADST.PROFILE:\n            q['receipt'] = dict(link_proof(q), cfg_profile=DEADST.PROFILE)  # rules wave 3\n"),
+    ("        elif cprofile == ALIGNPAD.PROFILE:\n            assert ALIGNPAD.replay(",
+     "        elif cprofile == DEADST.PROFILE:\n"
+     "            assert DEADST.replay(code, at, c, va, json.loads(json.dumps(link_proof(q)))) == raw  # rules wave 3\n"
+     "        elif cprofile == ALIGNPAD.PROFILE:\n            assert ALIGNPAD.replay("),
+    # an index entry whose chunks are separated only by the dead statement takes the contiguous extent, as align-pad rows
+    ("        if item.get('profile') == ALIGNPAD.PROFILE and len(chunks) > 1 and not item.get('merges'):\n",
+     "        if item.get('profile') in (ALIGNPAD.PROFILE, DEADST.PROFILE) and len(chunks) > 1 and not item.get('merges'):\n"),
+)
+
+
+def patch_build(text, rules2=True, rules3=True):
+    """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits, then, unless
+    rules3=False, the RULES3 edits, which need the RULES2 ones); every edit must match exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -622,6 +710,11 @@ def patch_build(text, rules2=True):
             if text.count(old) != 1:
                 raise SystemExit('rules_wave: rules-wave build.py has no single ' + repr(old.strip()[:70]))
             text = text.replace(old, new)
+        if rules3:
+            for old, new in RULES3_EDITS:
+                if text.count(old) != 1:
+                    raise SystemExit('rules_wave: RULES2 build.py has no single ' + repr(old.strip()[:70]))
+                text = text.replace(old, new)
     return text
 
 
