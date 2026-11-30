@@ -440,6 +440,7 @@
     "decomp/experiments/game-template-bodies-29-20261123/proof.json": "decomp/experiments/game-template-bodies-29-20261123/verify.py",
     "decomp/experiments/game-template-bodies-290-20261123/proof.json": "decomp/experiments/game-template-bodies-290-20261123/verify.py",
     "decomp/experiments/game-template-bodies-291-20261123/proof.json": "decomp/experiments/game-template-bodies-291-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-292-20261123/proof.json": "decomp/experiments/game-template-bodies-292-20261123/verify.py",
     "decomp/experiments/game-template-bodies-3-20261123/proof.json": "decomp/experiments/game-template-bodies-3-20261123/verify.py",
     "decomp/experiments/game-template-bodies-30-20261123/proof.json": "decomp/experiments/game-template-bodies-30-20261123/verify.py",
     "decomp/experiments/game-template-bodies-31-20261123/proof.json": "decomp/experiments/game-template-bodies-31-20261123/verify.py",
@@ -1672,6 +1673,7 @@
     "decomp/experiments/game-template-bodies-29-20261123/proof.json",
     "decomp/experiments/game-template-bodies-290-20261123/proof.json",
     "decomp/experiments/game-template-bodies-291-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-292-20261123/proof.json",
     "decomp/experiments/game-template-bodies-3-20261123/proof.json",
     "decomp/experiments/game-template-bodies-30-20261123/proof.json",
     "decomp/experiments/game-template-bodies-31-20261123/proof.json",
@@ -241233,6 +241235,29 @@
         ]
       ],
       "va": 6320040
+    },
+    {
+      "indexed_ranges": [
+        [
+          6320196,
+          6320357
+        ],
+        [
+          6320359,
+          6320393
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-292-20261123/proof.json",
+        "recovered/project.json:set1397"
+      ],
+      "ranges": [
+        [
+          6320196,
+          6320408
+        ]
+      ],
+      "va": 6320196
     },
     {
       "indexed_ranges": [
@@ -501946,11 +501971,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 98.81361564469925,
-    "full_proved_bytes": 3762983,
-    "indexed_bytes": 2961699,
-    "outside_index_bytes": 801284,
-    "unique_bodies": 27520,
-    "unique_indexed_bodies": 22260
+    "byte_percentage": 98.8201215911343,
+    "full_proved_bytes": 3763195,
+    "indexed_bytes": 2961894,
+    "outside_index_bytes": 801301,
+    "unique_bodies": 27521,
+    "unique_indexed_bodies": 22261
   }
 }
