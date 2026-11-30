@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    class_typeinfo_counts_20261130 = 'class-typeinfo-counts-20261130'
+    if any(r['source'].startswith('class_typeinfo_counts_30/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_typeinfo_counts_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed TypeInfo count chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield class_typeinfo_counts_20261130, adapter
+        return
     linker_alignment_fill_typed_20261130 = 'linker-alignment-fill-typed-20261130'
     if any(r.get('alignment_fill_typed_proof') == 'linker-alignment-fill-typed-20261130' for r in manifest['chunks']):
         adapter = load_storage_adapter(linker_alignment_fill_typed_20261130, read)
