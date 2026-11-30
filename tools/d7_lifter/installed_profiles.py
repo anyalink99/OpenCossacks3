@@ -60,11 +60,23 @@ EXTENSIONS = {
                             'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     'd7-guarded-case-opcodes-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                   'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    # rules wave 2 (RULES2): link profiles replayed by the same head (d7_case_record_copy_install._RULES_WAVE)
+    'd7-basm-indirect-call-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                                 'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    'd7-basm-indirect-dead-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                                 'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    'd7-basm-indirect-ladder-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                                   'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    'd7-except-opcodes-v2': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                             'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
 }
 # Bounds-only profiles of the rules wave (and d7-data-refs-v1, a binder): their rows carry ordinary link proofs (no
 # cfg_profile) that the unchanged chain replays; probe/pack report them as the row's bounds profile.
+# The binders of rules wave 2 (d7-vmt-anyreg-v1, d7-array-low-bound-v1, d7-initwidestrings-v1, d7-dep-span-extent-v1,
+# d7-except-spans-v1) are not row profiles at all: probe reports them per row as rules2_bindings.
 BOUNDS_ONLY = ('d7-basm-condjump-bounds-v1', 'd7-basm-seh-bounds-v1', 'd7-plain-imm-bounds-v1', 'd7-plain-imm-frames-bounds-v1',
-               'd7-plain-imm-basm-bounds-v1', 'd7-basm-opcodes-v1', 'd7-frames-opcodes-v1')
+               'd7-plain-imm-basm-bounds-v1', 'd7-basm-opcodes-v1', 'd7-frames-opcodes-v1',
+               'd7-frames-cmc-v1')  # the last: rules wave 2 (RULES2)
 
 
 def _profiles(layers):

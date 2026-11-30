@@ -1,0 +1,414 @@
+{
+ "schema": 1,
+ "note": "Probe libraries of the RULES2 rule targets (tools/d7_lifter/probe.py, 2026-11-30): GameProbe.dll/.map per toolchain; native image decomp/game-g/cossacks.exe",
+ "targets": {
+  "delphi70": [
+   {
+    "key": "008EA4C0",
+    "va": 9348288,
+    "size": 205,
+    "symbol": "GB008EA4C0_O1.TFormConfig.sub_008EA4C0",
+    "unit": "GB008EA4C0_O1",
+    "binds": {
+     "GB008EA4C0_O1.TFormConfig.FindSetting": 9362768
+    },
+    "profile": null,
+    "rules2_bindings": [
+     {
+      "compiled_va": 4519096,
+      "native_va": 9283560,
+      "kind": "class_ref_TC008DA7E8",
+      "profile": "d7-vmt-anyreg-v1"
+     }
+    ]
+   },
+   {
+    "key": "008DFDA0",
+    "va": 9305504,
+    "size": 20,
+    "symbol": "GB008DFDA0_OUT3.GB008DFDA0_OUT3",
+    "unit": "GB008DFDA0_OUT3",
+    "binds": {
+     "GB008DFDA0_OUT3.SWideYes": 9419040,
+     "GB008DFDA0_OUT3.SWideNo": 9419044,
+     "GB008DFDA0_OUT3.SWideOK": 9419048,
+     "GB008DFDA0_OUT3.SWideCancel": 9419052,
+     "GB008DFDA0_OUT3.SWideAbort": 9419056,
+     "GB008DFDA0_OUT3.SWideRetry": 9419060,
+     "GB008DFDA0_OUT3.SWideIgnore": 9419064,
+     "GB008DFDA0_OUT3.SWideAll": 9419068,
+     "GB008DFDA0_OUT3.SWideNoToAll": 9419072,
+     "GB008DFDA0_OUT3.SWideYesToAll": 9419076,
+     "GB008DFDA0_OUT3.SWideHelp": 9419080
+    },
+    "profile": null,
+    "rules2_bindings": [
+     {
+      "compiled_va": 4520216,
+      "native_va": 9305412,
+      "kind": "initwidestrings",
+      "profile": "d7-initwidestrings-v1"
+     }
+    ]
+   },
+   {
+    "key": "005F9DE8",
+    "va": 6266344,
+    "size": 220,
+    "symbol": "GB005F9DE8_IDX3.StringToVKey",
+    "unit": "GB005F9DE8_IDX3",
+    "binds": {},
+    "profile": null,
+    "rules2_bindings": [
+     {
+      "compiled_va": 4557527,
+      "native_va": 9402475,
+      "kind": "array_low_bound",
+      "profile": "d7-array-low-bound-v1"
+     },
+     {
+      "compiled_va": 4557783,
+      "native_va": 9402731,
+      "kind": "array_low_bound",
+      "profile": "d7-array-low-bound-v1"
+     }
+    ]
+   },
+   {
+    "key": "00416DE8",
+    "va": 4287976,
+    "size": 1329,
+    "symbol": "GB00416DE8_FC.FillChar_SSE2",
+    "unit": "GB00416DE8_FC",
+    "binds": {},
+    "profile": "d7-basm-indirect-dead-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "005A282C",
+    "va": 5908524,
+    "size": 1031,
+    "symbol": "GB005A282C_OUT2.GB005A282C_OUT2",
+    "unit": "GB005A282C_OUT2",
+    "binds": {
+     "Windows.ZeroMemory": 4230976,
+     "SysUtils.IntToStr": 4245336
+    },
+    "profile": null,
+    "rules2_bindings": [
+     {
+      "compiled_va": 4568848,
+      "native_va": 9452240,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4568952,
+      "native_va": 9452344,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4568956,
+      "native_va": 9452348,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4568960,
+      "native_va": 9452352,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569012,
+      "native_va": 9452404,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569016,
+      "native_va": 9452408,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569024,
+      "native_va": 9452416,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569028,
+      "native_va": 9452420,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569032,
+      "native_va": 9452424,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569164,
+      "native_va": 9452556,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569168,
+      "native_va": 9452560,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569228,
+      "native_va": 9452620,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569232,
+      "native_va": 9452624,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569236,
+      "native_va": 9452628,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569240,
+      "native_va": 9452632,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569244,
+      "native_va": 9452636,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569248,
+      "native_va": 9452640,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569332,
+      "native_va": 9452724,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569336,
+      "native_va": 9452728,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569340,
+      "native_va": 9452732,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569344,
+      "native_va": 9452736,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569348,
+      "native_va": 9452740,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569352,
+      "native_va": 9452744,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569356,
+      "native_va": 9452748,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569464,
+      "native_va": 9452856,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569468,
+      "native_va": 9452860,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569472,
+      "native_va": 9452864,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     },
+     {
+      "compiled_va": 4569476,
+      "native_va": 9452868,
+      "kind": "dep_span_extent",
+      "profile": "d7-dep-span-extent-v1"
+     }
+    ]
+   },
+   {
+    "key": "004A8784",
+    "va": 4884356,
+    "size": 101,
+    "symbol": "GB004A8784_OUT2.GB004A8784_OUT2",
+    "unit": "GB004A8784_OUT2",
+    "binds": {},
+    "profile": "d7-except-opcodes-v2",
+    "rules2_bindings": []
+   },
+   {
+    "key": "006113A8",
+    "va": 6362024,
+    "size": 427,
+    "symbol": "GB006113A8_G1.IsProcessesExist",
+    "unit": "GB006113A8_G1",
+    "binds": {},
+    "profile": "d7-except-early-finally-v3",
+    "rules2_bindings": []
+   },
+   {
+    "key": "00611278",
+    "va": 6361720,
+    "size": 302,
+    "symbol": "GB00611278_G1.GetProcessID",
+    "unit": "GB00611278_G1",
+    "binds": {},
+    "profile": "d7-except-early-finally-v3",
+    "rules2_bindings": []
+   },
+   {
+    "key": "00611554",
+    "va": 6362452,
+    "size": 336,
+    "symbol": "GB00611554_I4.ProcessesToParserStruct",
+    "unit": "GB00611554_I4",
+    "binds": {},
+    "profile": "d7-except-early-finally-v3",
+    "rules2_bindings": []
+   },
+   {
+    "key": "00415244",
+    "va": 4280900,
+    "size": 508,
+    "symbol": "GB00415244_IDX1.FastPos",
+    "unit": "GB00415244_IDX1",
+    "binds": {},
+    "profile": "d7-basm-indirect-dead-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "00496FAC",
+    "va": 4812716,
+    "size": 27,
+    "symbol": "GB00496FAC_V2.Win32NLSEnableIME",
+    "unit": "GB00496FAC_V2",
+    "binds": {},
+    "profile": "d7-frames-cmc-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "005A681C",
+    "va": 5924892,
+    "size": 88,
+    "symbol": "GB005A681C_X2.TXCursorsCollection.Create",
+    "unit": "GB005A681C_X2",
+    "binds": {
+     "Classes.TCollection.Create": 4348884
+    },
+    "profile": null,
+    "rules2_bindings": []
+   },
+   {
+    "key": "004173C0",
+    "va": 4289472,
+    "size": 145,
+    "symbol": "GB004173C0_OUT2.FillChar_MMX",
+    "unit": "GB004173C0_OUT2",
+    "binds": {},
+    "profile": "d7-basm-indirect-ladder-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "00417454",
+    "va": 4289620,
+    "size": 153,
+    "symbol": "GB00417454_OUT2.FillChar_IA32",
+    "unit": "GB00417454_OUT2",
+    "binds": {},
+    "profile": "d7-basm-indirect-ladder-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "004174F0",
+    "va": 4289776,
+    "size": 160,
+    "symbol": "GB004174F0_OUT2.FillChar_SSE",
+    "unit": "GB004174F0_OUT2",
+    "binds": {},
+    "profile": "d7-basm-indirect-ladder-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "0041731C",
+    "va": 4289308,
+    "size": 160,
+    "symbol": "GB0041731C_FC.FillChar_SSE",
+    "unit": "GB0041731C_FC",
+    "binds": {},
+    "profile": "d7-basm-indirect-ladder-v1",
+    "rules2_bindings": []
+   }
+  ],
+  "delphi71": [
+   {
+    "key": "00404EB8",
+    "va": 4214456,
+    "size": 157,
+    "symbol": "GB00404EB8_OUT3._ExceptionHandler",
+    "unit": "GB00404EB8_OUT3",
+    "binds": {},
+    "profile": "d7-basm-indirect-call-v1",
+    "rules2_bindings": []
+   },
+   {
+    "key": "0040FF6C",
+    "va": 4259692,
+    "size": 812,
+    "symbol": "GB0040FF6C_I4.ScanDate",
+    "unit": "GB0040FF6C_I4",
+    "binds": {
+     "GB0040FF6C_I4.EraToYear": 4259600
+    },
+    "profile": "d7-except-combo-jmp-v1",
+    "rules2_bindings": [
+     {
+      "compiled_va": 4261860,
+      "native_va": 9435504,
+      "kind": "typed_symbol_span",
+      "profile": "d7-except-spans-v1"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -233,7 +233,10 @@ def main():
                  'd7_basm_indirect_link.py', 'd7_basm_indirect_condjump.py', 'd7_basm_seh_bounds.py',
                  'd7_tls_link.py', 'd7_tls_inline_data.py', 'd7_plain_imm_bounds.py', 'd7_plain_imm_align_pad.py',
                  'd7_data_refs.py', 'd7_except_combo.py', 'd7_except_combo_jmp.py', 'd7_opcodes.py',
-                 'd7_opcodes_bounds.py', 'd7_opcodes_frames.py', 'd7_opcodes_except.py', 'd7_opcodes_case.py'):
+                 'd7_opcodes_bounds.py', 'd7_opcodes_frames.py', 'd7_opcodes_except.py', 'd7_opcodes_case.py',
+                 # rules wave 2 (RULES2): the head's new replays and the modules they load
+                 'd7_basm_indirect_call.py', 'd7_basm_indirect_dead.py', 'd7_basm_indirect_ladder.py',
+                 'd7_except_opcodes_v2.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

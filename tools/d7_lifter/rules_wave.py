@@ -23,6 +23,27 @@ branches and binders that tools/d7_lifter/probe.py tries since the rules wave, i
   (`dpr_witness`, d7_tls_link.witness_source: harness lines like Keep[], no source credit), SysInit.@GetTls is bound to
   00407D4C after its identity check, and the compiled offsets come from the witness (d7_tls_link.bind_threadvars).
 
+Rules wave 2 of 2026-11-30 (RULES2, owner-approved; `RULES2_EDITS`, applied after the edits above):
+
+* binders after d7-data-refs-v1 on every paired extent (ordinary, case, exception and the rules link branches):
+  d7-vmt-anyreg-v1 (TC<slot> class references in esi/edi/ebp), d7-array-low-bound-v1 (indexed displacements below a
+  1-based dep_ array), d7-initwidestrings-v1 (@InitWideStrings tables), d7-dep-span-extent-v1 (dep_ fields past the
+  256-byte span cap within the variable's MAP extent); on the exception branches also d7-except-spans-v1 (typed dep_
+  spans for the profiles without a spans parameter) and the unit counter binder (unit initializations with try/except).
+  Each record is replayed after the proofs (re-derived from the images), listed as `rules2_bindings` and admitted in
+  the native-target check;
+* new link profiles (selection `profile`): d7-basm-indirect-call-v1, d7-basm-indirect-dead-v1 and
+  d7-basm-indirect-ladder-v1 (the BASM indirect
+  branch), d7-except-opcodes-v2 (the exception branch of the rules link profiles);
+* bounds: `cmc` in a frame-aware body that the frames-opcodes walk refuses for it -> d7-frames-cmc-v1 (bounds-only);
+* constructor tails past the index row (d7-ctor-tail-v1): a row whose fixed-index entry ends before the constructor's
+  `call @AfterConstruction; pop dword ptr fs:[0]; add esp, 0Ch` epilogue extends over that tail like over a checked
+  HandleFinally tail (`rules2_tail`, see its text);
+* rows of the accepted exception link profiles other than d7_except_link's (d7-except-multiframe-stack-v2,
+  d7-except-early-finally-v3, d7-except-compiler-tail-v4, d7-except-procvar-v1, d7-except-dead-tail-v1) take the
+  exception branch with their own module's prove and replay (`EXCEPT_LINKS`); before, only rows of
+  d7-except-complete-multiframe-v1 had a branch and the others fell to the ordinary path, which refuses them.
+
 pack.py writes the program file and the build; nothing here claims, builds or installs.
 """
 import sys
@@ -38,7 +59,8 @@ LINK_PROFILES = ('d7-basm-inline-data-v1', 'd7-basm-inline-data-loop-v1', 'd7-th
 ORDINARY_PROFILES = ('d7-threadvar-tls-v1', 'd7-basm-align-pad-v1')
 # bounds-only profiles: ordinary link proofs, replayed by the unchanged chain
 BOUNDS_ONLY = ('d7-basm-condjump-bounds-v1', 'd7-basm-seh-bounds-v1', 'd7-plain-imm-bounds-v1',
-               'd7-plain-imm-frames-bounds-v1', 'd7-plain-imm-basm-bounds-v1', 'd7-basm-opcodes-v1', 'd7-frames-opcodes-v1')
+               'd7-plain-imm-frames-bounds-v1', 'd7-plain-imm-basm-bounds-v1', 'd7-basm-opcodes-v1', 'd7-frames-opcodes-v1',
+               'd7-frames-cmc-v1')  # the last: rules wave 2
 
 IMPORTS = '''
 # rules wave 2026-11-30 (tools/d7_lifter/rules_wave.py): the owner-approved rule modules, each SHA-pinned on its bases
@@ -387,9 +409,204 @@ ALIGN_CHAIN = '''            continue
         el'''
 MARK = '# rules wave 2026-11-30 (tools/d7_lifter/rules_wave.py): the owner-approved rule modules'
 
+# ----------------------------------------------------------------------------------------------- rules wave 2 (RULES2)
+# link profiles of RULES2 with a dedicated branch (selection `profile`)
+RULES2_LINK_PROFILES = ('d7-basm-indirect-call-v1', 'd7-basm-indirect-dead-v1', 'd7-basm-indirect-ladder-v1',
+                        'd7-except-opcodes-v2')
+# accepted exception link profiles that take the exception branch with their own module (besides d7_except_link's)
+EXCEPT_LINK_PROFILES = ('d7-except-multiframe-stack-v2', 'd7-except-early-finally-v3', 'd7-except-compiler-tail-v4',
+                        'd7-except-procvar-v1', 'd7-except-dead-tail-v1')
+RULES2_IMPORTS = """import d7_data_refs
+# rules wave 2 (RULES2, tools/d7_lifter/rules_wave.py): binders and link profiles, each SHA-pinned on its bases
+import d7_vmt_anyreg as VANY
+import d7_array_low_bound as ALOW
+import d7_initwidestrings as IWS
+import d7_except_spans as XSPANS
+import d7_dep_span_extent as SEXT
+import d7_basm_indirect_call as BASMICALL
+import d7_basm_indirect_dead as BASMDEAD
+import d7_basm_indirect_ladder as BASMLADDER
+import d7_except_opcodes_v2 as EXOPC2
+import d7_frames_cmc as FCMC
+import d7_except_link_v2, d7_except_link_v3, d7_except_link_v4, d7_except_procvar_link, d7_except_dead_tail_link
+"""
+RULES2_LINK = """RULES_LINK[TLS.EXCEPT_PROFILE] = TLS
+RULES_LINK.update({L.PROFILE: L for L in (BASMICALL, BASMDEAD, BASMLADDER, EXOPC2)})  # rules wave 2
+"""
+RULES2_EXCEPT_LINKS = """import d7_case_link as CASE
+# rules wave 2: rows of every accepted exception link profile take the exception branch with their own module
+EXCEPT_LINKS = {L.PROFILE: L for L in (EXCEPT, d7_except_link_v2, d7_except_link_v3, d7_except_link_v4, d7_except_procvar_link,
+                                       d7_except_dead_tail_link)}
+"""
+RULES2_SETUP = """        drefs.update(found)
+        return found
 
-def patch_build(text):
-    """The base round's build.py with the rules-wave branches; every edit must match exactly once."""
+    # rules wave 2: binders after d7-data-refs-v1 on every paired extent, each record replayed after the proofs
+    r2, r2replay = {}, []
+    alow_extents = ALOW.extents(entries)
+    iws_symbol = names.get(IWS.SYMBOL)
+
+    def rules2_bind(at, vcode, va, vraw, item, exceptional=False):
+        got = {VANY.PROFILE: VANY.bindings(c, at, vcode, n, va, vraw, bindings),
+               ALOW.PROFILE: ALOW.bindings(c, at, vcode, n, va, vraw, bindings, alow_extents),
+               IWS.PROFILE: IWS.bindings(c, at, vcode, n, va, vraw, bindings, iws_symbol),
+               SEXT.PROFILE: SEXT.bindings(c, at, vcode, n, va, vraw, bindings, alow_extents)}
+        if exceptional:
+            # the exception profiles take no spans parameter: typed dep_ spans as bindings; unit initialization counters
+            got[XSPANS.PROFILE] = XSPANS.bindings(c, at, vcode, n, va, vraw, bindings, spans)
+            counters.update(counter_binding(c, at, vcode, n, va, vraw, bindings, item['symbol']))
+        for profile, records in got.items():
+            for k, v in records.items():
+                target = v[0] if isinstance(v, tuple) else v['native_va']
+                r2[k] = dict(native_va=target, binding_profile=profile, row=va,
+                             kind=('class_ref_' + v[1]) if isinstance(v, tuple) else v['kind'])
+        if any(got.values()):
+            r2replay.append((at, vcode, va, vraw, got))
+        return got
+"""
+RULES2_OPF_OLD = """        if 'graph_instruction_not_supported' in str(error):
+            code, _, shape = OPF.bounded(pe, at, upper, (handler,))
+            return code, shape, OPF.PROFILE
+"""
+RULES2_OPF_NEW = """        if 'graph_instruction_not_supported' in str(error):
+            try:
+                code, _, shape = OPF.bounded(pe, at, upper, (handler,))
+                return code, shape, OPF.PROFILE
+            except Exception as again:
+                # rules wave 2: `cmc` in a frame-aware body (d7-frames-cmc-v1); else the frames-opcodes refusal
+                if not any(k in str(again) for k in FCMC.ERRORS):
+                    raise
+                try:
+                    code, _, shape = FCMC.bounded(pe, at, upper, (handler,))
+                except Exception:
+                    raise again
+                return code, shape, FCMC.PROFILE
+"""
+RULES2_FCMC_OLD = """            return code, shape, ALIGNPAD.PROFILE
+        raise
+"""
+RULES2_FCMC_NEW = """            return code, shape, ALIGNPAD.PROFILE
+        # rules wave 2: the `cmc` walk refusing a call through a procedure variable (`call dword ptr [abs]`, which only
+        # the frame-aware walk admits): the frame-aware walk with `cmc` (d7-frames-cmc-v1), for a body that has a cmc
+        if 'indirect_jump_or_call' in str(error):
+            try:
+                code, _, shape = FCMC.bounded(pe, at, upper, (handler,))
+                assert any(bytes(i.bytes) == FCMC.CMC for i in decode(code, at))
+            except Exception:
+                raise error
+            return code, shape, FCMC.PROFILE
+        raise
+"""
+RULES2_TAIL = """def rules2_tail(n, va, entry_end, end, index):
+    \"\"\"Rules wave 2 (d7-ctor-tail-v1): the checked HandleFinally tail of handler_tail, or else a constructor tail. A
+    constructor tail is accepted only when the native body opens with the constructor prologue `test dl, dl; je; add esp,
+    -10h; call <@ClassCreate 004048EC>` within its first 64 bytes, the tail [entry_end, end) decodes exactly, contains
+    `call <@AfterConstruction 00404944>` immediately followed by `pop dword ptr fs:[0]` (64 8F 05 00000000) and
+    `add esp, 0Ch`, ends with `ret`, has no indirect jump and no jump outside [va, end), and no fixed-index entry starts or
+    lies in it. The bounds walk of the whole extent must then close exactly at `end` and the strict proof covers every
+    byte (as for every row).\"\"\"
+    try:
+        return handler_tail(n, va, entry_end, end, index)
+    except AssertionError as error:
+        if 'tail HandleFinally' not in str(error):
+            raise
+    head = list(decode(image_bytes(n, va, min(64, entry_end - va)), va)) if entry_end - va >= 1 else []
+    prologue = any(a.mnemonic == 'test' and a.op_str == 'dl, dl' and b.mnemonic == 'je' and c.mnemonic == 'add' and
+                   c.op_str == 'esp, -0x10' and d.mnemonic == 'call' and d.op_str == hex(0x4048EC)
+                   for a, b, c, d in zip(head, head[1:], head[2:], head[3:]))
+    assert prologue, 'ctor tail: no constructor prologue'
+    ins = list(decode(image_bytes(n, entry_end, end - entry_end), entry_end))
+    assert sum(i.size for i in ins) == end - entry_end, 'ctor tail decode'
+    assert ins and ins[-1].mnemonic == 'ret', 'ctor tail ret'
+    assert any(a.mnemonic == 'call' and a.op_str == hex(0x404944) and bytes(b.bytes) == bytes.fromhex('648f0500000000') and
+               c.mnemonic == 'add' and c.op_str == 'esp, 0xc' for a, b, c in zip(ins, ins[1:], ins[2:])), 'ctor tail epilogue'
+    for i in ins:
+        if i.mnemonic.startswith('j'):
+            assert i.op_str.startswith('0x') and va <= int(i.op_str, 16) < end, 'ctor tail jump outside the row'
+    assert not any(entry_end <= int(k) < end or any(x['start'] < end and entry_end < x['end'] for x in r['chunks'])
+                   for k, r in index['ranges'].items() if int(k) != va), 'ctor tail overlaps an index entry'
+    return [dict(start=va, end=end)]
+
+
+import d7_except_link as EXCEPT
+"""
+RULES2_REPLAY = """    # rules wave 2: every binder record re-derived from the images
+    for at, vcode, va, vraw, got in r2replay:
+        VANY.replay(c, at, vcode, n, va, vraw, bindings, got[VANY.PROFILE])
+        ALOW.replay(c, at, vcode, n, va, vraw, bindings, alow_extents, got[ALOW.PROFILE])
+        IWS.replay(c, at, vcode, n, va, vraw, bindings, iws_symbol, got[IWS.PROFILE])
+        SEXT.replay(c, at, vcode, n, va, vraw, bindings, alow_extents, got[SEXT.PROFILE])
+        if XSPANS.PROFILE in got:
+            XSPANS.replay(c, at, vcode, n, va, vraw, bindings, spans, got[XSPANS.PROFILE])
+    own = {q['va'] for q in rows}
+"""
+RULES2_EDITS = (
+    ('import d7_data_refs\n', RULES2_IMPORTS),
+    ('RULES_LINK[TLS.EXCEPT_PROFILE] = TLS\n', RULES2_LINK),
+    ('import d7_case_link as CASE\n', RULES2_EXCEPT_LINKS),
+    ('        drefs.update(found)\n        return found\n', RULES2_SETUP),
+    # rules link branches: the BASM indirect branch also proves the two new BASM profiles
+    ('            elif L in (BASMIND, BASMINDC, CASEOPC):\n', '            elif L in (BASMIND, BASMINDC, CASEOPC, BASMICALL, BASMDEAD, BASMLADDER):\n'),
+    # the ladder profile walks the compiled body up to the native extent's length (its end label may be a separate body)
+    ("                code, cshape0, cins, _ = L.bounded(c, at, cend, chandlers)\n",
+     "                code, cshape0, cins, _ = L.bounded(c, at, min(cend, at + item['size']) if L is BASMLADDER else cend, chandlers)\n"),
+    # rules link branches: rules_bind is followed by the RULES2 binders (exception bodies: spans and counters too)
+    ("                found = rules_bind(at, vcode, va, vraw, item)\n                if L is TLSDATA:\n",
+     "                found = rules_bind(at, vcode, va, vraw, item)\n                rules2_bind(at, vcode, va, vraw, item)  # rules wave 2\n"
+     "                if L is TLSDATA:\n"),
+    ("                found = rules_bind(at, vcode, va, vraw, item)\n                patches, cshape, _ = L.prove(",
+     "                found = rules_bind(at, vcode, va, vraw, item)\n                rules2_bind(at, vcode, va, vraw, item)  # rules wave 2\n"
+     "                patches, cshape, _ = L.prove("),
+    ("                    found = rules_bind(at, vcode, va, vraw, item)\n                else:\n"
+     "                    vcode, vraw = code, raw\n                    found = rules_bind(at, code, va, raw, item)\n",
+     "                    found = rules_bind(at, vcode, va, vraw, item)\n                else:\n"
+     "                    vcode, vraw = code, raw\n                    found = rules_bind(at, code, va, raw, item)\n"
+     "                rules2_bind(at, vcode, va, vraw, item, exceptional=True)  # rules wave 2\n"),
+    # case branch
+    ("            drefs.update(d7_data_refs.bindings(c, at, vcode, n, va, vraw, bindings, dlayout, item['unit']))  # rules wave\n",
+     "            drefs.update(d7_data_refs.bindings(c, at, vcode, n, va, vraw, bindings, dlayout, item['unit']))  # rules wave\n"
+     "            rules2_bind(at, vcode, va, vraw, item)  # rules wave 2\n"),
+    # exception branch: every accepted exception link profile, with its own module (EXL)
+    ("        if item.get('profile') == EXCEPT.PROFILE:\n",
+     "        if item.get('profile') in EXCEPT_LINKS:\n            EXL = EXCEPT_LINKS[item['profile']]  # rules wave 2\n"),
+    ("            found = d7_data_refs.bindings(c, at, code, n, va, raw, bindings, dlayout, item['unit'])\n            drefs.update(found)\n"
+     "            crt = {k: names[v] for k, v in EXCEPT_NAMES.items() if v in names}\n"
+     "            receipt = EXCEPT.prove(code, at, c, raw, va, n, bindings, compiled_runtimes=crt, native_runtimes=EXCEPT_NATIVE)\n"
+     "            assert EXCEPT.replay(code, at, c, va, receipt) == raw\n",
+     "            found = d7_data_refs.bindings(c, at, code, n, va, raw, bindings, dlayout, item['unit'])\n            drefs.update(found)\n"
+     "            rules2_bind(at, code, va, raw, item, exceptional=True)  # rules wave 2\n"
+     "            crt = {k: names[v] for k, v in EXCEPT_NAMES.items() if v in names}\n"
+     "            receipt = EXL.prove(code, at, c, raw, va, n, bindings, compiled_runtimes=crt, native_runtimes=EXCEPT_NATIVE)\n"
+     "            assert EXL.replay(code, at, c, va, receipt) == raw\n"),
+    ("idr_name=item['idr_name'], bounds=EXCEPT.PROFILE)", "idr_name=item['idr_name'], bounds=EXL.PROFILE)"),
+    # ordinary path
+    ("            found = d7_data_refs.bindings(c, at, code, n, va, raw, bindings, dlayout, item['unit'])  # rules wave\n"
+     "            drefs.update(found)\n",
+     "            found = d7_data_refs.bindings(c, at, code, n, va, raw, bindings, dlayout, item['unit'])  # rules wave\n"
+     "            drefs.update(found)\n            rules2_bind(at, code, va, raw, item)  # rules wave 2\n"),
+    ("    own = {q['va'] for q in rows}\n", RULES2_REPLAY),
+    # admitted native targets: the binder records, and the end label of a ladder row (its @@Done RET, a separate body at
+    # the row's end, proved as the same internal offset by d7-basm-indirect-ladder-v1)
+    ("{v['native_va'] for v in drefs.values()} | ",
+     "{v['native_va'] for v in drefs.values()} | {v['native_va'] for v in r2.values()} | "
+     "{q['va'] + q['size'] for q in rows if q.get('bounds') == BASMLADDER.PROFILE} | "),
+    # bounds: cmc in a frame-aware body (d7-frames-cmc-v1); the row's bounds profile may be it
+    (RULES2_OPF_OLD, RULES2_OPF_NEW),
+    (RULES2_FCMC_OLD, RULES2_FCMC_NEW),
+    ("RULES_BOUNDS = (CONDJ.PROFILE, SEH.PROFILE, OPB.PROFILE, OPF.PROFILE, ALIGNPAD.PROFILE) + PLAIN.PROFILES\n",
+     "RULES_BOUNDS = (CONDJ.PROFILE, SEH.PROFILE, OPB.PROFILE, OPF.PROFILE, ALIGNPAD.PROFILE, FCMC.PROFILE) + PLAIN.PROFILES\n"),
+    # constructor tails past the index row (d7-ctor-tail-v1)
+    ("\n\nimport d7_except_link as EXCEPT\n", "\n\n" + RULES2_TAIL),
+    ("                chunks = handler_tail(n, va, entry_end, va + item['size'], index)\n",
+     "                chunks = rules2_tail(n, va, entry_end, va + item['size'], index)  # rules wave 2: also constructor tails\n"),
+    ("                  data_ref_bindings=[", "                  rules2_bindings=[dict(v, compiled_va=k) for k, v in sorted(r2.items())],\n"
+     "                  data_ref_bindings=["),
+)
+
+
+def patch_build(text, rules2=True):
+    """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits); every edit
+    must match exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -399,7 +616,13 @@ def patch_build(text):
     found = [a for a in CHAIN_ANCHORS if text.count(a) == 1]
     if len(found) != 1 or sum(text.count(a) for a in CHAIN_ANCHORS) != 1:
         raise SystemExit('rules_wave: base build.py has no single extent chain head')
-    return text.replace(found[0], ALIGN_CHAIN + found[0][len('            continue\n        '):])
+    text = text.replace(found[0], ALIGN_CHAIN + found[0][len('            continue\n        '):])
+    if rules2:
+        for old, new in RULES2_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit('rules_wave: rules-wave build.py has no single ' + repr(old.strip()[:70]))
+            text = text.replace(old, new)
+    return text
 
 
 def _tls():

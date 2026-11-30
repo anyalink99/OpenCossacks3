@@ -19,6 +19,14 @@ alignment filler between BASM chunks (d7_plain_imm_align_pad), the exception-fra
 d7_except_combo_jmp) and the d7_opcodes instructions in exception frames and case bodies (d7_opcodes_except,
 d7_opcodes_case). The bounds-only profiles of the wave (condjump, seh, plain-imm, basm/frames opcodes) and the
 d7-data-refs-v1 binder produce ordinary link proofs that the unchanged chain replays.
+
+Rules wave 2 of 2026-11-30 (RULES2): the same dedicated-layer extension for BASM bodies with indirect calls and pushed
+in-body labels (d7_basm_indirect_call), dead code in BASM jump-table bodies (NOP runs, dead end-RET, unreachable code
+after a computed jump: d7_basm_indirect_dead), BASM bodies with an in-body computed store ladder
+(d7_basm_indirect_ladder)
+and pushad/popad/cpuid in exception frames (d7_except_opcodes_v2), each with its own replay. The RULES2 binders
+(d7_vmt_anyreg, d7_array_low_bound, d7_initwidestrings, d7_dep_span_extent, d7_except_spans) only bind operands of
+rows that keep their profile's link proof, replayed by the unchanged chain or the profile's own replay.
 """
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
@@ -41,6 +49,10 @@ import d7_except_combo
 import d7_except_combo_jmp
 import d7_opcodes_except
 import d7_opcodes_case
+import d7_basm_indirect_call
+import d7_basm_indirect_dead
+import d7_basm_indirect_ladder
+import d7_except_opcodes_v2
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -82,6 +94,11 @@ _RULES_WAVE = (
     (d7_except_combo_jmp.PROFILE, d7_except_combo_jmp.replay),              # the same with the dead jmp after a jmp
     (d7_opcodes_except.PROFILE, d7_opcodes_except.replay),                  # d7_opcodes instructions in exception frames
     (d7_opcodes_case.PROFILE, d7_opcodes_case.replay),                      # d7_opcodes instructions in case bodies
+    # rules wave 2 (RULES2)
+    (d7_basm_indirect_call.PROFILE, d7_basm_indirect_call.replay),          # BASM indirect calls, pushed in-body labels
+    (d7_basm_indirect_dead.PROFILE, d7_basm_indirect_dead.replay),          # dead code in BASM jump-table bodies
+    (d7_basm_indirect_ladder.PROFILE, d7_basm_indirect_ladder.replay),      # BASM in-body computed store ladders
+    (d7_except_opcodes_v2.PROFILE, d7_except_opcodes_v2.replay),            # pushad/popad/cpuid in exception frames
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,

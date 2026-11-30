@@ -12,6 +12,10 @@ the build.py of round 30 or later (float constants from round 31), so use BASE_R
 TOOLCHAIN=delphi71 makes the round compile, and install its layer, with the Delphi 7.1 Update set (toolchain71.py).
 The build gets the rules-wave branches of 2026-11-30 (tools/d7_lifter/rules_wave.py: new bounds/link profiles, the
 d7-data-refs-v1 binder, threadvar witnesses in the program file); RULES_WAVE=0 packages without them.
+DCU_RETIRE=1 (stock DCU retirement, owner decision 2026-11-30): every row installs a proved Pascal body at the identical
+interval of an installed stock_dcu row; the round's layer declares the retirements and its install drops those rows
+from their stock layer after tools/recovery_dcu_retirement_v2.exchange (the reviewed exchange of rounds 202/244: same VA,
+size, file offset, native hash and routine, the link proof replaying to that hash) accepts them.
 """
 import json, os, re, sys
 from pathlib import Path
@@ -60,12 +64,20 @@ for g in items:
     sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size'], **({'profile': g['profile']} if g.get('profile') else {})))
     iface, impl = g['text'].split('\nimplementation\n', 1)
     calls_text = '\n'.join(l for l in impl.split('\n') if not DECL.match(l))
-    for m in re.finditer(r'^(?:class )?(?:function|procedure|constructor) (?:(T[VWDPM][0-9A-F]{8}(?:_\d+)?)\.)?(dep_([0-9A-F]{8}))', impl, re.M):
+    # rules wave 2 (RULES2): a dep_ method of any class binds as probe.py binds it (every MAP name `Unit.[Class.]dep_X`):
+    # TC<slot> stand-ins, real class shapes (TOSWParserStruct.dep_00895430); only the view classes T[VWDPM]<VA> were read
+    # here before, and such rows failed in the round build (unresolved operand) although the probe proved them
+    for m in re.finditer(r'^(?:class )?(?:function|procedure|constructor) (?:(T[VWDPM][0-9A-F]{8}(?:_\d+)?|[A-Za-z_]\w*)\.)?(dep_([0-9A-F]{8}))', impl, re.M):
         # a stub method left on a class view that nothing calls is dropped by the linker
-        if m[1] and m[1].startswith('TW') and not re.search(r'\b' + m[2] + r'\b', calls_text):
+        if m[1] and re.fullmatch(r'TW[0-9A-F]{8}(?:_\d+)?', m[1]) and not re.search(r'\b' + m[2] + r'\b', calls_text):
             continue
         targets[g['unit'] + '.' + (m[1] + '.' if m[1] else '') + m[2]] = int(m[3], 16)
     for line in re.findall(r'^var ([^:\n]*):', iface, re.M):
+        for nm in re.findall(r'dep_([0-9A-F]{8})', line):
+            targets[g['unit'] + '.dep_' + nm] = int(nm, 16)
+    # rules wave 2 (RULES2): interface variables of a `var` block (`var` on its own line, then `  dep_X: T;`) bind as in
+    # probe.py (every MAP name `Unit.dep_X`); a name the MAP lacks (not a variable) is dropped by build.py as eliminated
+    for line in re.findall(r'^[ \t]+(dep_[0-9A-F]{8}(?:[ \t]*,[ \t]*dep_[0-9A-F]{8})*)[ \t]*:', iface, re.M):
         for nm in re.findall(r'dep_([0-9A-F]{8})', line):
             targets[g['unit'] + '.dep_' + nm] = int(nm, 16)
     for k, v in g.get('binds', {}).items():
@@ -186,6 +198,65 @@ def handler_gaps(''', 1)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
     print('pack: index-merge-v1 rows', sum(1 for s_ in sel if s_.get('merges')))
+if os.environ.get('DCU_RETIRE') == '1':
+    if os.environ.get('REVISION') == '1':
+        raise SystemExit('pack: DCU_RETIRE and REVISION are separate rounds')
+    # stock DCU retirement: each row must stand at the identical interval of exactly one installed stock_dcu row (same VA,
+    # size, routine; System's `_Name` is the MAP's `@Name`, recovery_dcu_retirement_v2.routine); the exchange itself is
+    # checked again at install, against the installed layer row (file offset, native hash, link proof)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import recovery_dcu_retirement_v2 as _dcu
+    project = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
+    owner = {}
+    for layer in project['pascal_layers']:
+        for row in layer.get('functions', []):
+            owner.setdefault(row['va'], []).append((layer, row))
+    for item in sel:
+        found = owner.get(item['va'], [])
+        if len(found) != 1 or found[0][0].get('origin') != 'stock_dcu' or found[0][1]['size'] != item['size']:
+            raise SystemExit(f'pack: {item["va"]:08X} is not one installed stock_dcu row of the same size')
+        layer, row = found[0]
+        if _dcu.routine(row['map_symbol']) != _dcu.routine(item['symbol']):
+            raise SystemExit(f'pack: {item["va"]:08X} replaces {row["map_symbol"]} by another routine ({item["symbol"]})')
+        if all(r['va'] in {s['va'] for s in sel} for r in layer['functions']):
+            raise SystemExit(f'pack: retiring {item["va"]:08X} would empty stock layer {layer.get("source_directory")}')
+        item['retires_dcu'] = layer['source_directory']
+    (E / 'selection.json').write_bytes(enc(sel))
+
+    def one(text, old, new):
+        if text.count(old) != 1:
+            raise SystemExit('pack: base verify.py has no single ' + repr(old.strip()[:60]))
+        return text.replace(old, new)
+    v = one(v, "PROOF = '",
+            "RETIRES = {(x['retires_dcu'], x['va']) for x in build.read('selection.json')}  # stock DCU retirement\n"
+            "sys.path.insert(0, str(ROOT / 'tools'))\n"
+            "import recovery_dcu_retirement_v2 as DCU  # the reviewed exchange (SHA-pinned v1 text)\n"
+            "PROOF = '")
+    v = one(v, "            for q in layer.get('functions', []):\n                assert not overlaps(",
+            "            for q in layer.get('functions', []):\n"
+            "                if layer.get('origin') == 'stock_dcu' and (layer.get('source_directory'), q['va']) in RETIRES:\n"
+            "                    continue  # the stock DCU row this round retires (dropped from its layer at install)\n"
+            "                assert not overlaps(")
+    v = one(v, "    layer.pop('unit_directories', None)\n",
+            "    layer.pop('unit_directories', None)\n"
+            "    layer['dcu_retirement'] = dict(schema=1, exchange='recovery_dcu_retirement_v2', retires=[dict(layer=k, va=va) for k, va in sorted(RETIRES, key=lambda x: x[1])])\n")
+    v = one(v, "        assert not old\n        m['pascal_layers'].append(layer)\n",
+            "        assert not old\n"
+            "        new_layer = json.loads(ENC(layer))\n"
+            "        retired = set()\n"
+            "        for i, q in enumerate(m['pascal_layers']):\n"
+            "            if q.get('origin') == 'stock_dcu' and any(k == q.get('source_directory') for k, _ in RETIRES):\n"
+            "                kept = dict(q, functions=[r for r in q['functions'] if (q.get('source_directory'), r['va']) not in RETIRES])\n"
+            "                retired |= {(q.get('source_directory'), r['va']) for r in DCU.exchange(q, kept, [new_layer])}\n"
+            "                m['pascal_layers'][i] = kept\n"
+            "        assert retired == RETIRES, sorted(RETIRES - retired)\n"
+            "        m['pascal_layers'].append(layer)\n")
+    v = one(v, "    else:\n        assert old == [json.loads(ENC(layer))]\n",
+            "    else:\n"
+            "        assert not any((q.get('source_directory'), r['va']) in RETIRES for q in m['pascal_layers'] if q.get('origin') == 'stock_dcu' for r in q.get('functions', []))\n"
+            "        assert old == [json.loads(ENC(layer))]\n")
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    print('pack: stock DCU retirement of', len(sel), 'rows')
 if _RULES:
     # rules wave of 2026-11-30 (owner-approved prover rules): every new bounds/link profile branch and binder of probe.py
     b = rules_wave.patch_build(b)

@@ -25,6 +25,19 @@ where they refuse for the reason that rule addresses (a rule that does not apply
                          d7-basm-indirect-v1, then d7-basm-indirect-condjump-v1; inline data d7-basm-inline-data-v1,
                          then d7-basm-inline-data-loop-v1; threadvars in inline-data bodies d7-threadvar-tls-inline-data-v1;
   operand binders:       d7-data-refs-v1 last on every paired extent (reported as binding_profile/data_refs).
+
+Rules wave 2 of 2026-11-30 (RULES2, owner-approved; same composition rule):
+  binders after d7-data-refs-v1 on every paired extent (reported as rules2_bindings): TC<slot> class references in
+                         esi/edi/ebp (d7-vmt-anyreg-v1), indexed displacements below a 1-based dep_ array
+                         (d7-array-low-bound-v1), @InitWideStrings tables (d7-initwidestrings-v1), dep_ fields past the
+                         256-byte span cap within the variable's MAP extent (d7-dep-span-extent-v1); typed dep_ spans
+                         for the exception profiles, which take no spans parameter (d7-except-spans-v1);
+  after the exception profiles refuse: pushad/popad/cpuid in an exception frame (d7-except-opcodes-v2);
+  bounds step:           `cmc` in a frame-aware body the frames-opcodes walk refuses for it (d7-frames-cmc-v1);
+  after the BASM indirect profiles refuse: indirect calls only with pushed in-body labels (d7-basm-indirect-call-v1),
+                         dead code in jump-table bodies: NOP runs of any length, the dead end-RET after a trailing
+                         table, unreachable code right after a computed jump (d7-basm-indirect-dead-v1); an in-body
+                         computed store ladder `lea r,[r*2+L]; jmp r` (d7-basm-indirect-ladder-v1).
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -104,7 +117,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v22:rules-wave-20261130'
+_PV='probe-cache-v23:rules2-20261130'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -213,7 +226,23 @@ import d7_typeinfo_objects_v3 as _tiobj  # v3: class, interface and method-point
 import d7_data_refs as _dref
 _DLAYOUT=_dref.Layout(text,cc);_DREF={}
 def dref_bindings(at,code,va,raw,unit):
-    if len(code)==len(raw):_DREF.setdefault(va,{}).update(_dref.bindings(cc,at,code,n,va,raw,bind,_DLAYOUT,unit))
+    if len(code)==len(raw):
+        _DREF.setdefault(va,{}).update(_dref.bindings(cc,at,code,n,va,raw,bind,_DLAYOUT,unit))
+        rules2_bindings(at,code,va,raw)
+# rules wave 2 (RULES2): binders after d7-data-refs-v1 on every paired extent, each recorded with its profile
+import d7_vmt_anyreg as _vany, d7_array_low_bound as _alow, d7_initwidestrings as _iws, d7_except_spans as _xspans
+import d7_dep_span_extent as _sext
+_ALOW_EXTENTS=_alow.extents(entries);_R2={}
+def rules2_bindings(at,code,va,raw):
+    if len(code)!=len(raw):return
+    rec=_R2.setdefault(va,{})
+    for k,v in _vany.bindings(cc,at,code,n,va,raw,bind).items():rec[k]=dict(native_va=v[0],kind='class_ref_'+v[1],profile=_vany.PROFILE)
+    for k,v in _alow.bindings(cc,at,code,n,va,raw,bind,_ALOW_EXTENTS).items():rec[k]=dict(native_va=v['native_va'],kind=v['kind'],profile=_alow.PROFILE)
+    for k,v in _iws.bindings(cc,at,code,n,va,raw,bind,names.get(_iws.SYMBOL)).items():rec[k]=dict(native_va=v['native_va'],kind=v['kind'],profile=_iws.PROFILE)
+    for k,v in _sext.bindings(cc,at,code,n,va,raw,bind,_ALOW_EXTENTS).items():rec[k]=dict(native_va=v['native_va'],kind=v['kind'],profile=_sext.PROFILE)
+def except_spans(at,code,va,raw):
+    # rules wave 2: typed dep_ spans for the exception profiles, which take no spans parameter (d7-except-spans-v1)
+    for k,v in _xspans.bindings(cc,at,code,n,va,raw,bind,SPANS).items():_R2.setdefault(va,{})[k]=dict(native_va=v['native_va'],kind=v['kind'],profile=_xspans.PROFILE)
 
 from address_link import image_bytes as _ib, relocation_types as _rt
 _NREL=None
@@ -388,6 +417,7 @@ import d7_basm_bounds as _basm
 import d7_basm_condjump_bounds as _condj
 import d7_basm_seh_bounds as _seh
 import d7_opcodes_bounds as _opb, d7_opcodes_frames as _opf
+import d7_frames_cmc as _fcmc  # rules wave 2
 import d7_plain_imm_bounds as _pi, d7_plain_imm_align_pad as _pad
 # rules wave 2026-11-30: the new bounds profile a walk used, per image and body start ({(id(pe), at): profile}); the
 # proof step requires the same one on both sides (the round build asserts nprofile == cprofile)
@@ -399,7 +429,13 @@ def _bound2_basm(pe,at,up,h):
     except Exception as e:
         # bt/bts/btr, movsb/movsw, int3, fnclex, SSE logic in a frame-aware body: d7-frames-opcodes-v1 (d7_opcodes)
         if 'graph_instruction_not_supported' in str(e):
-            r=_opf.bounded(pe,at,up,(h,))[0];_BP[(id(pe),at)]=_opf.PROFILE;return r
+            try:r=_opf.bounded(pe,at,up,(h,))[0];_BP[(id(pe),at)]=_opf.PROFILE;return r
+            except Exception as eo:
+                # rules wave 2: `cmc` in a frame-aware body (d7-frames-cmc-v1); else the frames-opcodes refusal
+                if not any(k in str(eo) for k in _fcmc.ERRORS):raise
+                try:r=_fcmc.bounded(pe,at,up,(h,))[0]
+                except Exception:raise eo
+                _BP[(id(pe),at)]=_fcmc.PROFILE;return r
         # explicit fs: SEH-chain/TIB accesses of BASM bodies refused by the frame-aware walk (unrecognized_segment_reference):
         # d7-basm-seh-bounds-v1; not this rule: the refusal stays the frame walk's own
         if 'unrecognized_segment' in str(e):
@@ -438,6 +474,15 @@ def bound2(pe,at,up,h):
             try:code,_=_pad.bounded(pe,at,up,h)
             except Exception:raise e
             _BP[(id(pe),at)]=_pad.PROFILE;return code
+        # rules wave 2: the `cmc` walk refusing a call through a procedure variable (`call dword ptr [abs]`, which only the
+        # frame-aware walk admits): the frame-aware walk with `cmc` (d7-frames-cmc-v1), for a body that has a cmc
+        if 'indirect_jump_or_call' in str(e):
+            try:
+                code=_fcmc.bounded(pe,at,up,(h,))[0]
+                from address_link import decode as _d
+                assert any(bytes(i.bytes)==_fcmc.CMC for i in _d(code,at))
+            except Exception:raise e
+            _BP[(id(pe),at)]=_fcmc.PROFILE;return code
         raise
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
@@ -479,7 +524,7 @@ def except_prove(g,at,va,up,modules=EXCEPT_MODULES):
                     try:
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
                         # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
-                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit'])
+                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit']);except_spans(at,code,va,raw);counter_binding(cc,at,code,n,va,raw,bind,g['symbol'])
                         if os.environ.get('DBGSHAPE') and m==os.environ.get('DBGSHAPE_MODULE','d7_except_dead_tail_link'):_shape_diff(L,code,at,raw,va,crt)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
@@ -492,7 +537,7 @@ def except_rules_prove(g,at,va,up):
     """Rules wave: exception frames the accepted except and case profiles refuse. d7_opcodes_except
     (d7-except-opcodes-v1: the dead-tail profile with bt/bts/btr, fnclex, movsw, int3, SSE logic), then the combo
     constructs (d7-except-combo-v1, -combo-jmp-v1)."""
-    return except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up)
+    return except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up) or except_prove(g,at,va,up,('d7_except_opcodes_v2',))
 # d7-except-combo-v1 (d7_except_combo): the runtime maps gain the pinned RaiseExcept / ClassCreate / AfterConstruction
 # identities, and the native extent may also be the profile's own closed compiled walk when the bytes past the index
 # row belong to no other index row (true extent > row); d7-except-combo-jmp-v1 also admits the dead jmp after a jmp
@@ -531,6 +576,7 @@ def _combo_try(L,g,at,va,up):
             code=_ib(cc,at,nlen);raw=_ib(n,va,nlen)
             vc=_view(code,L.bounded(cc,at,at+nlen,crt)[1]);vr=_view(raw,L.bounded(n,va,va+nlen,nrt)[1])
             _bind_views(at,vc,va,vr,g['unit'])
+            except_spans(at,vc,va,vr)  # rules wave 2 (d7-except-spans-v1)
             rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=nrt)
             assert L.replay(code,at,cc,va,rc)==raw
             _XSIZE[va]=nlen;return L.PROFILE
@@ -601,6 +647,7 @@ def opcodes_case_prove(g,at,va,up):
             if os.environ.get('DBGEX'):print('  opcodes case',hex(nup-va),repr(ec)[:200])
     return None
 import d7_basm_indirect_link as _bind, d7_basm_indirect_condjump as _bindc
+import d7_basm_indirect_call as _bcall, d7_basm_indirect_dead as _bdead, d7_basm_indirect_ladder as _bladder  # rules wave 2
 def basm_indirect_prove(g,at,va,up,BI):
     """Discovery: a hand-written BASM body with an asm jump table or computed jumps/calls that leave the routine by
     d7-basm-indirect-v1 (d7_basm_indirect_link), or with conditional jumps into other routines as well
@@ -609,6 +656,9 @@ def basm_indirect_prove(g,at,va,up,BI):
     from address_link import sha as _sha
     sy=code_symbols(text,cc,g['unit'],allow_methods=True)
     cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    # rules wave 2 (d7-basm-indirect-ladder-v1): the compiled walk ends where the native extent ends, so a ladder whose
+    # @@Done RET is natively a separate body has its end label at the same distance in both images
+    if BI is _bladder:cu=min(cu,at+(up-va))
     raw,nshape,_,_=BI.bounded(n,va,up,[0x404d1c])
     chandlers=[k for k,v in bind.items() if v==0x404d1c]
     code,cshape,cins,_=BI.bounded(cc,at,cu,chandlers)
@@ -772,7 +822,10 @@ for g in items:
         # hand-written BASM with an asm jump table or computed jumps/calls leaving the routine (d7-basm-indirect-v1), also
         # with conditional jumps into other routines (d7-basm-indirect-condjump-v1)
         if not prof and any(k in str(e) for k in ('indirect_jump_or_call','graph_indirect_control_flow','indirect_jump_requires_table_proof')):
-            for BI in (_bind,_bindc):
+            # rules wave 2: indirect calls only with pushed in-body labels (d7-basm-indirect-call-v1); jump tables with NOP
+            # runs of any length, the dead end-RET after a trailing table and unreachable code right after a computed jump
+            # (d7-basm-indirect-dead-v1); an in-body computed store ladder (d7-basm-indirect-ladder-v1)
+            for BI in (_bind,_bindc,_bcall,_bdead,_bladder):
                 try:prof=basm_indirect_prove(g,at,va,up,BI);break
                 except Exception as eb:
                     if os.environ.get('DBGEX'):print('  basm-indirect',BI.PROFILE,repr(eb)[:200])
@@ -805,6 +858,9 @@ for r in res:
     # d7-data-refs-v1 bindings of the proved bodies (binding profile, recorded per binding by the round build)
     if r.get('ok') and _DREF.get(r['va']):
         r['binding_profile']=_dref.PROFILE;r['data_refs']=[dict(compiled_va=k,native_va=v['native_va'],kind=v['kind']) for k,v in sorted(_DREF[r['va']].items())]
+    # rules wave 2 binders (only where one bound an operand of the body)
+    if r.get('ok') and _R2.get(r['va']):
+        r['rules2_bindings']=[dict(compiled_va=k,**v) for k,v in sorted(_R2[r['va']].items())]
 import collections;print(collections.Counter(r.get('error','')[:60] for r in res if not r['ok']).most_common(8))
 _dropres=[dict(va=int(BYUNIT[u]['key'],16),key=BYUNIT[u]['key'],unit=u,ok=False,error='library compile') for u in dropped if u in BYUNIT and u not in {c['unit'] for c in COMPILE_FAIL}]
 finish(res+COMPILE_FAIL+_dropres)
