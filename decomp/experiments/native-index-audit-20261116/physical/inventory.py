@@ -53,6 +53,39 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    dynamic_method_pointers_20261130 = 'dynamic-method-pointers-20261130'
+    if any(r['source'].startswith('dynamic_methods_30b/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(dynamic_method_pointers_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield dynamic_method_pointers_20261130, adapter
+        return
+    property_accessor_pointers_20261130 = 'property-accessor-pointers-20261130'
+    if any(r['source'].startswith('property_accessors_30a/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(property_accessor_pointers_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield property_accessor_pointers_20261130, adapter
+        return
+    pe_linker_structures_20261130 = 'pe-linker-structures-20261130'
+    if any(r.get('pe_linker_proof') == pe_linker_structures_20261130 for r in manifest['chunks']):
+        adapter = load_storage_adapter(pe_linker_structures_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield pe_linker_structures_20261130, adapter
+        return
     vmt_method_slots_10_20261129 = 'vmt-method-slots-10-20261129'
     if any(r['source'].startswith('vmt_method_slots_29b/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(vmt_method_slots_10_20261129, read)
@@ -1263,6 +1296,9 @@ def main():
             if section['va'] <= lo < hi <= section['va'] + section['raw_size']:
                 return (section['raw_offset'] + lo - section['va'],
                         section['raw_offset'] + hi - section['va'])
+        headers = manifest['image_base'], manifest['image_base'] + min(s['raw_offset'] for s in sections if s['raw_size'])
+        if headers[0] <= lo < hi <= headers[1]:  # PE headers, mapped at the image base (pe-linker-structures-20261130)
+            return lo - headers[0], hi - headers[0]
         raise ValueError(f'Ownership outside file-backed sections: {lo:08X}:{hi:08X}')
 
     origin, available = bytearray(size), bytearray(size)

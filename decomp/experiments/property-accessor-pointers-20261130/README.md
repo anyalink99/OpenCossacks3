@@ -1,0 +1,16 @@
+# Published-property accessor pointers of installed Pascal bodies
+
+1,591 accessor cells (6,364 bytes) of published-property records: 397 `GetProc`, 1,140 `SetProc` and 54 `StoredProc`. The cells lie in 1,316 property records of 230 classes. Each cell holds a static method that is an accepted Pascal body. The rule and the replay are those of [vmt-method-slots-10-20261129](../vmt-method-slots-10-20261129/README.md). The rule now covers `TPropInfo` records as well as VMT slots. The chunk prefix is `property_accessors_30a/`, and the symbol prefix is `C3Prop30a_`.
+
+The `TPropInfo` layout (`GetProc` +4, `SetProc` +8, `StoredProc` +12, `Name` +26), the `tkClass` ordinal and the `tkClass` type data (`ClassType`, `ParentInfo`, `PropCount`, `UnitName`) are read from the Delphi 7 `TypInfo.pas`. The checker does not hard-code them.
+
+[accessors.json](accessors.json) lists the class VMT, the property record, the role, the property name and the Pascal symbol for each cell. [accessors.py](accessors.py) performs these checks:
+
+- **VMT.** Every catalogued VMT has a relocated self cell, a class name and parent indirection, as in the VMT slot batches.
+- **TypeInfo, VMT slot route.** 668 class TypeInfo records are reached through the relocated VMT TypeInfo slot. Each one equals the catalogued `rtti`. Its kind, class name, relocated `ClassType` back to the VMT and relocated `ParentInfo` (parent name and VMT) are checked. The walked property records must equal the catalogued property addresses and names in order. Every relocated accessor must equal the catalogued static accessor.
+- **TypeInfo, detached route.** 107 more TypeInfo records belong to classes whose VMT TypeInfo slot is zero, the case described in [detached-class-property-schema-20261127](../detached-class-property-schema-20261127/README.md). Those of 37 classes give 304 cells. Each record is reached through a relocated `PropType` reference of an already reached record. It must name the class and point back to its VMT. The class must have no TypeInfo slot, no catalogued `rtti` and no catalogued properties. The same kind and parent checks apply.
+- **Cell.** The cell has a HIGHLOW record, and its value is the ledger address of exactly one installed Pascal symbol (unique name, one address).
+
+`--discover INVENTORY_DIR` selects the cells that are wholly unowned in the physical inventory and lie outside other participants' active claims ([excluded-reservations.json](excluded-reservations.json)). The mixed assembly writes `dd <symbol>` with the installed address. The native image only serves as evidence.
+
+[verify.py](verify.py) uses the accepted producer and replay of [installed-inherited-slots-20261126](../installed-inherited-slots-20261126/README.md). It inverts all 6,364 bytes in `opaque.bin` and reassembles the affected chunks with NASM. Standalone verify replays the manifest view right after this layer. On a tree with later layers, the physical inventory, which peels every layer, is the check. The relocation records of these cells stay with their current owner. The other `TPropInfo` fields (`PropType`, `Index`, `Default`, `NameIndex`, `Name`) also stay with their current owners. Source-edit and runtime checks are pending.

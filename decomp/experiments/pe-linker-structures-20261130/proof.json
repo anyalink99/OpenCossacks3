@@ -1,0 +1,86 @@
+{
+  "chunks": [
+    {
+      "new_row": "e0a9b4c966740356a882ba6d6e0f3f9b85e69073df03bff190b9f93a120a015c",
+      "new_source": "pe_linker_30/chunk_008f1034.asm",
+      "old_row": "be77ca47c61323a0aee4115673c6bfd75a48f3aff652f0cd75851f62f4b4fb36",
+      "old_sha256": "3496f181c1407553e89974eebe7ad857826eafc7b1a31e476ba626df7f83d919",
+      "old_source": "delphi_startup_units/chunk_008f1034.asm"
+    },
+    {
+      "new_row": "e4bd259eef3c3264105c79884f074e068b3ce2d064ffce48c3a0f800b85dee40",
+      "new_source": "pe_linker_30/chunk_00907000.asm",
+      "old_row": "f3684abd62a133f2da891bc491bce6288057cd245ab50e833888a7c5d145ff94",
+      "old_sha256": "92faeb8c85a6b26a12a81f8eaf8ef8625eb493c01371a3ae3746d0b9cf352657",
+      "old_source": "external_import_names_28/chunk_00907000.asm"
+    },
+    {
+      "new_row": "6a0ce9de0eec4b863e030d4fa0a4a96324f1f1f0c6feb6e63241d5fb25157a09",
+      "new_source": "pe_linker_30/chunk_0090f000.asm",
+      "old_row": "45add18dd93fd5a9d0eea2625e0d63bc0b587d483a46ad3c0694c8a7bfe39fa6",
+      "old_sha256": "ccbc79b1df21cd8ae966d28d99d6257366d8f4867053b8009b0ac5ed0ec2a3a7",
+      "old_source": "pascal_operand_relocations_29c/chunk_0090f000.asm"
+    }
+  ],
+  "description_sha256": "352e57972baaf60a611bb5ca21bb1584aa3064619d7e506e8458ac379e640f14",
+  "edits": [
+    "stack commit",
+    "linker timestamp",
+    "linker version",
+    "export name",
+    "TLS index symbol",
+    ".tls content size",
+    "DLL spelling",
+    ".rdata attributes",
+    "program entry",
+    "reserved record",
+    "unused symbol"
+  ],
+  "groups": {
+    "PE headers": 1024,
+    "TLS directory": 512,
+    "export directory": 512,
+    "import_name": 23,
+    "padding": 456,
+    "tls_relocation": 20
+  },
+  "layout": {
+    "imports": 746,
+    "sections": 9,
+    "symbols": 5
+  },
+  "module": "pe-linker-structures-20261130",
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "oracle": {
+    "exports_function_order": [
+      "SFEncodeDT",
+      "AmdPowerXpressRequestHighPerformance",
+      "NvOptimusEnablement"
+    ],
+    "fresh_link_bytes": 4168,
+    "fresh_link_regions": 11
+  },
+  "physical_bytes": 2547,
+  "primary_sha256": "60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178",
+  "references": {
+    "covered_bytes": {
+      "drm-free": 19652,
+      "steam": 19652
+    },
+    "header_bytes_steam_vs_primary": 19
+  },
+  "rows": [
+    {
+      "row_sha256": "7ee036ead3cd35dc7bf0f94f6c57656321be85d70e2641bf2a3f035b608708a8",
+      "source": "pe_linker_30/chunk_00400000.asm"
+    },
+    {
+      "row_sha256": "60502bf1189f1e5db095a083b731f0e30c544e69ed627d37de0382c7f36551ef",
+      "source": "pe_linker_30/chunk_0090c000.asm"
+    },
+    {
+      "row_sha256": "d440f10b21cb4a4856cf048716df108eb94945e01c660a8d8d700c5da424a1a7",
+      "source": "pe_linker_30/chunk_0090e000.asm"
+    }
+  ]
+}

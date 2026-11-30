@@ -1,0 +1,15 @@
+{
+  "rows": [
+    {"region": "PE headers"},
+    {"region": "export directory", "padding": ".edata file-alignment padding"},
+    {"region": "TLS directory", "padding": ".rdata file-alignment padding"}
+  ],
+  "fields": [
+    {"kind": "import_library", "dll": "GLU32.dll"},
+    {"kind": "import_library", "dll": "PowrProf.dll"},
+    {"kind": "padding", "region": ".idata file-alignment padding"},
+    {"kind": "padding", "region": "CODE file-alignment padding"},
+    {"kind": "tls_relocation_block"},
+    {"kind": "padding", "region": ".reloc file-alignment padding"}
+  ]
+}
