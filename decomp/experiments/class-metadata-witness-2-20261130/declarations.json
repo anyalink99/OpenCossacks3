@@ -1,0 +1,236 @@
+{
+ "classes": [
+  {
+   "cls": "TOSWMTLFile",
+   "instance_size": 48,
+   "parent": "TStringList",
+   "parent_instance_size": 48,
+   "unit": "OSWFileObj",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "005589C8"
+  },
+  {
+   "cls": "TOSWGraphicFormats",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "OSWGraphicsFormats",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "004E62F4"
+  },
+  {
+   "cls": "TOSWCadenceAbleComponent",
+   "instance_size": 48,
+   "parent": "TComponent",
+   "parent_instance_size": 48,
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "008901C0"
+  },
+  {
+   "cls": "TOSWUpdateAbleComponent",
+   "instance_size": 48,
+   "parent": "TOSWCadenceAbleComponent",
+   "parent_instance_size": 48,
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00890290"
+  },
+  {
+   "cls": "TOSWNodes",
+   "instance_size": 28,
+   "parent": "TOwnedCollection",
+   "parent_instance_size": 28,
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "008905FC"
+  },
+  {
+   "cls": "TOSWLinesNodes",
+   "instance_size": 28,
+   "parent": "TOSWNodes",
+   "parent_instance_size": 28,
+   "unit": "OSWObjects",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00874544"
+  },
+  {
+   "cls": "TOSWSoundFileFormatsList",
+   "instance_size": 16,
+   "parent": "TList",
+   "parent_instance_size": 16,
+   "unit": "OSWSoundFileObjects",
+   "unit_evidence": "IDR method prefix",
+   "vmt": "00512F58"
+  },
+  {
+   "cls": "TOSWLibMaterials",
+   "instance_size": 28,
+   "parent": "TOwnedCollection",
+   "parent_instance_size": 28,
+   "unit": "OSWTexture",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "004E8FF8"
+  },
+  {
+   "cls": "TXBlockVariationCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleCollection",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00748708"
+  },
+  {
+   "cls": "TXCastleCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleCollection",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00748F48"
+  },
+  {
+   "cls": "TXWallBlockCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleCollection",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00748970"
+  },
+  {
+   "cls": "TXMainWallBlockCollection",
+   "instance_size": 24,
+   "parent": "TXWallBlockCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleCollection",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00748CF4"
+  },
+  {
+   "cls": "TXCastleColorMapCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleGenerator",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "007288D0"
+  },
+  {
+   "cls": "TXCastleTypeCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleGenerator",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "007290FC"
+  },
+  {
+   "cls": "TXDonjonColorMapCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleGenerator",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00728C04"
+  },
+  {
+   "cls": "TXPatternListCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleGenerator",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00728DE0"
+  },
+  {
+   "cls": "TXVariationsCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleGenerator",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00728450"
+  },
+  {
+   "cls": "TXCastleSchemesCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XCastleScheme",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "005DFFD0"
+  },
+  {
+   "cls": "TXFontCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XFont",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "005A4074"
+  },
+  {
+   "cls": "TXAngleTileZonesCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XMapCover",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "0072E854"
+  },
+  {
+   "cls": "TXHeightTileZonesCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XMapCover",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "0072E648"
+  },
+  {
+   "cls": "TXTileCoverCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XMapCover",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "0072E438"
+  },
+  {
+   "cls": "TXMaterialLibraryInterfaceCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XMaterialLibraryInterface",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00870694"
+  },
+  {
+   "cls": "TXSoundLibraryCollection",
+   "instance_size": 24,
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "unit": "XSoundLibrary",
+   "unit_evidence": "RTTI unit name",
+   "vmt": "00861860"
+  }
+ ],
+ "files": {
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWFileObj.pas": "7f1fb181b14d5f93fda3736f09a09967a09b8e3e93af5db3f6748a05174236e5",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWGraphicsFormats.pas": "b8e7429293c8d301698e09e7a118f164ba010ca9be0d4193c0510364278a98dc",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWMisc.pas": "4a8f2254180151b15a3925d19f14d442a989f93adfd307767f637c07dfe12c9a",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWObjects.pas": "f1462536253650b837900ab8a336c221d2b7808acf13c7da2fde6c19068a3f96",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWSoundFileObjects.pas": "609fde5eefb5ea79b46ad76ef7f09ec79cb59b8a8ee5ae66eb8f1a2726831582",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/OSWTexture.pas": "5d0653b2e583938fbb85154a5c323d5236c4b03ae3ede926128e66ac12be433d",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XCastleCollection.pas": "30714f7f75695cc0f1f581a5a4d4f34fa2c9a1059342b4443dbaadd4c17acf5f",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XCastleGenerator.pas": "b98b3df4e9da7f46a3d1e6ea5931e0bf7efa138feb43615f5936dde94190c874",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XCastleScheme.pas": "8ecaaa114f4979bcbc1bfc2d26af2b315d51b577cdfd5b0256713eec821d5e0b",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XFont.pas": "f17e0ff690a6f4c4dde14b1f13f6c691c38b373fccca6e6fce18ef1b5f88125f",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XMapCover.pas": "a50726c394dde763f8cf5403df1e66e37e2ef0897c71b91cb9737f7649dc1909",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XMaterialLibraryInterface.pas": "1564a977b804600f50230bb2d2ef2763abf39e80f45c3cb7e97ad9293952fc13",
+  "decomp/experiments/class-metadata-witness-2-20261130/declarations/XSoundLibrary.pas": "fd56529a8a0daa6b847c6a1fba0c229c5e7608b8254fc977d29f66d8673e7ecc"
+ },
+ "note": "Classes of known native units that add no fields to their parent (InstanceSize equal to the parent's); pins of the declaration units read by the declarations witness group."
+}
