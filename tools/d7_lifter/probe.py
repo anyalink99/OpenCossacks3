@@ -4,6 +4,7 @@
 
 Writes proved-<TAG><name> and errs-<TAG><name> into LIFT_OUT (default: current directory).
 Env: OUTTAG, PRECHECK_ONLY=1 (compile check only), DBG=KEY,... (dump compiled/native disassembly).
+     TOOLCHAIN=delphi71 compiles with the Delphi 7.1 Update set (toolchain71.py; default delphi70).
 A pass here is discovery evidence only; source credit needs the packaged experiment's own
 build.py/verify.py, a shared claim and the ledger (see README.md).
 """
@@ -62,6 +63,11 @@ def write(items):
         for c_ in g.get('keep_classes',[]):keep.append(f"  Keep[{len(keep)}] := Pointer({g['unit']}.{c_});")
     (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(g['unit'] for g in items)+';'+NL+f'var Keep: array[0..{len(keep)-1}] of Pointer;'+NL+'begin'+NL+NL.join(keep)+NL+'end.'+NL)
 n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
+# TOOLCHAIN=delphi71: compile with the Delphi 7.1 Update set (tools/d7_lifter/toolchain71.py) instead of Delphi 7.0
+TOOLCHAIN=os.environ.get('TOOLCHAIN','delphi70')
+if TOOLCHAIN=='delphi71':
+    sys.path.insert(0,str(ROOT/'tools/d7_lifter'));import toolchain71;cfg=toolchain71.delphi71(cfg)
+elif TOOLCHAIN!='delphi70':raise SystemExit('TOOLCHAIN must be delphi70 or delphi71')
 items=list(gen);dropped=[]
 # Result cache: a unit's probe result is a function of its text, companions, bindings and this
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
@@ -69,7 +75,7 @@ import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
 _PV='probe-cache-v21:pchar'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
-def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
+def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
 if os.environ.get('PROBE_CACHE','1')=='1':
     _fresh=[]

@@ -425,6 +425,16 @@ value the lift does not see in a local; for frame routines, locals the native ke
 forms (`movzx`, `test mem, imm`, `cdq`/`idiv`, `rep movsd`) and stack-argument shapes. Literal
 records used only by owned code (~13 KB) need the shared `operand_storage_fields` route extended.
 
+## Delphi 7.1 Update compiler (2026-11-30)
+
+The game's RTL is Delphi 7.1 Update code ([tools/Delphi71](../../decomp/recovered/tools/Delphi71/README.md)):
+FmtStr, BeginRead/BeginWrite, SysGetMem and other System/SysUtils routines are reproduced by the stock source only
+when it is compiled by the 7.1 compiler (7.0.8.1). `TOOLCHAIN=delphi71` switches `probe.py` and `pack.py` to that
+compiler set (`toolchain71.py` moves every `tools/Delphi7/` input to `tools/Delphi71/` with the manifest hashes); the
+round's layer then records the 7.1 compiler and libraries and the whole-image installer replays it unchanged. The
+probe cache keys 7.1 results apart from 7.0. Choose the toolchain per routine: the 7.1 compiler gives different code
+for about 3% of the bodies accepted with 7.0.
+
 ## Known gaps, largest first
 
 - **Field typing.** Most remaining compile errors are incompatible types between a field's uses

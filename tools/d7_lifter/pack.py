@@ -9,6 +9,7 @@ the BASE_ROUND experiment (DATE and BASE_DATE env, default 20261123). The genera
 stored in the experiment as its frozen inputs. Claim, build, freeze and ledger follow in finalize.sh.
 Companion units of imported-data cells (GC<key>) are written too; their cells are bound only by
 the build.py of round 30 or later (float constants from round 31), so use BASE_ROUND >= 31.
+TOOLCHAIN=delphi71 makes the round compile, and install its layer, with the Delphi 7.1 Update set (toolchain71.py).
 """
 import json, os, re, sys
 from pathlib import Path
@@ -94,5 +95,18 @@ b = b.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}').replace(f'Ga
 (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
 v = (B / 'verify.py').read_text(encoding='utf-8')
 v = re.sub(r'^COUNT, BYTES = \d+, \d+', f'COUNT, BYTES = {count}, {size}', v.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}'), flags=re.M)
-(E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+if os.environ.get('TOOLCHAIN', 'delphi70') == 'delphi71':
+    # Delphi 7.1 Update compiler set (tools/d7_lifter/toolchain71.py) for the round's compile and its installed layer
+    def one(text, old, new):
+        if text.count(old) != 1:
+            raise SystemExit('pack: base round has no single ' + repr(old.strip()))
+        return text.replace(old, new)
+    b = one(b, "\nUNIT = '", "\nsys.path.insert(0, str(ROOT / 'tools/d7_lifter'))\nimport toolchain71\nUNIT = '")
+    b = one(b, '    cfg = base.settings(m)\n', '    cfg = toolchain71.delphi71(base.settings(m))  # Delphi 7.1 Update compiler set\n')
+    v = one(v, "layer = dict(copy.deepcopy(m['pascal']), module=", "layer = dict(build.toolchain71.delphi71(m['pascal']), module=")
+    (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    print('pack: Delphi 7.1 Update toolchain')
+elif os.environ.get('TOOLCHAIN', 'delphi70') != 'delphi70':
+    raise SystemExit('pack: TOOLCHAIN must be delphi70 or delphi71')
 print(count, size, len(targets))
