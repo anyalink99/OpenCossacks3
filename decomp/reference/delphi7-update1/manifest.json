@@ -1,0 +1,318 @@
+{
+ "schema": 1,
+ "note": "Delphi 7.0 reference sources changed by the official Delphi 7.1 Update",
+ "installer": {
+  "url": "https://altd.embarcadero.com/devsupport/delphi/d7/update1r2/Delphi_71_Ent_Update_Inline/d7_ent_upd1_1.exe",
+  "sha256": "e346b45ecbb967a798fa4542a617f359b227dca2fcc11dafe9170a5d1f0c91f4"
+ },
+ "producer": "tools/delphi71_update.py",
+ "patched": [
+  "Source/Clx/QActnList.pas",
+  "Source/Clx/QButtons.pas",
+  "Source/Clx/QCheckLst.pas",
+  "Source/Clx/QClipbrd.pas",
+  "Source/Clx/QComCtrls.pas",
+  "Source/Clx/QConsts.pas",
+  "Source/Clx/QControls.pas",
+  "Source/Clx/QDialogs.pas",
+  "Source/Clx/QExtCtrls.pas",
+  "Source/Clx/QFileCtrls.pas",
+  "Source/Clx/QFileDialog.pas",
+  "Source/Clx/QForms.pas",
+  "Source/Clx/QGraphics.pas",
+  "Source/Clx/QGrids.pas",
+  "Source/Clx/QImgList.pas",
+  "Source/Clx/QMask.pas",
+  "Source/Clx/QMenus.pas",
+  "Source/Clx/QPrinters.pas",
+  "Source/Clx/QSearch.pas",
+  "Source/Clx/QStdActns.pas",
+  "Source/Clx/QStdCtrls.pas",
+  "Source/Clx/QStyle.pas",
+  "Source/Clx/QTypes.pas",
+  "Source/Clx/Qt.pas",
+  "Source/Rtl/Common/ComServ.pas",
+  "Source/Rtl/Common/IniFiles.pas",
+  "Source/Rtl/Common/Registry.pas",
+  "Source/Rtl/Corba45/Corba.pas",
+  "Source/Rtl/Sys/SysInit.pas",
+  "Source/Rtl/Sys/SysUtils.pas",
+  "Source/Rtl/Sys/System.pas",
+  "Source/Rtl/Sys/Variants.pas",
+  "Source/Vcl/ADODB.pas",
+  "Source/Vcl/AxCtrls.pas",
+  "Source/Vcl/ComCtrls.pas",
+  "Source/Vcl/DB.pas",
+  "Source/Vcl/DBClient.pas",
+  "Source/Vcl/DBCommon.pas",
+  "Source/Vcl/DBCtrls.pas",
+  "Source/Vcl/DBXpress.pas",
+  "Source/Vcl/Forms.pas",
+  "Source/Vcl/Graphics.pas",
+  "Source/Vcl/Menus.pas",
+  "Source/Vcl/MtsRdm.pas",
+  "Source/Vcl/Printers.pas",
+  "Source/Vcl/Provider.pas",
+  "Source/Vcl/SqlConst.pas",
+  "Source/Vcl/SqlExpr.pas",
+  "Source/Vcl/StdCtrls.pas",
+  "Source/Vcl/ValEdit.pas"
+ ],
+ "files": [
+  {
+   "path": "readme_upd1.txt",
+   "size": 33392,
+   "sha256": "791044eaef5fbb7b52e1f3bf5f2099ab32711ff35752f97bdd6501e4746c9c39"
+  },
+  {
+   "path": "Source/Clx/QActnList.pas",
+   "size": 23133,
+   "sha256": "11fa479a65c33b17f2d7d20602b42b85218a1072748b3c52f4b69bb47e1f17d4"
+  },
+  {
+   "path": "Source/Clx/QButtons.pas",
+   "size": 37191,
+   "sha256": "7be4e05ddc17418e44e82cc3ab1070b94024d2016fd93131d32a581adbb8ba3c"
+  },
+  {
+   "path": "Source/Clx/QCheckLst.pas",
+   "size": 15176,
+   "sha256": "ef9e02d54d4c3015a8821a72349e2bf3a2ab3e8d76418bfc977412569fb75e7a"
+  },
+  {
+   "path": "Source/Clx/QClipbrd.pas",
+   "size": 9308,
+   "sha256": "0ce52592e15de736c0810e1f975898eca479f770f5e0bd31fb9d5cc1420cce96"
+  },
+  {
+   "path": "Source/Clx/QComCtrls.pas",
+   "size": 527965,
+   "sha256": "0b9c0c32296c97edba340445d038ddee8303f2f9dbb2928f5a1e41cec04fb278"
+  },
+  {
+   "path": "Source/Clx/QConsts.pas",
+   "size": 11336,
+   "sha256": "d0a8366d91740fc81e5a09aae43ae24526cac728eb55be3b3001f61648a861d7"
+  },
+  {
+   "path": "Source/Clx/QControls.pas",
+   "size": 178713,
+   "sha256": "8c2f3a99449eb1fac077b489467bc951313fe9b3d00c56a8c8d55d7be44a086f"
+  },
+  {
+   "path": "Source/Clx/QDialogs.pas",
+   "size": 88544,
+   "sha256": "75edee89441bab99fde5fdaad965e14c12aa470927ed6ff67838f9bc4cca9617"
+  },
+  {
+   "path": "Source/Clx/QExtCtrls.pas",
+   "size": 101532,
+   "sha256": "ae6f4b29c1e28a644eec897a226c2f90ba4329da8d463a00ceb73c06aec4df46"
+  },
+  {
+   "path": "Source/Clx/QFileCtrls.pas",
+   "size": 133005,
+   "sha256": "09045e90101ee9ad67a14bb61a871382e00f5b9a3c512bf3b6c1ab3e1b9639f7"
+  },
+  {
+   "path": "Source/Clx/QFileDialog.pas",
+   "size": 36828,
+   "sha256": "efa39e1906b2a867415e793495331dc2ac98c48bf04933ff7d25dc5bc44d0163"
+  },
+  {
+   "path": "Source/Clx/QForms.pas",
+   "size": 183892,
+   "sha256": "6e348c1be89f7803954be15b590192c5bf8781e0729c2e4cd0d2455f66f11627"
+  },
+  {
+   "path": "Source/Clx/QGraphics.pas",
+   "size": 159461,
+   "sha256": "fedfaf41a3cecfdfaceabaab0b69788be62f2a72d851b42b43aaf98dad00b2d1"
+  },
+  {
+   "path": "Source/Clx/QGrids.pas",
+   "size": 151002,
+   "sha256": "164c526e8e2bc09d03aec5ae8d9452367ed60fbfa1d926a320e34aa2a5ebc8a5"
+  },
+  {
+   "path": "Source/Clx/QImgList.pas",
+   "size": 30444,
+   "sha256": "72b861461fd87e8282a08ece7d4e22daed16c1da4559ca787867b63af9ffccae"
+  },
+  {
+   "path": "Source/Clx/QMask.pas",
+   "size": 31321,
+   "sha256": "e8644b3213dbd9e2af05fdfafaee9e61ad2b0dea431715d135afdca27214a69b"
+  },
+  {
+   "path": "Source/Clx/QMenus.pas",
+   "size": 78099,
+   "sha256": "b0ce4cbd85605e70b1f0111c72aacaa8818596f2ee303f501dfc2b5a8ca4b31e"
+  },
+  {
+   "path": "Source/Clx/QPrinters.pas",
+   "size": 31222,
+   "sha256": "1edfedc06b0ec507fa5743343f9a5f3d83540f444f5311eea65f204d549c2a90"
+  },
+  {
+   "path": "Source/Clx/QSearch.pas",
+   "size": 11136,
+   "sha256": "21e77c3b54b4ee3ec34913f9859ba96abd7e6013c541f9429d4ff826af0d988a"
+  },
+  {
+   "path": "Source/Clx/QStdActns.pas",
+   "size": 11113,
+   "sha256": "1bfa8f1c7d8bdca036d1b56478093053a0d367ce3b826a54610d81ef1683aaec"
+  },
+  {
+   "path": "Source/Clx/QStdCtrls.pas",
+   "size": 178534,
+   "sha256": "308cd8c9495d1e334e50d3c5e0c04d671aa7ff6759d6fe3ca8c1a5c46bf5cf2f"
+  },
+  {
+   "path": "Source/Clx/QStyle.pas",
+   "size": 86092,
+   "sha256": "711d531e9154b7653b96976aea1faae931a0580712c96b4f0ad331141035ec5f"
+  },
+  {
+   "path": "Source/Clx/Qt.pas",
+   "size": 738933,
+   "sha256": "5081c3fc9595f8f5922929c082d38e2d8340348bda924bd9cbac2a8071c8d989"
+  },
+  {
+   "path": "Source/Clx/QTypes.pas",
+   "size": 17848,
+   "sha256": "b3f525695a78105993017ee71c6319a4915d4b04c0a3f57d180e5eb9e718bbb6"
+  },
+  {
+   "path": "Source/Rtl/Common/ComServ.pas",
+   "size": 12697,
+   "sha256": "18d1705cd8e86a5a2f387f3c2290fc050f413ead26fb51b5a46f2fdef8f4fca3"
+  },
+  {
+   "path": "Source/Rtl/Common/IniFiles.pas",
+   "size": 23923,
+   "sha256": "e79c7d1f27e02cd70c1131f695e8b6f9c0ca845525dcf0e270351eb9f1c54bac"
+  },
+  {
+   "path": "Source/Rtl/Common/Registry.pas",
+   "size": 39953,
+   "sha256": "329712a1524ad46a5465de2539a187e56c2ca75f218080068db4052d451734d8"
+  },
+  {
+   "path": "Source/Rtl/Corba45/Corba.pas",
+   "size": 65598,
+   "sha256": "86de5d4a5956df613a7327341a0287a2cb52ce624e111723989b6729348f9325"
+  },
+  {
+   "path": "Source/Rtl/Sys/SysInit.pas",
+   "size": 21599,
+   "sha256": "6c99c3677d4048bbbd23f1778e2e8e7a1b482b934436a0023d6481612b1f400c"
+  },
+  {
+   "path": "Source/Rtl/Sys/System.pas",
+   "size": 487814,
+   "sha256": "a107aa2bc5e33884bff49c91c98e205011909284329c0bb4fd9f525cd921b7d5"
+  },
+  {
+   "path": "Source/Rtl/Sys/SysUtils.pas",
+   "size": 489940,
+   "sha256": "eac4663a5ca3b54ebebb9e7acbc3c6879e9dbde9031a8fd5fc2b6e1a57b0d0d7"
+  },
+  {
+   "path": "Source/Rtl/Sys/Variants.pas",
+   "size": 175036,
+   "sha256": "e6529202d85f4697e1792f7269e1cdb00e1bb0a90d2c24a804e3fbd9f891fd82"
+  },
+  {
+   "path": "Source/Vcl/ADODB.pas",
+   "size": 195350,
+   "sha256": "73564a07e1c8f8108c4a99b148b4807961cff59334e76b4339741487eaf89d5f"
+  },
+  {
+   "path": "Source/Vcl/AxCtrls.pas",
+   "size": 121752,
+   "sha256": "cf3fabf696abbe27c9a598f7904fd3d2d25f9e5edad602c767f7edcef7d8acc6"
+  },
+  {
+   "path": "Source/Vcl/ComCtrls.pas",
+   "size": 680199,
+   "sha256": "31384deb687754c06ac62394f1e56cb1a5c8083da05ca037c2add9790c9aca04"
+  },
+  {
+   "path": "Source/Vcl/DB.pas",
+   "size": 297801,
+   "sha256": "63b9720f1c1c33322dcf0cadd3e97fb9ae76e24390ce9792f39ddf3eb0b897e4"
+  },
+  {
+   "path": "Source/Vcl/DBClient.pas",
+   "size": 153851,
+   "sha256": "798e4f3057183705b3157c341410f256ca221db69759c623df8bca49c0e9498f"
+  },
+  {
+   "path": "Source/Vcl/DBCommon.pas",
+   "size": 64665,
+   "sha256": "031bcc1ddb5257e6589948eae667a06a9f94dc124d377b344c8c8c38b679af13"
+  },
+  {
+   "path": "Source/Vcl/DBCtrls.pas",
+   "size": 162196,
+   "sha256": "72f17ed8a1e8ca536b33fe23eb78c08a0d11b9b0eb4837c85e4a441526d3cf23"
+  },
+  {
+   "path": "Source/Vcl/DBXpress.pas",
+   "size": 20465,
+   "sha256": "f7f00b2a9612807eb5e9ded5a7b85508217badce2569972b6741abc0941efea9"
+  },
+  {
+   "path": "Source/Vcl/Forms.pas",
+   "size": 232957,
+   "sha256": "ceb0478e097cfe5168962f76ae83827723ca1254b46122d2684215e0d7bc7e13"
+  },
+  {
+   "path": "Source/Vcl/Graphics.pas",
+   "size": 198216,
+   "sha256": "fc038e9393431368fe6b744dba579031b5872e5b4c89c293e5bed5e6bf195331"
+  },
+  {
+   "path": "Source/Vcl/Menus.pas",
+   "size": 110731,
+   "sha256": "5d3c6b3ac945fc950f62b5c261bb15a549aa22bcfdf1a6b87ff9c5141ae484c6"
+  },
+  {
+   "path": "Source/Vcl/MtsRdm.pas",
+   "size": 6718,
+   "sha256": "f604fbeeb38d0585b62aeb00a7861d38afa13b3c94abe34dbc91a83d98494ba8"
+  },
+  {
+   "path": "Source/Vcl/Printers.pas",
+   "size": 24985,
+   "sha256": "a5a99e96048f634e77d73895951fbfb55d2f87000a9d9c0ec071a9aecc296903"
+  },
+  {
+   "path": "Source/Vcl/Provider.pas",
+   "size": 139992,
+   "sha256": "dd4e89a254203345f6392a97fc167fa11824edf6f2881b500aba35c2bfa2868d"
+  },
+  {
+   "path": "Source/Vcl/SqlConst.pas",
+   "size": 10458,
+   "sha256": "b9f122bb2c829097f46b91ad6f998b5f4ba3454330012b8ae068496578f33739"
+  },
+  {
+   "path": "Source/Vcl/SqlExpr.pas",
+   "size": 167453,
+   "sha256": "6d5afc906900500c54fdc51830609285002ea8ffe30eff3f304c0a0d63f8d0ae"
+  },
+  {
+   "path": "Source/Vcl/StdCtrls.pas",
+   "size": 146999,
+   "sha256": "2526c7ce7819f36fd633533525e7b6a75e52e544e260b3a354661d5beeb5e4b3"
+  },
+  {
+   "path": "Source/Vcl/ValEdit.pas",
+   "size": 33417,
+   "sha256": "01c0b0f86954bf9b8d242d352465ee1766e1b8e699045f8bde7fc1b0c9c15313"
+  }
+ ]
+}

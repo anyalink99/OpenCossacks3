@@ -28,6 +28,10 @@ __pycache__/
 !recovered/tools/Delphi7/bin/*.exe
 !recovered/tools/Delphi7/bin/*.dll
 !recovered/tools/Delphi7/lib/*.dcu
+# Delphi 7.1 Update toolchain (tools/delphi71_update.py, pinned by its manifest).
+!recovered/tools/Delphi71/bin/*.exe
+!recovered/tools/Delphi71/bin/*.dll
+!recovered/tools/Delphi71/lib/*.dcu
 !experiments/grown-leaf/cossacks.grown-demo.exe
 !experiments/graph-mod/cossacks.graph.exe
 !experiments/graph-mod/pe_leaf_worker.exe
