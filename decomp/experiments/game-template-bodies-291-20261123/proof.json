@@ -1,0 +1,293 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 38,
+  "functions": [
+    {
+      "bounds": "d7-basm-indirect-v1",
+      "code": "56668b326609f674176681fe00c07310508b00e8e4ffffff58740589f15effe15e8b08ff61f0",
+      "compiled_sha256": "3874ebf138ebf658a00d654ff17af7c6985f1519a94d5da3496be3d29c12895e",
+      "compiled_va": 4207708,
+      "idr_name": "ObjectDispatch",
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        3,
+        3,
+        2,
+        5,
+        2,
+        1,
+        2,
+        5,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "map_symbol": "GB004047E4_P7.ObjectDispatch",
+      "name": "ObjectDispatch",
+      "native": "56668b326609f674176681fe00c07310508b00e850ffffff58740589f15effe15e8b08ff61f0",
+      "native_chunks": [
+        {
+          "end": 4212746,
+          "start": 4212708
+        }
+      ],
+      "native_sha256": "f188571de70bef0564b8aed2fd10f01e4a31e6f03540d863e81823f1b9ece43b",
+      "outside_index_bytes": 38,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207740,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17",
+          "native_target": 4212740,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207740,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 4212740,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207704,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "50ffffff",
+          "native_target": 4212556,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207740,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 4212740,
+          "offset": 26,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "receipt": {
+        "cfg_profile": "d7-basm-indirect-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              2
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              24,
+              1
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              27,
+              2
+            ],
+            [
+              29,
+              1
+            ],
+            [
+              30,
+              2
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              33,
+              2
+            ],
+            [
+              35,
+              3
+            ]
+          ],
+          "opaque": [
+            30,
+            35
+          ],
+          "padding": [],
+          "profile": "d7-basm-indirect-v1",
+          "seh": null,
+          "size": 38,
+          "tables": []
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3874ebf138ebf658a00d654ff17af7c6985f1519a94d5da3496be3d29c12895e",
+        "compiled_va": 4207708,
+        "native_sha256": "f188571de70bef0564b8aed2fd10f01e4a31e6f03540d863e81823f1b9ece43b",
+        "native_va": 4212708,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207740,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "17",
+            "native_target": 4212740,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207740,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 4212740,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50ffffff",
+            "native_target": 4212556,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207740,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4212740,
+            "offset": 26,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "size": 38,
+      "status": "full_pascal_exact",
+      "symbol": "GB004047E4_P7.ObjectDispatch",
+      "va": 4212708
+    }
+  ],
+  "indexed_bytes": 0,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-291-20261123",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4212556,
+      "prefix_sha256": "0e8e201d672b07e425cc23f1faff8027f8816bfd7889d6b1f3dbb3a726e0a2b6",
+      "source_credit": 0,
+      "symbol": "GB004047E4_P7.dep_0040474C"
+    }
+  ],
+  "outside_index_bytes": 38,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-291-20261123/GB004047E4_P7.pas": "b64bf04587a17856dea60d9cd2aa77104db4c30989d088b3c1dca2e31a11b664",
+    "pascal-game-template-bodies-291-20261123/GameTemplateBodies291.dpr": "450e4bc1da14516f9b0e71c060667cef030766e111174907331deff2cb646417"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
