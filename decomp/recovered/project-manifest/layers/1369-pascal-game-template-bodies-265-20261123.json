@@ -1,0 +1,2608 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies265.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "383d34b6e5a60f6984bcc1db26eac689dc9195828a90c203b8856d6e22b84b20",
+      "file_offset": 52712,
+      "indexed_bytes": 818,
+      "instructions": 307,
+      "link_proof": {
+        "cfg_profile": "d7-basm-indirect-condjump-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              19,
+              2
+            ],
+            [
+              21,
+              3
+            ],
+            [
+              24,
+              3
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              2
+            ],
+            [
+              32,
+              3
+            ],
+            [
+              35,
+              3
+            ],
+            [
+              38,
+              3
+            ],
+            [
+              41,
+              2
+            ],
+            [
+              43,
+              2
+            ],
+            [
+              45,
+              2
+            ],
+            [
+              47,
+              2
+            ],
+            [
+              49,
+              1
+            ],
+            [
+              50,
+              2
+            ],
+            [
+              52,
+              2
+            ],
+            [
+              54,
+              1
+            ],
+            [
+              55,
+              1
+            ],
+            [
+              56,
+              2
+            ],
+            [
+              58,
+              2
+            ],
+            [
+              60,
+              3
+            ],
+            [
+              63,
+              5
+            ],
+            [
+              68,
+              2
+            ],
+            [
+              70,
+              2
+            ],
+            [
+              72,
+              1
+            ],
+            [
+              73,
+              2
+            ],
+            [
+              75,
+              2
+            ],
+            [
+              77,
+              3
+            ],
+            [
+              80,
+              3
+            ],
+            [
+              83,
+              3
+            ],
+            [
+              86,
+              2
+            ],
+            [
+              88,
+              2
+            ],
+            [
+              90,
+              2
+            ],
+            [
+              92,
+              2
+            ],
+            [
+              94,
+              1
+            ],
+            [
+              95,
+              5
+            ],
+            [
+              100,
+              2
+            ],
+            [
+              102,
+              2
+            ],
+            [
+              104,
+              3
+            ],
+            [
+              107,
+              2
+            ],
+            [
+              109,
+              2
+            ],
+            [
+              111,
+              1
+            ],
+            [
+              112,
+              2
+            ],
+            [
+              114,
+              3
+            ],
+            [
+              117,
+              5
+            ],
+            [
+              122,
+              2
+            ],
+            [
+              124,
+              2
+            ],
+            [
+              126,
+              2
+            ],
+            [
+              128,
+              2
+            ],
+            [
+              130,
+              1
+            ],
+            [
+              131,
+              5
+            ],
+            [
+              136,
+              3
+            ],
+            [
+              139,
+              3
+            ],
+            [
+              142,
+              1
+            ],
+            [
+              143,
+              1
+            ],
+            [
+              144,
+              5
+            ],
+            [
+              149,
+              1
+            ],
+            [
+              150,
+              3
+            ],
+            [
+              153,
+              2
+            ],
+            [
+              155,
+              2
+            ],
+            [
+              157,
+              2
+            ],
+            [
+              159,
+              4
+            ],
+            [
+              163,
+              2
+            ],
+            [
+              165,
+              2
+            ],
+            [
+              167,
+              2
+            ],
+            [
+              169,
+              2
+            ],
+            [
+              171,
+              2
+            ],
+            [
+              173,
+              2
+            ],
+            [
+              175,
+              2
+            ],
+            [
+              177,
+              2
+            ],
+            [
+              179,
+              2
+            ],
+            [
+              181,
+              2
+            ],
+            [
+              183,
+              2
+            ],
+            [
+              185,
+              2
+            ],
+            [
+              187,
+              2
+            ],
+            [
+              189,
+              2
+            ],
+            [
+              191,
+              2
+            ],
+            [
+              193,
+              2
+            ],
+            [
+              195,
+              2
+            ],
+            [
+              197,
+              2
+            ],
+            [
+              199,
+              2
+            ],
+            [
+              201,
+              4
+            ],
+            [
+              205,
+              2
+            ],
+            [
+              207,
+              1
+            ],
+            [
+              208,
+              3
+            ],
+            [
+              211,
+              5
+            ],
+            [
+              216,
+              1
+            ],
+            [
+              217,
+              1
+            ],
+            [
+              218,
+              3
+            ],
+            [
+              221,
+              5
+            ],
+            [
+              226,
+              2
+            ],
+            [
+              228,
+              2
+            ],
+            [
+              230,
+              2
+            ],
+            [
+              232,
+              2
+            ],
+            [
+              234,
+              2
+            ],
+            [
+              236,
+              2
+            ],
+            [
+              238,
+              2
+            ],
+            [
+              240,
+              6
+            ],
+            [
+              246,
+              2
+            ],
+            [
+              248,
+              3
+            ],
+            [
+              251,
+              2
+            ],
+            [
+              253,
+              2
+            ],
+            [
+              255,
+              2
+            ],
+            [
+              257,
+              1
+            ],
+            [
+              258,
+              2
+            ],
+            [
+              260,
+              1
+            ],
+            [
+              261,
+              5
+            ],
+            [
+              266,
+              3
+            ],
+            [
+              269,
+              3
+            ],
+            [
+              272,
+              2
+            ],
+            [
+              274,
+              3
+            ],
+            [
+              277,
+              3
+            ],
+            [
+              280,
+              5
+            ],
+            [
+              285,
+              3
+            ],
+            [
+              288,
+              2
+            ],
+            [
+              290,
+              2
+            ],
+            [
+              292,
+              2
+            ],
+            [
+              294,
+              2
+            ],
+            [
+              296,
+              1
+            ],
+            [
+              297,
+              1
+            ],
+            [
+              298,
+              2
+            ],
+            [
+              300,
+              2
+            ],
+            [
+              302,
+              5
+            ],
+            [
+              307,
+              3
+            ],
+            [
+              310,
+              3
+            ],
+            [
+              313,
+              2
+            ],
+            [
+              315,
+              3
+            ],
+            [
+              318,
+              3
+            ],
+            [
+              321,
+              3
+            ],
+            [
+              324,
+              2
+            ],
+            [
+              326,
+              4
+            ],
+            [
+              330,
+              7
+            ],
+            [
+              405,
+              2
+            ],
+            [
+              407,
+              5
+            ],
+            [
+              412,
+              3
+            ],
+            [
+              415,
+              3
+            ],
+            [
+              418,
+              2
+            ],
+            [
+              420,
+              3
+            ],
+            [
+              423,
+              5
+            ],
+            [
+              428,
+              3
+            ],
+            [
+              431,
+              3
+            ],
+            [
+              434,
+              3
+            ],
+            [
+              437,
+              2
+            ],
+            [
+              439,
+              2
+            ],
+            [
+              441,
+              2
+            ],
+            [
+              443,
+              3
+            ],
+            [
+              446,
+              6
+            ],
+            [
+              452,
+              5
+            ],
+            [
+              457,
+              3
+            ],
+            [
+              460,
+              6
+            ],
+            [
+              466,
+              5
+            ],
+            [
+              471,
+              3
+            ],
+            [
+              474,
+              6
+            ],
+            [
+              480,
+              2
+            ],
+            [
+              482,
+              3
+            ],
+            [
+              485,
+              3
+            ],
+            [
+              488,
+              2
+            ],
+            [
+              490,
+              3
+            ],
+            [
+              493,
+              2
+            ],
+            [
+              495,
+              2
+            ],
+            [
+              497,
+              3
+            ],
+            [
+              500,
+              6
+            ],
+            [
+              506,
+              5
+            ],
+            [
+              511,
+              3
+            ],
+            [
+              514,
+              6
+            ],
+            [
+              520,
+              5
+            ],
+            [
+              525,
+              3
+            ],
+            [
+              528,
+              6
+            ],
+            [
+              534,
+              5
+            ],
+            [
+              539,
+              3
+            ],
+            [
+              542,
+              6
+            ],
+            [
+              548,
+              5
+            ],
+            [
+              553,
+              1
+            ],
+            [
+              554,
+              3
+            ],
+            [
+              557,
+              6
+            ],
+            [
+              563,
+              4
+            ],
+            [
+              567,
+              2
+            ],
+            [
+              569,
+              2
+            ],
+            [
+              571,
+              3
+            ],
+            [
+              574,
+              5
+            ],
+            [
+              579,
+              3
+            ],
+            [
+              582,
+              2
+            ],
+            [
+              584,
+              2
+            ],
+            [
+              586,
+              1
+            ],
+            [
+              587,
+              3
+            ],
+            [
+              590,
+              6
+            ],
+            [
+              596,
+              2
+            ],
+            [
+              598,
+              1
+            ],
+            [
+              599,
+              3
+            ],
+            [
+              602,
+              2
+            ],
+            [
+              604,
+              5
+            ],
+            [
+              609,
+              2
+            ],
+            [
+              611,
+              5
+            ],
+            [
+              616,
+              3
+            ],
+            [
+              619,
+              3
+            ],
+            [
+              622,
+              6
+            ],
+            [
+              628,
+              2
+            ],
+            [
+              630,
+              3
+            ],
+            [
+              633,
+              1
+            ],
+            [
+              634,
+              3
+            ],
+            [
+              637,
+              2
+            ],
+            [
+              639,
+              1
+            ],
+            [
+              640,
+              3
+            ],
+            [
+              643,
+              2
+            ],
+            [
+              645,
+              2
+            ],
+            [
+              647,
+              3
+            ],
+            [
+              650,
+              6
+            ],
+            [
+              656,
+              2
+            ],
+            [
+              658,
+              2
+            ],
+            [
+              660,
+              2
+            ],
+            [
+              662,
+              3
+            ],
+            [
+              665,
+              3
+            ],
+            [
+              668,
+              2
+            ],
+            [
+              670,
+              1
+            ],
+            [
+              671,
+              3
+            ],
+            [
+              674,
+              1
+            ],
+            [
+              675,
+              3
+            ],
+            [
+              678,
+              6
+            ],
+            [
+              684,
+              2
+            ],
+            [
+              686,
+              1
+            ],
+            [
+              687,
+              2
+            ],
+            [
+              689,
+              2
+            ],
+            [
+              691,
+              3
+            ],
+            [
+              694,
+              2
+            ],
+            [
+              696,
+              2
+            ],
+            [
+              698,
+              2
+            ],
+            [
+              700,
+              1
+            ],
+            [
+              701,
+              2
+            ],
+            [
+              703,
+              2
+            ],
+            [
+              705,
+              1
+            ],
+            [
+              706,
+              1
+            ],
+            [
+              707,
+              3
+            ],
+            [
+              710,
+              6
+            ],
+            [
+              716,
+              5
+            ],
+            [
+              721,
+              5
+            ],
+            [
+              726,
+              3
+            ],
+            [
+              729,
+              5
+            ],
+            [
+              734,
+              2
+            ],
+            [
+              736,
+              2
+            ],
+            [
+              738,
+              2
+            ],
+            [
+              740,
+              2
+            ],
+            [
+              742,
+              2
+            ],
+            [
+              744,
+              3
+            ],
+            [
+              747,
+              2
+            ],
+            [
+              749,
+              2
+            ],
+            [
+              751,
+              3
+            ],
+            [
+              754,
+              2
+            ],
+            [
+              756,
+              2
+            ],
+            [
+              758,
+              3
+            ],
+            [
+              761,
+              2
+            ],
+            [
+              763,
+              2
+            ],
+            [
+              765,
+              3
+            ],
+            [
+              768,
+              2
+            ],
+            [
+              770,
+              3
+            ],
+            [
+              773,
+              6
+            ],
+            [
+              779,
+              2
+            ],
+            [
+              781,
+              5
+            ],
+            [
+              786,
+              3
+            ],
+            [
+              789,
+              2
+            ],
+            [
+              791,
+              2
+            ],
+            [
+              793,
+              5
+            ],
+            [
+              798,
+              3
+            ],
+            [
+              801,
+              2
+            ],
+            [
+              803,
+              7
+            ],
+            [
+              810,
+              2
+            ],
+            [
+              812,
+              3
+            ],
+            [
+              815,
+              5
+            ],
+            [
+              820,
+              3
+            ],
+            [
+              823,
+              2
+            ],
+            [
+              825,
+              5
+            ],
+            [
+              830,
+              1
+            ],
+            [
+              831,
+              1
+            ],
+            [
+              832,
+              1
+            ],
+            [
+              833,
+              3
+            ],
+            [
+              836,
+              2
+            ],
+            [
+              838,
+              3
+            ],
+            [
+              841,
+              3
+            ],
+            [
+              844,
+              5
+            ],
+            [
+              849,
+              2
+            ],
+            [
+              851,
+              3
+            ],
+            [
+              854,
+              1
+            ],
+            [
+              855,
+              1
+            ],
+            [
+              856,
+              1
+            ],
+            [
+              857,
+              3
+            ],
+            [
+              860,
+              3
+            ],
+            [
+              863,
+              5
+            ],
+            [
+              868,
+              1
+            ],
+            [
+              869,
+              1
+            ],
+            [
+              870,
+              1
+            ],
+            [
+              871,
+              5
+            ],
+            [
+              876,
+              1
+            ],
+            [
+              877,
+              1
+            ],
+            [
+              878,
+              1
+            ],
+            [
+              879,
+              1
+            ],
+            [
+              880,
+              2
+            ],
+            [
+              882,
+              1
+            ],
+            [
+              883,
+              3
+            ]
+          ],
+          "opaque": [],
+          "padding": [],
+          "profile": "d7-basm-indirect-condjump-v1",
+          "seh": null,
+          "size": 886,
+          "tables": [
+            {
+              "base": 337,
+              "compare": null,
+              "count": 17,
+              "dispatch": 330,
+              "guard": null,
+              "offset": 337,
+              "targets": [
+                482,
+                405,
+                539,
+                738,
+                587,
+                707,
+                675,
+                405,
+                405,
+                405,
+                604,
+                647,
+                734,
+                554,
+                405,
+                611,
+                428
+              ]
+            }
+          ]
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6b205d0e8c222931fa30b59c8f2712f46c860134820bed06d9d64c0ee90c28f0",
+        "compiled_va": 4226448,
+        "native_sha256": "383d34b6e5a60f6984bcc1db26eac689dc9195828a90c203b8856d6e22b84b20",
+        "native_va": 4250088,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "native_target": 4250146,
+            "offset": 44,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 4250146,
+            "offset": 48,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226516,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 4250156,
+            "offset": 53,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226493,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f3",
+            "native_target": 4250133,
+            "offset": 57,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227319,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23030000",
+            "native_target": 4250959,
+            "offset": 64,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f2",
+            "native_target": 4250146,
+            "offset": 71,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226502,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e9",
+            "native_target": 4250142,
+            "offset": 76,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226543,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4250183,
+            "offset": 89,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dc",
+            "native_target": 4250146,
+            "offset": 93,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226674,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7e000000",
+            "native_target": 4250314,
+            "offset": 96,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226562,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4250202,
+            "offset": 103,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cb",
+            "native_target": 4250146,
+            "offset": 110,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226531,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e1",
+            "native_target": 4250171,
+            "offset": 113,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226584,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4250224,
+            "offset": 125,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b8",
+            "native_target": 4250146,
+            "offset": 129,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226674,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5a000000",
+            "native_target": 4250314,
+            "offset": 132,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226746,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "95000000",
+            "native_target": 4250386,
+            "offset": 145,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226607,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4250247,
+            "offset": 156,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226623,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4250263,
+            "offset": 164,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226621,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4250261,
+            "offset": 168,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226633,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4250273,
+            "offset": 180,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226647,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4250287,
+            "offset": 194,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226665,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 4250305,
+            "offset": 206,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1cffffff",
+            "native_target": 4250076,
+            "offset": 212,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226489,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "47ffffff",
+            "native_target": 4250129,
+            "offset": 222,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226714,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22",
+            "native_target": 4250354,
+            "offset": 231,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226745,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3d",
+            "native_target": 4250385,
+            "offset": 235,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226745,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "39",
+            "native_target": 4250385,
+            "offset": 239,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226708,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 4250348,
+            "offset": 256,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226680,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e4",
+            "native_target": 4250320,
+            "offset": 259,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226506,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "30ffffff",
+            "native_target": 4250146,
+            "offset": 262,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226740,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 4250380,
+            "offset": 273,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226740,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4250380,
+            "offset": 289,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226708,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dc",
+            "native_target": 4250348,
+            "offset": 295,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226855,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5c",
+            "native_target": 4250495,
+            "offset": 314,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226785,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "39db4000",
+            "native_target": 4250425,
+            "offset": 333,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226930,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "cadb4000",
+            "native_target": 4250570,
+            "offset": 337,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "7ddb4000",
+            "native_target": 4250493,
+            "offset": 341,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226987,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "03dc4000",
+            "native_target": 4250627,
+            "offset": 345,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227186,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "cadc4000",
+            "native_target": 4250826,
+            "offset": 349,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227035,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "33dc4000",
+            "native_target": 4250675,
+            "offset": 353,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227155,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "abdc4000",
+            "native_target": 4250795,
+            "offset": 357,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227123,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "8bdc4000",
+            "native_target": 4250763,
+            "offset": 361,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "7ddb4000",
+            "native_target": 4250493,
+            "offset": 365,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "7ddb4000",
+            "native_target": 4250493,
+            "offset": 369,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "7ddb4000",
+            "native_target": 4250493,
+            "offset": 373,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227052,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "44dc4000",
+            "native_target": 4250692,
+            "offset": 377,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227095,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "6fdc4000",
+            "native_target": 4250735,
+            "offset": 381,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227182,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "c6dc4000",
+            "native_target": 4250822,
+            "offset": 385,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227002,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "12dc4000",
+            "native_target": 4250642,
+            "offset": 389,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "7ddb4000",
+            "native_target": 4250493,
+            "offset": 393,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227059,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "4bdc4000",
+            "native_target": 4250699,
+            "offset": 397,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226876,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "94db4000",
+            "native_target": 4250516,
+            "offset": 401,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227303,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb010000",
+            "native_target": 4250943,
+            "offset": 408,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226440,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ccfdffff",
+            "native_target": 4249952,
+            "offset": 424,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226889,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4250529,
+            "offset": 438,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b0ecffff",
+            "native_target": 4245596,
+            "offset": 448,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a2ecffff",
+            "native_target": 4245596,
+            "offset": 462,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "94ecffff",
+            "native_target": 4245596,
+            "offset": 476,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b3",
+            "native_target": 4250493,
+            "offset": 481,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226945,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4250585,
+            "offset": 494,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "caeaffff",
+            "native_target": 4245164,
+            "offset": 502,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bceaffff",
+            "native_target": 4245164,
+            "offset": 516,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aeeaffff",
+            "native_target": 4245164,
+            "offset": 530,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7affffff",
+            "native_target": 4250493,
+            "offset": 535,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "71ffffff",
+            "native_target": 4250493,
+            "offset": 544,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "62ffffff",
+            "native_target": 4250493,
+            "offset": 559,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227032,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4250672,
+            "offset": 568,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226444,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8dfdffff",
+            "native_target": 4250040,
+            "offset": 575,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227106,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4a",
+            "native_target": 4250746,
+            "offset": 583,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "41ffffff",
+            "native_target": 4250493,
+            "offset": 592,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227113,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3d",
+            "native_target": 4250753,
+            "offset": 603,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "28564000",
+            "native_target": 4216360,
+            "offset": 605,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227064,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4250704,
+            "offset": 610,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208860,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "88564000",
+            "native_target": 4216456,
+            "offset": 612,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "21ffffff",
+            "native_target": 4250493,
+            "offset": 624,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227106,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4250746,
+            "offset": 646,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05ffffff",
+            "native_target": 4250493,
+            "offset": 652,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227032,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b2",
+            "native_target": 4250672,
+            "offset": 661,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227119,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4250759,
+            "offset": 669,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e9feffff",
+            "native_target": 4250493,
+            "offset": 680,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227149,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4250789,
+            "offset": 695,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227149,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4250789,
+            "offset": 699,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c9feffff",
+            "native_target": 4250493,
+            "offset": 712,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226420,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e6e9ffff",
+            "native_target": 4245164,
+            "offset": 730,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227188,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4250828,
+            "offset": 737,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227260,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3f",
+            "native_target": 4250900,
+            "offset": 748,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227260,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "38",
+            "native_target": 4250900,
+            "offset": 755,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227229,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 4250869,
+            "offset": 762,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227229,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4250869,
+            "offset": 769,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226853,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8afeffff",
+            "native_target": 4250493,
+            "offset": 775,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227278,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25",
+            "native_target": 4250918,
+            "offset": 792,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227278,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b",
+            "native_target": 4250918,
+            "offset": 802,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 1,
+            "compiled_target": 4237212,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "acf88f00",
+            "native_target": 9435308,
+            "offset": 806,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227278,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 4250918,
+            "offset": 811,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227278,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4250918,
+            "offset": 824,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4226428,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23070000",
+            "native_target": 4252764,
+            "offset": 845,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b476ffff",
+            "native_target": 4215808,
+            "offset": 864,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4227303,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ebffffff",
+            "native_target": 4250943,
+            "offset": 872,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 886
+      },
+      "map_symbol": "GB0040D9E8_V1q.FormatBuf",
+      "name": "FormatBuf",
+      "size": 886,
+      "unit": "GB0040D9E8_V1q",
+      "va": 4250088
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-265-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies265.dll",
+  "source_directory": "pascal-game-template-bodies-265-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-265-20261123/GB0040D9E8_V1q.pas",
+      "sha256": "acae8eeb670f639910998bf799be3a0c88d3c8675bba7e0bfaaa70c901ca8e48"
+    },
+    {
+      "path": "pascal-game-template-bodies-265-20261123/GameTemplateBodies265.dpr",
+      "sha256": "34eecbaa525c33e093ea336ee10a21b0ef43259dcc3b8a3cd8bcbc1b26eee619"
+    }
+  ]
+}
