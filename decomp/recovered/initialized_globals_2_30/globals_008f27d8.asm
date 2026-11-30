@@ -1,0 +1,5 @@
+bits 32
+; G008F27D8: array[0..2] of Pointer = (@GB0040A1A0.sub_0040A1A0, @GB0040A228.sub_0040A228, @GB0040A2B4.sub_0040A2B4)  (InitializedGlobals2.pas)
+    dd 0x0040a1a0 ; @GB0040A1A0.sub_0040A1A0
+    dd 0x0040a228 ; @GB0040A228.sub_0040A228
+    dd 0x0040a2b4 ; @GB0040A2B4.sub_0040A2B4
