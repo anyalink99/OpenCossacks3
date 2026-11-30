@@ -8,9 +8,13 @@ decomp/recovered/tools/Delphi71, so v1 refuses them ('Unauthenticated DCC path t
 
 v2 admits exactly two identities: the manifest's Delphi 7.0 compiler (as v1) and the `bin/DCC32.EXE` row of the
 tracked Delphi71 manifest. That manifest is itself pinned by this route's inputs-sha256.json (checked here and by the
-route's audit step), so no other compiler passes. Junctions, path identity checks, the log line and the target run are
-v1's own functions; the only other difference is that v2 does not serve validation-manifest-121/baseline.py (v1's
-cache-context special case), which this route never runs through the transport.
+route's audit step), so no other compiler passes. Junctions, path identity checks and the target run are v1's own
+functions; the log line also records the admitted toolchain.
+
+The whole-image build (build.py: the iteration-149 chain with this transport in place of v1) runs
+validation-manifest-121/baseline.py through it. v1's cache-context special case is kept for that target: the transport
+identity enters the builder's implementation inventory, here both files (v1, whose junction code runs, and v2, whose
+admission runs), each refused on collision, so the authenticated canonical cache is keyed by the exact transport.
 """
 import hashlib
 import importlib.util
@@ -23,6 +27,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 V1 = HERE.parent / 'validation-catalog-122/compiler_paths.py'
 DELPHI71 = 'decomp/recovered/tools/Delphi71/manifest.json'
+BASELINE = 'decomp/experiments/validation-manifest-121/baseline.py'
 _spec = importlib.util.spec_from_file_location('_compiler_paths_v1', V1)
 v1 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(v1)
@@ -46,6 +51,16 @@ def identities(root):
     result = {manifest['pascal']['compiler_sha256']: 'delphi7', rows[0]['sha256']: 'delphi71'}
     if len(result) != 2:
         raise ValueError('Delphi 7.0 and 7.1 compiler identities coincide')
+    return result
+
+
+def transport_inventory(previous, root):
+    """v1's inventory entry (its own file) plus this file, for the builder's cache context."""
+    result = v1.transport_inventory(previous, root)
+    name = Path(__file__).resolve().relative_to(Path(root).resolve()).as_posix()
+    if name in result:
+        raise ValueError('DCC transport inventory collision')
+    result[name] = sha((Path(root) / name).read_bytes())
     return result
 
 
@@ -79,8 +94,14 @@ def main():
     subprocess.run = run
     target = Path(sys.argv[1]).resolve()
     target.relative_to(root)
-    if target == root / 'decomp/experiments/validation-manifest-121/baseline.py':
-        raise ValueError('baseline.py runs through the v1 transport only')
+    if target == root / BASELINE:
+        # As v1: strengthen the unchanged cache context with the transport that runs; existing implementation
+        # entries are preserved, never replaced.
+        sys.path.insert(0, str(root / 'decomp/toolchain/c3'))
+        import fixed_image_cached  # noqa: F401
+        services = sys.modules['_c3_validation54.backend']
+        prior_inventory = services.inputs.implementation
+        services.inputs.implementation = lambda directory: transport_inventory(prior_inventory(directory), directory)
     sys.argv = sys.argv[1:]
     sys.path.insert(0, str(target.parent))
     runpy.run_path(str(target), run_name='__main__')

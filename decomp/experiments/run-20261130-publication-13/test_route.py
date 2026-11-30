@@ -1,4 +1,4 @@
-"""Route 13 additions: revision transition, DCC transport v2, history views of the map, ledger at freeze, mixed runner.
+"""Route 13 additions: revision transition, DCC transport v2, build entry, history views, ledger at freeze, mixed runner.
 
     python decomp/experiments/run-20261130-publication-13/test_route.py
 """
@@ -26,6 +26,7 @@ def load(name, path):
 route = load('_route13_runner', HERE / 'runner.py')
 transport = load('_route13_transport', HERE / 'compiler_paths_v2.py')
 history_inventory = load('_route13_history_inventory', HERE / 'history_inventory.py')
+build = load('_route13_build', HERE / 'build.py')
 
 
 def row(va, size, unit='GB_OLD'):
@@ -126,6 +127,53 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(sorted(admitted.values()), ['delphi7', 'delphi71'])
         for path in compilers:
             self.assertIn(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), admitted)
+
+
+    def test_cache_context_names_both_transports(self):
+        inventory = transport.transport_inventory({'a.py': 'x'}, ROOT)
+        names = {'decomp/experiments/validation-catalog-122/compiler_paths.py': transport.V1,
+                 (HERE / 'compiler_paths_v2.py').relative_to(ROOT).as_posix(): HERE / 'compiler_paths_v2.py'}
+        self.assertEqual(set(inventory), {'a.py', *names})
+        for name, path in names.items():
+            self.assertEqual(inventory[name], hashlib.sha256(path.read_bytes()).hexdigest())
+        with self.assertRaises(ValueError):
+            transport.transport_inventory(inventory, ROOT)
+
+    def test_unadmitted_compiler_is_refused(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / '.local') as folder:
+            fake = Path(folder) / 'dcc32.exe'
+            fake.write_bytes(b'not a pinned compiler')
+            target = Path(folder) / 'target.py'
+            target.write_text(f'import subprocess\nsubprocess.run([{str(fake)!r}, "-h"])\n')
+            run = subprocess.run([sys.executable, str(HERE / 'compiler_paths_v2.py'), str(target)], cwd=ROOT,
+                                 capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('Unauthenticated DCC path transport', run.stderr)
+
+
+class BuildEntryTests(unittest.TestCase):
+    def test_chain_is_pinned(self):
+        build.check_pins()
+        pins = json.loads((HERE / 'inputs-sha256.json').read_bytes())
+        self.assertTrue(all(path.relative_to(ROOT).as_posix() in pins for path in build.CHAIN))
+
+    def test_iteration149_binds_the_v1_transport(self):
+        # the one name build.py rebinds; the wrapped module must still name v1 and the manifest-121 baseline
+        module = build.load('_route13_iteration149_probe', build.BASELINE)
+        self.assertTrue(build.same(module.TRANSPORT, build.V1))
+        self.assertTrue(build.same(module.BASELINE, build.TARGET))
+        speed = build.load('_route13_speed_probe', build.SPEED)
+        self.assertTrue(build.same(speed.PROFILE, build.PROFILE))
+
+    def test_dispatchers_accept_only_the_next_file(self):
+        with self.assertRaises(ValueError):
+            build.run_profile(str(build.BASELINE), '__main__')
+        with self.assertRaises(ValueError):
+            build.run_profile(str(build.PROFILE), 'other')
+        with self.assertRaises(ValueError):
+            build.run_baseline(str(build.PROFILE), '__main__')
+        with self.assertRaises(ValueError):
+            build.run_baseline(str(build.V1), '__main__')
 
 
 class HistoryViewTests(unittest.TestCase):

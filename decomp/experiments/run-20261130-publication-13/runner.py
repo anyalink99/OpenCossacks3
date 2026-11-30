@@ -16,6 +16,11 @@ comparison and the ledger. Additions, each versioned in this directory and leavi
   the refresh of the shared project.json, which holds the layer's manifest view during its check);
 - the proof transport is compiler_paths_v2.py: v1 authenticates only the Delphi 7.0 compiler, so it refuses every
   Delphi 7.1 round; v2 admits that one more compiler, pinned through the Delphi71 manifest in inputs-sha256.json;
+- the whole EXE is built through build.py: the unchanged checkpoint-speed-3 entry
+  (decomp/experiments/checkpoint-speed-3-20261127/build_speed.py) and iteration-149 chain, SHA-pinned in
+  inputs-sha256.json, with iteration-149 baseline's TRANSPORT bound to compiler_paths_v2.py instead of v1 (which refuses
+  the first Delphi 7.1 layer of the image); v2 keeps v1's cache-context entry for validation-manifest-121/baseline.py
+  and adds its own, and the canonical receipt and the whole-image checks below are unchanged;
 - `--with-map` builds the coverage map through map.py (map-speed-2 on the inventory v2 and its index-merge-v1 ledger
   view); the owner's order is a separate, timed `map.py --copy` after `validate` instead.
 """
@@ -35,6 +40,7 @@ BASE = "938a58bfd5d4586a80ce9d219dbb7696216e007c"
 OUTPUT = ROOT / ".local/coverage30p13"
 TRANSPORT = (HERE / "compiler_paths_v2.py").relative_to(ROOT).as_posix()
 MAP = (HERE / "map.py").relative_to(ROOT).as_posix()
+BUILD = (HERE / "build.py").relative_to(ROOT).as_posix()  # wraps checkpoint-speed-3-20261127/build_speed.py
 
 
 def load(name, path):
@@ -142,8 +148,7 @@ def execute(head, cache, nonce, with_map=False):
         transport = [TRANSPORT] if verifier in batch["dcc_checks"] else []
         step("data/" + Path(verifier).parent.name, *transport, verifier)
     step("catalog", "decomp/experiments/native-index-integration-20261122/generate.py", "--check")
-    step("EXE", "decomp/experiments/checkpoint-speed-3-20261127/build_speed.py", "--cache", cache,
-           "--workers", "1", "--nonce", nonce)
+    step("EXE", BUILD, "--cache", cache, "--workers", "1", "--nonce", nonce)
     image = (ROOT / "decomp/recovered/build/cossacks.exe").read_bytes()
     reference = (ROOT / "decomp/game/cossacks.exe").read_bytes()
     receipt = json.loads((ROOT / ".local/baseline95/current.json").read_bytes())
@@ -171,7 +176,7 @@ def execute(head, cache, nonce, with_map=False):
     require(changes <= {"decomp/recovered/build/report.json"}, "Unexpected working tree changes")
     result = dict(head=head, base=BASE, nonce=nonce, image_bytes=len(image), sha256=common.BASELINE,
                   source_bytes=batch["source_bytes"], coverage_map=bool(census), verifiers=fresh,
-                  transport=TRANSPORT, data_checks=batch["data_checks"])
+                  transport=TRANSPORT, build=BUILD, data_checks=batch["data_checks"])
     (OUTPUT / "receipt.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     completed += 1
     require(completed == total, "Incomplete checkpoint")

@@ -60,13 +60,14 @@
 | --- | --- |
 | [runner.py](runner.py) | `revise()`: объявленные ревизии разрешаются тем же правилом, что в `tools/recovery_preflight.py` (`retirements`, `revised_entry`), и пересмотренная запись ledger сравняется исторической цепочкой в принятом виде; проверка ключей манифеста кроме `chunks`/`pascal_layers` |
 | [compiler_paths_v2.py](compiler_paths_v2.py) | Транспорт DCC v1 аутентифицирует только компилятор Delphi 7.0 и отказывает каждому раунду Delphi 7.1 (`Unauthenticated DCC path transport`); v2 допускает ещё ровно один компилятор — строку `bin/DCC32.EXE` манифеста Delphi71, закреплённого в [inputs-sha256.json](inputs-sha256.json) |
+| [build.py](build.py) | Сборка всего EXE: неизменная цепочка checkpoint-speed-3 → итерация 149 → validation-manifest-121 → canonical-cache95, где `TRANSPORT` итерации 149 указывает на транспорт v2 вместо v1 (см. поправку ниже) |
 | [check_data.py](check_data.py) | [check_data v2](../source-revision-views-20261130/check_data.py) с `batch.json` маршрута: опись v2 должна дать `source_bytes`, затем все 24 слоя данных на своих видах |
 | `ledger_at_freeze` в [batch.json](batch.json) | initialized-globals-20261130 замораживает число принятых тел, читающих его ячейки (`pointer_cells.readers_in_ledger` = 5 415); поздние раунды добавили читателей (5 440), и verifier отказывал (`Frozen proof differs`). Его проверка читает ledger коммита, заморозившего proof.json (0766d2c4; proof.json побайтно тот же), через штатный `C3_LEDGER`; текущий ledger проверяют опись, `ledger --check` и разметка строк манифеста |
 | [mixed_runner.py](mixed_runner.py) | `C3_MIXED_RUNNER` для verifier'ов initialized-globals(-2): их частные смешанные сборки идут через `decomp.py`, чей старт обновляет общий `project.json` и отказывает виду манифеста (`project.json contains local edits`); раннер — тот же `main()` без `ensure()` только для общего `decomp/recovered` |
 | [map.py](map.py), [history_inventory.py](history_inventory.py) | Карта покрытия на описи v2 (отдельный шаг с замером времени, см. ниже) |
 | [test_route.py](test_route.py) | Тесты `revise()`, идентичностей транспорта v2, видов истории, ledger на момент заморозки и раннера смешанной сборки |
 | [reviewed-inputs.json](reviewed-inputs.json) | Изменённые и новые инструменты и новые файлы в исторических каталогах: дерево Delphi71 (809), исходники `decomp/reference/delphi7-update1` (54), VCL `.res` (3), модули и фикстуры `decomp/toolchain/c3` (75), `.asm` слоя initialized-globals в `decomp/recovered/asm` (404), `source-initialized-data`, запись ревизий — точные идентичности before/after, не исключения путей |
-| [inputs-sha256.json](inputs-sha256.json) | Все файлы 24 описаний данных, каталог видов, запись ревизий, манифест Delphi71 и транспорт v1 |
+| [inputs-sha256.json](inputs-sha256.json) | Все файлы 24 описаний данных, каталог видов, запись ревизий, манифест Delphi71, транспорт v1 и файлы цепочки сборки EXE, которые оборачивает `build.py` |
 
 `decomp/.gitignore` закреплён (по пути `decomp/` + `.gitignore`) в замороженных `inputs-sha256.json` glscene-data-01 и
 object-graph-01/02, поэтому audit отказывает его изменению (`Modified frozen proof input`). Его дополнения 30 ноября
@@ -122,3 +123,25 @@ a generated interval». Семейство compiled-data-values-20261130 взя�
 хотя сборка уже пишет их из слоя vcl-setdown. Семейство исправлено: оно исключает байты маршрутов сборки,
 строка `008f39bc.asm` сократилась с 60 до 52 байт, всего 1 378 байт. Числитель стал 5 566 775. Числа прогона
 precheck выше (5 566 783) относятся к первому варианту.
+
+## Поправка 1 декабря 2026: сборка EXE со слоями Delphi 7.1
+
+Это первый полный образ со слоями Delphi 7.1 (29 слоёв раундов 247–325). Шаг EXE вызывал
+`checkpoint-speed-3-20261127/build_speed.py`, чья цепочка (итерация 149, `baseline.py`) жёстко запускает
+canonical-cache95 через транспорт DCC v1, а он принимает только компилятор `pascal.compiler_sha256` (Delphi 7.0) и
+отказывал первому слою Delphi 7.1 (`Unauthenticated DCC path transport`). Теперь шаг EXE вызывает
+[build.py](build.py): те же модули из тех же файлов, каждый через свой `main()`, закреплённые в
+[inputs-sha256.json](inputs-sha256.json) (build_speed, profile_baseline и baseline итерации 149, транспорт v1,
+baseline validation-manifest-121 и validation-baseline-95); переназначено одно имя — `TRANSPORT` итерации 149 →
+[compiler_paths_v2.py](compiler_paths_v2.py). Диспетчер `run_path` принимает только следующий файл цепочки.
+Транспорт v2 допускает ровно два компилятора (Delphi 7.0 манифеста и строку `bin/DCC32.EXE` закреплённого манифеста
+Delphi71) и для `validation-manifest-121/baseline.py` сохраняет особый случай v1: в контекст кэша (inventory
+реализации) входят оба файла транспорта (v1 и v2), поэтому кэш аутентифицирован для точного набора входов. Ключи кэша,
+допуск задач, компиляторы слоёв (каждый сверяется со своим `compiler_sha256`), установщики, replay, побайтовое
+сравнение образа и квитанция canonical-cache95 — прежние, проверки раннера после шага EXE не менялись.
+
+Прямой запуск `build.py --cache .local/cache310 --workers 1` из основного дерева на 83d9843f0 (1 декабря 2026, project.json
+совпадает с материализацией шардов HEAD): 549 с, образ 5 768 048 байт побайтно равен `decomp/game/cossacks.exe`,
+SHA-256 1a88936e…, квитанция canonical-cache95 с тем же nonce и `whole_file_byte_exact`; компиляции 664 промаха /
+541 попадание / 7 fresh, сборки NASM 1 125 промахов. Слои Delphi 7.1 прошли транспорт v2 (`toolchain: delphi71` в
+`.local/compiler-paths.jsonl`), в контексте кэша — оба файла транспорта.
