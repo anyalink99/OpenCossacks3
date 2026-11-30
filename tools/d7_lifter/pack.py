@@ -123,6 +123,58 @@ b = b.replace("\nUNIT = '", "\nimport vcl_res\nUNIT = '", 1)
 v = _lay.sub(lambda mm: 'layer = dict(build.vcl_res.with_res(' + mm.group(1) + '), module=', v)
 (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
 (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+# index-merge-v1 (owner decision 2026-11-30): a proved body may own the fixed-index entries that lie wholly inside its
+# extent (the index cut one routine at an internal label or after a leading jmp). They are listed per row as `merges`;
+# build.py takes the whole extent, verify.py admits exactly these entries, finalize.sh claims them.
+_idx = json.loads((ROOT / 'decomp/reference/native_ranges.json').read_bytes())['ranges']
+_merged = False
+for item in sel:
+    lo, hi = item['va'], item['va'] + item['size']
+    inner = []
+    for k, r in _idx.items():
+        if int(k) == lo or not any(ch['start'] < hi and lo < ch['end'] for ch in r['chunks']):
+            continue
+        if not all(lo <= ch['start'] and ch['end'] <= hi for ch in r['chunks']):
+            raise SystemExit(f'pack: index entry {int(k):08X} straddles the extent of {lo:08X}')
+        inner.append(int(k))
+    if inner:
+        item['merges'] = sorted(inner)
+        _merged = True
+if _merged:
+    (E / 'selection.json').write_bytes(enc(sel))
+    b = b.replace('\ndef handler_gaps(', '''
+def merged_extent(va, item, index):
+    """index-merge-v1 (owner decision 2026-11-30): the row owns the fixed-index entries listed in `merges`, each wholly
+    inside its extent; every other entry stays outside. Returns the whole extent and the indexed byte count."""
+    end = va + item['size']
+    found = []
+    for k, r in index['ranges'].items():
+        if int(k) == va or not any(ch['start'] < end and va < ch['end'] for ch in r['chunks']):
+            continue
+        assert int(k) in item['merges'], 'merge: unlisted index entry inside the row'
+        assert all(va <= ch['start'] and ch['end'] <= end for ch in r['chunks']), 'merge: index entry straddles the row'
+        found.append(int(k))
+    assert sorted(found) == sorted(item['merges']), 'merge: listed entry not inside the row'
+    own = index['ranges'][str(va)]['chunks'] if str(va) in index['ranges'] else []
+    assert all(va <= ch['start'] and ch['end'] <= end for ch in own), 'merge: head entry outside the row'
+    in_index = sum(ch['end'] - ch['start'] for k in [va, *found] if str(k) in index['ranges'] for ch in index['ranges'][str(k)]['chunks'])
+    return [dict(start=va, end=end)], va + in_index
+
+
+def handler_gaps(''', 1)
+    if b.count("        if len(chunks) > 1:\n            # the row may run past") != 1:
+        raise SystemExit('pack: base build.py has no single chunk-extent branch for index-merge-v1')
+    b = b.replace("        if len(chunks) > 1:\n            # the row may run past",
+                  "        if item.get('merges'):\n            chunks, entry_end = merged_extent(va, item, index)  # index-merge-v1\n"
+                  "            indexed = True\n        elif len(chunks) > 1:\n            # the row may run past", 1)
+    if v.count("                assert int(k) in vas, k\n") != 1:
+        raise SystemExit('pack: base verify.py has no single index ownership check for index-merge-v1')
+    v = v.replace("                assert int(k) in vas, k\n",
+                  "                assert int(k) in vas or int(k) in MERGES, k  # index-merge-v1\n", 1)
+    v = v.replace("PROOF = '", "MERGES = {k for x in build.read('selection.json') for k in x.get('merges', [])}  # index-merge-v1\nPROOF = '", 1)
+    (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    print('pack: index-merge-v1 rows', sum(1 for s_ in sel if s_.get('merges')))
 if os.environ.get('REVISION') == '1':
     # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
     # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers

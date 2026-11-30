@@ -18,6 +18,9 @@ idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
 out=[]
 for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.values():
     out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
+    # index-merge-v1: fixed-index entries wholly inside the row are claimed with it (pack.py lists them as merges)
+    lo,hi=g['va'],g['va']+g['size']
+    out+=['--va 0x%X'%int(k) for k,r in idx.items() if int(k)!=lo and all(lo<=c['start'] and c['end']<=hi for c in r['chunks'])]
     if str(g['va']) in idx:
         # bytes of the row that its index entry leaves out: finally handlers between chunks, or a tail
         cur=g['va']
