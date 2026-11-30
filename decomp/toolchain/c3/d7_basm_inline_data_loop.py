@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 PINS = {
     'd7_basm_condjump_data.py': 'ee2266b199e668633830c6e7411df33eeb3a45baead1fbda259c930234b1971a',
     'd7_basm_condjump_bounds.py': '1075b35be78e76b96d9a021f8f740e8a6fdb09a168683c5d19505221566dab51',
-    'd7_plain_imm_bounds.py': '2f9e9fad1cc4c7064226cac23741045288c6d9e555fc2982293e823f0da5f136',
+    'd7_plain_imm_bounds.py': '6bf56acd5ea6a9b8a95009828d210f38070030409cf9d8c54eb09cefff2d32ab',
 }
 for _name, _digest in PINS.items():
     assert hashlib.sha256((HERE / _name).read_bytes()).hexdigest() == _digest, _name + ' changed'

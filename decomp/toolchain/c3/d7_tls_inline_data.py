@@ -32,7 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PINS = {
-    'd7_tls_link.py': '01f7fdc72c5e5d2051eff5d642b80e832227b59202d33ac871af6200e67f8d22',
+    'd7_tls_link.py': '275d75475419ba151553e281e1c295a949f6752b6de0b41c331967a96ea466f0',
     'd7_basm_condjump_data.py': 'ee2266b199e668633830c6e7411df33eeb3a45baead1fbda259c930234b1971a',
 }
 for _name, _digest in PINS.items():
