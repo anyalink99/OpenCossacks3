@@ -1,0 +1,762 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies311.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "200d2a0929f166f29f74c2fe43151759d55859b740b3217df3936d2cd56c3a00",
+      "file_offset": 76944,
+      "indexed_bytes": 38,
+      "instructions": 27,
+      "link_proof": {
+        "cfg_profile": "d7-except-opcodes-v1",
+        "compiled_graph": {
+          "alternate_unlinks": [],
+          "branch_tables": [],
+          "completions": [
+            [
+              65,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              33,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              23,
+              "fallthrough"
+            ],
+            [
+              23,
+              25,
+              "fallthrough"
+            ],
+            [
+              25,
+              26,
+              "fallthrough"
+            ],
+            [
+              26,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              28,
+              "fallthrough"
+            ],
+            [
+              28,
+              31,
+              "fallthrough"
+            ],
+            [
+              31,
+              70,
+              "direct"
+            ],
+            [
+              33,
+              38,
+              "runtime_dispatch"
+            ],
+            [
+              38,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              65,
+              "fallthrough"
+            ],
+            [
+              65,
+              70,
+              "fallthrough"
+            ],
+            [
+              70,
+              71,
+              "fallthrough"
+            ],
+            [
+              71,
+              72,
+              "fallthrough"
+            ],
+            [
+              72,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              74,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              17,
+              [],
+              null,
+              []
+            ],
+            [
+              28,
+              [],
+              null,
+              [
+                6
+              ]
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                38
+              ],
+              "handler": 33,
+              "registration": 6,
+              "resume": 70,
+              "role": "any",
+              "unlink": 23
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              26,
+              1
+            ],
+            [
+              27,
+              1
+            ],
+            [
+              28,
+              3
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              33,
+              5
+            ],
+            [
+              38,
+              9
+            ],
+            [
+              47,
+              9
+            ],
+            [
+              56,
+              9
+            ],
+            [
+              65,
+              5
+            ],
+            [
+              70,
+              1
+            ],
+            [
+              71,
+              1
+            ],
+            [
+              72,
+              1
+            ],
+            [
+              73,
+              1
+            ],
+            [
+              74,
+              1
+            ]
+          ],
+          "size": 75,
+          "tables": []
+        },
+        "compiled_runtimes": {
+          "any": 4204636,
+          "done": 4205076,
+          "exit_finally": 4205124,
+          "finally": 4204936,
+          "raise": 4204992
+        },
+        "compiled_sha256": "e8589b9ea810a91345f8de27f1964cdaefd036f6a7ee4f4fe712d088382d1e7e",
+        "compiled_va": 4207704,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          5,
+          9,
+          9,
+          9,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_graph": {
+          "alternate_unlinks": [],
+          "branch_tables": [],
+          "completions": [
+            [
+              65,
+              "done"
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              1,
+              "fallthrough"
+            ],
+            [
+              1,
+              3,
+              "fallthrough"
+            ],
+            [
+              3,
+              4,
+              "fallthrough"
+            ],
+            [
+              4,
+              5,
+              "fallthrough"
+            ],
+            [
+              5,
+              6,
+              "fallthrough"
+            ],
+            [
+              6,
+              8,
+              "fallthrough"
+            ],
+            [
+              6,
+              33,
+              "registered_exception"
+            ],
+            [
+              8,
+              9,
+              "fallthrough"
+            ],
+            [
+              9,
+              14,
+              "fallthrough"
+            ],
+            [
+              14,
+              17,
+              "fallthrough"
+            ],
+            [
+              17,
+              20,
+              "fallthrough"
+            ],
+            [
+              20,
+              23,
+              "fallthrough"
+            ],
+            [
+              23,
+              25,
+              "fallthrough"
+            ],
+            [
+              25,
+              26,
+              "fallthrough"
+            ],
+            [
+              26,
+              27,
+              "fallthrough"
+            ],
+            [
+              27,
+              28,
+              "fallthrough"
+            ],
+            [
+              28,
+              31,
+              "fallthrough"
+            ],
+            [
+              31,
+              70,
+              "direct"
+            ],
+            [
+              33,
+              38,
+              "runtime_dispatch"
+            ],
+            [
+              38,
+              47,
+              "fallthrough"
+            ],
+            [
+              47,
+              56,
+              "fallthrough"
+            ],
+            [
+              56,
+              65,
+              "fallthrough"
+            ],
+            [
+              65,
+              70,
+              "fallthrough"
+            ],
+            [
+              70,
+              71,
+              "fallthrough"
+            ],
+            [
+              71,
+              72,
+              "fallthrough"
+            ],
+            [
+              72,
+              73,
+              "fallthrough"
+            ],
+            [
+              73,
+              74,
+              "fallthrough"
+            ]
+          ],
+          "frame_states": [
+            [
+              17,
+              [],
+              null,
+              []
+            ],
+            [
+              28,
+              [],
+              null,
+              [
+                6
+              ]
+            ]
+          ],
+          "frames": [
+            {
+              "entries": [
+                38
+              ],
+              "handler": 33,
+              "registration": 6,
+              "resume": 70,
+              "role": "any",
+              "unlink": 23
+            }
+          ],
+          "instructions": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              20,
+              3
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              26,
+              1
+            ],
+            [
+              27,
+              1
+            ],
+            [
+              28,
+              3
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              33,
+              5
+            ],
+            [
+              38,
+              9
+            ],
+            [
+              47,
+              9
+            ],
+            [
+              56,
+              9
+            ],
+            [
+              65,
+              5
+            ],
+            [
+              70,
+              1
+            ],
+            [
+              71,
+              1
+            ],
+            [
+              72,
+              1
+            ],
+            [
+              73,
+              1
+            ],
+            [
+              74,
+              1
+            ]
+          ],
+          "size": 75,
+          "tables": []
+        },
+        "native_runtimes": {
+          "any": 4213352,
+          "done": 4214224,
+          "exit_finally": 4214272,
+          "finally": 4214044,
+          "raise": 4214140,
+          "typed": 4213652
+        },
+        "native_sha256": "200d2a0929f166f29f74c2fe43151759d55859b740b3217df3936d2cd56c3a00",
+        "native_va": 4274320,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207737,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "b1384100",
+            "native_target": 4274353,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207774,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "25",
+            "native_target": 4274390,
+            "offset": 32,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204636,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b211ffff",
+            "native_target": 4213352,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 2,
+            "compiled_target": 4216416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "d8f98f00",
+            "native_target": 9435608,
+            "offset": 41,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 2,
+            "compiled_target": 4216416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "d8f98f00",
+            "native_target": 9435608,
+            "offset": 50,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 2,
+            "compiled_target": 4216416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "d8f98f00",
+            "native_target": 9435608,
+            "offset": 59,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4205076,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fa14ffff",
+            "native_target": 4214224,
+            "offset": 66,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "size": 75
+      },
+      "map_symbol": "GB00413890_IDX1v.VerifyOSSupportForXMMRegisters",
+      "name": "VerifyOSSupportForXMMRegisters",
+      "size": 75,
+      "unit": "GB00413890_IDX1v",
+      "va": 4274320
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-311-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies311.dll",
+  "source_directory": "pascal-game-template-bodies-311-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-311-20261123/GB00413890_IDX1v.pas",
+      "sha256": "4333261a0efab929f09cc3d4a122e54585ec32627031942513b32fe87c3c8ded"
+    },
+    {
+      "path": "pascal-game-template-bodies-311-20261123/GameTemplateBodies311.dpr",
+      "sha256": "f4e30f909ca080724a66c050a4473c41c8ad9b16d54db8fdb69895ad000a1d16"
+    }
+  ]
+}
