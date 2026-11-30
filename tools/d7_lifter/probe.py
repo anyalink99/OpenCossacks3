@@ -7,6 +7,24 @@ Env: OUTTAG, PRECHECK_ONLY=1 (compile check only), DBG=KEY,... (dump compiled/na
      TOOLCHAIN=delphi71 compiles with the Delphi 7.1 Update set (toolchain71.py; default delphi70).
 A pass here is discovery evidence only; source credit needs the packaged experiment's own
 build.py/verify.py, a shared claim and the ledger (see README.md).
+
+Rules wave of 2026-11-30 (owner-approved prover rules, each a new SHA-pinned module in decomp/toolchain/c3; the round
+build gets the same branches from tools/d7_lifter/rules_wave.py). The accepted paths run first; a new rule is tried only
+where they refuse for the reason that rule addresses (a rule that does not apply leaves the accepted refusal):
+  bounds step (bound2):  the frame-aware walk refuses an instruction -> d7-frames-opcodes-v1, an fs: access it does not
+                         know -> d7-basm-seh-bounds-v1; the BASM walk refuses a conditional external jump ->
+                         d7-basm-condjump-bounds-v1, an opcode -> d7-basm-opcodes-v1, a segment -> d7-frames-opcodes-v1,
+                         then d7-basm-seh-bounds-v1; outermost: unrelocated image-range immediates / loop* ->
+                         d7-plain-imm-*-bounds-v1, alignment filler between BASM chunks -> d7-basm-align-pad-v1. Both
+                         walks must use the same profile (a plain-imm walk may meet the accepted walk on the other side:
+                         an image-range constant lies in one image's address range only);
+  threadvars:            a body whose units declare a bound threadvar is proved by d7-threadvar-tls-v1 / -except-v1
+                         first (the receipt carries the compiled offsets' witness), whatever this link set's offsets;
+  after the accepted except and case profiles refuse: exception frames d7-except-opcodes-v1, d7-except-combo-v1,
+                         -combo-jmp-v1; case tables d7-guarded-case-opcodes-v1; BASM jump tables / computed jumps
+                         d7-basm-indirect-v1, then d7-basm-indirect-condjump-v1; inline data d7-basm-inline-data-v1,
+                         then d7-basm-inline-data-loop-v1; threadvars in inline-data bodies d7-threadvar-tls-inline-data-v1;
+  operand binders:       d7-data-refs-v1 last on every paired extent (reported as binding_profile/data_refs).
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -52,6 +70,14 @@ def code_symbols(text,pe,unit,allow_methods=False):
 SRCP=Path(sys.argv[1]).resolve();gen=json.loads(SRCP.read_bytes())
 out=Path(tempfile.mkdtemp(prefix='g1-',dir=ROOT/'.local'));U='pascal-game-probe'
 NL='\n'
+import d7_tls_link as _tls
+def _tls_decl(items):
+    """{Unit.Var: native VA} of the items' bound threadvars (dep_ names or item binds on a threadvar): d7-threadvar-tls-v1."""
+    d={}
+    for g in items:
+        for q,v in _tls.declared_threadvars({g['unit']:g['text'],**g.get('extra',{})},g.get('binds',{})).items():
+            assert d.setdefault(q,v)==v,q
+    return d
 def write(items):
     shutil.rmtree(out/U,ignore_errors=True);(out/U).mkdir()
     for g in items:
@@ -61,7 +87,12 @@ def write(items):
     # classes tested only by `is` keep their VMT (else the linker resolves the reference to PtrToNil)
     for g in items:
         for c_ in g.get('keep_classes',[]):keep.append(f"  Keep[{len(keep)}] := Pointer({g['unit']}.{c_});")
-    (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(g['unit'] for g in items)+';'+NL+f'var Keep: array[0..{len(keep)-1}] of Pointer;'+NL+'begin'+NL+NL.join(keep)+NL+'end.'+NL)
+    # threadvar identities (d7-threadvar-tls-v1): TlsWitness<j>[0] := @Unit.Var for every bound threadvar; declaring
+    # units not yet in the uses clause are appended at its end (already linked before the program, layout unchanged)
+    _tu=[g['unit'] for g in items];_decl=_tls_decl(items);_wd,_wb=_tls.witness_source(sorted(_decl))
+    for q in sorted(_decl):
+        if q.rsplit('.',1)[0] not in _tu:_tu.append(q.rsplit('.',1)[0])
+    (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(_tu)+';'+NL+f'var Keep: array[0..{len(keep)-1}] of Pointer;'+NL+(_wd+NL if _wd else '')+'begin'+NL+NL.join(keep)+NL+(_wb+NL if _wb else '')+'end.'+NL)
 n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
 # TOOLCHAIN=delphi71: compile with the Delphi 7.1 Update set (tools/d7_lifter/toolchain71.py) instead of Delphi 7.0
 TOOLCHAIN=os.environ.get('TOOLCHAIN','delphi70')
@@ -73,7 +104,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v21:pchar'
+_PV='probe-cache-v22:rules-wave-20261130'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -94,6 +125,7 @@ def finish(res):
     allr=res+CACHED
     ok=[r for r in allr if r['ok']];print('OK',len(ok),sum(r['size'] for r in ok),'of',len(gen))
     (HERE/('proved-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(results=allr,dropped=dropped),indent=0))
+    if globals().get('_RC'):(HERE/('tls-receipts-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps({'%08X'%k:v for k,v in _RC.items()},indent=0,default=str))
 
 ERRS=[];COMPILE_FAIL=[]
 def precheck(items):
@@ -152,20 +184,36 @@ for q in entries:
 import overloads as _ovl
 _many={}
 for q in entries:_many.setdefault(q['symbol'],set()).add(q['address'])
+TLSDECL=_tls_decl(items)
 for g in items:
     for s,v in g.get('binds',{}).items():
+        if s in TLSDECL:continue  # a threadvar: bound through the TLS witness below (d7-threadvar-tls-v1)
         if len(_many.get(s,()))>1:
             a=_ovl.pick(cc,n,entries,sorted(_many[s]),v)
             assert a is not None,('overload not resolved by body',s)
             assert bind.setdefault(a,v)==v,s
         else:
             assert bind.setdefault(names[s],v)==v,s
+_TLS={}
+if TLSDECL:
+    # SysInit.@GetTls is the native 00407D4C (IDR identity and bytes), and each bound threadvar's compiled TLS offset
+    # comes from its carrier witness (d7_tls_link)
+    _gt=names[_tls.GETTLS_SYMBOL];_tls.gettls_identity(cc,_gt,n,_ids)
+    assert bind.setdefault(_gt,_tls.GETTLS_NATIVE)==_tls.GETTLS_NATIVE
+    _TLS=_tls.bind_threadvars(cc,text,n,TLSDECL,[_gt])
+    print('tls',{hex(k):(v['symbol'],hex(v['native_offset'])) for k,v in _TLS.items()},flush=True)
 import d7_frames_bounds_v3 as frames  # v3: constructor flag test within the first 64 bytes
 # interior fields of dep_ globals: typed-symbol spans for the prover (tools/d7_lifter/dep_spans.py)
 from dep_spans import dep_spans as _dep_spans
 SPANS=_dep_spans(entries)
 import d7_literal_objects as _lobj
 import d7_typeinfo_objects_v3 as _tiobj  # v3: class, interface and method-pointer kinds, nesting depth 12
+# compiler data the MAP does not name (TypeInfo v4 incl. TC<slot> classes, stock class refs, post-body pool '' / GUID,
+# local typed constants, resource-string import tables): d7-data-refs-v1, the last binder on every paired extent
+import d7_data_refs as _dref
+_DLAYOUT=_dref.Layout(text,cc);_DREF={}
+def dref_bindings(at,code,va,raw,unit):
+    if len(code)==len(raw):_DREF.setdefault(va,{}).update(_dref.bindings(cc,at,code,n,va,raw,bind,_DLAYOUT,unit))
 
 from address_link import image_bytes as _ib, relocation_types as _rt
 _NREL=None
@@ -337,13 +385,60 @@ def _bound2_core(pe,at,up,h):
             if not any(k in str(e3) for k in _near.FRAMES_ERRORS):raise
             r=_near.bounded_frames(pe,at,up,(h,))[0];_NEAR.add(at);return r
 import d7_basm_bounds as _basm
-def bound2(pe,at,up,h):
+import d7_basm_condjump_bounds as _condj
+import d7_basm_seh_bounds as _seh
+import d7_opcodes_bounds as _opb, d7_opcodes_frames as _opf
+import d7_plain_imm_bounds as _pi, d7_plain_imm_align_pad as _pad
+# rules wave 2026-11-30: the new bounds profile a walk used, per image and body start ({(id(pe), at): profile}); the
+# proof step requires the same one on both sides (the round build asserts nprofile == cprofile)
+_BP={}
+def _bound2_basm(pe,at,up,h):
     # BASM bodies (source since 2026-11-28): the assembler instruction set, string instructions and tail jumps, when
     # every Pascal bounds profile refuses the body for one of those reasons (d7-basm-bounds-v1)
     try:return _bound2_core(pe,at,up,h)
     except Exception as e:
+        # bt/bts/btr, movsb/movsw, int3, fnclex, SSE logic in a frame-aware body: d7-frames-opcodes-v1 (d7_opcodes)
+        if 'graph_instruction_not_supported' in str(e):
+            r=_opf.bounded(pe,at,up,(h,))[0];_BP[(id(pe),at)]=_opf.PROFILE;return r
+        # explicit fs: SEH-chain/TIB accesses of BASM bodies refused by the frame-aware walk (unrecognized_segment_reference):
+        # d7-basm-seh-bounds-v1; not this rule: the refusal stays the frame walk's own
+        if 'unrecognized_segment' in str(e):
+            try:r=_seh.bounded(pe,at,up,h)[0]
+            except Exception:raise e
+            _BP[(id(pe),at)]=_seh.PROFILE;return r
         if not any(k in str(e) for k in ('opcode','external_jump','unregistered_segment')):raise
-        return _basm.bounded(pe,at,up,h)[0]
+        try:return _basm.bounded(pe,at,up,h)[0]
+        except Exception as e2:
+            # a BASM conditional jump into another routine's entry (JE _LStrAsg, JL TBits.Error): d7-basm-condjump-bounds-v1
+            if any(k in str(e2) for k in _condj.ERRORS):
+                r=_condj.bounded(pe,at,up,h)[0];_BP[(id(pe),at)]=_condj.PROFILE;return r
+            # int3 (asm int 3 end) and the other d7_opcodes instructions in an ordinary body: d7-basm-opcodes-v1
+            if 'opcode' in str(e2):
+                r=_opb.bounded(pe,at,up,h)[0];_BP[(id(pe),at)]=_opb.PROFILE;return r
+            if not any(k in str(e2) for k in ('unregistered_segment',)+_seh.ERRORS):raise
+            # a segment the BASM walk does not register: a record copy ending in movsb/movsw in a constructor or finally
+            # frame (d7-frames-opcodes-v1), else explicit fs: SEH-chain/TIB accesses of a BASM body (d7-basm-seh-bounds-v1)
+            try:
+                r=_opf.bounded(pe,at,up,(h,))[0];_BP[(id(pe),at)]=_opf.PROFILE;return r
+            except Exception as e3:
+                try:r=_seh.bounded(pe,at,up,h)[0]
+                except Exception:raise e3
+                _BP[(id(pe),at)]=_seh.PROFILE;return r
+def bound2(pe,at,up,h):
+    # plain constants inside the image address range and loop* as a branch (d7-plain-imm-*-bounds-v1), alignment
+    # padding between BASM code chunks (d7-basm-align-pad-v1), when the walks above refuse the body for that reason;
+    # not these rules: the refusal stays the walks' own
+    try:return _bound2_basm(pe,at,up,h)
+    except Exception as e:
+        if any(k in str(e) for k in _pi.ERRORS):
+            try:code,prof,_=_pi.bounded_any(pe,at,up,h)
+            except Exception:raise e
+            _BP[(id(pe),at)]=prof;return code
+        if any(k in str(e) for k in _pad.ERRORS):
+            try:code,_=_pad.bounded(pe,at,up,h)
+            except Exception:raise e
+            _BP[(id(pe),at)]=_pad.PROFILE;return code
+        raise
 NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
 RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
 _XSIZE={}
@@ -362,23 +457,29 @@ def _shape_diff(L,code,at,raw,va,crt):
             sa={json.dumps(x) for x in a};sb={json.dumps(x) for x in b};out[k]=(sorted(sa-sb)[:6],sorted(sb-sa)[:6])
         else:out[k]=(str(a)[:80],str(b)[:80])
     print('   SHAPE',hex(va),len(code),len(raw),'extent_ok',lb==code and rb==raw,out)
-def except_prove(g,at,va,up):
+EXCEPT_MODULES=('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4','d7_except_procvar_link','d7_except_dead_tail_link')
+def except_prove(g,at,va,up,modules=EXCEPT_MODULES):
     """Discovery: prove a body with try/except frames by the accepted d7_except_link profiles."""
     import importlib
     crt={k:names[v] for k,v in RT_NAMES.items() if v in names}
     for k,v in crt.items():bind.setdefault(v,NATIVE_RT[k])
-    for m in ('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4','d7_except_procvar_link','d7_except_dead_tail_link'):
+    for m in modules:
         L=importlib.import_module(m)
         try:
             sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
-            for cup in sorted({cend,at+(up-va)}):
+            cups={cend,at+(up-va)}
+            if m=='d7_opcodes_except':
+                # the compiled body's own closed walk may end before the MAP bound (alignment padding): its length too
+                try:cups.add(at+len(L.bounded(cc,at,cend,crt)[0]))
+                except Exception:pass
+            for cup in sorted(cups):
                 # the native extent: the index row's end, or the compiled body's length when the profile's own closed
                 # walk ends the native body there (the row's tail then belongs to whatever follows)
                 for nlen in sorted({up-va,cup-at}):
                     try:
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
                         # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
-                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
+                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit'])
                         if os.environ.get('DBGSHAPE') and m==os.environ.get('DBGSHAPE_MODULE','d7_except_dead_tail_link'):_shape_diff(L,code,at,raw,va,crt)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
@@ -386,6 +487,55 @@ def except_prove(g,at,va,up):
                         if os.environ.get('DBGEX'):print('  ',m,hex(cup-at),hex(nlen),repr(ee)[:160])
         except Exception as ee:
             if os.environ.get('DBGEX'):print('  import',m,repr(ee)[:160])
+    return None
+def except_rules_prove(g,at,va,up):
+    """Rules wave: exception frames the accepted except and case profiles refuse. d7_opcodes_except
+    (d7-except-opcodes-v1: the dead-tail profile with bt/bts/btr, fnclex, movsw, int3, SSE logic), then the combo
+    constructs (d7-except-combo-v1, -combo-jmp-v1)."""
+    return except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up)
+# d7-except-combo-v1 (d7_except_combo): the runtime maps gain the pinned RaiseExcept / ClassCreate / AfterConstruction
+# identities, and the native extent may also be the profile's own closed compiled walk when the bytes past the index
+# row belong to no other index row (true extent > row); d7-except-combo-jmp-v1 also admits the dead jmp after a jmp
+COMBO_RT={'raise_except':('System.@RaiseExcept',0x404D54),'class_create':('System.@ClassCreate',0x4048EC),
+          'after_construction':('System.@AfterConstruction',0x404944)}
+def combo_prove(g,at,va,up):
+    import d7_except_combo, d7_except_combo_jmp
+    for L in (d7_except_combo, d7_except_combo_jmp):
+        prof=_combo_try(L,g,at,va,up)
+        if prof:return prof
+    return None
+def _view(b,shape):
+    # binding passes decode instructions: a view with the bytes outside the walked instructions (table cells, inline data,
+    # padding) as nops; the proofs run on the real bytes and compare every byte
+    keep=bytearray(len(b))
+    for o,s in shape['instructions']:keep[o:o+s]=b'\x01'*s
+    return bytes(x if keep[i] else 0x90 for i,x in enumerate(b))
+def _bind_views(at,vc,va,vr,unit):
+    # the full binder set of the case/inline-data/indirect/combo paths, d7-data-refs-v1 last
+    for f in (literal_bindings,pchar_bindings,cell_bindings,float_bindings,vmt_bindings,typeinfo_bindings,tconst_bindings):f(cc,at,vc,n,va,vr,bind)
+    _lobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);_tiobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);dref_bindings(at,vc,va,vr,unit)
+def _combo_try(L,g,at,va,up):
+    crt={k:names[v] for k,v in RT_NAMES.items() if v in names};nrt=dict(NATIVE_RT)
+    for k,(s,v) in COMBO_RT.items():
+        if s in names:crt[k]=names[s];nrt[k]=v
+    for k,v in crt.items():bind.setdefault(v,nrt[k])
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    owned=[(x['start'],x['end']) for k_,r_ in index['ranges'].items() if int(k_)!=va for x in r_['chunks']]
+    lens={up-va,cend-at}
+    try:lens.add(len(L.bounded(cc,at,cend,crt)[0]))
+    except Exception as ee:
+        if os.environ.get('DBGEX'):print('  combo walk',g['key'],repr(ee)[:160])
+    for nlen in sorted(lens):
+        if nlen>up-va and any(x<va+nlen and va<y for x,y in owned):continue  # the tail past the row is another row's
+        try:
+            code=_ib(cc,at,nlen);raw=_ib(n,va,nlen)
+            vc=_view(code,L.bounded(cc,at,at+nlen,crt)[1]);vr=_view(raw,L.bounded(n,va,va+nlen,nrt)[1])
+            _bind_views(at,vc,va,vr,g['unit'])
+            rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=nrt)
+            assert L.replay(code,at,cc,va,rc)==raw
+            _XSIZE[va]=nlen;return L.PROFILE
+        except Exception as ee:
+            if os.environ.get('DBGEX'):print('  combo',L.PROFILE,g['key'],hex(nlen),repr(ee)[:200])
     return None
 def case_prove(g,at,va,up):
     """Discovery: a body with a guarded dense case table (jmp [reg*4 + table] with the table after the code) by the
@@ -434,9 +584,103 @@ def _case_finish(C,g,at,va,up,cu,raw):
         for o,s in cshape['instructions']:keep[o:o+s]=b'\x01'*s
         vc=bytes(x if keep[i] else 0x90 for i,x in enumerate(code));vr=bytes(x if keep[i] else 0x90 for i,x in enumerate(raw))
         for f in (literal_bindings,cell_bindings,float_bindings,vmt_bindings,typeinfo_bindings,tconst_bindings):f(cc,at,vc,n,va,vr,bind)
-        _lobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);_tiobj.bindings(cc,at,vc,n,va,vr,bind,_NREL)
+        _lobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);_tiobj.bindings(cc,at,vc,n,va,vr,bind,_NREL);dref_bindings(at,vc,va,vr,g['unit'])
     C.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
     return C.PROFILE
+import d7_opcodes_case as _opc
+def opcodes_case_prove(g,at,va,up):
+    """Discovery: bt/movsw/rep movsb/fnclex/int3/SSE logic in a case body, also with the table inside a finally frame:
+    d7-guarded-case-opcodes-v1 (d7_opcodes_case); the native extent may run past the index row to the compiled body's
+    MAP length (the walk itself ends the body)."""
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True);cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    for nup in sorted({up,va+(cu-at)}):
+        try:
+            raw=_opc.bounded(n,va,nup,[0x404d1c])[0]
+            prof=_case_finish(_opc,g,at,va,nup,cu,raw);_XSIZE[va]=len(raw);return prof
+        except Exception as ec:
+            if os.environ.get('DBGEX'):print('  opcodes case',hex(nup-va),repr(ec)[:200])
+    return None
+import d7_basm_indirect_link as _bind, d7_basm_indirect_condjump as _bindc
+def basm_indirect_prove(g,at,va,up,BI):
+    """Discovery: a hand-written BASM body with an asm jump table or computed jumps/calls that leave the routine by
+    d7-basm-indirect-v1 (d7_basm_indirect_link), or with conditional jumps into other routines as well
+    (d7-basm-indirect-condjump-v1). Extents come from the profile's own CFG walk on both images; the receipt is replayed
+    on the compiled body."""
+    from address_link import sha as _sha
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    raw,nshape,_,_=BI.bounded(n,va,up,[0x404d1c])
+    chandlers=[k for k,v in bind.items() if v==0x404d1c]
+    code,cshape,cins,_=BI.bounded(cc,at,cu,chandlers)
+    if len(code)==len(raw):_bind_views(at,_view(code,cshape),va,_view(raw,nshape),g['unit'])
+    patches,cs,_=BI.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
+    used=[h for h in chandlers if any(i.mnemonic in ('jmp','call') and i.op_str==hex(h) for i in cins)]
+    receipt=dict(schema=1,cfg_profile=BI.PROFILE,compiled_va=at,native_va=va,size=len(code),compiled_sha256=_sha(code),
+                 native_sha256=_sha(raw),compiled_finally_handlers=used,compiled_case_shape=cs,patches=patches)
+    assert BI.replay(code,at,cc,va,json.loads(json.dumps(receipt)))==raw
+    _XSIZE[va]=len(raw)
+    return BI.PROFILE
+import d7_basm_condjump_data as _idata, d7_basm_inline_data_loop as _idloop
+def data_prove(g,at,va,up,D):
+    """Discovery: a BASM body whose unreached bytes are inline data, by d7-basm-inline-data-v1 (own walk, proof and
+    replay), or with loop* branches as well (d7-basm-inline-data-loop-v1). The native extent is the index row / item
+    extent; the compiled one its MAP extent."""
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    raw,ns=D.bounded(n,va,up,0x404d1c)
+    code,cs=D.bounded(cc,at,cu,names['System.@HandleFinally'])
+    if len(code)==len(raw):_bind_views(at,_view(code,cs),va,_view(raw,ns),g['unit'])
+    rc=D.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
+    assert D.replay(code,at,cc,va,json.loads(json.dumps(rc)))==raw
+    _XSIZE[va]=len(raw);_RECEIPT[va]=rc
+    return D.PROFILE
+_RECEIPT={}
+def tls_prove(g,at,va,up,code,raw):
+    """Discovery: a body with threadvar accesses (d7-threadvar-tls-v1 / d7-threadvar-tls-except-v1)."""
+    if not _TLS:return None
+    if code is not None and raw is not None and len(code)==len(raw):
+        try:
+            rc=_tls.prove(code,at,cc,raw,va,n,bind,_TLS,spans=SPANS,finally_handlers=[0x404d1c])
+            assert _tls.replay(code,at,cc,va,rc)==raw
+            _XSIZE[va]=len(raw);_RC[va]=rc;return rc['cfg_profile']
+        except Exception as e:
+            if os.environ.get('DBGEX'):print('  tls',repr(e)[:200])
+    crt={k:names[v] for k,v in RT_NAMES.items() if v in names}
+    for k,v in crt.items():bind.setdefault(v,NATIVE_RT[k])
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    for cup in sorted({cend,at+(up-va)}):
+        for nlen in sorted({up-va,cup-at}):
+            try:
+                code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
+                if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit'])
+                rc=_tls.prove_except(code,at,cc,raw,va,n,bind,_TLS,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
+                assert _tls.replay(code,at,cc,va,rc)==raw
+                _XSIZE[va]=nlen;_RC[va]=rc;return rc['cfg_profile']
+            except Exception as ee:
+                if os.environ.get('DBGEX'):print('  tls-except',hex(cup-at),hex(nlen),repr(ee)[:200])
+    return None
+_RC={}
+def _tls_item(g):
+    # the item's own units declare a bound threadvar (dep_ name or item bind)
+    return bool(_tls.declared_threadvars({g['unit']:g['text'],**g.get('extra',{})},g.get('binds',{})))
+import d7_tls_inline_data as _tlsd
+def tls_data_prove(g,at,va,up):
+    """Discovery: a BASM body with inline data and threadvar accesses (_WriteSpaces): d7-threadvar-tls-inline-data-v1,
+    the inline-data walk and proof on the body with its TLS displacements bound."""
+    if not _TLS:return None
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    raw,ns=_tlsd.bounded(n,va,up,0x404d1c)
+    code,cs=_tlsd.bounded(cc,at,cu,names['System.@HandleFinally'])
+    if len(code)==len(raw):_bind_views(at,_view(code,cs),va,_view(raw,ns),g['unit'])
+    rc=_tlsd.prove(code,at,cc,raw,va,n,bind,_TLS,spans=SPANS,finally_handlers=[0x404d1c])
+    assert _tlsd.replay(code,at,cc,va,json.loads(json.dumps(rc)))==raw
+    _XSIZE[va]=len(raw);_RC[va]=rc
+    return rc['cfg_profile']
+def _proof(code,at,raw,va,patches):
+    # the ordinary link proof a round build records (game-template-bodies link_proof), for the replay check
+    from address_link import decode as _d,sha as _s
+    return dict(schema=1,native_va=va,compiled_va=at,size=len(code),compiled_sha256=_s(code),native_sha256=_s(raw),instruction_sizes=[i.size for i in _d(code,at)],patches=patches,compiled_finally_handlers=[k for k,v in bind.items() if v==0x404d1c])
 def mdiff(code,at,raw,va):
     """First difference between compiled and native instructions (addresses masked), for the
     mismatch classifier (classify.py)."""
@@ -450,7 +694,7 @@ import os
 DBG=set(os.environ.get('DBG','').split(','))
 res=[]
 for g in items:
-    va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit'])
+    va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit']);code=raw=None;_BP.clear()
     if g.get('profile')==_thunk.PROFILE:
         # an `external` routine thunk jmp [IAT cell]: d7-import-thunk-v1 (same import in both images' directories)
         try:
@@ -463,14 +707,49 @@ for g in items:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
-        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL)
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL);dref_bindings(at,code,va,raw,g['unit'])
+        # the bounds profile of the rules wave each walk used (None: an accepted walk); both sides must agree, except
+        # that an image-range plain immediate is one only in the image whose address range holds it (the native image
+        # is larger than the probe library): a plain-imm walk on one side and the accepted walk on the other, with the
+        # rule's pair check over both ranges (the round build checks that the accepted walk is the same family)
+        nb,cb=_BP.get((id(n),va)),_BP.get((id(cc),at))
+        if (nb or cb) and nb!=cb and not (None in (nb,cb) and (nb or cb) in _pi.PROFILES):
+            raise _LinkFailure('rules_bounds_profile_differs','%s %s'%(nb,cb))
+        nb=nb or cb
+        # a body that accesses a bound threadvar: the TLS profile, whose receipt carries the compiled offsets' witness,
+        # whether or not this link set happens to give the native offsets (d7-threadvar-tls-v1)
+        tprof=tls_prove(g,at,va,up,code,raw) if _TLS and _tls_item(g) else None
         try:
-            if va in _NEAR:
+            if tprof:
+                r.update(ok=True,size=_XSIZE.get(va,len(raw)),profile=tprof)
+            elif nb==_pad.PROFILE:
+                # alignment filler between BASM code chunks: the rule's own proof (asm routine, same padding) and replay
+                p=_pad.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c],source=g['text'],routine=g['symbol'].split('.',1)[1])
+                assert _pad.replay(code,at,cc,va,dict(cfg_profile=_pad.PROFILE,**_proof(code,at,raw,va,p)))==raw
+                r.update(ok=True,size=len(raw),profile=nb)
+            elif nb in _pi.PROFILES:
+                # plain image-range immediates / loop*: the rule's pair checks, then the strict prove_body
+                p=_pi.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
+                assert _pi.replay(code,at,cc,va,_proof(code,at,raw,va,p))==raw
+                r.update(ok=True,size=len(raw),profile=nb)
+            elif nb==_seh.PROFILE:
+                # BASM fs: accesses: the rule's own checks (asm routine, same FS instructions) then the strict prove_body
+                try:
+                    p=_seh.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c],source=g['text'],routine=g['symbol'][len(g['unit'])+1:])
+                    r.update(ok=True,size=len(raw),profile=_seh.PROFILE)
+                except Exception as es:
+                    # not this rule (e.g. a Pascal try/except body whose frame the walk left to the exception profiles)
+                    prof=except_prove(g,at,va,up) or except_rules_prove(g,at,va,up)
+                    if not prof:raise
+                    r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof)
+            elif va in _NEAR:
                 p=_near.prove_body(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
                 r.update(ok=True,size=len(raw),profile=_near.PROFILE)
             else:
                 p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
                 r.update(ok=True,size=len(raw))
+                # a bounds-only profile of the rules wave (condjump, basm/frames opcodes): ordinary row, reported for pack
+                if nb:r.update(profile=nb)
         except Exception as e0:
             # try/except frames: the accepted exception link profiles (strict, with their own replay)
             if 'regex62' not in str(e0) and 'frames_' not in str(e0) and 'size' not in str(e0):raise
@@ -478,11 +757,38 @@ for g in items:
             if not prof:raise
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof)
     except Exception as e:
-        prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e) or 'graph_indirect_control_flow' in str(e)) else None
+        # a body that accesses a bound threadvar: the TLS profiles first (as on the main path)
+        prof=tls_prove(g,at,va,up,code,raw) if _TLS and _tls_item(g) else None
+        if not prof and ('regex62' in str(e) or 'frames_' in str(e) or 'graph_indirect_control_flow' in str(e)):prof=except_prove(g,at,va,up)
         if not prof and ('indirect_jump_or_call' in str(e) or 'graph_indirect_control_flow' in str(e)):
             try:prof=case_prove(g,at,va,up)
             except Exception as ec:
                 if os.environ.get('DBGEX'):print('  case',repr(ec)[:200])
+        # rules wave 2026-11-30, each where the accepted profiles refuse for the reason it addresses
+        if not prof and any(k in str(e) for k in ('regex62','frames_','graph_indirect_control_flow','size')):
+            prof=except_rules_prove(g,at,va,up)
+        if not prof and ('regex62' in str(e) or 'frames_' in str(e) or 'graph_' in str(e) or 'indirect' in str(e)):
+            prof=opcodes_case_prove(g,at,va,up)
+        # hand-written BASM with an asm jump table or computed jumps/calls leaving the routine (d7-basm-indirect-v1), also
+        # with conditional jumps into other routines (d7-basm-indirect-condjump-v1)
+        if not prof and any(k in str(e) for k in ('indirect_jump_or_call','graph_indirect_control_flow','indirect_jump_requires_table_proof')):
+            for BI in (_bind,_bindc):
+                try:prof=basm_indirect_prove(g,at,va,up,BI);break
+                except Exception as eb:
+                    if os.environ.get('DBGEX'):print('  basm-indirect',BI.PROFILE,repr(eb)[:200])
+        # BASM bodies with inline data (DB/DW/DD tables, alignment nops, code-pointer vectors): d7-basm-inline-data-v1,
+        # also with loop* branches (d7-basm-inline-data-loop-v1)
+        if not prof and any(k in str(e) for k in _idata.ERRORS):
+            for D_ in (_idata,_idloop):
+                try:prof=data_prove(g,at,va,up,D_);break
+                except Exception as ed:
+                    if os.environ.get('DBGEX'):print('  data',D_.PROFILE,repr(ed)[:200])
+        # threadvar accesses: d7-threadvar-tls-v1 / -except-v1, and with inline data d7-threadvar-tls-inline-data-v1
+        if not prof:prof=tls_prove(g,at,va,up,code,raw)
+        if not prof and _TLS and any(k in str(e) for k in _idata.ERRORS):
+            try:prof=tls_data_prove(g,at,va,up)
+            except Exception as et:
+                if os.environ.get('DBGEX'):print('  tls-data',repr(et)[:200])
         if prof:
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])
@@ -495,6 +801,10 @@ for g in items:
                 print('==',g['key'],repr(e)[:60]);print(' C:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(cb,at)));print(' N:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(nb,va)))
             except Exception as e2:print('dbg',e2)
     res.append(r)
+for r in res:
+    # d7-data-refs-v1 bindings of the proved bodies (binding profile, recorded per binding by the round build)
+    if r.get('ok') and _DREF.get(r['va']):
+        r['binding_profile']=_dref.PROFILE;r['data_refs']=[dict(compiled_va=k,native_va=v['native_va'],kind=v['kind']) for k,v in sorted(_DREF[r['va']].items())]
 import collections;print(collections.Counter(r.get('error','')[:60] for r in res if not r['ok']).most_common(8))
 _dropres=[dict(va=int(BYUNIT[u]['key'],16),key=BYUNIT[u]['key'],unit=u,ok=False,error='library compile') for u in dropped if u in BYUNIT and u not in {c['unit'] for c in COMPILE_FAIL}]
 finish(res+COMPILE_FAIL+_dropres)

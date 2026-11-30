@@ -226,7 +226,14 @@ def main():
                  'd7_regexpr_raise.py', 'd7_regexpr_raise_install.py',
                  'typed_opaque_fields.py', 'typed_opaque_install.py', 'combined_source_install.py', 'zlib104_source_install.py',
                  'd7_case_link.py', 'd7_case_record_copy.py', 'd7_case_cmc.py', 'd7_near_finally_link.py', 'd7_import_thunk_link.py', 'd7_case_byte_link.py', 'd7_case_byte_link_v2.py', 'd7_case_finally_link.py', 'd7_except_procvar_link.py', 'd7_except_dead_tail_link.py', 'd7_except_cfg_v2.py', 'd7_except_link_v2.py', 'seh_supplement.py', 'recovery_seh.py', 'd7_cmc_bounds.py', 'd7_large_bounds.py', 'd7_case_record_copy_install.py',
-                 'd7_except_sparse_cfg.py', 'd7_except_sparse_link.py', 'd7_except_sparse_install.py'):
+                 'd7_except_sparse_cfg.py', 'd7_except_sparse_link.py', 'd7_except_sparse_install.py',
+                 # rules wave 2026-11-30: the head's new replays and the SHA-pinned walks they load
+                 'd7_basm_bounds.py', 'd7_btr_bounds.py', 'd7_frames_bounds_v2.py', 'd7_frames_bounds_v3.py',
+                 'd7_basm_condjump_bounds.py', 'd7_basm_condjump_data.py', 'd7_basm_inline_data_loop.py',
+                 'd7_basm_indirect_link.py', 'd7_basm_indirect_condjump.py', 'd7_basm_seh_bounds.py',
+                 'd7_tls_link.py', 'd7_tls_inline_data.py', 'd7_plain_imm_bounds.py', 'd7_plain_imm_align_pad.py',
+                 'd7_data_refs.py', 'd7_except_combo.py', 'd7_except_combo_jmp.py', 'd7_opcodes.py',
+                 'd7_opcodes_bounds.py', 'd7_opcodes_frames.py', 'd7_opcodes_except.py', 'd7_opcodes_case.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

@@ -10,6 +10,8 @@ stored in the experiment as its frozen inputs. Claim, build, freeze and ledger f
 Companion units of imported-data cells (GC<key>) are written too; their cells are bound only by
 the build.py of round 30 or later (float constants from round 31), so use BASE_ROUND >= 31.
 TOOLCHAIN=delphi71 makes the round compile, and install its layer, with the Delphi 7.1 Update set (toolchain71.py).
+The build gets the rules-wave branches of 2026-11-30 (tools/d7_lifter/rules_wave.py: new bounds/link profiles, the
+d7-data-refs-v1 binder, threadvar witnesses in the program file); RULES_WAVE=0 packages without them.
 """
 import json, os, re, sys
 from pathlib import Path
@@ -37,8 +39,12 @@ if _asm:
     print('pack: BASM unit(s) ' + ', '.join(_asm))
 _profiles = {g.get('profile') for g in items}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from installed_profiles import installed as _installed, extensions as _extensions
-_uninstallable = sorted(p for p in _profiles - {None} if p not in _installed() | set(_extensions()) and p not in ('d7-large-body-bounds-v1', 'd7-large-body-cmc-bounds-v1', 'd7-large-body-btr-bounds-v1'))
+from installed_profiles import installed as _installed, extensions as _extensions, BOUNDS_ONLY as _BOUNDS_ONLY
+import rules_wave
+_RULES = os.environ.get('RULES_WAVE', '1') == '1'
+# bounds-only profiles (large-body walks; the rules wave's condjump/seh/plain-imm/opcodes walks) are ordinary rows
+_bounds_only = ('d7-large-body-bounds-v1', 'd7-large-body-cmc-bounds-v1', 'd7-large-body-btr-bounds-v1') + (_BOUNDS_ONLY if _RULES else ())
+_uninstallable = sorted(p for p in _profiles - {None} if p not in _installed() | set(_extensions()) and p not in _bounds_only)
 if _uninstallable:
     # the whole-image installer has no replay for these: the round would fail late in the full EXE build
     raise SystemExit('pack: no installed replay for proof profile(s) ' + ', '.join(_uninstallable) + ' (see installed_profiles.py)')
@@ -74,9 +80,14 @@ keeps = [f"@{g['unit']}.{g['keep'][1:]}" for g in items]
 # a class tested only by `is` keeps its VMT (the linker would otherwise resolve it to PtrToNil);
 # its vmtSelfPtr is bound to the native one by build.py's vmt_bindings (round 34 or later)
 keeps += [f"Pointer({g['unit']}.{c_})" for g in items for c_ in g.get('keep_classes', [])]
-dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + g['unit'] for g in items) + ';\n' + \
-      f'var Keep: array[0..{len(keeps) - 1}] of Pointer;\nbegin\n' + \
-      '\n'.join(f"  Keep[{i}] := {k_};" for i, k_ in enumerate(keeps)) + '\nend.\n'
+# rules wave (d7-threadvar-tls-v1): one witness `TlsWitness<j>[0] := @Unit.Var;` per bound threadvar names its compiled
+# TLS offset; harness lines like Keep[], the declaring units appended to uses (already linked before the program)
+_wuses, _wdecl, _wbody = rules_wave.dpr_witness(items, targets) if _RULES else ([], '', '')
+dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + u_ for u_ in [g['unit'] for g in items] + _wuses) + ';\n' + \
+      f'var Keep: array[0..{len(keeps) - 1}] of Pointer;\n' + (_wdecl + '\n' if _wdecl else '') + 'begin\n' + \
+      '\n'.join(f"  Keep[{i}] := {k_};" for i, k_ in enumerate(keeps)) + '\n' + (_wbody + '\n' if _wbody else '') + 'end.\n'
+if _wdecl:
+    print('pack: threadvar witnesses', _wdecl.count('TlsWitness'))
 (U / f'{name}.dpr').write_bytes(dpr.encode())
 (U / 'README.md').write_bytes((ROOT / 'decomp/recovered/pascal-game-template-bodies-8-20261123/README.md').read_bytes()
                               .replace(b'round 8', f'round {rnd}'.encode()).replace(b'bodies-8-20261123', f'bodies-{rnd}-{DATE}'.encode()))
@@ -175,6 +186,11 @@ def handler_gaps(''', 1)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
     print('pack: index-merge-v1 rows', sum(1 for s_ in sel if s_.get('merges')))
+if _RULES:
+    # rules wave of 2026-11-30 (owner-approved prover rules): every new bounds/link profile branch and binder of probe.py
+    b = rules_wave.patch_build(b)
+    (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+    print('pack: rules wave 2026-11-30')
 if os.environ.get('REVISION') == '1':
     # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
     # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers

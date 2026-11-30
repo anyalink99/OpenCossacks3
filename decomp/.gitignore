@@ -38,3 +38,6 @@ __pycache__/
 !experiments/grown-leaf/cossacks.grown-demo.exe
 !experiments/graph-mod/cossacks.graph.exe
 !experiments/graph-mod/pe_leaf_worker.exe
+# Test fixture of d7_data_refs (a probe library and its MAP, 2026-11-30).
+!toolchain/c3/fixtures/d7_data_refs/*.dll
+!toolchain/c3/fixtures/d7_data_refs/*.map

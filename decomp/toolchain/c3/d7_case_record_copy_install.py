@@ -10,6 +10,15 @@ only the three copy encodings admitted), and likewise for d7-guarded-dense-case-
 profile with `cmc` also admitted), and likewise for d7-guarded-two-level-case-v1 (d7_case_byte_link: two-level
 byte/jump tables and bts/btr). Layers with such rows must hold only rows of this profile, MAP-owned; every
 other layer is installed by the unchanged chain.
+
+Rules wave of 2026-11-30 (owner-approved prover rules): the same dedicated-layer extension for each new link profile,
+with that profile's own replay: BASM inline data (d7_basm_condjump_data, and with loop* d7_basm_inline_data_loop),
+BASM jump tables / computed jumps (d7_basm_indirect_link, and with external conditional jumps
+d7_basm_indirect_condjump), threadvar accesses (d7_tls_link, both profiles; with inline data d7_tls_inline_data),
+alignment filler between BASM chunks (d7_plain_imm_align_pad), the exception-frame combo constructs (d7_except_combo,
+d7_except_combo_jmp) and the d7_opcodes instructions in exception frames and case bodies (d7_opcodes_except,
+d7_opcodes_case). The bounds-only profiles of the wave (condjump, seh, plain-imm, basm/frames opcodes) and the
+d7-data-refs-v1 binder produce ordinary link proofs that the unchanged chain replays.
 """
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
@@ -21,6 +30,17 @@ import d7_case_byte_link_v2
 import d7_case_finally_link
 import d7_except_procvar_link
 import d7_except_dead_tail_link
+import d7_basm_condjump_data
+import d7_basm_inline_data_loop
+import d7_basm_indirect_link
+import d7_basm_indirect_condjump
+import d7_tls_link
+import d7_tls_inline_data
+import d7_plain_imm_align_pad
+import d7_except_combo
+import d7_except_combo_jmp
+import d7_opcodes_except
+import d7_opcodes_case
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -48,15 +68,35 @@ _extend_exprocvar = specialize(switch_installer.extend_builder, PROFILE=d7_excep
 # and for exception frames with the compiler's unreachable DoneExcept / post-table jmp tails (d7_except_dead_tail_link)
 _extend_exdead = specialize(switch_installer.extend_builder, PROFILE=d7_except_dead_tail_link.PROFILE,
                             replay=d7_except_dead_tail_link.replay)
+# rules wave 2026-11-30: one dedicated-layer extension per new link profile, each with that profile's own replay
+_RULES_WAVE = (
+    (d7_basm_condjump_data.PROFILE, d7_basm_condjump_data.replay),          # BASM inline data
+    (d7_basm_inline_data_loop.PROFILE, d7_basm_inline_data_loop.replay),    # BASM inline data with loop*
+    (d7_basm_indirect_link.PROFILE, d7_basm_indirect_link.replay),          # BASM jump tables / computed jumps
+    (d7_basm_indirect_condjump.PROFILE, d7_basm_indirect_condjump.replay),  # the same with external conditional jumps
+    (d7_tls_link.PROFILE, d7_tls_link.replay),                              # threadvar accesses
+    (d7_tls_link.EXCEPT_PROFILE, d7_tls_link.replay),                       # threadvar accesses in exception frames
+    (d7_tls_inline_data.PROFILE, d7_tls_inline_data.replay),                # threadvar accesses in BASM inline data
+    (d7_plain_imm_align_pad.PROFILE, d7_plain_imm_align_pad.replay),        # alignment filler between BASM chunks
+    (d7_except_combo.PROFILE, d7_except_combo.replay),                      # exception-frame combo constructs
+    (d7_except_combo_jmp.PROFILE, d7_except_combo_jmp.replay),              # the same with the dead jmp after a jmp
+    (d7_opcodes_except.PROFILE, d7_opcodes_except.replay),                  # d7_opcodes instructions in exception frames
+    (d7_opcodes_case.PROFILE, d7_opcodes_case.replay),                      # d7_opcodes instructions in case bodies
+)
+_extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,
             d7_case_byte_link.PROFILE, d7_case_byte_link_v2.PROFILE, d7_case_finally_link.PROFILE,
-            d7_except_procvar_link.PROFILE, d7_except_dead_tail_link.PROFILE)
+            d7_except_procvar_link.PROFILE, d7_except_dead_tail_link.PROFILE) + tuple(k for k, _ in _RULES_WAVE)
+assert len(set(PROFILES)) == len(PROFILES)
 
 
 def extend_builder(builder, compile_fn):
     chain = _extend_cmc(_extend(previous.extend_builder(builder, compile_fn), compile_fn), compile_fn)
     chain = _extend_two2(_extend_two(_extend_thunk(_extend_near(chain, compile_fn), compile_fn), compile_fn), compile_fn)
-    return _extend_exdead(_extend_exprocvar(_extend_casefin(chain, compile_fn), compile_fn), compile_fn)
+    chain = _extend_exdead(_extend_exprocvar(_extend_casefin(chain, compile_fn), compile_fn), compile_fn)
+    for extend in _extend_rules:
+        chain = extend(chain, compile_fn)
+    return chain
 
 
 mixed_main = specialize(previous.mixed_main, extend_builder=extend_builder)
