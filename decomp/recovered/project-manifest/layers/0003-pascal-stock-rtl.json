@@ -9,49 +9,6 @@
   "entry_point": "LibraryProbe.dpr",
   "functions": [
     {
-      "baseline_sha256": "b169866bddc8a8a395b5d6f812f04ba1bec1f12dfaea9a016594897a7524d2a8",
-      "file_offset": 65348,
-      "instructions": 4,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "b169866bddc8a8a395b5d6f812f04ba1bec1f12dfaea9a016594897a7524d2a8",
-        "compiled_va": 4234776,
-        "instruction_sizes": [
-          2,
-          2,
-          5,
-          1
-        ],
-        "native_sha256": "b169866bddc8a8a395b5d6f812f04ba1bec1f12dfaea9a016594897a7524d2a8",
-        "native_va": 4262724,
-        "patches": [
-          {
-            "access_width": 0,
-            "compiled_target": 4234785,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "05",
-            "native_target": 4262733,
-            "offset": 3,
-            "relative": true,
-            "width": 1
-          }
-        ],
-        "schema": 1,
-        "size": 10
-      },
-      "map_symbol": "SysUtils.ConvertAddr",
-      "name": "SysUtils.ConvertAddr",
-      "origin": "stock_dcu",
-      "size": 10,
-      "unit": "SysUtils",
-      "va": 4262724
-    },
-    {
       "baseline_sha256": "c0e347999697a700123772c3628a4cc08e512ff70f4f0addc73f64be0af80e1a",
       "file_offset": 129924,
       "instructions": 5,

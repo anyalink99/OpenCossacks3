@@ -1,0 +1,160 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 10,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "85c074052d00100000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b169866bddc8a8a395b5d6f812f04ba1bec1f12dfaea9a016594897a7524d2a8",
+      "compiled_va": 4227604,
+      "graph": {
+        "MAP_upper": 4227616,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227613,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 10
+      },
+      "idr_name": "sysutils.ConvertAddr",
+      "indexed_bytes": 10,
+      "instruction_sizes": [
+        2,
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "GB00410B44_IDX3.ConvertAddr",
+      "name": "ConvertAddr",
+      "native": "85c074052d00100000c3",
+      "native_chunks": [
+        {
+          "end": 4262734,
+          "start": 4262724
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4262734,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4262733,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 10
+      },
+      "native_sha256": "b169866bddc8a8a395b5d6f812f04ba1bec1f12dfaea9a016594897a7524d2a8",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4227613,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 4262733,
+          "offset": 3,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 10,
+      "status": "full_pascal_exact",
+      "symbol": "GB00410B44_IDX3.ConvertAddr",
+      "va": 4262724
+    }
+  ],
+  "indexed_bytes": 10,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-306-20261123",
+  "native_boundaries": [],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-306-20261123/GB00410B44_IDX3.pas": "5ddd86fe4c9f8b1ecef01638eb090f38190a30a1a3a9824c9cf92bf5f370bfc2",
+    "pascal-game-template-bodies-306-20261123/GameTemplateBodies306.dpr": "89ed1fdd664ed36044e8a09d47c1e268d8f74505d9e30d7acdff931b4be7aeb2"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
