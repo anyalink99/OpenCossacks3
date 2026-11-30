@@ -109,4 +109,50 @@ if os.environ.get('TOOLCHAIN', 'delphi70') == 'delphi71':
     print('pack: Delphi 7.1 Update toolchain')
 elif os.environ.get('TOOLCHAIN', 'delphi70') != 'delphi70':
     raise SystemExit('pack: TOOLCHAIN must be delphi70 or delphi71')
+if os.environ.get('REVISION') == '1':
+    # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
+    # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers
+    project = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
+    owner = {}
+    for layer in project['pascal_layers']:
+        for row in layer.get('functions', []):
+            owner.setdefault(row['va'], []).append((layer, row))
+    for item in sel:
+        found = owner.get(item['va'], [])
+        if len(found) != 1 or found[0][0].get('origin') != 'recovered_pascal' or found[0][1]['size'] != item['size']:
+            raise SystemExit(f'pack: {item["va"]:08X} is not one accepted recovered_pascal row of the same size')
+        layer = found[0][0]
+        if all(r['va'] in {s['va'] for s in sel} for r in layer['functions']):
+            raise SystemExit(f'pack: revising {item["va"]:08X} would empty layer {layer.get("module")}')
+        item['revises'] = layer['module']
+    (E / 'selection.json').write_bytes(enc(sel))
+    def one(text, old, new):
+        if text.count(old) != 1:
+            raise SystemExit('pack: base verify.py has no single ' + repr(old.strip()[:60]))
+        return text.replace(old, new)
+    v = one(v, "PROOF = '", "REVISES = {(x['revises'], x['va']) for x in build.read('selection.json')}  # source revision v1\nPROOF = '")
+    v = one(v, "            for q in layer.get('functions', []):\n                assert not overlaps(",
+            "            for q in layer.get('functions', []):\n"
+            "                if layer.get('origin') == 'recovered_pascal' and (layer.get('module'), q['va']) in REVISES:\n"
+            "                    continue  # the accepted row this round revises (dropped from its layer at install)\n"
+            "                assert not overlaps(")
+    v = one(v, "        if q['va'] in vas:\n            assert all(s == PROOF",
+            "        if q['va'] in {va for _, va in REVISES}:\n"
+            "            assert all(any(a <= lo and hi <= b for a, b in spans) for lo, hi in q['ranges']), hex(q['va'])\n"
+            "        elif q['va'] in vas:\n            assert all(s == PROOF")
+    v = one(v, "    layer.pop('unit_directories', None)\n",
+            "    layer.pop('unit_directories', None)\n"
+            "    layer['source_revision'] = dict(schema=1, retires=[dict(module=k, va=va) for k, va in sorted(REVISES, key=lambda x: x[1])])\n")
+    v = one(v, "        assert not old\n        m['pascal_layers'].append(layer)\n",
+            "        assert not old\n"
+            "        for q in m['pascal_layers']:\n"
+            "            if q.get('origin') == 'recovered_pascal' and q.get('module') != build.MODULE:\n"
+            "                q['functions'] = [r for r in q['functions'] if (q.get('module'), r['va']) not in REVISES]\n"
+            "        m['pascal_layers'].append(layer)\n")
+    v = one(v, "    else:\n        assert old == [json.loads(ENC(layer))]\n",
+            "    else:\n"
+            "        assert not any((q.get('module'), r['va']) in REVISES for q in m['pascal_layers'] for r in q.get('functions', []) if q.get('module') != build.MODULE)\n"
+            "        assert old == [json.loads(ENC(layer))]\n")
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    print('pack: source revision of', len(sel), 'accepted bodies')
 print(count, size, len(targets))
