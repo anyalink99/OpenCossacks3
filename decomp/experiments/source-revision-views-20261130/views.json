@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "meaning": "Storage adapters and data verifiers of the guarded inventory chain frozen before the source revisions. Each group sees the manifest with the recorded revisions from first_revision onwards undone (tools/recovery_source_revision_history.py). An adapter outside every group sees the current manifest, and only while the record holds exactly recorded_revisions revisions.",
- "recorded_revisions": 5,
+ "recorded_revisions": 6,
  "groups": [
   {
    "first_revision": 0,
@@ -131,6 +131,16 @@
     "vmt-method-slots-8-20261128",
     "vmt-method-slots-9-20261129",
     "winsock-export-pchars-20261126"
+   ]
+  },
+  {
+   "first_revision": 5,
+   "first_layer": "game-template-bodies-290-20261123",
+   "basis": "registered in the inventory chain at d4c172a58 (data batches of 2026-11-30), after revision round 260 and before revision round 290",
+   "adapters": [
+    "dynamic-method-pointers-20261130",
+    "pe-linker-structures-20261130",
+    "property-accessor-pointers-20261130"
    ]
   }
  ]
