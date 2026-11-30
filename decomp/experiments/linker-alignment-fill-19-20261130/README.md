@@ -1,0 +1,2 @@
+# Alignment between declared items (batch 19)
+151 gaps contribute 277 bytes beside the bodies and data installed after batch 18 (rounds 247-294, the 2026-11-30 data batches and the literal/ANSI/VMT batches of this wave): the following item is an installed body or a string field of the manifest. The rule, producer and checks are those of batch 6. Run replay.py on this layer's materialized manifest; run verify.py INVENTORY_DIR on the final physical inventory.
