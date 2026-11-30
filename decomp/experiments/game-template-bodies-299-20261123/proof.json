@@ -1,0 +1,143 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 27,
+  "functions": [
+    {
+      "bounds": "d7-frames-cmc-v1",
+      "code": "833d6856400000740f80fa01f51bd25250ff1568564000c333c0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "70d0119dcefe3fc2e25d6702505c97a846c58e51038e45412d213ea6075686d3",
+      "compiled_va": 4207816,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-cmc-v1",
+        "size": 27
+      },
+      "idr_name": "Controls.Win32NLSEnableIME",
+      "indexed_bytes": 27,
+      "instruction_sizes": [
+        7,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        6,
+        1,
+        2,
+        1
+      ],
+      "map_symbol": "GB00496FAC_V2.Win32NLSEnableIME",
+      "name": "Win32NLSEnableIME",
+      "native": "833dc400900000740f80fa01f51bd25250ff15c4009000c333c0c3",
+      "native_chunks": [
+        {
+          "end": 4812743,
+          "start": 4812716
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-cmc-v1",
+        "size": 27
+      },
+      "native_sha256": "6066a54d55d37a7c1ed2198915148fb6b7fe049a5f5db7c9f39b25e39dc868bf",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4216424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "c4009000",
+          "native_target": 9437380,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207840,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4812740,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4216424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "c4009000",
+          "native_target": 9437380,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 27,
+      "status": "full_pascal_exact",
+      "symbol": "GB00496FAC_V2.Win32NLSEnableIME",
+      "va": 4812716
+    }
+  ],
+  "indexed_bytes": 27,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-299-20261123",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9437380,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GB00496FAC_V2.dep_009000C4"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-299-20261123/GB00496FAC_V2.pas": "3ee43941e0da1d3e807ed1be06aadc521e2607f2764bd4e4bd5122f8c9c29bb0",
+    "pascal-game-template-bodies-299-20261123/GameTemplateBodies299.dpr": "ec0d2d40b58d1881e6dc372484faafd802863418e95063b41ab74bd35be68a45"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
