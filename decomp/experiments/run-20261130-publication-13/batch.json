@@ -1,0 +1,278 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261130-publication-13/check_data.py"
+  ],
+  "data_overlays": [
+    "pe-linker-structures-20261130",
+    "property-accessor-pointers-20261130",
+    "dynamic-method-pointers-20261130",
+    "class-metadata-witness-20261130",
+    "initialized-globals-20261130",
+    "pascal-operand-relocations-18-20261130",
+    "vmt-method-slots-11-20261130",
+    "installed-ansi-literals-14-20261130",
+    "linker-alignment-fill-19-20261130",
+    "linker-alignment-fill-20-20261130",
+    "data-alignment-zero-fill-2-20261130",
+    "class-metadata-witness-2-20261130",
+    "literal-pool-zero-fill-20261130",
+    "linker-alignment-fill-typed-20261130",
+    "class-typeinfo-counts-20261130",
+    "method-typeinfo-tails-20261130",
+    "anonymous-dynarray-typeinfo-20261130",
+    "compiled-typeinfo-tails-20261130",
+    "compiled-data-values-20261130",
+    "compiled-literal-operands-20261130",
+    "initialized-globals-2-20261130",
+    "compiled-string-literals-20261130",
+    "owned-field-relocations-2-20261130",
+    "relocation-block-layout-20261130"
+  ],
+  "dcc_checks": [],
+  "layer_checks": {
+    "pe-linker-structures-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "property-accessor-pointers-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "dynamic-method-pointers-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "initialized-globals-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "pascal-operand-relocations-18-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-11-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "installed-ansi-literals-14-20261130": [
+      [
+        "compile_literals.py"
+      ],
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-19-20261130": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-20-20261130": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "data-alignment-zero-fill-2-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-2-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "literal-pool-zero-fill-20261130": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-20261130": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "class-typeinfo-counts-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "method-typeinfo-tails-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "anonymous-dynarray-typeinfo-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-data-values-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-operands-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "initialized-globals-2-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-string-literals-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-2-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-20261130": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "ledger_at_freeze": [
+    "initialized-globals-20261130"
+  ],
+  "rounds": [
+    "game-template-bodies-247-20261123",
+    "game-template-bodies-248-20261123",
+    "game-template-bodies-249-20261123",
+    "game-template-bodies-250-20261123",
+    "game-template-bodies-251-20261123",
+    "game-template-bodies-252-20261123",
+    "game-template-bodies-253-20261123",
+    "game-template-bodies-254-20261123",
+    "game-template-bodies-255-20261123",
+    "game-template-bodies-256-20261123",
+    "game-template-bodies-257-20261123",
+    "game-template-bodies-258-20261123",
+    "game-template-bodies-259-20261123",
+    "game-template-bodies-260-20261123",
+    "game-template-bodies-261-20261123",
+    "game-template-bodies-262-20261123",
+    "game-template-bodies-263-20261123",
+    "game-template-bodies-264-20261123",
+    "game-template-bodies-265-20261123",
+    "game-template-bodies-266-20261123",
+    "game-template-bodies-267-20261123",
+    "game-template-bodies-268-20261123",
+    "game-template-bodies-269-20261123",
+    "game-template-bodies-270-20261123",
+    "game-template-bodies-271-20261123",
+    "game-template-bodies-272-20261123",
+    "game-template-bodies-273-20261123",
+    "game-template-bodies-274-20261123",
+    "game-template-bodies-275-20261123",
+    "game-template-bodies-276-20261123",
+    "game-template-bodies-277-20261123",
+    "game-template-bodies-278-20261123",
+    "game-template-bodies-279-20261123",
+    "game-template-bodies-280-20261123",
+    "game-template-bodies-281-20261123",
+    "game-template-bodies-282-20261123",
+    "game-template-bodies-283-20261123",
+    "game-template-bodies-284-20261123",
+    "game-template-bodies-285-20261123",
+    "game-template-bodies-286-20261123",
+    "game-template-bodies-287-20261123",
+    "game-template-bodies-288-20261123",
+    "game-template-bodies-289-20261123",
+    "game-template-bodies-290-20261123",
+    "game-template-bodies-291-20261123",
+    "game-template-bodies-292-20261123",
+    "game-template-bodies-293-20261123",
+    "game-template-bodies-294-20261123",
+    "game-template-bodies-295-20261123",
+    "game-template-bodies-296-20261123",
+    "game-template-bodies-297-20261123",
+    "game-template-bodies-298-20261123",
+    "game-template-bodies-299-20261123",
+    "game-template-bodies-300-20261123",
+    "game-template-bodies-301-20261123",
+    "game-template-bodies-302-20261123",
+    "game-template-bodies-303-20261123",
+    "game-template-bodies-304-20261123",
+    "game-template-bodies-305-20261123",
+    "game-template-bodies-306-20261123",
+    "game-template-bodies-307-20261123",
+    "game-template-bodies-308-20261123",
+    "game-template-bodies-309-20261123",
+    "game-template-bodies-310-20261123",
+    "game-template-bodies-311-20261123",
+    "game-template-bodies-312-20261123",
+    "game-template-bodies-313-20261123",
+    "game-template-bodies-314-20261123",
+    "game-template-bodies-315-20261123",
+    "game-template-bodies-316-20261123",
+    "game-template-bodies-317-20261123",
+    "game-template-bodies-318-20261123",
+    "game-template-bodies-319-20261123",
+    "game-template-bodies-320-20261123",
+    "game-template-bodies-321-20261123",
+    "game-template-bodies-322-20261123",
+    "game-template-bodies-323-20261123",
+    "game-template-bodies-324-20261123",
+    "game-template-bodies-325-20261123",
+    "game-template-bodies-326-20261123",
+    "game-template-bodies-SteamAPP-20261130"
+  ],
+  "source_revisions": [
+    "game-template-bodies-248-20261123",
+    "game-template-bodies-249-20261123",
+    "game-template-bodies-250-20261123",
+    "game-template-bodies-258-20261123",
+    "game-template-bodies-260-20261123",
+    "game-template-bodies-290-20261123",
+    "game-template-bodies-SteamAPP-20261130"
+  ],
+  "dcu_retirements": [
+    "game-template-bodies-301-20261123",
+    "game-template-bodies-302-20261123",
+    "game-template-bodies-304-20261123",
+    "game-template-bodies-306-20261123"
+  ],
+  "fresh_verifiers": 81,
+  "source_bytes": 5566783
+}
