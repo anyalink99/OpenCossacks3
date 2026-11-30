@@ -1,0 +1,11 @@
+{
+ "type_change": "refused: Unit declarations differ from the selection (names/types)",
+ "dropped_line": "  G008F2000: Integer = 0;",
+ "dropped_decl": "refused: Unit declarations differ from the selection (names/types)",
+ "retarget_line": "  G008FB9EC: Pointer = @G008F4AD4;",
+ "pointer_retarget": "refused: G008FB9EC+0: cell does not hold @G008F4AD4",
+ "double_edit_changed": [
+  "G008F206C"
+ ],
+ "double_edit_bytes": "000000000000e03f"
+}

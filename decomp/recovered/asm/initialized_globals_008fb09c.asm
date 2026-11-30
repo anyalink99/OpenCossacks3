@@ -1,0 +1,94 @@
+bits 32
+; G008FB09C: array[0..14] of Integer = (34836, 34029, 34030, 34029, 34030, 34025, 34026, 34027, 34028, 6402, 33189, 331  (InitializedGlobals.pas)
+    dd 34836
+    dd 34029
+    dd 34030
+    dd 34029
+    dd 34030
+    dd 34025
+    dd 34026
+    dd 34027
+    dd 34028
+    dd 6402
+    dd 33189
+    dd 33190
+    dd 34029
+    dd 0
+    dd 0
+; G008FB0D8: Integer = 0  (InitializedGlobals.pas)
+    dd 0
+; G008FB0DC: array[0..27] of Integer = (3008, 3456, 3042, 2903, 2884, 2929, 3024, 2912, 2896, 2848, 2852, 3057, 3058, 2  (InitializedGlobals.pas)
+    dd 3008
+    dd 3456
+    dd 3042
+    dd 2903
+    dd 2884
+    dd 2929
+    dd 3024
+    dd 2912
+    dd 2896
+    dd 2848
+    dd 2852
+    dd 3057
+    dd 3058
+    dd 2977
+    dd 2832
+    dd 2881
+    dd 2882
+    dd 3089
+    dd 2960
+    dd 3552
+    dd 3553
+    dd 34067
+    dd 34037
+    dd 12288
+    dd 10753
+    dd 10754
+    dd 32823
+    dd 34383
+; G008FB14C: array[0..15] of Integer = (5376, 5377, 5378, 5379, 5380, 5381, 5382, 5383, 5384, 5385, 5386, 5387, 5388, 5  (InitializedGlobals.pas)
+    dd 5376
+    dd 5377
+    dd 5378
+    dd 5379
+    dd 5380
+    dd 5381
+    dd 5382
+    dd 5383
+    dd 5384
+    dd 5385
+    dd 5386
+    dd 5387
+    dd 5388
+    dd 5389
+    dd 5390
+    dd 5391
+; G008FB18C: array[0..7] of Integer = (512, 519, 513, 515, 514, 516, 517, 518)  (InitializedGlobals.pas)
+    dd 512
+    dd 519
+    dd 513
+    dd 515
+    dd 514
+    dd 516
+    dd 517
+    dd 518
+; G008FB1AC: array[0..14] of Integer = (0, 1, 768, 769, 774, 775, 770, 771, 772, 773, 32769, 32770, 32771, 32772, 776)  (InitializedGlobals.pas)
+    dd 0
+    dd 1
+    dd 768
+    dd 769
+    dd 774
+    dd 775
+    dd 770
+    dd 771
+    dd 772
+    dd 773
+    dd 32769
+    dd 32770
+    dd 32771
+    dd 32772
+    dd 776
+; G008FB1E8: array[0..2] of Integer = (1028, 1029, 1032)  (InitializedGlobals.pas)
+    dd 1028
+    dd 1029
+    dd 1032
