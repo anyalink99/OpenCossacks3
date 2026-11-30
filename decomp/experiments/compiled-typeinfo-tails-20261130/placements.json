@@ -1,0 +1,884 @@
+{
+ "VMT:TComboBoxExEnumerator": {
+  "cell": 4585180,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TComponent": {
+  "cell": 4338676,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TDockTree": {
+  "cell": 4752624,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TGraphic": {
+  "cell": 4392136,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:THelpManager": {
+  "cell": 4436804,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TMultiReadExclusiveWriteSynchronizer": {
+  "cell": 4242392,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TOleServer": {
+  "cell": 9333724,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TPicture": {
+  "cell": 4392476,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TServerEventDispatch": {
+  "cell": 9333544,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TStreamAdapter": {
+  "cell": 4337624,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TSynWordWrapPlugin": {
+  "cell": 9080100,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TTntAction": {
+  "cell": 9273132,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TTntCustomComboBox": {
+  "cell": 9283100,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TTntCustomListBox": {
+  "cell": 9286676,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TTntHintAction": {
+  "cell": 9305688,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TTntSpeedButton": {
+  "cell": 9328744,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TWinHelpViewer": {
+  "cell": 4646152,
+  "via": [
+   "name"
+  ]
+ },
+ "addr@00412944": {
+  "cell": 4270404,
+  "via": [
+   "patch",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMultiReadExclusiveWriteSynchronizer.Destroy",
+   4249048
+  ]
+ },
+ "addr@004129f0": {
+  "cell": 4270576,
+  "via": [
+   "entry",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMultiReadExclusiveWriteSynchronizer.EndWrite",
+   4249204
+  ]
+ },
+ "addr@00412ab0": {
+  "cell": 4270768,
+  "via": [
+   "entry",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMultiReadExclusiveWriteSynchronizer.EndRead",
+   4249392
+  ]
+ },
+ "addr@0042ebc4": {
+  "cell": 4385732,
+  "via": [
+   "entry",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TComponent._Release",
+   4332640
+  ]
+ },
+ "addr@00435194": {
+  "cell": 4411796,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TPicture.LoadFromStream",
+   4359152
+  ]
+ },
+ "addr@004351ac": {
+  "cell": 4411820,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TPicture.SaveToStream",
+   4359176
+  ]
+ },
+ "addr@0043b950": {
+  "cell": 4438352,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.ShowHelp",
+   4347444
+  ]
+ },
+ "addr@0043bb64": {
+  "cell": 4438884,
+  "via": [
+   "patch",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.Hook",
+   4347976
+  ]
+ },
+ "addr@0043bc80": {
+  "cell": 4439168,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.ShowTopicHelp",
+   4348260
+  ]
+ },
+ "addr@0043bd7c": {
+  "cell": 4439420,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.AssignHelpSelector",
+   4348512
+  ]
+ },
+ "addr@0043bdd8": {
+  "cell": 4439512,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.Hook",
+   4348604
+  ]
+ },
+ "addr@0043be84": {
+  "cell": 4439684,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.GetHelpFile",
+   4348776
+  ]
+ },
+ "addr@0043be98": {
+  "cell": 4439704,
+  "via": [
+   "entry",
+   "pascal-fast-vcl-129#40780b41c06e",
+   "THelpManager.Release",
+   4348796
+  ]
+ },
+ "addr@004607dc": {
+  "cell": 4589532,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TComboBoxExEnumerator.Next",
+   4683124
+  ]
+ },
+ "addr@004608b4": {
+  "cell": 4589748,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TComboBoxExEnumerator.Reset",
+   4683340
+  ]
+ },
+ "addr@004608c8": {
+  "cell": 4589768,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TComboBoxExEnumerator.Skip",
+   4683360
+  ]
+ },
+ "addr@0046e62c": {
+  "cell": 4646444,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.GetHelpStrings",
+   4753148
+  ]
+ },
+ "addr@0046e640": {
+  "cell": 4646464,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.UnderstandsKeyword",
+   4753168
+  ]
+ },
+ "addr@0046e6b8": {
+  "cell": 4646584,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.GetHelpStrings",
+   4753288
+  ]
+ },
+ "addr@0046e760": {
+  "cell": 4646752,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.ShowTableOfContents",
+   4753456
+  ]
+ },
+ "addr@0046e7e8": {
+  "cell": 4646888,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.ShowHelp",
+   4753592
+  ]
+ },
+ "addr@0046e934": {
+  "cell": 4647220,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.RestartWinHelp",
+   4753924
+  ]
+ },
+ "addr@0046e950": {
+  "cell": 4647248,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.ShutDown",
+   4753952
+  ]
+ },
+ "addr@0046e980": {
+  "cell": 4647296,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.UnderstandsTopic",
+   4754000
+  ]
+ },
+ "addr@0046e9e8": {
+  "cell": 4647400,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.DisplayTopic",
+   4754104
+  ]
+ },
+ "addr@0046eafc": {
+  "cell": 4647676,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.UnderstandsContext",
+   4754380
+  ]
+ },
+ "addr@0046eb70": {
+  "cell": 4647792,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.DisplayHelpByContext",
+   4754496
+  ]
+ },
+ "addr@0046ec00": {
+  "cell": 4647936,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TWinHelpViewer.CallWinHelp",
+   4754640
+  ]
+ },
+ "addr@004949b0": {
+  "cell": 4802992,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TDockTree.Create",
+   4874424
+  ]
+ },
+ "addr@004949b4": {
+  "cell": 4802996,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TDockTree.Create",
+   4874428
+  ]
+ },
+ "addr@00494aa0": {
+  "cell": 4803232,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TDockTree.GetControlBounds",
+   4874664
+  ]
+ },
+ "addr@00496110": {
+  "cell": 4808976,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TDockTree.SetReplacingControl",
+   4880408
+  ]
+ },
+ "addr@008e6d0c": {
+  "cell": 9334028,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch.QueryInterface",
+   4989880
+  ]
+ },
+ "addr@008e6d70": {
+  "cell": 9334128,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch._AddRef",
+   4989980
+  ]
+ },
+ "addr@008e6d90": {
+  "cell": 9334160,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TOleServer.Destroy",
+   4990012
+  ]
+ },
+ "addr@008e6db0": {
+  "cell": 9334192,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch.GetTypeInfoCount",
+   4990044
+  ]
+ },
+ "addr@008e6dc0": {
+  "cell": 9334208,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch.GetTypeInfo",
+   4990060
+  ]
+ },
+ "addr@008e6dd4": {
+  "cell": 9334228,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch.GetIDsOfNames",
+   4990080
+  ]
+ },
+ "addr@008e6de0": {
+  "cell": 9334240,
+  "via": [
+   "entry",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch.Invoke",
+   4990092
+  ]
+ },
+ "addr@008e7210": {
+  "cell": 9335312,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch._AddRef",
+   4991164
+  ]
+ },
+ "addr@008e7220": {
+  "cell": 9335328,
+  "via": [
+   "patch",
+   "pascal-vcl-142#f97902be3489",
+   "TServerEventDispatch._Release",
+   4991180
+  ]
+ },
+ "tkChar:Char": {
+  "cell": 4198464,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:Exception": {
+  "cell": 4239228,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TBasicAction": {
+  "cell": 4339252,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TCanvas": {
+  "cell": 4391564,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TControl": {
+  "cell": 4748404,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TCustomListAction": {
+  "cell": 4500460,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TCustomTabControl": {
+  "cell": 4507380,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TCustomWinSocket": {
+  "cell": 5939740,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TDragDockObject": {
+  "cell": 4744476,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TDragObject": {
+  "cell": 4743804,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TIdSocketHandle": {
+  "cell": 5969292,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TMenuItem": {
+  "cell": 4718284,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TObject": {
+  "cell": 4198824,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TServerClientThread": {
+  "cell": 5940552,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TServerClientWinSocket": {
+  "cell": 5940020,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TStream": {
+  "cell": 4336480,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TStrings": {
+  "cell": 4336016,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TSynEditMark": {
+  "cell": 9085360,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TToolBar": {
+  "cell": 4521060,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TToolButton": {
+  "cell": 4518344,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TWinControl": {
+  "cell": 4750412,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:.1@004f3344": {
+  "cell": 5190468,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-131-20261123#e34d729d03fa",
+   "sub_004F44D8",
+   4277888
+  ]
+ },
+ "tkDynArray:.2@007d702c": {
+  "cell": 8220716,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-133-20261123#73398bf41964",
+   "sub_007D9A98",
+   4276272
+  ]
+ },
+ "tkDynArray:.6@0053e8d0": {
+  "cell": 5499088,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-165-20261123#28af9659ad58",
+   "sub_005406D8",
+   4277020
+  ]
+ },
+ "tkDynArray:TF4DynArray": {
+  "cell": 5588008,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TMultMaterialQuadDataArray": {
+  "cell": 8463080,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TU2DynArray": {
+  "cell": 5587964,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TVec12DynArray": {
+  "cell": 5588052,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TX3DArray": {
+  "cell": 8220748,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:Boolean": {
+  "cell": 4198400,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TCloseAction": {
+  "cell": 4660260,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TCustomDrawStage": {
+  "cell": 4511212,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TDragState": {
+  "cell": 4745180,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TErrorEvent": {
+  "cell": 5939032,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TIdStatus": {
+  "cell": 5967840,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TMapTexCoordMode": {
+  "cell": 4971852,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TMouseButton": {
+  "cell": 4745056,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TProgressStage": {
+  "cell": 4391728,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TScrollBarKind": {
+  "cell": 4655848,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TSynReplaceAction": {
+  "cell": 9082992,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:TTransientType": {
+  "cell": 9083724,
+  "via": [
+   "name"
+  ]
+ },
+ "tkFloat:Single": {
+  "cell": 4198648,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Byte": {
+  "cell": 4198556,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Integer": {
+  "cell": 4198532,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:TColor": {
+  "cell": 4389560,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:TCursor": {
+  "cell": 4743564,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:TSynEditorCommand": {
+  "cell": 9072128,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Word": {
+  "cell": 4198576,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInterface:ICustomHelpViewer": {
+  "cell": 4436020,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInterface:IDesignerNotify": {
+  "cell": 4338376,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInterface:IExtendedHelpViewer": {
+  "cell": 4436080,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInterface:IInterface": {
+  "cell": 4198856,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInterface:IShellFolder": {
+  "cell": 4447572,
+  "via": [
+   "name"
+  ]
+ },
+ "tkLString:String": {
+  "cell": 4198680,
+  "via": [
+   "name"
+  ]
+ },
+ "tkLString:TFileName": {
+  "cell": 4239076,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TBitmap3DS": {
+  "cell": 5535572,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:THintInfo": {
+  "cell": 4665624,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TMapSet3DS": {
+  "cell": 5535604,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TOFNotifyEx": {
+  "cell": 4448760,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TRMapSet3DS": {
+  "cell": 5535644,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TCustomDrawState": {
+  "cell": 4511436,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TGridDrawState": {
+  "cell": 6191800,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TOwnerDrawState": {
+  "cell": 4227240,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TShiftState": {
+  "cell": 4332876,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TSynStatusChanges": {
+  "cell": 9084980,
+  "via": [
+   "name"
+  ]
+ },
+ "tkSet:TTBCustomDrawFlags": {
+  "cell": 4519692,
+  "via": [
+   "name"
+  ]
+ },
+ "tkWString:WideString": {
+  "cell": 4198692,
+  "via": [
+   "name"
+  ]
+ }
+}
