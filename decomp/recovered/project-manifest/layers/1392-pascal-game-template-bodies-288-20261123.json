@@ -1,0 +1,475 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi71/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "6d2fdf4910777983707d5bf4caeafd03dbacdfecd2a14ba0d58923144a7246e9",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63.json",
+    "sha256": "e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63"
+  },
+  "entry_point": "GameTemplateBodies288.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "f826934133e3a33df08ddb3e8a9eb5461ebdc6437f8c5c897766ac043e954ab0",
+      "file_offset": 9092,
+      "indexed_bytes": 32,
+      "instructions": 9,
+      "link_proof": {
+        "cfg_profile": "d7-threadvar-tls-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8d8d3306082245ed3adba93d552a3ca6b0391e3c0d238720d232ed5ad84dcfb3",
+        "compiled_va": 4208656,
+        "instruction_sizes": [
+          5,
+          7,
+          2,
+          5,
+          6,
+          3,
+          1,
+          2,
+          1
+        ],
+        "native_sha256": "f826934133e3a33df08ddb3e8a9eb5461ebdc6437f8c5c897766ac043e954ab0",
+        "native_va": 4206468,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c34d0000",
+            "native_target": 4226380,
+            "offset": 1,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208685,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4206497,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b54d0000",
+            "native_target": 4226380,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 32,
+        "tls_normalized_sha256": "81f0f03a57d758fe45f353f999ad39e92aa5d94e53d432f935bdac4f3c195aa3",
+        "tls_runtime": {
+          "compiled": [
+            4208452
+          ],
+          "native": 4226380
+        },
+        "tls_sites": [
+          {
+            "call": 0,
+            "compiled_tls_offset": 8,
+            "instruction": 5,
+            "native_tls_offset": 0,
+            "native_va": 9490432,
+            "offset": 7,
+            "symbol": "GB00402F84_U71.RaiseListPtr"
+          },
+          {
+            "call": 14,
+            "compiled_tls_offset": 8,
+            "instruction": 19,
+            "native_tls_offset": 0,
+            "native_va": 9490432,
+            "offset": 21,
+            "symbol": "GB00402F84_U71.RaiseListPtr"
+          }
+        ],
+        "tls_witness": [
+          {
+            "compiled_tls_offset": 8,
+            "slot_va": 4216448,
+            "symbol": "GB00402F84_U71.RaiseListPtr",
+            "witness_va": 4209184
+          }
+        ]
+      },
+      "map_symbol": "GB00402F84_U71.ExceptObject",
+      "name": "ExceptObject",
+      "size": 32,
+      "unit": "GB00402F84_U71",
+      "va": 4206468
+    },
+    {
+      "baseline_sha256": "85f6d3f08ff20090be6f4f00de14d65a276d7a296a73bc5995258b2ba4eced30",
+      "file_offset": 9124,
+      "indexed_bytes": 44,
+      "instructions": 14,
+      "link_proof": {
+        "cfg_profile": "d7-threadvar-tls-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2ddbc3db5226fa8a3e29106203bddff0bf08b84df5b82951205db8b8089e3e08",
+        "compiled_va": 4208744,
+        "instruction_sizes": [
+          1,
+          5,
+          7,
+          2,
+          5,
+          6,
+          3,
+          3,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "85f6d3f08ff20090be6f4f00de14d65a276d7a296a73bc5995258b2ba4eced30",
+        "native_va": 4206500,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a24d0000",
+            "native_target": 4226380,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208778,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13",
+            "native_target": 4206534,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "944d0000",
+            "native_target": 4226380,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208783,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4206539,
+            "offset": 33,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 44,
+        "tls_normalized_sha256": "930963b26902b287a7501091bcc9c8778f18cd229bb21e9ab4f6cc5f9cc7b045",
+        "tls_runtime": {
+          "compiled": [
+            4208452
+          ],
+          "native": 4226380
+        },
+        "tls_sites": [
+          {
+            "call": 1,
+            "compiled_tls_offset": 12,
+            "instruction": 6,
+            "native_tls_offset": 0,
+            "native_va": 9490432,
+            "offset": 8,
+            "symbol": "GB00402FA4_U71.dep_0090D000"
+          },
+          {
+            "call": 15,
+            "compiled_tls_offset": 12,
+            "instruction": 20,
+            "native_tls_offset": 0,
+            "native_va": 9490432,
+            "offset": 22,
+            "symbol": "GB00402FA4_U71.dep_0090D000"
+          }
+        ],
+        "tls_witness": [
+          {
+            "compiled_tls_offset": 12,
+            "slot_va": 4216452,
+            "symbol": "GB00402FA4_U71.dep_0090D000",
+            "witness_va": 4209200
+          }
+        ]
+      },
+      "map_symbol": "GB00402FA4_U71.ExceptAddr",
+      "name": "ExceptAddr",
+      "size": 44,
+      "unit": "GB00402FA4_U71",
+      "va": 4206500
+    },
+    {
+      "baseline_sha256": "260fa0c65c21c7b104bbdedf12bcf6f7cb4505e4cb76585158c6afce9b6c7815",
+      "file_offset": 9328,
+      "indexed_bytes": 28,
+      "instructions": 12,
+      "link_proof": {
+        "cfg_profile": "d7-threadvar-tls-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "dede281398928dc4dce738b28bca4fa0bd0071491d7f7caac51ef2b7258889c2",
+        "compiled_va": 4208848,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          5,
+          7,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          5
+        ],
+        "native_sha256": "260fa0c65c21c7b104bbdedf12bcf6f7cb4505e4cb76585158c6afce9b6c7815",
+        "native_va": 4206704,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d44c0000",
+            "native_target": 4226380,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208869,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "01",
+            "native_target": 4206725,
+            "offset": 19,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208844,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d8ffffff",
+            "native_target": 4206692,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28,
+        "tls_normalized_sha256": "6beb13e64bfe53e3f092d9f6bfe5ed05c9f011963d383f16ff3fbdce4f216d6b",
+        "tls_runtime": {
+          "compiled": [
+            4208452
+          ],
+          "native": 4226380
+        },
+        "tls_sites": [
+          {
+            "call": 3,
+            "compiled_tls_offset": 16,
+            "instruction": 8,
+            "native_tls_offset": 4,
+            "native_va": 9490436,
+            "offset": 10,
+            "symbol": "GB00403070_V1.dep_0090D004"
+          }
+        ],
+        "tls_witness": [
+          {
+            "compiled_tls_offset": 16,
+            "slot_va": 4216456,
+            "symbol": "GB00403070_V1.dep_0090D004",
+            "witness_va": 4209216
+          }
+        ]
+      },
+      "map_symbol": "GB00403070_V1.__IOTest",
+      "name": "__IOTest",
+      "size": 28,
+      "unit": "GB00403070_V1",
+      "va": 4206704
+    },
+    {
+      "baseline_sha256": "6a12142eb99b65084d57116b8446e41b9f2c7a710c321d2add8d08781c7d22aa",
+      "file_offset": 9444,
+      "indexed_bytes": 29,
+      "instructions": 9,
+      "link_proof": {
+        "cfg_profile": "d7-threadvar-tls-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ead974ccf4f019517dd38b25aefb2de7a4d55f113cf6243f215e23060eceee95",
+        "compiled_va": 4208936,
+        "instruction_sizes": [
+          1,
+          5,
+          6,
+          5,
+          2,
+          6,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "6a12142eb99b65084d57116b8446e41b9f2c7a710c321d2add8d08781c7d22aa",
+        "native_va": 4206820,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "624c0000",
+            "native_target": 4226380,
+            "offset": 2,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "574c0000",
+            "native_target": 4226380,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 29,
+        "tls_normalized_sha256": "8c8d7c5609e3f48f83cfa4fc08bb6e20df99219f97d02c71f85f687926b3ca07",
+        "tls_runtime": {
+          "compiled": [
+            4208452
+          ],
+          "native": 4226380
+        },
+        "tls_sites": [
+          {
+            "call": 1,
+            "compiled_tls_offset": 20,
+            "instruction": 6,
+            "native_tls_offset": 4,
+            "native_va": 9490436,
+            "offset": 8,
+            "symbol": "GB004030E4_U71.InOutRes"
+          },
+          {
+            "call": 12,
+            "compiled_tls_offset": 20,
+            "instruction": 19,
+            "native_tls_offset": 4,
+            "native_va": 9490436,
+            "offset": 21,
+            "symbol": "GB004030E4_U71.InOutRes"
+          }
+        ],
+        "tls_witness": [
+          {
+            "compiled_tls_offset": 20,
+            "slot_va": 4216460,
+            "symbol": "GB004030E4_U71.InOutRes",
+            "witness_va": 4209232
+          }
+        ]
+      },
+      "map_symbol": "GB004030E4_U71.IOResult",
+      "name": "IOResult",
+      "size": 29,
+      "unit": "GB004030E4_U71",
+      "va": 4206820
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04.json",
+    "sha256": "3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04"
+  },
+  "library_directory": "tools/Delphi71/lib",
+  "module": "game-template-bodies-288-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies288.dll",
+  "source_directory": "pascal-game-template-bodies-288-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-288-20261123/GB00402F84_U71.pas",
+      "sha256": "1c2c731b35d66f9cbceb163df022e9d426f0a2a3613ff47a99e6b46843a7f8bd"
+    },
+    {
+      "path": "pascal-game-template-bodies-288-20261123/GB00402FA4_U71.pas",
+      "sha256": "063a36e24be5c3352b47cb6ababc61f401e8657aedc6599de39ea8445962bb08"
+    },
+    {
+      "path": "pascal-game-template-bodies-288-20261123/GB00403070_V1.pas",
+      "sha256": "7813b72da41a42ee8d8a63f5e49a5ca5f3bff614e01de1930d3877e3c7aeece6"
+    },
+    {
+      "path": "pascal-game-template-bodies-288-20261123/GB004030E4_U71.pas",
+      "sha256": "d11d21a13eb7c54172758ec6245c1858bcaa1750d546472ebf675ee4e3c73a68"
+    },
+    {
+      "path": "pascal-game-template-bodies-288-20261123/GameTemplateBodies288.dpr",
+      "sha256": "812239695392d2860c4a4a6461bcb751e5c9e710c7ae1b8db281d3f8dd090be1"
+    }
+  ]
+}
