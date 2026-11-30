@@ -8,7 +8,7 @@ python verify.py [--install] [--workers N]
    again; every pairing and placement must be reproduced, and every selected field must be part of the fresh
    model (the same pointer model, or the same bytes inside a plain byte run) of the same layer.
 3. Ownership: every field lies in the file-backed DATA section, outside every chunk row of the manifest view
-   and outside every installed Pascal body.
+   and outside every installed Pascal body and every build-route producer (DownMessage, EPSILON2).
 4. Every encoded field equals the native bytes; each chunk is assembled by NASM from the generated text
    and must give the native bytes; the inverted image patched with the assembled chunks equals the native image.
 5. --install writes decomp/recovered/compiled_data_values_30/*.asm, appends the rows to the manifest, packs it and
@@ -77,6 +77,8 @@ def ownership(manifest, generated):
     taken = [(c['file_offset'], c['file_offset'] + c['size']) for c in manifest['chunks']]
     for layer in [manifest['pascal'], *manifest['pascal_layers']]:
         taken += [(f['file_offset'], f['file_offset'] + f['size']) for f in layer['functions']]
+    delta = [s for s in manifest['sections'] if s['name'] == 'DATA'][0]['va'] - lo
+    taken += [(va - delta, va - delta + n) for va, n, _ in physical.route_producers(read, manifest)]
     for row, _, _ in generated:
         a, b = row['file_offset'], row['file_offset'] + row['size']
         physical.require(lo <= a and b <= hi, 'Outside file-backed DATA: ' + row['source'])

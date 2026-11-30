@@ -4,7 +4,8 @@ Usage: python discover.py INVENTORY_DIR [--check] [--cache DIR] [--workers N] [-
 A target is a native DATA address bound by a pinned patch of an installed layer whose object (plan.derive) has
 unowned bytes. Layers covering most targets are compiled first; each object keeps the layer whose compile
 reproduces most of its unowned bytes. A field is selected when its bytes are unowned in the inventory, in the
-file-backed DATA section, outside every installed chunk row and every excluded reservation, and equal to the
+file-backed DATA section, outside every installed chunk row, every build-route producer (physical.route_producers)
+and every excluded reservation, and equal to the
 compiled value. Writes selection.json, placements.json, pairings.json, layers.json, recovery-targets.json.
 """
 import argparse
@@ -19,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import data as dt  # noqa: E402
+import physical  # noqa: E402
 import plan  # noqa: E402
 dsc = plan.dsc
 
@@ -49,7 +51,8 @@ def checker(manifest, free, native):
     start, size, raw, _ = dt.data_section(native)
     taken = sorted((c['file_offset'], c['file_offset'] + c['size']) for c in manifest['chunks'])
     tstarts = [a for a, _ in taken]
-    reserved = sorted(tuple(r) for r in json.loads((HERE / 'excluded-reservations.json').read_bytes()))
+    reserved = sorted([tuple(r) for r in json.loads((HERE / 'excluded-reservations.json').read_bytes())] +
+                      [(va, va + n) for va, n, _ in physical.route_producers(read, manifest)])
     vstarts = [a for a, _ in reserved]
     delta = start - raw
 

@@ -1,7 +1,7 @@
 # DATA initial values from a fresh compile of the installed reader layers (owner decision 2026-11-30)
 
 Installed Pascal layers already declare many typed constants and initialized variables of the stock VCL/RTL
-and game units (`DownMessage`, `AlignStyles`, `OpTypeMap`, `clrGray20`, `Vertices` ...). Their initial values
+and game units (`AlignStyles`, `OpTypeMap`, `clrGray20`, `Vertices` ...). Their initial values
 still come from the native image, because the layers only own the code that reads them. This family takes those
 values from **a fresh DCC32 compile of the installed layer that reads the object**, never from the native image.
 
@@ -18,7 +18,9 @@ values from **a fresh DCC32 compile of the installed layer that reads the object
 * **Selection** ([discover.py](discover.py)): an object keeps the layer whose compile reproduces most of its
   unowned bytes. A plain byte run is cut to its unowned sub-runs, and a pointer cell is taken whole. Every field
   must equal the native bytes. Fields lie in the file-backed DATA section, outside every manifest chunk row and
-  Pascal body, and outside the excluded reservations.
+  Pascal body, outside the DATA bytes the mixed build produces through its own routes (`physical.route_producers`:
+  EPSILON2 from `source-data.json` and `ComCtrls.DownMessage` from the vcl-setdown layer through
+  `fixed-map-bindings-127/setdown_data.py`), and outside the excluded reservations.
 
 The fields are installed as new fixed-address NASM chunk rows `compiled_data_values_30/<va>.asm`, one per run
 of adjacent fields ([physical.py](physical.py) generates them from selection.json and placements.json alone).
@@ -34,10 +36,22 @@ of adjacent fields ([physical.py](physical.py) generates them from selection.jso
 60 objects from 27 installed layers.
 
 Examples: Variants `OpTypeMap`/`CmpTypeMap`, Graphics `DefPenData`/`DefBrushData`, Controls/ComCtrls alignment
-and style tables (`AlignStyles`, `TickStyles`, `ButtonStates`, `DownMessage`, `CursorMap`), JPEG defaults,
+and style tables (`AlignStyles`, `TickStyles`, `ButtonStates`, `CursorMap`), JPEG defaults,
 GLScene colors (`clrBlack`, `clrGray20/80`), a template's `Vertices`/`Polygons` tables (game-template-bodies-277)
 and RegExpr `META`. Twelve bytes are pointers: `TextConversionFormat` points to `RTFConversionFormat` through a
 patch, and two cells point to installed bodies through `entry` bindings.
+
+## Revision 2026-12-01: DownMessage left to the SetDown route
+
+The first install (commit ae26ae6f2, 1,386 B, 72 fields) also selected `ComCtrls.DownMessage` (8 B at 008F39F0).
+The whole-EXE build of publication route 13 refused it: the build already writes those bytes from the vcl-setdown
+layer, and `setdown_data.load_template` refuses any chunk row over them ("DownMessage overlaps a generated
+interval"). The physical inventory listed the 8 bytes as unowned, so discovery took them. Discovery, verify.py and
+the inventory adapter now exclude every build-route producer (the same rule as initialized-globals-20261130's
+`census.route_producers`). The row `008f39bc.asm` shrinks from 60 to 52 bytes in place. The batch now owns
+**1,378 B in 71 fields**: 1,366 B of plain byte runs and 12 B of pointer cells, from 70 objects in 30 layers.
+discover.py was not rerun for this revision because no inventory of the pre-install view exists on the current
+base. The selection is the first one minus this field. verify.py proves it with a fresh compile of all 30 layers.
 
 ## Checks (verify.py)
 

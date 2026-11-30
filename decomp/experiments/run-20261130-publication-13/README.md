@@ -1,8 +1,8 @@
 # Тринадцатый маршрут публикации FG от 30 ноября 2026 (общий checkpoint)
 
 Шаблонные раунды 247–326, ревизия исходников XDScriptSteamAPP и 24 описания данных/метаданных 30 ноября поверх
-938a58bf (публикация 12). Установлено **5 566 783 / 5 621 248 байт (99,031087047%)** основного DRM-free бинарника
-(+120 498 к публикации 12: 61 305 байт новых тел Pascal, ledger 27 375 → 27 747 тел, и 59 193 байта данных); из
+938a58bf (публикация 12). Установлено **5 566 775 / 5 621 248 байт (99,030944730%)** основного DRM-free бинарника
+(+120 490 к публикации 12: 61 305 байт новых тел Pascal, ledger 27 375 → 27 747 тел, и 59 185 байт данных); из
 установленного кода процедур BASM — 53 990 байт в 560 процедурах (`tools/d7_lifter/basm_split.py`, правило BASM —
 [PROGRESS.md](../../../PROGRESS.md)). По указанию владельца маршрут выполняет один полный checkpoint и
 **останавливается перед публикацией**.
@@ -42,7 +42,7 @@
 | [method-typeinfo-tails-20261130](../method-typeinfo-tails-20261130/README.md) | 203 |
 | [anonymous-dynarray-typeinfo-20261130](../anonymous-dynarray-typeinfo-20261130/README.md) | 6 850 |
 | [compiled-typeinfo-tails-20261130](../compiled-typeinfo-tails-20261130/README.md) | 6 065 |
-| [compiled-data-values-20261130](../compiled-data-values-20261130/README.md) | 1 386 |
+| [compiled-data-values-20261130](../compiled-data-values-20261130/README.md) | 1 378 |
 | [compiled-literal-operands-20261130](../compiled-literal-operands-20261130/README.md) | 947 |
 | [initialized-globals-2-20261130](../initialized-globals-2-20261130/README.md) | 1 244 |
 | [compiled-string-literals-20261130](../compiled-string-literals-20261130/README.md) | 2 012 |
@@ -114,3 +114,11 @@ b9b93ca0…; строки истории 28, 29 (5 446 285) и 30 ноября (
 (замороженный адаптер отказывает и без обёртки); 938a58bf исправил ровно эти pins, и `PIN_CORRECTIONS` подаёт их
 после проверки (потомок, те же ключи, новые значения — хеши закоммиченных байтов). Правки исходников и поведение в
 игре ожидаются; точный EXE их не заменяет.
+
+## Поправка 1 декабря 2026: DownMessage
+
+Первая полная валидация дошла до сборки EXE и остановилась на `setdown_data.load_template`: «DownMessage overlaps
+a generated interval». Семейство compiled-data-values-20261130 взяло 8 байт `ComCtrls.DownMessage` (008F39F0),
+хотя сборка уже пишет их из слоя vcl-setdown. Семейство исправлено: оно исключает байты маршрутов сборки,
+строка `008f39bc.asm` сократилась с 60 до 52 байт, всего 1 378 байт. Числитель стал 5 566 775. Числа прогона
+precheck выше (5 566 783) относятся к первому варианту.

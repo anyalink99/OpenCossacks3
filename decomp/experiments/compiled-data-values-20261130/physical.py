@@ -66,6 +66,23 @@ def chunks(reader, manifest):
     return out
 
 
+def route_producers(read, manifest):
+    """DATA bytes the mixed build produces through routes that are not chunk rows: [(va, size, route)].
+    EPSILON2 (decomp/recovered/source-data.json) and ComCtrls.DownMessage, which the build takes from the
+    vcl-setdown layer DLL (fixed-map-bindings-127/setdown_data.py, its template check refuses any chunk row
+    over it) whenever that layer is installed. Same rule as initialized-globals-20261130/census.py."""
+    import re
+    eps = json.loads(read(REC + 'source-data.json'))
+    out = [(eps['va'], eps['size'], 'source-data.json')]
+    text = read('decomp/experiments/fixed-map-bindings-127/setdown_data.py').decode('latin1')
+    module, = re.findall(r"^MODULE = '([^']+)'", text, re.M)
+    va, = re.findall(r'^VA = (0x[0-9A-Fa-f]+)', text, re.M)
+    size, = re.findall(r'^SIZE = (\d+)', text, re.M)
+    if any(layer.get('module') == module for layer in manifest['pascal_layers']):
+        out.append((int(va, 16), int(size), 'setdown_data.py ' + module))
+    return out
+
+
 def mine(manifest):
     return [r for r in manifest['chunks'] if r['source'].startswith(PREFIX)]
 
@@ -82,9 +99,12 @@ def owners(read, manifest, blob):
     require(digest(blob) == proof['native_sha256'], 'Wrong compiled DATA proof image')
     generated = chunks(read, manifest)
     require([row for row, _, _ in generated] == mine(manifest) == proof['intervals'], 'Different compiled DATA chunk rows')
+    routes = route_producers(read, manifest)
     result = []
     for row, assembly, fields in generated:
         require(read(REC + row['source']) == assembly, 'Changed compiled DATA assembly ' + row['source'])
+        require(not any(x < row['va'] + row['size'] and row['va'] < x + n for x, n, _ in routes),
+                'Compiled DATA row over a build-route producer: ' + row['source'])
         for off, symbol, payload in fields:
             require(blob[off:off + len(payload)] == payload, 'Different compiled DATA field ' + symbol)
             result.append(dict(kind='source_owned_data', file_offset=off, size=len(payload),
