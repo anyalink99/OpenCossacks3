@@ -1,0 +1,165 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 21,
+  "functions": [
+    {
+      "bounds": "d7-basm-seh-bounds-v1",
+      "code": "31d28b4c24088b44240483c105648902ffd1c20c00",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
+      "compiled_va": 4208656,
+      "graph": {
+        "MAP_upper": 4208680,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-basm-seh-bounds-v1",
+        "seh_fs": [
+          [
+            13,
+            "648902"
+          ]
+        ],
+        "size": 21
+      },
+      "idr_name": "system._TryFinallyExit_00404E00",
+      "indexed_bytes": 21,
+      "instruction_sizes": [
+        2,
+        4,
+        4,
+        3,
+        3,
+        2,
+        3
+      ],
+      "map_symbol": "GB00404E00_V1x._TryFinallyExit",
+      "name": "_TryFinallyExit",
+      "native": "31d28b4c24088b44240483c105648902ffd1c20c00",
+      "native_chunks": [
+        {
+          "end": 4214293,
+          "start": 4214272
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4214293,
+        "fields": [],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "profile": "d7-basm-seh-bounds-v1",
+        "seh_fs": [
+          [
+            13,
+            "648902"
+          ]
+        ],
+        "size": 21
+      },
+      "native_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
+      "outside_index_bytes": 0,
+      "patches": [],
+      "size": 21,
+      "status": "full_pascal_exact",
+      "symbol": "GB00404E00_V1x._TryFinallyExit",
+      "va": 4214272
+    }
+  ],
+  "indexed_bytes": 21,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-304-20261123",
+  "native_boundaries": [],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-304-20261123/GB00404E00_V1x.pas": "aaab69d6b3250518a275e556d447e34f3ba9509feba152c0d9ad69dc34bcced3",
+    "pascal-game-template-bodies-304-20261123/GameTemplateBodies304.dpr": "4507ff20a7bc1e783eb4ceb92d2d7aac9cb1bf654bdc0d5ce1995e02b2335cb8"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}

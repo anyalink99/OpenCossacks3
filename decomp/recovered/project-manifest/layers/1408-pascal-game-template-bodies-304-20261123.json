@@ -1,0 +1,72 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi71/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "6d2fdf4910777983707d5bf4caeafd03dbacdfecd2a14ba0d58923144a7246e9",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63.json",
+    "sha256": "e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63"
+  },
+  "dcu_retirement": {
+    "exchange": "recovery_dcu_retirement_v2",
+    "retires": [
+      {
+        "layer": "pascal-stock-rtl",
+        "va": 4214272
+      }
+    ],
+    "schema": 1
+  },
+  "entry_point": "GameTemplateBodies304.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
+      "file_offset": 16896,
+      "indexed_bytes": 21,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
+        "compiled_va": 4208656,
+        "instruction_sizes": [
+          2,
+          4,
+          4,
+          3,
+          3,
+          2,
+          3
+        ],
+        "native_sha256": "95e3a3de3b8c309b2cd294c66c4502492bf1a9c2e6fd790833486f02ee32aadb",
+        "native_va": 4214272,
+        "patches": [],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "GB00404E00_V1x._TryFinallyExit",
+      "name": "_TryFinallyExit",
+      "size": 21,
+      "unit": "GB00404E00_V1x",
+      "va": 4214272
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04.json",
+    "sha256": "3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04"
+  },
+  "library_directory": "tools/Delphi71/lib",
+  "module": "game-template-bodies-304-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies304.dll",
+  "source_directory": "pascal-game-template-bodies-304-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-304-20261123/GB00404E00_V1x.pas",
+      "sha256": "aaab69d6b3250518a275e556d447e34f3ba9509feba152c0d9ad69dc34bcced3"
+    },
+    {
+      "path": "pascal-game-template-bodies-304-20261123/GameTemplateBodies304.dpr",
+      "sha256": "4507ff20a7bc1e783eb4ceb92d2d7aac9cb1bf654bdc0d5ce1995e02b2335cb8"
+    }
+  ]
+}
