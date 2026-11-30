@@ -1,0 +1,2 @@
+bits 32
+    db 0x00, 0x00, 0x00, 0x00 ; data.RTFConversionFormat@008f3888+8

@@ -1,0 +1,2 @@
+bits 32
+    db 0x59, 0xe9, 0x8b, 0xc0 ; data.BlockCode@008f31e4+0

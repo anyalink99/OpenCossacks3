@@ -1,0 +1,2 @@
+bits 32
+    db 0x8d, 0x40, 0x00 ; data.DDBsOnly@008f323c+1

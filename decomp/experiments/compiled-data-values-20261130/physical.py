@@ -1,0 +1,94 @@
+"""Physical inventory adapter: DATA fields emitted as new fixed-address chunk rows from compiled values.
+
+`chunks` regenerates the assembly of every row from selection.json and placements.json alone (data.encode);
+`prior_manifest` removes exactly this batch's rows (`compiled_data_values_30/`, equal to the proof's intervals);
+`owners` re-checks the pins, every installed row against its regenerated assembly and the image, and yields one
+source-owned interval per field. verify.py proves the fields against a fresh compile of each reader layer.
+"""
+from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = HERE.relative_to(ROOT).as_posix() + '/'
+REC = 'decomp/recovered/'
+PREFIX = 'compiled_data_values_30/'
+
+
+def _load(name):
+    spec = spec_from_file_location('compiled_data30_' + name, HERE / (name + '.py'))
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+data = _load('data')
+
+
+def digest(blob):
+    return sha256(blob).hexdigest()
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def pins(reader):
+    for path, expected in json.loads(reader(EXP + 'inputs-sha256.json')).items():
+        require(digest(reader(path)) == expected, 'Changed pinned input: ' + path)
+
+
+def chunks(reader, manifest):
+    """[(row, assembly, [(file offset, symbol, bytes)])] in file order, from the frozen models only."""
+    section = [s for s in manifest['sections'] if s['name'] == 'DATA'][0]
+    delta = section['va'] - section['raw_offset']
+    place = {k: v['cell'] for k, v in json.loads(reader(EXP + 'placements.json')).items()}
+    groups = []
+    for off, symbol, role, width, model, layer in json.loads(reader(EXP + 'selection.json')):
+        payload, asm = data.encode(model, place, width)
+        if not groups or groups[-1][-1][0] + len(groups[-1][-1][2]) != off:
+            groups.append([])
+        groups[-1].append((off, symbol, payload, asm))
+    out = []
+    for group in groups:
+        start = group[0][0]
+        text = ['bits 32'] + ['    %s ; %s' % (asm, symbol) for off, symbol, payload, asm in group]
+        assembly = ('\n'.join(text) + '\n').encode('ascii')
+        blob = b''.join(payload for _, _, payload, _ in group)
+        va = start + delta
+        row = dict(source='%s%08x.asm' % (PREFIX, va), va=va, file_offset=start, size=len(blob),
+                   source_sha256=digest(assembly), baseline_sha256=digest(blob), instructions=0,
+                   reassembled_instructions=0, reassembled_bytes=0, opaque_instruction_bytes=0, fallbacks=[])
+        out.append((row, assembly, [(off, symbol, payload) for off, symbol, payload, _ in group]))
+    return out
+
+
+def mine(manifest):
+    return [r for r in manifest['chunks'] if r['source'].startswith(PREFIX)]
+
+
+def prior_manifest(read, manifest):
+    proof = json.loads(read(EXP + 'proof.json'))
+    require(mine(manifest) == proof['intervals'], 'Different compiled DATA chunk rows')
+    return dict(manifest, chunks=[r for r in manifest['chunks'] if not r['source'].startswith(PREFIX)])
+
+
+def owners(read, manifest, blob):
+    pins(read)
+    proof = json.loads(read(EXP + 'proof.json'))
+    require(digest(blob) == proof['native_sha256'], 'Wrong compiled DATA proof image')
+    generated = chunks(read, manifest)
+    require([row for row, _, _ in generated] == mine(manifest) == proof['intervals'], 'Different compiled DATA chunk rows')
+    result = []
+    for row, assembly, fields in generated:
+        require(read(REC + row['source']) == assembly, 'Changed compiled DATA assembly ' + row['source'])
+        for off, symbol, payload in fields:
+            require(blob[off:off + len(payload)] == payload, 'Different compiled DATA field ' + symbol)
+            result.append(dict(kind='source_owned_data', file_offset=off, size=len(payload),
+                               va=row['va'] + off - row['file_offset'], symbol=symbol, source=REC + row['source'],
+                               route='mixed build', evidence=EXP + 'proof.json'))
+    require(sum(r['size'] for r in result) == proof['physical_bytes'], 'Different compiled DATA total')
+    return result

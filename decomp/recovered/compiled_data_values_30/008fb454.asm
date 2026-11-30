@@ -1,0 +1,2 @@
+bits 32
+    db 0x08, 0x09, 0x8b, 0xc0 ; data.cBoolToType@008fb454+0

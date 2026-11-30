@@ -1,0 +1,2 @@
+bits 32
+    db 0x00, 0x02, 0x01, 0x03 ; data.iFontStyles@008fb7ec+0

@@ -1,0 +1,2 @@
+bits 32
+    db 0x56, 0x4d, 0x41, 0x44 ; data.ID_VMAD@008f626c+0

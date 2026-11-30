@@ -1,0 +1,2 @@
+bits 32
+    db 0x14, 0x15, 0x16, 0x17 ; data.Magic@008fb2fc+0
