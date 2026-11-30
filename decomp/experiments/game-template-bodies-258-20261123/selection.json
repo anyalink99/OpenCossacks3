@@ -1,0 +1,442 @@
+[
+  {
+    "idr_name": "system.sub_004014C4",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 132,
+    "symbol": "GB004014C4_VRV1.GetBlockDesc",
+    "unit": "GB004014C4_VRV1",
+    "va": 4199620
+  },
+  {
+    "idr_name": "system.sub_004015AC",
+    "revises": "game-template-bodies-142-20261123",
+    "size": 50,
+    "symbol": "GB004015AC_VRV1.DeleteBlock",
+    "unit": "GB004015AC_VRV1",
+    "va": 4199852
+  },
+  {
+    "idr_name": "system.sub_00401668",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 195,
+    "symbol": "GB00401668_VRV1.RemoveBlock",
+    "unit": "GB00401668_VRV1",
+    "va": 4200040
+  },
+  {
+    "idr_name": "system.sub_00401990",
+    "revises": "game-template-bodies-133-20261123",
+    "size": 186,
+    "symbol": "GB00401990_VRV1.Decommit",
+    "unit": "GB00401990_VRV1",
+    "va": 4200848
+  },
+  {
+    "idr_name": "system.GetCommittedAt",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 323,
+    "symbol": "GB00401AF4_VRV1.GetCommittedAt",
+    "unit": "GB00401AF4_VRV1",
+    "va": 4201204
+  },
+  {
+    "idr_name": "system.sub_00401CCC",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 215,
+    "symbol": "GB00401CCC_VRV1.InitAllocator",
+    "unit": "GB00401CCC_VRV1",
+    "va": 4201676
+  },
+  {
+    "idr_name": "system.sub_00401F38",
+    "revises": "game-template-bodies-140-20261123",
+    "size": 66,
+    "symbol": "GB00401F38_VRV1.FindCommitted",
+    "unit": "GB00401F38_VRV1",
+    "va": 4202296
+  },
+  {
+    "idr_name": "system.FillerSizeBeforeGap",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 120,
+    "symbol": "GB00402004_VRV1.FillerSizeBeforeGap",
+    "unit": "GB00402004_VRV1",
+    "va": 4202500
+  },
+  {
+    "idr_name": "system.sub_004020BC",
+    "revises": "game-template-bodies-133-20261123",
+    "size": 188,
+    "symbol": "GB004020BC_VRV1.DecommitFree",
+    "unit": "GB004020BC_VRV1",
+    "va": 4202684
+  },
+  {
+    "idr_name": "system.sub_004023A8",
+    "revises": "game-template-bodies-142-20261123",
+    "size": 53,
+    "symbol": "GB004023A8_VRV1.SearchSmallBlocks",
+    "unit": "GB004023A8_VRV1",
+    "va": 4203432
+  },
+  {
+    "idr_name": "system.SysGetMem",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 427,
+    "symbol": "GB00402528_VRV1.SysGetMem",
+    "unit": "GB00402528_VRV1",
+    "va": 4203816
+  },
+  {
+    "idr_name": "system.SysReallocMem",
+    "revises": "game-template-bodies-165-20261123",
+    "size": 201,
+    "symbol": "GB00402AB0_VRV1.SysReallocMem",
+    "unit": "GB00402AB0_VRV1",
+    "va": 4205232
+  },
+  {
+    "idr_name": "system.@GetMem",
+    "revises": "game-template-bodies-173-20261123",
+    "size": 45,
+    "symbol": "GB00402E7C_VRV1._GetMem",
+    "unit": "GB00402E7C_VRV1",
+    "va": 4206204
+  },
+  {
+    "idr_name": "system.ParamStr",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 97,
+    "symbol": "GB00403310_VRV1.ParamStr",
+    "unit": "GB00403310_VRV1",
+    "va": 4207376
+  },
+  {
+    "idr_name": "system.TObject.ClassNameIs",
+    "revises": "game-template-bodies-241-20261123",
+    "size": 39,
+    "symbol": "GB004044D8_VRV1.TObject.ClassNameIs",
+    "unit": "GB004044D8_VRV1",
+    "va": 4211928
+  },
+  {
+    "idr_name": "system.TObject.CleanupInstance",
+    "revises": "game-template-bodies-244-20261123",
+    "size": 32,
+    "symbol": "GB004045D8_VRV1.TObject.CleanupInstance",
+    "unit": "GB004045D8_VRV1",
+    "va": 4212184
+  },
+  {
+    "idr_name": "system.@LStrFromPChar",
+    "revises": "game-template-bodies-200-20261123",
+    "size": 44,
+    "symbol": "GB004055F8_VRV1._LStrFromPChar",
+    "unit": "GB004055F8_VRV1",
+    "va": 4216312
+  },
+  {
+    "idr_name": "system.@WStrFromPWChar",
+    "revises": "game-template-bodies-200-20261123",
+    "size": 56,
+    "symbol": "GB00405CA0_VRV1._WStrFromPWChar",
+    "unit": "GB00405CA0_VRV1",
+    "va": 4218016
+  },
+  {
+    "idr_name": "system.sub_00405DF0",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 104,
+    "symbol": "GB00405DF0_VRV1._WStrCat3",
+    "unit": "GB00405DF0_VRV1",
+    "va": 4218352
+  },
+  {
+    "idr_name": "system.sub_00406000",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 153,
+    "symbol": "GB00406000_VRV1._WStrInsert",
+    "unit": "GB00406000_VRV1",
+    "va": 4218880
+  },
+  {
+    "idr_name": "system.DynArraySetLength",
+    "revises": "game-template-bodies-156-20261123",
+    "size": 426,
+    "symbol": "GB00406BA4_VRV1.DynArraySetLength",
+    "unit": "GB00406BA4_VRV1",
+    "va": 4221860
+  },
+  {
+    "idr_name": "system.sub_0040743C",
+    "revises": "game-template-bodies-142-20261123",
+    "size": 53,
+    "symbol": "GB0040743C_VRV1.EnumResourceModules",
+    "unit": "GB0040743C_VRV1",
+    "va": 4224060
+  },
+  {
+    "idr_name": "system.TInterfacedObject._Release",
+    "revises": "game-template-bodies-92-20261123",
+    "size": 40,
+    "symbol": "GB00407704_VRV1.TInterfacedObject._Release",
+    "unit": "GB00407704_VRV1",
+    "va": 4224772
+  },
+  {
+    "idr_name": "sysutils.AnsiStrPos",
+    "revises": "game-template-bodies-116-20261123",
+    "size": 189,
+    "symbol": "GB00411CD8_VRV1.AnsiStrPos",
+    "unit": "GB00411CD8_VRV1",
+    "va": 4267224
+  },
+  {
+    "idr_name": "sysutils.sub_00412A40",
+    "revises": "game-template-bodies-142-20261123",
+    "size": 111,
+    "symbol": "GB00412A40_VRV1.TMultiReadExclusiveWriteSynchronizer.BeginRead",
+    "unit": "GB00412A40_VRV1",
+    "va": 4270656
+  },
+  {
+    "idr_name": "Forms.TScreen.GetCursors",
+    "revises": "game-template-bodies-161-20261123",
+    "size": 59,
+    "symbol": "GB0047A798_VRV1.TScreen.GetCursors",
+    "unit": "GB0047A798_VRV1",
+    "va": 4695960
+  },
+  {
+    "idr_name": "Menus.BuildImage",
+    "revises": "game-template-bodies-175-20261123",
+    "size": 205,
+    "symbol": "GB00484D5C_VRV1.BuildImage",
+    "unit": "GB00484D5C_VRV1",
+    "va": 4738396
+  },
+  {
+    "idr_name": "system.AddBlockAfter",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 92,
+    "symbol": "GB00401550_VRV2.AddBlockAfter",
+    "unit": "GB00401550_VRV2",
+    "va": 4199760
+  },
+  {
+    "idr_name": "system.MergeBlockAfter",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 133,
+    "symbol": "GB004015E0_VRV2.MergeBlockAfter",
+    "unit": "GB004015E0_VRV2",
+    "va": 4199904
+  },
+  {
+    "idr_name": "system.sub_004018D0",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 191,
+    "symbol": "GB004018D0_VRV2.Commit",
+    "unit": "GB004018D0_VRV2",
+    "va": 4200656
+  },
+  {
+    "idr_name": "system.GetCommitted",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 166,
+    "symbol": "GB00401A4C_VRV2.GetCommitted",
+    "unit": "GB00401A4C_VRV2",
+    "va": 4201036
+  },
+  {
+    "idr_name": "system.sub_00401C38",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 146,
+    "symbol": "GB00401C38_VRV2.FreeCommitted",
+    "unit": "GB00401C38_VRV2",
+    "va": 4201528
+  },
+  {
+    "idr_name": "system.sub_00401EA4",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 145,
+    "symbol": "GB00401EA4_VRV2.DeleteFree",
+    "unit": "GB00401EA4_VRV2",
+    "va": 4202148
+  },
+  {
+    "idr_name": "system.FillBeforeGap",
+    "revises": "game-template-bodies-140-20261123",
+    "size": 60,
+    "symbol": "GB00401F7C_VRV2.FillBeforeGap",
+    "unit": "GB00401F7C_VRV2",
+    "va": 4202364
+  },
+  {
+    "idr_name": "system.FillerSizeAfterGap",
+    "revises": "game-template-bodies-140-20261123",
+    "size": 61,
+    "symbol": "GB0040207C_VRV2.FillerSizeAfterGap",
+    "unit": "GB0040207C_VRV2",
+    "va": 4202620
+  },
+  {
+    "idr_name": "system.sub_00402178",
+    "revises": "game-template-bodies-133-20261123",
+    "size": 247,
+    "symbol": "GB00402178_VRV2.InsertFree",
+    "unit": "GB00402178_VRV2",
+    "va": 4202872
+  },
+  {
+    "idr_name": "system.sub_004023E0",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 328,
+    "symbol": "GB004023E0_VRV2.TryHarder",
+    "unit": "GB004023E0_VRV2",
+    "va": 4203488
+  },
+  {
+    "idr_name": "system.sub_004028AC",
+    "revises": "game-template-bodies-129-20261123",
+    "size": 515,
+    "symbol": "GB004028AC_VRV2.ResizeInPlace",
+    "unit": "GB004028AC_VRV2",
+    "va": 4204716
+  },
+  {
+    "idr_name": "system.sub_004032A8",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 103,
+    "symbol": "GB004032A8_VRV2.ParamCount",
+    "unit": "GB004032A8_VRV2",
+    "va": 4207272
+  },
+  {
+    "idr_name": "system.@LStrFromPWChar",
+    "revises": "game-template-bodies-200-20261123",
+    "size": 56,
+    "symbol": "GB00405628_VRV2._LStrFromPWChar",
+    "unit": "GB00405628_VRV2",
+    "va": 4216360
+  },
+  {
+    "idr_name": "system.@WStrFromPChar",
+    "revises": "game-template-bodies-200-20261123",
+    "size": 44,
+    "symbol": "GB00405C70_VRV2._WStrFromPChar",
+    "unit": "GB00405C70_VRV2",
+    "va": 4217968
+  },
+  {
+    "idr_name": "system.sub_00405D90",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 95,
+    "symbol": "GB00405D90_VRV2._WStrCat",
+    "unit": "GB00405D90_VRV2",
+    "va": 4218256
+  },
+  {
+    "idr_name": "system.@WStrSetLength",
+    "revises": "game-template-bodies-140-20261123",
+    "size": 71,
+    "symbol": "GB004060EC_VRV2._WStrSetLength",
+    "unit": "GB004060EC_VRV2",
+    "va": 4219116
+  },
+  {
+    "idr_name": "system.@DynArrayCopyRange",
+    "revises": "game-template-bodies-131-20261123",
+    "size": 254,
+    "symbol": "GB00406D7C_VRV2._DynArrayCopyRange",
+    "unit": "GB00406D7C_VRV2",
+    "va": 4222332
+  },
+  {
+    "idr_name": "system.sub_00407598",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 132,
+    "symbol": "GB00407598_VRV2.UnregisterModule",
+    "unit": "GB00407598_VRV2",
+    "va": 4224408
+  },
+  {
+    "idr_name": "sysutils.DoExitProc",
+    "revises": "game-template-bodies-154-20261123",
+    "size": 58,
+    "symbol": "GB0040BC78_VRV2.DoExitProc",
+    "unit": "GB0040BC78_VRV2",
+    "va": 4242552
+  },
+  {
+    "idr_name": "sysutils.sub_00411A14",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 19,
+    "symbol": "GB00411A14_VRV2.StrNextChar",
+    "unit": "GB00411A14_VRV2",
+    "va": 4266516
+  },
+  {
+    "idr_name": "Forms.SaveFocusState",
+    "revises": "game-template-bodies-162-20261123",
+    "size": 14,
+    "symbol": "GB0047339C_VRV2.SaveFocusState",
+    "unit": "GB0047339C_VRV2",
+    "va": 4666268
+  },
+  {
+    "idr_name": "Forms.GetCursorHeightMargin",
+    "revises": "game-template-bodies-192-20261123",
+    "size": 349,
+    "symbol": "GB0047D610_VRV2.GetCursorHeightMargin",
+    "unit": "GB0047D610_VRV2",
+    "va": 4707856
+  },
+  {
+    "idr_name": "variants.VarArrayCopyForEach",
+    "revises": "game-template-bodies-129-20261123",
+    "size": 479,
+    "symbol": "GB00419C98_VRV2.VarArrayCopyForEach",
+    "unit": "GB00419C98_VRV2",
+    "va": 4299928
+  },
+  {
+    "idr_name": "sysutils.TMultiReadExclusiveWriteSynchronizer.BeginWrite",
+    "revises": "game-template-bodies-169-20261123",
+    "size": 171,
+    "symbol": "GB00412944_VRV2.TMultiReadExclusiveWriteSynchronizer.BeginWrite",
+    "unit": "GB00412944_VRV2",
+    "va": 4270404
+  },
+  {
+    "idr_name": "system.TObject.ClassName",
+    "revises": "game-template-bodies-244-20261123",
+    "size": 17,
+    "symbol": "GB004044C4_VRV2.TObject.ClassName",
+    "unit": "GB004044C4_VRV2",
+    "va": 4211908
+  },
+  {
+    "idr_name": "system.TObject.ClassParent",
+    "revises": "game-template-bodies-244-20261123",
+    "size": 10,
+    "symbol": "GB00404500_VRV2.TObject.ClassParent",
+    "unit": "GB00404500_VRV2",
+    "va": 4211968
+  },
+  {
+    "idr_name": "system.TObject.InitInstance",
+    "revises": "game-template-bodies-244-20261123",
+    "size": 86,
+    "symbol": "GB00404580_VRV2.TObject.InitInstance",
+    "unit": "GB00404580_VRV2",
+    "va": 4212096
+  },
+  {
+    "idr_name": "system.TObject.GetInterfaceEntry",
+    "revises": "game-template-bodies-244-20261123",
+    "size": 68,
+    "symbol": "GB004046C8_VRV2.TObject.GetInterfaceEntry",
+    "unit": "GB004046C8_VRV2",
+    "va": 4212424
+  }
+]
