@@ -26,7 +26,7 @@ python tools/delphi71_update.py verify
 python tools/delphi71_update.py build --installer d7_ent_upd1_1.exe --out C:\tmp\d71
 ```
 
-`verify` пересчитывает хеши всех 803 файлов и 51 файла исходников по манифестам.
+`verify` пересчитывает хеши всех 806 файлов и 51 файла исходников по манифестам.
 Изменённые исходники лежат в [decomp/reference/delphi7-update1](../../../reference/delphi7-update1/README.md).
 
 ## Измерения 30 ноября 2026
@@ -51,6 +51,11 @@ SysGetMem/SysFreeMem и @ValInt64 совпадают только с 7.1. Уху
 Для кода игры выбор подтверждает доказательство каждого слоя.
 
 ## Зависимости и ограничения
+
+- С 30 ноября в `lib` обоих наборов лежат официальные ресурсы VCL `CONTROLS.RES`, `BUTTONS.RES`, `EXTDLGS.RES`
+  (все 26 ресурсов байт в байт есть в `.rsrc` игры); они раньше выпадали из-за `*.res` в `decomp/.gitignore`. Теперь
+  юниты с Controls/Forms/Buttons/ExtDlgs линкуются в раунде, а `tools/d7_lifter/vcl_res.py` закрепляет эти файлы в
+  `libraries` каждого нового слоя.
 
 - Компилятор 7.1 собирает и DCU 7.0 из этого `lib` (формат DCU общий).
 - Простой тест финализации записи-`out` даёт в 7.1 тот же порядок, что и в 7.0. Отличающиеся места

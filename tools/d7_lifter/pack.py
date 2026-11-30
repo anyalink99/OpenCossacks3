@@ -110,6 +110,19 @@ if os.environ.get('TOOLCHAIN', 'delphi70') == 'delphi71':
     print('pack: Delphi 7.1 Update toolchain')
 elif os.environ.get('TOOLCHAIN', 'delphi70') != 'delphi70':
     raise SystemExit('pack: TOOLCHAIN must be delphi70 or delphi71')
+# official VCL resources pinned as library inputs of every new round (tools/d7_lifter/vcl_res.py, owner decision
+# 2026-11-30): the round's compile and its installed layer list CONTROLS/BUTTONS/EXTDLGS.RES with their hashes
+_cfg = re.compile(r'^    cfg = (toolchain71\.delphi71\(base\.settings\(m\)\)|base\.settings\(m\))', re.M)
+_lay = re.compile(r"layer = dict\((build\.toolchain71\.delphi71\(m\['pascal'\]\)|copy\.deepcopy\(m\['pascal'\]\)), module=")
+if len(_cfg.findall(b)) != 1 or len(_lay.findall(v)) != 1:
+    raise SystemExit('pack: base round has no single compiler-set line for the VCL resources')
+b = _cfg.sub(lambda mm: '    cfg = vcl_res.with_res(' + mm.group(1) + ')', b)
+if 'import toolchain71\n' not in b:
+    b = b.replace("\nUNIT = '", "\nsys.path.insert(0, str(ROOT / 'tools/d7_lifter'))\nUNIT = '", 1)
+b = b.replace("\nUNIT = '", "\nimport vcl_res\nUNIT = '", 1)
+v = _lay.sub(lambda mm: 'layer = dict(build.vcl_res.with_res(' + mm.group(1) + '), module=', v)
+(E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+(E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
 if os.environ.get('REVISION') == '1':
     # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
     # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers
