@@ -61,6 +61,12 @@ NEST (wave 8, candidate; same composition rule):
                          decomp/toolchain/c3/d7_catch_class.py); the run's catch bindings are written to catch-<TAG><name>.
   Nested routines need no rule: dcc32 lists them without unit prefix, the MAP reader adds the owning unit, so an item's
   symbol is `Unit.Nested` (round 329 TextLineWidth, round 254 WrapSizeVert); a bare `Nested` symbol is a KeyError.
+
+TOOLS (wave 10, 2026-12-02; same composition rule):
+  a BASM body with bound threadvars that the accepted paths and the label-entry rule refuse: the RTL's exception
+                         dispatchers (label entries with the @HandleFinally continuation, computed jumps into the
+                         exception descriptor, procedure-variable calls, explicit FS and threadvar accesses), proved and
+                         replayed by d7-rtl-except-handler-v1 (decomp/toolchain/c3/d7_rtl_except_handler.py).
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -140,7 +146,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v26:nest-20261201'
+_PV='probe-cache-v27:tools-20261202'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -754,6 +760,7 @@ _RC={}
 import d7_basm_label_entry as _label  # rules wave 3
 import d7_basm_dead_end_ret as _deadret  # rules wave 3 (selected by the item's profile)
 import d7_basm_indirect_dead_end_ret as _bderet  # rules wave 4 (selected by the item's profile)
+import d7_rtl_except_handler as _rtlx  # TOOLS (wave 10)
 def label_prove(g,at,va,up):
     """Rules wave 3 (d7-basm-label-entry-v1): a BASM body with an in-body asm label used as an immediate (its exception
     descriptor), walked with the label as an entry and its handler thunk's continuation; the native extent is the item
@@ -770,6 +777,20 @@ def label_prove(g,at,va,up):
     assert _label.replay(code,at,cc,va,json.loads(json.dumps(rc)))==raw
     _XSIZE[va]=len(raw)
     return _label.PROFILE
+def rtlx_prove(g,at,va,up):
+    """TOOLS (wave 10, d7-rtl-except-handler-v1): the RTL's BASM exception dispatchers; the walk ends the body on both
+    sides, the TLS displacements are bound through the carrier witness inside the profile's proof."""
+    sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+    cu=sy[at]['upper_bound'] if at in sy else at+(up-va)
+    hc=names['System.@HandleFinally']
+    raw,_=_rtlx.bounded(n,va,up,0x404d1c,_rtlx.EXCEPT_RUNTIMES)
+    code,_=_rtlx.bounded(cc,at,cu,hc,_rtlx.compiled_except_handlers(bind))
+    if len(code)==len(raw):_bind_views(at,code,va,raw,g['unit'])
+    rc=_rtlx.prove(code,at,cc,raw,va,n,bind,_TLS,spans=SPANS,source=g['text'],routine=g['symbol'][len(g['unit'])+1:],
+                   compiled_finally=hc)
+    assert _rtlx.replay(code,at,cc,va,json.loads(json.dumps(rc)))==raw
+    _XSIZE[va]=len(raw);_RC[va]=rc
+    return _rtlx.PROFILE
 def _tls_item(g):
     # the item's own units declare a bound threadvar (dep_ name or item bind)
     return bool(_tls.declared_threadvars({g['unit']:g['text'],**g.get('extra',{})},g.get('binds',{})))
@@ -938,6 +959,11 @@ for g in items:
             try:prof=label_prove(g,at,va,up)
             except Exception as el:
                 if os.environ.get('DBGEX'):print('  label-entry',repr(el)[:200])
+        # TOOLS (wave 10): the RTL's BASM exception dispatchers with threadvars (d7-rtl-except-handler-v1)
+        if not prof and _TLS and _tls_item(g) and any(k in str(e) for k in ('regex62','graph_','indirect','unresolved_address_identity')):
+            try:prof=rtlx_prove(g,at,va,up)
+            except Exception as ex:
+                if os.environ.get('DBGEX'):print('  rtl-except',repr(ex)[:200])
         if prof:
             r.update(ok=True,size=_XSIZE.get(va,up-va),profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])

@@ -70,6 +70,27 @@ Rules wave 4 of 2026-12-01 (RULES4, owner-approved rules of 2026-11-30; `RULES4_
 * `SPLIT_EDITS` (pack.py INDEX_SPLIT=1 only): index-split-v1 (decomp/toolchain/c3/d7_index_split.py), a row owns the
   chunks of a fixed-index entry that lie wholly inside it when the entry's other chunks belong to another routine.
 
+NEST (wave 8): `NEST_EDITS`, d7-catch-class-v1 on the exception branches (see the block below).
+
+Case-table gaps (wave 10 TOOLS, 2026-12-02; `CASEGAP_EDITS`, applied by pack.py only to a round whose rows are of a
+profile in `CASEGAP_PROFILES`, on top of the NEST edits):
+
+* rows of d7-guarded-two-level-case-v2 (decomp/toolchain/c3/d7_case_byte_link_v2.py, an accepted link profile that the
+  whole-image installer already replays: d7_case_record_copy_install `_extend_two2`) take the guarded-case sub-branch of
+  the rules link profiles (whole extent walked, proved and replayed by the profile's own module, the rules binders);
+  before, base round 246's build had no branch for them and they fell to the ordinary path (`handler_gaps`:
+  incomplete_decode on a table between index chunks);
+* d7-case-table-gap-v1 (decomp/toolchain/c3/d7_case_table_gap.py): when such a row's own index entry has several
+  chunks, every gap between them must be exactly the byte/jump tables of one guarded dispatch of the native walk
+  (starting at the dispatch jmp's end, every target a walked instruction inside the row, no other index entry
+  touching it); the evidence is listed in the report as `case_table_gap_rows`.
+
+RTL exception dispatchers (wave 10 TOOLS, 2026-12-02; `RTLX_EDITS`, applied by pack.py only to a round of
+d7-rtl-except-handler-v1, on top of the NEST edits): rows of that link profile (decomp/toolchain/c3/
+d7_rtl_except_handler.py: System._HandleAnyException, _HandleOnException) get their own branch of the rules link
+profiles: the profile's walk on both images, the rules binders, the profile's proof with the threadvar witness and its
+replay (the installer head registers the same replay).
+
 pack.py writes the program file and the build; nothing here claims, builds or installs.
 """
 import sys
@@ -844,12 +865,75 @@ NEST_EDITS = (
 )
 
 
-def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=True):
+# ------------------------------------------------------------------------------- case-table gaps (wave 10 TOOLS, 2026-12-02)
+# Rows of the guarded two-level case profile v2 take the guarded-case sub-branch of the rules link profiles; a multi-chunk
+# index entry of such a row is admitted only when every gap between its chunks is exactly one dispatch's case tables
+# (d7-case-table-gap-v1, decomp/toolchain/c3/d7_case_table_gap.py). pack.py applies these edits only to a round whose
+# profile is listed here (casegap=True), so every other round's build stays byte-identical.
+CASEGAP_PROFILES = ('d7-guarded-two-level-case-v2',)
+CASEGAP_EDITS = (
+    ('import d7_catch_class as CATCH\n',
+     'import d7_catch_class as CATCH\n# case-table gaps (wave 10 TOOLS, tools/d7_lifter/rules_wave.py CASEGAP_EDITS), each SHA-pinned on its bases\n'
+     'import d7_case_byte_link_v2 as CASEB2\nimport d7_case_table_gap as CASEGAP\n'),
+    ('RULES_LINK[BIDERET.PROFILE] = BIDERET  # rules wave 4: dead end-RET after a final computed jmp\n',
+     'RULES_LINK[BIDERET.PROFILE] = BIDERET  # rules wave 4: dead end-RET after a final computed jmp\n'
+     'RULES_LINK[CASEB2.PROFILE] = CASEB2  # wave 10: guarded two-level case tables v2 (the guarded-case sub-branch)\n'
+     'CASEGAP_ROWS = []  # wave 10: d7-case-table-gap-v1 evidence (report `case_table_gap_rows`)\n'),
+    ('            elif L in (BASMIND, BASMINDC, CASEOPC, BASMICALL, BASMDEAD, BASMLADDER):\n',
+     '            elif L in (BASMIND, BASMINDC, CASEOPC, BASMICALL, BASMDEAD, BASMLADDER, CASEB2):\n'),
+    ("                raw, nshape0, _, _ = L.bounded(n, va, end, [FINALLY])\n"
+     "                assert len(raw) == item['size'] and len(code) == len(raw)\n",
+     "                raw, nshape0, _, _ = L.bounded(n, va, end, [FINALLY])\n"
+     "                assert len(raw) == item['size'] and len(code) == len(raw)\n"
+     "                if L is CASEB2:\n"
+     "                    # wave 10 (d7-case-table-gap-v1): the gaps between the row's index chunks are exactly case tables\n"
+     "                    CASEGAP_ROWS.append(CASEGAP.check(index, va, item['size'], nshape0, L.PROFILE, raw))\n"),
+    ("                  catch_class_bindings=[",
+     "                  case_table_gap_rows=CASEGAP_ROWS,  # wave 10: d7-case-table-gap-v1\n"
+     "                  catch_class_bindings=["),
+)
+
+
+# --------------------------------------------------------------- RTL exception dispatchers (wave 10 TOOLS, 2026-12-02)
+# Rows of d7-rtl-except-handler-v1 (decomp/toolchain/c3/d7_rtl_except_handler.py: System._HandleAnyException and
+# _HandleOnException) get their own branch of the rules link profiles: the profile's walk on both images (label entries
+# with the @HandleFinally continuation, computed jumps, procedure-variable calls, explicit FS accesses), the rules
+# binders, then the profile's proof with the threadvar witness (`tls`, as d7-threadvar-tls-v1 rows). pack.py applies
+# these edits only to a round of that profile (rtlx=True), so every other round's build stays byte-identical.
+RTLX_PROFILES = ('d7-rtl-except-handler-v1',)
+RTLX_BRANCH = """            elif L is RTLX:
+                # wave 10 (d7-rtl-except-handler-v1): the RTL's BASM exception dispatchers; the TLS displacements are bound
+                # through the carrier witness inside the profile's proof, the walk shape is the same on both images
+                raw, nshape0 = RTLX.bounded(n, va, end, FINALLY, RTLX.EXCEPT_RUNTIMES)
+                code, cshape0 = RTLX.bounded(c, at, cend, handler, RTLX.compiled_except_handlers(bindings))
+                assert len(raw) == item['size'] and len(code) == len(raw)
+                assert (nshape0['labels'], nshape0['computed']) == (cshape0['labels'], cshape0['computed'])
+                vcode, vraw = code, raw
+                found = rules_bind(at, code, va, raw, item)
+                rules2_bind(at, code, va, raw, item)
+                receipt = RTLX.prove(code, at, c, raw, va, n, bindings, tls, spans=spans, source=unit_text(item),
+                                     routine=item['symbol'][len(item['unit']) + 1:], compiled_finally=handler)
+                sizes = receipt['instruction_sizes']
+            elif L is LABEL:
+"""
+RTLX_EDITS = (
+    ('import d7_catch_class as CATCH\n',
+     'import d7_catch_class as CATCH\n# RTL exception dispatchers (wave 10 TOOLS, tools/d7_lifter/rules_wave.py RTLX_EDITS), SHA-pinned on its bases\n'
+     'import d7_rtl_except_handler as RTLX\n'),
+    ('RULES_LINK[BIDERET.PROFILE] = BIDERET  # rules wave 4: dead end-RET after a final computed jmp\n',
+     'RULES_LINK[BIDERET.PROFILE] = BIDERET  # rules wave 4: dead end-RET after a final computed jmp\n'
+     'RULES_LINK[RTLX.PROFILE] = RTLX  # wave 10: the RTL\'s BASM exception dispatchers\n'),
+    ('            elif L is LABEL:\n', RTLX_BRANCH),
+)
+
+
+def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=True, casegap=False, rtlx=False):
     """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits, then, unless
     rules3=False, the RULES3 edits, which need the RULES2 ones, then, unless rules4=False, the RULES4 edits, which need
     the RULES3 ones, and with split=True the index-split-v1 edits, which need the RULES4 ones, then, unless nest=False,
-    the NEST edits (d7-catch-class-v1), applied only on top of the RULES4 edits); every
-    edit must match exactly once."""
+    the NEST edits (d7-catch-class-v1), applied only on top of the RULES4 edits, and with casegap=True the case-table
+    gap edits (wave 10), with rtlx=True the RTL exception-dispatcher edits (wave 10), each applied only on top of the
+    NEST edits); every edit must match exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -882,6 +966,22 @@ def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=T
         for old, new in NEST_EDITS:
             if text.count(old) != 1:
                 raise SystemExit('rules_wave: RULES4 build.py has no single ' + repr(old.strip()[:70]))
+            text = text.replace(old, new)
+    if casegap:
+        # wave 10 (case-table gaps): only on top of the NEST build
+        if not (nest and rules2 and rules3 and rules4):
+            raise SystemExit('rules_wave: the case-table gap edits need the RULES2/RULES3/RULES4 and NEST edits')
+        for old, new in CASEGAP_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit('rules_wave: NEST build.py has no single ' + repr(old.strip()[:70]))
+            text = text.replace(old, new)
+    if rtlx:
+        # wave 10 (RTL exception dispatchers): only on top of the NEST build
+        if not (nest and rules2 and rules3 and rules4):
+            raise SystemExit('rules_wave: the RTL exception-dispatcher edits need the RULES2/RULES3/RULES4 and NEST edits')
+        for old, new in RTLX_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit('rules_wave: NEST build.py has no single ' + repr(old.strip()[:70]))
             text = text.replace(old, new)
     return text
 

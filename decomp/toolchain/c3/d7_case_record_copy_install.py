@@ -36,6 +36,10 @@ jmp/ret (d7_basm_dead_end_ret, RULES3's profile, until then probe-only) and afte
 (d7_basm_indirect_dead_end_ret), each with its own replay. The RULES2 binders
 (d7_vmt_anyreg, d7_array_low_bound, d7_initwidestrings, d7_dep_span_extent, d7_except_spans) only bind operands of
 rows that keep their profile's link proof, replayed by the unchanged chain or the profile's own replay.
+
+Wave 10 (TOOLS): the same dedicated-layer extension for the RTL's BASM exception dispatchers
+(d7_rtl_except_handler: label entries with the @HandleFinally continuation, computed jumps into the exception
+descriptor, procedure-variable calls, explicit FS and threadvar accesses), with its own replay.
 """
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
@@ -67,6 +71,7 @@ import d7_dead_statement
 import d7_basm_label_entry
 import d7_basm_dead_end_ret
 import d7_basm_indirect_dead_end_ret
+import d7_rtl_except_handler
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -120,6 +125,8 @@ _RULES_WAVE = (
     # rules wave 4 (RULES4)
     (d7_basm_dead_end_ret.PROFILE, d7_basm_dead_end_ret.replay),            # dead end-RET after a BASM tail jmp/ret
     (d7_basm_indirect_dead_end_ret.PROFILE, d7_basm_indirect_dead_end_ret.replay),  # dead end-RET after a computed jmp
+    # wave 10 (TOOLS)
+    (d7_rtl_except_handler.PROFILE, d7_rtl_except_handler.replay),  # the RTL's BASM exception dispatchers
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,
