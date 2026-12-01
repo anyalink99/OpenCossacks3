@@ -2,7 +2,10 @@
 
 python verify.py [--install] [--workers N]
 1. Pins (inputs-sha256.json): this family's inputs, compiled-typeinfo-tails-20261130's plan.py and describe.py,
-   the accepted producer/adapter/verifier, the carrier compilers, DCC32, every library DCU, NASM.
+   compiled-typeinfo-tails-v2-20261201's layout.py, the accepted producer/adapter/verifier, the carrier compilers,
+   DCC32, every library DCU, NASM. Layers are compiled in their pinned layout (layout.compile_layer: the first of
+   at most five compiles in which every installed body reproduces its link-proof compiled_va / compiled_sha256;
+   DCC32 emits two layouts for the SynEdit carrier).
 2. Fresh compile witness: every layer of layers.json must be installed with identical settings. Each row must
    be anchored by a pinned width-less link_proof patch (compiled target, native target, function) of that layer
    whose native target lies in the piece or at its end, at the same distance in both images
@@ -24,7 +27,7 @@ from unittest.mock import patch
 import physical
 import discover
 
-dsc, plan = discover.dsc, discover.plan
+dsc, plan, layout = discover.dsc, discover.plan, discover.layout
 
 
 def witness(read, workers):
@@ -47,7 +50,8 @@ def witness(read, workers):
     scratch = Path(tempfile.mkdtemp(prefix='v', dir='C:/Temp' if Path('C:/Temp').is_dir() else None))
     order = sorted(layers)
     with ThreadPoolExecutor(workers) as pool:
-        images = dict(zip(order, pool.map(lambda k: plan.compile_layer(layers[k], scratch), order)))
+        images = dict(zip(order, pool.map(lambda k: layout.compile_layer(plan, layers[k], installed[k][1], scratch),
+                                          order)))
     scratch.rmdir()
     for off, symbol, role, width, model, layer, function, compiled in selection:
         value = dsc.Image(images[layer]).bytes(compiled, width)

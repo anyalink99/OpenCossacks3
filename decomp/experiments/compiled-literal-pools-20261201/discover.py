@@ -40,6 +40,11 @@ import describe as dsc  # noqa: E402
 _spec = spec_from_file_location('_compiled_typeinfo_tails_plan', TAILS / 'plan.py')
 plan = module_from_spec(_spec)
 _spec.loader.exec_module(plan)
+# Pinned-layout compile (DCC32 emits two layouts for the SynEdit carrier): compiled-typeinfo-tails-v2-20261201.
+_spec = spec_from_file_location('_compiled_typeinfo_tails_v2_layout',
+                                HERE.parent / 'compiled-typeinfo-tails-v2-20261201' / 'layout.py')
+layout = module_from_spec(_spec)
+_spec.loader.exec_module(layout)
 
 PREFIX = 'compiled_literal_pools_31/'
 OPAQUE = re.compile(rb'^opaque (0x[0-9a-f]+), (0x[0-9a-f]+), (0x[0-9a-f]+)\r?$', re.M)
@@ -156,7 +161,7 @@ def main(directory, check, cache, workers, report):
         if path and path.exists():
             return path.read_bytes()
         try:
-            data = plan.compile_layer(installed[key][0], scratch)
+            data = layout.compile_layer(plan, installed[key][0], installed[key][1], scratch)
         except Exception as error:  # report and continue
             print('compile failed', key, repr(error)[:200], flush=True)
             return None
