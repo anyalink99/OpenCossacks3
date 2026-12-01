@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "meaning": "Storage adapters and data verifiers of the guarded inventory chain frozen before the source revisions. Each group sees the manifest with the recorded revisions from first_revision onwards undone (tools/recovery_source_revision_history.py). An adapter outside every group sees the current manifest, and only while the record holds exactly recorded_revisions revisions.",
- "recorded_revisions": 10,
+ "recorded_revisions": 7,
  "groups": [
   {
    "first_revision": 0,
@@ -161,34 +161,6 @@
     "method-typeinfo-tails-20261130",
     "pascal-operand-relocations-18-20261130",
     "vmt-method-slots-11-20261130"
-   ]
-  },
-  {
-   "first_revision": 7,
-   "first_layer": "game-template-bodies-XTerrainDataLite-20261130",
-   "basis": "registered in the inventory chain after the XDScriptSteamAPP revision and before the XTerrainDataLite, OSWZipFile and RealUnits source revisions of 2026-12-01 (the 2026-11-30 evening data families and the wave-8 FRAG, META and DATAR families up to initialized-globals-3-20261201)",
-   "adapters": [
-    "anonymous-dynarray-typeinfo-20261130",
-    "anonymous-dynarray-typeinfo-3-20261201",
-    "class-metadata-witness-3-20261130",
-    "compiled-body-heads-20261201",
-    "compiled-body-trailers-20261201",
-    "compiled-data-values-20261130",
-    "compiled-interface-declarations-20261130",
-    "compiled-literal-operands-20261130",
-    "compiled-literal-pools-20261201",
-    "compiled-string-literals-20261130",
-    "compiled-subtable-placement-20261130",
-    "compiled-thunk-targets-20261130",
-    "compiled-typeinfo-tails-20261130",
-    "initialized-globals-2-20261130",
-    "initialized-globals-3-20261201",
-    "linker-alignment-fill-21-20261201",
-    "linker-alignment-fill-emitted-20261201",
-    "literal-pool-zero-fill-2-20261201",
-    "owned-field-relocations-2-20261130",
-    "relocation-block-layout-20261130",
-    "vmt-method-slots-12-20261201"
    ]
   }
  ]
