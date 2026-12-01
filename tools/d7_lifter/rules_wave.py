@@ -799,11 +799,57 @@ SPLIT_EDITS = (
 )
 
 
-def patch_build(text, rules2=True, rules3=True, rules4=True, split=False):
+# ------------------------------------------------------------------------------------------------ NEST (wave 8, 2026-12-01)
+# Rows of the exception link profiles gain the binder the NEST probe gives them:
+# * d7-catch-class-v1 (decomp/toolchain/c3/d7_catch_class.py): the class cell of a typed handler table (`on E: TC<cell>
+#   do`) binds to the native cell at the same body offset (both VMT self-pointer cells, TC<native cell> naming, native
+#   class derived from SysUtils.Exception); also on the exception sub-branch of the rules link profiles. The bindings
+#   are re-derived from the images after all proofs (fresh binding map), admitted in the native-target check and listed
+#   as `catch_class_bindings`;
+NEST_CATCH_DEF = """    catches, catch_rows = {}, []  # NEST: d7-catch-class-v1
+    def catch_bind(at, code, va, raw, crt, nrt):
+        found = CATCH.bindings(c, at, len(code), n, va, len(raw), bindings, (XCFG3, XCFG2, XCFG1), (crt, nrt))
+        catches.update(found)
+        if found:
+            catch_rows.append((at, len(code), va, len(raw), dict(crt), dict(nrt), found))
+"""
+NEST_CATCH_REPLAY = """    for at_, cn_, va_, nn_, crt_, nrt_, found_ in catch_rows:
+        # NEST: d7-catch-class-v1 replayed from the images alone (fresh binding map)
+        assert CATCH.bindings(c, at_, cn_, n, va_, nn_, {}, (XCFG3, XCFG2, XCFG1), (crt_, nrt_)) == found_, hex(va_)
+"""
+NEST_EDITS = (
+    ('import d7_ret_tail as RETTAIL\n',
+     'import d7_ret_tail as RETTAIL\n# NEST (wave 8): typed handler class cells (tools/d7_lifter/rules_wave.py NEST_EDITS)\n'
+     'import d7_catch_class as CATCH\nimport d7_except_cfg as XCFG1, d7_except_cfg_v2 as XCFG2, d7_except_cfg_v3 as XCFG3\n'),
+    ("    dlayout, drefs = d7_data_refs.Layout(text, c), {}\n",
+     "    dlayout, drefs = d7_data_refs.Layout(text, c), {}\n" + NEST_CATCH_DEF),
+    # exception branch (EXCEPT_LINKS)
+    ("            rules2_bind(at, code, va, raw, item, exceptional=True)  # rules wave 2\n"
+     "            crt = {k: names[v] for k, v in EXCEPT_NAMES.items() if v in names}\n",
+     "            rules2_bind(at, code, va, raw, item, exceptional=True)  # rules wave 2\n"
+     "            crt = {k: names[v] for k, v in EXCEPT_NAMES.items() if v in names}\n"
+     "            catch_bind(at, code, va, raw, crt, EXCEPT_NATIVE)  # NEST: d7-catch-class-v1\n"),
+    # exception sub-branch of the rules link profiles
+    ("                rules2_bind(at, vcode, va, vraw, item, exceptional=True)  # rules wave 2\n"
+     "                if L is TLS:\n",
+     "                rules2_bind(at, vcode, va, vraw, item, exceptional=True)  # rules wave 2\n"
+     "                catch_bind(at, code, va, raw, crt, nrt)  # NEST: d7-catch-class-v1\n"
+     "                if L is TLS:\n"),
+    ("    used = {p['native_target'] for q in rows for p in q['patches'] if not q['va'] <= p['native_target'] < q['va'] + q['size']}\n",
+     NEST_CATCH_REPLAY + "    used = {p['native_target'] for q in rows for p in q['patches'] if not q['va'] <= p['native_target'] < q['va'] + q['size']}\n"),
+    ("{v['native_va'] for v in r2.values()} | ", "{v['native_va'] for v in r2.values()} | set(catches.values()) | "),
+    ("                  rules2_bindings=[",
+     "                  catch_class_bindings=[dict(compiled_va=k, native_va=v, profile=CATCH.PROFILE) for k, v in sorted(catches.items())],  # NEST\n"
+     "                  rules2_bindings=["),
+)
+
+
+def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=True):
     """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits, then, unless
     rules3=False, the RULES3 edits, which need the RULES2 ones, then, unless rules4=False, the RULES4 edits, which need
-    the RULES3 ones, and with split=True the index-split-v1 edits, which need the RULES4 ones); every edit must match
-    exactly once."""
+    the RULES3 ones, and with split=True the index-split-v1 edits, which need the RULES4 ones, then, unless nest=False,
+    the NEST edits (d7-catch-class-v1), applied only on top of the RULES4 edits); every
+    edit must match exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -831,6 +877,12 @@ def patch_build(text, rules2=True, rules3=True, rules4=True, split=False):
                     text = text.replace(old, new)
     if split and not (rules2 and rules3 and rules4):
         raise SystemExit('rules_wave: index-split-v1 needs the RULES2/RULES3/RULES4 edits')
+    if nest and rules2 and rules3 and rules4:
+        # NEST (wave 8): after the RULES4 (and split) edits; like RULES4 under RULES3, only on top of the RULES4 build
+        for old, new in NEST_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit('rules_wave: RULES4 build.py has no single ' + repr(old.strip()[:70]))
+            text = text.replace(old, new)
     return text
 
 

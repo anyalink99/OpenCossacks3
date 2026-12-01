@@ -54,6 +54,13 @@ Rules wave 4 (RULES4, owner-approved; same composition rule):
                          `jmp reg` on the BASM indirect walk, no jump table (d7-basm-indirect-dead-end-ret-v1; IdWinSock2
                          stubs). The other RULES4 rules are packaging/build rules (d7-ret-tail-v1, index-split-v1, source
                          extension v1): the probe proves those bodies as before.
+
+NEST (wave 8, candidate; same composition rule):
+  binder on every paired extent of the exception profiles (except_prove, combo): the class cell of a typed handler table
+                         (`on E: TC<cell> do`) binds to the native cell at the same body offset (d7-catch-class-v1,
+                         decomp/toolchain/c3/d7_catch_class.py); the run's catch bindings are written to catch-<TAG><name>.
+  Nested routines need no rule: dcc32 lists them without unit prefix, the MAP reader adds the owning unit, so an item's
+  symbol is `Unit.Nested` (round 329 TextLineWidth, round 254 WrapSizeVert); a bare `Nested` symbol is a KeyError.
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -133,7 +140,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v25:rules4-20261201'
+_PV='probe-cache-v26:nest-20261201'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -154,6 +161,9 @@ def finish(res):
     allr=res+CACHED
     ok=[r for r in allr if r['ok']];print('OK',len(ok),sum(r['size'] for r in ok),'of',len(gen))
     (HERE/('proved-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(results=allr,dropped=dropped),indent=0))
+    if globals().get('_CATCH'):
+        # NEST: the catch-class bindings of this run (d7-catch-class-v1), for pack/review
+        (HERE/('catch-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(profile=_catch.PROFILE,cells={'%08X'%k:'%08X'%v for k,v in _CATCH.items()}),indent=0))
     if globals().get('_RC'):(HERE/('tls-receipts-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps({'%08X'%k:v for k,v in _RC.items()},indent=0,default=str))
 
 ERRS=[];COMPILE_FAIL=[]
@@ -523,6 +533,13 @@ def _shape_diff(L,code,at,raw,va,crt):
             sa={json.dumps(x) for x in a};sb={json.dumps(x) for x in b};out[k]=(sorted(sa-sb)[:6],sorted(sb-sa)[:6])
         else:out[k]=(str(a)[:80],str(b)[:80])
     print('   SHAPE',hex(va),len(code),len(raw),'extent_ok',lb==code and rb==raw,out)
+# NEST (wave 8, d7-catch-class-v1): the class cell of a typed handler table (`on E: TC<cell> do`) binds to the
+# native cell at the same body offset (d7_catch_class: both VMT self-pointer cells, TC naming, native exception class)
+import d7_catch_class as _catch
+import d7_except_cfg as _xcfg1, d7_except_cfg_v2 as _xcfg2, d7_except_cfg_v3 as _xcfg3
+_CATCH={}
+def catch_bindings(at,code,va,raw,crt,nrt):
+    for k,v in _catch.bindings(cc,at,len(code),n,va,len(raw),bind,(_xcfg3,_xcfg2,_xcfg1),(crt,nrt)).items():_CATCH[k]=v
 EXCEPT_MODULES=('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4','d7_except_procvar_link','d7_except_dead_tail_link')
 def except_prove(g,at,va,up,modules=EXCEPT_MODULES):
     """Discovery: prove a body with try/except frames by the accepted d7_except_link profiles."""
@@ -545,7 +562,7 @@ def except_prove(g,at,va,up,modules=EXCEPT_MODULES):
                     try:
                         code=_ib(cc,at,cup-at);raw=_ib(n,va,nlen)
                         # paired extents of equal length get the ordinary operand bindings (literals, cells, VMTs, ...)
-                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit']);except_spans(at,code,va,raw);counter_binding(cc,at,code,n,va,raw,bind,g['symbol'])
+                        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);dref_bindings(at,code,va,raw,g['unit']);except_spans(at,code,va,raw);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);catch_bindings(at,code,va,raw,crt,NATIVE_RT)
                         if os.environ.get('DBGSHAPE') and m==os.environ.get('DBGSHAPE_MODULE','d7_except_dead_tail_link'):_shape_diff(L,code,at,raw,va,crt)
                         rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
                         L.replay(code,at,cc,va,rc);_XSIZE[va]=nlen;return L.PROFILE
@@ -600,6 +617,7 @@ def _combo_try(L,g,at,va,up):
             vc=_view(code,L.bounded(cc,at,at+nlen,crt)[1]);vr=_view(raw,L.bounded(n,va,va+nlen,nrt)[1])
             _bind_views(at,vc,va,vr,g['unit'])
             except_spans(at,vc,va,vr)  # rules wave 2 (d7-except-spans-v1)
+            catch_bindings(at,code,va,raw,crt,nrt)  # NEST (d7-catch-class-v1)
             rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=nrt)
             assert L.replay(code,at,cc,va,rc)==raw
             _XSIZE[va]=nlen;return L.PROFILE
@@ -786,6 +804,11 @@ import os
 DBG=set(os.environ.get('DBG','').split(','))
 res=[]
 for g in items:
+    # NEST: an item symbol the MAP lacks (e.g. a nested routine named without its unit: dcc32 lists `Inner`, the MAP
+    # reader makes it `Unit.Inner`) or names at several code addresses (the round build drops ambiguous names) fails as
+    # this item, not the whole run
+    if g['symbol'] not in names or len(_many.get(g['symbol'],()))>1:
+        res.append(dict(va=int(g['key'],16),key=g['key'],unit=g['unit'],ok=False,error=('ambiguous_symbol: ' if g['symbol'] in names else 'symbol_not_in_map: ')+g['symbol']));continue
     va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit']);code=raw=None;_BP.clear()
     if g.get('profile')==_thunk.PROFILE:
         # an `external` routine thunk jmp [IAT cell]: d7-import-thunk-v1 (same import in both images' directories)
