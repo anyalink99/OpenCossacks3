@@ -1,0 +1,894 @@
+{
+ "bytes_by_type": {
+  "instruction+literal:AnsiString": 20,
+  "instruction+literal:array": 16,
+  "instruction:Pointer": 100,
+  "relocation+literal:AnsiString": 28,
+  "relocation+literal:array": 252
+ },
+ "compiler": {
+  "accepted_initializers": {
+   "agree": [],
+   "differ": []
+  },
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "targets": 25
+ },
+ "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+ "inputs": {
+  "decomp/experiments/compiled-body-heads-20261201/proof.json": "1411bd3a516f39765a7aa1c70dde4e57c526dd338382550e36e9417d5b681d61",
+  "decomp/experiments/compiled-body-trailers-20261201/proof.json": "8f4224f62838cc26b6852445146b3466b19593a761095539ae5500281e010905",
+  "decomp/experiments/editor-typed-ansistrings-20261128/proof.json": "32ac9056e7d898e075037f4b110ff5e3702e5553916fbd5f70bd05d9fc35d0b7",
+  "decomp/experiments/fixed-map-bindings-127/setdown_data.py": "50ae42c80c53f3b38b3354f88cf6274ce8d5fda3b732d2207f8260b84ac92198",
+  "decomp/experiments/initialized-globals-3-20261201/census.py": "e2c6e0edc8fa8a5353bcd45e565b83a4df593a7318abe1b4671ba90e3692dd8d",
+  "decomp/experiments/initialized-globals-3-20261201/compile.py": "0a3463ab8e3cf8ef56ade612a0171721637f834f3ed336d9d8a257abd192f260",
+  "decomp/experiments/initialized-globals-3-20261201/discover.py": "aa1042fc7dec3422d118f299a2c162f14dcdc6e12863f5b3627ae4648aa716d5",
+  "decomp/experiments/initialized-globals-3-20261201/emit.py": "6c3a8f936eb645eeb88b5ca2e2640a93943835e29739c16a126f6ba9a144b66b",
+  "decomp/experiments/initialized-globals-3-20261201/excluded-reservations.json": "f3adf681b88b01074786d5df7e89dae1edc88f160fd0bbbbd356e1fba9cd7961",
+  "decomp/experiments/initialized-globals-3-20261201/generate.py": "c5688cfa1aeed04254d9ab75b8a50616332b077c485a762c0f25db8eda435918",
+  "decomp/experiments/initialized-globals-3-20261201/physical.py": "b5c274f50a89aa02718c68f6184030824e0d8b6efadb08b1c0812cbfce72a0cf",
+  "decomp/experiments/initialized-globals-3-20261201/recovery-targets.json": "a00dc4601c2f184d3669247872904c525e8abb7798eca2e8d74e09b18e8fc8d5",
+  "decomp/experiments/initialized-globals-3-20261201/remaining.json": "d5528477534a9bb8f991bab518e68ed1ed7ea22259ed4efb3d480e574309e087",
+  "decomp/experiments/initialized-globals-3-20261201/reservations.py": "fdab4c373f1605239f1d2ba196ca9b1a3458e72b18553c8c5211952cc8578547",
+  "decomp/experiments/initialized-globals-3-20261201/selection.json": "a3847a39e97a951f1a499f9771291a4e8fcf458775d232b817e99a466e2cbae2",
+  "decomp/experiments/initialized-globals-3-20261201/verify.py": "e88f6ea3bc190aae8531c913dc54f3db954df609b583af5740209c4ebdbef6d2",
+  "decomp/experiments/niotid-chunk-fields-20261124/proof.json": "4252608ff332243e731f4461fe7a3964b30f544ea46bd72a3e390cd869c9ea60",
+  "decomp/recovered/pascal-audio-loader/fmod.pas": "1736243032abe847e700c1ffb3bf40f932ecd793f1cbb4f85adf35bf68e625bc",
+  "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+  "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+  "decomp/recovered/pascal-fast-vcl-113/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+  "decomp/recovered/pascal-game-template-bodies-VorbisDispatch-20261124/VorbisDispatch.pas": "7b586d9333b38fe39340e7195e8a7f7bd5102aa570c6857c789c078c9fdb6fb2",
+  "decomp/recovered/pascal-script-gameplay/C3RegisterFilesBindings.pas": "0858ab40ec9ca09f86aa656c2bc5d37e9326df35bf42fc5494af53d9815fa9fe",
+  "decomp/recovered/pascal-script-gameplay/NativeABI.pas": "9630ffbade57bb30ce889835598a224cdc9565714afad9001e1597e8d3c3b65b",
+  "decomp/recovered/pascal-script-gameplay/ScriptBridge.pas": "6c6aaaacec5d09e505e469008c6409d964046f43c59f3dbfc7eb1f2aee15544c",
+  "decomp/recovered/pascal-script-gameplay/ScriptViews.pas": "1d1a0001404a508581d375623bef1107861004fbfe1a1986af3f94cf0bc71ed2",
+  "decomp/recovered/pascal-script-gameplay/ScriptWorldFiles00.pas": "e5764b719727389490d607d389da8043a34c6e6d4813dc18c9bd75adbaa6ccf6",
+  "decomp/recovered/pascal-stock-vcl-dialogs-20261120/FlatSB.pas": "d5482b2c9e36de2f5770497cf8f17749ac1c66cf19583c7a78908b942cd2dddb",
+  "decomp/recovered/pascal-sysutils-locale-initializer/SysUtils.pas": "9b38730dfd3aeda707457b5d0027c6dba496f8e307523b534e0a31b4176b7752",
+  "decomp/recovered/pascal-vcl-136/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+  "decomp/recovered/pascal-vcl-136/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+  "decomp/recovered/project-manifest/layers/0114-pascal-script-gameplay.json": "9f3e19f57d9f7b8a6ed3b6690a2479672e592032951b0967d3c8c2b451fe37f5",
+  "decomp/recovered/project-manifest/layers/0119-pascal-audio-loader.json": "98b51ea7dae34aeeef5ab0629ebd801bcf62d69c6d208bdd2a919384ba05112a",
+  "decomp/recovered/project-manifest/layers/0185-pascal-fast-vcl-113.json": "435919c75f0577fcbfdc3550eed7a5b5e5e06690820372d893a0381da8b3336a",
+  "decomp/recovered/project-manifest/layers/0220-pascal-vcl-136.json": "d60354cd371e336cba9800521991fb1543c2bb53196611ea5dbc21466a0021a0",
+  "decomp/recovered/project-manifest/layers/0403-pascal-vcl-142.json": "fae49e3ba27f816f322d6d6cf400b0412c65f137bc3dcbb31cca76113c68c08b",
+  "decomp/recovered/project-manifest/layers/0597-pascal-stock-vcl-dialogs-20261120.json": "032416cf31269236081362568179d8aa27d8c4f918348a902b42186b44af6a7e",
+  "decomp/recovered/project-manifest/layers/0710-pascal-library-frame-vcl-fn-20261121.json": "386cc9c0af2a16b8df550aff63559acbbbf5064b3e7b9cdd88e7f7208e882cbe",
+  "decomp/recovered/project-manifest/layers/0711-pascal-library-frame-vcl-fn-20261121.json": "9a1c650d46c2008547bce592083f6bc4f0cd1a95191760298bf7171aa5976363",
+  "decomp/recovered/project-manifest/layers/0721-pascal-library-frame-vcl-fn-20261121.json": "a4a0791682978edd7c61d996d35d088ae5db8a92f725a82c8291db7b05718416",
+  "decomp/recovered/project-manifest/layers/0957-pascal-rtl-ini-typinfo-lifecycle.json": "84732d39bf1ea12fb6248c7c201b7502f6c47b27302c43183c81b80b67d31b66",
+  "decomp/recovered/project-manifest/layers/1118-pascal-fast-rtl-123.json": "4ebfff7c885ca11a7f1657db3f3f9f205093f90aa434bcd88984d099267f5f4e",
+  "decomp/recovered/project-manifest/layers/1151-pascal-game-template-bodies-VorbisDispatch-20261124.json": "f34c495532743d3ec63f111448167cc21d2cccd8c75589f6d89193a33ea5a82e",
+  "decomp/recovered/source-data.json": "2696dccb5a19bc76131d821f59ce7f807800a363b832b48cdcb599a3bf13abee",
+  "decomp/recovered/source-initialized-data/InitializedGlobals3.pas": "e7e0763f20d4d2c54578d121fa4287c1f1bbd4cea3026c59ceebfddc38bd00b1",
+  "decomp/recovered/tools/Delphi7/bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "decomp/recovered/tools/Delphi7/lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f",
+  "decomp/recovered/tools/Delphi7/lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+  "decomp/recovered/tools/nasm.exe": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+ },
+ "intervals": [
+  {
+   "baseline_sha256": "64db5a8bde7a8b7918baba167fd83c6422d3c7aac8bc0d0c0cba56a9ef48fa0d",
+   "fallbacks": [],
+   "file_offset": 5188680,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008f3a48.asm",
+   "source_sha256": "3be4230ba5bf2a5814d95396e269ff94d9b9c6be9a0bd0d14772d038e48acb02",
+   "va": 9386568
+  },
+  {
+   "baseline_sha256": "88dd133ed32eaea6b1b70cec0434163884a6f4d35eaf7c2e81b27149a1dce680",
+   "fallbacks": [],
+   "file_offset": 5189476,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008f3d64.asm",
+   "source_sha256": "15c57590851557837238ee50e38ce36fe1a5c0932873357e7fb1cf2f70ac998c",
+   "va": 9387364
+  },
+  {
+   "baseline_sha256": "843a9bf1c01ed16b32fe8c8ffc6b10e1f700052680c67a9feeec8d60e7ea0a21",
+   "fallbacks": [],
+   "file_offset": 5193316,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008f4c64.asm",
+   "source_sha256": "49ced619daac6f10c934ca7cdc12199c8a1991976283733b3eb75d36d9d72161",
+   "va": 9391204
+  },
+  {
+   "baseline_sha256": "ff734abb43efd3be94311a2388c47ae4c358ae27936edd0681ac7ee3e1265c32",
+   "fallbacks": [],
+   "file_offset": 5198160,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 32,
+   "source": "initialized_globals_3_01/globals_008f5f50.asm",
+   "source_sha256": "a48ea097cb9723073c61bfef760e394e7f7db3ff38029d91551af89f42c4df56",
+   "va": 9396048
+  },
+  {
+   "baseline_sha256": "f3befcade4d683e96f75af9a60077d8e2e6d5766dc61017f5e8a19a893bfb2c0",
+   "fallbacks": [],
+   "file_offset": 5198224,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 32,
+   "source": "initialized_globals_3_01/globals_008f5f90.asm",
+   "source_sha256": "1116a0a686f226c2f973f03ea9a437526752074433fe03c944e8466a211fc16a",
+   "va": 9396112
+  },
+  {
+   "baseline_sha256": "5a104b243d06a43aa4df230241fa1fd1eccf19a0b16695ada91e876948db234e",
+   "fallbacks": [],
+   "file_offset": 5198448,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 32,
+   "source": "initialized_globals_3_01/globals_008f6070.asm",
+   "source_sha256": "f36641c271ebdfd63217987f5b8c760ea8c21c05ec2f80dd12602f4fb935c2bf",
+   "va": 9396336
+  },
+  {
+   "baseline_sha256": "a7bbf7fd7316fb0b9b434a9276125551dab2e67ae54ffb91d23b4a1d7810fb5e",
+   "fallbacks": [],
+   "file_offset": 5198512,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 32,
+   "source": "initialized_globals_3_01/globals_008f60b0.asm",
+   "source_sha256": "821e0128a5ca0ee4bcc90082b174689606294237cdd1fdb82672151626cde77b",
+   "va": 9396400
+  },
+  {
+   "baseline_sha256": "f6ce9cc8e4ddbe5c819ab258d998cef7f78d884e0257b2a519de881e3d0b4662",
+   "fallbacks": [],
+   "file_offset": 5202316,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 16,
+   "source": "initialized_globals_3_01/globals_008f6f8c.asm",
+   "source_sha256": "1a5fb40dcaca94bbe47f5839b955d6b9866e2fd9e908b1bbb6830e2008b4923d",
+   "va": 9400204
+  },
+  {
+   "baseline_sha256": "ef1cc3c2efcb9a2bb52a93d305d9c81b3218ec91cdf1ccc01a5e336dffaf4e53",
+   "fallbacks": [],
+   "file_offset": 5204600,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 48,
+   "source": "initialized_globals_3_01/globals_008f7878.asm",
+   "source_sha256": "0fa2f13466f978a6957326186f93b97919b8580b5f5180120ee0a33454ecd1cb",
+   "va": 9402488
+  },
+  {
+   "baseline_sha256": "9768ad9bd3b2ead47b6675f2c69cdf3711485637c75f20e348cc46e15c9a29aa",
+   "fallbacks": [],
+   "file_offset": 5204652,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 76,
+   "source": "initialized_globals_3_01/globals_008f78ac.asm",
+   "source_sha256": "dce1d663182fd5c5298b9032fded704db2d805ab14b7e342092956f53be4b330",
+   "va": 9402540
+  },
+  {
+   "baseline_sha256": "0d54f2aab41052b2d981ab3c0923491b94833f17d8978449a2e759c7a60a9156",
+   "fallbacks": [],
+   "file_offset": 5220008,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 20,
+   "source": "initialized_globals_3_01/globals_008fb4a8.asm",
+   "source_sha256": "4eba8da28530350f33c113946a557eb1a46e89ca344549ece19c564fc446feb9",
+   "va": 9417896
+  },
+  {
+   "baseline_sha256": "82ada4373a0414de401180db3c5e71b90bbe44935c2ca2a4eda307329e063b75",
+   "fallbacks": [],
+   "file_offset": 5221224,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 16,
+   "source": "initialized_globals_3_01/globals_008fb968.asm",
+   "source_sha256": "00802549724ae8bcec9a26ffa354a6e193af664eed3d25f30d18e578f8d878fe",
+   "va": 9419112
+  },
+  {
+   "baseline_sha256": "be66cc25c7df0245076cc12e77ee82827a7c4ab803340ac93a03e7f22987a0bc",
+   "fallbacks": [],
+   "file_offset": 5221844,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fbbd4.asm",
+   "source_sha256": "a20c02cee289484ce1141d73fc5396f76939bef11e24e273dfb38301604e56a5",
+   "va": 9419732
+  },
+  {
+   "baseline_sha256": "189028d07f5af0e31657e4a6dafb31c60b62ea903be47d49f01895014fe8ae26",
+   "fallbacks": [],
+   "file_offset": 5222580,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fbeb4.asm",
+   "source_sha256": "74ce210616997b687732bd928346ad89cea396072508279463a7bf6521d6f31a",
+   "va": 9420468
+  },
+  {
+   "baseline_sha256": "0f08329f1961e545ad0736678a56253fc7c361be6b3fec3b87a1d80ae9d9847c",
+   "fallbacks": [],
+   "file_offset": 5222664,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fbf08.asm",
+   "source_sha256": "f19db21f501390ee9ad78c891f361e551c3c8e2df3daff8188757a6405b21e33",
+   "va": 9420552
+  },
+  {
+   "baseline_sha256": "9b24f40e4c84f43173068e778737b29cee59cbb42c3f8e5d7086d4796d65c290",
+   "fallbacks": [],
+   "file_offset": 5222748,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fbf5c.asm",
+   "source_sha256": "4681e00a730c823329d28f095ab2324c55dd7d31307d01ce9bb9c728453009bc",
+   "va": 9420636
+  },
+  {
+   "baseline_sha256": "a4152ef0a1e6f51c6e128ff477f56b1cac767c0b356dca32aae78f06c86d5a0a",
+   "fallbacks": [],
+   "file_offset": 5222892,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fbfec.asm",
+   "source_sha256": "948591ac04e9f654111c15d09f2f7ecd48513b84d2eef92b3750c300c6eb763b",
+   "va": 9420780
+  },
+  {
+   "baseline_sha256": "1536e76af7030dd151af8b88b1cbb0e2f8d49d43cd239a9cd8d42a6b2a8d4e73",
+   "fallbacks": [],
+   "file_offset": 5222992,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc050.asm",
+   "source_sha256": "1ff328619d6006aaefc093166e0af01157cb40ff56e841c1778cba9046cb6efe",
+   "va": 9420880
+  },
+  {
+   "baseline_sha256": "1faf2b9f22cf8976d7c1e26eb975c50a2c42c309f4762e1f1a42fb76d277f11f",
+   "fallbacks": [],
+   "file_offset": 5223068,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc09c.asm",
+   "source_sha256": "ab732bfa8400a29fbc8aeb61f3bcc570a38740d564c8036ef2a89a4b1a765ed8",
+   "va": 9420956
+  },
+  {
+   "baseline_sha256": "fe33480b33557da61cde9a7cf6f78f9033cbf232d654f41417f7d8f774120301",
+   "fallbacks": [],
+   "file_offset": 5223408,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc1f0.asm",
+   "source_sha256": "7e721eb92397f927dc43798c86c344909c182c48b64df522f1965193af6d00d0",
+   "va": 9421296
+  },
+  {
+   "baseline_sha256": "fee798989be9d32d7b1201498b8e34a9bc2d5eb261dd52b40b6debc3ac11bffa",
+   "fallbacks": [],
+   "file_offset": 5223600,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc2b0.asm",
+   "source_sha256": "b25dcaeac450e9d8c50acd7833e963da261ecfe3a3966c074c503cf1c47d1834",
+   "va": 9421488
+  },
+  {
+   "baseline_sha256": "85adc35eb759ccd1ab27e10ef5eac056a75ff5b62215fd35be2785e1b495258c",
+   "fallbacks": [],
+   "file_offset": 5223696,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc310.asm",
+   "source_sha256": "cd31c9933160fc16c5b0fd6d091db1a7d72867eb829a1ac41594f7a63cd7c5a2",
+   "va": 9421584
+  },
+  {
+   "baseline_sha256": "070b54e6980665113b5cf58f9e4e04e0e2ea2f0067ac7e35dfe955d73af6ae5e",
+   "fallbacks": [],
+   "file_offset": 5223752,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc348.asm",
+   "source_sha256": "5a953253abb07173e7bd807f514d86373c9dce5f1cb937d5215ce22e184db70c",
+   "va": 9421640
+  },
+  {
+   "baseline_sha256": "39c00d453b442b4c9a391602fd7d31850d6bfe037451420dd6b668a5cbe63c35",
+   "fallbacks": [],
+   "file_offset": 5223960,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc418.asm",
+   "source_sha256": "b0c394c405c50304e40f89dec0a7f5950ef1024de665fe472fd89fbae244b9ce",
+   "va": 9421848
+  },
+  {
+   "baseline_sha256": "7dce67cc6190fb54d871e067d668df7351758c26a4e5549ed60d51d32e40f466",
+   "fallbacks": [],
+   "file_offset": 5224000,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc440.asm",
+   "source_sha256": "9004e9d6480ea3c34a41dcd18784a0c2f0b57b8f096f9105f5618be782f02730",
+   "va": 9421888
+  },
+  {
+   "baseline_sha256": "ee879507283f4c1facadde4012d7108d0e228cd6cdc77675304471310c1beef5",
+   "fallbacks": [],
+   "file_offset": 5224436,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc5f4.asm",
+   "source_sha256": "8aaae7b8dd0b74c317152b930520f5449c5ca83d2a3fd50ccbe20e2c157a3bb5",
+   "va": 9422324
+  },
+  {
+   "baseline_sha256": "696bdf2c142d09cf5e0393f54abeb1aa3a0057600fd13740a65ef86eeaa39792",
+   "fallbacks": [],
+   "file_offset": 5224512,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc640.asm",
+   "source_sha256": "6d66a8d9de6a12b9fe32acb9b99188c16c4942ad3923ef2226a20d5c8b053c57",
+   "va": 9422400
+  },
+  {
+   "baseline_sha256": "203438564ef311d602ef1fcb5061134968fc10756aab0b87dd1a6b095f45c68d",
+   "fallbacks": [],
+   "file_offset": 5224568,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc678.asm",
+   "source_sha256": "7ef37d22bcef9dda5bd4c1ec47102841760d2ff6a06f01989796783338728186",
+   "va": 9422456
+  },
+  {
+   "baseline_sha256": "cc9bd51ceefd3685d911c54f964da2bd3a6d7655a7c4e580f96411b6cbdf4d32",
+   "fallbacks": [],
+   "file_offset": 5224624,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc6b0.asm",
+   "source_sha256": "edc6ab0bc8d76c74f0c3a8a43b518a57bd46114d41def7ffdc77ca91aed07eb5",
+   "va": 9422512
+  },
+  {
+   "baseline_sha256": "7f4dafe268a1e01745e7e56253dcc127f0bd24182c3d9577edd67cb581fea1ab",
+   "fallbacks": [],
+   "file_offset": 5224840,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc788.asm",
+   "source_sha256": "327bd59e063c0ceebe93e1c961b6b3944c248efefbd360f5917259f355930f89",
+   "va": 9422728
+  },
+  {
+   "baseline_sha256": "d129fb5cff02db72e05440e07b26e3b92a67380b8f2350b6ff7f88666775e66b",
+   "fallbacks": [],
+   "file_offset": 5225196,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc8ec.asm",
+   "source_sha256": "79a2028b1296a0139ce31bca11a7af019fdb611c6f54785702a28036d37151ae",
+   "va": 9423084
+  },
+  {
+   "baseline_sha256": "15f00f62dcc029f54eb8964899609db1e053f926e7fb2c0f504ddfba1bc54b75",
+   "fallbacks": [],
+   "file_offset": 5225372,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc99c.asm",
+   "source_sha256": "8f7b956e9eb16da57606bbdd709c89fa1220a0e98a38f03b3163698b59669b57",
+   "va": 9423260
+  },
+  {
+   "baseline_sha256": "d7c1613a1d6097aa39cbfb8aac87e7f84f6990b7f2dd732ad9a1469eb2d8c86e",
+   "fallbacks": [],
+   "file_offset": 5225396,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fc9b4.asm",
+   "source_sha256": "6fc8b54ef7499136520ba7bbcb42a66003e56b7b339506ca2ef9f6bdfb6876a6",
+   "va": 9423284
+  },
+  {
+   "baseline_sha256": "3f5fc3e23bd7fe6ef7f4e350bb20881c8fc414cc7734408fce921af09eb97c24",
+   "fallbacks": [],
+   "file_offset": 5225496,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fca18.asm",
+   "source_sha256": "5c86639eabdac4bb6f4288c9b32c0b1eb46a147df4b28e24432a44505e6cd431",
+   "va": 9423384
+  },
+  {
+   "baseline_sha256": "a8d4b7aeab2111bc0b3a4aba569731be69ee56db509446971ae62d2e7afa0020",
+   "fallbacks": [],
+   "file_offset": 5225716,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fcaf4.asm",
+   "source_sha256": "96d0a3ae215c0acfc1993371adef2ed60510e9d5babbd9ff2f0c6511716f7431",
+   "va": 9423604
+  },
+  {
+   "baseline_sha256": "5ee63f690effa6d0c6d38a2d7525a41357860aa5c2bbc6a9ff87d6bfb898c607",
+   "fallbacks": [],
+   "file_offset": 5226024,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fcc28.asm",
+   "source_sha256": "86ab8c5f901b293a1ca995033a7d1dc708bf245a467ba89f99534856a59f7230",
+   "va": 9423912
+  },
+  {
+   "baseline_sha256": "e26ba627d21c0582621f1ebcc8703c57c749e9103a6734b210460be3d7dc15e2",
+   "fallbacks": [],
+   "file_offset": 5226244,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_3_01/globals_008fcd04.asm",
+   "source_sha256": "d2b559c7cb36b03f0985c461b42f2946e8cf0ce6953146b8a1c6671771a4c5a2",
+   "va": 9424132
+  }
+ ],
+ "mixed_test": {
+  "edit": {
+   "after": "b4685700a4",
+   "before": "a4685700b4",
+   "changed_file_offsets": [
+    5202316,
+    5202320
+   ],
+   "object": "G008F6F8C"
+  },
+  "inverted_bytes": 416,
+  "restored_whole_file_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+  "template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+ },
+ "module": "initialized-globals-3-20261201",
+ "objects": 45,
+ "objects_list": [
+  {
+   "name": "G008F3A48",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9386568
+  },
+  {
+   "name": "G008F3D64",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9387364
+  },
+  {
+   "name": "G008F4C64",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9391204
+  },
+  {
+   "name": "G008F5F50",
+   "size": 32,
+   "type": "array[0..7] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9396048
+  },
+  {
+   "name": "G008F5F90",
+   "size": 32,
+   "type": "array[0..7] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9396112
+  },
+  {
+   "name": "G008F6070",
+   "size": 32,
+   "type": "array[0..7] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9396336
+  },
+  {
+   "name": "G008F60B0",
+   "size": 32,
+   "type": "array[0..7] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9396400
+  },
+  {
+   "name": "G008F6F8C",
+   "size": 16,
+   "type": "array[0..3] of AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9400204
+  },
+  {
+   "name": "G008F7878",
+   "size": 48,
+   "type": "array[0..11] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9402488
+  },
+  {
+   "name": "G008F78AC",
+   "size": 28,
+   "type": "array[0..6] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9402540
+  },
+  {
+   "name": "G008F78C8",
+   "size": 48,
+   "type": "array[0..11] of AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9402568
+  },
+  {
+   "name": "G008FB4A8",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9417896
+  },
+  {
+   "name": "G008FB4AC",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9417900
+  },
+  {
+   "name": "G008FB4B0",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9417904
+  },
+  {
+   "name": "G008FB4B4",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9417908
+  },
+  {
+   "name": "G008FB4B8",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "relocation+literal",
+   "va": 9417912
+  },
+  {
+   "name": "G008FB968",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9419112
+  },
+  {
+   "name": "G008FB96C",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9419116
+  },
+  {
+   "name": "G008FB970",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9419120
+  },
+  {
+   "name": "G008FB974",
+   "size": 4,
+   "type": "AnsiString",
+   "type_source": "instruction+literal",
+   "va": 9419124
+  },
+  {
+   "name": "G008FBBD4",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9419732
+  },
+  {
+   "name": "G008FBEB4",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420468
+  },
+  {
+   "name": "G008FBF08",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420552
+  },
+  {
+   "name": "G008FBF5C",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420636
+  },
+  {
+   "name": "G008FBFEC",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420780
+  },
+  {
+   "name": "G008FC050",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420880
+  },
+  {
+   "name": "G008FC09C",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9420956
+  },
+  {
+   "name": "G008FC1F0",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421296
+  },
+  {
+   "name": "G008FC2B0",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421488
+  },
+  {
+   "name": "G008FC310",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421584
+  },
+  {
+   "name": "G008FC348",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421640
+  },
+  {
+   "name": "G008FC418",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421848
+  },
+  {
+   "name": "G008FC440",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9421888
+  },
+  {
+   "name": "G008FC5F4",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9422324
+  },
+  {
+   "name": "G008FC640",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9422400
+  },
+  {
+   "name": "G008FC678",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9422456
+  },
+  {
+   "name": "G008FC6B0",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9422512
+  },
+  {
+   "name": "G008FC788",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9422728
+  },
+  {
+   "name": "G008FC8EC",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423084
+  },
+  {
+   "name": "G008FC99C",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423260
+  },
+  {
+   "name": "G008FC9B4",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423284
+  },
+  {
+   "name": "G008FCA18",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423384
+  },
+  {
+   "name": "G008FCAF4",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423604
+  },
+  {
+   "name": "G008FCC28",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423912
+  },
+  {
+   "name": "G008FCD04",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9424132
+  }
+ ],
+ "opaque_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+ "physical_bytes": 416,
+ "pointer_cells": {
+  "literal": 316,
+  "map_BSS": 92,
+  "map_DATA": 8,
+  "readers_in_ledger": 64
+ },
+ "unit": "decomp/recovered/source-initialized-data/InitializedGlobals3.pas"
+}

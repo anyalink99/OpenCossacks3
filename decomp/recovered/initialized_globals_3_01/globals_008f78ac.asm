@@ -1,0 +1,22 @@
+bits 32
+; G008F78AC: array[0..6] of AnsiString = ('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')  (InitializedGlobals3.pas)
+    dd 0x005b09e8 ; 'Sun'
+    dd 0x005b09f4 ; 'Mon'
+    dd 0x005b0a00 ; 'Tue'
+    dd 0x005b0a0c ; 'Wed'
+    dd 0x005b0a18 ; 'Thu'
+    dd 0x005b0a24 ; 'Fri'
+    dd 0x005b0a30 ; 'Sat'
+; G008F78C8: array[0..11] of AnsiString = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'D  (InitializedGlobals3.pas)
+    dd 0x005b0a3c ; 'Jan'
+    dd 0x005b0a48 ; 'Feb'
+    dd 0x005b0a54 ; 'Mar'
+    dd 0x005b0a60 ; 'Apr'
+    dd 0x005b0a6c ; 'May'
+    dd 0x005b0a78 ; 'Jun'
+    dd 0x005b0a84 ; 'Jul'
+    dd 0x005b0a90 ; 'Aug'
+    dd 0x005b0a9c ; 'Sep'
+    dd 0x005b0aa8 ; 'Oct'
+    dd 0x005b0ab4 ; 'Nov'
+    dd 0x005b0ac0 ; 'Dec'

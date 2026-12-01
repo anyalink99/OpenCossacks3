@@ -1,0 +1,4720 @@
+{
+ "rows": [
+  {
+   "va": 9386568,
+   "size": 4,
+   "name": "G008F3A48",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'Theme manager '#169' 2001, 2002 Mike Lischke'",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9386568,
+     "target": 4590048,
+     "ref": "'Theme manager '#169' 2001, 2002 Mike Lischke'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff270000005468656d65206d616e6167657220a920323030312c2032303032204d696b65204c697363686b6500",
+      "length": 39,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "head@004609d7.ThemeServices",
+        "evidence": "decomp/experiments/compiled-body-heads-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00461778",
+     "symbol": "Themes.Themes",
+     "ins": "0046179B",
+     "text": "mov eax, 0x8f3a48",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "e0094600"
+  },
+  {
+   "va": 9387364,
+   "size": 4,
+   "name": "G008F3D64",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ'",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9387364,
+     "target": 4720996,
+     "ref": "'1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff24000000313233343536373839304142434445464748494a4b4c4d4e4f505152535455565758595a00",
+      "length": 36,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "source_operand_fields:AnsiString:1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "evidence": "decomp/experiments/niotid-chunk-fields-20261124/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00483FEC",
+     "symbol": "Menus.TMenuItem.InternalRethinkHotkeys",
+     "ins": "0048404B",
+     "text": "mov edx, dword ptr [0x8f3d64]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "00483FEC",
+     "symbol": "Menus.TMenuItem.InternalRethinkHotkeys",
+     "ins": "00484158",
+     "text": "mov edx, dword ptr [0x8f3d64]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "00486078",
+     "symbol": "Menus.Menus",
+     "ins": "004860C4",
+     "text": "mov eax, 0x8f3d64",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "64094800"
+  },
+  {
+   "va": 9391204,
+   "size": 4,
+   "name": "G008F4C64",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'^$.[()|?+*\\{]}'",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9391204,
+     "target": 4894072,
+     "ref": "'^$.[()|?+*\\{]}'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0e0000005e242e5b28297c3f2b2a5c7b5d7d00",
+      "length": 14,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "head@004aad6d.TRegExpr.ErrorMsg",
+        "evidence": "decomp/experiments/compiled-body-heads-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "004AF038",
+     "symbol": "GB004AF038.Finalization",
+     "ins": "004AF051",
+     "text": "mov eax, 0x8f4c64",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "78ad4a00"
+  },
+  {
+   "va": 9396048,
+   "size": 32,
+   "name": "G008F5F50",
+   "type": "array[0..7] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 32,
+   "fill": 0,
+   "value": "('MMX0', 'MMX1', 'MMX2', 'MMX3', 'MMX4', 'MMX5', 'MMX6', 'MMX7')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9396048,
+     "target": 5352464,
+     "ref": "'MMX0'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583000",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396052,
+     "target": 5352480,
+     "ref": "'MMX1'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583100",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396056,
+     "target": 5352496,
+     "ref": "'MMX2'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583200",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396060,
+     "target": 5352512,
+     "ref": "'MMX3'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583300",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396064,
+     "target": 5352528,
+     "ref": "'MMX4'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583400",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396068,
+     "target": 5352544,
+     "ref": "'MMX5'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583500",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396072,
+     "target": 5352560,
+     "ref": "'MMX6'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583600",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396076,
+     "target": 5352576,
+     "ref": "'MMX7'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583700",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[7].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[7].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[7].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F50[7].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0051B2A0",
+     "symbol": "GB0051B2A0.Finalization",
+     "ins": "0051B3E3",
+     "text": "mov eax, 0x8f5f50",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "10ac510020ac510030ac510040ac510050ac510060ac510070ac510080ac5100"
+  },
+  {
+   "va": 9396112,
+   "size": 32,
+   "name": "G008F5F90",
+   "type": "array[0..7] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 32,
+   "fill": 0,
+   "value": "('ES', 'CS', 'SS', 'DS', 'FS', 'GS', '-', '-')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9396112,
+     "target": 5352720,
+     "ref": "'ES'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000455300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396116,
+     "target": 5352732,
+     "ref": "'CS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000435300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396120,
+     "target": 5352744,
+     "ref": "'SS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000535300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396124,
+     "target": 5352756,
+     "ref": "'DS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000445300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396128,
+     "target": 5352768,
+     "ref": "'FS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000465300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396132,
+     "target": 5352780,
+     "ref": "'GS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000475300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396136,
+     "target": 5352792,
+     "ref": "'-'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff010000002d00",
+      "length": 1,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396140,
+     "target": 5352792,
+     "ref": "'-'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff010000002d00",
+      "length": 1,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F5F90[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0051B2A0",
+     "symbol": "GB0051B2A0.Finalization",
+     "ins": "0051B3B9",
+     "text": "mov eax, 0x8f5f90",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "10ad51001cad510028ad510034ad510040ad51004cad510058ad510058ad5100"
+  },
+  {
+   "va": 9396336,
+   "size": 32,
+   "name": "G008F6070",
+   "type": "array[0..7] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 32,
+   "fill": 0,
+   "value": "('MMX0', 'MMX1', 'MMX2', 'MMX3', 'MMX4', 'MMX5', 'MMX6', 'MMX7')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9396336,
+     "target": 5353452,
+     "ref": "'MMX0'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583000",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396340,
+     "target": 5353468,
+     "ref": "'MMX1'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583100",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396344,
+     "target": 5353484,
+     "ref": "'MMX2'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583200",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396348,
+     "target": 5353500,
+     "ref": "'MMX3'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583300",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396352,
+     "target": 5353516,
+     "ref": "'MMX4'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583400",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396356,
+     "target": 5353532,
+     "ref": "'MMX5'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583500",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396360,
+     "target": 5353548,
+     "ref": "'MMX6'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583600",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396364,
+     "target": 5353564,
+     "ref": "'MMX7'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff040000004d4d583700",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[7].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[7].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[7].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6070[7].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0051B2A0",
+     "symbol": "GB0051B2A0.Finalization",
+     "ins": "0051B326",
+     "text": "mov eax, 0x8f6070",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "ecaf5100fcaf51000cb051001cb051002cb051003cb051004cb051005cb05100"
+  },
+  {
+   "va": 9396400,
+   "size": 32,
+   "name": "G008F60B0",
+   "type": "array[0..7] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 32,
+   "fill": 0,
+   "value": "('ES', 'CS', 'SS', 'DS', 'FS', 'GS', '-', '-')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9396400,
+     "target": 5353708,
+     "ref": "'ES'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000455300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396404,
+     "target": 5353720,
+     "ref": "'CS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000435300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396408,
+     "target": 5353732,
+     "ref": "'SS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000535300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396412,
+     "target": 5353744,
+     "ref": "'DS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000445300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396416,
+     "target": 5353756,
+     "ref": "'FS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000465300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396420,
+     "target": 5353768,
+     "ref": "'GS'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff02000000475300",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396424,
+     "target": 5353780,
+     "ref": "'-'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff010000002d00",
+      "length": 1,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9396428,
+     "target": 5353780,
+     "ref": "'-'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff010000002d00",
+      "length": 1,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F60B0[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0051B2A0",
+     "symbol": "GB0051B2A0.Finalization",
+     "ins": "0051B2FC",
+     "text": "mov eax, 0x8f60b0",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "ecb05100f8b0510004b1510010b151001cb1510028b1510034b1510034b15100"
+  },
+  {
+   "va": 9400204,
+   "size": 16,
+   "name": "G008F6F8C",
+   "type": "array[0..3] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 16,
+   "fill": 0,
+   "value": "('Summer', 'Autumn', 'Winter', 'Spring')",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9400204,
+     "target": 5728420,
+     "ref": "'Summer'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0600000053756d6d657200",
+      "length": 6,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9400208,
+     "target": 5728436,
+     "ref": "'Autumn'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff06000000417574756d6e00",
+      "length": 6,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9400212,
+     "target": 5728452,
+     "ref": "'Winter'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0600000057696e74657200",
+      "length": 6,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9400216,
+     "target": 5728468,
+     "ref": "'Spring'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff06000000537072696e6700",
+      "length": 6,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F6F8C[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "005768DC",
+     "symbol": "GB005768DC.sub_005768DC",
+     "ins": "005768E8",
+     "text": "mov edx, dword ptr [edx*4 + 0x8f6f8c]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "005768F8",
+     "symbol": "GB005768F8.sub_005768F8",
+     "ins": "00576904",
+     "text": "mov edx, dword ptr [edx*4 + 0x8f6f8c]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "005769AC",
+     "symbol": "GB005769AC.Finalization",
+     "ins": "005769C5",
+     "text": "mov eax, 0x8f6f8c",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "a4685700b4685700c4685700d4685700"
+  },
+  {
+   "va": 9402488,
+   "size": 48,
+   "name": "G008F7878",
+   "type": "array[0..11] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 48,
+   "fill": 0,
+   "value": "('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9402488,
+     "target": 5966076,
+     "ref": "'Jan'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a616e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402492,
+     "target": 5966088,
+     "ref": "'Feb'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000046656200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402496,
+     "target": 5966100,
+     "ref": "'Mar'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004d617200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402500,
+     "target": 5966112,
+     "ref": "'Apr'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000041707200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402504,
+     "target": 5966124,
+     "ref": "'May'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004d617900",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402508,
+     "target": 5966136,
+     "ref": "'Jun'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a756e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402512,
+     "target": 5966148,
+     "ref": "'Jul'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a756c00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402516,
+     "target": 5966160,
+     "ref": "'Aug'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000041756700",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[7].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[7].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[7].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[7].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402520,
+     "target": 5966172,
+     "ref": "'Sep'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000053657000",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[8].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[8].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[8].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[8].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402524,
+     "target": 5966184,
+     "ref": "'Oct'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004f637400",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[9].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[9].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[9].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[9].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402528,
+     "target": 5966196,
+     "ref": "'Nov'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004e6f7600",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[10].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[10].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[10].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[10].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402532,
+     "target": 5966208,
+     "ref": "'Dec'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000044656300",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[11].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[11].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[11].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F7878[11].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "005B0CD0",
+     "symbol": "IdGlobal.IdGlobal",
+     "ins": "005B0D4B",
+     "text": "mov eax, 0x8f7878",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "fc085b0008095b0014095b0020095b002c095b0038095b0044095b0050095b005c095b0068095b0074095b0080095b00"
+  },
+  {
+   "va": 9402540,
+   "size": 28,
+   "name": "G008F78AC",
+   "type": "array[0..6] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 28,
+   "fill": 0,
+   "value": "('Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9402540,
+     "target": 5966312,
+     "ref": "'Sun'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000053756e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402544,
+     "target": 5966324,
+     "ref": "'Mon'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004d6f6e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402548,
+     "target": 5966336,
+     "ref": "'Tue'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000054756500",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402552,
+     "target": 5966348,
+     "ref": "'Wed'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000057656400",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402556,
+     "target": 5966360,
+     "ref": "'Thu'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000054687500",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402560,
+     "target": 5966372,
+     "ref": "'Fri'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000046726900",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402564,
+     "target": 5966384,
+     "ref": "'Sat'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000053617400",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78AC[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "005B0CD0",
+     "symbol": "IdGlobal.IdGlobal",
+     "ins": "005B0D0C",
+     "text": "mov eax, 0x8f78ac",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "e8095b00f4095b00000a5b000c0a5b00180a5b00240a5b00300a5b00"
+  },
+  {
+   "va": 9402568,
+   "size": 48,
+   "name": "G008F78C8",
+   "type": "array[0..11] of AnsiString",
+   "kind": "array",
+   "layout": [
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString",
+    "AnsiString"
+   ],
+   "type_size": 48,
+   "fill": 0,
+   "value": "('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9402568,
+     "target": 5966396,
+     "ref": "'Jan'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a616e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[0].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[0].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[0].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[0].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402572,
+     "target": 5966408,
+     "ref": "'Feb'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000046656200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[1].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[1].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[1].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[1].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402576,
+     "target": 5966420,
+     "ref": "'Mar'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004d617200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[2].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[2].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[2].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[2].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402580,
+     "target": 5966432,
+     "ref": "'Apr'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000041707200",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[3].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[3].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[3].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[3].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402584,
+     "target": 5966444,
+     "ref": "'May'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004d617900",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[4].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[4].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[4].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[4].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402588,
+     "target": 5966456,
+     "ref": "'Jun'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a756e00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[5].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[5].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[5].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[5].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402592,
+     "target": 5966468,
+     "ref": "'Jul'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004a756c00",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[6].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[6].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[6].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[6].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402596,
+     "target": 5966480,
+     "ref": "'Aug'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000041756700",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[7].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[7].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[7].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[7].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402600,
+     "target": 5966492,
+     "ref": "'Sep'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000053657000",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[8].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[8].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[8].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[8].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402604,
+     "target": 5966504,
+     "ref": "'Oct'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004f637400",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[9].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[9].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[9].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[9].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402608,
+     "target": 5966516,
+     "ref": "'Nov'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff030000004e6f7600",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[10].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[10].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[10].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[10].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    },
+    {
+     "at": 9402612,
+     "target": 5966528,
+     "ref": "'Dec'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0300000044656300",
+      "length": 3,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[11].references",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[11].length",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[11].payload",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Table_008F78C8[11].terminator",
+        "evidence": "decomp/experiments/editor-typed-ansistrings-20261128/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "005B0CD0",
+     "symbol": "IdGlobal.IdGlobal",
+     "ins": "005B0CF7",
+     "text": "mov eax, 0x8f78c8",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "3c0a5b00480a5b00540a5b00600a5b006c0a5b00780a5b00840a5b00900a5b009c0a5b00a80a5b00b40a5b00c00a5b00"
+  },
+  {
+   "va": 9417896,
+   "size": 4,
+   "name": "G008FB4A8",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "' '#9#10#13#12",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9417896,
+     "target": 9055328,
+     "ref": "' '#9#10#13#12",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0500000020090a0d0c00",
+      "length": 5,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "trailer@008a2c57.Initialization",
+        "evidence": "decomp/experiments/compiled-body-trailers-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008A2CE0",
+     "symbol": "GB008A2CE0.Finalization",
+     "ins": "008A2D21",
+     "text": "mov eax, 0x8fb4a8",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "602c8a00"
+  },
+  {
+   "va": 9417900,
+   "size": 4,
+   "name": "G008FB4AC",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9417900,
+     "target": 9055344,
+     "ref": "'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff3f000000303132333435363738396162636465666768696a6b6c6d6e6f707172737475767778797a4142434445464748494a4b4c4d4e4f505152535455565758595a5f00",
+      "length": 63,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "trailer@008a2c57.Initialization",
+        "evidence": "decomp/experiments/compiled-body-trailers-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008A2CE0",
+     "symbol": "GB008A2CE0.Finalization",
+     "ins": "008A2D17",
+     "text": "mov eax, 0x8fb4ac",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "702c8a00"
+  },
+  {
+   "va": 9417904,
+   "size": 4,
+   "name": "G008FB4B0",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "#13#10",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9417904,
+     "target": 9055416,
+     "ref": "#13#10",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff020000000d0a00",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "trailer@008a2c57.Initialization",
+        "evidence": "decomp/experiments/compiled-body-trailers-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008A2CE0",
+     "symbol": "GB008A2CE0.Finalization",
+     "ins": "008A2D0D",
+     "text": "mov eax, 0x8fb4b0",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "b82c8a00"
+  },
+  {
+   "va": 9417908,
+   "size": 4,
+   "name": "G008FB4B4",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "#13#10",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9417908,
+     "target": 9055428,
+     "ref": "#13#10",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff020000000d0a00",
+      "length": 2,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "trailer@008a2c57.Initialization",
+        "evidence": "decomp/experiments/compiled-body-trailers-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008A2CE0",
+     "symbol": "GB008A2CE0.Finalization",
+     "ins": "008A2D03",
+     "text": "mov eax, 0x8fb4b4",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "c42c8a00"
+  },
+  {
+   "va": 9417912,
+   "size": 4,
+   "name": "G008FB4B8",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'^$.[()|?+*\\{]}'",
+   "type_source": "relocation+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9417912,
+     "target": 9055440,
+     "ref": "'^$.[()|?+*\\{]}'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff0e0000005e242e5b28297c3f2b2a5c7b5d7d00",
+      "length": 14,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "trailer@008a2c57.Initialization",
+        "evidence": "decomp/experiments/compiled-body-trailers-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008A2CE0",
+     "symbol": "GB008A2CE0.Finalization",
+     "ins": "008A2CF9",
+     "text": "mov eax, 0x8fb4b8",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "d02c8a00"
+  },
+  {
+   "va": 9419112,
+   "size": 4,
+   "name": "G008FB968",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419112,
+     "target": 9324116,
+     "ref": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff400000004142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a303132333435363738392b2f00",
+      "length": 64,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "source_operand_fields:AnsiString:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+        "evidence": "decomp/experiments/niotid-chunk-fields-20261124/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008E4718",
+     "symbol": "TntSystem.Initialize_UTF7_Data",
+     "ins": "008E4718",
+     "text": "mov eax, dword ptr [0x8fb968]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E4758",
+     "symbol": "TntSystem.tabinit",
+     "ins": "008E47FC",
+     "text": "mov eax, dword ptr [0x8fb968]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E51A0",
+     "symbol": "GB008E51A0.Finalization",
+     "ins": "008E51E1",
+     "text": "mov eax, 0x8fb968",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "54468e00"
+  },
+  {
+   "va": 9419116,
+   "size": 4,
+   "name": "G008FB96C",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789''(),-./:?'",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419116,
+     "target": 9324192,
+     "ref": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789''(),-./:?'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff470000004142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a303132333435363738392728292c2d2e2f3a3f00",
+      "length": 71,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "source_operand_fields:AnsiString:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'(),-./:?",
+        "evidence": "decomp/experiments/niotid-chunk-fields-20261124/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008E4718",
+     "symbol": "TntSystem.Initialize_UTF7_Data",
+     "ins": "008E4727",
+     "text": "mov eax, dword ptr [0x8fb96c]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E4758",
+     "symbol": "TntSystem.tabinit",
+     "ins": "008E4783",
+     "text": "mov eax, dword ptr [0x8fb96c]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E51A0",
+     "symbol": "GB008E51A0.Finalization",
+     "ins": "008E51D7",
+     "text": "mov eax, 0x8fb96c",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "a0468e00"
+  },
+  {
+   "va": 9419120,
+   "size": 4,
+   "name": "G008FB970",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "'!\"#$%&*;<=>@[]^_`{|}'",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419120,
+     "target": 9324272,
+     "ref": "'!\"#$%&*;<=>@[]^_`{|}'",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff140000002122232425262a3b3c3d3e405b5d5e5f607b7c7d00",
+      "length": 20,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "source_operand_fields:AnsiString:!\"#$%&*;<=>@[]^_`{|}",
+        "evidence": "decomp/experiments/niotid-chunk-fields-20261124/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008E4718",
+     "symbol": "TntSystem.Initialize_UTF7_Data",
+     "ins": "008E4736",
+     "text": "mov eax, dword ptr [0x8fb970]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E4758",
+     "symbol": "TntSystem.tabinit",
+     "ins": "008E47D7",
+     "text": "mov eax, dword ptr [0x8fb970]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E51A0",
+     "symbol": "GB008E51A0.Finalization",
+     "ins": "008E51CD",
+     "text": "mov eax, 0x8fb970",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "f0468e00"
+  },
+  {
+   "va": 9419124,
+   "size": 4,
+   "name": "G008FB974",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "#9#13#10' '",
+   "type_source": "instruction+literal",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419124,
+     "target": 9324304,
+     "ref": "#9#13#10' '",
+     "symbol": "literal",
+     "binding": "literal",
+     "literal": {
+      "native_hex": "ffffffff04000000090d0a2000",
+      "length": 4,
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "head@008e4705.Initialize_UTF7_Data",
+        "evidence": "decomp/experiments/compiled-body-heads-20261201/proof.json"
+       }
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008E4718",
+     "symbol": "TntSystem.Initialize_UTF7_Data",
+     "ins": "008E4745",
+     "text": "mov eax, dword ptr [0x8fb974]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E4758",
+     "symbol": "TntSystem.tabinit",
+     "ins": "008E47AD",
+     "text": "mov eax, dword ptr [0x8fb974]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008E51A0",
+     "symbol": "GB008E51A0.Finalization",
+     "ins": "008E51C3",
+     "text": "mov eax, 0x8fb974",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "10478e00"
+  },
+  {
+   "va": 9419732,
+   "size": 4,
+   "name": "G008FBBD4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@C3RegisterFilesBindings.V00904484",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419732,
+     "target": 9454724,
+     "ref": "@C3RegisterFilesBindings.V00904484",
+     "symbol": "C3RegisterFilesBindings.V00904484",
+     "binding": "map",
+     "map": {
+      "unit": "C3RegisterFilesBindings",
+      "identifier": "V00904484",
+      "source": "pascal-script-gameplay/C3RegisterFilesBindings.pas",
+      "module": "script-gameplay-59",
+      "sites": [
+       [
+        "script-gameplay-59",
+        4499876
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00624480",
+     "symbol": "GB00624480.TXThrowBehaviour.V13",
+     "ins": "00624949",
+     "text": "mov eax, dword ptr [0x8fbbd4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "84449000"
+  },
+  {
+   "va": 9420468,
+   "size": 4,
+   "name": "G008FBEB4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.IsThemeBackgroundPartiallyTransparent",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420468,
+     "target": 9436796,
+     "ref": "@@UxTheme.IsThemeBackgroundPartiallyTransparent",
+     "symbol": "UxTheme.IsThemeBackgroundPartiallyTransparent",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "IsThemeBackgroundPartiallyTransparent",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007808
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007808
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460E14",
+     "symbol": "Themes.TThemeServices.DrawParentBackground",
+     "ins": "00460E45",
+     "text": "mov eax, dword ptr [0x8fbeb4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "7cfe8f00"
+  },
+  {
+   "va": 9420552,
+   "size": 4,
+   "name": "G008FBF08",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.OpenThemeData",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420552,
+     "target": 9436740,
+     "ref": "@@UxTheme.OpenThemeData",
+     "symbol": "UxTheme.OpenThemeData",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "OpenThemeData",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007752
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007752
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460C3C",
+     "symbol": "Themes.TThemeServices.GetTheme",
+     "ins": "00460C63",
+     "text": "mov eax, dword ptr [0x8fbf08]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "44fe8f00"
+  },
+  {
+   "va": 9420636,
+   "size": 4,
+   "name": "G008FBF5C",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FMod.FSOUND_Sample_GetLength",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420636,
+     "target": 9449876,
+     "ref": "@@FMod.FSOUND_Sample_GetLength",
+     "symbol": "FMod.FSOUND_Sample_GetLength",
+     "binding": "map",
+     "map": {
+      "unit": "FMod",
+      "identifier": "FSOUND_Sample_GetLength",
+      "source": "pascal-audio-loader/fmod.pas",
+      "module": "audio-loader-62",
+      "sites": [
+       [
+        "audio-loader-62",
+        4224792
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0056E090",
+     "symbol": "GB0056E090.TX.M",
+     "ins": "0056E0B8",
+     "text": "mov eax, dword ptr [0x8fbf5c]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "94319000"
+  },
+  {
+   "va": 9420780,
+   "size": 4,
+   "name": "G008FBFEC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@MultiMon.GetMonitorInfo",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420780,
+     "target": 9436608,
+     "ref": "@@MultiMon.GetMonitorInfo",
+     "symbol": "MultiMon.GetMonitorInfo",
+     "binding": "map",
+     "map": {
+      "unit": "MultiMon",
+      "identifier": "GetMonitorInfo",
+      "source": "pascal-fast-vcl-113/MultiMon.pas",
+      "module": "fast-vcl-113",
+      "sites": [
+       [
+        "fast-vcl-113",
+        4692240
+       ],
+       [
+        "library-multimon-init-20261121",
+        5007620
+       ],
+       [
+        "library-multimon-display-20261121",
+        5007620
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00479F44",
+     "symbol": "Forms.TMonitor.GetBoundsRect",
+     "ins": "00479F58",
+     "text": "mov eax, dword ptr [0x8fbfec]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "00479F74",
+     "symbol": "Forms.TMonitor.GetWorkareaRect",
+     "ins": "00479F88",
+     "text": "mov eax, dword ptr [0x8fbfec]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0047CA14",
+     "symbol": "Forms.TApplication.MessageBox",
+     "ins": "0047CA6D",
+     "text": "mov eax, dword ptr [0x8fbfec]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "c0fd8f00"
+  },
+  {
+   "va": 9420880,
+   "size": 4,
+   "name": "G008FC050",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.GetThemeBackgroundContentRect",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420880,
+     "target": 9436756,
+     "ref": "@@UxTheme.GetThemeBackgroundContentRect",
+     "symbol": "UxTheme.GetThemeBackgroundContentRect",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "GetThemeBackgroundContentRect",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007768
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007768
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460CEC",
+     "symbol": "Themes.TThemeServices.ContentRect",
+     "ins": "00460D27",
+     "text": "mov eax, dword ptr [0x8fc050]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "54fe8f00"
+  },
+  {
+   "va": 9420956,
+   "size": 4,
+   "name": "G008FC09C",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@TypInfo.DotSep",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420956,
+     "target": 9384316,
+     "ref": "@TypInfo.DotSep",
+     "symbol": "TypInfo.DotSep",
+     "binding": "map",
+     "map": {
+      "unit": "TypInfo",
+      "identifier": "DotSep",
+      "source": "pascal-fast-rtl-123/TypInfo.pas",
+      "module": "delphi-ini-typinfo-lifecycle-20261122",
+      "sites": [
+       [
+        "delphi-ini-typinfo-lifecycle-20261122",
+        4273052
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0042A120",
+     "symbol": "Classes.HandleException",
+     "ins": "0042A1A4",
+     "text": "mov eax, dword ptr [0x8fc09c]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "7c318f00"
+  },
+  {
+   "va": 9421296,
+   "size": 4,
+   "name": "G008FC1F0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FlatSB.FlatSB_GetScrollPos",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421296,
+     "target": 9436700,
+     "ref": "@@FlatSB.FlatSB_GetScrollPos",
+     "symbol": "FlatSB.FlatSB_GetScrollPos",
+     "binding": "map",
+     "map": {
+      "unit": "FlatSB",
+      "identifier": "FlatSB_GetScrollPos",
+      "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+      "module": "delphi-stock-vcl-dialogs-20261120",
+      "sites": [
+       [
+        "delphi-stock-vcl-dialogs-20261120",
+        4528464
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00474140",
+     "symbol": "Forms.TControlScrollBar.SetPosition",
+     "ins": "004741D6",
+     "text": "mov eax, dword ptr [0x8fc1f0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "1cfe8f00"
+  },
+  {
+   "va": 9421488,
+   "size": 4,
+   "name": "G008FC2B0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@MultiMon.MonitorFromWindow",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421488,
+     "target": 9436596,
+     "ref": "@@MultiMon.MonitorFromWindow",
+     "symbol": "MultiMon.MonitorFromWindow",
+     "binding": "map",
+     "map": {
+      "unit": "MultiMon",
+      "identifier": "MonitorFromWindow",
+      "source": "pascal-fast-vcl-113/MultiMon.pas",
+      "module": "fast-vcl-113",
+      "sites": [
+       [
+        "fast-vcl-113",
+        4692228
+       ],
+       [
+        "library-frame-vcl-fn-20261121",
+        5007608
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "004767A8",
+     "symbol": "Forms.TCustomForm.GetMonitor",
+     "ins": "004767C3",
+     "text": "mov eax, dword ptr [0x8fc2b0]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0047CA14",
+     "symbol": "Forms.TApplication.MessageBox",
+     "ins": "0047CA35",
+     "text": "mov eax, dword ptr [0x8fc2b0]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0047CA14",
+     "symbol": "Forms.TApplication.MessageBox",
+     "ins": "0047CA4A",
+     "text": "mov eax, dword ptr [0x8fc2b0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "b4fd8f00"
+  },
+  {
+   "va": 9421584,
+   "size": 4,
+   "name": "G008FC310",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.DrawThemeBackground",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421584,
+     "target": 9436748,
+     "ref": "@@UxTheme.DrawThemeBackground",
+     "symbol": "UxTheme.DrawThemeBackground",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "DrawThemeBackground",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007760
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007760
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460D88",
+     "symbol": "Themes.TThemeServices.DrawElement",
+     "ins": "00460DB9",
+     "text": "mov eax, dword ptr [0x8fc310]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "4cfe8f00"
+  },
+  {
+   "va": 9421640,
+   "size": 4,
+   "name": "G008FC348",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.CloseThemeData",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421640,
+     "target": 9436744,
+     "ref": "@@UxTheme.CloseThemeData",
+     "symbol": "UxTheme.CloseThemeData",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "CloseThemeData",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007756
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007756
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460CA8",
+     "symbol": "Themes.TThemeServices.UnloadThemeData",
+     "ins": "00460CBD",
+     "text": "mov eax, dword ptr [0x8fc348]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "48fe8f00"
+  },
+  {
+   "va": 9421848,
+   "size": 4,
+   "name": "G008FC418",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@MultiMon.EnumDisplayMonitors",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421848,
+     "target": 9436620,
+     "ref": "@@MultiMon.EnumDisplayMonitors",
+     "symbol": "MultiMon.EnumDisplayMonitors",
+     "binding": "map",
+     "map": {
+      "unit": "MultiMon",
+      "identifier": "EnumDisplayMonitors",
+      "source": "pascal-fast-vcl-113/MultiMon.pas",
+      "module": "fast-vcl-113",
+      "sites": [
+       [
+        "fast-vcl-113",
+        4692252
+       ],
+       [
+        "library-frame-vcl-fn-20261121",
+        5007632
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "004767A8",
+     "symbol": "Forms.TCustomForm.GetMonitor",
+     "ins": "00476849",
+     "text": "mov eax, dword ptr [0x8fc418]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "00479FA4",
+     "symbol": "Forms.TScreen.Create",
+     "ins": "0047A066",
+     "text": "mov eax, dword ptr [0x8fc418]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "ccfd8f00"
+  },
+  {
+   "va": 9421888,
+   "size": 4,
+   "name": "G008FC440",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.DrawThemeEdge",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421888,
+     "target": 9436784,
+     "ref": "@@UxTheme.DrawThemeEdge",
+     "symbol": "UxTheme.DrawThemeEdge",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "DrawThemeEdge",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007796
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007796
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460D3C",
+     "symbol": "Themes.TThemeServices.DrawEdge",
+     "ins": "00460D75",
+     "text": "mov eax, dword ptr [0x8fc440]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "70fe8f00"
+  },
+  {
+   "va": 9422324,
+   "size": 4,
+   "name": "G008FC5F4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.DrawThemeParentBackground",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422324,
+     "target": 9436920,
+     "ref": "@@UxTheme.DrawThemeParentBackground",
+     "symbol": "UxTheme.DrawThemeParentBackground",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "DrawThemeParentBackground",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007932
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007932
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460E14",
+     "symbol": "Themes.TThemeServices.DrawParentBackground",
+     "ins": "00460E68",
+     "text": "mov eax, dword ptr [0x8fc5f4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "f8fe8f00"
+  },
+  {
+   "va": 9422400,
+   "size": 4,
+   "name": "G008FC640",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FlatSB.FlatSB_SetScrollInfo",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422400,
+     "target": 9436708,
+     "ref": "@@FlatSB.FlatSB_SetScrollInfo",
+     "symbol": "FlatSB.FlatSB_SetScrollInfo",
+     "binding": "map",
+     "map": {
+      "unit": "FlatSB",
+      "identifier": "FlatSB_SetScrollInfo",
+      "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+      "module": "delphi-stock-vcl-dialogs-20261120",
+      "sites": [
+       [
+        "delphi-stock-vcl-dialogs-20261120",
+        4528472
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "004743C4",
+     "symbol": "Forms.TControlScrollBar.Update",
+     "ins": "00474487",
+     "text": "mov eax, dword ptr [0x8fc640]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "24fe8f00"
+  },
+  {
+   "va": 9422456,
+   "size": 4,
+   "name": "G008FC678",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@VorbisDispatch.Entry_ov_read",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422456,
+     "target": 9451540,
+     "ref": "@VorbisDispatch.Entry_ov_read",
+     "symbol": "VorbisDispatch.Entry_ov_read",
+     "binding": "map",
+     "map": {
+      "unit": "VorbisDispatch",
+      "identifier": "Entry_ov_read",
+      "source": "pascal-game-template-bodies-VorbisDispatch-20261124/VorbisDispatch.pas",
+      "module": "game-template-bodies-VorbisDispatch-20261124",
+      "sites": [
+       [
+        "game-template-bodies-VorbisDispatch-20261124",
+        4220936
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0057230C",
+     "symbol": "GB0057230C.TX.sub_0057230C",
+     "ins": "00572354",
+     "text": "mov eax, dword ptr [0x8fc678]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "14389000"
+  },
+  {
+   "va": 9422512,
+   "size": 4,
+   "name": "G008FC6B0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FMod.FSOUND_3D_SetRolloffFactor",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422512,
+     "target": 9450056,
+     "ref": "@@FMod.FSOUND_3D_SetRolloffFactor",
+     "symbol": "FMod.FSOUND_3D_SetRolloffFactor",
+     "binding": "map",
+     "map": {
+      "unit": "FMod",
+      "identifier": "FSOUND_3D_SetRolloffFactor",
+      "source": "pascal-audio-loader/fmod.pas",
+      "module": "audio-loader-62",
+      "sites": [
+       [
+        "audio-loader-62",
+        4224964
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0056DA00",
+     "symbol": "GB0056DA00.TOSWSMFMOD.sub_0056DA00",
+     "ins": "0056DA1B",
+     "text": "mov eax, dword ptr [0x8fc6b0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "48329000"
+  },
+  {
+   "va": 9422728,
+   "size": 4,
+   "name": "G008FC788",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FMod.FSOUND_3D_SetDopplerFactor",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422728,
+     "target": 9450048,
+     "ref": "@@FMod.FSOUND_3D_SetDopplerFactor",
+     "symbol": "FMod.FSOUND_3D_SetDopplerFactor",
+     "binding": "map",
+     "map": {
+      "unit": "FMod",
+      "identifier": "FSOUND_3D_SetDopplerFactor",
+      "source": "pascal-audio-loader/fmod.pas",
+      "module": "audio-loader-62",
+      "sites": [
+       [
+        "audio-loader-62",
+        4224956
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0056DA00",
+     "symbol": "GB0056DA00.TOSWSMFMOD.sub_0056DA00",
+     "ins": "0056DA27",
+     "text": "mov eax, dword ptr [0x8fc788]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "40329000"
+  },
+  {
+   "va": 9423084,
+   "size": 4,
+   "name": "G008FC8EC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FMod.FSOUND_Sample_Load",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423084,
+     "target": 9449820,
+     "ref": "@@FMod.FSOUND_Sample_Load",
+     "symbol": "FMod.FSOUND_Sample_Load",
+     "binding": "map",
+     "map": {
+      "unit": "FMod",
+      "identifier": "FSOUND_Sample_Load",
+      "source": "pascal-audio-loader/fmod.pas",
+      "module": "audio-loader-62",
+      "sites": [
+       [
+        "audio-loader-62",
+        4224740
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0056E168",
+     "symbol": "GB0056E168.TX.sub_0056E168",
+     "ins": "0056E207",
+     "text": "mov eax, dword ptr [0x8fc8ec]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0056E168",
+     "symbol": "GB0056E168.TX.sub_0056E168",
+     "ins": "0056E22E",
+     "text": "mov eax, dword ptr [0x8fc8ec]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "5c319000"
+  },
+  {
+   "va": 9423260,
+   "size": 4,
+   "name": "G008FC99C",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@MultiMon.MonitorFromPoint",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423260,
+     "target": 9436604,
+     "ref": "@@MultiMon.MonitorFromPoint",
+     "symbol": "MultiMon.MonitorFromPoint",
+     "binding": "map",
+     "map": {
+      "unit": "MultiMon",
+      "identifier": "MonitorFromPoint",
+      "source": "pascal-fast-vcl-113/MultiMon.pas",
+      "module": "fast-vcl-113",
+      "sites": [
+       [
+        "fast-vcl-113",
+        4692236
+       ],
+       [
+        "library-frame-vcl-fn-20261121",
+        5007616
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0047B1A4",
+     "symbol": "Forms.TScreen.MonitorFromPoint",
+     "ins": "0047B1BE",
+     "text": "mov eax, dword ptr [0x8fc99c]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "bcfd8f00"
+  },
+  {
+   "va": 9423284,
+   "size": 4,
+   "name": "G008FC9B4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FMod.FSOUND_3D_SetDistanceFactor",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423284,
+     "target": 9450052,
+     "ref": "@@FMod.FSOUND_3D_SetDistanceFactor",
+     "symbol": "FMod.FSOUND_3D_SetDistanceFactor",
+     "binding": "map",
+     "map": {
+      "unit": "FMod",
+      "identifier": "FSOUND_3D_SetDistanceFactor",
+      "source": "pascal-audio-loader/fmod.pas",
+      "module": "audio-loader-62",
+      "sites": [
+       [
+        "audio-loader-62",
+        4224960
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0056DA00",
+     "symbol": "GB0056DA00.TOSWSMFMOD.sub_0056DA00",
+     "ins": "0056DA0F",
+     "text": "mov eax, dword ptr [0x8fc9b4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "44329000"
+  },
+  {
+   "va": 9423384,
+   "size": 4,
+   "name": "G008FCA18",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.DrawThemeText",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423384,
+     "target": 9436752,
+     "ref": "@@UxTheme.DrawThemeText",
+     "symbol": "UxTheme.DrawThemeText",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "DrawThemeText",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007764
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007764
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460E7C",
+     "symbol": "Themes.TThemeServices.DrawText",
+     "ins": "00460ECE",
+     "text": "mov eax, dword ptr [0x8fca18]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "50fe8f00"
+  },
+  {
+   "va": 9423604,
+   "size": 4,
+   "name": "G008FCAF4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@UxTheme.DrawThemeIcon",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423604,
+     "target": 9436788,
+     "ref": "@@UxTheme.DrawThemeIcon",
+     "symbol": "UxTheme.DrawThemeIcon",
+     "binding": "map",
+     "map": {
+      "unit": "UxTheme",
+      "identifier": "DrawThemeIcon",
+      "source": "pascal-vcl-136/UxTheme.pas",
+      "module": "official-vcl-136",
+      "sites": [
+       [
+        "official-vcl-136",
+        5007800
+       ],
+       [
+        "vcl-retained-window-storage-20261119",
+        5007800
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00460DCC",
+     "symbol": "Themes.TThemeServices.DrawIcon",
+     "ins": "00460E01",
+     "text": "mov eax, dword ptr [0x8fcaf4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "74fe8f00"
+  },
+  {
+   "va": 9423912,
+   "size": 4,
+   "name": "G008FCC28",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@Classes.WakeMainThread",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423912,
+     "target": 9384368,
+     "ref": "@@Classes.WakeMainThread",
+     "symbol": "Classes.WakeMainThread",
+     "binding": "map",
+     "map": {
+      "unit": "Classes",
+      "identifier": "WakeMainThread",
+      "source": "pascal-fast-rtl-123/Classes.pas",
+      "module": "stock-classes-thread-dispatch-20261124-frames",
+      "sites": [
+       [
+        "stock-classes-thread-dispatch-20261124-frames",
+        4338792
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0047DDF0",
+     "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+     "ins": "0047DDF0",
+     "text": "mov edx, dword ptr [0x8fcc28]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0047DE00",
+     "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+     "ins": "0047DE00",
+     "text": "mov eax, dword ptr [0x8fcc28]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "b0318f00"
+  },
+  {
+   "va": 9424132,
+   "size": 4,
+   "name": "G008FCD04",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@@FlatSB.FlatSB_SetScrollPos",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9424132,
+     "target": 9436704,
+     "ref": "@@FlatSB.FlatSB_SetScrollPos",
+     "symbol": "FlatSB.FlatSB_SetScrollPos",
+     "binding": "map",
+     "map": {
+      "unit": "FlatSB",
+      "identifier": "FlatSB_SetScrollPos",
+      "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+      "module": "delphi-stock-vcl-dialogs-20261120",
+      "sites": [
+       [
+        "delphi-stock-vcl-dialogs-20261120",
+        4528468
+       ]
+      ]
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00474140",
+     "symbol": "Forms.TControlScrollBar.SetPosition",
+     "ins": "004741F4",
+     "text": "mov eax, dword ptr [0x8fcd04]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "20fe8f00"
+  }
+ ],
+ "uses": {
+  "C3RegisterFilesBindings": "pascal-script-gameplay/C3RegisterFilesBindings.pas",
+  "UxTheme": "pascal-vcl-136/UxTheme.pas",
+  "FMod": "pascal-audio-loader/fmod.pas",
+  "MultiMon": "pascal-fast-vcl-113/MultiMon.pas",
+  "TypInfo": "pascal-fast-rtl-123/TypInfo.pas",
+  "FlatSB": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+  "VorbisDispatch": "pascal-game-template-bodies-VorbisDispatch-20261124/VorbisDispatch.pas",
+  "Classes": "pascal-fast-rtl-123/Classes.pas"
+ },
+ "support": {
+  "C3RegisterFilesBindings": "pascal-script-gameplay/C3RegisterFilesBindings.pas",
+  "Classes": "pascal-fast-rtl-123/Classes.pas",
+  "FlatSB": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+  "MultiMon": "pascal-fast-vcl-113/MultiMon.pas",
+  "NativeABI": "pascal-script-gameplay/NativeABI.pas",
+  "ScriptBridge": "pascal-script-gameplay/ScriptBridge.pas",
+  "ScriptViews": "pascal-script-gameplay/ScriptViews.pas",
+  "ScriptWorldFiles00": "pascal-script-gameplay/ScriptWorldFiles00.pas",
+  "SyncObjs": "pascal-vcl-136/SyncObjs.pas",
+  "SysUtils": "pascal-sysutils-locale-initializer/SysUtils.pas",
+  "TypInfo": "pascal-fast-rtl-123/TypInfo.pas",
+  "UxTheme": "pascal-vcl-136/UxTheme.pas",
+  "VorbisDispatch": "pascal-game-template-bodies-VorbisDispatch-20261124/VorbisDispatch.pas",
+  "fmod": "pascal-audio-loader/fmod.pas"
+ }
+}
