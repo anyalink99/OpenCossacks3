@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    owned_field_relocations_5_20261202 = 'owned-field-relocations-5-20261202'
+    if any(r['source'].startswith('owned_field_relocations_01f/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(owned_field_relocations_5_20261202, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed owned-field relocation 5 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield owned_field_relocations_5_20261202, adapter
+        return
     linker_alignment_fill_23_20261202 ='linker-alignment-fill-23-20261202'
     if any(r.get('alignment_fill23_proof') == 'linker-alignment-fill-23-20261202' for r in manifest['chunks']):
         adapter = load_storage_adapter(linker_alignment_fill_23_20261202, read)
