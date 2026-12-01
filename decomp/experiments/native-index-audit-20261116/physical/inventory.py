@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    compiled_subtable_placement_20261130 = 'compiled-subtable-placement-20261130'
+    if any(r['source'].startswith('compiled_subtable_placement_30/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(compiled_subtable_placement_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed compiled sub-table chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield compiled_subtable_placement_20261130, adapter
+        return
     vmt_method_slots_12_20261201 = 'vmt-method-slots-12-20261201'
     if any(r['source'].startswith('vmt_method_slots_31a/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(vmt_method_slots_12_20261201, read)
