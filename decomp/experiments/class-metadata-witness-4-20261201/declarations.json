@@ -1,0 +1,232 @@
+{
+ "classes": [
+  {
+   "cls": "TOSWTextureImageEditor",
+   "fields": [],
+   "instance_size": 4,
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "OSWTexture",
+   "unit_evidence": "IDR unit segment of the VMT: _Unit356.Initialization_004E6C14 before, OSWTexture.sub_004E97E4_004E97E4 after",
+   "vmt": "004E70FC"
+  },
+  {
+   "cls": "TOSWProcTextureNoiseTIE",
+   "fields": [],
+   "instance_size": 4,
+   "parent": "TOSWTextureImageEditor",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "OSWProcTextures",
+   "unit_evidence": "IDR unit segment of the VMT: _Unit249.Initialization_00593564 before, OSWProcTextures.sub_00593760_00593760 after",
+   "vmt": "00593744"
+  },
+  {
+   "cls": "ETGAException",
+   "fields": [],
+   "instance_size": 12,
+   "parent": "Exception",
+   "parent_instance_size": 12,
+   "typeinfo": 0,
+   "unit": "tga",
+   "unit_evidence": "IDR unit segment of the VMT: OSWGraph.Initialization_00542A58 before, tga.sub_00542BA4_00542BA4 after",
+   "vmt": "00542B94"
+  },
+  {
+   "cls": "EOSWAtmosphereException",
+   "fields": [],
+   "instance_size": 12,
+   "parent": "Exception",
+   "parent_instance_size": 12,
+   "typeinfo": 0,
+   "unit": "OSWAtmosphere",
+   "unit_evidence": "IDR unit segment of the VMT: OSWSpriteFX.Initialization_007FE46C before, OSWAtmosphere.sub_007FEE5C_007FEE5C after",
+   "vmt": "007FE4CC"
+  },
+  {
+   "cls": "TXProgressBarTypeBase",
+   "fields": [
+    {
+     "evidence": "0x76ACE2 stores the control found by the XML name; 0x76A1E9/0x76A0DD write its fields, 0x76A1F5/0x76AA46 call its virtual methods",
+     "name": "FControl",
+     "offset": 4,
+     "size": 4,
+     "type": "TObject"
+    },
+    {
+     "evidence": "ctor 0x769FF8 := 0; load 0x76A030 / save 0x76A074 by the XML attribute 'min'; fild 0x76A0BE",
+     "name": "FMin",
+     "offset": 8,
+     "size": 4,
+     "type": "Integer"
+    },
+    {
+     "evidence": "ctor 0x769FF8 := 1; load/save by the XML attribute 'max'; fild 0x76A0C8",
+     "name": "FMax",
+     "offset": 12,
+     "size": 4,
+     "type": "Integer"
+    },
+    {
+     "evidence": "ctor 0x769FF8 := third argument; the bar passes itself (0x76ACD7)",
+     "name": "FProgressBar",
+     "offset": 16,
+     "size": 4,
+     "type": "TObject"
+    }
+   ],
+   "instance_size": 20,
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "007694D4"
+  },
+  {
+   "cls": "TXProgressBarTypeStretchWidth",
+   "fields": [],
+   "instance_size": 20,
+   "parent": "TXProgressBarTypeBase",
+   "parent_instance_size": 20,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "0076954C"
+  },
+  {
+   "cls": "TXProgressBarTypeStretchHeight",
+   "fields": [],
+   "instance_size": 20,
+   "parent": "TXProgressBarTypeBase",
+   "parent_instance_size": 20,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "007695CC"
+  },
+  {
+   "cls": "TXProgressBarTypeOffsetWidth",
+   "fields": [],
+   "instance_size": 20,
+   "parent": "TXProgressBarTypeBase",
+   "parent_instance_size": 20,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "0076964C"
+  },
+  {
+   "cls": "TXProgressBarTypeOffsetHeight",
+   "fields": [],
+   "instance_size": 20,
+   "parent": "TXProgressBarTypeBase",
+   "parent_instance_size": 20,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "007696CC"
+  },
+  {
+   "cls": "TXProgressBarTypeRotate",
+   "fields": [],
+   "instance_size": 20,
+   "parent": "TXProgressBarTypeBase",
+   "parent_instance_size": 20,
+   "typeinfo": 0,
+   "unit": "XProgressBar",
+   "unit_evidence": "IDR unit segment of the VMT: XAIRegion.Initialization_00769480 before, XProgressBar.sub_00769BA0_00769BA0 after",
+   "vmt": "0076974C"
+  },
+  {
+   "cls": "TDelayTimeExec",
+   "fields": [
+    {
+     "evidence": "update 0x7711AC: fld/fsub frame time/fstp, compared with 0",
+     "name": "FDelay",
+     "offset": 4,
+     "size": 4,
+     "type": "Single"
+    },
+    {
+     "evidence": "LStrAsg 0x77104D; name compare 0x7710EA; executed 0x771154; native InitTable (String at 8)",
+     "name": "FCommand",
+     "offset": 8,
+     "size": 4,
+     "type": "string"
+    }
+   ],
+   "instance_size": 12,
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "XGui",
+   "unit_evidence": "IDR unit segment of the VMT: XProgressBar.Initialization_0076B004 before, XGui.sub_0076B750_0076B750 after",
+   "vmt": "0076B0C8"
+  },
+  {
+   "cls": "TDelayTimeFree",
+   "fields": [
+    {
+     "evidence": "creation 0x770C30..0x770C33; update 0x770C6F..0x770C7C",
+     "name": "FDelay",
+     "offset": 4,
+     "size": 4,
+     "type": "Single"
+    },
+    {
+     "evidence": "creation 0x770C2D; TObject.Free 0x770C87..0x770C8A; compares 0x770CDB, 0x770D1F",
+     "name": "FObject",
+     "offset": 8,
+     "size": 4,
+     "type": "TObject"
+    }
+   ],
+   "instance_size": 12,
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "XGui",
+   "unit_evidence": "IDR unit segment of the VMT: XProgressBar.Initialization_0076B004 before, XGui.sub_0076B750_0076B750 after",
+   "vmt": "0076B138"
+  },
+  {
+   "cls": "TXDelayDestroyObject",
+   "fields": [
+    {
+     "evidence": "update 0x62B55B..0x62B568",
+     "name": "FDelay",
+     "offset": 4,
+     "size": 4,
+     "type": "Single"
+    },
+    {
+     "evidence": "update 0x62B57D..0x62B598 (handed to the object manager)",
+     "name": "FObject",
+     "offset": 8,
+     "size": 4,
+     "type": "TObject"
+    }
+   ],
+   "instance_size": 12,
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "typeinfo": 0,
+   "unit": "XBehaviours",
+   "unit_evidence": "IDR unit segment of the VMT: _Unit315.Initialization_00611B68 before, XBehaviours.sub_00613C1C_00613C1C after",
+   "vmt": "006137E0"
+  }
+ ],
+ "enums": [],
+ "files": {
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/OSWAtmosphere.pas": "f3f695a9ea471b96221a0904c9505745328f753544aa54e2e32aea1fc3db3776",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/OSWProcTextures.pas": "a57d90c5c00efef7a0d16f81aff75741d9556aab52c99253cdb704ce957bf5f1",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/OSWTexture.pas": "abc3f3633b5c833b3883c74a35e3626ecfa3f4569a6db3e0cb5b9b056599d467",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/XBehaviours.pas": "79d9a21d41ff631bd2b63bc747d23429cfe3f834453f05661b389b0ede4dc6d6",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/XGui.pas": "a044e9c1f1daa1d8de2945d08eeb501ff6fd1cd158776f7902e25914ab4d11b0",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/XProgressBar.pas": "178e5362e462ed96cbfbbbac99305e198a46c827dddefa05e89ca47a1a3fad91",
+  "decomp/experiments/class-metadata-witness-4-20261201/declarations/tga.pas": "125eda148b629013262db4ae39b8f51c6e96e7ec53c58d84d170c167cd992b05"
+ },
+ "note": "Declaration units of the fourth-route declarations group. Each class: native VMT, parent and InstanceSize, the IDR unit segment evidence of its unit (the class has no TypeInfo, so its unit name does not reach the image), and for every own field its offset, type and the code that evidences it. Pins: files."
+}

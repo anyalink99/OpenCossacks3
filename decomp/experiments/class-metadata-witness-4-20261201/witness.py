@@ -1,0 +1,357 @@
+"""Class metadata produced by freshly compiled Delphi 7 class witnesses (fourth route: a copy of the third route's
+witness.py, itself the second route's; only PREFIX differs).
+
+Second route notes:
+
+Changes against class-metadata-witness-20261130/witness.py: each group names its own compiler and library (Delphi
+7.1 layers); declarations carry a provenance kind that check_provenance re-checks (upstream / official-interface /
+accepted-layer / declared); class InitTables (tkRecord) are read as records; and init-table TypeInfo pointers are
+bound like the other pointer fields.
+
+Each witness group compiles the units of one accepted upstream-pinned Pascal layer together with a generated
+ClassWitness library that only references classes (`Refs[i] := Unit.TClass`). The pinned DCC32 lays out every
+referenced class from its accepted declaration: the class-name ShortString, InstanceSize, the tkClass TypeInfo
+header (kind, name, total published count, unit name) and enumeration TypeInfo come out of the compiled VMT/RTTI.
+Only classes and enumerations whose detailed-MAP module is compiled from a .pas of the group are read.
+
+Pointer fields are bound, never copied: the compiled image must show the same structural relation (ClassType ->
+own VMT, ParentInfo -> parent's TypeInfo cell, BaseType -> own TypeInfo cell, vmtIntfTable -> interface table with
+the same GUIDs and offsets) and bindings.json supplies the native address of the counterpart.
+"""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+EXP = HERE.relative_to(ROOT).as_posix() + '/'
+IDENT = re.compile(rb'[A-Za-z_][A-Za-z_0-9]*\Z')
+FLAGS = ['-B', '-Q', '-GD', '-Ebuild', '-Nbuild', '-$O+', '-$R-', '-$Q-', '-$B-']  # fixed_image.compile_pascal
+POINTER_ROLES = {'ti.class_type', 'ti.parent_info', 'enum.base_type', 'hdr.IntfTable'}
+PREFIX = 'class_metadata_witness_31a/chunk_'
+REFERENCE = ['decomp/reference/delphi7/manifest.json', 'decomp/reference/delphi7-update1/manifest.json']
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+class Image:
+    """Delphi 7 PE image (game EXE or witness DLL) with relocations and optional detailed MAP."""
+
+    def __init__(self, data, map_text=None):
+        import pefile
+        self.data = data
+        pe = pefile.PE(data=data, fast_load=True)
+        self.base = pe.OPTIONAL_HEADER.ImageBase
+        self.secs = [(self.base + s.VirtualAddress, s.SizeOfRawData, s.PointerToRawData, s.Name.rstrip(b'\0').decode())
+                     for s in pe.sections]
+        code = next(s for s in self.secs if s[3] == 'CODE')
+        self.lo, self.hi = code[0], code[0] + code[1]
+        self.delta = code[0] - code[2]
+        rel = next(s for s in pe.sections if s.Name.rstrip(b'\0') == b'.reloc')
+        pos, end = rel.PointerToRawData, rel.PointerToRawData + pe.OPTIONAL_HEADER.DATA_DIRECTORY[5].Size
+        self.reloc = set()
+        while pos < end:
+            page, size = struct.unpack_from('<II', data, pos)
+            require(size >= 8 and size % 4 == 0 and page % 4096 == 0, 'Bad relocation block')
+            for (w,) in struct.iter_unpack('<H', data[pos + 8:pos + size]):
+                if w:
+                    require(w >> 12 == 3, 'Non-HIGHLOW relocation')
+                    self.reloc.add(self.base + page + (w & 4095))
+            pos += size
+        self.modules = []
+        if map_text:
+            for off, size, mod in re.findall(r'^\s*0001:([0-9A-F]{8}) ([0-9A-F]{8}) C=CODE\s+S=\.text\s+G=\S+\s+M=(\S+)',
+                                             map_text, re.M):
+                a = self.lo + int(off, 16)
+                self.modules.append((a, a + int(size, 16), mod))
+
+    def off(self, va):
+        for a, n, raw, _ in self.secs:
+            if a <= va < a + n:
+                return raw + va - a
+        raise ValueError('unmapped %x' % va)
+
+    def code(self, va):
+        return self.lo <= va < self.hi
+
+    def u8(self, va):
+        return self.data[self.off(va)]
+
+    def u16(self, va):
+        return struct.unpack_from('<H', self.data, self.off(va))[0]
+
+    def u32(self, va):
+        return struct.unpack_from('<I', self.data, self.off(va))[0]
+
+    def raw(self, va, n):
+        o = self.off(va)
+        return self.data[o:o + n]
+
+    def sstr(self, va):
+        return self.raw(va + 1, self.u8(va)).decode('latin1')
+
+    def module(self, va):
+        for a, b, m in self.modules:
+            if a <= va < b:
+                return m
+        return None
+
+    def vmts(self):
+        """VMT address -> class name, for every relocated vmtSelfPtr cell with a relocated class-name pointer."""
+        out = {}
+        for s in sorted(self.reloc):
+            if self.lo <= s and s + 80 <= self.hi and self.u32(s) == s + 76 and s + 32 in self.reloc:
+                cn = self.u32(s + 32)
+                if self.code(cn):
+                    name = self.raw(cn + 1, self.u8(cn))
+                    if name and IDENT.match(name):
+                        out[s + 76] = name.decode()
+        return out
+
+    def chain(self, vmt):
+        names, seen = [], set()
+        while vmt and vmt not in seen:
+            seen.add(vmt)
+            names.append(self.sstr(self.u32(vmt - 44)))
+            cell = self.u32(vmt - 36)
+            vmt = self.u32(cell) if cell else 0
+        return tuple(names)
+
+    def parent(self, vmt):
+        cell = self.u32(vmt - 36)
+        return self.u32(cell) if cell else 0
+
+    def record(self, ti):
+        """Fields of a tkClass (to the unit name) or tkEnumeration TypeInfo: [(va, width, role)]."""
+        k, n = self.u8(ti), self.u8(ti + 1)
+        p = ti + 2 + n
+        f = [(ti, 1, 'kind'), (ti + 1, 1 + n, 'name')]
+        if k == 7:
+            u = self.u8(p + 10)
+            f += [(p, 4, 'class_type'), (p + 4, 4, 'parent_info'), (p + 8, 2, 'prop_count'), (p + 10, 1 + u, 'unit_name')]
+        elif k == 14:
+            cnt = self.u32(p + 4)
+            if cnt > 4096:
+                return None
+            f += [(p, 4, 'rec_size'), (p + 4, 4, 'field_count')]
+            for i in range(cnt):
+                f += [(p + 8 + 8 * i, 4, 'field_type#%d' % i), (p + 12 + 8 * i, 4, 'field_offset#%d' % i)]
+        elif k == 3:
+            mn, mx = struct.unpack('<ii', self.raw(p + 1, 8))
+            f += [(p, 1, 'ord_type'), (p + 1, 4, 'min'), (p + 5, 4, 'max'), (p + 9, 4, 'base_type')]
+            q = p + 13
+            if self.u32(p + 9) and self.u32(self.u32(p + 9)) == ti and 0 <= mx - mn < 4096:
+                for i in range(mx - mn + 1):
+                    m = self.u8(q)
+                    f.append((q, 1 + m, 'enum_name#%d' % i))
+                    q += 1 + m
+                unit = self.raw(q + 1, self.u8(q))
+                if unit and IDENT.match(unit):  # EnumUnitName (absent for the System intrinsics)
+                    f.append((q, 1 + len(unit), 'unit_name'))
+        else:
+            return None
+        return f
+
+    def typeinfo_cells(self):
+        """(kind, name) -> TypeInfo addresses that have a relocated self cell (PPTypeInfo) just before them."""
+        out = {}
+        for c in self.reloc:
+            if self.code(c) and c + 8 < self.hi and self.u32(c) == c + 4:
+                k = self.u8(c + 4)
+                raw = self.raw(c + 6, self.u8(c + 5))
+                if k <= 21 and raw and IDENT.match(raw):
+                    out.setdefault((k, raw.decode()), []).append(c + 4)
+        return out
+
+
+def compile_group(reader, spec, group):
+    """Fresh DCC32 compile of one witness group; returns the parsed Image with its detailed MAP."""
+    g = spec['groups'][group]
+    # Delphi 7 needs short paths: C3_CLASS_WITNESS_STORAGE may name a short existing parent directory.
+    with tempfile.TemporaryDirectory(prefix='cw30-', dir=os.environ.get('C3_CLASS_WITNESS_STORAGE')) as tmp:
+        work = Path(tmp) / 'w'
+        work.mkdir()
+        for path in g['files']:
+            (work / Path(path).name).write_bytes(reader(path))
+        dirs = []
+        for i, (directory, files) in enumerate(sorted(g.get('unit_dirs', {}).items())):
+            d = Path(tmp) / ('u%d' % i)
+            d.mkdir()
+            for path in files:
+                (d / Path(path).name).write_bytes(reader(path))
+            dirs.append(str(d))
+        (work / 'ClassWitness.dpr').write_bytes(reader(EXP + g['dpr']))
+        (work / 'build').mkdir()
+        search = [str(ROOT / g.get('library', spec['library']))] + dirs
+        flags = FLAGS + ['-U' + ';'.join(search)]
+        if dirs:
+            flags += ['-I' + ';'.join(dirs), '-R' + ';'.join(dirs)]
+        run = subprocess.run([str(ROOT / g.get('compiler', spec['compiler'])), *flags, 'ClassWitness.dpr'], cwd=work,
+                             capture_output=True, text=True, errors='replace')
+        require(run.returncode == 0, 'Witness compile failed: %s\n%s' % (group, run.stdout[-2000:]))
+        image = Image((work / 'build/ClassWitness.dll').read_bytes(),
+                      (work / 'build/ClassWitness.map').read_text(encoding='latin1'))
+    # Only units whose exact bytes are pinned by an upstream.json of the accepted layer provide declarations.
+    image.source_modules = {Path(p).stem.lower() for p in g['declarations']}
+    for path in g['declarations']:
+        check_provenance(reader, path, g['provenance'][path])
+    return image
+
+
+def interface(data):
+    """Interface section of a unit (LF-normalized text before `implementation`), or None."""
+    text = data.decode('latin1').replace('\r\n', '\n')
+    m = re.search(r'^\s*implementation\b', text, re.I | re.M)
+    return text[:m.start()] if m else None
+
+
+def reference_path(manifest, path):
+    """Repository path of a file listed by a Delphi reference manifest."""
+    base = Path(manifest).parent.as_posix()
+    return '%s/%s' % (base, path) if path.startswith('Source/') else '%s/Source/%s' % (base, path)
+
+
+def check_provenance(reader, path, prov):
+    """A declaration is used only while its provenance still holds."""
+    pinned = set(re.findall(r'[0-9a-f]{64}', reader(prov['pin']).decode('utf-8', 'replace')))
+    kind = prov['kind']
+    if kind == 'official-interface':
+        official = reader(prov['official'])
+        require(sha256(official).hexdigest() in pinned and prov['pin'] in REFERENCE, 'Not an official reference unit: ' + path)
+        require(interface(reader(path)) is not None and interface(reader(path)) == interface(official),
+                'Declaration interface differs from the official unit: ' + path)
+    else:
+        require(kind in ('upstream', 'accepted-layer', 'declared'), 'Unknown declaration provenance: ' + path)
+        require(sha256(reader(path)).hexdigest() in pinned, 'Declaration is not a pinned file (%s): %s' % (kind, path))
+
+
+def type_ref(image, cell):
+    """(kind, name) of the TypeInfo a PPTypeInfo cell designates, or None for anonymous/unreadable types."""
+    try:
+        ti = image.u32(cell)
+        name = image.raw(ti + 2, image.u8(ti + 1))
+    except (ValueError, IndexError, struct.error):
+        return None
+    return (image.u8(ti), name.decode('latin1')) if IDENT.match(name) else None
+
+
+def classes_of(image):
+    """'Unit.Class' -> VMT for classes laid out by a source module of the witness."""
+    out = {}
+    for vmt, name in image.vmts().items():
+        mod = image.module(vmt)
+        if mod and mod.lower() in image.source_modules:
+            key = '%s.%s' % (mod, name)
+            require(key not in out, 'Ambiguous witness class ' + key)
+            out[key] = vmt
+    return out
+
+
+def enums_of(image):
+    out = {}
+    for (k, name), tis in image.typeinfo_cells().items():
+        if k == 3 and len(tis) == 1:
+            mod = image.module(tis[0])
+            if mod and mod.lower() in image.source_modules:
+                out['%s.%s' % (mod, name)] = tis[0]
+    return out
+
+
+def located(image, vmts, enums, key, role):
+    """(va, width) of one role in the compiled witness record, plus the record anchor."""
+    if role.startswith('enum.'):
+        ti = enums[key]
+        f = {r: (a, n) for a, n, r in image.record(ti)}
+        return f[role[5:]], ti
+    vmt = vmts[key]
+    if role == 'instance_size':
+        return (vmt - 40, 4), vmt
+    if role == 'class_name':
+        cn = image.u32(vmt - 44)
+        return (cn, 1 + image.u8(cn)), vmt
+    if role == 'hdr.IntfTable':
+        return (vmt - 72, 4), vmt
+    if role.startswith('init.'):
+        it = image.u32(vmt - 64)
+        require(it, 'Witness class has no InitTable: ' + key)
+        f = {r: (a, n) for a, n, r in image.record(it)}
+        return f[role[5:]], vmt
+    ti = image.u32(vmt - 60)
+    require(ti, 'Witness class has no TypeInfo: ' + key)
+    f = {r: (a, n) for a, n, r in image.record(ti)}
+    return f[role[3:]], vmt
+
+
+def assembly(role, data):
+    tail = role.split('.')[-1].split('#')[0]
+    if tail in ('class_name', 'name', 'unit_name', 'enum_name'):
+        n = data[0]
+        if n == 0 and len(data) == 1:
+            return 'db 0'
+        require(len(data) == n + 1 and IDENT.match(data[1:]), 'Not a Pascal identifier')
+        return 'db %d, "%s"' % (n, data[1:].decode('ascii'))
+    if len(data) == 1:
+        return 'db %d' % data[0]
+    if len(data) == 2:
+        return 'dw %d' % struct.unpack('<H', data)[0]
+    require(len(data) == 4, 'Unexpected field width')
+    if tail in ('min', 'max'):
+        return 'dd %d' % struct.unpack('<i', data)[0]
+    return 'dd %d' % struct.unpack('<I', data)[0]
+
+
+_CACHE = {}
+
+
+def fields(reader):
+    """(file_offset, symbol, role, data, asm) for every selected field, sorted by file offset."""
+    spec = json.loads(reader(EXP + 'groups.json'))
+    rows = json.loads(reader(EXP + 'selection.json'))
+    bindings = json.loads(reader(EXP + 'bindings.json'))
+    key = sha256(b''.join([reader(EXP + 'groups.json')] + [reader(EXP + g['dpr']) for g in spec['groups'].values()]
+                          + [reader(p) for g in spec['groups'].values() for p in g['files']])).hexdigest()
+    if key not in _CACHE:
+        _CACHE.clear()
+        built = {}
+        for group in spec['groups']:
+            image = compile_group(reader, spec, group)
+            built[group] = (image, classes_of(image), enums_of(image))
+        _CACHE[key] = built
+    built = _CACHE[key]
+    out = []
+    for off, size, role, cls, group in rows:
+        image, vmts, enums = built[group]
+        (va, width), anchor = located(image, vmts, enums, cls, role)
+        require(width == size, 'Witness field width differs: %s %s' % (cls, role))
+        symbol = '%s.%s' % (cls, role)
+        if role in POINTER_ROLES or role.startswith('init.field_type#'):
+            raw = image.u32(va)
+            if role == 'ti.class_type':
+                require(raw == anchor, 'Witness ClassType is not its own VMT')
+            elif role == 'ti.parent_info':
+                parent = image.parent(anchor)
+                require(raw and image.u32(raw) == image.u32(parent - 60), 'Witness ParentInfo is not the parent TypeInfo')
+            elif role == 'enum.base_type':
+                require(image.u32(raw) == anchor, 'Witness BaseType is not its own TypeInfo cell')
+            elif role == 'hdr.IntfTable':
+                require(raw and va in image.reloc, 'Witness has no interface table')
+            elif role.startswith('init.field_type#'):
+                ref = type_ref(image, raw)
+                require(va in image.reloc and ref and bindings[str(off)]['item'] == 'TypeInfo cell of ' + ref[1],
+                        'Witness InitTable type differs from the binding')
+            target = bindings[str(off)]['target']
+            data = struct.pack('<I', target)
+            out.append((off, symbol, role, data, 'dd %#x ; %s' % (target, bindings[str(off)]['item'])))
+            continue
+        data = image.raw(va, width)
+        out.append((off, symbol, role, data, assembly(role, data)))
+    out.sort()
+    return out
