@@ -1,0 +1,38 @@
+{
+ "files": {
+  "decomp/experiments/compiled-interface-declarations-20261130/declarations/DirectShow9.pas": "64f35d89d2203b413bd7d27ae7ed79b0d9811fcb1b7ccb6e5e888de2d2272029"
+ },
+ "interfaces": [
+  {
+   "name": "IFilterGraph",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  },
+  {
+   "name": "IGraphBuilder",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  },
+  {
+   "name": "IMediaControl",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  },
+  {
+   "name": "IMediaPosition",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  },
+  {
+   "name": "IBasicVideo",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  },
+  {
+   "name": "IVideoWindow",
+   "native_evidence": "tkInterface TypeInfo: name, IntfUnit DirectShow9, parent, IID, method count",
+   "unit": "DirectShow9"
+  }
+ ],
+ "note": "Declaration units of the interface group. DirectShow9: the DirectShow interfaces of the native unit DirectShow9 (IntfUnit of their TypeInfo), transcribed from the DirectShow SDK definitions (IIDs, parents, methods in vtable order). Pins: files."
+}

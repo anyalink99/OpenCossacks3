@@ -1,0 +1,41 @@
+{
+ "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+ "dpr": "witness/InterfaceWitness.dpr",
+ "files": [
+  "decomp/experiments/compiled-interface-declarations-20261130/declarations/DirectShow9.pas",
+  "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+  "decomp/reference/delphi7/Source/Rtl/Win/ShlObj.pas"
+ ],
+ "interfaces": {
+  "Classes": [
+   "IDesignerNotify"
+  ],
+  "DirectShow9": [
+   "IBasicVideo",
+   "IFilterGraph",
+   "IGraphBuilder",
+   "IMediaControl",
+   "IMediaPosition",
+   "IVideoWindow"
+  ],
+  "ShlObj": [
+   "IAutoComplete",
+   "IShellFolder"
+  ]
+ },
+ "library": "decomp/recovered/tools/Delphi7/lib",
+ "provenance": {
+  "decomp/experiments/compiled-interface-declarations-20261130/declarations/DirectShow9.pas": {
+   "kind": "declared",
+   "pin": "decomp/experiments/compiled-interface-declarations-20261130/declarations.json"
+  },
+  "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas": {
+   "kind": "upstream",
+   "pin": "decomp/reference/delphi7/manifest.json"
+  },
+  "decomp/reference/delphi7/Source/Rtl/Win/ShlObj.pas": {
+   "kind": "upstream",
+   "pin": "decomp/reference/delphi7/manifest.json"
+  }
+ }
+}

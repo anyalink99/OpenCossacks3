@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    compiled_interface_declarations_20261130 = 'compiled-interface-declarations-20261130'
+    if any(r['source'].startswith('compiled_interface_declarations_30/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(compiled_interface_declarations_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed compiled interface chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield compiled_interface_declarations_20261130, adapter
+        return
     anonymous_dynarray_typeinfo_3_20261201 = 'anonymous-dynarray-typeinfo-3-20261201'
     if any(r['source'].startswith('anonymous_dynarray_typeinfo_31a/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(anonymous_dynarray_typeinfo_3_20261201, read)
