@@ -5,11 +5,17 @@ snapshot the frozen inventory with the views of views v1 and record v1. A snapsh
 (decomp/recovered/source-revisions-2.json) has source revision layers that record v1 alone does not list, so its
 adapters get inventory v4's Views instead: the joined views v1 + v2 and the joined record v1 + v2, loaded and tied
 through the snapshot's reader. A snapshot without record v2 gets route 13's SnapshotViews unchanged (the plain
-manifest before every revision, otherwise views v1 and record v1). Every adapter and adapter check is the frozen code.
+manifest before every revision, otherwise views v1 and record v1). Route 13's views are the views v1 file of the
+working tree, which ac21f8655 restored to its pinned bytes; the snapshots before it that continued record v1 and views
+v1 in place (e.g. 7c678b3d6, the snapshot of 2026-12-01) give route 13's SnapshotViews their own views v1 instead, read
+through the snapshot's reader like the record, once it is checked to be the pinned views v1 followed by a prefix of
+views v2 and the snapshot's record the pinned record v1 followed by a prefix of record v2 (the joined files of the
+working tree). Every adapter and adapter check is the frozen code.
 Nothing but storage_adapters is exported.
 """
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import types
@@ -37,8 +43,37 @@ _v4 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_v4)
 
 
+def _appended(reader, joined):
+    """The views v1 file of a snapshot that continued record v1 and views v1 in place (before record v2), checked to be
+    the pinned views v1 followed by a prefix of views v2 and to sit on a record that is a prefix of the joined record;
+    None for a snapshot whose views v1 is absent or the pinned file itself (route 13's views then)."""
+    path = _route13._wrapper.VIEWS
+    if not _route13._present(reader, path):
+        return None
+    data = reader(path)
+    if hashlib.sha256(data).hexdigest() == _v4.V1_VIEWS_SHA256:
+        return None
+    pinned = (_ROOT / path).read_bytes()
+    _v4.require(hashlib.sha256(pinned).hexdigest() == _v4.V1_VIEWS_SHA256, 'Frozen views v1 changed: ' + path)
+    first, views = json.loads(pinned), json.loads(data)
+    _v4.require(isinstance(views, dict) and set(views) == set(first) and views['schema'] == first['schema']
+                and views['meaning'] == first['meaning'] and isinstance(views['recorded_revisions'], int)
+                and isinstance(views['groups'], list), 'Snapshot views v1 is not views v1 continued in place')
+    count = len(first['groups'])
+    _v4.require(views['groups'][:count] == first['groups']
+                and first['recorded_revisions'] <= views['recorded_revisions'] <= joined['recorded_revisions']
+                and views['groups'] == joined['groups'][:len(views['groups'])],
+                'Snapshot views v1 is not the pinned views v1 followed by views v2')
+    record = json.loads(reader(_v4.history.V1_RECORD))['revisions']
+    current = _v4.history.load_record(lambda name: (_ROOT / name).read_bytes())['revisions']
+    _v4.require(len(record) >= _v4.history.V1_REVISIONS and record == current[:len(record)],
+                'Snapshot record v1 is not the pinned record v1 followed by record v2')
+    return views
+
+
 class SnapshotViews(_v4.Views):
-    """Joined views of one snapshot carrying record v2; route 13's snapshot views otherwise."""
+    """Joined views of one snapshot carrying record v2; route 13's snapshot views otherwise (with the snapshot's own
+    views v1 where the snapshot continued record v1 and views v1 in place, before record v2)."""
 
     legacy = None
 
@@ -46,7 +81,7 @@ class SnapshotViews(_v4.Views):
         if self.record is not None or self.legacy is not None:
             return
         if not _route13._present(reader, _v4.history.RECORD):
-            self.legacy = _route13.SnapshotViews()
+            self.legacy = _route13.SnapshotViews(_appended(reader, self.views))
             self.legacy.load(reader, manifest)
             return
         super().load(reader, manifest)
