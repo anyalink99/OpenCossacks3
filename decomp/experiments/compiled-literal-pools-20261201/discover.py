@@ -1,0 +1,227 @@
+"""Select unowned CODE literal-pool bytes that a fresh compile of the installed reader layer reproduces.
+
+Usage: python discover.py INVENTORY_DIR [--check] [--cache DIR] [--workers N] [--report FILE]
+
+compiled-literal-operands-20261130 owns literals read with an access width (Single, Double, sets). The other
+literals of a routine's pool are read by address: `mov eax, offset L`, `push offset L`, `mov ecx, offset L`
+(PChar and WideString literals, GUIDs, set and record constants passed by reference). Their link-proof patches
+carry no access width, so the operand family left them out. This family takes them by the extent the reader's
+round compile lays out:
+
+* **Reads**: a pinned, non-relative link_proof patch of an installed body of a compilable layer (plan.py of
+  compiled-typeinfo-tails-20261130) without an access width whose native target lies in CODE. TypeInfo self
+  cells, VMT cells, installed body entries and targets read by call/jmp are left out.
+* **Pieces**: every maximal unowned run inside one opaque read (outside every excluded reservation) that holds
+  read targets is cut at those targets: [run start, t1), [t1, t2) ... [tk, run end). The first piece (the fill
+  in front of the pool) belongs to the read of t1, every other piece to the read of its own start.
+* **Value**: the piece's bytes in a fresh compile of the reading layer, at the same distance from the compiled
+  target as the native piece from the native target. A piece is selected when one of its reads reproduces it
+  byte for byte (first layer in key order); pieces whose bytes no read reproduces stay native. A piece that
+  opens with `push ebp; mov ebp, esp` is code (a nested routine taken by address) and is skipped.
+
+Writes selection.json, layers.json and recovery-targets.json in the format of compiled-literal-operands-20261130
+(row: file offset, symbol, role, width, ['raw', hex], layer, function, compiled address of the piece).
+"""
+import argparse
+from bisect import bisect_right
+from concurrent.futures import ThreadPoolExecutor
+import csv
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+TAILS = HERE.parent / 'compiled-typeinfo-tails-20261130'
+sys.path.insert(0, str(TAILS))
+import describe as dsc  # noqa: E402
+_spec = spec_from_file_location('_compiled_typeinfo_tails_plan', TAILS / 'plan.py')
+plan = module_from_spec(_spec)
+_spec.loader.exec_module(plan)
+
+PREFIX = 'compiled_literal_pools_31/'
+OPAQUE = re.compile(rb'^opaque (0x[0-9a-f]+), (0x[0-9a-f]+), (0x[0-9a-f]+)\r?$', re.M)
+CALLS = (b'\xe8', b'\xe9')
+
+
+def read(path):
+    return (ROOT / path).read_bytes()
+
+
+def dumps(value):
+    return (json.dumps(value, indent=1, sort_keys=True) + '\n').encode()
+
+
+def manifest_view():
+    manifest = json.loads(read('decomp/recovered/project.json'))
+    if any(c['source'].startswith(PREFIX) for c in manifest['chunks']):
+        spec = spec_from_file_location('_compiled_literal31_physical', HERE / 'physical.py')
+        physical = module_from_spec(spec)
+        spec.loader.exec_module(physical)
+        manifest = physical.prior_manifest(read, manifest)
+    return manifest
+
+
+def entries(manifest):
+    out = set()
+    for layer in (manifest.get('pascal'), *manifest.get('pascal_layers', ())):
+        for row in (layer or {}).get('functions', ()):
+            out.add(row['va'])
+    return out
+
+
+def address_reads(native, functions, starts):
+    """[(compiled target, native target, function)] of the width-less absolute reads into native CODE."""
+    start, size = native.sections[0][0], native.sections[0][1]
+    out = []
+    for f in functions:
+        for p in (f.get('link_proof') or {}).get('patches', ()):
+            nt, ct = p.get('native_target'), p.get('compiled_target')
+            if nt is None or ct is None or p.get('access_width') or p.get('relative'):
+                continue
+            if not start <= nt < start + size or nt in starts:
+                continue
+            if native.is_cell(nt) or dsc.vmt_head(native, nt) or dsc.vmt_head(native, nt + 76):
+                continue
+            site = f['va'] + p['offset']
+            if native.bytes(site - 1, 1) in CALLS:
+                continue
+            out.append((ct, nt, f['name']))
+    return out
+
+
+def main(directory, check, cache, workers, report):
+    exe = read('decomp/game/cossacks.exe')
+    native = dsc.Image(exe)
+    manifest = manifest_view()
+    code = [s for s in manifest['sections'] if s['name'] == 'CODE'][0]
+    delta = code['va'] - code['raw_offset']
+    free = bytearray(len(exe))
+    for r in csv.DictReader(open(Path(directory) / 'physical-ranges.csv', encoding='utf-8-sig')):
+        if r['source_availability'] == 'no_accepted_pascal':
+            a, b = int(r['file_start'], 16), int(r['file_end'], 16)
+            free[a:b] = b'\1' * (b - a)
+    reads = sorted((int(m.group(2), 16), int(m.group(2), 16) + int(m.group(3), 16))
+                   for c in manifest['chunks'] for m in OPAQUE.finditer(read('decomp/recovered/' + c['source'])))
+    ostarts = [a for a, _ in reads]
+    reserved = sorted(tuple(r) for r in json.loads((HERE / 'excluded-reservations.json').read_bytes()))
+    vstarts = [a for a, _ in reserved]
+
+    def blocked(va, size):
+        k = bisect_right(vstarts, va + size) - 1
+        return any(x < va + size and va < y for x, y in reserved[max(0, k - 3):k + 1])
+
+    def run(off):
+        """Maximal unowned run around file offset `off` inside one opaque read, or None."""
+        if not free[off]:
+            return None
+        j = bisect_right(ostarts, off) - 1
+        if j < 0 or not reads[j][0] <= off < reads[j][1]:
+            return None
+        a = off
+        while a > reads[j][0] and free[a - 1]:
+            a -= 1
+        b = off
+        while b < reads[j][1] and free[b]:
+            b += 1
+        return a, b
+
+    starts = entries(manifest)
+    installed = plan.layers(manifest)
+    hits = {}  # run -> {target offset: [(key, ct, function)]}
+    for key in sorted(installed):
+        for ct, nt, fname in address_reads(native, installed[key][1], starts):
+            off = native.off(nt)
+            span = run(off)
+            if span is None:
+                continue
+            hits.setdefault(span, {}).setdefault(off, []).append((key, ct, fname))
+    pieces = []  # (start, end, target offset, [(key, ct, function)])
+    for (a, b), targets in sorted(hits.items()):
+        cuts = sorted(targets)
+        bounds = [a] + cuts[1:] + [b] if cuts[0] != a else cuts + [b]
+        for i, lo in enumerate(bounds[:-1]):
+            hi = bounds[i + 1]
+            t = lo if lo in targets else cuts[0]
+            if hi > lo and not blocked(lo + delta, hi - lo):
+                pieces.append((lo, hi, t, targets[t]))
+    needed = sorted({key for *_, readers in pieces for key, _, _ in readers})
+    scratch = Path('C:/Temp/clp/c')
+    scratch.mkdir(parents=True, exist_ok=True)
+
+    def image(key):
+        path = Path(cache) / (key.replace('/', '_').replace('#', '_') + '.dll') if cache else None
+        if path and path.exists():
+            return path.read_bytes()
+        try:
+            data = plan.compile_layer(installed[key][0], scratch)
+        except Exception as error:  # report and continue
+            print('compile failed', key, repr(error)[:200], flush=True)
+            return None
+        if path:
+            path.write_bytes(data)
+        return data
+    if cache:
+        Path(cache).mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(workers) as pool:
+        images = dict(zip(needed, pool.map(image, needed)))
+    compiled = {k: dsc.Image(v) for k, v in images.items() if v is not None}
+    selection, mismatch, code_pieces = [], [], 0
+    for lo, hi, t, readers in pieces:
+        data = exe[lo:hi]
+        if data[:3] == b'\x55\x8b\xec':
+            code_pieces += hi - lo
+            continue
+        row = None
+        for key, ct, fname in sorted(readers):
+            if key not in compiled:
+                continue
+            cstart = ct + (lo - t)
+            try:
+                value = compiled[key].bytes(cstart, hi - lo)
+            except ValueError:
+                continue
+            if value == data:
+                row = [lo, 'literal@%08x.%s' % (lo + delta, fname), 'literal', hi - lo, ['raw', value.hex()], key,
+                       fname, cstart]
+                break
+        if row:
+            selection.append(row)
+        else:
+            mismatch.append([lo + delta, hi - lo, sorted({k for k, _, _ in readers})])
+    used = sorted({r[5] for r in selection})
+    spans = []
+    for row in selection:
+        a = row[0] + delta
+        if spans and spans[-1][1] == a:
+            spans[-1][1] = a + row[3]
+        else:
+            spans.append([a, a + row[3]])
+    outputs = {HERE / 'selection.json': (json.dumps(selection, indent=0) + '\n').encode(),
+               HERE / 'layers.json': dumps({k: installed[k][0] for k in used}),
+               HERE / 'recovery-targets.json': (json.dumps(dict(targets=[dict(va=spans[0][0], ranges=spans)]),
+                                                           separators=(',', ':')) + '\n').encode()}
+    for path, value in outputs.items():
+        if check:
+            if path.read_bytes() != value:
+                raise SystemExit('Different ' + path.name)
+        else:
+            path.write_bytes(value)
+    if report:
+        Path(report).write_text(json.dumps(dict(mismatches=mismatch), indent=0))
+    print(json.dumps(dict(layers_compiled=len(compiled), pieces=len(selection), bytes=sum(r[3] for r in selection),
+                          layers=len(used), mismatch_pieces=len(mismatch), mismatch_bytes=sum(m[1] for m in mismatch),
+                          code_piece_bytes=code_pieces)))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('inventory')
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--cache')
+    ap.add_argument('--workers', type=int, default=2)
+    ap.add_argument('--report')
+    a = ap.parse_args()
+    main(a.inventory, a.check, a.cache, a.workers, a.report)
