@@ -1,0 +1,68 @@
+{
+ "objects": 459,
+ "bytes": 3655,
+ "selected": 77,
+ "selected_bytes": 308,
+ "by_type": {
+  "relocation:Pointer": 308
+ },
+ "uses": {
+  "SysConst": "tools/Delphi7/lib/SYSCONST.DCU",
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU"
+ },
+ "support_units": 2,
+ "remaining_bytes": 3347,
+ "remaining_by_reason": {
+  "native_reader_only|no_accepted_reader": 1110,
+  "accepted_reader|pointer_target_undeclared": 816,
+  "accepted_reader|no_typed_reader": 704,
+  "accepted_reader|extent_differs_from_type": 175,
+  "native_reader_only|pointer_target_undeclared": 148,
+  "unreferenced|no_accepted_reader": 135,
+  "accepted_reader|batch3_rules": 64,
+  "accepted_reader|readers_disagree": 57,
+  "native_reader_only|declarations_disagree": 48,
+  "accepted_reader|declarations_disagree": 48,
+  "accepted_reader|no_exact_literal": 24,
+  "accepted_reader|array_extent_not_multiple": 10,
+  "accepted_reader|instruction_companion_disagree": 8
+ },
+ "map_refused": {
+  "008F4B84": "no interface declaration for Geometry.EmptyHmgMatrix",
+  "008FFD08": "symbols differ or missing: ['Classes.GlobalNameSpace', 'GB0042A928_V1.GlobalNameSpace']",
+  "00905CA8": "no interface declaration for TntForms.TntApplication"
+ },
+ "resstr_refused": {
+  "0040AD9C": "descriptor not owned",
+  "0040ADFC": "descriptor not owned",
+  "00420BB8": "descriptor not owned",
+  "00420BC8": "descriptor not owned",
+  "0042F850": "descriptor not owned",
+  "0042F858": "descriptor not owned",
+  "0042F860": "descriptor not owned",
+  "0042F868": "descriptor not owned",
+  "0042F870": "descriptor not owned",
+  "0042F880": "descriptor not owned",
+  "0042F888": "descriptor not owned",
+  "0042F898": "descriptor not owned",
+  "0042F8E0": "descriptor not owned",
+  "0042F8F0": "text 'Confirm' declared by ['Consts.SMsgDlgConfirm', 'VDBConsts.SConfirmCaption']",
+  "0042F8F8": "descriptor not owned",
+  "0042F900": "descriptor not owned",
+  "0042F908": "descriptor not owned",
+  "0042F910": "descriptor not owned",
+  "0042F918": "descriptor not owned",
+  "0042F928": "descriptor not owned",
+  "0042F930": "descriptor not owned",
+  "0042F938": "descriptor not owned",
+  "0042F970": "descriptor not owned",
+  "00497460": "descriptor not owned",
+  "005ADA24": "text 'Resolving hostname %s.' declared by []",
+  "005ADA2C": "text 'Connecting to %s.' declared by []",
+  "005ADA34": "text 'Connected.' declared by []",
+  "005ADA3C": "text 'Disconnecting.' declared by []",
+  "005ADA44": "text 'Disconnected.' declared by []",
+  "005ADA4C": "text '%s' declared by []",
+  "008A2D94": "descriptor not owned"
+ }
+}
