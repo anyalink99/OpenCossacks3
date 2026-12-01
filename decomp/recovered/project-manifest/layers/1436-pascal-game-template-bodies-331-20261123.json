@@ -1,0 +1,120 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi71/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "6d2fdf4910777983707d5bf4caeafd03dbacdfecd2a14ba0d58923144a7246e9",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63.json",
+    "sha256": "e5bbadcb7eefb15f3760f1333812b5444d7fe362139703a5dc07821ed2178c63"
+  },
+  "entry_point": "GameTemplateBodies331.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "718c872619246c94b93ad151e76083af6dd4e4d5f3d234881401fbd7d26ecd02",
+      "file_offset": 20356,
+      "indexed_bytes": 36,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "81064d4b24590c07757289d0c0da677e08c983528f5202264f46a77225f43bac",
+        "compiled_va": 4208672,
+        "instruction_sizes": [
+          2,
+          6,
+          3,
+          2,
+          6,
+          1,
+          1,
+          1,
+          5,
+          2,
+          6,
+          1
+        ],
+        "native_sha256": "718c872619246c94b93ad151e76083af6dd4e4d5f3d234881401fbd7d26ecd02",
+        "native_va": 4217732,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208668,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bcffffff",
+            "native_target": 4217672,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208668,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b1ffffff",
+            "native_target": 4217672,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "81b8ffff",
+            "native_target": 4199456,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208664,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "71ffffff",
+            "native_target": 4217624,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "GB00405B84_IDX1._WStrAsg",
+      "name": "_WStrAsg",
+      "size": 36,
+      "unit": "GB00405B84_IDX1",
+      "va": 4217732
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04.json",
+    "sha256": "3af535d97a93f9e7fa2cdeb94ab17457b6885c93ba8ef43136f8f71ac4942c04"
+  },
+  "library_directory": "tools/Delphi71/lib",
+  "module": "game-template-bodies-331-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies331.dll",
+  "source_directory": "pascal-game-template-bodies-331-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-331-20261123/GB00405B84_IDX1.pas",
+      "sha256": "73d401f31f6fff05c1429908b0bfe63c48394a9cf183a9204289a54c9b5db69c"
+    },
+    {
+      "path": "pascal-game-template-bodies-331-20261123/GameTemplateBodies331.dpr",
+      "sha256": "3f41905eaed75992607b28c98548e93c09f36b794abd0780490bddbc61197d0a"
+    }
+  ]
+}
