@@ -1,0 +1,343 @@
+"""Route 14: generated route files, their rules on route 13, the cache-context entry, revisions, build/data/map entries.
+
+    python decomp/experiments/run-20261201-publication-14/test_route.py
+
+RouteFilesTests fail when HEAD moved after prepare.py wrote the route files: rerun prepare.py (and commit) then.
+CacheInputsTests.test_iteration149_has_no_replay_edit fails until RULES4's edit of iteration-149 baseline.py is reverted.
+"""
+from copy import deepcopy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ROUTE13 = HERE.parent / 'run-20261130-publication-13'
+PREVIOUS = '938a58bfd5d4586a80ce9d219dbb7696216e007c'  # publication 12, route 13's BASE
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+prepare = load('_route14_prepare', HERE / 'prepare.py')
+route = load('_route14_runner', HERE / 'runner.py')
+build = load('_route14_build', HERE / 'build.py')
+check = load('_route14_check_data', HERE / 'check_data.py')
+cache_inputs = load('_route14_cache_inputs', HERE / 'cache_inputs.py')
+batch13 = json.loads((ROUTE13 / 'batch.json').read_bytes())
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class Route13RuleTests(unittest.TestCase):
+    """prepare.py's rules regenerate route 13's hand-made files on route 13's own transition."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.before, cls.after = prepare.tree(PREVIOUS), prepare.tree(prepare.BASE)
+
+    def test_reviewed_inputs_of_route13(self):
+        rows = prepare.review_rows(self.before, self.after, own=ROUTE13.relative_to(ROOT).as_posix() + '/')
+        self.assertEqual(rows, json.loads((ROUTE13 / 'reviewed-inputs.json').read_bytes())['files'])
+
+    def test_data_overlays_of_route13(self):
+        self.assertEqual(prepare.data_overlays(PREVIOUS, prepare.BASE), batch13['data_overlays'])
+
+    def test_layer_checks_of_route13(self):
+        for name in batch13['data_overlays']:
+            files = prepare.family_files(self.after, name)
+            data = prepare.blobs(files[f] for f in ('verify.py', 'replay.py', 'compile_literals.py') if f in files)
+            text = {f: data[files[f]].decode('utf-8') for f in files if files[f] in data}
+            self.assertEqual(prepare.layer_checks(text), batch13['layer_checks'][name], name)
+
+    def test_rounds_of_route13(self):
+        ledgers = [json.loads(prepare.show(ref, prepare.LEDGER)) for ref in (PREVIOUS, prepare.BASE)]
+        names, fresh = prepare.rounds(*ledgers)
+        self.assertEqual(sorted(names), sorted(batch13['rounds']))
+        self.assertEqual(fresh, batch13['fresh_verifiers'])
+
+    def test_layer_declarations_of_route13(self):
+        revisions, retirements = prepare.layer_declarations(prepare.new_layers(PREVIOUS, prepare.BASE))
+        self.assertIn('game-template-bodies-SteamAPP-20261130', revisions)
+        self.assertEqual(sorted(retirements), batch13['dcu_retirements'])
+
+    def test_ledger_at_freeze_rule_covers_route13(self):
+        for name in batch13['ledger_at_freeze']:
+            self.assertIn(b'readers_in_ledger', prepare.show(prepare.BASE, f'decomp/experiments/{name}/proof.json'))
+
+
+class RuleTests(unittest.TestCase):
+    def test_source_extension_layer_is_refused(self):
+        with self.assertRaises(ValueError):
+            prepare.layer_declarations([dict(module='r', source_extension=dict(schema=1, extends=[]))])
+        old = dict(pascal_layers=[dict(module='a')], chunks=[])
+        new = dict(old, pascal_layers=[dict(module='a'), dict(module='b', source_extension={})])
+        with self.assertRaises(ValueError):
+            route.metadata(old, new, {}, {})
+
+    def test_registration_form(self):
+        text = ("def storage_adapters(manifest, read):\n"
+                "    b_x = 'b-x-20261201'\n    adapter = load_storage_adapter(b_x, read)\n"
+                "    a_x = 'a-x-20261201'\n    adapter = load_storage_adapter(a_x, read)\n"
+                "    extensions = {name: load_storage_adapter(name, read) for name in ('c-x-20261122',)}\n")
+        self.assertEqual(prepare.registered(text), ['b-x-20261201', 'a-x-20261201'])
+
+    def test_layer_check_rule(self):
+        positional = {'verify.py': 'main(sys.argv[1])', 'replay.py': ''}
+        self.assertEqual(prepare.layer_checks(positional), [['replay.py'], ['verify.py', '{inventory}']])
+        optional = {'verify.py': "parser.add_argument('--inventory')"}
+        self.assertEqual(prepare.layer_checks(optional), [['verify.py'], ['verify.py', '--inventory', '{inventory}']])
+        install_only = {'verify.py': "ap.add_argument('--inventory', type=Path, help='needed for --install')"}
+        self.assertEqual(prepare.layer_checks(install_only), [['verify.py']])
+
+    def test_removed_file_is_refused(self):
+        with self.assertRaises(ValueError):
+            prepare.review_rows({'tools/x.py': 'a'}, {})
+
+
+class RouteFilesTests(unittest.TestCase):
+    """The committed route files are prepare.py's output for HEAD, and the audit's tree part passes on them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.head = prepare.git('rev-parse', 'HEAD').decode().strip()
+        cls.batch = json.loads((HERE / 'batch.json').read_bytes())
+        cls.generated = prepare.generate(cls.head, cls.batch['source_bytes'])
+
+    def test_files_are_prepare_output_for_head(self):
+        batch, reviewed, pins, _ = self.generated
+        for name, value in (('batch.json', batch), ('reviewed-inputs.json', reviewed), ('inputs-sha256.json', pins)):
+            self.assertEqual((HERE / name).read_bytes(), prepare.encode(value), name + ': rerun prepare.py')
+
+    def test_audit_tree_part(self):
+        before, after = self.generated[3]
+        prepare.audit_trees(HERE / 'runner.py', HERE / 'reviewed-inputs.json', HERE / 'inputs-sha256.json',
+                            before, after)
+
+    def test_runner_names_the_build_entry_route_precheck_requires(self):
+        # route_precheck: layers with an EXTENSIONS profile need the runner to name that build entry's directory
+        self.assertIn('checkpoint-speed-3-20261127', (HERE / 'runner.py').read_text(encoding='utf-8'))
+
+
+class CacheInputsTests(unittest.TestCase):
+    """cache_inputs.py adds the rules-wave-4 replays to iteration-149's added_inputs, as RULES4's reverted edit did."""
+
+    @staticmethod
+    def closure(added, filename=None, name='implementation'):
+        # the shape of iteration-149 baseline.py main(): implementation(root) over prior and added_inputs
+        source = ('def main(prior, added_inputs):' + chr(10)
+                  + f'    def {name}(root):' + chr(10)
+                  + '        return {**prior(root), **added_inputs}' + chr(10)
+                  + f'    return {name}' + chr(10))
+        namespace = {}
+        exec(compile(source, str(filename or cache_inputs.ITERATION149), 'exec'), namespace)
+        return namespace['main'](lambda root: {'a.py': '1'}, added)
+
+    def test_replays_enter_added_inputs(self):
+        added = {'x.py': '2'}
+        implementation = self.closure(added)
+        entries = cache_inputs.add_replay_inputs(implementation)
+        self.assertEqual(set(entries), {*cache_inputs.REPLAYS, cache_inputs.OWN})
+        for name in cache_inputs.REPLAYS:
+            self.assertEqual(entries[name], sha((ROOT / name).read_bytes()))
+        self.assertEqual(added, {'x.py': '2', **entries})
+        self.assertEqual(implementation(ROOT), {'a.py': '1', 'x.py': '2', **entries})
+
+    def test_foreign_inventory_is_refused(self):
+        with self.assertRaises(ValueError):
+            cache_inputs.add_replay_inputs(self.closure({}, filename=ROOT / 'other.py'))
+        with self.assertRaises(ValueError):
+            cache_inputs.add_replay_inputs(self.closure({}, name='inventory'))
+        with self.assertRaises(ValueError):
+            cache_inputs.add_replay_inputs(lambda root: {})
+
+    def test_existing_entry_is_refused(self):
+        added = {cache_inputs.REPLAYS[0]: 'x'}
+        with self.assertRaises(ValueError):
+            cache_inputs.add_replay_inputs(self.closure(added))
+        self.assertEqual(added, {cache_inputs.REPLAYS[0]: 'x'})
+
+    def test_unpinned_replay_is_refused(self):
+        pins = json.loads((HERE / 'inputs-sha256.json').read_bytes())
+        pins[cache_inputs.REPLAYS[1]] = '0' * 64
+        with self.assertRaises(ValueError):
+            cache_inputs.add_replay_inputs(self.closure({}), pins=pins)
+
+    def test_iteration149_has_no_replay_edit(self):
+        # RULES4's edit of the tuple is reverted to the bytes route 13 pinned; the entries come from cache_inputs.py
+        text = cache_inputs.ITERATION149.read_text(encoding='utf-8')
+        for name in cache_inputs.REPLAYS:
+            self.assertNotIn(Path(name).name, text)
+        pins13 = json.loads((ROUTE13 / 'inputs-sha256.json').read_bytes())
+        key = cache_inputs.ITERATION149.relative_to(ROOT).as_posix()
+        self.assertEqual(pins13[key], sha(cache_inputs.ITERATION149.read_bytes()))
+
+    def test_build_binds_iteration149_transport_to_cache_inputs(self):
+        self.assertEqual(Path(build.build13.TRANSPORT), HERE / 'cache_inputs.py')
+        self.assertEqual(Path(cache_inputs.V2), ROUTE13 / 'compiler_paths_v2.py')
+        names = tuple(path.relative_to(ROOT).as_posix() for path in build.CHAIN)
+        self.assertEqual(prepare.CHAIN, names)
+
+
+def row(va, size, unit='GB_OLD'):
+    return dict(va=va, size=size, indexed_bytes=size, file_offset=va - 0x400000, baseline_sha256=f'{va:064x}',
+                map_symbol=f'{unit}.F{va:X}', name=f'F{va:X}', unit=unit,
+                link_proof=dict(native_va=va, size=size, native_sha256=f'{va:064x}', compiled_va=va + 0x10000))
+
+
+def entry(va, size, labels):
+    return dict(va=va, ranges=[[va, va + size]], indexed_ranges=[[va, va + size]], proof_sources=sorted(labels))
+
+
+class RevisionTransitionTests(unittest.TestCase):
+    """Route 13's revise() tests, on this route's copy."""
+
+    def setUp(self):
+        self.lever, self.keep = row(0x500000, 40), row(0x500100, 20)
+        old = dict(origin='recovered_pascal', module='round-1', functions=[self.lever, self.keep])
+        self.old = dict(pascal={'functions': []}, pascal_layers=[old], chunks=[])
+        revised = dict(self.lever, unit='GB_NEW', map_symbol='GB_NEW.F500000',
+                       link_proof=dict(self.lever['link_proof'], compiled_va=0x520000))
+        layer = dict(origin='recovered_pascal', module='revision-1', functions=[revised],
+                     source_revision=dict(schema=1, retires=[dict(module='round-1', va=0x500000)]))
+        self.new = dict(self.old, pascal_layers=[dict(old, functions=[self.keep]), layer])
+        set1, set2 = 'recovered/project.json:set1', 'recovered/project.json:set2'
+        self.old_ledger = dict(functions=[entry(0x500000, 40, [set1]), entry(0x500100, 20, [set1])],
+                               experiments=[], experiment_verifiers={})
+        self.ledger = dict(functions=[entry(0x500000, 40, [set2]), entry(0x500100, 20, [set1])],
+                           experiments=[], experiment_verifiers={})
+
+    def test_declared_revision_is_compared_as_its_accepted_entry(self):
+        old, ledger = route.revise(self.old, self.new, self.old_ledger, self.ledger)
+        self.assertEqual(old['pascal_layers'][0], self.new['pascal_layers'][0])
+        self.assertEqual(ledger['functions'], self.old_ledger['functions'])
+
+    def test_no_revision_leaves_both_alone(self):
+        old, ledger = route.revise(self.old, self.old, self.old_ledger, self.old_ledger)
+        self.assertIs(old, self.old)
+        self.assertIs(ledger, self.old_ledger)
+
+    def test_changed_ranges_of_a_revised_entry_are_refused(self):
+        ledger = deepcopy(self.ledger)
+        ledger['functions'][0]['ranges'] = [[0x500000, 0x500020]]
+        with self.assertRaises(ValueError):
+            route.revise(self.old, self.new, self.old_ledger, ledger)
+
+    def test_undeclared_retirement_is_refused(self):
+        new = deepcopy(self.new)
+        new['pascal_layers'][1]['source_revision']['retires'] = [dict(module='round-1', va=0x500100)]
+        new['pascal_layers'][1]['functions'].append(dict(self.keep))
+        with self.assertRaises(ValueError):
+            route.revise(self.old, new, self.old_ledger, self.ledger)
+
+
+class EntryTests(unittest.TestCase):
+    def test_build_uses_route13_build_with_this_route_pins(self):
+        self.assertEqual(build.build13.HERE, HERE)
+        self.assertEqual(Path(build.TRANSPORT), HERE / 'cache_inputs.py')
+        self.assertEqual(route.TRANSPORT, (ROUTE13 / 'compiler_paths_v2.py').relative_to(ROOT).as_posix())
+        build.check_pins()
+        module = build.build13.load('_route14_iteration149_probe', build.build13.BASELINE)
+        self.assertTrue(build.build13.same(module.TRANSPORT, build.build13.V1))
+        self.assertTrue(build.build13.same(module.BASELINE, build.build13.TARGET))
+
+    def test_reused_route13_modules_are_pinned(self):
+        pins = json.loads((HERE / 'inputs-sha256.json').read_bytes())
+        for name in ('build.py', 'compiler_paths_v2.py', 'history_inventory.py', 'mixed_runner.py'):
+            path = (ROUTE13 / name).relative_to(ROOT).as_posix()
+            self.assertEqual(pins[path], sha((ROOT / path).read_bytes()), path)
+
+    def test_route13_transport_still_admits_both_compilers(self):
+        transport = load('_route14_transport_probe', ROUTE13 / 'compiler_paths_v2.py')
+        self.assertEqual(sorted(transport.identities(ROOT).values()), ['delphi7', 'delphi71'])
+
+    def test_data_check_constants(self):
+        self.assertEqual(check.MIXED_RUNNER, ROUTE13 / 'mixed_runner.py')
+        self.assertEqual(check.INVENTORY, route.OUTPUT / 'physical')
+        self.assertEqual(prepare.PHYSICAL, route.OUTPUT / 'physical')
+        self.assertEqual(check.DATA_CHECK, ROOT / 'decomp/experiments/source-revision-views-20261201/check_data.py')
+
+    def test_ledger_reaches_only_the_named_experiment(self):
+        calls = []
+        original = subprocess.run
+        subprocess.run = lambda args, *a, **k: calls.append((args, k.get('env')))
+        try:
+            _, run = check.scoped_ledgers({'initialized-globals-20261130': 'L.json'})
+        finally:
+            subprocess.run = original
+        experiments = ROOT / 'decomp/experiments'
+        run([sys.executable, str(experiments / 'initialized-globals-20261130/verify.py')], cwd=ROOT)
+        run([sys.executable, str(experiments / 'initialized-globals-2-20261130/verify.py')], cwd=ROOT)
+        self.assertEqual(calls[0][1]['C3_LEDGER'], 'L.json')
+        self.assertIsNone(calls[1][1])
+
+    def test_map_constants(self):
+        text = (HERE / 'map.py').read_text(encoding='utf-8')
+        self.assertIn("OUTPUT = ROOT / '.local/coverage30p14'", text)
+        self.assertIn("BASE = '" + route.BASE + "'", text)
+        self.assertIn("HISTORY = HERE.parent / 'source-revision-views-20261201/history_inventory.py'", text)
+        self.assertNotIn("HERE / 'history_inventory.py'", text)
+        self.assertIn("VIEWS = HERE.parent / 'index-split-views-20261201'", text)
+        self.assertIn("INVENTORY = HERE.parent / 'source-revision-views-20261201/inventory.py'", text)
+        self.assertNotIn("VIEWS / 'inventory.py'", text)
+        self.assertNotIn('index_merge.py', text)
+        self.assertNotIn('source-revision-views.json', text)
+
+    def test_inventory_v4_everywhere(self):
+        """Data checks, prepare and map run the inventory v4 (inventory v3, i.e. the index-merge-v1 + index-split-v1
+        ledger view, on the joined source revision record and views v1 + v2)."""
+        split = ROOT / 'decomp/experiments/index-split-views-20261201'
+        views = ROOT / 'decomp/experiments/source-revision-views-20261201'
+        self.assertEqual(check.DATA_CHECK, views / 'check_data.py')
+        data_check = load('_route14_data_check_v4', check.DATA_CHECK)
+        self.assertEqual(data_check.v3.v2.HERE, views)
+        self.assertIs(data_check.v3.v2.history, data_check.history)
+        self.assertEqual(data_check.history.RECORD, 'decomp/recovered/source-revisions-2.json')
+        self.assertEqual(ROOT / prepare.VIEWS_INVENTORY, views / 'inventory.py')
+        inventory = load('_route14_inventory_v4', ROOT / prepare.VIEWS_INVENTORY)
+        self.assertEqual(Path(inventory.v3.__file__), split / 'inventory.py')
+        self.assertIs(inventory.v3.Views, inventory.Views)
+        self.assertIs(inventory.v3.history, inventory.history)
+        for directory in (split, views):
+            self.assertIn(directory.relative_to(ROOT).as_posix() + '/', prepare.PIN_DIRECTORIES)
+        self.assertIn('decomp/toolchain/c3/d7_index_split.py', prepare.FIXED_PINS)
+        text = (HERE / 'prepare.py').read_text(encoding='utf-8')
+        self.assertNotIn("source-revision-views-20261130/inventory.py'", text)
+        self.assertNotIn("VIEWS_INVENTORY = 'decomp/experiments/index-split-views-20261201/inventory.py'", text)
+
+    def test_continued_files_are_not_pinned(self):
+        """Records/views (continued by every later revision) and the round tooling (edited by every rules wave) are
+        not pinned: a published pin is frozen for every later audit. Their transitions stay reviewed inputs."""
+        pins = json.loads((HERE / 'inputs-sha256.json').read_bytes())
+        for path in prepare.UNPINNED:
+            self.assertNotIn(path, prepare.FIXED_PINS)
+            self.assertNotIn(path, pins)
+        for path in ('decomp/recovered/source-revisions-2.json', 'tools/d7_lifter/probe.py',
+                     'tools/d7_lifter/rules_wave.py', 'decomp/experiments/source-revision-views-20261201/views.json'):
+            self.assertIn(path, prepare.UNPINNED)
+        for name in ('inventory.py', 'check_data.py', 'history_inventory.py'):
+            path = 'decomp/experiments/source-revision-views-20261201/' + name
+            self.assertEqual(pins[path], sha((ROOT / path).read_bytes()), path)
+        reviewed = json.loads((HERE / 'reviewed-inputs.json').read_bytes())['files']
+        for path in ('tools/d7_lifter/probe.py', 'tools/d7_lifter/rules_wave.py'):
+            self.assertIn(path, reviewed)
+
+    def test_map_history_inventory_loads_route13_pinned(self):
+        history = load('_route14_history_inventory_probe',
+                       HERE.parent / 'source-revision-views-20261201/history_inventory.py')
+        self.assertEqual(Path(history._route13.__file__), ROUTE13 / 'history_inventory.py')
+        self.assertTrue(callable(history.storage_adapters))
+
+
+if __name__ == '__main__':
+    unittest.main()

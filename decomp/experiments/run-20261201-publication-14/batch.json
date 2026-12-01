@@ -1,0 +1,154 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261201-publication-14/check_data.py"
+  ],
+  "data_overlays": [
+    "linker-alignment-fill-21-20261201",
+    "compiled-literal-pools-20261201",
+    "linker-alignment-fill-emitted-20261201",
+    "literal-pool-zero-fill-2-20261201",
+    "compiled-body-trailers-20261201",
+    "compiled-body-heads-20261201",
+    "vmt-method-slots-12-20261201",
+    "compiled-subtable-placement-20261130",
+    "compiled-thunk-targets-20261130",
+    "class-metadata-witness-3-20261130",
+    "anonymous-dynarray-typeinfo-3-20261201",
+    "compiled-interface-declarations-20261130",
+    "initialized-globals-3-20261201",
+    "anonymous-dynarray-typeinfo-2-20261130",
+    "owned-field-relocations-3-20261201",
+    "class-metadata-witness-5-20261201",
+    "compiled-typeinfo-tails-2-20261201"
+  ],
+  "dcc_checks": [],
+  "dcu_retirements": [],
+  "fresh_verifiers": 15,
+  "layer_checks": {
+    "anonymous-dynarray-typeinfo-2-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "anonymous-dynarray-typeinfo-3-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-3-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-5-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-body-heads-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-body-trailers-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-interface-declarations-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-subtable-placement-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-thunk-targets-20261130": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-2-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "initialized-globals-3-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-21-20261201": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-emitted-20261201": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "literal-pool-zero-fill-2-20261201": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "owned-field-relocations-3-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-12-20261201": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "ledger_at_freeze": [
+    "initialized-globals-3-20261201"
+  ],
+  "rounds": [
+    "game-template-bodies-327-20261123",
+    "game-template-bodies-328-20261123",
+    "game-template-bodies-329-20261123",
+    "game-template-bodies-330-20261123",
+    "game-template-bodies-331-20261123",
+    "game-template-bodies-332-20261123",
+    "game-template-bodies-333-20261123",
+    "game-template-bodies-334-20261123",
+    "game-template-bodies-335-20261123",
+    "game-template-bodies-336-20261123",
+    "game-template-bodies-337-20261123",
+    "game-template-bodies-338-20261123",
+    "game-template-bodies-OSWZipFile-20261130",
+    "game-template-bodies-RealUnits-20261201",
+    "game-template-bodies-XTerrainDataLite-20261130"
+  ],
+  "source_bytes": 5582041,
+  "source_revisions": [
+    "game-template-bodies-XTerrainDataLite-20261130",
+    "game-template-bodies-OSWZipFile-20261130",
+    "game-template-bodies-RealUnits-20261201"
+  ]
+}
