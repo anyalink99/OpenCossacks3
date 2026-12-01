@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    anonymous_dynarray_typeinfo_2_20261130 = 'anonymous-dynarray-typeinfo-2-20261130'
+    if any(r['source'].startswith('anonymous_dynarray_typeinfo_2_30/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(anonymous_dynarray_typeinfo_2_20261130, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed anonymous TypeInfo v2 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield anonymous_dynarray_typeinfo_2_20261130, adapter
+        return
     initialized_globals_3_20261201 = 'initialized-globals-3-20261201'
     if any(r['source'].startswith('initialized_globals_3_01/globals_') for r in manifest['chunks']):
         adapter = load_storage_adapter(initialized_globals_3_20261201, read)
