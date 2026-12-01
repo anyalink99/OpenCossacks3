@@ -47,7 +47,13 @@ Rules wave 3 of 2026-11-30 (RULES3, owner-approved; same composition rule):
   unresolved image immediate: an in-body asm label used as an immediate (exception descriptor), walked as an entry
                          with its handler thunk's continuation (d7-basm-label-entry-v1);
   selected by the item (`profile`, never tried on a refusal): the assembler's dead end-RET after a BASM tail transfer
-                         (d7-basm-dead-end-ret-v1; discovery only until its install path exists).
+                         (d7-basm-dead-end-ret-v1; its build branch and installer replay: rules wave 4).
+
+Rules wave 4 (RULES4, owner-approved; same composition rule):
+  selected by the item (`profile`, never tried on a refusal): the assembler's dead end-RET after a final computed
+                         `jmp reg` on the BASM indirect walk, no jump table (d7-basm-indirect-dead-end-ret-v1; IdWinSock2
+                         stubs). The other RULES4 rules are packaging/build rules (d7-ret-tail-v1, index-split-v1, source
+                         extension v1): the probe proves those bodies as before.
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -127,7 +133,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v24:rules3-20261130'
+_PV='probe-cache-v25:rules4-20261201'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -729,6 +735,7 @@ def tls_prove(g,at,va,up,code,raw):
 _RC={}
 import d7_basm_label_entry as _label  # rules wave 3
 import d7_basm_dead_end_ret as _deadret  # rules wave 3 (selected by the item's profile)
+import d7_basm_indirect_dead_end_ret as _bderet  # rules wave 4 (selected by the item's profile)
 def label_prove(g,at,va,up):
     """Rules wave 3 (d7-basm-label-entry-v1): a BASM body with an in-body asm label used as an immediate (its exception
     descriptor), walked with the label as an entry and its handler thunk's continuation; the native extent is the item
@@ -799,6 +806,14 @@ for g in items:
             p=_deadret.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c])
             assert _deadret.replay(code,at,cc,va,json.loads(json.dumps(dict(cfg_profile=_deadret.PROFILE,**_proof(code,at,raw,va,p)))))==raw
             r.update(ok=True,size=len(raw),profile=_deadret.PROFILE)
+        except Exception as e:r.update(ok=False,error=repr(e)[:200])
+        res.append(r);continue
+    if g.get('profile')==_bderet.PROFILE:
+        # rules wave 4, selected by the item: the dead end-RET after a final computed jmp on the BASM indirect walk
+        # (d7-basm-indirect-dead-end-ret-v1); the native extent is the item's, the walk owns the RET as its last byte
+        try:
+            prof=basm_indirect_prove(g,at,va,va+g['size'],_bderet)
+            r.update(ok=True,size=_XSIZE[va],profile=prof)
         except Exception as e:r.update(ok=False,error=repr(e)[:200])
         res.append(r);continue
     try:

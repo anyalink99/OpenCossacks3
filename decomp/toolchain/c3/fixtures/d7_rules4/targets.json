@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "note": "RULES4 rule targets: the probe libraries GameProbe.dll/.map compiled by tools/d7_lifter/probe.py (probe cache v25, rules wave 4) from .local/wave8/RULES4/work/ws2.json (delphi70: the 112 Indy IdWinSock2 stubs) and .local/wave8/RULES4/final/all_delphi71.json; sizes are the proved extents",
+ "targets": {
+  "delphi70": [
+   {
+    "key": "005ADD48",
+    "va": 5954888,
+    "size": 13,
+    "symbol": "GB005ADD48_R4.WS2Stub_WSACleanup",
+    "unit": "GB005ADD48_R4",
+    "binds": {},
+    "profile": "d7-basm-indirect-dead-end-ret-v1"
+   },
+   {
+    "key": "005ADD58",
+    "va": 5954904,
+    "size": 13,
+    "symbol": "GB005ADD58_R4.WS2Stub_accept",
+    "unit": "GB005ADD58_R4",
+    "binds": {},
+    "profile": "d7-basm-indirect-dead-end-ret-v1"
+   }
+  ],
+  "delphi71": [
+   {
+    "key": "004053F8",
+    "va": 4215800,
+    "size": 7,
+    "symbol": "GB004053F8_V1.EndThread",
+    "unit": "GB004053F8_V1",
+    "binds": {},
+    "profile": null
+   },
+   {
+    "key": "00405B18",
+    "va": 4217624,
+    "size": 8,
+    "symbol": "GB00405B18_S71.WStrError",
+    "unit": "GB00405B18_S71",
+    "binds": {},
+    "profile": "d7-basm-dead-end-ret-v1"
+   },
+   {
+    "key": "0040C6F8",
+    "va": 4245240,
+    "size": 96,
+    "symbol": "GB0040C6F8_G1.CvtIntW",
+    "unit": "GB0040C6F8_G1",
+    "binds": {},
+    "profile": null
+   },
+   {
+    "key": "00405B84",
+    "va": 4217732,
+    "size": 36,
+    "symbol": "GB00405B84_IDX1._WStrAsg",
+    "unit": "GB00405B84_IDX1",
+    "binds": {},
+    "profile": "d7-basm-condjump-bounds-v1"
+   },
+   {
+    "key": "0040DF78",
+    "va": 4251512,
+    "size": 951,
+    "symbol": "GB0040DF78_X5.WideFormatBuf",
+    "unit": "GB0040DF78_X5",
+    "binds": {
+     "GB0040DF78_X5.CurrencyDecimals": 9435308
+    },
+    "profile": "d7-basm-indirect-condjump-v1"
+   }
+  ]
+ }
+}

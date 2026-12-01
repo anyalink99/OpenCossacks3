@@ -56,6 +56,20 @@ Rules wave 3 of 2026-11-30 (RULES3, owner-approved; `RULES3_EDITS`, applied afte
   unowned bytes, the proof and replay are the module's, and an index entry whose chunks are separated only by the dead
   statement takes the contiguous extent like an align-pad row.
 
+Rules wave 4 of 2026-12-01 (RULES4, owner-approved rules of 2026-11-30; `RULES4_EDITS`, applied after the RULES3 edits):
+
+* link profile d7-basm-dead-end-ret-v1 (RULES3's module, until now probe-only) gets its own branch of the rules link
+  profiles: the BASM bounds walk with the assembler's dead end-RET after a tail jmp/ret as the row's last byte, its
+  strict proof and replay (System.WStrError);
+* new link profile d7-basm-indirect-dead-end-ret-v1 in its own branch (the steps of the BASM indirect branch; the RULES2
+  line of that branch is left as it is): the dead end-RET after a final computed `jmp reg` with no jump table (Indy
+  IdWinSock2 stubs);
+* tails past a single-chunk index row: the routine's own final RET reached by fall-through (d7-ret-tail-v1,
+  decomp/toolchain/c3/d7_ret_tail.py) before the handler/constructor tails (`rules4_tail`); such rows are listed in the
+  report as `ret_tail_rows`;
+* `SPLIT_EDITS` (pack.py INDEX_SPLIT=1 only): index-split-v1 (decomp/toolchain/c3/d7_index_split.py), a row owns the
+  chunks of a fixed-index entry that lie wholly inside it when the entry's other chunks belong to another routine.
+
 pack.py writes the program file and the build; nothing here claims, builds or installs.
 """
 import sys
@@ -692,9 +706,104 @@ RULES3_EDITS = (
 )
 
 
-def patch_build(text, rules2=True, rules3=True):
+# ----------------------------------------------------------------------------------------------- rules wave 4 (RULES4)
+RULES4_LINK_PROFILES = ('d7-basm-dead-end-ret-v1', 'd7-basm-indirect-dead-end-ret-v1')
+RULES4_DEADRET = """            elif L is DEADRET:
+                # rules wave 4: the BASM bounds walk with the assembler's dead end-RET after a tail jmp/ret as the row's
+                # last byte (d7-basm-dead-end-ret-v1): the same RET in both bodies, the closed CFG without it
+                raw, nshape0 = DEADRET.bounded(n, va, end, FINALLY)
+                code, cshape0 = DEADRET.bounded(c, at, cend, handler)
+                assert len(raw) == item['size'] and len(code) == len(raw) and nshape0['dead_ret'] == cshape0['dead_ret']
+                vcode, vraw = code, raw
+                found = rules_bind(at, code, va, raw, item)
+                rules2_bind(at, code, va, raw, item)
+                patches = DEADRET.prove(code, at, c, raw, va, n, bindings, spans=spans, finally_handlers=[FINALLY])
+                receipt = dict(schema=1, cfg_profile=L.PROFILE, native_va=va, compiled_va=at, size=len(code),
+                               compiled_sha256=sha(code), native_sha256=sha(raw),
+                               instruction_sizes=[i.size for i in decode(code, at)], patches=patches,
+                               compiled_finally_handlers=[k for k, v in bindings.items() if v == FINALLY])
+                sizes = receipt['instruction_sizes']
+            elif L is LABEL:
+"""
+RULES4_BIDERET = """            elif L is BIDERET:
+                # rules wave 4: the BASM indirect walk with the dead end-RET after a final computed jmp as the row's last
+                # byte (d7-basm-indirect-dead-end-ret-v1); the same steps as the BASM indirect branch below
+                chandlers = [k for k, v in bindings.items() if v == FINALLY]
+                code, cshape0, cins, _ = L.bounded(c, at, cend, chandlers)
+                raw, nshape0, _, _ = L.bounded(n, va, end, [FINALLY])
+                assert len(raw) == item['size'] and len(code) == len(raw) and nshape0['dead_ret'] == cshape0['dead_ret']
+                vcode, vraw = rules_view(code, cshape0), rules_view(raw, nshape0)
+                found = rules_bind(at, vcode, va, vraw, item)
+                rules2_bind(at, vcode, va, vraw, item)
+                patches, cshape, _ = L.prove(code, at, c, raw, va, n, bindings, spans=spans, finally_handlers=[FINALLY])
+                used_handlers = [h for h in chandlers if any(i.mnemonic in ('jmp', 'call') and i.op_str == hex(h) for i in cins)]
+                receipt = dict(schema=1, cfg_profile=L.PROFILE, compiled_va=at, native_va=va, size=len(code),
+                               compiled_sha256=sha(code), native_sha256=sha(raw), compiled_finally_handlers=used_handlers,
+                               compiled_case_shape=cshape, patches=patches)
+                sizes = [i.size for i in cins]
+            elif L in (BASMIND, BASMINDC, CASEOPC, BASMICALL, BASMDEAD, BASMLADDER):
+"""
+RULES4_TAIL = """def rules4_tail(n, va, entry_end, end, index):
+    \"\"\"Rules wave 4 (d7-ret-tail-v1): a tail that is exactly one `ret`/`ret n` is the routine's own final RET past its
+    single-chunk index entry (RETTAIL.ret_tail checks it, see decomp/toolchain/c3/d7_ret_tail.py); every other tail is
+    rules2_tail's (checked HandleFinally tail, then constructor tail).\"\"\"
+    if RETTAIL.tail_instruction(n, entry_end, end) is not None:
+        chunks = RETTAIL.ret_tail(n, va, entry_end, end, index)
+        RET_TAIL_ROWS.append(va)
+        return chunks
+    return rules2_tail(n, va, entry_end, end, index)
+
+
+RET_TAIL_ROWS = []  # rules wave 4: rows extended over their own final RET (report `ret_tail_rows`)
+
+
+import d7_except_link as EXCEPT
+"""
+RULES4_EDITS = (
+    ('import d7_basm_label_entry as LABEL\n',
+     'import d7_basm_label_entry as LABEL\n# rules wave 4 (RULES4, tools/d7_lifter/rules_wave.py), each SHA-pinned on its bases\n'
+     'import d7_basm_dead_end_ret as DEADRET\nimport d7_basm_indirect_dead_end_ret as BIDERET\nimport d7_ret_tail as RETTAIL\n'),
+    ('RULES_LINK[LABEL.PROFILE] = LABEL  # rules wave 3: BASM bodies with an in-body label immediate\n',
+     'RULES_LINK[LABEL.PROFILE] = LABEL  # rules wave 3: BASM bodies with an in-body label immediate\n'
+     'RULES_LINK[DEADRET.PROFILE] = DEADRET  # rules wave 4: dead end-RET after a BASM tail jmp/ret\n'
+     'RULES_LINK[BIDERET.PROFILE] = BIDERET  # rules wave 4: dead end-RET after a final computed jmp\n'),
+    ('            elif L in (BASMIND, BASMINDC, CASEOPC, BASMICALL, BASMDEAD, BASMLADDER):\n', RULES4_BIDERET),
+    ('            elif L is LABEL:\n', RULES4_DEADRET),
+    ('\n\nimport d7_except_link as EXCEPT\n', '\n\n' + RULES4_TAIL),
+    ("                chunks = rules2_tail(n, va, entry_end, va + item['size'], index)  # rules wave 2: also constructor tails\n",
+     "                chunks = rules4_tail(n, va, entry_end, va + item['size'], index)  # rules waves 2/4: ctor tails, own RET\n"),
+    ("                  rules2_bindings=[", "                  ret_tail_rows=sorted(RET_TAIL_ROWS),  # rules wave 4\n                  rules2_bindings=["),
+)
+
+# index-split-v1 (pack.py INDEX_SPLIT=1, rows with `splits`): the ownership view of rows that own part of an index entry
+SPLIT_EDITS = (
+    ('import d7_ret_tail as RETTAIL\n', 'import d7_ret_tail as RETTAIL\nimport d7_index_split as SPLIT  # index-split-v1\n'),
+    ("        chunks = index['ranges'][str(va)]['chunks'] if indexed else [dict(start=va, end=va + item['size'])]\n"
+     "        assert chunks[0]['start'] == va\n",
+     "        chunks = index['ranges'][str(va)]['chunks'] if indexed else [dict(start=va, end=va + item['size'])]\n"
+     "        split = SPLIT.check_row(index, va, item['size'], item.get('splits', []), item.get('merges', []))  # index-split-v1\n"
+     "        if split and not item.get('merges'):\n"
+     "            # index-split-v1: the row's index view is the chunks of its own and split entries wholly inside it\n"
+     "            kinds = SPLIT.classify(index, va, item['size'])\n"
+     "            chunks = sorted((c for k, kind in kinds.items() if kind in ('own', 'split') for c in index['ranges'][str(k)]['chunks']\n"
+     "                             if va <= c['start'] and c['end'] <= va + item['size']), key=lambda c: c['start'])\n"
+     "            indexed = True\n"
+     "        assert chunks[0]['start'] == va\n"),
+    ("            covered = {va, *item.get('merges', [])}\n"
+     "            owned = [(x['start'], x['end']) for k, r in index['ranges'].items() if int(k) not in covered for x in r['chunks']]\n",
+     "            covered = {va, *item.get('merges', [])} - set(split)  # index-split-v1: split entries counted below\n"
+     "            owned = [(x['start'], x['end']) for k, r in index['ranges'].items() if int(k) not in covered and int(k) not in split\n"
+     "                     for x in r['chunks']]\n"),
+    ("            in_index = sum(x['end'] - x['start'] for x in mine)\n            cend =",
+     "            in_index = sum(x['end'] - x['start'] for x in mine) + sum(split.values())  # index-split-v1\n            cend ="),
+)
+
+
+def patch_build(text, rules2=True, rules3=True, rules4=True, split=False):
     """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits, then, unless
-    rules3=False, the RULES3 edits, which need the RULES2 ones); every edit must match exactly once."""
+    rules3=False, the RULES3 edits, which need the RULES2 ones, then, unless rules4=False, the RULES4 edits, which need
+    the RULES3 ones, and with split=True the index-split-v1 edits, which need the RULES4 ones); every edit must match
+    exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -715,6 +824,13 @@ def patch_build(text, rules2=True, rules3=True):
                 if text.count(old) != 1:
                     raise SystemExit('rules_wave: RULES2 build.py has no single ' + repr(old.strip()[:70]))
                 text = text.replace(old, new)
+            if rules4:
+                for old, new in RULES4_EDITS + (SPLIT_EDITS if split else ()):
+                    if text.count(old) != 1:
+                        raise SystemExit('rules_wave: RULES3 build.py has no single ' + repr(old.strip()[:70]))
+                    text = text.replace(old, new)
+    if split and not (rules2 and rules3 and rules4):
+        raise SystemExit('rules_wave: index-split-v1 needs the RULES2/RULES3/RULES4 edits')
     return text
 
 

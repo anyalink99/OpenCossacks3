@@ -13,10 +13,23 @@ V=$PWD/.local/recovery-venv/Scripts/python.exe
 python tools/d7_lifter/check_frozen.py >/dev/null || { echo "a frozen round input changed: restore it (corrections go to a later README)" >&2; exit 1; }
 E=decomp/experiments/game-template-bodies-$R-$DATE
 ARGS=$(python -c "
-import json, os
+import json, os, sys
 idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
+acc={f['va']:f for f in json.load(open('recovery/accepted.json'))['functions']}
+sys.path.insert(0,'decomp/toolchain/c3')
+import d7_index_split as S
 out=[]
 for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.values():
+    lo,hi=g['va'],g['va']+g['size']
+    a=acc.get(lo)
+    if a and len(a['ranges'])==1 and a['ranges'][0][0]==lo and lo<a['ranges'][0][1]<hi:
+        # source extension v1 (RULES4): the accepted interval stays its entry's; only the new bytes are claimed
+        out.append('--range %X:%X'%(a['ranges'][0][1],hi)); continue
+    try: kinds=S.classify({'ranges':idx},lo,g['size'])
+    except S.SplitRefused: kinds={}
+    if 'split' in kinds.values():
+        # index-split-v1 (RULES4): the row's extent as a range; the split entries' other chunks stay claimable
+        out.append('--range %X:%X'%(lo,hi)); continue
     out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
     # index-merge-v1: fixed-index entries wholly inside the row are claimed with it (pack.py lists them as merges)
     lo,hi=g['va'],g['va']+g['size']

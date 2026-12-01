@@ -8,6 +8,7 @@ from recovery_coordination import Repository, Refusal
 from recovery_dcu_retirement_v2 import normalize_previous  # v2: System helpers @Name == _Name (v1 is pinned)
 from recovery_unicode_transition import normalize_unicode_previous
 import recovery_source_revision as source_revision  # v1: owner decision 2026-11-30 (accepted bodies get better sources)
+import recovery_source_extension as source_extension  # v1 (RULES4): accepted rows grown by freshly proved bytes
 
 # Versioned narrative paths from validation-policy-80 and fast119.  A new
 # documentation path needs an explicit review before it can rebind a receipt.
@@ -55,6 +56,7 @@ def inspect_project(repo, base, project):
     try:
         old = normalize_unicode_previous(old, project)
         old = normalize_previous(old, project)
+        old = source_extension.normalize_previous(old, project)  # first: v1 then sees only its own retirements
         old = source_revision.normalize_previous(old, project)
     except (KeyError, TypeError, ValueError) as error:
         raise Refusal('manifest_prefix_changed', str(error)) from error
@@ -112,7 +114,7 @@ def reused_entry(before, after, labels):
     return set(old) <= set(new) and bool(added) and added <= labels and new == sorted(new)
 
 
-def inspect_ledger(repo, base, ledger, fresh, labels=frozenset(), revised=None):
+def inspect_ledger(repo, base, ledger, fresh, labels=frozenset(), revised=None, extended=None):
     old = repo.json_at(base, 'recovery/accepted.json')
     if any(ledger[key] != old[key] for key in ('binary_sha256', 'index_sha256', 'denominator')):
         raise Refusal('native_inputs_changed', 'Native image, index or denominator differs from accepted base')
@@ -130,7 +132,8 @@ def inspect_ledger(repo, base, ledger, fresh, labels=frozenset(), revised=None):
         raise Refusal('ledger_overlap', 'Duplicate accepted VA')
     for f in old['functions']:
         if (current.get(f['va']) != f and not reused_entry(f, current.get(f['va']), labels)
-                and not source_revision.revised_entry(f, current.get(f['va']), revised or {}, labels)):
+                and not source_revision.revised_entry(f, current.get(f['va']), revised or {}, labels)
+                and not source_extension.extended_entry(f, current.get(f['va']), extended or {}, labels)):
             raise Refusal('ledger_prefix_changed', f'Accepted ledger entry {f["va"]:08X} changed')
     intervals = sorted((lo, hi, f['va']) for f in ledger['functions'] for lo, hi in f['ranges'])
     for index, (lo, hi, va) in enumerate(intervals):
@@ -152,12 +155,15 @@ def preflight(repo, base):
     ledger = json.loads((repo.root / 'recovery/accepted.json').read_bytes())
     additions, fresh = inspect_project(repo, base, project)
     try:
-        revised = source_revision.retirements(repo.json_at(base, 'decomp/recovered/project.json'), project)
+        before = repo.json_at(base, 'decomp/recovered/project.json')
+        extended = source_extension.retirements(before, project)
+        revised = source_revision.retirements(source_extension.normalize_previous(before, project), project)
     except (KeyError, TypeError, ValueError) as error:
         raise Refusal('manifest_prefix_changed', str(error)) from error
-    prior = inspect_ledger(repo, base, ledger, fresh, installed_labels(project, additions), revised)
+    prior = inspect_ledger(repo, base, ledger, fresh, installed_labels(project, additions), revised, extended)
     return {'base': base, 'new_layers': len(additions), 'new_installed_bodies': len(fresh),
-            'old_ledger_bodies_preserved': prior, 'source_revisions': len(revised), 'passed': True}
+            'old_ledger_bodies_preserved': prior, 'source_revisions': len(revised), 'source_extensions': len(extended),
+            'passed': True}
 
 
 def main():

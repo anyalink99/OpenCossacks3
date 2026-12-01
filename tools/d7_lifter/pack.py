@@ -16,6 +16,12 @@ DCU_RETIRE=1 (stock DCU retirement, owner decision 2026-11-30): every row instal
 interval of an installed stock_dcu row; the round's layer declares the retirements and its install drops those rows
 from their stock layer after tools/recovery_dcu_retirement_v2.exchange (the reviewed exchange of rounds 202/244: same VA,
 size, file offset, native hash and routine, the link proof replaying to that hash) accepts them.
+INDEX_SPLIT=1 (index-split-v1, RULES4): a row may own the chunks of a fixed-index entry that lie wholly inside it while the
+entry's other chunks belong to another proved routine (decomp/toolchain/c3/d7_index_split.py); rows list them as
+`splits`, the build checks each row's index view with that module, verify.py admits exactly these entries.
+EXTEND=1 (source extension v1, RULES4): every row grows an accepted recovered_pascal row of the same routine at the same
+VA by bytes its fresh proof owns (tools/recovery_source_extension.py); the old rows are recorded in extends.json, the
+round's layer declares `source_extension` and its install drops those rows from their layers.
 """
 import json, os, re, sys
 from pathlib import Path
@@ -161,11 +167,26 @@ v = _lay.sub(lambda mm: 'layer = dict(build.vcl_res.with_res(' + mm.group(1) + '
 # build.py takes the whole extent, verify.py admits exactly these entries, finalize.sh claims them.
 _idx = json.loads((ROOT / 'decomp/reference/native_ranges.json').read_bytes())['ranges']
 _merged = False
+_SPLIT = os.environ.get('INDEX_SPLIT') == '1'
+if _SPLIT:
+    # index-split-v1 (RULES4): entries a row owns only in part (each overlapped chunk wholly inside the row, the others
+    # another routine's); classify refuses a divided chunk exactly as the straddle check below
+    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
+    import d7_index_split as _split
+_split_rows = []
 for item in sel:
     lo, hi = item['va'], item['va'] + item['size']
     inner = []
+    if _SPLIT:
+        try:
+            _kinds = _split.classify({'ranges': _idx}, lo, item['size'])
+        except _split.SplitRefused as error:
+            raise SystemExit('pack: ' + str(error))
+        if any(v == 'split' for v in _kinds.values()):
+            item['splits'] = sorted(k for k, v in _kinds.items() if v == 'split')
+            _split_rows.append(item)
     for k, r in _idx.items():
-        if int(k) == lo or not any(ch['start'] < hi and lo < ch['end'] for ch in r['chunks']):
+        if int(k) == lo or int(k) in item.get('splits', ()) or not any(ch['start'] < hi and lo < ch['end'] for ch in r['chunks']):
             continue
         if not all(lo <= ch['start'] and ch['end'] <= hi for ch in r['chunks']):
             raise SystemExit(f'pack: index entry {int(k):08X} straddles the extent of {lo:08X}')
@@ -208,6 +229,45 @@ def handler_gaps(''', 1)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
     print('pack: index-merge-v1 rows', sum(1 for s_ in sel if s_.get('merges')))
+if _SPLIT:
+    if not _split_rows:
+        raise SystemExit('pack: INDEX_SPLIT=1 but no row owns part of an index entry')
+    (E / 'selection.json').write_bytes(enc(sel))
+    if _merged:
+        # merged_extent: a split entry is checked by the split module, its inside chunks count as indexed bytes
+        def one_(text, old, new):
+            if text.count(old) != 1:
+                raise SystemExit('pack: merged_extent has no single ' + repr(old.strip()[:60]))
+            return text.replace(old, new)
+        b = one_(b, "        if int(k) == va or not any(ch['start'] < end and va < ch['end'] for ch in r['chunks']):\n",
+                 "        if int(k) == va or int(k) in item.get('splits', ()) or not any(ch['start'] < end and va < ch['end'] for ch in r['chunks']):\n")
+        b = one_(b, "    own = index['ranges'][str(va)]['chunks'] if str(va) in index['ranges'] else []\n",
+                 "    own = index['ranges'][str(va)]['chunks'] if str(va) in index['ranges'] and va not in item.get('splits', ()) else []\n")
+        b = one_(b, "    in_index = sum(ch['end'] - ch['start'] for k in [va, *found] if str(k) in index['ranges'] for ch in index['ranges'][str(k)]['chunks'])\n",
+                 "    in_index = sum(ch['end'] - ch['start'] for k in [va, *found] if str(k) in index['ranges'] and k not in item.get('splits', ())\n"
+                 "                   for ch in index['ranges'][str(k)]['chunks'])\n"
+                 "    in_index += sum(SPLIT.check_row(index, va, item['size'], item.get('splits', []), item['merges']).values())  # index-split-v1\n")
+    _check = "                assert int(k) in vas or int(k) in MERGES, k  # index-merge-v1\n" if _merged else "                assert int(k) in vas, k\n"
+    if v.count(_check) != 1:
+        raise SystemExit('pack: base verify.py has no single index ownership check for index-split-v1')
+    v = v.replace(_check, "                assert int(k) in vas or int(k) in MERGES or int(k) in SPLITS, k  # index-merge-v1, index-split-v1\n"
+                          "                if int(k) in SPLITS:  # index-split-v1: a split entry's chunk lies wholly inside one row\n"
+                          "                    assert any(lo <= part['start'] and part['end'] <= hi for lo, hi in spans), k\n", 1)
+    v = v.replace("PROOF = '", ("" if _merged else "MERGES = set()\n") +
+                  "SPLITS = {k for x in build.read('selection.json') for k in x.get('splits', [])}  # index-split-v1\nPROOF = '", 1)
+    (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    # joint ownership of each split entry after this round: chunks inside this round's rows, inside accepted rows, pending
+    _project = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
+    _installed = [(q['va'], q['size'], layer.get('module') or 'pascal') for layer in [_project['pascal'], *_project['pascal_layers']]
+                  for q in layer.get('functions', [])]
+    try:
+        _joint = _split.coverage({'ranges': _idx}, [(s_['va'], s_['size'], s_['symbol']) for s_ in sel], _installed)
+    except _split.SplitRefused as error:
+        raise SystemExit('pack: ' + str(error))
+    for _k, _parts in _joint.items():
+        print(f'pack: index-split-v1 entry {_k:08X}: ' + ', '.join(f"{c['start']:08X}..{c['end']:08X} {c['owner'] or 'PENDING'}" for c in _parts))
+    print('pack: index-split-v1 rows', len(_split_rows))
 if os.environ.get('DCU_RETIRE') == '1':
     if os.environ.get('REVISION') == '1':
         raise SystemExit('pack: DCU_RETIRE and REVISION are separate rounds')
@@ -269,7 +329,7 @@ if os.environ.get('DCU_RETIRE') == '1':
     print('pack: stock DCU retirement of', len(sel), 'rows')
 if _RULES:
     # rules wave of 2026-11-30 (owner-approved prover rules): every new bounds/link profile branch and binder of probe.py
-    b = rules_wave.patch_build(b)
+    b = rules_wave.patch_build(b, split=_SPLIT)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     print('pack: rules wave 2026-11-30')
 if os.environ.get('REVISION') == '1':
@@ -318,4 +378,72 @@ if os.environ.get('REVISION') == '1':
             "        assert old == [json.loads(ENC(layer))]\n")
     (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
     print('pack: source revision of', len(sel), 'accepted bodies')
+if os.environ.get('EXTEND') == '1':
+    if os.environ.get('REVISION') == '1' or os.environ.get('DCU_RETIRE') == '1':
+        raise SystemExit('pack: EXTEND, REVISION and DCU_RETIRE are separate rounds')
+    # source extension v1 (tools/recovery_source_extension.py, RULES4): every row grows one accepted recovered_pascal row
+    # of the same routine at the same VA; the old rows are recorded exactly as installed (extends.json, a frozen input)
+    project = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
+    owner = {}
+    for layer in project['pascal_layers']:
+        for pos, row in enumerate(layer.get('functions', [])):
+            owner.setdefault(row['va'], []).append((layer, pos, row))
+    extends = []
+    for item in sel:
+        found = owner.get(item['va'], [])
+        if len(found) != 1 or found[0][0].get('origin') != 'recovered_pascal' or not found[0][2]['size'] < item['size']:
+            raise SystemExit(f'pack: {item["va"]:08X} does not grow one accepted recovered_pascal row')
+        layer, pos, row = found[0]
+        if row['name'] != item['symbol'].split('.')[-1]:
+            raise SystemExit(f'pack: {item["va"]:08X} extends {row["name"]} by another routine ({item["symbol"]})')
+        item['extends'] = layer['module']
+        extends.append(dict(module=layer['module'], va=item['va'], position=pos, row=row))
+    (E / 'selection.json').write_bytes(enc(sel))
+    (E / 'extends.json').write_bytes(enc(dict(schema=1, rule='source_extension', extends=extends)))
+
+    def one(text, old, new):
+        if text.count(old) != 1:
+            raise SystemExit('pack: base verify.py has no single ' + repr(old.strip()[:60]))
+        return text.replace(old, new)
+    v = one(v, "PROOF = '",
+            "EXTENDS = build.read('extends.json')['extends']  # source extension v1 (RULES4)\n"
+            "EXTENDED = {(x['module'], x['va']) for x in EXTENDS}\n"
+            "sys.path.insert(0, str(ROOT / 'tools'))\n"
+            "import recovery_source_extension as EXT\n"
+            "PROOF = '")
+    v = one(v, "            for q in layer.get('functions', []):\n                assert not overlaps(",
+            "            for q in layer.get('functions', []):\n"
+            "                if layer.get('origin') == 'recovered_pascal' and (layer.get('module'), q['va']) in EXTENDED:\n"
+            "                    continue  # the accepted row this round extends (dropped from its layer at install)\n"
+            "                assert not overlaps(")
+    v = one(v, "        if q['va'] in vas:\n            assert all(s == PROOF",
+            "        if q['va'] in {va for _, va in EXTENDED}:\n"
+            "            olds = {f'decomp/experiments/{m_}/proof.json' for m_, va in EXTENDED if va == q['va']}\n"
+            "            assert all(s == PROOF or s in olds or s.startswith('recovered/project.json:') for s in q['proof_sources']), hex(q['va'])\n"
+            "            assert all(any(a <= lo and hi <= b for a, b in spans) for lo, hi in q['ranges']), hex(q['va'])\n"
+            "        elif q['va'] in vas:\n            assert all(s == PROOF")
+    v = one(v, "    layer.pop('unit_directories', None)\n",
+            "    layer.pop('unit_directories', None)\n"
+            "    layer['source_extension'] = dict(schema=1, extends=EXTENDS)\n")
+    v = one(v, "        assert not old\n        m['pascal_layers'].append(layer)\n",
+            "        assert not old\n"
+            "        before = copy.deepcopy(m)\n"
+            "        natives = {q['va']: bytes.fromhex(q['native']) for q in report['functions']}\n"
+            "        for x in EXTENDS:\n"
+            "            target = [q for q in m['pascal_layers'] if q.get('module') == x['module']]\n"
+            "            assert len(target) == 1 and target[0]['functions'][x['position']] == x['row'], hex(x['va'])\n"
+            "            EXT.check_prefix(x['row'], natives[x['va']])\n"
+            "        for x in sorted(EXTENDS, key=lambda e: -e['position']):\n"
+            "            target, = [q for q in m['pascal_layers'] if q.get('module') == x['module']]\n"
+            "            del target['functions'][x['position']]\n"
+            "        m['pascal_layers'].append(layer)\n"
+            "        assert set(EXT.retirements(before, json.loads(ENC(m)))) == {x['va'] for x in EXTENDS}\n")
+    v = one(v, "    else:\n        assert old == [json.loads(ENC(layer))]\n",
+            "    else:\n"
+            "        assert not any((q.get('module'), r['va']) in EXTENDED for q in m['pascal_layers'] for r in q.get('functions', []) if q.get('module') != build.MODULE)\n"
+            "        natives = {q['va']: bytes.fromhex(q['native']) for q in report['functions']}\n"
+            "        assert all(EXT.check_prefix(x['row'], natives[x['va']]) for x in EXTENDS)\n"
+            "        assert old == [json.loads(ENC(layer))]\n")
+    (E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+    print('pack: source extension of', len(sel), 'accepted bodies')
 print(count, size, len(targets))
