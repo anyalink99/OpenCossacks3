@@ -53,3 +53,17 @@ Cells whose target is not owned (resourcestring import cells of Indy/Graphics/Co
 compile differs outside pointer cells (readers of rounds 339-345 whose pools are code or not yet taken by the
 literal-pools families), and pieces that cross the compiled image. Source-edit and runtime stages are pending: an
 edited table changes the compiled value, and verify.py refuses it until discover.py regenerates the selection.
+
+## Re-derivation on the route-16 tree (2026-12-02)
+
+Route 16's data check (`verify.py --inventory` on the HEAD inventory) refused the record installed at d82586978:
+initialized-globals-6-20261202 (installed later) owns six Indy resourcestring import cells that bindings.json had
+recorded as unowned (0x8FBD50, 0x8FBF00, 0x8FC168, 0x8FC2D4, 0x8FC4A0, 0x8FCA58, now `InitializedGlobals6.G<VA>`).
+The rules are unchanged: discover.py was rerun on this family's own manifest view of route 16 (newer overlays peeled,
+two later source revisions undone, as check_data assigns it) with route 16's HEAD inventory in which only this
+family's 1,472 B were marked free again; `discover.py --check` reproduced it, pins were regenerated and the family was
+reinstalled in place under its claim (`verify.py --install`, only `chunk_005b1012.asm` and its manifest row change;
+chunk_00891032 stays rewritten by class-metadata-witness-7 over this family's unchanged row). The nine refused
+cells of the Indy `_InitResStrings` piece 005B136E now bind as `resstring_cell`: 37 rows / 1,472 B ->
+**29 rows / 1,508 B** (+36 B; resstring_cell 348 -> 384 B, refused 240 -> 204 B). initialized-globals-6's proof.json
+is now an owner evidence (pinned).

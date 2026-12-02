@@ -4,6 +4,7 @@
   "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
   "decomp/experiments/delphi-sysutils-and-buttons-initial-arrays-20261124/proof.json",
   "decomp/experiments/initialized-globals-4-20261201/proof.json",
+  "decomp/experiments/initialized-globals-6-20261202/proof.json",
   "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
  ],
  "owners": [
@@ -1216,6 +1217,60 @@
   [
    4751088,
    null
+  ],
+  [
+   5954084,
+   [
+    "Resource 65192 module",
+    5954084,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
+  ],
+  [
+   5954092,
+   [
+    "Resource 65193 module",
+    5954092,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
+  ],
+  [
+   5954100,
+   [
+    "Resource 65194 module",
+    5954100,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
+  ],
+  [
+   5954108,
+   [
+    "Resource 65195 module",
+    5954108,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
+  ],
+  [
+   5954116,
+   [
+    "Resource 65196 module",
+    5954116,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
+  ],
+  [
+   5954124,
+   [
+    "Resource 65197 module",
+    5954124,
+    4,
+    "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+   ]
   ],
   [
    9305164,
@@ -2892,7 +2947,12 @@
   ],
   [
    9420112,
-   null
+   [
+    "InitializedGlobals6.G008FBD50",
+    9420112,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9420204,
@@ -2968,7 +3028,12 @@
   ],
   [
    9420544,
-   null
+   [
+    "InitializedGlobals6.G008FBF00",
+    9420544,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9420548,
@@ -3129,7 +3194,12 @@
   ],
   [
    9421160,
-   null
+   [
+    "InitializedGlobals6.G008FC168",
+    9421160,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9421184,
@@ -3182,7 +3252,12 @@
   ],
   [
    9421524,
-   null
+   [
+    "InitializedGlobals6.G008FC2D4",
+    9421524,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9421548,
@@ -3239,7 +3314,12 @@
   ],
   [
    9421984,
-   null
+   [
+    "InitializedGlobals6.G008FC4A0",
+    9421984,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9422020,
@@ -3453,7 +3533,12 @@
   ],
   [
    9423448,
-   null
+   [
+    "InitializedGlobals6.G008FCA58",
+    9423448,
+    4,
+    "decomp/experiments/initialized-globals-6-20261202/proof.json"
+   ]
   ],
   [
    9423544,
@@ -7970,21 +8055,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b137c.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     10,
+     4320088,
+     9421160,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC168",
+      9421160,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65197 module",
+      5954124,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "%s"
+     ]
+    ],
+    [
+     14,
      4319728,
      9402644,
      "object",
@@ -7995,21 +8085,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b1384.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     18,
+     4320088,
+     9421160,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC168",
+      9421160,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65197 module",
+      5954124,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "%s"
+     ]
+    ],
+    [
+     22,
      4319724,
      9402640,
      "object",
@@ -8020,21 +8115,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b138c.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     26,
+     4320088,
+     9421160,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC168",
+      9421160,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65197 module",
+      5954124,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "%s"
+     ]
+    ],
+    [
+     30,
      4319720,
      9402636,
      "object",
@@ -8045,21 +8145,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b1394.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     34,
+     4320088,
+     9421160,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC168",
+      9421160,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65197 module",
+      5954124,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "%s"
+     ]
+    ],
+    [
+     38,
      4319716,
      9402632,
      "object",
@@ -8070,21 +8175,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b139c.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     42,
+     4320152,
+     9421524,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC2D4",
+      9421524,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65196 module",
+      5954116,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "Disconnected."
+     ]
+    ],
+    [
+     46,
      4319712,
      9402628,
      "object",
@@ -8095,21 +8205,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b13a4.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     50,
+     4320484,
+     9423448,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FCA58",
+      9423448,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65195 module",
+      5954108,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "Disconnecting."
+     ]
+    ],
+    [
+     54,
      4319708,
      9402624,
      "object",
@@ -8120,21 +8235,26 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b13ac.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     58,
+     4319864,
+     9420112,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FBD50",
+      9420112,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65194 module",
+      5954100,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "Connected."
+     ]
+    ],
+    [
+     62,
      4319704,
      9402620,
      "object",
@@ -8145,27 +8265,49 @@
       "decomp/experiments/delphi-resource-array-initial-storage-20261124/proof.json",
       4319700
      ]
-    ]
-   ],
-   "piece": [
-    5968750,
-    78
-   ]
-  },
-  "pool@005b13b4.Initialization": {
-   "anchor": [
-    4306620,
-    5968752
-   ],
-   "cells": [
+    ],
     [
-     0,
+     66,
+     4320224,
+     9421984,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FC4A0",
+      9421984,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65193 module",
+      5954092,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "Connecting to %s."
+     ]
+    ],
+    [
+     70,
      4319700,
      9402616,
      "patch",
      [
       "patch",
       "Finalization"
+     ]
+    ],
+    [
+     74,
+     4319960,
+     9420544,
+     "resstring_cell",
+     [
+      "InitializedGlobals6.G008FBF00",
+      9420544,
+      4,
+      "decomp/experiments/initialized-globals-6-20261202/proof.json",
+      "Resource 65192 module",
+      5954084,
+      4,
+      "decomp/experiments/linked-resource-descriptors-20261128/proof.json",
+      "Resolving hostname %s."
      ]
     ]
    ],
