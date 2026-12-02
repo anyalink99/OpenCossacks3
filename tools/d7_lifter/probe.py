@@ -74,6 +74,14 @@ TOOLS2 (wave 10, 2026-12-02; same composition rule):
                          that leaves with Break/Exit (d7-except-compiler-tail-dead-done-v1, XTDD_MODULES:
                          decomp/toolchain/c3/d7_except_tail_dead_done.py, the pinned v4 walk/link with the pinned
                          dead-tail admission, no new admission; proved by except_prove with the same binders).
+
+PROG (wave 10, 2026-12-02): program carrier. Items with `program` (their `text` is the whole .dpr, `unit` = the program
+                         name) are compiled as that real `program` (<name>.dpr -> <name>.exe) instead of the GameProbe
+                         library; one program per run, every item of the run belongs to it. Its routines and its
+                         `Finalization` are proved on the ordinary paths; the main block (`<Program>.<Program>`, the PE
+                         entry point, item `profile` d7-program-block-v1, `native_finalization`) by d7_program_block
+                         (terminal call @Halt0, InitTable operand, entry points; its own strict proof and replay, the
+                         receipts in program-receipts-<TAG><name>). No result cache for program runs.
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -129,6 +137,12 @@ def _tls_decl(items):
     return d
 def write(items):
     shutil.rmtree(out/U,ignore_errors=True);(out/U).mkdir()
+    if PROGRAM:
+        # PROG: the carrier is the items' own program (one .dpr text) and its companion units
+        (out/U/(PROGRAM+'.dpr')).write_text(items[0]['text'],encoding='latin-1')
+        for g in items:
+            for u_,t_ in g.get('extra',{}).items():(out/U/(u_+'.pas')).write_text(t_,encoding='latin-1')
+        return
     for g in items:
         (out/U/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
         for u_,t_ in g.get('extra',{}).items():(out/U/(u_+'.pas')).write_text(t_,encoding='latin-1')
@@ -142,7 +156,12 @@ def write(items):
     for q in sorted(_decl):
         if q.rsplit('.',1)[0] not in _tu:_tu.append(q.rsplit('.',1)[0])
     (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(_tu)+';'+NL+f'var Keep: array[0..{len(keep)-1}] of Pointer;'+NL+(_wd+NL if _wd else '')+'begin'+NL+NL.join(keep)+NL+(_wb+NL if _wb else '')+'end.'+NL)
-n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
+# PROG: a run whose items carry `program` compiles that program (all items one program, one .dpr text)
+PROGRAM={g.get('program') for g in gen}
+if len(PROGRAM)!=1 or (PROGRAM!={None} and len({g['text'] for g in gen})!=1):raise SystemExit('probe: program items must form a whole run of one program text')
+PROGRAM=next(iter(PROGRAM))
+if PROGRAM and any(g['unit']!=PROGRAM for g in gen):raise SystemExit('probe: the unit of a program item is the program')
+n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point=(PROGRAM or 'GameProbe')+'.dpr',output_image=(PROGRAM+'.exe' if PROGRAM else 'GameProbe.dll'))
 # TOOLCHAIN=delphi71: compile with the Delphi 7.1 Update set (tools/d7_lifter/toolchain71.py) instead of Delphi 7.0
 TOOLCHAIN=os.environ.get('TOOLCHAIN','delphi70')
 if TOOLCHAIN=='delphi71':
@@ -157,7 +176,7 @@ _PV='probe-cache-v28:tools2-20261202'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
-if os.environ.get('PROBE_CACHE','1')=='1':
+if os.environ.get('PROBE_CACHE','1')=='1' and not PROGRAM:
     _fresh=[]
     for g in items:
         f=CACHE/(ckey(g)+'.json')
@@ -167,7 +186,7 @@ if os.environ.get('PROBE_CACHE','1')=='1':
 print('cache hits',len(CACHED),'fresh',len(items),flush=True)
 def store(r):
     g=BYUNIT.get(r['unit'])
-    if g is None or r.get('error')=='library compile':return  # dropped with another unit: not its own result
+    if g is None or r.get('error')=='library compile' or PROGRAM:return  # dropped with another unit: not its own result
     f=CACHE/(ckey(g)+'.json');t=f.with_suffix('.tmp%d'%os.getpid());t.write_text(json.dumps(r));os.replace(t,f)
 def finish(res):
     for r in res:store(r)
@@ -177,6 +196,7 @@ def finish(res):
     if globals().get('_CATCH'):
         # NEST: the catch-class bindings of this run (d7-catch-class-v1), for pack/review
         (HERE/('catch-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(profile=_catch.PROFILE,cells={'%08X'%k:'%08X'%v for k,v in _CATCH.items()}),indent=0))
+    if globals().get('_PROGRC'):(HERE/('program-receipts-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps({'%08X'%k:v for k,v in _PROGRC.items()},indent=0))
     if globals().get('_RC'):(HERE/('tls-receipts-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps({'%08X'%k:v for k,v in _RC.items()},indent=0,default=str))
 
 ERRS=[];COMPILE_FAIL=[]
@@ -184,12 +204,13 @@ def precheck(items):
     """Compile every unit alone (fast DCU build) and drop the ones that do not compile."""
     import subprocess
     d=out/'pre';shutil.rmtree(d,ignore_errors=True);d.mkdir()
+    ext='.dpr' if PROGRAM else '.pas'  # PROG: a program item compiles as its .dpr
     for g in items:
-        (d/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+        (d/(g['unit']+ext)).write_text(g['text'],encoding='latin-1')
         for u_,t_ in g.get('extra',{}).items():(d/(u_+'.pas')).write_text(t_,encoding='latin-1')
     keep=[]
     for g in items:
-        r=subprocess.run([cfg['compiler'],'-Q','-U'+cfg['library_directory'],'-N'+str(d),'-$O+','-$R-','-$Q-','-$B-','-$C-',g['unit']+'.pas'],cwd=d,capture_output=True,text=True,errors='replace')
+        r=subprocess.run([cfg['compiler'],'-Q','-U'+cfg['library_directory'],'-N'+str(d),'-E'+str(d),'-$O+','-$R-','-$Q-','-$B-','-$C-',g['unit']+ext],cwd=d,capture_output=True,text=True,errors='replace')
         if r.returncode==0:keep.append(g)
         else:
             dropped.append(g['unit']);ERRS.append(next((l for l in r.stdout.splitlines() if 'Error' in l),'?'))
@@ -210,7 +231,7 @@ while True:
         bad=re.search(r"Could not compile used unit '(\w+)\.pas'",str(e)) or re.search(r"(GB[0-9A-F]{8})\.pas\(\d+\) Error",str(e))
         print('drop',bad.group(1),flush=True)
         if os.environ.get('SHOWERR') and len(dropped)<4: print([l for l in str(e).splitlines() if 'Error' in l][:3]);dropped.append(bad.group(1));items=[g for g in items if g['unit']!=bad.group(1)]
-text=(out/U/'build/GameProbe.map').read_text();entries=base.base.b.b.b.map_entries(text,cc);names={}
+text=(out/U/('build/'+(PROGRAM or 'GameProbe')+'.map')).read_text();entries=base.base.b.b.b.map_entries(text,cc);names={}
 for q in entries:names.setdefault(q['symbol'],q['address'])
 _pub=dict((nm,int(off,16)) for off,nm in re.findall(r'^ 0001:([0-9A-F]{8})\s+(\S+)\s*$',text,re.M))
 _cal=[(names[k]-v) for k,v in _pub.items() if k in names]
@@ -835,6 +856,12 @@ def mdiff(code,at,raw,va):
     return dict(clen=len(C),nlen=len(N),dpush=pc(C)-pc(N),at=k,c=C[k] if k<len(C) else '',n=N[k] if k<len(N) else '',cpro=C[:12],npro=N[:12])
 import os
 DBG=set(os.environ.get('DBG','').split(','))
+# PROG: program blocks (d7-program-block-v1) and the frozen IDR identity of the native program Finalization
+import d7_program_block as _prog
+_PROGRC={}
+def _nfin(program):
+    from recovery_scan_inputs import names_and_bounds as _nb
+    return set(_nb()[0].get((program+'.Finalization').casefold(),set()))
 res=[]
 for g in items:
     # NEST: an item symbol the MAP lacks (e.g. a nested routine named without its unit: dcc32 lists `Inner`, the MAP
@@ -843,6 +870,27 @@ for g in items:
     if g['symbol'] not in names or len(_many.get(g['symbol'],()))>1:
         res.append(dict(va=int(g['key'],16),key=g['key'],unit=g['unit'],ok=False,error=('ambiguous_symbol: ' if g['symbol'] in names else 'symbol_not_in_map: ')+g['symbol']));continue
     va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit']);code=raw=None;_BP.clear()
+    if g.get('profile')==_prog.PROFILE:
+        # PROG: the program block (d7-program-block-v1): entry points, terminal @Halt0, InitTable operand
+        try:
+            P=_prog.map_program(text,PROGRAM,cc);_nf=int(g['native_finalization'],16)
+            assert at==P['main'],('program entry',hex(at),hex(P['main']))
+            # the native Finalization is the frozen IDR identity <program>.Finalization
+            assert _nfin(PROGRAM)=={_nf},('native finalization',PROGRAM,_nfin(PROGRAM))
+            raw=_prog.bounded(n,va,va+g['size'],_prog.HALT0,{0x404d1c})
+            code=_prog.bounded(cc,at,P['contribution'][1],names['System.@Halt0'],{names['System.@HandleFinally']})
+            if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);pchar_bindings(cc,at,code,n,va,raw,bind);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind);_lobj.bindings(cc,at,code,n,va,raw,bind,_NREL);_tiobj.bindings(cc,at,code,n,va,raw,bind,_NREL);dref_bindings(at,code,va,raw,g['unit'])
+            _tp=_prog.tail_pchar_bindings(cc,at,code,n,va,raw,bind)
+            rc=_prog.prove(code,at,cc,raw,va,n,bind,spans=SPANS,finally_handlers=[0x404d1c],compiled_halt0=names['System.@Halt0'],compiled_initexe=names['SysInit.@InitExe'],compiled_finalization=P['finalization'],native_finalization=_nf)
+            _pp=json.loads(json.dumps(dict(cfg_profile=_prog.PROFILE,**_proof(code,at,raw,va,rc['patches']),program=dict(rc['program'],tail_pchar={'%08X'%k:'%08X'%v for k,v in _tp.items()}))))
+            assert _prog.replay(code,at,cc,va,_pp)==raw
+            _PROGRC[va]=_pp
+            r.update(ok=True,size=len(raw),profile=_prog.PROFILE)
+        except Exception as e:
+            r.update(ok=False,error=repr(e)[:200])
+            try:r['diff']=mdiff(code,at,raw,va)
+            except Exception:pass
+        res.append(r);continue
     if g.get('profile')==_thunk.PROFILE:
         # an `external` routine thunk jmp [IAT cell]: d7-import-thunk-v1 (same import in both images' directories)
         try:

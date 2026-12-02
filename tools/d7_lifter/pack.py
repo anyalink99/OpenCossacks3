@@ -27,6 +27,11 @@ sub-branch of the rules link profiles, and a multi-chunk index entry only when e
 one dispatch's case tables (decomp/toolchain/c3/d7_case_table_gap.py, d7-case-table-gap-v1).
 A round of d7-rtl-except-handler-v1 rows (the RTL's BASM exception dispatchers) gets that profile's branch of the rules
 link profiles (rules_wave.py RTLX_EDITS, wave 10).
+PROGRAM round (wave 10 PROG): when the items carry `program` (all of them, one program, one .dpr text = their `text`),
+the round's carrier is that real program: <program>.dpr (the items' text, not a GameTemplateBodies library with Keep[])
+and its companion units; build.py compiles <program>.exe and reads <program>.map (rules_wave.PROG_EDITS: the
+d7-program-block-v1 branch for the main block, every other row on the ordinary paths); verify.py installs the layer
+with that entry point and image. Selection rows keep `program` and `native_finalization`.
 A round of d7-except-compiler-tail-dead-done-v1 rows (early finally transitions with the dead DoneExcept completion) gets
 that profile's module in the exception branch (rules_wave.py XTDD_EDITS, wave 10 TOOLS2).
 """
@@ -77,15 +82,24 @@ if _uninstallable:
     raise SystemExit('pack: no installed replay for proof profile(s) ' + ', '.join(_uninstallable) + ' (see installed_profiles.py)')
 if len(_profiles) > 1:
     raise SystemExit('pack: rows with a proof profile (try/except) need a round of their own: ' + repr(sorted(map(str, _profiles))))
+# PROG (wave 10): a program round (all items one program and one .dpr text)
+_program = {g.get('program') for g in items}
+if len(_program) != 1 or (_program != {None} and (len({g['text'] for g in items}) != 1 or any(g['unit'] != g['program'] for g in items))):
+    raise SystemExit('pack: program items must form a whole round of one program text (unit = program)')
+_program = next(iter(_program))
+if _program and not _RULES:
+    raise SystemExit('pack: a program round needs the rules wave (rules_wave.PROG_EDITS)')
 E = ROOT / f'decomp/experiments/game-template-bodies-{rnd}-{DATE}'
 U = ROOT / f'decomp/recovered/pascal-game-template-bodies-{rnd}-{DATE}'
 E.mkdir(parents=True, exist_ok=True); U.mkdir(parents=True, exist_ok=True)
 sel, targets = [], {}
 DECL = re.compile(r'\s*(?:class )?(function|procedure|constructor) ')
 for g in items:
-    (U / (g['unit'] + '.pas')).write_bytes(g['text'].replace('\r\n', '\n').encode('latin-1'))
-    sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size'], **({'profile': g['profile']} if g.get('profile') else {})))
-    iface, impl = g['text'].split('\nimplementation\n', 1)
+    (U / (g['unit'] + ('.dpr' if _program else '.pas'))).write_bytes(g['text'].replace('\r\n', '\n').encode('latin-1'))
+    sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size'], **({'profile': g['profile']} if g.get('profile') else {}),
+                    **({k_: g[k_] for k_ in ('program', 'native_finalization') if g.get(k_)} if _program else {})))
+    # PROG: the program text has no interface/implementation (its dep_ boundaries are in the companion units)
+    iface, impl = g['text'].split('\nimplementation\n', 1) if not _program else ('', '')
     calls_text = '\n'.join(l for l in impl.split('\n') if not DECL.match(l))
     # rules wave 2 (RULES2): a dep_ method of any class binds as probe.py binds it (every MAP name `Unit.[Class.]dep_X`):
     # TC<slot> stand-ins, real class shapes (TOSWParserStruct.dep_00895430); only the view classes T[VWDPM]<VA> were read
@@ -123,7 +137,8 @@ dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + u_ for u_ in [g['unit'] for
       '\n'.join(f"  Keep[{i}] := {k_};" for i, k_ in enumerate(keeps)) + '\n' + (_wbody + '\n' if _wbody else '') + 'end.\n'
 if _wdecl:
     print('pack: threadvar witnesses', _wdecl.count('TlsWitness'))
-(U / f'{name}.dpr').write_bytes(dpr.encode())
+if not _program:  # PROG: a program round's carrier is the program itself, written above
+    (U / f'{name}.dpr').write_bytes(dpr.encode())
 (U / 'README.md').write_bytes((ROOT / 'decomp/recovered/pascal-game-template-bodies-8-20261123/README.md').read_bytes()
                               .replace(b'round 8', f'round {rnd}'.encode()).replace(b'bodies-8-20261123', f'bodies-{rnd}-{DATE}'.encode()))
 enc = lambda v: (json.dumps(v, indent=2, sort_keys=True) + '\n').encode()
@@ -344,10 +359,14 @@ if _RULES:
     # early finally transitions + dead DoneExcept (wave 10 TOOLS2): a round of d7-except-compiler-tail-dead-done-v1 rows
     _xtdd = bool(_profiles & set(rules_wave.XTDD_PROFILES))
     b = rules_wave.patch_build(b, split=_SPLIT, casegap=_casegap, rtlx=_rtlx, xtdd=_xtdd)
+    if _program:
+        # PROG (wave 10): a program round's carrier and the d7-program-block-v1 branch, on top of the NEST build
+        b = rules_wave.patch_program(b, _program)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     print('pack: rules wave 2026-11-30' + (' + case-table gaps (wave 10)' if _casegap else '')
           + (' + RTL exception dispatchers (wave 10)' if _rtlx else '')
-          + (' + early finally transitions with dead DoneExcept (wave 10)' if _xtdd else ''))
+          + (' + early finally transitions with dead DoneExcept (wave 10)' if _xtdd else '')
+          + (' + program carrier ' + _program + ' (wave 10 PROG)' if _program else ''))
 if os.environ.get('REVISION') == '1':
     # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
     # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers

@@ -1017,6 +1017,88 @@ def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=T
     return text
 
 
+# ------------------------------------------------------------------------ program carrier (wave 10 PROG, 2026-12-02)
+# A round whose rows are a program's own routines (pack.py PROGRAM: every item carries `program`, its `text` is the whole
+# .dpr) compiles that real program (<program>.dpr -> <program>.exe) instead of the GameTemplateBodies library. Its
+# ordinary routines (e.g. the program's Finalization) take the ordinary paths unchanged; rows of d7-program-block-v1
+# (decomp/toolchain/c3/d7_program_block.py: the main block, the PE entry point) get their own branch: both walks up to
+# the terminal call @Halt0, the shared binders, the post-body PChar literals up to the end of CODE, the profile's proof
+# (InitTable operand, entry points) and replay. pack.py applies these edits only to a program round (prog=<name>).
+PROG_BRANCH = """        assert chunks[0]['start'] == va
+        if item.get('profile') == PROG.PROFILE:
+            # PROG (wave 10): the program block (d7-program-block-v1); no fixed-index entry may touch its extent, the
+            # native program Finalization is a fixed-index entry closing exactly at the InitTable (checked by the proof)
+            end = va + item['size']
+            assert not indexed and not any(x['start'] < end and va < x['end'] for r in index['ranges'].values()
+                                           for x in r['chunks']), 'program block overlaps an index entry'
+            nfin = int(item['native_finalization'], 16)
+            assert [x['start'] for x in index['ranges'][str(nfin)]['chunks']] == [nfin], 'native program Finalization'
+            P = PROG.map_program(text, Path(ENTRY).stem, c)
+            assert at == P['main'], 'program block symbol is not the entry point'
+            raw = PROG.bounded(n, va, end, PROG.HALT0, {FINALLY})
+            code = PROG.bounded(c, at, P['contribution'][1], names['System.@Halt0'], {handler})
+            assert len(raw) == item['size'] and len(code) == len(raw)
+            rules_bind(at, code, va, raw, item)
+            rules2_bind(at, code, va, raw, item)
+            tail = PROG.tail_pchar_bindings(c, at, code, n, va, raw, bindings)
+            rc = PROG.prove(code, at, c, raw, va, n, bindings, spans=spans, finally_handlers=[FINALLY],
+                            compiled_halt0=names['System.@Halt0'], compiled_initexe=names['SysInit.@InitExe'],
+                            compiled_finalization=P['finalization'], native_finalization=nfin, tail_pchars=tail)
+            progs[rc['program']['init_table']['compiled']] = rc['program']['init_table']['native']
+            progpchars.update({x['compiled']: x['native'] for x in rc['program']['tail_pchars']})
+            receipt = dict(schema=1, cfg_profile=PROG.PROFILE, compiled_va=at, native_va=va, size=len(code),
+                           compiled_sha256=sha(code), native_sha256=sha(raw), instruction_sizes=[i.size for i in decode(code, at)],
+                           compiled_finally_handlers=[handler], patches=rc['patches'], program=rc['program'])
+            assert PROG.replay(code, at, c, va, json.loads(json.dumps(receipt))) == raw
+            q = dict(name=item['symbol'].split('.')[-1], symbol=item['symbol'], map_symbol=item['symbol'], va=va, compiled_va=at,
+                     size=len(code), indexed_bytes=0, outside_index_bytes=len(raw), code=code.hex(), native=raw.hex(),
+                     patches=rc['patches'], receipt=receipt, status='full_pascal_exact', compiled_sha256=sha(code),
+                     native_sha256=sha(raw), instruction_sizes=receipt['instruction_sizes'],
+                     native_chunks=[dict(start=va, end=end)], idr_name=item['idr_name'], bounds=PROG.PROFILE)
+            rows.append(q)
+            continue
+"""
+PROG_EDITS = (
+    ('import d7_catch_class as CATCH\n',
+     'import d7_catch_class as CATCH\n# program carrier (wave 10 PROG, tools/d7_lifter/rules_wave.py PROG_EDITS), SHA-pinned on address_link\n'
+     'import d7_program_block as PROG\n'),
+    ("    catches, catch_rows = {}, []  # NEST: d7-catch-class-v1\n",
+     "    catches, catch_rows = {}, []  # NEST: d7-catch-class-v1\n"
+     "    progs, progpchars = {}, {}  # PROG: program InitTable operands, post-body PChar literals up to the end of CODE\n"),
+    ("        assert chunks[0]['start'] == va\n", PROG_BRANCH),
+    ("| set(catches.values()) |", "| set(catches.values()) | set(progs.values()) | set(progpchars.values()) |"),
+    ("                  data_ref_bindings=[",
+     "                  program_bindings=dict(init_table=[dict(compiled_va=k, native_va=v) for k, v in sorted(progs.items())],\n"
+     "                                        tail_pchars=[dict(compiled_va=k, native_va=v) for k, v in sorted(progpchars.items())]),  # PROG\n"
+     "                  data_ref_bindings=["),
+)
+PROG_PROFILES = ('d7-program-block-v1',)
+
+
+def program_build(text, program):
+    """The carrier names of a program round: ENTRY/IMAGE and the MAP path are the program's (one match each)."""
+    import re as _re
+    found = _re.findall(r"^ENTRY, IMAGE = '(GameTemplateBodies\d+)\.dpr', '\1\.dll'$", text, _re.M)
+    if len(found) != 1 or text.count("build/%s.map'" % found[0]) != 1 or not _re.fullmatch(r'[A-Za-z_]\w*', program):
+        raise SystemExit('rules_wave: base build.py has no single library carrier name')
+    text = text.replace("ENTRY, IMAGE = '%s.dpr', '%s.dll'" % (found[0], found[0]),
+                        "ENTRY, IMAGE = '%s.dpr', '%s.exe'  # PROG: a program carrier" % (program, program))
+    return text.replace("build/%s.map'" % found[0], "build/%s.map'" % program)
+
+
+def patch_program(text, program):
+    """wave 10 PROG: the program-carrier edits on top of a NEST build (patch_build with the RULES2/RULES3/RULES4 and NEST
+    edits; pack.py calls it after patch_build, for a program round only): PROG_EDITS, each matching exactly once, then
+    the program's carrier names (program_build). Every other round's build is untouched."""
+    if MARK not in text or "    catches, catch_rows = {}, []  # NEST: d7-catch-class-v1\n" not in text:
+        raise SystemExit('rules_wave: the program-carrier edits need the RULES2/RULES3/RULES4 and NEST edits')
+    for old, new in PROG_EDITS:
+        if text.count(old) != 1:
+            raise SystemExit('rules_wave: NEST build.py has no single ' + repr(old.strip()[:70]))
+        text = text.replace(old, new)
+    return program_build(text, program)
+
+
 def _tls():
     sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
     import d7_tls_link

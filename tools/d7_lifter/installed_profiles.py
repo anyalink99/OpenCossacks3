@@ -82,6 +82,9 @@ EXTENSIONS = {
     'd7-basm-indirect-dead-end-ret-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                          'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     # wave 10 (TOOLS): the RTL's BASM exception dispatchers (d7_case_record_copy_install._RULES_WAVE)
+    # wave 10 (PROG): the program block of a program carrier (d7_program_block.replay)
+    'd7-program-block-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                            'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     'd7-rtl-except-handler-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                  'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     # wave 10 (TOOLS2): early finally transitions with the dead DoneExcept completion (the same head's _RULES_WAVE)

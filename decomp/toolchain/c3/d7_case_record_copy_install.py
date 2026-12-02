@@ -77,6 +77,7 @@ import d7_basm_label_entry
 import d7_basm_dead_end_ret
 import d7_basm_indirect_dead_end_ret
 import d7_rtl_except_handler
+import d7_program_block
 import d7_except_tail_dead_done
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
@@ -135,6 +136,8 @@ _RULES_WAVE = (
     (d7_rtl_except_handler.PROFILE, d7_rtl_except_handler.replay),  # the RTL's BASM exception dispatchers
     # wave 10 (TOOLS2)
     (d7_except_tail_dead_done.PROFILE, d7_except_tail_dead_done.replay),  # early finally transitions + dead DoneExcept
+    # wave 10 (PROG)
+    (d7_program_block.PROFILE, d7_program_block.replay),  # the program block of a program carrier (cossacks.dpr)
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,
