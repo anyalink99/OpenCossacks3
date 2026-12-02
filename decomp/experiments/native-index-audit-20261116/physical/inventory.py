@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    vmt_method_slots_13_20261202 = 'vmt-method-slots-13-20261202'
+    if any(r['source'].startswith('vmt_method_slots_31b/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(vmt_method_slots_13_20261202, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield vmt_method_slots_13_20261202, adapter
+        return
     class_witness_8_20261202 = 'class-metadata-witness-8-20261202'
     if any(r['source'].startswith('class_metadata_witness_31e/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_8_20261202, read)
