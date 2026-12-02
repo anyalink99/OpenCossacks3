@@ -7,7 +7,7 @@ from pathlib import Path
 from recovery_coordination import Repository, Refusal
 from recovery_dcu_retirement_v2 import normalize_previous  # v2: System helpers @Name == _Name (v1 is pinned)
 from recovery_unicode_transition import normalize_unicode_previous
-import recovery_source_revision as source_revision  # v1: owner decision 2026-11-30 (accepted bodies get better sources)
+import recovery_source_revision_v2 as source_revision  # v2 (owner decision 2026-12-03): v1 (2026-11-30, SHA-pinned) + chained revisions in one transition
 import recovery_source_extension as source_extension  # v1 (RULES4): accepted rows grown by freshly proved bytes
 
 # Versioned narrative paths from validation-policy-80 and fast119.  A new

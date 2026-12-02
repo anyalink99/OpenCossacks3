@@ -11,7 +11,8 @@ the checkpoint-speed-3-20261127/build_speed.py entry and the iteration-149 chain
 the rules-wave profiles of tools/d7_lifter/installed_profiles.py EXTENSIONS; cache_inputs.py puts the installer head's
 replay modules that iteration 149 does not list, RULES4's two and wave 10's d7_rtl_except_handler.py, into the cache
 context), the pinned image comparison and the ledger. Route 13's transport compiler_paths_v2.py stays the proof
-transport. revise() and the refusal of `source_extension` layers are route 14's. `--with-map` builds the coverage map
+transport. revise() and the refusal of `source_extension` layers are route 14's, revise() through source revision v2 (v1 + chained
+revisions inside the transition, owner decision 2026-12-03; tools/recovery_source_revision_v2.py). `--with-map` builds the coverage map
 through map.py; the owner's order is a separate, timed `map.py` run instead.
 """
 import argparse
@@ -49,7 +50,7 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 import recovery_dcu_retirement as dcu_v1  # noqa: E402
 import recovery_dcu_retirement_v2 as dcu_v2  # noqa: E402
-import recovery_source_revision as source_revision  # noqa: E402
+import recovery_source_revision_v2 as source_revision  # noqa: E402  (v2: v1 + chained revisions in one transition)
 from recovery_preflight import installed_labels  # noqa: E402
 dcu_v1.normalize_previous = dcu_v2.normalize_previous
 ninth = load("ninth_route", HERE.parent / "run-20261127-publication-9/runner.py")
