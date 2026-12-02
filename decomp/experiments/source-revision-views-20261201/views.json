@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 10,
+ "recorded_revisions": 14,
  "groups": [
   {
    "first_revision": 7,
@@ -34,6 +34,28 @@
     "owned-field-relocations-2-20261130",
     "relocation-block-layout-20261130",
     "vmt-method-slots-12-20261201"
+   ]
+  },
+  {
+   "first_revision": 10,
+   "first_layer": "game-template-bodies-XStateMachine-20261202",
+   "basis": "registered in the inventory chain after the RealUnits revision of 2026-12-01 and before the XStateMachine, XTopology, XStretchBrush and dsCompiler source revisions of 2026-12-02 (the wave-8/9 data families from anonymous-dynarray-typeinfo-2-20261130 to owned-field-relocations-4-20261201 and the wave-10 families up to class-metadata-witness-6-20261202)",
+   "adapters": [
+    "anonymous-dynarray-typeinfo-2-20261130",
+    "class-metadata-witness-4-20261201",
+    "class-metadata-witness-5-20261201",
+    "class-metadata-witness-6-20261202",
+    "compiled-body-trailers-2-20261201",
+    "compiled-literal-pools-2-20261201",
+    "compiled-typeinfo-library-elements-20261201",
+    "compiled-typeinfo-tails-2-20261201",
+    "initialized-globals-4-20261201",
+    "linker-alignment-fill-22-20261201",
+    "linker-alignment-fill-23-20261202",
+    "owned-field-relocations-3-20261201",
+    "owned-field-relocations-4-20261201",
+    "owned-field-relocations-5-20261202",
+    "system-builtin-typeinfo-20261201"
    ]
   }
  ]
