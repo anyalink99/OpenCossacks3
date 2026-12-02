@@ -188,6 +188,14 @@ replay-модулей — cache_inputs.py. Если после `prepare.py` за
    3, 11 слоёв данных, 228 pins, `cache_replays` = 4; `prepare.py --check`, `test_route.py` (39), audit (43 с, переход
    манифеста с `revise()` трёх ревизий) — проход; ворота — снова только место (14,2 ГБ).
 
+Первая validate на 820e756a6 (validation-3e4ef7cc) отказала в check_data: `compiled-pool-pointers-20261202/verify.py
+--inventory` — «Owner differs in the inventory: 0x8fbd50». bindings.json записал шесть ячеек импорта Indy
+resourcestring как ничьи, а установленный позже initialized-globals-6 владеет ими (`InitializedGlobals6.G<VA>`).
+Исправление (76050a934): discover.py семейства заново на его собственном виде манифеста маршрута 16 с описью HEAD
+(свободны только его 1 472 байта), `discover --check`, pins, переустановка на месте под его claim; меняются только
+chunk_005b1012 и его строка манифеста: девять ячеек пула Indy 005B136E связаны как `resstring_cell`, 1 472 → 1 508 байт.
+Свежая опись: 5 592 221 (+36); `prepare.py --source-bytes 5592221`. Проверка POOLS на его виде с этой описью — проход.
+
 Не проверено здесь: опись/check_data после 3618f7343 (числители в шагах 3 и 5 — оценки; check_data в route_precheck и
 validate сверит настоящий), сборка с раундами PROG, route_precheck, validate, карта.
 
