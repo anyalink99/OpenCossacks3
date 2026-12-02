@@ -1,0 +1,490 @@
+"""Eighth route (class-metadata-witness-8-20261202): a versioned copy of the seventh route (class-metadata-witness-7-20261202), chunk prefix
+class_metadata_witness_31e/, measurement variables CW8_*. Every gate, rule and test of the seventh route is kept unchanged;
+the eighth route adds declarations only (declarations/, declarations.json): classes whose own fields are evidenced by
+installed routines of the class itself (bodies accepted since the seventh route), persistent object lists with own
+fields. Owner decisions V2 and V4 are not used.
+
+Evidence gates of the seventh class-witness route (class-metadata-witness-7-20261202).
+
+Versioned copy of class-metadata-witness-6-20261202/evidence.py. Every sixth-route gate is kept unchanged; the owner
+decisions of 2026-12-02 (second round, V1/V3/V5) add, re-checked at every discover and verify run:
+
+* V1, INTERFACE METHODS BOUND TO INSTALLED BODIES (method resolution clauses): a declared class may implement its
+  native interfaces through method resolution clauses `function IFace.Method = dep_<VA>;` to dep_<VA> boundaries
+  (declared_methods). declarations.json lists each interface slot (`interfaces`: offset, methods with their dep_<VA>);
+  interface_slots() requires the native IntfTable to hold exactly these entries (IOffset = slot offset, vtables
+  contiguous and ending at the IntfTable) and each native vtable thunk to reach exactly the cited installed body
+  (static thunk: its jmp target; virtual-dispatch thunk: the class's own VMT entry at the dispatched slot), an entry
+  of the accepted ledger; interface_methods() requires the witness thunk of the same slot to jump to the
+  dep_<VA> boundary of that body. The interface slot counts as 4 bytes of the class layout.
+* V3, INITTABLE FIELDS OF ANONYMOUS DYNAMIC ARRAYS: a field `array of T` whose offset the native InitTable lists
+  with an anonymous tkDynArray TypeInfo (name `.N`) whose element type (elType2) is the named type T and whose
+  element size is T's; the witness compile's anonymous TypeInfo is compared by element type (discover.compare).
+* V5, LAYOUT-ONLY FIELDS: a field that no installed routine of the class reads or writes (no memory operand with a
+  displacement inside the field in any installed VMT/dynamic/IDR method or published accessor body of the class),
+  of a plain ordinal type of exactly its size, followed by an evidenced field (or ending at InstanceSize); at most
+  one per class. Its name is descriptive (recorded in declarations.json). No class of this selection needs it (the
+  TOSWSphere case it was approved for is the next rule); it is implemented and tested for later declarations.
+* FIELD BLOCK ALIGNMENT (measured compiler rule, block_start): Delphi 7 starts a class's own field block at the
+  parent InstanceSize rounded up to the largest field alignment of its ancestors (8 under $A8 with a method pointer
+  field); a declarations.json entry may name that ancestor (`block_align`), and the field-hole check then starts at
+  the aligned offset. TOSWSphere: parent InstanceSize $AC, first own field FRadius at $B0 (the witness with an extra
+  Integer at $AC compiles to InstanceSize $C8 instead of the native $C4, without it to $C4 with every PropInfo field
+  offset equal).
+
+Sixth route (class-metadata-witness-6-20261202):
+
+Versioned copy of class-metadata-witness-5-20261201/evidence.py (installed). Every fifth-route gate is kept
+unchanged; four evidence kinds are added (owner decisions of 2026-12-02 B1/B2 and the lead's ruling on unit
+routines), each re-checked against the native image, the IDR map and the accepted ledger at every discover and verify
+run:
+
+* UNIT EVIDENCE BY IDR UNIT SEGMENT (B1, the rule of class-metadata-witness-4-20261201): a class without TypeInfo
+  (vmtTypeInfo = nil) and without IDR method prefix may take the IDR unit whose code segment holds its VMT: the IDR
+  symbol right after the VMT block names the unit and the symbol right before it is of the same unit or is the
+  preceding unit's Initialization/Finalization. Unnamed `_UnitNNN` segments are never evidence.
+* UNIT ROUTINES AS FIELD EVIDENCE: a cited instruction may lie in an installed routine that the IDR map names as a
+  unit-level routine (`Unit.Name_XXXXXXXX`, no class part, at exactly that address) of the class's own native unit;
+  the access must still be [reg + offset] with exactly the field's width (routine_kind "unit routine").
+* INITTABLE FIELDS: a managed (string) field whose offset and type the native InitTable of the class lists (game RTTI,
+  like a FieldTable entry); the witness compile compares the InitTable bytes as before.
+* FIELD TYPED AS ITS NEAREST DECLARABLE ANCESTOR (B2): a pointer field whose real class (`native_type`, a unique class
+  of the game metadata) is not declarable in the witness group may be declared with an ancestor of that class
+  (`type_rule: "nearest declarable ancestor"`); every class strictly between the two is named in `not_declarable`
+  with its reason and is not declared by the group; `type_code` items (optional) cite an installed instruction of a
+  cited routine that loads the real class reference (mov reg, [VMT self cell]).
+
+Fifth-route notes:
+
+The third route accepted a declared field only from the game RTTI (FieldTable, PropInfo field accessor) and no
+published property with a method accessor. This route keeps every third-route gate and adds two evidence kinds,
+both re-checked against the native image and the accepted ledger at every discover and verify run:
+
+* the third-route evidence kinds (FieldTable published field, PropInfo field accessor) are re-checked too;
+* code-evidenced fields (declarations.json `evidence: "code"`): each cited instruction lies inside the accepted
+  range of an installed routine (recovery/accepted.json), decodes to a memory access [reg + offset] of exactly the
+  field's width, and the routine belongs to the class (an entry of its VMT / dynamic table or an IDR method name of
+  the class); the field list of each declared class covers [parent InstanceSize, InstanceSize) with only compiler alignment
+  holes (shorter than the next field's alignment, ending at its aligned offset; a tail shorter than 4 bytes);
+* published properties with method accessors: every own PropInfo record of the compiled witness equals the native
+  one (name, PropType name, Index, Default, NameIndex; field accessors by offset; virtual accessors by VMT offset;
+  the stored constant); a method accessor must be bound to an installed body: the native accessor (static code
+  address, or the native VMT entry of a virtual accessor) is an accepted ledger entry, and the witness method at the
+  same place is either the dep_<VA> boundary naming exactly that address (declared units) or the accepted layer's
+  own method compiled to that address (accepted-layer units: project.json function name Class_Method at that VA).
+
+Declared units may declare no methods other than such dep_<VA> accessor boundaries (empty bodies, as the code
+layers' dep_<VA> boundaries); fields keep the third-route naming (RTTI name, or F<Property>; code-evidenced fields
+carry the name the game's own strings or the evidence give, recorded in declarations.json).
+"""
+import bisect
+import json
+import re
+import struct
+
+DEP = re.compile(r'\bdep_([0-9A-F]{8})\b')
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def ledger(read):
+    """Accepted entry VA -> accepted ranges."""
+    data = json.loads(read('recovery/accepted.json'))
+    return {r['va']: [tuple(x) for x in r['ranges']] for r in data['functions']}
+
+
+def accepted_names(manifest):
+    """VA -> names of the accepted Pascal functions compiled to it (every layer of the manifest)."""
+    out = {}
+    for layer in [manifest['pascal'], *manifest['pascal_layers']]:
+        for f in layer.get('functions', []):
+            out.setdefault(f['va'], set()).add(f['name'])
+    return out
+
+
+def type_name(image, cell):
+    try:
+        ti = image.u32(cell)
+        return image.u8(ti), image.raw(ti + 2, image.u8(ti + 1)).decode('latin1')
+    except (ValueError, IndexError, struct.error):
+        return None
+
+
+def bound(target, symbol, kind, accepted, names):
+    """A method accessor of the witness is bound to the installed native body at `target`."""
+    if target not in accepted or not symbol:
+        return False
+    if symbol.endswith('.dep_%08X' % target):
+        return True
+    parts = symbol.split('.')
+    return kind == 'accepted-layer' and len(parts) >= 2 and '%s_%s' % (parts[-2], parts[-1]) in names.get(target, ())
+
+
+def properties(native, image, v, wv, kind, accepted, names):
+    """None when every own published property of the witness class equals the native one, else the reason."""
+    nt, wt = native.u32(v - 60), image.u32(wv - 60)
+    if not nt or not wt:
+        return None if not nt and not wt else 'TypeInfo presence'
+    nps, wps = native.props(nt), image.props(wt)
+    if len(nps) != len(wps):
+        return 'own published property count %d != %d' % (len(wps), len(nps))
+    for a, b in zip(nps, wps):
+        if a[0] != b[0] or a[5:] != b[5:]:
+            return 'property %s: name/index/default/nameindex' % a[0]
+        ta, tb = type_name(native, a[1]), type_name(image, b[1])
+        if ta is None or ta != tb:
+            return 'property %s: type %s != %s' % (a[0], tb, ta)
+        for i, role in ((2, 'read'), (3, 'write'), (4, 'stored')):
+            x, y = a[i], b[i]
+            if x >> 24 == 0xFF or x in (0, 1):
+                if x != y:
+                    return 'property %s: %s accessor %#x != %#x' % (a[0], role, y, x)
+            elif x >> 24 == 0xFE:
+                if x != y:
+                    return 'property %s: %s virtual slot %#x != %#x' % (a[0], role, y, x)
+                target = native.u32(v + (x & 0xFFFF))
+                symbol = image.publics.get(image.u32(wv + (y & 0xFFFF)))
+                if not bound(target, symbol, kind, accepted, names):
+                    return 'property %s: %s slot method %s not bound to installed %#x' % (a[0], role, symbol, target)
+            else:
+                if y >> 24 in (0xFE, 0xFF) or y in (0, 1) or not bound(x, image.publics.get(y), kind, accepted, names):
+                    return 'property %s: %s method %s not bound to installed %#x' % (a[0], role, image.publics.get(y), x)
+    return None
+
+
+def _routines(native, meta_class, idr_methods):
+    out = {s['address'] for s in meta_class['virtual_methods']} | {d['address'] for d in meta_class['dynamic_methods']}
+    return out | idr_methods.get(meta_class['name'], set())
+
+
+def idr_methods(idr_text):
+    out = {}
+    for off, cls in re.findall(r'^\s*0001:([0-9A-Fa-f]{8})\s+\w+\.(\w+)\.\w+_[0-9A-Fa-f]{8}\s*$', idr_text, re.M):
+        out.setdefault(cls, set()).add(int(off, 16) + 0x401000)
+    return out
+
+
+def declared_fields(read, native, decl, meta, idr_text):
+    """Re-check the declarations.json evidence of every declared class; returns the number of checked items."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    accepted = ledger(read)
+    byvmt = {c['vmt']: c for c in meta['classes']}
+    methods = idr_methods(idr_text)
+    units = {}
+    for unit, cls in re.findall(r'^\s*0001:[0-9A-Fa-f]+\s+(\w+)\.(\w+)\.\w+_[0-9A-Fa-f]{8}\s*$', idr_text, re.M):
+        units.setdefault(cls, set()).add(unit)
+    checked = 0
+    for c in decl['classes']:
+        v = int(c['vmt'], 16)
+        mc = byvmt[v]
+        require(mc['name'] == c['cls'] and native.u32(v - 40) == c['instance_size'], 'Class record: ' + c['cls'])
+        parent = byvmt[mc['parent']]
+        require(parent['name'] == c['parent'] and parent['size'] == c['parent_instance_size'], 'Parent: ' + c['cls'])
+        if c['unit_evidence'] == 'IDR method prefix':  # third-route rule: no RTTI unit, one IDR unit prefix
+            require(not mc['unit'] and units.get(c['cls']) == {c['unit']} and not re.match(r'_Unit\d+$', c['unit']),
+                    'Unit evidence: ' + c['cls'])
+        elif c['unit_evidence'] == 'IDR unit segment':  # sixth route (B1): no TypeInfo, no IDR method prefix
+            require(not mc['unit'] and not units.get(c['cls']) and segment_unit(native, v, idr_text) == c['unit'],
+                    'Unit evidence: ' + c['cls'])
+        else:
+            require(c['unit_evidence'] == 'RTTI unit name' and mc['unit'] == c['unit'], 'Unit evidence: ' + c['cls'])
+        pos = c['parent_instance_size']
+        nprops = native.props(native.u32(v - 60)) if native.u32(v - 60) else []
+        readers = {}
+        for p in nprops:
+            for acc in (p[2], p[3]):
+                if acc >> 24 == 0xFF:
+                    readers.setdefault(acc & 0xFFFFFF, set()).add(p[0])
+        routines = _routines(native, mc, methods)
+        local = unit_routines(idr_text).get(c['unit'].lower(), set())  # sixth route: unit-level routines
+        nit, init, init_cells = native.u32(v - 64), {}, {}
+        if nit and native.u8(nit) == 14:  # InitTable: managed field offset -> type name
+            for a, _, r in native.record(nit):
+                if r.startswith('field_type#'):
+                    init[native.u32(a + 4)] = type_name(native, native.u32(a))
+                    init_cells[native.u32(a + 4)] = native.u32(a)
+        slots = interface_slots(native, c, v, accepted)  # seventh route (V1): interface slots of the layout
+        checked += sum(len(s['methods']) for s in c.get('interfaces', []))
+        items = sorted(c['fields'] + slots, key=lambda f: f['offset'])
+        layout = [f for f in items if f['evidence'] == 'layout']
+        require(len(layout) <= 1, 'More than one layout-only field: ' + c['cls'])
+        for i, f in enumerate(items):
+            if f['evidence'] == 'layout':
+                require((i + 1 == len(items) and c['instance_size'] - (f['offset'] + f['size']) < 4)
+                        or (i + 1 < len(items) and items[i + 1]['evidence'] != 'layout'),
+                        'Layout-only field not followed by evidence: ' + c['cls'])
+        if c.get('block_align'):  # seventh route: own field block aligned to the ancestors' largest field alignment
+            pos = block_start(c, decl, byvmt, mc, pos)
+        for f in items:
+            gap = f['offset'] - pos
+            align = f.get('align', min(4, f['size']))  # compiler alignment of the field (8 for a method pointer under $A8)
+            require(align in (1, 2, 4, 8) and 0 <= gap < align and f['offset'] % align == 0 or gap == 0,
+                    'Field hole before %s.%s' % (c['cls'], f['name']))
+            if f['evidence'] == 'PropInfo field accessor':
+                require(f['offset'] in readers, 'No PropInfo field accessor: %s.%s' % (c['cls'], f['name']))
+            elif f['evidence'] == 'FieldTable':
+                require(field_table(native, v).get(f['offset']) == f['name'], 'No FieldTable entry: %s.%s' % (c['cls'], f['name']))
+            elif f['evidence'] == 'InitTable' and f['type'].lower().startswith('array of '):  # seventh route (V3)
+                dyn = anonymous_dynarray(native, init_cells.get(f['offset']))
+                require(dyn is not None and f['size'] == 4 and dyn['element'].lower() == f['type'][9:].strip().lower()
+                        and dyn['element_size'] == ORDINAL_SIZE.get(dyn['element'].lower()),
+                        'No anonymous dynamic array InitTable entry: %s.%s' % (c['cls'], f['name']))
+            elif f['evidence'] == 'InitTable':  # sixth route: a managed field that the native InitTable lists
+                tn = init.get(f['offset'])
+                require(tn is not None and f['size'] == 4 and tn[1].lower() == MANAGED.get(f['type'].lower(), '?'),
+                        'No InitTable entry: %s.%s' % (c['cls'], f['name']))
+            elif f['evidence'] == 'IntfTable':  # seventh route (V1): checked by interface_slots
+                pass
+            elif f['evidence'] == 'layout':  # seventh route (V5)
+                require(ORDINAL_SIZE.get(f['type'].lower()) == f['size'], 'Layout-only field type: %s.%s' % (c['cls'], f['name']))
+                bodies = routines | {acc for p in nprops for acc in (p[2], p[3]) if acc >> 24 not in (0xFE, 0xFF) and acc > 1}
+                hits = layout_accesses(native, bodies, accepted, f['offset'], f['size'], md)
+                require(not hits, 'Layout-only field %s.%s is accessed at %s' % (c['cls'], f['name'], [hex(h) for h in hits]))
+                checked += 1
+            else:
+                require(f['evidence'] == 'code' and f['code'], 'Unknown field evidence: %s.%s' % (c['cls'], f['name']))
+                for item in f['code']:
+                    va, routine = int(item['va'], 16), int(item['routine'], 16)
+                    kind = item.get('routine_kind', 'method')
+                    require(kind in ('method', 'unit routine'), 'Routine kind at %#x' % va)
+                    require(routine in (routines if kind == 'method' else local),
+                            'Routine %#x is not a %s of %s' % (routine, kind, c['cls']))
+                    require(any(a <= va < b for a, b in accepted.get(routine, ())), 'Not inside an installed routine: %#x' % va)
+                    ins = next(md.disasm(native.raw(va, 16), va), None)
+                    require(ins is not None and ins.mnemonic == item['insn'].split()[0], 'Instruction at %#x' % va)
+                    mem = [op for op in ins.operands if op.type == capstone.x86.X86_OP_MEM]
+                    width = f.get('element_size', f['size'])  # array fields: element accesses inside the field
+                    require(len(mem) == 1 and f['offset'] <= mem[0].mem.disp < f['offset'] + f['size']
+                            and (mem[0].mem.disp - f['offset']) % width == 0 and mem[0].mem.index == 0
+                            and mem[0].size == width and f['size'] % width == 0, 'Field access at %#x' % va)
+                    checked += 1
+            if f.get('type_rule') or f.get('native_type'):
+                checked += ancestor_type(native, f, c, decl, byvmt, accepted, md)
+            pos = f['offset'] + f['size']
+        require(0 <= c['instance_size'] - pos < 4, 'Unexplained tail bytes: ' + c['cls'])
+    return checked
+
+
+MANAGED = {'string': 'string', 'ansistring': 'string'}
+ORDINAL_SIZE = {'byte': 1, 'shortint': 1, 'boolean': 1, 'word': 2, 'smallint': 2, 'integer': 4, 'cardinal': 4,
+                'longint': 4, 'longword': 4}
+
+
+def block_start(c, decl, byvmt, mc, pos):
+    """Seventh route: offset of the first own field when Delphi 7 aligns a class's own field block to the largest
+    field alignment of its ancestors (8 under $A8 when an ancestor has a method pointer field): the named ancestor
+    is in the native parent chain and its declarations.json entry has a field of alignment 8; the parent
+    InstanceSize is not a multiple of 8 (else nothing changes). The witness compile re-checks the layout
+    (InstanceSize, PropInfo field offsets)."""
+    ba = c['block_align']
+    chain, p = [], mc['parent']
+    while p in byvmt:
+        chain.append(byvmt[p]['name'])
+        p = byvmt[p]['parent']
+    anc = [x for x in decl['classes'] if x['cls'] == ba.get('ancestor')]
+    require(ba.get('align') == 8 and ba.get('ancestor') in chain and len(anc) == 1
+            and any(f.get('align') == 8 for f in anc[0]['fields']) and pos % 8,
+            'Block alignment of %s' % c['cls'])
+    return (pos + 7) // 8 * 8
+
+
+def anonymous_dynarray(image, cell):
+    """Seventh route (V3): element type of an anonymous tkDynArray TypeInfo at the PPTypeInfo `cell`, else None."""
+    try:
+        ti = image.u32(cell)
+        name = image.raw(ti + 2, image.u8(ti + 1)).decode('latin1')
+        p = ti + 2 + image.u8(ti + 1)
+        if image.u8(ti) != 17 or not re.fullmatch(r'\.\d+', name) or image.u32(ti - 4) != ti:
+            return None
+        el2 = image.u32(p + 12)
+        el = type_name(image, el2) if el2 else None
+        unit = image.raw(p + 17, image.u8(p + 16)).decode('latin1')
+        return dict(name=name, element_size=image.u32(p), element=el[1] if el else '?', element_kind=el[0] if el else None,
+                    var_type=image.u32(p + 8), managed=image.u32(p + 4), unit=unit)
+    except (ValueError, IndexError, struct.error, TypeError):
+        return None
+
+
+def layout_accesses(native, routines, accepted, off, size, md):
+    """Seventh route (V5): instructions of the installed routines with a memory displacement inside [off, off+size)
+    (any base register but esp/ebp, any width)."""
+    import capstone
+    hits = []
+    for routine in sorted(routines):
+        for a, b in accepted.get(routine, ()):
+            if a != routine:
+                continue
+            for ins in md.disasm(native.raw(a, b - a), a):
+                for op in ins.operands:
+                    if op.type == capstone.x86.X86_OP_MEM and op.mem.base not in (
+                            0, capstone.x86.X86_REG_ESP, capstone.x86.X86_REG_EBP) and off <= op.mem.disp < off + size:
+                        hits.append(ins.address)
+    return hits
+
+
+def thunk_body(image, t, vmt):
+    """(kind, body, IOffset) of an interface vtable thunk: static (add [esp+4]/eax, -IOffset; jmp body) or virtual
+    dispatch (add eax, -IOffset; push eax; mov eax, [eax]; mov eax, [eax+slot]; xchg [esp], eax; ret) resolved
+    through the class's own VMT `vmt`."""
+    try:
+        raw = image.raw(t, 24)
+    except (ValueError, IndexError, struct.error):
+        return None, None, None
+    if raw[:4] == b'\x83\x44\x24\x04' and raw[5] == 0xE9:
+        return 'static', (t + 10 + struct.unpack('<i', raw[6:10])[0]) & 0xFFFFFFFF, -struct.unpack('<b', raw[4:5])[0]
+    if raw[:2] == b'\x83\xC0' and raw[3] == 0xE9:
+        return 'static', (t + 8 + struct.unpack('<i', raw[4:8])[0]) & 0xFFFFFFFF, -struct.unpack('<b', raw[2:3])[0]
+    if raw[:2] == b'\x83\xC0' and raw[3:7] == b'\x50\x8b\x00\x8b' and raw[7] in (0x40, 0x80):
+        slot = raw[8] if raw[7] == 0x40 else struct.unpack('<I', raw[8:12])[0]
+        tail = raw[9:13] if raw[7] == 0x40 else raw[12:16]
+        if tail == b'\x87\x04\x24\xc3':
+            return 'virtual', image.u32(vmt + slot), -struct.unpack('<b', raw[2:3])[0]
+    return None, None, None
+
+
+def interface_slots(native, c, v, accepted):
+    """Seventh route (V1): the declared interface slots of a class, checked against its native IntfTable; returns
+    them as 4-byte layout items (evidence 'IntfTable')."""
+    decl = c.get('interfaces', [])
+    if not decl:
+        return []
+    nit = native.u32(v - 72)
+    require(nit and native.u32(nit) == len(decl), 'Interface entries: ' + c['cls'])
+    end = nit
+    for i, s in reversed(list(enumerate(decl))):
+        e = nit + 4 + 28 * i
+        vt, io = native.u32(e + 16), native.u32(e + 20)
+        require(io == s['offset'] and vt + 4 * len(s['methods']) == end, 'Interface slot/vtable: %s %s' % (c['cls'], s['interface']))
+        end = vt
+        for k, m in enumerate(s['methods']):
+            kind, body, adj = thunk_body(native, native.u32(vt + 4 * k), v)
+            require(kind == m['native'] and adj == io and body == int(m['dep'], 16) and body in accepted,
+                    'Interface method %s.%s is not bound to installed %s' % (s['interface'], m['method'], m['dep']))
+    return [dict(name=s['interface'], offset=s['offset'], size=4, evidence='IntfTable') for s in decl]
+
+
+def interface_methods(native, image, v, wv, accepted):
+    """Seventh route (V1): None when every witness interface vtable thunk jumps to the dep_<VA> boundary of the body
+    the native thunk of the same slot reaches (static target or the class's own VMT entry), else the reason."""
+    nit, wit = native.u32(v - 72), image.u32(wv - 72)
+    if not nit or not wit:
+        return None if not nit and not wit else 'IntfTable presence'
+    if native.u32(nit) != image.u32(wit):
+        return 'interface count'
+    for i in range(native.u32(nit)):
+        nvt, wvt = native.u32(nit + 4 + 28 * i + 16), image.u32(wit + 4 + 28 * i + 16)
+        nend = native.u32(nit + 4 + 28 * (i + 1) + 16) if i + 1 < native.u32(nit) else nit
+        wend = image.u32(wit + 4 + 28 * (i + 1) + 16) if i + 1 < image.u32(wit) else wit
+        if (nend - nvt) != (wend - wvt) or nend <= nvt:
+            return 'interface %d: vtable length' % i
+        for k in range((nend - nvt) // 4):
+            kind, body, _ = thunk_body(native, native.u32(nvt + 4 * k), v)
+            wkind, wbody, _ = thunk_body(image, image.u32(wvt + 4 * k), wv)
+            if kind is None or body not in accepted or wkind != 'static':
+                return 'interface %d slot %d: thunk' % (i, k)
+            if not str(image.publics.get(wbody, '')).endswith('.dep_%08X' % body):
+                return 'interface %d slot %d: %s is not dep_%08X' % (i, k, image.publics.get(wbody), body)
+    return None
+_SYMS = {}
+
+
+def _symbols(idr_text):
+    if idr_text not in _SYMS:
+        _SYMS.clear()
+        _SYMS[idr_text] = sorted((int(a, 16) + 0x401000, s)
+                                 for a, s in re.findall(r'^\s*0001:([0-9A-Fa-f]{8})\s+(\S+)\s*$', idr_text, re.M))
+    return _SYMS[idr_text]
+
+
+def segment_unit(native, v, idr_text):
+    """B1: the IDR unit whose code segment holds the VMT of a class without TypeInfo (None when not evidenced)."""
+    syms = _symbols(idr_text)
+    vas = [a for a, _ in syms]
+    if native.u32(v - 76) != v or native.u32(v - 60):
+        return None
+    i = bisect.bisect_right(vas, v - 76)
+    if i == 0 or i >= len(syms):
+        return None
+    unit = syms[i][1].split('.')[0]
+    before = syms[i - 1][1]
+    if re.match(r'_Unit\d+$', unit) or not (before.split('.')[0] == unit
+                                             or re.search(r'\.(Initialization|Finalization)_[0-9A-F]{8}$', before)):
+        return None
+    return unit
+
+
+def unit_routines(idr_text):
+    """Unit (lower case) -> entry VAs of the IDR unit-level routines `Unit.Name_XXXXXXXX` (no class part) whose suffix
+    is their own address."""
+    out = {}
+    for off, unit, name, va in re.findall(r'^\s*0001:([0-9A-Fa-f]{8})\s+(\w+)\.(\w+)_([0-9A-F]{8})\s*$', idr_text, re.M):
+        a = int(off, 16) + 0x401000
+        if a == int(va, 16) and not re.match(r'_Unit\d+$', unit) and name not in ('Initialization', 'Finalization'):
+            out.setdefault(unit.lower(), set()).add(a)
+    return out
+
+
+def ancestor_type(native, f, c, decl, byvmt, accepted, md):
+    """B2: the declared class type of a pointer field is an ancestor of its real class; returns the checked items."""
+    require(f.get('type_rule') == 'nearest declarable ancestor' and f['size'] == 4 and f.get('native_type'),
+            'Type rule: %s.%s' % (c['cls'], f['name']))
+    real = [m for m in byvmt.values() if m['name'] == f['native_type'] and native.u32(m['vmt'] - 76) == m['vmt']]
+    require(len(real) == 1, 'Native type is not a unique game class: ' + f['native_type'])
+    chain, p = [], real[0]['vmt']
+    while p in byvmt:
+        chain.append(byvmt[p]['name'])
+        p = byvmt[p]['parent']
+    require(f['type'] in chain[1:], 'Declared type %s is not an ancestor of %s' % (f['type'], f['native_type']))
+    between = chain[:chain.index(f['type'])]
+    declared = {x['cls'] for x in decl['classes']}
+    require(set(between) == set(f.get('not_declarable', {})) and not set(between) & declared,
+            'Classes between %s and %s: %s' % (f['native_type'], f['type'], between))
+    n = 0
+    routines = {int(x['routine'], 16) for x in f.get('code', [])}
+    for item in f.get('type_code', []):  # mov reg, [VMT self cell of the real class] in a cited routine
+        va, routine = int(item['va'], 16), int(item['routine'], 16)
+        require(routine in routines and any(a <= va < b for a, b in accepted.get(routine, ())),
+                'Type evidence routine at %#x' % va)
+        ins = next(md.disasm(native.raw(va, 16), va), None)
+        mem = [op for op in (ins.operands if ins else []) if op.type == 3]
+        require(ins is not None and ins.mnemonic == 'mov' and len(mem) == 1 and mem[0].mem.base == 0
+                and mem[0].mem.index == 0 and native.u32(mem[0].mem.disp & 0xFFFFFFFF) == real[0]['vmt'],
+                'Class reference load at %#x' % va)
+        n += 1
+    return n
+
+
+def field_table(native, v):
+    """Published fields of a class (FieldTable): offset -> name."""
+    ft = native.u32(v - 56)
+    out = {}
+    if ft:
+        p = ft + 6
+        for _ in range(native.u16(ft)):
+            out[native.u32(p)] = native.raw(p + 7, native.u8(p + 6)).decode('latin1')
+            p += 7 + native.u8(p + 6)
+    return out
+
+
+def declared_methods(text):
+    """Method names declared by a declared unit: only dep_<VA> accessor boundaries are allowed (seventh route, V1:
+    or dep_<VA> boundaries named by an interface method resolution clause; interface types declare their methods)."""
+    head = re.split(r'^\s*implementation\b', text, flags=re.I | re.M)[0]
+    head = re.sub(r"\{[^}]*\}|//[^\n]*|\(\*.*?\*\)", ' ', head, flags=re.S)
+    resolution = re.compile(r'\b(?:procedure|function)\s+\w+\s*\.\s*\w+\s*=\s*(\w+)\s*;', re.I)
+    resolved = set(resolution.findall(head))
+    for n in resolved:
+        require(DEP.fullmatch(n), 'Method resolution clause names a method other than a dep_<VA> boundary: ' + n)
+    head = resolution.sub(' ', head)
+    head = re.sub(r'\b\w+\s*=\s*interface\b\s*(\([^)]*\))?.*?\bend\s*;', ' ', head, flags=re.I | re.S)
+    names = re.findall(r'\b(?:procedure|function|constructor|destructor)\s+(\w+)', head, re.I)
+    for n in names:
+        require(DEP.fullmatch(n), 'Declared unit declares a method other than a dep_<VA> boundary: ' + n)
+    used = set(re.findall(r'\b(?:read|write|stored)\s+(dep_[0-9A-F]{8})\b', head)) | resolved
+    require(set(names) == used, 'A dep_<VA> boundary is not a property accessor: %s' % sorted(set(names) - used))
+    return {int(DEP.fullmatch(n).group(1), 16) for n in names}
