@@ -1,0 +1,35 @@
+"""Item kinds of the alignment-fill neighbours, from the declared item type rather than the source path.
+
+`struct` = a Delphi type-information / class record built by a typed-description producer (its first
+field is the PPTypeInfo self cell or the record start) or a class/VMT structure of an /asm/ producer;
+`code` = installed Pascal; `string` = other source data. The typed producers and the roles that open a
+record are listed here; anything else keeps the batch-18 classification.
+"""
+TYPED_EVIDENCE = (
+    'decomp/experiments/editor-type-declarations-20261126/proof.json',
+    'decomp/experiments/detached-class-type-headers-20261128/proof.json',
+    'decomp/experiments/enum-typeinfo-20261125/proof.json',
+    'decomp/experiments/class-metadata-witness-20261130/proof.json',
+    'decomp/experiments/class-reflection-tables-20261124/proof.json',
+)
+RECORD_START_SUFFIXES = ('.self', ' type information')
+
+
+def typed(owner):
+    return owner.get('kind') == 'source_owned_data' and owner.get('evidence') in TYPED_EVIDENCE
+
+
+def record_start(owner):
+    """The owned item opens a type-information record (self cell / enumeration TypeInfo)."""
+    return typed(owner) and (owner.get('symbol') or '').endswith(RECORD_START_SUFFIXES)
+
+
+def kind(owner):
+    if owner.get('kind') == 'installed_pascal':
+        return 'code'
+    if owner.get('kind') != 'source_owned_data':
+        return None
+    if typed(owner):
+        return 'struct'
+    source = owner.get('source') or ''
+    return 'struct' if '/asm/' in source or source.startswith('asm/') else 'string'
