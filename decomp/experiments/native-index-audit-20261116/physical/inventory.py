@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    literal_pool_zero_fill_3_20261202 = 'literal-pool-zero-fill-3-20261202'
+    if any(r['source'].startswith('literal_pool_fill_3_31/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(literal_pool_zero_fill_3_20261202, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed literal-pool fill 3 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield literal_pool_zero_fill_3_20261202, adapter
+        return
     compiled_literal_operands_2_20261202 = 'compiled-literal-operands-2-20261202'
     if any(r['source'].startswith('compiled_literal_operands_2_30/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(compiled_literal_operands_2_20261202, read)
