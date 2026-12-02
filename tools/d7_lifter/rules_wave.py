@@ -91,6 +91,13 @@ d7_rtl_except_handler.py: System._HandleAnyException, _HandleOnException) get th
 profiles: the profile's walk on both images, the rules binders, the profile's proof with the threadvar witness and its
 replay (the installer head registers the same replay).
 
+Early finally transitions with the dead DoneExcept completion (wave 10 TOOLS2, 2026-12-02; `XTDD_EDITS`, applied by
+pack.py only to a round of d7-except-compiler-tail-dead-done-v1, on top of the NEST edits): rows of that exception link
+profile (decomp/toolchain/c3/d7_except_tail_dead_done.py: the pinned d7-except-compiler-tail-v4 walk/link with the
+pinned d7-except-dead-tail-v1 admission, TDSManager.Compile) take the exception branch with the profile's own prove and
+replay (`EXCEPT_LINKS`), exactly as the accepted exception link profiles of RULES2: the whole extent proved, the ordinary,
+rules and RULES2 binders, d7-data-refs-v1, d7-catch-class-v1; the installer head registers the same replay.
+
 pack.py writes the program file and the build; nothing here claims, builds or installs.
 """
 import sys
@@ -927,13 +934,29 @@ RTLX_EDITS = (
 )
 
 
-def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=True, casegap=False, rtlx=False):
+# ------------------------------------- early finally transitions + dead DoneExcept completion (wave 10 TOOLS2, 2026-12-02)
+# Rows of d7-except-compiler-tail-dead-done-v1 (decomp/toolchain/c3/d7_except_tail_dead_done.py) take the exception branch
+# with the profile's own module (EXCEPT_LINKS), as the accepted exception link profiles of RULES2. pack.py applies these
+# edits only to a round of that profile (xtdd=True), so every other round's build stays byte-identical.
+XTDD_PROFILES = ('d7-except-compiler-tail-dead-done-v1',)
+XTDD_EDITS = (
+    ('import d7_catch_class as CATCH\n',
+     'import d7_catch_class as CATCH\n# early finally transitions with the dead DoneExcept completion (wave 10 TOOLS2, tools/d7_lifter/rules_wave.py'
+     ' XTDD_EDITS), SHA-pinned on its bases\nimport d7_except_tail_dead_done as XTDD\n'),
+    ('                                       d7_except_dead_tail_link)}\n',
+     '                                       d7_except_dead_tail_link)}\n'
+     "EXCEPT_LINKS[XTDD.PROFILE] = XTDD  # wave 10 (TOOLS2): the exception branch with the profile's own prove and replay\n"),
+)
+
+
+def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=True, casegap=False, rtlx=False, xtdd=False):
     """The base round's build.py with the rules-wave branches (and, unless rules2=False, the RULES2 edits, then, unless
     rules3=False, the RULES3 edits, which need the RULES2 ones, then, unless rules4=False, the RULES4 edits, which need
     the RULES3 ones, and with split=True the index-split-v1 edits, which need the RULES4 ones, then, unless nest=False,
     the NEST edits (d7-catch-class-v1), applied only on top of the RULES4 edits, and with casegap=True the case-table
-    gap edits (wave 10), with rtlx=True the RTL exception-dispatcher edits (wave 10), each applied only on top of the
-    NEST edits); every edit must match exactly once."""
+    gap edits (wave 10), with rtlx=True the RTL exception-dispatcher edits (wave 10), with xtdd=True the edits of
+    d7-except-compiler-tail-dead-done-v1 (wave 10 TOOLS2), each applied only on top of the NEST edits); every edit must
+    match exactly once."""
     if MARK in text:
         raise SystemExit('rules_wave: base build.py already carries the rules wave')
     for old, new in EDITS:
@@ -980,6 +1003,14 @@ def patch_build(text, rules2=True, rules3=True, rules4=True, split=False, nest=T
         if not (nest and rules2 and rules3 and rules4):
             raise SystemExit('rules_wave: the RTL exception-dispatcher edits need the RULES2/RULES3/RULES4 and NEST edits')
         for old, new in RTLX_EDITS:
+            if text.count(old) != 1:
+                raise SystemExit('rules_wave: NEST build.py has no single ' + repr(old.strip()[:70]))
+            text = text.replace(old, new)
+    if xtdd:
+        # wave 10 TOOLS2 (early finally transitions + dead DoneExcept completion): only on top of the NEST build
+        if not (nest and rules2 and rules3 and rules4):
+            raise SystemExit('rules_wave: the d7-except-compiler-tail-dead-done-v1 edits need the RULES2/RULES3/RULES4 and NEST edits')
+        for old, new in XTDD_EDITS:
             if text.count(old) != 1:
                 raise SystemExit('rules_wave: NEST build.py has no single ' + repr(old.strip()[:70]))
             text = text.replace(old, new)

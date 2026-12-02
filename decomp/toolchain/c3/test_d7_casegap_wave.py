@@ -69,7 +69,8 @@ class CaseGapWaveTest(unittest.TestCase):
         self.assertEqual(self.rw.CASEGAP_PROFILES, ('d7-guarded-two-level-case-v2',))
         pack = (ROOT / 'tools/d7_lifter/pack.py').read_text(encoding='utf-8')
         self.assertEqual(pack.count('_casegap = bool(_profiles & set(rules_wave.CASEGAP_PROFILES))'), 1)
-        self.assertEqual(pack.count('b = rules_wave.patch_build(b, split=_SPLIT, casegap=_casegap, rtlx=_rtlx)'), 1)
+        # the pack line also passes the later wave-10 flags (rtlx: TOOLS, xtdd: TOOLS2)
+        self.assertEqual(pack.count('b = rules_wave.patch_build(b, split=_SPLIT, casegap=_casegap, rtlx=_rtlx, xtdd=_xtdd)'), 1)
         import sys
         sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
         import d7_case_table_gap

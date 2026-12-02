@@ -67,6 +67,13 @@ TOOLS (wave 10, 2026-12-02; same composition rule):
                          dispatchers (label entries with the @HandleFinally continuation, computed jumps into the
                          exception descriptor, procedure-variable calls, explicit FS and threadvar accesses), proved and
                          replayed by d7-rtl-except-handler-v1 (decomp/toolchain/c3/d7_rtl_except_handler.py).
+
+TOOLS2 (wave 10, 2026-12-02; same composition rule):
+  after every accepted exception profile refuses (EXCEPT_MODULES, then the rules-wave exception profiles): early finally
+                         transitions together with the compiler's unreachable DoneExcept completion after a handler
+                         that leaves with Break/Exit (d7-except-compiler-tail-dead-done-v1, XTDD_MODULES:
+                         decomp/toolchain/c3/d7_except_tail_dead_done.py, the pinned v4 walk/link with the pinned
+                         dead-tail admission, no new admission; proved by except_prove with the same binders).
 """
 import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
@@ -146,7 +153,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v27:tools-20261202'
+_PV='probe-cache-v28:tools2-20261202'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps(([_PV] if TOOLCHAIN=='delphi70' else [_PV,TOOLCHAIN])+[g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -583,7 +590,12 @@ def except_rules_prove(g,at,va,up):
     constructs (d7-except-combo-v1, -combo-jmp-v1)."""
     return (except_prove(g,at,va,up,('d7_opcodes_except',)) or combo_prove(g,at,va,up) or except_prove(g,at,va,up,('d7_except_opcodes_v2',))
             # rules wave 3 (RULES3): the dead normal unlink of a try block ending in Break/Continue/Exit
-            or except_prove(g,at,va,up,('d7_except_dead_unlink',)))
+            or except_prove(g,at,va,up,('d7_except_dead_unlink',))
+            # TOOLS2 (wave 10): early finally transitions with the dead DoneExcept completion, after every accepted
+            # exception profile (d7-except-compiler-tail-dead-done-v1)
+            or except_prove(g,at,va,up,XTDD_MODULES))
+# TOOLS2 (wave 10): the exception link modules tried only after every accepted exception profile refuses
+XTDD_MODULES=('d7_except_tail_dead_done',)
 # d7-except-combo-v1 (d7_except_combo): the runtime maps gain the pinned RaiseExcept / ClassCreate / AfterConstruction
 # identities, and the native extent may also be the profile's own closed compiled walk when the bytes past the index
 # row belong to no other index row (true extent > row); d7-except-combo-jmp-v1 also admits the dead jmp after a jmp

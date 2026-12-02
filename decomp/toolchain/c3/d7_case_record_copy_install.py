@@ -40,6 +40,11 @@ rows that keep their profile's link proof, replayed by the unchanged chain or th
 Wave 10 (TOOLS): the same dedicated-layer extension for the RTL's BASM exception dispatchers
 (d7_rtl_except_handler: label entries with the @HandleFinally continuation, computed jumps into the exception
 descriptor, procedure-variable calls, explicit FS and threadvar accesses), with its own replay.
+
+Wave 10 (TOOLS2): the same dedicated-layer extension for exception frames with compiler-generated early finally
+transitions and the compiler's unreachable DoneExcept completion after a handler that leaves with Break/Exit
+(d7_except_tail_dead_done: the pinned d7-except-compiler-tail-v4 walk/link with the pinned d7-except-dead-tail-v1
+admission), with its own replay.
 """
 import d7_switch_install as switch_installer
 import zlib104_source_install as previous
@@ -72,6 +77,7 @@ import d7_basm_label_entry
 import d7_basm_dead_end_ret
 import d7_basm_indirect_dead_end_ret
 import d7_rtl_except_handler
+import d7_except_tail_dead_done
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -127,6 +133,8 @@ _RULES_WAVE = (
     (d7_basm_indirect_dead_end_ret.PROFILE, d7_basm_indirect_dead_end_ret.replay),  # dead end-RET after a computed jmp
     # wave 10 (TOOLS)
     (d7_rtl_except_handler.PROFILE, d7_rtl_except_handler.replay),  # the RTL's BASM exception dispatchers
+    # wave 10 (TOOLS2)
+    (d7_except_tail_dead_done.PROFILE, d7_except_tail_dead_done.replay),  # early finally transitions + dead DoneExcept
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,

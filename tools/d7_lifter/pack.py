@@ -27,6 +27,8 @@ sub-branch of the rules link profiles, and a multi-chunk index entry only when e
 one dispatch's case tables (decomp/toolchain/c3/d7_case_table_gap.py, d7-case-table-gap-v1).
 A round of d7-rtl-except-handler-v1 rows (the RTL's BASM exception dispatchers) gets that profile's branch of the rules
 link profiles (rules_wave.py RTLX_EDITS, wave 10).
+A round of d7-except-compiler-tail-dead-done-v1 rows (early finally transitions with the dead DoneExcept completion) gets
+that profile's module in the exception branch (rules_wave.py XTDD_EDITS, wave 10 TOOLS2).
 """
 import json, os, re, sys
 from pathlib import Path
@@ -339,10 +341,13 @@ if _RULES:
     _casegap = bool(_profiles & set(rules_wave.CASEGAP_PROFILES))
     # RTL exception dispatchers (wave 10 TOOLS): a round of d7-rtl-except-handler-v1 rows gets that profile's branch
     _rtlx = bool(_profiles & set(rules_wave.RTLX_PROFILES))
-    b = rules_wave.patch_build(b, split=_SPLIT, casegap=_casegap, rtlx=_rtlx)
+    # early finally transitions + dead DoneExcept (wave 10 TOOLS2): a round of d7-except-compiler-tail-dead-done-v1 rows
+    _xtdd = bool(_profiles & set(rules_wave.XTDD_PROFILES))
+    b = rules_wave.patch_build(b, split=_SPLIT, casegap=_casegap, rtlx=_rtlx, xtdd=_xtdd)
     (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
     print('pack: rules wave 2026-11-30' + (' + case-table gaps (wave 10)' if _casegap else '')
-          + (' + RTL exception dispatchers (wave 10)' if _rtlx else ''))
+          + (' + RTL exception dispatchers (wave 10)' if _rtlx else '')
+          + (' + early finally transitions with dead DoneExcept (wave 10)' if _xtdd else ''))
 if os.environ.get('REVISION') == '1':
     # source revision v1 (tools/recovery_source_revision.py): every row replaces the source of an accepted Pascal body at
     # its identical interval; the round's layer declares the retirements and its install drops those rows from their layers
