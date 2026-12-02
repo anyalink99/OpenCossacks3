@@ -1,0 +1,5343 @@
+{
+ "note": "Declaration units of the sixth-route witness group (class-metadata-witness-6-20261202): the fifth route's declarations (classes, enumerations and accepted units verbatim) plus the sixth route's classes: field evidence may also be a unit-level routine of the class's unit (routine_kind \"unit routine\"), the native InitTable (managed fields), and B2 ancestor typing (type_rule, native_type, not_declarable, type_code); unit evidence may be the IDR unit segment (B1); GLScene-named classes of the OSW fork are declared in their native units (B3). Pins: files.",
+ "accepted_units": [
+  {
+   "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
+   "layer": "pascal",
+   "pin": "decomp/recovered/project-manifest/layers/base-pascal.json",
+   "note": "base Pascal layer (set0): vector types (TAffineVector) of the code-evidenced vector fields"
+  },
+  {
+   "path": "decomp/recovered/pascal/OSWCollection.pas",
+   "layer": "pascal",
+   "pin": "decomp/recovered/project-manifest/layers/base-pascal.json",
+   "note": "base Pascal layer (set0): TOSWCollectionItem (FOwner, FName; published Name write SetName, virtual slot 3 = installed TOSWCollectionItem_SetName 0x4C4414) and TOSWCollection (FOwner, FList, FCount); every method body of the unit is installed from it"
+  }
+ ],
+ "classes": [
+  {
+   "cls": "TOSWBaseBehaviour",
+   "vmt": "004C66F8",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 12,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWBehaviour",
+   "vmt": "004C67FC",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 12,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWObjectEffect",
+   "vmt": "004C69A4",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 16,
+   "fields": [
+    {
+     "name": "FDeferred",
+     "offset": 12,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the game string 'Deferred' (0x4CCAA8) selects this byte in the slot-20 method 0x4CCA7C",
+     "type_evidence": "TWriter.WriteBoolean / TReader.ReadBoolean in the filer methods (slots 4, 5)",
+     "code": [
+      {
+       "va": "004CC968",
+       "routine": "004CC950",
+       "insn": "mov dl, byte ptr [ebx + 0xc]",
+       "note": "slot 4 (WriteToFiler): TWriter.WriteBoolean(FDeferred)",
+       "routine_proof": "decomp/experiments/sequential-recovery-76/proof.json"
+      },
+      {
+       "va": "004CCA92",
+       "routine": "004CCA7C",
+       "insn": "mov al, byte ptr [ebx + 0xc]",
+       "note": "slot 20: SameText(Name, 'Deferred') -> FDeferred",
+       "routine_proof": "decomp/experiments/game-template-bodies-58-20261123/proof.json"
+      },
+      {
+       "va": "004CCACA",
+       "routine": "004CCAB4",
+       "insn": "mov cl, byte ptr [edi + 0xc]",
+       "note": "slot 26: FDeferred passed to the value reader, result to SetDeferred",
+       "routine_proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWObjectPostEffect",
+   "vmt": "004C6AD4",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectEffect",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWObjectPrePostEffect",
+   "vmt": "004C6C0C",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectEffect",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWBehaviours",
+   "vmt": "004C68F8",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollection",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWUpdateAbleObject",
+   "vmt": "00890110",
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TPersistent",
+   "parent_instance_size": 4,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 4,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLUpdateAbleObject.FOwner (same offset and role); the name does not reach the image",
+     "type_evidence": "class reference: IsClass against TOSWUpdateAbleObject / TOSWUpdateAbleComponent, then their virtual NotifyChange",
+     "code": [
+      {
+       "va": "0089079E",
+       "routine": "00890780",
+       "insn": "mov dword ptr [edi + 4], esi",
+       "note": "slot 3 (constructor Create(AOwner)): FOwner := AOwner",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      },
+      {
+       "va": "008907C6",
+       "routine": "008907BC",
+       "insn": "cmp dword ptr [ebx + 4], 0",
+       "note": "slot 4 (NotifyChange): owner test and IsClass dispatch",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUpdating",
+     "offset": 8,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLUpdateAbleObject.FUpdating (same offset and role)",
+     "type_evidence": "Integer: BeginUpdate 0x89081C inc dword [Self+8], EndUpdate 0x890820 dec and signed compare with 0",
+     "code": [
+      {
+       "va": "008907C0",
+       "routine": "008907BC",
+       "insn": "cmp dword ptr [ebx + 8], 0",
+       "note": "slot 4 (NotifyChange): no notification while FUpdating <> 0",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnNotifyChange",
+     "offset": 16,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLUpdateAbleObject.FOnNotifyChange (same offset and role)",
+     "type_evidence": "method pointer: Assigned test of the Code high word, call [Code] with Data in eax (TNotifyEvent: Sender in edx)",
+     "code": [
+      {
+       "va": "008907E6",
+       "routine": "008907BC",
+       "insn": "call dword ptr [ecx + 0x10]",
+       "note": "slot 4: call FOnNotifyChange (Code)",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      },
+      {
+       "va": "0089080E",
+       "routine": "008907BC",
+       "insn": "mov eax, dword ptr [ebx + 0x14]",
+       "note": "slot 4: FOnNotifyChange Data as Self",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWCoordinates",
+   "vmt": "00890360",
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 48,
+   "fields": [
+    {
+     "name": "FStyle",
+     "offset": 24,
+     "size": 1,
+     "type": "TOSWCoordinatesStyle",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLCustomCoordinates.FStyle (same role); the name does not reach the image",
+     "type_evidence": "one-byte style argument of the initializing constructor (enumeration without TypeInfo)",
+     "code": [
+      {
+       "va": "008908B5",
+       "routine": "00890888",
+       "insn": "mov byte ptr [ebx + 0x18], al",
+       "note": "constructor CreateInitialized: FStyle := aStyle",
+       "routine_proof": "decomp/experiments/glscene-data-01/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FCoords",
+     "offset": 28,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLCustomCoordinates.FCoords; published X, Y, Z read elements 0..2 (field readers +1C, +20, +24), TOSWCoordinates4.W element 3 (+28); setter 0x890D34 writes [Self+Index*4+1C]",
+     "type_evidence": "TVector of the base Pascal layer unit OSWVectorTypes (4 Singles; 16-byte copies in 0x890910)"
+    },
+    {
+     "name": "FPDefaultCoords",
+     "offset": 44,
+     "size": 4,
+     "type": "PVector",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLCustomCoordinates.FPDefaultCoords (same role)",
+     "type_evidence": "PVector: GetMem(16) in the initializer 0x890910, FreeMem(16) in Destroy",
+     "code": [
+      {
+       "va": "008908E3",
+       "routine": "008908D8",
+       "insn": "mov eax, dword ptr [esi + 0x2c]",
+       "note": "Destroy: FreeMem(FPDefaultCoords, 16)",
+       "routine_proof": "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "accessors": [
+    {
+     "property": "X",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890D34",
+     "va": "00890D34",
+     "proof": "recovered/project.json:set15"
+    },
+    {
+     "property": "Y",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890D34",
+     "va": "00890D34",
+     "proof": "recovered/project.json:set15"
+    },
+    {
+     "property": "Z",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890D34",
+     "va": "00890D34",
+     "proof": "recovered/project.json:set15"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWCoordinates4",
+   "vmt": "00890450",
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCoordinates",
+   "parent_instance_size": 48,
+   "instance_size": 48,
+   "fields": [],
+   "properties": [
+    "W"
+   ],
+   "accessors": [
+    {
+     "property": "W",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890D34",
+     "va": "00890D34",
+     "proof": "recovered/project.json:set15"
+    }
+   ],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWNode",
+   "vmt": "0089050C",
+   "unit": "OSWMisc",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FCoords",
+     "offset": 12,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLNode.FCoords; published X, Y, Z read elements 0..2 (field readers +C, +10, +14); the indexed setter 0x890E94 writes [Self+Index*4+C]",
+     "type_evidence": "TVector of OSWVectorTypes (4 Singles, InstanceSize 0x1C)"
+    }
+   ],
+   "properties": [
+    "X",
+    "Y",
+    "Z"
+   ],
+   "accessors": [
+    {
+     "property": "X",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890E94",
+     "va": "00890E94",
+     "proof": "decomp/experiments/glscene-data-01/proof.json"
+    },
+    {
+     "property": "X",
+     "role": "stored",
+     "kind": "static",
+     "method": "dep_00890EBC",
+     "va": "00890EBC",
+     "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json"
+    },
+    {
+     "property": "Y",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890E94",
+     "va": "00890E94",
+     "proof": "decomp/experiments/glscene-data-01/proof.json"
+    },
+    {
+     "property": "Y",
+     "role": "stored",
+     "kind": "static",
+     "method": "dep_00890EBC",
+     "va": "00890EBC",
+     "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json"
+    },
+    {
+     "property": "Z",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00890E94",
+     "va": "00890E94",
+     "proof": "decomp/experiments/glscene-data-01/proof.json"
+    },
+    {
+     "property": "Z",
+     "role": "stored",
+     "kind": "static",
+     "method": "dep_00890EBC",
+     "va": "00890EBC",
+     "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWPathNode",
+   "vmt": "00604134",
+   "unit": "OSWMovement",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 64,
+   "fields": [
+    {
+     "name": "FPosition",
+     "offset": 12,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLPathNode.FPosition; published X, Y, Z read elements 0..2 (+C, +10, +14); the indexed setter 0x604A40 writes [Self+Index*4+C]",
+     "type_evidence": "TVector of OSWVectorTypes"
+    },
+    {
+     "name": "FScale",
+     "offset": 28,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLPathNode.FScale; published ScaleX, ScaleY, ScaleZ read elements 0..2 (+1C, +20, +24)",
+     "type_evidence": "TVector of OSWVectorTypes"
+    },
+    {
+     "name": "FRotation",
+     "offset": 44,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLPathNode.FRotation; published PitchAngle, TurnAngle, RollAngle read elements 0..2 (+2C, +30, +34)",
+     "type_evidence": "TVector of OSWVectorTypes"
+    },
+    {
+     "name": "FSpeed",
+     "offset": 60,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "X",
+    "Y",
+    "Z",
+    "PitchAngle",
+    "TurnAngle",
+    "RollAngle",
+    "ScaleX",
+    "ScaleY",
+    "ScaleZ",
+    "Speed"
+   ],
+   "accessors": [
+    {
+     "property": "X",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A40",
+     "va": "00604A40",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "Y",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A40",
+     "va": "00604A40",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "Z",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A40",
+     "va": "00604A40",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "PitchAngle",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A68",
+     "va": "00604A68",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "TurnAngle",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A68",
+     "va": "00604A68",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "RollAngle",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A68",
+     "va": "00604A68",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "ScaleX",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A90",
+     "va": "00604A90",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "ScaleY",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A90",
+     "va": "00604A90",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "ScaleZ",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604A90",
+     "va": "00604A90",
+     "proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+    },
+    {
+     "property": "Speed",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604AB8",
+     "va": "00604AB8",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWPathNodes",
+   "vmt": "00604320",
+   "unit": "OSWMovement",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 24,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "TOwnedCollection.FOwner convention (no name in the image)",
+     "type_evidence": "TPersistent: the GetOwner result",
+     "code": [
+      {
+       "va": "00604B30",
+       "routine": "00604B30",
+       "insn": "mov eax, dword ptr [eax + 0x18]",
+       "note": "GetOwner override (dynamic): Result := FOwner",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWMovementPaths",
+   "vmt": "00604594",
+   "unit": "OSWMovement",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 24,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "TOwnedCollection.FOwner convention (no name in the image)",
+     "type_evidence": "TPersistent: the GetOwner result",
+     "code": [
+      {
+       "va": "00605908",
+       "routine": "00605908",
+       "insn": "mov eax, dword ptr [eax + 0x18]",
+       "note": "GetOwner override (dynamic): Result := FOwner",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWTextureEx",
+   "vmt": "004E84C4",
+   "unit": "OSWTexture",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 24,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "TOwnedCollection.FOwner convention (no name in the image)",
+     "type_evidence": "TPersistent: the GetOwner result",
+     "code": [
+      {
+       "va": "004EE804",
+       "routine": "004EE804",
+       "insn": "mov eax, dword ptr [eax + 0x18]",
+       "note": "GetOwner override (dynamic): Result := FOwner",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWSoundSamples",
+   "vmt": "00513E8C",
+   "unit": "OSWSound",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 24,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "TOwnedCollection.FOwner convention (no name in the image)",
+     "type_evidence": "TPersistent: the GetOwner result",
+     "code": [
+      {
+       "va": "00514CDC",
+       "routine": "00514CDC",
+       "insn": "mov eax, dword ptr [eax + 0x18]",
+       "note": "GetOwner override (dynamic): Result := FOwner",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXCmds",
+   "vmt": "00848A90",
+   "unit": "XCmd",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FDefaultCmdIndex",
+     "offset": 24,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "descriptive (the published DefaultCmdIndex reads and writes it through its accessors)",
+     "type_evidence": "Integer: compared with TCollection.GetCount (signed) and returned as the Integer property value",
+     "code": [
+      {
+       "va": "00849430",
+       "routine": "00849430",
+       "insn": "mov eax, dword ptr [eax + 0x18]",
+       "note": "GetDefaultCmdIndex: Result := FDefaultCmdIndex",
+       "routine_proof": "recovered/project.json:set3"
+      },
+      {
+       "va": "00849429",
+       "routine": "00849414",
+       "insn": "mov dword ptr [ebx + 0x18], esi",
+       "note": "SetDefaultCmdIndex: checked against Count, stored",
+       "routine_proof": "decomp/experiments/script-services-91/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "DefaultCmdIndex",
+    "DefaultCmd"
+   ],
+   "accessors": [
+    {
+     "property": "DefaultCmdIndex",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00849430",
+     "va": "00849430",
+     "proof": "recovered/project.json:set3"
+    },
+    {
+     "property": "DefaultCmdIndex",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00849414",
+     "va": "00849414",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "DefaultCmd",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00849434",
+     "va": "00849434",
+     "proof": "decomp/experiments/game-template-bodies-3-20261123/proof.json"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWTextAdjust",
+   "vmt": "0053E848",
+   "unit": "OSWSpaceText",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TPersistent",
+   "parent_instance_size": 4,
+   "instance_size": 16,
+   "fields": [
+    {
+     "name": "FHorz",
+     "offset": 4,
+     "size": 1,
+     "type": "TOSWTextHorzAdjust",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FVert",
+     "offset": 5,
+     "size": 1,
+     "type": "TOSWTextVertAdjust",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FOnChange",
+     "offset": 8,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLTextAdjust.FOnChange (same role)",
+     "type_evidence": "method pointer: Assigned test of the Code high word, call [Code] with Data in eax and Sender in edx",
+     "code": [
+      {
+       "va": "0053ECEF",
+       "routine": "0053ECD8",
+       "insn": "call dword ptr [ebx + 8]",
+       "note": "SetHorz: call FOnChange (Code)",
+       "routine_proof": "decomp/experiments/fast-effects-153/proof.json"
+      },
+      {
+       "va": "0053ECEC",
+       "routine": "0053ECD8",
+       "insn": "mov eax, dword ptr [ebx + 0xc]",
+       "note": "SetHorz: FOnChange Data as Self",
+       "routine_proof": "decomp/experiments/fast-effects-153/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    }
+   ],
+   "properties": [
+    "Horz",
+    "Vert"
+   ],
+   "accessors": [
+    {
+     "property": "Horz",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0053ECD8",
+     "va": "0053ECD8",
+     "proof": "decomp/experiments/fast-effects-153/proof.json"
+    },
+    {
+     "property": "Vert",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0053ECF4",
+     "va": "0053ECF4",
+     "proof": "decomp/experiments/fast-effects-153/proof.json"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWColor",
+   "vmt": "004E6CF0",
+   "unit": "OSWTexture",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FColor",
+     "offset": 24,
+     "size": 16,
+     "type": "TVector",
+     "evidence": "PropInfo field accessor",
+     "element_size": 4,
+     "name_evidence": "GLScene TGLColor.FColor; published Red, Green, Blue, Alpha read elements 0..3 (+18..+24)",
+     "type_evidence": "TVector of OSWVectorTypes (4 Singles)"
+    },
+    {
+     "name": "FPDefaultColor",
+     "offset": 40,
+     "size": 4,
+     "type": "PVector",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLColor.FPDefaultColor (same role)",
+     "type_evidence": "PVector: FreeMem(16) in Destroy",
+     "code": [
+      {
+       "va": "004E9A2F",
+       "routine": "004E9A24",
+       "insn": "mov eax, dword ptr [esi + 0x28]",
+       "note": "Destroy: FreeMem(FPDefaultColor, 16)",
+       "routine_proof": "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha",
+    "AsString"
+   ],
+   "accessors": [
+    {
+     "property": "Red",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004E9A9C",
+     "va": "004E9A9C",
+     "proof": "decomp/experiments/save-replay-08/proof.json"
+    },
+    {
+     "property": "Green",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004E9A9C",
+     "va": "004E9A9C",
+     "proof": "decomp/experiments/save-replay-08/proof.json"
+    },
+    {
+     "property": "Blue",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004E9A9C",
+     "va": "004E9A9C",
+     "proof": "decomp/experiments/save-replay-08/proof.json"
+    },
+    {
+     "property": "Alpha",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004E9A9C",
+     "va": "004E9A9C",
+     "proof": "decomp/experiments/save-replay-08/proof.json"
+    },
+    {
+     "property": "AsString",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_004E9C10",
+     "va": "004E9C10",
+     "proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+    }
+   ],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWSoundSampling",
+   "vmt": "00512A14",
+   "unit": "OSWSoundFileObjects",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TPersistent",
+   "parent_instance_size": 4,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 4,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLSoundSampling.FOwner (same role)",
+     "type_evidence": "TPersistent: the GetOwner result",
+     "code": [
+      {
+       "va": "0051311C",
+       "routine": "0051311C",
+       "insn": "mov eax, dword ptr [eax + 4]",
+       "note": "GetOwner override (dynamic): Result := FOwner",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    },
+    {
+     "name": "FFrequency",
+     "offset": 8,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNbChannels",
+     "offset": 12,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FBitsPerSample",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Frequency",
+    "NbChannels",
+    "BitsPerSample"
+   ],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWObjectEffects",
+   "vmt": "004C6D48",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollection",
+   "parent_instance_size": 16,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FDeferredCount",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "descriptive: the number of deferred effects (TOSWObjectEffect.SetDeferred 0x4CC92C increments/decrements the owner field, the deferred render pass 0x4CCE50 tests it against 0)",
+     "type_evidence": "Integer: inc/dec dword and signed compare with 0",
+     "code": [
+      {
+       "va": "004CCBB8",
+       "routine": "004CCBA4",
+       "insn": "mov dword ptr [esi + 0x10], eax",
+       "note": "constructor: FDeferredCount := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAlpha",
+     "offset": 20,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "descriptive: a factor the alpha-fade effects of XObjectEffect set through 0x4CCB84 and the FX renderers read through 0x4CCB68 (1.0 without an owner)",
+     "type_evidence": "Single: the constructor stores 1.0 ($3F800000); 0x4CCB68 returns it on the FPU (fld)",
+     "code": [
+      {
+       "va": "004CCBBB",
+       "routine": "004CCBA4",
+       "insn": "mov dword ptr [esi + 0x14], 0x3f800000",
+       "note": "constructor: FAlpha := 1.0",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXTLFAnimationEffect",
+   "vmt": "006C8D68",
+   "unit": "XObjectEffect",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectPrePostEffect",
+   "parent_instance_size": 16,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FFullHierarchy",
+     "offset": 16,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the game string 'FullHierarchy' (0x6D5B24) read by the slot-26 value reader into this byte",
+     "type_evidence": "boolean value reader 0x8967B4 (default from the field, result stored back)",
+     "code": [
+      {
+       "va": "006D5ACE",
+       "routine": "006D5A94",
+       "insn": "mov cl, byte ptr [ebx + 0x10]",
+       "note": "slot 26 (XML value reader): value FullHierarchy",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      },
+      {
+       "va": "006D5A0F",
+       "routine": "006D59F8",
+       "insn": "mov al, byte ptr [esi + 0x10]",
+       "note": "Assign",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "006D5B93",
+       "routine": "006D5B34",
+       "insn": "mov cl, byte ptr [ebx + 0x10]",
+       "note": "slot 27 (XML value writer)",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXDelayDestroyBehaviour",
+   "vmt": "006136CC",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 16,
+   "fields": [
+    {
+     "name": "FDelayTime",
+     "offset": 12,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the game string 'DelayTime' (0x62A140) read by the slot-26 value reader into this field",
+     "type_evidence": "TWriter.WriteSingle in WriteToFiler; float value reader 0x896B1C (fstp dword)",
+     "code": [
+      {
+       "va": "00629F20",
+       "routine": "00629F08",
+       "insn": "push dword ptr [ebx + 0xc]",
+       "note": "slot 4 (WriteToFiler): TWriter.WriteSingle",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "0062A0E5",
+       "routine": "0062A0A4",
+       "insn": "call dword ptr [ecx + 0xc]",
+       "note": "slot 26: value DelayTime (float reader, fstp)",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXPoolBehaviour",
+   "vmt": "00611BFC",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FTimeOut",
+     "offset": 12,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the game string 'TimeOut' read by the slot-26 value reader into this field",
+     "type_evidence": "TWriter.WriteSingle; float value reader 0x896B1C (fstp dword)",
+     "code": [
+      {
+       "va": "00613C48",
+       "routine": "00613C1C",
+       "insn": "push dword ptr [ebx + 0xc]",
+       "note": "slot 4 (WriteToFiler): WriteSingle",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "00613FC3",
+       "routine": "00613F84",
+       "insn": "call dword ptr [ecx + 0xc]",
+       "note": "slot 26: value TimeOut",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FPlayerRace",
+     "offset": 16,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the game string 'PlayerRace' read by the slot-26 value reader into this field",
+     "type_evidence": "string value reader 0x896BAC with LStrAsg into the field; TWriter.WriteString; managed (InitTable)",
+     "code": [
+      {
+       "va": "00613C34",
+       "routine": "00613C1C",
+       "insn": "mov edx, dword ptr [ebx + 0x10]",
+       "note": "slot 4 (WriteToFiler): WriteString",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "00613FCA",
+       "routine": "00613F84",
+       "insn": "mov ecx, dword ptr [ebx + 0x10]",
+       "note": "slot 26: value PlayerRace",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FPlayerName",
+     "offset": 20,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the game string 'PlayerName' read by the slot-26 value reader into this field",
+     "type_evidence": "string value reader 0x896BAC with LStrAsg into the field; TWriter.WriteString; managed (InitTable)",
+     "code": [
+      {
+       "va": "00613C3E",
+       "routine": "00613C1C",
+       "insn": "mov edx, dword ptr [ebx + 0x14]",
+       "note": "slot 4 (WriteToFiler): WriteString",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "00613FE8",
+       "routine": "00613F84",
+       "insn": "mov ecx, dword ptr [ebx + 0x14]",
+       "note": "slot 26: value PlayerName",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXThrowUpBehaviour",
+   "vmt": "00613338",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FVelocity",
+     "offset": 12,
+     "size": 12,
+     "type": "TAffineVector",
+     "evidence": "code",
+     "name_evidence": "the game string 'Velocity' read by the slot-26 vector reader 0x8974F4 into these 12 bytes",
+     "type_evidence": "affine vector (3 Singles) of the base Pascal layer unit OSWVectorTypes; vector reader 0x8974F4",
+     "code": [
+      {
+       "va": "00626A51",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0xc]",
+       "note": "Assign: element 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      },
+      {
+       "va": "00626A57",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0x10]",
+       "note": "Assign: element 1",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      },
+      {
+       "va": "00626A5D",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0x14]",
+       "note": "Assign: element 2",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      }
+     ],
+     "element_size": 4
+    },
+    {
+     "name": "FGravity",
+     "offset": 24,
+     "size": 12,
+     "type": "TAffineVector",
+     "evidence": "code",
+     "name_evidence": "the game string 'Gravity' read by the slot-26 vector reader 0x8974F4 into these 12 bytes",
+     "type_evidence": "affine vector (3 Singles); vector reader 0x8974F4",
+     "code": [
+      {
+       "va": "00626A63",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0x18]",
+       "note": "Assign: element 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      },
+      {
+       "va": "00626A69",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0x1c]",
+       "note": "Assign: element 1",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      },
+      {
+       "va": "00626A6F",
+       "routine": "00626A38",
+       "insn": "mov edx, dword ptr [eax + 0x20]",
+       "note": "Assign: element 2",
+       "routine_proof": "decomp/experiments/game-template-bodies-47-20261123/proof.json"
+      }
+     ],
+     "element_size": 4
+    },
+    {
+     "name": "FTime",
+     "offset": 36,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the game string 'Time' read by the slot-26 value reader into this field",
+     "type_evidence": "TWriter.WriteSingle; float value reader 0x896B1C (fstp dword)",
+     "code": [
+      {
+       "va": "00626922",
+       "routine": "006268EC",
+       "insn": "push dword ptr [ebx + 0x24]",
+       "note": "slot 4 (WriteToFiler): WriteSingle",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "00626F86",
+       "routine": "00626EF0",
+       "insn": "push dword ptr [ebx + 0x24]",
+       "note": "slot 26: value Time",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FSpeedFactor",
+     "offset": 40,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the game string 'SpeedFactor' read by the slot-26 value reader into this field",
+     "type_evidence": "TWriter.WriteSingle; float value reader 0x896B1C (fstp dword)",
+     "code": [
+      {
+       "va": "0062692C",
+       "routine": "006268EC",
+       "insn": "push dword ptr [ebx + 0x28]",
+       "note": "slot 4 (WriteToFiler): WriteSingle",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "00626F99",
+       "routine": "00626EF0",
+       "insn": "push dword ptr [ebx + 0x28]",
+       "note": "slot 26: value SpeedFactor",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TSpriteAnimFrame",
+   "vmt": "007EB7B8",
+   "unit": "OSWAnimatedSprite",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FOffsetX",
+     "offset": 12,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FOffsetY",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FWidth",
+     "offset": 20,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FHeight",
+     "offset": 24,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "OffsetX",
+    "OffsetY",
+    "Width",
+    "Height"
+   ],
+   "accessors": [
+    {
+     "property": "OffsetX",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007ED094",
+     "va": "007ED094",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "OffsetY",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007ED0A4",
+     "va": "007ED0A4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Width",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007ED0B4",
+     "va": "007ED0B4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Height",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007ED0C4",
+     "va": "007ED0C4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TSpriteAnimFrameList",
+   "vmt": "007EB908",
+   "unit": "OSWAnimatedSprite",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollection",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TSpriteAnimationList",
+   "vmt": "007EBE10",
+   "unit": "OSWAnimatedSprite",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWCollection",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TOSWDamping",
+   "vmt": "005F1328",
+   "unit": "OSWBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 36,
+   "fields": [
+    {
+     "name": "FConstant",
+     "offset": 24,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FLinear",
+     "offset": 28,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FQuadratic",
+     "offset": 32,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Constant",
+    "Linear",
+    "Quadratic"
+   ],
+   "accessors": [],
+   "route": "own fields and published properties from RTTI"
+  },
+  {
+   "cls": "TOSWBInertia",
+   "vmt": "005F1428",
+   "unit": "OSWBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FMass",
+     "offset": 12,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FTranslationSpeed",
+     "offset": 16,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FTurnSpeed",
+     "offset": 20,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FRollSpeed",
+     "offset": 24,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FPitchSpeed",
+     "offset": 28,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FTranslationDamping",
+     "offset": 32,
+     "size": 4,
+     "type": "TOSWDamping",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FRotationDamping",
+     "offset": 36,
+     "size": 4,
+     "type": "TOSWDamping",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FDampingEnabled",
+     "offset": 40,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Mass",
+    "TranslationSpeed",
+    "TurnSpeed",
+    "RollSpeed",
+    "PitchSpeed",
+    "DampingEnabled",
+    "TranslationDamping",
+    "RotationDamping"
+   ],
+   "accessors": [
+    {
+     "property": "TranslationSpeed",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_005F1AA4",
+     "va": "005F1AA4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "TranslationDamping",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_005F1AB0",
+     "va": "005F1AB0",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "RotationDamping",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_005F1ABC",
+     "va": "005F1ABC",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWSamplingScale",
+   "vmt": "005418B4",
+   "unit": "OSWGraph",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 40,
+   "fields": [
+    {
+     "name": "FMin",
+     "offset": 24,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FMax",
+     "offset": 28,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FOrigin",
+     "offset": 32,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FStep",
+     "offset": 36,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Min",
+    "Max",
+    "Origin",
+    "Step"
+   ],
+   "accessors": [
+    {
+     "property": "Min",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00541EA8",
+     "va": "00541EA8",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Max",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00541ED0",
+     "va": "00541ED0",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Origin",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00541EF8",
+     "va": "00541EF8",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Step",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00541F0C",
+     "va": "00541F0C",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWFlareGradient",
+   "vmt": "0057F180",
+   "unit": "OSWLensFlare",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 32,
+   "fields": [
+    {
+     "name": "FFromColor",
+     "offset": 24,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FToColor",
+     "offset": 28,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "FromColor",
+    "ToColor"
+   ],
+   "accessors": [
+    {
+     "property": "FromColor",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0058031C",
+     "va": "0058031C",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "ToColor",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00580328",
+     "va": "00580328",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWLinesNode",
+   "vmt": "0087447C",
+   "unit": "OSWObjects",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWNode",
+   "parent_instance_size": 28,
+   "instance_size": 32,
+   "fields": [
+    {
+     "name": "FColor",
+     "offset": 28,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Color"
+   ],
+   "accessors": [
+    {
+     "property": "Color",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_008778F8",
+     "va": "008778F8",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "Color",
+     "role": "stored",
+     "kind": "static",
+     "method": "dep_0087791C",
+     "va": "0087791C",
+     "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWSoundLibrary",
+   "vmt": "00513F48",
+   "unit": "OSWSound",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TComponent",
+   "parent_instance_size": 48,
+   "instance_size": 52,
+   "fields": [
+    {
+     "name": "FSamples",
+     "offset": 48,
+     "size": 4,
+     "type": "TOSWSoundSamples",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Samples"
+   ],
+   "accessors": [
+    {
+     "property": "Samples",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00514E34",
+     "va": "00514E34",
+     "proof": "decomp/experiments/fast-sound-159/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWFaceProperties",
+   "vmt": "004E869C",
+   "unit": "OSWTexture",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleObject",
+   "parent_instance_size": 24,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FAmbient",
+     "offset": 24,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FDiffuse",
+     "offset": 28,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FSpecular",
+     "offset": 32,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FEmission",
+     "offset": 36,
+     "size": 4,
+     "type": "TOSWColor",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FPolygonMode",
+     "offset": 40,
+     "size": 1,
+     "type": "TPolygonMode",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FShininess",
+     "offset": 41,
+     "size": 1,
+     "type": "TShininess",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Ambient",
+    "Diffuse",
+    "Emission",
+    "Shininess",
+    "PolygonMode",
+    "Specular"
+   ],
+   "accessors": [
+    {
+     "property": "Ambient",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA008",
+     "va": "004EA008",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    },
+    {
+     "property": "Diffuse",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA01C",
+     "va": "004EA01C",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    },
+    {
+     "property": "Emission",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA030",
+     "va": "004EA030",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    },
+    {
+     "property": "Shininess",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA064",
+     "va": "004EA064",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    },
+    {
+     "property": "PolygonMode",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA058",
+     "va": "004EA058",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    },
+    {
+     "property": "Specular",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_004EA044",
+     "va": "004EA044",
+     "proof": "decomp/experiments/3ds-material-50/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXAnimation",
+   "vmt": "005508F0",
+   "unit": "XBaseActor",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FStartFrame",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FEndFrame",
+     "offset": 20,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FAAGroup",
+     "offset": 24,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Name",
+    "StartFrame",
+    "EndFrame",
+    "AAGroup",
+    "AsString"
+   ],
+   "accessors": [
+    {
+     "property": "StartFrame",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00551320",
+     "va": "00551320",
+     "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
+    },
+    {
+     "property": "EndFrame",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0055133C",
+     "va": "0055133C",
+     "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
+    },
+    {
+     "property": "AsString",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_005514D4",
+     "va": "005514D4",
+     "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
+    },
+    {
+     "property": "AsString",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00551358",
+     "va": "00551358",
+     "proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXTurnObjectBehaviour",
+   "vmt": "00612BF0",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 28,
+   "fields": [
+    {
+     "name": "FTurnAngle",
+     "offset": 12,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FCurrentAngle",
+     "offset": 16,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FTimeInterval",
+     "offset": 20,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FEnabled",
+     "offset": 24,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "TurnAngle",
+    "CurrentAngle",
+    "TimeInterval",
+    "Enabled"
+   ],
+   "accessors": [
+    {
+     "property": "Enabled",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0062183C",
+     "va": "0062183C",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXClimaticZonesCollection",
+   "vmt": "0072F218",
+   "unit": "XMapCover",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 32,
+   "fields": [
+    {
+     "name": "FProject",
+     "offset": 24,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FCurrentIndex",
+     "offset": 28,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Project",
+    "CurrentIndex"
+   ],
+   "accessors": [
+    {
+     "property": "CurrentIndex",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00731388",
+     "va": "00731388",
+     "proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXRenderDeferredEffect",
+   "vmt": "006C8C28",
+   "unit": "XObjectEffect",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectPrePostEffect",
+   "parent_instance_size": 16,
+   "instance_size": 16,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields"
+  },
+  {
+   "cls": "TXSoundItem",
+   "vmt": "00833248",
+   "unit": "XSound",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 32,
+   "fields": [
+    {
+     "name": "FChanges",
+     "offset": 12,
+     "size": 1,
+     "type": "TOSWSoundSourceChanges",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FSoundName",
+     "offset": 16,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FDelay",
+     "offset": 20,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FVolume",
+     "offset": 24,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FFrequency",
+     "offset": 28,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "SoundName",
+    "Delay",
+    "Volume",
+    "Frequency",
+    "Changes"
+   ],
+   "accessors": [
+    {
+     "property": "SoundName",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00834BCC",
+     "va": "00834BCC",
+     "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
+    },
+    {
+     "property": "Delay",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00834B68",
+     "va": "00834B68",
+     "proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+    },
+    {
+     "property": "Volume",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00834BFC",
+     "va": "00834BFC",
+     "proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+    },
+    {
+     "property": "Frequency",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00834BAC",
+     "va": "00834BAC",
+     "proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXSoundLibrary",
+   "vmt": "0086160C",
+   "unit": "XSoundLibrary",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWSoundLibrary",
+   "parent_instance_size": 52,
+   "instance_size": 60,
+   "fields": [
+    {
+     "name": "FNameLibrary",
+     "offset": 52,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FFileNameLibrary",
+     "offset": 56,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "NameLibrary",
+    "FileNameLibrary"
+   ],
+   "accessors": [],
+   "route": "own fields and published properties from RTTI"
+  },
+  {
+   "cls": "TXSoundLibraryItem",
+   "vmt": "00861734",
+   "unit": "XSoundLibrary",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 16,
+   "fields": [
+    {
+     "name": "FSoundLibrary",
+     "offset": 12,
+     "size": 4,
+     "type": "TXSoundLibrary",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "NameLibrary",
+    "FileNameLibrary",
+    "SoundLibrary"
+   ],
+   "accessors": [
+    {
+     "property": "NameLibrary",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00861E94",
+     "va": "00861E94",
+     "proof": "decomp/experiments/game-template-bodies-20261123/proof.json"
+    },
+    {
+     "property": "NameLibrary",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00861EAC",
+     "va": "00861EAC",
+     "proof": "decomp/experiments/game-template-bodies-2-20261123/proof.json"
+    },
+    {
+     "property": "FileNameLibrary",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00861ED0",
+     "va": "00861ED0",
+     "proof": "decomp/experiments/game-template-bodies-20261123/proof.json"
+    },
+    {
+     "property": "FileNameLibrary",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00861EE8",
+     "va": "00861EE8",
+     "proof": "decomp/experiments/game-template-bodies-2-20261123/proof.json"
+    },
+    {
+     "property": "SoundLibrary",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00861EC4",
+     "va": "00861EC4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TXCmd",
+   "vmt": "008485D4",
+   "unit": "XCmd",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 80,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FID",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FButtonName",
+     "offset": 20,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FEnable",
+     "offset": 24,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FVisible",
+     "offset": 25,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetArrowLine",
+     "offset": 26,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetStretchLine",
+     "offset": 27,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetUnit",
+     "offset": 28,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetPlayableUnit",
+     "offset": 29,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetFriendUnit",
+     "offset": 30,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetEnemyUnit",
+     "offset": 31,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetTerrain",
+     "offset": 32,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetWater",
+     "offset": 33,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetSky",
+     "offset": 34,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetClassificationUnits",
+     "offset": 36,
+     "size": 4,
+     "type": "TStrings",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedTargetBaseNameUnits",
+     "offset": 40,
+     "size": 4,
+     "type": "TStrings",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FNeedChildrenBaseNameUnits",
+     "offset": 44,
+     "size": 4,
+     "type": "TStrings",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FParentIndex",
+     "offset": 48,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FPriority",
+     "offset": 52,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FHasChildren",
+     "offset": 56,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FHint",
+     "offset": 60,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FDescription",
+     "offset": 64,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FHotKey",
+     "offset": 68,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FStateName",
+     "offset": 72,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor"
+    },
+    {
+     "name": "FStateRun",
+     "offset": 76,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor"
+    }
+   ],
+   "properties": [
+    "Name",
+    "ID",
+    "ButtonName",
+    "Enable",
+    "Visible",
+    "NeedTargetArrowLine",
+    "NeedTargetStretchLine",
+    "NeedTargetUnit",
+    "NeedTargetPlayableUnit",
+    "NeedTargetFriendUnit",
+    "NeedTargetEnemyUnit",
+    "NeedTargetTerrain",
+    "NeedTargetWater",
+    "NeedTargetSky",
+    "NeedTargetClassificationUnits",
+    "NeedTargetBaseNameUnits",
+    "NeedChildrenBaseNameUnits",
+    "ParentIndex",
+    "Priority",
+    "HasChildren",
+    "Hint",
+    "Description",
+    "HotKey",
+    "StateName",
+    "StateRun"
+   ],
+   "accessors": [
+    {
+     "property": "NeedTargetClassificationUnits",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00848BC4",
+     "va": "00848BC4",
+     "proof": "decomp/experiments/game-template-bodies-165-20261123/proof.json"
+    },
+    {
+     "property": "NeedTargetBaseNameUnits",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00848BD4",
+     "va": "00848BD4",
+     "proof": "decomp/experiments/game-template-bodies-165-20261123/proof.json"
+    },
+    {
+     "property": "NeedChildrenBaseNameUnits",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00848BE4",
+     "va": "00848BE4",
+     "proof": "decomp/experiments/game-template-bodies-165-20261123/proof.json"
+    }
+   ],
+   "route": "own fields and published properties from RTTI; published method accessors bound to installed bodies"
+  },
+  {
+   "cls": "TOSWBaseSceneObject",
+   "vmt": "004C659C",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleComponent",
+   "parent_instance_size": 48,
+   "instance_size": 160,
+   "fields": [
+    {
+     "name": "FAbsoluteMatrix",
+     "offset": 48,
+     "size": 4,
+     "type": "PMatrix",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FAbsoluteMatrix (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "pointer to a 4x4 Single matrix: GetMem($80), rep movsd of 16 dwords",
+     "code": [
+      {
+       "va": "004CA174",
+       "routine": "004CA154",
+       "insn": "mov dword ptr [ebx + 0x30], eax",
+       "note": "OSWScene unit routine (GLScene GetAbsoluteMatrix role): allocates and caches the absolute matrix",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "004C96DD",
+       "routine": "004C96D4",
+       "insn": "mov eax, dword ptr [ebx + 0x30]",
+       "note": "OSWScene unit routine: frees the absolute matrices and clears both pointers",
+       "routine_proof": "decomp/experiments/game-template-bodies-16-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FInvAbsoluteMatrix",
+     "offset": 52,
+     "size": 4,
+     "type": "PMatrix",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FInvAbsoluteMatrix (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "pointer into the same block (+$40)",
+     "code": [
+      {
+       "va": "004CA192",
+       "routine": "004CA154",
+       "insn": "mov dword ptr [ebx + 0x34], eax",
+       "note": "OSWScene unit routine: the inverse matrix pointer = absolute matrix + $40",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "004C96EC",
+       "routine": "004C96D4",
+       "insn": "mov dword ptr [ebx + 0x34], eax",
+       "note": "OSWScene unit routine: clears the inverse matrix pointer",
+       "routine_proof": "decomp/experiments/game-template-bodies-16-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FLocalMatrix",
+     "offset": 56,
+     "size": 4,
+     "type": "PMatrix",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FLocalMatrix (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GetMem($40) in the constructor, 16 dwords copied from the identity matrix",
+     "code": [
+      {
+       "va": "004C97B3",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x38], esi",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C981F",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x38]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FObjectStyle",
+     "offset": 60,
+     "size": 1,
+     "type": "TOSWObjectStyles",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FObjectStyle (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "byte set: constructor loads a set constant, renderers or in style bits",
+     "code": [
+      {
+       "va": "004C971F",
+       "routine": "004C96F4",
+       "insn": "mov byte ptr [ebx + 0x3c], al",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004CBF65",
+       "routine": "004CBF58",
+       "insn": "test byte ptr [ebx + 0x3c], 1",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FListHandle",
+     "offset": 64,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FListHandle (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GLScene TGLBaseSceneObject.FListHandle: TGLListHandle; DestroyHandles 0x4C9928 and Destroy free it",
+     "code": [
+      {
+       "va": "004C9970",
+       "routine": "004C9928",
+       "insn": "mov dword ptr [edx + 0x40], eax",
+       "note": "stores the created TOSWListHandle",
+       "routine_proof": "decomp/experiments/glscene-unnamed-bodies-20261122/proof.json"
+      },
+      {
+       "va": "004C9844",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x40]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      },
+      {
+       "va": "004C9935",
+       "routine": "004C9928",
+       "insn": "mov eax, dword ptr [eax + 0x40]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/glscene-unnamed-bodies-20261122/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "004C9963",
+       "routine": "004C9928",
+       "insn": "mov eax, dword ptr [0x4bf33c]",
+       "note": "loads the TOSWListHandle class reference (VMT self cell) for the object stored at +40",
+       "routine_proof": "decomp/experiments/glscene-unnamed-bodies-20261122/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWListHandle",
+     "not_declarable": {
+      "TOSWListHandle": "no unit evidence (no TypeInfo, no IDR method prefix, unnamed IDR segment)",
+      "TOSWContextHandle": "no unit evidence (no TypeInfo, no IDR method prefix, unnamed IDR segment)"
+     }
+    },
+    {
+     "name": "FPosition",
+     "offset": 68,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FPosition (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "TOSWCoordinates.Create (0x890888) result stored by the constructor",
+     "code": [
+      {
+       "va": "004C9740",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x44], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C984C",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x44]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FDirection",
+     "offset": 72,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FDirection (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "TOSWCoordinates.Create result stored by the constructor",
+     "code": [
+      {
+       "va": "004C9772",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x48], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C985C",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x48]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUp",
+     "offset": 76,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FUp (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "TOSWCoordinates.Create result stored by the constructor",
+     "code": [
+      {
+       "va": "004C978B",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x4c], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C9864",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x4c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FScaling",
+     "offset": 80,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FScaling (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "TOSWCoordinates.Create result stored by the constructor",
+     "code": [
+      {
+       "va": "004C97A4",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x50], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C986C",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x50]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FChanges",
+     "offset": 84,
+     "size": 1,
+     "type": "TObjectChanges",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FChanges (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "byte set: constructor loads a set constant, and/or of change bits",
+     "code": [
+      {
+       "va": "004C9727",
+       "routine": "004C96F4",
+       "insn": "mov byte ptr [ebx + 0x54], al",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C994A",
+       "routine": "004C9928",
+       "insn": "test byte ptr [edx + 0x54], 8",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/glscene-unnamed-bodies-20261122/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FParent",
+     "offset": 88,
+     "size": 4,
+     "type": "TOSWBaseSceneObject",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FParent (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "scene object: its virtual methods are called and its children list is read",
+     "code": [
+      {
+       "va": "004C9874",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x58]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      },
+      {
+       "va": "004C9A8E",
+       "routine": "004C9A64",
+       "insn": "mov dword ptr [eax + 0x58], edx",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
+      }
+     ]
+    },
+    {
+     "name": "FScene",
+     "offset": 92,
+     "size": 4,
+     "type": "TOSWUpdateAbleComponent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FScene (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GLScene TGLBaseSceneObject.FScene: TGLScene; DeleteChildren/DoProgress pass it to TOSWScene methods",
+     "code": [
+      {
+       "va": "004C9A6F",
+       "routine": "004C9A64",
+       "insn": "mov eax, dword ptr [ebx + 0x5c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
+      },
+      {
+       "va": "004C9E92",
+       "routine": "004C9E8C",
+       "insn": "mov eax, dword ptr [ebx + 0x5c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWScene",
+     "not_declarable": {
+      "TOSWScene": "a large component with method-typed published properties (OnProgress, sorting/culling setters); not declared by this group"
+     }
+    },
+    {
+     "name": "FChildren",
+     "offset": 96,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FChildren (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GLScene TGLBaseSceneObject.FChildren: TPersistentObjectList; Count at +$C, Items via 0x89DF30",
+     "code": [
+      {
+       "va": "004C9EB2",
+       "routine": "004C9E8C",
+       "insn": "mov dword ptr [ebx + 0x60], eax",
+       "note": "stores the created TPersistentObjectList",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json"
+      },
+      {
+       "va": "004C9717",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x60], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C9887",
+       "routine": "004C980C",
+       "insn": "cmp dword ptr [esi + 0x60], 0",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "004C9EA8",
+       "routine": "004C9E8C",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +60",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    },
+    {
+     "name": "FVisible",
+     "offset": 100,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FVisible (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "constructor stores 1; Assign copies the byte",
+     "code": [
+      {
+       "va": "004C97C6",
+       "routine": "004C96F4",
+       "insn": "mov byte ptr [ebx + 0x64], 1",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004CAB3F",
+       "routine": "004CAB18",
+       "insn": "mov al, byte ptr [edi + 0x64]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUpdateCount",
+     "offset": 104,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FUpdateCount (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "BeginUpdate inc dword, EndUpdate dec and compare with 0",
+     "code": [
+      {
+       "va": "004C99F0",
+       "routine": "004C99F0",
+       "insn": "inc dword ptr [eax + 0x68]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json"
+      },
+      {
+       "va": "004C99F4",
+       "routine": "004C99F4",
+       "insn": "cmp dword ptr [eax + 0x68], 0",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FShowAxes",
+     "offset": 108,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FShowAxes (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "Assign copies the byte (SetShowAxes)",
+     "code": [
+      {
+       "va": "004CAB58",
+       "routine": "004CAB18",
+       "insn": "mov al, byte ptr [edi + 0x6c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FRotation",
+     "offset": 112,
+     "size": 4,
+     "type": "TOSWCoordinates",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FRotation (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "TOSWCoordinates.Create result stored by the constructor",
+     "code": [
+      {
+       "va": "004C9759",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x70], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004C9854",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x70]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FIsCalculating",
+     "offset": 116,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FIsCalculating (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "compared with 0 and set to 1 around the matrix calculation",
+     "code": [
+      {
+       "va": "004CB950",
+       "routine": "004CB948",
+       "insn": "cmp byte ptr [ebx + 0x74], 0",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FObjectsSorting",
+     "offset": 117,
+     "size": 1,
+     "type": "TOSWObjectsSorting",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FObjectsSorting (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "enumeration byte (TypeInfo TOSWObjectsSorting of OSWMisc): constructor stores osInherited",
+     "code": [
+      {
+       "va": "004C97CA",
+       "routine": "004C96F4",
+       "insn": "mov byte ptr [ebx + 0x75], 0",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004CAB5E",
+       "routine": "004CAB18",
+       "insn": "mov al, byte ptr [edi + 0x75]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVisibilityCulling",
+     "offset": 118,
+     "size": 1,
+     "type": "TOSWVisibilityCulling",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FVisibilityCulling (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "enumeration byte (TypeInfo TOSWVisibilityCulling of OSWMisc): constructor stores vcInherited",
+     "code": [
+      {
+       "va": "004C97CE",
+       "routine": "004C96F4",
+       "insn": "mov byte ptr [ebx + 0x76], 0",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004CAB64",
+       "routine": "004CAB18",
+       "insn": "mov al, byte ptr [edi + 0x76]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnProgress",
+     "offset": 120,
+     "size": 8,
+     "type": "TOSWProgressEvent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FOnProgress (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "method pointer (tkMethod TypeInfo TOSWProgressEvent of OSWScene): Code and Data copied by Assign",
+     "code": [
+      {
+       "va": "004CABE1",
+       "routine": "004CAB18",
+       "insn": "mov eax, dword ptr [edi + 0x78]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      },
+      {
+       "va": "004CBB67",
+       "routine": "004CBB04",
+       "insn": "mov eax, dword ptr [ebx + 0x7c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/combined-main-20261122/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnAddedToParent",
+     "offset": 128,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FOnAddedToParent (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "method pointer: Code and Data copied by Assign",
+     "code": [
+      {
+       "va": "004CABED",
+       "routine": "004CAB18",
+       "insn": "mov eax, dword ptr [edi + 0x80]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      },
+      {
+       "va": "004CB8FC",
+       "routine": "004CB8DC",
+       "insn": "mov eax, dword ptr [ebx + 0x84]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnPicked",
+     "offset": 136,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FOnPicked (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "method pointer: Code and Data copied by Assign",
+     "code": [
+      {
+       "va": "004CAC05",
+       "routine": "004CAB18",
+       "insn": "mov eax, dword ptr [edi + 0x88]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      },
+      {
+       "va": "004CB875",
+       "routine": "004CB85C",
+       "insn": "mov eax, dword ptr [ebx + 0x8c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FGLBehaviours",
+     "offset": 144,
+     "size": 4,
+     "type": "TOSWBehaviours",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FGLBehaviours (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GetBehaviours creates TOSWBehaviours into it; Destroy frees it",
+     "code": [
+      {
+       "va": "004C9839",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x90]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      },
+      {
+       "va": "004C9AC0",
+       "routine": "004C9AA4",
+       "insn": "mov eax, dword ptr [ebx + 0x90]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/combined-main-20261122/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FGLObjectEffects",
+     "offset": 148,
+     "size": 4,
+     "type": "TOSWObjectEffects",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FGLObjectEffects (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "GetEffects creates TOSWObjectEffects into it; Destroy frees it",
+     "code": [
+      {
+       "va": "004C982E",
+       "routine": "004C980C",
+       "insn": "mov eax, dword ptr [esi + 0x94]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      },
+      {
+       "va": "004C9ACF",
+       "routine": "004C9AA4",
+       "insn": "mov eax, dword ptr [ebx + 0x94]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/combined-main-20261122/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FTagObject",
+     "offset": 152,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FTagObject (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "constructor clears it; Assign copies it",
+     "code": [
+      {
+       "va": "004C97D4",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x98], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FTagFloat",
+     "offset": 156,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLBaseSceneObject.FTagFloat (same offset and role; installed OSWScene template bodies TC004C6550)",
+     "type_evidence": "constructor clears it; Assign copies it",
+     "code": [
+      {
+       "va": "004C97DC",
+       "routine": "004C96F4",
+       "insn": "mov dword ptr [ebx + 0x9c], eax",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/save-replay-15/proof.json"
+      },
+      {
+       "va": "004CAC79",
+       "routine": "004CAB18",
+       "insn": "mov eax, dword ptr [edi + 0x9c]",
+       "note": "routine of TOSWBaseSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-329-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWSceneRootObject",
+   "vmt": "004C6F4C",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 160,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXDummyCollection",
+   "vmt": "00567584",
+   "unit": "XLODActorLibrary",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 160,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWFireFXRenderer",
+   "vmt": "00885300",
+   "unit": "OSWFireFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "008871E3",
+       "routine": "008871B0",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWFireFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "0088721A",
+       "routine": "00887208",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWFireFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008871D9",
+       "routine": "008871B0",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWFountainFXRenderer",
+   "vmt": "00879784",
+   "unit": "OSWFountainFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "0087DBFF",
+       "routine": "0087DBCC",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWFountainFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "0087DC36",
+       "routine": "0087DC24",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWFountainFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "0087DBF5",
+       "routine": "0087DBCC",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWThorFXRenderer",
+   "vmt": "0087E36C",
+   "unit": "OSWThorFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "00881203",
+       "routine": "008811D0",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWThorFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "0088123A",
+       "routine": "00881228",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWThorFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008811F9",
+       "routine": "008811D0",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWSpriteFXRenderer",
+   "vmt": "007F8BA4",
+   "unit": "OSWSpriteFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "007FE02B",
+       "routine": "007FDFF8",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWSpriteFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "007FE062",
+       "routine": "007FE050",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWSpriteFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "007FE021",
+       "routine": "007FDFF8",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWAtmosphereFXRenderer",
+   "vmt": "007FED20",
+   "unit": "OSWAtmosphere",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "00801623",
+       "routine": "008015F0",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWAtmosphereFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "0080165A",
+       "routine": "00801648",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWAtmosphereFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00801619",
+       "routine": "008015F0",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWTrailFXRenderer",
+   "vmt": "008020C8",
+   "unit": "OSWTrail",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 164,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLParticleFXRenderer.FManagerList (same role: the list of the effect managers drawn by the renderer)",
+     "type_evidence": "the constructor creates TPersistentObjectList into it; the destructor frees it after a unit routine detaches every manager",
+     "code": [
+      {
+       "va": "008052A3",
+       "routine": "00805270",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWTrailFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "008052DA",
+       "routine": "008052C8",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWTrailFXRenderer (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00805299",
+       "routine": "00805270",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TDataFile",
+   "vmt": "004C3060",
+   "unit": "OSWApplicationFileIO",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TPersistent",
+   "parent_instance_size": 4,
+   "instance_size": 12,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 4,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "GLScene ApplicationFileIO TDataFile.FOwner (same offset and role)",
+     "type_evidence": "constructor Create(AOwner) stores it; GetOwner (dynamic) returns it",
+     "code": [
+      {
+       "va": "004C3D4A",
+       "routine": "004C3D2C",
+       "insn": "mov dword ptr [edi + 4], esi",
+       "note": "routine of TDataFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json"
+      },
+      {
+       "va": "004C3D9C",
+       "routine": "004C3D9C",
+       "insn": "mov eax, dword ptr [eax + 4]",
+       "note": "routine of TDataFile (VMT/dynamic/IDR method)",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    },
+    {
+     "name": "FResourceName",
+     "offset": 8,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "GLScene ApplicationFileIO TDataFile.FResourceName (same offset and role)",
+     "type_evidence": "the native InitTable of TDataFile lists one String field at offset 8"
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "GLScene-named class of the OSW fork (B3), own fields from installed code and the InitTable"
+  },
+  {
+   "cls": "TVectorFile",
+   "vmt": "004F6B7C",
+   "unit": "OSWVectorFileObjects",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TDataFile",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FNormalsOrientation",
+     "offset": 12,
+     "size": 1,
+     "type": "TMeshNormalsOrientation",
+     "evidence": "code",
+     "name_evidence": "GLScene VectorFileObjects TVectorFile.FNormalsOrientation (same offset and role)",
+     "type_evidence": "byte written by the installed virtual SetNormalsOrientation; enumeration TMeshNormalsOrientation (TypeInfo of OSWVectorFileObjects)",
+     "code": [
+      {
+       "va": "00509210",
+       "routine": "00509210",
+       "insn": "mov byte ptr [eax + 0xc], dl",
+       "note": "routine of TVectorFile (VMT/dynamic/IDR method)",
+       "routine_proof": "recovered/project.json:set3"
+      }
+     ]
+    },
+    {
+     "name": "FDefaultModeValue",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "descriptive: the OSW fork adds this Integer after the GLScene fields; no installed routine of the class names or reads it",
+     "type_evidence": "dword set to the integer 1 by the installed constructor (not a Single 1.0, not a pointer)",
+     "code": [
+      {
+       "va": "005091DB",
+       "routine": "005091C0",
+       "insn": "mov dword ptr [esi + 0x10], 1",
+       "note": "routine of TVectorFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-13-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "GLScene-named class of the OSW fork (B3), own fields from installed code"
+  },
+  {
+   "cls": "TOSW3DSVectorFile",
+   "vmt": "0054EF64",
+   "unit": "OSWFile3DS",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TVectorFile",
+   "parent_instance_size": 20,
+   "instance_size": 20,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields (InstanceSize of TVectorFile)"
+  },
+  {
+   "cls": "TOSWMD2VectorFile",
+   "vmt": "0054FFE4",
+   "unit": "OSWFileMD2",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TVectorFile",
+   "parent_instance_size": 20,
+   "instance_size": 20,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields (InstanceSize of TVectorFile)"
+  },
+  {
+   "cls": "TOSWOSMVectorFile",
+   "vmt": "005539EC",
+   "unit": "OSWFileOSM",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TVectorFile",
+   "parent_instance_size": 20,
+   "instance_size": 20,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields (InstanceSize of TVectorFile)"
+  },
+  {
+   "cls": "TOSWOSSVectorFile",
+   "vmt": "00558090",
+   "unit": "OSWFileOSS",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TVectorFile",
+   "parent_instance_size": 20,
+   "instance_size": 20,
+   "fields": [],
+   "properties": [],
+   "accessors": [],
+   "route": "no own fields (InstanceSize of TVectorFile)"
+  },
+  {
+   "cls": "TOSWSoundFile",
+   "vmt": "00512B30",
+   "unit": "OSWSoundFileObjects",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TDataFile",
+   "parent_instance_size": 12,
+   "instance_size": 16,
+   "fields": [
+    {
+     "name": "FSampling",
+     "offset": 12,
+     "size": 4,
+     "type": "TOSWSoundSampling",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLSoundFile.FSampling (same offset and role)",
+     "type_evidence": "the installed constructor creates TOSWSoundSampling (Create(Self)) into it",
+     "code": [
+      {
+       "va": "005131A1",
+       "routine": "00513178",
+       "insn": "mov dword ptr [esi + 0xc], eax",
+       "note": "routine of TOSWSoundFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/fast-sound-159/proof.json"
+      },
+      {
+       "va": "005131CB",
+       "routine": "005131C0",
+       "insn": "mov eax, dword ptr [esi + 0xc]",
+       "note": "routine of TOSWSoundFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/library-wide-fast-sound-159-20261121/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWCustomSceneObject",
+   "vmt": "004C6DF8",
+   "unit": "OSWScene",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 168,
+   "fields": [
+    {
+     "name": "FMaterial",
+     "offset": 160,
+     "size": 4,
+     "type": "TOSWUpdateAbleObject",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLCustomSceneObject.FMaterial (same offset and role)",
+     "type_evidence": "the installed constructor creates TOSWMaterial (Create(Self)) into it",
+     "code": [
+      {
+       "va": "004CD031",
+       "routine": "004CD008",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "routine of TOSWCustomSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/osw-frame-constructors-20261122/proof.json"
+      },
+      {
+       "va": "004CD06B",
+       "routine": "004CD054",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "routine of TOSWCustomSceneObject (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/combined-main-20261122/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "004CD027",
+       "routine": "004CD008",
+       "insn": "mov eax, dword ptr [0x4e8a78]",
+       "note": "loads the TOSWMaterial class reference (VMT self cell) for the object stored at +A0",
+       "routine_proof": "decomp/experiments/osw-frame-constructors-20261122/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWMaterial",
+     "not_declarable": {
+      "TOSWMaterial": "own fields and published properties with method accessors not worked out; not declared by this group"
+     }
+    },
+    {
+     "name": "FHint",
+     "offset": 164,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "GLScene TGLCustomSceneObject.FHint (same offset and role)",
+     "type_evidence": "the native InitTable of TOSWCustomSceneObject lists one String field at $A4"
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWGraphicFormatItem",
+   "vmt": "004E621C",
+   "unit": "OSWGraphicsFormats",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FGraphicClass",
+     "offset": 12,
+     "size": 4,
+     "type": "TGraphicClass",
+     "evidence": "code",
+     "name_evidence": "parameter name of TPicture.RegisterFileFormat, to which the registering unit routine 0x4E64FC passes it",
+     "type_evidence": "graphic class reference: registered with TPicture.RegisterFileFormat and returned by the extension lookup",
+     "code": [
+      {
+       "va": "004E653B",
+       "routine": "004E64FC",
+       "insn": "mov dword ptr [ebx + 0xc], eax",
+       "note": "OSWGraphicsFormats unit routine: registers a format (FGraphicClass := AGraphicClass)",
+       "routine_proof": "decomp/experiments/game-template-bodies-81-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "004E6483",
+       "routine": "004E6450",
+       "insn": "mov eax, dword ptr [esi + 0xc]",
+       "note": "OSWGraphicsFormats unit routine: finds the format of an extension and returns its class",
+       "routine_proof": "decomp/experiments/game-template-bodies-67-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FExtension",
+     "offset": 16,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "parameter name of TPicture.RegisterFileFormat (AExtension); the lookup 0x4E6450 compares it with the extension",
+     "type_evidence": "the native InitTable lists a String field at $10"
+    },
+    {
+     "name": "FDescription",
+     "offset": 20,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "parameter name of TPicture.RegisterFileFormat (ADescription)",
+     "type_evidence": "the native InitTable lists a String field at $14"
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from unit routines of OSWGraphicsFormats and the InitTable"
+  },
+  {
+   "cls": "TXProgressChildrenBehaviour",
+   "vmt": "00611DE8",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FFullProgress",
+     "offset": 12,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the value name 'FullProgress' that the class's own XML value reader (slot 26, 0x614BAC) passes for this field",
+     "type_evidence": "Boolean: the constructor stores a constant 0/1 byte, the value reader reads/writes it as a Boolean",
+     "code": [
+      {
+       "va": "006147A2",
+       "routine": "00614770",
+       "insn": "mov dl, byte ptr [esi + 0xc]",
+       "note": "routine of TXProgressChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      },
+      {
+       "va": "00614852",
+       "routine": "00614818",
+       "insn": "mov byte ptr [ebx + 0xc], al",
+       "note": "routine of TXProgressChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-94-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FProgressObjects",
+     "offset": 16,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "the sub-command name 'ProgressObjects' of the class's own XML value reader (0x614BAC), which manages this list",
+     "type_evidence": "the installed constructor creates TPersistentObjectList into it; Assign/Destroy iterate and free it",
+     "code": [
+      {
+       "va": "00614917",
+       "routine": "006148F0",
+       "insn": "mov dword ptr [esi + 0x10], eax",
+       "note": "routine of TXProgressChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-13-20261123/proof.json"
+      },
+      {
+       "va": "00614943",
+       "routine": "00614938",
+       "insn": "mov eax, dword ptr [esi + 0x10]",
+       "note": "routine of TXProgressChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "0061490D",
+       "routine": "006148F0",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +10",
+       "routine_proof": "decomp/experiments/game-template-bodies-13-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXDecalChildrenBehaviour",
+   "vmt": "006135B4",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FDecals",
+     "offset": 12,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "the sub-command name 'Decals' of the class's own XML value reader (0x629234), which manages this list",
+     "type_evidence": "the installed constructor creates TPersistentObjectList into it; Assign/Destroy iterate and free it",
+     "code": [
+      {
+       "va": "006287EC",
+       "routine": "006287C4",
+       "insn": "mov edx, dword ptr [eax + 0xc]",
+       "note": "routine of TXDecalChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/sequential-recovery-76/proof.json"
+      },
+      {
+       "va": "00628943",
+       "routine": "0062891C",
+       "insn": "mov dword ptr [esi + 0xc], eax",
+       "note": "routine of TXDecalChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00628939",
+       "routine": "0062891C",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +C",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    },
+    {
+     "name": "FDoCleanOnDestroy",
+     "offset": 16,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the value name 'DoCleanOnDestroy' that the class's own XML value reader (slot 26, 0x629234) passes for this field",
+     "type_evidence": "Boolean: the constructor stores a constant 0/1 byte, the value reader reads/writes it as a Boolean",
+     "code": [
+      {
+       "va": "006288A2",
+       "routine": "00628850",
+       "insn": "mov byte ptr [edx + 0x10], al",
+       "note": "routine of TXDecalChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-79-20261123/proof.json"
+      },
+      {
+       "va": "00628946",
+       "routine": "0062891C",
+       "insn": "mov byte ptr [esi + 0x10], 1",
+       "note": "routine of TXDecalChildrenBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TXDelayDestroyListBehaviour",
+   "vmt": "00613844",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBehaviour",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FDestroyList",
+     "offset": 12,
+     "size": 4,
+     "type": "TPersistent",
+     "evidence": "code",
+     "name_evidence": "the sub-command name 'DestroyList' of the class's own XML value reader (0x62AD1C), which manages this list",
+     "type_evidence": "the installed constructor creates TPersistentObjectList into it; Assign/Destroy iterate and free it",
+     "code": [
+      {
+       "va": "0062A67B",
+       "routine": "0062A654",
+       "insn": "mov dword ptr [esi + 0xc], eax",
+       "note": "routine of TXDelayDestroyListBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      },
+      {
+       "va": "0062A731",
+       "routine": "0062A708",
+       "insn": "mov eax, dword ptr [eax + 0xc]",
+       "note": "routine of TXDelayDestroyListBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-53-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "0062A671",
+       "routine": "0062A654",
+       "insn": "mov eax, dword ptr [0x89d1dc]",
+       "note": "loads the TPersistentObjectList class reference (VMT self cell) for the object stored at +C",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TPersistentObjectList",
+     "not_declarable": {
+      "TPersistentObjectList": "GLScene-named class of OSWPersistentClasses; its unit is the base Pascal layer unit that does not declare it, and a declared unit of that name would need TPersistentObject",
+      "TPersistentObject": "implements an interface (IInterface methods QueryInterface/_AddRef/_Release): declarable only with methods, which declared units may not have; the base Pascal layer unit carries MissingImplementation bodies"
+     }
+    },
+    {
+     "name": "FCleanOnDestroy",
+     "offset": 16,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the value name 'CleanOnDestroy' that the class's own XML value reader (slot 26, 0x62AD1C) passes for this field",
+     "type_evidence": "Boolean: the constructor stores a constant 0/1 byte, the value reader reads/writes it as a Boolean",
+     "code": [
+      {
+       "va": "0062A2BB",
+       "routine": "0062A284",
+       "insn": "mov dl, byte ptr [eax + 0x10]",
+       "note": "routine of TXDelayDestroyListBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-72-20261123/proof.json"
+      },
+      {
+       "va": "0062A4C2",
+       "routine": "0062A42C",
+       "insn": "mov byte ptr [edx + 0x10], al",
+       "note": "routine of TXDelayDestroyListBehaviour (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-260-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWBTrailFX",
+   "vmt": "00801FA0",
+   "unit": "OSWTrail",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectPostEffect",
+   "parent_instance_size": 16,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FManager",
+     "offset": 16,
+     "size": 4,
+     "type": "TOSWCadenceAbleComponent",
+     "evidence": "code",
+     "name_evidence": "descriptive: the slot-26 value reader (0x80459C) resolves 'LibManagerName' to it",
+     "type_evidence": "the effect manager: compared with the managers found by name and passed to their registration",
+     "code": [
+      {
+       "va": "00803464",
+       "routine": "0080344C",
+       "insn": "mov eax, dword ptr [ebx + 0x10]",
+       "note": "routine of TOSWBTrailFX (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "0080368C",
+       "routine": "00803624",
+       "insn": "cmp dword ptr [edi + 0x10], 0",
+       "note": "routine of TOSWBTrailFX (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-160-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWTrailFXManager",
+     "not_declarable": {
+      "TOSWTrailFXManager": "own fields and published properties not worked out; not declared by this group"
+     }
+    },
+    {
+     "name": "FTrail",
+     "offset": 20,
+     "size": 4,
+     "type": "TOSWCustomSceneObject",
+     "evidence": "code",
+     "name_evidence": "descriptive: the TOSWTrail scene object of the effect (its VertLimit, TimeLimit, ... are written through it by the slot-26 value reader)",
+     "type_evidence": "the installed constructor creates TOSWTrail into it",
+     "code": [
+      {
+       "va": "00803905",
+       "routine": "008038D0",
+       "insn": "mov dword ptr [ebx + 0x14], esi",
+       "note": "stores the created TOSWTrail",
+       "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json"
+      },
+      {
+       "va": "00803480",
+       "routine": "0080344C",
+       "insn": "mov eax, dword ptr [ebx + 0x14]",
+       "note": "routine of TOSWBTrailFX (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "008036B8",
+       "routine": "00803624",
+       "insn": "mov eax, dword ptr [ebx + 0x14]",
+       "note": "routine of TOSWBTrailFX (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-160-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008038F9",
+       "routine": "008038D0",
+       "insn": "mov eax, dword ptr [0x801968]",
+       "note": "loads the TOSWTrail class reference (VMT self cell) for the object stored at +14",
+       "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWTrail",
+     "not_declarable": {
+      "TOSWTrail": "published properties with method accessors after the native virtual methods of its ancestors; not declared by this group",
+      "TOSWMesh": "idem",
+      "TOSWSceneObject": "idem",
+      "TOSWImmaterialSceneObject": "idem"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from installed code"
+  },
+  {
+   "cls": "TOSWOBJVectorFile",
+   "vmt": "00558894",
+   "unit": "OSWFileObj",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TVectorFile",
+   "parent_instance_size": 20,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FSourceStream",
+     "offset": 20,
+     "size": 4,
+     "type": "TStream",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLOBJVectorFile.FSourceStream (same offset and role)",
+     "type_evidence": "the stream argument of the installed LoadFromStream (VMT), read by the buffer-fill routine",
+     "code": [
+      {
+       "va": "0055A129",
+       "routine": "0055A0EC",
+       "insn": "mov dword ptr [eax + 0x14], edx",
+       "note": "routine of TOSWOBJVectorFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/model-assets-55/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FBuffer",
+     "offset": 24,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "GLScene TGLOBJVectorFile.FBuffer (same offset and role)",
+     "type_evidence": "the native InitTable lists a String at $18"
+    },
+    {
+     "name": "FLine",
+     "offset": 28,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "GLScene TGLOBJVectorFile.FLine (same offset and role)",
+     "type_evidence": "the native InitTable lists a String at $1C"
+    },
+    {
+     "name": "FLineNo",
+     "offset": 32,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLOBJVectorFile.FLineNo (same offset and role)",
+     "type_evidence": "LoadFromStream clears it; the line reader increments it",
+     "code": [
+      {
+       "va": "0055A130",
+       "routine": "0055A0EC",
+       "insn": "mov dword ptr [eax + 0x20], edx",
+       "note": "routine of TOSWOBJVectorFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/model-assets-55/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FEof",
+     "offset": 36,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLOBJVectorFile.FEof (same offset and role)",
+     "type_evidence": "LoadFromStream stores False; the line reader stores True",
+     "code": [
+      {
+       "va": "0055A123",
+       "routine": "0055A0EC",
+       "insn": "mov byte ptr [eax + 0x24], 0",
+       "note": "routine of TOSWOBJVectorFile (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/model-assets-55/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FBufPos",
+     "offset": 40,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene TGLOBJVectorFile.FBufPos (same offset and role)",
+     "type_evidence": "the buffer-fill routine stores 1; the line reader compares it",
+     "code": [
+      {
+       "va": "00559379",
+       "routine": "00559324",
+       "insn": "mov dword ptr [eax + 0x28], 1",
+       "note": "OSWFileObj unit routine (buffer fill): FBufPos := 1",
+       "routine_proof": "decomp/experiments/model-formats-53/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "descendant of the GLScene-named TVectorFile (B3), own fields from installed code and the InitTable"
+  },
+  {
+   "cls": "TXProgressBarCollectionItem",
+   "vmt": "005DC820",
+   "unit": "XProgressBarCollection",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "the XML attribute name 'name' that the unit's installed reader 0x5DCA04 stores into this field",
+     "type_evidence": "the native InitTable lists a String at $C"
+    },
+    {
+     "name": "FFileName",
+     "offset": 16,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "the XML attribute name 'filename' that the unit's installed reader 0x5DCA04 stores into this field",
+     "type_evidence": "the native InitTable lists a String at $10"
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "own fields from the InitTable"
+  },
+  {
+   "cls": "TMainForm",
+   "vmt": "008EE0E0",
+   "unit": "WinMain",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TForm",
+   "parent_instance_size": 760,
+   "instance_size": 800,
+   "fields": [
+    {
+     "name": "ApplicationEvents",
+     "offset": 760,
+     "size": 4,
+     "type": "TApplicationEvents",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "FProject",
+     "offset": 764,
+     "size": 4,
+     "type": "TComponent",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the game project the WinMain unit routine 0x8EE5B8 creates",
+     "type_evidence": "the unit routine 0x8EE5B8 creates TXProject into it, FormDestroy frees it (virtual Destroy)",
+     "code": [
+      {
+       "va": "008EED43",
+       "routine": "008EED3C",
+       "insn": "cmp dword ptr [ebx + 0x2fc], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      },
+      {
+       "va": "008EEE1F",
+       "routine": "008EEE1C",
+       "insn": "cmp dword ptr [ebx + 0x2fc], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "008EE792",
+       "routine": "008EE5B8",
+       "insn": "mov dword ptr [esi + 0x2fc], edi",
+       "note": "WinMain unit routine: creates the TXProject and stores it",
+       "routine_proof": "decomp/experiments/game-template-bodies-114-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008EE786",
+       "routine": "008EE5B8",
+       "insn": "mov eax, dword ptr [0x70ef78]",
+       "note": "loads the TXProject class reference (VMT self cell) for the object stored at +2FC",
+       "routine_proof": "decomp/experiments/game-template-bodies-114-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXProject",
+     "not_declarable": {
+      "TXProject": "a large component of XProject with many own fields and published properties; not declared by this group"
+     }
+    },
+    {
+     "name": "FResolution",
+     "offset": 768,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the full-screen video mode index saved on deactivation and restored on activation (GLScene TGLFullScreenViewer.Resolution role)",
+     "type_evidence": "dword copied from the full-screen viewer (+$F8) and passed back to its resolution setter 0x57B1C4, which uses it as a video-mode table index",
+     "code": [
+      {
+       "va": "008F08D8",
+       "routine": "008F0884",
+       "insn": "mov edx, dword ptr [ebx + 0x300]",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "008F09B7",
+       "routine": "008F0918",
+       "insn": "mov dword ptr [ebx + 0x300], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FActivating",
+     "offset": 772,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): re-entrancy guard of the activation handlers",
+     "type_evidence": "byte compared with 0, set to 1 at the start and 0 at the end of ApplicationEventsActivate/Deactivate",
+     "code": [
+      {
+       "va": "008F08AA",
+       "routine": "008F0884",
+       "insn": "cmp byte ptr [ebx + 0x304], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "008F094B",
+       "routine": "008F0918",
+       "insn": "cmp byte ptr [ebx + 0x304], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FHideHelloScreen",
+     "offset": 773,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the game's INI key 'HideHelloScreen' (0x8EFBE8) read into it",
+     "type_evidence": "Boolean result of the INI ReadBool call in FormCreate",
+     "code": [
+      {
+       "va": "008EEF7C",
+       "routine": "008EEE74",
+       "insn": "mov byte ptr [ebx + 0x305], al",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FPaintTimer",
+     "offset": 776,
+     "size": 4,
+     "type": "TTimer",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the timer FormPaint creates",
+     "type_evidence": "FormPaint creates TTimer (class reference 0x441938) into it; FormDestroy disables and frees it",
+     "code": [
+      {
+       "va": "008EEE28",
+       "routine": "008EEE1C",
+       "insn": "mov eax, dword ptr [ebx + 0x308]",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      },
+      {
+       "va": "008EEEB1",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x308], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVideoForm",
+     "offset": 780,
+     "size": 4,
+     "type": "TForm",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the form of the intro video",
+     "type_evidence": "FormCreate creates TForm (class reference 0x472090) into it",
+     "code": [
+      {
+       "va": "008EEE99",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x30c], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      },
+      {
+       "va": "008F08A1",
+       "routine": "008F0884",
+       "insn": "cmp dword ptr [ebx + 0x30c], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVideoTimer",
+     "offset": 784,
+     "size": 4,
+     "type": "TTimer",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the timer of the intro video",
+     "type_evidence": "FormCreate creates TTimer (class reference 0x441938) into it with the video form as owner",
+     "code": [
+      {
+       "va": "008EEEA1",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x310], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVideoPlayList",
+     "offset": 788,
+     "size": 4,
+     "type": "TOSWCadenceAbleComponent",
+     "evidence": "code",
+     "name_evidence": "descriptive (no name reaches the image): the intro video play list",
+     "type_evidence": "FormCreate creates TXVideoPlayList into it and sets its OnPlayListEnd",
+     "code": [
+      {
+       "va": "008EF998",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x314], esi",
+       "note": "stores the created TXVideoPlayList",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      },
+      {
+       "va": "008EEEA9",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x314], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008EF98C",
+       "routine": "008EEE74",
+       "insn": "mov eax, dword ptr [0x8d1b14]",
+       "note": "loads the TXVideoPlayList class reference (VMT self cell) for the object stored at +314",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXVideoPlayList",
+     "not_declarable": {
+      "TXVideoPlayList": "its published VideoPlayer property needs TXVideoPlayer, whose virtual accessors follow native virtual methods of TOSWCadenceAbleComponent"
+     }
+    },
+    {
+     "name": "FVideoRunned",
+     "offset": 792,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "the game's INI key 'videorunned' (0x8EFFB4) stored back from it",
+     "type_evidence": "Integer result of the INI ReadInteger calls in FormCreate",
+     "code": [
+      {
+       "va": "008EF847",
+       "routine": "008EEE74",
+       "insn": "mov dword ptr [ebx + 0x318], eax",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      },
+      {
+       "va": "008F03CD",
+       "routine": "008F0214",
+       "insn": "cmp dword ptr [ebx + 0x318], 0",
+       "note": "routine of TMainForm (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVideoInfoFileName",
+     "offset": 796,
+     "size": 4,
+     "type": "String",
+     "evidence": "InitTable",
+     "name_evidence": "descriptive (no name reaches the image): the path ending in 'video.info' (0x8EFF94) that FormCreate builds into it",
+     "type_evidence": "the native InitTable lists a String at $31C"
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "form: published field from the FieldTable, private fields from installed methods, a unit routine and the InitTable"
+  },
+  {
+   "cls": "TfrmDebug",
+   "vmt": "008CDA98",
+   "unit": "debug",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TForm",
+   "parent_instance_size": 760,
+   "instance_size": 852,
+   "fields": [
+    {
+     "name": "log",
+     "offset": 760,
+     "size": 4,
+     "type": "TListBox",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupMenu",
+     "offset": 764,
+     "size": 4,
+     "type": "TPopupMenu",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemClearLog",
+     "offset": 768,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemN1",
+     "offset": 772,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemSaveAs",
+     "offset": 776,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "SaveDialog",
+     "offset": 780,
+     "size": 4,
+     "type": "TSaveDialog",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemAddDelimiter",
+     "offset": 784,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemN2",
+     "offset": 788,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemDebugTurnOn",
+     "offset": 792,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemDebugTurnOff",
+     "offset": 796,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemN3",
+     "offset": 800,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemStateMachinePopUpMenu",
+     "offset": 804,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemHighLight",
+     "offset": 808,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemHighLightWord",
+     "offset": 812,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemDebugKeys",
+     "offset": 816,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemFindnext",
+     "offset": 820,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemN4",
+     "offset": 824,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemFindprev",
+     "offset": 828,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemDebugCtrlWindow",
+     "offset": 832,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemShowProfiler",
+     "offset": 836,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemCopyLogToClipboard",
+     "offset": 840,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "MenuItemScriptExecution",
+     "offset": 844,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "FStateMachine",
+     "offset": 848,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "descriptive: the state machine the form creates for its debug view",
+     "type_evidence": "the installed constructor creates TXStateMachine into it",
+     "code": [
+      {
+       "va": "008CF24B",
+       "routine": "008CF208",
+       "insn": "mov dword ptr [ebx + 0x350], esi",
+       "note": "routine of TfrmDebug (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "008CF598",
+       "routine": "008CF4A8",
+       "insn": "mov eax, dword ptr [esi + 0x350]",
+       "note": "routine of TfrmDebug (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008CF23F",
+       "routine": "008CF208",
+       "insn": "mov eax, dword ptr [0x86245c]",
+       "note": "loads the TXStateMachine class reference (VMT self cell) for the object stored at +350",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXStateMachine",
+     "not_declarable": {
+      "TXStateMachine": "no unit evidence (no TypeInfo, no IDR method prefix, unnamed IDR segment)"
+     }
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "form: published fields from the FieldTable, a private field from the installed constructor"
+  },
+  {
+   "cls": "TMemoEditor",
+   "vmt": "0089EAFC",
+   "unit": "frmMemoEditor",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TForm",
+   "parent_instance_size": 760,
+   "instance_size": 816,
+   "fields": [
+    {
+     "name": "PanelControls",
+     "offset": 760,
+     "size": 4,
+     "type": "TPanel",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ButtonApply",
+     "offset": 764,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "Memo",
+     "offset": 768,
+     "size": 4,
+     "type": "TMemo",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupMenu",
+     "offset": 772,
+     "size": 4,
+     "type": "TPopupMenu",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupOpenItem",
+     "offset": 776,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupSaveItem",
+     "offset": 780,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ButtonOpen",
+     "offset": 784,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ButtonSave",
+     "offset": 788,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "FOnApply",
+     "offset": 792,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "descriptive: the event ButtonApplyClick fires",
+     "type_evidence": "method pointer (TNotifyEvent): ButtonApplyClick tests the Code high word and calls Code with Data and the form as Sender",
+     "code": [
+      {
+       "va": "0089EDF7",
+       "routine": "0089EDE8",
+       "insn": "mov eax, dword ptr [ebx + 0x31c]",
+       "note": "routine of TMemoEditor (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnEnter",
+     "offset": 800,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "the IDR method name SetOnEnter (0x89EF84) that writes it",
+     "type_evidence": "method pointer (TNotifyEvent): SetOnEnter stores the Code and Data of its method-pointer argument",
+     "code": [
+      {
+       "va": "0089EF9D",
+       "routine": "0089EF84",
+       "insn": "mov dword ptr [ebx + 0x320], eax",
+       "note": "routine of TMemoEditor (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnExit",
+     "offset": 808,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "the IDR method name SetOnExit (0x89EFC4) that writes it",
+     "type_evidence": "method pointer (TNotifyEvent): SetOnExit stores the Code and Data of its method-pointer argument",
+     "code": [
+      {
+       "va": "0089EFDD",
+       "routine": "0089EFC4",
+       "insn": "mov dword ptr [ebx + 0x328], eax",
+       "note": "routine of TMemoEditor (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "form: published fields from the FieldTable, private event fields from installed methods"
+  },
+  {
+   "cls": "TFormScriptEvaluate",
+   "vmt": "008C9330",
+   "unit": "frmDMScriptEvaluate",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TForm",
+   "parent_instance_size": 760,
+   "instance_size": 864,
+   "fields": [
+    {
+     "name": "ButtonExecute",
+     "offset": 760,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "CheckBoxAutoClose",
+     "offset": 764,
+     "size": 4,
+     "type": "TCheckBox",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "LabelHint",
+     "offset": 768,
+     "size": 4,
+     "type": "TLabel",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "OpenDialog",
+     "offset": 772,
+     "size": 4,
+     "type": "TOpenDialog",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ButtonLoadFile",
+     "offset": 776,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ActionList",
+     "offset": 780,
+     "size": 4,
+     "type": "TActionList",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ActionLoadFile",
+     "offset": 784,
+     "size": 4,
+     "type": "TAction",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ActionExecute",
+     "offset": 788,
+     "size": 4,
+     "type": "TAction",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ButtonSave",
+     "offset": 792,
+     "size": 4,
+     "type": "TButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "SaveDialog",
+     "offset": 796,
+     "size": 4,
+     "type": "TSaveDialog",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ActionSaveFile",
+     "offset": 800,
+     "size": 4,
+     "type": "TAction",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PanelEdit",
+     "offset": 804,
+     "size": 4,
+     "type": "TPanel",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "SpeedButtonStayOnTop",
+     "offset": 808,
+     "size": 4,
+     "type": "TSpeedButton",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupMenu",
+     "offset": 812,
+     "size": 4,
+     "type": "TPopupMenu",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupStayOnTop",
+     "offset": 816,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupSave",
+     "offset": 820,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupLoad",
+     "offset": 824,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupExecute",
+     "offset": 828,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "PopupExecuteThread",
+     "offset": 832,
+     "size": 4,
+     "type": "TMenuItem",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "ActionThread",
+     "offset": 836,
+     "size": 4,
+     "type": "TAction",
+     "evidence": "FieldTable"
+    },
+    {
+     "name": "FMemoCode",
+     "offset": 840,
+     "size": 4,
+     "type": "TCustomControl",
+     "evidence": "code",
+     "name_evidence": "the installed event handlers MemoCodeKeyDown/KeyPress/KeyUp/MouseDown of this editor",
+     "type_evidence": "FormCreate creates TSynEdit (parent PanelEdit) into it",
+     "code": [
+      {
+       "va": "008C9ED5",
+       "routine": "008C9E10",
+       "insn": "mov dword ptr [ebx + 0x348], esi",
+       "note": "stores the created TSynEdit",
+       "routine_proof": "decomp/experiments/game-template-bodies-319-20261123/proof.json"
+      },
+      {
+       "va": "008C9C84",
+       "routine": "008C9C5C",
+       "insn": "mov eax, dword ptr [esi + 0x348]",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-39-20261123/proof.json"
+      },
+      {
+       "va": "008C9D54",
+       "routine": "008C9CFC",
+       "insn": "mov eax, dword ptr [esi + 0x348]",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-179-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008C9EC9",
+       "routine": "008C9E10",
+       "insn": "mov eax, dword ptr [0x8aa640]",
+       "note": "loads the TSynEdit class reference (VMT self cell) for the object stored at +348",
+       "routine_proof": "decomp/experiments/game-template-bodies-319-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TSynEdit",
+     "not_declarable": {
+      "TSynEdit": "library class of the SynEdit units (accepted upstream), which this witness group does not compile",
+      "TCustomSynEdit": "library class of the SynEdit units (accepted upstream), which this witness group does not compile"
+     }
+    },
+    {
+     "name": "FHighlighter",
+     "offset": 844,
+     "size": 4,
+     "type": "TComponent",
+     "evidence": "code",
+     "name_evidence": "descriptive: the Pascal highlighter of the code editor",
+     "type_evidence": "FormCreate creates TSynPasSyn into it",
+     "code": [
+      {
+       "va": "008C9E24",
+       "routine": "008C9E10",
+       "insn": "mov dword ptr [ebx + 0x34c], esi",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-319-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008C9E18",
+       "routine": "008C9E10",
+       "insn": "mov eax, dword ptr [0x8bd280]",
+       "note": "loads the TSynPasSyn class reference (VMT self cell) for the object stored at +34C",
+       "routine_proof": "decomp/experiments/game-template-bodies-319-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TSynPasSyn",
+     "not_declarable": {
+      "TSynPasSyn": "library class of the SynEdit units (accepted upstream), which this witness group does not compile",
+      "TSynCustomHighlighter": "library class of the SynEdit units (accepted upstream), which this witness group does not compile"
+     }
+    },
+    {
+     "name": "FOnEnter",
+     "offset": 848,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "the IDR method name SetOnEnter (0x8CA088) that writes it",
+     "type_evidence": "method pointer (TNotifyEvent): SetOnEnter stores it; DoEnter calls it with the form as Sender",
+     "code": [
+      {
+       "va": "008C9979",
+       "routine": "008C996C",
+       "insn": "mov eax, dword ptr [ebx + 0x354]",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json"
+      },
+      {
+       "va": "008CA0A1",
+       "routine": "008CA088",
+       "insn": "mov dword ptr [ebx + 0x350], eax",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnExit",
+     "offset": 856,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "the IDR method name SetOnExit (0x8CA0C8) that writes it",
+     "type_evidence": "method pointer (TNotifyEvent): SetOnExit stores it; DoExit calls it with the form as Sender",
+     "code": [
+      {
+       "va": "008C9995",
+       "routine": "008C9988",
+       "insn": "mov eax, dword ptr [ebx + 0x35c]",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json"
+      },
+      {
+       "va": "008CA0E1",
+       "routine": "008CA0C8",
+       "insn": "mov dword ptr [ebx + 0x358], eax",
+       "note": "routine of TFormScriptEvaluate (VMT/dynamic/IDR method)",
+       "routine_proof": "decomp/experiments/game-template-bodies-82-20261123/proof.json"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "form: published fields from the FieldTable, private fields from installed methods (B2 for the SynEdit objects)"
+  }
+ ],
+ "enums": [
+  {
+   "name": "TOSWSoundSourceChange",
+   "unit": "OSWSound",
+   "declaration": "TOSWSoundSourceChange = (sscTransformation, sscSample, sscStatus);"
+  },
+  {
+   "name": "TOSWSoundSourceChanges",
+   "unit": "OSWSound",
+   "declaration": "TOSWSoundSourceChanges = set of TOSWSoundSourceChange;"
+  },
+  {
+   "name": "TPolygonMode",
+   "unit": "OSWState",
+   "declaration": "TPolygonMode = (pmFill, pmLines, pmPoints);"
+  },
+  {
+   "name": "TShininess",
+   "unit": "OSWTexture",
+   "declaration": "TShininess = 0..128;"
+  },
+  {
+   "name": "TOSWTextHorzAdjust",
+   "unit": "OSWSpaceText",
+   "declaration": "TOSWTextHorzAdjust = (haLeft, haCenter, haRight);"
+  },
+  {
+   "name": "TOSWTextVertAdjust",
+   "unit": "OSWSpaceText",
+   "declaration": "TOSWTextVertAdjust = (vaTop, vaCenter, vaBottom);"
+  },
+  {
+   "name": "TOSWObjectsSorting",
+   "unit": "OSWMisc",
+   "declaration": "TOSWObjectsSorting = (osInherited, osNone, osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst);"
+  },
+  {
+   "name": "TOSWVisibilityCulling",
+   "unit": "OSWMisc",
+   "declaration": "TOSWVisibilityCulling = (vcInherited, vcNone, vcObjectBased, vcHierarchical);"
+  },
+  {
+   "name": "TMeshNormalsOrientation",
+   "unit": "OSWVectorFileObjects",
+   "declaration": "TMeshNormalsOrientation = (mnoDefault, mnoInvert);"
+  }
+ ],
+ "files": {
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/debug.pas": "5fb91b92435db16277ace8cbfc6217aa56306aae7ee50a27d7e1ca7a2b60f297",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/frmDMScriptEvaluate.pas": "00605a4ad1cabbbe448f24b8c816d8ea700e974811ff119fed9153a920e1b7ee",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/frmMemoEditor.pas": "5901b0b693e56d42b89c5948c0695cdbf88ee0c6272ad7ba99e77b1000e34552",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWAnimatedSprite.pas": "839bd390742cd0b6030c9e450ec56efdac879429dab20f4c0ebd9c463cbfe963",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWApplicationFileIO.pas": "797fc18476235284026b04b3438dacc9e11df2d0e36c9644f2a96eb03186061f",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWAtmosphere.pas": "29e7b868650d0808a67bafc0047c5e7baf7a6e12043608a774b17086666e7c61",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWBehaviours.pas": "b2123e27cfc6d0fbbfcf598e1a646d68f18b62881de934621b95b19654e8e576",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFile3DS.pas": "67629f718fd791df8adfcb1a457c03c6b7c4a850a179243eb8c37d6b12773d16",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFileMD2.pas": "d77521ecd3c71e83cec094df91b8f695947c2550cd0eb9f24cac829c63c2aaca",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFileObj.pas": "bc8dcb18c8373636afccc3c0779ebd5e95983cd79b97a270368167b378491c6a",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFileOSM.pas": "8b94deb14b302e3657fe1ec21fb13299da8af276104682d359a8e076634b2b23",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFileOSS.pas": "705292dcb981dd7f5e0fa3e0b3300706c8b4e0ddc0c500e1c9ad72eaf208093e",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFireFX.pas": "d74b182464208d2efcc1afa75abd531e25ee2c40760d1940ffe14511a854423e",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWFountainFX.pas": "db0037fffff98c8ad959d10997e7d83df8b092d69cb4b09f903547ba5df50af4",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWGraph.pas": "6c5ab7ede698c55927692bf3c061febc60e61e56f605f9e70c536edf224f17a7",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWGraphicsFormats.pas": "8f11d51a824dcdcced06687baa67702e8c183a18d546a67e022639f12830b0d1",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWLensFlare.pas": "91f450a98057343c925a69a04531fe8680bb78dafe307f9f0255c1b2cbb7a4b9",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWMisc.pas": "03cbc45bb178ebf5a94ca7ba0632557c910d5c67e3670c2682527ac983356c30",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWMovement.pas": "7fa76e633a0476940b68cea741aa7bd0e4cf2ee06af9e362bae01a8fcecb6593",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWObjects.pas": "13439e7e42de0e8ea6eb02c32560690204de68e26b1b94063115af2a26728e24",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWScene.pas": "62f8222d872e27ec0c7000879910d47c8fa0bdcb8d68bf815f2d3b858e8ad164",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWSound.pas": "5e083fe3f212ce8ab4b2756577b238a1ec3cfd5de7de6d510dd447ea245c0510",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWSoundFileObjects.pas": "2b5b3fc410f488d1207666fbffed637a35db6d08248f167a5dc137e9e2d06811",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWSpaceText.pas": "a838080fb2c25aaf3c8bba67803c44360d9daf283c66898733790abc5941a363",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWSpriteFX.pas": "eb9d289caa22680ccb4ffae1e13fe890e29766ceedd1f509039a0683aea31c12",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWState.pas": "0307e82fa402f0e2de8908b52c91a2394a48c86eba8c43fe6d1f6b919106398c",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWTexture.pas": "722649221efea6d55d3aab6df58e94cdd68eaca36262bd5e9f4cf5c3f0afb29e",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWThorFX.pas": "19c5ca5221270731980e981ce83a644c837814f4abb638d9dd4ffd36e1417199",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWTrail.pas": "545c44d6cf1e1189c6e8db52c85468f65b0bd000c0ccbe22962beb16f79dd0d2",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/OSWVectorFileObjects.pas": "003481463f790617d307001a98001137571706b1c7e0b44341a337010a1c2630",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/WinMain.pas": "38c71c0cdce0c260f3fa475d2959e97ddd14e029671fca12854fcda54d8ce29c",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XBaseActor.pas": "f2b111387517f31ead36b13459cab5bf09ff3e5732654c662bf8ca2abeaaa732",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XBehaviours.pas": "913720ee0bb6ae752ae565c32b6f740e6009b91a7e9e24485b1e938822e037c4",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XCastleCollection.pas": "30714f7f75695cc0f1f581a5a4d4f34fa2c9a1059342b4443dbaadd4c17acf5f",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XCastleGenerator.pas": "b98b3df4e9da7f46a3d1e6ea5931e0bf7efa138feb43615f5936dde94190c874",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XCastleScheme.pas": "8ecaaa114f4979bcbc1bfc2d26af2b315d51b577cdfd5b0256713eec821d5e0b",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XCmd.pas": "a3e7c7056a91fd1aa916d3053137aaba5314996897d578671046c94e94779215",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XFont.pas": "f17e0ff690a6f4c4dde14b1f13f6c691c38b373fccca6e6fce18ef1b5f88125f",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XLODActorLibrary.pas": "1c0a17868db162df292742e94c40b307b0d8cbbc53454456db47e0dd37cf8ff4",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XMapCover.pas": "43bced00cf0910dbecec5aeab2a8043cd36c39cae03c8c327fb06f92652d887d",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XMaterialLibraryInterface.pas": "1564a977b804600f50230bb2d2ef2763abf39e80f45c3cb7e97ad9293952fc13",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XObjectEffect.pas": "77930bf224752c08e1b096fe432547a0d9d70a85f8f61fb38eca35e78ae2acad",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XProgressBarCollection.pas": "c32ed90ed6eb7618620d8a70610328a0b203653a881ab6754f5061585d4ea552",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XSound.pas": "afd131e707c31bb38559aaf92bf7eb4d6cb0ba48ff110d19c3d7cecfb82a4508",
+  "decomp/experiments/class-metadata-witness-6-20261202/declarations/XSoundLibrary.pas": "53fc731fea8d05448bf79d844db4ea8091b3dd660e9ef642efefa6e246c511a8"
+ }
+}
