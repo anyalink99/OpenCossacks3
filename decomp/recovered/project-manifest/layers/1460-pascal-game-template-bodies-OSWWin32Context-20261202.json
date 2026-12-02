@@ -1,0 +1,242 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesOSWWin32Context.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "f81b6f7b484fecf68a24d117048667f8df3e0adb93435fc30a50a3c9f51a3ee2",
+      "file_offset": 1537080,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "07571522f8aa0519186da9a5faae582df67a1dfbbc4f33c7c0070a793067717b",
+        "compiled_va": 4268044,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          3,
+          5,
+          6,
+          5,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "f81b6f7b484fecf68a24d117048667f8df3e0adb93435fc30a50a3c9f51a3ee2",
+        "native_va": 5734456,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4267924,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "107a5700",
+            "native_target": 5732880,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212616,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "00ede8ff",
+            "native_target": 4222288,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearIAttribs",
+      "name": "ClearIAttribs",
+      "size": 36,
+      "unit": "OSWWin32Context",
+      "va": 5734456
+    },
+    {
+      "baseline_sha256": "433f5cd6b23f09dd8e11faa12b480ba730aae741492890e079d80403c8197ca4",
+      "file_offset": 1537364,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b029264557016fc39df32f43922d5517f27e8b1b7791a3383fe7d0d000ebb50f",
+        "compiled_va": 4268080,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          3,
+          5,
+          6,
+          5,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "433f5cd6b23f09dd8e11faa12b480ba730aae741492890e079d80403c8197ca4",
+        "native_va": 5734740,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4267964,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "387a5700",
+            "native_target": 5732920,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212616,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e4ebe8ff",
+            "native_target": 4222288,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearFAttribs",
+      "name": "ClearFAttribs",
+      "size": 36,
+      "unit": "OSWWin32Context",
+      "va": 5734740
+    },
+    {
+      "baseline_sha256": "8ce1426ac314f26903d0119006b1408d6b053cf97d32a1dea5b247f57fc33fc5",
+      "file_offset": 1537400,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0d72a6f9dc2b6cc1db0cf2f2a10a2581bbda754d43c04e983031bb8ecab4480a",
+        "compiled_va": 4268116,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          3,
+          5,
+          6,
+          5,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "8ce1426ac314f26903d0119006b1408d6b053cf97d32a1dea5b247f57fc33fc5",
+        "native_va": 5734776,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4268004,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "607a5700",
+            "native_target": 5732960,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212616,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c0ebe8ff",
+            "native_target": 4222288,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearPAttribs",
+      "name": "ClearPAttribs",
+      "size": 36,
+      "unit": "OSWWin32Context",
+      "va": 5734776
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-OSWWin32Context-20261202",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesOSWWin32Context.dll",
+  "source_directory": "pascal-game-template-bodies-OSWWin32Context-20261202",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-162-20261123",
+        "va": 5734456
+      },
+      {
+        "module": "game-template-bodies-162-20261123",
+        "va": 5734740
+      },
+      {
+        "module": "game-template-bodies-162-20261123",
+        "va": 5734776
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-OSWWin32Context-20261202/GameTemplateBodiesOSWWin32Context.dpr",
+      "sha256": "0ee1f1bbd48e0170b9a6797396e4cffc64f588e78de384c40c3441b7099638ed"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWWin32Context-20261202/OSWContext.pas",
+      "sha256": "2bfe04d1768b7aa8cb71d9eb5442093e9f3ac6dcb7e326a3f1f32de0a85501f8"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWWin32Context-20261202/OSWWin32Context.pas",
+      "sha256": "da906b02a44e3baee9282d40471908e3025bfbf88a88afa9a20d31d7b7af0e9b"
+    }
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "accepted_count": 3,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 108,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "538bd86a018d4358b9010000008b15941f4100e86427ffff83c4048b435833d289105bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "07571522f8aa0519186da9a5faae582df67a1dfbbc4f33c7c0070a793067717b",
+      "compiled_va": 4268044,
+      "graph": {
+        "MAP_upper": 4268080,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 4267924,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212616,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "idr_name": "_Unit227.sub_00578038",
+      "indexed_bytes": 36,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearIAttribs",
+      "name": "ClearIAttribs",
+      "native": "538bd86a018d4358b9010000008b15107a5700e800ede8ff83c4048b435833d289105bc3",
+      "native_chunks": [
+        {
+          "end": 5734492,
+          "start": 5734456
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5734492,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 5732880,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222288,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "native_sha256": "f81b6f7b484fecf68a24d117048667f8df3e0adb93435fc30a50a3c9f51a3ee2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4267924,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "107a5700",
+          "native_target": 5732880,
+          "offset": 15,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212616,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "00ede8ff",
+          "native_target": 4222288,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 36,
+      "status": "full_pascal_exact",
+      "symbol": "OSWWin32Context.TOSWWin32Context.ClearIAttribs",
+      "va": 5734456
+    },
+    {
+      "bounds": "ordinary",
+      "code": "538bd86a018d435cb9010000008b15bc1f4100e84027ffff83c4048b435c33d289105bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "b029264557016fc39df32f43922d5517f27e8b1b7791a3383fe7d0d000ebb50f",
+      "compiled_va": 4268080,
+      "graph": {
+        "MAP_upper": 4268116,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 4267964,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212616,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "idr_name": "_Unit227.sub_00578154",
+      "indexed_bytes": 36,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearFAttribs",
+      "name": "ClearFAttribs",
+      "native": "538bd86a018d435cb9010000008b15387a5700e8e4ebe8ff83c4048b435c33d289105bc3",
+      "native_chunks": [
+        {
+          "end": 5734776,
+          "start": 5734740
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5734776,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 5732920,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222288,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "native_sha256": "433f5cd6b23f09dd8e11faa12b480ba730aae741492890e079d80403c8197ca4",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4267964,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "387a5700",
+          "native_target": 5732920,
+          "offset": 15,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212616,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e4ebe8ff",
+          "native_target": 4222288,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 36,
+      "status": "full_pascal_exact",
+      "symbol": "OSWWin32Context.TOSWWin32Context.ClearFAttribs",
+      "va": 5734740
+    },
+    {
+      "bounds": "ordinary",
+      "code": "538bd86a018d4360b9010000008b15e41f4100e81c27ffff83c4048b436033d289105bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0d72a6f9dc2b6cc1db0cf2f2a10a2581bbda754d43c04e983031bb8ecab4480a",
+      "compiled_va": 4268116,
+      "graph": {
+        "MAP_upper": 4268152,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 4268004,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212616,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "idr_name": "sub_00578178",
+      "indexed_bytes": 36,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "OSWWin32Context.TOSWWin32Context.ClearPAttribs",
+      "name": "ClearPAttribs",
+      "native": "538bd86a018d4360b9010000008b15607a5700e8c0ebe8ff83c4048b436033d289105bc3",
+      "native_chunks": [
+        {
+          "end": 5734812,
+          "start": 5734776
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5734812,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 5732960,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222288,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 36
+      },
+      "native_sha256": "8ce1426ac314f26903d0119006b1408d6b053cf97d32a1dea5b247f57fc33fc5",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4268004,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "607a5700",
+          "native_target": 5732960,
+          "offset": 15,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212616,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c0ebe8ff",
+          "native_target": 4222288,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 36,
+      "status": "full_pascal_exact",
+      "symbol": "OSWWin32Context.TOSWWin32Context.ClearPAttribs",
+      "va": 5734776
+    }
+  ],
+  "indexed_bytes": 108,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-OSWWin32Context-20261202",
+  "native_boundaries": [],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_bindings": {
+    "System.@DynArraySetLength": 4222288
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-OSWWin32Context-20261202/GameTemplateBodiesOSWWin32Context.dpr": "0ee1f1bbd48e0170b9a6797396e4cffc64f588e78de384c40c3441b7099638ed",
+    "pascal-game-template-bodies-OSWWin32Context-20261202/OSWContext.pas": "2bfe04d1768b7aa8cb71d9eb5442093e9f3ac6dcb7e326a3f1f32de0a85501f8",
+    "pascal-game-template-bodies-OSWWin32Context-20261202/OSWWin32Context.pas": "da906b02a44e3baee9282d40471908e3025bfbf88a88afa9a20d31d7b7af0e9b"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [
+    {
+      "compiled_va": 4267924,
+      "kind": 17,
+      "native_va": 5732880,
+      "profile": "d7-typeinfo-objects-v1"
+    },
+    {
+      "compiled_va": 4267964,
+      "kind": 17,
+      "native_va": 5732920,
+      "profile": "d7-typeinfo-objects-v1"
+    },
+    {
+      "compiled_va": 4268004,
+      "kind": 17,
+      "native_va": 5732960,
+      "profile": "d7-typeinfo-objects-v1"
+    }
+  ],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
