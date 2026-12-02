@@ -23,11 +23,41 @@
     "compiled-typeinfo-tails-8-20261202",
     "class-metadata-witness-7-20261202",
     "initialized-globals-5-20261202",
-    "initialized-globals-6-20261202"
+    "initialized-globals-6-20261202",
+    "owned-field-relocations-6-20261202",
+    "linker-alignment-fill-24-20261202",
+    "relocation-block-layout-2-20261202",
+    "compiled-literal-pools-3-20261202",
+    "linker-alignment-fill-typed-2-20261202",
+    "compiled-typeinfo-tails-9-20261202",
+    "compiled-typeinfo-tails-10-20261202",
+    "compiled-typeinfo-tails-11-20261202",
+    "compiled-typeinfo-tails-12-20261202",
+    "compiled-typeinfo-tails-13-20261202",
+    "compiled-typeinfo-tails-14-20261202",
+    "owned-field-relocations-7-20261202",
+    "compiled-typeinfo-tails-18-20261202",
+    "compiled-typeinfo-tails-17-20261202",
+    "compiled-typeinfo-tails-15-20261202",
+    "compiled-typeinfo-tails-20-20261202",
+    "relocation-block-layout-3-20261202",
+    "class-metadata-witness-8-20261202",
+    "vmt-method-slots-13-20261202",
+    "initialized-globals-8-20261202",
+    "compiled-legacy-body-trailers-20261202",
+    "compiled-body-trailers-3-20261202",
+    "initialized-globals-7-20261202",
+    "compiled-system-literal-pools-20261202",
+    "compiled-body-heads-2-20261202",
+    "compiled-literal-operands-2-20261202",
+    "literal-pool-zero-fill-3-20261202",
+    "owned-field-relocations-8-20261202",
+    "linker-alignment-fill-25-20261202",
+    "linker-alignment-fill-typed-3-20261202"
   ],
   "dcc_checks": [],
   "dcu_retirements": [],
-  "fresh_verifiers": 15,
+  "fresh_verifiers": 26,
   "layer_checks": {
     "class-metadata-witness-4-20261201": [
       [
@@ -44,12 +74,42 @@
         "verify.py"
       ]
     ],
+    "class-metadata-witness-8-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-body-heads-2-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
     "compiled-body-trailers-2-20261201": [
       [
         "verify.py"
       ]
     ],
+    "compiled-body-trailers-3-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-legacy-body-trailers-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-operands-2-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
     "compiled-literal-pools-2-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-3-20261202": [
       [
         "verify.py"
       ]
@@ -64,7 +124,57 @@
         "{inventory}"
       ]
     ],
+    "compiled-system-literal-pools-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
     "compiled-typeinfo-library-elements-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-10-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-11-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-12-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-13-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-14-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-15-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-17-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-18-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-20-20261202": [
       [
         "verify.py"
       ]
@@ -99,6 +209,11 @@
         "verify.py"
       ]
     ],
+    "compiled-typeinfo-tails-9-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
     "initialized-globals-4-20261201": [
       [
         "verify.py"
@@ -119,6 +234,26 @@
         "verify.py"
       ]
     ],
+    "initialized-globals-7-20261202": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-8-20261202": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
     "linker-alignment-fill-22-20261201": [
       [
         "replay.py"
@@ -137,6 +272,54 @@
         "{inventory}"
       ]
     ],
+    "linker-alignment-fill-24-20261202": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-25-20261202": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-2-20261202": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-3-20261202": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "literal-pool-zero-fill-3-20261202": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
     "owned-field-relocations-4-20261201": [
       [
         "verify.py"
@@ -147,7 +330,37 @@
         "verify.py"
       ]
     ],
+    "owned-field-relocations-6-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-7-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-8-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-2-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-3-20261202": [
+      [
+        "verify.py"
+      ]
+    ],
     "system-builtin-typeinfo-20261201": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-13-20261202": [
       [
         "verify.py"
       ]
@@ -167,20 +380,41 @@
     "game-template-bodies-345-20261123",
     "game-template-bodies-346-20261123",
     "game-template-bodies-347-20261123",
+    "game-template-bodies-348-20261123",
+    "game-template-bodies-OSWScreen-20261202",
+    "game-template-bodies-OSWSoundFileObjects-20261202",
     "game-template-bodies-OSWWin32Context-20261202",
+    "game-template-bodies-OSWWin32Track-20261202",
+    "game-template-bodies-XAnimation-20261202",
+    "game-template-bodies-XDScriptSteamAPP-20261202",
+    "game-template-bodies-XGameObjectsGrid-20261202",
+    "game-template-bodies-XMapCover-20261202",
+    "game-template-bodies-XMapGenerator-20261202",
+    "game-template-bodies-XPath-20261202",
     "game-template-bodies-XStateMachine-20261202",
     "game-template-bodies-XStretchBrush-20261202",
     "game-template-bodies-XStretchGroupCollection-20261202",
     "game-template-bodies-XTopology-20261202",
+    "game-template-bodies-XWorld-20261202",
     "game-template-bodies-dsCompiler-20261202"
   ],
-  "source_bytes": 5592221,
+  "source_bytes": 5596182,
   "source_revisions": [
     "game-template-bodies-XStateMachine-20261202",
     "game-template-bodies-XTopology-20261202",
     "game-template-bodies-XStretchBrush-20261202",
     "game-template-bodies-dsCompiler-20261202",
     "game-template-bodies-OSWWin32Context-20261202",
-    "game-template-bodies-XStretchGroupCollection-20261202"
+    "game-template-bodies-XStretchGroupCollection-20261202",
+    "game-template-bodies-XDScriptSteamAPP-20261202",
+    "game-template-bodies-XPath-20261202",
+    "game-template-bodies-OSWSoundFileObjects-20261202",
+    "game-template-bodies-XWorld-20261202",
+    "game-template-bodies-XGameObjectsGrid-20261202",
+    "game-template-bodies-XMapGenerator-20261202",
+    "game-template-bodies-OSWWin32Track-20261202",
+    "game-template-bodies-OSWScreen-20261202",
+    "game-template-bodies-XAnimation-20261202",
+    "game-template-bodies-XMapCover-20261202"
   ]
 }
