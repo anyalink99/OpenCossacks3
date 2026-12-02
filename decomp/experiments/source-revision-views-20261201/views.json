@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 14,
+ "recorded_revisions": 16,
  "groups": [
   {
    "first_revision": 7,
@@ -56,6 +56,18 @@
     "owned-field-relocations-4-20261201",
     "owned-field-relocations-5-20261202",
     "system-builtin-typeinfo-20261201"
+   ]
+  },
+  {
+   "first_revision": 14,
+   "first_layer": "game-template-bodies-OSWWin32Context-20261202",
+   "basis": "registered in the inventory chain after the dsCompiler source revision of 2026-12-02 and before the OSWWin32Context and XStretchGroupCollection source revisions of 2026-12-02 (compiled-pool-pointers-20261202 and compiled-typeinfo-tails-3..6-20261202; no adapter was registered between the two revisions)",
+   "adapters": [
+    "compiled-pool-pointers-20261202",
+    "compiled-typeinfo-tails-3-20261202",
+    "compiled-typeinfo-tails-4-20261202",
+    "compiled-typeinfo-tails-5-20261202",
+    "compiled-typeinfo-tails-6-20261202"
    ]
   }
  ]
