@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 18,
+ "recorded_revisions": 22,
  "groups": [
   {
    "first_revision": 7,
@@ -85,6 +85,15 @@
     "linker-alignment-fill-typed-2-20261202",
     "owned-field-relocations-6-20261202",
     "relocation-block-layout-2-20261202"
+   ]
+  },
+  {
+   "first_revision": 18,
+   "first_layer": "game-template-bodies-OSWSoundFileObjects-20261202",
+   "basis": "registered in the inventory chain after the XPath source revision of 2026-12-02 and before the OSWSoundFileObjects, XWorld, XGameObjectsGrid and XMapGenerator source revisions of 2026-12-02 (compiled-typeinfo-tails-9/10; no adapter was registered between the four revisions)",
+   "adapters": [
+    "compiled-typeinfo-tails-10-20261202",
+    "compiled-typeinfo-tails-9-20261202"
    ]
   }
  ]
