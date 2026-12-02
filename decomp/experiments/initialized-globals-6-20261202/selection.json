@@ -1,0 +1,376 @@
+{
+ "rows": [
+  {
+   "va": 9419916,
+   "size": 4,
+   "name": "G008FBC8C",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgConfirm",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419916,
+     "target": 4389104,
+     "ref": "@Consts.SMsgDlgConfirm",
+     "symbol": "Consts.SMsgDlgConfirm",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65336,
+      "text": "Confirm",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0038ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65336 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65336 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "neighbour anchors",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "f0f84200"
+  },
+  {
+   "va": 9420112,
+   "size": 4,
+   "name": "G008FBD50",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusConnected",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420112,
+     "target": 5954100,
+     "ref": "@IdResourceStrings.RSStatusConnected",
+     "symbol": "IdResourceStrings.RSStatusConnected",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65194,
+      "text": "Connected.",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00aafe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65194 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65194 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "neighbour anchors",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "34da5a00"
+  },
+  {
+   "va": 9420544,
+   "size": 4,
+   "name": "G008FBF00",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusResolving",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420544,
+     "target": 5954084,
+     "ref": "@IdResourceStrings.RSStatusResolving",
+     "symbol": "IdResourceStrings.RSStatusResolving",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65192,
+      "text": "Resolving hostname %s.",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00a8fe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65192 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65192 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "unique declaration",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "24da5a00"
+  },
+  {
+   "va": 9421160,
+   "size": 4,
+   "name": "G008FC168",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusText",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421160,
+     "target": 5954124,
+     "ref": "@IdResourceStrings.RSStatusText",
+     "symbol": "IdResourceStrings.RSStatusText",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65197,
+      "text": "%s",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00adfe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65197 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65197 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "unique declaration",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "4cda5a00"
+  },
+  {
+   "va": 9421524,
+   "size": 4,
+   "name": "G008FC2D4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusDisconnected",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421524,
+     "target": 5954116,
+     "ref": "@IdResourceStrings.RSStatusDisconnected",
+     "symbol": "IdResourceStrings.RSStatusDisconnected",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65196,
+      "text": "Disconnected.",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00acfe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65196 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65196 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "neighbour anchors",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "44da5a00"
+  },
+  {
+   "va": 9421984,
+   "size": 4,
+   "name": "G008FC4A0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusConnecting",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421984,
+     "target": 5954092,
+     "ref": "@IdResourceStrings.RSStatusConnecting",
+     "symbol": "IdResourceStrings.RSStatusConnecting",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65193,
+      "text": "Connecting to %s.",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00a9fe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65193 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65193 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "unique declaration",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "2cda5a00"
+  },
+  {
+   "va": 9423448,
+   "size": 4,
+   "name": "G008FCA58",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@IdResourceStrings.RSStatusDisconnecting",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423448,
+     "target": 5954108,
+     "ref": "@IdResourceStrings.RSStatusDisconnecting",
+     "symbol": "IdResourceStrings.RSStatusDisconnecting",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+      "dcu": "pascal-fast-script-98ab/IdResourceStrings.pas",
+      "resource_id": 65195,
+      "text": "Disconnecting.",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00abfe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65195 module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65195 identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+       }
+      ],
+      "declaration": "layer source",
+      "name_rule": "unique declaration",
+      "layer": "fast-script-98ab"
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "3cda5a00"
+  }
+ ],
+ "uses": {
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU",
+  "IdResourceStrings": "pascal-fast-script-98ab/IdResourceStrings.pas"
+ },
+ "support": {
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU",
+  "IdResourceStrings": "pascal-fast-script-98ab/IdResourceStrings.pas"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "objects": 378,
+ "bytes": 3231,
+ "selected": 7,
+ "selected_bytes": 28,
+ "by_type": {
+  "relocation:Pointer": 28
+ },
+ "uses": {
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU",
+  "IdResourceStrings": "pascal-fast-script-98ab/IdResourceStrings.pas"
+ },
+ "support_units": 2,
+ "remaining_bytes": 3203,
+ "remaining_by_reason": {
+  "native_reader_only|no_accepted_reader": 1102,
+  "accepted_reader|no_typed_reader": 704,
+  "accepted_reader|pointer_target_undeclared": 684,
+  "accepted_reader|extent_differs_from_type": 175,
+  "unreferenced|no_accepted_reader": 135,
+  "native_reader_only|pointer_target_undeclared": 116,
+  "accepted_reader|batch3_rules": 80,
+  "accepted_reader|readers_disagree": 57,
+  "native_reader_only|declarations_disagree": 48,
+  "accepted_reader|declarations_disagree": 48,
+  "accepted_reader|no_exact_literal": 24,
+  "accepted_reader|array_extent_not_multiple": 10,
+  "unreferenced|batch3_rules": 8,
+  "accepted_reader|instruction_companion_disagree": 8,
+  "native_reader_only|batch3_rules": 4
+ },
+ "map_refused": {
+  "008F4B84": "no interface declaration for Geometry.EmptyHmgMatrix",
+  "008FFD08": "symbols differ or missing: ['Classes.GlobalNameSpace', 'GB0042A928_V1.GlobalNameSpace']",
+  "00905CA8": "no interface declaration for TntForms.TntApplication"
+ },
+ "resstr_refused": {
+  "0040AD9C": "descriptor not owned",
+  "0040ADFC": "descriptor not owned",
+  "00420BB8": "descriptor not owned",
+  "00420BC8": "descriptor not owned",
+  "0042F850": "descriptor not owned",
+  "0042F858": "descriptor not owned",
+  "0042F860": "descriptor not owned",
+  "0042F868": "descriptor not owned",
+  "0042F870": "descriptor not owned",
+  "0042F880": "descriptor not owned",
+  "0042F888": "descriptor not owned",
+  "0042F898": "descriptor not owned",
+  "0042F8E0": "descriptor not owned",
+  "0042F8F8": "descriptor not owned",
+  "0042F900": "descriptor not owned",
+  "0042F908": "descriptor not owned",
+  "0042F910": "descriptor not owned",
+  "0042F918": "descriptor not owned",
+  "0042F928": "descriptor not owned",
+  "0042F930": "descriptor not owned",
+  "0042F938": "descriptor not owned",
+  "0042F970": "descriptor not owned",
+  "00497460": "descriptor not owned",
+  "008A2D94": "descriptor not owned"
+ }
+}
