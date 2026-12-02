@@ -1,0 +1,89 @@
+# Class metadata from compiled class witnesses, seventh route (V1 interface methods, V3 anonymous dynamic arrays, V5 layout-only fields, field block alignment)
+
+Versioned follow-up of [class-metadata-witness-6-20261202](../class-metadata-witness-6-20261202/README.md): the same
+witness compile, provenance kinds, natural() gate, ancestor rule, property gate, bindings, emitter and replay; chunk
+prefix `class_metadata_witness_31d/`, measurement variables `CW7_*`. Every gate of the sixth route is kept unchanged.
+The owner decisions of 2026-12-02 (second round: V1, V3, V5 approved; V2 and V4 not approved and not used) add, for
+this route's `declarations` group only, re-checked against the native image, the IDR map and the accepted ledger at
+every discover and verify run ([discover.py](discover.py), [evidence.py](evidence.py), [verify.py](verify.py)):
+
+1. **V1, interface methods bound to installed bodies by method resolution clauses.** A declared class may implement
+   its native interface through clauses `function IFace.Method = dep_<VA>;` naming dep_<VA> boundaries (empty bodies,
+   like the accessor boundaries); `declared_methods` accepts a dep_<VA> boundary only when a property accessor or a
+   resolution clause uses it, and the methods an interface type declares. declarations.json lists the interface
+   slot of the class (`interfaces`: IOffset, the methods with their dep_<VA>, the native dispatch kind and the
+   ledger proof). `interface_slots` requires the native IntfTable to hold exactly these entries (same count, IOffset
+   = slot offset, vtables contiguous and ending at the IntfTable) and every native vtable thunk to reach the cited
+   installed body: the jmp target of a static thunk (`add [esp+4]/eax, -IOffset; jmp body`), or, for a
+   virtual-dispatch thunk (`add eax, -IOffset; push eax; mov eax, [eax]; mov eax, [eax+slot]; xchg [esp], eax;
+   ret`), the class's own native VMT entry at that slot; each body must be an accepted ledger entry. The interface
+   slot counts as 4 bytes of the class layout. `interface_methods` (discover role `hdr.intf_methods`, never
+   selected; re-checked by verify for every selected class with interfaces) requires each thunk of the compiled
+   witness to be a static thunk jumping to the dep_<VA> boundary of exactly that body (detailed MAP public).
+   No virtual dep_ slot is declared (V2 is not used): the two virtually dispatched interface methods
+   (WriteToFiler/ReadFromFiler) resolve to static dep_<VA> boundaries of the bodies the native thunks reach for this
+   class; the witness thunk shape (static) therefore differs from the native one (virtual), which no selected byte
+   reflects (review point).
+2. **V3, InitTable fields of anonymous dynamic arrays.** A field `array of T` is evidenced when the native InitTable
+   lists, at its offset, an anonymous tkDynArray TypeInfo (name `.N`, relocated self cell) whose element type
+   (elType2) is the named type T with T's size (`anonymous_dynarray`). In the witness compare, an InitTable entry
+   that is an anonymous dynamic array in both images is equal when element size, element type (kind and name),
+   varType, managed-ness and unit name agree; such a row witnesses the InitTable but is never selected (its binding
+   names no TypeInfo cell).
+3. **V5, layout-only fields.** A field that no installed code of the class accesses (`layout_accesses`: no memory
+   operand with a displacement inside the field, any width, any base register but esp/ebp, in any installed VMT,
+   dynamic or IDR method of the class or published accessor body), of a plain ordinal type of exactly its size,
+   followed by an evidenced field (or ending at InstanceSize), at most one per class. Its name is descriptive.
+   **No class of this selection uses it**: the case it was approved for, TOSWSphere's 4 bytes at $AC, is no field
+   (next item). The gate is implemented and tested for later declarations (XStretchBrush's TXFormationLogicBase $20).
+4. **Field block alignment (measured compiler rule).** Delphi 7 starts a class's own field block at the parent
+   InstanceSize rounded up to the largest field alignment of its ancestors (8 under $A8 when an ancestor has a
+   method pointer field). A declarations.json entry may name that ancestor (`block_align`: the ancestor must be in
+   the native parent chain and have a declared field of alignment 8, the parent InstanceSize must not be a multiple
+   of 8); the field-hole check then starts at the aligned offset. TOSWSphere: parent InstanceSize $AC, first own
+   field FRadius at $B0. Measured on the witness compile: with an extra Integer at $AC (the V5 reading) the witness
+   has InstanceSize $C8 and every PropInfo field offset shifted by 4; without it InstanceSize $C4 and all nine
+   PropInfo field offsets equal the native ones.
+
+## Declarations
+
+[declarations/](declarations) (the sixth route's units plus new type blocks; evidence per class and field in
+[declarations.json](declarations.json), generated by `.local/wave10/META4/tools/mkdecl7.py` with
+`mkdecl7_ext.py`; units edited by `.local/wave10/META3/tools/ext_r4.py` and `.local/wave10/META4/tools/ext_v1.py`):
+
+| Unit | Classes | Own fields (evidence) |
+| --- | --- | --- |
+| OSWPersistentClasses (new) | TPersistentObject = class(TPersistent, IPersistentObject) (V1), TPersistentObjectList; TVirtualReader/TVirtualWriter (parameter types of IPersistentObject, not selected) | TPersistentObject: the IPersistentObject slot at 4 (zero GUID, five methods bound to 0x89D944, 0x89D96C, 0x89D978 (static thunks) and 0x89D868, 0x89D86C (virtual thunks, VMT $20/$24)); TPersistentObjectList: FList, FCount, FCapacity, FGrowthDelta (GLScene names), FOwnsItems (name of the accepted template-bodies layers) from its installed methods |
+| OSWObjects | TOSWQuadricObject, TOSWSphere (META3's r4 declarations) | published fields (RTTI) with setters bound to installed bodies; TOSWSphere's own field block starts at $B0 (block alignment 8, rule 4) |
+| OSWSoundFileObjects | TOSWWAVFile, TOSWMP3File, TOSWOGGFile | TOSWWAVFile: waveFormat (TWaveFormatEx, word accesses of LoadFromStream), pcmOffset, FPCMDataLength (installed methods), data (V3); MP3/OGG: data (V3) |
+| OSWVectorFileObjects | TSkeletonFrameList, TSkeletonColliderList = class(TPersistentObjectList) | FOwner: TPersistent (GLScene names; the installed constructor stores its owner argument) |
+| OSWSound, OSWVectorFileObjects, XCastleGenerator, XCastleScheme, XMapCover, XDMScript, XDecalSet, XGlobalCover, XGlobalMap, XPath, XPatternFreqs, XSchemeObject, XStretchBrush, XTown, XTrackNode, dsCommon | 27 persistent object lists `TX... = class(TPersistentObjectList)` (TXRiverDecalInfoList = class(TXDecalInfoList)) | none (InstanceSize 28 of TPersistentObjectList) |
+
+The sixth route's B2 fields whose real class is TPersistentObjectList (TOSWBaseSceneObject.FChildren, the six effect
+renderers' FManagerList, the three XBehaviours lists) are declared with that real class now (their B2 keys are
+dropped in declarations.json; the bytes of those classes belong to the sixth route and are not selected again).
+
+## Not declared (why)
+
+* XStretchBrush formation classes (TXStretchLogicBase, TXFormationLogic*, about 300 B): TXStretchLogicBase's 12-byte
+  field at $10 is only address-taken (`lea eax, [esi+$10]` in its constructor) by its own installed routines; its
+  other accesses are in descendants' methods (V4, not approved). TXFormationLogicBase's dword at $20 would be a V5
+  case (its parent's InstanceSize $20 is 8-aligned, so it is no alignment hole).
+* Persistent object lists with own fields (TXTileChallengeList, TXFractionList, TXDecalSetList, ...): the owner or
+  value types of their fields were not worked through; TSkeletonBoneList's TMatrix at $20 is only address-taken by
+  its own methods (TSkeletonBone and TSkeletonRootBoneList follow it).
+
+## Tests
+
+[tests.py](tests.py): the sixth route's 25 tests (the two B2 tests that used FChildren now use FScene and
+TOSWCustomSceneObject.FMaterial) plus V1 (interface method bound to another body, another dispatch kind, missing
+interface slot, resolution clause to a non-dep_ method, a compiled witness whose resolution clauses swap _AddRef and
+_Release), V3 (another element type, an offset without an anonymous InitTable entry), V5 (a field that installed
+code accesses, a second layout-only field, another size) and the block alignment (hole without `block_align`,
+`block_align` naming an ancestor without an 8-aligned field).
+
+## Edit path
+
+Changing a declared field, type, accessor or resolution clause changes the unit's SHA-256 and is refused until
+declarations.json pins it; with a new pin the evidence gates and the witness compile re-check it. Full EXE, runtime
+and source-edit stages are pending (as for the other witness routes).
