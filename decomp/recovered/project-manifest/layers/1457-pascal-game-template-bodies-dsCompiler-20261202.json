@@ -1,0 +1,153 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesdsCompiler.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1a29828a3e1f9c46945e82b90432b05b6a4268e648e26f0161e6e439df8c41f5",
+      "file_offset": 1238528,
+      "indexed_bytes": 101,
+      "instructions": 36,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "972bc13350397d8b6c6d927a546dc12e3233752646fd3931396637d8acd8dcc1",
+        "compiled_va": 4267864,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          5,
+          3,
+          2,
+          3,
+          5,
+          1,
+          3,
+          5,
+          6,
+          5,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          3,
+          3,
+          3,
+          3,
+          4,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1a29828a3e1f9c46945e82b90432b05b6a4268e648e26f0161e6e439df8c41f5",
+        "native_va": 5435904,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6b79edff",
+            "native_target": 4221820,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267917,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f",
+            "native_target": 5435957,
+            "offset": 21,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4267828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "f0f05200",
+            "native_target": 5435632,
+            "offset": 41,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1e7bedff",
+            "native_target": 4222288,
+            "offset": 46,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 101
+      },
+      "map_symbol": "dsCompiler.TDSVarsList.sub_0052F200",
+      "name": "sub_0052F200",
+      "size": 101,
+      "unit": "dsCompiler",
+      "va": 5435904
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-dsCompiler-20261202",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesdsCompiler.dll",
+  "source_directory": "pascal-game-template-bodies-dsCompiler-20261202",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-136-20261123",
+        "va": 5435904
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-dsCompiler-20261202/GameTemplateBodiesdsCompiler.dpr",
+      "sha256": "cbe25b4d2b4315aa5994164795b388feef8a56fd8d87cc0514a51523ad097ed4"
+    },
+    {
+      "path": "pascal-game-template-bodies-dsCompiler-20261202/dsCompiler.pas",
+      "sha256": "06ed35b97c4c4d02c918d2528442269e7705874e8ff3f2fc289654bb8e5c2a72"
+    }
+  ]
+}
