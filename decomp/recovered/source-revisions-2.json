@@ -2440,6 +2440,440 @@
     }
    ],
    "subject": "Source revision: TDSVarsList.sub_0052F200 in its real unit dsCompiler (1 accepted body) (source revision v1, no credit)"
+  },
+  {
+   "commit": "e37c04b81d2b977ed5d2840b4e953f16256c8f27",
+   "layer": "game-template-bodies-OSWWin32Context-20261202",
+   "parent": "eb12fc64b4c472356ca2bad5315bf77b70292e89",
+   "retired": [
+    {
+     "module": "game-template-bodies-162-20261123",
+     "position": 59,
+     "proof": "decomp/experiments/game-template-bodies-162-20261123/proof.json",
+     "proof_sha256": "70d0bc2774fa511985cb19eb4db6c8f49c9423a4ed860b43f7363b90994b4e2a",
+     "row": {
+      "baseline_sha256": "f81b6f7b484fecf68a24d117048667f8df3e0adb93435fc30a50a3c9f51a3ee2",
+      "file_offset": 1537080,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "08dc20dc6aa4bf12155b916f46aa21b2f616fe5e40865bee77173d8556aa2006",
+       "compiled_va": 4232052,
+       "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+       ],
+       "native_sha256": "f81b6f7b484fecf68a24d117048667f8df3e0adb93435fc30a50a3c9f51a3ee2",
+       "native_va": 5734456,
+       "patches": [
+        {
+         "access_width": 4,
+         "compiled_target": 4232016,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "107a5700",
+         "native_target": 5732880,
+         "offset": 15,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4212832,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "00ede8ff",
+         "native_target": 4222288,
+         "offset": 20,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 36
+      },
+      "map_symbol": "GB00578038.TX.M",
+      "name": "M",
+      "size": 36,
+      "unit": "GB00578038",
+      "va": 5734456
+     },
+     "va": 5734456
+    },
+    {
+     "module": "game-template-bodies-162-20261123",
+     "position": 60,
+     "proof": "decomp/experiments/game-template-bodies-162-20261123/proof.json",
+     "proof_sha256": "70d0bc2774fa511985cb19eb4db6c8f49c9423a4ed860b43f7363b90994b4e2a",
+     "row": {
+      "baseline_sha256": "433f5cd6b23f09dd8e11faa12b480ba730aae741492890e079d80403c8197ca4",
+      "file_offset": 1537364,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "1bc8436f79d1240251e5378dfa4b6463d804b35cfafee305a1f0d49e734ff808",
+       "compiled_va": 4232180,
+       "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+       ],
+       "native_sha256": "433f5cd6b23f09dd8e11faa12b480ba730aae741492890e079d80403c8197ca4",
+       "native_va": 5734740,
+       "patches": [
+        {
+         "access_width": 4,
+         "compiled_target": 4232144,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "387a5700",
+         "native_target": 5732920,
+         "offset": 15,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4212832,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "e4ebe8ff",
+         "native_target": 4222288,
+         "offset": 20,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 36
+      },
+      "map_symbol": "GB00578154.TX.M",
+      "name": "M",
+      "size": 36,
+      "unit": "GB00578154",
+      "va": 5734740
+     },
+     "va": 5734740
+    },
+    {
+     "module": "game-template-bodies-162-20261123",
+     "position": 88,
+     "proof": "decomp/experiments/game-template-bodies-162-20261123/proof.json",
+     "proof_sha256": "70d0bc2774fa511985cb19eb4db6c8f49c9423a4ed860b43f7363b90994b4e2a",
+     "row": {
+      "baseline_sha256": "8ce1426ac314f26903d0119006b1408d6b053cf97d32a1dea5b247f57fc33fc5",
+      "file_offset": 1537400,
+      "indexed_bytes": 36,
+      "instructions": 13,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "7b598dfec3a57cc18db7f364f1dada4e86fbd8cfb923c8235cce492bcc5fd1bc",
+       "compiled_va": 4239116,
+       "instruction_sizes": [
+        1,
+        2,
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+       ],
+       "native_sha256": "8ce1426ac314f26903d0119006b1408d6b053cf97d32a1dea5b247f57fc33fc5",
+       "native_va": 5734776,
+       "patches": [
+        {
+         "access_width": 4,
+         "compiled_target": 4239080,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "607a5700",
+         "native_target": 5732960,
+         "offset": 15,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4212832,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "c0ebe8ff",
+         "native_target": 4222288,
+         "offset": 20,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 36
+      },
+      "map_symbol": "GB00578178A.TX.sub_00578178",
+      "name": "sub_00578178",
+      "size": 36,
+      "unit": "GB00578178A",
+      "va": 5734776
+     },
+     "va": 5734776
+    }
+   ],
+   "subject": "Source revision: TOSWWin32Context attribute clear routines in their real unit OSWWin32Context (3 accepted bodies) (source revision v1, no credit)"
+  },
+  {
+   "commit": "472da511630e1d901d3e34c069e8b626ec2f392b",
+   "layer": "game-template-bodies-XStretchGroupCollection-20261202",
+   "parent": "e37c04b81d2b977ed5d2840b4e953f16256c8f27",
+   "retired": [
+    {
+     "module": "game-template-bodies-142-20261123",
+     "position": 101,
+     "proof": "decomp/experiments/game-template-bodies-142-20261123/proof.json",
+     "proof_sha256": "f5bd100dfb08811fc22a7fbd23bd5d6fd4a816ac3b82b61aaefbb4695c3baf78",
+     "row": {
+      "baseline_sha256": "d2f673913e2440aa85ba90a67e8e3233a44dfa1fb6915107a70f1ce1b7abcaf2",
+      "file_offset": 3777092,
+      "indexed_bytes": 0,
+      "instructions": 35,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "b6f3b0a595111cf79b7d083dff5dea34489dd3cba57b877fdb422103a7fefcac",
+       "compiled_va": 4312072,
+       "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        6,
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+       ],
+       "native_sha256": "d2f673913e2440aa85ba90a67e8e3233a44dfa1fb6915107a70f1ce1b7abcaf2",
+       "native_va": 7974468,
+       "patches": [
+        {
+         "access_width": 4,
+         "compiled_target": 4312036,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "34137900",
+         "native_target": 7934772,
+         "offset": 14,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4212700,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "5dc0c6ff",
+         "native_target": 4222648,
+         "offset": 19,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 98
+      },
+      "map_symbol": "GB0079AE44a.TX.M",
+      "name": "M",
+      "size": 98,
+      "unit": "GB0079AE44a",
+      "va": 7974468
+     },
+     "va": 7974468
+    },
+    {
+     "module": "game-template-bodies-140-20261123",
+     "position": 40,
+     "proof": "decomp/experiments/game-template-bodies-140-20261123/proof.json",
+     "proof_sha256": "9f80e95ab6790476995eb83b9dc0379185f13c1b365fdb0f7c2786f72a451c92",
+     "row": {
+      "baseline_sha256": "8e7c93b92ac8ff5eae47840fd06f04582de31f2d585dd3c0604134cd776d04e4",
+      "file_offset": 3777468,
+      "indexed_bytes": 54,
+      "instructions": 20,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "ab0b0942551333ffb7e7370c21718113a4519eb7acbc909708ad2ba507ff4136",
+       "compiled_va": 4216828,
+       "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        3,
+        2,
+        5,
+        1,
+        3,
+        5,
+        6,
+        5,
+        3,
+        1,
+        1,
+        1
+       ],
+       "native_sha256": "8e7c93b92ac8ff5eae47840fd06f04582de31f2d585dd3c0604134cd776d04e4",
+       "native_va": 7974844,
+       "patches": [
+        {
+         "access_width": 0,
+         "compiled_target": 4216846,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "07",
+         "native_target": 7974862,
+         "offset": 10,
+         "relative": true,
+         "width": 1
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4216856,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "0a",
+         "native_target": 7974872,
+         "offset": 17,
+         "relative": true,
+         "width": 1
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4216856,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "05",
+         "native_target": 7974872,
+         "offset": 22,
+         "relative": true,
+         "width": 1
+        },
+        {
+         "access_width": 4,
+         "compiled_target": 4216792,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "34137900",
+         "native_target": 7934772,
+         "offset": 39,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4209184,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "64bdc6ff",
+         "native_target": 4222288,
+         "offset": 44,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 54
+      },
+      "map_symbol": "GB0079AFBC.TX.sub_0079AFBC",
+      "name": "sub_0079AFBC",
+      "size": 54,
+      "unit": "GB0079AFBC",
+      "va": 7974844
+     },
+     "va": 7974844
+    }
+   ],
+   "subject": "Source revision: TXStretchGroupCollection routines in their real unit XStretchBrush (2 accepted bodies) (source revision v1, no credit)"
   }
  ],
  "rule": "source_revision",
