@@ -502,6 +502,7 @@
     "decomp/experiments/game-template-bodies-345-20261123/proof.json": "decomp/experiments/game-template-bodies-345-20261123/verify.py",
     "decomp/experiments/game-template-bodies-346-20261123/proof.json": "decomp/experiments/game-template-bodies-346-20261123/verify.py",
     "decomp/experiments/game-template-bodies-347-20261123/proof.json": "decomp/experiments/game-template-bodies-347-20261123/verify.py",
+    "decomp/experiments/game-template-bodies-348-20261123/proof.json": "decomp/experiments/game-template-bodies-348-20261123/verify.py",
     "decomp/experiments/game-template-bodies-35-20261123/proof.json": "decomp/experiments/game-template-bodies-35-20261123/verify.py",
     "decomp/experiments/game-template-bodies-36-20261123/proof.json": "decomp/experiments/game-template-bodies-36-20261123/verify.py",
     "decomp/experiments/game-template-bodies-37-20261123/proof.json": "decomp/experiments/game-template-bodies-37-20261123/verify.py",
@@ -1802,6 +1803,7 @@
     "decomp/experiments/game-template-bodies-345-20261123/proof.json",
     "decomp/experiments/game-template-bodies-346-20261123/proof.json",
     "decomp/experiments/game-template-bodies-347-20261123/proof.json",
+    "decomp/experiments/game-template-bodies-348-20261123/proof.json",
     "decomp/experiments/game-template-bodies-35-20261123/proof.json",
     "decomp/experiments/game-template-bodies-36-20261123/proof.json",
     "decomp/experiments/game-template-bodies-37-20261123/proof.json",
@@ -155780,6 +155782,25 @@
         ]
       ],
       "va": 5351144
+    },
+    {
+      "indexed_ranges": [
+        [
+          5351308,
+          5351845
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/game-template-bodies-348-20261123/proof.json",
+        "recovered/project.json:set1465"
+      ],
+      "ranges": [
+        [
+          5351308,
+          5351862
+        ]
+      ],
+      "va": 5351308
     },
     {
       "indexed_ranges": [],
@@ -506267,11 +506288,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 99.39121023281946,
-    "full_proved_bytes": 3806923,
-    "indexed_bytes": 2979011,
-    "outside_index_bytes": 827912,
-    "unique_bodies": 27775,
-    "unique_indexed_bodies": 22322
+    "byte_percentage": 99.40912660838673,
+    "full_proved_bytes": 3807477,
+    "indexed_bytes": 2979548,
+    "outside_index_bytes": 827929,
+    "unique_bodies": 27776,
+    "unique_indexed_bodies": 22323
   }
 }
