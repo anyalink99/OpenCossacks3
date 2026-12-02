@@ -1,0 +1,200 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXAnimation.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1ff96a7511487b6f366b5859ee472196f6da4d3e5300c20a1b86bc045ab9f793",
+      "file_offset": 4644044,
+      "indexed_bytes": 0,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "627cfc3911bf8db00cb7176589cee9ad0c486f62e371c17270a5e567776838f6",
+        "compiled_va": 4269400,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          2,
+          2,
+          2,
+          5,
+          3,
+          6,
+          5,
+          3,
+          5,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1ff96a7511487b6f366b5859ee472196f6da4d3e5300c20a1b86bc045ab9f793",
+        "native_va": 8841420,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4206876,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8160b9ff",
+            "native_target": 4213076,
+            "offset": 3,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269396,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fe010000",
+            "native_target": 8841948,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269340,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "b4dc8600",
+            "native_target": 8838324,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212628,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9085b9ff",
+            "native_target": 4222588,
+            "offset": 28,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206188,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "805cb9ff",
+            "native_target": 4212084,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206172,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "645cb9ff",
+            "native_target": 4212068,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269463,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8841483,
+            "offset": 55,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206852,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3160b9ff",
+            "native_target": 4213052,
+            "offset": 59,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 66
+      },
+      "map_symbol": "XAnimation.TXAnimationCyclesList.Destroy",
+      "name": "Destroy",
+      "size": 66,
+      "unit": "XAnimation",
+      "va": 8841420
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XAnimation-20261202",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXAnimation.dll",
+  "source_directory": "pascal-game-template-bodies-XAnimation-20261202",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-315-20261123",
+        "va": 8841420
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XAnimation-20261202/GameTemplateBodiesXAnimation.dpr",
+      "sha256": "4936df21fb24af0a63595e40f568904b7d1b6bbb8eab1c89ea687a5cc084ef11"
+    },
+    {
+      "path": "pascal-game-template-bodies-XAnimation-20261202/XAnimation.pas",
+      "sha256": "45cba118778eba6b125805870cc0799b1358f092460a86fd0e289ed0787389d4"
+    },
+    {
+      "path": "pascal-game-template-bodies-XAnimation-20261202/XTrackPointPreset.pas",
+      "sha256": "210dcd1c632d3d4bedf579921219b629231571bc98986c90c97041938bc5c776"
+    },
+    {
+      "path": "pascal-game-template-bodies-XAnimation-20261202/XTypes.pas",
+      "sha256": "f0f5c5c01bc69dc5effe137f96cab562c61fe48131ff1d7ad2a83295e710888c"
+    }
+  ]
+}
