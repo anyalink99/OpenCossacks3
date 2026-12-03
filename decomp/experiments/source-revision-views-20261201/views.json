@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 30,
+ "recorded_revisions": 32,
  "groups": [
   {
    "first_revision": 7,
@@ -161,6 +161,19 @@
    "basis": "registered in the inventory chain after the XHeightField source revision of 2026-12-03 and before the XGlobalMap source revision of 2026-12-03 (compiled TypeInfo tails 22)",
    "adapters": [
     "compiled-typeinfo-tails-22-20261203"
+   ]
+  },
+  {
+   "first_revision": 30,
+   "first_layer": "game-template-bodies-OSWOctree-20261203",
+   "basis": "registered in the inventory chain after the XGlobalMap source revision of 2026-12-03 and before the OSWOctree source revision of 2026-12-03",
+   "adapters": [
+    "class-metadata-witness-11-20261203",
+    "compiled-typeinfo-tails-25-20261203",
+    "linker-alignment-fill-27-20261203",
+    "linker-alignment-fill-typed-5-20261203",
+    "owned-field-relocations-10-20261203",
+    "relocation-block-layout-4-20261203"
    ]
   }
  ]
