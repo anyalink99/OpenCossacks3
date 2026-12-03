@@ -1,0 +1,279 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesOSWOctree.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "9d5dd05657ceeef47e17fbee1a87bfc9f53dc3c27f60c322ca6e45998e674fad",
+      "file_offset": 997392,
+      "indexed_bytes": 198,
+      "instructions": 72,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0c93ed68d4099791510a9b1e44a9f79cbc633c71c7b279c4b96b37b2630c3b88",
+        "compiled_va": 4269112,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          2,
+          2,
+          5,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          6,
+          5,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          6,
+          5,
+          2,
+          2,
+          4,
+          1,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "9d5dd05657ceeef47e17fbee1a87bfc9f53dc3c27f60c322ca6e45998e674fad",
+        "native_va": 5194768,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269184,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 5194840,
+            "offset": 56,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "ac894a00",
+            "native_target": 4884908,
+            "offset": 60,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268944,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2f57fbff",
+            "native_target": 4889476,
+            "offset": 65,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269068,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "68334f00",
+            "native_target": 5190504,
+            "offset": 85,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212320,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2522f1ff",
+            "native_target": 4220568,
+            "offset": 95,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269032,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "44334f00",
+            "native_target": 5190468,
+            "offset": 142,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212840,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d529f1ff",
+            "native_target": 4222588,
+            "offset": 147,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269265,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f4",
+            "native_target": 5194921,
+            "offset": 164,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a9fdffff",
+            "native_target": 5194352,
+            "offset": 179,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269108,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1efeffff",
+            "native_target": 5194476,
+            "offset": 186,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 198
+      },
+      "map_symbol": "OSWOctree.TOctree.InitializeTree",
+      "name": "InitializeTree",
+      "size": 198,
+      "unit": "OSWOctree",
+      "va": 5194768
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-OSWOctree-20261203",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesOSWOctree.dll",
+  "source_directory": "pascal-game-template-bodies-OSWOctree-20261203",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-173-20261123",
+        "va": 5194768
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-OSWOctree-20261203/GameTemplateBodiesOSWOctree.dpr",
+      "sha256": "6f13bc4e55a6087e46a9c710ae42ddfc57404935efa761a2ec7fe21af0b6a10d"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWOctree-20261203/OSWOctree.pas",
+      "sha256": "706f4bc70b400f18e1c83ed9afc45b555f489017f50a959b35ce57e92471e57a"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWOctree-20261203/OSWPersistentClasses.pas",
+      "sha256": "a4f5d4e997940123259fd3c27ad490091b279c81726504ebbd5e4c2e7387baf5"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWOctree-20261203/OSWVectorLists.pas",
+      "sha256": "c08870c2711f38ed9041278fe84e775dd6628a7f4f42bb39848f442320639a10"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWOctree-20261203/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    }
+  ]
+}
