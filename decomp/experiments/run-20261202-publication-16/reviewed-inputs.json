@@ -5,7 +5,7 @@
       "before": "dbdac7d4aa6bebbbe6aa8a2d92fb402a09d25b5e"
     },
     "decomp/experiments/source-revision-views-20261201/views.json": {
-      "after": "1a75d694164d6a1b379c2bebb123d245df64630e",
+      "after": "d8cc83fe1413951ec113dd1d60daea0e8756bb92",
       "before": "8e92f87a432db6207e28c22f92ee4d173ec87e5b"
     },
     "decomp/recovered/source-initialized-data/InitializedGlobals4.pas": {
@@ -17,7 +17,7 @@
       "before": null
     },
     "decomp/recovered/source-revisions-2.json": {
-      "after": "b70604104862d2da9e51a096d4e4ce435927cf3d",
+      "after": "effff3a3b205fa3ae52807ca3c1489ef70a14349",
       "before": "a9776a098744dfbe68f38807d020bacaddfef918"
     },
     "decomp/toolchain/c3/d7_case_record_copy_install.py": {
@@ -135,6 +135,22 @@
     "tools/d7_lifter/rules_wave.py": {
       "after": "583fdeac1833edad49ea795e8bd0d0a87a288eb1",
       "before": "fefb4ef8e9a36a2f466fca00c4bc47f9edd9a128"
+    },
+    "tools/recovery_preflight.py": {
+      "after": "5501f4c4dfdcfbffbde32fe33c8a737922284b2a",
+      "before": "8d5d5ed3cac31a5164bcaee3cd0c7bc8cd5bc1e8"
+    },
+    "tools/recovery_source_revision_history_v2.py": {
+      "after": "8b9b71a691f5d5f16f4223fb57d5e4a608bae2ae",
+      "before": "4e8efb57eae8cba3148cb71c677581ee459ceb7f"
+    },
+    "tools/recovery_source_revision_v2.py": {
+      "after": "4872ce13d995e7ebe6b1182d30d33c137a4ad85e",
+      "before": null
+    },
+    "tools/test_recovery_source_revision_v2.py": {
+      "after": "8b47231b8c718aa630a74a2d215f06c177b5d4cc",
+      "before": null
     }
   }
 }

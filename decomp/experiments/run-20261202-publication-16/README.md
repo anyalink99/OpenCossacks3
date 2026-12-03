@@ -203,3 +203,6 @@ validate сверит настоящий), сборка с раундами PROG
 
 Волна 11 (2026-12-02, INTEG4): маршрут перезакреплён на 94c046638 (`prepare.py --run-inventory`, затем `--check` и
 test_route.py): source_bytes 5596182.
+
+Волна 11 (2026-12-02, INTEG4): маршрут перезакреплён на 9855706e0 (`prepare.py --run-inventory`, затем `--check` и
+test_route.py): source_bytes 5596182.
