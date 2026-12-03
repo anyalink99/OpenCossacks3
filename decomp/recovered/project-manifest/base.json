@@ -28,6 +28,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed2_proof": "linker-alignment-fill-typed-2-20261202",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "baseline_sha256": "ec4edaeb617852cbee5016a8d395cc7927ab9404981c429b51ee5d4c85fe009f",
@@ -2776,6 +2777,13 @@
           "fill": "code",
           "offset": 28634,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 28663,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -6447,9 +6455,51 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 43395,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43417,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43441,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43465,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 43489,
           "prev": "string",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43609,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43646,
+          "prev": "struct",
+          "size": 2
         },
         {
           "fill": "code",
@@ -10749,6 +10799,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed2_proof": "linker-alignment-fill-typed-2-20261202",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "baseline_sha256": "c17e84dc3f7fe344f5ce342a0f7cc5b255aeb5a83d9506e1ba672ca6b38bf9b3",
       "fallbacks": [
@@ -11254,6 +11305,13 @@
           "offset": 3165,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 3316,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -21116,6 +21174,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed2_proof": "linker-alignment-fill-typed-2-20261202",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "baseline_sha256": "f3d237dce9defb454c240556a70ba6eec29e6a45da367ba2b187164adf025420",
       "fallbacks": [
@@ -22655,6 +22714,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 50756,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 50889,
           "prev": "string",
           "size": 1
@@ -22824,6 +22890,13 @@
           "fill": "code",
           "next": "struct",
           "offset": 57796,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 59048,
           "prev": "string",
           "size": 2
         },
@@ -40136,6 +40209,7 @@
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "baseline_sha256": "219561c7befac33e91f4c18be46311fc5dfd6b9589b203e136033d302982c26e",
       "fallbacks": [
@@ -41599,6 +41673,13 @@
           "offset": 24085,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 24408,
+          "prev": "struct",
+          "size": 2
         },
         {
           "fill": "code",
@@ -44519,6 +44600,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "baseline_sha256": "9026814d71ec64b52947bb3b8b12e1266cdbbf26202429271abe2b7ed6e96364",
       "compiled_pascal_string_storage_28b": "installed-ansi-literals-8-20261128",
       "fallbacks": [
@@ -45849,6 +45931,20 @@
           "offset": 63068,
           "prev": "code",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 63175,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 63213,
+          "prev": "struct",
+          "size": 1
         },
         {
           "fill": "code",
@@ -71687,6 +71783,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed2_proof": "linker-alignment-fill-typed-2-20261202",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
       "attested_literals5_proof": "pascal-literal-constants-5-20261129",
@@ -72327,9 +72424,23 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 7349,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 7566,
           "prev": "string",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 7617,
+          "prev": "struct",
+          "size": 3
         },
         {
           "fill": "code",
@@ -102984,6 +103095,7 @@
       "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -104486,6 +104598,13 @@
           "fill": "code",
           "offset": 42405,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 42500,
+          "prev": "struct",
+          "size": 3
         },
         {
           "fill": "code",
@@ -106632,6 +106751,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -109588,6 +109708,13 @@
           "fill": "code",
           "offset": 63620,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 63891,
+          "prev": "struct",
+          "size": 3
         },
         {
           "fill": "code",
@@ -114104,6 +114231,7 @@
       "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -116489,6 +116617,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 55093,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 55131,
           "prev": "string",
           "size": 1
@@ -117718,6 +117853,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
       "baseline_sha256": "0395d3981739f05e396d16666d927783f482ca98524fdda56acb2bcebdeae743",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -119656,6 +119792,13 @@
           "next": "struct",
           "offset": 26947,
           "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 27243,
+          "prev": "struct",
           "size": 1
         },
         {
@@ -187428,6 +187571,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed3_proof": "linker-alignment-fill-typed-3-20261202",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -188859,6 +189003,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 30810,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 31848,
           "prev": "struct",
           "size": 1
@@ -189462,6 +189613,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 45162,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 45203,
           "prev": "string",
           "size": 2
@@ -189479,6 +189637,76 @@
           "offset": 45426,
           "prev": "struct",
           "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46480,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46519,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46559,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46599,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46639,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46679,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46719,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46760,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46800,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 46840,
+          "prev": "struct",
+          "size": 1
         },
         {
           "fill": "code",
@@ -200430,6 +200658,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -202397,6 +202626,69 @@
         {
           "fill": "code",
           "offset": 12725,
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13196,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13232,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13268,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13304,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13340,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13377,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13413,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13449,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13485,
+          "prev": "struct",
           "size": 2
         },
         {
@@ -212560,6 +212852,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -212840,6 +213133,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 388,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 428,
           "prev": "string",
           "size": 2
@@ -212861,6 +213161,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 780,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 820,
           "prev": "string",
           "size": 2
@@ -212870,6 +213177,13 @@
           "next": "struct",
           "offset": 965,
           "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 1129,
+          "prev": "string",
           "size": 1
         },
         {
@@ -243572,6 +243886,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
       "attested_literals5_proof": "pascal-literal-constants-5-20261129",
@@ -245423,6 +245738,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 5016,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 5055,
           "prev": "string",
           "size": 3
@@ -245440,6 +245762,48 @@
           "offset": 5293,
           "prev": "struct",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5440,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5479,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5519,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5559,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5599,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 5640,
+          "prev": "struct",
+          "size": 2
         },
         {
           "fill": "code",
@@ -254153,6 +254517,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -256610,6 +256975,20 @@
           "offset": 34860,
           "prev": "struct",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 34979,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 35021,
+          "prev": "struct",
+          "size": 1
         },
         {
           "fill": "code",
@@ -259386,6 +259765,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -262051,6 +262431,20 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 43781,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 43812,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 43896,
           "prev": "string",
           "size": 2
@@ -263513,6 +263907,7 @@
       "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
@@ -264723,6 +265118,13 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 4791,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 4832,
           "prev": "string",
           "size": 2
@@ -265927,6 +266329,20 @@
         {
           "fill": "code",
           "next": "struct",
+          "offset": 24548,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 24581,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
           "offset": 24613,
           "prev": "string",
           "size": 1
@@ -266947,6 +267363,20 @@
           "fill": "code",
           "next": "struct",
           "offset": 51549,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 52316,
+          "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 52353,
           "prev": "struct",
           "size": 1
         },
@@ -298826,6 +299256,7 @@
       "alignment_fill8_proof": "linker-alignment-fill-8-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed5_proof": "linker-alignment-fill-typed-5-20261203",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "baseline_sha256": "0b87f372bac6da41a7d36fa494213ba719b8f4caed06563a0b1968a3c340ec80",
       "compiled_pascal_string_storage_26": "compiled-pascal-string-storage-20261126",
@@ -299032,6 +299463,27 @@
           "fill": "code",
           "offset": 1426,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 1491,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 1661,
+          "prev": "struct",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 1719,
+          "prev": "struct",
+          "size": 1
         },
         {
           "fill": "code",
