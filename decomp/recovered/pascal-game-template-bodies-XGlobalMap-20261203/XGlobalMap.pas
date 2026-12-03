@@ -20,7 +20,7 @@ unit XGlobalMap;
   are descriptive only: they do not reach the image). The element of the grid at 0x120 is TAffineVector (the editor's
   generator fills it with the null vector); 0x114 is XTileSmooth.TXTileMap. Objects of units not declared here are
   typed as their nearest declarable ancestor (owner decision B2, 2026-12-02): the players (XPlayer.TXPlayer) as
-  TObject. Default alignment {$A8}: RandKey (Int64) sits at 0x108, after the pad 0x104..0x107. Published properties
+  TObject. Default alignment 8: RandKey (Int64) sits at 0x108, after the pad 0x104..0x107. Published properties
   and methods other than the constructor are outside this description (accessors 0x71A64C SetProject, 0x71A6AC
   GetTerrain, 0x71A6C0 GetDecalSetManager are installed elsewhere). }
 
