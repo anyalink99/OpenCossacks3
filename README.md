@@ -11,20 +11,20 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Установлено **5 285 149 / 5 621 248 байт (94,020918486%)** основного DRM-free EXE. Из них 3 488 201 байт порождает Pascal, 107 820 — C и 1 689 128 — описания данных. Историческая метрика всего Steam-файла с разделом .bind составляет 5 285 149 / 5 768 048 байт (91,628034302%). [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
+Исходники кода и описания данных покрывают **5 596 182 из 5 621 248 байт (99,554%)** основного DRM-free EXE. До полного покрытия остаётся **25 066 байт**. [Инвентаризация от 3 декабря 2026 года](https://github.com/anyalink99/cossacks-deep/blob/01cf06bab446f8b87491bc2cec25d51ec88ffd3c/decomp/experiments/run-20261202-publication-16/batch.json) · [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
 
-[Карта покрытия EXE](decomp/experiments/semantic-coverage-map/index.html)
+[Открыть карту покрытия EXE](decomp/experiments/semantic-coverage-map/index.html).
 
-[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=2fb5c080e760)](decomp/experiments/semantic-coverage-map/README.md)
+[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=b2891dabdf40)](decomp/experiments/semantic-coverage-map/README.md)
 
-[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=066347bd5d1f)](docs/recovery-progress-history/README.md)
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=e1ef84e26e95)](docs/recovery-progress-history/README.md)
 
 ### Этапы к цели
 
 | № | Этап | Критерий завершения | Состояние |
 | --- | --- | --- | --- |
 | 1 | Точный эталон | Смешанная сборка побайтово воспроизводит оригинальный EXE | Готово, проверяется на каждом checkpoint |
-| 2 | Полная карта | У каждого байта известны владелец и роль: функция, данные, метаданные, ресурс, выравнивание | В основном: Unknown на карте покрытия около 3,3% (атрибуция, не доказанное владение; 80% этих байт уже восстановлены) |
+| 2 | Полная карта | У каждого байта известны владелец и роль: функция, данные, метаданные, ресурс, выравнивание | Назначение уточняется для 3,09% EXE. Исходники уже покрывают 98,86% байтов этой области |
 | 3 | Библиотеки из исходников | Стандартный код (RTL/VCL, SynEdit, Indy, JPEG, zlib) собирается из эталонных или восстановленных исходников | В работе |
 | 4 | Игровой код на Pascal | Каждая игровая функция — доказанный побайтово Pascal или BASM-юнит, без машинного NASM-перевода и сохранённых байтов | В работе |
 | 5 | Данные из исходников | Строки, таблицы, RTTI, VMT, ресурсы и инициализация порождаются описаниями; `opaque.bin` исчезает | Начато |
@@ -49,7 +49,7 @@ Source-edit и engine runtime нового этапа pending; ограниче�
 Кандидаты для восстановления, включая пропуски старого индекса:
 `python tools/recovery.py catalog` — [рабочий индекс](decomp/experiments/native-index-expansion-20261116/README.md).
 
-[Точные счётчики и готовность модулей → PROGRESS.md](PROGRESS.md)
+[Стадии готовности модулей → PROGRESS.md](PROGRESS.md)
 
 ## Начать работу
 
