@@ -206,3 +206,6 @@ test_route.py): source_bytes 5596182.
 
 Волна 11 (2026-12-02, INTEG4): маршрут перезакреплён на 9855706e0 (`prepare.py --run-inventory`, затем `--check` и
 test_route.py): source_bytes 5596182.
+
+Волна 11 (2026-12-02, INTEG4): маршрут перезакреплён на 47e5ef6de (`prepare.py --run-inventory`, затем `--check` и
+test_route.py): source_bytes 5596182.
