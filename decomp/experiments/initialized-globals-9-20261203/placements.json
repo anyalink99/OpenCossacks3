@@ -1,0 +1,332 @@
+{
+ "data:AddDataModule@008f3190": {
+  "cell": 9384336,
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002760,
+   9420404,
+   null
+  ]
+ },
+ "data:ApplicationHandleException@008f31a0": {
+  "cell": 9384352,
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003128,
+   9421732,
+   null
+  ]
+ },
+ "data:ApplicationShowException@008f31a8": {
+  "cell": 9384360,
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003348,
+   9422668,
+   null
+  ]
+ },
+ "data:CLSID_AutoComplete@008f3544": {
+  "cell": 9385284,
+  "via": [
+   "cell",
+   "pascal-fast-vcl-109#9743f68a2f79",
+   "TCustomComboBoxEx.CreateWnd",
+   4686068,
+   9419452,
+   null
+  ]
+ },
+ "data:DefFace3DS@008f61a4": {
+  "cell": 9396644,
+  "via": [
+   "cell",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285540,
+   9420932,
+   null
+  ]
+ },
+ "data:DefKeyHeader3DS@008f61bc": {
+  "cell": 9396668,
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadKeyHeader",
+   4285632,
+   9421236,
+   null
+  ]
+ },
+ "data:DefPoint3DS@008f6190": {
+  "cell": 9396624,
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadPoint",
+   4285892,
+   9424056,
+   null
+  ]
+ },
+ "data:DefTextVert3DS@008f619c": {
+  "cell": 9396636,
+  "via": [
+   "cell",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285840,
+   9423780,
+   null
+  ]
+ },
+ "data:DefTrackHeader3DS@008f61ac": {
+  "cell": 9396652,
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadTrackHeader",
+   4285888,
+   9424052,
+   null
+  ]
+ },
+ "data:GServeFileProc@008f7854": {
+  "cell": 9402452,
+  "via": [
+   "cell",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "Initialization",
+   4320256,
+   9422096,
+   null
+  ]
+ },
+ "data:GStack@008f784c": {
+  "cell": 9402444,
+  "via": [
+   "cell",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdSocketHandle.CloseSocket",
+   4320504,
+   9423624,
+   null
+  ]
+ },
+ "data:HeapAllocFlags@008f2028": {
+  "cell": 9379880,
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMemoryStream.Realloc",
+   4339332,
+   9423248,
+   null
+  ]
+ },
+ "data:LaunchGravity@008f5cc8": {
+  "cell": 9395400,
+  "via": [
+   "cell",
+   "pascal-script-services-91#91af327bb688",
+   "LaunchAngle91",
+   4385672,
+   9419596,
+   null
+  ]
+ },
+ "data:NodeTags@008f61e4": {
+  "cell": 9396708,
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.AssignParentNames",
+   4285756,
+   9422600,
+   null
+  ]
+ },
+ "data:POLS_TYPE_BONE@008f6288": {
+  "cell": 9396872,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306472,
+   9423820,
+   null
+  ]
+ },
+ "data:POLS_TYPE_CURV@008f627c": {
+  "cell": 9396860,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306184,
+   9421228,
+   null
+  ]
+ },
+ "data:POLS_TYPE_FACE@008f6278": {
+  "cell": 9396856,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306536,
+   9424388,
+   null
+  ]
+ },
+ "data:POLS_TYPE_MBAL@008f6284": {
+  "cell": 9396868,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306240,
+   9421876,
+   null
+  ]
+ },
+ "data:POLS_TYPE_PTCH@008f6280": {
+  "cell": 9396864,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306368,
+   9423000,
+   null
+  ]
+ },
+ "data:PTAG_TYPE_PART@008f62a0": {
+  "cell": 9396896,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306152,
+   9421060,
+   null
+  ]
+ },
+ "data:PTAG_TYPE_SMGP@008f62a4": {
+  "cell": 9396900,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306420,
+   9423520,
+   null
+  ]
+ },
+ "data:PTAG_TYPE_SURF@008f629c": {
+  "cell": 9396892,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306224,
+   9421660,
+   null
+  ]
+ },
+ "data:RemoveDataModule@008f3198": {
+  "cell": 9384344,
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002776,
+   9420424,
+   null
+  ]
+ },
+ "data:VMAP_TYPE_MORF@008f6294": {
+  "cell": 9396884,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306488,
+   9423908,
+   null
+  ]
+ },
+ "data:VMAP_TYPE_SPOT@008f6298": {
+  "cell": 9396888,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306408,
+   9423404,
+   null
+  ]
+ },
+ "data:VMAP_TYPE_TXUV@008f6290": {
+  "cell": 9396880,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306512,
+   9424208,
+   null
+  ]
+ },
+ "data:VMAP_TYPE_WGHT@008f628c": {
+  "cell": 9396876,
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306132,
+   9420972,
+   null
+  ]
+ },
+ "data:VarToLStrProc@008f201c": {
+  "cell": 9379868,
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "FormatVarToStr",
+   4339440,
+   9424100,
+   null
+  ]
+ },
+ "data:VarToWStrProc@008f2020": {
+  "cell": 9379872,
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "WideFormatVarToStr",
+   4339272,
+   9422680,
+   null
+  ]
+ },
+ "data:vGLVectorFileObjectsAllocateMaterials@008f5c68": {
+  "cell": 9395304,
+  "via": [
+   "cell",
+   "pascal-3ds-import#0c8440641c60",
+   "TOSW3DSVectorFile.LoadFromStream",
+   4293648,
+   9420520,
+   null
+  ]
+ }
+}

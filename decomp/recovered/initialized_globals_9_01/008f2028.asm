@@ -1,0 +1,2 @@
+bits 32
+    db 0x02, 0x00, 0x8b, 0xc0 ; data.HeapAllocFlags@008f2028+0

@@ -1,0 +1,2 @@
+bits 32
+    db 0xcd, 0xcc, 0x1c, 0x41 ; data.LaunchGravity@008f5cc8+0

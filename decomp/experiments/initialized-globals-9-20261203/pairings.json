@@ -1,0 +1,776 @@
+{
+ "008f201c": {
+  "compiled": 4337688,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "VarToLStrProc",
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "FormatVarToStr",
+   4339440,
+   9424100,
+   null
+  ]
+ },
+ "008f2020": {
+  "compiled": 4337692,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "VarToWStrProc",
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "WideFormatVarToStr",
+   4339272,
+   9422680,
+   null
+  ]
+ },
+ "008f2028": {
+  "compiled": 4337700,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "HeapAllocFlags",
+  "via": [
+   "cell",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMemoryStream.Realloc",
+   4339332,
+   9423248,
+   null
+  ]
+ },
+ "008f3190": {
+  "compiled": 4998264,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "AddDataModule",
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002760,
+   9420404,
+   null
+  ]
+ },
+ "008f3198": {
+  "compiled": 4998272,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "RemoveDataModule",
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002776,
+   9420424,
+   null
+  ]
+ },
+ "008f31a0": {
+  "compiled": 4998280,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "ApplicationHandleException",
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003128,
+   9421732,
+   null
+  ]
+ },
+ "008f31a8": {
+  "compiled": 4998288,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "ApplicationShowException",
+  "via": [
+   "cell",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003348,
+   9422668,
+   null
+  ]
+ },
+ "008f3544": {
+  "compiled": 4683732,
+  "layer": "pascal-fast-vcl-109#9743f68a2f79",
+  "symbol": "CLSID_AutoComplete",
+  "via": [
+   "cell",
+   "pascal-fast-vcl-109#9743f68a2f79",
+   "TCustomComboBoxEx.CreateWnd",
+   4686068,
+   9419452,
+   null
+  ]
+ },
+ "008f4af4": {
+  "compiled": 4210864,
+  "layer": "pascal-game-template-bodies-HdrTone-20261126#0f2053caf240",
+  "symbol": "DefaultWhite",
+  "via": [
+   "cell",
+   "pascal-game-template-bodies-HdrTone-20261126#0f2053caf240",
+   "Create",
+   4210892,
+   9422536,
+   [
+    9422536,
+    4,
+    "InitializedGlobals.G008FC6C8",
+    "decomp/experiments/initialized-globals-20261130/proof.json"
+   ]
+  ]
+ },
+ "008f4b04": {
+  "compiled": 4305944,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "NullHmgVector",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TMTLFile.MaterialVectorProperty",
+   4306036,
+   9420032,
+   [
+    9420032,
+    4,
+    "InitializedGlobals.G008FBD00",
+    "decomp/experiments/initialized-globals-20261130/proof.json"
+   ]
+  ]
+ },
+ "008f5c68": {
+  "compiled": 4293564,
+  "layer": "pascal-3ds-import#0c8440641c60",
+  "symbol": "vGLVectorFileObjectsAllocateMaterials",
+  "via": [
+   "cell",
+   "pascal-3ds-import#0c8440641c60",
+   "TOSW3DSVectorFile.LoadFromStream",
+   4293648,
+   9420520,
+   null
+  ]
+ },
+ "008f5cc8": {
+  "compiled": 4383652,
+  "layer": "pascal-script-services-91#91af327bb688",
+  "symbol": "LaunchGravity",
+  "via": [
+   "cell",
+   "pascal-script-services-91#91af327bb688",
+   "LaunchAngle91",
+   4385672,
+   9419596,
+   null
+  ]
+ },
+ "008f6190": {
+  "compiled": 4285348,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "DefPoint3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadPoint",
+   4285892,
+   9424056,
+   null
+  ]
+ },
+ "008f619c": {
+  "compiled": 4285348,
+  "layer": "pascal-3ds-mesh#df1be8968d0b",
+  "symbol": "DefTextVert3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285840,
+   9423780,
+   null
+  ]
+ },
+ "008f61a4": {
+  "compiled": 4285356,
+  "layer": "pascal-3ds-mesh#df1be8968d0b",
+  "symbol": "DefFace3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285540,
+   9420932,
+   null
+  ]
+ },
+ "008f61ac": {
+  "compiled": 4285360,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "DefTrackHeader3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadTrackHeader",
+   4285888,
+   9424052,
+   null
+  ]
+ },
+ "008f61bc": {
+  "compiled": 4285376,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "DefKeyHeader3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadKeyHeader",
+   4285632,
+   9421236,
+   null
+  ]
+ },
+ "008f61d8": {
+  "compiled": 4285364,
+  "layer": "pascal-3ds-mesh#df1be8968d0b",
+  "symbol": "DefObjMat3DS",
+  "via": [
+   "cell",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285712,
+   9422480,
+   [
+    9422480,
+    4,
+    "InitializedGlobals.G008FC690",
+    "decomp/experiments/initialized-globals-20261130/proof.json"
+   ]
+  ]
+ },
+ "008f61e4": {
+  "compiled": 4285416,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "NodeTags",
+  "via": [
+   "cell",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.AssignParentNames",
+   4285756,
+   9422600,
+   null
+  ]
+ },
+ "008f6278": {
+  "compiled": 4305896,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "POLS_TYPE_FACE",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306536,
+   9424388,
+   null
+  ]
+ },
+ "008f627c": {
+  "compiled": 4305900,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "POLS_TYPE_CURV",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306184,
+   9421228,
+   null
+  ]
+ },
+ "008f6280": {
+  "compiled": 4305904,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "POLS_TYPE_PTCH",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306368,
+   9423000,
+   null
+  ]
+ },
+ "008f6284": {
+  "compiled": 4305908,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "POLS_TYPE_MBAL",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306240,
+   9421876,
+   null
+  ]
+ },
+ "008f6288": {
+  "compiled": 4305912,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "POLS_TYPE_BONE",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306472,
+   9423820,
+   null
+  ]
+ },
+ "008f628c": {
+  "compiled": 4305916,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "VMAP_TYPE_WGHT",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306132,
+   9420972,
+   null
+  ]
+ },
+ "008f6290": {
+  "compiled": 4305920,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "VMAP_TYPE_TXUV",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306512,
+   9424208,
+   null
+  ]
+ },
+ "008f6294": {
+  "compiled": 4305924,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "VMAP_TYPE_MORF",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306488,
+   9423908,
+   null
+  ]
+ },
+ "008f6298": {
+  "compiled": 4305928,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "VMAP_TYPE_SPOT",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306408,
+   9423404,
+   null
+  ]
+ },
+ "008f629c": {
+  "compiled": 4305932,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "PTAG_TYPE_SURF",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306224,
+   9421660,
+   null
+  ]
+ },
+ "008f62a0": {
+  "compiled": 4305936,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "PTAG_TYPE_PART",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306152,
+   9421060,
+   null
+  ]
+ },
+ "008f62a4": {
+  "compiled": 4305940,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "PTAG_TYPE_SMGP",
+  "via": [
+   "cell",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306420,
+   9423520,
+   null
+  ]
+ },
+ "008f784c": {
+  "compiled": 4319512,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "GStack",
+  "via": [
+   "cell",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdSocketHandle.CloseSocket",
+   4320504,
+   9423624,
+   null
+  ]
+ },
+ "008f7854": {
+  "compiled": 4319520,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "GServeFileProc",
+  "via": [
+   "cell",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "Initialization",
+   4320256,
+   9422096,
+   null
+  ]
+ },
+ "008fbabc": {
+  "compiled": 4686068,
+  "layer": "pascal-fast-vcl-109#9743f68a2f79",
+  "symbol": "import_CLSID_AutoComplete",
+  "via": [
+   "self",
+   "pascal-fast-vcl-109#9743f68a2f79",
+   "TCustomComboBoxEx.CreateWnd",
+   4686068
+  ]
+ },
+ "008fbb4c": {
+  "compiled": 4385672,
+  "layer": "pascal-script-services-91#91af327bb688",
+  "symbol": "import_LaunchGravity",
+  "via": [
+   "self",
+   "pascal-script-services-91#91af327bb688",
+   "LaunchAngle91",
+   4385672
+  ]
+ },
+ "008fbe74": {
+  "compiled": 5002760,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "import_AddDataModule",
+  "via": [
+   "self",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002760
+  ]
+ },
+ "008fbe88": {
+  "compiled": 5002776,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "import_RemoveDataModule",
+  "via": [
+   "self",
+   "pascal-vcl-142#f97902be3489",
+   "TScreen.Destroy",
+   5002776
+  ]
+ },
+ "008fbee8": {
+  "compiled": 4293648,
+  "layer": "pascal-3ds-import#0c8440641c60",
+  "symbol": "import_vGLVectorFileObjectsAllocateMaterials",
+  "via": [
+   "self",
+   "pascal-3ds-import#0c8440641c60",
+   "TOSW3DSVectorFile.LoadFromStream",
+   4293648
+  ]
+ },
+ "008fc084": {
+  "compiled": 4285540,
+  "layer": "pascal-3ds-mesh#df1be8968d0b",
+  "symbol": "import_DefFace3DS",
+  "via": [
+   "self",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285540
+  ]
+ },
+ "008fc0ac": {
+  "compiled": 4306132,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_VMAP_TYPE_WGHT",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306132
+  ]
+ },
+ "008fc104": {
+  "compiled": 4306152,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_PTAG_TYPE_PART",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306152
+  ]
+ },
+ "008fc1ac": {
+  "compiled": 4306184,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_POLS_TYPE_CURV",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306184
+  ]
+ },
+ "008fc1b4": {
+  "compiled": 4285632,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "import_DefKeyHeader3DS",
+  "via": [
+   "self",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadKeyHeader",
+   4285632
+  ]
+ },
+ "008fc35c": {
+  "compiled": 4306224,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_PTAG_TYPE_SURF",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306224
+  ]
+ },
+ "008fc3a4": {
+  "compiled": 5003128,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "import_ApplicationHandleException",
+  "via": [
+   "self",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003128
+  ]
+ },
+ "008fc434": {
+  "compiled": 4306240,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_POLS_TYPE_MBAL",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306240
+  ]
+ },
+ "008fc510": {
+  "compiled": 4320256,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "import_GServeFileProc",
+  "via": [
+   "self",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "Initialization",
+   4320256
+  ]
+ },
+ "008fc708": {
+  "compiled": 4285756,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "import_NodeTags",
+  "via": [
+   "self",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.AssignParentNames",
+   4285756
+  ]
+ },
+ "008fc74c": {
+  "compiled": 5003348,
+  "layer": "pascal-vcl-142#f97902be3489",
+  "symbol": "import_ApplicationShowException",
+  "via": [
+   "self",
+   "pascal-vcl-142#f97902be3489",
+   "TApplication.Destroy",
+   5003348
+  ]
+ },
+ "008fc758": {
+  "compiled": 4339272,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "import_VarToWStrProc",
+  "via": [
+   "self",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "WideFormatVarToStr",
+   4339272
+  ]
+ },
+ "008fc898": {
+  "compiled": 4306368,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_POLS_TYPE_PTCH",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306368
+  ]
+ },
+ "008fc990": {
+  "compiled": 4339332,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "import_HeapAllocFlags",
+  "via": [
+   "self",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "TMemoryStream.Realloc",
+   4339332
+  ]
+ },
+ "008fca2c": {
+  "compiled": 4306408,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_VMAP_TYPE_SPOT",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306408
+  ]
+ },
+ "008fcaa0": {
+  "compiled": 4306420,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_PTAG_TYPE_SMGP",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306420
+  ]
+ },
+ "008fcb08": {
+  "compiled": 4320504,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_GStack",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdSocketHandle.CloseSocket",
+   4320504
+  ]
+ },
+ "008fcba4": {
+  "compiled": 4285840,
+  "layer": "pascal-3ds-mesh#df1be8968d0b",
+  "symbol": "import_DefTextVert3DS",
+  "via": [
+   "self",
+   "pascal-3ds-mesh#df1be8968d0b",
+   "InitMeshObjField",
+   4285840
+  ]
+ },
+ "008fcbcc": {
+  "compiled": 4306472,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_POLS_TYPE_BONE",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306472
+  ]
+ },
+ "008fcc24": {
+  "compiled": 4306488,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_VMAP_TYPE_MORF",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306488
+  ]
+ },
+ "008fccb4": {
+  "compiled": 4285888,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "import_DefTrackHeader3DS",
+  "via": [
+   "self",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadTrackHeader",
+   4285888
+  ]
+ },
+ "008fccb8": {
+  "compiled": 4285892,
+  "layer": "pascal-3ds-support#78a4422b4942",
+  "symbol": "import_DefPoint3DS",
+  "via": [
+   "self",
+   "pascal-3ds-support#78a4422b4942",
+   "TFile3DS.ReadPoint",
+   4285892
+  ]
+ },
+ "008fcce4": {
+  "compiled": 4339440,
+  "layer": "pascal-fast-rtl-123#52cbff89004f",
+  "symbol": "import_VarToLStrProc",
+  "via": [
+   "self",
+   "pascal-fast-rtl-123#52cbff89004f",
+   "FormatVarToStr",
+   4339440
+  ]
+ },
+ "008fcd50": {
+  "compiled": 4306512,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_VMAP_TYPE_TXUV",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddVMap",
+   4306512
+  ]
+ },
+ "008fce04": {
+  "compiled": 4306536,
+  "layer": "pascal-lwo-model#cfb31aea1dce",
+  "symbol": "import_POLS_TYPE_FACE",
+  "via": [
+   "self",
+   "pascal-lwo-model#cfb31aea1dce",
+   "TLWOVectorFile.AddPols",
+   4306536
+  ]
+ }
+}
