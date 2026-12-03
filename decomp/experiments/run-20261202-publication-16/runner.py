@@ -14,13 +14,23 @@ context), the pinned image comparison and the ledger. Route 13's transport compi
 transport. revise() and the refusal of `source_extension` layers are route 14's, revise() through source revision v2 (v1 + chained
 revisions inside the transition, owner decision 2026-12-03; tools/recovery_source_revision_v2.py). `--with-map` builds the coverage map
 through map.py; the owner's order is a separate, timed `map.py` run instead.
+
+Chained revisions (v2): the fresh verifier of an appended revision layer that a later revision of this transition chains
+on was frozen before that later revision took its row. Like check_data.py's frozen layer checks it runs, unchanged, on
+decomp/recovered/project.json replaced by the pre-revision view of tools/recovery_source_revision_history_v2.py (record
+checked first; revisions[first:] undone, first = the first recorded revision retiring a row from that layer) and
+restored byte for byte afterwards. Every other verifier runs on the current manifest; the later revision layer's own
+verifier checks the current rows.
 """
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import uuid
 
 
@@ -51,6 +61,8 @@ if str(ROOT / "tools") not in sys.path:
 import recovery_dcu_retirement as dcu_v1  # noqa: E402
 import recovery_dcu_retirement_v2 as dcu_v2  # noqa: E402
 import recovery_source_revision_v2 as source_revision  # noqa: E402  (v2: v1 + chained revisions in one transition)
+import recovery_source_revision_history_v2 as history  # noqa: E402
+import project_manifest  # noqa: E402
 from recovery_preflight import installed_labels  # noqa: E402
 dcu_v1.normalize_previous = dcu_v2.normalize_previous
 ninth = load("ninth_route", HERE.parent / "run-20261127-publication-9/runner.py")
@@ -102,6 +114,40 @@ def metadata(old, new, old_ledger, ledger):
 
 
 base.process.p.metadata = metadata
+PROJECT = ROOT / "decomp/recovered/project.json"
+
+
+def chained_views(old, new, record, fresh):
+    """{fresh verifier: first recorded revision to undo} for every appended revision layer a later revision of this
+    transition chains on (source revision v2 links of BASE -> HEAD). The layer's verifier is the fresh verifier of the
+    experiment of the same name; a chained layer without one, or a link the record lacks, is refused."""
+    chained = {new["pascal_layers"][earlier]["module"] for _, earlier, _ in source_revision.links(old, new)}
+    cuts = {}
+    for index, item in enumerate(record["revisions"]):
+        for entry in item["retired"]:
+            if entry["module"] in chained:
+                cuts.setdefault(entry["module"], index)
+    common.require(set(cuts) == chained, "Chained revision missing from the record")
+    named = {Path(verifier).parent.name: verifier for verifier in fresh}
+    common.require(chained <= set(named), "Chained revision layer without its fresh verifier")
+    return {named[module]: first for module, first in cuts.items()}
+
+
+@contextlib.contextmanager
+def revision_view(current, record, first):
+    """project.json replaced by `current` with revisions[first:] undone; restored byte for byte afterwards."""
+    original = PROJECT.read_bytes()
+    view = history.pre_revision_manifest(current, record, first)
+    with tempfile.TemporaryDirectory(dir=ROOT / ".local", prefix="route16-revision-view-") as work:
+        saved = Path(work) / "complete.json"
+        os.replace(PROJECT, saved)
+        try:
+            with PROJECT.open("w", encoding="utf-8", newline="\n") as stream:
+                json.dump(view, stream, separators=(",", ":"), ensure_ascii=False)
+            yield view
+        finally:
+            os.replace(saved, PROJECT)
+    common.require(PROJECT.read_bytes() == original, "project.json was not restored")
 
 
 def execute(head, cache, nonce, with_map=False):
@@ -118,7 +164,11 @@ def execute(head, cache, nonce, with_map=False):
             "Historical verifier assignment changed")
     fresh = sorted({verifiers[name] for name in set(verifiers) - set(prior["experiment_verifiers"])})
     require(len(fresh) == batch["fresh_verifiers"], "Fresh proof assignments differ from the batch")
-    total = len(fresh) + len(batch["data_checks"]) + (6 if with_map else 5)
+    current = json.loads(PROJECT.read_bytes())
+    record = history.load_record(lambda path: (ROOT / path).read_bytes())
+    history.check_record(lambda path: (ROOT / path).read_bytes(), current, record)
+    views = chained_views(project_manifest.load_git(ROOT, BASE), current, record, fresh)
+    total =len(fresh) + len(batch["data_checks"]) + (6 if with_map else 5)
     completed = 0
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -137,7 +187,11 @@ def execute(head, cache, nonce, with_map=False):
 
     step("audit", common.SCRIPT, "audit", "--stage", HERE.name, "--previous", BASE, "--head", head)
     for verifier in fresh:
-        step("proof/" + Path(verifier).parent.name, TRANSPORT, verifier)
+        if verifier in views:
+            with revision_view(current, record, views[verifier]):
+                step("proof/" + Path(verifier).parent.name, TRANSPORT, verifier)
+        else:
+            step("proof/" + Path(verifier).parent.name, TRANSPORT, verifier)
     for verifier in batch["data_checks"]:
         transport = [TRANSPORT] if verifier in batch["dcc_checks"] else []
         step("data/" + Path(verifier).parent.name, *transport, verifier)
@@ -168,6 +222,7 @@ def execute(head, cache, nonce, with_map=False):
     require(changes <= {"decomp/recovered/build/report.json"}, "Unexpected working tree changes")
     result = dict(head=head, base=BASE, nonce=nonce, image_bytes=len(image), sha256=common.BASELINE,
                   source_bytes=batch["source_bytes"], coverage_map=bool(census), verifiers=fresh,
+                  revision_views={v: len(record["revisions"]) - first for v, first in sorted(views.items())},
                   transport=TRANSPORT, build=BUILD, data_checks=batch["data_checks"])
     (OUTPUT / "receipt.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     completed += 1

@@ -343,6 +343,74 @@ class RevisionTransitionTests(unittest.TestCase):
             route.revise(self.old, new, self.old_ledger, self.ledger)
 
 
+class ChainedVerifierViewTests(unittest.TestCase):
+    """A fresh verifier of an appended revision layer a later revision chains on runs on its pre-revision view."""
+
+    def setUp(self):
+        a, x, keep = row(0x500000, 40), row(0x500100, 20), row(0x500200, 8)
+        self.old = dict(pascal={'functions': []}, pascal_layers=[
+            dict(origin='recovered_pascal', module='round-1', functions=[a, x, keep])], chunks=[])
+        first = dict(origin='recovered_pascal', module='revision-1', functions=[dict(x, unit='GB_X')],
+                     source_revision=dict(schema=1, retires=[dict(module='round-1', va=0x500000),
+                                                             dict(module='round-1', va=0x500100)]))
+        second = dict(origin='recovered_pascal', module='revision-2', functions=[dict(a, unit='GB_A')],
+                      source_revision=dict(schema=1, retires=[dict(module='revision-1', va=0x500000)]))
+        self.new = dict(self.old, pascal_layers=[dict(self.old['pascal_layers'][0], functions=[keep]), first, second])
+        self.record = dict(revisions=[
+            dict(layer='revision-1', retired=[dict(module='round-1', va=0x500000), dict(module='round-1', va=0x500100)]),
+            dict(layer='revision-2', retired=[dict(module='revision-1', va=0x500000)])])
+        self.fresh = ['decomp/experiments/revision-1/verify.py', 'decomp/experiments/revision-2/verify.py']
+
+    def test_chained_layer_verifier_gets_its_cut(self):
+        self.assertEqual(route.chained_views(self.old, self.new, self.record, self.fresh),
+                         {'decomp/experiments/revision-1/verify.py': 1})
+
+    def test_no_chain_no_view(self):
+        new = dict(self.new, pascal_layers=self.new['pascal_layers'][:2])
+        new['pascal_layers'][1] = dict(new['pascal_layers'][1], functions=[row(0x500000, 40), row(0x500100, 20)])
+        self.assertEqual(route.chained_views(self.old, new, self.record, self.fresh), {})
+
+    def test_chained_layer_without_fresh_verifier_is_refused(self):
+        with self.assertRaises(ValueError):
+            route.chained_views(self.old, self.new, self.record, self.fresh[1:])
+
+    def test_unrecorded_link_is_refused(self):
+        record = dict(revisions=self.record['revisions'][:1])
+        with self.assertRaises(ValueError):
+            route.chained_views(self.old, self.new, record, self.fresh)
+
+    def test_view_is_restored_byte_for_byte(self):
+        from unittest import mock
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=ROOT / '.local', prefix='route16-test-') as work:
+            project = Path(work) / 'project.json'
+            project.write_bytes(b'{"original": 1}\n')
+            with mock.patch.object(route, 'PROJECT', project), \
+                    mock.patch.object(route.history, 'pre_revision_manifest', lambda current, record, first: {'cut': first}):
+                with route.revision_view({}, {}, 7):
+                    self.assertEqual(json.loads(project.read_bytes()), {'cut': 7})
+                with self.assertRaises(RuntimeError):
+                    with route.revision_view({}, {}, 3):
+                        raise RuntimeError('verifier failed')
+            self.assertEqual(project.read_bytes(), b'{"original": 1}\n')
+
+    def test_head_chain(self):
+        read = lambda path: (ROOT / path).read_bytes()
+        current = json.loads(read('decomp/recovered/project.json'))
+        record = route.history.load_record(read)
+        ledger, prior = json.loads(read('recovery/accepted.json')), json.loads(prepare.show(PUBLICATION15, prepare.LEDGER))
+        verifiers = ledger['experiment_verifiers']
+        fresh = sorted({verifiers[n] for n in set(verifiers) - set(prior['experiment_verifiers'])})
+        views = route.chained_views(route.project_manifest.load_git(ROOT, route.BASE), current, record, fresh)
+        name = 'decomp/experiments/game-template-bodies-XDScriptSteamAPP-20261202/verify.py'
+        self.assertEqual(list(views), [name])
+        view = route.history.pre_revision_manifest(current, record, views[name])
+        layer, = [q for q in view['pascal_layers'] if q.get('module') == 'game-template-bodies-XDScriptSteamAPP-20261202']
+        self.assertEqual(sorted(q['va'] for q in layer['functions']), [0x70444C, 0x705024])
+        self.assertNotIn('game-template-bodies-XDScriptSteamAPPProgress-20261202',
+                         [q.get('module') for q in view['pascal_layers']])
+
+
 class EntryTests(unittest.TestCase):
     def test_build_entry(self):
         self.assertEqual(build.build13.HERE, HERE)
