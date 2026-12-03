@@ -1,0 +1,338 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesOSWAtmosphere.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "02ece2db7d0ee859ca1e990f3444dd279b44d72b6e0e1edd70a2ed8922cb9259",
+      "file_offset": 4190032,
+      "indexed_bytes": 200,
+      "instructions": 58,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fcdd318dfad3c2bc8a4f08fe2a6fa842957ee522aed19a98963ad421870e4cc4",
+        "compiled_va": 4268300,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          6,
+          2,
+          6,
+          1,
+          1,
+          6,
+          5,
+          6,
+          5,
+          3,
+          6,
+          1,
+          1,
+          6,
+          5,
+          6,
+          5,
+          3,
+          6,
+          2,
+          5,
+          1,
+          2,
+          5,
+          6,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          6,
+          1,
+          2,
+          3,
+          5,
+          6,
+          6,
+          1,
+          2,
+          3,
+          5,
+          6,
+          2,
+          5,
+          2,
+          5,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "02ece2db7d0ee859ca1e990f3444dd279b44d72b6e0e1edd70a2ed8922cb9259",
+        "native_va": 8387408,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268474,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a1000000",
+            "native_target": 8387582,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "48e57f00",
+            "native_target": 8381768,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212592,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d371c0ff",
+            "native_target": 4222288,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "48e57f00",
+            "native_target": 8381768,
+            "offset": 69,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212592,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b271c0ff",
+            "native_target": 4222288,
+            "offset": 74,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212156,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ce6fc0ff",
+            "native_target": 4221820,
+            "offset": 90,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212156,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b96fc0ff",
+            "native_target": 4221820,
+            "offset": 111,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268292,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8e6acaff",
+            "native_target": 4875868,
+            "offset": 122,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204088,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9d32c0ff",
+            "native_target": 4206204,
+            "offset": 139,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204088,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8632c0ff",
+            "native_target": 4206204,
+            "offset": 162,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268496,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 8387604,
+            "offset": 173,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "20fc7f00",
+            "native_target": 8387616,
+            "offset": 175,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268152,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "80e47f00",
+            "native_target": 8381568,
+            "offset": 182,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4234412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c511c1ff",
+            "native_target": 4263380,
+            "offset": 187,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207464,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4051c0ff",
+            "native_target": 4214100,
+            "offset": 192,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 200
+      },
+      "map_symbol": "OSWAtmosphere.TOSWCustomAtmosphere.SetSlices",
+      "name": "SetSlices",
+      "size": 200,
+      "unit": "OSWAtmosphere",
+      "va": 8387408
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-OSWAtmosphere-20261203",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesOSWAtmosphere.dll",
+  "source_directory": "pascal-game-template-bodies-OSWAtmosphere-20261203",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-100-20261123",
+        "va": 8387408
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/GameTemplateBodiesOSWAtmosphere.dpr",
+      "sha256": "1d58de18a43b405bbf3fb01beca48337e8613e2564c9c67f7c893e67c3054b6d"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWAtmosphere.pas",
+      "sha256": "8064ec9d7b5c99f41f66bdff7a12be70b9946688de478a169a50758bcde7594f"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWMisc.pas",
+      "sha256": "03cbc45bb178ebf5a94ca7ba0632557c910d5c67e3670c2682527ac983356c30"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWScene.pas",
+      "sha256": "eb512b3d000446b2038bcf0a43c2d3c0d3a592c44bab2718ed418abbbe82c4ef"
+    },
+    {
+      "path": "pascal-game-template-bodies-OSWAtmosphere-20261203/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    }
+  ]
+}
