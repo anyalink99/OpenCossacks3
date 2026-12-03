@@ -65,15 +65,6 @@ type
 
   TTexPointQuad = array[0..3] of TTexPoint;
 
-  TCacheCell = record
-    Position: TAffineVector;
-    Color: TVector;
-    TexPoint: TTexPoint;
-    Normal: TAffineVector;
-  end;
-
-  TCacheCellsLine = array of TCacheCell;
-
   TMultMaterialVertexData = record
     Position: TVector;
     Color: TVector;
@@ -98,6 +89,15 @@ type
   end;
 
   TMultMaterialGroupDataArray = array of TMultMaterialGroupData;
+
+  TCacheCell = record
+    Position: TAffineVector;
+    Color: TVector;
+    TexPoint: TTexPoint;
+    Normal: TAffineVector;
+  end;
+
+  TCacheCellsLine = array of TCacheCell;
 
   TFaceDescription = record
     Material: Integer;
@@ -176,6 +176,7 @@ type
   end;
 
   TXHeightField = class(TOSWBaseSceneObject)
+  private
     FData: TObject;                               { A0 }
     FTerrainSetLibrary: TObject;                  { A4 }
     FLinkA8: TObject;                             { A8 }
@@ -218,6 +219,7 @@ type
     FSingle188: Single;                           { 188 }
     FBoundsMin: TAffineVector;                    { 18C }
     FBoundsMax: TAffineVector;                    { 198 }
+  public
     procedure dep_008127D8;
     procedure dep_008185F0;
     destructor Destroy; override;

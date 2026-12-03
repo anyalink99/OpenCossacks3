@@ -4,7 +4,9 @@ Source revision v1 of two template bodies whose classes declare the anonymous Ty
 TXHeightField.Destroy (0x812A54, game-template-bodies-185-20261123) and TXHeightFieldCacheInfo.Destroy (0x81A978,
 game-template-bodies-96-20261123) in the real unit XHeightField, with the real class names, parents and complete
 field layouts of the unit's first four classes TXHeightFieldCacheInfo, TXHeightFieldFaceGroup, TXHeightFieldSector
-and TXHeightField. The builder is the XPattern revision's (round 162's), unchanged except for the names below.
+and TXHeightField. The builder is round 185's (the later of the two rounds; its TypeInfo identities are
+d7_typeinfo_objects_v2, which compares the class TypeInfo of the sector array's element), unchanged except for the
+names below.
 
 Each unit holds one `sub_<VA>` body (a plain routine, or a method of a borrowed class
 view whose fields sit at the native offsets) plus `dep_<VA>` stubs that stand for native
@@ -32,8 +34,9 @@ from graph_link import code_symbols
 import d7_frames_bounds_v2 as frames
 import d7_large_bounds as LARGE
 import d7_cmc_bounds as CMC
+import d7_btr_bounds as BTR
 import d7_literal_objects
-import d7_typeinfo_objects
+import d7_typeinfo_objects_v2 as d7_typeinfo_objects
 UNIT = 'pascal-game-template-bodies-XHeightField-20261203'
 MODULE = 'game-template-bodies-XHeightField-20261203'
 ENTRY, IMAGE = 'GameTemplateBodiesXHeightField.dpr', 'GameTemplateBodiesXHeightField.dll'
@@ -82,7 +85,7 @@ def bounded(pe, at, upper, handler):
                     raise
             code, shape = BTR.bounded(pe, at, upper, handler)
             return code, shape, BTR.PROFILE
-        if not any(k in str(error) for k in ('segment', 'seh', 'frame', 'unreachable')):
+        if not any(k in str(error) for k in ('segment', 'seh', 'frame', 'unreachable', 'indirect_jump_or_call', 'unique_unlink')):
             raise
     code, _, shape = frames.bounded(pe, at, upper, (handler,))
     return code, shape, frames.PROFILE
@@ -252,6 +255,8 @@ def handler_tail(n, va, entry_end, end, index):
         assert any(i.mnemonic == 'push' and i.op_str == hex(cont) for i in entry), 'tail continuation not pushed by the entry'
         assert ins[-1].mnemonic == 'ret', 'tail ret'
         for i in ins[2:]:
+            if i.mnemonic == 'call' and i.op_str.startswith('dword ptr [e') and '*' not in i.op_str and 'fs:' not in i.op_str:
+                continue  # dynamic call through a register (virtual method): returns to its successor
             if i.mnemonic.startswith('j') or i.mnemonic == 'call':
                 assert i.op_str.startswith('0x'), 'tail indirect transfer'
                 t = int(i.op_str, 16)
@@ -317,6 +322,7 @@ def run():
     for q in entries:
         if names.setdefault(q['symbol'], q['address']) != q['address']:
             ambiguous.add(q['symbol'])  # stock overloads (e.g. SysUtils.IntToStr linked by Variants)
+    overloaded = {k: sorted({q['address'] for q in entries if q['symbol'] == k}) for k in ambiguous}
     for k in ambiguous:
         names.pop(k)
     handler = names['System.@HandleFinally']
@@ -339,6 +345,21 @@ def run():
     targets = {k: v for k, v in targets.items() if k in names}
     for k, v in targets.items():
         assert bindings.setdefault(names[k], v) == v, k
+    import overloads
+    stock = ('SysUtils.', 'Classes.', 'Windows.', 'Math.', 'Variants.', 'Graphics.', 'Controls.', 'Forms.', 'StdCtrls.')
+    for q in entries:
+        s = q['symbol']
+        if q['segment'] == 1 and s.startswith(stock) and s in names:
+            vas = ids.get(s.casefold(), set())
+            if len(vas) == 1:
+                bindings.setdefault(q['address'], next(iter(vas)))
+                runtime[s] = next(iter(vas))  # a declared native dependency, like the System helpers
+    for k, v in read('targets.json')['targets'].items():
+        if k in overloaded:
+            hit = overloads.pick(c, n, entries, overloaded[k], v)
+            assert hit is not None, ('overload not resolved by body', k, [hex(a) for a in overloaded[k]], hex(v))
+            assert bindings.setdefault(hit, v) == v, k
+            runtime[k] = v
     rows = []
     crel, nrel = set(relocation_types(c)), set(relocation_types(n))
     literals, counters, cells, floats, vmts, typeinfos, tconsts, objects, tiobjects = {}, {}, {}, {}, {}, {}, {}, {}, {}
