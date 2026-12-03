@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    initialized_globals_10_20261203 = 'initialized-globals-10-20261203'
+    if any(r['source'].startswith('initialized_globals_10_01/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(initialized_globals_10_20261203, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed initialized-globals-10 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield initialized_globals_10_20261203, adapter
+        return
     owned_field_relocations_9_20261203 = 'owned-field-relocations-9-20261203'
     if any(r['source'].startswith('owned_field_relocations_01j/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(owned_field_relocations_9_20261203, read)
