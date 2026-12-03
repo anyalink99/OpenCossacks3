@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 28,
+ "recorded_revisions": 29,
  "groups": [
   {
    "first_revision": 7,
@@ -140,6 +140,19 @@
    "adapters": [
     "class-metadata-witness-9-20261203",
     "owned-field-relocations-9-20261203"
+   ]
+  },
+  {
+   "first_revision": 28,
+   "first_layer": "game-template-bodies-XHeightField-20261203",
+   "basis": "registered in the inventory chain after the XPattern source revision of 2026-12-03 and before the XHeightField source revision of 2026-12-03 (DATA7 initialized globals 9/10, literal pools 4 and DVCLAL resource, compiled TypeInfo tails 21, class metadata witness 10)",
+   "adapters": [
+    "class-metadata-witness-10-20261203",
+    "compiled-literal-pools-4-20261203",
+    "compiled-typeinfo-tails-21-20261203",
+    "dvclal-resource-20261203",
+    "initialized-globals-10-20261203",
+    "initialized-globals-9-20261203"
    ]
   }
  ]
