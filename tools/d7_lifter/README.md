@@ -47,6 +47,7 @@ need their own round) and prepare the HEAD with `tools/checkpoint_prepare.py` fi
 | `probe.py` | Discovery prover. It compiles all units into one probe library and runs the strict `prove_body` on each. `DBG=KEY,...` dumps compiled and native disassembly, and `PRECHECK_ONLY=1` only compiles. |
 | `classify.py` | Groups `DBG` dumps by their first differing instruction. |
 | `drive.py`, `pack.py`, `finalize.sh` | Batch driver, round packager and the claim/build/ledger/commit sequence. |
+| `pack_v2.py` | `pack.py` (v1, SHA-pinned, unchanged) whose `DCU_RETIRE=1` round may retire the last rows of a stock DCU layer (owner decision 2026-12-03). The emptied layer keeps its manifest slot without rows; the generated `verify.py` checks that. Otherwise it packs exactly as v1. Tests: `test_pack_v2.py`. |
 
 `gen_br.Lifter` also handles, for every lifter built on it:
 - **esp locals** (`ESPLOC=1`): frameless routines that reserve locals with `push ecx` or
