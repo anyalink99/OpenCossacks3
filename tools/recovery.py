@@ -24,8 +24,14 @@ def ledger(root,experiments=(),check=False,verifiers=()):
             try:source=candidate.relative_to(root).as_posix()
             except ValueError:pass  # Frozen historical labels remain evidence, not executable paths.
         item['ranges']+=row['proved_ranges'];item['indexed_ranges']+=row['indexed_ranges'];item['proof_sources'].append(source)
+    # source absorption v1 (wave 13, tools/recovery_source_absorption.py): an accepted fragment row that a later fresh proof of
+    # its whole routine contains is retired into that routine's entry (union of ranges: no double credit)
+    import recovery_source_absorption
+    folded=recovery_source_absorption.fold(functions,json.loads((root/'decomp/recovered/project.json').read_bytes()))
     for item in functions.values():
         item['ranges']=union(item['ranges']);item['indexed_ranges']=union(item['indexed_ranges']);item['proof_sources']=sorted(set(item['proof_sources']))
+    if folded:  # the folded VAs are no longer bodies of their own
+        result['source']=dict(result['source'],unique_bodies=len(functions),unique_indexed_bodies=sum(1 for f in functions.values()if f['indexed_ranges']))
     value={'schema':1,'binary_sha256':'1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040',
            'index_sha256':result['index_sha256'],'denominator':result['denominator'],'source':result['source'],
            'experiments':experiments,'functions':[functions[k]for k in sorted(functions)],

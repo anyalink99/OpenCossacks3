@@ -21,6 +21,15 @@ import d7_index_split as S
 out=[]
 for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.values():
     lo,hi=g['va'],g['va']+g['size']
+    inner=sorted(r for f2 in acc.values() if f2['va']!=lo for r in f2['ranges'] if lo<r[0] and r[1]<=hi) if os.path.exists('$E/absorbs.json') else []
+    if inner:
+        # source absorption v1 (wave 13): the absorbed accepted intervals stay their entries' until the ledger folds them;
+        # only the bytes of the row around them are claimed
+        cur=lo
+        for a_,b_ in inner+[[hi,hi]]:
+            if a_>cur: out.append('--range %X:%X'%(cur,a_))
+            cur=max(cur,b_)
+        continue
     a=acc.get(lo)
     if a and len(a['ranges'])==1 and a['ranges'][0][0]==lo and lo<a['ranges'][0][1]<hi:
         # source extension v1 (RULES4): the accepted interval stays its entry's; only the new bytes are claimed
