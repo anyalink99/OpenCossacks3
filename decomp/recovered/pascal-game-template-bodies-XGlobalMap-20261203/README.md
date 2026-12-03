@@ -25,9 +25,11 @@ followed by its persistent object list, and then the generator:
 | 18 | TXBridgeInfoList | TPersistentObjectList | 0x1C | VMT 0x7187E8 | game RTTI |
 | 19 | TXGlobalMapGenerator | TObject | 0x1B4 | VMT 0x718B50 | game RTTI (107 published properties), Create 0x71A0C8 |
 
-"Editor" is Real Warfare's editor.exe (a sibling build of the same engine; its XGlobalMap has the same generator,
-InitTable and anonymous type names); "dropped" means that the game's linker removed the class because no game routine
-uses it. The compiler numbers the unit's anonymous types as the game image does: the classes `.1`..`.18`, the
+"Editor" addresses are those of Real Warfare's editor.exe (a sibling product of the same engine). The Cossacks 3
+editor (GOG editor.exe, SHA-256 6501a96b...2228, another build than the game) links the same eighteen classes in the
+same order with the same sizes, InitTables and XML loaders (VMTs 0x87232C..0x872DE0, item code 0x874400..0x875400), and
+its TXGlobalMapGenerator equals the game's (107 published properties, InitTable, `.20`..`.37`). "Dropped" means that the
+game's linker removed the class because no game routine uses it. The compiler numbers the unit's anonymous types as the game image does: the classes `.1`..`.18`, the
 generator `.19`, its dynamic-array fields `.20`..`.37` (0x71887C..0x718AE0, inner level first).
 
 This layer installs one routine, `TXGlobalMapGenerator.Create` (0x71A0C8, 1410 B, from round 117): it clears the

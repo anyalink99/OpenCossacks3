@@ -13,12 +13,16 @@ compiled-typeinfo-tails batch then owns them. Round 117 compiled the records und
 
 Ordinals: one per class declaration. The game image links six classes of the unit (VMTs 0x7183E0..0x7187E8); the
 other twelve are dropped by the game's linker because no game routine uses them. Their names, order, parents,
-instance sizes and managed fields come from the same unit in Real Warfare's editor.exe, a sibling build of the same
-engine (RTTI unit XGlobalMap, VMTs 0x7CF6F4..0x7D01A8, TXGlobalMapGenerator 0x7D0510 with the same 107 published
-properties, the same InitTable and the same anonymous names `.20`..`.37`); their fields come from that build's item
-constructors and XML loaders (0x7D17E0..0x7D2C1C). The editor's binary is evidence for the declarations only: no byte
-of it enters this layer or any output, and the compiled body equals the Cossacks 3 bytes (fresh compile, full proof).
-The use of a sibling build's RTTI as declaration evidence is owner question Q-ANONE-1 (wave 12).
+instance sizes and managed fields come from the same unit in the Cossacks 3 editor (editor.exe of a GOG installation,
+7,727,616 B, SHA-256 6501a96b41536dcdb3489ba977bac18c0113093dd3f38404f4a12622a82f2228, FileVersion 2.0.0.2843; another
+build than the editor 1ff4020c... of the editor-published-schema experiments): RTTI unit XGlobalMap, the eighteen VMTs
+0x87232C..0x872DE0 in this order, TXGlobalMapGenerator 0x873148 with the same 107 published properties, the same
+InitTable and the same anonymous records `.20`..`.37` (0x872E78..0x8730DC) as the game; their fields come from that
+build's item constructors and XML loaders (0x874400..0x875400). Real Warfare's editor.exe (6,406,656 B, a sibling
+product of the same engine) has the same eighteen classes, sizes, InitTables and loaders (VMTs 0x7CF6F4..0x7D01A8,
+code 0x7D17E0..0x7D2C1C). The editors' binaries are evidence for the declarations only: no byte of them enters this
+layer or any output, and the compiled body equals the Cossacks 3 bytes (fresh compile, full proof). The use of a
+separate build's RTTI as declaration evidence for classes the game does not link is owner question Q-ANONE-1 (wave 12).
 
 Bindings: the eight constructors of other classes are dep_<VA> boundaries (targets.json: TPersistentObjectList
 0x89DD0C, TXTileSmoothList 0x72D91C, TXTownTypeCollection 0x71BF28, TXGlobalTileList 0x72D588, TIntegerList

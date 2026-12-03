@@ -7,13 +7,14 @@ unit XGlobalMap;
   list. The game image links six of them (TXTileMapSchemesList VMT 0x7183E0, TXRiverColor 0x7184C8, TXRiverColorList
   0x718524, TXColorPatternsList 0x718604, TXTileChallengeList 0x7186E4, TXBridgeInfoList 0x7187E8); the linker of the
   game drops the other twelve, which no game routine uses. All eighteen, their order, parents, instance sizes and
-  managed fields are evidenced by the RTTI and VMTs of the same unit in Real Warfare's editor.exe (sibling build of
-  the same engine, VMTs 0x7CF6F4..0x7D01A8 before TXGlobalMapGenerator 0x7D0510), and their fields by its item
-  constructors and XML loaders (keys TileName, Freq, AngleStart, AngleEnd, MinHeight, MaxHeight, BaseTiles,
-  AngleTiles, RGBStart, RGBEnd, HeightTileZones, MinWidth, MaxWidth, Color.Red/Green/Blue, Green, PatternLayers,
-  BorderPatterns, OldTile, NewTile). With one anonymous number per class declaration, the classes are `.1`..`.18`,
-  the generator `.19` and its dynamic-array fields `.20`..`.37` (inner level first, 0x71887C..0x718AE0), as in the
-  game image (and in the editor's).
+  managed fields are evidenced by the RTTI and VMTs of the same unit in the Cossacks 3 editor (GOG editor.exe,
+  SHA-256 6501a96b...2228, another build than the game; VMTs 0x87232C..0x872DE0 before TXGlobalMapGenerator
+  0x873148) and in Real Warfare's editor.exe (sibling product of the same engine; VMTs 0x7CF6F4..0x7D01A8 before
+  TXGlobalMapGenerator 0x7D0510), and their fields by the editors' item constructors and XML loaders (keys TileName,
+  Freq, AngleStart, AngleEnd, MinHeight, MaxHeight, BaseTiles, AngleTiles, RGBStart, RGBEnd, HeightTileZones,
+  MinWidth, MaxWidth, Color.Red/Green/Blue, Green, PatternLayers, BorderPatterns, OldTile, NewTile). With one
+  anonymous number per class declaration, the classes are `.1`..`.18`, the generator `.19` and its dynamic-array
+  fields `.20`..`.37` (inner level first, 0x71887C..0x718AE0), as in the game image (and in both editors').
 
   TXGlobalMapGenerator (VMT 0x718B50, size 0x1B4, parent TObject): field names from its 107 published properties
   (PropInfo field accessors); the ten grid fields at 0x110..0x12C, 0x1AC and 0x1B0 have no property (their names
