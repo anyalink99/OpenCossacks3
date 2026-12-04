@@ -55,7 +55,7 @@ python tools/d7_lifter/check_frozen.py | tail -1  # pins must match the files as
 python tools/project_manifest.py pack >/dev/null
 python tools/project_manifest.py check | tail -1
 python tools/recovery.py ledger --experiment $E/proof.json --experiment-verifier $E/proof.json=$E/verify.py | grep -E "unique_bodies|full_proved"
-python decomp/experiments/native-index-integration-20261122/generate.py | tail -1 | cut -c1-40
+python decomp/experiments/native-index-integration-20261203/generate.py | tail -1 | cut -c1-40  # v3 (owner Q-DATA8-1, wave 13): SHA-pinned v2 + recorded source-revision label swap of an audited row
 timeout 900 python tools/recovery.py preflight | grep -E '"passed"'
 git add $E decomp/recovered/pascal-game-template-bodies-$R-$DATE decomp/recovered/project-manifest decomp/recovered/project-manifest.json decomp/reference/native_index_recovery_overlay_v2.json recovery/accepted.json
 git commit -q -m "$MSG"
