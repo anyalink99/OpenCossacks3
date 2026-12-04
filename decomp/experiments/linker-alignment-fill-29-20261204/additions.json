@@ -1,0 +1,104 @@
+{
+ "module": "linker-alignment-fill-29-20261204",
+ "chunks": [
+  {
+   "file_offset": 721925,
+   "prior_row_sha256": "243726ea6a67e4ab67e0dc6de20eea5eab34c4733b6ee446196ffcf918ec0e79",
+   "fills": [
+    {
+     "offset": 52789,
+     "size": 2,
+     "fill": "zero",
+     "prev": "string",
+     "next": "string"
+    },
+    {
+     "offset": 52862,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    },
+    {
+     "offset": 56994,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 1311759,
+   "prior_row_sha256": "6c3067f5de015e0de18a7ded724b850689d50fccdc94126de921d5a358ce99af",
+   "fills": [
+    {
+     "offset": 2048,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 1508368,
+   "prior_row_sha256": "bb8fa1575557cad00fb80c1c6b789a90e1e680fd9c05c002b58c5b74a99238b2",
+   "fills": [
+    {
+     "offset": 57949,
+     "size": 3,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 3540005,
+   "prior_row_sha256": "64f86dc0b3562227bf9364f516351fc8dfbea7e90bd7eca0f5ded992afe67e63",
+   "fills": [
+    {
+     "offset": 15184,
+     "size": 3,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 4588594,
+   "prior_row_sha256": "b6cb536156a32380fffc0925604c4a40e0180b5453a778adc20ad17c62215e7e",
+   "fills": [
+    {
+     "offset": 48204,
+     "size": 2,
+     "fill": "code",
+     "prev": "code",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 4785202,
+   "prior_row_sha256": "5ea00ce3537af610b8dda37b76376693dc54259f1f0c43bf09c487eb9929881f",
+   "fills": [
+    {
+     "offset": 45080,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    },
+    {
+     "offset": 45401,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    }
+   ]
+  }
+ ]
+}
