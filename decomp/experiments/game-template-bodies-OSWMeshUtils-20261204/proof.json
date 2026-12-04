@@ -1,0 +1,621 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 64,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "558bec33c05568ff36400064ff30648920ff05645640007510b8685640008b15a0364000e8dffaffff33c05a59596489106806374000c3e99cf2ffffebf85dc3",
+      "compiled_finally_handlers": [
+        4204960
+      ],
+      "compiled_sha256": "fa64fd71eeccda32f8dc7ffb058fedb8a9ba78219cb4be9fd46d5e814379a53c",
+      "compiled_va": 4208328,
+      "graph": {
+        "MAP_upper": 4208392,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": false,
+            "target": 4208383,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 4,
+            "relative": false,
+            "target": 4216420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208369,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": false,
+            "target": 4216424,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 32,
+            "read_width": 4,
+            "relative": false,
+            "target": 4208288,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207056,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": false,
+            "target": 4208390,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204960,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208382,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 4208382,
+            "continuation": 4208390,
+            "handler": 4208383,
+            "registration": 4208331,
+            "unlink": 4208369
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            6
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            5
+          ],
+          [
+            41,
+            2
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            1
+          ],
+          [
+            63,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 64
+      },
+      "idr_name": "_Unit110.Finalization",
+      "indexed_bytes": 64,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        6,
+        2,
+        5,
+        6,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        1
+      ],
+      "map_symbol": "OSWMeshUtils.Finalization",
+      "name": "Finalization",
+      "native": "558bec33c055681f514f0064ff30648920ff05d82e90007510b8dc2e90008b15904f4f00e86b1df1ff33c05a59596489106826514f00c3e9f8fbf0ffebf85dc3",
+      "native_chunks": [
+        {
+          "end": 5198120,
+          "start": 5198056
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5198120,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": false,
+            "target": 5198111,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449176,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 5198097,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": false,
+            "target": 9449180,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 32,
+            "read_width": 4,
+            "relative": false,
+            "target": 5197712,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222588,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": false,
+            "target": 5198118,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4214044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 5198110,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 5198110,
+            "continuation": 5198118,
+            "handler": 5198111,
+            "registration": 5198059,
+            "unlink": 5198097
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            6
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            36,
+            5
+          ],
+          [
+            41,
+            2
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            49,
+            5
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            2
+          ],
+          [
+            62,
+            1
+          ],
+          [
+            63,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 64
+      },
+      "native_sha256": "08dcd7a7efc1bc8afaf4a3f02ac4c59d908d1666b9b8625c90c0310f612b3f25",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4208383,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "1f514f00",
+          "native_target": 5198111,
+          "offset": 7,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4216420,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "d82e9000",
+          "native_target": 9449176,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208369,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 5198097,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "dc2e9000",
+          "native_target": 9449180,
+          "offset": 26,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4208288,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "904f4f00",
+          "native_target": 5197712,
+          "offset": 32,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207056,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6b1df1ff",
+          "native_target": 4222588,
+          "offset": 37,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208390,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "26514f00",
+          "native_target": 5198118,
+          "offset": 50,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204960,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f8fbf0ff",
+          "native_target": 4214044,
+          "offset": 56,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208382,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f8",
+          "native_target": 5198110,
+          "offset": 61,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 64,
+      "status": "full_pascal_exact",
+      "symbol": "OSWMeshUtils.Finalization",
+      "va": 5198056
+    }
+  ],
+  "indexed_bytes": 64,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-OSWMeshUtils-20261204",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9449180,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "OSWMeshUtils.v0to255reciproquals"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "System.@DynArrayClear": 4222588,
+    "System.@HandleFinally": 4214044
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-OSWMeshUtils-20261204/GameTemplateBodiesOSWMeshUtils.dpr": "9c6e946ed2912d29f263aa659e2cde4007cb17d6a09eeb1073a7e18587969fca",
+    "pascal-game-template-bodies-OSWMeshUtils-20261204/OSWGeometry.pas": "9e16b6f8c1899f3d9a25a08df70b01425418a65e5daf838bebb3c9e30477958a",
+    "pascal-game-template-bodies-OSWMeshUtils-20261204/OSWMeshUtils.pas": "65aabb2a081c32d354c7e07960e7674933e986465117c9db45e408e4f9909f64"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [
+    {
+      "compiled_va": 4208288,
+      "kind": 17,
+      "native_va": 5197712,
+      "profile": "d7-typeinfo-objects-v3"
+    }
+  ],
+  "unit_counter_bindings": [
+    {
+      "compiled_va": 4216420,
+      "native_va": 9449176
+    }
+  ],
+  "vmt_bindings": []
+}
