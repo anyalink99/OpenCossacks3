@@ -25,7 +25,8 @@ EXE по `CONTRIBUTING.md`. Проверка правки исходника и 
 памяти) и библиотекой `tools/Delphi71/lib`; экспорты те же, что у `SynLocaleProbe.dpr`, порядок `uses` другой.
 От порядка компиляции модулей до `SynEditHighlighter` зависит форма выходов из `try..except` в `LoadNewStyle`,
 поэтому стенд и порядок закреплены доказательством
-[synedit-load-new-style-xpvm-20261204](../../experiments/synedit-load-new-style-xpvm-20261204/README.md).
+[synedit-load-new-style-xpvm-20261204](../../experiments/synedit-load-new-style-xpvm-20261204/README.md)
+(граф исключений — профиль `d7-except-pop-leave-v1`: `Exit` № 7 снимает кадр формой `pop fs:[0]`).
 Слои на `SynLocaleProbe.dpr` (Delphi 7.0) этот стенд не затрагивает.
 
 Правка `LoadNewStyle` или модулей, компилируемых до `SynEditHighlighter`, требует нового парного proof этого
