@@ -1,0 +1,303 @@
+{
+ "schema": 1,
+ "note": "Round 354 (wave 13) library GameTemplateBodies354.dll/.map (MAP LF) and its proof rows: System._RaiseAgain 0x404D7C, _DoneExcept 0x404DD0 under d7-rtl-except-handler-v2",
+ "image": "GameTemplateBodies354.dll",
+ "map": "GameTemplateBodies354.map",
+ "threadvars": {
+  "GB00404D7C_W13.dep_0090D000": 9490432,
+  "GB00404DD0_W13.dep_0090D000": 9490432
+ },
+ "rows": [
+  {
+   "va": 4214140,
+   "symbol": "GB00404D7C_W13._RaiseAgain",
+   "compiled_va": 4208664,
+   "size": 81,
+   "compiled_sha256": "32103009eeace8c108eeb306b9fb8158d085efdf8f9eda7abb00b2fdaa3f2756",
+   "native_sha256": "e7d3bdcaae6c9e00c09a6e70be8d4b77597282f6291c56b024cf62d0ef3fb7ea",
+   "receipt": {
+    "cfg_profile": "d7-rtl-except-handler-v2",
+    "compiled_except_handlers": [],
+    "compiled_finally_handlers": [
+     4205828
+    ],
+    "compiled_sha256": "32103009eeace8c108eeb306b9fb8158d085efdf8f9eda7abb00b2fdaa3f2756",
+    "compiled_va": 4208664,
+    "computed": [],
+    "dead_ret": null,
+    "instruction_sizes": [
+     4,
+     7,
+     5,
+     6,
+     2,
+     6,
+     3,
+     4,
+     6,
+     2,
+     3,
+     5,
+     5,
+     2,
+     3,
+     3,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     5,
+     1
+    ],
+    "labels": [
+     75
+    ],
+    "native_sha256": "e7d3bdcaae6c9e00c09a6e70be8d4b77597282f6291c56b024cf62d0ef3fb7ea",
+    "native_va": 4214140,
+    "patches": [
+     {
+      "access_width": 0,
+      "compiled_target": 4208739,
+      "dependency": null,
+      "evidence": "same_internal_instruction",
+      "kind": "image_immediate",
+      "literal_read": false,
+      "native_field_hex": "c74d4000",
+      "native_target": 4214215,
+      "offset": 7,
+      "relative": false,
+      "width": 4
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208452,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "c02f0000",
+      "native_target": 4226380,
+      "offset": 12,
+      "relative": true,
+      "width": 4
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208722,
+      "dependency": null,
+      "evidence": "same_internal_instruction",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "0d",
+      "native_target": 4214198,
+      "offset": 44,
+      "relative": true,
+      "width": 1
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208656,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "c3f7ffff",
+      "native_target": 4212084,
+      "offset": 49,
+      "relative": true,
+      "width": 4
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208660,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "aefbffff",
+      "native_target": 4213092,
+      "offset": 54,
+      "relative": true,
+      "width": 4
+     }
+    ],
+    "schema": 1,
+    "seh_fs": [
+     [
+      63,
+      "648b10"
+     ]
+    ],
+    "size": 81,
+    "tls_normalized_sha256": "a0a66d14a51207eb8fa49f03781bc3df1d7b3d1636775a4e4fd395d78b8e5ee6",
+    "tls_runtime": {
+     "compiled": [
+      4208452
+     ],
+     "native": 4226380
+    },
+    "tls_sites": [
+     {
+      "call": 11,
+      "compiled_tls_offset": 8,
+      "instruction": 16,
+      "native_tls_offset": 0,
+      "native_va": 9490432,
+      "offset": 18,
+      "symbol": "GB00404D7C_W13.dep_0090D000"
+     },
+     {
+      "call": 11,
+      "compiled_tls_offset": 8,
+      "instruction": 24,
+      "native_tls_offset": 0,
+      "native_va": 9490432,
+      "offset": 26,
+      "symbol": "GB00404D7C_W13.dep_0090D000"
+     }
+    ],
+    "tls_witness": [
+     {
+      "compiled_tls_offset": 8,
+      "slot_va": 4216432,
+      "symbol": "GB00404D7C_W13.dep_0090D000",
+      "witness_va": 4209040
+     }
+    ]
+   }
+  },
+  {
+   "va": 4214224,
+   "symbol": "GB00404DD0_W13._DoneExcept",
+   "compiled_va": 4208812,
+   "size": 48,
+   "compiled_sha256": "64fc285b7a9450576ab09e8987eb31ab7575fa83a55db37e695dda5d049579f5",
+   "native_sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+   "receipt": {
+    "cfg_profile": "d7-rtl-except-handler-v2",
+    "compiled_except_handlers": [],
+    "compiled_finally_handlers": [
+     4205828
+    ],
+    "compiled_sha256": "64fc285b7a9450576ab09e8987eb31ab7575fa83a55db37e695dda5d049579f5",
+    "compiled_va": 4208812,
+    "computed": [
+     45
+    ],
+    "dead_ret": 47,
+    "instruction_sizes": [
+     5,
+     6,
+     2,
+     6,
+     3,
+     5,
+     1,
+     4,
+     2,
+     1,
+     3,
+     1,
+     1,
+     5,
+     2,
+     1
+    ],
+    "labels": [],
+    "native_sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+    "native_va": 4214224,
+    "patches": [
+     {
+      "access_width": 0,
+      "compiled_target": 4208452,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "772f0000",
+      "native_target": 4226380,
+      "offset": 1,
+      "relative": true,
+      "width": 4
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208804,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "89f7ffff",
+      "native_target": 4212084,
+      "offset": 23,
+      "relative": true,
+      "width": 4
+     },
+     {
+      "access_width": 0,
+      "compiled_target": 4208808,
+      "dependency": null,
+      "evidence": "pinned_symbol_binding",
+      "kind": "relative_branch",
+      "literal_read": false,
+      "native_field_hex": "2ffcffff",
+      "native_target": 4213292,
+      "offset": 41,
+      "relative": true,
+      "width": 4
+     }
+    ],
+    "schema": 1,
+    "seh_fs": [
+     [
+      35,
+      "648908"
+     ]
+    ],
+    "size": 48,
+    "tls_normalized_sha256": "283082d10b5a2122528d8ece5708161c8c1b18ee2b127f97b316fd0d59d116e6",
+    "tls_runtime": {
+     "compiled": [
+      4208452
+     ],
+     "native": 4226380
+    },
+    "tls_sites": [
+     {
+      "call": 0,
+      "compiled_tls_offset": 12,
+      "instruction": 5,
+      "native_tls_offset": 0,
+      "native_va": 9490432,
+      "offset": 7,
+      "symbol": "GB00404DD0_W13.dep_0090D000"
+     },
+     {
+      "call": 0,
+      "compiled_tls_offset": 12,
+      "instruction": 13,
+      "native_tls_offset": 0,
+      "native_va": 9490432,
+      "offset": 15,
+      "symbol": "GB00404DD0_W13.dep_0090D000"
+     }
+    ],
+    "tls_witness": [
+     {
+      "compiled_tls_offset": 12,
+      "slot_va": 4216436,
+      "symbol": "GB00404DD0_W13.dep_0090D000",
+      "witness_va": 4209056
+     }
+    ]
+   }
+  }
+ ],
+ "units": {
+  "GB00404D7C_W13": "{$H+,I-,R-,O+,W-}\nunit GB00404D7C_W13;\ninterface\nthreadvar\n  dep_0090D000: Pointer;        { System.RaiseListPtr (.tls offset 0) }\ntype\n  PExceptionRecord = ^TExceptionRecord;\n  TExceptionRecord =\n  record\n    ExceptionCode        : LongWord;\n    ExceptionFlags       : LongWord;\n    OuterException       : PExceptionRecord;\n    ExceptionAddress     : Pointer;\n    NumberParameters     : Longint;\n    case {IsOsException:} Boolean of\n    True:  (ExceptionInformation : array [0..14] of Longint);\n    False: (ExceptAddr: Pointer; ExceptObject: Pointer);\n  end;\n  JmpInstruction =\n  packed record\n    opCode:   Byte;\n    distance: Longint;\n  end;\n  TExcDescEntry =\n  record\n    vTable:  Pointer;\n    handler: Pointer;\n  end;\n  PExcDesc = ^TExcDesc;\n  TExcDesc =\n  packed record\n\n    jmp: JmpInstruction;\n\n    case Integer of\n    0:      (instructions: array [0..0] of Byte);\n    1{...}: (cnt: Integer; excTab: array [0..0{cnt-1}] of TExcDescEntry);\n  end;\n  PExcFrame = ^TExcFrame;\n  TExcFrame = record\n    next: PExcFrame;\n    desc: PExcDesc;\n    hEBP: Pointer;\n    case Integer of\n    0:  ( );\n    1:  ( ConstructedObject: Pointer );\n    2:  ( SelfOfMethod: Pointer );\n  end;\n  PRaiseFrame = ^TRaiseFrame;\n  TRaiseFrame = packed record\n    NextRaise: PRaiseFrame;\n    ExceptAddr: Pointer;\n    ExceptObject: TObject;\n    ExceptionRecord: PExceptionRecord;\n  end;\nconst\n  cUnwinding          = 2;\n  cUnwindingForExit   = 4;\n  cUnwindInProgress   = cUnwinding or cUnwindingForExit;\n  cDelphiException    = $0EEDFADE;\n  cCppException       = $0EEFFACE;\n  EXCEPTION_CONTINUE_SEARCH    = 0;\nprocedure dep_00404574;         { TObject.Free }\nprocedure dep_00404964;         { NotifyReRaise }\nprocedure       _RaiseAgain;\nimplementation\nprocedure dep_00404574;\nbegin\nend;\nprocedure dep_00404964;\nbegin\nend;\n\nprocedure       _RaiseAgain;\nasm\n        { ->    [ESP        ] return address to user program }\n        {       [ESP+ 4     ] raise list entry (4 dwords)    }\n        {       [ESP+ 4+ 4*4] saved topmost frame            }\n        {       [ESP+ 4+ 5*4] saved registers (4 dwords)     }\n        {       [ESP+ 4+ 9*4] return address to OS           }\n        { ->    [ESP+ 4+10*4] excPtr: PExceptionRecord       }\n        {       [ESP+ 8+10*4] errPtr: PExcFrame              }\n\n        { Point the error handler of the exception frame to something harmless }\n\n        MOV     EAX,[ESP+8+10*4]\n        MOV     [EAX].TExcFrame.desc,offset @@exit\n\n        { Pop the RaiseList }\n\n        CALL    SysInit.@GetTLS\n        MOV     EDX,[EAX].dep_0090D000\n        MOV     ECX,[EDX].TRaiseFrame.NextRaise\n        MOV     [EAX].dep_0090D000,ECX\n\n        { Destroy any objects created for non-delphi exceptions }\n\n        MOV     EAX,[EDX].TRaiseFrame.ExceptionRecord\n        AND     [EAX].TExceptionRecord.ExceptionFlags,NOT cUnwinding\n        CMP     [EAX].TExceptionRecord.ExceptionCode,cDelphiException\n        JE      @@delphiException\n        MOV     EAX,[EDX].TRaiseFrame.ExceptObject\n        CALL    dep_00404574\n        CALL    dep_00404964\n\n@@delphiException:\n\n        XOR     EAX,EAX\n        ADD     ESP,5*4\n        MOV     EDX,FS:[EAX]\n        POP     ECX\n        MOV     EDX,[EDX].TExcFrame.next\n        MOV     [ECX].TExcFrame.next,EDX\n\n        POP     EBP\n        POP     EDI\n        POP     ESI\n        POP     EBX\n@@exit:\n        MOV     EAX,1\nend;\nend.\n",
+  "GB00404DD0_W13": "{$H+,I-,R-,O+,W-}\nunit GB00404DD0_W13;\ninterface\nthreadvar\n  dep_0090D000: Pointer;        { System.RaiseListPtr (.tls offset 0) }\ntype\n  PExceptionRecord = ^TExceptionRecord;\n  TExceptionRecord =\n  record\n    ExceptionCode        : LongWord;\n    ExceptionFlags       : LongWord;\n    OuterException       : PExceptionRecord;\n    ExceptionAddress     : Pointer;\n    NumberParameters     : Longint;\n    case {IsOsException:} Boolean of\n    True:  (ExceptionInformation : array [0..14] of Longint);\n    False: (ExceptAddr: Pointer; ExceptObject: Pointer);\n  end;\n  JmpInstruction =\n  packed record\n    opCode:   Byte;\n    distance: Longint;\n  end;\n  TExcDescEntry =\n  record\n    vTable:  Pointer;\n    handler: Pointer;\n  end;\n  PExcDesc = ^TExcDesc;\n  TExcDesc =\n  packed record\n\n    jmp: JmpInstruction;\n\n    case Integer of\n    0:      (instructions: array [0..0] of Byte);\n    1{...}: (cnt: Integer; excTab: array [0..0{cnt-1}] of TExcDescEntry);\n  end;\n  PExcFrame = ^TExcFrame;\n  TExcFrame = record\n    next: PExcFrame;\n    desc: PExcDesc;\n    hEBP: Pointer;\n    case Integer of\n    0:  ( );\n    1:  ( ConstructedObject: Pointer );\n    2:  ( SelfOfMethod: Pointer );\n  end;\n  PRaiseFrame = ^TRaiseFrame;\n  TRaiseFrame = packed record\n    NextRaise: PRaiseFrame;\n    ExceptAddr: Pointer;\n    ExceptObject: TObject;\n    ExceptionRecord: PExceptionRecord;\n  end;\nconst\n  cUnwinding          = 2;\n  cUnwindingForExit   = 4;\n  cUnwindInProgress   = cUnwinding or cUnwindingForExit;\n  cDelphiException    = $0EEDFADE;\n  cCppException       = $0EEFFACE;\n  EXCEPTION_CONTINUE_SEARCH    = 0;\nprocedure dep_00404574;         { TObject.Free }\nprocedure dep_00404A2C;         { NotifyTerminate }\nprocedure       _DoneExcept;\nimplementation\nprocedure dep_00404574;\nbegin\nend;\nprocedure dep_00404A2C;\nbegin\nend;\n\nprocedure       _DoneExcept;\nasm\n        { ->    [ESP+ 4+10*4] excPtr: PExceptionRecord       }\n        {       [ESP+ 8+10*4] errPtr: PExcFrame              }\n\n        { Pop the RaiseList }\n\n        CALL    SysInit.@GetTLS\n        MOV     EDX,[EAX].dep_0090D000\n        MOV     ECX,[EDX].TRaiseFrame.NextRaise\n        MOV     [EAX].dep_0090D000,ECX\n\n        { Destroy exception object }\n\n        MOV     EAX,[EDX].TRaiseFrame.ExceptObject\n        CALL    dep_00404574\n\n        POP     EDX\n        MOV     ESP,[ESP+8+9*4]\n        XOR     EAX,EAX\n        POP     ECX\n        MOV     FS:[EAX],ECX\n        POP     EAX\n        POP     EBP\n        CALL    dep_00404A2C\n        JMP     EDX\nend;\nend.\n"
+ }
+}
