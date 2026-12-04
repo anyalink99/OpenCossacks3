@@ -1,0 +1,329 @@
+{
+ "tkClass:TXCastleWallCell": {
+  "cell": 7639068,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TXSpaceSector": {
+  "cell": 8514912,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:.01@0070cf2c": {
+  "cell": 7393068,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "SerialFinal",
+   4270620
+  ]
+ },
+ "tkDynArray:.01@0080a62c": {
+  "cell": 8431148,
+  "via": [
+   "element",
+   "tkDynArray:.11@0080a64c",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.11@0070cfdc": {
+  "cell": 7393244,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "UnserialBefore",
+   4270796
+  ]
+ },
+ "tkDynArray:.11@00749050": {
+  "cell": 7639120,
+  "via": [
+   "element",
+   "tkDynArray:.21@0074907c",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.11@0080a64c": {
+  "cell": 8431180,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDecal-20261204#c3931426e796",
+   "BuildList",
+   4268652
+  ]
+ },
+ "tkDynArray:.21@0070d08c": {
+  "cell": 7393420,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "UnserialAfter",
+   4270972
+  ]
+ },
+ "tkDynArray:.21@0074907c": {
+  "cell": 7639164,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCastleCollection-20261204#183d68af9bc1",
+   "Destroy",
+   4268076
+  ]
+ },
+ "tkDynArray:.2@004f4f90": {
+  "cell": 5197712,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWMeshUtils-20261204#e0d481ad0010",
+   "Finalization",
+   4208288
+  ]
+ },
+ "tkDynArray:.2@0053e8d0": {
+  "cell": 5499088,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWSpaceText-20261204#40b8a57a50ea",
+   "Destroy",
+   4267952
+  ]
+ },
+ "tkDynArray:.31@0070d13c": {
+  "cell": 7393596,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "UnserialFinal",
+   4271148
+  ]
+ },
+ "tkDynArray:.3@00597760": {
+  "cell": 5863264,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCameraTrack-20261204#8eb9aaf0f3fd",
+   "PrepareMove",
+   4268296
+  ]
+ },
+ "tkDynArray:.3@0072d678": {
+  "cell": 7526008,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XTileSmooth-20261204#191bbfe49ae1",
+   "Create",
+   4209764
+  ]
+ },
+ "tkDynArray:.41@0070d6e0": {
+  "cell": 7395040,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "InitializeValue",
+   4271336
+  ]
+ },
+ "tkDynArray:.4@00512bb4": {
+  "cell": 5319604,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWSoundFileObjects-20261204#33fb2e835048",
+   "CreateCopy",
+   4268240
+  ]
+ },
+ "tkDynArray:.4@00597788": {
+  "cell": 5863304,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCameraTrack-20261204#8eb9aaf0f3fd",
+   "PrepareMove",
+   4268336
+  ]
+ },
+ "tkDynArray:.4@0081ed90": {
+  "cell": 8514960,
+  "via": [
+   "element",
+   "tkDynArray:.5@0081edb8",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.51@0070d8b0": {
+  "cell": 7395504,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "FinalizeValue",
+   4271800
+  ]
+ },
+ "tkDynArray:.5@0058fae8": {
+  "cell": 5831400,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XClouds-20261204#ad34be8f98c0",
+   "UpdateCloudLists",
+   4268236
+  ]
+ },
+ "tkDynArray:.5@005977b0": {
+  "cell": 5863344,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCameraTrack-20261204#8eb9aaf0f3fd",
+   "PrepareMove",
+   4268376
+  ]
+ },
+ "tkDynArray:.5@006c8908": {
+  "cell": 7112968,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XObjectEffect-20261204#908cc1bbf1cd",
+   "AddCallback",
+   4268236
+  ]
+ },
+ "tkDynArray:.5@0081edb8": {
+  "cell": 8515000,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XSpacePartition-20261204#e59feee1161d",
+   "BuildSectors",
+   4269032
+  ]
+ },
+ "tkDynArray:.6@005977d8": {
+  "cell": 5863384,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCameraTrack-20261204#8eb9aaf0f3fd",
+   "PrepareMove",
+   4268416
+  ]
+ },
+ "tkDynArray:.6@0080a5ac": {
+  "cell": 8431020,
+  "via": [
+   "element",
+   "tkDynArray:.7@0080a5cc",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.71@00729178": {
+  "cell": 7508344,
+  "via": [
+   "element",
+   "tkDynArray:.81@007291a4",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.7@00706b64": {
+  "cell": 7367524,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "ParseIndexedName",
+   4268964
+  ]
+ },
+ "tkDynArray:.7@0080a5cc": {
+  "cell": 8431052,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDecal-20261204#c3931426e796",
+   "BuildList",
+   4268524
+  ]
+ },
+ "tkDynArray:.81@007291a4": {
+  "cell": 7508388,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCastleGenerator-20261204#0e268e569308",
+   "ResetCells",
+   4268024
+  ]
+ },
+ "tkDynArray:.8@0070cdcc": {
+  "cell": 7392716,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "SerialBefore",
+   4270268
+  ]
+ },
+ "tkDynArray:.8@0080a5ec": {
+  "cell": 8431084,
+  "via": [
+   "element",
+   "tkDynArray:.9@0080a60c",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.9@0070ce7c": {
+  "cell": 7392892,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDMScript-20261204#0714e6d73e6e",
+   "SerialAfter",
+   4270444
+  ]
+ },
+ "tkDynArray:.9@0080a60c": {
+  "cell": 8431116,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XDecal-20261204#c3931426e796",
+   "BuildList",
+   4268588
+  ]
+ },
+ "tkEnumeration:Boolean": {
+  "cell": 4198400,
+  "via": [
+   "name"
+  ]
+ },
+ "tkFloat:Single": {
+  "cell": 4198648,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Byte": {
+  "cell": 4198556,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Integer": {
+  "cell": 4198532,
+  "via": [
+   "name"
+  ]
+ },
+ "tkInteger:Word": {
+  "cell": 4198576,
+  "via": [
+   "name"
+  ]
+ },
+ "tkMethod:TNotifyEvent": {
+  "cell": 4333008,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TXTileCover": {
+  "cell": 7529172,
+  "via": [
+   "name"
+  ]
+ }
+}
