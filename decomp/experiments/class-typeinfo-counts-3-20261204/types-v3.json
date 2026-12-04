@@ -1,0 +1,43 @@
+{
+ "tkClass.TControl": {
+  "ancestor": "tkClass.TComponent",
+  "kind": "tkClass",
+  "name": "TControl",
+  "published": [
+   "Left",
+   "Top",
+   "Width",
+   "Height",
+   "Cursor",
+   "Hint",
+   "HelpType",
+   "HelpKeyword",
+   "HelpContext"
+  ],
+  "unit": "Controls"
+ },
+ "tkClass.TScrollingWinControl": {
+  "ancestor": "tkClass.TWinControl",
+  "kind": "tkClass",
+  "name": "TScrollingWinControl",
+  "published": [
+   "HorzScrollBar",
+   "VertScrollBar"
+  ],
+  "unit": "Forms"
+ },
+ "tkClass.TCustomForm": {
+  "ancestor": "tkClass.TScrollingWinControl",
+  "kind": "tkClass",
+  "name": "TCustomForm",
+  "published": [],
+  "unit": "Forms"
+ },
+ "tkClass.TGraphic": {
+  "ancestor": "tkClass.TInterfacedPersistent",
+  "kind": "tkClass",
+  "name": "TGraphic",
+  "published": [],
+  "unit": "Graphics"
+ }
+}
