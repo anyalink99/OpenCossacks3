@@ -1,0 +1,398 @@
+{
+ "bss:CmdShow@008fd03c": {
+  "cell": 9424956,
+  "via": [
+   "bss",
+   "pascal-vcl-window-graphics#6c8741b4e193",
+   "TApplication.Run",
+   5007408,
+   9422208,
+   5009468,
+   "System"
+  ]
+ },
+ "bss:DispCallByIDProc@008fd000": {
+  "cell": 9424896,
+  "via": [
+   "bss",
+   "pascal-com-activation-20261120#81fa12dcd899",
+   "ComObj",
+   4273148,
+   9419892,
+   4276224,
+   "System"
+  ]
+ },
+ "bss:MainThreadID@008fd034": {
+  "cell": 9424948,
+  "via": [
+   "bss",
+   "pascal-vcl-window-graphics#6c8741b4e193",
+   "TApplication.Idle",
+   5007984,
+   9424348,
+   5009460,
+   "System"
+  ]
+ },
+ "bss:SafeCallErrorProc@008fd020": {
+  "cell": 9424928,
+  "via": [
+   "bss",
+   "pascal-com-activation-20261120#81fa12dcd899",
+   "ComObj",
+   4273460,
+   9423056,
+   4276256,
+   "System"
+  ]
+ },
+ "bss:TransmitFile@009042f0": {
+  "cell": 9454320,
+  "via": [
+   "bss",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "ServeFile",
+   4320204,
+   9421812,
+   4323896,
+   "IdWinSock2"
+  ]
+ },
+ "bss:WSACleanup@00904140": {
+  "cell": 9453888,
+  "via": [
+   "bss",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "Finalization",
+   4320176,
+   9421616,
+   4323464,
+   "IdWinSock2"
+  ]
+ },
+ "bss:WSAGetLastError@009041c0": {
+  "cell": 9454016,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetLastError",
+   4320528,
+   9423692,
+   4323592,
+   "IdWinSock2"
+  ]
+ },
+ "bss:accept@00904144": {
+  "cell": 9453892,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSAccept",
+   4319872,
+   9420192,
+   4323468,
+   "IdWinSock2"
+  ]
+ },
+ "bss:bind@00904148": {
+  "cell": 9453896,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSBind",
+   4320004,
+   9420772,
+   4323472,
+   "IdWinSock2"
+  ]
+ },
+ "bss:closesocket@0090414c": {
+  "cell": 9453900,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSCloseSocket",
+   4320588,
+   9423980,
+   4323476,
+   "IdWinSock2"
+  ]
+ },
+ "bss:connect@00904150": {
+  "cell": 9453904,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSConnect",
+   4319792,
+   9419440,
+   4323480,
+   "IdWinSock2"
+  ]
+ },
+ "bss:gethostbyaddr@009041a0": {
+  "cell": 9453984,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostByAddr",
+   4320428,
+   9423072,
+   4323560,
+   "IdWinSock2"
+  ]
+ },
+ "bss:gethostbyname@009041a4": {
+  "cell": 9453988,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.PopulateLocalAddresses",
+   4320128,
+   9421292,
+   4323564,
+   "IdWinSock2"
+  ]
+ },
+ "bss:gethostname@009041a8": {
+  "cell": 9453992,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostName",
+   4320600,
+   9424032,
+   4323568,
+   "IdWinSock2"
+  ]
+ },
+ "bss:getpeername@00904158": {
+  "cell": 9453912,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetPeerName",
+   4319852,
+   9419944,
+   4323488,
+   "IdWinSock2"
+  ]
+ },
+ "bss:getservbyname@009041b0": {
+  "cell": 9454000,
+  "via": [
+   "bss",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "TIdStackWindows.WSGetServByName",
+   4319916,
+   9420376,
+   4323576,
+   "IdWinSock2"
+  ]
+ },
+ "bss:getservbyport@009041ac": {
+  "cell": 9453996,
+  "via": [
+   "bss",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "TIdStackWindows.WSGetServByPort",
+   4320496,
+   9423516,
+   4323572,
+   "IdWinSock2"
+  ]
+ },
+ "bss:getsockname@0090415c": {
+  "cell": 9453916,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetSockName",
+   4319828,
+   9419636,
+   4323492,
+   "IdWinSock2"
+  ]
+ },
+ "bss:getsockopt@00904160": {
+  "cell": 9453920,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetSockOpt",
+   4320388,
+   9422808,
+   4323496,
+   "IdWinSock2"
+  ]
+ },
+ "bss:htonl@00904164": {
+  "cell": 9453924,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSHToNL",
+   4320596,
+   9424008,
+   4323500,
+   "IdWinSock2"
+  ]
+ },
+ "bss:htons@00904168": {
+  "cell": 9453928,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSBind",
+   4320032,
+   9420924,
+   4323504,
+   "IdWinSock2"
+  ]
+ },
+ "bss:inet_addr@0090416c": {
+  "cell": 9453932,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostByAddr",
+   4320440,
+   9423128,
+   4323508,
+   "IdWinSock2"
+  ]
+ },
+ "bss:listen@00904174": {
+  "cell": 9453940,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSListen",
+   4320180,
+   9421696,
+   4323516,
+   "IdWinSock2"
+  ]
+ },
+ "bss:ntohl@00904178": {
+  "cell": 9453944,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSNToHL",
+   4320592,
+   9424004,
+   4323520,
+   "IdWinSock2"
+  ]
+ },
+ "bss:ntohs@0090417c": {
+  "cell": 9453948,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSNToHs",
+   4320036,
+   9420928,
+   4323524,
+   "IdWinSock2"
+  ]
+ },
+ "bss:recv@00904180": {
+  "cell": 9453952,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSRecv",
+   4320112,
+   9421224,
+   4323528,
+   "IdWinSock2"
+  ]
+ },
+ "bss:recvfrom@00904184": {
+  "cell": 9453956,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSRecvFrom",
+   4320184,
+   9421720,
+   4323532,
+   "IdWinSock2"
+  ]
+ },
+ "bss:select@00904188": {
+  "cell": 9453960,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSelect",
+   4320636,
+   9424308,
+   4323536,
+   "IdWinSock2"
+  ]
+ },
+ "bss:send@0090418c": {
+  "cell": 9453964,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSend",
+   4319996,
+   9420716,
+   4323540,
+   "IdWinSock2"
+  ]
+ },
+ "bss:sendto@00904190": {
+  "cell": 9453968,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSendTo",
+   4319992,
+   9420712,
+   4323544,
+   "IdWinSock2"
+  ]
+ },
+ "bss:setsockopt@00904194": {
+  "cell": 9453972,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSetSockOpt",
+   4319904,
+   9420312,
+   4323548,
+   "IdWinSock2"
+  ]
+ },
+ "bss:shutdown@00904198": {
+  "cell": 9453976,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSShutdown",
+   4319776,
+   9419380,
+   4323552,
+   "IdWinSock2"
+  ]
+ },
+ "bss:socket@0090419c": {
+  "cell": 9453980,
+  "via": [
+   "bss",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSocket",
+   4319900,
+   9420284,
+   4323556,
+   "IdWinSock2"
+  ]
+ }
+}

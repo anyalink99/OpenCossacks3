@@ -1,0 +1,365 @@
+{
+ "008fba74": {
+  "compiled": 4319776,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_shutdown",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSShutdown",
+   4319776
+  ]
+ },
+ "008fbab0": {
+  "compiled": 4319792,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_connect",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSConnect",
+   4319792
+  ]
+ },
+ "008fbb74": {
+  "compiled": 4319828,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_getsockname",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetSockName",
+   4319828
+  ]
+ },
+ "008fbc74": {
+  "compiled": 4273148,
+  "layer": "pascal-com-activation-20261120#81fa12dcd899",
+  "symbol": "import_DispCallByIDProc",
+  "via": [
+   "self",
+   "pascal-com-activation-20261120#81fa12dcd899",
+   "ComObj",
+   4273148
+  ]
+ },
+ "008fbca8": {
+  "compiled": 4319852,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_getpeername",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetPeerName",
+   4319852
+  ]
+ },
+ "008fbda0": {
+  "compiled": 4319872,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_accept",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSAccept",
+   4319872
+  ]
+ },
+ "008fbdfc": {
+  "compiled": 4319900,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_socket",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSocket",
+   4319900
+  ]
+ },
+ "008fbe18": {
+  "compiled": 4319904,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_setsockopt",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSetSockOpt",
+   4319904
+  ]
+ },
+ "008fbe58": {
+  "compiled": 4319916,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "import_getservbyname",
+  "via": [
+   "self",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "TIdStackWindows.WSGetServByName",
+   4319916
+  ]
+ },
+ "008fbfa8": {
+  "compiled": 4319992,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_sendto",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSendTo",
+   4319992
+  ]
+ },
+ "008fbfac": {
+  "compiled": 4319996,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_send",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSend",
+   4319996
+  ]
+ },
+ "008fbfe4": {
+  "compiled": 4320004,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_bind",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSBind",
+   4320004
+  ]
+ },
+ "008fc07c": {
+  "compiled": 4320032,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_htons",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSBind",
+   4320032
+  ]
+ },
+ "008fc080": {
+  "compiled": 4320036,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_ntohs",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSNToHs",
+   4320036
+  ]
+ },
+ "008fc1a8": {
+  "compiled": 4320112,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_recv",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSRecv",
+   4320112
+  ]
+ },
+ "008fc1ec": {
+  "compiled": 4320128,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_gethostbyname",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.PopulateLocalAddresses",
+   4320128
+  ]
+ },
+ "008fc330": {
+  "compiled": 4320176,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "import_WSACleanup",
+  "via": [
+   "self",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "Finalization",
+   4320176
+  ]
+ },
+ "008fc380": {
+  "compiled": 4320180,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_listen",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSListen",
+   4320180
+  ]
+ },
+ "008fc398": {
+  "compiled": 4320184,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_recvfrom",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSRecvFrom",
+   4320184
+  ]
+ },
+ "008fc3f4": {
+  "compiled": 4320204,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "import_TransmitFile",
+  "via": [
+   "self",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "ServeFile",
+   4320204
+  ]
+ },
+ "008fc580": {
+  "compiled": 5007408,
+  "layer": "pascal-vcl-window-graphics#6c8741b4e193",
+  "symbol": "import_CmdShow",
+  "via": [
+   "self",
+   "pascal-vcl-window-graphics#6c8741b4e193",
+   "TApplication.Run",
+   5007408
+  ]
+ },
+ "008fc7d8": {
+  "compiled": 4320388,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_getsockopt",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetSockOpt",
+   4320388
+  ]
+ },
+ "008fc8d0": {
+  "compiled": 4273460,
+  "layer": "pascal-com-activation-20261120#81fa12dcd899",
+  "symbol": "import_SafeCallErrorProc",
+  "via": [
+   "self",
+   "pascal-com-activation-20261120#81fa12dcd899",
+   "ComObj",
+   4273460
+  ]
+ },
+ "008fc8e0": {
+  "compiled": 4320428,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_gethostbyaddr",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostByAddr",
+   4320428
+  ]
+ },
+ "008fc918": {
+  "compiled": 4320440,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_inet_addr",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostByAddr",
+   4320440
+  ]
+ },
+ "008fca9c": {
+  "compiled": 4320496,
+  "layer": "pascal-network-indy-20261115#b20678e7c8dd",
+  "symbol": "import_getservbyport",
+  "via": [
+   "self",
+   "pascal-network-indy-20261115#b20678e7c8dd",
+   "TIdStackWindows.WSGetServByPort",
+   4320496
+  ]
+ },
+ "008fcb4c": {
+  "compiled": 4320528,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_WSAGetLastError",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetLastError",
+   4320528
+  ]
+ },
+ "008fcc6c": {
+  "compiled": 4320588,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_closesocket",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSCloseSocket",
+   4320588
+  ]
+ },
+ "008fcc84": {
+  "compiled": 4320592,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_ntohl",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSNToHL",
+   4320592
+  ]
+ },
+ "008fcc88": {
+  "compiled": 4320596,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_htonl",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSHToNL",
+   4320596
+  ]
+ },
+ "008fcca0": {
+  "compiled": 4320600,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_gethostname",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSGetHostName",
+   4320600
+  ]
+ },
+ "008fcdb4": {
+  "compiled": 4320636,
+  "layer": "pascal-fast-script-98ab#943cae1bb497",
+  "symbol": "import_select",
+  "via": [
+   "self",
+   "pascal-fast-script-98ab#943cae1bb497",
+   "TIdStackWindows.WSSelect",
+   4320636
+  ]
+ },
+ "008fcddc": {
+  "compiled": 5007984,
+  "layer": "pascal-vcl-window-graphics#6c8741b4e193",
+  "symbol": "import_MainThreadID",
+  "via": [
+   "self",
+   "pascal-vcl-window-graphics#6c8741b4e193",
+   "TApplication.Idle",
+   5007984
+  ]
+ }
+}
