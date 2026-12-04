@@ -932,6 +932,30 @@ RTLX_EDITS = (
      'RULES_LINK[RTLX.PROFILE] = RTLX  # wave 10: the RTL\'s BASM exception dispatchers\n'),
     ('            elif L is LABEL:\n', RTLX_BRANCH),
 )
+# Rows of d7-rtl-except-handler-v2 (wave 13, owner decision Q-EXECC-2; decomp/toolchain/c3/d7_rtl_except_handler_v2.py:
+# System._DoneExcept, _RaiseAgain) take v1's branch with the row's own module: on top of RTLX_EDITS, the v2 module is
+# imported and registered and the branch runs `L` (v1 or v2). Applied by pack_v3.py (patch_rtlx2) only to a round of
+# that profile; RTLX_PROFILES and every other round's build are unchanged.
+RTLX2_PROFILES = ('d7-rtl-except-handler-v2',)
+RTLX2_EDITS = (
+    ('import d7_rtl_except_handler as RTLX\n',
+     'import d7_rtl_except_handler as RTLX\n'
+     'import d7_rtl_except_handler_v2 as RTLX2  # wave 13 (Q-EXECC-2): v2 on the SHA-pinned v1\n'),
+    ("RULES_LINK[RTLX.PROFILE] = RTLX  # wave 10: the RTL's BASM exception dispatchers\n",
+     "RULES_LINK[RTLX.PROFILE] = RTLX  # wave 10: the RTL's BASM exception dispatchers\n"
+     "RULES_LINK[RTLX2.PROFILE] = RTLX2  # wave 13: _DoneExcept/_RaiseAgain (label entry or computed jump, dead end-RET)\n"),
+    (RTLX_BRANCH, RTLX_BRANCH.replace('            elif L is RTLX:\n', '            elif L is RTLX or L is RTLX2:\n')
+     .replace('RTLX.', 'L.')),
+)
+
+
+def patch_rtlx2(text):
+    """A round build with the RTL exception-dispatcher edits (RTLX_EDITS applied) gets the v2 module (RTLX2_EDITS)."""
+    for old, new in RTLX2_EDITS:
+        if text.count(old) != 1:
+            raise SystemExit('rules_wave: RTLX build.py has no single ' + repr(old.strip()[:70]))
+        text = text.replace(old, new)
+    return text
 
 
 # ------------------------------------- early finally transitions + dead DoneExcept completion (wave 10 TOOLS2, 2026-12-02)

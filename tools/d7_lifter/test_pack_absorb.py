@@ -91,8 +91,8 @@ class PackAbsorbTests(unittest.TestCase):
     def test_pinned_v2_and_only_the_absorb_branch_added(self):
         self.assertEqual(hashlib.sha256(pack_v3.V2.read_bytes()).hexdigest(), pack_v3.V2_SHA256)
         text = pack_v3.source()
-        self.assertEqual(text.count(pack_v3.ABSORB), 1)
-        self.assertEqual(text.replace(pack_v3.ABSORB, ''), pack_v2.source())
+        self.assertEqual((text.count(pack_v3.ABSORB), text.count(pack_v3.RTLX2)), (1, 1))
+        self.assertEqual(text.replace(pack_v3.ABSORB, '').replace(pack_v3.RTLX2, ''), pack_v2.source())
 
     @classmethod
     def setUpClass(cls):

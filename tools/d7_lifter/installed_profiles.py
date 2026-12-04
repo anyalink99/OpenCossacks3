@@ -87,6 +87,9 @@ EXTENSIONS = {
                             'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     'd7-rtl-except-handler-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                  'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    # wave 13 (owner decision Q-EXECC-2): v2 on the pinned v1 (d7_case_record_copy_install._RULES_WAVE)
+    'd7-rtl-except-handler-v2': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                                 'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
     # wave 10 (TOOLS2): early finally transitions with the dead DoneExcept completion (the same head's _RULES_WAVE)
     'd7-except-compiler-tail-dead-done-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                              'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),

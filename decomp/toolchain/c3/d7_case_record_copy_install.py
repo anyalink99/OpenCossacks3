@@ -41,6 +41,9 @@ Wave 10 (TOOLS): the same dedicated-layer extension for the RTL's BASM exception
 (d7_rtl_except_handler: label entries with the @HandleFinally continuation, computed jumps into the exception
 descriptor, procedure-variable calls, explicit FS and threadvar accesses), with its own replay.
 
+Wave 13 (owner decision Q-EXECC-2): d7_rtl_except_handler_v2 (the pinned v1 with a label entry or a computed jump,
+and the dead end-RET after the final computed jump: System._DoneExcept, _RaiseAgain), with its own replay.
+
 Wave 10 (TOOLS2): the same dedicated-layer extension for exception frames with compiler-generated early finally
 transitions and the compiler's unreachable DoneExcept completion after a handler that leaves with Break/Exit
 (d7_except_tail_dead_done: the pinned d7-except-compiler-tail-v4 walk/link with the pinned d7-except-dead-tail-v1
@@ -77,6 +80,7 @@ import d7_basm_label_entry
 import d7_basm_dead_end_ret
 import d7_basm_indirect_dead_end_ret
 import d7_rtl_except_handler
+import d7_rtl_except_handler_v2
 import d7_program_block
 import d7_except_tail_dead_done
 from d7_case_record_copy import PROFILE, replay
@@ -134,6 +138,8 @@ _RULES_WAVE = (
     (d7_basm_indirect_dead_end_ret.PROFILE, d7_basm_indirect_dead_end_ret.replay),  # dead end-RET after a computed jmp
     # wave 10 (TOOLS)
     (d7_rtl_except_handler.PROFILE, d7_rtl_except_handler.replay),  # the RTL's BASM exception dispatchers
+    # wave 13 (owner decision Q-EXECC-2): v2 on the pinned v1, label entry or computed jump, dead end-RET after it
+    (d7_rtl_except_handler_v2.PROFILE, d7_rtl_except_handler_v2.replay),  # _DoneExcept, _RaiseAgain
     # wave 10 (TOOLS2)
     (d7_except_tail_dead_done.PROFILE, d7_except_tail_dead_done.replay),  # early finally transitions + dead DoneExcept
     # wave 10 (PROG)

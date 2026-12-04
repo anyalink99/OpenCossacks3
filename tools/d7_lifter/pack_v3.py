@@ -1,5 +1,6 @@
 """pack v3: tools/d7_lifter/pack_v2.py (SHA-pinned, itself executing the SHA-pinned pack.py v1) plus ABSORB=1, the
-source absorption v1 round (wave 13, owner decision Q-EXECC-1 of 2026-12-04).
+source absorption v1 round (wave 13, owner decision Q-EXECC-1 of 2026-12-04), and the round build of
+d7-rtl-except-handler-v2 rows (wave 13, owner decision Q-EXECC-2).
 
     ABSORB=1 python tools/d7_lifter/pack_v3.py FINAL.json ROUND BASE_ROUND README.md [GENERATOR.py ...]   (as pack.py)
 
@@ -21,6 +22,11 @@ Any partial overlap with an installed row, an absorbed row of a non-recovered_pa
 row with indexed bytes is refused at pack time. ABSORB with REVISION, EXTEND or DCU_RETIRE is refused (separate rounds).
 Without ABSORB=1 a round packs byte for byte as with v2. The ledger fold is tools/recovery.py's, the transition check
 tools/recovery_preflight.py's; finalize.sh claims only the bytes around the absorbed intervals (absorbs.json present).
+
+d7-rtl-except-handler-v2 (decomp/toolchain/c3/d7_rtl_except_handler_v2.py): v1 selects the RTL exception-dispatcher
+build edits by tools/d7_lifter/rules_wave.RTLX_PROFILES (v1 only), so a round of v2 rows gets them here: RTLX_EDITS on
+the rules-wave build (as patch_build(rtlx=True) applies them), then rules_wave.patch_rtlx2 (v2 imported and registered,
+the branch runs the row's module). A round without v2 rows packs as before.
 Tests: tools/d7_lifter/test_pack_absorb.py.
 """
 import hashlib
@@ -32,6 +38,18 @@ V2_SHA256 = '2045f6e54141c9669fcd5c96e714f8c674eab0bfdb201c11b22231bd11b5c919'
 VERSION = 3
 
 ANCHOR = "print(count, size, len(targets))\n"
+RTLX2 = r'''if _profiles & set(rules_wave.RTLX2_PROFILES):
+    # d7-rtl-except-handler-v2 (wave 13, owner decision Q-EXECC-2): v1's RTL exception-dispatcher build edits, then v2's
+    if not _RULES:
+        raise SystemExit('pack: d7-rtl-except-handler-v2 rows need the rules wave')
+    for old_, new_ in rules_wave.RTLX_EDITS:
+        if b.count(old_) != 1:
+            raise SystemExit('pack: rules-wave build.py has no single ' + repr(old_.strip()[:60]))
+        b = b.replace(old_, new_)
+    b = rules_wave.patch_rtlx2(b)
+    (E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+    print('pack v3: RTL exception dispatchers v2 (wave 13)')
+'''
 ABSORB = r'''if os.environ.get('ABSORB') == '1':
     if any(os.environ.get(k_) == '1' for k_ in ('REVISION', 'DCU_RETIRE', 'EXTEND')):
         raise SystemExit('pack: ABSORB, EXTEND, REVISION and DCU_RETIRE are separate rounds')
@@ -124,7 +142,7 @@ def source():
     text = load_v2().source()
     if text.count(ANCHOR) != 1 or not text.endswith(ANCHOR):
         raise SystemExit('pack v3: pack.py (v1) does not end with its single summary line')
-    return text[:-len(ANCHOR)] + ABSORB + ANCHOR
+    return text[:-len(ANCHOR)] + RTLX2 + ABSORB + ANCHOR
 
 
 def main():
