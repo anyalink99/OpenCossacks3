@@ -1,0 +1,122 @@
+[
+ {
+  "file_offset": 5184006,
+  "va": 9381894,
+  "size": 2,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.dep_008F2804@008f2804+0",
+   "evidence": "decomp/experiments/compiled-data-values-20261130/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "SysUtils.MonthDays",
+   "evidence": "decomp/experiments/delphi-sysutils-calendar-file-constants-20261124/proof.json"
+  }
+ },
+ {
+  "file_offset": 5186418,
+  "va": 9384306,
+  "size": 2,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.CRelationshipToBoolean@008f3160+0",
+   "evidence": "decomp/experiments/compiled-data-values-20261130/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "TypInfo.BooleanIdents and DotSep",
+   "evidence": "decomp/experiments/delphi-managed-string-storage-20261122/proof.json"
+  }
+ },
+ {
+  "file_offset": 5193333,
+  "va": 9391221,
+  "size": 3,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.META@008f4c68+0",
+   "evidence": "decomp/experiments/compiled-data-values-20261130/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals.G008F4C78",
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json"
+  }
+ },
+ {
+  "file_offset": 5197417,
+  "va": 9395305,
+  "size": 3,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.vGLVectorFileObjectsAllocateMaterials@008f5c68+0",
+   "evidence": "decomp/experiments/initialized-globals-9-20261203/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals.G008F5C6C",
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json"
+  }
+ },
+ {
+  "file_offset": 5204834,
+  "va": 9402722,
+  "size": 2,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "grids.spasecshift",
+   "evidence": "decomp/experiments/delphi-vcl-ordinal-and-initial-state-20261124/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "Table_008F7964[0]",
+   "evidence": "decomp/experiments/linked-resource-descriptors-20261128/proof.json"
+  }
+ },
+ {
+  "file_offset": 5216961,
+  "va": 9414849,
+  "size": 3,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "XCliff.TXCliffBlockSet default variant counts",
+   "evidence": "decomp/experiments/data-section-20261122/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "XCliff.TXCliffBlockSet name lookup",
+   "evidence": "decomp/experiments/data-section-20261122/proof.json"
+  }
+ },
+ {
+  "file_offset": 5217642,
+  "va": 9415530,
+  "size": 2,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "XCliff.TXCliffBlockSet name lookup",
+   "evidence": "decomp/experiments/data-section-20261122/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals.G008FAB6C",
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json"
+  }
+ },
+ {
+  "file_offset": 5219933,
+  "va": 9417821,
+  "size": 3,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.cListEnd@008fb45c+0",
+   "evidence": "decomp/experiments/initialized-globals-8-20261202/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals.G008FB460",
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json"
+  }
+ }
+]
