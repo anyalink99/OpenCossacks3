@@ -1,0 +1,85 @@
+{
+ "module": "linker-alignment-fill-typed-7-20261204",
+ "chunks": [
+  {
+   "file_offset": 721925,
+   "prior_row_sha256": "f79549d31cab1b1e6d6733d1290cb22bb8932f39589a369ef58d40691b827215",
+   "fills": [
+    {
+     "offset": 52826,
+     "size": 1,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    },
+    {
+     "offset": 56956,
+     "size": 3,
+     "fill": "code",
+     "prev": "code",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 1311759,
+   "prior_row_sha256": "50292bc50b858b6eab61c7e4c1db92b677b905338b192459b82ad2a71f881151",
+   "fills": [
+    {
+     "offset": 1904,
+     "size": 1,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    },
+    {
+     "offset": 1954,
+     "size": 3,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    },
+    {
+     "offset": 1992,
+     "size": 1,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 1508368,
+   "prior_row_sha256": "795bf77ee832a7d6efb92dcbdc8fca6dfc51e797ccf0a9ab36e20c2bdb818896",
+   "fills": [
+    {
+     "offset": 57870,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    },
+    {
+     "offset": 57909,
+     "size": 3,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 3540005,
+   "prior_row_sha256": "b6f506d257dacd5ed74d9a8016d8b3efe422e528c4b1cbb5f4788880ed9ea5b4",
+   "fills": [
+    {
+     "offset": 15144,
+     "size": 3,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    }
+   ]
+  }
+ ]
+}
