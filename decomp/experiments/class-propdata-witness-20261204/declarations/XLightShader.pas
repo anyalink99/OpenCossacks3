@@ -1,0 +1,19 @@
+unit XLightShader;
+
+{ Classes of the native unit XLightShader (IDR method prefix XLightShader) declared by the class witness routes. }
+
+interface
+
+uses OSWPersistentClasses;
+
+type
+  { Eighth route (class-metadata-witness-8): own fields evidenced by the installed constructor of each class, which
+    creates the persistent object list it stores. Methods are outside this description. }
+  TXCustomShaderLibrary = class(TObject)
+  private
+    FItems: TPersistentObjectList;
+  end;
+
+implementation
+
+end.
