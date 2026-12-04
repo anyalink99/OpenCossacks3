@@ -1,0 +1,416 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies355.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "a9ec9039792d5f379fe9bee5dd123078a11970d10379b35d5e908b6daebe313a",
+      "file_offset": 1144848,
+      "indexed_bytes": 0,
+      "instructions": 20,
+      "link_proof": {
+        "cfg_profile": "d7-guarded-dense-case-v1",
+        "compiled_case_shape": {
+          "instructions": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              47,
+              5
+            ],
+            [
+              52,
+              1
+            ],
+            [
+              53,
+              5
+            ],
+            [
+              58,
+              1
+            ],
+            [
+              59,
+              5
+            ],
+            [
+              64,
+              1
+            ],
+            [
+              65,
+              5
+            ],
+            [
+              70,
+              1
+            ],
+            [
+              71,
+              5
+            ],
+            [
+              76,
+              1
+            ],
+            [
+              77,
+              5
+            ],
+            [
+              82,
+              1
+            ],
+            [
+              83,
+              5
+            ],
+            [
+              88,
+              1
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              91,
+              1
+            ]
+          ],
+          "profile": "d7-guarded-dense-case-v1",
+          "seh": null,
+          "size": 92,
+          "tables": [
+            {
+              "compare": 3,
+              "count": 8,
+              "dispatch": 8,
+              "guard": 6,
+              "offset": 15,
+              "targets": [
+                89,
+                47,
+                53,
+                59,
+                65,
+                71,
+                77,
+                83
+              ]
+            }
+          ]
+        },
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "796b3e49cb10c2a4b9fd27e91ca0d6fe6280665e4c494ac0f508d07a0323eef4",
+        "compiled_va": 4207704,
+        "native_sha256": "a9ec9039792d5f379fe9bee5dd123078a11970d10379b35d5e908b6daebe313a",
+        "native_va": 5342224,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207793,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "51",
+            "native_target": 5342313,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207719,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "1f845100",
+            "native_target": 5342239,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207793,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "69845100",
+            "native_target": 5342313,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207751,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "3f845100",
+            "native_target": 5342271,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207757,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "45845100",
+            "native_target": 5342277,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207763,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "4b845100",
+            "native_target": 5342283,
+            "offset": 27,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207769,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "51845100",
+            "native_target": 5342289,
+            "offset": 31,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207775,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "57845100",
+            "native_target": 5342295,
+            "offset": 35,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207781,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "5d845100",
+            "native_target": 5342301,
+            "offset": 39,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207787,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "d7_case_target",
+            "literal_read": false,
+            "native_field_hex": "63845100",
+            "native_target": 5342307,
+            "offset": 43,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 92
+      },
+      "map_symbol": "GB00518410.sub_00518410",
+      "name": "sub_00518410",
+      "size": 92,
+      "unit": "GB00518410",
+      "va": 5342224
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-355-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies355.dll",
+  "source_absorption": {
+    "absorbs": [
+      {
+        "module": "game-template-bodies-151-20261123",
+        "position": 69,
+        "row": {
+          "baseline_sha256": "e36623525b7c35b277173e56616b2d865cf6515aa2be1d12d6814ef725cecffb",
+          "file_offset": 1144907,
+          "indexed_bytes": 0,
+          "instructions": 2,
+          "link_proof": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "e36623525b7c35b277173e56616b2d865cf6515aa2be1d12d6814ef725cecffb",
+            "compiled_va": 4214192,
+            "instruction_sizes": [
+              5,
+              1
+            ],
+            "native_sha256": "e36623525b7c35b277173e56616b2d865cf6515aa2be1d12d6814ef725cecffb",
+            "native_va": 5342283,
+            "patches": [],
+            "schema": 1,
+            "size": 6
+          },
+          "map_symbol": "GB0051844B.sub_0051844B",
+          "name": "sub_0051844B",
+          "size": 6,
+          "unit": "GB0051844B",
+          "va": 5342283
+        },
+        "va": 5342283
+      },
+      {
+        "module": "game-template-bodies-151-20261123",
+        "position": 70,
+        "row": {
+          "baseline_sha256": "75f533bd3e59de2588c8f1901e45a3eea6688bc16b7ecaf3dcaf4d49cf4f3d49",
+          "file_offset": 1144919,
+          "indexed_bytes": 0,
+          "instructions": 2,
+          "link_proof": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "75f533bd3e59de2588c8f1901e45a3eea6688bc16b7ecaf3dcaf4d49cf4f3d49",
+            "compiled_va": 4214256,
+            "instruction_sizes": [
+              5,
+              1
+            ],
+            "native_sha256": "75f533bd3e59de2588c8f1901e45a3eea6688bc16b7ecaf3dcaf4d49cf4f3d49",
+            "native_va": 5342295,
+            "patches": [],
+            "schema": 1,
+            "size": 6
+          },
+          "map_symbol": "GB00518457.sub_00518457",
+          "name": "sub_00518457",
+          "size": 6,
+          "unit": "GB00518457",
+          "va": 5342295
+        },
+        "va": 5342295
+      },
+      {
+        "module": "game-template-bodies-151-20261123",
+        "position": 71,
+        "row": {
+          "baseline_sha256": "723df933eda7d61fc05ca08afd21570004fa576d70811cd7f6bdfe8a19515f97",
+          "file_offset": 1144931,
+          "indexed_bytes": 0,
+          "instructions": 2,
+          "link_proof": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "723df933eda7d61fc05ca08afd21570004fa576d70811cd7f6bdfe8a19515f97",
+            "compiled_va": 4214320,
+            "instruction_sizes": [
+              5,
+              1
+            ],
+            "native_sha256": "723df933eda7d61fc05ca08afd21570004fa576d70811cd7f6bdfe8a19515f97",
+            "native_va": 5342307,
+            "patches": [],
+            "schema": 1,
+            "size": 6
+          },
+          "map_symbol": "GB00518463.sub_00518463",
+          "name": "sub_00518463",
+          "size": 6,
+          "unit": "GB00518463",
+          "va": 5342307
+        },
+        "va": 5342307
+      },
+      {
+        "module": "game-template-bodies-179-20261123",
+        "position": 6,
+        "row": {
+          "baseline_sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+          "file_offset": 1144895,
+          "indexed_bytes": 0,
+          "instructions": 2,
+          "link_proof": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+            "compiled_va": 4268272,
+            "instruction_sizes": [
+              5,
+              1
+            ],
+            "native_sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67",
+            "native_va": 5342271,
+            "patches": [],
+            "schema": 1,
+            "size": 6
+          },
+          "map_symbol": "GB0051843F.sub_0051843F",
+          "name": "sub_0051843F",
+          "size": 6,
+          "unit": "GB0051843F",
+          "va": 5342271
+        },
+        "va": 5342271
+      }
+    ],
+    "schema": 1
+  },
+  "source_directory": "pascal-game-template-bodies-355-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-355-20261123/GB00518410.pas",
+      "sha256": "073467ba8c722ddee4dac4c406409e3da1e81629be418745ff2da91da1f2c4d4"
+    },
+    {
+      "path": "pascal-game-template-bodies-355-20261123/GameTemplateBodies355.dpr",
+      "sha256": "25e4b040938dab1267fcdb8f00428d6a2f0c0579c81c19e8652a32639ef52834"
+    }
+  ]
+}
