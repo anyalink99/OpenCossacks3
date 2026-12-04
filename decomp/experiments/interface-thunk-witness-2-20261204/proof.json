@@ -1,0 +1,63 @@
+{
+  "chunks": [
+    {
+      "new_row": "a005505304dfa9623cbb92e71001798491320191e1755fc67cacf06418297702",
+      "new_source": "interface_thunk_witness_2_32/chunk_00401000.asm",
+      "old_row": "620d5b274ccb66cf716f72dfec54d0de1f07d532802bf8a1473932197bcb8c18",
+      "old_sha256": "0cbb849c4462fa2175c4d887a4ec886e76b65e578a5b7754c694317d7aa0bb22",
+      "old_source": "interface_thunk_witness_32/chunk_00401000.asm"
+    },
+    {
+      "new_row": "cb1b73f27f6a1a82b11bf6da0336e11cedc8599e9290245a616b958e90f086f6",
+      "new_source": "interface_thunk_witness_2_32/chunk_00411001.asm",
+      "old_row": "a8bbf6c84290a51f01ace73401dd53d425fc0aade8c444af041a2e0e94636fe3",
+      "old_sha256": "423bc8590f7408d29dd3c877948026a49d61751425ce59159411393bf2da5d79",
+      "old_source": "resource_string_records_32/chunk_00411001.asm"
+    },
+    {
+      "new_row": "6024a21654b25c778770cd9a3785a69c1a58ab206473573b426288e36317ebf5",
+      "new_source": "interface_thunk_witness_2_32/chunk_00421002.asm",
+      "old_row": "3f052449f2a2138143280b95fde75d9ad48d3331eeebc8247ea231209c00f3b7",
+      "old_sha256": "526e2f48b1a22c17af2b29da92807029cba93f3eb0df06a2fcd32558cc11e9df",
+      "old_source": "enum_subrange_typeinfo_32/chunk_00421002.asm"
+    },
+    {
+      "new_row": "3ae04412a4542cb2714495584be147930cc76184638b300d3dfaf25653e127bd",
+      "new_source": "interface_thunk_witness_2_32/chunk_00891032.asm",
+      "old_row": "849d81e386bb4faa085a59803b90fdcc6294286ed7d7d6a3934e13d154e1b719",
+      "old_sha256": "bec0e8cf6c58eeea37ca8ca7846b0c4065c0ff590e4c2fa523bcfaa88ed063f2",
+      "old_source": "typed_constant_literal_tail_31/chunk_00891032.asm"
+    },
+    {
+      "new_row": "c13065c8b5a886ee740889ac00eeed15a374a5e99b4e0782c6fe1a7dcab437db",
+      "new_source": "interface_thunk_witness_2_32/chunk_008d1034.asm",
+      "old_row": "fb9391fb01aeb36bde5ea460bbd5fa1cd5ee5882e0a398e3d4dd557159aafd5c",
+      "old_sha256": "a7ea3cc3b98326eb9459e6416eb5255c2079e7466a61f329ca53ae1fcbc064c8",
+      "old_source": "vmt_header_pointers_31/chunk_008d1034.asm"
+    }
+  ],
+  "fields": 44,
+  "groups": {
+    "imt_0_slot_0": 8,
+    "imt_0_slot_1": 8,
+    "imt_0_slot_2": 8,
+    "interface_0_getter": 8,
+    "interface_0_guid": 32,
+    "interface_0_offset": 8,
+    "interface_0_vtable": 8,
+    "interface_count": 8,
+    "thunk_0_body": 14,
+    "thunk_0_head": 6,
+    "thunk_0_target": 4,
+    "thunk_1_head": 12,
+    "thunk_1_target": 12,
+    "thunk_2_head": 12,
+    "thunk_2_tail": 4,
+    "thunk_2_target": 16,
+    "thunk_3_target": 4,
+    "thunk_4_target": 4,
+    "thunk_lead": 10
+  },
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "physical_bytes": 186
+}
