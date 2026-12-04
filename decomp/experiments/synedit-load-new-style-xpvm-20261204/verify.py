@@ -4,8 +4,10 @@
 
 The carrier is pascal-synedit79/SynLoadNewStyleProbe.dpr compiled by the pinned delphi71-xpvm toolchain
 (decomp/recovered/tools/Delphi71-xpvm, rebuilt and compared here by tools/delphi71_xpvm.py). The body proof is the
-unchanged installed exception-frame profile d7-except-multiframe-stack-v2 with the frozen exception witness core;
-the only new evidence is the paired Pal16 colour table (pal16.py).
+exception-frame profile d7-except-pop-leave-v1 (decomp/toolchain/c3/d7_except_pop_leave.py: the SHA-pinned
+d7-except-compiler-tail-v4 walk and link with the pop form of a try leave admitted; replayed by the installer head
+d7_case_record_copy_install._RULES_WAVE) with the frozen early-finally witnesses (the exception witness core plus the
+@TryFinallyExit ABI); the only new evidence is the paired Pal16 colour table (pal16.py).
 """
 import argparse
 from bisect import bisect_right
@@ -22,6 +24,7 @@ EXP = HERE.parent
 PROFILE_TOOL = ROOT / 'tools/delphi71_xpvm.py'
 PROFILE_MODULE = ROOT / 'tools/d7_lifter/toolchain71_xpvm.py'
 XPVM = ROOT / 'decomp/recovered/tools/Delphi71-xpvm'
+UNWIND_SHA256 = '4a5daf8f2c6e7aed0b5345e91749b9cb07afc5e9dc3659af406a93ab76aeb307'
 
 
 def read(path):
@@ -59,10 +62,11 @@ def verify(work, install):
     v = helper.v
     require = helper.require
     batch = v.load('_except_pascal_signatures', EXP / 'rtl-probe123-batch-20261120/verify.py')
-    cores = EXP / 'delphi-exception-data-bindings-20261121'
-    witnesses = v.load('_lns_scoped_addresses', cores / 'witnesses.py')
+    unwind = EXP / 'delphi-early-finally-unwind-20261121/witnesses.py'
+    require(sha256(unwind.read_bytes()).hexdigest() == UNWIND_SHA256, 'Different frozen early finally witnesses')
+    witnesses = v.load('_lns_scoped_addresses', unwind)
     palette = v.load('_lns_palette_type', HERE / 'pal16.py')
-    import d7_except_link_v2 as frames
+    import d7_except_pop_leave as frames
 
     native, index, manifest, pins = v.s.base.p.inputs()
     case_path = HERE / 'cases.json'
@@ -101,8 +105,9 @@ def verify(work, install):
         XPVM / 'manifest.json', XPVM / 'xpvm_stub.asm', ROOT / 'tools/d7_lifter/toolchain71.py',
         v.D / 'recovered/tools/Delphi71/manifest.json',
         v.D / 'reference/delphi7/Source/Vcl/Graphics.pas', v.D / 'reference/delphi7/Source/Rtl/Sys/System.pas',
-        Path(witnesses.__file__), Path(frames.__file__), v.D / 'toolchain/c3/d7_except_cfg_v2.py',
-        v.D / 'toolchain/c3/d7_except_install_v2.py', v.D / 'toolchain/c3/address_link.py',
+        Path(witnesses.__file__), Path(frames.__file__), v.D / 'toolchain/c3/d7_except_emitted_tails.py',
+        v.D / 'toolchain/c3/d7_except_link_v4.py', v.D / 'toolchain/c3/d7_case_record_copy_install.py',
+        v.D / 'toolchain/c3/address_link.py', EXP / 'delphi-exception-data-bindings-20261121/witnesses.py',
         Path(shared.__file__), Path(batch.__file__), v.D / 'reference/library_matches.json',
         v.D / 'reference/delphi_metadata.json', *maps,
         EXP / 'delphi-except-multiframe-20261121/witnesses.py', EXP / 'save-replay-01/runtime_identity.py',
@@ -138,6 +143,7 @@ def verify(work, install):
             raw, ng, _, nf = frames.bounded(native, va, native_upper, native_runtimes)
             require(len(code) == len(raw) == size and len(cf) == len(nf) and cg == ng,
                     'Different complete Delphi exception graph or extent')
+            require(cg['pop_leaves'] and cg['early_finally'], 'Not the pop-leave profile scope')
             p, = (Path(q['path']) for q in settings['sources'] if Path(q['path']).stem.casefold() == unit.casefold()
                   and q['path'].casefold().endswith('.pas'))
             source = batch.source_owner(batch.source_index(directory / p),
@@ -185,8 +191,8 @@ def verify(work, install):
                              native_graph=r['native_graph'], ownership=owner, bindings=proofs,
                              status='full_pascal_exact'))
         additions.append(dict(settings, module=f"{HERE.name}-{selection['serial']:02}",
-                              claim='Complete Delphi 7.1 (delphi71-xpvm) exception frames with exact fixed-slot link '
-                                    'and replay.', functions=records))
+                              claim='Complete Delphi 7.1 (delphi71-xpvm) exception frames (d7-except-pop-leave-v1) with '
+                                    'exact fixed-slot link and replay.', functions=records))
         inputs.update(v.D / 'recovered' / r['path'] for r in settings['sources'])
     full = sum(q['size'] for q in rows)
     indexed_size = sum(q['indexed_bytes'] for q in rows)

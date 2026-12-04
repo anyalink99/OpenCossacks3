@@ -7,7 +7,7 @@ rows through decomp/toolchain/c3/d7_case_record_copy_install.extend_builder. Thi
 builder whose ordinary apply path must receive no layer, gives it a manifest with only this experiment's layer (base
 fields from the sharded manifest), fills the layer's slot of the pinned image with int3 and requires the head to
 compile the layer (delphi71-xpvm compiler, the layer's declared sources copied into a fresh scoped carrier exactly as
-the canonical build does), replay the row's d7-except-multiframe-stack-v2 link proof and restore the original bytes.
+the canonical build does), replay the row's d7-except-pop-leave-v1 link proof and restore the original bytes.
 """
 import argparse
 from functools import partial
@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import project_manifest  # noqa: E402
 from install import FallbackIndex  # noqa: E402
 import d7_case_record_copy_install as head  # noqa: E402
-from d7_except_link_v2 import PROFILE  # noqa: E402
+from d7_except_pop_leave import PROFILE  # noqa: E402
 
 
 def layer_and_base():

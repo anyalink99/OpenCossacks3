@@ -93,6 +93,9 @@ EXTENSIONS = {
     # wave 10 (TOOLS2): early finally transitions with the dead DoneExcept completion (the same head's _RULES_WAVE)
     'd7-except-compiler-tail-dead-done-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
                                              'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
+    # wave 13 (SYNPROF): early finally transitions with the pop-form try leave (the same head's _RULES_WAVE)
+    'd7-except-pop-leave-v1': ('decomp/toolchain/c3/d7_case_record_copy_install.py',
+                               'decomp/experiments/checkpoint-speed-3-20261127/build_speed.py'),
 }
 # Bounds-only profiles of the rules wave (and d7-data-refs-v1, a binder): their rows carry ordinary link proofs (no
 # cfg_profile) that the unchanged chain replays; probe/pack report them as the row's bounds profile.

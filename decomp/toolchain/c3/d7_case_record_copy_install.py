@@ -83,6 +83,7 @@ import d7_rtl_except_handler
 import d7_rtl_except_handler_v2
 import d7_program_block
 import d7_except_tail_dead_done
+import d7_except_pop_leave
 from d7_case_record_copy import PROFILE, replay
 from d7_regexpr_switch import specialize
 
@@ -144,6 +145,8 @@ _RULES_WAVE = (
     (d7_except_tail_dead_done.PROFILE, d7_except_tail_dead_done.replay),  # early finally transitions + dead DoneExcept
     # wave 10 (PROG)
     (d7_program_block.PROFILE, d7_program_block.replay),  # the program block of a program carrier (cossacks.dpr)
+    # wave 13 (SYNPROF)
+    (d7_except_pop_leave.PROFILE, d7_except_pop_leave.replay),  # early finally transitions + pop-form try leave
 )
 _extend_rules = tuple(specialize(switch_installer.extend_builder, PROFILE=k, replay=v) for k, v in _RULES_WAVE)
 PROFILES = (PROFILE, d7_case_cmc.PROFILE, d7_near_finally_link.PROFILE, d7_import_thunk_link.PROFILE,
