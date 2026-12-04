@@ -1,0 +1,189 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXCastleGenerator.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "005d196af6587f815451254ca7194bee05722bc820f3c25206912ab9bed3a3fb",
+      "file_offset": 3327400,
+      "indexed_bytes": 85,
+      "instructions": 38,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2c67cd9a2009a3f7a799ad74bcfd35b6b008bcd8071c52aa684677144e69b503",
+        "compiled_va": 4268068,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          1,
+          3,
+          1,
+          6,
+          5,
+          6,
+          5,
+          3,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2,
+          6,
+          3,
+          4,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "005d196af6587f815451254ca7194bee05722bc820f3c25206912ab9bed3a3fb",
+        "native_va": 7524776,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4268024,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "a4917200",
+            "native_target": 7508388,
+            "offset": 26,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212616,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "859bcdff",
+            "native_target": 4222288,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268149,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23",
+            "native_target": 7524857,
+            "offset": 45,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268145,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 7524853,
+            "offset": 56,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268128,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ef",
+            "native_target": 7524836,
+            "offset": 76,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268117,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e0",
+            "native_target": 7524825,
+            "offset": 80,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 85
+      },
+      "map_symbol": "XCastleGenerator.TXCastleGenerator.ResetCells",
+      "name": "ResetCells",
+      "size": 85,
+      "unit": "XCastleGenerator",
+      "va": 7524776
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XCastleGenerator-20261204",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXCastleGenerator.dll",
+  "source_directory": "pascal-game-template-bodies-XCastleGenerator-20261204",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-136-20261123",
+        "va": 7524776
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XCastleGenerator-20261204/GameTemplateBodiesXCastleGenerator.dpr",
+      "sha256": "6f8af5da97d480e0163a52e33f0c1b36be0753ee40f090e072f3a2b17a7fd066"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCastleGenerator-20261204/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCastleGenerator-20261204/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCastleGenerator-20261204/XCastleGenerator.pas",
+      "sha256": "4f99ffe2ef824cd385f0a7bb52121213bfb922f2fa37752cd5ef4b4cfff496bc"
+    }
+  ]
+}
