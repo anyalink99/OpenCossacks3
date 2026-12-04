@@ -3,9 +3,10 @@
     python decomp/experiments/synedit-load-new-style-xpvm-20261204/check_installation.py decomp/game/cossacks.exe
 
 The canonical builder (checkpoint-speed-3 -> recovery-iteration-149 -> ... -> fixed-map-bindings-127) installs Pascal
-rows through decomp/toolchain/c3/d7_case_record_copy_install.extend_builder. This check builds that head over a stub
-builder whose ordinary apply path must receive no layer, gives it a manifest with only this experiment's layer (base
-fields from the sharded manifest), fills the layer's slot of the pinned image with int3 and requires the head to
+rows through decomp/toolchain/c3/d7_case_record_copy_install.extend_builder. This check builds that head over the
+mixed-image builder (the route typed_opaque_install requires) with a stub apply path that must receive no layer,
+gives it a manifest with only this experiment's layer (base fields from the sharded manifest), fills the layer's
+slot of the pinned image with int3 and requires the head to
 compile the layer (delphi71-xpvm compiler, the layer's declared sources copied into a fresh scoped carrier exactly as
 the canonical build does), replay the row's d7-except-pop-leave-v1 link proof and restore the original bytes.
 """
@@ -28,6 +29,7 @@ sys.path.insert(0, str(EXP / 'fixed-map-bindings-127'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import project_manifest  # noqa: E402
 from install import FallbackIndex  # noqa: E402
+import mixed_data_image  # noqa: E402
 import d7_case_record_copy_install as head  # noqa: E402
 from d7_except_pop_leave import PROFILE  # noqa: E402
 
@@ -78,7 +80,10 @@ def check(baseline_path, scratch):
     def unused(*args, **kwargs):
         raise AssertionError('Only the fixed-slot callbacks should run')
 
-    builder = head.extend_builder(partial(unused, apply_pascal=existing_apply), unused)
+    # the chain requires the checked mixed-image assembly route (typed_opaque_install): its builder function is
+    # mixed_data_image.build_project; only the fixed-slot apply_pascal callback runs here
+    builder = head.extend_builder(partial(mixed_data_image.build_project, apply_pascal=existing_apply, assemble=unused),
+                                  unused)
     actual, source_data = builder.keywords['apply_pascal'](scratch, fixture, image, False)
     nbytes = sum(row['size'] for row in rows)
     ninsns = sum(row['instructions'] for row in rows)
