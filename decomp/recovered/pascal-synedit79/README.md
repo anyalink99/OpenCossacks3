@@ -16,3 +16,18 @@ carrier, подстановка VMT и перенос таблиц редакт�
 Смешанная сборка использует фиксированные интервалы и MAP-привязки. Для правки
 сохраняйте ABI, границы и ссылки, обновляйте затронутый proof и собирайте полный
 EXE по `CONTRIBUTING.md`. Проверка правки исходника и поведения редактора ожидается.
+
+## Стенд LoadNewStyle (Delphi 7.1, профиль `delphi71-xpvm`)
+
+`SynLoadNewStyleProbe.dpr` — второй стенд тех же исходников только для
+`TSynHighlighterAttributes.LoadFromBorlandRegistry.LoadNewStyle` (0x8A1C88). Он собирается компилятором
+[Delphi71-xpvm](../tools/Delphi71-xpvm/README.md) (официальный DCC32 7.1 с детерминированной раскладкой
+памяти) и библиотекой `tools/Delphi71/lib`; экспорты те же, что у `SynLocaleProbe.dpr`, порядок `uses` другой.
+От порядка компиляции модулей до `SynEditHighlighter` зависит форма выходов из `try..except` в `LoadNewStyle`,
+поэтому стенд и порядок закреплены доказательством
+[synedit-load-new-style-xpvm-20261204](../../experiments/synedit-load-new-style-xpvm-20261204/README.md).
+Слои на `SynLocaleProbe.dpr` (Delphi 7.0) этот стенд не затрагивает.
+
+Правка `LoadNewStyle` или модулей, компилируемых до `SynEditHighlighter`, требует нового парного proof этого
+пакета; правка остальных модулей стенда должна сохранить его proof. Проверки правки исходника и поведения
+(чтение подсветки из реестра Delphi 4/5) не выполнялись.
