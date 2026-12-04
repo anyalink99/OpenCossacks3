@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    compiled_typeinfo_tails_46_20261204 = 'compiled-typeinfo-tails-46-20261204'
+    if any(r['source'].startswith('compiled_typeinfo_tails_46_31/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(compiled_typeinfo_tails_46_20261204, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed compiled TypeInfo batch 46 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield compiled_typeinfo_tails_46_20261204, adapter
+        return
     owned_field_relocations_11_20261204 = 'owned-field-relocations-11-20261204'
     if any(r['source'].startswith('owned_field_relocations_01l/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(owned_field_relocations_11_20261204, read)

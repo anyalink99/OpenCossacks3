@@ -1,0 +1,127 @@
+{
+ "tkClass:TList": {
+  "cell": 4334520,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TXCell": {
+  "cell": 8220576,
+  "via": [
+   "name"
+  ]
+ },
+ "tkClass:TXCliffBlock": {
+  "cell": 8709096,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:.1@0054175c": {
+  "cell": 5511004,
+  "via": [
+   "element",
+   "tkDynArray:TXAStarCellArray",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.2@005417b4": {
+  "cell": 5511092,
+  "via": [
+   "element",
+   "tkDynArray:TXPathCellChangedArray",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.2@00764b28": {
+  "cell": 7752488,
+  "via": [
+   "element",
+   "tkDynArray:.3@00764b50",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.2@007d6fc0": {
+  "cell": 8220608,
+  "via": [
+   "element",
+   "tkDynArray:TXWorldCells",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.3@0057f220": {
+  "cell": 5763616,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWLensFlare-20261204#e8d2aa58fde0",
+   "SetResolution",
+   4268152
+  ]
+ },
+ "tkDynArray:.3@00764b50": {
+  "cell": 7752528,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XPatternMask-20261204#485bd2220a7f",
+   "SetSize",
+   4268216
+  ]
+ },
+ "tkDynArray:.3@0084e528": {
+  "cell": 8709416,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCliff-20261204#838497091a59",
+   "Init",
+   4287544
+  ]
+ },
+ "tkDynArray:.4@0057f248": {
+  "cell": 5763656,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWLensFlare-20261204#e8d2aa58fde0",
+   "SetResolution",
+   4268192
+  ]
+ },
+ "tkDynArray:.5@0084e55c": {
+  "cell": 8709468,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-XCliff-20261204#838497091a59",
+   "Init",
+   4287576
+  ]
+ },
+ "tkDynArray:TXAStarCellArray": {
+  "cell": 5511040,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TXPathCellChangedArray": {
+  "cell": 5511128,
+  "via": [
+   "name"
+  ]
+ },
+ "tkDynArray:TXWorldCells": {
+  "cell": 8220640,
+  "via": [
+   "name"
+  ]
+ },
+ "tkEnumeration:Boolean": {
+  "cell": 4198400,
+  "via": [
+   "name"
+  ]
+ },
+ "tkFloat:Single": {
+  "cell": 4198648,
+  "via": [
+   "name"
+  ]
+ }
+}
