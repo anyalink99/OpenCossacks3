@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    linked_resource_descriptors_2_20261204 = 'linked-resource-descriptors-2-20261204'
+    if any(r['source'].startswith('resource_string_records_32/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(linked_resource_descriptors_2_20261204, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed resource descriptor v2 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield linked_resource_descriptors_2_20261204, adapter
+        return
     class_propdata_witness_20261204 = 'class-propdata-witness-20261204'
     if any(r['source'].startswith('class_propdata_witness_32/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_propdata_witness_20261204, read)
