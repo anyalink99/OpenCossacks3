@@ -1,0 +1,143 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXPatternMask.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "c6124bd57b7564ef7a0aab579ab69382ae24fc1c0bf86d273eeb5dff56bdf389",
+      "file_offset": 3556528,
+      "indexed_bytes": 61,
+      "instructions": 19,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "310f5936e6ef4d752d8451f533fdac7b0ff7af9c2ab88ba4c0266ddb440dc8b8",
+        "compiled_va": 4268260,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          6,
+          2,
+          6,
+          6,
+          1,
+          1,
+          6,
+          5,
+          6,
+          5,
+          3,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "c6124bd57b7564ef7a0aab579ab69382ae24fc1c0bf86d273eeb5dff56bdf389",
+        "native_va": 7753904,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4268216,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "504b7600",
+            "native_target": 7752528,
+            "offset": 39,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212616,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "701ccaff",
+            "native_target": 4222288,
+            "offset": 44,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268256,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b2fcffff",
+            "native_target": 7753116,
+            "offset": 54,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 61
+      },
+      "map_symbol": "XPatternMask.TXPatternMask.SetSize",
+      "name": "SetSize",
+      "size": 61,
+      "unit": "XPatternMask",
+      "va": 7753904
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XPatternMask-20261204",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXPatternMask.dll",
+  "source_directory": "pascal-game-template-bodies-XPatternMask-20261204",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-140-20261123",
+        "va": 7753904
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/GameTemplateBodiesXPatternMask.dpr",
+      "sha256": "2ed15f1b4025d3d17bd944e898e988e121f92594d4b5acc3299a3a4e39a2e2d9"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/OSWMisc.pas",
+      "sha256": "f39bac258ceb9077c97517b648e5b4683db59a226e0fabe196ed1462096130be"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/OSWScene.pas",
+      "sha256": "21a319ba0db377c3572fc54482dd5378e70e876cf31b1d863201c1c166338ee3"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XPatternMask-20261204/XPatternMask.pas",
+      "sha256": "da7ba41502427d3eaf0950872bc0cc1f8a513e72d2edef9f47cee46d7ef1634a"
+    }
+  ]
+}
