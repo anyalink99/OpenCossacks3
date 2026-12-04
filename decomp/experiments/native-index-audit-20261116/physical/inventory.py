@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    interface_thunk_witness_3_20261204 = 'interface-thunk-witness-3-20261204'
+    if any(r['source'].startswith('interface_thunk_witness_3_32/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(interface_thunk_witness_3_20261204, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed interface thunk witness 3 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield interface_thunk_witness_3_20261204, adapter
+        return
     data_alignment_fill_20261204 = 'data-alignment-fill-20261204'
     if any(r['source'].startswith('data_alignment_fill_01/') for r in manifest['chunks']):
         adapter = load_storage_adapter(data_alignment_fill_20261204, read)
