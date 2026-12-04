@@ -7,7 +7,7 @@ from pathlib import Path
 from recovery_coordination import Repository, Refusal
 from recovery_dcu_retirement_v2 import normalize_previous  # v2: System helpers @Name == _Name (v1 is pinned)
 from recovery_unicode_transition import normalize_unicode_previous
-import recovery_source_revision_v2 as source_revision  # v2 (owner decision 2026-12-03): v1 (2026-11-30, SHA-pinned) + chained revisions in one transition
+import recovery_source_revision_v3 as source_revision  # v3 (owner decision Q-ANONI3, 2026-12-04): v2 (SHA-pinned: v1 + chained revisions) + fully retired layers
 import recovery_source_extension as source_extension  # v1 (RULES4): accepted rows grown by freshly proved bytes
 import recovery_source_absorption as source_absorption  # v1 (wave 13, Q-EXECC-1): accepted fragment rows inside a fresh whole routine
 

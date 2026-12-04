@@ -97,8 +97,11 @@ class SourceRevisionTests(unittest.TestCase):
         candidate['pascal_layers'][1] = dict(candidate['pascal_layers'][1], functions=[])
         candidate['pascal_layers'][2]['source_revision']['retires'].append(dict(module='round-2', va=0x600000))
         candidate['pascal_layers'][2]['functions'].append(replacement(row(0x600000, 8)))
-        with self.assertRaisesRegex(Refusal, 'keep at least one'):
-            self.inspect(candidate)
+        with self.assertRaisesRegex(ValueError, 'keep at least one'):  # v1's own rule (tool unchanged)
+            revision.retirements(self.before, candidate)
+        # owner decision Q-ANONI3 (2026-12-04): the preflight uses source revision v3, which admits a fully retired
+        # layer (tools/test_recovery_source_revision_v3.py); v1 and v2 still refuse it
+        self.inspect(candidate)
 
     def test_stock_layer_is_not_a_source_revision(self):
         before = deepcopy(self.before)
