@@ -1,0 +1,186 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 25,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "81e2ff00000083e20125ff0000008d0445b04040008a0410c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d468f331bf98e7942352afda7e5b3e0fb16aae9174095de02a4c9d8831cbf66d",
+      "compiled_va": 4207704,
+      "graph": {
+        "MAP_upper": 4207732,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": false,
+            "target": 4210864,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            7
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "idr_name": "_Unit117.sub_0050DAEC",
+      "indexed_bytes": 25,
+      "instruction_sizes": [
+        6,
+        3,
+        5,
+        7,
+        3,
+        1
+      ],
+      "map_symbol": "GB0050DAEC.sub_0050DAEC",
+      "name": "sub_0050DAEC",
+      "native": "81e2ff00000083e20125ff0000008d0445005d8f008a0410c3",
+      "native_chunks": [
+        {
+          "end": 5298949,
+          "start": 5298924
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5298949,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": false,
+            "target": 9395456,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            7
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 25
+      },
+      "native_sha256": "bf0b904fb489e83b90b46fc67ee9f36b53231e64728a08f78655f3d17df92569",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4210864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "005d8f00",
+          "native_target": 9395456,
+          "offset": 17,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 25,
+      "status": "full_pascal_exact",
+      "symbol": "GB0050DAEC.sub_0050DAEC",
+      "va": 5298924
+    }
+  ],
+  "indexed_bytes": 25,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-SwapTable-20261204",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9395456,
+      "prefix_sha256": "8c9fd7a14c5c750b0673162a8aa0b580a3be598009a589e8ae72a9d1c9b70761",
+      "source_credit": 0,
+      "symbol": "GB0050DAEC.PairSwapTable"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-SwapTable-20261204/GB0050DAEC.pas": "aeb8fe184221163fd3820f2fd413c14f583f21267999c1896dd8ebdbfa183bee",
+    "pascal-game-template-bodies-SwapTable-20261204/GameTemplateBodiesSwapTable.dpr": "98e1f1af13292b66bc2e2450646a8fbdb6a84ba8d0be2629abdbb9d7f66f24f8"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}

@@ -1,0 +1,84 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesSwapTable.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "bf0b904fb489e83b90b46fc67ee9f36b53231e64728a08f78655f3d17df92569",
+      "file_offset": 1101548,
+      "indexed_bytes": 25,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d468f331bf98e7942352afda7e5b3e0fb16aae9174095de02a4c9d8831cbf66d",
+        "compiled_va": 4207704,
+        "instruction_sizes": [
+          6,
+          3,
+          5,
+          7,
+          3,
+          1
+        ],
+        "native_sha256": "bf0b904fb489e83b90b46fc67ee9f36b53231e64728a08f78655f3d17df92569",
+        "native_va": 5298924,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4210864,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "005d8f00",
+            "native_target": 9395456,
+            "offset": 17,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB0050DAEC.sub_0050DAEC",
+      "name": "sub_0050DAEC",
+      "size": 25,
+      "unit": "GB0050DAEC",
+      "va": 5298924
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-SwapTable-20261204",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesSwapTable.dll",
+  "source_directory": "pascal-game-template-bodies-SwapTable-20261204",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-89-20261123",
+        "va": 5298924
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-SwapTable-20261204/GB0050DAEC.pas",
+      "sha256": "aeb8fe184221163fd3820f2fd413c14f583f21267999c1896dd8ebdbfa183bee"
+    },
+    {
+      "path": "pascal-game-template-bodies-SwapTable-20261204/GameTemplateBodiesSwapTable.dpr",
+      "sha256": "98e1f1af13292b66bc2e2450646a8fbdb6a84ba8d0be2629abdbb9d7f66f24f8"
+    }
+  ]
+}
