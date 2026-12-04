@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "profile": "delphi71-xpvm",
+ "note": "Official Delphi 7.1 Update bin (tools/Delphi71) with DCC32.EXE patched by the deterministic address-space shim; libraries are tools/Delphi71/lib",
+ "producer": "tools/delphi71_xpvm.py",
+ "inputs": {
+  "official_dcc32": {
+   "path": "decomp/recovered/tools/Delphi71/bin/DCC32.EXE",
+   "sha256": "6d2fdf4910777983707d5bf4caeafd03dbacdfecd2a14ba0d58923144a7246e9"
+  },
+  "delphi71_manifest_sha256": "5e99d460e076cfac200596d63a7b0b1cac744219e14a0e71183b17418d026621",
+  "nasm": {
+   "path": "decomp/recovered/tools/nasm.exe",
+   "sha256": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+  }
+ },
+ "shim": {
+  "source": "decomp/recovered/tools/Delphi71-xpvm/xpvm_stub.asm",
+  "source_sha256": "f24c43607d4d0bccada67e0c322f59955333dffd16978a0978e2dd4464517ae7",
+  "lab_source_sha256": "2f696d8b612b8dec231d28ba98b0f030e4e739ab5c6aca2064103d9c66b83d5a",
+  "code_sha256": "dfefe968b51f761cf4cc34db080c78cc83f9e07f6b08602c61c9dfbe2e16fbf7",
+  "code_size": 287,
+  "section": {
+   "name": ".w13",
+   "rva": "0xc9000",
+   "virtual_size": "0x1000",
+   "raw_size": "0x200",
+   "characteristics": "0x60000020",
+   "fill": "0xCC"
+  },
+  "entries": {
+   "la": 0,
+   "lf": 79,
+   "lr": 117,
+   "va": 219
+  },
+  "redirected_thunks": {
+   "LocalAlloc": "la",
+   "LocalFree": "lf",
+   "LocalReAlloc": "lr",
+   "VirtualAlloc": "va"
+  }
+ },
+ "patched": [
+  "bin/DCC32.EXE"
+ ],
+ "files": [
+  {
+   "path": "bin/BORLNDMM.DLL",
+   "sha256": "8af7c734698d544bff3985c973acd680cc4eeca4dc69b3b87f6a177e3aae3abe"
+  },
+  {
+   "path": "bin/BRCIDE.DLL",
+   "sha256": "2b21680b3e5d7f753c28cf234ae603f5bfa6ce21d9793281dd36faf6749976b7"
+  },
+  {
+   "path": "bin/CP3245MT.DLL",
+   "sha256": "914e1bc346e9ec6279f112509f5c3c38156f0bc2196fd1665dd0ee96e4b279ec"
+  },
+  {
+   "path": "bin/DBEXPDB2.DLL",
+   "sha256": "69a5356af6dc850af8a00a900123218ce8855650b0e3826118e61267a29168e7"
+  },
+  {
+   "path": "bin/DBEXPINF.DLL",
+   "sha256": "cbd3e670c21ceae351613e322978f6e67917c0d8a90e5870f7d0b027a5b57b69"
+  },
+  {
+   "path": "bin/DBEXPINT.DLL",
+   "sha256": "852f3ffefbbbc56d51b81c6cdda35b36f2d805a14bfc5acc27755c9a05e64894"
+  },
+  {
+   "path": "bin/DBEXPMSS.DLL",
+   "sha256": "69ee7c0c1c220fd500d5d6d282d427ba0785424beccb8ed31e2cfece1fecaa3d"
+  },
+  {
+   "path": "bin/DBEXPMYS.DLL",
+   "sha256": "5102b1c12e0c5a2a90a1d2a30b54e8cccc897b9d059bb04307eebd8aa722a2de"
+  },
+  {
+   "path": "bin/dbexpmysql.dll",
+   "sha256": "2f4e614e0f27921a6d8c7b187926e567c1cfb4b3d8a40bf03d655ef9b248ca08"
+  },
+  {
+   "path": "bin/DBEXPORA.DLL",
+   "sha256": "aa90ac6b2ad8b57e69d5a5c61d69d2a4209271aab65bf8962f545b9a8ac1e9f6"
+  },
+  {
+   "path": "bin/DBKORB70.DLL",
+   "sha256": "604624c2f4a9c6b0b613afc4ac6c6328264547a83ff5018e6442b8e3a723cbab"
+  },
+  {
+   "path": "bin/DCC32.EXE",
+   "sha256": "95b0fd4a31474d311b20cee6b09ad861311a2ebb244173c1b6b14223386c8af6"
+  },
+  {
+   "path": "bin/DCC70.DLL",
+   "sha256": "a67f426d346f145037c94ff9a8752e03cc5ea9f648be08b17e5ca252ece8bd3a"
+  },
+  {
+   "path": "bin/DELPHIMM.DLL",
+   "sha256": "6aca2fa7f25aa39cfb688f9e49f235a57e61a6a20706efb1327f039d7e561a0e"
+  },
+  {
+   "path": "bin/DFWEDIT.DLL",
+   "sha256": "6a4cc2a18704f08fafa6b9426b3af69078f95e920630374d98abab10c1af4729"
+  },
+  {
+   "path": "bin/EXPTDEMO.DLL",
+   "sha256": "dfb5f0b12f94876109a7a9efc4b0843390bdd77aff5f7680a285522ca9fdda05"
+  },
+  {
+   "path": "bin/HTTPSRVR.DLL",
+   "sha256": "c5cdeafc14afcc83c1a8293c6ebeceeb312de974f376cb6170c3a7d6e1f6e00d"
+  },
+  {
+   "path": "bin/IMGED32.DLL",
+   "sha256": "18c2f72b70848b141c9f8c4de9c385bdadbcd6a9040490a06a1bfa7437e62ee9"
+  },
+  {
+   "path": "bin/ISAPITER.DLL",
+   "sha256": "69da48331b6fa53d2c1196130b4fdbb6e2908c0e7021cd7e597de48fd57828c4"
+  },
+  {
+   "path": "bin/LNKDFM70.DLL",
+   "sha256": "0374e51c31d6ed2a488d2b6d12e78c10217356ec515bb9bc0dee14d76f780d85"
+  },
+  {
+   "path": "bin/ORBPAS45.DLL",
+   "sha256": "00d7c2131db63e3caebf649317840bb158b2494e28346feaaf600e2c8473bc69"
+  },
+  {
+   "path": "bin/RLINK32.DLL",
+   "sha256": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267"
+  },
+  {
+   "path": "bin/RW32CORE.DLL",
+   "sha256": "36800c3ca4f5235494f06e637eacf7a1b68cf5727f52de738a584d98bce57842"
+  },
+  {
+   "path": "bin/SMCLIENT.DLL",
+   "sha256": "e268c37ee8ff8a3471c6a1368d1415fff7f76ba9a4688e73ad7677907dff35e2"
+  },
+  {
+   "path": "bin/SQLB.DLL",
+   "sha256": "72b7144e2dd8398bdacd1bbece915f4cacb5b058acf60ca8919d48d00e565329"
+  },
+  {
+   "path": "bin/VCLTEST3.DLL",
+   "sha256": "6612850e2ddf76415b2455fb440157e39602880940c81f32aa8931b2f0aa03d9"
+  },
+  {
+   "path": "bin/XMLIDE.DLL",
+   "sha256": "cd36d8d8207dcf1eb6cf4a842f816d116928ce4d48365942e771a14f30adcd9c"
+  }
+ ]
+}
