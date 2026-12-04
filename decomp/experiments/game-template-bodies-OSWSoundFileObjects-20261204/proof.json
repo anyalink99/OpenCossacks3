@@ -1,0 +1,505 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 59,
+  "functions": [
+    {
+      "bounds": "d7-basm-bounds-v1",
+      "code": "5356578bd88bc3e88cffffff8bf085f674238bfe565783c7108d7310a5a5a5a566a55f5e8d4f2c8b15d02041008b432ce84f26ffff8bc65f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "a8e86262af00958ac4b941140ca2f6668ae4f45de866671dfefc80d142eaacf7",
+      "compiled_va": 4268284,
+      "graph": {
+        "MAP_upper": 4268344,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268180,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4268337,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 41,
+            "read_width": 4,
+            "relative": false,
+            "target": 4268240,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 49,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212608,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            39,
+            6
+          ],
+          [
+            45,
+            3
+          ],
+          [
+            48,
+            5
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ]
+        ],
+        "profile": "d7-basm-bounds-v1",
+        "size": 59
+      },
+      "idr_name": "OSWSoundFileObjects.sub_0051323C",
+      "indexed_bytes": 59,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3,
+        6,
+        3,
+        5,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "OSWSoundFileObjects.TOSWWAVFile.CreateCopy",
+      "name": "CreateCopy",
+      "native": "5356578bd88bc3e8580bfbff8bf085f674238bfe565783c7108d7310a5a5a5a566a55f5e8d4f2c8b15b42b51008b432ce8eb3aefff8bc65f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5321335,
+          "start": 5321276
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5321335,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4996512,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 5321329,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 41,
+            "read_width": 4,
+            "relative": false,
+            "target": 5319604,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 49,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222300,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            39,
+            6
+          ],
+          [
+            45,
+            3
+          ],
+          [
+            48,
+            5
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ]
+        ],
+        "profile": "d7-basm-bounds-v1",
+        "size": 59
+      },
+      "native_sha256": "dc881b8a50bb1c14353c91935babc38d58791053d701dd2d4285c580f94041f9",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268180,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "580bfbff",
+          "native_target": 4996512,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268337,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "23",
+          "native_target": 5321329,
+          "offset": 17,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4268240,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "b42b5100",
+          "native_target": 5319604,
+          "offset": 41,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "eb3aefff",
+          "native_target": 4222300,
+          "offset": 49,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 59,
+      "status": "full_pascal_exact",
+      "symbol": "OSWSoundFileObjects.TOSWWAVFile.CreateCopy",
+      "va": 5321276
+    }
+  ],
+  "indexed_bytes": 59,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-OSWSoundFileObjects-20261204",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4996512,
+      "prefix_sha256": "c9e6211f659f4b4478efee1f89c13805ac121f2d8a40ca3b5fe16e8059cfd83e",
+      "source_credit": 0,
+      "symbol": "OSWApplicationFileIO.TDataFile.CreateCopy"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "System.@DynArrayCopy": 4222300
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-OSWSoundFileObjects-20261204/GameTemplateBodiesOSWSoundFileObjects.dpr": "09dbba78a311b828e1e15c22af67c11340158613d6f13437d5da60726ac659f6",
+    "pascal-game-template-bodies-OSWSoundFileObjects-20261204/OSWApplicationFileIO.pas": "a20eb9e753b29638fea04d377de967f2d3977f53e1e7f22a901d8582519c6ff2",
+    "pascal-game-template-bodies-OSWSoundFileObjects-20261204/OSWSoundFileObjects.pas": "208ef55284024c96e34b0616e27b1c5b2a7905b511317b09f57f1cfb88b4c13d"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [
+    {
+      "compiled_va": 4268240,
+      "kind": 17,
+      "native_va": 5319604,
+      "profile": "d7-typeinfo-objects-v3"
+    }
+  ],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
