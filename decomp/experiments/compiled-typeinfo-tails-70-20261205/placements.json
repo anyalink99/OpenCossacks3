@@ -1,0 +1,125 @@
+{
+ "VMT:TOSWCubeMapImage": {
+  "cell": 5142160,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TXAngleTileZoneItem": {
+  "cell": 7530276,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TXCliffBlockSet": {
+  "cell": 8709596,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TXCloudsBlock": {
+  "cell": 5831528,
+  "via": [
+   "name"
+  ]
+ },
+ "VMT:TXTileCoverItem": {
+  "cell": 7529304,
+  "via": [
+   "name"
+  ]
+ },
+ "tkArray:.11@004e762c": {
+  "cell": 5142060,
+  "via": [
+   "element",
+   "VMT:TOSWCubeMapImage",
+   "init_0_type"
+  ]
+ },
+ "tkArray:.4@0072e2f8": {
+  "cell": 7529208,
+  "via": [
+   "element",
+   "VMT:TXTileCoverItem",
+   "init_0_type"
+  ]
+ },
+ "tkArray:.4@0084e548": {
+  "cell": 8709448,
+  "via": [
+   "element",
+   "VMT:TXCliffBlockSet",
+   "init_1_type"
+  ]
+ },
+ "tkArray:.6@0058fb08": {
+  "cell": 5831432,
+  "via": [
+   "element",
+   "VMT:TXCloudsBlock",
+   "init_2_type"
+  ]
+ },
+ "tkArray:.6@0084e57c": {
+  "cell": 8709500,
+  "via": [
+   "element",
+   "VMT:TXCliffBlockSet",
+   "init_2_type"
+  ]
+ },
+ "tkArray:.9@0072e6c4": {
+  "cell": 7530180,
+  "via": [
+   "element",
+   "VMT:TXAngleTileZoneItem",
+   "init_0_type"
+  ]
+ },
+ "tkDynArray:.3@0084e528": {
+  "cell": 8709416,
+  "via": [
+   "element",
+   "tkArray:.4@0084e548",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.5@0058fae8": {
+  "cell": 5831400,
+  "via": [
+   "element",
+   "tkArray:.6@0058fb08",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.5@0084e55c": {
+  "cell": 8709468,
+  "via": [
+   "element",
+   "tkArray:.6@0084e57c",
+   "element_type"
+  ]
+ },
+ "tkDynArray:.91@004bf82c": {
+  "cell": 4978732,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWContext-20261205#fb8bb8c525bf",
+   "DestroyingContextBy",
+   4267828
+  ]
+ },
+ "tkLString:String": {
+  "cell": 4198680,
+  "via": [
+   "name"
+  ]
+ },
+ "tkRecord:TXTileCover": {
+  "cell": 7529172,
+  "via": [
+   "name"
+  ]
+ }
+}
