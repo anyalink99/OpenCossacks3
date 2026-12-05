@@ -1,0 +1,153 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXCliff2.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "d47531f412a7a6fa9ed552322f6f2e7e71d56b3ef4484ceece2feabc50e16000",
+      "file_offset": 4521348,
+      "indexed_bytes": 45,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7f4384621263b613a0f0dc1fe9e7c15dda8446a416079284f96cd37882d2a61c",
+        "compiled_va": 4287908,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          2,
+          3,
+          6,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "d47531f412a7a6fa9ed552322f6f2e7e71d56b3ef4484ceece2feabc50e16000",
+        "native_va": 8718724,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4287648,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "90e58400",
+            "native_target": 8709520,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d1f2ffff",
+            "native_target": 8715368,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287964,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "bc098500",
+            "native_target": 8718780,
+            "offset": 31,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287904,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "befcffff",
+            "native_target": 8717932,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 45
+      },
+      "map_symbol": "XCliff.TXCliffBlockSetLibrary.CreateNULLCliffBlockSet",
+      "name": "CreateNULLCliffBlockSet",
+      "size": 45,
+      "unit": "XCliff",
+      "va": 8718724
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XCliff2-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXCliff2.dll",
+  "source_directory": "pascal-game-template-bodies-XCliff2-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-89-20261123",
+        "va": 8718724
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/GameTemplateBodiesXCliff2.dpr",
+      "sha256": "870e062c5226fa9de02c2eab7018f7144b4be78d3ac40d83e9158fc4bf99a021"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/OSWMisc.pas",
+      "sha256": "f39bac258ceb9077c97517b648e5b4683db59a226e0fabe196ed1462096130be"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/OSWScene.pas",
+      "sha256": "21a319ba0db377c3572fc54482dd5378e70e876cf31b1d863201c1c166338ee3"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCliff2-20261205/XCliff.pas",
+      "sha256": "cd1b9b76d8ad4afb229c755b54d75acb00d3a3939e6be53399240bb064f15ff4"
+    }
+  ]
+}
