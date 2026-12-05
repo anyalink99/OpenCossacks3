@@ -6,7 +6,7 @@
   "sha256": "c545dcf1671765cd31f75f1908d7382617316c31e45c312c94c2c2137de6b674",
   "recorded_revisions": 7
  },
- "recorded_revisions": 70,
+ "recorded_revisions": 74,
  "groups": [
   {
    "first_revision": 7,
@@ -282,6 +282,18 @@
     "class-metadata-witness-19-20261204",
     "compiled-thunk-targets-2-20261204",
     "compiled-typeinfo-tails-66-20261204"
+   ]
+  },
+  {
+   "first_revision": 70,
+   "first_layer": "game-template-bodies-OSWSerializer-20261204",
+   "basis": "registered in the inventory chain after the OSWUtils, OSWImposter and OSWFileIODirs source revisions of 2026-12-05 and before the OSWSerializer source revision of 2026-12-05",
+   "adapters": [
+    "class-metadata-witness-20-20261204",
+    "class-metadata-witness-21-20261205",
+    "class-reflection-tables-2-20261205",
+    "class-typeinfo-counts-4-20261205",
+    "initialized-globals-16-20261205"
    ]
   }
  ]
