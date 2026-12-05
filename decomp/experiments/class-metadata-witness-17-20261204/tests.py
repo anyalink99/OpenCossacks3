@@ -1,0 +1,617 @@
+"""Seventeenth route (class-metadata-witness-17-20261204): a versioned copy of the sixteenth route (class-metadata-witness-16-20261204),
+chunk prefix class_metadata_witness_31n/, measurement variables CW17_*. Every gate, rule and test of the sixteenth route is
+kept unchanged; the seventeenth route adds declarations only (META13: further XProperty and OSWContext classes).
+
+Sixteenth route (class-metadata-witness-16-20261204): a versioned copy of the fifteenth route (class-metadata-witness-15-20261204),
+chunk prefix class_metadata_witness_31m/, measurement variables CW16_*. Every gate, rule and test of the fifteenth route is
+kept; the sixteenth route adds one unit-evidence source (coordinator decision 2026-12-04, extension of Q-ANONE-1): a
+class without unit evidence in an unnamed IDR segment `_UnitNNN` whose class TypeInfo in a sibling build of the
+same unit (another Delphi build of the engine, e.g. the Cossacks 3 editor) names the unit, with the same instance
+size and parent (evidence.sibling_rtti_unit).
+
+Fifteenth route (class-metadata-witness-15-20261204): a versioned copy of the fourteenth route (class-metadata-witness-14-20261204),
+chunk prefix class_metadata_witness_31l/, measurement variables CW15_*. Every gate, rule and test of the fourteenth route is
+kept; the fifteenth route adds one unit-evidence source (Q-META12-1, coordinator decision under the standing
+owner rule of 2026-12-04 17:00): a class whose VMT lies in an unnamed IDR unit segment `_UnitNNN` takes the unit
+name that the TypeInfo records of that same segment carry (B1 placement check for the VMT and for every record;
+all records agree; the class has no other unit evidence than that `_UnitNNN`).
+
+Fourteenth route (class-metadata-witness-14-20261204): a versioned copy of the thirteenth route (class-metadata-witness-13-20261204),
+chunk prefix class_metadata_witness_31k/, measurement variables CW14_*. Every gate, rule and test of the thirteenth route is
+kept; the fourteenth route adds one field-evidence source (Q-META11-1, approved 2026-12-04): for a class whose unit
+comes from its detached tkClass TypeInfo (Q-META10-1), the field accessors of that record's own PropInfo are field
+evidence ("PropInfo field accessor"), with the declared name F<Property> and the PropType name and width checked.
+
+Thirteenth route (class-metadata-witness-13-20261204): a versioned copy of the twelfth route (class-metadata-witness-12-20261203),
+chunk prefix class_metadata_witness_31j/, measurement variables CW13_*. Every gate, rule and test of the twelfth route is
+kept; the thirteenth route adds one unit-evidence source (owner question Q-META10-1): the unit name of the class's own
+tkClass TypeInfo record when the VMT does not link it (vmtTypeInfo = nil, a $M- class whose TypeInfo is emitted for a
+published property of another class), and the accepted unit XCollisionMask of the XWorldDestroy revision.
+
+Twelfth route (class-metadata-witness-12-20261203): a versioned copy of the tenth route (class-metadata-witness-10-20261203), chunk prefix
+class_metadata_witness_31i/, measurement variables CW12_*. Every gate, rule and test of the tenth route (incl. the memberless
+type-stub rule, owner decision Q-META6-1 A) is kept unchanged; the twelfth route is parallel to the eleventh (scene objects) and adds
+accepted units and declarations of other units only (e.g. the XPattern revision).
+
+Tenth route (class-metadata-witness-10-20261203): a versioned copy of the ninth route (class-metadata-witness-9-20261203), chunk prefix
+class_metadata_witness_31g/, measurement variables CW10_*. Every gate, rule and test of the ninth route is kept unchanged;
+the tenth route adds declarations only (scene objects of OSWScene and descendants; protected properties of
+TOSWBaseSceneObject, V2 slot 14).
+
+Ninth route (class-metadata-witness-9-20261203): a versioned copy of the eighth route (class-metadata-witness-8-20261202), chunk prefix
+class_metadata_witness_31f/, measurement variables CW9_*. Every gate, rule and test of the eighth route is kept unchanged;
+the ninth route adds the owner decisions of 2026-12-03 (V2 virtual dep_<VA> slot placeholders, V4 fields evidenced by
+other classes' methods), WideString/interface InitTable fields and declarations. New tests refuse a V2 slot bound to
+another body, a slot the class does not introduce, a wrong installed state, compiled placeholders in swapped slots or
+of another class; accept a V4 citation from a descendant's installed method and refuse one of the class itself, of a
+class whose routines do not hold it, or under another class's VMT; refuse an InitTable interface field of another
+interface type.
+
+Eighth route (class-metadata-witness-8-20261202): a versioned copy of the seventh route (class-metadata-witness-7-20261202), chunk prefix
+class_metadata_witness_31e/, measurement variables CW8_*. Every gate, rule and test of the seventh route is kept unchanged;
+the eighth route adds declarations only (declarations/, declarations.json): classes whose own fields are evidenced by
+installed routines of the class itself (bodies accepted since the seventh route), persistent object lists with own
+fields. Owner decisions V2 and V4 are not used.
+
+Negative tests of the seventh-route evidence gates (python tests.py, repository root or scratch root).
+
+Seventh route (class-metadata-witness-7-20261202): the sixth route's tests are kept (the two B2 tests that used
+TOSWBaseSceneObject.FChildren, now declared with its real class, use FScene and TOSWCustomSceneObject.FMaterial);
+new tests refuse a V1 interface method bound to another body or with another dispatch kind, a missing interface
+slot, a resolution clause to a non-dep_ method, a compiled witness whose resolution clauses swap two bodies; a V3
+dynamic array of another element type or at an offset without an anonymous InitTable entry; a V5 layout-only field
+that installed code accesses, a second layout-only field and a layout-only field whose type has another size; a
+field block alignment hole without block_align or with an ancestor that has no 8-aligned field.
+
+Sixth route (class-metadata-witness-6-20261202): the fifth route's tests are kept; new tests refuse a unit routine of
+another unit, a unit routine cited as a method, a B2 type that is no ancestor of the real class, a skipped
+intermediate class, a class reference load of another class, an InitTable field of another type, B1 segment evidence
+for a class with TypeInfo or with an unnamed segment, and B3 names in a non-native unit, in a GLScene unit or of an
+official library class.
+
+Tenth route: five tests of evidence.type_stub (memberless accepted-layer classes; owner question Q-META6-1 A).
+
+Each test mutates one input in memory and requires the gate to refuse it; the unmutated inputs must pass. One test
+compiles a mutated declaration unit (one DCC32 run).
+"""
+import copy
+import json
+import re
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+import evidence as E  # noqa: E402
+import witness as W  # noqa: E402
+
+read = lambda p: (ROOT / p).read_bytes()
+native = W.Image(read('decomp/game/cossacks.exe'))
+meta = json.loads(read('decomp/reference/delphi_metadata.json'))
+idr = read('derived/cossacks_idr.map').decode('latin1')
+decl = json.loads(read(W.EXP + 'declarations.json'))
+results = []
+
+
+def refuses(name, fn):
+    try:
+        fn()
+    except ValueError as error:
+        results.append((name, True, str(error)[:120]))
+        return
+    results.append((name, False, 'accepted'))
+
+
+def mutated(cls, change):
+    d = copy.deepcopy(decl)
+    change(next(c for c in d['classes'] if c['cls'] == cls))
+    return lambda: E.declared_fields(read, native, d, meta, idr)
+
+
+E.declared_fields(read, native, decl, meta, idr)  # baseline passes
+
+
+def shift(c):
+    f = next(f for f in c['fields'] if f['name'] == 'FPlayerRace')
+    item = next(i for i in f['code'] if i['va'] == '00613C34')  # mov edx, [ebx+10h]
+    item['va'] = '00613C3E'  # mov edx, [ebx+14h]: same routine and mnemonic, another field
+
+
+def foreign_routine(c):
+    c['fields'][0]['code'][0]['routine'] = '004CC92C'  # SetDeferred: not a VMT/dynamic/IDR method of the class
+
+
+def wrong_width(c):
+    c['fields'][0]['size'] = 4
+
+
+def drop_field(c):
+    c['fields'].pop()
+
+
+def wrong_unit(c):
+    c['unit'] = 'OSWObjects'
+
+
+refuses('cited access reads another offset', mutated('TXPoolBehaviour', shift))
+refuses('cited routine is not a method of the class', mutated('TOSWObjectEffect', foreign_routine))
+refuses('field width differs from the access width', mutated('TOSWObjectEffect', wrong_width))
+refuses('uncovered own bytes', mutated('TXPoolBehaviour', drop_field))
+refuses('unit evidence differs', mutated('TXPoolBehaviour', wrong_unit))
+refuses('dep_<VA> that is no accessor', lambda: E.declared_methods(
+    'unit U; interface type T = class(TObject) procedure dep_0062183C(V: Boolean); end; implementation end.'))
+refuses('method other than a dep_<VA> boundary', lambda: E.declared_methods(
+    'unit U; interface type T = class(TObject) private F: Boolean; procedure SetF(V: Boolean); published '
+    'property P: Boolean read F write SetF; end; implementation end.'))
+accepted = E.ledger(read)
+results.append(('bound() refuses an address outside the ledger', not E.bound(0x401001, 'T.dep_00401001', 'declared', accepted, {}),
+                ''))
+results.append(('bound() refuses a dep_ name of another address', not E.bound(0x62183C, 'T.dep_00621840', 'declared', accepted, {}),
+                ''))
+
+
+def compiled_property_gate():
+    """TXTurnObjectBehaviour with its setter bound to the wrong address: the property gate refuses it."""
+    spec = json.loads(read(W.EXP + 'groups.json'))
+    g = spec['groups']['declarations']
+    unit = W.EXP + 'declarations/XBehaviours.pas'
+    text = read(unit).replace(b'dep_0062183C', b'dep_0062183D')
+    reader = lambda p: text if p == unit else read(p)
+    import witness
+    saved = witness.check_provenance
+    witness.check_provenance = lambda *a: None  # the mutated unit is (rightly) no longer pinned
+    try:
+        image = witness.compile_group(reader, spec, 'declarations')
+    finally:
+        witness.check_provenance = saved
+    vmts = witness.classes_of(image)
+    v = int(next(c for c in decl['classes'] if c['cls'] == 'TXTurnObjectBehaviour')['vmt'], 16)
+    manifest = json.loads(read('decomp/recovered/project.json'))
+    why = E.properties(native, image, v, vmts['XBehaviours.TXTurnObjectBehaviour'], 'declared', accepted,
+                       E.accepted_names(manifest))
+    E.require(why is None, why)
+
+
+refuses('published setter bound to another address (compiled)', compiled_property_gate)
+
+
+# ---- sixth route ----
+def item(c, fname, va=None):
+    f = next(f for f in c['fields'] if f['name'] == fname)
+    return f, (next(i for i in f['code'] if i['va'] == va) if va else (f.get('code') or [None])[0])
+
+
+def foreign_unit_routine(c):  # OSWFireFX unit routine 0x887184 reads [ebx+0A0h] (4 bytes): not of OSWThorFX
+    f, i = item(c, 'FManagerList')
+    f['code'] = [dict(i, va='0088719C', routine='00887184', insn='mov esi, dword ptr [ebx + 0xa0]', routine_kind='unit routine')]
+    f.pop('type_code', None)
+
+
+def unit_routine_as_method(c):
+    f, i = item(c, 'FAbsoluteMatrix', '004CA174')
+    i.pop('routine_kind')
+
+
+def not_an_ancestor(c):
+    f, _ = item(c, 'FScene')
+    f['type'] = 'TOSWCoordinates'
+
+
+def skipped_intermediate(c):  # seventh route: FScene (TOSWScene -> TOSWUpdateAbleComponent), TOSWScene not named
+    f, _ = item(c, 'FScene')
+    f['not_declarable'] = {}
+
+
+def other_class_reference(c):  # seventh route: FMaterial's type evidence moved to its store, no class reference load
+    f, _ = item(c, 'FMaterial')
+    f['type_code'] = [dict(f['type_code'][0], va=f['code'][0]['va'])]
+
+
+def inittable_type(c):
+    f, _ = item(c, 'FResourceName')
+    f['type'] = 'Integer'
+
+
+def segment_with_typeinfo(c):
+    c['unit_evidence'] = 'IDR unit segment'
+
+
+refuses('unit routine of another unit', mutated('TOSWThorFXRenderer', foreign_unit_routine))
+refuses('unit routine cited as a method of the class', mutated('TOSWBaseSceneObject', unit_routine_as_method))
+refuses('B2 type is no ancestor of the real class', mutated('TOSWBaseSceneObject', not_an_ancestor))
+refuses('B2 intermediate class not named', mutated('TOSWBaseSceneObject', skipped_intermediate))
+refuses('B2 type evidence that is no class reference load', mutated('TOSWCustomSceneObject', other_class_reference))
+refuses('InitTable field of another type', mutated('TDataFile', inittable_type))
+refuses('B1 segment evidence for a class with TypeInfo', mutated('TVectorFile', segment_with_typeinfo))
+results.append(('B1 unnamed _UnitNNN segment is no evidence (TOSWListHandle)',
+                E.segment_unit(native, 0x4BF388, idr) is None, ''))
+results.append(('B1 named segment (TOSWTextureImageEditor -> OSWTexture)',
+                E.segment_unit(native, next(c['vmt'] for c in meta['classes'] if c['name'] == 'TOSWTextureImageEditor'), idr)
+                == 'OSWTexture', ''))
+
+
+def b3():
+    import discover as D
+    byvmt = {c['vmt']: c for c in meta['classes'] if native.u32(c['vmt'] - 76) == c['vmt']}
+    D.b3_state(native, meta, byvmt, D.native_units(meta, idr), idr)
+    return [D.b3_allowed('TDataFile', 'OSWApplicationFileIO'), D.b3_allowed('TDataFile', 'OSWVectorFileObjects'),
+            D.b3_allowed('TDataFile', 'ApplicationFileIO'), D.b3_allowed('TPersistentObjectList', 'OSWVectorLists'),
+            D.b3_allowed('TList', 'Classes'), D.b3_allowed('EOpenGLError', 'OSWScene')]
+
+
+
+
+# ---- seventh route ----
+def intf_other_body(c):
+    c['interfaces'][0]['methods'][1]['dep'] = '0089D978'  # _AddRef bound to _Release's body
+
+
+def intf_other_kind(c):
+    c['interfaces'][0]['methods'][3]['native'] = 'static'  # WriteToFiler: the native thunk dispatches virtually
+
+
+def intf_missing(c):
+    c.pop('interfaces')
+
+
+def layout_accessed(c):
+    f, _ = item(c, 'FOwnsItems')
+    f.update(evidence='layout')
+    f.pop('code')
+
+
+def layout_twice(c):
+    for name in ('FRadius', 'FSlices'):
+        f = next(f for f in c['fields'] if f['name'] == name)
+        f.update(evidence='layout', type='Integer')
+
+
+def layout_size(c):
+    f = next(f for f in c['fields'] if f['name'] == 'FRadius')
+    f.update(evidence='layout', type='Word')
+
+
+def no_block_align(c):
+    c.pop('block_align')
+
+
+def block_align_other_ancestor(c):
+    c['block_align'] = dict(c['block_align'], ancestor='TOSWCustomSceneObject')  # no 8-aligned field of its own
+
+
+def dyn_element(c):
+    f = next(f for f in c['fields'] if f['name'] == 'data')
+    f['type'] = 'array of Word'
+
+
+def dyn_offset(c):
+    f = next(f for f in c['fields'] if f['name'] == 'pcmOffset')
+    f.update(evidence='InitTable', type='array of Byte')
+    f.pop('code')
+
+
+refuses('V1 interface method bound to another installed body', mutated('TPersistentObject', intf_other_body))
+refuses('V1 interface method with another dispatch kind', mutated('TPersistentObject', intf_other_kind))
+refuses('V1 interface slot not declared (uncovered layout)', mutated('TPersistentObject', intf_missing))
+refuses('V1 resolution clause to a method that is no dep_<VA>', lambda: E.declared_methods(
+    'unit U; interface type I = interface procedure M; end; T = class(TObject, I) procedure I.M = DoM; '
+    'procedure DoM; end; implementation end.'))
+results.append(('V1 resolution clauses to dep_<VA> boundaries are accepted', E.declared_methods(
+    'unit U; interface type I = interface procedure M; end; T = class(TObject, I) procedure I.M = dep_0089D868; '
+    'procedure dep_0089D868; end; implementation end.') == {0x89D868}, ''))
+
+
+def compiled_interface_gate():
+    """TPersistentObject with _AddRef and _Release resolved to each other's dep_<VA>: interface_methods refuses."""
+    spec = json.loads(read(W.EXP + 'groups.json'))
+    unit = W.EXP + 'declarations/OSWPersistentClasses.pas'
+    text = read(unit).replace(b'_AddRef = dep_0089D96C', b'_AddRef = dep_0089DXXX').replace(
+        b'_Release = dep_0089D978', b'_Release = dep_0089D96C').replace(b'_AddRef = dep_0089DXXX', b'_AddRef = dep_0089D978')
+    reader = lambda p: text if p == unit else read(p)
+    import witness
+    saved = witness.check_provenance
+    witness.check_provenance = lambda *a: None  # the mutated unit is (rightly) no longer pinned
+    try:
+        image = witness.compile_group(reader, spec, 'declarations')
+    finally:
+        witness.check_provenance = saved
+    vmts = witness.classes_of(image)
+    v = int(next(c for c in decl['classes'] if c['cls'] == 'TPersistentObject')['vmt'], 16)
+    why = E.interface_methods(native, image, v, vmts['OSWPersistentClasses.TPersistentObject'], accepted)
+    E.require(why is None, why)
+
+
+refuses('V1 compiled resolution clauses swapping two bodies', compiled_interface_gate)
+refuses('V3 dynamic array of another element type', mutated('TOSWWAVFile', dyn_element))
+refuses('V3 dynamic array field without an anonymous InitTable entry', mutated('TOSWWAVFile', dyn_offset))
+refuses('V5 layout-only field that installed code accesses', mutated('TPersistentObjectList', layout_accessed))
+refuses('V5 second layout-only field', mutated('TOSWSphere', layout_twice))
+refuses('V5 layout-only field of another size', mutated('TOSWSphere', layout_size))
+refuses('field block alignment not declared (hole before FRadius)', mutated('TOSWSphere', no_block_align))
+refuses('field block alignment from an ancestor without 8-aligned field', mutated('TOSWSphere', block_align_other_ancestor))
+got = b3()
+results.append(('B3 accepts TDataFile in its native unit OSWApplicationFileIO', got[0], ''))
+results.append(('B3 refuses a GLScene name in another game unit', not got[1], ''))
+results.append(('B3 refuses a GLScene unit name (ApplicationFileIO)', not got[2], ''))
+results.append(('B3 refuses TPersistentObjectList outside OSWPersistentClasses', not got[3], ''))
+results.append(('B3 refuses an official library class (TList)', not got[4], ''))
+results.append(('B3 refuses an ambiguous name (two game classes EOpenGLError)', not got[5], ''))
+
+
+# ---- ninth route (owner decisions V2 and V4 of 2026-12-03)
+def v2_other_body(c):
+    c['virtual_slots'][1]['dep'] = c['virtual_slots'][0]['dep']  # slot 14 bound to slot 13's body (GetDuration)
+
+
+def v2_not_introduced(c):
+    c['virtual_slots'][0]['slot'] = 12  # slot 12 is TOSWCadenceAbleComponent's, not introduced by the class
+
+
+def v2_installed_state(c):
+    c['virtual_slots'][0]['installed'] = not c['virtual_slots'][0]['installed']
+
+
+V4_ITEM = dict(va='0079D7E8', routine='0079D4D8', insn='mov dword ptr [ebx + 0x10], eax', routine_kind='other class method',
+               other_class='TXFormationLogicBase', other_vmt='0079175C',
+               note='slot-3 method of the descendant TXFormationLogicBase writes the first element of FDirection')
+
+
+def v4_add(change=None):
+    def go(c):
+        f = next(f for f in c['fields'] if f['name'] == 'FDirection')
+        item = dict(V4_ITEM, routine_proof=next(r['proof_sources'][0] for r in json.loads(read('recovery/accepted.json'))
+                                                ['functions'] if r['va'] == 0x79D4D8))
+        if change:
+            change(item)
+        f['code'] = [item]
+    return go
+
+
+def v4_same_class(item):
+    item.update(other_class='TXStretchLogicBase', other_vmt='00791470')
+
+
+def v4_not_its_method(item):
+    item.update(other_class='TXVideoPlayList', other_vmt='008D1B60')  # 0x79D4D8 is no routine of TXVideoPlayList
+
+
+def v4_wrong_vmt(item):
+    item['other_vmt'] = '00791878'  # TXFormationLogicPointDot's VMT under TXFormationLogicBase's name
+
+
+def initable_other_interface(c):
+    next(f for f in c['fields'] if f['name'] == 'FGraphBuilder')['type'] = 'IMediaControl'
+
+
+class FakeImage:
+    """A compiled witness stub: VMT slot cells and MAP publics (virtual_slot_methods reads only these)."""
+    def __init__(self, slots):
+        self.cells = {0x1000 + 4 * k: 0x2000 + k for k in slots}
+        self.publics = {0x2000 + k: name for k, name in slots.items()}
+
+    def u32(self, va):
+        return self.cells[va]
+
+
+vp = next(c for c in decl['classes'] if c['cls'] == 'TXBaseVideoPlayer')
+vpv = int(vp['vmt'], 16)
+good = FakeImage({13: 'TXBaseVideoPlayer.dep_008D1CE4', 14: 'TXBaseVideoPlayer.dep_008D1C98', 15: 'TXBaseVideoPlayer.dep_008D1C90'})
+swap = FakeImage({13: 'TXBaseVideoPlayer.dep_008D1C98', 14: 'TXBaseVideoPlayer.dep_008D1CE4', 15: 'TXBaseVideoPlayer.dep_008D1C90'})
+other = FakeImage({13: 'TXVideoPlayer.dep_008D1CE4', 14: 'TXBaseVideoPlayer.dep_008D1C98', 15: 'TXBaseVideoPlayer.dep_008D1C90'})
+refuses('V2 virtual slot bound to another installed body', mutated('TXBaseVideoPlayer', v2_other_body))
+refuses('V2 slot the class does not introduce', mutated('TOSWUpdateAbleComponent', v2_not_introduced))
+refuses('V2 installed state that the ledger contradicts', mutated('TXBaseVideoPlayer', v2_installed_state))
+results.append(('V2 compiled placeholders in native slot order are accepted', E.virtual_slot_methods(native, good, vpv, 0x1000, vp) is None, ''))
+results.append(('V2 compiled placeholders in swapped slots are refused', E.virtual_slot_methods(native, swap, vpv, 0x1000, vp) is not None, ''))
+results.append(('V2 compiled slot bound to another class\'s method is refused', E.virtual_slot_methods(native, other, vpv, 0x1000, vp) is not None, ''))
+results.append(('V2 placeholders are the virtual dep_<VA> methods only', E.virtual_placeholders(
+    'unit U; interface type T = class(TObject) procedure dep_00890850; virtual; procedure dep_00890854; '
+    'function dep_008D1CE4: Double; virtual; end; implementation end.') == {0x890850, 0x8D1CE4}, ''))
+try:
+    mutated('TXStretchLogicBase', v4_add())()
+    results.append(('V4 a descendant\'s installed method as field evidence is accepted', True, ''))
+except ValueError as error:
+    results.append(('V4 a descendant\'s installed method as field evidence is accepted', False, str(error)[:120]))
+refuses('V4 other class method of the class itself', mutated('TXStretchLogicBase', v4_add(v4_same_class)))
+refuses('V4 routine that is no method of the named class', mutated('TXStretchLogicBase', v4_add(v4_not_its_method)))
+refuses('V4 other class named with another class\'s VMT', mutated('TXStretchLogicBase', v4_add(v4_wrong_vmt)))
+refuses('InitTable interface field of another interface type', mutated('TXVideoPlayer', initable_other_interface))
+# ---- tenth route (Q-META6-1 A): memberless type stubs of accepted code layers ----
+byname = {c['name']: c['vmt'] for c in meta['classes'] if native.u32(c['vmt'] - 76) == c['vmt']}
+bso, uac = byname['TOSWBaseSceneObject'], byname['TOSWUpdateAbleComponent']
+results.append(('stub: memberless class whose native class has own fields is no witness', E.type_stub(native, bso, chr(10) + '  ') is True, ''))
+results.append(('stub: `class(TParent);` (empty body) likewise', E.type_stub(native, bso, '') is True, ''))
+results.append(('stub: a class with a member stays a witness', E.type_stub(native, bso, ' FX: Integer; ') is False, ''))
+results.append(('stub: memberless class without native own fields stays a witness', E.type_stub(native, uac, '') is False, ''))
+results.append(('stub: a class whose body is not found stays a witness', E.type_stub(native, bso, None) is False, ''))
+# ---- thirteenth route (Q-META10-1): unit of a class's own detached tkClass TypeInfo ----
+import struct  # noqa: E402
+CM, CI = 0x849970, 0x849A98  # XCollisionMask.TXCollisionMask / TXCollisionInterface ($M-, vmtTypeInfo nil)
+TM, TI = 0x849998, 0x849AB4  # their class TypeInfo records (PropType of TXCollisionInterface.Mask / TXGroup.CollisionInterface)
+
+
+def detached(patches=()):
+    data = bytearray(native.data)
+    for va, value in patches:
+        o = native.off(va)
+        data[o:o + len(value)] = value
+    image = W.Image(bytes(data))
+    image.typeinfo_cells_cache = image.typeinfo_cells()
+    return E.detached_class_units(image, meta)
+
+
+base_units = detached()
+results.append(('detached TypeInfo: both XCollisionMask classes take unit XCollisionMask',
+                base_units.get(CM) == 'XCollisionMask' and base_units.get(CI) == 'XCollisionMask', ''))
+linked = [c['vmt'] for c in meta['classes'] if native.u32(c['vmt'] - 76) == c['vmt'] and native.u32(c['vmt'] - 60)]
+results.append(('detached TypeInfo: a class with a linked TypeInfo is never re-evidenced',
+                not set(linked) & set(base_units), ''))
+results.append(('detached TypeInfo: a class with a metadata unit is never re-evidenced',
+                not {c['vmt'] for c in meta['classes'] if c['unit']} & set(base_units), ''))
+cls_type = lambda ti: ti + 2 + native.u8(ti + 1)
+two = detached([(cls_type(TI), struct.pack('<I', CM))])  # TXCollisionInterface's record now names the mask's VMT
+results.append(('detached TypeInfo: two records naming one VMT are no evidence', CM not in two and CI not in two, ''))
+other_parent = detached([(cls_type(TM) + 4, struct.pack("<I", 0x849AB0))])  # ParentInfo -> TXCollisionInterface cell
+results.append(('detached TypeInfo: a ParentInfo cell that reaches another class is no evidence', CM not in other_parent, ''))
+bad_unit = detached([(cls_type(TM) + 11, b'9')])  # unit name XCollisionMask -> 9CollisionMask
+results.append(('detached TypeInfo: a unit name that is no identifier is no evidence', CM not in bad_unit, ''))
+renamed = detached([(TM + 2, b'Y')])  # record name TXCollisionMask -> TYCollisionMask
+results.append(('detached TypeInfo: a record whose name differs from the class name is no evidence', CM not in renamed, ''))
+# ---- fourteenth route (Q-META11-1): fields from the PropInfo of a detached class TypeInfo ----
+results.append(('detached PropInfo: the XProperty declarations pass (unit XProperty, published fields)',
+                detached().get(byname['TXMainProperty']) == 'XProperty' and E.declared_fields(read, native, decl, meta, idr) > 0, ''))
+
+
+def fld(cls, name):
+    def change(c):
+        return next(f for f in c['fields'] if f['name'] == name)
+    return change
+
+
+def renamed_field(c):  # FCustomName -> FCustom: not F<Property>
+    fld(c['cls'], 'FCustomName')(c)['name'] = 'FCustom'
+
+
+def other_prop_type(c):  # FPlayerID: Integer -> Cardinal (PropType Integer)
+    fld(c['cls'], 'FPlayerID')(c)['type'] = 'Cardinal'
+
+
+def wider_field(c):  # FDebugShowAxes: Boolean declared 4 bytes wide
+    f = fld(c['cls'], 'FDebugShowAxes')(c)
+    f['type'], f['size'] = 'Boolean', 4
+
+
+def detached_unit_other(c):
+    c['unit'] = 'XProperties'
+
+
+def detached_on_rtti_class(c):  # a class with a linked TypeInfo cannot claim the detached unit evidence
+    c['unit_evidence'] = 'detached TypeInfo unit'
+
+
+refuses('detached PropInfo: a field not named F<Property>', mutated('TXMainProperty', renamed_field))
+refuses('detached PropInfo: a declared type other than the PropType', mutated('TXMainProperty', other_prop_type))
+refuses('detached PropInfo: a field wider than the PropType', mutated('TXDebugProperty', wider_field))
+refuses('detached TypeInfo unit: another unit name', mutated('TXDecalProperty', detached_unit_other))
+refuses('detached TypeInfo unit: claimed by a class with a linked TypeInfo', mutated('TXVideoPlayer', detached_on_rtti_class))
+nprops_main = native.props(E.detached_class_records(native, meta)[byname['TXMainProperty']][0])
+dup = [p if p[0] != 'RaceName' else ('RaceAlias',) + tuple(p[1:]) for p in nprops_main] +       [('RaceName2',) + tuple(next(p for p in nprops_main if p[0] == 'RaceName')[1:])]
+results.append(('detached PropInfo: an offset without a field accessor is no evidence',
+                not E.detached_prop_field(native, nprops_main, dict(name='FPlayerID', offset=0x19, size=4, type='Integer')), ''))
+results.append(('detached PropInfo: two properties on one field offset are no evidence',
+                not E.detached_prop_field(native, dup, dict(name='FRaceName', offset=0x10, size=4, type='String')), ''))
+# ---- fifteenth route (Q-META12-1): unit from the TypeInfo records of the class's own unnamed IDR segment ----
+
+
+def tiseg(image=native, idr_text=idr):
+    E._TISEG.clear()
+    out = E.segment_typeinfo_units(image, meta, idr_text)
+    E._TISEG.clear()
+    return out
+
+
+base_seg = tiseg()
+results.append(('IDR segment TypeInfo unit: XPattern classes take XPattern (_Unit267)',
+                all(base_seg.get(byname[n]) == 'XPattern' for n in ('TXPatternObject', 'TXPatternDecal', 'TXPatternWater', 'TXPattern')), ''))
+results.append(('IDR segment TypeInfo unit: TOSWPak/TOSWPakFileStream take OSWPak, TOSWListHandle OSWContext',
+                base_seg.get(byname['TOSWPak']) == 'OSWPak' and base_seg.get(byname['TOSWPakFileStream']) == 'OSWPak'
+                and base_seg.get(0x4BF388) == 'OSWContext', ''))
+results.append(('IDR segment TypeInfo unit: a class with a linked TypeInfo, a metadata unit or a detached record is never re-evidenced',
+                not (set(linked) | {c['vmt'] for c in meta['classes'] if c['unit']} | set(base_units)) & set(base_seg), ''))
+results.append(('IDR segment TypeInfo unit: named IDR segments are not this rule (B1 keeps them)',
+                all(re.match(r'_Unit\d+$', E._placed(E._symbols(idr), [a for a, _ in E._symbols(idr)], v - 76) or '')
+                    for v in base_seg), ''))
+# a second unit name in the segment: XPattern's enumeration/record unit names patched in one record
+xp_tis = [ti for (k, n), tis in native.typeinfo_cells().items() for ti in tis
+          if E.typeinfo_unit(native, ti) == 'XPattern']
+patch = []
+for ti in xp_tis[:1]:
+    k, n = native.u8(ti), native.u8(ti + 1)
+    if k == 7:
+        at = ti + 2 + n + 10
+    elif k == 17:
+        at = ti + 2 + n + 16
+    else:
+        at = next(a for a, _, r in native.record(ti) if r == 'unit_name')
+    patch.append((at + 1, b'Y'))  # XPattern -> YPattern in one record of the segment
+data = bytearray(native.data)
+for va, value in patch:
+    o = native.off(va)
+    data[o:o + len(value)] = value
+two_units = tiseg(W.Image(bytes(data)), idr)
+results.append(('IDR segment TypeInfo unit: two unit names in the segment are no evidence',
+                bool(patch) and byname['TXPattern'] not in two_units and byname['TXPatternObject'] not in two_units, ''))
+other_prefix = tiseg(native, idr.replace('_Unit88.TOSWPak.Create_0089C250', 'OSWPakX.TOSWPak.Create_0089C250'))
+results.append(('IDR segment TypeInfo unit: an IDR method prefix of another unit is no evidence',
+                byname['TOSWPak'] not in other_prefix and other_prefix.get(byname['TOSWPakFileStream']) == 'OSWPak', ''))
+named_clash = tiseg(native, re.sub(r'(?m)(\s)OSWTexture\.', r'\1OSWPak.', idr))
+results.append(('IDR segment TypeInfo unit: a unit name that a named IDR unit also has is no evidence',
+                byname['TOSWPak'] not in named_clash and named_clash.get(byname['TXPattern']) == 'XPattern', ''))
+moved = tiseg(native, idr.replace(' _Unit267.', ' X267.', 1))  # the symbol after the XPattern VMTs: a named unit
+results.append(('IDR segment TypeInfo unit: a VMT placed in a named segment is not this rule (re-read from the IDR map)',
+                byname['TXPatternObject'] not in moved and moved.get(byname['TOSWPak']) == 'OSWPak', ''))
+
+
+def tiseg_wrong_unit(c):
+    c['unit_evidence'] = 'IDR segment TypeInfo unit'
+
+
+refuses('IDR segment TypeInfo unit claimed by a class outside the rule', mutated('TXPoolBehaviour', tiseg_wrong_unit))
+# ---- Q-META12-2: the declarations group's unit evidence decides forks in every witness group ----
+import discover as D15  # noqa: E402
+results.append(('Q-META12-2: TZipFile takes OSWZipFile from its segment (_Unit84) TypeInfo records',
+                base_seg.get(0x4A0760) == 'OSWZipFile', ''))
+results.append(('Q-META12-2: a renamed template copy of a segment-evidenced class is a fork in a code-layer group',
+                D15.is_fork({'oswzipfile'}, 'gb004a1174_p6', 'pascal-game-template-bodies-228-20261123')
+                and not D15.is_fork({'oswzipfile'}, 'oswzipfile', 'pascal-game-template-bodies-OSWZipFile-20261130'), ''))
+results.append(('Q-META12-2: without unit evidence a code-layer copy stays a witness, a declarations copy is a fork',
+                not D15.is_fork(set(), 'gb004a1174_p6', 'pascal-game-template-bodies-228-20261123')
+                and D15.is_fork(set(), 'oswzipfile', 'declarations')
+                and not D15.is_fork({'oswzipfile'}, 'oswzipfile', 'declarations'), ''))
+# ---- sixteenth route: unit from the class TypeInfo of a sibling build (Q-ANONE-1 extension, Q-META12-3) ----
+dsib = json.loads((HERE / 'declarations.json').read_bytes())
+sib = E.sibling_units(native, meta, idr, dsib)
+sib_classes = {c['cls']: c for c in dsib['classes'] if c['unit_evidence'] in (E.SIBLING, E.SIBLING_SEGMENT)}
+results.append(('sibling RTTI unit: the declared classes take their cited unit',
+                bool(sib_classes) and all(sib.get(int(c['vmt'], 16)) == c['unit'] for c in sib_classes.values()), ''))
+
+
+def sib_mut(name, fn):
+    def run():
+        d2 = copy.deepcopy(dsib)
+        fn(next(c for c in d2['classes'] if c['cls'] == name))
+        E.sibling_units(native, meta, idr, d2)
+    return run
+
+
+def sib_refused(label, run):
+    try:
+        run()
+    except ValueError as e:
+        results.append((label, True, str(e)[:60]))
+    else:
+        results.append((label, False, 'accepted'))
+
+
+first = next(c['cls'] for c in sib_classes.values() if c['unit_evidence'] == E.SIBLING)
+mate = next((c['cls'] for c in sib_classes.values() if c['unit_evidence'] == E.SIBLING_SEGMENT), None)
+sib_refused('sibling RTTI unit: a citation of another unit', sib_mut(first, lambda c: [x.update(unit='XOther') for x in c['sibling']]))
+sib_refused('sibling RTTI unit: a citation with another InstanceSize', sib_mut(first, lambda c: [x.update(instance_size=x['instance_size'] + 4) for x in c['sibling']]))
+sib_refused('sibling RTTI unit: a citation with another parent', sib_mut(first, lambda c: [x.update(parent='TPersistent') for x in c['sibling']]))
+sib_refused('sibling RTTI unit: no citation', sib_mut(first, lambda c: c.update(sibling=[])))
+sib_refused('sibling RTTI unit: a present build re-read with another TypeInfo address',
+            sib_mut(first, lambda c: [x.update(typeinfo='%08X' % (int(x['typeinfo'], 16) + 4)) for x in c['sibling']]))
+sib_refused('sibling RTTI unit: a declared unit that differs from the citations', sib_mut(first, lambda c: c.update(unit='XOther')))
+sib_refused('sibling RTTI unit: claimed by a class with other unit evidence (TXPoolBehaviour)',
+            lambda: E.sibling_units(native, meta, idr, dict(dsib, classes=dsib['classes'] + [dict(
+                cls='TXPoolBehaviour', vmt='%08X' % byname['TXPoolBehaviour'], unit='XScenario',
+                unit_evidence=E.SIBLING, sibling=list(sib_classes[first]['sibling']))])))
+if mate:
+    sib_refused('sibling segment unit: a mate without a sibling class of its segment',
+                lambda: E.sibling_units(native, meta, idr, dict(dsib, classes=[c for c in dsib['classes'] if c['unit_evidence'] != E.SIBLING])))
+    sib_refused('sibling segment unit: a mate naming another unit', sib_mut(mate, lambda c: c.update(unit='XOther')))
+for name, ok, why in results:
+    print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
+print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))
+sys.exit(0 if all(ok for _, ok, _ in results) else 1)

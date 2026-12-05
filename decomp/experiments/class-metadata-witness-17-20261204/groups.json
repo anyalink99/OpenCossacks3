@@ -1,0 +1,553 @@
+{
+ "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+ "groups": {
+  "declarations": {
+   "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+   "declarations": [
+    "decomp/recovered/pascal/OSWVectorTypes.pas",
+    "decomp/recovered/pascal/OSWCollection.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XSeasonType.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XPattern.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPath-20261202/XPath.pas",
+    "decomp/recovered/pascal-game-template-bodies-XWorldDestroy-20261204/XCollisionMask.pas",
+    "decomp/recovered/pascal-game-template-bodies-OSWPak-20261202/OSWPak.pas",
+    "decomp/recovered/pascal-game-template-bodies-XTopZone-20261202/XTopology.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/DirectShow9.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAnimatedSprite.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWApplicationFileIO.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAtmosphere.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWContext.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFile3DS.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileLWO.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileMD2.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSM.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSS.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileObj.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFireFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFountainFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraph.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraphicsFormats.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWLensFlare.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMisc.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMovement.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWPersistentClasses.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWScene.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSound.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSoundFileObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpaceText.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpriteFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWState.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTexture.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWThorFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTrail.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorFileObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorLists.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWZipFile.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/WinMain.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XAnimation.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBaseActor.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleCollection.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleGenerator.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleScheme.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XClouds.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCmd.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCursor.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDMScript.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDecalSet.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XFont.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalMap.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGraphDebugger.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLODActorLibrary.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightPatterns.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightShader.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapGenerator.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMaterialLibraryInterface.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XObjectEffect.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XPatternFreqs.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProgressBarCollection.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProperty.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRecordPackage.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRenderPool.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XScenario.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSchemeObject.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSeason.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSkyDome.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSound.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSoundLibrary.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XStretchBrush.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTileSmooth.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTown.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTrackNode.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTypes.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XVideoPlayer.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XViewFrustum.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XWorld.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/debug.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsBase.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsCommon.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmDMScriptEvaluate.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmMemoEditor.pas"
+   ],
+   "dpr": "witness/declarations.dpr",
+   "files": [
+    "decomp/recovered/pascal/OSWVectorTypes.pas",
+    "decomp/recovered/pascal/OSWCollection.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XSeasonType.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XPattern.pas",
+    "decomp/recovered/pascal-game-template-bodies-XPath-20261202/XPath.pas",
+    "decomp/recovered/pascal-game-template-bodies-XWorldDestroy-20261204/XCollisionMask.pas",
+    "decomp/recovered/pascal-game-template-bodies-OSWPak-20261202/OSWPak.pas",
+    "decomp/recovered/pascal-game-template-bodies-XTopZone-20261202/XTopology.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/DirectShow9.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAnimatedSprite.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWApplicationFileIO.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAtmosphere.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWContext.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFile3DS.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileLWO.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileMD2.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSM.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSS.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileObj.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFireFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFountainFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraph.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraphicsFormats.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWLensFlare.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMisc.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMovement.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWPersistentClasses.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWScene.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSound.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSoundFileObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpaceText.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpriteFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWState.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTexture.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWThorFX.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTrail.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorFileObjects.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorLists.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWZipFile.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/WinMain.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XAnimation.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBaseActor.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleCollection.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleGenerator.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleScheme.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XClouds.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCmd.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCursor.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDMScript.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDecalSet.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XFont.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalMap.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGraphDebugger.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLODActorLibrary.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightPatterns.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightShader.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapCover.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapGenerator.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMaterialLibraryInterface.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XObjectEffect.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XPatternFreqs.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProgressBarCollection.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProperty.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRecordPackage.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRenderPool.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XScenario.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSchemeObject.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSeason.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSkyDome.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSound.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSoundLibrary.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XStretchBrush.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTileSmooth.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTown.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTrackNode.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTypes.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XVideoPlayer.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XViewFrustum.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XWorld.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/debug.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsBase.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsCommon.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmDMScriptEvaluate.pas",
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmMemoEditor.pas"
+   ],
+   "layer": "decomp/experiments/class-metadata-witness-17-20261204/declarations",
+   "library": "decomp/recovered/tools/Delphi7/lib",
+   "provenance": {
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/DirectShow9.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAnimatedSprite.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWApplicationFileIO.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWAtmosphere.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWBehaviours.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWContext.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFile3DS.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileLWO.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileMD2.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSM.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileOSS.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFileObj.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFireFX.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWFountainFX.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraph.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWGraphicsFormats.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWLensFlare.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMisc.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWMovement.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWObjects.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWPersistentClasses.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWScene.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSound.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSoundFileObjects.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpaceText.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWSpriteFX.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWState.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTexture.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWThorFX.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWTrail.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorFileObjects.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWVectorLists.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/OSWZipFile.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/WinMain.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XAnimation.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBaseActor.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XBehaviours.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleCollection.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleGenerator.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCastleScheme.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XClouds.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCmd.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCover.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XCursor.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDMScript.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XDecalSet.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XFont.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalCover.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGlobalMap.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XGraphDebugger.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLODActorLibrary.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightPatterns.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XLightShader.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapCover.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMapGenerator.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XMaterialLibraryInterface.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XObjectEffect.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XPatternFreqs.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProgressBarCollection.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XProperty.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRecordPackage.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XRenderPool.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XScenario.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSchemeObject.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSeason.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSkyDome.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSound.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XSoundLibrary.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XStretchBrush.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTileSmooth.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTown.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTrackNode.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XTypes.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XVideoPlayer.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XViewFrustum.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/XWorld.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/debug.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsBase.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/dsCommon.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmDMScriptEvaluate.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-17-20261204/declarations/frmMemoEditor.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-17-20261204/declarations.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-OSWPak-20261202/OSWPak.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1492-pascal-game-template-bodies-OSWPak-20261202.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-XPath-20261202/XPath.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1463-pascal-game-template-bodies-XPath-20261202.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XPattern.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1476-pascal-game-template-bodies-XPattern-20261203.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-XPattern-20261203/XSeasonType.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1476-pascal-game-template-bodies-XPattern-20261203.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-XTopZone-20261202/XTopology.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1491-pascal-game-template-bodies-XTopZone-20261202.json"
+    },
+    "decomp/recovered/pascal-game-template-bodies-XWorldDestroy-20261204/XCollisionMask.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/1494-pascal-game-template-bodies-XWorldDestroy-20261204.json"
+    },
+    "decomp/recovered/pascal/OSWCollection.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/base-pascal.json"
+    },
+    "decomp/recovered/pascal/OSWVectorTypes.pas": {
+     "kind": "accepted-layer",
+     "pin": "decomp/recovered/project-manifest/layers/base-pascal.json"
+    }
+   },
+   "unit_dirs": {}
+  }
+ },
+ "library": "decomp/recovered/tools/Delphi7/lib"
+}

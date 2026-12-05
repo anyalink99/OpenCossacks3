@@ -1,0 +1,188 @@
+"""Seventeenth route (class-metadata-witness-17-20261204): a versioned copy of the sixteenth route (class-metadata-witness-16-20261204),
+chunk prefix class_metadata_witness_31n/, measurement variables CW17_*. Every gate, rule and test of the sixteenth route is
+kept unchanged; the seventeenth route adds declarations only (META13: further XProperty and OSWContext classes).
+
+Sixteenth route (class-metadata-witness-16-20261204): a versioned copy of the fifteenth route (class-metadata-witness-15-20261204),
+chunk prefix class_metadata_witness_31m/, measurement variables CW16_*. Every gate, rule and test of the fifteenth route is
+kept; the sixteenth route adds one unit-evidence source (coordinator decision 2026-12-04, extension of Q-ANONE-1): a
+class without unit evidence in an unnamed IDR segment `_UnitNNN` whose class TypeInfo in a sibling build of the
+same unit (another Delphi build of the engine, e.g. the Cossacks 3 editor) names the unit, with the same instance
+size and parent (evidence.sibling_rtti_unit).
+
+Fifteenth route (class-metadata-witness-15-20261204): a versioned copy of the fourteenth route (class-metadata-witness-14-20261204),
+chunk prefix class_metadata_witness_31l/, measurement variables CW15_*. Every gate, rule and test of the fourteenth route is
+kept; the fifteenth route adds one unit-evidence source (Q-META12-1, coordinator decision under the standing
+owner rule of 2026-12-04 17:00): a class whose VMT lies in an unnamed IDR unit segment `_UnitNNN` takes the unit
+name that the TypeInfo records of that same segment carry (B1 placement check for the VMT and for every record;
+all records agree; the class has no other unit evidence than that `_UnitNNN`).
+
+Fourteenth route (class-metadata-witness-14-20261204): a versioned copy of the thirteenth route (class-metadata-witness-13-20261204),
+chunk prefix class_metadata_witness_31k/, measurement variables CW14_*. Every gate, rule and test of the thirteenth route is
+kept; the fourteenth route adds one field-evidence source (Q-META11-1, approved 2026-12-04): for a class whose unit
+comes from its detached tkClass TypeInfo (Q-META10-1), the field accessors of that record's own PropInfo are field
+evidence ("PropInfo field accessor"), with the declared name F<Property> and the PropType name and width checked.
+
+Thirteenth route (class-metadata-witness-13-20261204): a versioned copy of the twelfth route (class-metadata-witness-12-20261203),
+chunk prefix class_metadata_witness_31j/, measurement variables CW13_*. Every gate, rule and test of the twelfth route is
+kept; the thirteenth route adds one unit-evidence source (owner question Q-META10-1): the unit name of the class's own
+tkClass TypeInfo record when the VMT does not link it (vmtTypeInfo = nil, a $M- class whose TypeInfo is emitted for a
+published property of another class), and the accepted unit XCollisionMask of the XWorldDestroy revision.
+
+Twelfth route (class-metadata-witness-12-20261203): a versioned copy of the tenth route (class-metadata-witness-10-20261203), chunk prefix
+class_metadata_witness_31i/, measurement variables CW12_*. Every gate, rule and test of the tenth route (incl. the memberless
+type-stub rule, owner decision Q-META6-1 A) is kept unchanged; the twelfth route is parallel to the eleventh (scene objects) and adds
+accepted units and declarations of other units only (e.g. the XPattern revision).
+
+Tenth route (class-metadata-witness-10-20261203): a versioned copy of the ninth route (class-metadata-witness-9-20261203), chunk prefix
+class_metadata_witness_31g/, measurement variables CW10_*. Every gate, rule and test of the ninth route is kept unchanged;
+the tenth route adds declarations only (scene objects of OSWScene and descendants; protected properties of
+TOSWBaseSceneObject, V2 slot 14).
+
+Ninth route (class-metadata-witness-9-20261203): a versioned copy of the eighth route (class-metadata-witness-8-20261202), chunk prefix
+class_metadata_witness_31f/, measurement variables CW9_*. Every gate, rule and test of the eighth route is kept unchanged;
+the ninth route adds the owner decisions of 2026-12-03 (V2 virtual dep_<VA> slot placeholders, V4 fields evidenced by
+other classes' methods) and declarations.
+
+Eighth route (class-metadata-witness-8-20261202): a versioned copy of the seventh route (class-metadata-witness-7-20261202), chunk prefix
+class_metadata_witness_31e/, measurement variables CW8_*. Every gate, rule and test of the seventh route is kept unchanged;
+the eighth route adds declarations only (declarations/, declarations.json): classes whose own fields are evidenced by
+installed routines of the class itself (bodies accepted since the seventh route), persistent object lists with own
+fields. Owner decisions V2 and V4 are not used.
+
+Check every witness field against the native class records, then replay each complete affected NASM chunk.
+
+Seventh route (class-metadata-witness-7-20261202): a versioned copy of the sixth route's verify.py; it also re-checks
+the V1 interface method bindings of every selected class whose declarations.json entry lists interfaces
+(evidence.interface_methods) and, through evidence.declared_fields, the V1 interface slots, V3 anonymous dynamic
+array InitTable fields and V5 layout-only fields.
+
+Sixth route (class-metadata-witness-6-20261202): a versioned copy of the fifth route's verify.py; the evidence gates
+it re-checks now include the sixth route's (evidence.py: B1 IDR unit segment, unit routines, InitTable fields, B2
+ancestor-typed fields with their class reference loads).
+
+Fifth route (class-metadata-witness-5-20261201): the third route's verify.py plus the fifth route's evidence gates,
+re-checked here independently of discover.py: the code evidence of every declared field (evidence.declared_fields),
+the method rule of the declared units (evidence.declared_methods), the accepted-unit pins, and every own published
+property of each selected class, method accessors bound to installed bodies (evidence.properties).
+
+The witness fields are recomputed from a fresh DCC32 compile of every group (witness.fields). Independently of the
+selection, the native side is re-checked: each class row resolves to the unique delphi_metadata VMT whose parent
+chain and self cell match, each emitted value equals the native bytes, and each bound pointer carries a PE HIGHLOW
+record and has the declared structural relation in the native image. The accepted type-declaration verifier then
+inverts all selected bytes, reassembles the affected chunks and (with --install) installs them.
+"""
+import argparse
+from collections import Counter
+import json
+import sys
+from unittest.mock import patch
+
+import physical
+
+W = physical.witness
+E = physical.load('evidence', physical.HERE)
+
+
+def native_checks(read):
+    manifest = json.loads(read('decomp/recovered/project.json'))
+    native = W.Image(read('decomp/game/cossacks.exe'))
+    W.require(W.sha256(native.data).hexdigest() == manifest['original_sha256'], 'Wrong game image')
+    meta = json.loads(read('decomp/reference/delphi_metadata.json'))
+    vmts = {}
+    for c in meta['classes']:
+        if native.u32(c['vmt'] - 76) == c['vmt']:
+            vmts.setdefault(c['name'], []).append(c['vmt'])
+    cells = native.typeinfo_cells()
+    bindings = json.loads(read(W.EXP + 'bindings.json'))
+    entries = W.fields(read)
+    rows = {r[0]: r for r in json.loads(read(W.EXP + 'selection.json'))}
+    decl = json.loads(read(W.EXP + 'declarations.json'))
+    evidence_items = E.declared_fields(read, native, decl, meta, read('derived/cossacks_idr.map').decode('latin1'))
+    spec = json.loads(read(W.EXP + 'groups.json'))
+    index = json.loads(read('decomp/recovered/project-manifest.json'))
+    bundle = [r['path'] for r in [index['pascal'], *index['pascal_layers']]]
+    layers = [manifest['pascal'], *manifest['pascal_layers']]
+    dirs = [str(x.get('source_directory', 'pascal')) for x in layers]
+    for unit in decl['accepted_units']:
+        i = dirs.index(unit['layer'])
+        W.require(unit['pin'] == 'decomp/recovered/' + bundle[i] and {'decomp/recovered/' + s['path']: s['sha256'] for s in
+                  layers[i].get('sources', [])}.get(unit['path']) == W.sha256(read(unit['path'])).hexdigest(),
+                  'Accepted unit pin: ' + unit['path'])
+    for g in spec['groups'].values():
+        for path in g['declarations']:
+            if g['provenance'][path]['kind'] == 'declared':
+                E.declared_methods(read(path).decode('latin1'))
+                W.require(E.virtual_placeholders(read(path).decode('latin1')) <= {
+                    int(s['dep'], 16) for c in decl['classes'] for s in c.get('virtual_slots', [])},
+                    'Virtual dep_<VA> placeholder without a declarations.json slot: ' + path)  # ninth route (V2)
+            else:
+                W.require(g['provenance'][path]['kind'] == 'accepted-layer'
+                          and path in {u['path'] for u in decl['accepted_units']}, 'Unexpected provenance: ' + path)
+    accepted, names = E.ledger(read), E.accepted_names(manifest)
+    built = next(iter(W._CACHE.values()))
+    checked_props = set()
+    counts = Counter()
+    for off, symbol, role, data, asm in entries:
+        _, size, _, cls, _ = rows[off]
+        va = off + native.delta
+        W.require(native.data[off:off + size] == data, 'Witness value differs from native: ' + symbol)
+        name = cls.split('.', 1)[1]
+        if role.startswith('enum.'):
+            W.require(name in {e['name'] for e in decl.get('enums', [])}, 'No declared enumeration: ' + symbol)
+            ti, = cells[(3, name)]
+            fields = {r: a for a, _, r in native.record(ti)}
+            W.require(fields[role[5:]] == va, 'Enum field placement: ' + symbol)
+        else:
+            candidates = [v for v in vmts.get(name, ()) if va in (v - 40, v - 72, native.u32(v - 44))
+                          or (native.u32(v - 60) and va in {a for a, _, _ in native.record(native.u32(v - 60))})
+                          or (native.u32(v - 64) and va in {a for a, _, _ in native.record(native.u32(v - 64)) or ()})]
+            W.require(len(candidates) == 1, 'Class field placement: ' + symbol)
+            group = rows[off][4]
+            kind = spec['groups'][group]['provenance'][next(p for p in spec['groups'][group]['declarations']
+                                                            if p.rsplit('/', 1)[-1][:-4].lower() == cls.split('.')[0].lower())]['kind']
+            W.require(kind == 'accepted-layer' or name in {c['cls'] for c in decl['classes']}, 'No declared evidence: ' + symbol)
+            if (cls, group) not in checked_props:
+                image, wvmts, _ = built[group]
+                why = E.properties(native, image, candidates[0], wvmts[cls], kind, accepted, names)
+                W.require(why is None, 'Published properties of %s: %s' % (cls, why))
+                v2 = [c for c in decl['classes'] if c['cls'] == name and c.get('virtual_slots')]
+                if v2:  # ninth route (V2)
+                    why = E.virtual_slot_methods(native, image, candidates[0], wvmts[cls], v2[0])
+                    W.require(why is None, 'Virtual slots of %s: %s' % (cls, why))
+                if name in {c['cls'] for c in decl['classes'] if c.get('interfaces')}:  # seventh route (V1)
+                    why = E.interface_methods(native, image, candidates[0], wvmts[cls], accepted)
+                    W.require(why is None, 'Interface methods of %s: %s' % (cls, why))
+                checked_props.add((cls, group))
+        if role in W.POINTER_ROLES or role.startswith('init.field_type#'):
+            target = bindings[str(off)]['target']
+            W.require(va in native.reloc and native.u32(va) == target, 'Native pointer binding: ' + symbol)
+            if role == 'ti.class_type':
+                W.require(native.u32(target - 76) == target and native.sstr(native.u32(target - 44)) == name, 'ClassType')
+            elif role == 'ti.parent_info':
+                v, = candidates
+                W.require(native.u32(target) == native.u32(native.parent(v) - 60), 'ParentInfo')
+            elif role == 'enum.base_type':
+                W.require(native.u32(target) == ti, 'BaseType')
+            elif role.startswith('init.field_type#'):
+                ref = W.type_ref(native, target)
+                W.require(ref and native.u32(target) == target + 4 and cells.get(ref) == [target + 4]
+                          and bindings[str(off)]['item'] == 'TypeInfo cell of ' + ref[1], 'InitTable TypeInfo cell')
+        counts[role.split('.')[0] if '.' in role else role] += size
+    counts['evidence_items'] = evidence_items
+    counts['property_checked_classes'] = len(checked_props)
+    return counts
+
+
+def main(install):
+    counts = native_checks(physical.producer.read)
+    with patch.dict(sys.modules, {'producer': physical.producer, 'physical': physical}):
+        verifier = physical.load('verify')
+    verifier.main(install)
+    checks = {k: counts.pop(k) for k in ('evidence_items', 'property_checked_classes')}
+    print(json.dumps(dict(witness_bytes=sum(counts.values()), parts=dict(counts), checks=checks)))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--install', action='store_true')
+    main(parser.parse_args().install)
