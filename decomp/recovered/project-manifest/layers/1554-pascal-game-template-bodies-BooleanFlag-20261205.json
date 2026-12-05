@@ -1,0 +1,85 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesBooleanFlag.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "e290b8eb58ad52985d243028e311c5ddc529cfc22f19b8dbeaf33efcc3a1ccbf",
+      "file_offset": 2164304,
+      "indexed_bytes": 8,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "dad3777b550a6cb48d15f24335d552c09df91251fcadf04ebe8aab601d9dbc21",
+        "compiled_va": 4207760,
+        "instruction_sizes": [
+          5,
+          2,
+          1
+        ],
+        "native_sha256": "e290b8eb58ad52985d243028e311c5ddc529cfc22f19b8dbeaf33efcc3a1ccbf",
+        "native_va": 6361680,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4210868,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "0ccd8f00",
+            "native_target": 9424140,
+            "offset": 1,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 8
+      },
+      "map_symbol": "GB00611250.sub_00611250",
+      "name": "sub_00611250",
+      "size": 8,
+      "unit": "GB00611250",
+      "va": 6361680
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-BooleanFlag-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesBooleanFlag.dll",
+  "source_directory": "pascal-game-template-bodies-BooleanFlag-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-9-20261123",
+        "va": 6361680
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-BooleanFlag-20261205/GB00611250.pas",
+      "sha256": "329f62ef6432c24682dd2f6af780585650df7db48160781716ff9def6e0ae16d"
+    },
+    {
+      "path": "pascal-game-template-bodies-BooleanFlag-20261205/GC00611250.pas",
+      "sha256": "1bb54bc385508b2166ceb1365924e8778dced1b475229e4eb69b8ef4e9f7ee66"
+    },
+    {
+      "path": "pascal-game-template-bodies-BooleanFlag-20261205/GameTemplateBodiesBooleanFlag.dpr",
+      "sha256": "f88137e06b5797a41fefe94cb33a954e65463441ddacf079ebb11890bbe8bbc1"
+    }
+  ]
+}
