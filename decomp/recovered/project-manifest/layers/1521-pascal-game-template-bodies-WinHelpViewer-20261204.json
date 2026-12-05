@@ -1,0 +1,95 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesWinHelpViewer.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 449372,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+        "compiled_va": 4273528,
+        "instruction_sizes": [
+          2,
+          1
+        ],
+        "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+        "native_va": 4646748,
+        "patches": [],
+        "schema": 1,
+        "size": 3
+      },
+      "map_symbol": "WinHelpViewer.TWinHelpViewer.CanShowTableOfContents",
+      "name": "CanShowTableOfContents",
+      "size": 3,
+      "unit": "WinHelpViewer",
+      "va": 4646748
+    },
+    {
+      "baseline_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+      "file_offset": 449840,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+        "compiled_va": 4273996,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+        "native_va": 4647216,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "map_symbol": "WinHelpViewer.TWinHelpViewer.NotifyID",
+      "name": "NotifyID",
+      "size": 4,
+      "unit": "WinHelpViewer",
+      "va": 4647216
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-WinHelpViewer-20261204",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesWinHelpViewer.dll",
+  "source_directory": "pascal-game-template-bodies-WinHelpViewer-20261204",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-37-20261123",
+        "va": 4646748
+      },
+      {
+        "module": "game-template-bodies-37-20261123",
+        "va": 4647216
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-WinHelpViewer-20261204/GameTemplateBodiesWinHelpViewer.dpr",
+      "sha256": "908cd50b2aa8029b066cc9c657d84fdc69815f63df1e40bc6326caabae2b665b"
+    },
+    {
+      "path": "pascal-game-template-bodies-WinHelpViewer-20261204/WinHelpViewer.pas",
+      "sha256": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+    }
+  ]
+}
