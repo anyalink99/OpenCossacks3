@@ -1,0 +1,1273 @@
+{
+ "rows": [
+  {
+   "va": 9419464,
+   "size": 4,
+   "name": "G008FBAC8",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SRetryButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419464,
+     "target": 4389000,
+     "ref": "@Consts.SRetryButton",
+     "symbol": "Consts.SRetryButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65355,
+      "text": "&Retry",
+      "module_cell": 9426536,
+      "native_hex": "68d68f004bff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65355 Consts.SRetryButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65355 Consts.SRetryButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "88f84200"
+  },
+  {
+   "va": 9419516,
+   "size": 4,
+   "name": "G008FBAFC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgHelp",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419516,
+     "target": 4389144,
+     "ref": "@Consts.SMsgDlgHelp",
+     "symbol": "Consts.SMsgDlgHelp",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65341,
+      "text": "&Help",
+      "module_cell": 9426536,
+      "native_hex": "68d68f003dff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65341 Consts.SMsgDlgHelp module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65341 Consts.SMsgDlgHelp identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "18f94200"
+  },
+  {
+   "va": 9419620,
+   "size": 4,
+   "name": "G008FBB64",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SOKButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419620,
+     "target": 4388944,
+     "ref": "@Consts.SOKButton",
+     "symbol": "Consts.SOKButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65348,
+      "text": "OK",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0044ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65348 Consts.SOKButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65348 Consts.SOKButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "50f84200"
+  },
+  {
+   "va": 9419744,
+   "size": 4,
+   "name": "G008FBBE0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@SysConst.SShortMonthNameMay",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419744,
+     "target": 4238748,
+     "ref": "@SysConst.SShortMonthNameMay",
+     "symbol": "SysConst.SShortMonthNameMay",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+      "dcu": "tools/Delphi7/lib/SYSCONST.DCU",
+      "resource_id": 65486,
+      "text": "May",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00ceff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65486 SysConst.SShortMonthNameMay module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65486 SysConst.SShortMonthNameMay identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "9cad4000"
+  },
+  {
+   "va": 9419948,
+   "size": 4,
+   "name": "G008FBCAC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SIgnoreButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9419948,
+     "target": 4388992,
+     "ref": "@Consts.SIgnoreButton",
+     "symbol": "Consts.SIgnoreButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65354,
+      "text": "&Ignore",
+      "module_cell": 9426536,
+      "native_hex": "68d68f004aff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65354 Consts.SIgnoreButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65354 Consts.SIgnoreButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "80f84200"
+  },
+  {
+   "va": 9420528,
+   "size": 4,
+   "name": "G008FBEF0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@ZLibConst.sError",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420528,
+     "target": 4813920,
+     "ref": "@ZLibConst.sError",
+     "symbol": "ZLibConst.sError",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Rtl/Common/ZLibConst.pas",
+      "dcu": "tools/Delphi7/lib/ZLibConst.dcu",
+      "resource_id": 65225,
+      "text": "Error",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00c9fe0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65225 ZLibConst.sError module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65225 ZLibConst.sError identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00497778",
+     "symbol": "ZLib.CCheck",
+     "ins": "00497795",
+     "text": "mov eax, dword ptr [0x8fbef0]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "004977D8",
+     "symbol": "ZLib.DCheck",
+     "ins": "004977F5",
+     "text": "mov eax, dword ptr [0x8fbef0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "60744900"
+  },
+  {
+   "va": 9420976,
+   "size": 4,
+   "name": "G008FC0B0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgCancel",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420976,
+     "target": 4389136,
+     "ref": "@Consts.SMsgDlgCancel",
+     "symbol": "Consts.SMsgDlgCancel",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65340,
+      "text": "Cancel",
+      "module_cell": 9426536,
+      "native_hex": "68d68f003cff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65340 Consts.SMsgDlgCancel module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65340 Consts.SMsgDlgCancel identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00440BB4",
+     "symbol": "Dialogs.InputQuery",
+     "ins": "00440DF5",
+     "text": "mov eax, dword ptr [0x8fc0b0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "10f94200"
+  },
+  {
+   "va": 9421128,
+   "size": 4,
+   "name": "G008FC148",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgNo",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421128,
+     "target": 4389120,
+     "ref": "@Consts.SMsgDlgNo",
+     "symbol": "Consts.SMsgDlgNo",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65338,
+      "text": "&No",
+      "module_cell": 9426536,
+      "native_hex": "68d68f003aff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65338 Consts.SMsgDlgNo module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65338 Consts.SMsgDlgNo identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "00f94200"
+  },
+  {
+   "va": 9421204,
+   "size": 4,
+   "name": "G008FC194",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SAllButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421204,
+     "target": 4389016,
+     "ref": "@Consts.SAllButton",
+     "symbol": "Consts.SAllButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65357,
+      "text": "&All",
+      "module_cell": 9426536,
+      "native_hex": "68d68f004dff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65357 Consts.SAllButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65357 Consts.SAllButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "98f84200"
+  },
+  {
+   "va": 9421704,
+   "size": 4,
+   "name": "G008FC388",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SYesButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421704,
+     "target": 4388960,
+     "ref": "@Consts.SYesButton",
+     "symbol": "Consts.SYesButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65350,
+      "text": "&Yes",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0046ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65350 Consts.SYesButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65350 Consts.SYesButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "60f84200"
+  },
+  {
+   "va": 9421760,
+   "size": 4,
+   "name": "G008FC3C0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgRetry",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421760,
+     "target": 4389160,
+     "ref": "@Consts.SMsgDlgRetry",
+     "symbol": "Consts.SMsgDlgRetry",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65343,
+      "text": "&Retry",
+      "module_cell": 9426536,
+      "native_hex": "68d68f003fff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65343 Consts.SMsgDlgRetry module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65343 Consts.SMsgDlgRetry identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "28f94200"
+  },
+  {
+   "va": 9421928,
+   "size": 4,
+   "name": "G008FC468",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgOK",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9421928,
+     "target": 4389128,
+     "ref": "@Consts.SMsgDlgOK",
+     "symbol": "Consts.SMsgDlgOK",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65339,
+      "text": "OK",
+      "module_cell": 9426536,
+      "native_hex": "68d68f003bff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65339 Consts.SMsgDlgOK module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65339 Consts.SMsgDlgOK identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00440BB4",
+     "symbol": "Dialogs.InputQuery",
+     "ins": "00440D8D",
+     "text": "mov eax, dword ptr [0x8fc468]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "08f94200"
+  },
+  {
+   "va": 9422168,
+   "size": 4,
+   "name": "G008FC558",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@SysConst.SLongMonthNameMay",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422168,
+     "target": 4238844,
+     "ref": "@SysConst.SLongMonthNameMay",
+     "symbol": "SysConst.SLongMonthNameMay",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+      "dcu": "tools/Delphi7/lib/SYSCONST.DCU",
+      "resource_id": 65466,
+      "text": "May",
+      "module_cell": 9426536,
+      "native_hex": "68d68f00baff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65466 SysConst.SLongMonthNameMay module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65466 SysConst.SLongMonthNameMay identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "fcad4000"
+  },
+  {
+   "va": 9422304,
+   "size": 4,
+   "name": "G008FC5E0",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@RTLConsts.SInvalidProperty",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422304,
+     "target": 4328376,
+     "ref": "@RTLConsts.SInvalidProperty",
+     "symbol": "RTLConsts.SInvalidProperty",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+      "dcu": "tools/Delphi7/lib/RTLConsts.dcu",
+      "resource_id": 65410,
+      "text": "Invalid property value",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0082ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65410 RTLConsts.SInvalidProperty module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65410 RTLConsts.SInvalidProperty identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00425FF8",
+     "symbol": "Classes.TCollection.InsertItem",
+     "ins": "0042600D",
+     "text": "mov edx, dword ptr [0x8fc5e0]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "b80b4200"
+  },
+  {
+   "va": 9422308,
+   "size": 4,
+   "name": "G008FC5E4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgIgnore",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422308,
+     "target": 4389168,
+     "ref": "@Consts.SMsgDlgIgnore",
+     "symbol": "Consts.SMsgDlgIgnore",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65312,
+      "text": "&Ignore",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0020ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65312 Consts.SMsgDlgIgnore module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65312 Consts.SMsgDlgIgnore identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "30f94200"
+  },
+  {
+   "va": 9422356,
+   "size": 4,
+   "name": "G008FC614",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@RTLConsts.SInvalidPropertyValue",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422356,
+     "target": 4328392,
+     "ref": "@RTLConsts.SInvalidPropertyValue",
+     "symbol": "RTLConsts.SInvalidPropertyValue",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+      "dcu": "tools/Delphi7/lib/RTLConsts.dcu",
+      "resource_id": 65412,
+      "text": "Invalid property value",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0084ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65412 RTLConsts.SInvalidPropertyValue module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65412 RTLConsts.SInvalidPropertyValue identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00428FAC",
+     "symbol": "Classes.PropValueError",
+     "ins": "00428FAC",
+     "text": "mov eax, dword ptr [0x8fc614]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008D4C70",
+     "symbol": "TntClasses.TTntWideCharPropertyFiler.ReadChar",
+     "ins": "008D4CBF",
+     "text": "mov eax, dword ptr [0x8fc614]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "008D4C70",
+     "symbol": "TntClasses.TTntWideCharPropertyFiler.ReadChar",
+     "ins": "008D4CEB",
+     "text": "mov eax, dword ptr [0x8fc614]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "c80b4200"
+  },
+  {
+   "va": 9422396,
+   "size": 4,
+   "name": "G008FC63C",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SHelpButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422396,
+     "target": 4388976,
+     "ref": "@Consts.SHelpButton",
+     "symbol": "Consts.SHelpButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65352,
+      "text": "&Help",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0048ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65352 Consts.SHelpButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65352 Consts.SHelpButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "70f84200"
+  },
+  {
+   "va": 9423580,
+   "size": 4,
+   "name": "G008FCADC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgAll",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423580,
+     "target": 4389176,
+     "ref": "@Consts.SMsgDlgAll",
+     "symbol": "Consts.SMsgDlgAll",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65313,
+      "text": "&All",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0021ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65313 Consts.SMsgDlgAll module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65313 Consts.SMsgDlgAll identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "38f94200"
+  },
+  {
+   "va": 9423716,
+   "size": 4,
+   "name": "G008FCB64",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgError",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423716,
+     "target": 4389088,
+     "ref": "@Consts.SMsgDlgError",
+     "symbol": "Consts.SMsgDlgError",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65334,
+      "text": "Error",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0036ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65334 Consts.SMsgDlgError module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65334 Consts.SMsgDlgError identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "e0f84200"
+  },
+  {
+   "va": 9423888,
+   "size": 4,
+   "name": "G008FCC10",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SCancelButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423888,
+     "target": 4388952,
+     "ref": "@Consts.SCancelButton",
+     "symbol": "Consts.SCancelButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65349,
+      "text": "Cancel",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0045ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65349 Consts.SCancelButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65349 Consts.SCancelButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "58f84200"
+  },
+  {
+   "va": 9424092,
+   "size": 4,
+   "name": "G008FCCDC",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SNoButton",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9424092,
+     "target": 4388968,
+     "ref": "@Consts.SNoButton",
+     "symbol": "Consts.SNoButton",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65351,
+      "text": "&No",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0047ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65351 Consts.SNoButton module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65351 Consts.SNoButton identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "68f84200"
+  },
+  {
+   "va": 9424136,
+   "size": 4,
+   "name": "G008FCD08",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SMsgDlgYes",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9424136,
+     "target": 4389112,
+     "ref": "@Consts.SMsgDlgYes",
+     "symbol": "Consts.SMsgDlgYes",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65337,
+      "text": "&Yes",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0039ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65337 Consts.SMsgDlgYes module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65337 Consts.SMsgDlgYes identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "f8f84200"
+  },
+  {
+   "va": 9424212,
+   "size": 4,
+   "name": "G008FCD54",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@Consts.SmkcSpace",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9424212,
+     "target": 4389232,
+     "ref": "@Consts.SmkcSpace",
+     "symbol": "Consts.SmkcSpace",
+     "binding": "resstr",
+     "resstr": {
+      "reference": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+      "dcu": "tools/Delphi7/lib/CONSTS.DCU",
+      "resource_id": 65320,
+      "text": "Space",
+      "module_cell": 9426536,
+      "native_hex": "68d68f0028ff0000",
+      "owners": [
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65320 Consts.SmkcSpace module",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       },
+       {
+        "availability": "source_owned_data",
+        "kind": "source_owned_data",
+        "symbol": "Resource 65320 Consts.SmkcSpace identifier",
+        "evidence": "decomp/experiments/linked-resource-descriptors-2-20261204/proof.json"
+       }
+      ],
+      "declaration": "stock DCU",
+      "name_rule": "accepted descriptor binding (linked-resource-descriptors-2)",
+      "layer": null
+     }
+    }
+   ],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "70f94200"
+  }
+ ],
+ "uses": {
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU",
+  "SysConst": "tools/Delphi7/lib/SYSCONST.DCU",
+  "ZLibConst": "tools/Delphi7/lib/ZLibConst.dcu",
+  "RTLConsts": "tools/Delphi7/lib/RTLConsts.dcu"
+ },
+ "support": {
+  "Consts": "tools/Delphi7/lib/CONSTS.DCU",
+  "RTLConsts": "tools/Delphi7/lib/RTLConsts.dcu",
+  "SysConst": "tools/Delphi7/lib/SYSCONST.DCU",
+  "ZLibConst": "tools/Delphi7/lib/ZLibConst.dcu"
+ }
+}
