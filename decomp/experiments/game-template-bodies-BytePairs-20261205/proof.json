@@ -1,0 +1,362 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 38,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "832d6056400001731cc605b040400001c605b140400000c605b440400000c605b540400000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7ae762a55c26083cbef9333b0d76828b6c8024f836eff8a3847d3ba740b0d247",
+      "compiled_va": 4207756,
+      "graph": {
+        "MAP_upper": 4207794,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 4216416,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207793,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 1,
+            "relative": false,
+            "target": 4210864,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 1,
+            "relative": false,
+            "target": 4210865,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 1,
+            "relative": false,
+            "target": 4210868,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 1,
+            "relative": false,
+            "target": 4210869,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 38
+      },
+      "idr_name": "_Unit160.Initialization",
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        7,
+        2,
+        7,
+        7,
+        7,
+        7,
+        1
+      ],
+      "map_symbol": "GB00541840.GB00541840",
+      "name": "GB00541840",
+      "native": "832d4830900001731cc60540618f0001c60541618f0000c60544618f0000c60545618f0000c3",
+      "native_chunks": [
+        {
+          "end": 5511270,
+          "start": 5511232
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5511270,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449544,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 5511269,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 1,
+            "relative": false,
+            "target": 9396544,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 1,
+            "relative": false,
+            "target": 9396545,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 1,
+            "relative": false,
+            "target": 9396548,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 1,
+            "relative": false,
+            "target": 9396549,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            16,
+            7
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 38
+      },
+      "native_sha256": "2a41bf3702bc5e0425d14d914e677bbc66a2afc401b9125c754ac1485350e222",
+      "outside_index_bytes": 38,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4216416,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "48309000",
+          "native_target": 9449544,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207793,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "native_target": 5511269,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 1,
+          "compiled_target": 4210864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "40618f00",
+          "native_target": 9396544,
+          "offset": 11,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 1,
+          "compiled_target": 4210865,
+          "dependency": null,
+          "evidence": "typed_symbol_span_4",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "41618f00",
+          "native_target": 9396545,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 1,
+          "compiled_target": 4210868,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "44618f00",
+          "native_target": 9396548,
+          "offset": 25,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 1,
+          "compiled_target": 4210869,
+          "dependency": null,
+          "evidence": "typed_symbol_span_256",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "45618f00",
+          "native_target": 9396549,
+          "offset": 32,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 38,
+      "status": "full_pascal_exact",
+      "symbol": "GB00541840.GB00541840",
+      "va": 5511232
+    }
+  ],
+  "indexed_bytes": 0,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-BytePairs-20261205",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9396544,
+      "prefix_sha256": "919f2a5da8ae5b596ce5943efb2571365f44524a759f0c7f82f8ff7e93b3b9f4",
+      "source_credit": 0,
+      "symbol": "GB00541840.BytePairA"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9396548,
+      "prefix_sha256": "a2970bf52a436339f3ec6b8c7c1775677959b0cec024eef8c345c7781da45254",
+      "source_credit": 0,
+      "symbol": "GB00541840.BytePairB"
+    }
+  ],
+  "outside_index_bytes": 38,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-BytePairs-20261205/GB00541840.pas": "44904389883fccd704909e274efc23d3a4e43ec56124edd0635a4be559dc0bf8",
+    "pascal-game-template-bodies-BytePairs-20261205/GameTemplateBodiesBytePairs.dpr": "30e085b6c76ad5bb39a94fa911f0587486867bae23ab08d3a1a7f0fd6f551697"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [
+    {
+      "compiled_va": 4216416,
+      "native_va": 9449544
+    }
+  ],
+  "vmt_bindings": []
+}
