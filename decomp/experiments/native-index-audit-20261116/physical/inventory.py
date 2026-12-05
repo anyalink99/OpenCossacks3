@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    linker_alignment_fill_typed_10_20261204 = 'linker-alignment-fill-typed-10-20261204'
+    if any(r.get('alignment_fill_typed10_proof') == 'linker-alignment-fill-typed-10-20261204' for r in manifest['chunks']):
+        adapter = load_storage_adapter(linker_alignment_fill_typed_10_20261204, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield linker_alignment_fill_typed_10_20261204, adapter
+        return
     class_witness_22_20261205 = 'class-metadata-witness-22-20261205'
     if any(r['source'].startswith('class_metadata_witness_31s/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_22_20261205, read)
