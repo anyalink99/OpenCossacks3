@@ -1,0 +1,148 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesCubeMapFaceAttribs.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "76dc1f29b74c4f0b77fcf68653057b9b871d439965831a56f1de68b2793c0740",
+      "file_offset": 1540164,
+      "indexed_bytes": 0,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e1961b060ac77cbe0346723d2a48f93b9f101892d327a7bd6cc9271381385707",
+        "compiled_va": 4207760,
+        "instruction_sizes": [
+          3,
+          2,
+          2,
+          3,
+          7,
+          6,
+          6,
+          6,
+          5,
+          1,
+          5,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "76dc1f29b74c4f0b77fcf68653057b9b871d439965831a56f1de68b2793c0740",
+        "native_va": 5737540,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207810,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2b",
+            "native_target": 5737590,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216424,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "a06f8f00",
+            "native_target": 9400224,
+            "offset": 13,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4210868,
+            "dependency": null,
+            "evidence": "typed_symbol_span_256",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "14708f00",
+            "native_target": 9400340,
+            "offset": 31,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210864,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "10708f00",
+            "native_target": 9400336,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4210876,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "58c48f00",
+            "native_target": 9421912,
+            "offset": 42,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 51
+      },
+      "map_symbol": "GB00578C44_P4a.TOSWWin32Context.SetPBufferTarget",
+      "name": "SetPBufferTarget",
+      "size": 51,
+      "unit": "GB00578C44_P4a",
+      "va": 5737540
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-CubeMapFaceAttribs-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesCubeMapFaceAttribs.dll",
+  "source_directory": "pascal-game-template-bodies-CubeMapFaceAttribs-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-228-20261123",
+        "va": 5737540
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GB00578C44_P4a.pas",
+      "sha256": "75f0eddc5ab3bd728bc499770160a8fb330855da8236451e38f0a729ace7d9ac"
+    },
+    {
+      "path": "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GC00578C44_P4.pas",
+      "sha256": "f7f83200559936dd4d7f4020d95180434e19fffa7f2e5b51ed3e68001390121f"
+    },
+    {
+      "path": "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GameTemplateBodiesCubeMapFaceAttribs.dpr",
+      "sha256": "8a4231f7f00a7f959993c2e124263dd64694173615b216f7f770fffb3a954fa5"
+    }
+  ]
+}

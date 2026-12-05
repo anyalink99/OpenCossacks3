@@ -1,0 +1,406 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [
+    {
+      "compiled_va": 4210876,
+      "compiled_variable": 4216416,
+      "native_va": 9421912,
+      "native_variable": 9445704
+    }
+  ],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [
+    "GB00578C44_P4a.TOSWContext.dep_004BFA64"
+  ],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 51,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "8b485485c9742b83e27f8b14956856400081ea1585000081c27d2000008915b440400068b040400051a1bc4040008b00ffd0c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e1961b060ac77cbe0346723d2a48f93b9f101892d327a7bd6cc9271381385707",
+      "compiled_va": 4207760,
+      "graph": {
+        "MAP_upper": 4207812,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207810,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": false,
+            "target": 4216424,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210868,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 4210864,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 42,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210876,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            17,
+            6
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            29,
+            6
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 51
+      },
+      "idr_name": "TOSWWin32Context.vmt[2]",
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        3,
+        2,
+        2,
+        3,
+        7,
+        6,
+        6,
+        6,
+        5,
+        1,
+        5,
+        2,
+        2,
+        1
+      ],
+      "map_symbol": "GB00578C44_P4a.TOSWWin32Context.SetPBufferTarget",
+      "name": "SetPBufferTarget",
+      "native": "8b485485c9742b83e27f8b1495a06f8f0081ea1585000081c27d200000891514708f006810708f0051a158c48f008b00ffd0c3",
+      "native_chunks": [
+        {
+          "end": 5737591,
+          "start": 5737540
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 5737591,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 5737590,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": false,
+            "target": 9400224,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 4,
+            "relative": false,
+            "target": 9400340,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 9400336,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 42,
+            "read_width": 4,
+            "relative": false,
+            "target": 9421912,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            17,
+            6
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            29,
+            6
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 51
+      },
+      "native_sha256": "76dc1f29b74c4f0b77fcf68653057b9b871d439965831a56f1de68b2793c0740",
+      "outside_index_bytes": 51,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207810,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2b",
+          "native_target": 5737590,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "a06f8f00",
+          "native_target": 9400224,
+          "offset": 13,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210868,
+          "dependency": null,
+          "evidence": "typed_symbol_span_256",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "14708f00",
+          "native_target": 9400340,
+          "offset": 31,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "10708f00",
+          "native_target": 9400336,
+          "offset": 36,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "58c48f00",
+          "native_target": 9421912,
+          "offset": 42,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 51,
+      "status": "full_pascal_exact",
+      "symbol": "GB00578C44_P4a.TOSWWin32Context.SetPBufferTarget",
+      "va": 5737540
+    }
+  ],
+  "indexed_bytes": 0,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-CubeMapFaceAttribs-20261205",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9400336,
+      "prefix_sha256": "cf1e9a773bc33c7b6d0329c323f610662fa01fe2d44d09f30bb9bce6538509f3",
+      "source_credit": 0,
+      "symbol": "GB00578C44_P4a.CubeMapFaceAttribs"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9400224,
+      "prefix_sha256": "7ecaf780bf2965c43cffdd7682ada4b5008cb4906c0f5c0377f9eddf1ebc246a",
+      "source_credit": 0,
+      "symbol": "GB00578C44_P4a.dep_008F6FA0"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9445704,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GC00578C44_P4.dep_00902148"
+    }
+  ],
+  "outside_index_bytes": 51,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GB00578C44_P4a.pas": "75f0eddc5ab3bd728bc499770160a8fb330855da8236451e38f0a729ace7d9ac",
+    "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GC00578C44_P4.pas": "f7f83200559936dd4d7f4020d95180434e19fffa7f2e5b51ed3e68001390121f",
+    "pascal-game-template-bodies-CubeMapFaceAttribs-20261205/GameTemplateBodiesCubeMapFaceAttribs.dpr": "8a4231f7f00a7f959993c2e124263dd64694173615b216f7f770fffb3a954fa5"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
