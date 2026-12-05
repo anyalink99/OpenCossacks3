@@ -1,0 +1,188 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXProgressBar.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "18851756432e535a930610f8b21a90668c233576b8adf4ee3ac0c299a91e8b79",
+      "file_offset": 3580704,
+      "indexed_bytes": 88,
+      "instructions": 26,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5dce8e691f018ea941de9ce3e21f3ed515eac471217af8362b951b13cd53bb27",
+        "compiled_va": 4268344,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          6,
+          5,
+          3,
+          1,
+          6,
+          5,
+          6,
+          5,
+          3,
+          6,
+          5,
+          6,
+          3,
+          2,
+          2,
+          3,
+          6,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "18851756432e535a930610f8b21a90668c233576b8adf4ee3ac0c299a91e8b79",
+        "native_va": 7778080,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4bbcc9ff",
+            "native_target": 4221820,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268304,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "68997600",
+            "native_target": 7772520,
+            "offset": 34,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05bec9ff",
+            "native_target": 4222288,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23bcc9ff",
+            "native_target": 4221820,
+            "offset": 53,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08bcc9ff",
+            "native_target": 4221820,
+            "offset": 80,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 88
+      },
+      "map_symbol": "XProgressBar.TXProgressBar.AddPart",
+      "name": "AddPart",
+      "size": 88,
+      "unit": "XProgressBar",
+      "va": 7778080
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XProgressBar-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXProgressBar.dll",
+  "source_directory": "pascal-game-template-bodies-XProgressBar-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-136-20261123",
+        "va": 7778080
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/GameTemplateBodiesXProgressBar.dpr",
+      "sha256": "da37828062f615b7350616e1509b1c2274d6928dd658c2bef379bb8b667038a3"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWGui.pas",
+      "sha256": "8fddf8eb0778bea956195aff76ef19766ac0bb9c290dad1536a83f85d71478ad"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWMisc.pas",
+      "sha256": "f39bac258ceb9077c97517b648e5b4683db59a226e0fabe196ed1462096130be"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWScene.pas",
+      "sha256": "8194b52dc23eb0efa8c008ebf8c4a5ee163dff30bbd87bc7099b0919ed180024"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/XGuiLayer.pas",
+      "sha256": "509400548866b3ce94ee29492034db161fe44a9bc831a144e36b8fd49ceb3b10"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/XProgressBar.pas",
+      "sha256": "2bc14208369151557756e1406bed7179b45e83dc339545b307dda5b3ded4ca47"
+    },
+    {
+      "path": "pascal-game-template-bodies-XProgressBar-20261205/XProject.pas",
+      "sha256": "af91662474c86a6663f105de9942fc62e1f01f68787f5be51cdca70f5d5baf9c"
+    }
+  ]
+}
