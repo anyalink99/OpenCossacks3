@@ -74807,6 +74807,126 @@
     }
    ],
    "subject": "Source revision: the animated sprite effect's frame list parser in its real unit OSWAnimatedSprite (1 accepted body) (source revision v1, no credit)"
+  },
+  {
+   "commit": "bb3f66f3ea11a6c86ebb9f177ac7cfb87be722b2",
+   "layer": "game-template-bodies-OSWSound-20261205",
+   "parent": "a08d3ab20155705b21ab0ec3d9f2b450d5866dc1",
+   "retired": [
+    {
+     "module": "game-template-bodies-136-20261123",
+     "position": 96,
+     "proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
+     "proof_sha256": "bc062bfc2c94768059da9e4ba0eb9c0f57a28e8101db34f2a007a9dcf765b338",
+     "row": {
+      "baseline_sha256": "8fba3e5959eae1ffd4821804041df60efd0b22d1dee7c46ba3aec05723aec852",
+      "file_offset": 1135168,
+      "indexed_bytes": 85,
+      "instructions": 29,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "aad0e61671c4afce54c7a026d7131cc3ce487f3c273c64c9a9c7847e5e5e1772",
+       "compiled_va": 4285016,
+       "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        2,
+        2,
+        3,
+        1,
+        6,
+        5,
+        6,
+        5,
+        3,
+        3,
+        6,
+        2,
+        3,
+        3,
+        4,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1
+       ],
+       "native_sha256": "8fba3e5959eae1ffd4821804041df60efd0b22d1dee7c46ba3aec05723aec852",
+       "native_va": 5332544,
+       "patches": [
+        {
+         "access_width": 0,
+         "compiled_target": 4212112,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "280defff",
+         "native_target": 4221820,
+         "offset": 16,
+         "relative": true,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4285069,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "1d",
+         "native_target": 5332597,
+         "offset": 23,
+         "relative": true,
+         "width": 1
+        },
+        {
+         "access_width": 4,
+         "compiled_target": 4284980,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "ac455100",
+         "native_target": 5326252,
+         "offset": 41,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4212548,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "de0eefff",
+         "native_target": 4222288,
+         "offset": 46,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 85
+      },
+      "map_symbol": "GB00515E40.TX.sub_00515E40",
+      "name": "sub_00515E40",
+      "size": 85,
+      "unit": "GB00515E40",
+      "va": 5332544
+     },
+     "va": 5332544
+    }
+   ],
+   "subject": "Source revision: the sound manager's category record store in its real unit OSWSound (1 accepted body) (source revision v1, no credit)"
   }
  ],
  "rule": "source_revision",
