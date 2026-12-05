@@ -1,0 +1,183 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXClouds2.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "65d9e6c36bff9829e78fe80983c78cd5bf431891d15ed3d424930f514b60c1fe",
+      "file_offset": 1638852,
+      "indexed_bytes": 0,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1b19fba89cb664e574aab84c67f1b0d3a140dfbfde660fd4d13953ed475adae5",
+        "compiled_va": 4286956,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          2,
+          2,
+          6,
+          5,
+          6,
+          5,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "65d9e6c36bff9829e78fe80983c78cd5bf431891d15ed3d424930f514b60c1fe",
+        "native_va": 5836228,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207232,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "893be7ff",
+            "native_target": 4213076,
+            "offset": 3,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206376,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9a37e7ff",
+            "native_target": 4212084,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206376,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8f37e7ff",
+            "native_target": 4212084,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4286352,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b8af3ff",
+            "native_target": 5019660,
+            "offset": 41,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4287012,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 5836284,
+            "offset": 48,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207208,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "403be7ff",
+            "native_target": 4213052,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 59
+      },
+      "map_symbol": "XClouds.TXCloudsBlock.Destroy",
+      "name": "Destroy",
+      "size": 59,
+      "unit": "XClouds",
+      "va": 5836228
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XClouds2-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXClouds2.dll",
+  "source_directory": "pascal-game-template-bodies-XClouds2-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-40-20261123",
+        "va": 5836228
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/GameTemplateBodiesXClouds2.dpr",
+      "sha256": "51437a0165c38f50a43790bd6e6a7ab3866aa054bebaf93e179a4744c8c2ebd1"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/OSWMisc.pas",
+      "sha256": "f39bac258ceb9077c97517b648e5b4683db59a226e0fabe196ed1462096130be"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/OSWScene.pas",
+      "sha256": "d7baa50a2cea1bfce66b7c4823b75b750f523695199dfc8992f30a41045b1cbb"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds2-20261205/XClouds.pas",
+      "sha256": "c7202e910a4b1ef1cedccbe47398c3501b3bea3dca42eafecf3b68c75603f536"
+    }
+  ]
+}
