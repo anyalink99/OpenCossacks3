@@ -1,0 +1,3 @@
+bits 32
+    db 0x00, 0x00, 0x8b, 0xc0 ; data.BytePairA@008f6140+0
+    db 0x00, 0x00 ; data.BytePairB@008f6144+0
