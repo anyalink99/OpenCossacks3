@@ -39596,6 +39596,315 @@
     }
    ],
    "subject": "Source revision: TXDMScript.ParseIndexedName, the six serialisation hooks and InitializeValue/FinalizeValue in their real unit XDMScript (9 accepted bodies) (source revision v1, no credit)"
+  },
+  {
+   "commit": "e13f4d125799153448b75c442f3f21d3db5e6112",
+   "layer": "game-template-bodies-WinHelpViewer-20261204",
+   "parent": "4971785495ad3f8547a6f0d11ab380fd838bf753",
+   "retired": [
+    {
+     "module": "game-template-bodies-37-20261123",
+     "position": 141,
+     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json",
+     "proof_sha256": "d943fa2158415b6a6b8315ad29572a5733808d293903f77d079c4f3b711355c6",
+     "row": {
+      "baseline_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "file_offset": 449372,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+       "compiled_va": 4224928,
+       "instruction_sizes": [
+        2,
+        1
+       ],
+       "native_sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+       "native_va": 4646748,
+       "patches": [],
+       "schema": 1,
+       "size": 3
+      },
+      "map_symbol": "GB0046E75C.TV0046E75C.sub_0046E75C",
+      "name": "sub_0046E75C",
+      "size": 3,
+      "unit": "GB0046E75C",
+      "va": 4646748
+     },
+     "va": 4646748
+    },
+    {
+     "module": "game-template-bodies-37-20261123",
+     "position": 39,
+     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json",
+     "proof_sha256": "d943fa2158415b6a6b8315ad29572a5733808d293903f77d079c4f3b711355c6",
+     "row": {
+      "baseline_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+      "file_offset": 449840,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+       "compiled_va": 4214636,
+       "instruction_sizes": [
+        3,
+        1
+       ],
+       "native_sha256": "388188d525064b2abffe42b7e0e591c90ce6207953225d260a6ef9b4087c7c34",
+       "native_va": 4647216,
+       "patches": [],
+       "schema": 1,
+       "size": 4
+      },
+      "map_symbol": "GB0046E930.TV0046E930.sub_0046E930",
+      "name": "sub_0046E930",
+      "size": 4,
+      "unit": "GB0046E930",
+      "va": 4647216
+     },
+     "va": 4647216
+    }
+   ],
+   "subject": "Source revision: two WinHelp viewer template stubs as the stock TWinHelpViewer.CanShowTableOfContents/NotifyID (2 accepted bodies) (source revision v1, no credit)"
+  },
+  {
+   "commit": "9349b153eaa5a1a2df6b9c88b2349f74691110ff",
+   "layer": "game-template-bodies-dsDebugger-20261204",
+   "parent": "e13f4d125799153448b75c442f3f21d3db5e6112",
+   "retired": [
+    {
+     "module": "script-diagnostics-20261116",
+     "position": 5,
+     "proof": "decomp/experiments/script-diagnostics-20261116/proof.json",
+     "proof_sha256": "fc17f2842fba30cd7f12ca7a6395aa62deae793ac58e3b70af1bd7899ad75e03",
+     "row": {
+      "baseline_sha256": "94c547442f62cea6e55b4f370fdbfadb9df808ca43fe6a498585b940d7738fd1",
+      "file_offset": 1157788,
+      "indexed_bytes": 74,
+      "instructions": 28,
+      "link_proof": {
+       "compiled_finally_handlers": [
+        4207456
+       ],
+       "compiled_sha256": "3b6bc855d54c1464e44b5112d4bd52d23238852da3889fdbfb3b6996f598b1e6",
+       "compiled_va": 4271848,
+       "instruction_sizes": [
+        1,
+        2,
+        1,
+        3,
+        3,
+        5,
+        2,
+        1,
+        5,
+        3,
+        3,
+        5,
+        3,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        1,
+        1
+       ],
+       "native_sha256": "94c547442f62cea6e55b4f370fdbfadb9df808ca43fe6a498585b940d7738fd1",
+       "native_va": 5355164,
+       "patches": [
+        {
+         "access_width": 0,
+         "compiled_target": 4214436,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "e5bfeeff",
+         "native_target": 4224656,
+         "offset": 11,
+         "relative": true,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4271912,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "image_immediate",
+         "literal_read": false,
+         "native_field_hex": "dcb65100",
+         "native_target": 5355228,
+         "offset": 19,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4298884,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_immediate",
+         "literal_read": false,
+         "native_field_hex": "642f9000",
+         "native_target": 9449316,
+         "offset": 30,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4214392,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "6ebfeeff",
+         "native_target": 4224564,
+         "offset": 38,
+         "relative": true,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4271919,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "image_immediate",
+         "literal_read": false,
+         "native_field_hex": "e3b65100",
+         "native_target": 5355235,
+         "offset": 51,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4214368,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "41bfeeff",
+         "native_target": 4224540,
+         "offset": 59,
+         "relative": true,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4207456,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "3b96eeff",
+         "native_target": 4214044,
+         "offset": 65,
+         "relative": true,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4271903,
+         "dependency": null,
+         "evidence": "same_internal_instruction",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "f0",
+         "native_target": 5355219,
+         "offset": 70,
+         "relative": true,
+         "width": 1
+        }
+       ],
+       "schema": 1,
+       "size": 74
+      },
+      "map_symbol": "DsDebugger.SetDebugger",
+      "name": "SetDebugger",
+      "size": 74,
+      "unit": "DsDebugger",
+      "va": 5355164
+     },
+     "va": 5355164
+    },
+    {
+     "module": "script-diagnostics-20261116",
+     "position": 6,
+     "proof": "decomp/experiments/script-diagnostics-20261116/proof.json",
+     "proof_sha256": "fc17f2842fba30cd7f12ca7a6395aa62deae793ac58e3b70af1bd7899ad75e03",
+     "row": {
+      "baseline_sha256": "ff7a9e2f7b78d746fdfd85e9caa527901ae1ab4391bca4ecbfd84bcf9df4bf20",
+      "file_offset": 1157864,
+      "indexed_bytes": 18,
+      "instructions": 7,
+      "link_proof": {
+       "compiled_finally_handlers": [],
+       "compiled_sha256": "23b96e5713b55150abe446aa67121666363197b5b97e2e7a559ffb191862398f",
+       "compiled_va": 4271924,
+       "instruction_sizes": [
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1
+       ],
+       "native_sha256": "ff7a9e2f7b78d746fdfd85e9caa527901ae1ab4391bca4ecbfd84bcf9df4bf20",
+       "native_va": 5355240,
+       "patches": [
+        {
+         "access_width": 4,
+         "compiled_target": 4298884,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "image_memory",
+         "literal_read": true,
+         "native_field_hex": "642f9000",
+         "native_target": 9449316,
+         "offset": 7,
+         "relative": false,
+         "width": 4
+        },
+        {
+         "access_width": 0,
+         "compiled_target": 4214392,
+         "dependency": null,
+         "evidence": "pinned_symbol_binding",
+         "kind": "relative_branch",
+         "literal_read": false,
+         "native_field_hex": "3cbfeeff",
+         "native_target": 4224564,
+         "offset": 12,
+         "relative": true,
+         "width": 4
+        }
+       ],
+       "schema": 1,
+       "size": 18
+      },
+      "map_symbol": "DsDebugger.GetDebugger",
+      "name": "GetDebugger",
+      "size": 18,
+      "unit": "DsDebugger",
+      "va": 5355240
+     },
+     "va": 5355240
+    }
+   ],
+   "subject": "Source revision: SetDebugger/GetDebugger in their real unit dsDebugger (2 accepted bodies) (source revision v1, no credit)"
   }
  ],
  "rule": "source_revision",
