@@ -1,0 +1,2 @@
+bits 32
+    db 0x00, 0x00, 0x00, 0x00 ; data.UtilWindowClass@008f6fcc+0
