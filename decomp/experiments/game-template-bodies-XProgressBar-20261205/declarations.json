@@ -1,0 +1,2542 @@
+[
+ {
+  "class": "TOSWBaseGui",
+  "unit": "OSWGui",
+  "vmt": "867120",
+  "instance_size": "114",
+  "parent": "TOSWBaseSceneObject",
+  "parent_size": "A0",
+  "units": [
+   "OSWGui",
+   "XButton",
+   "XEditControl",
+   "XGuiScroll",
+   "XGuiLayer",
+   "XPerformanceView",
+   "XGroupGUI",
+   "XGuiComboBox",
+   "XGuiPageControl",
+   "XGuiBackground",
+   "XProgressBar",
+   "XGui"
+  ],
+  "fields": [
+   {
+    "offset": "A0",
+    "name": "FWidth",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 23,
+    "evidence": [
+     {
+      "va": "5a978b",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "mov eax, dword ptr [ebx + 0xa0]"
+     },
+     {
+      "va": "5a99fc",
+      "routine": "XGuiLayer.sub_005A99F4_005A99F4",
+      "insn": "mov edi, dword ptr [ebx + 0xa0]"
+     },
+     {
+      "va": "5f51fd",
+      "routine": "XGuiComboBox.sub_005F5088_005F5088",
+      "insn": "fild dword ptr [ebx + 0xa0]"
+     },
+     {
+      "va": "5f7d61",
+      "routine": "XGuiBackground.sub_005F7D54_005F7D54",
+      "insn": "cmp dword ptr [ebx + 0xa0], 0"
+     }
+    ]
+   },
+   {
+    "offset": "A4",
+    "name": "FHeight",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 21,
+    "evidence": [
+     {
+      "va": "5a97af",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "mov eax, dword ptr [ebx + 0xa4]"
+     },
+     {
+      "va": "5a9b8c",
+      "routine": "XGuiLayer.sub_005A9B84_005A9B84",
+      "insn": "mov edi, dword ptr [ebx + 0xa4]"
+     },
+     {
+      "va": "5f7d6e",
+      "routine": "XGuiBackground.sub_005F7D54_005F7D54",
+      "insn": "cmp dword ptr [ebx + 0xa4], 0"
+     },
+     {
+      "va": "769efc",
+      "routine": "XProgressBar.sub_00769EA8_00769EA8",
+      "insn": "mov dword ptr [ebx + 0xa4], eax"
+     }
+    ]
+   },
+   {
+    "offset": "A8",
+    "name": "FLogicWidth",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 69,
+    "evidence": [
+     {
+      "va": "5a7364",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "cmp dword ptr [esi + 0xa8], 0"
+     },
+     {
+      "va": "5a73a0",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "fild dword ptr [esi + 0xa8]"
+     },
+     {
+      "va": "5a8373",
+      "routine": "XGuiScroll.sub_005A8364_005A8364",
+      "insn": "cmp dword ptr [ebx + 0xa8], 0"
+     },
+     {
+      "va": "5a841e",
+      "routine": "XGuiScroll.sub_005A83E4_005A83E4",
+      "insn": "mov edi, dword ptr [esi + 0xa8]"
+     }
+    ]
+   },
+   {
+    "offset": "AC",
+    "name": "FLogicHeight",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 64,
+    "evidence": [
+     {
+      "va": "5a736d",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "cmp dword ptr [esi + 0xac], 0"
+     },
+     {
+      "va": "5a73c0",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "fild dword ptr [esi + 0xac]"
+     },
+     {
+      "va": "5a83a5",
+      "routine": "XGuiScroll.sub_005A8364_005A8364",
+      "insn": "cmp dword ptr [ebx + 0xac], 0"
+     },
+     {
+      "va": "5a853e",
+      "routine": "XGuiScroll.sub_005A83E4_005A83E4",
+      "insn": "mov edi, dword ptr [esi + 0xac]"
+     }
+    ]
+   },
+   {
+    "offset": "B0",
+    "name": "FCursor",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "57e180",
+      "routine": "XButton.sub_0057E11C_0057E11C",
+      "insn": "mov dword ptr [edi + 0xb0], eax"
+     },
+     {
+      "va": "57efb0",
+      "routine": "XButton.sub_0057EF34_0057EF34",
+      "insn": "mov eax, dword ptr [eax + 0xb0]"
+     },
+     {
+      "va": "5a9055",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov dword ptr [esi + 0xb0], eax"
+     },
+     {
+      "va": "76f222",
+      "routine": "XGui.sub_0076EC94_0076EC94",
+      "insn": "mov dword ptr [ebx + 0xb0], eax"
+     }
+    ]
+   },
+   {
+    "offset": "B4",
+    "name": "FVAlign",
+    "type": "TOSWVAlign",
+    "width": 1,
+    "evidence_count": 8,
+    "evidence": [
+     {
+      "va": "57e15c",
+      "routine": "XButton.sub_0057E11C_0057E11C",
+      "insn": "mov byte ptr [edi + 0xb4], al"
+     },
+     {
+      "va": "868364",
+      "routine": "OSWGui.sub_0086835C_0086835C",
+      "insn": "mov bl, byte ptr [esi + 0xb4]"
+     },
+     {
+      "va": "868824",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov byte ptr [ebx + 0xb4], al"
+     },
+     {
+      "va": "868934",
+      "routine": "OSWGui.sub_008688B8_008688B8",
+      "insn": "lea edx, [ebx + 0xb4]"
+     }
+    ]
+   },
+   {
+    "offset": "B5",
+    "name": "FHAlign",
+    "type": "TOSWHAlign",
+    "width": 1,
+    "evidence_count": 8,
+    "evidence": [
+     {
+      "va": "57e16e",
+      "routine": "XButton.sub_0057E11C_0057E11C",
+      "insn": "mov byte ptr [edi + 0xb5], al"
+     },
+     {
+      "va": "868140",
+      "routine": "OSWGui.sub_00868138_00868138",
+      "insn": "mov bl, byte ptr [esi + 0xb5]"
+     },
+     {
+      "va": "868818",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov byte ptr [ebx + 0xb5], al"
+     },
+     {
+      "va": "868922",
+      "routine": "OSWGui.sub_008688B8_008688B8",
+      "insn": "lea edx, [ebx + 0xb5]"
+     }
+    ]
+   },
+   {
+    "offset": "B8",
+    "name": "FPositionX",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 18,
+    "evidence": [
+     {
+      "va": "57e138",
+      "routine": "XButton.sub_0057E11C_0057E11C",
+      "insn": "mov dword ptr [edi + 0xb8], eax"
+     },
+     {
+      "va": "5bb5c0",
+      "routine": "XPerformanceView.TXPerfView.Create_005BB564",
+      "insn": "mov dword ptr [ebx + 0xb8], eax"
+     },
+     {
+      "va": "5f382c",
+      "routine": "XGroupGUI.sub_005F32D8_005F32D8",
+      "insn": "mov dword ptr [ebx + 0xb8], eax"
+     },
+     {
+      "va": "8681b1",
+      "routine": "OSWGui.sub_00868138_00868138",
+      "insn": "add eax, dword ptr [esi + 0xb8]"
+     }
+    ]
+   },
+   {
+    "offset": "BC",
+    "name": "FPositionY",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 18,
+    "evidence": [
+     {
+      "va": "57e14a",
+      "routine": "XButton.sub_0057E11C_0057E11C",
+      "insn": "mov dword ptr [edi + 0xbc], eax"
+     },
+     {
+      "va": "5bb5c8",
+      "routine": "XPerformanceView.TXPerfView.Create_005BB564",
+      "insn": "mov dword ptr [ebx + 0xbc], eax"
+     },
+     {
+      "va": "5f3858",
+      "routine": "XGroupGUI.sub_005F32D8_005F32D8",
+      "insn": "mov dword ptr [ebx + 0xbc], eax"
+     },
+     {
+      "va": "8683d5",
+      "routine": "OSWGui.sub_0086835C_0086835C",
+      "insn": "add eax, dword ptr [esi + 0xbc]"
+     }
+    ]
+   },
+   {
+    "offset": "C0",
+    "name": "FRotation",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 7,
+    "evidence": [
+     {
+      "va": "868860",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov dword ptr [ebx + 0xc0], eax"
+     },
+     {
+      "va": "86897c",
+      "routine": "OSWGui.sub_008688B8_008688B8",
+      "insn": "lea edx, [ebx + 0xc0]"
+     },
+     {
+      "va": "868a41",
+      "routine": "OSWGui.sub_008689D0_008689D0",
+      "insn": "mov dword ptr [ebx + 0xc0], eax"
+     },
+     {
+      "va": "868e18",
+      "routine": "OSWGui.sub_00868D54_00868D54",
+      "insn": "lea edx, [ebx + 0xc0]"
+     }
+    ]
+   },
+   {
+    "offset": "C4",
+    "name": "FNoZWrite",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 7,
+    "evidence": [
+     {
+      "va": "868069",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov byte ptr [esi + 0xc4], 1"
+     },
+     {
+      "va": "86896a",
+      "routine": "OSWGui.sub_008688B8_008688B8",
+      "insn": "lea edx, [ebx + 0xc4]"
+     },
+     {
+      "va": "868a38",
+      "routine": "OSWGui.sub_008689D0_008689D0",
+      "insn": "mov byte ptr [ebx + 0xc4], 0"
+     },
+     {
+      "va": "868e06",
+      "routine": "OSWGui.sub_00868D54_00868D54",
+      "insn": "lea edx, [ebx + 0xc4]"
+     }
+    ]
+   },
+   {
+    "offset": "C5",
+    "name": "FAllowScroll",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 16,
+    "evidence": [
+     {
+      "va": "868078",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov byte ptr [esi + 0xc5], 1"
+     },
+     {
+      "va": "86823d",
+      "routine": "OSWGui.sub_00868138_00868138",
+      "insn": "mov cl, byte ptr [esi + 0xc5]"
+     },
+     {
+      "va": "868461",
+      "routine": "OSWGui.sub_0086835C_0086835C",
+      "insn": "mov cl, byte ptr [esi + 0xc5]"
+     },
+     {
+      "va": "86886c",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov byte ptr [ebx + 0xc5], al"
+     }
+    ]
+   },
+   {
+    "offset": "C6",
+    "name": "FNoScreenRect",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 8,
+    "evidence": [
+     {
+      "va": "5a8404",
+      "routine": "XGuiScroll.sub_005A83E4_005A83E4",
+      "insn": "cmp byte ptr [esi + 0xc6], 0"
+     },
+     {
+      "va": "5a9759",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "cmp byte ptr [ebx + 0xc6], 0"
+     },
+     {
+      "va": "5f55c7",
+      "routine": "XGuiComboBox.sub_005F55A4_005F55A4",
+      "insn": "cmp byte ptr [ebx + 0xc6], 0"
+     },
+     {
+      "va": "86807f",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov byte ptr [esi + 0xc6], 0"
+     }
+    ]
+   },
+   {
+    "offset": "C8",
+    "name": "FBlinkTime",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 4,
+    "evidence": [
+     {
+      "va": "86968c",
+      "routine": "OSWGui.sub_00869674_00869674",
+      "insn": "fld dword ptr [ebx + 0xc8]"
+     },
+     {
+      "va": "869694",
+      "routine": "OSWGui.sub_00869674_00869674",
+      "insn": "fstp dword ptr [ebx + 0xc8]"
+     }
+    ]
+   },
+   {
+    "offset": "CC",
+    "name": "FBlinkCount",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "86911f",
+      "routine": "OSWGui.sub_0086911C_0086911C",
+      "insn": "mov dword ptr [ebx + 0xcc], edx"
+     },
+     {
+      "va": "86914e",
+      "routine": "OSWGui.sub_0086914C_0086914C",
+      "insn": "cmp dword ptr [edx + 0xcc], 0"
+     },
+     {
+      "va": "869683",
+      "routine": "OSWGui.sub_00869674_00869674",
+      "insn": "cmp dword ptr [ebx + 0xcc], 0"
+     }
+    ]
+   },
+   {
+    "offset": "D0",
+    "name": "FBlinkInterval",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "8690d1",
+      "routine": "OSWGui.sub_008690C8_008690C8",
+      "insn": "mov dword ptr [ebx + 0xd0], eax"
+     },
+     {
+      "va": "8690d7",
+      "routine": "OSWGui.sub_008690C8_008690C8",
+      "insn": "fld dword ptr [ebx + 0xd0]"
+     },
+     {
+      "va": "869157",
+      "routine": "OSWGui.sub_0086914C_0086914C",
+      "insn": "fld dword ptr [edx + 0xd0]"
+     },
+     {
+      "va": "8696db",
+      "routine": "OSWGui.sub_00869674_00869674",
+      "insn": "mov eax, dword ptr [ebx + 0xd0]"
+     }
+    ]
+   },
+   {
+    "offset": "D4",
+    "name": "FBlinkState",
+    "type": "TOSWGuiBlinkStates",
+    "width": 1,
+    "evidence_count": 23,
+    "evidence": [
+     {
+      "va": "5a7418",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "test byte ptr [esi + 0xd4], 2"
+     },
+     {
+      "va": "5a7421",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "test byte ptr [esi + 0xd4], 4"
+     },
+     {
+      "va": "5f52a2",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "test byte ptr [ebx + 0xd4], 2"
+     },
+     {
+      "va": "86808b",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov byte ptr [esi + 0xd4], al"
+     }
+    ]
+   },
+   {
+    "offset": "D8",
+    "name": "FAbsoluteBlend",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 16,
+    "evidence": [
+     {
+      "va": "5f50f7",
+      "routine": "XGuiComboBox.sub_005F5088_005F5088",
+      "insn": "fcomp dword ptr [ebx + 0xd8]"
+     },
+     {
+      "va": "5f517a",
+      "routine": "XGuiComboBox.sub_005F5088_005F5088",
+      "insn": "fmul dword ptr [ebx + 0xd8]"
+     },
+     {
+      "va": "5f8280",
+      "routine": "XGuiBackground.sub_005F81FC_005F81FC",
+      "insn": "fcomp dword ptr [edi + 0xd8]"
+     },
+     {
+      "va": "868091",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov dword ptr [esi + 0xd8], 0x3f800000"
+     }
+    ]
+   },
+   {
+    "offset": "DC",
+    "name": "FUserBlend",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 13,
+    "evidence": [
+     {
+      "va": "86809b",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov dword ptr [esi + 0xdc], 0x3f800000"
+     },
+     {
+      "va": "868878",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov dword ptr [ebx + 0xdc], eax"
+     },
+     {
+      "va": "8689b8",
+      "routine": "OSWGui.sub_008688B8_008688B8",
+      "insn": "lea edx, [ebx + 0xdc]"
+     },
+     {
+      "va": "868a57",
+      "routine": "OSWGui.sub_008689D0_008689D0",
+      "insn": "mov dword ptr [ebx + 0xdc], 0x3f800000"
+     }
+    ]
+   },
+   {
+    "offset": "E0",
+    "name": "FUseColor",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "5f82cd",
+      "routine": "XGuiBackground.sub_005F81FC_005F81FC",
+      "insn": "cmp byte ptr [edi + 0xe0], 0"
+     },
+     {
+      "va": "8680a5",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "mov byte ptr [esi + 0xe0], 0"
+     },
+     {
+      "va": "86caa2",
+      "routine": "OSWGui.sub_0086CA14_0086CA14",
+      "insn": "cmp byte ptr [edi + 0xe0], 0"
+     },
+     {
+      "va": "86cc8b",
+      "routine": "OSWGui.sub_0086CC80_0086CC80",
+      "insn": "cmp byte ptr [ebx + 0xe0], 0"
+     }
+    ]
+   },
+   {
+    "offset": "E4",
+    "name": "FColor",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "5f82d8",
+      "routine": "XGuiBackground.sub_005F81FC_005F81FC",
+      "insn": "lea esi, [edi + 0xe4]"
+     },
+     {
+      "va": "8680b2",
+      "routine": "OSWGui.TOSWBaseGui.Create_00868038",
+      "insn": "lea edi, [esi + 0xe4]"
+     },
+     {
+      "va": "86caad",
+      "routine": "OSWGui.sub_0086CA14_0086CA14",
+      "insn": "lea esi, [edi + 0xe4]"
+     },
+     {
+      "va": "86cc94",
+      "routine": "OSWGui.sub_0086CC80_0086CC80",
+      "insn": "lea esi, [ebx + 0xe4]"
+     }
+    ]
+   },
+   {
+    "offset": "F4",
+    "name": "FAbsoluteScaleX",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 20,
+    "evidence": [
+     {
+      "va": "5a73a6",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "fmul dword ptr [esi + 0xf4]"
+     },
+     {
+      "va": "5a8862",
+      "routine": "XGuiScroll.sub_005A87F8_005A87F8",
+      "insn": "fmul dword ptr [ebx + 0xf4]"
+     },
+     {
+      "va": "5a98ab",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "fmul dword ptr [ebx + 0xf4]"
+     },
+     {
+      "va": "5f536c",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "fmul dword ptr [ebx + 0xf4]"
+     }
+    ]
+   },
+   {
+    "offset": "F8",
+    "name": "FAbsoluteScaleY",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 21,
+    "evidence": [
+     {
+      "va": "5a73c6",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "fmul dword ptr [esi + 0xf8]"
+     },
+     {
+      "va": "5a8957",
+      "routine": "XGuiScroll.sub_005A87F8_005A87F8",
+      "insn": "fmul dword ptr [ebx + 0xf8]"
+     },
+     {
+      "va": "5a98c4",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "fmul dword ptr [ebx + 0xf8]"
+     },
+     {
+      "va": "5f4bd7",
+      "routine": "XGuiComboBox.sub_005F4BB8_005F4BB8",
+      "insn": "fmul dword ptr [ebx + 0xf8]"
+     }
+    ]
+   },
+   {
+    "offset": "FC",
+    "name": "FStringTag",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "86887e",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "lea eax, [ebx + 0xfc]"
+     },
+     {
+      "va": "868a61",
+      "routine": "OSWGui.sub_008689D0_008689D0",
+      "insn": "lea eax, [ebx + 0xfc]"
+     },
+     {
+      "va": "868f9d",
+      "routine": "OSWGui.sub_00868E68_00868E68",
+      "insn": "mov ecx, dword ptr [ebx + 0xfc]"
+     }
+    ]
+   },
+   {
+    "offset": "100",
+    "name": "FUpdateBeforeRender",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "868895",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov byte ptr [ebx + 0x100], al"
+     },
+     {
+      "va": "869343",
+      "routine": "OSWGui.sub_00869330_00869330",
+      "insn": "cmp byte ptr [ebx + 0x100], 0"
+     }
+    ]
+   },
+   {
+    "offset": "101",
+    "name": "FIgnoreParentScale",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 2,
+    "evidence": [
+     {
+      "va": "8688a1",
+      "routine": "OSWGui.TOSWBaseGui.Assign_008687D0",
+      "insn": "mov byte ptr [ebx + 0x101], al"
+     },
+     {
+      "va": "86928f",
+      "routine": "OSWGui.sub_00869264_00869264",
+      "insn": "cmp byte ptr [ebx + 0x101], 0"
+     }
+    ]
+   },
+   {
+    "offset": "102",
+    "name": "FScreenRect",
+    "type": "TRect",
+    "width": 16,
+    "evidence_count": 51,
+    "evidence": [
+     {
+      "va": "5a9865",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "mov dword ptr [ebx + 0x102], eax"
+     },
+     {
+      "va": "5a986d",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "mov dword ptr [ebx + 0x106], eax"
+     },
+     {
+      "va": "7709aa",
+      "routine": "XGui.sub_0077092C_0077092C",
+      "insn": "mov eax, dword ptr [ebx + 0x102]"
+     },
+     {
+      "va": "8693a5",
+      "routine": "OSWGui.sub_00869330_00869330",
+      "insn": "mov dword ptr [ebx + 0x102], eax"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "TOSWBaseGuiControl",
+  "unit": "OSWGui",
+  "vmt": "867298",
+  "instance_size": "188",
+  "parent": "TOSWBaseGui",
+  "parent_size": "114",
+  "units": [
+   "OSWGui",
+   "XButton",
+   "XEditControl",
+   "XGuiScroll",
+   "XGuiLayer",
+   "XPerformanceView",
+   "XGuiComboBox",
+   "XGuiPageControl",
+   "XProgressBar",
+   "XGui"
+  ],
+  "fields": [
+   {
+    "offset": "118",
+    "name": "FOnMouseDown",
+    "type": "TOSWGuiMouseAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b51",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x118], eax"
+     },
+     {
+      "va": "869b57",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x11c], eax"
+     },
+     {
+      "va": "869f40",
+      "routine": "OSWGui.sub_00869F38_00869F38",
+      "insn": "cmp word ptr [eax + 0x11a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "120",
+    "name": "FOnMouseMove",
+    "type": "TOSWGuiMouseMoveAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b5f",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x120], eax"
+     },
+     {
+      "va": "869b65",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x124], eax"
+     },
+     {
+      "va": "869ff0",
+      "routine": "OSWGui.sub_00869FE8_00869FE8",
+      "insn": "cmp word ptr [eax + 0x122], 0"
+     }
+    ]
+   },
+   {
+    "offset": "128",
+    "name": "FOnMouseUp",
+    "type": "TOSWGuiMouseAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b6d",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x128], eax"
+     },
+     {
+      "va": "869b73",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x12c], eax"
+     },
+     {
+      "va": "86a020",
+      "routine": "OSWGui.sub_0086A018_0086A018",
+      "insn": "cmp word ptr [eax + 0x12a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "130",
+    "name": "FOnMouseEnter",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b7b",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x130], eax"
+     },
+     {
+      "va": "869b81",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x134], eax"
+     },
+     {
+      "va": "869f9a",
+      "routine": "OSWGui.sub_00869F6C_00869F6C",
+      "insn": "cmp word ptr [esi + 0x132], 0"
+     }
+    ]
+   },
+   {
+    "offset": "138",
+    "name": "FOnMouseLeave",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b89",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x138], eax"
+     },
+     {
+      "va": "869b8f",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x13c], eax"
+     },
+     {
+      "va": "869fc8",
+      "routine": "OSWGui.sub_00869FBC_00869FBC",
+      "insn": "cmp word ptr [eax + 0x13a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "140",
+    "name": "FOnKeyDown",
+    "type": "TOSWGuiKeyAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869b97",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x140], eax"
+     },
+     {
+      "va": "869b9d",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x144], eax"
+     },
+     {
+      "va": "869ea5",
+      "routine": "OSWGui.sub_00869EA0_00869EA0",
+      "insn": "cmp word ptr [eax + 0x142], 0"
+     }
+    ]
+   },
+   {
+    "offset": "148",
+    "name": "FOnKeyRepeat",
+    "type": "TOSWGuiKeyAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869ba5",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x148], eax"
+     },
+     {
+      "va": "869bab",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x14c], eax"
+     },
+     {
+      "va": "869f15",
+      "routine": "OSWGui.sub_00869F10_00869F10",
+      "insn": "cmp word ptr [eax + 0x14a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "150",
+    "name": "FOnKeyPress",
+    "type": "TOSWGuiKeyPressAction",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "869bb3",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x150], eax"
+     },
+     {
+      "va": "869bb9",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x154], eax"
+     },
+     {
+      "va": "869ef1",
+      "routine": "OSWGui.sub_00869EF0_00869EF0",
+      "insn": "cmp word ptr [eax + 0x152], 0"
+     }
+    ]
+   },
+   {
+    "offset": "158",
+    "name": "FOnKeyUp",
+    "type": "TOSWGuiKeyAction",
+    "width": 8,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "869ecd",
+      "routine": "OSWGui.sub_00869EC8_00869EC8",
+      "insn": "cmp word ptr [eax + 0x15a], 0"
+     },
+     {
+      "va": "869ee1",
+      "routine": "OSWGui.sub_00869EC8_00869EC8",
+      "insn": "mov eax, dword ptr [ebx + 0x15c]"
+     }
+    ]
+   },
+   {
+    "offset": "160",
+    "name": "FOnFocusLost",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "86a1ad",
+      "routine": "OSWGui.sub_0086A1AC_0086A1AC",
+      "insn": "cmp word ptr [eax + 0x162], 0"
+     },
+     {
+      "va": "86a1bb",
+      "routine": "OSWGui.sub_0086A1AC_0086A1AC",
+      "insn": "mov eax, dword ptr [ebx + 0x164]"
+     }
+    ]
+   },
+   {
+    "offset": "168",
+    "name": "FOnFocusGot",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "86a18d",
+      "routine": "OSWGui.sub_0086A18C_0086A18C",
+      "insn": "cmp word ptr [eax + 0x16a], 0"
+     },
+     {
+      "va": "86a19b",
+      "routine": "OSWGui.sub_0086A18C_0086A18C",
+      "insn": "mov eax, dword ptr [ebx + 0x16c]"
+     }
+    ]
+   },
+   {
+    "offset": "170",
+    "name": "FEvents",
+    "type": "TOSWControlEvents",
+    "width": 1,
+    "evidence_count": 25,
+    "evidence": [
+     {
+      "va": "57df00",
+      "routine": "XButton.TXButton.Create_0057DEE0",
+      "insn": "mov byte ptr [esi + 0x170], al"
+     },
+     {
+      "va": "5a6ee7",
+      "routine": "XEditControl.TXEditControl.Create_005A6ECC",
+      "insn": "mov al, byte ptr [esi + 0x170]"
+     },
+     {
+      "va": "5f48e2",
+      "routine": "XGuiComboBox.TXGuiListBox.Create_005F4874",
+      "insn": "mov al, byte ptr [ebx + 0x170]"
+     },
+     {
+      "va": "5f61d4",
+      "routine": "XGuiComboBox.TXGuiComboBox.Create_005F61B4",
+      "insn": "mov al, byte ptr [ebx + 0x170]"
+     }
+    ]
+   },
+   {
+    "offset": "171",
+    "name": "FMouseButtons",
+    "type": "TOSWGuiMouseButtons",
+    "width": 1,
+    "evidence_count": 1,
+    "evidence": [
+     {
+      "va": "869b34",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov byte ptr [esi + 0x171], al"
+     }
+    ]
+   },
+   {
+    "offset": "174",
+    "name": "FGuiName",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 2,
+    "evidence": [
+     {
+      "va": "5f6d76",
+      "routine": "XGuiPageControl.sub_005F6D60_005F6D60",
+      "insn": "mov eax, dword ptr [ebx + 0x174]"
+     },
+     {
+      "va": "869b44",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "lea eax, [esi + 0x174]"
+     }
+    ]
+   },
+   {
+    "offset": "178",
+    "name": "FInherited",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 6,
+    "evidence": [
+     {
+      "va": "5a94f7",
+      "routine": "XGuiLayer.sub_005A9488_005A9488",
+      "insn": "mov edx, dword ptr [ebx + 0x178]"
+     },
+     {
+      "va": "86a257",
+      "routine": "OSWGui.TOSWBaseGuiControl.Assign_0086A228",
+      "insn": "lea eax, [ebx + 0x178]"
+     },
+     {
+      "va": "86a2ed",
+      "routine": "OSWGui.sub_0086A2B4_0086A2B4",
+      "insn": "lea eax, [edi + 0x178]"
+     },
+     {
+      "va": "86a50e",
+      "routine": "OSWGui.sub_0086A4CC_0086A4CC",
+      "insn": "mov ecx, dword ptr [ebx + 0x178]"
+     }
+    ]
+   },
+   {
+    "offset": "17C",
+    "name": "FHint",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 16,
+    "evidence": [
+     {
+      "va": "86a268",
+      "routine": "OSWGui.TOSWBaseGuiControl.Assign_0086A228",
+      "insn": "lea eax, [ebx + 0x17c]"
+     },
+     {
+      "va": "86a2f8",
+      "routine": "OSWGui.sub_0086A2B4_0086A2B4",
+      "insn": "lea eax, [edi + 0x17c]"
+     },
+     {
+      "va": "86a522",
+      "routine": "OSWGui.sub_0086A4CC_0086A4CC",
+      "insn": "mov ecx, dword ptr [ebx + 0x17c]"
+     }
+    ]
+   },
+   {
+    "offset": "180",
+    "name": "FTag180",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 1,
+    "evidence": [
+     {
+      "va": "869b3a",
+      "routine": "OSWGui.TOSWBaseGuiControl.Create_00869B14",
+      "insn": "mov dword ptr [esi + 0x180], 0xffffffff"
+     }
+    ]
+   },
+   {
+    "offset": "184",
+    "name": "FHitMask",
+    "type": "TObject (TOSWGuiHitMask, B2)",
+    "width": 4,
+    "evidence_count": 4,
+    "evidence": [
+     {
+      "va": "869e1b",
+      "routine": "OSWGui.sub_00869E14_00869E14",
+      "insn": "mov edi, dword ptr [ebx + 0x184]"
+     },
+     {
+      "va": "869e74",
+      "routine": "OSWGui.sub_00869E3C_00869E3C",
+      "insn": "mov dword ptr [ebx + 0x184], eax"
+     },
+     {
+      "va": "86a27f",
+      "routine": "OSWGui.TOSWBaseGuiControl.Assign_0086A228",
+      "insn": "mov dword ptr [ebx + 0x184], eax"
+     },
+     {
+      "va": "86a5b5",
+      "routine": "OSWGui.sub_0086A5B4_0086A5B4",
+      "insn": "mov esi, dword ptr [eax + 0x184]"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "TOSWBaseGuiTextControl",
+  "unit": "OSWGui",
+  "vmt": "867480",
+  "instance_size": "20C",
+  "parent": "TOSWBaseGuiControl",
+  "parent_size": "188",
+  "units": [
+   "XButton",
+   "XEditControl",
+   "XGuiScroll",
+   "XGuiLayer",
+   "XPerformanceView",
+   "XGuiComboBox",
+   "XGuiPageControl",
+   "XProgressBar",
+   "XGui"
+  ],
+  "ranges": [
+   [
+    "86ACB0",
+    "86D4D4"
+   ]
+  ],
+  "fields": [
+   {
+    "offset": "188",
+    "name": "FTextVAlign",
+    "type": "TOSWVAlign",
+    "width": 1,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "5bb5b0",
+      "routine": "XPerformanceView.TXPerfView.Create_005BB564",
+      "insn": "mov byte ptr [ebx + 0x188], 0"
+     },
+     {
+      "va": "86af3e",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov byte ptr [ebx + 0x188], al"
+     },
+     {
+      "va": "86b064",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "mov dl, byte ptr [ebx + 0x188]"
+     },
+     {
+      "va": "86b3c4",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "mov dl, byte ptr [ebx + 0x188]"
+     }
+    ]
+   },
+   {
+    "offset": "189",
+    "name": "FTextHAlign",
+    "type": "TOSWHAlign",
+    "width": 1,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "5bb5b7",
+      "routine": "XPerformanceView.TXPerfView.Create_005BB564",
+      "insn": "mov byte ptr [ebx + 0x189], 0"
+     },
+     {
+      "va": "86af4a",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov byte ptr [ebx + 0x189], al"
+     },
+     {
+      "va": "86b0dc",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "mov al, byte ptr [ebx + 0x189]"
+     },
+     {
+      "va": "86b43c",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "mov al, byte ptr [ebx + 0x189]"
+     }
+    ]
+   },
+   {
+    "offset": "18C",
+    "name": "FTextOffsetX",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 19,
+    "evidence": [
+     {
+      "va": "5f4d56",
+      "routine": "XGuiComboBox.sub_005F4C34_005F4C34",
+      "insn": "fild dword ptr [esi + 0x18c]"
+     },
+     {
+      "va": "5f4f84",
+      "routine": "XGuiComboBox.sub_005F4E54_005F4E54",
+      "insn": "fild dword ptr [esi + 0x18c]"
+     },
+     {
+      "va": "86af56",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov dword ptr [ebx + 0x18c], eax"
+     },
+     {
+      "va": "86b0fd",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "fild dword ptr [ebx + 0x18c]"
+     }
+    ]
+   },
+   {
+    "offset": "190",
+    "name": "FTextOffsetY",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 22,
+    "evidence": [
+     {
+      "va": "5f4bbf",
+      "routine": "XGuiComboBox.sub_005F4BB8_005F4BB8",
+      "insn": "add esi, dword ptr [ebx + 0x190]"
+     },
+     {
+      "va": "5f4d66",
+      "routine": "XGuiComboBox.sub_005F4C34_005F4C34",
+      "insn": "fild dword ptr [esi + 0x190]"
+     },
+     {
+      "va": "5f4f94",
+      "routine": "XGuiComboBox.sub_005F4E54_005F4E54",
+      "insn": "fild dword ptr [esi + 0x190]"
+     },
+     {
+      "va": "5f50da",
+      "routine": "XGuiComboBox.sub_005F5088_005F5088",
+      "insn": "add esi, dword ptr [ebx + 0x190]"
+     }
+    ]
+   },
+   {
+    "offset": "194",
+    "name": "FBitmapFont",
+    "type": "TOSWUpdateAbleComponent (TOSWCustomBitmapFont, B2)",
+    "width": 4,
+    "evidence_count": 15,
+    "evidence": [
+     {
+      "va": "5a734e",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "cmp dword ptr [esi + 0x194], 0"
+     },
+     {
+      "va": "5f528c",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "cmp dword ptr [ebx + 0x194], 0"
+     },
+     {
+      "va": "86ad7b",
+      "routine": "OSWGui.sub_0086AD60_0086AD60",
+      "insn": "cmp dword ptr [esi + 0x194], 0"
+     },
+     {
+      "va": "86af6e",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov dword ptr [ebx + 0x194], eax"
+     }
+    ]
+   },
+   {
+    "offset": "198",
+    "name": "FSpaceText",
+    "type": "TOSWCustomSceneObject (TOSWSpaceText, B2)",
+    "width": 4,
+    "evidence_count": 16,
+    "evidence": [
+     {
+      "va": "5a7357",
+      "routine": "XEditControl.sub_005A730C_005A730C",
+      "insn": "cmp dword ptr [esi + 0x198], 0"
+     },
+     {
+      "va": "5f5295",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "cmp dword ptr [ebx + 0x198], 0"
+     },
+     {
+      "va": "86ad84",
+      "routine": "OSWGui.sub_0086AD60_0086AD60",
+      "insn": "cmp dword ptr [esi + 0x198], 0"
+     },
+     {
+      "va": "86af7a",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov dword ptr [ebx + 0x198], eax"
+     }
+    ]
+   },
+   {
+    "offset": "19C",
+    "name": "FTextColor",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 9,
+    "evidence": [
+     {
+      "va": "5bb604",
+      "routine": "XPerformanceView.TXPerfView.Create_005BB564",
+      "insn": "lea edi, [ebx + 0x19c]"
+     },
+     {
+      "va": "5bbbd7",
+      "routine": "XPerformanceView.sub_005BB7BC_005BB7BC",
+      "insn": "lea ecx, [ebx + 0x19c]"
+     },
+     {
+      "va": "5f52ce",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "lea esi, [ebx + 0x19c]"
+     },
+     {
+      "va": "86acd2",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Create_0086ACB0",
+      "insn": "lea edi, [esi + 0x19c]"
+     }
+    ]
+   },
+   {
+    "offset": "1AC",
+    "name": "FTextBlinkColor",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 6,
+    "evidence": [
+     {
+      "va": "5f52bf",
+      "routine": "XGuiComboBox.sub_005F5258_005F5258",
+      "insn": "lea esi, [ebx + 0x1ac]"
+     },
+     {
+      "va": "86af9c",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea edi, [ebx + 0x1ac]"
+     },
+     {
+      "va": "86b7b2",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1ac]"
+     },
+     {
+      "va": "86bc8e",
+      "routine": "OSWGui.sub_0086BBE8_0086BBE8",
+      "insn": "lea edx, [ebx + 0x1ac]"
+     }
+    ]
+   },
+   {
+    "offset": "1BC",
+    "name": "FFontName",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 2,
+    "evidence": [
+     {
+      "va": "86afa8",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea eax, [ebx + 0x1bc]"
+     },
+     {
+      "va": "86bdab",
+      "routine": "OSWGui.sub_0086BD00_0086BD00",
+      "insn": "mov ecx, dword ptr [ebx + 0x1bc]"
+     }
+    ]
+   },
+   {
+    "offset": "1C0",
+    "name": "FCaption",
+    "type": "String",
+    "width": 4,
+    "evidence_count": 37,
+    "evidence": [
+     {
+      "va": "5a6fe4",
+      "routine": "XEditControl.sub_005A6F58_005A6F58",
+      "insn": "mov eax, dword ptr [edi + 0x1c0]"
+     },
+     {
+      "va": "5a6ffb",
+      "routine": "XEditControl.sub_005A6F58_005A6F58",
+      "insn": "lea eax, [edi + 0x1c0]"
+     },
+     {
+      "va": "5a7279",
+      "routine": "XEditControl.sub_005A7228_005A7228",
+      "insn": "mov eax, dword ptr [ebx + 0x1c0]"
+     },
+     {
+      "va": "5a799a",
+      "routine": "XEditControl.sub_005A7994_005A7994",
+      "insn": "lea eax, [ebx + 0x1c0]"
+     }
+    ]
+   },
+   {
+    "offset": "1C4",
+    "name": "FCaptionW",
+    "type": "WideString",
+    "width": 4,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "86bf6e",
+      "routine": "OSWGui.sub_0086BF68_0086BF68",
+      "insn": "lea eax, [ebx + 0x1c4]"
+     },
+     {
+      "va": "86d26f",
+      "routine": "OSWGui.sub_0086D218_0086D218",
+      "insn": "mov eax, dword ptr [ebx + 0x1c4]"
+     }
+    ]
+   },
+   {
+    "offset": "1C8",
+    "name": "FUseCaptionW",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "86bf5b",
+      "routine": "OSWGui.sub_0086BF48_0086BF48",
+      "insn": "mov byte ptr [ebx + 0x1c8], 0"
+     },
+     {
+      "va": "86bf7b",
+      "routine": "OSWGui.sub_0086BF68_0086BF68",
+      "insn": "mov byte ptr [ebx + 0x1c8], 1"
+     },
+     {
+      "va": "86d2c1",
+      "routine": "OSWGui.sub_0086D218_0086D218",
+      "insn": "cmp byte ptr [ebx + 0x1c8], 0"
+     }
+    ]
+   },
+   {
+    "offset": "1C9",
+    "name": "FFormatted",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86afbf",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "mov byte ptr [ebx + 0x1c9], al"
+     },
+     {
+      "va": "86b1a8",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "mov dl, byte ptr [ebx + 0x1c9]"
+     },
+     {
+      "va": "86b507",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "mov al, byte ptr [ebx + 0x1c9]"
+     },
+     {
+      "va": "86b7c4",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1c9]"
+     }
+    ]
+   },
+   {
+    "offset": "1CC",
+    "name": "FFormatColAtt",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86afcd",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea edi, [ebx + 0x1cc]"
+     },
+     {
+      "va": "86b282",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "lea eax, [ebx + 0x1cc]"
+     },
+     {
+      "va": "86b5f2",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "lea eax, [ebx + 0x1cc]"
+     },
+     {
+      "va": "86b7d6",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1cc]"
+     }
+    ]
+   },
+   {
+    "offset": "1DC",
+    "name": "FFormatColInf",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86afe1",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea edi, [ebx + 0x1dc]"
+     },
+     {
+      "va": "86b289",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "lea eax, [ebx + 0x1dc]"
+     },
+     {
+      "va": "86b5f9",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "lea eax, [ebx + 0x1dc]"
+     },
+     {
+      "va": "86b7e8",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1dc]"
+     }
+    ]
+   },
+   {
+    "offset": "1EC",
+    "name": "FFormatColExt",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86aff5",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea edi, [ebx + 0x1ec]"
+     },
+     {
+      "va": "86b290",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "lea eax, [ebx + 0x1ec]"
+     },
+     {
+      "va": "86b600",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "lea eax, [ebx + 0x1ec]"
+     },
+     {
+      "va": "86b7fa",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1ec]"
+     }
+    ]
+   },
+   {
+    "offset": "1FC",
+    "name": "FFormatColWar",
+    "type": "TVector",
+    "width": 16,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86b007",
+      "routine": "OSWGui.TOSWBaseGuiTextControl.Assign_0086AF00",
+      "insn": "lea edi, [ebx + 0x1fc]"
+     },
+     {
+      "va": "86b297",
+      "routine": "OSWGui.sub_0086B018_0086B018",
+      "insn": "lea eax, [ebx + 0x1fc]"
+     },
+     {
+      "va": "86b607",
+      "routine": "OSWGui.sub_0086B35C_0086B35C",
+      "insn": "lea eax, [ebx + 0x1fc]"
+     },
+     {
+      "va": "86b80c",
+      "routine": "OSWGui.sub_0086B70C_0086B70C",
+      "insn": "lea edx, [ebx + 0x1fc]"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "TOSWImageGuiControl",
+  "unit": "OSWGui",
+  "vmt": "867850",
+  "instance_size": "264",
+  "parent": "TOSWBaseGuiTextControl",
+  "parent_size": "20C",
+  "units": [
+   "XButton",
+   "XEditControl",
+   "XGuiScroll",
+   "XGuiLayer",
+   "XGuiComboBox",
+   "XGuiPageControl",
+   "XProgressBar",
+   "XGui"
+  ],
+  "ranges": [
+   [
+    "86BF8C",
+    "86D4D4"
+   ]
+  ],
+  "fields": [
+   {
+    "offset": "210",
+    "name": "FMaterial",
+    "type": "TOSWUpdateAbleObject (TOSWMaterial, B2)",
+    "width": 4,
+    "evidence_count": 13,
+    "evidence": [
+     {
+      "va": "86bfbc",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x210], esi"
+     },
+     {
+      "va": "86c7f4",
+      "routine": "OSWGui.sub_0086C7F0_0086C7F0",
+      "insn": "mov eax, dword ptr [ebx + 0x210]"
+     },
+     {
+      "va": "86c830",
+      "routine": "OSWGui.sub_0086C830_0086C830",
+      "insn": "mov eax, dword ptr [eax + 0x210]"
+     },
+     {
+      "va": "86c8a4",
+      "routine": "OSWGui.sub_0086C89C_0086C89C",
+      "insn": "mov edx, dword ptr [ebx + 0x210]"
+     }
+    ]
+   },
+   {
+    "offset": "214",
+    "name": "FFadeOptions",
+    "type": "TOSWFadeOptions",
+    "width": 1,
+    "evidence_count": 13,
+    "evidence": [
+     {
+      "va": "86bfcf",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov byte ptr [ebx + 0x214], al"
+     },
+     {
+      "va": "86c18c",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x214]"
+     },
+     {
+      "va": "86c273",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov byte ptr [edi + 0x214], al"
+     },
+     {
+      "va": "86c52c",
+      "routine": "OSWGui.sub_0086C514_0086C514",
+      "insn": "lea edx, [ebx + 0x214]"
+     }
+    ]
+   },
+   {
+    "offset": "218",
+    "name": "FFadeTime",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 11,
+    "evidence": [
+     {
+      "va": "86bfde",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x218], eax"
+     },
+     {
+      "va": "86c1b0",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x218]"
+     },
+     {
+      "va": "86c282",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x218], eax"
+     },
+     {
+      "va": "86c550",
+      "routine": "OSWGui.sub_0086C514_0086C514",
+      "insn": "lea edx, [ebx + 0x218]"
+     }
+    ]
+   },
+   {
+    "offset": "21C",
+    "name": "FFadeAutoDestroy",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 8,
+    "evidence": [
+     {
+      "va": "86bfd5",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov byte ptr [ebx + 0x21c], 0"
+     },
+     {
+      "va": "86c19e",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x21c]"
+     },
+     {
+      "va": "86c279",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov byte ptr [edi + 0x21c], 0"
+     },
+     {
+      "va": "86c53e",
+      "routine": "OSWGui.sub_0086C514_0086C514",
+      "insn": "lea edx, [ebx + 0x21c]"
+     }
+    ]
+   },
+   {
+    "offset": "220",
+    "name": "FFadeFreezeTime",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 9,
+    "evidence": [
+     {
+      "va": "86bfe6",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x220], eax"
+     },
+     {
+      "va": "86c1c2",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x220]"
+     },
+     {
+      "va": "86c28a",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x220], eax"
+     },
+     {
+      "va": "86c562",
+      "routine": "OSWGui.sub_0086C514_0086C514",
+      "insn": "lea edx, [ebx + 0x220]"
+     }
+    ]
+   },
+   {
+    "offset": "224",
+    "name": "FFadeCount",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 4,
+    "evidence": [
+     {
+      "va": "86bfec",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x224], 1"
+     },
+     {
+      "va": "86d465",
+      "routine": "OSWGui.sub_0086D388_0086D388",
+      "insn": "cmp dword ptr [ebx + 0x224], 0"
+     }
+    ]
+   },
+   {
+    "offset": "228",
+    "name": "FOnFadeInEnd",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "86bff8",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x228], eax"
+     },
+     {
+      "va": "86bffe",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x22c], eax"
+     },
+     {
+      "va": "86c85d",
+      "routine": "OSWGui.sub_0086C85C_0086C85C",
+      "insn": "cmp word ptr [eax + 0x22a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "230",
+    "name": "FOnFadeOutEnd",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "86c006",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x230], eax"
+     },
+     {
+      "va": "86c00c",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x234], eax"
+     },
+     {
+      "va": "86c87d",
+      "routine": "OSWGui.sub_0086C87C_0086C87C",
+      "insn": "cmp word ptr [eax + 0x232], 0"
+     }
+    ]
+   },
+   {
+    "offset": "238",
+    "name": "FOnFreezeEnd",
+    "type": "TNotifyEvent",
+    "width": 8,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "86c014",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x238], eax"
+     },
+     {
+      "va": "86c01a",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x23c], eax"
+     },
+     {
+      "va": "86c83d",
+      "routine": "OSWGui.sub_0086C83C_0086C83C",
+      "insn": "cmp word ptr [eax + 0x23a], 0"
+     }
+    ]
+   },
+   {
+    "offset": "240",
+    "name": "FFadePhase",
+    "type": "TOSWFadeOption",
+    "width": 1,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86c8f8",
+      "routine": "OSWGui.sub_0086C8DC_0086C8DC",
+      "insn": "mov al, byte ptr [ebx + 0x240]"
+     },
+     {
+      "va": "86ca41",
+      "routine": "OSWGui.sub_0086CA14_0086CA14",
+      "insn": "cmp byte ptr [edi + 0x240], 2"
+     },
+     {
+      "va": "86cce1",
+      "routine": "OSWGui.sub_0086CC80_0086CC80",
+      "insn": "cmp byte ptr [ebx + 0x240], 2"
+     },
+     {
+      "va": "86cf7c",
+      "routine": "OSWGui.sub_0086CF5C_0086CF5C",
+      "insn": "cmp byte ptr [edi + 0x240], 2"
+     }
+    ]
+   },
+   {
+    "offset": "244",
+    "name": "FFadeAlpha",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 17,
+    "evidence": [
+     {
+      "va": "86c92a",
+      "routine": "OSWGui.sub_0086C8DC_0086C8DC",
+      "insn": "fadd dword ptr [ebx + 0x244]"
+     },
+     {
+      "va": "86c930",
+      "routine": "OSWGui.sub_0086C8DC_0086C8DC",
+      "insn": "fstp dword ptr [ebx + 0x244]"
+     },
+     {
+      "va": "86cd18",
+      "routine": "OSWGui.sub_0086CC80_0086CC80",
+      "insn": "fmul dword ptr [ebx + 0x244]"
+     },
+     {
+      "va": "86d33b",
+      "routine": "OSWGui.sub_0086D31C_0086D31C",
+      "insn": "mov dword ptr [eax + 0x244], edx"
+     }
+    ]
+   },
+   {
+    "offset": "248",
+    "name": "FFadeStarted",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 17,
+    "evidence": [
+     {
+      "va": "86c020",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov byte ptr [ebx + 0x248], 0"
+     },
+     {
+      "va": "86c8eb",
+      "routine": "OSWGui.sub_0086C8DC_0086C8DC",
+      "insn": "cmp byte ptr [ebx + 0x248], 0"
+     },
+     {
+      "va": "86ca38",
+      "routine": "OSWGui.sub_0086CA14_0086CA14",
+      "insn": "cmp byte ptr [edi + 0x248], 0"
+     },
+     {
+      "va": "86ccd8",
+      "routine": "OSWGui.sub_0086CC80_0086CC80",
+      "insn": "cmp byte ptr [ebx + 0x248], 0"
+     }
+    ]
+   },
+   {
+    "offset": "24C",
+    "name": "FTileOffsetX",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86c03d",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x24c], eax"
+     },
+     {
+      "va": "86c0fb",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x24c], eax"
+     },
+     {
+      "va": "86c1f8",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x24c]"
+     },
+     {
+      "va": "86c2a6",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x24c], eax"
+     }
+    ]
+   },
+   {
+    "offset": "250",
+    "name": "FTileOffsetY",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86c045",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x250], eax"
+     },
+     {
+      "va": "86c107",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x250], eax"
+     },
+     {
+      "va": "86c20a",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x250]"
+     },
+     {
+      "va": "86c2ae",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x250], eax"
+     }
+    ]
+   },
+   {
+    "offset": "254",
+    "name": "FTileScaleX",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86c027",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x254], 0x3f800000"
+     },
+     {
+      "va": "86c0e3",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x254], eax"
+     },
+     {
+      "va": "86c1d4",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x254]"
+     },
+     {
+      "va": "86c290",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x254], 0x3f800000"
+     }
+    ]
+   },
+   {
+    "offset": "258",
+    "name": "FTileScaleY",
+    "type": "Single",
+    "width": 4,
+    "evidence_count": 10,
+    "evidence": [
+     {
+      "va": "86c031",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x258], 0x3f800000"
+     },
+     {
+      "va": "86c0ef",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x258], eax"
+     },
+     {
+      "va": "86c1e6",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x258]"
+     },
+     {
+      "va": "86c29a",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x258], 0x3f800000"
+     }
+    ]
+   },
+   {
+    "offset": "25C",
+    "name": "FMatOffsetX",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86c04d",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x25c], eax"
+     },
+     {
+      "va": "86c113",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x25c], eax"
+     },
+     {
+      "va": "86c21c",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x25c]"
+     },
+     {
+      "va": "86c2b6",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x25c], eax"
+     }
+    ]
+   },
+   {
+    "offset": "260",
+    "name": "FMatOffsetY",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 12,
+    "evidence": [
+     {
+      "va": "86c055",
+      "routine": "OSWGui.TOSWImageGuiControl.Create_0086BF8C",
+      "insn": "mov dword ptr [ebx + 0x260], eax"
+     },
+     {
+      "va": "86c11f",
+      "routine": "OSWGui.TOSWImageGuiControl.Assign_0086C0B0",
+      "insn": "mov dword ptr [ebx + 0x260], eax"
+     },
+     {
+      "va": "86c22e",
+      "routine": "OSWGui.sub_0086C174_0086C174",
+      "insn": "lea edx, [ebx + 0x260]"
+     },
+     {
+      "va": "86c2be",
+      "routine": "OSWGui.sub_0086C244_0086C244",
+      "insn": "mov dword ptr [edi + 0x260], eax"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "TXGuiLayer",
+  "unit": "XGuiLayer",
+  "vmt": "5A8E74",
+  "instance_size": "27C",
+  "parent": "TOSWImageGuiControl",
+  "parent_size": "264",
+  "units": [
+   "XGuiLayer",
+   "XProgressBar"
+  ],
+  "ranges": [],
+  "fields": [
+   {
+    "offset": "268",
+    "name": "FButtons",
+    "type": "TCollection (TXButtonCollection, B2)",
+    "width": 4,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "5a903d",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov dword ptr [esi + 0x268], eax"
+     },
+     {
+      "va": "5a92ee",
+      "routine": "XGuiLayer.sub_005A91C4_005A91C4",
+      "insn": "mov edx, dword ptr [eax + 0x268]"
+     },
+     {
+      "va": "5a9d14",
+      "routine": "XGuiLayer.sub_005A9D14_005A9D14",
+      "insn": "mov dword ptr [eax + 0x268], edx"
+     }
+    ]
+   },
+   {
+    "offset": "26C",
+    "name": "FFonts",
+    "type": "TCollection (TXFontCollection, B2)",
+    "width": 4,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "5a9045",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov dword ptr [esi + 0x26c], eax"
+     },
+     {
+      "va": "5a9300",
+      "routine": "XGuiLayer.sub_005A91C4_005A91C4",
+      "insn": "mov eax, dword ptr [eax + 0x26c]"
+     }
+    ]
+   },
+   {
+    "offset": "270",
+    "name": "FWideFonts",
+    "type": "TCollection (TXWideFontCollection, B2)",
+    "width": 4,
+    "evidence_count": 3,
+    "evidence": [
+     {
+      "va": "5a904d",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov dword ptr [esi + 0x270], eax"
+     },
+     {
+      "va": "5a930f",
+      "routine": "XGuiLayer.sub_005A91C4_005A91C4",
+      "insn": "mov eax, dword ptr [eax + 0x270]"
+     }
+    ]
+   },
+   {
+    "offset": "274",
+    "name": "FDefaultCursorIndex",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 2,
+    "evidence": [
+     {
+      "va": "5a905d",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov dword ptr [esi + 0x274], eax"
+     },
+     {
+      "va": "5a94b3",
+      "routine": "XGuiLayer.sub_005A9488_005A9488",
+      "insn": "mov dword ptr [ebx + 0x274], eax"
+     }
+    ]
+   },
+   {
+    "offset": "278",
+    "name": "FScrollBars",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "5a9063",
+      "routine": "XGuiLayer.TXGuiLayer.Create_005A9020",
+      "insn": "mov byte ptr [esi + 0x278], 0"
+     },
+     {
+      "va": "5a9799",
+      "routine": "XGuiLayer.sub_005A9748_005A9748",
+      "insn": "cmp byte ptr [ebx + 0x278], 0"
+     },
+     {
+      "va": "5a9a13",
+      "routine": "XGuiLayer.sub_005A99F4_005A99F4",
+      "insn": "cmp byte ptr [ebx + 0x278], 0"
+     },
+     {
+      "va": "5a9ba3",
+      "routine": "XGuiLayer.sub_005A9B84_005A9B84",
+      "insn": "cmp byte ptr [ebx + 0x278], 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "class": "TXProgressBar",
+  "unit": "XProgressBar",
+  "vmt": "7699DC",
+  "instance_size": "298",
+  "parent": "TXGuiLayer",
+  "parent_size": "27C",
+  "units": [
+   "XProgressBar"
+  ],
+  "fields": [
+   {
+    "offset": "280",
+    "name": "FKinds",
+    "type": "TPersistentObjectList",
+    "width": 4,
+    "evidence_count": 9,
+    "evidence": [
+     {
+      "va": "769c93",
+      "routine": "XProgressBar.TXProgressBar.Create_00769C6C",
+      "insn": "mov dword ptr [esi + 0x280], eax"
+     },
+     {
+      "va": "769de4",
+      "routine": "XProgressBar.sub_00769D0C_00769D0C",
+      "insn": "mov eax, dword ptr [esi + 0x280]"
+     },
+     {
+      "va": "769fd0",
+      "routine": "XProgressBar.sub_00769FD0_00769FD0",
+      "insn": "mov eax, dword ptr [eax + 0x280]"
+     },
+     {
+      "va": "76ace7",
+      "routine": "XProgressBar.sub_0076ABD8_0076ABD8",
+      "insn": "mov eax, dword ptr [ebx + 0x280]"
+     }
+    ]
+   },
+   {
+    "offset": "284",
+    "name": "FPercent",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "769c99",
+      "routine": "XProgressBar.TXProgressBar.Create_00769C6C",
+      "insn": "mov dword ptr [esi + 0x284], 0xffffffff"
+     },
+     {
+      "va": "769dc1",
+      "routine": "XProgressBar.sub_00769D0C_00769D0C",
+      "insn": "cmp edi, dword ptr [esi + 0x284]"
+     },
+     {
+      "va": "769e3f",
+      "routine": "XProgressBar.sub_00769E24_00769E24",
+      "insn": "mov dword ptr [ebx + 0x284], 0xffffffff"
+     },
+     {
+      "va": "769ec9",
+      "routine": "XProgressBar.sub_00769EA8_00769EA8",
+      "insn": "mov dword ptr [ebx + 0x284], 0xffffffff"
+     }
+    ]
+   },
+   {
+    "offset": "288",
+    "name": "FShowCount",
+    "type": "Integer",
+    "width": 4,
+    "evidence_count": 6,
+    "evidence": [
+     {
+      "va": "769ca5",
+      "routine": "XProgressBar.TXProgressBar.Create_00769C6C",
+      "insn": "mov dword ptr [esi + 0x288], eax"
+     },
+     {
+      "va": "769e30",
+      "routine": "XProgressBar.sub_00769E24_00769E24",
+      "insn": "inc dword ptr [ebx + 0x288]"
+     },
+     {
+      "va": "769e6c",
+      "routine": "XProgressBar.sub_00769E60_00769E60",
+      "insn": "dec dword ptr [ebx + 0x288]"
+     }
+    ]
+   },
+   {
+    "offset": "28C",
+    "name": "FFullScreen",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 5,
+    "evidence": [
+     {
+      "va": "769cab",
+      "routine": "XProgressBar.TXProgressBar.Create_00769C6C",
+      "insn": "mov byte ptr [esi + 0x28c], 0"
+     },
+     {
+      "va": "769ed3",
+      "routine": "XProgressBar.sub_00769EA8_00769EA8",
+      "insn": "mov byte ptr [ebx + 0x28c], 0"
+     },
+     {
+      "va": "76ac26",
+      "routine": "XProgressBar.sub_0076ABD8_0076ABD8",
+      "insn": "mov cl, byte ptr [ebx + 0x28c]"
+     },
+     {
+      "va": "76adce",
+      "routine": "XProgressBar.sub_0076ADA0_0076ADA0",
+      "insn": "mov cl, byte ptr [edi + 0x28c]"
+     }
+    ]
+   },
+   {
+    "offset": "28D",
+    "name": "FLoaded",
+    "type": "Boolean",
+    "width": 1,
+    "evidence_count": 6,
+    "evidence": [
+     {
+      "va": "769cb2",
+      "routine": "XProgressBar.TXProgressBar.Create_00769C6C",
+      "insn": "mov byte ptr [esi + 0x28d], 0"
+     },
+     {
+      "va": "769d1d",
+      "routine": "XProgressBar.sub_00769D0C_00769D0C",
+      "insn": "cmp byte ptr [esi + 0x28d], 0"
+     },
+     {
+      "va": "769e27",
+      "routine": "XProgressBar.sub_00769E24_00769E24",
+      "insn": "cmp byte ptr [ebx + 0x28d], 0"
+     },
+     {
+      "va": "769e63",
+      "routine": "XProgressBar.sub_00769E60_00769E60",
+      "insn": "cmp byte ptr [ebx + 0x28d], 0"
+     }
+    ]
+   },
+   {
+    "offset": "290",
+    "name": "FParts",
+    "type": "array of TXProgressBarPart (.12)",
+    "width": 4,
+    "evidence_count": 13,
+    "evidence": [
+     {
+      "va": "769d2a",
+      "routine": "XProgressBar.sub_00769D0C_00769D0C",
+      "insn": "mov eax, dword ptr [esi + 0x290]"
+     },
+     {
+      "va": "769d3d",
+      "routine": "XProgressBar.sub_00769D0C_00769D0C",
+      "insn": "mov eax, dword ptr [esi + 0x290]"
+     },
+     {
+      "va": "76af26",
+      "routine": "XProgressBar.sub_0076AF20_0076AF20",
+      "insn": "mov eax, dword ptr [ebx + 0x290]"
+     },
+     {
+      "va": "76af7e",
+      "routine": "XProgressBar.sub_0076AF78_0076AF78",
+      "insn": "lea eax, [esi + 0x290]"
+     }
+    ]
+   },
+   {
+    "offset": "294",
+    "name": "FProject",
+    "type": "TXProject",
+    "width": 4,
+    "evidence_count": 2,
+    "evidence": [
+     {
+      "va": "76ab2e",
+      "routine": "XProgressBar.sub_0076AAC4_0076AAC4",
+      "insn": "mov eax, dword ptr [eax + 0x294]"
+     },
+     {
+      "va": "76ab5c",
+      "routine": "XProgressBar.sub_0076AAC4_0076AAC4",
+      "insn": "mov eax, dword ptr [eax + 0x294]"
+     }
+    ]
+   }
+  ]
+ }
+]
