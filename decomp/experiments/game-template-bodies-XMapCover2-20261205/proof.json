@@ -1,0 +1,350 @@
+{
+  "accepted_count": 2,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 118,
+  "functions": [
+    {
+      "bounds": "d7-frames-bounds-v3",
+      "code": "535684d2740883c4f0e82609ffff8bda8bf08b0d4425410033d28bc6e843d9ffff8bc684db740fe86009ffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "19df45948ccd99975d0dd29b08d32a93f3abb4811b1c286936e2d10435aa296e",
+      "compiled_va": 4269928,
+      "graph": {
+        "constructor_pops": [
+          44
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "idr_name": "XMapCover.TXTileCoverCollection.Create",
+      "indexed_bytes": 59,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        6,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "XMapCover.TXTileCoverCollection.Create",
+      "name": "Create",
+      "native": "535684d2740883c4f0e84e4dcdff8bda8bf08b0d0ce3720033d28bc6e82360cfff8bc684db740fe8884dcdff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 7535563,
+          "start": 7535504
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [
+          44
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "native_sha256": "577d62e79ef226ac18e8c6de625225c381d9b1a5eb9d4af548f9234d116572ad",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4269942,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7535518,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206748,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4e4dcdff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4269380,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "0ce37200",
+          "native_target": 7529228,
+          "offset": 20,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4260044,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2360cfff",
+          "native_target": 4348884,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4269982,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 7535558,
+          "offset": 38,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206836,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "884dcdff",
+          "native_target": 4213060,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 59,
+      "status": "full_pascal_exact",
+      "symbol": "XMapCover.TXTileCoverCollection.Create",
+      "va": 7535504
+    },
+    {
+      "bounds": "d7-frames-bounds-v3",
+      "code": "535684d2740883c4f0e8ea08ffff8bda8bf08b0d3826410033d28bc6e807d9ffff8bc684db740fe82409ffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f20d94dc4838dc82e89e49efc9e18301f8a2fa780fd74b637f2a561825ad9ad0",
+      "compiled_va": 4269988,
+      "graph": {
+        "constructor_pops": [
+          44
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "idr_name": "XMapCover.TXAngleTileZonesCollection.Create",
+      "indexed_bytes": 59,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        6,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "XMapCover.TXAngleTileZonesCollection.Create",
+      "name": "Create",
+      "native": "535684d2740883c4f0e88a48cdff8bda8bf08b0dd8e6720033d28bc6e85f5bcfff8bc684db740fe8c448cdff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 7536783,
+          "start": 7536724
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [
+          44
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "native_sha256": "0157d867cad49a87b39c9189bc86abe8c336346d170538e973893d48e695e15b",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270002,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 7536738,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206748,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8a48cdff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4269624,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d8e67200",
+          "native_target": 7530200,
+          "offset": 20,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4260044,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5f5bcfff",
+          "native_target": 4348884,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4270042,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 7536778,
+          "offset": 38,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206836,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c448cdff",
+          "native_target": 4213060,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 59,
+      "status": "full_pascal_exact",
+      "symbol": "XMapCover.TXAngleTileZonesCollection.Create",
+      "va": 7536724
+    }
+  ],
+  "indexed_bytes": 118,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-XMapCover2-20261205",
+  "native_boundaries": [],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "Classes.TCollection.Create": 4348884,
+    "System.@AfterConstruction": 4213060,
+    "System.@ClassCreate": 4212972
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-XMapCover2-20261205/GameTemplateBodiesXMapCover2.dpr": "bcd960cec9cbab6a4992ee7979073cb0ab6e8c12a1cb88322d0aecf3a200bbb0",
+    "pascal-game-template-bodies-XMapCover2-20261205/XMapCover.pas": "7470eab8d4aef16b6038223562b9c5dc225a62a6609190124ae3d8e7af54a1b3"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": [
+    {
+      "compiled_class": "TXTileCoverItem",
+      "compiled_va": 4269380,
+      "native_va": 7529228,
+      "native_vmt_sha256": "e12f18e9feee377dc1069d56685f72ad6473d5bbab2bf6ff842313eb3302c559"
+    },
+    {
+      "compiled_class": "TXAngleTileZoneItem",
+      "compiled_va": 4269624,
+      "native_va": 7530200,
+      "native_vmt_sha256": "27cd5f0419894af2962b7e76f0658747b685b28793bb0aca4927da2144b54af9"
+    }
+  ]
+}
