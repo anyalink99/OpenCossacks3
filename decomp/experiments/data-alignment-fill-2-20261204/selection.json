@@ -1,0 +1,32 @@
+[
+ {
+  "file_offset": 5184715,
+  "va": 9382603,
+  "size": 1,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.VendorIDString@008f2a3c+0",
+   "evidence": "decomp/experiments/initialized-globals-13-20261204/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals2.G008F2ACC",
+   "evidence": "decomp/experiments/initialized-globals-2-20261130/proof.json"
+  }
+ },
+ {
+  "file_offset": 5202543,
+  "va": 9400431,
+  "size": 1,
+  "prev": {
+   "kind": "source_owned_data",
+   "symbol": "data.LowResModes@008f7024+0",
+   "evidence": "decomp/experiments/initialized-globals-13-20261204/proof.json"
+  },
+  "next": {
+   "kind": "source_owned_data",
+   "symbol": "InitializedGlobals.G008F7070",
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json"
+  }
+ }
+]
