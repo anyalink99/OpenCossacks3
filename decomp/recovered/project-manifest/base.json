@@ -111829,6 +111829,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
+      "alignment_fill42_proof": "linker-alignment-fill-42-20261204",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
@@ -112941,6 +112942,13 @@
           "next": "struct",
           "offset": 15076,
           "prev": "struct",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 15412,
+          "prev": "string",
           "size": 2
         },
         {
@@ -205090,6 +205098,7 @@
       "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill41_proof": "linker-alignment-fill-41-20261204",
+      "alignment_fill42_proof": "linker-alignment-fill-42-20261204",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
@@ -206268,6 +206277,27 @@
           "offset": 29290,
           "prev": "string",
           "size": 1
+        },
+        {
+          "fill": "zero",
+          "next": "string",
+          "offset": 29304,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 29341,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 29565,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -211741,6 +211771,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill32_proof": "linker-alignment-fill-32-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
+      "alignment_fill42_proof": "linker-alignment-fill-42-20261204",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -212330,6 +212361,13 @@
         {
           "fill": "code",
           "offset": 51303,
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 51375,
+          "prev": "string",
           "size": 3
         },
         {
@@ -230155,6 +230193,7 @@
       "alignment_fill20_proof": "linker-alignment-fill-20-20261130",
       "alignment_fill28_proof": "linker-alignment-fill-28-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
+      "alignment_fill42_proof": "linker-alignment-fill-42-20261204",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -230338,6 +230377,13 @@
       "size": 65536,
       "source": "compiled_typeinfo_tails_72_31/chunk_007f102d.asm",
       "source_alignment_fill": [
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 1690,
+          "prev": "string",
+          "size": 1
+        },
         {
           "fill": "zero",
           "next": "string",

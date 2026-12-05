@@ -1,0 +1,71 @@
+{
+ "module": "linker-alignment-fill-42-20261204",
+ "chunks": [
+  {
+   "file_offset": 1770514,
+   "prior_row_sha256": "5630d66a761d315089467b527b8956b660b90718f2ee19352c012fcb31f001c2",
+   "fills": [
+    {
+     "offset": 15412,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 3540005,
+   "prior_row_sha256": "1c4420d224ed86efaf11332f121762ddcb6c953f20351487ff23cfff78f60ff4",
+   "fills": [
+    {
+     "offset": 29304,
+     "size": 3,
+     "fill": "zero",
+     "prev": "string",
+     "next": "string"
+    },
+    {
+     "offset": 29341,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    },
+    {
+     "offset": 29565,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 3671078,
+   "prior_row_sha256": "9e2584e9334e70b565a99d480c1f613ec8fc917f8fc69a30d734a0aaebf72686",
+   "fills": [
+    {
+     "offset": 51375,
+     "size": 3,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 4129837,
+   "prior_row_sha256": "07f25b064903679fecbaf3497eecb75409d47abade869ffe1591c6a3c80f067b",
+   "fills": [
+    {
+     "offset": 1690,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  }
+ ]
+}
