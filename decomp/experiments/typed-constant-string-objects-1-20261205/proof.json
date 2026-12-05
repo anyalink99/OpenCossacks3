@@ -1,0 +1,37 @@
+{
+  "chunks": [
+    {
+      "new_row": "62f587666a88ce04bc669e34cde17025803cac33053da815d6770e5972368524",
+      "new_source": "typed_constant_strings_01/chunk_00401000.asm",
+      "old_row": "15fd7d23b12de22711440a45d1cef920cf3906a41b99ad597d93eff67d42d320",
+      "old_sha256": "aca1ee5437630b8c80dfc15e320c2c3701cbcda884b5fec24698965a181b2384",
+      "old_source": "compiled_literal_pools_9_31/chunk_00401000.asm"
+    }
+  ],
+  "evidence": {
+    "typed_string_constants": [
+      {
+        "cell": 9381976,
+        "cell_owner": "decomp/experiments/delphi-sysutils-pe-initial-state-20261124/proof.json",
+        "cell_value": 4242092,
+        "compiled_cell": 4337980,
+        "compiled_value": 4222792,
+        "symbol": "SysUtils.HexDisplayPrefix.literal"
+      }
+    ]
+  },
+  "fields": 1,
+  "groups": {
+    "typed_string_constant": 10
+  },
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "physical_bytes": 10,
+  "pieces": [
+    [
+      44708,
+      10,
+      "SysUtils.HexDisplayPrefix.literal (whole field: dd -1, 1 / db '$', 0)"
+    ]
+  ],
+  "split_helper_version": 1
+}
