@@ -77744,6 +77744,7 @@
       "alignment_fill24_proof": "linker-alignment-fill-24-20261202",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill32_proof": "linker-alignment-fill-32-20261204",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -77977,6 +77978,13 @@
           "fill": "code",
           "offset": 1021,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 1230,
+          "prev": "string",
+          "size": 1
         },
         {
           "fill": "code",
@@ -107173,6 +107181,7 @@
       "alignment_fill20_proof": "linker-alignment-fill-20-20261130",
       "alignment_fill21_proof": "linker-alignment-fill-21-20261201",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -107613,6 +107622,13 @@
           "fill": "code",
           "offset": 4456,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 4559,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -111733,6 +111749,7 @@
       "alignment_fill21_proof": "linker-alignment-fill-21-20261201",
       "alignment_fill28_proof": "linker-alignment-fill-28-20261204",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -113392,6 +113409,13 @@
           "fill": "code",
           "offset": 41772,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 41823,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -165936,6 +165960,7 @@
       "alignment_fill16_proof": "linker-alignment-fill-16-20261129",
       "alignment_fill17_proof": "linker-alignment-fill-17-20261129",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -168599,6 +168624,34 @@
           "offset": 48278,
           "prev": "struct",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 48362,
+          "prev": "string",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 48453,
+          "prev": "string",
+          "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 48672,
+          "prev": "string",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 48796,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
@@ -204941,6 +204994,7 @@
       "alignment_fill29_proof": "linker-alignment-fill-29-20261204",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill32_proof": "linker-alignment-fill-32-20261204",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -206352,6 +206406,13 @@
           "offset": 35138,
           "prev": "struct",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 35177,
+          "prev": "string",
+          "size": 2
         },
         {
           "fill": "code",
@@ -283431,6 +283492,7 @@
       "alignment_fill29_proof": "linker-alignment-fill-29-20261204",
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill33_proof": "linker-alignment-fill-33-20261204",
+      "alignment_fill34_proof": "linker-alignment-fill-34-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
@@ -285443,6 +285505,13 @@
           "size": 1
         },
         {
+          "fill": "code",
+          "next": "code",
+          "offset": 30547,
+          "prev": "string",
+          "size": 3
+        },
+        {
           "fill": "zero",
           "offset": 31557,
           "size": 1
@@ -285751,6 +285820,13 @@
           "next": "struct",
           "offset": 41391,
           "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
+          "next": "code",
+          "offset": 41427,
+          "prev": "string",
           "size": 3
         },
         {
