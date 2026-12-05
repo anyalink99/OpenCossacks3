@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    code_pointer_cells_1_20261205 = 'code-pointer-cells-1-20261205'
+    if any(r['source'].startswith('code_pointer_cells_01/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(code_pointer_cells_1_20261205, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed code-pointer cell chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield code_pointer_cells_1_20261205, adapter
+        return
     typed_constant_strings_1_20261205 = 'typed-constant-string-objects-1-20261205'
     if any(r['source'].startswith('typed_constant_strings_01/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(typed_constant_strings_1_20261205, read)

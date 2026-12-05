@@ -1,0 +1,99 @@
+{
+  "evidence": {
+    "anchor": {
+      "compiled": 4307532,
+      "native": 5058736,
+      "symbol": "jpeg.ResetErrorMgr"
+    },
+    "cells": [
+      {
+        "compiled": 4307404,
+        "native": 5058608,
+        "offset": 0,
+        "symbol": "jpeg.JpegError"
+      },
+      {
+        "compiled": 4307520,
+        "native": 5058724,
+        "offset": 4,
+        "symbol": "jpeg.EmitMessage"
+      },
+      {
+        "compiled": 4307524,
+        "native": 5058728,
+        "offset": 8,
+        "symbol": "jpeg.OutputMessage"
+      },
+      {
+        "compiled": 4307528,
+        "native": 5058732,
+        "offset": 12,
+        "symbol": "jpeg.FormatMessage"
+      }
+    ],
+    "layer": "fast-script-98aa",
+    "layout_witness": [
+      {
+        "accepted_proof": "decomp/experiments/game-template-bodies-81-20261123/proof.json",
+        "compiled": 4307404,
+        "masked": 36,
+        "native": 5058608,
+        "size": 113,
+        "symbol": "jpeg.JpegError"
+      },
+      {
+        "accepted_proof": "decomp/experiments/game-template-bodies-352-20261123/proof.json",
+        "compiled": 4307520,
+        "masked": 0,
+        "native": 5058724,
+        "size": 1,
+        "symbol": "jpeg.EmitMessage"
+      },
+      {
+        "accepted_proof": "decomp/experiments/game-template-bodies-181-20261123/proof.json",
+        "compiled": 4307524,
+        "masked": 0,
+        "native": 5058728,
+        "size": 1,
+        "symbol": "jpeg.OutputMessage"
+      },
+      {
+        "accepted_proof": "decomp/experiments/game-template-bodies-179-20261123/proof.json",
+        "compiled": 4307528,
+        "masked": 0,
+        "native": 5058732,
+        "size": 1,
+        "symbol": "jpeg.FormatMessage"
+      },
+      {
+        "accepted_proof": "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "compiled": 4307532,
+        "masked": 0,
+        "native": 5058736,
+        "size": 13,
+        "symbol": "jpeg.ResetErrorMgr"
+      }
+    ],
+    "object": {
+      "compiled": 4388544,
+      "symbol": "jpeg.jpeg_std_error"
+    }
+  },
+  "intervals": [
+    {
+      "baseline_sha256": "a610aa9d16f7716b56caa371c3ed2d78074626e3ac1c587dde66488d064b66fc",
+      "fallbacks": [],
+      "file_offset": 5193772,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 16,
+      "source": "code_pointer_cells_01/008f4e2c.asm",
+      "source_sha256": "1a7d32ec657d8688f9743da3502122d08347be76efdfe09ec7f7e5f0f9d23ca5",
+      "va": 9391660
+    }
+  ],
+  "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "physical_bytes": 16
+}
