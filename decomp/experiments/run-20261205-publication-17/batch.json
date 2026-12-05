@@ -1,0 +1,1275 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261205-publication-17/check_data.py"
+  ],
+  "data_overlays": [
+    "class-metadata-witness-9-20261203",
+    "owned-field-relocations-9-20261203",
+    "initialized-globals-10-20261203",
+    "compiled-literal-pools-4-20261203",
+    "initialized-globals-9-20261203",
+    "dvclal-resource-20261203",
+    "compiled-typeinfo-tails-21-20261203",
+    "class-metadata-witness-10-20261203",
+    "compiled-typeinfo-tails-22-20261203",
+    "compiled-typeinfo-tails-25-20261203",
+    "owned-field-relocations-10-20261203",
+    "relocation-block-layout-4-20261203",
+    "linker-alignment-fill-27-20261203",
+    "linker-alignment-fill-typed-5-20261203",
+    "class-metadata-witness-11-20261203",
+    "compiled-typeinfo-tails-41-20261203",
+    "class-metadata-witness-12-20261203",
+    "literal-pool-zero-fill-4-20261203",
+    "compiled-wide-literal-pools-20261203",
+    "initialized-globals-11-20261203",
+    "compiled-typeinfo-tails-42-20261204",
+    "compiled-typeinfo-tails-44-20261204",
+    "compiled-typeinfo-tails-45-20261204",
+    "linker-alignment-fill-28-20261204",
+    "linker-alignment-fill-typed-6-20261204",
+    "literal-pool-zero-fill-5-20261204",
+    "compiled-literal-pools-5-20261204",
+    "owned-field-relocations-11-20261204",
+    "compiled-typeinfo-tails-46-20261204",
+    "linker-alignment-fill-29-20261204",
+    "owned-field-relocations-12-20261204",
+    "class-metadata-witness-13-20261204",
+    "relocation-block-layout-5-20261204",
+    "linker-alignment-fill-typed-7-20261204",
+    "literal-pool-zero-fill-6-20261204",
+    "vmt-method-slots-14-20261204",
+    "class-propdata-witness-20261204",
+    "linked-resource-descriptors-2-20261204",
+    "class-typeinfo-counts-3-20261204",
+    "class-metadata-witness-14-20261204",
+    "typed-constant-literal-fill-20261204",
+    "linker-alignment-fill-typed-emitted-20261204",
+    "typed-constant-literal-tail-20261204",
+    "linker-alignment-fill-declared-emitted-20261204",
+    "vmt-header-pointers-2-20261204",
+    "interface-thunk-witness-20261204",
+    "method-typeinfo-tails-2-20261204",
+    "enum-subrange-typeinfo-20261204",
+    "linker-alignment-fill-30-20261204",
+    "linker-alignment-fill-typed-8-20261204",
+    "interface-thunk-witness-2-20261204",
+    "vmt-header-pointers-3-20261204",
+    "class-metadata-witness-15-20261204",
+    "compiled-literal-pools-6-20261204",
+    "data-alignment-fill-20261204",
+    "interface-thunk-witness-3-20261204",
+    "interface-thunk-witness-4-20261204",
+    "compiled-body-trailers-4-20261204",
+    "compiled-typeinfo-tails-49-20261204",
+    "initialized-globals-13-20261204",
+    "class-metadata-witness-16-20261204",
+    "initialized-globals-14-20261204",
+    "compiled-literal-pools-7-20261204",
+    "initialized-globals-15-20261204",
+    "linker-alignment-fill-typed-9-20261204",
+    "linker-alignment-fill-31-20261204",
+    "data-alignment-fill-2-20261204",
+    "owned-field-relocations-13-20261205",
+    "relocation-block-layout-6-20261205",
+    "class-metadata-witness-17-20261204",
+    "compiled-typeinfo-tails-66-20261204",
+    "compiled-thunk-targets-2-20261204",
+    "class-metadata-witness-18-20261204",
+    "class-metadata-witness-19-20261204",
+    "class-metadata-witness-20-20261204",
+    "initialized-globals-16-20261205",
+    "class-typeinfo-counts-4-20261205",
+    "class-reflection-tables-2-20261205",
+    "class-metadata-witness-21-20261205",
+    "compiled-typeinfo-tails-55-20261204",
+    "compiled-thunk-targets-3-20261204",
+    "owned-field-relocations-14-20261205",
+    "initialized-globals-17-20261205",
+    "compiled-literal-pools-8-20261205",
+    "class-metadata-witness-22-20261205",
+    "linker-alignment-fill-typed-10-20261204",
+    "linker-alignment-fill-32-20261204",
+    "linker-alignment-fill-33-20261204",
+    "compiled-pool-pointers-2-20261205",
+    "initialized-globals-19-20261205",
+    "initialized-globals-20-20261205",
+    "compiled-literal-pools-9-20261205",
+    "compiled-wide-literal-pools-2-20261205",
+    "owned-field-relocations-15-20261205",
+    "relocation-block-layout-7-20261205",
+    "linker-alignment-fill-typed-11-20261204",
+    "linker-alignment-fill-34-20261204",
+    "initialized-globals-21-20261205",
+    "initialized-globals-22-20261205",
+    "initialized-globals-23-20261205",
+    "initialized-globals-24-20261205",
+    "owned-field-relocations-16-20261205",
+    "relocation-block-layout-8-20261205",
+    "data-alignment-fill-3-20261205",
+    "initialized-globals-25-20261205",
+    "linker-alignment-fill-35-20261204",
+    "linker-alignment-fill-36-20261204",
+    "class-metadata-witness-23-20261205",
+    "compiled-typeinfo-tails-70-20261205",
+    "owned-field-relocations-17-20261205",
+    "class-metadata-witness-24-20261205",
+    "c-layer-data-tails-1-20261205",
+    "linker-alignment-fill-typed-12-20261204",
+    "linker-alignment-fill-37-20261204",
+    "initialized-globals-26-20261205",
+    "property-accessor-pointers-2-20261205",
+    "chunk-split-fields-1-20261205",
+    "typed-constant-string-objects-1-20261205",
+    "code-pointer-cells-1-20261205",
+    "compiled-typeinfo-tails-71-20261205",
+    "class-metadata-witness-30-20261205",
+    "data-alignment-fill-4-20261205",
+    "compiled-typeinfo-tails-72-20261205",
+    "linker-alignment-fill-41-20261204",
+    "linker-alignment-fill-declared-emitted-2-20261204",
+    "owned-field-relocations-18-20261205",
+    "relocation-block-layout-9-20261205",
+    "linker-alignment-fill-42-20261204",
+    "compiled-typeinfo-tails-73-20261205",
+    "class-metadata-witness-25-20261205",
+    "class-metadata-witness-26-20261205",
+    "class-metadata-witness-27-20261205",
+    "class-metadata-witness-28-20261205"
+  ],
+  "dcc_checks": [],
+  "dcu_retirements": [
+    "game-template-bodies-350-20261123"
+  ],
+  "fresh_verifiers": 91,
+  "layer_checks": {
+    "c-layer-data-tails-1-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "chunk-split-fields-1-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "class-metadata-witness-10-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-11-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-12-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-13-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-14-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-15-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-16-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-17-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-18-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-19-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-20-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-21-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-22-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-23-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-24-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-25-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-26-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-27-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-28-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-30-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-9-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-propdata-witness-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-reflection-tables-2-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-typeinfo-counts-3-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-typeinfo-counts-4-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "code-pointer-cells-1-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "compiled-body-trailers-4-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-4-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-5-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-6-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-7-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-8-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-literal-pools-9-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-pool-pointers-2-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "compiled-thunk-targets-2-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-thunk-targets-3-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-21-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-22-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-25-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-41-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-42-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-44-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-45-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-46-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-49-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-55-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-66-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-70-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-71-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-72-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-typeinfo-tails-73-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-wide-literal-pools-2-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "compiled-wide-literal-pools-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "data-alignment-fill-2-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "data-alignment-fill-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "data-alignment-fill-3-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "data-alignment-fill-4-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "dvclal-resource-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "enum-subrange-typeinfo-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "initialized-globals-10-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-11-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-13-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-14-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-15-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-16-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "initialized-globals-17-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-19-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-20-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-21-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-22-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-23-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-24-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-25-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-26-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "initialized-globals-9-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "interface-thunk-witness-2-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "interface-thunk-witness-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "interface-thunk-witness-3-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "interface-thunk-witness-4-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linked-resource-descriptors-2-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "linker-alignment-fill-27-20261203": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-28-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-29-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-30-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-31-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-32-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-33-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-34-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-35-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-36-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-37-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-41-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-42-20261204": [
+      [
+        "replay.py"
+      ],
+      [
+        "verify.py",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-declared-emitted-2-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-declared-emitted-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-10-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-11-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-12-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-5-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-6-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-7-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-8-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-9-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "linker-alignment-fill-typed-emitted-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "literal-pool-zero-fill-4-20261203": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "literal-pool-zero-fill-5-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "literal-pool-zero-fill-6-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "method-typeinfo-tails-2-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-10-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-11-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-12-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-13-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-14-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-15-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-16-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-17-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-18-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "owned-field-relocations-9-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "property-accessor-pointers-2-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-4-20261203": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-5-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-6-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-7-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-8-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-9-20261205": [
+      [
+        "verify.py"
+      ]
+    ],
+    "typed-constant-literal-fill-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "typed-constant-literal-tail-20261204": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "typed-constant-string-objects-1-20261205": [
+      [
+        "verify.py"
+      ],
+      [
+        "verify.py",
+        "--inventory",
+        "{inventory}"
+      ]
+    ],
+    "vmt-header-pointers-2-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-header-pointers-3-20261204": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-method-slots-14-20261204": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "ledger_at_freeze": [
+    "initialized-globals-16-20261205"
+  ],
+  "rounds": [
+    "delphi-system-interfaced-object-20261204",
+    "game-template-bodies-349-20261123",
+    "game-template-bodies-350-20261123",
+    "game-template-bodies-351-20261123",
+    "game-template-bodies-352-20261123",
+    "game-template-bodies-353-20261123",
+    "game-template-bodies-354-20261123",
+    "game-template-bodies-355-20261123",
+    "game-template-bodies-356-20261123",
+    "game-template-bodies-AAToSamples-20261205",
+    "game-template-bodies-BooleanFlag-20261205",
+    "game-template-bodies-BytePairs-20261205",
+    "game-template-bodies-ClrLime-20261205",
+    "game-template-bodies-ColorMaterialModes-20261205",
+    "game-template-bodies-ColorMaterialModesSm-20261205",
+    "game-template-bodies-CubeMapFaceAttribs-20261205",
+    "game-template-bodies-DebugMsgStyles-20261204",
+    "game-template-bodies-ExtendedKeys-20261205",
+    "game-template-bodies-FastMMBanner-20261205",
+    "game-template-bodies-FastcodeVendor-20261204",
+    "game-template-bodies-FrameRecord-20261205",
+    "game-template-bodies-GLColorVectors-20261204",
+    "game-template-bodies-GLContextBits-20261205",
+    "game-template-bodies-GLExtentsBounds-20261205",
+    "game-template-bodies-GLExtentsBounds2-20261205",
+    "game-template-bodies-GLTextureFormats-20261205",
+    "game-template-bodies-GPUVendors-20261205",
+    "game-template-bodies-HelloScreenFile-20261204",
+    "game-template-bodies-MapiDll-20261204",
+    "game-template-bodies-OSWAnimatedSprite-20261205",
+    "game-template-bodies-OSWAtmosphere-20261203",
+    "game-template-bodies-OSWContext-20261205",
+    "game-template-bodies-OSWFXTexCoords-20261204",
+    "game-template-bodies-OSWFileIODirs-20261204",
+    "game-template-bodies-OSWImposter-20261204",
+    "game-template-bodies-OSWLensFlare-20261204",
+    "game-template-bodies-OSWMeshUtils-20261204",
+    "game-template-bodies-OSWObjectsTangent-20261204",
+    "game-template-bodies-OSWOctree-20261203",
+    "game-template-bodies-OSWPak-20261202",
+    "game-template-bodies-OSWScreenModes-20261204",
+    "game-template-bodies-OSWSerializer-20261204",
+    "game-template-bodies-OSWSound-20261205",
+    "game-template-bodies-OSWSoundFileObjects-20261204",
+    "game-template-bodies-OSWSpaceText-20261204",
+    "game-template-bodies-OSWTexture-20261205",
+    "game-template-bodies-OSWUtils-20261204",
+    "game-template-bodies-OSWXOpenGL-20261204",
+    "game-template-bodies-OneOverN-20261205",
+    "game-template-bodies-SignedSteps-20261205",
+    "game-template-bodies-SteamAppDll-20261205",
+    "game-template-bodies-SteamWrapDll-20261205",
+    "game-template-bodies-SwapTable-20261204",
+    "game-template-bodies-TerrainCellDefault-20261205",
+    "game-template-bodies-TerrainSampleHeight-20261205",
+    "game-template-bodies-UtilWindowClass-20261205",
+    "game-template-bodies-WideDelimiters-20261205",
+    "game-template-bodies-WinHelpViewer-20261204",
+    "game-template-bodies-XAIRegion-20261205",
+    "game-template-bodies-XCameraTrack-20261204",
+    "game-template-bodies-XCastleCollection-20261204",
+    "game-template-bodies-XCastleGenerator-20261204",
+    "game-template-bodies-XCliff-20261204",
+    "game-template-bodies-XCliff2-20261205",
+    "game-template-bodies-XClouds-20261204",
+    "game-template-bodies-XClouds2-20261205",
+    "game-template-bodies-XDMScript-20261204",
+    "game-template-bodies-XDecal-20261204",
+    "game-template-bodies-XGameObjectSingletons-20261205",
+    "game-template-bodies-XGlobalMap-20261203",
+    "game-template-bodies-XHeightField-20261203",
+    "game-template-bodies-XMapCover2-20261205",
+    "game-template-bodies-XObjectEffect-20261204",
+    "game-template-bodies-XPattern-20261203",
+    "game-template-bodies-XPatternMask-20261204",
+    "game-template-bodies-XPatternPaths-20261204",
+    "game-template-bodies-XPerformanceView-20261205",
+    "game-template-bodies-XPlayer-20261205",
+    "game-template-bodies-XProgressBar-20261205",
+    "game-template-bodies-XRecordPackage-20261204",
+    "game-template-bodies-XSpacePartition-20261204",
+    "game-template-bodies-XTerrainData-20261205",
+    "game-template-bodies-XTileSmooth-20261204",
+    "game-template-bodies-XTopZone-20261202",
+    "game-template-bodies-XVideoPlayerGUIDs-20261204",
+    "game-template-bodies-XWorldDestroy-20261204",
+    "game-template-bodies-ZAxisVector-20261205",
+    "game-template-bodies-dsDebugger-20261204",
+    "glscene-bitmap-wincolors-20261203",
+    "synedit-load-new-style-xpvm-20261204",
+    "tnt-dialogs-lifecycle-20261203"
+  ],
+  "source_absorptions": [
+    "game-template-bodies-353-20261123",
+    "game-template-bodies-354-20261123",
+    "game-template-bodies-355-20261123"
+  ],
+  "source_bytes": 5615581,
+  "source_revisions": [
+    "game-template-bodies-XPattern-20261203",
+    "game-template-bodies-XHeightField-20261203",
+    "game-template-bodies-XGlobalMap-20261203",
+    "game-template-bodies-OSWOctree-20261203",
+    "game-template-bodies-OSWAtmosphere-20261203",
+    "tnt-dialogs-lifecycle-20261203",
+    "game-template-bodies-XRecordPackage-20261204",
+    "glscene-bitmap-wincolors-20261203",
+    "game-template-bodies-OSWXOpenGL-20261204",
+    "game-template-bodies-XTopZone-20261202",
+    "game-template-bodies-OSWPak-20261202",
+    "game-template-bodies-XWorldDestroy-20261204",
+    "game-template-bodies-OSWLensFlare-20261204",
+    "game-template-bodies-XCliff-20261204",
+    "game-template-bodies-XPatternMask-20261204",
+    "game-template-bodies-OSWMeshUtils-20261204",
+    "game-template-bodies-XCameraTrack-20261204",
+    "game-template-bodies-OSWSpaceText-20261204",
+    "game-template-bodies-XClouds-20261204",
+    "game-template-bodies-XTileSmooth-20261204",
+    "game-template-bodies-XCastleCollection-20261204",
+    "game-template-bodies-XCastleGenerator-20261204",
+    "game-template-bodies-OSWSoundFileObjects-20261204",
+    "game-template-bodies-OSWFXTexCoords-20261204",
+    "game-template-bodies-OSWScreenModes-20261204",
+    "game-template-bodies-FastcodeVendor-20261204",
+    "game-template-bodies-HelloScreenFile-20261204",
+    "game-template-bodies-OSWObjectsTangent-20261204",
+    "game-template-bodies-XPatternPaths-20261204",
+    "game-template-bodies-MapiDll-20261204",
+    "game-template-bodies-DebugMsgStyles-20261204",
+    "game-template-bodies-XVideoPlayerGUIDs-20261204",
+    "game-template-bodies-XDecal-20261204",
+    "game-template-bodies-XObjectEffect-20261204",
+    "game-template-bodies-XSpacePartition-20261204",
+    "game-template-bodies-GLColorVectors-20261204",
+    "game-template-bodies-SwapTable-20261204",
+    "game-template-bodies-XDMScript-20261204",
+    "game-template-bodies-WinHelpViewer-20261204",
+    "game-template-bodies-dsDebugger-20261204",
+    "game-template-bodies-OSWUtils-20261204",
+    "game-template-bodies-OSWImposter-20261204",
+    "game-template-bodies-OSWFileIODirs-20261204",
+    "game-template-bodies-OSWSerializer-20261204",
+    "delphi-system-interfaced-object-20261204-01",
+    "game-template-bodies-XPerformanceView-20261205",
+    "game-template-bodies-XProgressBar-20261205",
+    "game-template-bodies-FastMMBanner-20261205",
+    "game-template-bodies-SteamAppDll-20261205",
+    "game-template-bodies-SteamWrapDll-20261205",
+    "game-template-bodies-GLContextBits-20261205",
+    "game-template-bodies-ExtendedKeys-20261205",
+    "game-template-bodies-XGameObjectSingletons-20261205",
+    "game-template-bodies-GLExtentsBounds-20261205",
+    "game-template-bodies-WideDelimiters-20261205",
+    "game-template-bodies-FrameRecord-20261205",
+    "game-template-bodies-CubeMapFaceAttribs-20261205",
+    "game-template-bodies-GLTextureFormats-20261205",
+    "game-template-bodies-OneOverN-20261205",
+    "game-template-bodies-ColorMaterialModes-20261205",
+    "game-template-bodies-ColorMaterialModesSm-20261205",
+    "game-template-bodies-BytePairs-20261205",
+    "game-template-bodies-AAToSamples-20261205",
+    "game-template-bodies-UtilWindowClass-20261205",
+    "game-template-bodies-GLExtentsBounds2-20261205",
+    "game-template-bodies-SignedSteps-20261205",
+    "game-template-bodies-XMapCover2-20261205",
+    "game-template-bodies-XCliff2-20261205",
+    "game-template-bodies-OSWContext-20261205",
+    "game-template-bodies-OSWTexture-20261205",
+    "game-template-bodies-XClouds2-20261205",
+    "game-template-bodies-BooleanFlag-20261205",
+    "game-template-bodies-TerrainCellDefault-20261205",
+    "game-template-bodies-ClrLime-20261205",
+    "game-template-bodies-TerrainSampleHeight-20261205",
+    "game-template-bodies-GPUVendors-20261205",
+    "game-template-bodies-ZAxisVector-20261205",
+    "game-template-bodies-XTerrainData-20261205",
+    "game-template-bodies-XAIRegion-20261205",
+    "game-template-bodies-XPlayer-20261205",
+    "game-template-bodies-OSWAnimatedSprite-20261205",
+    "game-template-bodies-OSWSound-20261205"
+  ]
+}
