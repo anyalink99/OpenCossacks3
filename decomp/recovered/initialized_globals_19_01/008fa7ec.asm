@@ -1,0 +1,2 @@
+bits 32
+    db 0x00, 0x00, 0x00, 0x00 ; data.WordDelimiters@008fa7ec+0
