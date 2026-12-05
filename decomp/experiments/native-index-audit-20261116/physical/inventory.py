@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    chunk_split_fields_1_20261205 = 'chunk-split-fields-1-20261205'
+    if any(r['source'].startswith('chunk_split_fields_01/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(chunk_split_fields_1_20261205, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunk split field chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield chunk_split_fields_1_20261205, adapter
+        return
     property_accessor_pointers_2_20261205 = 'property-accessor-pointers-2-20261205'
     if any(r['source'].startswith('property_accessors_30b/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(property_accessor_pointers_2_20261205, read)
