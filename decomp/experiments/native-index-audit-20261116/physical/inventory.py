@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    c_layer_data_tails_1_20261205 = 'c-layer-data-tails-1-20261205'
+    if any(r['source'].startswith('c_layer_data_tails_01/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(c_layer_data_tails_1_20261205, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed c-layer-data-tails chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield c_layer_data_tails_1_20261205, adapter
+        return
     class_witness_24_20261205 = 'class-metadata-witness-24-20261205'
     if any(r['source'].startswith('class_metadata_witness_31u/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_24_20261205, read)
