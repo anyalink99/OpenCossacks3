@@ -1,0 +1,83 @@
+unit GB00742C94;
+interface
+uses GC00742C94;
+type
+TS1 = set of 0..7;
+TVec3 = record X, Y, Z: Single; end;
+PVec3 = ^TVec3;
+PVec4 = ^TVec4;
+TD0089DD0C = class(TObject) constructor dep_0089DD0C; end; TD0089DD0CC = class of TD0089DD0C;
+TP00742C94 = class(TObject)
+  constructor Create;
+end;
+TV00742C94 = class(TP00742C94)
+  Pad0: array[0..$3C-5] of Byte;
+  F3C: TS1;
+  Pad1: array[0..$A0-$3D-1] of Byte;
+  FA0: TD0089DD0C;
+  FA4: TVec4;
+  FB4: TVec4;
+  FC4: TVec4;
+  FD4: Single;
+  FD8: Single;
+  FDC: TVec4;
+  FEC: TVec4;
+  FFC: TVec4;
+  F10C, F110, F114, F118, F11C: Single;
+  F120: TVec4;
+  F130, F131, F132: Boolean;
+  F133: Byte;
+  F134: TVec3;
+  F140: TVec3;
+  Pad2: array[0..$210-$14C-1] of Byte;
+  F210, F211: Boolean;
+  F212: Word;
+  F214: Integer;
+  F218, F219: Boolean;
+  constructor Create(AOwner: TObject);
+end;
+var dep_0089D1DC: TD0089DD0CC;
+var dep_008FC5B0: PVec4;
+var dep_008FC7BC: PVec4;
+var dep_008FBAAC: PVec4;
+var dep_008FCE14: PVec4;
+var dep_008FC308: PVec3;
+var dep_008FC834: PVec3;
+implementation
+constructor TD0089DD0C.dep_0089DD0C; begin end;
+constructor TP00742C94.Create; begin end;
+constructor TV00742C94.Create(AOwner: TObject);
+begin
+  inherited Create;
+  F3C := F3C + [0, 2, 3];
+  F130 := True;
+  F210 := True;
+  F211 := False;
+  FA4 := dep_008FC5B0^;
+  FA4.W := 0.2;
+  FB4 := dep_008FC5B0^;
+  FB4.W := 0.2;
+  FC4 := dep_008FC5B0^;
+  FC4.W := 0.2;
+  FD4 := 0.1;
+  FD8 := FD4 / 3;
+  FDC := dep_008FC7BC^;
+  FEC := clrLime;
+  FFC := dep_008FBAAC^;
+  F10C := 0.4;
+  F110 := 0.1;
+  F114 := 0.01;
+  F118 := 0.015;
+  F11C := 0.03;
+  F120 := dep_008FCE14^;
+  F120.W := 0.5;
+  F131 := True;
+  F132 := False;
+  FA0 := dep_0089D1DC.dep_0089DD0C;
+  F134 := dep_008FC308^;
+  F140 := dep_008FC834^;
+  F214 := 0;
+  F218 := True;
+  F219 := False;
+end;
+end.
