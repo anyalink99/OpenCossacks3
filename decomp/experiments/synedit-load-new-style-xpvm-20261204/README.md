@@ -57,3 +57,13 @@ python decomp/experiments/synedit-load-new-style-xpvm-20261204/check_installatio
 выходов может измениться при любой правке модулей до `SynEditHighlighter` в порядке компиляции. Проверки
 изменения исходника и поведения не выполнялись (pending). Выравнивание и строковые литералы после тела (0x8A20A2..0x8A21A4)
 и сам `LoadFromBorlandRegistry` в этот пакет не входят.
+
+## Проверка на чистом checkout (маршрут публикации 17)
+
+Замороженный `inputs-sha256.json` записан в рабочем дереве Windows, где три карты
+`fast-script-98ad/98af/98ag/native-idr-evidence.map` имеют CRLF; в Git они хранятся с LF и без записи в
+`.gitattributes`, поэтому `verify.py` на свежем checkout (detached worktree валидатора) отказывает только из-за
+концов строк. Свежий верификатор в ledger — `verify_checkpoint.py` (по образцу `zlib-104/verify_checkpoint.py`):
+он требует, чтобы каждая карта была ровно закоммиченными LF-байтами (SHA-256 закреплён) или их CRLF-формой и чтобы
+замороженный пин был SHA-256 этой CRLF-формы, запускает неизменённый `verify.py` в том же процессе на CRLF-форме и
+затем побайтово возвращает исходные байты. Ни одна проверка `verify.py` не изменена.

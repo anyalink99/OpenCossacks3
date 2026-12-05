@@ -38,3 +38,13 @@ revision freeze under its resource claim:
 In place of the reservation, --revise requires every compiled body to be a retired accepted row whose ledger entry is
 exactly [va, va+size) (all bytes already accepted; no credit). Everything else, including the byte comparison of every
 body (strict proof + replay) and the frozen re-check of `verify.py`, is unchanged.
+
+## Fresh-checkout re-check (publication route 17)
+
+The frozen `inputs-sha256.json` was written in a Windows working tree where the three maps
+`fast-script-98ad/98af/98ag/native-idr-evidence.map` carry CRLF; Git holds them with LF and `.gitattributes` has no
+entry for them, so `verify.py` on a fresh checkout (the validator's detached worktree) refuses on line endings only.
+The ledger's fresh verifier is `verify_checkpoint.py` (after `zlib-104/verify_checkpoint.py`): it requires each map to
+be exactly the committed LF bytes (SHA-256 pinned) or their CRLF form and the frozen pin to be the SHA-256 of that CRLF
+form, runs the unchanged `verify.py` in the same process on the CRLF form and writes the original bytes back byte for
+byte. No check of `verify.py` changes.
