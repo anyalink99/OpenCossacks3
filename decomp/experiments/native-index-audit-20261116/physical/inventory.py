@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    property_accessor_pointers_2_20261205 = 'property-accessor-pointers-2-20261205'
+    if any(r['source'].startswith('property_accessors_30b/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(property_accessor_pointers_2_20261205, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed property accessor 2 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield property_accessor_pointers_2_20261205, adapter
+        return
     initialized_globals_26_20261205 = 'initialized-globals-26-20261205'
     if any(r['source'].startswith('initialized_globals_26_01/') for r in manifest['chunks']):
         adapter = load_storage_adapter(initialized_globals_26_20261205, read)
