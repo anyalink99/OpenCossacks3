@@ -1,0 +1,255 @@
+{
+  "claim": "Complete Delphi 7 bodies with full CFG and fixed-slot replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-system-unit-source-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "D7SystemProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "b7fa180890e3df15333925a64d9f77db2db9936418f65b78a5c7b035ecb9fddb",
+      "file_offset": 27336,
+      "indexed_bytes": 0,
+      "instructions": 16,
+      "link_proof": {
+        "cfg_profile": "d7-system-source-fixed-slot-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "536337c7a370d5b32dfaff724137222757331bad11a9fbc9b1e62e3886aeaf55",
+        "compiled_va": 4208424,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "b7fa180890e3df15333925a64d9f77db2db9936418f65b78a5c7b035ecb9fddb",
+        "native_va": 4224712,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4204952,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4ccfffff",
+            "native_target": 4212264,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208452,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4224740,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208457,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4224745,
+            "offset": 27,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "System.TInterfacedObject.QueryInterface",
+      "name": "TInterfacedObject.QueryInterface",
+      "size": 38,
+      "unit": "System",
+      "va": 4224712
+    },
+    {
+      "baseline_sha256": "680d347f60ffe218c5fe3235964178fb740c1f7aec5362c9fffe587a89e19cd1",
+      "file_offset": 27376,
+      "indexed_bytes": 0,
+      "instructions": 8,
+      "link_proof": {
+        "cfg_profile": "d7-system-source-fixed-slot-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "47a30b7faa454b4c4ce49d7ccdaadae84f8acae55cdc2eeb9ab8e0b9c57e1c23",
+        "compiled_va": 4208464,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          1,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "680d347f60ffe218c5fe3235964178fb740c1f7aec5362c9fffe587a89e19cd1",
+        "native_va": 4224752,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4198788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "319dffff",
+            "native_target": 4199472,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 19
+      },
+      "map_symbol": "System.TInterfacedObject._AddRef",
+      "name": "TInterfacedObject._AddRef",
+      "size": 19,
+      "unit": "System",
+      "va": 4224752
+    },
+    {
+      "baseline_sha256": "1697687f29e93a2380081f2067554dee603a218c9c2a89abf95d841a3fe59b05",
+      "file_offset": 27396,
+      "indexed_bytes": 40,
+      "instructions": 20,
+      "link_proof": {
+        "cfg_profile": "d7-system-source-fixed-slot-v1",
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "244711a50561f2b775b9a6a9f4043abb789ea8d29a67b4b0d14aef0fe6661516",
+        "compiled_va": 4208484,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          3,
+          1,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "1697687f29e93a2380081f2067554dee603a218c9c2a89abf95d841a3fe59b05",
+        "native_va": 4224772,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4198796,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "239dffff",
+            "native_target": 4199480,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208516,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 4224804,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 40
+      },
+      "map_symbol": "System.TInterfacedObject._Release",
+      "name": "TInterfacedObject._Release",
+      "size": 40,
+      "unit": "System",
+      "va": 4224772
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-system-interfaced-object-20261204-01",
+  "origin": "recovered_pascal",
+  "output_image": "D7SystemProbe.dll",
+  "source_directory": "pascal-system-interfaced-object",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-87-20261123",
+        "va": 4224712
+      },
+      {
+        "module": "game-template-bodies-94-20261123",
+        "va": 4224752
+      },
+      {
+        "module": "game-template-bodies-258-20261123",
+        "va": 4224772
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-system-interfaced-object/System.pas",
+      "sha256": "8a15c4b3445eb537ca40366a2b5c5b1375762556ce2464a61917549476c758a5"
+    },
+    {
+      "path": "pascal-system-interfaced-object/SysInit.pas",
+      "sha256": "6c99c3677d4048bbbd23f1778e2e8e7a1b482b934436a0023d6481612b1f400c"
+    },
+    {
+      "path": "pascal-system-interfaced-object/getmem.inc",
+      "sha256": "ae76ff1d92a3a293f497649a2e1c3b2239655060d0b87d10a4d85c7e0906505b"
+    },
+    {
+      "path": "pascal-system-interfaced-object/D7SystemProbe.dpr",
+      "sha256": "442aaa32d3d44b651305b3013dc3361c50ae3d17dab137b29c0c193c59606274"
+    }
+  ],
+  "unit_directories": []
+}
