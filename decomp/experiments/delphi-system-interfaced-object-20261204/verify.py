@@ -1,6 +1,6 @@
 """Source revision of three TInterfacedObject template stubs into the Delphi System source (versioned System builder).
 
-Versioned copy of delphi-system-editable-runtime-20261121/verify.py (SHA-pinned in cases.json as `base_builder`;
+Versioned copy of delphi-system-editable-runtime-20261121/verify.py (SHA-pinned in revision-cases.json as `base_builder`;
 source_owner.py copied unchanged). Coordinator decision Q-REVS-1 (wave 13, 2026-12-04 21:53; extension of the
 accepted System builders and of source revision v1): the System bodies of TInterfacedObject.QueryInterface, _AddRef and
 _Release (0x4076C8, 0x4076F0, 0x407704) are installed today as template stubs (game-template-bodies-87/94 and the
@@ -13,12 +13,21 @@ accepted System builders and retires the stub rows (`source_revision` schema 1).
   vmtClassName `TInterfacedObject`), its interface table has exactly one entry, IID = IInterface, the same IOffset in
   both images, and each slot holds an adjustor thunk `add dword ptr [esp+4], -IOffset; jmp rel32` whose target is the
   compiled body (compiled image) and the native VA (native image). The IDR name is recorded when it agrees;
-* the three VAs may overlap only the installed rows this revision retires (cases.json `revises`); those rows are
+* the three VAs may overlap only the installed rows this revision retires (revision-cases.json `revises`); those rows are
   dropped from their layers at install and the new layer declares them in `source_revision`; every other ownership,
   index and interval check is the base builder's;
 * the base builder's ledger/manifest hash pins of its own install base are replaced by those dynamic checks (the
   revision must install on a later base).
 Everything else (fresh System compile, MAP source owner, strict body proof, replay, layer settings) is unchanged.
+
+Revision-mode install (coordinator decision Q-INTEG11-2, 2026-12-05; like game-template-bodies verify --freeze):
+`verify.py --revise` installs (the former `--install`). The case file is revision-cases.json, not cases.json: the
+guarded runner (tools/recovery_batch_targets.producer_targets) reserves the native intervals of a sibling cases.json
+for fresh producers and refuses accepted ones (accepted_skip), which every body of a source revision is. The batch
+therefore runs as a source revision does: `recovery.py run --claim <resource claim> --maintenance -- python
+<ABS>/verify.py --revise`. In place of the reservation, --revise requires that every compiled body is a retired
+accepted row and that its ledger entry is exactly the body interval [va, va+size) (no byte outside the accepted
+interval, no credit); verify (no flag) re-checks the frozen result as before. No other check changes.
 """
 import argparse
 from bisect import bisect_right
@@ -124,7 +133,7 @@ def verify(work, install):
         return name,receipt,replay_link(code,a,compiled,va,receipt)
 
     native,index,manifest,pins=v.s.base.p.inputs()
-    case_path=HERE/'cases.json'
+    case_path=HERE/'revision-cases.json'
     config=read(case_path)
     revises={(r['module'],r['va']) for r in config['revises']}
     retired_vas={va for _,va in revises}
@@ -154,6 +163,12 @@ def verify(work, install):
     kept=lambda layer: [r for r in layer['functions'] if (layer.get('module'),r['va']) not in revises]
     installed={r['va']:r for layer in retained for r in kept(layer)}
     accepted={r['va']:r for r in ledger if proof_ref not in r['proof_sources'] and r['va'] not in retired_vas}
+    if install:  # revision mode (Q-INTEG11-2): only retired accepted bodies, each exactly its ledger interval
+        sizes={c['va']:c['size'] for carrier in config['carriers'].values() for c in carrier['candidates']}
+        entries={r['va']:r for r in ledger}
+        require(set(sizes)==retired_vas,'Revision mode installs only the retired accepted bodies')
+        require(all(va in entries and entries[va]['ranges']==[[va,va+size]] for va,size in sizes.items()),
+                'Revision mode: a ledger entry is not exactly its body interval')
     for r in ledger:
         if r['va'] in retired_vas:   # the retired row's ledger entry lies inside the revised body
             size={c['va']:c['size'] for _,carrier in config['carriers'].items() for c in carrier['candidates']}[r['va']]
@@ -329,7 +344,7 @@ def verify(work, install):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--install',action='store_true')
+    parser.add_argument('--revise',action='store_true',help='revision-mode install (Q-INTEG11-2)')
     args=parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='d7-except-') as work:
-        verify(Path(work),args.install)
+        verify(Path(work),args.revise)
