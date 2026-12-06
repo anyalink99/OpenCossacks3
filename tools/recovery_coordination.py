@@ -201,7 +201,8 @@ class Repository:
         if PUBLISH_WINDOW not in row['resources'] or row['targets']:
             raise Refusal('publication_window_required',
                           'Only the active integrator claim may run a full checkpoint or publish main; hand off ready commits and retain VA claims')
-    def change(self,identity,status=None,reason=None):
+    def change(self,identity,status=None,reason=None,data_inventory=None,inventory_cache=None):
+        if data_inventory is not None and status!='completed':raise Refusal('invalid_request','A data inventory is finish evidence only')
         def apply(state,base,accepted):
             row=next((r for r in state['claims']if r['id']==identity),None)
             if row is None:raise Refusal('unknown_claim',identity)
@@ -211,7 +212,13 @@ class Repository:
                 raise Refusal('batch_running', 'A reserved scanner batch is still outstanding')
             if status == 'released' and row.get('hold_until_main'):
                 raise Refusal('awaiting_publication', 'Batch recovery started; keep ownership until finish verifies the ranges in remote main')
-            if status=='completed':
+            if status=='completed' and data_inventory is not None:
+                # Data batches own physical bytes, not ledger functions: require the published inventory's owner.
+                from recovery_data_finish import DataRefusal,verify
+                try:evidence=verify(self.root,base,accepted,row,data_inventory,inventory_cache)
+                except DataRefusal as refusal:raise Refusal(refusal.code,str(refusal))
+                row['data_finish']={'experiment':evidence['experiment'],'bytes':evidence['bytes'],'main':base}
+            elif status=='completed':
                 from recovery_batch_targets import merge_ranges
                 owned=[r for t in row['targets']for r in t['ranges']]
                 if not owned:raise Refusal('validation_required','Maintenance work completes through guarded publish, or is explicitly released')

@@ -119,6 +119,7 @@ def main(argv=None):
     for action in ['renew','finish','release','recover','publish','rebind']:
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
+        if action=='finish':parser.add_argument('--data-inventory',type=Path,help='Guarded source inventory of remote main: finish a data-batch claim by its published physical owners')
     run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec')
     run.add_argument('--batch',type=Path,help='Actual native cases or a manifest of VA/ranges to reserve before starting')
     run.add_argument('--maintenance',action='store_true',help='Resource-only work that does not recover native bodies')
@@ -232,7 +233,7 @@ def main(argv=None):
             from recovery_batch_targets import producer_targets
             result=repo.admit([args.claim],producer_targets(repo,[],args.batch))
         elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
-        elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason)
+        elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason,data_inventory=args.data_inventory)
         elif args.action=='recover':result=repo.recover(args.claim)
         elif args.action=='publish':result=repo.publish(args.claim)
         elif args.action=='rebind':result=repo.rebind(args.claim)

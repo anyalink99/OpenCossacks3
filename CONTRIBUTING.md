@@ -484,6 +484,14 @@ setup ссылки на pinned EXE, обязательную полную baseli
 Успешная публикация завершает claim. Для уже вручную опубликованных доказательств
 `finish --claim UUID --reason ...` проверяет покрытие всех заявленных интервалов
 в upstream ledger. Для неопределённого/прерванного push — `recover --claim UUID`.
+Claim партии данных (fills, typeinfo tails, witnesses, relocation words и т. п.) владеет физическими
+байтами, а не функциями ledger: после публикации её закрывает
+`finish --claim UUID --reason ... --data-inventory DIR`, где DIR — guarded inventory (v7) именно
+remote main. Каждый вход, закреплённый в `summary.json`, обязан совпадать с blob в remote main,
+диапазоны обязаны покрывать весь файл, а каждый заявленный байт — принадлежать source data/Pascal
+с evidence в каталоге эксперимента, названного в задаче claim как `(<эксперимент>)`. Чужой владелец,
+исходные байты, адрес без файла или inventory другого дерева дают отказ; resource-only claims
+по-прежнему закрываются только guarded publish или release (`tools/recovery_data_finish.py`).
 
 Если другой участник продвинул main, публикация откажется. В **локальном main
 своего клона** намеренно интегрируйте актуальный `origin/main`, решите конфликты исходников,
