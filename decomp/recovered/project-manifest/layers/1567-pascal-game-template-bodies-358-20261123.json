@@ -1,0 +1,189 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies358.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "83e93188ffd3cc826e5de579236c17e4072a4cee41fa9360c9996d8418a63756",
+      "file_offset": 3165608,
+      "indexed_bytes": 47,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "83e93188ffd3cc826e5de579236c17e4072a4cee41fa9360c9996d8418a63756",
+        "compiled_va": 4207760,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          1,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3,
+          3,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "83e93188ffd3cc826e5de579236c17e4072a4cee41fa9360c9996d8418a63756",
+        "native_va": 7362984,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207799,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 7363023,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207782,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ef",
+            "native_target": 7363006,
+            "offset": 38,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 47
+      },
+      "map_symbol": "GB007059A8_X1.CallArgs",
+      "name": "CallArgs",
+      "size": 47,
+      "unit": "GB007059A8_X1",
+      "va": 7362984
+    },
+    {
+      "baseline_sha256": "c9a1242b4d5a4a65fd5fce5393e2b66da98330b4fd121ca3fa88fdb303fb6f86",
+      "file_offset": 3165680,
+      "indexed_bytes": 49,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c9a1242b4d5a4a65fd5fce5393e2b66da98330b4fd121ca3fa88fdb303fb6f86",
+        "compiled_va": 4207864,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          1,
+          1,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3,
+          3,
+          2,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "c9a1242b4d5a4a65fd5fce5393e2b66da98330b4fd121ca3fa88fdb303fb6f86",
+        "native_va": 7363056,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207903,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 7363095,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207886,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ef",
+            "native_target": 7363078,
+            "offset": 38,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 49
+      },
+      "map_symbol": "GB007059F0_X1.CallArgs0",
+      "name": "CallArgs0",
+      "size": 49,
+      "unit": "GB007059F0_X1",
+      "va": 7363056
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-358-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies358.dll",
+  "source_directory": "pascal-game-template-bodies-358-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-358-20261123/GB006BCEBC_P2.pas",
+      "sha256": "b8676d92d64e0ac8fd95e9e7b725b4a6005b84f94db246f13dbea2792b91625f"
+    },
+    {
+      "path": "pascal-game-template-bodies-358-20261123/GB007059A8_X1.pas",
+      "sha256": "96db593ce89ff4a140ce384b03585dd90889dab9707015dc723bf9413064f404"
+    },
+    {
+      "path": "pascal-game-template-bodies-358-20261123/GB007059F0_X1.pas",
+      "sha256": "3e652519748c214934ac17beecad6d0f82a13547fb787a25518854a83ae7afb0"
+    },
+    {
+      "path": "pascal-game-template-bodies-358-20261123/GameTemplateBodies358.dpr",
+      "sha256": "6f869f10728586ff21a78b5e8d69d3e5b75e0adffed982e04a5e90f6803cb911"
+    }
+  ]
+}
