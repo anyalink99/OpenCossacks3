@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 SELF = Path(__file__).resolve()
 ROOT = SELF.parents[1]
@@ -27,6 +28,37 @@ def short_name(directory):
     if not 0 < size < len(buf) or not Path(directory).samefile(buf.value):
         raise ValueError('Cannot authenticate the short Delphi directory name: ' + str(directory))
     return buf.value
+
+
+def select_synedit_layout(mixed, existing_selector):
+    """Apply the installed layout proof to the exception-frame layer omitted by route 17's selector."""
+    def select(compile_fresh):
+        ordinary = existing_selector(compile_fresh)
+
+        def compile_layer(project, settings):
+            if (settings.get('module'), settings.get('source_directory'), settings.get('entry_point')) != (
+                    'delphi-except-multiframe-20261121-04', 'pascal-synedit79', 'SynLocaleProbe.dpr'):
+                return ordinary(project, settings)
+            rows = settings['functions']
+            if not rows or any(r['link_proof']['cfg_profile'] != 'd7-except-complete-multiframe-v1' for r in rows):
+                raise ValueError('Unexpected SynEdit exception proof profile')
+            map_path = project / settings['source_directory'] / 'build/SynLocaleProbe.map'
+            for attempt in range(5):
+                image = ordinary(project, settings)
+                bindings = mixed.MapBindings(map_path.read_text(), image)
+                try:
+                    addresses = [bindings.resolve(row) for row in rows]
+                except ValueError:
+                    addresses = []
+                if addresses and all(
+                        mixed.legacy.digest(image.get_data(at - image.OPTIONAL_HEADER.ImageBase, row['size']))
+                        == row['link_proof']['compiled_sha256'] for at, row in zip(addresses, rows)):
+                    return image
+                print(f'SynEdit exception layer: fresh layout {attempt + 1}/5 differs from the proof', flush=True)
+            raise ValueError('Five fresh SynEdit layouts failed the installed MAP and body proofs')
+
+        return compile_layer
+    return select
 
 
 def run_transport(path, run_name):
@@ -72,6 +104,9 @@ if __name__ == '__main__':
         cache.runpy = SimpleNamespace(run_path=run_transport)
         cache.main()
     else:
+        sys.path.insert(0, str(ROOT / 'decomp/experiments/fixed-map-bindings-127'))
+        import mixed
         build = load(ROUTE / 'build.py')
         build.build13.TRANSPORT = SELF
-        build.main()
+        with patch.object(mixed, 'synedit_artifact', select_synedit_layout(mixed, mixed.synedit_artifact)):
+            build.main()
