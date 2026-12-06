@@ -1,0 +1,41 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261206-publication-18/check_data.py"
+  ],
+  "data_overlays": [
+    "stock-tables-20261206",
+    "stock-class-sizes-20261206",
+    "owned-field-relocations-19-20261206",
+    "relocation-block-layout-10-20261206"
+  ],
+  "dcc_checks": [],
+  "dcu_retirements": [],
+  "fresh_verifiers": 0,
+  "layer_checks": {
+    "owned-field-relocations-19-20261206": [
+      [
+        "verify.py"
+      ]
+    ],
+    "relocation-block-layout-10-20261206": [
+      [
+        "verify.py"
+      ]
+    ],
+    "stock-class-sizes-20261206": [
+      [
+        "verify.py"
+      ]
+    ],
+    "stock-tables-20261206": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "ledger_at_freeze": [],
+  "rounds": [],
+  "source_absorptions": [],
+  "source_bytes": 5615687,
+  "source_revisions": []
+}
