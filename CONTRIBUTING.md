@@ -486,9 +486,11 @@ setup ссылки на pinned EXE, обязательную полную baseli
 в upstream ledger. Для неопределённого/прерванного push — `recover --claim UUID`.
 Claim партии данных (fills, typeinfo tails, witnesses, relocation words и т. п.) владеет физическими
 байтами, а не функциями ledger: после публикации её закрывает
-`finish --claim UUID --reason ... --data-inventory DIR`, где DIR — guarded inventory (v7) именно
-remote main. Каждый вход, закреплённый в `summary.json`, обязан совпадать с blob в remote main,
-диапазоны обязаны покрывать весь файл, а каждый заявленный байт — принадлежать source data/Pascal
+`finish --claim UUID --reason ... --data-inventory DIR`. DIR создаёт
+`python tools/recovery.py data-inventory --output DIR` (вне checkout): guarded inventory v7 запускается
+в чистом checkout с HEAD == remote main, а `provenance.json` фиксирует этот commit, скрипт и sha256
+выходов. Finish требует provenance именно текущего remote main и неизменных выходов; диапазоны обязаны
+покрывать весь файл, а каждый заявленный байт — принадлежать source data/Pascal
 с evidence в каталоге эксперимента, названного в задаче claim как `(<эксперимент>)`. Чужой владелец,
 исходные байты, адрес без файла или inventory другого дерева дают отказ; resource-only claims
 по-прежнему закрываются только guarded publish или release (`tools/recovery_data_finish.py`).

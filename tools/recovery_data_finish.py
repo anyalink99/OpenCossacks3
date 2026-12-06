@@ -4,17 +4,19 @@ Data batches (fills, typeinfo tails, metadata witnesses, relocation words, liter
 bytes through source data routes, not ledger function ranges, so `finish` could only refuse them with
 proof_missing.  This module supplies the missing completion path without relaxing anything:
 
-* The evidence is a guarded source inventory directory (inventory v7 or later layout: summary.json,
-  physical-ranges.csv, owners.json).  Every input the inventory pinned in summary.json must have exactly the
-  pinned bytes in the remote main commit being finished against, and the inventory's binary must be the
-  ledger's binary.  An inventory of any other tree is refused (inventory_mismatch).
+* The evidence is a guarded source inventory directory produced by `recovery.py data-inventory`: the
+  inventory script runs in this clean checkout whose HEAD is remote main, and provenance.json records that
+  commit, the script and the sha256 of every output (the inventory also pins untracked local inputs such
+  as the binary and DCUs, and a derived ledger, so its own pins cannot be compared with Git blobs).
+  Finishing requires provenance of the remote main being finished against, unchanged outputs and the
+  ledger's binary; any other inventory is refused (inventory_mismatch).
 * The CSV must account for every file byte once, in order, and agree with summary.json's range count.
 * Every byte of every claimed VA interval must lie in physical rows whose owner is source data or installed
   Pascal whose evidence/proof source lies in the claim's experiment directory (named in the claim task as
   `(<experiment>)` and present in remote main).  Bytes owned by another experiment, retained original bytes
   and memory-only addresses all refuse (data_proof_missing) with the first offending address.
 """
-import csv,hashlib,json,re,subprocess
+import bisect,csv,hashlib,json,re,subprocess,sys
 from pathlib import Path
 
 EXPERIMENT=re.compile(r'\(([a-z0-9][a-z0-9._-]*-\d{8}[a-z0-9-]*)\)')
@@ -28,26 +30,45 @@ def experiment_of(task):
     if len(set(names))!=1:raise DataRefusal('data_experiment_unknown','Claim task must name exactly one experiment as (<name>)')
     return names[0]
 
-def blob_digests(root,base,paths):
-    """sha256 of each path's blob at base (None when absent), via one cat-file batch."""
-    query=''.join(f'{base}:{p}\n' for p in paths).encode('utf-8')
-    out=subprocess.run(['git','cat-file','--batch'],cwd=root,input=query,capture_output=True,check=True).stdout
-    result,pos={},0
-    for path in paths:
-        end=out.index(b'\n',pos);header=out[pos:end].decode('utf-8',errors='replace');pos=end+1
-        if header.endswith(' missing'):result[path]=None;continue
-        size=int(header.split()[2]);result[path]=hashlib.sha256(out[pos:pos+size]).hexdigest();pos+=size+1
-    return result
+INVENTORY='decomp/experiments/source-inventory-v7-20261205/inventory.py'
+OUTPUTS=('summary.json','physical-ranges.csv','owners.json')
+
+def file_digest(path):
+    h=hashlib.sha256()
+    with open(path,'rb')as handle:
+        for chunk in iter(lambda:handle.read(1<<20),b''):h.update(chunk)
+    return h.hexdigest()
+
+def blob_exists(root,base,path):
+    return subprocess.run(['git','cat-file','-e',f'{base}:{path}'],cwd=root,capture_output=True).returncode==0
+
+def produce(repo,output,script=INVENTORY,python=sys.executable):
+    """Run the inventory on this clean checkout of remote main and record provenance of its outputs."""
+    def state():
+        base,_=repo.fetch()
+        if repo.dirty():raise DataRefusal('dirty_worktree','Data inventory needs a clean checkout')
+        if repo.rev()!=base:raise DataRefusal('stale_base','Data inventory needs HEAD == remote main')
+        return base
+    base=state()
+    if not blob_exists(repo.root,base,script):raise DataRefusal('inventory_missing',script+' is absent from remote main')
+    output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
+    run=subprocess.run([python,script,'--output',str(output)],cwd=repo.root,capture_output=True,text=True)
+    if run.returncode:raise DataRefusal('inventory_failed',(run.stderr or run.stdout)[-2000:])
+    if state()!=base:raise DataRefusal('stale_base','Remote main moved during the inventory')
+    provenance={'schema':1,'main':base,'script':script,'outputs':{name:file_digest(output/name)for name in OUTPUTS}}
+    (output/'provenance.json').write_text(json.dumps(provenance,indent=1)+'\n',encoding='utf-8')
+    return provenance
 
 def load_inventory(root,base,binary_sha256,directory):
     directory=Path(directory)
+    try:provenance=json.loads((directory/'provenance.json').read_text(encoding='utf-8'))
+    except FileNotFoundError:raise DataRefusal('inventory_mismatch','Inventory has no provenance; produce it with recovery.py data-inventory')
+    if provenance.get('main')!=base:raise DataRefusal('inventory_mismatch',f'Inventory is not of remote main {base[:12]}')
+    if provenance.get('script')!=INVENTORY:raise DataRefusal('inventory_mismatch','Inventory was produced by another script')
+    for name in OUTPUTS:
+        if (provenance.get('outputs')or{}).get(name)!=file_digest(directory/name):raise DataRefusal('inventory_mismatch',name+' changed after the inventory')
     summary=json.loads((directory/'summary.json').read_text(encoding='utf-8'))
-    pins=summary.get('input_sha256')or{}
     if summary.get('binary_sha256')!=binary_sha256:raise DataRefusal('inventory_mismatch','Inventory binary differs from the accepted ledger binary')
-    if not pins:raise DataRefusal('inventory_mismatch','Inventory pins no inputs')
-    actual=blob_digests(root,base,sorted(pins))
-    changed=[p for p in sorted(pins)if actual[p]!=pins[p]]
-    if changed:raise DataRefusal('inventory_mismatch',f'Inventory is not of remote main {base[:12]}: {len(changed)} pinned inputs differ, first {changed[0]}')
     owners=json.loads((directory/'owners.json').read_text(encoding='utf-8'))
     rows=[];expected=0
     with open(directory/'physical-ranges.csv',encoding='utf-8',newline='')as handle:
@@ -71,7 +92,7 @@ def owner_sources(owner):
 def check_claim(row,spans,owners,experiment):
     """Every claimed byte must be physical and owned by `experiment`; returns the byte count."""
     prefix='decomp/experiments/'+experiment+'/'
-    starts=[s[0]for s in spans];import bisect
+    starts=[s[0]for s in spans]
     total=0
     for target in row['targets']:
         for lo,hi in target['ranges']:
@@ -91,7 +112,7 @@ def check_claim(row,spans,owners,experiment):
 def verify(root,base,accepted,row,directory,inventory_cache=None):
     if not row['targets']:raise DataRefusal('validation_required','Resource-only claims complete through guarded publish, or are explicitly released')
     experiment=experiment_of(row['task'])
-    if not blob_digests(root,base,[f'decomp/experiments/{experiment}/proof.json'])[f'decomp/experiments/{experiment}/proof.json']:
+    if not blob_exists(root,base,f'decomp/experiments/{experiment}/proof.json'):
         raise DataRefusal('data_proof_missing',f'{experiment}/proof.json is absent from remote main')
     key=(str(directory),base)
     if inventory_cache is not None and key in inventory_cache:spans,owners=inventory_cache[key]

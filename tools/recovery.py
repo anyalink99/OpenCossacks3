@@ -120,6 +120,7 @@ def main(argv=None):
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
         if action=='finish':parser.add_argument('--data-inventory',type=Path,help='Guarded source inventory of remote main: finish a data-batch claim by its published physical owners')
+    dataInventory=commands.add_parser('data-inventory',help='Guarded source inventory of this clean checkout of remote main, finish evidence for data claims');dataInventory.add_argument('--output',required=True,type=Path)
     run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec')
     run.add_argument('--batch',type=Path,help='Actual native cases or a manifest of VA/ranges to reserve before starting')
     run.add_argument('--maintenance',action='store_true',help='Resource-only work that does not recover native bodies')
@@ -234,6 +235,10 @@ def main(argv=None):
             result=repo.admit([args.claim],producer_targets(repo,[],args.batch))
         elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
         elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason,data_inventory=args.data_inventory)
+        elif args.action=='data-inventory':
+            from recovery_data_finish import DataRefusal,produce
+            try:result=produce(repo,args.output)
+            except DataRefusal as refusal:raise Refusal(refusal.code,str(refusal))
         elif args.action=='recover':result=repo.recover(args.claim)
         elif args.action=='publish':result=repo.publish(args.claim)
         elif args.action=='rebind':result=repo.rebind(args.claim)
