@@ -41,7 +41,7 @@ def main():
     nonce = uuid.uuid4().hex
     # The canonical builder requires the output directly in the project build directory.
     historical = project / 'build' / ('historical-' + nonce + '.exe')
-    subprocess.run([sys.executable, str(EXP / 'run-20261205-publication-17/build.py'),
+    subprocess.run([sys.executable, str(ROOT / 'tools/build_cossacks_transport.py'),
                     '--cache', str(args.cache.resolve()), '--workers', str(args.workers),
                     '--nonce', nonce, '--output', str(historical)], cwd=ROOT, check=True)
     historical = historical.replace(job / 'historical.exe')
