@@ -14,6 +14,7 @@ BASELINE = ROOT / 'decomp/experiments/validation-manifest-121/baseline.py'
 
 
 def load(path):
+    path = Path(path)
     spec = importlib.util.spec_from_file_location('_stock_tables_' + path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

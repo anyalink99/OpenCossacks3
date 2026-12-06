@@ -11,7 +11,7 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Исходники кода и описания данных покрывают **5 615 655 из 5 621 248 байт (99,900503%)** основного DRM-free EXE. До полного покрытия остаётся **5 593 байта**. [Опись и проверка прибавки за 6 декабря 2026 года](decomp/experiments/owned-field-relocations-19-20261206/inventory-delta.json) · [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
+Исходники кода и описания данных покрывают **5 615 687 из 5 621 248 байт (99,901072%)** основного DRM-free EXE. До полного покрытия остаётся **5 561 байт**. [Опись и проверка прибавки за 6 декабря 2026 года](decomp/experiments/relocation-block-layout-10-20261206/coverage.json) · [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
 
 [Открыть карту покрытия EXE](decomp/experiments/semantic-coverage-map/index.html).
 
