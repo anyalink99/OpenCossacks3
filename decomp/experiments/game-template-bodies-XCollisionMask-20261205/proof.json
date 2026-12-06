@@ -1,0 +1,245 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [
+    {
+      "binding_profile": "d7-data-refs-v1",
+      "class_name": "TXPath",
+      "compiled_va": 4268000,
+      "kind": "class_ref",
+      "native_va": 8764332,
+      "native_vmt": 8764408,
+      "native_vmt_sha256": "7d1d353d2d5f838c6a3d1482e36fd2e889c56334ffba037b5581af2c010946eb",
+      "profile_rule": "d7-data-refs-v1"
+    }
+  ],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 94,
+  "functions": [
+    {
+      "bounds": "d7-frames-bounds-v3",
+      "code": "53565784d2740883c4f0e8b90fffff8bda8bf833c089470433c0894708b201a1e01f4100e86bffffff8bf089770c897e08c747200000803fc6472a008bc7e8b9ffffff8bc784db740fe8d20fffff648f050000000083c40c8bc75f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "fd95cf277cfc8504f35acacea0c9272fb7023ee892fbcc7fd03ebb2f13696d43",
+      "compiled_va": 4268228,
+      "graph": {
+        "constructor_pops": [
+          78
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 94
+      },
+      "idr_name": "_Unit332.TXCollisionInterface.Create",
+      "indexed_bytes": 94,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        5,
+        5,
+        2,
+        3,
+        3,
+        7,
+        4,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "XCollisionMask.TXCollisionInterface.Create",
+      "name": "Create",
+      "native": "53565784d2740883c4f0e8f5a4bbff8bda8bf833c089470433c0894708b201a1acbb8500e80b1a01008bf089770c897e08c747200000803fc6472a008bc7e8cd0000008bc784db740fe80ea5bbff648f050000000083c40c8bc75f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8692806,
+          "start": 8692712
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [
+          78
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 94
+      },
+      "native_sha256": "2a07f66c6677d11f8991d8268a0ff2078e9e7a4f795556c89fcc41cdc7410e93",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268243,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 8692727,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f5a4bbff",
+          "native_target": 4212972,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4268000,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "acbb8500",
+          "native_target": 8764332,
+          "offset": 32,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268120,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b1a0100",
+          "native_target": 8764956,
+          "offset": 37,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268224,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cd000000",
+          "native_target": 8692984,
+          "offset": 63,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268316,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 8692800,
+          "offset": 72,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0ea5bbff",
+          "native_target": 4213060,
+          "offset": 74,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 94,
+      "status": "full_pascal_exact",
+      "symbol": "XCollisionMask.TXCollisionInterface.Create",
+      "va": 8692712
+    }
+  ],
+  "indexed_bytes": 94,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-XCollisionMask-20261205",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 8692984,
+      "prefix_sha256": "fbadf2e275921439684e3136adf4606bd137baac4198c74dceae4d60adaf45cd",
+      "source_credit": 0,
+      "symbol": "XCollisionMask.TXCollisionInterface.dep_0084A4F8"
+    },
+    {
+      "body_installed": false,
+      "native_va": 8764956,
+      "prefix_sha256": "71b073a6654d8e16e3b65b7771a7896f0de2738059e11819726e45fb1f8b91e0",
+      "source_credit": 0,
+      "symbol": "XPath.TXPath.Create"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "System.@AfterConstruction": 4213060,
+    "System.@ClassCreate": 4212972
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-XCollisionMask-20261205/GameTemplateBodiesXCollisionMask.dpr": "16c65fcb6629d95100e4ee12002eb92186732d0d11f3e4bc730d16c97087ce06",
+    "pascal-game-template-bodies-XCollisionMask-20261205/OSWPersistentClasses.pas": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a",
+    "pascal-game-template-bodies-XCollisionMask-20261205/XCollisionMask.pas": "a2494e73b8add8de392c3e0171cdf1f4c945f45cba3ca19860bd3b1a2b607140",
+    "pascal-game-template-bodies-XCollisionMask-20261205/XPath.pas": "dda959e2f71fe71d27175f99287b762c346597e7dda804fd89ca88d7050555a5"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}

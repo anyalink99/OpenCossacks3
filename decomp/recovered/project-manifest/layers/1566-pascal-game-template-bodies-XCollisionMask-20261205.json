@@ -1,0 +1,198 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXCollisionMask.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "2a07f66c6677d11f8991d8268a0ff2078e9e7a4f795556c89fcc41cdc7410e93",
+      "file_offset": 4495336,
+      "indexed_bytes": 94,
+      "instructions": 34,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fd95cf277cfc8504f35acacea0c9272fb7023ee892fbcc7fd03ebb2f13696d43",
+        "compiled_va": 4268228,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3,
+          2,
+          5,
+          5,
+          2,
+          3,
+          3,
+          7,
+          4,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2a07f66c6677d11f8991d8268a0ff2078e9e7a4f795556c89fcc41cdc7410e93",
+        "native_va": 8692712,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268243,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8692727,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206732,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f5a4bbff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268000,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "acbb8500",
+            "native_target": 8764332,
+            "offset": 32,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268120,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b1a0100",
+            "native_target": 8764956,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268224,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cd000000",
+            "native_target": 8692984,
+            "offset": 63,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268316,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 8692800,
+            "offset": 72,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206820,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0ea5bbff",
+            "native_target": 4213060,
+            "offset": 74,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 94
+      },
+      "map_symbol": "XCollisionMask.TXCollisionInterface.Create",
+      "name": "Create",
+      "size": 94,
+      "unit": "XCollisionMask",
+      "va": 8692712
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XCollisionMask-20261205",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXCollisionMask.dll",
+  "source_directory": "pascal-game-template-bodies-XCollisionMask-20261205",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-81-20261123",
+        "va": 8692712
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XCollisionMask-20261205/GameTemplateBodiesXCollisionMask.dpr",
+      "sha256": "16c65fcb6629d95100e4ee12002eb92186732d0d11f3e4bc730d16c97087ce06"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCollisionMask-20261205/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCollisionMask-20261205/XCollisionMask.pas",
+      "sha256": "a2494e73b8add8de392c3e0171cdf1f4c945f45cba3ca19860bd3b1a2b607140"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCollisionMask-20261205/XPath.pas",
+      "sha256": "dda959e2f71fe71d27175f99287b762c346597e7dda804fd89ca88d7050555a5"
+    }
+  ]
+}
