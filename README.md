@@ -59,10 +59,10 @@ Source-edit и engine runtime нового этапа pending; ограниче�
 ```powershell
 python tools/recovery.py setup
 python tools/recovery.py doctor
-& .\.local\recovery-venv\Scripts\python.exe tools/recovery_data.py
+& .\.local\recovery-venv\Scripts\python.exe tools/build_cossacks.py
 ```
 
-Команда печатает путь к полному EXE; [данные из Pascal и поддерживаемая правка](decomp/recovered/SOURCE_DATA.md).
+Команда печатает путь к полному DRM-free EXE. [Таблицы Delphi и проверка сборки](decomp/experiments/stock-tables-20261206/README.md) · [Другие данные из Pascal и поддерживаемые правки](decomp/recovered/SOURCE_DATA.md).
 Для новой работы используйте `sync → claim → run → validate → publish`
 по [инструкции участника](CONTRIBUTING.md); текущие назначения —
 `python tools/recovery.py status`.

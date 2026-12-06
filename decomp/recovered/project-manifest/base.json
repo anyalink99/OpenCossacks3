@@ -820,7 +820,7 @@
       "reassembled_bytes": 51183,
       "reassembled_instructions": 18840,
       "size": 65537,
-      "source": "typed_constant_strings_01/chunk_00401000.asm",
+      "source": "stock_class_sizes_01/chunk_00401000.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -7641,7 +7641,7 @@
           "type": "PAnsiChar"
         }
       ],
-      "source_sha256": "226cf69f1a564cafb46809091eacc79c73f75cd9d6596af203f503d6a2fe55e2",
+      "source_sha256": "0efa9205870dba8b53d4df587cdf67806e4089477f1ea00c68671048500b923c",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
@@ -8017,7 +8017,7 @@
       "reassembled_bytes": 38419,
       "reassembled_instructions": 12993,
       "size": 65537,
-      "source": "compiled_pool_pointers_2_32/chunk_00411001.asm",
+      "source": "stock_class_sizes_01/chunk_00411001.asm",
       "source_alignment_fill": [
         {
           "fill": "code",
@@ -10702,7 +10702,7 @@
           "type": "AnsiString"
         }
       ],
-      "source_sha256": "b7ea0ad1c83b6ef2ccf8468da81ad8f953bb9eca5c1fc55b8086754d56dd593e",
+      "source_sha256": "177f29bee2c2f2a5bf664cd2a7acfbc33405f7b321b091c96e3ca8fe2f6942cc",
       "source_strings": [
         {
           "offset": 2891,
@@ -327831,6 +327831,32 @@
       "source": "data_alignment_fill_04/008fa2e9.asm",
       "source_sha256": "b775fc60b05bc249ec7377834a9495a0e0e2898ca2f6b9bb59d5985de6d80ef1",
       "va": 9413353
+    },
+    {
+      "baseline_sha256": "62134bf03d5decc306547d2ed2544ca49cc4e082de8d271ce0908bda2f92b801",
+      "fallbacks": [],
+      "file_offset": 5186032,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "stock-table-data/CRangeToType.asm",
+      "source_sha256": "17107d474167287ec1e78e09acaca503c43d40c69649ac9ddb5536576d30aaea",
+      "va": 9383920
+    },
+    {
+      "baseline_sha256": "4fd57649e6f4de3d93325e8d53b5fef3b8adb4e79e6320ca0680e237391bab1d",
+      "fallbacks": [],
+      "file_offset": 5190020,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "stock-table-data/ModeMap.asm",
+      "source_sha256": "89fd70c4df82bd24fe74636c02047d7f0e9147c8a19dc1af5cde1f44fdde54fa",
+      "va": 9387908
     }
   ],
   "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",

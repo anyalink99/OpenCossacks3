@@ -53,6 +53,28 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    stock_sizes = 'stock-class-sizes-20261206'
+    if any(r['source'].startswith('stock_class_sizes_01/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(stock_sizes, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current['chunks'] == manifest['chunks'], 'Different installed stock class size chunks')
+                return previous.owners(reader, dict(current, chunks=prior['chunks']), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield stock_sizes, adapter
+        return
+    stock_tables = 'stock-tables-20261206'
+    if any(r['source'].startswith('stock-table-data/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(stock_tables, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current['chunks'] == manifest['chunks'], 'Different installed stock table chunks')
+                return previous.owners(reader, dict(current, chunks=prior['chunks']), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield stock_tables, adapter
+        return
     class_witness_28_20261205 = 'class-metadata-witness-28-20261205'
     if any(r['source'].startswith('class_metadata_witness_31y/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_28_20261205, read)

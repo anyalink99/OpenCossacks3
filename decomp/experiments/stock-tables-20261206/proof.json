@@ -1,0 +1,77 @@
+{
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "declaration_probe_sha256": "08998b303d1f033d6607554afa734016aba3f58b92f603e094f8c0c50de34f06",
+  "physical_bytes": 16,
+  "inputs": {
+    "decomp/reference/delphi7/Source/Rtl/Sys/Variants.pas": "7c7a75e872267ee7b120c6595fd102136fe0c20bc231797988e83c56bea0243c",
+    "decomp/reference/delphi7/Source/Vcl/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/experiments/stock-tables-20261206/producer.py": "72a1566583495bdb4e128838db25231413affc78fa5e500085d7fcfb682d3183",
+    "decomp/experiments/stock-tables-20261206/verify.py": "56ac6d980f376a959897cdd3270523266124e12de13e5d0c1cf6b1b545ad3ade",
+    "decomp/experiments/stock-tables-20261206/physical.py": "a189a7af4e4fc6b19d8a27d18cc661fda97202a95ac217df8333198e1bc79c5c",
+    "decomp/experiments/stock-tables-20261206/cases.json": "c894a07d8bb253fa090ab137304368133987e53c22f0a021b366f4a87e3b6231"
+  },
+  "tables": [
+    {
+      "symbol": "CRangeToType",
+      "compiled_va": 4210864,
+      "compiled_size": 18,
+      "va": 9383920,
+      "file_offset": 5186032,
+      "reader": "variants.@VarFromInt_0041DFD0",
+      "relocation": 4317175,
+      "installed_bytes": "03000a0002001000",
+      "source": "decomp/reference/delphi7/Source/Rtl/Sys/Variants.pas",
+      "chunk": {
+        "source": "stock-table-data/CRangeToType.asm",
+        "va": 9383920,
+        "file_offset": 5186032,
+        "size": 8,
+        "baseline_sha256": "62134bf03d5decc306547d2ed2544ca49cc4e082de8d271ce0908bda2f92b801",
+        "source_sha256": "17107d474167287ec1e78e09acaca503c43d40c69649ac9ddb5536576d30aaea",
+        "fallbacks": [],
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0
+      }
+    },
+    {
+      "symbol": "ModeMap",
+      "compiled_va": 4210884,
+      "compiled_size": 8,
+      "va": 9387908,
+      "file_offset": 5190020,
+      "reader": "Controls.SetImeMode_00496FC8",
+      "relocation": 4812921,
+      "installed_bytes": "000809030b090109",
+      "source": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+      "chunk": {
+        "source": "stock-table-data/ModeMap.asm",
+        "va": 9387908,
+        "file_offset": 5190020,
+        "size": 8,
+        "baseline_sha256": "4fd57649e6f4de3d93325e8d53b5fef3b8adb4e79e6320ca0680e237391bab1d",
+        "source_sha256": "89fd70c4df82bd24fe74636c02047d7f0e9147c8a19dc1af5cde1f44fdde54fa",
+        "fallbacks": [],
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0
+      }
+    }
+  ],
+  "poisoned_replay_exact": true,
+  "declaration_edit_changes": [
+    [
+      0,
+      0,
+      18
+    ],
+    [
+      1,
+      1,
+      9
+    ]
+  ]
+}
