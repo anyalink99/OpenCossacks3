@@ -72083,6 +72083,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill32_proof": "linker-alignment-fill-32-20261204",
       "alignment_fill3_proof": "linker-alignment-fill-3-20261125",
+      "alignment_fill43_proof": "linker-alignment-fill-43-20261206",
       "alignment_fill4_proof": "linker-alignment-fill-4-20261126",
       "alignment_fill5_proof": "linker-alignment-fill-5-20261126",
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
@@ -73117,6 +73118,13 @@
           "offset": 13730,
           "prev": "struct",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 13765,
+          "prev": "string",
+          "size": 3
         },
         {
           "fill": "code",
