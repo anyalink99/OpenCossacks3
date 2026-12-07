@@ -1,0 +1,196 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 64,
+  "functions": [
+    {
+      "bounds": "d7-frames-bounds-v3",
+      "code": "535684d2740883c4f0e80a05ffff8bda8bf0c646180133d28bc6e8e5faffffc74614100000008bc684db740fe83f05ffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "fac127cf5d994cf96a4ffd93e5e9a3a5734fd3f33164e915d93796a460f34b92",
+      "compiled_va": 4270964,
+      "graph": {
+        "constructor_pops": [
+          49
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 64
+      },
+      "idr_name": "OSWPersistentClasses.TPersistentObjectList.Create",
+      "indexed_bytes": 64,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        4,
+        2,
+        2,
+        5,
+        7,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "OSWPersistentClasses.TPersistentObjectList.Create",
+      "name": "Create",
+      "native": "535684d2740883c4f0e8d26bb6ff8bda8bf0c646180133d28bc6e811faffffc74614100000008bc684db740fe8076cb6ff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 9035084,
+          "start": 9035020
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [
+          49
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 64
+      },
+      "native_sha256": "a0e4df812c7ffe2164bfcef4835adb4664d7d5ac7b691a40ad547c54e7db473e",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4270978,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 9035034,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d26bb6ff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4269688,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11faffff",
+          "native_target": 9033532,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4271023,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 9035079,
+          "offset": 43,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "076cb6ff",
+          "native_target": 4213060,
+          "offset": 45,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 64,
+      "status": "full_pascal_exact",
+      "symbol": "OSWPersistentClasses.TPersistentObjectList.Create",
+      "va": 9035020
+    }
+  ],
+  "indexed_bytes": 64,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-OSWPersistentClasses-20261207",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 4993788,
+      "prefix_sha256": "b8529323056210be77a9e16fbe48e957b09533d58a6a1bdc693aaf5e827aa562",
+      "source_credit": 0,
+      "symbol": "OSWApplicationFileIO.dep_004C32FC"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9033532,
+      "prefix_sha256": "4ae98c4efe40068ac8b061381b8e1a95077b835a949475c87415b4b7856838c4",
+      "source_credit": 0,
+      "symbol": "OSWPersistentClasses.TPersistentObject.Create"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "System.@AfterConstruction": 4213060,
+    "System.@ClassCreate": 4212972
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-OSWPersistentClasses-20261207/GameTemplateBodiesOSWPersistentClasses.dpr": "3c93873430d78ded5f670859902a404c7d8d6de4d4e8fb1fad308709c9861dfa",
+    "pascal-game-template-bodies-OSWPersistentClasses-20261207/OSWApplicationFileIO.pas": "918df4c99e2a9fc26043bc5643e90212b189ce3c4e61f9e49ebfe73c75bb3f5d",
+    "pascal-game-template-bodies-OSWPersistentClasses-20261207/OSWPersistentClasses.pas": "b0bcf81bbd116c075d068c44d130335da8671ae543a082d2f8c2f884d76b1dd3"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
