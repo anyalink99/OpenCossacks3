@@ -5,10 +5,11 @@ No byte credit. The three accepted rows of library-glscene-renderpoint-arrays-20
 of the borrowed view TRenderPointView (a 164-byte gap array for the inherited fields), move into one revision layer
 whose unit is the real OSWScene, as methods of TOSWRenderPoint (see [the unit README](../../recovered/pascal-game-template-bodies-OSWSceneRenderPoint-20261207/README.md)).
 The library layer keeps no row (fully retired, owner decision Q-ANONI3). The builder is the OSWVFO BuildList
-revision's with the names changed; verify.py is that revision's with COUNT/BYTES 7/791. The scene buffer's four
-matrix-stack routines (PushModelViewMatrix 0x4D1950, 91 B, glscene-lifecycle-svn-2004-06-30-GLScene; PopModelViewMatrix
-0x4D19AC, 74 B, fast-script-98ae; PushProjectionMatrix 0x4D19F8, 91 B, round 136; PopProjectionMatrix 0x4D1A54, 74 B,
-round 142) move in as methods of TOSWSceneBuffer (one row each retired from those layers, none emptied). The bodies' text is the
+revision's with the names changed; verify.py is that revision's with COUNT/BYTES 6/700. The scene buffer's three
+matrix-stack routines (PopModelViewMatrix 0x4D19AC, 74 B, fast-script-98ae; PushProjectionMatrix 0x4D19F8, 91 B, round 136; PopProjectionMatrix 0x4D1A54, 74 B,
+round 142) move in as methods of TOSWSceneBuffer (one row each retired from those layers, none emptied).
+PushModelViewMatrix (0x4D1950) stays in glscene-lifecycle-svn-2004-06-30-GLScene: its original proof is
+glscene-lifecycle-20261025/pass06/report.json, which record v7 cannot join (no single original proof). The bodies' text is the
 library layer's (GLScene 2004's TGLRenderPoint routines) with the class renamed.
 
 Purpose: the render point's FCallBacks / FFreeCallBacks are OSWScene's anonymous `.18`/`.19` (native records

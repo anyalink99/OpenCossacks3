@@ -3,8 +3,7 @@ unit OSWScene;
 { Source revision of the three callback-array routines of the render point (library-glscene-renderpoint-arrays-20261121:
   RegisterCallBack 0x4CEF34, UnRegisterCallBack 0x4CEFB0, Clear 0x4CF0AC, compiled there as methods of the borrowed
   view TRenderPointView with a 164-byte gap for the inherited fields) as methods of TOSWRenderPoint, and of the scene
-  buffer's four matrix-stack routines (PushModelViewMatrix 0x4D1950, glscene-lifecycle-svn-2004-06-30-GLScene;
-  PopModelViewMatrix 0x4D19AC, fast-script-98ae; PushProjectionMatrix 0x4D19F8, game-template-bodies-136-20261123;
+  buffer's three matrix-stack routines (PopModelViewMatrix 0x4D19AC, fast-script-98ae; PushProjectionMatrix 0x4D19F8, game-template-bodies-136-20261123;
   PopProjectionMatrix 0x4D1A54, game-template-bodies-142-20261123) as methods of TOSWSceneBuffer, in the real unit
   OSWScene (RTTI unit name; the OSW fork of GLScene's GLScene unit), with the unit's classes in their native order.
 
@@ -246,7 +245,6 @@ type
     FModelViewMatrixStack: array of TMatrix;          { A8 }
     FProjectionMatrixStack: array of TMatrix;         { AC }
   public
-    procedure PushModelViewMatrix(const newMatrix: TMatrix);
     procedure PopModelViewMatrix;
     procedure PushProjectionMatrix(const newMatrix: TMatrix);
     procedure PopProjectionMatrix;
@@ -342,18 +340,6 @@ begin
       FFreeCallBacks[High(FCallBacks)](Self);
       SetLength(FCallBacks, Length(FCallBacks)-1);
    end;
-end;
-
-// PushModelViewMatrix (0x4D1950, glscene-lifecycle)
-//
-procedure TOSWSceneBuffer.PushModelViewMatrix(const newMatrix : TMatrix);
-var
-   n : Integer;
-begin
-   n:=Length(FModelViewMatrixStack);
-   SetLength(FModelViewMatrixStack, n+1);
-   FModelViewMatrixStack[n]:=FModelViewMatrix;
-   FModelViewMatrix:=newMatrix;
 end;
 
 // PopModelViewMatrix (0x4D19AC, fast-script-98ae)

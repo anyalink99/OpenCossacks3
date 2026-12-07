@@ -3,9 +3,11 @@
 `OSWScene.pas` declares the native unit's classes in their VMT order (the 23 classes all builds of the fork link with
 TypeInfo, and EOpenGLError) and implements the three accepted routines of library-glscene-renderpoint-arrays-20261121
 as `TOSWRenderPoint.RegisterCallBack/UnRegisterCallBack/Clear` (0x4CEF34, 0x4CEFB0, 0x4CF0AC; 461 B), and the scene
-buffer's matrix stacks as `TOSWSceneBuffer.PushModelViewMatrix/PopModelViewMatrix/PushProjectionMatrix/
-PopProjectionMatrix` (0x4D1950 of glscene-lifecycle-svn-2004-06-30-GLScene, 0x4D19AC of fast-script-98ae, 0x4D19F8 of
-round 136, 0x4D1A54 of round 142; 330 B; GLScene 2004 text). Together 7 bodies / 791 B. Evidence for
+buffer's matrix stacks as `TOSWSceneBuffer.PopModelViewMatrix/PushProjectionMatrix/PopProjectionMatrix` (0x4D19AC
+of fast-script-98ae, 0x4D19F8 of round 136, 0x4D1A54 of round 142; 239 B; GLScene 2004 text). Together 6 bodies /
+700 B. PushModelViewMatrix (0x4D1950, glscene-lifecycle-svn-2004-06-30-GLScene) stays in its layer: its only original
+proof is the pass06 report.json, which the source-revision record (v7) cannot join; moving it needs a record tool
+that accepts that proof shape. Evidence for
 every declaration is in the unit header.
 
 * TOSWBaseSceneObject, TOSWCustomSceneObject, TOSWImmaterialSceneObject, TOSWSceneObject and the behaviour/effect
@@ -31,6 +33,6 @@ Companion units: OSWCollection, OSWMisc, OSWVectorTypes, OSWPersistentClasses (W
 OSWTexture, OSWGeometry, OSWState (XDecal revision, unchanged; TRenderContextInfo is the parameter type of
 TDirectRenderEvent only). Eliminated dependency: the view TRenderPointView and its gap array. Remaining: the unit's
 other routines stay with their layers; TOSWSceneBuffer's fields after +AC are not declared.
-Eliminated dependency (bodies 4-7): the
+Eliminated dependency (bodies 4-6): the
 borrowed views of rounds 136/142 (GB004D19F8/GB004D1A54) and the old GLScene/fast-script classes for these rows.
 Behavior and source-edit tests: pending.

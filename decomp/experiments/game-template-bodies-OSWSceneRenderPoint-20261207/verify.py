@@ -8,7 +8,7 @@ from pathlib import Path
 import build
 from address_link import sha
 EXP, D, ROOT, ENC = build.EXP, build.D, build.ROOT, build.ENC
-COUNT, BYTES = 7, 791
+COUNT, BYTES = 6, 700
 REVISES = {(x['revises'], x['va']) for x in build.read('selection.json')}  # source revision v1
 PROOF = 'decomp/experiments/game-template-bodies-OSWSceneRenderPoint-20261207/proof.json'
 
