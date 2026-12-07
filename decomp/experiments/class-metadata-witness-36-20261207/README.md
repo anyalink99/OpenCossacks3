@@ -28,8 +28,8 @@ A never-accessed field span may be declared with the simplest unmanaged fields o
   accesses any byte of it (`layout_accesses`: any base register but esp / ebp, any width, any displacement in
   [offset, offset + size)) - the same scan as the V5 layout-only kind.
 
-Negative tests (tests.py, prefix `36:`), each refused: a filler over an accessed span (TOSWTexture.FTexWidth); a
-filler of a managed type (String); a filler of an inconsistent size (Integer of 2 bytes); a Word on an aligned dword
+Negative tests (tests.py, prefix `36:`), each refused by the filler rule itself: a filler over an accessed span (TOSWTexture.FTexWidth); a
+filler of a managed type (String); a filler of an inconsistent size (Integer of 2 bytes at TOSWTexture +$60, a Word filler after it so that no hole hides the refusal); a Word on an aligned dword (same place)
 (not the simplest field); another name; another comment. Scope limit: accesses from other classes' routines (V4) or
 other units are not scanned by the gate; a declaration script must still type such fields from those accesses
 (owner: "fields reached only by OSWScene render routines are accesses").

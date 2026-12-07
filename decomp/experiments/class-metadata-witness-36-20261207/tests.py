@@ -1198,9 +1198,9 @@ def _filler36(cls, fname, typ='Integer', size=4, name=None, comment=None, pad=Fa
 
 refuses('36: a filler over an accessed span (TOSWTexture.FTexWidth)', _filler36('TOSWTexture', 'FTexWidth'))
 refuses('36: a filler of a managed type (String)', _filler36('TOSWTexture', 'FTexWidth', typ='String'))
-refuses('36: a filler of an inconsistent size (Integer of 2 bytes)', _filler36('TOSWTexture', 'FTexWidth', size=2, pad=True))
+refuses('36: a filler of an inconsistent size (Integer of 2 bytes)', _filler36('TOSWTexture', 'FTexHeight', size=2, pad=True))
 refuses('36: a filler that is not the simplest field (Word on an aligned dword)',
-        _filler36('TOSWTexture', 'FTexWidth', typ='Word', size=2, pad=True))
+        _filler36('TOSWTexture', 'FTexHeight', typ='Word', size=2, pad=True))
 refuses('36: a filler with another name', _filler36('TOSWTexture', 'FTexWidth', name='FWidth'))
 refuses('36: a filler without the owner comment', _filler36('TOSWTexture', 'FTexWidth', comment='unused'))
 for name, ok, why in results:
