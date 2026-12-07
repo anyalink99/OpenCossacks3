@@ -1,0 +1,24 @@
+{
+ "tkEnumeration.TBorderStyle": {
+  "declaration": "TBorderStyle = bsNone..bsSingle;",
+  "unit": "Forms",
+  "source": "decomp/recovered/pascal-vcl-142/Forms.pas",
+  "layer": "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json",
+  "probe": "witness/SubrangeWitnessForms.dpr",
+  "ordinal_type": "otUByte",
+  "minimum": 0,
+  "maximum": 1,
+  "base_type": "tkEnumeration.TFormBorderStyle"
+ },
+ "tkEnumeration.TMenuAutoFlag": {
+  "declaration": "TMenuAutoFlag = maAutomatic..maManual;",
+  "unit": "Menus",
+  "source": "decomp/recovered/pascal-fast-vcl-117/Menus.pas",
+  "layer": "decomp/recovered/project-manifest/layers/0194-pascal-fast-vcl-117.json",
+  "probe": "witness/SubrangeWitnessMenus.dpr",
+  "ordinal_type": "otUByte",
+  "minimum": 0,
+  "maximum": 1,
+  "base_type": "tkEnumeration.TMenuItemAutoFlag"
+ }
+}
