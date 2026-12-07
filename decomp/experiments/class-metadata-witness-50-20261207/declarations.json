@@ -49338,7 +49338,7 @@
      ]
     },
     {
-     "name": "FData1",
+     "name": "FFirstValue",
      "offset": 20,
      "size": 4,
      "type": "Pointer",
@@ -49356,7 +49356,7 @@
      ]
     },
     {
-     "name": "FData2",
+     "name": "FSecondValue",
      "offset": 24,
      "size": 4,
      "type": "Pointer",
@@ -50059,7 +50059,7 @@
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/WinMain.pas": "12b930ba624e886b2d97ebf41c40c610da8b188577ed0b5322948d09c7239d1b",
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/XAnimation.pas": "c88400210cfc2977921abaf12c1c97272c2669975861d01f6ae997dc5ee5d29d",
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/XBaseActor.pas": "f2b111387517f31ead36b13459cab5bf09ff3e5732654c662bf8ca2abeaaa732",
-  "decomp/experiments/class-metadata-witness-50-20261207/declarations/XBehaviours.pas": "36cbb33564c9b37917598e07462f31291e14f2c59f9d67edae3de230c2b2f71d",
+  "decomp/experiments/class-metadata-witness-50-20261207/declarations/XBehaviours.pas": "bdae8e88cff5060528be3c585d67047869f8fcaf64945628ad355f3f02e1e94c",
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/XCastleCollection.pas": "30714f7f75695cc0f1f581a5a4d4f34fa2c9a1059342b4443dbaadd4c17acf5f",
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/XCastleGenerator.pas": "31facc76620422d45f1e189ae8adac3e8bac1c626b67c35193a143e339fc94aa",
   "decomp/experiments/class-metadata-witness-50-20261207/declarations/XCastleScheme.pas": "40870a06b8a25e379fbeeed59250903e7b680e005a028e10739c1e642189f9d5",
@@ -50261,26 +50261,6 @@
    "layer": "pascal-game-template-bodies-OSWImposter-20261204",
    "pin": "decomp/recovered/project-manifest/layers/1524-pascal-game-template-bodies-OSWImposter-20261204.json",
    "note": "thirty-first route (L1, Q-META17-2): TOSWStaticImposterBuilderCoronas (unit OSWImposter; InstanceSize and its class TypeInfo cells; META18 unit, left out of the twenty-fifth route, META18 finished)"
-  },
-  {
-   "layer": "pascal-game-template-bodies-XDMScriptTypes-20261207",
-   "pin": "decomp/recovered/project-manifest/layers/1577-pascal-game-template-bodies-XDMScriptTypes-20261207.json",
-   "note": "fiftieth route (L1, Q-META17-2; CLS17): TDSTypeBase, TDSLabel, TDSFunction, TDSTypeCompileBase (unit dsBase), TDSUnit (dsUnit), TDSManager (dsManager), TXDMScript (XDMScript): layouts of the accepted revision"
-  },
-  {
-   "layer": "pascal-game-template-bodies-XDMScript-20261204",
-   "pin": "decomp/recovered/project-manifest/layers/1520-pascal-game-template-bodies-XDMScript-20261204.json",
-   "note": "fiftieth route (L1, Q-META17-2; CLS17): TDSTypeArray (unit dsTypeArray): layout of the accepted revision (its other units are the same declarations as the XDMScriptTypes revision's)"
-  },
-  {
-   "layer": "pascal-game-template-bodies-dsCompiler-20261202",
-   "pin": "decomp/recovered/project-manifest/layers/1457-pascal-game-template-bodies-dsCompiler-20261202.json",
-   "note": "fiftieth route (L1, Q-META17-2; CLS17): TDSCompileProgInfo, TDSCompilerFuncCall, TDSVarsList (unit dsCompiler): layouts of the accepted revision"
-  },
-  {
-   "layer": "pascal-game-template-bodies-XPlayer-20261205",
-   "pin": "decomp/recovered/project-manifest/layers/1562-pascal-game-template-bodies-XPlayer-20261205.json",
-   "note": "fiftieth route (L1, Q-META17-2; CLS17): TXProgressSection, TXProgressPartition (unit XPlayer): layouts of the accepted revision"
   },
   {
    "layer": "pascal-game-template-bodies-x64_InstrStream-20261206",

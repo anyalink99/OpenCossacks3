@@ -296,8 +296,8 @@ type
     FSelector6: Byte;                            { 09 }
     FName: String;                               { 0C }
     FIndex: Integer;                             { 10 }
-    FData1: Pointer;                             { 14 }
-    FData2: Pointer;                             { 18 }
+    FFirstValue: Pointer;                        { 14 }
+    FSecondValue: Pointer;                       { 18 }
     FEnabled: Boolean;                           { 1C }
     FValue: String;                              { 20 }
     FParentList: TXCondBehavList;                { 24 }

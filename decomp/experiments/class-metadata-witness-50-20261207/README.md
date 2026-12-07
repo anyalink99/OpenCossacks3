@@ -9,11 +9,7 @@ filler kind of CORE14's thirty-sixth route via `rule50_filler*.py.txt`, `tests50
 
 ## Accepted layers (L1, Q-META17-2; same rule as the twenty-third route)
 
-The route lists five more game template-bodies layers whose real units declare complete class layouts:
-`pascal-game-template-bodies-XDMScriptTypes-20261207` (dsBase TDSTypeBase / TDSLabel / TDSFunction /
-TDSTypeCompileBase, dsUnit TDSUnit, dsManager TDSManager, XDMScript TXDMScript), `...-XDMScript-20261204`
-(dsTypeArray TDSTypeArray), `...-dsCompiler-20261202` (TDSCompileProgInfo, TDSCompilerFuncCall, TDSVarsList),
-`...-XPlayer-20261205` (TXProgressSection, TXProgressPartition), `...-x64_InstrStream-20261206` (TX64_InstrStream).
+The route lists one more game template-bodies layer: `pascal-game-template-bodies-x64_InstrStream-20261206` (TX64_InstrStream: InstanceSize and its InitTable, 20 B). Measured and not listed: XDMScriptTypes / XDMScript (TDSTypeBase has the placeholder-shaped name FValue28, so the dsBase chain is not natural; TDSUnit / TDSManager are forks by their segment unit), dsCompiler-20261202 (F4 / F8 / FC names), XPlayer-20261205 (F1C). A source revision of those layers with role names would unblock them.
 Member-less type stubs of these layers are not witnesses (tenth route).
 
 ## Declarations (own fields typed from installed code; descriptive names unless stated)
@@ -30,7 +26,7 @@ Member-less type stubs of these layers are not witnesses (tenth route).
 
 * Filler (owner decision 2026-12-07 (a)): none in this route.
 * Untyped `Pointer` fields (precedent TXCollisionMeshProperty): TXStateMachineArgs FFirst / FLast,
-  TXCondBehavNode FData1 / FData2, TDSCompiler FResult.
+  TXCondBehavNode FFirstValue / FSecondValue, TDSCompiler FResult.
 * Descriptive names: all own fields except TXConditionMachineBehaviour's three literal-named fields.
 
 SELECTION
