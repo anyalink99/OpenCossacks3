@@ -1,6 +1,7 @@
 """Thirty-eighth route (class-metadata-witness-38-20261207): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_38a/, measurement variables CW38_*. Every gate, rule and test of the thirty-seventh route is
-kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations.
+kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations and extends the indexed element items
+(scalar / declared class element types; Self after a constructor prologue with System.@ClassCreate).
 
 Thirty-seventh route (class-metadata-witness-37-20261207): a versioned copy of the thirty-sixth route (class-metadata-witness-36-20261207),
 chunk prefix class_metadata_witness_37a/, measurement variables CW37_*. Every gate, rule and test of the thirty-sixth route is

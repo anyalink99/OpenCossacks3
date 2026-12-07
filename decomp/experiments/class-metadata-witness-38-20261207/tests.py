@@ -1,6 +1,7 @@
 """Thirty-eighth route (class-metadata-witness-38-20261207): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_38a/, measurement variables CW38_*. Every gate, rule and test of the thirty-seventh route is
-kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations.
+kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations and extends the indexed element items
+(scalar / declared class element types; Self after a constructor prologue with System.@ClassCreate).
 
 Thirty-seventh route (class-metadata-witness-37-20261207): a versioned copy of the thirty-sixth route (class-metadata-witness-36-20261207),
 chunk prefix class_metadata_witness_37a/, measurement variables CW37_*. Every gate, rule and test of the thirty-sixth route is
@@ -1257,6 +1258,49 @@ def _plain37(c):
 
 
 refuses('37: an indexed access cited as a plain code item', mutated('TOSWParticleFXRenderer', _plain37))
+# thirty-eighth route (extension of Q-CORE14-3 / Q-CORE14-1, CORE14 2026-12-08): scalar / class element types and
+# Self after a constructor prologue with System.@ClassCreate
+_c38 = next(c for c in decl['classes'] if c['cls'] == 'TXColorTable')
+_f38 = next(x for x in _c38['fields'] if x['name'] == 'FItems')
+_i38 = _f38['code'][0]
+
+
+def _ix38(f=None, item=None, rd=read):
+    it = item or _i38
+    return E.indexed_element38(native, _md37, decl, rd, _c38, f or _f38, it, _acc37.get(int(it['routine'], 16), ()))
+
+
+def _no38(**kw):
+    def run():
+        why = _ix38(**kw)
+        if why:
+            raise ValueError(why)
+    return run
+
+
+results.append(('38: TXColorTable.FItems (constructor, class element type) is accepted', _ix38() is None, ''))
+results.append(('38: the route-37 FRegions items stay accepted by indexed_element38',
+                all(E.indexed_element38(native, _md37, decl, read, _c37, _f37, i,
+                                        _acc37.get(int(i['routine'], 16), ())) is None for i in _i37), ''))
+refuses('38: a class element type the group does not declare',
+        _no38(f=dict(_f38, element_type='TXColorTableItemX', type='array[0..23] of TXColorTableItemX')))
+refuses('38: a scalar element type of another width (Word)',
+        _no38(f=dict(_f38, element_type='Word', type='array[0..47] of Word', element_size=2)))
+
+
+def _other_call38():
+    data = bytearray(native.data)
+    o = native.off(0x585A82)  # call System.@ClassCreate in TXColorTable's constructor prologue
+    assert data[o] == 0xE8
+    rel = int.from_bytes(data[o + 1:o + 5], 'little', signed=True) + 0x10  # now calls 0x4048FC
+    data[o + 1:o + 5] = rel.to_bytes(4, 'little', signed=True)
+    image = W.Image(bytes(data))
+    why = E.indexed_element38(image, _md37, decl, read, _c38, _f38, _i38, _acc37.get(int(_i38['routine'], 16), ()))
+    if why:
+        raise ValueError(why)
+
+
+refuses('38: a constructor prologue that calls another routine than System.@ClassCreate', _other_call38)
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))
