@@ -1208,6 +1208,49 @@ refuses('36: a filler that is not the simplest field (Word on an aligned dword)'
         _filler36('TOSWTexture', 'FTexHeight', typ='Word', size=2, pad=True))
 refuses('36: a filler with another name', _filler36('TOSWTexture', 'FTexWidth', name='FWidth'))
 refuses('36: a filler without the owner comment', _filler36('TOSWTexture', 'FTexWidth', comment='unused'))
+# thirty-seventh route (Q-CORE14-3, COORDINATOR 2026-12-07): indexed element accesses of an array field
+import capstone as _cs37  # noqa: E402
+_md37 = _cs37.Cs(_cs37.CS_ARCH_X86, _cs37.CS_MODE_32)
+_md37.detail = True
+_acc37 = E.ledger(read)
+_c37 = next(c for c in decl['classes'] if c['cls'] == 'TOSWParticleFXRenderer')
+_f37 = next(x for x in _c37['fields'] if x['name'] == 'FRegions')
+_i37 = [i for i in _f37['code'] if i.get('kind') == 'indexed element']
+_bl37 = dict(_i37[0], va='00889CBD', routine='008895B8', insn='mov dword ptr [edx + eax*8 + 0xbd], ecx')
+
+
+def _ix37(f=None, item=None, rd=read):
+    it = item or _i37[0]
+    return E.indexed_element(native, _md37, decl, rd, _c37, f or _f37, it, _acc37.get(int(it['routine'], 16), ()))
+
+
+def _no37(**kw):
+    def run():
+        why = _ix37(**kw)
+        if why:
+            raise ValueError(why)
+    return run
+
+
+results.append(('37: the FRegions items of TOSWParticleFXRenderer (Destroy, esi = Self) are accepted',
+                len(_i37) >= 2 and all(_ix37(item=i) is None for i in _i37), ''))
+refuses('37: an indexed access whose displacement lies outside the field', _no37(f=dict(_f37, offset=_f37['offset'] + 16)))
+refuses('37: an indexed access on no declared member boundary', _no37(f=dict(_f37, offset=_f37['offset'] - 2)))
+refuses('37: an indexed access whose width differs from the member',
+        _no37(rd=lambda p: read(p).replace(b'particleRef: Pointer;', b'particleRef, particleRefHigh: Word;')))
+refuses('37: an indexed access whose base register is not Self (BuildList, edx)', _no37(item=_bl37))
+refuses('37: an element type the group does not declare', _no37(f=dict(_f37, element_type='TPFXRegionX',
+                                                                         type='array[0..127] of TPFXRegionX')))
+refuses('37: a scale that does not reach the element size', _no37(f=dict(_f37, element_size=12)))
+
+
+def _plain37(c):
+    f = next(x for x in c['fields'] if x['name'] == 'FRegions')
+    for i in f['code']:
+        i.pop('kind', None)
+
+
+refuses('37: an indexed access cited as a plain code item', mutated('TOSWParticleFXRenderer', _plain37))
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))

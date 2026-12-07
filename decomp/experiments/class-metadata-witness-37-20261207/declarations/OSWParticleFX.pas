@@ -8,7 +8,7 @@ unit OSWParticleFX;
 
 interface
 
-uses Classes, OSWCadencer, OSWPersistentClasses, OSWTexture;
+uses Classes, OSWCadencer, OSWPersistentClasses, OSWTexture, OSWMisc, OSWScene;
 
 type
   { Twenty-second route (class-metadata-witness-22, META16), fourth batch: GLScene TGLPFXLifeColor; own fields
@@ -45,7 +45,49 @@ type
     FDirectList: Pointer;                        { 10 }
   end;
 
+const
+  cPFXNbRegions = 128;
+
+type
+  { the depth sort accuracy (native TypeInfo 0x88791C, EnumUnitName OSWParticleFX) }
+  TPFXSortAccuracy = (saLow, saOneTenth, saOneThird, saOneHalf, saHigh);
+
+  { GLScene GLParticleFX: the depth regions of the renderer. The fork packs the record (the renderer's region array
+    starts at +$BD); particleRef / particleOrder point to the particle reference / order arrays (stride 8 / 4). }
+  TPFXRegion = packed record
+    count, capacity: Integer;
+    particleRef: Pointer;
+    particleOrder: Pointer;
+  end;
+
+  { Thirty-seventh route (class-metadata-witness-37, CORE14): the particle effect renderer (GLScene
+    TGLParticleFXRenderer; +$A4 aligns FLastSortTime, the regions are packed). }
+  TOSWParticleFXRenderer = class(TOSWBaseSceneObject)
+  private
+    FManagerList: TList;                         { A0 }
+    FLastSortTime: Double;                       { A8 }
+    FLastParticleCount: Integer;                 { B0 }
+    FZWrite: Boolean;                            { B4 }
+    FZTest: Boolean;                             { B5 }
+    FZCull: Boolean;                             { B6 }
+    FZSortAccuracy: TPFXSortAccuracy;            { B7 }
+    FZMaxDistance: Single;                       { B8 }
+    FBlendingMode: TBlendingMode;                { BC }
+    FRegions: array[0..cPFXNbRegions - 1] of TPFXRegion; { BD }
+    function dep_00889CF8: Boolean;
+  published
+    property ZWrite: Boolean read FZWrite write FZWrite default False;
+    property ZTest: Boolean read FZTest write FZTest default True;
+    property ZCull: Boolean read FZCull write FZCull default True;
+    property ZSortAccuracy: TPFXSortAccuracy read FZSortAccuracy write FZSortAccuracy default saHigh;
+    property ZMaxDistance: Single read FZMaxDistance write FZMaxDistance stored dep_00889CF8;
+    property BlendingMode: TBlendingMode read FBlendingMode write FBlendingMode default bmAdditive;
+    property Visible;
+  end;
+
 implementation
+
+function TOSWParticleFXRenderer.dep_00889CF8: Boolean; begin Result := True; end;
 
 procedure TPFXLifeColor.dep_0088C11C(Value: TOSWColor); begin end;
 procedure TPFXLifeColor.dep_0088C128(Value: TOSWColor); begin end;

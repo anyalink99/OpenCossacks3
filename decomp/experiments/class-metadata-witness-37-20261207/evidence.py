@@ -473,6 +473,11 @@ def declared_fields(read, native, decl, meta, idr_text):
                         require(why is None, 'Dword pair at %#x (%s.%s): %s' % (va, c['cls'], f['name'], why))
                         checked += 1
                         continue
+                    if item.get('kind') == 'indexed element':  # thirty-seventh route (Q-CORE14-3, COORDINATOR 2026-12-07)
+                        why = indexed_element(native, md, decl, read, c, f, item, accepted.get(routine, ()))
+                        require(why is None, 'Indexed element at %#x (%s.%s): %s' % (va, c['cls'], f['name'], why))
+                        checked += 1
+                        continue
                     require('kind' not in item, 'Unknown code item kind at %#x' % va)
                     ins = next(md.disasm(native.raw(va, 16), va), None)
                     require(ins is not None and ins.mnemonic == item['insn'].split()[0], 'Instruction at %#x' % va)
@@ -525,6 +530,119 @@ def filler_field(native, md, accepted, c, f, items, init, bodies):
     if hits:
         return 'accessed at %s' % [hex(h) for h in hits]
     return None
+
+
+SCALAR_SIZES = {'integer': 4, 'cardinal': 4, 'longint': 4, 'longword': 4, 'pointer': 4, 'single': 4, 'word': 2,
+                'smallint': 2, 'byte': 1, 'shortint': 1, 'boolean': 1, 'double': 8, 'int64': 8}  # thirty-seventh route
+
+
+def record_layout(read, decl, name):
+    """Thirty-seventh route (Q-CORE14-3): (SizeOf, [(member, offset, size)]) of the record type `name` as the group's
+    declaration units declare it, exactly once, in their interface parts: `name = [packed] record ... end;` whose
+    members are all of the scalar types of SCALAR_SIZES or of pointer types (`P = ^T`) declared in the same unit (no
+    variant part, no nested record). Unpacked members are aligned to their size ($A8), the record to its largest member;
+    packed members are not aligned. None when the declaration is missing, repeated or not of that form."""
+    found = []
+    for path in sorted(p for p in decl['files'] if p.endswith('.pas')):
+        text = read(path)
+        text = text.decode('latin1') if isinstance(text, bytes) else text
+        head = re.split(r'^\s*implementation\b', text, flags=re.I | re.M)[0]
+        head = re.sub(r'\{[^}]*\}|\(\*.*?\*\)|//[^\n]*', ' ', head, flags=re.S)
+        for m in re.finditer(r'(?<![\w.])%s\s*=\s*(packed\s+)?record\b(.*?)\bend\s*;' % re.escape(name), head, re.I | re.S):
+            found.append((bool(m.group(1)), m.group(2), head))
+    if len(found) != 1:
+        return None
+    packed, body, head = found[0]
+    members, pos, largest = [], 0, 1
+    for statement in body.split(';'):
+        statement = statement.strip()
+        if not statement:
+            continue
+        if statement.count(':') != 1 or re.search(r'\b(case|record)\b', statement, re.I):
+            return None
+        names, typ = [x.strip() for x in statement.split(':')]
+        size = SCALAR_SIZES.get(typ.lower())
+        if size is None and re.fullmatch(r'\w+', typ) and re.search(r'(?<![\w.])%s\s*=\s*\^\s*\w+\s*;' % re.escape(typ), head, re.I):
+            size = 4
+        if size is None:
+            return None
+        for member in names.split(','):
+            if not re.fullmatch(r'\w+', member.strip()):
+                return None
+            align = 1 if packed else min(size, 8)
+            pos = (pos + align - 1) // align * align
+            members.append((member.strip(), pos, size))
+            pos += size
+            largest = max(largest, align)
+    if not members:
+        return None
+    return (pos if packed else (pos + largest - 1) // largest * largest), members
+
+
+BEFORE_DESTRUCTION = 0x404954  # thirty-seventh route: System.@BeforeDestruction (returns the instance in eax)
+
+
+def self_base37(native, md, routine, intervals, reg, va):
+    """Thirty-seventh route: self_base (Q-CORE14-1), where a destructor's prologue may call System.@BeforeDestruction
+    (0x404954, which returns the instance in eax): when the routine starts with register pushes followed by that call,
+    self_base is applied to the routine from the instruction after the call (the installed intervals cut there), so
+    the load `mov reg, eax` must follow it before any jump, call or write of eax. Otherwise exactly self_base. None or
+    the reason."""
+    import capstone
+    first = list(md.disasm(native.raw(routine, 32), routine))
+    k = 0
+    while k < len(first) and first[k].mnemonic == 'push' and first[k].operands[0].type == capstone.x86.X86_OP_REG:
+        k += 1
+    if k < len(first) and first[k].mnemonic == 'call' and first[k].operands[0].type == capstone.x86.X86_OP_IMM and (
+            first[k].operands[0].imm == BEFORE_DESTRUCTION):
+        after = first[k].address + first[k].size
+        return self_base(native, md, after, [(max(a, after), b) for a, b in intervals if b > after], reg, va)
+    return self_base(native, md, routine, intervals, reg, va)
+
+
+def indexed_element(native, md, decl, read, c, f, item, intervals):
+    """Thirty-seventh route (Q-CORE14-3, COORDINATOR 2026-12-07, strict): `item` (kind 'indexed element') cites one
+    access [base + index * scale + disp] of the array field f (type `array[...] of T`, f['element_type'] = T): T is a
+    record the group declares (record_layout) of size E = f['element_size'] with f['size'] a multiple of E; scale * 2^k
+    = E (k >= 0); disp - f's offset lies inside the first element on a declared member boundary, and the access width
+    equals that member's size (lea: the boundary only, it accesses nothing); base and index differ and base holds Self
+    (self_base37 in the installed routine). None or the reason."""
+    import capstone
+    X = capstone.x86
+    va, routine = int(item['va'], 16), int(item['routine'], 16)
+    ins = next(md.disasm(native.raw(va, 16), va), None)
+    if ins is None or ins.mnemonic != item['insn'].split()[0]:
+        return 'instruction differs'
+    mem = [o for o in ins.operands if o.type == X.X86_OP_MEM]
+    if len(mem) != 1 or mem[0].mem.index == 0 or mem[0].mem.base == 0 or mem[0].mem.segment != 0:
+        return 'not one [base + index * scale + disp] operand'
+    m = mem[0].mem
+    if m.base == m.index:
+        return 'base and index are one register'
+    typ = f.get('element_type')
+    if not typ or not re.fullmatch(r'array\s*\[[^\]]+\]\s*of\s+%s' % re.escape(typ), f['type'].strip(), re.I):
+        return 'the field is not an array of its element type'
+    layout = record_layout(read, decl, typ)
+    if layout is None:
+        return 'element type %s is not a declared record of scalar members' % typ
+    size, members = layout
+    if f.get('element_size') != size or f['size'] % size:
+        return 'element size %d differs or does not divide the field' % size
+    k = m.scale
+    while k < size:
+        k *= 2
+    if k != size:
+        return 'scale %d * 2^k is not the element size %d' % (m.scale, size)
+    rel = m.disp - f['offset']
+    if not 0 <= rel < size:
+        return 'displacement outside the first element of the field'
+    member = [x for x in members if x[1] == rel]
+    if not member:
+        return 'not a declared member boundary (+%d)' % rel
+    if ins.mnemonic != 'lea' and mem[0].size != member[0][2]:
+        return 'access width %d differs from member %s (%d)' % (mem[0].size, member[0][0], member[0][2])
+    why = self_base37(native, md, routine, intervals, m.base, va)
+    return None if why is None else 'base register: ' + why
 
 
 PAIR_TYPES = ('double', 'int64')  # twenty-fourth route (Q-META13-4): the 8-byte field types of the owner decision

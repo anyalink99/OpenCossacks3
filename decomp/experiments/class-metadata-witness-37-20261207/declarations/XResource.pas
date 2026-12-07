@@ -9,7 +9,7 @@ unit XResource;
 
 interface
 
-uses Classes, OSWPersistentClasses, OSWScene, XTypes, XSeason, XCursor, XLocaleTable, XWideTable, XTileSeason, XTrackPointPreset, XTile, OSWGui, XCliff, XTerrainData, OSWTexture, XMaterialLibraryInterface;
+uses Classes, OSWPersistentClasses, OSWScene, XTypes, XSeason, XCursor, XLocaleTable, XWideTable, XTileSeason, XTrackPointPreset, XTile, OSWGui, XCliff, XTerrainData, OSWTexture, XMaterialLibraryInterface, XParticleFX;
 
 type
   TXResource = class(TObject)
@@ -47,7 +47,7 @@ type
     FSoundLibraryCollectionFileName: String;     { 7C }
     FSoundLibraryAmbientName: String;            { 80 }
     FSoundLibraryVolumesName: String;            { 84 }
-    FPFXCollection: TCollection;                 { 88 TXPFXCollection }
+    FPFXCollection: TXPFXCollection;             { 88 }
     FPFXCollectionFileName: String;              { 8C }
     FPFXSourceLibrary: TCollection;              { 90 TXPFXSourceLibrary }
     FPFXSourceLibraryFileName: String;           { 94 }

@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-37-20261207): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo.",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-37-20261207): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection.",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -29559,10 +29559,10 @@
      "name": "FPFXCollection",
      "offset": 136,
      "size": 4,
-     "type": "TCollection",
+     "type": "TXPFXCollection",
      "evidence": "code",
      "name_evidence": "the detached TypeInfo record 0x74BAEC publishes the property PFXCollection (PropType TXPFXCollection) whose field accessor reads this field (GetProc $FF000088); the installed constructor and accessors use it as that object",
-     "type_evidence": "TXPFXCollection: the PropType of that PropInfo; TXPFXCollection is not declared by this route, so the field takes its nearest declarable ancestor TCollection",
+     "type_evidence": "TXPFXCollection: its native class; the class is declared by the thirty-seventh route (CORE14, wave 14) (before: its nearest declarable ancestor TCollection, B2)",
      "code": [
       {
        "va": "0074E9E0",
@@ -29584,20 +29584,6 @@
        "insn": "mov eax, dword ptr [ebx + 0x88]",
        "note": "SetPFXCollectionFileName: FPFXCollection loads the file",
        "routine_proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-      }
-     ],
-     "type_rule": "nearest declarable ancestor",
-     "native_type": "TXPFXCollection",
-     "not_declarable": {
-      "TXPFXCollection": "game class (InstanceSize $50) not declared by this group"
-     },
-     "type_code": [
-      {
-       "va": "0074E9D4",
-       "routine": "0074E67C",
-       "insn": "mov eax, dword ptr [0x75ecfc]",
-       "note": "Create: the class reference of TXPFXCollection (VMT self cell 0x75ECFC) for its constructor",
-       "routine_proof": "decomp/experiments/game-template-bodies-75-20261123/proof.json"
       }
      ]
     },
@@ -45424,6 +45410,731 @@
     }
    ],
    "route": "thirty-sixth route (CORE14, wave 14): own fields from RTTI (published field accessors), its constructor / destructor and the progress routine; static setters bound"
+  },
+  {
+   "cls": "TOSWParticleFXRenderer",
+   "vmt": "008879C4",
+   "unit": "OSWParticleFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWBaseSceneObject",
+   "parent_instance_size": 160,
+   "instance_size": 2240,
+   "fields": [
+    {
+     "name": "FManagerList",
+     "offset": 160,
+     "size": 4,
+     "type": "TList",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLParticleFXRenderer (same role)",
+     "type_evidence": "TList: Create stores TList.Create (class reference 0x422354)",
+     "code": [
+      {
+       "va": "008893F0",
+       "routine": "008893A8",
+       "insn": "mov dword ptr [esi + 0xa0], eax",
+       "note": "Create 0x8893A8 (own method, esi = Self): FManagerList := TList.Create",
+       "routine_proof": "decomp/experiments/game-template-bodies-64-20261123/proof.json"
+      },
+      {
+       "va": "00889457",
+       "routine": "0088941C",
+       "insn": "mov eax, dword ptr [esi + 0xa0]",
+       "note": "Destroy 0x88941C (own method, esi = Self): FManagerList.Free",
+       "routine_proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FLastSortTime",
+     "offset": 168,
+     "size": 8,
+     "type": "Double",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLParticleFXRenderer (same role)",
+     "type_evidence": "Double: fstp qword of the scaled time stamp (8-aligned under $A8, +$A4 is padding)",
+     "code": [
+      {
+       "va": "008898C6",
+       "routine": "008895B8",
+       "insn": "fstp qword ptr [eax + 0xa8]",
+       "note": "BuildList 0x8895B8 (own method, Self in [ebp-$14]): FLastSortTime := (time) * factor",
+       "routine_proof": "decomp/experiments/game-template-bodies-159-20261123/proof.json"
+      }
+     ],
+     "align": 8
+    },
+    {
+     "name": "FLastParticleCount",
+     "offset": 176,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLParticleFXRenderer (same role)",
+     "type_evidence": "Integer: dword store of 0 and dword adds of the managers' particle counts",
+     "code": [
+      {
+       "va": "008896D4",
+       "routine": "008895B8",
+       "insn": "mov dword ptr [eax + 0xb0], edx",
+       "note": "BuildList 0x8895B8 (own method, Self in [ebp-$14]): FLastParticleCount := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-159-20261123/proof.json"
+      },
+      {
+       "va": "00889725",
+       "routine": "008895B8",
+       "insn": "add dword ptr [edx + 0xb0], eax",
+       "note": "BuildList 0x8895B8 (own method, Self in [ebp-$14]): Inc(FLastParticleCount, manager.ParticleCount)",
+       "routine_proof": "decomp/experiments/game-template-bodies-159-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FZWrite",
+     "offset": 180,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ZWrite reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property ZWrite"
+    },
+    {
+     "name": "FZTest",
+     "offset": 181,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ZTest reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property ZTest"
+    },
+    {
+     "name": "FZCull",
+     "offset": 182,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ZCull reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property ZCull"
+    },
+    {
+     "name": "FZSortAccuracy",
+     "offset": 183,
+     "size": 1,
+     "type": "TPFXSortAccuracy",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ZSortAccuracy reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TPFXSortAccuracy: the PropInfo type of the published property ZSortAccuracy"
+    },
+    {
+     "name": "FZMaxDistance",
+     "offset": 184,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ZMaxDistance reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property ZMaxDistance"
+    },
+    {
+     "name": "FBlendingMode",
+     "offset": 188,
+     "size": 1,
+     "type": "TBlendingMode",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property BlendingMode reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TBlendingMode: the PropInfo type of the published property BlendingMode"
+    },
+    {
+     "name": "FRegions",
+     "offset": 189,
+     "size": 2048,
+     "type": "array[0..cPFXNbRegions - 1] of TPFXRegion",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLParticleFXRenderer (same role) (cPFXNbRegions = 128)",
+     "type_evidence": "array of 128 TPFXRegion (GLScene: count, capacity, particleRef, particleOrder; 16 bytes, packed by the fork: the array starts at +$BD, right after FBlendingMode, and ends at +$8BD, 3 bytes before InstanceSize $8C0)",
+     "code": [
+      {
+       "va": "0088942F",
+       "routine": "0088941C",
+       "insn": "mov eax, dword ptr [esi + edi*8 + 0xc5]",
+       "note": "Destroy 0x88941C (own method; esi = Self after System.@BeforeDestruction, self_base37): FreeMem(FRegions[i].particleRef): [esi + edi*8 + $C5], edi = 2 * i",
+       "routine_proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+       "kind": "indexed element"
+      },
+      {
+       "va": "0088943B",
+       "routine": "0088941C",
+       "insn": "mov eax, dword ptr [esi + edi*8 + 0xc9]",
+       "note": "Destroy 0x88941C (own method; esi = Self after System.@BeforeDestruction, self_base37): FreeMem(FRegions[i].particleOrder): [esi + edi*8 + $C9], edi = 2 * i",
+       "routine_proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json",
+       "kind": "indexed element"
+      }
+     ],
+     "element_type": "TPFXRegion",
+     "element_size": 16,
+     "align": 1
+    }
+   ],
+   "properties": [
+    "ZWrite",
+    "ZTest",
+    "ZCull",
+    "ZSortAccuracy",
+    "ZMaxDistance",
+    "BlendingMode",
+    "Visible"
+   ],
+   "accessors": [
+    {
+     "property": "ZMaxDistance",
+     "role": "stored",
+     "kind": "static",
+     "method": "dep_00889CF8",
+     "va": "00889CF8",
+     "proof": "decomp/experiments/game-template-bodies-88-20261123/proof.json"
+    }
+   ],
+   "route": "thirty-seventh route (CORE14, wave 14): own fields from RTTI (published field accessors) and from its constructor / destructor and BuildList; GLScene TGLParticleFXRenderer names; the IsStored function bound"
+  },
+  {
+   "cls": "TXPFXItem",
+   "vmt": "0075EA30",
+   "unit": "XParticleFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 20,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Name reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property Name"
+    },
+    {
+     "name": "FManager",
+     "offset": 16,
+     "size": 4,
+     "type": "TOSWCadenceAbleComponent",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Manager reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWCadenceAbleComponent: the PropInfo type of the published property Manager"
+    }
+   ],
+   "properties": [
+    "Name",
+    "Manager",
+    "PFXType",
+    "Cadencer",
+    "PerlinFXRenderer",
+    "FireFXRenderer",
+    "TracerFXRenderer",
+    "ThorFXRenderer",
+    "FountainFXRenderer",
+    "TrailFXRenderer",
+    "AtmosphereFXRenderer",
+    "SpriteFXRenderer",
+    "AnimatedSpriteFXRenderer",
+    "MaterialLibrary",
+    "RayCastFunction"
+   ],
+   "accessors": [
+    {
+     "property": "Name",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760338",
+     "va": "00760338",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    },
+    {
+     "property": "PFXType",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F3C0",
+     "va": "0075F3C0",
+     "proof": "decomp/experiments/game-template-bodies-79-20261123/proof.json"
+    },
+    {
+     "property": "PFXType",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F490",
+     "va": "0075F490",
+     "proof": "decomp/experiments/game-template-bodies-239-20261123/proof.json"
+    },
+    {
+     "property": "Cadencer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F84C",
+     "va": "0075F84C",
+     "proof": "decomp/experiments/game-template-bodies-20261123/proof.json"
+    },
+    {
+     "property": "Cadencer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F858",
+     "va": "0075F858",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "PerlinFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F938",
+     "va": "0075F938",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "PerlinFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F940",
+     "va": "0075F940",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "FireFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F960",
+     "va": "0075F960",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "FireFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F968",
+     "va": "0075F968",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "TracerFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F988",
+     "va": "0075F988",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "TracerFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F990",
+     "va": "0075F990",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "ThorFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F9B0",
+     "va": "0075F9B0",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "ThorFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F9B8",
+     "va": "0075F9B8",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "FountainFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075F9D8",
+     "va": "0075F9D8",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "FountainFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075F9E0",
+     "va": "0075F9E0",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "TrailFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075FA00",
+     "va": "0075FA00",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "TrailFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075FA08",
+     "va": "0075FA08",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "AtmosphereFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075FA28",
+     "va": "0075FA28",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "AtmosphereFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075FA30",
+     "va": "0075FA30",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "SpriteFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075FA50",
+     "va": "0075FA50",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "SpriteFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075FA58",
+     "va": "0075FA58",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "AnimatedSpriteFXRenderer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_0075FA78",
+     "va": "0075FA78",
+     "proof": "recovered/project.json:set5"
+    },
+    {
+     "property": "AnimatedSpriteFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0075FA80",
+     "va": "0075FA80",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "MaterialLibrary",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00760260",
+     "va": "00760260",
+     "proof": "decomp/experiments/game-template-bodies-20261123/proof.json"
+    },
+    {
+     "property": "MaterialLibrary",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0076026C",
+     "va": "0076026C",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    },
+    {
+     "property": "RayCastFunction",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00760300",
+     "va": "00760300",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "RayCastFunction",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760310",
+     "va": "00760310",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    }
+   ],
+   "route": "thirty-seventh route (CORE14, wave 14): own fields from RTTI (published field accessors); static getters / setters bound"
+  },
+  {
+   "cls": "TXPFXCollection",
+   "vmt": "0075ED48",
+   "unit": "XParticleFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 80,
+   "fields": [
+    {
+     "name": "FEnabled",
+     "offset": 24,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Enabled reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property Enabled"
+    },
+    {
+     "name": "FCadencer",
+     "offset": 28,
+     "size": 4,
+     "type": "TOSWCadencer",
+     "evidence": "code",
+     "name_evidence": "F + the published Cadencer, whose getter 0x7604F8 returns it and whose setter 0x7604FC stores it",
+     "type_evidence": "TOSWCadencer: the getter returns it as the property's value (PropType TOSWCadencer)",
+     "code": [
+      {
+       "va": "007604F8",
+       "routine": "007604F8",
+       "insn": "mov eax, dword ptr [eax + 0x1c]",
+       "note": "GetCadencer 0x7604F8 (own method, eax = Self): Result := FCadencer",
+       "routine_proof": "recovered/project.json:set3"
+      },
+      {
+       "va": "00760506",
+       "routine": "007604FC",
+       "insn": "mov dword ptr [ebx + 0x1c], edx",
+       "note": "SetCadencer 0x7604FC (own method, ebx = Self): FCadencer := Value",
+       "routine_proof": "decomp/experiments/fast-script-98/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FPerlinFXRenderer",
+     "offset": 32,
+     "size": 4,
+     "type": "TOSWParticleFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property PerlinFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWParticleFXRenderer: the PropInfo type of the published property PerlinFXRenderer"
+    },
+    {
+     "name": "FFireFXRenderer",
+     "offset": 36,
+     "size": 4,
+     "type": "TOSWFireFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property FireFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWFireFXRenderer: the PropInfo type of the published property FireFXRenderer"
+    },
+    {
+     "name": "FTracerFXRenderer",
+     "offset": 40,
+     "size": 4,
+     "type": "TXTracerFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property TracerFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXTracerFXRenderer: the PropInfo type of the published property TracerFXRenderer"
+    },
+    {
+     "name": "FThorFXRenderer",
+     "offset": 44,
+     "size": 4,
+     "type": "TOSWThorFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ThorFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWThorFXRenderer: the PropInfo type of the published property ThorFXRenderer"
+    },
+    {
+     "name": "FFountainFXRenderer",
+     "offset": 48,
+     "size": 4,
+     "type": "TOSWFountainFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property FountainFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWFountainFXRenderer: the PropInfo type of the published property FountainFXRenderer"
+    },
+    {
+     "name": "FTrailFXRenderer",
+     "offset": 52,
+     "size": 4,
+     "type": "TOSWTrailFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property TrailFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWTrailFXRenderer: the PropInfo type of the published property TrailFXRenderer"
+    },
+    {
+     "name": "FAtmosphereFXRenderer",
+     "offset": 56,
+     "size": 4,
+     "type": "TOSWAtmosphereFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property AtmosphereFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWAtmosphereFXRenderer: the PropInfo type of the published property AtmosphereFXRenderer"
+    },
+    {
+     "name": "FSpriteFXRenderer",
+     "offset": 60,
+     "size": 4,
+     "type": "TOSWSpriteFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property SpriteFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWSpriteFXRenderer: the PropInfo type of the published property SpriteFXRenderer"
+    },
+    {
+     "name": "FAnimatedSpriteFXRenderer",
+     "offset": 64,
+     "size": 4,
+     "type": "TOSWAnimatedSpriteFXRenderer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property AnimatedSpriteFXRenderer reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWAnimatedSpriteFXRenderer: the PropInfo type of the published property AnimatedSpriteFXRenderer"
+    },
+    {
+     "name": "FMaterialInterface",
+     "offset": 68,
+     "size": 4,
+     "type": "TXMaterialLibraryInterface",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property MaterialInterface reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXMaterialLibraryInterface: the PropInfo type of the published property MaterialInterface"
+    },
+    {
+     "name": "FRayCastFunction",
+     "offset": 72,
+     "size": 8,
+     "type": "TXRayCastFunction",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property RayCastFunction reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXRayCastFunction: the PropInfo type of the published property RayCastFunction",
+     "align": 8
+    }
+   ],
+   "properties": [
+    "Cadencer",
+    "PerlinFXRenderer",
+    "FireFXRenderer",
+    "TracerFXRenderer",
+    "ThorFXRenderer",
+    "FountainFXRenderer",
+    "TrailFXRenderer",
+    "AtmosphereFXRenderer",
+    "SpriteFXRenderer",
+    "AnimatedSpriteFXRenderer",
+    "Enabled",
+    "MaterialInterface",
+    "MaterialLibrary",
+    "RayCastFunction"
+   ],
+   "accessors": [
+    {
+     "property": "Cadencer",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_007604F8",
+     "va": "007604F8",
+     "proof": "recovered/project.json:set3"
+    },
+    {
+     "property": "Cadencer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007604FC",
+     "va": "007604FC",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "PerlinFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760534",
+     "va": "00760534",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "FireFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0076056C",
+     "va": "0076056C",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "TracerFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007605A4",
+     "va": "007605A4",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "ThorFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007605DC",
+     "va": "007605DC",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "FountainFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760614",
+     "va": "00760614",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "TrailFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_0076064C",
+     "va": "0076064C",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "AtmosphereFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760684",
+     "va": "00760684",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "SpriteFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007606BC",
+     "va": "007606BC",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "AnimatedSpriteFXRenderer",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_007606F4",
+     "va": "007606F4",
+     "proof": "decomp/experiments/fast-script-98/proof.json"
+    },
+    {
+     "property": "MaterialInterface",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760DA4",
+     "va": "00760DA4",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    },
+    {
+     "property": "MaterialLibrary",
+     "role": "read",
+     "kind": "static",
+     "method": "dep_00760DE4",
+     "va": "00760DE4",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    },
+    {
+     "property": "RayCastFunction",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00760DF4",
+     "va": "00760DF4",
+     "proof": "decomp/experiments/fast-script-98b/proof.json"
+    }
+   ],
+   "route": "thirty-seventh route (CORE14, wave 14): own fields from RTTI (published field accessors) and the Cadencer getter / setter; static getters / setters bound"
   }
  ],
  "enums": [
@@ -45686,6 +46397,16 @@
    "name": "TDrawState",
    "unit": "OSWTexture",
    "declaration": "TDrawState = (dsRendering, dsPicking, dsPrinting, dsCustom);"
+  },
+  {
+   "name": "TPFXSortAccuracy",
+   "unit": "OSWParticleFX",
+   "declaration": "TPFXSortAccuracy = (saLow, saOneTenth, saOneThird, saOneHalf, saHigh);"
+  },
+  {
+   "name": "TXPFXType",
+   "unit": "XParticleFX",
+   "declaration": "TXPFXType = (pfxNone, pfxPerlin, pfxFire, pfxTracer, pfxThor, pfxFountain, pfxTrail, pfxAtmosphere, pfxSprite, pfxAnimatedSprite);"
   }
  ],
  "files": {
@@ -45793,7 +46514,7 @@
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XGroupDataViewer.pas": "e54254da4de0dc81d48afc5c6e3485ff53283eab16ade2646319847ec66ef9c2",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XMMPrimitives.pas": "72d88a4abbd6999228f1c52dce741ea196f377e6c24e0524e3b9d45ad737836e",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWCadencer.pas": "424ab51b13068853a1fd91f9e8923c34d53c3392fe38d1db0ed43ef03484affb",
-  "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWParticleFX.pas": "aa42eb7545b40c2c3ca5079d4e35130d72c86cfe55a2498c8d99730fd999d659",
+  "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWParticleFX.pas": "09f70f6d5c11b988d23f571c53b0d31331b5075e97664670fc4c50bb93068f86",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XMaterialLibraryContainer.pas": "fa4d90fa863cf027f7b01a58217b20726c7c9c53069a9c1def0503b0de07a046",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XPicked.pas": "7c26785b58df6d723d6bc6295914775cb869c93a4275a2b4075e0f63f7ba8001",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XPHDR.pas": "ae08acc979dfb24f73f54cc454a2120d227743815eae3686ef9f8e3478b9a808",
@@ -45802,7 +46523,7 @@
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XTerrainData.pas": "de5da75f502330e7be27eb9a07187b6ecac057666bebdc988d88f6b862bb9541",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XLocaleTable.pas": "7962d330f1c2d03eea950cd29bf5619e67020f3e383ae2c7ccc1c868d71a13cc",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XTrackPointPreset.pas": "ebcfaf25ea4745bb002729204657316b960dc017f0cea2432061a99f1071c189",
-  "decomp/experiments/class-metadata-witness-37-20261207/declarations/XResource.pas": "d76425263b68d8a5dc31226d030a24e08f7fffe3dd7dd040a211d7c130e60ba8",
+  "decomp/experiments/class-metadata-witness-37-20261207/declarations/XResource.pas": "f27eb1c24cc636fbe8ce2ff38a12a50c84a63cc34c2c8150c1a5aa9c3840d99e",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XStars.pas": "38eb42b2c7494cc7585f3fd3246ff1107ba556eb4b5ebb644f61b64616cd6796",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XTile.pas": "e2a767258278ae17ffb928424a65f249bf55b284d01cfd8d6afe5302c81ac7f6",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWTextureImageEditors.pas": "d19b61644c5d247b2d10982d52e6b51f73082951b95dc5731221c3b380709b58",
@@ -45820,7 +46541,8 @@
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/XCliff.pas": "952a0d708c44df47380a4b2e83a4c0b367676107b98748925cab6f19adde1285",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWGeometry.pas": "5f8a5bf3e4244958735d537d71f0265e862d72457116fe3033158c989fe59394",
   "decomp/experiments/class-metadata-witness-37-20261207/declarations/OSWWin32Context.pas": "1816f906a2de2a240ae7769cd32bb9c71fd0f0bd59d542c762224a1c0bf9fa55",
-  "decomp/experiments/class-metadata-witness-37-20261207/declarations/XCameraTrack.pas": "448734446f0cd5f3c355ba4014b55065273f6dd748bf48004e54ef25b809eebc"
+  "decomp/experiments/class-metadata-witness-37-20261207/declarations/XCameraTrack.pas": "448734446f0cd5f3c355ba4014b55065273f6dd748bf48004e54ef25b809eebc",
+  "decomp/experiments/class-metadata-witness-37-20261207/declarations/XParticleFX.pas": "8feb3961c1aa3ff1a11e873341c1b3b80cbee363abb34305e5df8985e9764549"
  },
  "amended": [
   "TOSWBaseSceneObject",
@@ -45868,7 +46590,8 @@
   "TXResource.FPFXMaterialLibrary",
   "TXCliffBlockSetLibrary.FMaterialLibraryInterface",
   "TConnectivity.FFaceVisible",
-  "TXMaterialLibraryInterface.FTextureFlags"
+  "TXMaterialLibraryInterface.FTextureFlags",
+  "TXResource.FPFXCollection"
  ],
  "amended_by_earlier_routes": [
   "TOSWCadenceAbleComponent",
