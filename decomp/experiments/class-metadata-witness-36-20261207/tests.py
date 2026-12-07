@@ -1181,9 +1181,13 @@ refuses('35: a method next to a parameterless method pointer type', lambda: E.de
 refuses('35: a method named like the reserved word (procedure of_)', lambda: E.declared_methods(
     'unit U; interface type T = class(TObject) procedure of_; end; implementation end.'))
 # thirty-sixth route (OWNER DECISION 2026-12-07): the never-accessed span filler
-def _filler36(cls, fname, typ='Integer', size=4, name=None, comment=None):
+def _filler36(cls, fname, typ='Integer', size=4, name=None, comment=None, pad=False):
     def change(c):
         f = next(x for x in c['fields'] if x['name'] == fname)
+        if pad:  # a second Word filler after a 2-byte field, so that no hole hides the filler rule's own refusal
+            k = c['fields'].index(f)
+            c['fields'].insert(k + 1, dict(name='FUnknown%X' % (f['offset'] + 2), offset=f['offset'] + 2, size=2,
+                                           type='Word', evidence='filler', comment=E.FILLER_COMMENT))
         for k in ('code', 'name_evidence', 'type_evidence', 'element_size', 'align', 'type_rule', 'native_type',
                   'not_declarable', 'type_code'):
             f.pop(k, None)
@@ -1194,9 +1198,9 @@ def _filler36(cls, fname, typ='Integer', size=4, name=None, comment=None):
 
 refuses('36: a filler over an accessed span (TOSWTexture.FTexWidth)', _filler36('TOSWTexture', 'FTexWidth'))
 refuses('36: a filler of a managed type (String)', _filler36('TOSWTexture', 'FTexWidth', typ='String'))
-refuses('36: a filler of an inconsistent size (Integer of 2 bytes)', _filler36('TOSWTexture', 'FTexWidth', size=2))
+refuses('36: a filler of an inconsistent size (Integer of 2 bytes)', _filler36('TOSWTexture', 'FTexWidth', size=2, pad=True))
 refuses('36: a filler that is not the simplest field (Word on an aligned dword)',
-        _filler36('TOSWTexture', 'FTexWidth', typ='Word', size=2))
+        _filler36('TOSWTexture', 'FTexWidth', typ='Word', size=2, pad=True))
 refuses('36: a filler with another name', _filler36('TOSWTexture', 'FTexWidth', name='FWidth'))
 refuses('36: a filler without the owner comment', _filler36('TOSWTexture', 'FTexWidth', comment='unused'))
 for name, ok, why in results:
