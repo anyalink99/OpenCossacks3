@@ -1,0 +1,178 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXDMScriptTypes.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "187b99e19e4355a36e92be2f8d2e24a4ad59d75a51277e3a4e9510073f86701b",
+      "file_offset": 3187280,
+      "indexed_bytes": 52,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "bb5362bee90bc8258fa289b0368da557aa2cf961c9eaa444989f1b7aa896c85a",
+        "compiled_va": 4269200,
+        "instruction_sizes": [
+          1,
+          2,
+          7,
+          2,
+          5,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          5,
+          6,
+          6,
+          1,
+          1
+        ],
+        "native_sha256": "187b99e19e4355a36e92be2f8d2e24a4ad59d75a51277e3a4e9510073f86701b",
+        "native_va": 7384656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4269244,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20",
+            "native_target": 7384700,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "84ae7000",
+            "native_target": 7384708,
+            "offset": 13,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4269004,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "58d75100",
+            "native_target": 5363544,
+            "offset": 29,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4269104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "122ae1ff",
+            "native_target": 5363848,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 52
+      },
+      "map_symbol": "XDMScript.TXDMScript.GetSerialTypes",
+      "name": "GetSerialTypes",
+      "size": 52,
+      "unit": "XDMScript",
+      "va": 7384656
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XDMScriptTypes-20261207",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXDMScriptTypes.dll",
+  "source_directory": "pascal-game-template-bodies-XDMScriptTypes-20261207",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "save-replay-05",
+        "va": 7384656
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/GameTemplateBodiesXDMScriptTypes.dpr",
+      "sha256": "cc64bb8c7c91b2ee179429d9854a96b93f33155f55f403f9374ef0ecfc11142b"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/OSWSerializer.pas",
+      "sha256": "b7806f2cf8a7c78a91dd849ce777d0fc2e1bee1e352c9fd977c94e5e6fd6b295"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/OSWVectorLists.pas",
+      "sha256": "baed5c53c915e3d8a80b40ba0e1e8c19d7969d7775b44757cc6e241a187fc2c3"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/XDMScript.pas",
+      "sha256": "cb44a436a0d2f84c1dc7fe4b765d0e77bc701f6ecd64082b4b37e4572d8f009e"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/XProject.pas",
+      "sha256": "669d65f6485f8c052e0f1925c9b9aa3f9172669f7794e3728b7a131a3f9cc7e4"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/XStateMachine.pas",
+      "sha256": "116ea17c4d9af66b2ce2c979e257955259ec171266b0f2e2ffe7036151c97361"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/dsBase.pas",
+      "sha256": "72874e823ac946803b59c5883e63c2b2135a264251d20e68d18f31ffebdd1723"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/dsCommon.pas",
+      "sha256": "3ce180bf06da1e9cd2a33a4ebcea39522d7943f636d85358d6c93a21402c7547"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/dsManager.pas",
+      "sha256": "bbf80cb0c6f3d502ab2eebe4024debe26c1c10089a7771abd50620c4fc1f1aea"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/dsTypeClass.pas",
+      "sha256": "e015a9965c203bdd1b530c8200daadd1d35c1608464fbb3d5c614d979eb22450"
+    },
+    {
+      "path": "pascal-game-template-bodies-XDMScriptTypes-20261207/dsUnit.pas",
+      "sha256": "3c6a8ffa45949e1bbf32768317de98c297859554f968e8ea40d2a9089cb92119"
+    }
+  ]
+}
