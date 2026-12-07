@@ -9,7 +9,7 @@ unit dsCompiler;
 
 interface
 
-uses dsBase;
+uses dsBase, dsCommon;
 
 type
   TDSCompileLoopInfo = class(TObject)
@@ -17,6 +17,16 @@ type
     FContinueLabel: TDSBaseObject;               { 04 TDSLabel }
     FBreakLabel: TDSBaseObject;                  { 08 TDSLabel }
     FName: string;                               { 0C }
+  end;
+
+  { Fiftieth route: the DelphiScript compiler (descriptive names). }
+  TDSCompiler = class(TDSBaseObject)
+  private
+    FLinker: TObject;                            { 18 TX64_Linker }
+    FCurrentBlock: TObject;                      { 1C }
+    FActiveBlock: TObject;                       { 20 }
+    FLabels: TDSList;                            { 24 }
+    FResult: Pointer;                            { 28 }
   end;
 
 implementation
