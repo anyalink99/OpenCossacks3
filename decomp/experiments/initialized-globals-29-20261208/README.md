@@ -20,4 +20,7 @@ excluded-reservations.json: the active claims of other actors (`reservations.py`
 0x8FBF50, 0x8FC028, 0x8FC5D4, 0x8FCCEC; agreed 2026-12-08), which `reservations.py` alone does not list while those
 cells are unclaimed. Install: `verify.py --install` under claim 3477c624, write inputs-sha256.json from the proof (as
 batch 2), `verify.py`, pm check, register `.local/wave13/POOL17/registration-ig29.py.txt`. Follow-up: the 21 HIGHLOW
-words (next RELOC round). Pending: source-edit/runtime stages; full-EXE checkpoint.
+words (next RELOC round). Demonstration edit (verify.py `edit_unit`, versioned change): batch 2 edits the first nonzero Integer, which this
+all-pointer batch lacks; here the first Pointer cell naming another object of this unit (G008FBB34 = @G008F2DDC)
+is redirected to the next object (@G008F2DE0), and the mixed-build challenge still requires that exactly that cell's
+bytes change. Pending: source-edit/runtime stages; full-EXE checkpoint.

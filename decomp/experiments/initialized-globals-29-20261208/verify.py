@@ -219,9 +219,22 @@ def manifest_section_raw(manifest):
 
 
 def edit_unit(unit_text, rows):
-    """Demonstration edit: the first Integer scalar with a nonzero value gets value + 1."""
-    row = next(r for r in rows if r['type'] == 'Integer' and r['kind'] == 'scalar' and r['value'] not in ('0',)
-               and not r['cells'] and re.fullmatch(r'-?\d+', r['value']) and int(r['value']) < 2 ** 31 - 1)
+    """Demonstration edit: the first Integer scalar with a nonzero value gets value + 1; without one (batch 29: every
+    object is a pointer), the first Pointer scalar whose single cell names another object of this unit is redirected
+    to the next object of this unit with a different address (challenge: exactly that cell's bytes change)."""
+    row = next((r for r in rows if r['type'] == 'Integer' and r['kind'] == 'scalar' and r['value'] not in ('0',)
+                and not r['cells'] and re.fullmatch(r'-?\d+', r['value']) and int(r['value']) < 2 ** 31 - 1), None)
+    if row is None:
+        names = {r['name']: r['va'] for r in rows}
+        row = next(r for r in rows if r['type'] == 'Pointer' and r['kind'] == 'scalar' and len(r['cells']) == 1
+                   and r['cells'][0].get('symbol') in names and r['value'] == '@' + r['cells'][0]['symbol'])
+        old_ref = row['cells'][0]['symbol']
+        target = next(n for n, va in sorted(names.items(), key=lambda x: x[1])
+                      if va > names[old_ref] and n != row['name'])
+        text = unit_text.decode('latin1')
+        old = f'  {row["name"]}: Pointer = @{old_ref};'
+        require(text.count(old) == 1, 'Edit target not unique')
+        return text.replace(old, f'  {row["name"]}: Pointer = @{target};').encode('latin1'), row
     text = unit_text.decode('latin1')
     old = f'  {row["name"]}: Integer = {row["value"]};'
     require(text.count(old) == 1, 'Edit target not unique')
