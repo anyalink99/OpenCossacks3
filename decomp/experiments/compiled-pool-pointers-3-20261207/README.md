@@ -12,7 +12,12 @@ POOL17; extension of batch 1's piece rule, logged in `.local/wave13/POOL17/statu
   re-formed across it: its unowned run continues into the next read while the bytes are unowned (batch 1's run rule
   on the joined read). The recorded piece is batch 1's piece so extended. Anchor read, distance, relocated-cell
   equality, every binding rule (P/N, B6, Q-MAP-2) and the compiled-equals-native comparison are batch 2's, unchanged.
-  Helpers `discover.join_reads` / `discover.b1_runs`; [tests.py](tests.py) 14 cases (9 negative).
+  Helpers `discover.join_reads` / `discover.b1_runs`.
+* **Storage.** The selected row crosses the manifest chunk row at 0x441002; physical.py stores it in per-chunk pieces
+  with decomp/toolchain/c3/chunk_split_fields.py v1 (pinned; COORDINATOR 2026-12-05 chunk-split emission, bytes
+  compared). The row stays whole in selection.json and in the fresh-compile witness.
+
+[tests.py](tests.py): 18 cases (11 negative): join rule, run re-forming, recorded-piece check, storage pieces.
 
 ## Selection (inventory C:/Temp/integ15/inv-pack-3 of main 844eef574, 5,617,948): 1 row, 84 B
 Dialogs `_InitResStrings` table 0x440F9C..0x441054 (count 15), triples 9..15 at 0x441000..0x441054: 7 `object` cells

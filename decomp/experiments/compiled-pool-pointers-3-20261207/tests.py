@@ -2,6 +2,7 @@
 
 python tests.py   (no compile; the pure helpers discover.join_reads / discover.b1_runs and verify's row checks)
 """
+import json
 from pathlib import Path
 import sys
 
@@ -58,6 +59,32 @@ def inside(va, width, piece, ant):
 
 check('Dialogs row inside the re-formed piece', inside(0x441000, 84, [0x440F9C, 0xB8], 0x440F9C), True)
 check('NEG Dialogs row outside batch 1\'s unextended piece', inside(0x441000, 84, [0x440F9C, 0x66], 0x440F9C), False)
+
+# storage: a row across a chunk row is stored in pieces that restore it (physical.fields with given chunk rows)
+from importlib.util import module_from_spec, spec_from_file_location  # noqa: E402
+_spec = spec_from_file_location('_cpp3_physical_test', HERE / 'physical.py')
+physical = module_from_spec(_spec)
+_spec.loader.exec_module(physical)
+ROWS = [dict(file_offset=0x30402, size=0x10000), dict(file_offset=0x40402, size=0x10000)]
+physical.CHUNKS.append(ROWS)
+try:
+    got = physical.fields(physical.producer.read)
+finally:
+    physical.CHUNKS.pop()
+check('Dialogs row stored as two pieces at the 0x40402 boundary', [(o, len(d)) for o, _, _, d, _ in got],
+      [(0x40400, 2), (0x40402, 82)])
+check('pieces restore the selected row', b''.join(d for *_, d, _ in got).hex(),
+      json.loads(physical.producer.read(physical.EXP + 'selection.json'))[0][4][1])
+for name, rows in [('NEG gap between chunk rows', [dict(file_offset=0x30402, size=0x10000), dict(file_offset=0x40403, size=0x10000)]),
+                   ('NEG row outside every chunk row', [dict(file_offset=0x50000, size=0x10)])]:
+    physical.CHUNKS.append(rows)
+    try:
+        physical.fields(physical.producer.read)
+        check(name, 'accepted', 'refused')
+    except ValueError:
+        check(name, 'refused', 'refused')
+    finally:
+        physical.CHUNKS.pop()
 
 if FAILS:
     raise SystemExit('%d failed: %s' % (len(FAILS), FAILS))
