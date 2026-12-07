@@ -7783,6 +7783,7 @@
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed16_proof": "linker-alignment-fill-typed-16-20261207",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
       "attested_literals4_proof": "pascal-literal-constants-4-20261129",
       "attested_literals5_proof": "pascal-literal-constants-5-20261129",
@@ -9946,6 +9947,13 @@
           "offset": 62666,
           "prev": "code",
           "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 62713,
+          "prev": "code",
+          "size": 2
         },
         {
           "fill": "code",
