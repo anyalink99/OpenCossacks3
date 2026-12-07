@@ -22,5 +22,37 @@
     "symbol": "OSWScene.TOSWRenderPoint.Clear",
     "unit": "OSWScene",
     "va": 5042348
+  },
+  {
+    "idr_name": "OSWScene.sub_004D1950",
+    "revises": "glscene-lifecycle-svn-2004-06-30-GLScene",
+    "size": 91,
+    "symbol": "OSWScene.TOSWSceneBuffer.PushModelViewMatrix",
+    "unit": "OSWScene",
+    "va": 5052752
+  },
+  {
+    "idr_name": "OSWScene.sub_004D19AC",
+    "revises": "fast-script-98ae",
+    "size": 74,
+    "symbol": "OSWScene.TOSWSceneBuffer.PopModelViewMatrix",
+    "unit": "OSWScene",
+    "va": 5052844
+  },
+  {
+    "idr_name": "OSWScene.sub_004D19F8",
+    "revises": "game-template-bodies-136-20261123",
+    "size": 91,
+    "symbol": "OSWScene.TOSWSceneBuffer.PushProjectionMatrix",
+    "unit": "OSWScene",
+    "va": 5052920
+  },
+  {
+    "idr_name": "OSWScene.sub_004D1A54",
+    "revises": "game-template-bodies-142-20261123",
+    "size": 74,
+    "symbol": "OSWScene.TOSWSceneBuffer.PopProjectionMatrix",
+    "unit": "OSWScene",
+    "va": 5053012
   }
 ]

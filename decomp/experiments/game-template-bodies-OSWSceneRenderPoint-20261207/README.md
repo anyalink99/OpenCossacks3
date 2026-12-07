@@ -5,13 +5,17 @@ No byte credit. The three accepted rows of library-glscene-renderpoint-arrays-20
 of the borrowed view TRenderPointView (a 164-byte gap array for the inherited fields), move into one revision layer
 whose unit is the real OSWScene, as methods of TOSWRenderPoint (see [the unit README](../../recovered/pascal-game-template-bodies-OSWSceneRenderPoint-20261207/README.md)).
 The library layer keeps no row (fully retired, owner decision Q-ANONI3). The builder is the OSWVFO BuildList
-revision's with the names changed; verify.py is that revision's with COUNT/BYTES 3/461. The bodies' text is the
+revision's with the names changed; verify.py is that revision's with COUNT/BYTES 7/791. The scene buffer's four
+matrix-stack routines (PushModelViewMatrix 0x4D1950, 91 B, glscene-lifecycle-svn-2004-06-30-GLScene; PopModelViewMatrix
+0x4D19AC, 74 B, fast-script-98ae; PushProjectionMatrix 0x4D19F8, 91 B, round 136; PopProjectionMatrix 0x4D1A54, 74 B,
+round 142) move in as methods of TOSWSceneBuffer (one row each retired from those layers, none emptied). The bodies' text is the
 library layer's (GLScene 2004's TGLRenderPoint routines) with the class renamed.
 
 Purpose: the render point's FCallBacks / FFreeCallBacks are OSWScene's anonymous `.18`/`.19` (native records
 0x4C7A58/0x4C7A7C, element size 8, unowned). In the real unit (14 classes before the render point `.1`-`.14`, the two
 unexplained ordinals `.15`/`.16`, owner decision 2026-12-07, TOSWRenderPoint `.17`) the compile emits them with the
 native names, element sizes and unit, and a compiled-typeinfo-tails batch pairs them through the bodies' TypeInfo
-patches. TOSWSceneBuffer's `.29`/`.30` are outside this revision.
+patches. Likewise TOSWSceneBuffer's FModelViewMatrixStack/FProjectionMatrixStack are `.29`/`.30` (0x4C8B14/0x4C8B38,
+element size 64) after the five stubs `.20`-`.24`, Gap3-Gap5 `.25`-`.27` (owner decision 2026-12-07) and the buffer `.28`.
 
 Bindings (targets.json): none besides the RTL (bound by IDR name). Behavior and source-edit tests: pending.
