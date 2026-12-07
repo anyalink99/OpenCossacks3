@@ -1,0 +1,315 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXFOWRender.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0887cbef97deb702b1e32113ce2bc97aa26b1237030a07726721cbc08ef3cbe5",
+      "file_offset": 3544100,
+      "indexed_bytes": 142,
+      "instructions": 59,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_sha256": "824f050c15914a123e85740aedf22f51339f2cf405037a8449e9a72235779bd0",
+        "compiled_va": 4268148,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          3,
+          2,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          2,
+          2,
+          4,
+          2,
+          2,
+          3,
+          5,
+          6,
+          5,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          5,
+          2,
+          3,
+          3,
+          3,
+          5,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          6,
+          5,
+          1,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "0887cbef97deb702b1e32113ce2bc97aa26b1237030a07726721cbc08ef3cbe5",
+        "native_va": 7741476,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268290,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "b2207600",
+            "native_target": 7741618,
+            "offset": 21,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268256,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "46",
+            "native_target": 7741584,
+            "offset": 37,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268256,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "40",
+            "native_target": 7741584,
+            "offset": 43,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268112,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "00207600",
+            "native_target": 7741440,
+            "offset": 56,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212576,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eb4ccaff",
+            "native_target": 4222288,
+            "offset": 61,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fe4acaff",
+            "native_target": 4221820,
+            "offset": 86,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268052,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6239faff",
+            "native_target": 7363056,
+            "offset": 102,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268262,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 7741590,
+            "offset": 107,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268297,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "b9207600",
+            "native_target": 7741625,
+            "offset": 123,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4268112,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "00207600",
+            "native_target": 7741440,
+            "offset": 132,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212588,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cb4dcaff",
+            "native_target": 4222588,
+            "offset": 137,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207392,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "652ccaff",
+            "native_target": 4214044,
+            "offset": 143,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268275,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ea",
+            "native_target": 7741603,
+            "offset": 148,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 158
+      },
+      "map_symbol": "XFOWRender.TLOSData.GetRadius",
+      "name": "GetRadius",
+      "size": 158,
+      "unit": "XFOWRender",
+      "va": 7741476
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XFOWRender-20261207",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXFOWRender.dll",
+  "source_directory": "pascal-game-template-bodies-XFOWRender-20261207",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-100-20261123",
+        "va": 7741476
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/GameTemplateBodiesXFOWRender.dpr",
+      "sha256": "7adb5dc28f4909565ac84ecf703778c081233dd29c5ac2c905d84d1bec864c41"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/OSWScene.pas",
+      "sha256": "d2cf41b1866bb8763027ff096417377d4ca51ad48d99baa676a63635aff7b613"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/XDMScript.pas",
+      "sha256": "12362e2e137bd7b03e4fbbcf66fe65ea7b94475e367ae46a5b01d4eee1adbc8a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/XFOWRender.pas",
+      "sha256": "c6a9b6bb8eff0dcb92bf8f48f85b65e8c87ef61063a84c35e73ee5730bc504b0"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/dsBase.pas",
+      "sha256": "72874e823ac946803b59c5883e63c2b2135a264251d20e68d18f31ffebdd1723"
+    },
+    {
+      "path": "pascal-game-template-bodies-XFOWRender-20261207/dsCommon.pas",
+      "sha256": "3ce180bf06da1e9cd2a33a4ebcea39522d7943f636d85358d6c93a21402c7547"
+    }
+  ]
+}
