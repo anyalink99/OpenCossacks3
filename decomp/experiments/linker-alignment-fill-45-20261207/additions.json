@@ -1,0 +1,51 @@
+{
+ "module": "linker-alignment-fill-45-20261207",
+ "chunks": [
+  {
+   "file_offset": 66561,
+   "prior_row_sha256": "8e4d3b9c3f4efe9ca71d04ca82765e3c7ef72268f3d8778d6066add3919b2d28",
+   "fills": [
+    {
+     "offset": 62749,
+     "size": 2,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 1377295,
+   "prior_row_sha256": "3aa026e40bf02ccc54a0d76c2522fa50a18280070e0da51221900c799485f738",
+   "fills": [
+    {
+     "offset": 28926,
+     "size": 3,
+     "fill": "zero",
+     "prev": "string",
+     "next": "string"
+    },
+    {
+     "offset": 29036,
+     "size": 1,
+     "fill": "code",
+     "prev": "string",
+     "next": "code"
+    }
+   ]
+  },
+  {
+   "file_offset": 4850738,
+   "prior_row_sha256": "71fb265f3dddf78add12046b344cfc1ef0386c81352cf096a286b423f47422a8",
+   "fills": [
+    {
+     "offset": 54267,
+     "size": 3,
+     "fill": "zero",
+     "prev": "string",
+     "next": "string"
+    }
+   ]
+  }
+ ]
+}
