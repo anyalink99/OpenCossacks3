@@ -75,13 +75,12 @@ def run(output, raw_ledger=False):
     report, absorption = v8.run(output, raw_ledger)
     require(isinstance(v7.record, Record), 'The record binding changed during the run')
     summary = json.loads((output / 'summary.json').read_bytes())
+    pinned_v8 = json.loads((output / v8.REPORT_V8).read_bytes())['input_sha256']
     files = (SELF, V8, RECORD_V8)
-    for path in files:
-        require(path in summary['input_sha256'], 'Unpinned inventory v9 input ' + path)
-    require(summary['input_sha256'][RECORD_V8] == hashlib.sha256((ROOT / RECORD_V8).read_bytes()).hexdigest(),
-            'The inventory ran another record v8')
     pins = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in files}
-    require(pins[V8] == V8_SHA256, 'The inventory ran another v8')
+    for path in (SELF, RECORD_V8):  # pinned through record.TOOLS by inventory v7
+        require(summary['input_sha256'].get(path) == pins[path], 'Unpinned inventory v9 input ' + path)
+    require(pinned_v8.get(V8) == pins[V8] == V8_SHA256, 'The inventory ran another v8')  # v8 pins itself
     extra = dict(schema=1, inventory_v8=V8, record_tool=RECORD_V8, input_sha256=pins,
                  recorded_revisions=report['record_check']['revisions'], primary_metric=report['primary_metric'])
     (output / REPORT_V9).write_text(json.dumps(extra, indent=1) + '\n', encoding='utf-8', newline='\n')
