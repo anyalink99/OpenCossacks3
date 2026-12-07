@@ -1,0 +1,257 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXClouds3.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0fecd55f8bd6dd7b01e7be117c13d6cdbebe80b7bc7de8a9e4a57699e605dd9a",
+      "file_offset": 1637708,
+      "indexed_bytes": 132,
+      "instructions": 34,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "027e45ef51a945fff1ea6a33b9895417b7307f837a73e84fe28a9aa2957466bc",
+        "compiled_va": 4268296,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          5,
+          2,
+          2,
+          5,
+          5,
+          2,
+          5,
+          5,
+          2,
+          5,
+          5,
+          2,
+          5,
+          10,
+          10,
+          6,
+          3,
+          5,
+          2,
+          6,
+          5,
+          6,
+          6,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "0fecd55f8bd6dd7b01e7be117c13d6cdbebe80b7bc7de8a9e4a57699e605dd9a",
+        "native_va": 5835084,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268260,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "73000000",
+            "native_target": 5835220,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268264,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72000000",
+            "native_target": 5835228,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268272,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "76000000",
+            "native_target": 5835244,
+            "offset": 38,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7a000000",
+            "native_target": 5835260,
+            "offset": 50,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7e000000",
+            "native_target": 5835276,
+            "offset": 62,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4273440,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "08c38f00",
+            "native_target": 9421576,
+            "offset": 88,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267968,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50033000",
+            "native_target": 8981760,
+            "offset": 96,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268088,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e3e8f5ff",
+            "native_target": 5173920,
+            "offset": 109,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 1,
+            "compiled_target": 4268428,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "d0095900",
+            "native_target": 5835216,
+            "offset": 115,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72e7f5ff",
+            "native_target": 5173568,
+            "offset": 126,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 132
+      },
+      "map_symbol": "XClouds.TXCloud.Reset",
+      "name": "Reset",
+      "size": 132,
+      "unit": "XClouds",
+      "va": 5835084
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XClouds3-20261207",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXClouds3.dll",
+  "source_directory": "pascal-game-template-bodies-XClouds3-20261207",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "save-replay-06",
+        "va": 5835084
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/GCVectorGeometry.pas",
+      "sha256": "668c82ed01d62ad490d516ba307e543851120502b85980ae700c7859251e0d53"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/GameTemplateBodiesXClouds3.dpr",
+      "sha256": "d52a8a5322ce17f5d149825d92b84fc8f631d9dafc7e96f275133986d766b126"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWCollection.pas",
+      "sha256": "104d65fe5186ebb013d017ba908cddb88bfad6d1be1380d9b7c677104045a247"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWMisc.pas",
+      "sha256": "6690d75006bd6fd62a89b3445f2c08fbbc00f4f88bd002118264b734a82620ca"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWPersistentClasses.pas",
+      "sha256": "9ba6c28549c89442435753938b8a0e866d7ff1e7efa2fc9ddd86f772ea70b41a"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWScene.pas",
+      "sha256": "790c88faceb18c57031f9f6279a4770701a458f0689542f099fe5d4c4cfe123f"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWTexture.pas",
+      "sha256": "24ad79b62349066969f47d35eb9533eb7d598e6d232369c397e8299a2e18780c"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XClouds3-20261207/XClouds.pas",
+      "sha256": "17c46330ed4d0acf087541d13829958681707f8e38613d2f8313c1fd88b0517d"
+    }
+  ]
+}
