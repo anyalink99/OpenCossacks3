@@ -29,7 +29,23 @@ Member-less type stubs of these layers are not witnesses (tenth route).
   TXCondBehavNode FFirstValue / FSecondValue, TDSCompiler FResult.
 * Descriptive names: all own fields except TXConditionMachineBehaviour's three literal-named fields.
 
-SELECTION
+## Selection
+
+56 bytes in 10 classes, measured on INTEG15's pack-3 inventory (main 844eef574, 5,617,948; `C:/Temp/integ15/inv-pack-3`),
+branch rebased on main 6179a4113; discover --check and tests (166/166) passed:
+
+| Class | Bytes | Rows |
+| --- | --- | --- |
+| dsCommon.TDSPasTokenizer | 4 | InstanceSize 0x5187C0 |
+| x64_InstrStream.TX64_InstrStream (accepted layer) | 20 | InstanceSize 0x52D92C; InitTable entries 0x52D962..0x52D972 |
+| dsCompiler.TDSCompiler | 4 | InstanceSize 0x52F1A4 |
+| XBehaviours.TXMiniMapPrimitiveBehaviour | 4 | InstanceSize 0x611EDC |
+| XBehaviours.TXCondBehavNode | 4 | InstanceSize 0x611FF8 |
+| XBehaviours.TXCondBehavList | 4 | InstanceSize 0x612070 |
+| XBehaviours.TXConditionMachineBehaviour | 4 | InstanceSize 0x6120CC |
+| XBehaviours.TXProgressStateMachineBehaviour | 4 | InstanceSize 0x6121E8 |
+| XBehaviours.TXRollBehaviour | 4 | InstanceSize 0x61320C |
+| XStateMachine.TXStateMachineArgs | 4 | InstanceSize 0x862420 |
 
 ## Not taken (scope of CLS17, see `.local/wave13/CLS17/status.md`)
 
