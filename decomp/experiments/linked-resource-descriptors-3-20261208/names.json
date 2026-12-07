@@ -1,0 +1,3393 @@
+{
+ "module": 9426536,
+ "records": [
+  {
+   "site": 4238252,
+   "identifier": 65520,
+   "text": "'%s' is not a valid integer value",
+   "unit": "SysConst",
+   "name": "SInvalidInteger",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238260,
+   "identifier": 65521,
+   "text": "'%s' is not a valid boolean value",
+   "unit": "SysConst",
+   "name": "SInvalidBoolean",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238268,
+   "identifier": 65522,
+   "text": "Invalid argument to time encode",
+   "unit": "SysConst",
+   "name": "STimeEncodeError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238276,
+   "identifier": 65523,
+   "text": "Invalid argument to date encode",
+   "unit": "SysConst",
+   "name": "SDateEncodeError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238284,
+   "identifier": 65524,
+   "text": "Out of memory",
+   "unit": "SysConst",
+   "name": "SOutOfMemory",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238292,
+   "identifier": 65525,
+   "text": "I/O error %d",
+   "unit": "SysConst",
+   "name": "SInOutError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238300,
+   "identifier": 65526,
+   "text": "File not found",
+   "unit": "SysConst",
+   "name": "SFileNotFound",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238308,
+   "identifier": 65527,
+   "text": "Invalid filename",
+   "unit": "SysConst",
+   "name": "SInvalidFilename",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238316,
+   "identifier": 65528,
+   "text": "Too many open files",
+   "unit": "SysConst",
+   "name": "STooManyOpenFiles",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238324,
+   "identifier": 65529,
+   "text": "File access denied",
+   "unit": "SysConst",
+   "name": "SAccessDenied",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238332,
+   "identifier": 65530,
+   "text": "Read beyond end of file",
+   "unit": "SysConst",
+   "name": "SEndOfFile",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238340,
+   "identifier": 65531,
+   "text": "Disk full",
+   "unit": "SysConst",
+   "name": "SDiskFull",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238348,
+   "identifier": 65532,
+   "text": "Invalid numeric input",
+   "unit": "SysConst",
+   "name": "SInvalidInput",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238356,
+   "identifier": 65533,
+   "text": "Division by zero",
+   "unit": "SysConst",
+   "name": "SDivByZero",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238364,
+   "identifier": 65534,
+   "text": "Range check error",
+   "unit": "SysConst",
+   "name": "SRangeError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238372,
+   "identifier": 65535,
+   "text": "Integer overflow",
+   "unit": "SysConst",
+   "name": "SIntOverflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238380,
+   "identifier": 65504,
+   "text": "Invalid floating point operation",
+   "unit": "SysConst",
+   "name": "SInvalidOp",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238388,
+   "identifier": 65505,
+   "text": "Floating point division by zero",
+   "unit": "SysConst",
+   "name": "SZeroDivide",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238396,
+   "identifier": 65506,
+   "text": "Floating point overflow",
+   "unit": "SysConst",
+   "name": "SOverflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238404,
+   "identifier": 65507,
+   "text": "Floating point underflow",
+   "unit": "SysConst",
+   "name": "SUnderflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238412,
+   "identifier": 65508,
+   "text": "Invalid pointer operation",
+   "unit": "SysConst",
+   "name": "SInvalidPointer",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238420,
+   "identifier": 65509,
+   "text": "Invalid class typecast",
+   "unit": "SysConst",
+   "name": "SInvalidCast",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238428,
+   "identifier": 65510,
+   "text": "Access violation at address %p. %s of address %p",
+   "unit": "SysConst",
+   "name": "SAccessViolationArg3",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238436,
+   "identifier": 65511,
+   "text": "Access violation",
+   "unit": "SysConst",
+   "name": "SAccessViolationNoArg",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238444,
+   "identifier": 65512,
+   "text": "Stack overflow",
+   "unit": "SysConst",
+   "name": "SStackOverflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238452,
+   "identifier": 65513,
+   "text": "Control-C hit",
+   "unit": "SysConst",
+   "name": "SControlC",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238460,
+   "identifier": 65514,
+   "text": "Privileged instruction",
+   "unit": "SysConst",
+   "name": "SPrivilege",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238468,
+   "identifier": 65515,
+   "text": "Operation aborted",
+   "unit": "SysConst",
+   "name": "SOperationAborted",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238476,
+   "identifier": 65516,
+   "text": "Exception %s in module %s at %p.\r\n%s%s\r\n",
+   "unit": "SysConst",
+   "name": "SException",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238484,
+   "identifier": 65517,
+   "text": "Application Error",
+   "unit": "SysConst",
+   "name": "SExceptTitle",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238492,
+   "identifier": 65518,
+   "text": "Format '%s' invalid or incompatible with argument",
+   "unit": "SysConst",
+   "name": "SInvalidFormat",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238500,
+   "identifier": 65519,
+   "text": "No argument for format '%s'",
+   "unit": "SysConst",
+   "name": "SArgumentMissing",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238508,
+   "identifier": 65488,
+   "text": "Variant method calls not supported",
+   "unit": "SysConst",
+   "name": "SDispatchError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238516,
+   "identifier": 65489,
+   "text": "Read",
+   "unit": "SysConst",
+   "name": "SReadAccess",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238524,
+   "identifier": 65490,
+   "text": "Write",
+   "unit": "SysConst",
+   "name": "SWriteAccess",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238532,
+   "identifier": 65491,
+   "text": "Error creating variant or safe array",
+   "unit": "SysConst",
+   "name": "SVarArrayCreate",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238540,
+   "identifier": 65492,
+   "text": "Variant or safe array index out of bounds",
+   "unit": "SysConst",
+   "name": "SVarArrayBounds",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238548,
+   "identifier": 65493,
+   "text": "Variant or safe array is locked",
+   "unit": "SysConst",
+   "name": "SVarArrayLocked",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238556,
+   "identifier": 65494,
+   "text": "Invalid variant type conversion",
+   "unit": "SysConst",
+   "name": "SInvalidVarCast",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238564,
+   "identifier": 65495,
+   "text": "Invalid variant operation",
+   "unit": "SysConst",
+   "name": "SInvalidVarOp",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238572,
+   "identifier": 65496,
+   "text": "Invalid NULL variant operation",
+   "unit": "SysConst",
+   "name": "SInvalidVarNullOp",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238580,
+   "identifier": 65497,
+   "text": "Invalid variant operation (%s%.8x)\n%s",
+   "unit": "SysConst",
+   "name": "SInvalidVarOpWithHResultWithPrefix",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238588,
+   "identifier": 65498,
+   "text": "Could not convert variant of type (%s) into type (%s)",
+   "unit": "SysConst",
+   "name": "SVarTypeCouldNotConvert",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238596,
+   "identifier": 65499,
+   "text": "Overflow while converting variant of type (%s) into type (%s)",
+   "unit": "SysConst",
+   "name": "SVarTypeConvertOverflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238604,
+   "identifier": 65500,
+   "text": "Variant overflow",
+   "unit": "SysConst",
+   "name": "SVarOverflow",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238612,
+   "identifier": 65501,
+   "text": "Invalid argument",
+   "unit": "SysConst",
+   "name": "SVarInvalid",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238620,
+   "identifier": 65502,
+   "text": "Invalid variant type",
+   "unit": "SysConst",
+   "name": "SVarBadType",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238628,
+   "identifier": 65503,
+   "text": "Operation not supported",
+   "unit": "SysConst",
+   "name": "SVarNotImplemented",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238636,
+   "identifier": 65472,
+   "text": "Unexpected variant error",
+   "unit": "SysConst",
+   "name": "SVarUnexpected",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238644,
+   "identifier": 65473,
+   "text": "External exception %x",
+   "unit": "SysConst",
+   "name": "SExternalException",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238652,
+   "identifier": 65474,
+   "text": "Assertion failed",
+   "unit": "SysConst",
+   "name": "SAssertionFailed",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238660,
+   "identifier": 65475,
+   "text": "Interface not supported",
+   "unit": "SysConst",
+   "name": "SIntfCastError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238668,
+   "identifier": 65476,
+   "text": "Exception in safecall method",
+   "unit": "SysConst",
+   "name": "SSafecallException",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238676,
+   "identifier": 65477,
+   "text": "%s (%s, line %d)",
+   "unit": "SysConst",
+   "name": "SAssertError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238684,
+   "identifier": 65478,
+   "text": "Abstract Error",
+   "unit": "SysConst",
+   "name": "SAbstractError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238692,
+   "identifier": 65479,
+   "text": "Access violation at address %p in module '%s'. %s of address %p",
+   "unit": "SysConst",
+   "name": "SModuleAccessViolation",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238700,
+   "identifier": 65480,
+   "text": "System Error.  Code: %d.\r\n%s",
+   "unit": "SysConst",
+   "name": "SOSError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238708,
+   "identifier": 65481,
+   "text": "A call to an OS function failed",
+   "unit": "SysConst",
+   "name": "SUnkOSError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238716,
+   "identifier": 65482,
+   "text": "Jan",
+   "unit": "SysConst",
+   "name": "SShortMonthNameJan",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238724,
+   "identifier": 65483,
+   "text": "Feb",
+   "unit": "SysConst",
+   "name": "SShortMonthNameFeb",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238732,
+   "identifier": 65484,
+   "text": "Mar",
+   "unit": "SysConst",
+   "name": "SShortMonthNameMar",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238740,
+   "identifier": 65485,
+   "text": "Apr",
+   "unit": "SysConst",
+   "name": "SShortMonthNameApr",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238756,
+   "identifier": 65487,
+   "text": "Jun",
+   "unit": "SysConst",
+   "name": "SShortMonthNameJun",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238764,
+   "identifier": 65456,
+   "text": "Jul",
+   "unit": "SysConst",
+   "name": "SShortMonthNameJul",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238772,
+   "identifier": 65457,
+   "text": "Aug",
+   "unit": "SysConst",
+   "name": "SShortMonthNameAug",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238780,
+   "identifier": 65458,
+   "text": "Sep",
+   "unit": "SysConst",
+   "name": "SShortMonthNameSep",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238788,
+   "identifier": 65459,
+   "text": "Oct",
+   "unit": "SysConst",
+   "name": "SShortMonthNameOct",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238796,
+   "identifier": 65460,
+   "text": "Nov",
+   "unit": "SysConst",
+   "name": "SShortMonthNameNov",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238804,
+   "identifier": 65461,
+   "text": "Dec",
+   "unit": "SysConst",
+   "name": "SShortMonthNameDec",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238812,
+   "identifier": 65462,
+   "text": "January",
+   "unit": "SysConst",
+   "name": "SLongMonthNameJan",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238820,
+   "identifier": 65463,
+   "text": "February",
+   "unit": "SysConst",
+   "name": "SLongMonthNameFeb",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238828,
+   "identifier": 65464,
+   "text": "March",
+   "unit": "SysConst",
+   "name": "SLongMonthNameMar",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238836,
+   "identifier": 65465,
+   "text": "April",
+   "unit": "SysConst",
+   "name": "SLongMonthNameApr",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238852,
+   "identifier": 65467,
+   "text": "June",
+   "unit": "SysConst",
+   "name": "SLongMonthNameJun",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238860,
+   "identifier": 65468,
+   "text": "July",
+   "unit": "SysConst",
+   "name": "SLongMonthNameJul",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238868,
+   "identifier": 65469,
+   "text": "August",
+   "unit": "SysConst",
+   "name": "SLongMonthNameAug",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238876,
+   "identifier": 65470,
+   "text": "September",
+   "unit": "SysConst",
+   "name": "SLongMonthNameSep",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238884,
+   "identifier": 65471,
+   "text": "October",
+   "unit": "SysConst",
+   "name": "SLongMonthNameOct",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238892,
+   "identifier": 65440,
+   "text": "November",
+   "unit": "SysConst",
+   "name": "SLongMonthNameNov",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238900,
+   "identifier": 65441,
+   "text": "December",
+   "unit": "SysConst",
+   "name": "SLongMonthNameDec",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238908,
+   "identifier": 65442,
+   "text": "Sun",
+   "unit": "SysConst",
+   "name": "SShortDayNameSun",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238916,
+   "identifier": 65443,
+   "text": "Mon",
+   "unit": "SysConst",
+   "name": "SShortDayNameMon",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238924,
+   "identifier": 65444,
+   "text": "Tue",
+   "unit": "SysConst",
+   "name": "SShortDayNameTue",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238932,
+   "identifier": 65445,
+   "text": "Wed",
+   "unit": "SysConst",
+   "name": "SShortDayNameWed",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238940,
+   "identifier": 65446,
+   "text": "Thu",
+   "unit": "SysConst",
+   "name": "SShortDayNameThu",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238948,
+   "identifier": 65447,
+   "text": "Fri",
+   "unit": "SysConst",
+   "name": "SShortDayNameFri",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238956,
+   "identifier": 65448,
+   "text": "Sat",
+   "unit": "SysConst",
+   "name": "SShortDayNameSat",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238964,
+   "identifier": 65449,
+   "text": "Sunday",
+   "unit": "SysConst",
+   "name": "SLongDayNameSun",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238972,
+   "identifier": 65450,
+   "text": "Monday",
+   "unit": "SysConst",
+   "name": "SLongDayNameMon",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238980,
+   "identifier": 65451,
+   "text": "Tuesday",
+   "unit": "SysConst",
+   "name": "SLongDayNameTue",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238988,
+   "identifier": 65452,
+   "text": "Wednesday",
+   "unit": "SysConst",
+   "name": "SLongDayNameWed",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4238996,
+   "identifier": 65453,
+   "text": "Thursday",
+   "unit": "SysConst",
+   "name": "SLongDayNameThu",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4239004,
+   "identifier": 65454,
+   "text": "Friday",
+   "unit": "SysConst",
+   "name": "SLongDayNameFri",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4239012,
+   "identifier": 65455,
+   "text": "Saturday",
+   "unit": "SysConst",
+   "name": "SLongDayNameSat",
+   "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328232,
+   "identifier": 65424,
+   "text": "Ancestor for '%s' not found",
+   "unit": "RTLConsts",
+   "name": "SAncestorNotFound",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328240,
+   "identifier": 65425,
+   "text": "Cannot assign a %s to a %s",
+   "unit": "RTLConsts",
+   "name": "SAssignError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328248,
+   "identifier": 65426,
+   "text": "Bits index out of range",
+   "unit": "RTLConsts",
+   "name": "SBitsIndexError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328256,
+   "identifier": 65427,
+   "text": "Can't write to a read-only resource stream",
+   "unit": "RTLConsts",
+   "name": "SCantWriteResourceStreamError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328264,
+   "identifier": 65428,
+   "text": "CheckSynchronize called from thread $%x, which is NOT the main thread",
+   "unit": "RTLConsts",
+   "name": "SCheckSynchronizeError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328272,
+   "identifier": 65429,
+   "text": "Class %s not found",
+   "unit": "RTLConsts",
+   "name": "SClassNotFound",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328280,
+   "identifier": 65430,
+   "text": "A class named %s already exists",
+   "unit": "RTLConsts",
+   "name": "SDuplicateClass",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328288,
+   "identifier": 65431,
+   "text": "List does not allow duplicates ($0%x)",
+   "unit": "RTLConsts",
+   "name": "SDuplicateItem",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328296,
+   "identifier": 65432,
+   "text": "A component named %s already exists",
+   "unit": "RTLConsts",
+   "name": "SDuplicateName",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328304,
+   "identifier": 65433,
+   "text": "String list does not allow duplicates",
+   "unit": "RTLConsts",
+   "name": "SDuplicateString",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328312,
+   "identifier": 65434,
+   "text": "Cannot create file \"%s\". %s",
+   "unit": "RTLConsts",
+   "name": "SFCreateErrorEx",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328320,
+   "identifier": 65435,
+   "text": "Fixed column count must be less than column count",
+   "unit": "RTLConsts",
+   "name": "SFixedColTooBig",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328328,
+   "identifier": 65436,
+   "text": "Fixed row count must be less than row count",
+   "unit": "RTLConsts",
+   "name": "SFixedRowTooBig",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328336,
+   "identifier": 65437,
+   "text": "Cannot open file \"%s\". %s",
+   "unit": "RTLConsts",
+   "name": "SFOpenErrorEx",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328344,
+   "identifier": 65438,
+   "text": "Grid too large for operation",
+   "unit": "RTLConsts",
+   "name": "SGridTooLarge",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328352,
+   "identifier": 65439,
+   "text": "Grid index out of range",
+   "unit": "RTLConsts",
+   "name": "SIndexOutOfRange",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328360,
+   "identifier": 65408,
+   "text": "Invalid stream format",
+   "unit": "RTLConsts",
+   "name": "SInvalidImage",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328368,
+   "identifier": 65409,
+   "text": "''%s'' is not a valid component name",
+   "unit": "RTLConsts",
+   "name": "SInvalidName",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328384,
+   "identifier": 65411,
+   "text": "Invalid property path",
+   "unit": "RTLConsts",
+   "name": "SInvalidPropertyPath",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328400,
+   "identifier": 65413,
+   "text": "Invalid data type for '%s'",
+   "unit": "RTLConsts",
+   "name": "SInvalidRegType",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328408,
+   "identifier": 65414,
+   "text": "Cannot insert or delete rows from grid",
+   "unit": "RTLConsts",
+   "name": "SInvalidStringGridOp",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328416,
+   "identifier": 65415,
+   "text": "List capacity out of bounds (%d)",
+   "unit": "RTLConsts",
+   "name": "SListCapacityError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328424,
+   "identifier": 65416,
+   "text": "List count out of bounds (%d)",
+   "unit": "RTLConsts",
+   "name": "SListCountError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328432,
+   "identifier": 65417,
+   "text": "List index out of bounds (%d)",
+   "unit": "RTLConsts",
+   "name": "SListIndexError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328440,
+   "identifier": 65418,
+   "text": "Out of memory while expanding memory stream",
+   "unit": "RTLConsts",
+   "name": "SMemoryStreamError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328448,
+   "identifier": 65419,
+   "text": "Error reading %s%s%s: %s",
+   "unit": "RTLConsts",
+   "name": "SPropertyException",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328456,
+   "identifier": 65420,
+   "text": "Stream read error",
+   "unit": "RTLConsts",
+   "name": "SReadError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328464,
+   "identifier": 65421,
+   "text": "Property is read-only",
+   "unit": "RTLConsts",
+   "name": "SReadOnlyProperty",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328472,
+   "identifier": 65422,
+   "text": "Failed to get data for '%s'",
+   "unit": "RTLConsts",
+   "name": "SRegGetDataFailed",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328480,
+   "identifier": 65423,
+   "text": "Failed to set data for '%s'",
+   "unit": "RTLConsts",
+   "name": "SRegSetDataFailed",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328488,
+   "identifier": 65392,
+   "text": "Resource %s not found",
+   "unit": "RTLConsts",
+   "name": "SResNotFound",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328496,
+   "identifier": 65393,
+   "text": "%s.Seek not implemented",
+   "unit": "RTLConsts",
+   "name": "SSeekNotImplemented",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328504,
+   "identifier": 65394,
+   "text": "Operation not allowed on sorted list",
+   "unit": "RTLConsts",
+   "name": "SSortedListError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328512,
+   "identifier": 65395,
+   "text": "Too many rows or columns deleted",
+   "unit": "RTLConsts",
+   "name": "STooManyDeleted",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328520,
+   "identifier": 65396,
+   "text": "%s not in a class registration group",
+   "unit": "RTLConsts",
+   "name": "SUnknownGroup",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328528,
+   "identifier": 65397,
+   "text": "Property %s does not exist",
+   "unit": "RTLConsts",
+   "name": "SUnknownProperty",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328536,
+   "identifier": 65398,
+   "text": "Stream write error",
+   "unit": "RTLConsts",
+   "name": "SWriteError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328544,
+   "identifier": 65399,
+   "text": "Thread creation error: %s",
+   "unit": "RTLConsts",
+   "name": "SThreadCreateError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328552,
+   "identifier": 65400,
+   "text": "Thread Error: %s (%d)",
+   "unit": "RTLConsts",
+   "name": "SThreadError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328560,
+   "identifier": 65401,
+   "text": "?",
+   "unit": "RTLConsts",
+   "name": "SMissingDateTimeField",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328568,
+   "identifier": 65402,
+   "text": "Windows socket error: %s (%d), on API '%s'",
+   "unit": "RTLConsts",
+   "name": "sWindowsSocketError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328576,
+   "identifier": 65403,
+   "text": "Asynchronous socket error %d",
+   "unit": "RTLConsts",
+   "name": "sAsyncSocketError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328584,
+   "identifier": 65404,
+   "text": "No address specified",
+   "unit": "RTLConsts",
+   "name": "sNoAddress",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328592,
+   "identifier": 65405,
+   "text": "Can't listen on an open socket",
+   "unit": "RTLConsts",
+   "name": "sCannotListenOnOpen",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328600,
+   "identifier": 65406,
+   "text": "Can't create new socket",
+   "unit": "RTLConsts",
+   "name": "sCannotCreateSocket",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328608,
+   "identifier": 65407,
+   "text": "Socket already open",
+   "unit": "RTLConsts",
+   "name": "sSocketAlreadyOpen",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328616,
+   "identifier": 65376,
+   "text": "Can't change value while socket is active",
+   "unit": "RTLConsts",
+   "name": "sCantChangeWhileActive",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4328624,
+   "identifier": 65377,
+   "text": "''%s'' is not a valid date and time",
+   "unit": "RTLConsts",
+   "name": "SInvalidDateTime",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/RTLConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388672,
+   "identifier": 65378,
+   "text": "Tab position incompatible with current tab style",
+   "unit": "Consts",
+   "name": "SInvalidTabPosition",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388680,
+   "identifier": 65379,
+   "text": "Tab style incompatible with current tab position",
+   "unit": "Consts",
+   "name": "SInvalidTabStyle",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388688,
+   "identifier": 65380,
+   "text": "Bitmap image is not valid",
+   "unit": "Consts",
+   "name": "SInvalidBitmap",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388696,
+   "identifier": 65381,
+   "text": "Icon image is not valid",
+   "unit": "Consts",
+   "name": "SInvalidIcon",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388704,
+   "identifier": 65382,
+   "text": "Metafile is not valid",
+   "unit": "Consts",
+   "name": "SInvalidMetafile",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388712,
+   "identifier": 65383,
+   "text": "Invalid pixel format",
+   "unit": "Consts",
+   "name": "SInvalidPixelFormat",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388720,
+   "identifier": 65384,
+   "text": "Invalid image",
+   "unit": "Consts",
+   "name": "SInvalidImage",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388728,
+   "identifier": 65385,
+   "text": "Scan line index out of range",
+   "unit": "Consts",
+   "name": "SScanLine",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388736,
+   "identifier": 65386,
+   "text": "Cannot change the size of an icon",
+   "unit": "Consts",
+   "name": "SChangeIconSize",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388744,
+   "identifier": 65387,
+   "text": "Unknown picture file extension (.%s)",
+   "unit": "Consts",
+   "name": "SUnknownExtension",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388752,
+   "identifier": 65388,
+   "text": "Unsupported clipboard format",
+   "unit": "Consts",
+   "name": "SUnknownClipboardFormat",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388760,
+   "identifier": 65389,
+   "text": "Out of system resources",
+   "unit": "Consts",
+   "name": "SOutOfResources",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388768,
+   "identifier": 65390,
+   "text": "Canvas does not allow drawing",
+   "unit": "Consts",
+   "name": "SNoCanvasHandle",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388776,
+   "identifier": 65391,
+   "text": "Invalid image size",
+   "unit": "Consts",
+   "name": "SInvalidImageSize",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388784,
+   "identifier": 65360,
+   "text": "Invalid ImageList",
+   "unit": "Consts",
+   "name": "SInvalidImageList",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388792,
+   "identifier": 65361,
+   "text": "Unable to Replace Image",
+   "unit": "Consts",
+   "name": "SReplaceImage",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388800,
+   "identifier": 65362,
+   "text": "Invalid ImageList Index",
+   "unit": "Consts",
+   "name": "SImageIndexError",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388808,
+   "identifier": 65363,
+   "text": "Failed to read ImageList data from stream",
+   "unit": "Consts",
+   "name": "SImageReadFail",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388816,
+   "identifier": 65364,
+   "text": "Failed to write ImageList data to stream",
+   "unit": "Consts",
+   "name": "SImageWriteFail",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388824,
+   "identifier": 65365,
+   "text": "Error creating window device context",
+   "unit": "Consts",
+   "name": "SWindowDCError",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388832,
+   "identifier": 65366,
+   "text": "Error creating window class",
+   "unit": "Consts",
+   "name": "SWindowClass",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388840,
+   "identifier": 65367,
+   "text": "Cannot focus a disabled or invisible window",
+   "unit": "Consts",
+   "name": "SCannotFocus",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388848,
+   "identifier": 65368,
+   "text": "Control '%s' has no parent window",
+   "unit": "Consts",
+   "name": "SParentRequired",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388856,
+   "identifier": 65369,
+   "text": "Cannot hide an MDI Child Form",
+   "unit": "Consts",
+   "name": "SMDIChildNotVisible",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388864,
+   "identifier": 65370,
+   "text": "Cannot change Visible in OnShow or OnHide",
+   "unit": "Consts",
+   "name": "SVisibleChanged",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388872,
+   "identifier": 65371,
+   "text": "Cannot make a visible window modal",
+   "unit": "Consts",
+   "name": "SCannotShowModal",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388880,
+   "identifier": 65372,
+   "text": "%s property out of range",
+   "unit": "Consts",
+   "name": "SPropertyOutOfRange",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388888,
+   "identifier": 65373,
+   "text": "Menu index out of range",
+   "unit": "Consts",
+   "name": "SMenuIndexError",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388896,
+   "identifier": 65374,
+   "text": "Menu inserted twice",
+   "unit": "Consts",
+   "name": "SMenuReinserted",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388904,
+   "identifier": 65375,
+   "text": "Sub-menu is not in menu",
+   "unit": "Consts",
+   "name": "SMenuNotFound",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388912,
+   "identifier": 65344,
+   "text": "Not enough timers available",
+   "unit": "Consts",
+   "name": "SNoTimers",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388920,
+   "identifier": 65345,
+   "text": "GroupIndex cannot be less than a previous menu item's GroupIndex",
+   "unit": "Consts",
+   "name": "SGroupIndexTooLow",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388928,
+   "identifier": 65346,
+   "text": "Cannot create form. No MDI forms are currently active",
+   "unit": "Consts",
+   "name": "SNoMDIForm",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388936,
+   "identifier": 65347,
+   "text": "A control cannot have itself as its parent",
+   "unit": "Consts",
+   "name": "SControlParentSetToSelf",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4388984,
+   "identifier": 65353,
+   "text": "&Close",
+   "unit": "Consts",
+   "name": "SCloseButton",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389008,
+   "identifier": 65356,
+   "text": "Abort",
+   "unit": "Consts",
+   "name": "SAbortButton",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389024,
+   "identifier": 65358,
+   "text": "Cannot drag a form",
+   "unit": "Consts",
+   "name": "SCannotDragForm",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389032,
+   "identifier": 65359,
+   "text": "Metafiles",
+   "unit": "Consts",
+   "name": "SVMetafiles",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389040,
+   "identifier": 65328,
+   "text": "Enhanced Metafiles",
+   "unit": "Consts",
+   "name": "SVEnhMetafiles",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389048,
+   "identifier": 65329,
+   "text": "Icons",
+   "unit": "Consts",
+   "name": "SVIcons",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389056,
+   "identifier": 65330,
+   "text": "Bitmaps",
+   "unit": "Consts",
+   "name": "SVBitmaps",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389064,
+   "identifier": 65331,
+   "text": "Invalid input value",
+   "unit": "Consts",
+   "name": "SMaskErr",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389072,
+   "identifier": 65332,
+   "text": "Invalid input value.  Use escape key to abandon changes",
+   "unit": "Consts",
+   "name": "SMaskEditErr",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389080,
+   "identifier": 65333,
+   "text": "Warning",
+   "unit": "Consts",
+   "name": "SMsgDlgWarning",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389096,
+   "identifier": 65335,
+   "text": "Information",
+   "unit": "Consts",
+   "name": "SMsgDlgInformation",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389104,
+   "identifier": 65336,
+   "text": "Confirm",
+   "unit": "Consts",
+   "name": "SMsgDlgConfirm",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389152,
+   "identifier": 65342,
+   "text": "&Abort",
+   "unit": "Consts",
+   "name": "SMsgDlgAbort",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389184,
+   "identifier": 65314,
+   "text": "N&o to All",
+   "unit": "Consts",
+   "name": "SMsgDlgNoToAll",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389192,
+   "identifier": 65315,
+   "text": "Yes to &All",
+   "unit": "Consts",
+   "name": "SMsgDlgYesToAll",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389200,
+   "identifier": 65316,
+   "text": "BkSp",
+   "unit": "Consts",
+   "name": "SmkcBkSp",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389208,
+   "identifier": 65317,
+   "text": "Tab",
+   "unit": "Consts",
+   "name": "SmkcTab",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389216,
+   "identifier": 65318,
+   "text": "Esc",
+   "unit": "Consts",
+   "name": "SmkcEsc",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389224,
+   "identifier": 65319,
+   "text": "Enter",
+   "unit": "Consts",
+   "name": "SmkcEnter",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389240,
+   "identifier": 65321,
+   "text": "PgUp",
+   "unit": "Consts",
+   "name": "SmkcPgUp",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389248,
+   "identifier": 65322,
+   "text": "PgDn",
+   "unit": "Consts",
+   "name": "SmkcPgDn",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389256,
+   "identifier": 65323,
+   "text": "End",
+   "unit": "Consts",
+   "name": "SmkcEnd",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389264,
+   "identifier": 65324,
+   "text": "Home",
+   "unit": "Consts",
+   "name": "SmkcHome",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389272,
+   "identifier": 65325,
+   "text": "Left",
+   "unit": "Consts",
+   "name": "SmkcLeft",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389280,
+   "identifier": 65326,
+   "text": "Up",
+   "unit": "Consts",
+   "name": "SmkcUp",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389288,
+   "identifier": 65327,
+   "text": "Right",
+   "unit": "Consts",
+   "name": "SmkcRight",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389296,
+   "identifier": 65296,
+   "text": "Down",
+   "unit": "Consts",
+   "name": "SmkcDown",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389304,
+   "identifier": 65297,
+   "text": "Ins",
+   "unit": "Consts",
+   "name": "SmkcIns",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389312,
+   "identifier": 65298,
+   "text": "Del",
+   "unit": "Consts",
+   "name": "SmkcDel",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389320,
+   "identifier": 65299,
+   "text": "Shift+",
+   "unit": "Consts",
+   "name": "SmkcShift",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389328,
+   "identifier": 65300,
+   "text": "Ctrl+",
+   "unit": "Consts",
+   "name": "SmkcCtrl",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389336,
+   "identifier": 65301,
+   "text": "Alt+",
+   "unit": "Consts",
+   "name": "SmkcAlt",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389344,
+   "identifier": 65302,
+   "text": "(None)",
+   "unit": "Consts",
+   "name": "srNone",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389352,
+   "identifier": 65303,
+   "text": "Value must be between %d and %d",
+   "unit": "Consts",
+   "name": "SOutOfRange",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389360,
+   "identifier": 65304,
+   "text": "All",
+   "unit": "Consts",
+   "name": "sAllFilter",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389368,
+   "identifier": 65305,
+   "text": "Unable to insert a line",
+   "unit": "Consts",
+   "name": "SInsertLineError",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389376,
+   "identifier": 65306,
+   "text": "Invalid clipboard format",
+   "unit": "Consts",
+   "name": "SInvalidClipFmt",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389384,
+   "identifier": 65307,
+   "text": "Clipboard does not support Icons",
+   "unit": "Consts",
+   "name": "SIconToClipboard",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389392,
+   "identifier": 65308,
+   "text": "Cannot open clipboard",
+   "unit": "Consts",
+   "name": "SCannotOpenClipboard",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389400,
+   "identifier": 65309,
+   "text": "Text exceeds memo capacity",
+   "unit": "Consts",
+   "name": "SInvalidMemoSize",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389408,
+   "identifier": 65310,
+   "text": "Menu '%s' is already being used by another form",
+   "unit": "Consts",
+   "name": "SDuplicateMenus",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389416,
+   "identifier": 65311,
+   "text": "Picture:",
+   "unit": "Consts",
+   "name": "SPictureLabel",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389424,
+   "identifier": 65280,
+   "text": " (%dx%d)",
+   "unit": "Consts",
+   "name": "SPictureDesc",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389432,
+   "identifier": 65281,
+   "text": "Preview",
+   "unit": "Consts",
+   "name": "SPreviewLabel",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389440,
+   "identifier": 65282,
+   "text": "Docked control must have a name",
+   "unit": "Consts",
+   "name": "SDockedCtlNeedsName",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389448,
+   "identifier": 65283,
+   "text": "Error removing control from dock tree",
+   "unit": "Consts",
+   "name": "SDockTreeRemoveError",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389456,
+   "identifier": 65284,
+   "text": " - Dock zone not found",
+   "unit": "Consts",
+   "name": "SDockZoneNotFound",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389464,
+   "identifier": 65285,
+   "text": " - Dock zone has no control",
+   "unit": "Consts",
+   "name": "SDockZoneHasNoCtl",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389472,
+   "identifier": 65286,
+   "text": "Separator",
+   "unit": "Consts",
+   "name": "SSeparator",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389480,
+   "identifier": 65287,
+   "text": "Error setting %s.Count",
+   "unit": "Consts",
+   "name": "SErrorSettingCount",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389488,
+   "identifier": 65288,
+   "text": "Listbox (%s) style must be virtual in order to set Count",
+   "unit": "Consts",
+   "name": "SListBoxMustBeVirtual",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4389496,
+   "identifier": 65289,
+   "text": "No OnGetItem event handler assigned",
+   "unit": "Consts",
+   "name": "SNoGetItemEventHandler",
+   "source": "decomp/reference/delphi7/Source/Vcl/Consts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4480112,
+   "identifier": 65294,
+   "text": "Black",
+   "unit": "ExtCtrls",
+   "name": "clNameBlack",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480120,
+   "identifier": 65295,
+   "text": "Maroon",
+   "unit": "ExtCtrls",
+   "name": "clNameMaroon",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480128,
+   "identifier": 65264,
+   "text": "Green",
+   "unit": "ExtCtrls",
+   "name": "clNameGreen",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480136,
+   "identifier": 65265,
+   "text": "Olive",
+   "unit": "ExtCtrls",
+   "name": "clNameOlive",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480144,
+   "identifier": 65266,
+   "text": "Navy",
+   "unit": "ExtCtrls",
+   "name": "clNameNavy",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480152,
+   "identifier": 65267,
+   "text": "Purple",
+   "unit": "ExtCtrls",
+   "name": "clNamePurple",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480160,
+   "identifier": 65268,
+   "text": "Teal",
+   "unit": "ExtCtrls",
+   "name": "clNameTeal",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480168,
+   "identifier": 65269,
+   "text": "Gray",
+   "unit": "ExtCtrls",
+   "name": "clNameGray",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480176,
+   "identifier": 65270,
+   "text": "Silver",
+   "unit": "ExtCtrls",
+   "name": "clNameSilver",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480184,
+   "identifier": 65271,
+   "text": "Red",
+   "unit": "ExtCtrls",
+   "name": "clNameRed",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480192,
+   "identifier": 65272,
+   "text": "Lime",
+   "unit": "ExtCtrls",
+   "name": "clNameLime",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480200,
+   "identifier": 65273,
+   "text": "Yellow",
+   "unit": "ExtCtrls",
+   "name": "clNameYellow",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480208,
+   "identifier": 65274,
+   "text": "Blue",
+   "unit": "ExtCtrls",
+   "name": "clNameBlue",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480216,
+   "identifier": 65275,
+   "text": "Fuchsia",
+   "unit": "ExtCtrls",
+   "name": "clNameFuchsia",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480224,
+   "identifier": 65276,
+   "text": "Aqua",
+   "unit": "ExtCtrls",
+   "name": "clNameAqua",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480232,
+   "identifier": 65277,
+   "text": "White",
+   "unit": "ExtCtrls",
+   "name": "clNameWhite",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480240,
+   "identifier": 65278,
+   "text": "Money Green",
+   "unit": "ExtCtrls",
+   "name": "clNameMoneyGreen",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480248,
+   "identifier": 65279,
+   "text": "Sky Blue",
+   "unit": "ExtCtrls",
+   "name": "clNameSkyBlue",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480256,
+   "identifier": 65248,
+   "text": "Cream",
+   "unit": "ExtCtrls",
+   "name": "clNameCream",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480264,
+   "identifier": 65249,
+   "text": "Medium Gray",
+   "unit": "ExtCtrls",
+   "name": "clNameMedGray",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480272,
+   "identifier": 65250,
+   "text": "Active Border",
+   "unit": "ExtCtrls",
+   "name": "clNameActiveBorder",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480280,
+   "identifier": 65251,
+   "text": "Active Caption",
+   "unit": "ExtCtrls",
+   "name": "clNameActiveCaption",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480288,
+   "identifier": 65252,
+   "text": "Application Workspace",
+   "unit": "ExtCtrls",
+   "name": "clNameAppWorkSpace",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480296,
+   "identifier": 65253,
+   "text": "Background",
+   "unit": "ExtCtrls",
+   "name": "clNameBackground",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480304,
+   "identifier": 65254,
+   "text": "Button Face",
+   "unit": "ExtCtrls",
+   "name": "clNameBtnFace",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480312,
+   "identifier": 65255,
+   "text": "Button Highlight",
+   "unit": "ExtCtrls",
+   "name": "clNameBtnHighlight",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480320,
+   "identifier": 65256,
+   "text": "Button Shadow",
+   "unit": "ExtCtrls",
+   "name": "clNameBtnShadow",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480328,
+   "identifier": 65257,
+   "text": "Button Text",
+   "unit": "ExtCtrls",
+   "name": "clNameBtnText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480336,
+   "identifier": 65258,
+   "text": "Caption Text",
+   "unit": "ExtCtrls",
+   "name": "clNameCaptionText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480344,
+   "identifier": 65259,
+   "text": "Default",
+   "unit": "ExtCtrls",
+   "name": "clNameDefault",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480352,
+   "identifier": 65260,
+   "text": "Gray Text",
+   "unit": "ExtCtrls",
+   "name": "clNameGrayText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480360,
+   "identifier": 65261,
+   "text": "Highlight Background",
+   "unit": "ExtCtrls",
+   "name": "clNameHighlight",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480368,
+   "identifier": 65262,
+   "text": "Highlight Text",
+   "unit": "ExtCtrls",
+   "name": "clNameHighlightText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480376,
+   "identifier": 65263,
+   "text": "Inactive Border",
+   "unit": "ExtCtrls",
+   "name": "clNameInactiveBorder",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480384,
+   "identifier": 65232,
+   "text": "Inactive Caption",
+   "unit": "ExtCtrls",
+   "name": "clNameInactiveCaption",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480392,
+   "identifier": 65233,
+   "text": "Inactive Caption Text",
+   "unit": "ExtCtrls",
+   "name": "clNameInactiveCaptionText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480400,
+   "identifier": 65234,
+   "text": "Info Background",
+   "unit": "ExtCtrls",
+   "name": "clNameInfoBk",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480408,
+   "identifier": 65235,
+   "text": "Info Text",
+   "unit": "ExtCtrls",
+   "name": "clNameInfoText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480416,
+   "identifier": 65236,
+   "text": "Menu Background",
+   "unit": "ExtCtrls",
+   "name": "clNameMenu",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480424,
+   "identifier": 65237,
+   "text": "Menu Text",
+   "unit": "ExtCtrls",
+   "name": "clNameMenuText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480432,
+   "identifier": 65238,
+   "text": "None",
+   "unit": "ExtCtrls",
+   "name": "clNameNone",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480440,
+   "identifier": 65239,
+   "text": "Scroll Bar",
+   "unit": "ExtCtrls",
+   "name": "clNameScrollBar",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480448,
+   "identifier": 65240,
+   "text": "3D Dark Shadow",
+   "unit": "ExtCtrls",
+   "name": "clName3DDkShadow",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480456,
+   "identifier": 65241,
+   "text": "3D Light",
+   "unit": "ExtCtrls",
+   "name": "clName3DLight",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480464,
+   "identifier": 65242,
+   "text": "Window Background",
+   "unit": "ExtCtrls",
+   "name": "clNameWindow",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480472,
+   "identifier": 65243,
+   "text": "Window Frame",
+   "unit": "ExtCtrls",
+   "name": "clNameWindowFrame",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480480,
+   "identifier": 65244,
+   "text": "Window Text",
+   "unit": "ExtCtrls",
+   "name": "clNameWindowText",
+   "source": "decomp/recovered/pascal-fast-vcl-109/ExtCtrls.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4480988,
+   "identifier": 65245,
+   "text": "Failed to clear tab control",
+   "unit": "ComStrs",
+   "name": "sTabFailClear",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4480996,
+   "identifier": 65246,
+   "text": "Failed to delete tab at index %d",
+   "unit": "ComStrs",
+   "name": "sTabFailDelete",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481004,
+   "identifier": 65247,
+   "text": "Failed to retrieve tab at index %d",
+   "unit": "ComStrs",
+   "name": "sTabFailRetrieve",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481012,
+   "identifier": 65216,
+   "text": "Failed to get object at index %d",
+   "unit": "ComStrs",
+   "name": "sTabFailGetObject",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481020,
+   "identifier": 65217,
+   "text": "Failed to set tab \"%s\" at index %d",
+   "unit": "ComStrs",
+   "name": "sTabFailSet",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481028,
+   "identifier": 65218,
+   "text": "Failed to set object at index %d",
+   "unit": "ComStrs",
+   "name": "sTabFailSetObject",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481036,
+   "identifier": 65219,
+   "text": "MultiLine must be True when TabPosition is tpLeft or tpRight",
+   "unit": "ComStrs",
+   "name": "sTabMustBeMultiLine",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481044,
+   "identifier": 65220,
+   "text": "Invalid owner",
+   "unit": "ComStrs",
+   "name": "sInvalidOwner",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481052,
+   "identifier": 65221,
+   "text": "%d is an invalid PageIndex value.  PageIndex must be between 0 and %d",
+   "unit": "ComStrs",
+   "name": "sPageIndexError",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4481060,
+   "identifier": 65222,
+   "text": "This control requires version 4.70 or greater of COMCTL32.DLL",
+   "unit": "ComStrs",
+   "name": "sInvalidComCtl32",
+   "source": "decomp/reference/delphi7/Source/Vcl/ComStrs.pas",
+   "probe": "names"
+  },
+  {
+   "site": 4645768,
+   "identifier": 65223,
+   "text": "No help keyword specified.",
+   "unit": "WinHelpViewer",
+   "name": "hNoKeyword",
+   "source": "decomp/recovered/pascal-terra-libraries-20261116/WinHelpViewer.pas",
+   "probe": "unit"
+  },
+  {
+   "site": 4813912,
+   "identifier": 65224,
+   "text": "Invalid stream operation",
+   "unit": "ZLibConst",
+   "name": "sInvalidStreamOp",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ZLibConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5006004,
+   "identifier": 65230,
+   "text": "Need at least OpenGL version 1.1",
+   "unit": "GLStrings",
+   "name": "glsWrongVersion",
+   "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5006012,
+   "identifier": 65231,
+   "text": "Could not open file: %s",
+   "unit": "GLStrings",
+   "name": "glsFailedOpenFile",
+   "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5006020,
+   "identifier": 65200,
+   "text": "Unknown file extension (%s), maybe you forgot to add the support unit to your uses? (%s?)",
+   "unit": "GLStrings",
+   "name": "glsUnknownExtension",
+   "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5057940,
+   "identifier": 65201,
+   "text": "Cannot change the size of a JPEG image",
+   "unit": "JConsts",
+   "name": "sChangeJPGSize",
+   "source": "decomp/recovered/pascal-fast-script-98aa/JConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5057948,
+   "identifier": 65202,
+   "text": "JPEG error #%d",
+   "unit": "JConsts",
+   "name": "sJPEGError",
+   "source": "decomp/recovered/pascal-fast-script-98aa/JConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5057956,
+   "identifier": 65203,
+   "text": "JPEG Image File",
+   "unit": "JConsts",
+   "name": "sJPEGImageFile",
+   "source": "decomp/recovered/pascal-fast-script-98aa/JConsts.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954004,
+   "identifier": 65214,
+   "text": "Cannot allocate socket.",
+   "unit": "IdResourceStrings",
+   "name": "RSCannotAllocateSocket",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954012,
+   "identifier": 65215,
+   "text": "Could not bind socket. Address and port are already in use.",
+   "unit": "IdResourceStrings",
+   "name": "RSCouldNotBindSocket",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954020,
+   "identifier": 65184,
+   "text": "Not all bytes sent.",
+   "unit": "IdResourceStrings",
+   "name": "RSNotAllBytesSent",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954028,
+   "identifier": 65185,
+   "text": "Package Size Too Big.",
+   "unit": "IdResourceStrings",
+   "name": "RSPackageSizeTooBig",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954036,
+   "identifier": 65186,
+   "text": "Winsock Initialization Error.",
+   "unit": "IdResourceStrings",
+   "name": "RSWinsockInitializationError",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954044,
+   "identifier": 65187,
+   "text": "Set Size Exceeded.",
+   "unit": "IdResourceStrings",
+   "name": "RSSetSizeExceeded",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954052,
+   "identifier": 65188,
+   "text": "Can not bind in port range (%d - %d)",
+   "unit": "IdResourceStrings",
+   "name": "RSCanNotBindRange",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954060,
+   "identifier": 65189,
+   "text": "Invalid Port Range (%d - %d)",
+   "unit": "IdResourceStrings",
+   "name": "RSInvalidPortRange",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954068,
+   "identifier": 65190,
+   "text": "Error on call Winsock2 library function %s",
+   "unit": "IdResourceStrings",
+   "name": "RSWS2CallError",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954076,
+   "identifier": 65191,
+   "text": "Error on loading Winsock2 library (%s)",
+   "unit": "IdResourceStrings",
+   "name": "RSWS2LoadError",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954084,
+   "identifier": 65192,
+   "text": "Resolving hostname %s.",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusResolving",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954092,
+   "identifier": 65193,
+   "text": "Connecting to %s.",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusConnecting",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954100,
+   "identifier": 65194,
+   "text": "Connected.",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusConnected",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954108,
+   "identifier": 65195,
+   "text": "Disconnecting.",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusDisconnecting",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954116,
+   "identifier": 65196,
+   "text": "Disconnected.",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusDisconnected",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954124,
+   "identifier": 65197,
+   "text": "%s",
+   "unit": "IdResourceStrings",
+   "name": "RSStatusText",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954132,
+   "identifier": 65198,
+   "text": "%s is not a valid service.",
+   "unit": "IdResourceStrings",
+   "name": "RSInvalidServiceName",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954140,
+   "identifier": 65199,
+   "text": "Socket Error # %d\r\n%s",
+   "unit": "IdResourceStrings",
+   "name": "RSStackError",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954148,
+   "identifier": 65168,
+   "text": "Interrupted system call.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEINTR",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954156,
+   "identifier": 65169,
+   "text": "Bad file number.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEBADF",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954164,
+   "identifier": 65170,
+   "text": "Access denied.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEACCES",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954172,
+   "identifier": 65171,
+   "text": "Bad address.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEFAULT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954180,
+   "identifier": 65172,
+   "text": "Invalid argument.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEINVAL",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954188,
+   "identifier": 65173,
+   "text": "Too many open files.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEMFILE",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954196,
+   "identifier": 65174,
+   "text": "Operation would block. ",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEWOULDBLOCK",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954204,
+   "identifier": 65175,
+   "text": "Operation now in progress.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEINPROGRESS",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954212,
+   "identifier": 65176,
+   "text": "Operation already in progress.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEALREADY",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954220,
+   "identifier": 65177,
+   "text": "Socket operation on non-socket.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENOTSOCK",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954228,
+   "identifier": 65178,
+   "text": "Destination address required.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEDESTADDRREQ",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954236,
+   "identifier": 65179,
+   "text": "Message too long.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEMSGSIZE",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954244,
+   "identifier": 65180,
+   "text": "Protocol wrong type for socket.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEPROTOTYPE",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954252,
+   "identifier": 65181,
+   "text": "Bad protocol option.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENOPROTOOPT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954260,
+   "identifier": 65182,
+   "text": "Protocol not supported.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEPROTONOSUPPORT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954268,
+   "identifier": 65183,
+   "text": "Socket type not supported.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackESOCKTNOSUPPORT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954276,
+   "identifier": 65152,
+   "text": "Operation not supported on socket.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEOPNOTSUPP",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954284,
+   "identifier": 65153,
+   "text": "Protocol family not supported.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEPFNOSUPPORT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954292,
+   "identifier": 65154,
+   "text": "Address family not supported by protocol family.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEAFNOSUPPORT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954300,
+   "identifier": 65155,
+   "text": "Address already in use.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEADDRINUSE",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954308,
+   "identifier": 65156,
+   "text": "Cannot assign requested address.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEADDRNOTAVAIL",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954316,
+   "identifier": 65157,
+   "text": "Network is down.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENETDOWN",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954324,
+   "identifier": 65158,
+   "text": "Network is unreachable.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENETUNREACH",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954332,
+   "identifier": 65159,
+   "text": "Net dropped connection or reset.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENETRESET",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954340,
+   "identifier": 65160,
+   "text": "Software caused connection abort.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackECONNABORTED",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954348,
+   "identifier": 65161,
+   "text": "Connection reset by peer.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackECONNRESET",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954356,
+   "identifier": 65162,
+   "text": "No buffer space available.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENOBUFS",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954364,
+   "identifier": 65163,
+   "text": "Socket is already connected.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEISCONN",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954372,
+   "identifier": 65164,
+   "text": "Socket is not connected.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENOTCONN",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954380,
+   "identifier": 65165,
+   "text": "Cannot send or receive after socket is closed.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackESHUTDOWN",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954388,
+   "identifier": 65166,
+   "text": "Too many references, cannot splice.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackETOOMANYREFS",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954396,
+   "identifier": 65167,
+   "text": "Connection timed out.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackETIMEDOUT",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954404,
+   "identifier": 65136,
+   "text": "Connection refused.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackECONNREFUSED",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954412,
+   "identifier": 65137,
+   "text": "Too many levels of symbolic links.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackELOOP",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954420,
+   "identifier": 65138,
+   "text": "File name too long.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENAMETOOLONG",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954428,
+   "identifier": 65139,
+   "text": "Host is down.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEHOSTDOWN",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954436,
+   "identifier": 65140,
+   "text": "No route to host.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackEHOSTUNREACH",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954444,
+   "identifier": 65141,
+   "text": "Directory not empty",
+   "unit": "IdResourceStrings",
+   "name": "RSStackENOTEMPTY",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954452,
+   "identifier": 65142,
+   "text": "Host not found.",
+   "unit": "IdResourceStrings",
+   "name": "RSStackHOST_NOT_FOUND",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 5954460,
+   "identifier": 65143,
+   "text": "Cannot call TerminateAndWaitFor on FreeAndTerminate threads",
+   "unit": "IdResourceStrings",
+   "name": "RSThreadTerminateAndWaitFor",
+   "source": "decomp/recovered/pascal-fast-script-98ab/IdResourceStrings.pas",
+   "probe": "names"
+  },
+  {
+   "site": 6316772,
+   "identifier": 65144,
+   "text": "OLE error %.8x",
+   "unit": "ComConst",
+   "name": "SOleError",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 6316780,
+   "identifier": 65145,
+   "text": "Method '%s' not supported by automation object",
+   "unit": "ComConst",
+   "name": "SNoMethod",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 6316788,
+   "identifier": 65146,
+   "text": "Variant does not reference an automation object",
+   "unit": "ComConst",
+   "name": "SVarNotObject",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 6316796,
+   "identifier": 65147,
+   "text": "Dispatch methods do not support more than 64 parameters",
+   "unit": "ComConst",
+   "name": "STooManyParams",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 6316804,
+   "identifier": 65148,
+   "text": "DCOM not installed",
+   "unit": "ComConst",
+   "name": "SDCOMNotInstalled",
+   "source": "decomp/reference/delphi7/Source/Rtl/Common/ComConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055564,
+   "identifier": 65121,
+   "text": "Assembler",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrAssembler",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055572,
+   "identifier": 65122,
+   "text": "Character",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrCharacter",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055580,
+   "identifier": 65123,
+   "text": "Comment",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrComment",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055588,
+   "identifier": 65124,
+   "text": "Float",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrFloat",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055596,
+   "identifier": 65125,
+   "text": "Hexadecimal",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrHexadecimal",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055604,
+   "identifier": 65126,
+   "text": "Identifier",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrIdentifier",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055612,
+   "identifier": 65127,
+   "text": "Number",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrNumber",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055620,
+   "identifier": 65128,
+   "text": "Preprocessor",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrPreprocessor",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055628,
+   "identifier": 65129,
+   "text": "Reserved Word",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrReservedWord",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055644,
+   "identifier": 65131,
+   "text": "String",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrString",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055652,
+   "identifier": 65132,
+   "text": "Symbol",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_AttrSymbol",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055660,
+   "identifier": 65133,
+   "text": "%d - %d",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_ScrollInfoFmt",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055668,
+   "identifier": 65134,
+   "text": "Top Line: %d",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_ScrollInfoFmtTop",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055676,
+   "identifier": 65135,
+   "text": "Shortcut already exists",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_EDuplicateShortcut",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055684,
+   "identifier": 65104,
+   "text": "Pascal Files (*.pas;*.pp;*.dpr;*.dpk;*.inc)|*.pas;*.pp;*.dpr;*.dpk;*.inc",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_FilterPascal",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9055692,
+   "identifier": 65105,
+   "text": "Object Pascal",
+   "unit": "SynEditStrConst",
+   "name": "SYNS_LangPascal",
+   "source": "decomp/recovered/pascal-game-template-bodies-277-20261123/SynEditStrConst.pas",
+   "probe": "names"
+  },
+  {
+   "site": 9333072,
+   "identifier": 65110,
+   "text": "Unable to retrieve a pointer to a running object registered with OLE for %s/%s",
+   "unit": "OleConst",
+   "name": "sNoRunningObject",
+   "source": "decomp/reference/delphi7/Source/Vcl/OleConst.pas",
+   "probe": "names"
+  }
+ ],
+ "left_out_blocks": [
+  [
+   "0043B36C",
+   "HelpIntfs",
+   4
+  ],
+  [
+   "005479C4",
+   "C3Const3DS",
+   6
+  ],
+  [
+   "0089D48C",
+   "PersistentClasses",
+   4
+  ],
+  [
+   "008A55FC",
+   "SynEditTextBuffer",
+   2
+  ],
+  [
+   "008E4C3C",
+   "TntSystem",
+   2
+  ]
+ ],
+ "refused_blocks": {
+  "several units": 1,
+  "no unit": 1
+ }
+}
