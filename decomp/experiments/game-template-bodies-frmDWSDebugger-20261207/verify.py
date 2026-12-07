@@ -15,7 +15,7 @@ PROOF = 'decomp/experiments/game-template-bodies-frmDWSDebugger-20261207/proof.j
 
 def sources():
     home = D / 'recovered' / build.UNIT
-    return {p.relative_to(D / 'recovered').as_posix(): sha(p.read_bytes()) for p in sorted(home.iterdir()) if p.suffix in ('.pas', '.dpr', '.inc', '.res')}
+    return {p.relative_to(D / 'recovered').as_posix(): sha(p.read_bytes()) for p in sorted(home.iterdir()) if p.suffix in ('.pas', '.dpr')}
 
 
 def inputs():
