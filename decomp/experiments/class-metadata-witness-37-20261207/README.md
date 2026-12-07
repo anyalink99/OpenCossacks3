@@ -4,8 +4,7 @@ Versioned follow-up of [class-metadata-witness-36-20261207](../class-metadata-wi
 witness compile, gates, rules (Q-CORE14-1, the Q-CORE14-2 alternative, the route-35 parser fix, the route-36 filler
 kind), bindings, emitter and replay; chunk prefix `class_metadata_witness_37a/`, measurement variables `CW37_*`.
 Skeleton: `.local/wave13/CORE14/tools/mkw37.py`; declarations: `mkdecl37a.py`, `mkdecl37b.py` (helpers `lib34.py`,
-`.local/wave13/META19/tools/m19lib28.py`, `.local/wave13/META13/tools/m13lib.py`). Stacked on the route-36 READY line
-(its five classes are re-declared here unchanged; their bytes are credited by route 36).
+`.local/wave13/META19/tools/m19lib28.py`, `.local/wave13/META13/tools/m13lib.py`). Route 36 is installed in main (2ce57f068).
 
 ## Code item kind `indexed element` (COORDINATOR answer Q-CORE14-3, 2026-12-07)
 
@@ -53,9 +52,8 @@ not reach the element size (a 24-byte element with scale 8), and the indexed acc
 
 ## Selection
 
-32 bytes in 8 InstanceSize cells measured on the guarded inventory of main 962be831c (ANON14 inv-main-ctt78,
-5,617,794), of which 20 B are route 36's five classes (credited by its READY line). New with this route: 12 B,
-claimed separately:
+12 bytes in 3 classes (3 InstanceSize cells), measured on INTEG15's guarded inventory of main 2ce57f068 (pack 2,
+5,617,948: route 36 installed), branch rebased on main 7751459f7:
 
 | Class | Bytes | Rows |
 | --- | --- | --- |
@@ -63,7 +61,7 @@ claimed separately:
 | XParticleFX.TXPFXCollection | 4 | InstanceSize 0x75ED20 |
 | OSWParticleFX.TOSWParticleFXRenderer | 4 | InstanceSize 0x88799C |
 
-Installed after route 36, discover --check on that inventory selects exactly the 12 B. TRenderContextInfo, TGLSize,
+TRenderContextInfo, TGLSize,
 TFrustum, TRenderContextClippingInfo and TPFXRegion are records without TypeInfo; TDrawState's, TPFXSortAccuracy's
 and TXPFXType's TypeInfo records are already owned.
 
