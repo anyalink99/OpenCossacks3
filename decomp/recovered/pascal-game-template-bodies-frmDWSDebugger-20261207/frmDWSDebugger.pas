@@ -23,6 +23,12 @@ uses
   Buttons, SynEdit, SynEditTypes, SynHighlighterPas, dsDebugger, DsLocations, GC008CC794;
 
 type
+  { unused declaration dropped by the linker; the native thunk/IMT alignment shows one more DCU item here (size 1 mod
+    4); no build keeps a trace of it; owner rule (b) extension 2026-12-07 }
+  TUnused = record
+    S: string;
+  end;
+
   TFormDWSDebugger = class(TForm, IDSDebugger)
     ActionList: TActionList;
     ActionDebugStepOver: TAction;
