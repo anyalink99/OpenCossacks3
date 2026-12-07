@@ -1,6 +1,7 @@
 """Thirty-eighth route (class-metadata-witness-38-20261207): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_38a/, measurement variables CW38_*. Every gate, rule and test of the thirty-seventh route is
-kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations.
+kept unchanged; the thirty-eighth route (CORE14, wave 14) adds declarations and extends the indexed element items
+(scalar / declared class element types; Self after a constructor prologue with System.@ClassCreate).
 
 Thirty-seventh route (class-metadata-witness-37-20261207): a versioned copy of the thirty-sixth route (class-metadata-witness-36-20261207),
 chunk prefix class_metadata_witness_37a/, measurement variables CW37_*. Every gate, rule and test of the thirty-sixth route is
@@ -478,7 +479,7 @@ def declared_fields(read, native, decl, meta, idr_text):
                         checked += 1
                         continue
                     if item.get('kind') == 'indexed element':  # thirty-seventh route (Q-CORE14-3, COORDINATOR 2026-12-07)
-                        why = indexed_element(native, md, decl, read, c, f, item, accepted.get(routine, ()))
+                        why = indexed_element38(native, md, decl, read, c, f, item, accepted.get(routine, ()))
                         require(why is None, 'Indexed element at %#x (%s.%s): %s' % (va, c['cls'], f['name'], why))
                         checked += 1
                         continue
@@ -646,6 +647,86 @@ def indexed_element(native, md, decl, read, c, f, item, intervals):
     if ins.mnemonic != 'lea' and mem[0].size != member[0][2]:
         return 'access width %d differs from member %s (%d)' % (mem[0].size, member[0][0], member[0][2])
     why = self_base37(native, md, routine, intervals, m.base, va)
+    return None if why is None else 'base register: ' + why
+
+
+CLASS_CREATE = 0x4048EC  # thirty-eighth route: System.@ClassCreate (returns the new instance in eax)
+
+
+def element_layout38(read, decl, name):
+    """Thirty-eighth route (extension of Q-CORE14-3, CORE14 2026-12-08): the element layout of an indexed array field:
+    a scalar type of SCALAR_SIZES (one member of its size at 0), a class the group declares (declarations.json; a
+    4-byte reference at 0), else record_layout. None when it is none of these."""
+    size = SCALAR_SIZES.get(name.lower())
+    if size is not None:
+        return size, [(name, 0, size)]
+    if any(c['cls'].lower() == name.lower() for c in decl['classes']):
+        return 4, [(name, 0, 4)]
+    return record_layout(read, decl, name)
+
+
+def self_base38(native, md, routine, intervals, reg, va):
+    """Thirty-eighth route (extension of Q-CORE14-1, CORE14 2026-12-08): self_base37, where a constructor's prologue
+    `[push reg]* test dl, dl; je L; add esp, -16; call System.@ClassCreate; L:` (ClassCreate returns the instance in
+    eax; when dl = 0 eax is the instance already) is followed by the load: self_base applies from L. Else self_base37."""
+    import capstone
+    X = capstone.x86
+    first = list(md.disasm(native.raw(routine, 48), routine))
+    k = 0
+    while k < len(first) and first[k].mnemonic == 'push' and first[k].operands[0].type == X.X86_OP_REG:
+        k += 1
+    seq = first[k:k + 4]
+    if len(seq) == 4 and seq[0].mnemonic == 'test' and seq[0].op_str == 'dl, dl' and seq[1].mnemonic == 'je' and (
+            seq[2].mnemonic == 'add' and seq[2].op_str == 'esp, -0x10' and seq[3].mnemonic == 'call'
+            and seq[3].operands[0].type == X.X86_OP_IMM and seq[3].operands[0].imm == CLASS_CREATE
+            and seq[1].operands[0].imm == seq[3].address + seq[3].size):
+        after = seq[3].address + seq[3].size
+        return self_base(native, md, after, [(max(a, after), b) for a, b in intervals if b > after], reg, va)
+    return self_base37(native, md, routine, intervals, reg, va)
+
+
+def indexed_element38(native, md, decl, read, c, f, item, intervals):
+    """Thirty-eighth route: indexed_element (Q-CORE14-3, strict) with element_layout38 and self_base38; `item` (kind 'indexed element') cites one
+    access [base + index * scale + disp] of the array field f (type `array[...] of T`, f['element_type'] = T): T is a
+    record the group declares (record_layout) of size E = f['element_size'] with f['size'] a multiple of E; scale * 2^k
+    = E (k >= 0); disp - f's offset lies inside the first element on a declared member boundary, and the access width
+    equals that member's size (lea: the boundary only, it accesses nothing); base and index differ and base holds Self
+    (self_base37 in the installed routine). None or the reason."""
+    import capstone
+    X = capstone.x86
+    va, routine = int(item['va'], 16), int(item['routine'], 16)
+    ins = next(md.disasm(native.raw(va, 16), va), None)
+    if ins is None or ins.mnemonic != item['insn'].split()[0]:
+        return 'instruction differs'
+    mem = [o for o in ins.operands if o.type == X.X86_OP_MEM]
+    if len(mem) != 1 or mem[0].mem.index == 0 or mem[0].mem.base == 0 or mem[0].mem.segment != 0:
+        return 'not one [base + index * scale + disp] operand'
+    m = mem[0].mem
+    if m.base == m.index:
+        return 'base and index are one register'
+    typ = f.get('element_type')
+    if not typ or not re.fullmatch(r'array\s*\[[^\]]+\]\s*of\s+%s' % re.escape(typ), f['type'].strip(), re.I):
+        return 'the field is not an array of its element type'
+    layout = element_layout38(read, decl, typ)
+    if layout is None:
+        return 'element type %s is not a scalar, a declared class or a declared record of scalar members' % typ
+    size, members = layout
+    if f.get('element_size') != size or f['size'] % size:
+        return 'element size %d differs or does not divide the field' % size
+    k = m.scale
+    while k < size:
+        k *= 2
+    if k != size:
+        return 'scale %d * 2^k is not the element size %d' % (m.scale, size)
+    rel = m.disp - f['offset']
+    if not 0 <= rel < size:
+        return 'displacement outside the first element of the field'
+    member = [x for x in members if x[1] == rel]
+    if not member:
+        return 'not a declared member boundary (+%d)' % rel
+    if ins.mnemonic != 'lea' and mem[0].size != member[0][2]:
+        return 'access width %d differs from member %s (%d)' % (mem[0].size, member[0][0], member[0][2])
+    why = self_base38(native, md, routine, intervals, m.base, va)
     return None if why is None else 'base register: ' + why
 
 

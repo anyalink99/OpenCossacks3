@@ -51,6 +51,14 @@ type
     FFileName: String;                           { 08 }
   end;
 
+  { Thirty-eighth route (class-metadata-witness-38, CORE14): a colour table of 24 hourly items (descriptive names:
+    no RTTI). }
+  TXColorTable = class(TObject)
+  private
+    FName: String;                               { 04 }
+    FItems: array[0..23] of TXColorTableItem;    { 08 }
+  end;
+
 implementation
 
 end.
