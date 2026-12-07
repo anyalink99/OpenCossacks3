@@ -4257,6 +4257,96 @@
       "va": 8844740
     },
     {
+      "baseline_sha256": "4da6e4d824723cec26870581fb163eb130b028424a3013265e8cd30593e5d397",
+      "file_offset": 5028692,
+      "indexed_bytes": 0,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "04a1c8c0e31cc48c34f02ec7885c156b2b86ac6ebd9b3c73773dfe69a23c1cd3",
+        "compiled_va": 4215888,
+        "instruction_sizes": [
+          7,
+          2,
+          6,
+          6,
+          3,
+          2,
+          7,
+          7,
+          2,
+          2,
+          6,
+          7,
+          5,
+          1
+        ],
+        "native_sha256": "4da6e4d824723cec26870581fb163eb130b028424a3013265e8cd30593e5d397",
+        "native_va": 9226068,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4215950,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "35",
+            "native_target": 9226130,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215921,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 9226101,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215950,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9226130,
+            "offset": 41,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215884,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3ac8baff",
+            "native_target": 4689868,
+            "offset": 58,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 63
+      },
+      "map_symbol": "GB008CC754.TX.sub_008CC754",
+      "name": "sub_008CC754",
+      "size": 63,
+      "unit": "GB008CC754",
+      "va": 9226068
+    },
+    {
       "baseline_sha256": "f439a34092305a5d93e43f584927e8aab269b4a88918f559a3a0f88dfeba31e0",
       "file_offset": 4786020,
       "indexed_bytes": 0,
