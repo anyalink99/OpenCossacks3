@@ -11,9 +11,11 @@ emits the six tkRecord TypeInfo records with the native sizes, managed-field tab
 
 Layout evidence (unit header): the native accesses of TXEditManager's 47 methods on Self, the InitTable, the record
 TypeInfos. Field types follow the access widths (coordinator decision 2026-12-08 (A), extension of the OSWState
-precedent; every width-typed member says "type from access width; no stronger evidence"). Embedded records: two
+precedent; the width-typed members are listed for the audit in .local/wave13/ANON17/QUESTIONS.md). Embedded records: two
 TXTerrainCellInfo (+$C0, +$18C; companion XTerrain, widths of round 115's view TPRec), two TXEditPoint (+$150,
-+$1B8), TXBrushPickInfo (+$1F0) with GLScene's THmgBoundingBox (companion OSWGeometryBB). Names are offset names.
++$1B8), TXBrushPickInfo (+$1F0) with GLScene's THmgBoundingBox (companion OSWGeometryBB). TXEditManager's fields carry
+descriptive role names from the code ("identifier not evidenced; role from code", coordinator decision Q-ANON17-W60);
+the record members keep offset names.
 
 Owner decisions used (post-100% naturalness audit list):
 * (a) `FUnknownD6: Word` (TXEditManager +$D6..+$D7): no access in any build.

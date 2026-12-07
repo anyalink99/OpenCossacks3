@@ -13,7 +13,14 @@ unit XManager;
   explain the members of multi-dword blocks (passed by reference or copied whole). The two byte reads of the Integer
   fields +$E8 and +$144 are the compiler's narrowing of the Integer to a Byte argument (the stores are dword stores
   of dword parameters). The span +$D6..+$D7 has no access in any build (owner decision 2026-12-07 (a)).
-  Field names are offset names (native names not evidenced), except FOwner (the constructor's owner argument).
+  Field names are descriptive role names from the code (coordinator decision Q-ANON17-W60, 2026-12-08): "identifier
+  not evidenced; role from code". The edit manager queues edit commands (bit numbers of FCommands, set by the setters
+  0x73EAF8..0x73EF78 from the mouse handler 0x73DC30) and runs them in the executor 0x73C330; each command has its own
+  parameter fields (camera 3..6, object placement 7, selection 8/9, cell 10, height 11 with the XTerrain routines
+  that the script API names RaiseTerrain / LowerTerrain / PlateauTerrain / SmoothTerrain / RandomHeightTerrain, decal
+  12, world 13, pattern 14, mask 15, tile 16). Where the stored values are the project's Single mouse world
+  coordinates or Single arguments, the fields are Single; Boolean where the value is set to 0/1 and tested or is a
+  Boolean argument.
   TXGameManager (0x73BCA0, the unit's second class) and the other methods are outside this description. }
 
 {$O+}{$R-}{$Q-}{$B-}{$A8}
@@ -52,92 +59,90 @@ type
     F04: TVector;
   end;
 
-  TXEditFlags = set of 0..31;    { +$08: bt/bts/btr with a register index, whole dword stores }
+  TXEditCommands = set of 0..31;  { +$08: pending command bits (bt/bts/btr with a register index, whole dword stores) }
 
-  TXEditManagerEvent = procedure(Sender: TObject; Kind: Byte) of object;   { +$1D8: called with Self and cl = 3 }
+  TXEditManagerEvent = procedure(Sender: TObject; Kind: Byte) of object;   { +$1D8: called with Self and cl = 2 / 3 }
 
   TXEditManager = class(TObject)
   private
-    FOwner: TObject;                     { 04 }
-    FFlags: TXEditFlags;                 { 08 }
-    F0C: Byte;                           { 0C byte stores 0/7/8 and compares }
-    F10: Integer;                        { 10..34 dword stores/loads; type from access width; no stronger evidence }
-    F14: Integer;
-    F18: Integer;
-    F1C: Integer;
-    F20: Integer;
-    F24: Integer;
-    F28: Integer;
-    F2C: Integer;
-    F30: Integer;
-    F34: Integer;
-    F38: TAffineVector;                  { 38 AffineVectorMake result }
-    F44: TAffineVector;                  { 44 }
-    F50: Byte;                           { 50 byte stores 0/2 }
-    F54: TAffineVector;                  { 54 (+58 fstp) }
-    F60: TAffineVector;                  { 60 (+64/+68 fld) }
-    F6C: TXEventGameObject;              { 6C }
-    FB8: Integer;                        { B8, BC: dword stores/pushes; type from access width; no stronger evidence }
-    FBC: Integer;
-    FC0: TXTerrainCellInfo;              { C0 passed by reference to 0x80EF04 }
-    FD4: Byte;                           { D4 byte stores (1 and a byte argument) }
-    FD5: Boolean;                        { D5 set to 1, stored from a Boolean argument, tested against 0 }
-    FUnknownD6: Word;                    { no access in any build; type not evidenced; owner decision 2026-12-07 }
-    FD8: Byte;
-    FDC: Integer;                        { DC, E0 type from access width; no stronger evidence }
-    FE0: Integer;
-    FE4: Byte;
-    FE8: Integer;                        { E8 dword store; byte read narrows it to a Byte argument }
-    FEC: Single;                         { EC fld }
-    FF0: Byte;
-    FF4: Integer;                        { F4..FC type from access width; no stronger evidence (FC := 99) }
-    FF8: Integer;
-    FFC: Integer;
-    F100: Single;                        { 100 := 1.0, fld/fmul }
-    F104: Boolean;                       { 104 set to 1, tested against 0 }
-    F108: Integer;                       { 108, 10C type from access width; no stronger evidence }
-    F10C: Integer;
-    F110: Single;                        { 110 fld/fmul }
-    F114: Byte;
-    F115: Byte;
-    F118: TXEventDecalPaint;             { 118 }
-    F130: TXEventPatternPaint;           { 130 }
-    F13C: Integer;                       { 13C, 140 type from access width; no stronger evidence }
-    F140: Integer;
-    F144: Integer;                       { 144 dword store; byte read narrows it to a Byte argument }
-    F148: Byte;
-    F14C: Integer;                       { 14C type from access width; no stronger evidence }
-    F150: TXEditPoint;                   { 150 }
-    F164: TObject;                       { 164 created in the constructor (class cell 0x75DC9C), destroyed here }
-    F168: TVector;                       { 168, 178: SetVector / lea }
-    F178: TVector;
-    F188: Boolean;                       { 188 set to 1/0, tested against 0 }
-    F189: Byte;
-    F18A: Byte;
-    F18C: TXTerrainCellInfo;             { 18C passed to the setter 0x73EE34 (const record) }
-    F1A0: Byte;
-    F1A4: TXBrushDecalPaint;             { 1A4 }
-    F1B4: TXBrushPatternPaint;           { 1B4 }
-    F1B8: TXEditPoint;                   { 1B8 }
-    F1CC: Single;                        { 1CC := 0.01, fsubr/push }
-    F1D0: Byte;                          { 1D0..1D3 byte compares 1..3 / stores }
-    F1D1: Byte;
-    F1D2: Byte;
-    F1D3: Byte;
-    F1D8: TXEditManagerEvent;            { 1D8 }
-    F1E0: Integer;                       { 1E0 type from access width; no stronger evidence }
-    F1E4: Single;                        { 1E4 fld }
-    F1E8: TNotifyEvent;                  { 1E8 }
-    F1F0: TXBrushPickInfo;               { 1F0 copy of the editor brush's +$14C (rep movsd 49) }
-    F2B4: Integer;                       { 2B4..2C0 type from access width; no stronger evidence }
-    F2B8: Integer;
-    F2BC: Integer;
-    F2C0: Integer;
-    F2C4: TAffineVector;                 { 2C4, 2D0, 2E0: three-dword stores / lea }
-    F2D0: TAffineVector;
-    F2DC: Byte;                          { 2DC byte stores 0..3 and compares }
-    F2E0: TAffineVector;
-    F2EC: TPersistentObjectList;         { 2EC created on demand, released here }
+    FOwner: TObject;                     { 04 identifier not evidenced; role from code }
+    FCommands: TXEditCommands;           { 08 identifier not evidenced; role from code }
+    FMode: Byte;                         { 0C identifier not evidenced; role from code }
+    FSelStartX: Integer;                 { 10 identifier not evidenced; role from code }
+    FSelStartY: Integer;                 { 14 identifier not evidenced; role from code }
+    FSelEndX: Integer;                   { 18 identifier not evidenced; role from code }
+    FSelEndY: Integer;                   { 1C identifier not evidenced; role from code }
+    FVector20: TAffineVector;            { 20 identifier not evidenced; role from code }
+    FVector2C: TAffineVector;            { 2C identifier not evidenced; role from code }
+    FSelStartPos: TAffineVector;         { 38 identifier not evidenced; role from code }
+    FSelEndPos: TAffineVector;           { 44 identifier not evidenced; role from code }
+    FSelState: Byte;                     { 50 identifier not evidenced; role from code }
+    FCameraPos: TAffineVector;           { 54 identifier not evidenced; role from code }
+    FCameraZoom: Single;                 { 60 identifier not evidenced; role from code }
+    FCameraPanX: Single;                 { 64 identifier not evidenced; role from code }
+    FCameraPanY: Single;                 { 68 identifier not evidenced; role from code }
+    FPlaceObject: TXEventGameObject;     { 6C identifier not evidenced; role from code }
+    FCellX: Single;                      { B8 identifier not evidenced; role from code }
+    FCellZ: Single;                      { BC identifier not evidenced; role from code }
+    FCell: TXTerrainCellInfo;            { C0 identifier not evidenced; role from code }
+    FCellOption: Byte;                   { D4 identifier not evidenced; role from code }
+    FCellOnce: Boolean;                  { D5 identifier not evidenced; role from code }
+    FUnknownD6: Word;                    { D6 no access in any build; type not evidenced; owner decision 2026-12-07 }
+    FHeightTool: Byte;                   { D8 identifier not evidenced; role from code }
+    FHeightX: Integer;                   { DC identifier not evidenced; role from code }
+    FHeightY: Integer;                   { E0 identifier not evidenced; role from code }
+    FHeightRound: Boolean;               { E4 identifier not evidenced; role from code }
+    FHeightBrushSize: Integer;           { E8 identifier not evidenced; role from code }
+    FHeightDelta: Single;                { EC identifier not evidenced; role from code }
+    FHeightReproduce: Boolean;           { F0 identifier not evidenced; role from code }
+    FWorldX: Single;                     { F4 identifier not evidenced; role from code }
+    FWorldZ: Single;                     { F8 identifier not evidenced; role from code }
+    FWorldId: Integer;                   { FC identifier not evidenced; role from code }
+    FWorldRadius: Single;                { 100 identifier not evidenced; role from code }
+    FWorldRound: Boolean;                { 104 identifier not evidenced; role from code }
+    FMaskX: Single;                      { 108 identifier not evidenced; role from code }
+    FMaskZ: Single;                      { 10C identifier not evidenced; role from code }
+    FMaskRadius: Single;                 { 110 identifier not evidenced; role from code }
+    FMaskRound: Boolean;                 { 114 identifier not evidenced; role from code }
+    FMaskOption: Byte;                   { 115 identifier not evidenced; role from code }
+    FDecalPaint: TXEventDecalPaint;      { 118 identifier not evidenced; role from code }
+    FPatternPaint: TXEventPatternPaint;  { 130 identifier not evidenced; role from code }
+    FTileX: Single;                      { 13C identifier not evidenced; role from code }
+    FTileZ: Single;                      { 140 identifier not evidenced; role from code }
+    FTileBrushSize: Integer;             { 144 identifier not evidenced; role from code }
+    FTileRound: Boolean;                 { 148 identifier not evidenced; role from code }
+    FTileValue: Single;                  { 14C identifier not evidenced; role from code }
+    FTilePoint: TXEditPoint;             { 150 identifier not evidenced; role from code }
+    FSelection: TObject;                 { 164 identifier not evidenced; role from code }
+    FMousePos: TVector;                  { 168 identifier not evidenced; role from code }
+    FLastPlacePos: TVector;              { 178 identifier not evidenced; role from code }
+    FHeightFirstClick: Boolean;          { 188 identifier not evidenced; role from code }
+    FCellFirstClick: Boolean;            { 189 identifier not evidenced; role from code }
+    FModified: Byte;                     { 18A identifier not evidenced; role from code }
+    FBrushCell: TXTerrainCellInfo;       { 18C identifier not evidenced; role from code }
+    FTerrainTool: Byte;                  { 1A0 identifier not evidenced; role from code }
+    FBrushDecal: TXBrushDecalPaint;      { 1A4 identifier not evidenced; role from code }
+    FBrushPattern: TXBrushPatternPaint;  { 1B4 identifier not evidenced; role from code }
+    FBrushPoint: TXEditPoint;            { 1B8 identifier not evidenced; role from code }
+    FHeightStep: Single;                 { 1CC identifier not evidenced; role from code }
+    FWorldTool: Byte;                    { 1D0 identifier not evidenced; role from code }
+    FMaskTool: Byte;                     { 1D1 identifier not evidenced; role from code }
+    FSelectAlt: Byte;                    { 1D2 identifier not evidenced; role from code }
+    FLastShift: Byte;                    { 1D3 identifier not evidenced; role from code }
+    FOnEdit: TXEditManagerEvent;         { 1D8 identifier not evidenced; role from code }
+    FPlaceCount: Integer;                { 1E0 identifier not evidenced; role from code }
+    FPlaceScatter: Single;               { 1E4 identifier not evidenced; role from code }
+    FOnModeEnd: TNotifyEvent;            { 1E8 identifier not evidenced; role from code }
+    FDragPick: TXBrushPickInfo;          { 1F0 identifier not evidenced; role from code }
+    FDragStartX: Integer;                { 2B4 identifier not evidenced; role from code }
+    FDragStartY: Integer;                { 2B8 identifier not evidenced; role from code }
+    FDragX: Integer;                     { 2BC identifier not evidenced; role from code }
+    FDragY: Integer;                     { 2C0 identifier not evidenced; role from code }
+    FDragStartPos: TAffineVector;        { 2C4 identifier not evidenced; role from code }
+    FDragPos: TAffineVector;             { 2D0 identifier not evidenced; role from code }
+    FDragState: Byte;                    { 2DC identifier not evidenced; role from code }
+    FDragOffset: TAffineVector;          { 2E0 identifier not evidenced; role from code }
+    FObjectList: TPersistentObjectList;  { 2EC identifier not evidenced; role from code }
   public
     destructor Destroy; override;
   end;
@@ -147,8 +152,8 @@ implementation
 { @routine $0073C2E8 TXEditManager_Destroy }
 destructor TXEditManager.Destroy;
 begin
-  F164.Destroy;
-  F2EC.dep_0089E1B4;
+  FSelection.Destroy;
+  FObjectList.dep_0089E1B4;
   inherited;
 end;
 { @end $0073C2E8 }
