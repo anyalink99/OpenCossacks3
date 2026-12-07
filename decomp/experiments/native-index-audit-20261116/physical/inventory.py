@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    enum_subrange_typeinfo_2_20261207 = 'enum-subrange-typeinfo-2-20261207'
+    if any(r['source'].startswith('enum_subrange_typeinfo_2_33/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(enum_subrange_typeinfo_2_20261207, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed subrange tail v2 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield enum_subrange_typeinfo_2_20261207, adapter
+        return
     compiled_typeinfo_vmt_interfaces_20261207 = 'compiled-typeinfo-vmt-interfaces-20261207'
     if any(r['source'].startswith('compiled_typeinfo_vmt_interfaces_30/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(compiled_typeinfo_vmt_interfaces_20261207, read)
