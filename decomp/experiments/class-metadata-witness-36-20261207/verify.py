@@ -1,6 +1,7 @@
 """Thirty-sixth route (class-metadata-witness-36-20261207): a versioned copy of the thirty-fifth route (class-metadata-witness-35-20261207),
 chunk prefix class_metadata_witness_36a/, measurement variables CW36_*. Every gate, rule and test of the thirty-fifth route is
-kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations only (FX renderers, PFX items, viewers, decals, clouds).
+kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations and the field evidence kind
+'filler' (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer / Word / Byte).
 
 Thirty-fifth route (class-metadata-witness-35-20261207): a versioned copy of the thirty-fourth route (class-metadata-witness-34-20261207),
 chunk prefix class_metadata_witness_35a/, measurement variables CW35_*. Every gate, rule and test of the thirty-fourth route is

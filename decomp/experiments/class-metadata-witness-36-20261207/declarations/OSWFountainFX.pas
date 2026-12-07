@@ -8,7 +8,7 @@ unit OSWFountainFX;
 
 interface
 
-uses Classes, OSWScene, OSWPersistentClasses;
+uses Classes, OSWScene, OSWPersistentClasses, OSWMisc, OSWCadencer, OSWTexture;
 
 type
   TOSWFountainFXRenderer = class(TOSWBaseSceneObject)
@@ -16,6 +16,30 @@ type
     FManagerList: TPersistentObjectList;
   end;
 
+  { Thirty-sixth route (class-metadata-witness-36, CORE14): the fountain effect manager (FProgressTimes is a descriptive
+    name). }
+  TOSWFountainFXManager = class(TOSWCadenceAbleComponent)
+  private
+    FClients: TList;                             { 30 }
+    FCadencer: TOSWCadencer;                     { 34 }
+    FRenderer: TOSWFountainFXRenderer;           { 38 }
+    FManagerName: String;                        { 3C }
+    FProgressTimes: TProgressTimes;              { 40 }
+    FMaterialLibrary: TOSWMaterialLibrary;       { 50 }
+    procedure dep_00879CC4(Value: TOSWCadencer);
+    procedure dep_00879C28(Value: TOSWFountainFXRenderer);
+    procedure dep_00879CF0(Value: TOSWMaterialLibrary);
+  published
+    property Cadencer: TOSWCadencer read FCadencer write dep_00879CC4;
+    property Renderer: TOSWFountainFXRenderer read FRenderer write dep_00879C28;
+    property ManagerName: String read FManagerName write FManagerName;
+    property MaterialLibrary: TOSWMaterialLibrary read FMaterialLibrary write dep_00879CF0;
+  end;
+
 implementation
+
+procedure TOSWFountainFXManager.dep_00879CC4(Value: TOSWCadencer); begin end;
+procedure TOSWFountainFXManager.dep_00879C28(Value: TOSWFountainFXRenderer); begin end;
+procedure TOSWFountainFXManager.dep_00879CF0(Value: TOSWMaterialLibrary); begin end;
 
 end.

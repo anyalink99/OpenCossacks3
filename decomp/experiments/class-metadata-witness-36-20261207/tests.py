@@ -1,6 +1,7 @@
 """Thirty-sixth route (class-metadata-witness-36-20261207): a versioned copy of the thirty-fifth route (class-metadata-witness-35-20261207),
 chunk prefix class_metadata_witness_36a/, measurement variables CW36_*. Every gate, rule and test of the thirty-fifth route is
-kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations only (FX renderers, PFX items, viewers, decals, clouds).
+kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations and the field evidence kind
+'filler' (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer / Word / Byte).
 
 Thirty-fifth route (class-metadata-witness-35-20261207): a versioned copy of the thirty-fourth route (class-metadata-witness-34-20261207),
 chunk prefix class_metadata_witness_35a/, measurement variables CW35_*. Every gate, rule and test of the thirty-fourth route is
@@ -1179,6 +1180,25 @@ refuses('35: a method next to a parameterless method pointer type', lambda: E.de
     'implementation end.'))
 refuses('35: a method named like the reserved word (procedure of_)', lambda: E.declared_methods(
     'unit U; interface type T = class(TObject) procedure of_; end; implementation end.'))
+# thirty-sixth route (OWNER DECISION 2026-12-07): the never-accessed span filler
+def _filler36(cls, fname, typ='Integer', size=4, name=None, comment=None):
+    def change(c):
+        f = next(x for x in c['fields'] if x['name'] == fname)
+        for k in ('code', 'name_evidence', 'type_evidence', 'element_size', 'align', 'type_rule', 'native_type',
+                  'not_declarable', 'type_code'):
+            f.pop(k, None)
+        f.update(evidence='filler', type=typ, size=size, name=name or 'FUnknown%X' % f['offset'],
+                 comment=comment or E.FILLER_COMMENT)
+    return mutated(cls, change)
+
+
+refuses('36: a filler over an accessed span (TOSWTexture.FTexWidth)', _filler36('TOSWTexture', 'FTexWidth'))
+refuses('36: a filler of a managed type (String)', _filler36('TOSWTexture', 'FTexWidth', typ='String'))
+refuses('36: a filler of an inconsistent size (Integer of 2 bytes)', _filler36('TOSWTexture', 'FTexWidth', size=2))
+refuses('36: a filler that is not the simplest field (Word on an aligned dword)',
+        _filler36('TOSWTexture', 'FTexWidth', typ='Word', size=2))
+refuses('36: a filler with another name', _filler36('TOSWTexture', 'FTexWidth', name='FWidth'))
+refuses('36: a filler without the owner comment', _filler36('TOSWTexture', 'FTexWidth', comment='unused'))
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))

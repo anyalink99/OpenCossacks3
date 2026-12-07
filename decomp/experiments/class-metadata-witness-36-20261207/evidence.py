@@ -1,6 +1,7 @@
 """Thirty-sixth route (class-metadata-witness-36-20261207): a versioned copy of the thirty-fifth route (class-metadata-witness-35-20261207),
 chunk prefix class_metadata_witness_36a/, measurement variables CW36_*. Every gate, rule and test of the thirty-fifth route is
-kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations only (FX renderers, PFX items, viewers, decals, clouds).
+kept unchanged; the thirty-sixth route (CORE14, wave 14) adds declarations and the field evidence kind
+'filler' (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer / Word / Byte).
 
 Thirty-fifth route (class-metadata-witness-35-20261207): a versioned copy of the thirty-fourth route (class-metadata-witness-34-20261207),
 chunk prefix class_metadata_witness_35a/, measurement variables CW35_*. Every gate, rule and test of the thirty-fourth route is
@@ -435,6 +436,11 @@ def declared_fields(read, native, decl, meta, idr_text):
                 why = layer_field(read, decl, c, f)
                 require(why is None, 'Accepted layer field %s.%s: %s' % (c['cls'], f['name'], why))
                 checked += 1
+            elif f['evidence'] == 'filler':  # thirty-sixth route (OWNER DECISION 2026-12-07)
+                why = filler_field(native, md, accepted, c, f, items, init, routines | local | {
+                    acc for p in nprops for acc in (p[2], p[3]) if acc >> 24 not in (0xFE, 0xFF) and acc > 1})
+                require(why is None, 'Filler field %s.%s: %s' % (c['cls'], f['name'], why))
+                checked += 1
             elif f['evidence'] == 'layout':  # seventh route (V5)
                 require(ORDINAL_SIZE.get(f['type'].lower()) == f['size'], 'Layout-only field type: %s.%s' % (c['cls'], f['name']))
                 bodies = routines | {acc for p in nprops for acc in (p[2], p[3]) if acc >> 24 not in (0xFE, 0xFF) and acc > 1}
@@ -476,6 +482,44 @@ def declared_fields(read, native, decl, meta, idr_text):
             pos = f['offset'] + f['size']
         require(0 <= c['instance_size'] - pos < 4, 'Unexplained tail bytes: ' + c['cls'])
     return checked
+
+
+FILLER_TYPES = {'integer': 4, 'word': 2, 'byte': 1}  # thirty-sixth route: the simplest unmanaged field of each size
+FILLER_COMMENT = 'no access in any build; type not evidenced; owner decision 2026-12-07'
+
+
+def filler_field(native, md, accepted, c, f, items, init, bodies):
+    """Thirty-sixth route (OWNER DECISION 2026-12-07): a never-accessed field span declared with the simplest unmanaged
+    fields of its exact size. Field f (evidence 'filler') must be an Integer per aligned dword, a Word or Byte for the
+    remainders (the greedy choice at its offset within the span of consecutive filler fields that ends at the next
+    declared item or at InstanceSize), named FUnknown<OFFSET> (hex), carry the comment FILLER_COMMENT, lie outside
+    every InitTable field and be accessed by no instruction (any base register but esp / ebp, any width, any
+    displacement inside [offset, offset + size)) of the class's own methods, the unit-level routines of its unit and
+    its property accessor bodies. None or the reason."""
+    size = FILLER_TYPES.get(f['type'].lower())
+    if size is None:
+        return 'type %s is not Integer, Word or Byte' % f['type']
+    if f['size'] != size or f['offset'] % size:
+        return 'size or alignment inconsistent with %s' % f['type']
+    if f['name'] != 'FUnknown%X' % f['offset']:
+        return 'name is not FUnknown%X' % f['offset']
+    if f.get('comment') != FILLER_COMMENT:
+        return 'comment differs'
+    if any(f['offset'] - 3 <= o < f['offset'] + size for o in init):
+        return 'overlaps an InitTable field'
+    i = items.index(f)
+    end = i
+    while end + 1 < len(items) and items[end + 1]['evidence'] == 'filler':
+        end += 1
+    stop = items[end + 1]['offset'] if end + 1 < len(items) else c['instance_size']
+    left = stop - f['offset']
+    want = 4 if f['offset'] % 4 == 0 and left >= 4 else 2 if f['offset'] % 2 == 0 and left >= 2 else 1
+    if size != want:
+        return 'not the simplest field of the span (%d bytes expected)' % want
+    hits = layout_accesses(native, bodies, accepted, f['offset'], size, md)
+    if hits:
+        return 'accessed at %s' % [hex(h) for h in hits]
+    return None
 
 
 PAIR_TYPES = ('double', 'int64')  # twenty-fourth route (Q-META13-4): the 8-byte field types of the owner decision
