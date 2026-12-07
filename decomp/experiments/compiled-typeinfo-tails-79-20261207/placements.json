@@ -1,4 +1,13 @@
 {
+ "tkDynArray:.03@004c8b38": {
+  "cell": 5016376,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#6517bd32e25a",
+   "PushProjectionMatrix",
+   4268508
+  ]
+ },
  "tkDynArray:.53@004fa830": {
   "cell": 5220400,
   "via": [
@@ -12,7 +21,7 @@
   "cell": 5012052,
   "via": [
    "patch",
-   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#34fca25b6f57",
+   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#6517bd32e25a",
    "RegisterCallBack",
    4268400
   ]
@@ -21,9 +30,18 @@
   "cell": 5012088,
   "via": [
    "patch",
-   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#34fca25b6f57",
+   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#6517bd32e25a",
    "RegisterCallBack",
    4268436
+  ]
+ },
+ "tkDynArray:.92@004c8b14": {
+  "cell": 5016340,
+  "via": [
+   "patch",
+   "pascal-game-template-bodies-OSWSceneRenderPoint-20261207#6517bd32e25a",
+   "PopModelViewMatrix",
+   4268472
   ]
  },
  "tkEnumeration:Boolean": {
