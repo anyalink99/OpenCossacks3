@@ -1,0 +1,190 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesSetResultConstants.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "45b178fe303fad4109aac89e416e16b3e763f3da7870d9d24647d599cc73bf65",
+      "file_offset": 4603384,
+      "indexed_bytes": 0,
+      "instructions": 21,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0a426d45f6574a7963f44f28cd43b3d75592ce63c01c23e75bec8636bec348c6",
+        "compiled_va": 4207712,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          6,
+          2,
+          6,
+          2,
+          5,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "45b178fe303fad4109aac89e416e16b3e763f3da7870d9d24647d599cc73bf65",
+        "native_va": 8800760,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7d000000",
+            "native_target": 8800896,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207735,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8800783,
+            "offset": 14,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4207768,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "304a8600",
+            "native_target": 8800816,
+            "offset": 17,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207741,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "06",
+            "native_target": 8800789,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4207772,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "344a8600",
+            "native_target": 8800820,
+            "offset": 25,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "20000000",
+            "native_target": 8800828,
+            "offset": 32,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207761,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 8800809,
+            "offset": 39,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4207776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "384a8600",
+            "native_target": 8800824,
+            "offset": 41,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 54
+      },
+      "map_symbol": "GB008649F8.TX.sub_008649F8",
+      "name": "sub_008649F8",
+      "size": 54,
+      "unit": "GB008649F8",
+      "va": 8800760
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-SetResultConstants-20261207",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesSetResultConstants.dll",
+  "source_directory": "pascal-game-template-bodies-SetResultConstants-20261207",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-88-20261123",
+        "va": 8800760
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-SetResultConstants-20261207/GB008649F8.pas",
+      "sha256": "999c74c4efdb65bc10c788949eeb51578282e2ee3ea8d736f288860fd7b4a5a4"
+    },
+    {
+      "path": "pascal-game-template-bodies-SetResultConstants-20261207/GameTemplateBodiesSetResultConstants.dpr",
+      "sha256": "a27aad476b4801bcdce1558d3d50ee2cd34550e4a8bdaa072d0cfa748cafa22c"
+    }
+  ]
+}
