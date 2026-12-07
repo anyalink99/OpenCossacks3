@@ -86384,6 +86384,7 @@
       "alignment_fill9_proof": "linker-alignment-fill-9-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "alignment_fill_typed11_proof": "linker-alignment-fill-typed-11-20261204",
+      "alignment_fill_typed15_proof": "linker-alignment-fill-typed-15-20261207",
       "alignment_fill_typed2_proof": "linker-alignment-fill-typed-2-20261202",
       "alignment_fill_typed9_proof": "linker-alignment-fill-typed-9-20261204",
       "alignment_fill_typed_proof": "linker-alignment-fill-typed-20261130",
@@ -88107,6 +88108,20 @@
           "offset": 28915,
           "prev": "string",
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 28964,
+          "prev": "struct",
+          "size": 1
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 29000,
+          "prev": "struct",
+          "size": 1
         },
         {
           "fill": "code",
@@ -161689,6 +161704,7 @@
       "alignment_fill6_proof": "linker-alignment-fill-6-20261127",
       "alignment_fill7_proof": "linker-alignment-fill-7-20261127",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
+      "alignment_fill_typed15_proof": "linker-alignment-fill-typed-15-20261207",
       "asset_property_keys_proof": "asset-property-keys-20261125",
       "attested_literals3_proof": "pascal-literal-constants-3-20261129",
       "attested_literals4_proof": "pascal-literal-constants-4-20261129",
@@ -164129,6 +164145,13 @@
         },
         {
           "fill": "code",
+          "next": "struct",
+          "offset": 33520,
+          "prev": "code",
+          "size": 3
+        },
+        {
+          "fill": "code",
           "next": "code",
           "offset": 33986,
           "prev": "code",
@@ -165496,6 +165519,13 @@
           "fill": "code",
           "offset": 60841,
           "size": 2
+        },
+        {
+          "fill": "code",
+          "next": "struct",
+          "offset": 61100,
+          "prev": "code",
+          "size": 3
         },
         {
           "fill": "code",

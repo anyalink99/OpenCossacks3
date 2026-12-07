@@ -1,0 +1,45 @@
+{
+ "module": "linker-alignment-fill-typed-15-20261207",
+ "chunks": [
+  {
+   "file_offset": 1377295,
+   "prior_row_sha256": "595045ee35ac9e34d627abb520751e8f0b3cf9ae47910d7e4ebd534964670552",
+   "fills": [
+    {
+     "offset": 28964,
+     "size": 1,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    },
+    {
+     "offset": 29000,
+     "size": 1,
+     "fill": "code",
+     "prev": "struct",
+     "next": "struct"
+    }
+   ]
+  },
+  {
+   "file_offset": 2753565,
+   "prior_row_sha256": "bc62880d5a607cbe89b0d5c0f36bb4e560b8c953f51c595e86b49edb7cc0c0f7",
+   "fills": [
+    {
+     "offset": 33520,
+     "size": 3,
+     "fill": "code",
+     "prev": "code",
+     "next": "struct"
+    },
+    {
+     "offset": 61100,
+     "size": 3,
+     "fill": "code",
+     "prev": "code",
+     "next": "struct"
+    }
+   ]
+  }
+ ]
+}
