@@ -1241,7 +1241,9 @@ refuses('37: an indexed access whose width differs from the member',
 refuses('37: an indexed access whose base register is not Self (BuildList, edx)', _no37(item=_bl37))
 refuses('37: an element type the group does not declare', _no37(f=dict(_f37, element_type='TPFXRegionX',
                                                                          type='array[0..127] of TPFXRegionX')))
-refuses('37: a scale that does not reach the element size', _no37(f=dict(_f37, element_size=12)))
+refuses('37: a scale that does not reach the element size (24-byte element, scale 8)',
+        _no37(f=dict(_f37, element_size=24, size=24 * 128),
+              rd=lambda p: read(p).replace(b'particleOrder: Pointer;', b'particleOrder: Pointer; extra1, extra2: Integer;')))
 
 
 def _plain37(c):
