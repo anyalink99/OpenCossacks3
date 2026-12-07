@@ -15,7 +15,10 @@ dsDebugger revision (DsLocations: TProgramView's slot 7 declared as the name fun
 `GC008CC794.pas`: Forms.Application through its imported-data cell (round 73's companion name). The state view
 TXBaseState/TXDWSState (TC008625E4, the checked class-reference name) follows the form in the unit.
 
-Open: the form's interface block (thunks 0x8CA1BC, IMT, IntfTable) compiles with an int3 run of 2 where all native
-builds have 1 (IMT 3 mod 4, one 0x90 before the VMT): the DCC32 7.0/7.1 oracle shows that an eliminated declaration
-before the form shifts the run, so the native unit had an unevidenced eliminated item (size 1 mod 4) there. Not
-claimed as bytes until a decision. Behavior and source-edit tests: pending.
+Owner rule (b) extension 2026-12-07 (coordinator decision; listed for the naturalness audit): `TUnused = record S:
+string; end;` before the form, unused and dropped by the linker. Every native build lays out the form's interface block
+with one int3 after the thunks, the IMT at 3 mod 4 and one 0x90 before the VMT; the DCC32 7.0/7.1 oracle shows that
+this needs one more DCU item of size 1 mod 4 before the form (no build keeps a trace of it). With it both compilers
+give run 1 / IMT 3 mod 4 / fill 1 and the unit starts at the same address as without it.
+
+Behavior and source-edit tests: pending.
