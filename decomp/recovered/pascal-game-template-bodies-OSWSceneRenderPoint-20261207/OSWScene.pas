@@ -1,0 +1,307 @@
+unit OSWScene;
+
+{ Source revision of the three callback-array routines of the render point (library-glscene-renderpoint-arrays-20261121:
+  RegisterCallBack 0x4CEF34, UnRegisterCallBack 0x4CEFB0, Clear 0x4CF0AC, compiled there as methods of the borrowed
+  view TRenderPointView with a 164-byte gap for the inherited fields) as methods of TOSWRenderPoint in the real unit
+  OSWScene (RTTI unit name; the OSW fork of GLScene's GLScene unit), with the unit's classes in their native order.
+
+  Classes, in the order of their VMTs (game image 0x4C659C..0x4C93B4; the C3 editor, the Real Warfare editor and
+  engine and the XIII Century editor link the same 23 classes with TypeInfo in the same order): TOSWBaseSceneObject,
+  TOSWBaseBehaviour, TOSWBehaviour, TOSWBehaviours, TOSWObjectEffect, TOSWObjectPostEffect, TOSWObjectPrePostEffect,
+  TOSWObjectEffects, TOSWCustomSceneObject, TOSWSceneRootObject, TOSWImmaterialSceneObject, TOSWCameraInvariantObject,
+  TOSWSceneObject, TOSWDirectOpenGL, TOSWRenderPoint, TOSWProxyObject, TOSWLightSource, TOSWCamera, TOSWScene,
+  TOSWFogEnvironment, TOSWSceneBuffer, TOSWNonVisualViewer, TOSWMemoryViewer, and EOpenGLError (VMT only;
+  class-metadata-witness-26, GLScene 0.9 declares it last in GLScene.pas).
+
+  Layouts: TOSWBaseSceneObject, TOSWCustomSceneObject, TOSWImmaterialSceneObject and TOSWSceneObject as in the
+  WideDelimiters revision (class-metadata-witness-6 and the installed OSWScene bodies); TOSWObjectEffect/
+  TOSWObjectEffects as there; TOSWCameraInvariantObject with class-metadata-witness-43's FCamInvarianceMode; the
+  render point (VMT 0x4C7AE8, InstanceSize $B0, parent TOSWImmaterialSceneObject $A8) adds GLScene's FCallBacks +A8
+  and FFreeCallBacks +AC, the two dynamic arrays its native InitTable lists (0x4C7BA2/0x4C7BAA: `.18` and `.19`)
+  and that the three routines resize. The other classes are member-less type stubs with their native parents (owner
+  decision Q-META6-1 A); TDirectRenderEvent is GLScene's render event (its TypeInfo names it in the game image).
+
+  Anonymous TypeInfo (DCC32 numbering: one number per class declaration, then its fields' anonymous types): the 14
+  classes before the render point `.1`-`.14`, the two unexplained ordinals `.15`/`.16` (Gap1, Gap2 below), TOSWRenderPoint
+  `.17`, FCallBacks `.18` and FFreeCallBacks `.19` (element size 8, unit OSWScene): the native records 0x4C7A58 and
+  0x4C7A7C (names '.81'/'.91', DCC32 writes the digits reversed). TOSWSceneBuffer's two matrix stacks (`.29`/`.30`
+  natively) and the ordinals between are outside this revision: the stub declares no fields. }
+
+interface
+
+uses Classes, SysUtils, OSWCollection, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWTexture;
+
+type
+  TOSWBehaviours = class;
+  TOSWObjectEffects = class;
+
+  { Sixth route (class-metadata-witness-6): the scene object root of the OSW fork of GLScene. Every own field is
+    evidenced by installed code of the class or of a unit-level routine of OSWScene (declarations.json); the names,
+    the enumerations without TypeInfo and the matrix pointer are those of the GLScene ancestor TGLBaseSceneObject and
+    of the installed OSWScene template bodies (pascal-game-template-bodies-329, TC004C6550), none reaches the image.
+    Two fields are declared with the nearest declarable ancestor of their class (owner decision B2): FListHandle
+    (TOSWListHandle, no unit evidence) and FScene (TOSWScene, not declared here). FChildren has its real class, the
+    OSW fork's TPersistentObjectList (seventh route: declared OSWPersistentClasses, owner decision V1).
+    XHeightField revision: the destructor override is the boundary of the installed TOSWBaseSceneObject.Destroy
+    (0x4C980C, IDR OSWScene.TOSWBaseSceneObject.Destroy) that TXHeightField.Destroy calls as `inherited Destroy`
+    (virtual slot placeholder bound to the real body, owner decision V2 of 2026-12-03). }
+  PMatrix = ^TMatrix;
+  TOSWObjectStyle = (osDirectDraw, osIgnoreDepthBuffer, osNoVisibilityCulling);
+  TOSWObjectStyles = set of TOSWObjectStyle;
+  TObjectChange = (ocTransformation, ocAbsoluteMatrix, ocInvAbsoluteMatrix, ocStructure);
+  TObjectChanges = set of TObjectChange;
+  TOSWProgressEvent = procedure(sender: TObject; const deltatime, newtime: Double) of object;
+  { The normal direction of the quadric objects; its TypeInfo names OSWScene as EnumUnitName. }
+  TNormalDirection = (ndInside, ndOutside);
+
+  TOSWBaseSceneObject = class(TOSWUpdateAbleComponent)
+  private
+    FAbsoluteMatrix, FInvAbsoluteMatrix: PMatrix;
+    FLocalMatrix: PMatrix;
+    FObjectStyle: TOSWObjectStyles;
+    FListHandle: TObject;
+    FPosition: TOSWCoordinates;
+    FDirection, FUp: TOSWCoordinates;
+    FScaling: TOSWCoordinates;
+    FChanges: TObjectChanges;
+    FParent: TOSWBaseSceneObject;
+    FScene: TOSWUpdateAbleComponent;
+    FChildren: TPersistentObjectList;
+    FVisible: Boolean;
+    FUpdateCount: Integer;
+    FShowAxes: Boolean;
+    FRotation: TOSWCoordinates;
+    FIsCalculating: Boolean;
+    FObjectsSorting: TOSWObjectsSorting;
+    FVisibilityCulling: TOSWVisibilityCulling;
+    FOnProgress: TOSWProgressEvent;
+    FOnAddedToParent: TNotifyEvent;
+    FOnPicked: TNotifyEvent;
+    FGLBehaviours: TOSWBehaviours;
+    FGLObjectEffects: TOSWObjectEffects;
+    FTagObject: TObject;
+    FTagFloat: Single;
+  public
+    destructor Destroy; override;
+    { XCliff revision: GLScene TGLBaseSceneObject's overrides of the TComponent dynamic methods GetChildren (-3),
+      SetParentComponent (-8), GetParentComponent (-14) and HasParent (-15): the native dynamic table 0x4C664C of
+      TOSWBaseSceneObject holds exactly these four (0x4C9D30, 0x4CB7B0, 0x4CACA0, 0x4CACA4), placeholders bound to
+      the native bodies (owner decision V2). }
+    procedure GetChildren(Proc: TGetChildProc; Root: TComponent); override;
+    procedure SetParentComponent(Value: TComponent); override;
+    function GetParentComponent: TComponent; override;
+    function HasParent: Boolean; override;
+    { OSWLensFlare revision: virtual slots 14..40 (VMT+0x38..+0xA0) of TOSWBaseSceneObject (VMT 0x4C659C) as
+      placeholders bound to the class's native slot bodies (owner decision V2 of 2026-12-03); TOSWLensFlare.
+      SetResolution calls slot 40 (+0xA0, 0x4CB85C, GLScene's StructureChanged). }
+    procedure dep_004CC3A4; virtual;
+    procedure dep_004CC3B0; virtual;
+    procedure dep_004C99A8; virtual;
+    procedure dep_004CAB0C; virtual;
+    procedure dep_004C99EC; virtual;
+    procedure dep_004C9928; virtual;
+    procedure dep_004CA590; virtual;
+    procedure dep_004CA690; virtual;
+    procedure dep_004CA6AC; virtual;
+    procedure dep_004CA740; virtual;
+    procedure dep_004CA884; virtual;
+    procedure dep_004CA8F4; virtual;
+    procedure dep_004CA980; virtual;
+    procedure dep_004C9EE4; virtual;
+    procedure dep_004C9F04; virtual;
+    procedure dep_004C9E8C(AChild: TOSWBaseSceneObject); virtual;
+    procedure dep_004C9A64; virtual;
+    procedure dep_004CBBA0; virtual;
+    procedure dep_004CBC20; virtual;
+    procedure dep_004CB90C; virtual;
+    procedure dep_004C99F0; virtual;
+    procedure dep_004C99F4; virtual;
+    procedure dep_004C9A0C; virtual;
+    procedure dep_004CBD30; virtual;
+    procedure dep_004CBF58; virtual;
+    procedure dep_004CBFB4; virtual;
+    procedure dep_004CB85C; virtual;
+  end;
+
+  TOSWBaseBehaviour = class(TOSWCollectionItem);
+
+  TOSWBehaviour = class(TOSWBaseBehaviour);
+
+  TOSWBehaviours = class(TOSWCollection);
+
+  TOSWObjectEffect = class(TOSWBaseBehaviour)
+  private
+    FDeferred: Boolean;
+  end;
+
+  TOSWObjectPostEffect = class(TOSWObjectEffect);
+
+  TOSWObjectPrePostEffect = class(TOSWObjectEffect);
+
+  TOSWObjectEffects = class(TOSWCollection)
+  private
+    FDeferredCount: Integer;
+    FAlpha: Single;
+  end;
+
+  { FMaterial: the installed constructor creates TOSWMaterial into it (declared with its nearest declarable ancestor,
+    owner decision B2); FHint: the String the native InitTable lists at $A4. Names of GLScene TGLCustomSceneObject. }
+  TOSWCustomSceneObject = class(TOSWBaseSceneObject)
+  private
+    FMaterial: TOSWUpdateAbleObject;
+    FHint: String;
+  end;
+
+  TOSWSceneRootObject = class(TOSWBaseSceneObject);
+
+  { WideDelimiters revision: no fields of its own (InstanceSize 0xA8 in the game image, VMT 0x4C708C). }
+  TOSWImmaterialSceneObject = class(TOSWCustomSceneObject);
+
+  TOSWCameraInvarianceMode = (cimNone, cimPosition, cimOrientation);
+
+  { class-metadata-witness-43 (VMT 0x4C73F0, InstanceSize $AC) }
+  TOSWCameraInvariantObject = class(TOSWImmaterialSceneObject)
+  private
+    FCamInvarianceMode: TOSWCameraInvarianceMode;
+  end;
+
+  { WideDelimiters revision: no fields of its own (InstanceSize 0xA8 in the game image, VMT 0x4C753C). }
+  TOSWSceneObject = class(TOSWImmaterialSceneObject);
+
+  TDirectRenderEvent = procedure(sender: TObject; var rci: TRenderContextInfo) of object;  { parameter names as in its native TypeInfo 0x4C7864 }
+
+  TOSWDirectOpenGL = class(TOSWImmaterialSceneObject)
+  end;
+
+var
+  { the native numbering shows one more anonymous type here; no build keeps a trace of it (DRM-free, C3 editor,
+    GOG 5965, oldest Steam depot 333422); owner decision 2026-12-07. (GLScene 2004 has two more effect classes
+    here, TGLObjectPreEffect and TGLObjectAfterEffect, which no build of the fork links; the exact positions of
+    the two unexplained ordinals before the render point are not known.) }
+  Gap1: record end;
+  { the native numbering shows one more anonymous type here; no build keeps a trace of it (DRM-free, C3 editor,
+    GOG 5965, oldest Steam depot 333422); owner decision 2026-12-07. }
+  Gap2: record end;
+
+type
+  TOSWRenderPoint = class(TOSWImmaterialSceneObject)
+  private
+    FCallBacks: array of TDirectRenderEvent;
+    FFreeCallBacks: array of TNotifyEvent;
+  public
+    procedure RegisterCallBack(renderEvent: TDirectRenderEvent; renderPointFreed: TNotifyEvent);
+    procedure UnRegisterCallBack(renderEvent: TDirectRenderEvent);
+    procedure Clear;
+  end;
+
+  TOSWProxyObject = class(TOSWBaseSceneObject)
+  end;
+
+  TOSWLightSource = class(TOSWBaseSceneObject)
+  end;
+
+  TOSWCamera = class(TOSWBaseSceneObject)
+  end;
+
+  TOSWScene = class(TOSWUpdateAbleComponent)
+  end;
+
+  TOSWFogEnvironment = class(TOSWUpdateAbleObject)
+  end;
+
+  TOSWSceneBuffer = class(TOSWUpdateAbleObject)
+  end;
+
+  TOSWNonVisualViewer = class(TComponent)
+  end;
+
+  TOSWMemoryViewer = class(TOSWNonVisualViewer)
+  end;
+
+  EOpenGLError = class(Exception);
+
+implementation
+
+destructor TOSWBaseSceneObject.Destroy; begin end;
+procedure TOSWBaseSceneObject.GetChildren(Proc: TGetChildProc; Root: TComponent); begin end;
+procedure TOSWBaseSceneObject.SetParentComponent(Value: TComponent); begin end;
+function TOSWBaseSceneObject.GetParentComponent: TComponent; begin Result := nil; end;
+function TOSWBaseSceneObject.HasParent: Boolean; begin Result := False; end;
+procedure TOSWBaseSceneObject.dep_004CC3A4; begin end;
+procedure TOSWBaseSceneObject.dep_004CC3B0; begin end;
+procedure TOSWBaseSceneObject.dep_004C99A8; begin end;
+procedure TOSWBaseSceneObject.dep_004CAB0C; begin end;
+procedure TOSWBaseSceneObject.dep_004C99EC; begin end;
+procedure TOSWBaseSceneObject.dep_004C9928; begin end;
+procedure TOSWBaseSceneObject.dep_004CA590; begin end;
+procedure TOSWBaseSceneObject.dep_004CA690; begin end;
+procedure TOSWBaseSceneObject.dep_004CA6AC; begin end;
+procedure TOSWBaseSceneObject.dep_004CA740; begin end;
+procedure TOSWBaseSceneObject.dep_004CA884; begin end;
+procedure TOSWBaseSceneObject.dep_004CA8F4; begin end;
+procedure TOSWBaseSceneObject.dep_004CA980; begin end;
+procedure TOSWBaseSceneObject.dep_004C9EE4; begin end;
+procedure TOSWBaseSceneObject.dep_004C9F04; begin end;
+procedure TOSWBaseSceneObject.dep_004C9E8C(AChild: TOSWBaseSceneObject); begin end;
+procedure TOSWBaseSceneObject.dep_004C9A64; begin end;
+procedure TOSWBaseSceneObject.dep_004CBBA0; begin end;
+procedure TOSWBaseSceneObject.dep_004CBC20; begin end;
+procedure TOSWBaseSceneObject.dep_004CB90C; begin end;
+procedure TOSWBaseSceneObject.dep_004C99F0; begin end;
+procedure TOSWBaseSceneObject.dep_004C99F4; begin end;
+procedure TOSWBaseSceneObject.dep_004C9A0C; begin end;
+procedure TOSWBaseSceneObject.dep_004CBD30; begin end;
+procedure TOSWBaseSceneObject.dep_004CBF58; begin end;
+procedure TOSWBaseSceneObject.dep_004CBFB4; begin end;
+procedure TOSWBaseSceneObject.dep_004CB85C; begin end;
+
+procedure TOSWRenderPoint.RegisterCallBack(renderEvent : TDirectRenderEvent;
+                                          renderPointFreed : TNotifyEvent);
+var
+   n : Integer;
+begin
+   n:=Length(FCallBacks);
+   SetLength(FCallBacks, n+1);
+   SetLength(FFreeCallBacks, n+1);
+   FCallBacks[n]:=renderEvent;
+   FFreeCallBacks[n]:=renderPointFreed;
+end;
+
+// UnRegisterCallBack
+//
+procedure TOSWRenderPoint.UnRegisterCallBack(renderEvent : TDirectRenderEvent);
+type
+   TEventContainer = record
+      event : TDirectRenderEvent;
+   end;
+var
+   i, j, n : Integer;
+   refContainer, listContainer : TEventContainer;
+begin
+   refContainer.event:=renderEvent;
+   n:=Length(FCallBacks);
+   for i:=0 to n-1 do begin
+      listContainer.event:=FCallBacks[i];
+      if CompareMem(@listContainer, @refContainer, SizeOf(TEventContainer)) then begin
+         for j:=i+1 to n-1 do begin
+            FCallBacks[j-1]:=FCallBacks[j];
+            FFreeCallBacks[j-1]:=FFreeCallBacks[j];
+         end;
+         SetLength(FCallBacks, n-1);
+         SetLength(FFreeCallBacks, n-1);
+         Break;
+      end;
+   end;
+end;
+
+// Clear
+//
+procedure TOSWRenderPoint.Clear;
+begin
+   while Length(FCallBacks)>0 do begin
+      FFreeCallBacks[High(FCallBacks)](Self);
+      SetLength(FCallBacks, Length(FCallBacks)-1);
+   end;
+end;
+
+end.
