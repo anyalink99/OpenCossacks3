@@ -8,6 +8,10 @@ interface
 uses Classes, OSWMisc, OSWTexture, OSWScene;
 
 type
+  { Sixty-first route (class-metadata-witness-61, ANON17): the spline mode of the line objects (enumeration TypeInfo of unit
+    OSWObjects; PropType of TOSWMovementPath.PathSplineMode). }
+  TLineSplineMode = (lsmLines, lsmCubicSpline, lsmBezierSpline, lsmNURBSCurve, lsmSegments, lsmLoop);
+
   TOSWLinesNodes = class(TOSWNodes);
 
 type

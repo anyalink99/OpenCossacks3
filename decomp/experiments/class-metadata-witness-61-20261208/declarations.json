@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-61-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters.",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-61-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters. Sixty-first route (ANON17), batch b: XTrigger.TXTriggerEvent (GLScene TTimeEvent fork) with TXTriggerEventType / TXTriggerEventMode. Sixty-first route (ANON17), batch c: XSedimentInterface.TXParticleItem with TXBillboardType. Sixty-first route (ANON17), batch d: OSWMovement.TOSWMovementPath (GLScene TGLMovementPath fork) with OSWObjects.TLineSplineMode.",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -47261,6 +47261,1077 @@
    "properties": [],
    "accessors": [],
    "route": "sixty-first route (ANON17, wave 14): own fields from installed code; unit from the detached class TypeInfo 0x857C74 (no published properties); fields from the XLightShader routines that bind it"
+  },
+  {
+   "cls": "TXTriggerEvent",
+   "vmt": "0085FB10",
+   "unit": "XTrigger",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 64,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Name reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property Name"
+    },
+    {
+     "name": "FStartTime",
+     "offset": 16,
+     "size": 8,
+     "type": "Double",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property StartTime reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Double: the PropInfo type of the published property StartTime"
+    },
+    {
+     "name": "FEndTime",
+     "offset": 24,
+     "size": 8,
+     "type": "Double",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property EndTime reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Double: the PropInfo type of the published property EndTime"
+    },
+    {
+     "name": "FElapsedTime",
+     "offset": 32,
+     "size": 8,
+     "type": "Double",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TTimeEvent.FElapsedTime (same role): the GLScene TTimeEvent fork (GLTimeEventsMgr): GetDisplayName 0x860B60 formats ' (OneShot ST=%g)', ' (Continuous ST=%g ET=%g)', ' (Periodic ST=%g ET=%g P=%g)' as TTimeEvent.GetDisplayName, the tick routine 0x860DFC is TTimeEvent.Tick and 0x860DC0 is TTimeEvent.DoEvent",
+     "type_evidence": "Double: the tick routine adds the scaled delta to it and compares it with fadd / fstp / fld qword",
+     "code": [
+      {
+       "va": "00860EEF",
+       "routine": "00860DFC",
+       "insn": "fstp qword ptr [ebx + 0x20]",
+       "note": "tick routine 0x860DFC (unit routine; ebx = Self: called by the manager routine 0x85FEDC with each event item): FElapsedTime := FElapsedTime + delta / FPeriod (fstp qword)",
+       "routine_proof": "decomp/experiments/game-template-bodies-78-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00860EEC",
+       "routine": "00860DFC",
+       "insn": "fadd qword ptr [ebx + 0x20]",
+       "note": "tick routine 0x860DFC (unit routine; ebx = Self: called by the manager routine 0x85FEDC with each event item): fadd qword FElapsedTime",
+       "routine_proof": "decomp/experiments/game-template-bodies-78-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00860EF3",
+       "routine": "00860DFC",
+       "insn": "fld qword ptr [ebx + 0x20]",
+       "note": "tick routine 0x860DFC (unit routine; ebx = Self: called by the manager routine 0x85FEDC with each event item): if FElapsedTime > 1 (fld qword)",
+       "routine_proof": "decomp/experiments/game-template-bodies-78-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FPeriod",
+     "offset": 40,
+     "size": 8,
+     "type": "Double",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Period reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Double: the PropInfo type of the published property Period"
+    },
+    {
+     "name": "FEventType",
+     "offset": 48,
+     "size": 1,
+     "type": "TXTriggerEventType",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property EventType reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXTriggerEventType: the PropInfo type of the published property EventType"
+    },
+    {
+     "name": "FEventMode",
+     "offset": 49,
+     "size": 1,
+     "type": "TXTriggerEventMode",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property EventMode reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXTriggerEventMode: the PropInfo type of the published property EventMode"
+    },
+    {
+     "name": "FOnEventState",
+     "offset": 52,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property OnEventState reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property OnEventState"
+    },
+    {
+     "name": "FEnabled",
+     "offset": 56,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Enabled reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property Enabled"
+    },
+    {
+     "name": "FTickCount",
+     "offset": 60,
+     "size": 4,
+     "type": "Cardinal",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TTimeEvent.FTickCount (same role): the GLScene TTimeEvent fork (GLTimeEventsMgr): GetDisplayName 0x860B60 formats ' (OneShot ST=%g)', ' (Continuous ST=%g ET=%g)', ' (Periodic ST=%g ET=%g P=%g)' as TTimeEvent.GetDisplayName, the tick routine 0x860DFC is TTimeEvent.Tick and 0x860DC0 is TTimeEvent.DoEvent",
+     "type_evidence": "Cardinal (GLScene TTimeEvent.FTickCount): a dword that DoEvent increments and the one-shot branch of the tick routine compares with 0",
+     "code": [
+      {
+       "va": "00860DF1",
+       "routine": "00860DC0",
+       "insn": "inc dword ptr [ebx + 0x3c]",
+       "note": "DoEvent 0x860DC0 (unit routine; ebx = Self: called only by the tick routine 0x860DFC with its Self): Inc(FTickCount)",
+       "routine_proof": "decomp/experiments/game-template-bodies-21-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00860E2D",
+       "routine": "00860DFC",
+       "insn": "cmp dword ptr [ebx + 0x3c], 0",
+       "note": "tick routine 0x860DFC (unit routine; ebx = Self: called by the manager routine 0x85FEDC with each event item): if FTickCount = 0 (one-shot)",
+       "routine_proof": "decomp/experiments/game-template-bodies-78-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "Name",
+    "StartTime",
+    "EndTime",
+    "Period",
+    "EventType",
+    "EventMode",
+    "OnEventState",
+    "Enabled"
+   ],
+   "accessors": [
+    {
+     "property": "Name",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00860D14",
+     "va": "00860D14",
+     "proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+    }
+   ],
+   "route": "sixty-first route (ANON17, wave 14): own fields from RTTI (published field accessors) and from installed code (names of the GLScene TTimeEvent fork); static setter bound"
+  },
+  {
+   "cls": "TXParticleItem",
+   "vmt": "005944CC",
+   "unit": "XSedimentInterface",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 132,
+   "fields": [
+    {
+     "name": "FName",
+     "offset": 12,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Name reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property Name"
+    },
+    {
+     "name": "FLibMaterialName",
+     "offset": 16,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property LibMaterialName reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property LibMaterialName"
+    },
+    {
+     "name": "FHeight",
+     "offset": 20,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Height reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property Height"
+    },
+    {
+     "name": "FWidth",
+     "offset": 24,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Width reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property Width"
+    },
+    {
+     "name": "FAlphaChannel",
+     "offset": 28,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property AlphaChannel reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property AlphaChannel"
+    },
+    {
+     "name": "FNoZWrite",
+     "offset": 32,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property NoZWrite reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property NoZWrite"
+    },
+    {
+     "name": "FMirrorU",
+     "offset": 33,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property MirrorU reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property MirrorU"
+    },
+    {
+     "name": "FMirrorV",
+     "offset": 34,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property MirrorV reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property MirrorV"
+    },
+    {
+     "name": "FWindInteraction",
+     "offset": 35,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property WindInteraction reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property WindInteraction"
+    },
+    {
+     "name": "FWeatherInteraction",
+     "offset": 36,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property WeatherInteraction reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property WeatherInteraction"
+    },
+    {
+     "name": "FRotation",
+     "offset": 40,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Rotation reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property Rotation"
+    },
+    {
+     "name": "FRotationSpeed",
+     "offset": 44,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property RotationSpeed reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property RotationSpeed"
+    },
+    {
+     "name": "FSpiralRotatingRadius",
+     "offset": 48,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property SpiralRotatingRadius reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property SpiralRotatingRadius"
+    },
+    {
+     "name": "FSpiralRotatingSpeed",
+     "offset": 52,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property SpiralRotatingSpeed reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property SpiralRotatingSpeed"
+    },
+    {
+     "name": "FCreatingCubeStart",
+     "offset": 56,
+     "size": 12,
+     "type": "TAffineVector",
+     "element_size": 4,
+     "evidence": "code",
+     "name_evidence": "after the XML element 'CreatingCubeStart' that the load routine 0x595078 reads into it (vector reader 0x896550, copied by 0x4A21A0)",
+     "type_evidence": "TAffineVector of OSWVectorTypes (3 Singles): the defaults routine sets it with SetVector 0x4A22F4 (three Single arguments), Assign copies it as three dwords, the load routine copies a parsed affine vector into it",
+     "code": [
+      {
+       "va": "00594EE4",
+       "routine": "00594E5C",
+       "insn": "mov dword ptr [ebx + 0x38], eax",
+       "note": "Assign 0x594E5C (own method; ebx = Self, edi = the source item after IsClass): FCreatingCubeStart[0]",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json"
+      },
+      {
+       "va": "00594EEA",
+       "routine": "00594E5C",
+       "insn": "mov dword ptr [ebx + 0x3c], eax",
+       "note": "Assign 0x594E5C (own method; ebx = Self, edi = the source item after IsClass): FCreatingCubeStart[1]",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json"
+      },
+      {
+       "va": "0059529A",
+       "routine": "00595078",
+       "insn": "lea eax, [ebx + 0x38]",
+       "note": "load routine 0x595078 (unit routine; ebx = Self: called by 0x595730 with the item that Add 0x595684 has just created): FCreatingCubeStart := element 'CreatingCubeStart' (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FCreatingCubeEnd",
+     "offset": 68,
+     "size": 12,
+     "type": "TAffineVector",
+     "element_size": 4,
+     "evidence": "code",
+     "name_evidence": "after the XML element 'CreatingCubeEnd' that the load routine 0x595078 reads into it (vector reader 0x896550, copied by 0x4A21A0)",
+     "type_evidence": "TAffineVector of OSWVectorTypes (3 Singles): the defaults routine sets it with SetVector 0x4A22F4 (three Single arguments), Assign copies it as three dwords, the load routine copies a parsed affine vector into it",
+     "code": [
+      {
+       "va": "00594EF6",
+       "routine": "00594E5C",
+       "insn": "mov dword ptr [ebx + 0x44], eax",
+       "note": "Assign 0x594E5C (own method; ebx = Self, edi = the source item after IsClass): FCreatingCubeEnd[0]",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json"
+      },
+      {
+       "va": "00594EFC",
+       "routine": "00594E5C",
+       "insn": "mov dword ptr [ebx + 0x48], eax",
+       "note": "Assign 0x594E5C (own method; ebx = Self, edi = the source item after IsClass): FCreatingCubeEnd[1]",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json"
+      },
+      {
+       "va": "005952CF",
+       "routine": "00595078",
+       "insn": "lea eax, [ebx + 0x44]",
+       "note": "load routine 0x595078 (unit routine; ebx = Self: called by 0x595730 with the item that Add 0x595684 has just created): FCreatingCubeEnd := element 'CreatingCubeEnd' (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FMoveDirection",
+     "offset": 80,
+     "size": 12,
+     "type": "TAffineVector",
+     "element_size": 4,
+     "evidence": "code",
+     "name_evidence": "after the XML element 'MoveDirection' that the load routine 0x595078 reads into it (vector reader 0x896550, copied by 0x4A21A0)",
+     "type_evidence": "TAffineVector of OSWVectorTypes (3 Singles): the defaults routine sets it with SetVector 0x4A22F4 (three Single arguments), Assign copies it as three dwords, the load routine copies a parsed affine vector into it",
+     "code": [
+      {
+       "va": "00594F08",
+       "routine": "00594E5C",
+       "insn": "mov dword ptr [ebx + 0x50], eax",
+       "note": "Assign 0x594E5C (own method; ebx = Self, edi = the source item after IsClass): FMoveDirection[0]",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json"
+      },
+      {
+       "va": "00595012",
+       "routine": "00594F7C",
+       "insn": "mov eax, dword ptr [ebx + 0x50]",
+       "note": "defaults routine 0x594F7C (unit routine; ebx = Self: called by Add 0x595684 with the new item): FInitialMoveDirection[0] := FMoveDirection[0]",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "005952FE",
+       "routine": "00595078",
+       "insn": "lea eax, [ebx + 0x50]",
+       "note": "load routine 0x595078 (unit routine; ebx = Self: called by 0x595730 with the item that Add 0x595684 has just created): FMoveDirection := element 'MoveDirection' (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FBillboardType",
+     "offset": 92,
+     "size": 1,
+     "type": "TXBillboardType",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property BillboardType reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TXBillboardType: the PropInfo type of the published property BillboardType"
+    },
+    {
+     "name": "FWeatherStart",
+     "offset": 94,
+     "size": 2,
+     "type": "Word",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property WeatherStart reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Word: the PropInfo type of the published property WeatherStart"
+    },
+    {
+     "name": "FWeatherEnd",
+     "offset": 96,
+     "size": 2,
+     "type": "Word",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property WeatherEnd reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Word: the PropInfo type of the published property WeatherEnd"
+    },
+    {
+     "name": "FMonthStart",
+     "offset": 98,
+     "size": 2,
+     "type": "Word",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property MonthStart reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Word: the PropInfo type of the published property MonthStart"
+    },
+    {
+     "name": "FMonthEnd",
+     "offset": 100,
+     "size": 2,
+     "type": "Word",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property MonthEnd reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Word: the PropInfo type of the published property MonthEnd"
+    },
+    {
+     "name": "FSpeed",
+     "offset": 104,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Speed reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property Speed"
+    },
+    {
+     "name": "FCount",
+     "offset": 108,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Count reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Integer: the PropInfo type of the published property Count"
+    },
+    {
+     "name": "FCameraSpeedFactor",
+     "offset": 112,
+     "size": 4,
+     "type": "Single",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property CameraSpeedFactor reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Single: the PropInfo type of the published property CameraSpeedFactor"
+    },
+    {
+     "name": "FPositions",
+     "offset": 116,
+     "size": 4,
+     "type": "TAffineVectorList",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Positions reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TAffineVectorList: the PropInfo type of the published property Positions"
+    },
+    {
+     "name": "FInitialMoveDirection",
+     "offset": 120,
+     "size": 12,
+     "type": "TAffineVector",
+     "element_size": 4,
+     "evidence": "code",
+     "name_evidence": "identifier not evidenced; role from code: the defaults routine copies the default MoveDirection (0, -1, 0) into it; Assign copies it",
+     "type_evidence": "TAffineVector of OSWVectorTypes (3 Singles): three dword copies of FMoveDirection (+50 / +54 / +58) into +78 / +7C / +80; its end is InstanceSize $84",
+     "code": [
+      {
+       "va": "00595015",
+       "routine": "00594F7C",
+       "insn": "mov dword ptr [ebx + 0x78], eax",
+       "note": "defaults routine 0x594F7C (unit routine; ebx = Self: called by Add 0x595684 with the new item): FInitialMoveDirection[0] := FMoveDirection[0]",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "0059501B",
+       "routine": "00594F7C",
+       "insn": "mov dword ptr [ebx + 0x7c], eax",
+       "note": "defaults routine 0x594F7C (unit routine; ebx = Self: called by Add 0x595684 with the new item): FInitialMoveDirection[1] := FMoveDirection[1]",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00595021",
+       "routine": "00594F7C",
+       "insn": "mov dword ptr [ebx + 0x80], eax",
+       "note": "defaults routine 0x594F7C (unit routine; ebx = Self: called by Add 0x595684 with the new item): FInitialMoveDirection[2] := FMoveDirection[2]",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "Name",
+    "LibMaterialName",
+    "Width",
+    "Height",
+    "AlphaChannel",
+    "NoZWrite",
+    "MirrorU",
+    "MirrorV",
+    "WindInteraction",
+    "WeatherInteraction",
+    "Rotation",
+    "RotationSpeed",
+    "SpiralRotatingRadius",
+    "SpiralRotatingSpeed",
+    "BillboardType",
+    "WeatherStart",
+    "WeatherEnd",
+    "MonthStart",
+    "MonthEnd",
+    "Speed",
+    "Count",
+    "CameraSpeedFactor",
+    "Positions"
+   ],
+   "accessors": [
+    {
+     "property": "Count",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00595074",
+     "va": "00595074",
+     "proof": "recovered/project.json:set3"
+    }
+   ],
+   "route": "sixty-first route (ANON17, wave 14): own fields from RTTI (published field accessors) and from installed code (XML element names of the load routine); static setter bound"
+  },
+  {
+   "cls": "TOSWMovementPath",
+   "vmt": "006043DC",
+   "unit": "OSWMovement",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollectionItem",
+   "parent_instance_size": 12,
+   "instance_size": 92,
+   "fields": [
+    {
+     "name": "FPathLine",
+     "offset": 12,
+     "size": 4,
+     "type": "TOSWImmaterialSceneObject",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FPathLine (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "B2: SetShowPath creates the TOSWLines object (class reference cell 0x8749C8, AddNewChild of the scene) into it and calls TOSWLines.SetSplineMode on it; TOSWLines, TOSWNodedLines and TOSWLineBase are not declared, so the field takes the nearest declared ancestor TOSWImmaterialSceneObject",
+     "code": [
+      {
+       "va": "00604C05",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0xc], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): FPathLine := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "00604F98",
+       "routine": "00604F40",
+       "insn": "mov dword ptr [ebx + 0xc], edx",
+       "note": "SetShowPath 0x604F40 (own method, writer of the published ShowPath; ebx = Self): FPathLine := the new TOSWLines",
+       "routine_proof": "decomp/experiments/game-template-bodies-185-20261123/proof.json"
+      },
+      {
+       "va": "00604F03",
+       "routine": "00604EF8",
+       "insn": "mov eax, dword ptr [ebx + 0xc]",
+       "note": "UpdatePathLine 0x604EF8 (unit routine; ebx = Self: called by SetShowPath with Self): FPathLine.Nodes",
+       "routine_proof": "decomp/experiments/game-template-bodies-31-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00604F8B",
+       "routine": "00604F40",
+       "insn": "mov edx, dword ptr [0x8749c8]",
+       "note": "loads the TOSWLines class reference (VMT self cell) for the object stored at +C",
+       "routine_proof": "decomp/experiments/game-template-bodies-185-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWLines",
+     "not_declarable": {
+      "TOSWLines": "OSWObjects line object (GLScene TGLLines fork); not declared by this group",
+      "TOSWNodedLines": "its OSWObjects ancestor; not declared by this group",
+      "TOSWLineBase": "its OSWObjects ancestor; not declared by this group"
+     }
+    },
+    {
+     "name": "FShowPath",
+     "offset": 16,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property ShowPath reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property ShowPath"
+    },
+    {
+     "name": "FPathSplineMode",
+     "offset": 17,
+     "size": 1,
+     "type": "TLineSplineMode",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property PathSplineMode reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TLineSplineMode: the PropInfo type of the published property PathSplineMode"
+    },
+    {
+     "name": "FNodes",
+     "offset": 20,
+     "size": 4,
+     "type": "TOSWPathNodes",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Nodes reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "TOSWPathNodes: the PropInfo type of the published property Nodes"
+    },
+    {
+     "name": "FStartTime",
+     "offset": 24,
+     "size": 8,
+     "type": "Double",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property StartTime reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Double: the PropInfo type of the published property StartTime"
+    },
+    {
+     "name": "FInitialTime",
+     "offset": 32,
+     "size": 8,
+     "type": "Double",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FInitialTime (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "Double: the filer routines write and read it with TWriter.WriteFloat / TReader.ReadFloat (fld / fstp qword)",
+     "code": [
+      {
+       "va": "00604CE2",
+       "routine": "00604C74",
+       "insn": "fld qword ptr [ebx + 0x20]",
+       "note": "WriteToFiler 0x604C74 (unit routine; ebx = Self: called by TOSWMovement.WriteToFiler 0x6059F8 with each path): WriteFloat(FInitialTime) (fld qword)",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00604DE0",
+       "routine": "00604D7C",
+       "insn": "fstp qword ptr [ebx + 0x20]",
+       "note": "ReadFromFiler 0x604D7C (unit routine; ebx = Self: called by 0x605A98 with the path that 0x605B94 has just added): FInitialTime := ReadFloat (fstp qword)",
+       "routine_proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00604DFC",
+       "routine": "00604D7C",
+       "insn": "fld qword ptr [ebx + 0x20]",
+       "note": "ReadFromFiler 0x604D7C (unit routine; ebx = Self: called by 0x605A98 with the path that 0x605B94 has just added): FInitialTime - FStartTime (fld qword)",
+       "routine_proof": "decomp/experiments/game-template-bodies-77-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FEstimateTime",
+     "offset": 40,
+     "size": 8,
+     "type": "Double",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property EstimateTime reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Double: the PropInfo type of the published property EstimateTime"
+    },
+    {
+     "name": "FCurrentNode",
+     "offset": 48,
+     "size": 4,
+     "type": "TOSWPathNode",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FCurrentNode (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "TOSWPathNode (declared): ClearNodes frees the object and clears the reference; the travel routine 0x60529C keeps the node it interpolates there",
+     "code": [
+      {
+       "va": "00604BED",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x30], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): FCurrentNode := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "00604FE8",
+       "routine": "00604FD4",
+       "insn": "mov eax, dword ptr [ebx + 0x30]",
+       "note": "ClearNodes 0x604FD4 (unit routine; ebx = Self: called by Destroy 0x604C28 / Assign 0x605808 with Self): FCurrentNode.Free",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00604FF6",
+       "routine": "00604FD4",
+       "insn": "mov dword ptr [ebx + 0x30], eax",
+       "note": "ClearNodes 0x604FD4 (unit routine; ebx = Self: called by Destroy 0x604C28 / Assign 0x605808 with Self): FCurrentNode := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FInTravel",
+     "offset": 52,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FInTravel (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "Boolean: TravelPath compares its Boolean argument with it and stores it; the filer routines write / read it with TWriter.WriteBoolean / TReader.ReadBoolean",
+     "code": [
+      {
+       "va": "00604BCC",
+       "routine": "00604B88",
+       "insn": "mov byte ptr [esi + 0x34], 0",
+       "note": "Create 0x604B88 (own method; esi = Self): FInTravel := False",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "006056E4",
+       "routine": "006056D8",
+       "insn": "mov al, byte ptr [ebx + 0x34]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): if FInTravel = Start then Exit",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00605718",
+       "routine": "006056D8",
+       "insn": "mov byte ptr [ebx + 0x34], al",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FInTravel := Start",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FLooped",
+     "offset": 53,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Looped reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "Boolean: the PropInfo type of the published property Looped"
+    },
+    {
+     "name": "FName",
+     "offset": 56,
+     "size": 4,
+     "type": "String",
+     "evidence": "PropInfo field accessor",
+     "name_evidence": "the published property Name reads it (PropInfo field accessor); F + property name",
+     "type_evidence": "String: the PropInfo type of the published property Name"
+    },
+    {
+     "name": "MotionSplineControl",
+     "offset": 60,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.MotionSplineControl (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "B2: the spline builder creates a TCubicSpline (_Unit96, class reference cell 0x4AF4A4) into it; TCubicSpline is not declared, so the field takes its nearest declarable ancestor TObject",
+     "code": [
+      {
+       "va": "00604BF2",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x3c], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): MotionSplineControl := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "006055FA",
+       "routine": "00605438",
+       "insn": "mov dword ptr [esi + 0x3c], eax",
+       "note": "spline builder 0x605438 (unit routine; esi = Self: called by TravelPath 0x6056D8 and ReadFromFiler with Self): MotionSplineControl := TCubicSpline.Create(...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00605796",
+       "routine": "006056D8",
+       "insn": "lea eax, [ebx + 0x3c]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FreeAndNil(MotionSplineControl) (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "006055F0",
+       "routine": "00605438",
+       "insn": "mov eax, dword ptr [0x4af4a4]",
+       "note": "loads the TCubicSpline class reference (VMT self cell) for the object stored at +3C",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TCubicSpline",
+     "not_declarable": {
+      "TCubicSpline": "spline class of the unnamed IDR unit _Unit96 (GLScene Spline); not declared by this group"
+     }
+    },
+    {
+     "name": "RotationSplineControl",
+     "offset": 64,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.RotationSplineControl (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "B2: the spline builder creates a TCubicSpline (_Unit96, class reference cell 0x4AF4A4) into it; TCubicSpline is not declared, so the field takes its nearest declarable ancestor TObject",
+     "code": [
+      {
+       "va": "00604BF7",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x40], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): RotationSplineControl := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "00605622",
+       "routine": "00605438",
+       "insn": "mov dword ptr [esi + 0x40], eax",
+       "note": "spline builder 0x605438 (unit routine; esi = Self: called by TravelPath 0x6056D8 and ReadFromFiler with Self): RotationSplineControl := TCubicSpline.Create(...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "0060579E",
+       "routine": "006056D8",
+       "insn": "lea eax, [ebx + 0x40]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FreeAndNil(RotationSplineControl) (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00605618",
+       "routine": "00605438",
+       "insn": "mov eax, dword ptr [0x4af4a4]",
+       "note": "loads the TCubicSpline class reference (VMT self cell) for the object stored at +40",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TCubicSpline",
+     "not_declarable": {
+      "TCubicSpline": "spline class of the unnamed IDR unit _Unit96 (GLScene Spline); not declared by this group"
+     }
+    },
+    {
+     "name": "ScaleSplineControl",
+     "offset": 68,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.ScaleSplineControl (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "B2: the spline builder creates a TCubicSpline (_Unit96, class reference cell 0x4AF4A4) into it; TCubicSpline is not declared, so the field takes its nearest declarable ancestor TObject",
+     "code": [
+      {
+       "va": "00604BFC",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x44], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): ScaleSplineControl := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "0060564A",
+       "routine": "00605438",
+       "insn": "mov dword ptr [esi + 0x44], eax",
+       "note": "spline builder 0x605438 (unit routine; esi = Self: called by TravelPath 0x6056D8 and ReadFromFiler with Self): ScaleSplineControl := TCubicSpline.Create(...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "006057A6",
+       "routine": "006056D8",
+       "insn": "lea eax, [ebx + 0x44]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FreeAndNil(ScaleSplineControl) (lea)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "00605640",
+       "routine": "00605438",
+       "insn": "mov eax, dword ptr [0x4af4a4]",
+       "note": "loads the TCubicSpline class reference (VMT self cell) for the object stored at +44",
+       "routine_proof": "decomp/experiments/game-template-bodies-57-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TCubicSpline",
+     "not_declarable": {
+      "TCubicSpline": "spline class of the unnamed IDR unit _Unit96 (GLScene Spline); not declared by this group"
+     }
+    },
+    {
+     "name": "FOnTravelStart",
+     "offset": 72,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FOnTravelStart (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "method pointer: TravelPath tests the Code high word, calls [Code] with Data in eax and Self in edx (TNotifyEvent)",
+     "code": [
+      {
+       "va": "00604BD2",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x48], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): FOnTravelStart.Code := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "00605791",
+       "routine": "006056D8",
+       "insn": "call dword ptr [ebx + 0x48]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): call FOnTravelStart (Code)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "0060578E",
+       "routine": "006056D8",
+       "insn": "mov eax, dword ptr [ebx + 0x4c]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FOnTravelStart Data as Self",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FOnTravelStop",
+     "offset": 80,
+     "size": 8,
+     "type": "TNotifyEvent",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FOnTravelStop (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "method pointer: TravelPath tests the Code high word, calls [Code] with Data in eax and Self in edx (TNotifyEvent)",
+     "code": [
+      {
+       "va": "00604BDA",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x50], eax",
+       "note": "Create 0x604B88 (own method; esi = Self): FOnTravelStop.Code := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "006057BA",
+       "routine": "006056D8",
+       "insn": "call dword ptr [ebx + 0x50]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): call FOnTravelStop (Code)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "006057B7",
+       "routine": "006056D8",
+       "insn": "mov eax, dword ptr [ebx + 0x54]",
+       "note": "TravelPath 0x6056D8 (unit routine; ebx = Self: called by the path routines 0x604FD4 / 0x6057C8 / 0x60529C with Self): FOnTravelStop Data as Self",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "element_size": 4,
+     "align": 8
+    },
+    {
+     "name": "FCurrentNodeIndex",
+     "offset": 88,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "name of GLScene TGLMovementPath.FCurrentNodeIndex (same role): the GLScene TGLMovementPath fork: the filer routines 0x604C74 / 0x604D7C write and read Name, StartTime, InitialTime, EstimateTime, the travel flag, Looped, CurrentNodeIndex, PathSplineMode, the nodes and ShowPath in the order of TGLMovementPath.WriteToFiler / ReadFromFiler; TravelPath 0x6056D8 is TGLMovementPath.TravelPath",
+     "type_evidence": "Integer: -1 is stored, the filer routines write / read it with TWriter.WriteInteger / TReader.ReadInteger",
+     "code": [
+      {
+       "va": "00604BE4",
+       "routine": "00604B88",
+       "insn": "mov dword ptr [esi + 0x58], 0xffffffff",
+       "note": "Create 0x604B88 (own method; esi = Self): FCurrentNodeIndex := -1",
+       "routine_proof": "decomp/experiments/game-template-bodies-65-20261123/proof.json"
+      },
+      {
+       "va": "00604FF9",
+       "routine": "00604FD4",
+       "insn": "mov dword ptr [ebx + 0x58], 0xffffffff",
+       "note": "ClearNodes 0x604FD4 (unit routine; ebx = Self: called by Destroy 0x604C28 / Assign 0x605808 with Self): FCurrentNodeIndex := -1",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "00604D18",
+       "routine": "00604C74",
+       "insn": "mov edx, dword ptr [ebx + 0x58]",
+       "note": "WriteToFiler 0x604C74 (unit routine; ebx = Self: called by TOSWMovement.WriteToFiler 0x6059F8 with each path): WriteInteger(FCurrentNodeIndex)",
+       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "properties": [
+    "Name",
+    "PathSplineMode",
+    "StartTime",
+    "EstimateTime",
+    "Looped",
+    "Nodes",
+    "ShowPath"
+   ],
+   "accessors": [
+    {
+     "property": "PathSplineMode",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604EDC",
+     "va": "00604EDC",
+     "proof": "decomp/experiments/game-template-bodies-24-20261123/proof.json"
+    },
+    {
+     "property": "StartTime",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_006057F4",
+     "va": "006057F4",
+     "proof": "decomp/experiments/script-services-91/proof.json"
+    },
+    {
+     "property": "ShowPath",
+     "role": "write",
+     "kind": "static",
+     "method": "dep_00604F40",
+     "va": "00604F40",
+     "proof": "decomp/experiments/game-template-bodies-185-20261123/proof.json"
+    }
+   ],
+   "route": "sixty-first route (ANON17, wave 14): own fields from RTTI (published field accessors) and from installed code (names of the GLScene TGLMovementPath fork); static setters bound"
   }
  ],
  "enums": [
@@ -47533,6 +48604,26 @@
    "name": "TXPFXType",
    "unit": "XParticleFX",
    "declaration": "TXPFXType = (pfxNone, pfxPerlin, pfxFire, pfxTracer, pfxThor, pfxFountain, pfxTrail, pfxAtmosphere, pfxSprite, pfxAnimatedSprite);"
+  },
+  {
+   "name": "TXTriggerEventType",
+   "unit": "XTrigger",
+   "declaration": "TXTriggerEventType = (tetOneShot, tetContinuous, tetPeriodic);"
+  },
+  {
+   "name": "TXTriggerEventMode",
+   "unit": "XTrigger",
+   "declaration": "TXTriggerEventMode = (temCadencer);"
+  },
+  {
+   "name": "TXBillboardType",
+   "unit": "XSedimentInterface",
+   "declaration": "TXBillboardType = (btNone, btBillboard, btYOnly);"
+  },
+  {
+   "name": "TLineSplineMode",
+   "unit": "OSWObjects",
+   "declaration": "TLineSplineMode = (lsmLines, lsmCubicSpline, lsmBezierSpline, lsmNURBSCurve, lsmSegments, lsmLoop);"
   }
  ],
  "files": {
@@ -47561,8 +48652,8 @@
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWGraphicsFormats.pas": "8f11d51a824dcdcced06687baa67702e8c183a18d546a67e022639f12830b0d1",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWLensFlare.pas": "91f450a98057343c925a69a04531fe8680bb78dafe307f9f0255c1b2cbb7a4b9",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWMisc.pas": "e9484b8d8f098267953b657f7a418799717c3aaad49accca710f037c3ddc7d95",
-  "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWMovement.pas": "7fa76e633a0476940b68cea741aa7bd0e4cf2ee06af9e362bae01a8fcecb6593",
-  "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWObjects.pas": "630b37c5f2e3171061a937f9ff86114bc4eb80a9a0093fbcce9bba561f2990b6",
+  "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWMovement.pas": "d588145107edd4b15be9df7f6cceb10795e3dbf6957f761954d9114171779a41",
+  "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWObjects.pas": "2e12a12cd42e877f0d27e32dc5f89f884bf5ec57dcf897f8b20aff144a5ed6ea",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWPersistentClasses.pas": "79f364127a18c4fea8e47d36917725e3b939edf88c762b1d552d7562b9edc206",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWScene.pas": "925a54738a73e9249a09bdfd230e040ced793784cc1338746b96616079430673",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWSound.pas": "02e26c593dacef7beda504a2b3cf5e7668f24d0c21b416f4c24899cebe77ce51",
@@ -47636,7 +48727,7 @@
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XStateMachineLibrary.pas": "eebad3eb00e92da8038e98bc473b279132e5662ba6a04dd54dbbb2f11682ced3",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XWideTable.pas": "7954bbee8a44f2baf15fccf66c66157841d672ade14bafb5213497880b86807c",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XTileSeason.pas": "27781f91a04c6a3081745400e24688eed776ae635cdec4c4c34b3012193dead4",
-  "decomp/experiments/class-metadata-witness-61-20261208/declarations/XTrigger.pas": "9d93f5f72221aba4d8470f740f9e98d72962b159ba4b0e15a152ffd1319b99a9",
+  "decomp/experiments/class-metadata-witness-61-20261208/declarations/XTrigger.pas": "31a55fc83cf86cf9711168e1a335a2134abe458804bac53acc38cd149b888fff",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XGroupDataViewer.pas": "e54254da4de0dc81d48afc5c6e3485ff53283eab16ade2646319847ec66ef9c2",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XMMPrimitives.pas": "72d88a4abbd6999228f1c52dce741ea196f377e6c24e0524e3b9d45ad737836e",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWCadencer.pas": "424ab51b13068853a1fd91f9e8923c34d53c3392fe38d1db0ed43ef03484affb",
@@ -47668,7 +48759,8 @@
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWGeometry.pas": "5f8a5bf3e4244958735d537d71f0265e862d72457116fe3033158c989fe59394",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/OSWWin32Context.pas": "1816f906a2de2a240ae7769cd32bb9c71fd0f0bd59d542c762224a1c0bf9fa55",
   "decomp/experiments/class-metadata-witness-61-20261208/declarations/XCameraTrack.pas": "448734446f0cd5f3c355ba4014b55065273f6dd748bf48004e54ef25b809eebc",
-  "decomp/experiments/class-metadata-witness-61-20261208/declarations/XParticleFX.pas": "8feb3961c1aa3ff1a11e873341c1b3b80cbee363abb34305e5df8985e9764549"
+  "decomp/experiments/class-metadata-witness-61-20261208/declarations/XParticleFX.pas": "8feb3961c1aa3ff1a11e873341c1b3b80cbee363abb34305e5df8985e9764549",
+  "decomp/experiments/class-metadata-witness-61-20261208/declarations/XSedimentInterface.pas": "36eba7c21a9698ef2ed0c6e157a6ee7dc96f60c9b9da32ad4093089eceba40dc"
  },
  "amended": [
   "TOSWBaseSceneObject",

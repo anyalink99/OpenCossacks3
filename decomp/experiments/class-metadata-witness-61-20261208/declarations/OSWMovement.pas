@@ -7,7 +7,7 @@ unit OSWMovement;
 
 interface
 
-uses Classes, OSWVectorTypes;
+uses Classes, OSWVectorTypes, OSWScene, OSWObjects;
 
 type
   TOSWPathNode = class(TCollectionItem)
@@ -40,12 +40,52 @@ type
     FOwner: TPersistent;
   end;
 
+  { Sixty-first route (class-metadata-witness-61, ANON17): the movement path, a fork of GLScene's TGLMovementPath:
+    published properties of the RTTI record; the other fields carry the GLScene names of the same roles (the filer
+    routines keep TGLMovementPath's order). Undeclared classes take their nearest declared ancestor (B2: FPathLine is a
+    TOSWLines, the three spline controls are TCubicSpline objects). declarations.json cites the native accesses. }
+  TOSWMovementPath = class(TCollectionItem)
+  private
+    FPathLine: TOSWImmaterialSceneObject;        { 0C TOSWLines in the game (B2) }
+    FShowPath: Boolean;                          { 10 }
+    FPathSplineMode: TLineSplineMode;            { 11 }
+    FNodes: TOSWPathNodes;                       { 14 }
+    FStartTime: Double;                          { 18 }
+    FInitialTime: Double;                        { 20 }
+    FEstimateTime: Double;                       { 28 }
+    FCurrentNode: TOSWPathNode;                  { 30 }
+    FInTravel: Boolean;                          { 34 }
+    FLooped: Boolean;                            { 35 }
+    FName: String;                               { 38 }
+    MotionSplineControl: TObject;                { 3C TCubicSpline in the game (B2) }
+    RotationSplineControl: TObject;              { 40 TCubicSpline in the game (B2) }
+    ScaleSplineControl: TObject;                 { 44 TCubicSpline in the game (B2) }
+    FOnTravelStart: TNotifyEvent;                { 48 }
+    FOnTravelStop: TNotifyEvent;                 { 50 }
+    FCurrentNodeIndex: Integer;                  { 58 }
+    procedure dep_00604EDC(Value: TLineSplineMode);
+    procedure dep_006057F4(const Value: Double);
+    procedure dep_00604F40(Value: Boolean);
+  published
+    property Name: String read FName write FName;
+    property PathSplineMode: TLineSplineMode read FPathSplineMode write dep_00604EDC;
+    property StartTime: Double read FStartTime write dep_006057F4;
+    property EstimateTime: Double read FEstimateTime;
+    property Looped: Boolean read FLooped write FLooped;
+    property Nodes: TOSWPathNodes read FNodes;
+    property ShowPath: Boolean read FShowPath write dep_00604F40;
+  end;
+
   TOSWMovementPaths = class(TCollection)
   private
     FOwner: TPersistent;
   end;
 
 implementation
+
+procedure TOSWMovementPath.dep_00604EDC(Value: TLineSplineMode); begin end;
+procedure TOSWMovementPath.dep_006057F4(const Value: Double); begin end;
+procedure TOSWMovementPath.dep_00604F40(Value: Boolean); begin end;
 
 procedure TOSWPathNode.dep_00604A40(Index: Integer; Value: Single); begin end;
 procedure TOSWPathNode.dep_00604A68(Index: Integer; Value: Single); begin end;
