@@ -70,6 +70,20 @@ This is an extension of the twentieth route: PACKAGEINFO and segment-layout evid
     declared.
   * TXPFXProperty.FRunProg is refreshed by B2 from TDSBaseObject to TDSTypeCompileBase.
 
+## Selection
+
+28 bytes in 5 rows, measured on INTEG15's guarded inventory of main acd602a20 (`C:/Temp/integ15/inv-pack-8`,
+5,619,012, route 51 installed); the branch is rebased on acd602a20. Claim 186d0604.
+
+| Class | Bytes | Rows |
+| --- | --- | --- |
+| dsPasTokenizer.TDSPasToken | 16 | InstanceSize 0x518760; class name 0x518790..0x51879B |
+| dsProgram.TDSProgramBlock | 4 | InstanceSize 0x51CA1C |
+| dsTypeClass.TDSTypeClass | 4 | InstanceSize 0x51D77C |
+| dsTypeString.TDSTypeString | 4 | InstanceSize 0x51DD64 |
+
+The dsBase chain and TDSPasTokenizer are witnessed and add no unowned bytes: route 51 and route 50 already own their rows.
+
 ## Not taken
 
 * **TX64_Token.** Its +20 is a 6-byte record: 0x51B5B0 initializes bytes 0, 1, 2, 4 and 5, and 0x521DA8 copies it as
