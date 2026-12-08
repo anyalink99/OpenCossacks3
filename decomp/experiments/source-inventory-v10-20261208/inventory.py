@@ -151,7 +151,9 @@ def install(base, absorption):
             _, view, chain = cache[key]
             for kind, files in chain:
                 reader = (revisions_v1 if kind == 'revision' else absorption).overlay(reader, files)
-            return view, reader
+            # as v2's and v5-absorption's views: only the layers come from the cache; every other field (the chunks
+            # the composed adapters peel) is this call's own
+            return dict(manifest, pascal_layers=view['pascal_layers']), reader
 
     return ChronologicalViews
 

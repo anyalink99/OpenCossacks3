@@ -141,6 +141,37 @@ bad = copy.deepcopy(record)
 bad['revisions'][0]['retired'][0]['position'] = 2
 refuses('a hash mismatch: a revision record with another row position fails the pin (negative)',
         lambda: require_pin(l151(steps, rec=bad)[1]))
+class Stub:
+    """The views interface install() extends: one revision, one absorbing layer, both undone for every adapter."""
+
+    def __init__(self):
+        self.record, self.absorbing, self.applied, self.absorption_applied = record, ['A355'], {}, {}
+
+    def load(self, reader, manifest):
+        pass
+
+    def absorption_load(self, reader, manifest):
+        pass
+
+    def first(self, name):
+        return 0
+
+    def absorption_first(self, name):
+        return 0
+
+
+namespace['SELF'], namespace['CHRONOLOGY'] = 'self.py', 'chronology.json'
+Chrono = namespace['install'](Stub, v5a)
+stub_files = dict(files, **{'self.py': b'', 'chronology.json': json.dumps(
+    {'schema': 1, 'meaning': '', 'absorptions': [{'layer': 'A355', 'commit': 'c', 'recorded_revisions_before': 0}]}).encode()})
+views = Chrono()
+m1, r1 = views.view('one', stub_files.__getitem__, dict(manifest, chunks=[1]))
+m2, r2 = views.view('two', stub_files.__getitem__, dict(manifest, chunks=[2]))
+check('the cached view serves each call its own non-layer fields (the chunks composed adapters peel)',
+      m1['chunks'] == [1] and m2['chunks'] == [2] and m1['pascal_layers'] is m2['pascal_layers']
+      and hashlib.sha256(r2(layer_path)).hexdigest() == pin and views.chronological['two'] == steps,
+      str((m1.get('chunks'), m2.get('chunks'))))
+
 only_revision = dict(manifest, pascal_layers=[after_absorption_with_r := dict(L151, functions=[row(A), row(B), row(D)]),
                                               R])
 only_rev_record = {'revisions': [{'layer': 'R', 'retired': [{'module': 'L151', 'va': C, 'position': 2, 'row': row(C)}],
