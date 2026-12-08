@@ -1,0 +1,24 @@
+{
+ "objects": 31,
+ "bytes": 178,
+ "selected": 4,
+ "selected_bytes": 64,
+ "by_type": {
+  "relocation:array": 64
+ },
+ "uses": {
+  "SpatialPairs100": "pascal-game-template-bodies-SpatialPairs-20261208/SpatialPairs100.pas"
+ },
+ "support_units": 1,
+ "remaining_bytes": 114,
+ "remaining_by_reason": {
+  "accepted_reader|pointer_target_undeclared": 44,
+  "accepted_reader|extent_differs_from_type": 28,
+  "accepted_reader|no_typed_reader": 16,
+  "native_reader_only|slot_reader_not_accepted_entry": 8,
+  "unreferenced|no_accepted_reader": 6,
+  "native_reader_only|pointer_target_undeclared": 4,
+  "accepted_reader|readers_disagree": 4,
+  "accepted_reader|pointer_target_not_selected": 4
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "va": 9414324,
+   "size": 16,
+   "name": "G008FA6B4",
+   "type": "array[0..3] of Pointer",
+   "kind": "array",
+   "layout": [
+    "Pointer",
+    "Pointer",
+    "Pointer",
+    "Pointer"
+   ],
+   "type_size": 16,
+   "fill": 0,
+   "value": "(@SpatialPairs100.RectanglesOverlapNoMargin, @SpatialPairs100.RectangleCircleOverlapNoMargin, @SpatialPairs100.CircleRectangleOverlapNoMargin, @SpatialPairs100.CirclesOverlapNoMargin)",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9414324,
+     "target": 8515380,
+     "ref": "@SpatialPairs100.RectanglesOverlapNoMargin",
+     "symbol": "SpatialPairs100.RectanglesOverlapNoMargin"
+    },
+    {
+     "at": 9414328,
+     "target": 8515428,
+     "ref": "@SpatialPairs100.RectangleCircleOverlapNoMargin",
+     "symbol": "SpatialPairs100.RectangleCircleOverlapNoMargin"
+    },
+    {
+     "at": 9414332,
+     "target": 8515640,
+     "ref": "@SpatialPairs100.CircleRectangleOverlapNoMargin",
+     "symbol": "SpatialPairs100.CircleRectangleOverlapNoMargin"
+    },
+    {
+     "at": 9414336,
+     "target": 8515508,
+     "ref": "@SpatialPairs100.CirclesOverlapNoMargin",
+     "symbol": "SpatialPairs100.CirclesOverlapNoMargin"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00820058",
+     "symbol": "GB00820058.TP.sub_00820058",
+     "ins": "00820204",
+     "text": "lea edx, [edx*8 + 0x8fa6b4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "34ef810064ef810038f08100b4ef8100"
+  },
+  {
+   "va": 9414340,
+   "size": 16,
+   "name": "G008FA6C4",
+   "type": "array[0..3] of Pointer",
+   "kind": "array",
+   "layout": [
+    "Pointer",
+    "Pointer",
+    "Pointer",
+    "Pointer"
+   ],
+   "type_size": 16,
+   "fill": 0,
+   "value": "(@SpatialPairs100.BoxesOverlapNoMargin, @SpatialPairs100.BoxSphereOverlapNoMargin, @SpatialPairs100.SphereBoxOverlap, @SpatialPairs100.SpheresOverlapNoMargin)",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9414340,
+     "target": 8515720,
+     "ref": "@SpatialPairs100.BoxesOverlapNoMargin",
+     "symbol": "SpatialPairs100.BoxesOverlapNoMargin"
+    },
+    {
+     "at": 9414344,
+     "target": 8515768,
+     "ref": "@SpatialPairs100.BoxSphereOverlapNoMargin",
+     "symbol": "SpatialPairs100.BoxSphereOverlapNoMargin"
+    },
+    {
+     "at": 9414348,
+     "target": 8515896,
+     "ref": "@SpatialPairs100.SphereBoxOverlap",
+     "symbol": "SpatialPairs100.SphereBoxOverlap"
+    },
+    {
+     "at": 9414352,
+     "target": 8515820,
+     "ref": "@SpatialPairs100.SpheresOverlapNoMargin",
+     "symbol": "SpatialPairs100.SpheresOverlapNoMargin"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00820058",
+     "symbol": "GB00820058.TP.sub_00820058",
+     "ins": "008201E8",
+     "text": "lea edx, [edx*8 + 0x8fa6c4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "88f08100b8f0810038f18100ecf08100"
+  },
+  {
+   "va": 9414356,
+   "size": 16,
+   "name": "G008FA6D4",
+   "type": "array[0..3] of Pointer",
+   "kind": "array",
+   "layout": [
+    "Pointer",
+    "Pointer",
+    "Pointer",
+    "Pointer"
+   ],
+   "type_size": 16,
+   "fill": 0,
+   "value": "(@SpatialPairs100.RectanglesOverlap, @SpatialPairs100.RectangleCircleOverlap, @SpatialPairs100.CircleRectangleOverlap, @SpatialPairs100.CirclesOverlap)",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9414356,
+     "target": 8515948,
+     "ref": "@SpatialPairs100.RectanglesOverlap",
+     "symbol": "SpatialPairs100.RectanglesOverlap"
+    },
+    {
+     "at": 9414360,
+     "target": 8516004,
+     "ref": "@SpatialPairs100.RectangleCircleOverlap",
+     "symbol": "SpatialPairs100.RectangleCircleOverlap"
+    },
+    {
+     "at": 9414364,
+     "target": 8516228,
+     "ref": "@SpatialPairs100.CircleRectangleOverlap",
+     "symbol": "SpatialPairs100.CircleRectangleOverlap"
+    },
+    {
+     "at": 9414368,
+     "target": 8516088,
+     "ref": "@SpatialPairs100.CirclesOverlap",
+     "symbol": "SpatialPairs100.CirclesOverlap"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00820058",
+     "symbol": "GB00820058.TP.sub_00820058",
+     "ins": "008200E1",
+     "text": "lea edx, [edx*8 + 0x8fa6d4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "6cf18100a4f1810084f28100f8f18100"
+  },
+  {
+   "va": 9414372,
+   "size": 16,
+   "name": "G008FA6E4",
+   "type": "array[0..3] of Pointer",
+   "kind": "array",
+   "layout": [
+    "Pointer",
+    "Pointer",
+    "Pointer",
+    "Pointer"
+   ],
+   "type_size": 16,
+   "fill": 0,
+   "value": "(@SpatialPairs100.BoxesOverlap, @SpatialPairs100.BoxSphereOverlap, @SpatialPairs100.SphereBoxOverlapMargin, @SpatialPairs100.SpheresOverlap)",
+   "type_source": "relocation",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9414372,
+     "target": 8516312,
+     "ref": "@SpatialPairs100.BoxesOverlap",
+     "symbol": "SpatialPairs100.BoxesOverlap"
+    },
+    {
+     "at": 9414376,
+     "target": 8516368,
+     "ref": "@SpatialPairs100.BoxSphereOverlap",
+     "symbol": "SpatialPairs100.BoxSphereOverlap"
+    },
+    {
+     "at": 9414380,
+     "target": 8516512,
+     "ref": "@SpatialPairs100.SphereBoxOverlapMargin",
+     "symbol": "SpatialPairs100.SphereBoxOverlapMargin"
+    },
+    {
+     "at": 9414384,
+     "target": 8516428,
+     "ref": "@SpatialPairs100.SpheresOverlap",
+     "symbol": "SpatialPairs100.SpheresOverlap"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00820058",
+     "symbol": "GB00820058.TP.sub_00820058",
+     "ins": "008200B8",
+     "text": "lea edx, [edx*8 + 0x8fa6e4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "d8f2810010f38100a0f381004cf38100"
+  }
+ ],
+ "uses": {
+  "SpatialPairs100": "pascal-game-template-bodies-SpatialPairs-20261208/SpatialPairs100.pas"
+ },
+ "support": {
+  "SpatialPairs100": "pascal-game-template-bodies-SpatialPairs-20261208/SpatialPairs100.pas"
+ }
+}
