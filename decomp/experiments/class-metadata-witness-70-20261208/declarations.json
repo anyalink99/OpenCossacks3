@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-70-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Seventieth route (META19, wave 14), batch a: OSWTexture.TOSWRefTextureImage, TOSWDDSImage; XParticleFX.TXPFXSourceLibrary (amends TXResource.FPFXSourceLibrary). Seventieth route (META19, wave 14), batch b: XHighlight.TXHighlightRender (amends TXHighlightEffect.FHighlightRender), XMaterialLibraryInterface.TXMaterialLibraryInterfaceItem, frmAIXArgsEditor.TAIXArgsEditor, frmAIXVarsEditor.TAIXVarsEditor. Seventieth route (META19, wave 14), batch c: XDScriptEditor.TExecuteForm. Seventieth route (META19, wave 14), batch d: frmScriptFieldsList.TFrmScriptFields (TScriptFieldSelectEvent).",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-70-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Seventieth route (META19, wave 14), batch a: OSWTexture.TOSWRefTextureImage, TOSWDDSImage; XParticleFX.TXPFXSourceLibrary (amends TXResource.FPFXSourceLibrary). Seventieth route (META19, wave 14), batch b: XHighlight.TXHighlightRender (amends TXHighlightEffect.FHighlightRender), XMaterialLibraryInterface.TXMaterialLibraryInterfaceItem, frmAIXArgsEditor.TAIXArgsEditor, frmAIXVarsEditor.TAIXVarsEditor. Seventieth route (META19, wave 14), batch c: XDScriptEditor.TExecuteForm. Seventieth route (META19, wave 14), batch d: frmScriptFieldsList.TFrmScriptFields (TScriptFieldSelectEvent). Seventieth route (META19, wave 14), batch e: OSWGraphics.TOSWBitmap32 (amends TOSWDDSImage.FBitmap).",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -46193,10 +46193,10 @@
      "name": "FBitmap",
      "offset": 44,
      "size": 4,
-     "type": "TPersistent",
+     "type": "TOSWBitmap32",
      "evidence": "code",
      "name_evidence": "descriptive (identifier not evidenced; role from code): the 32-bit bitmap the image builds on demand (0x4EB0B0 creates it when nil, sizes it from the DDS image and fills it), freed by the destructor (GLScene TGLBlankImage / TGLPictureImage FBitmap role)",
-     "type_evidence": "TOSWBitmap32 (game class of OSWGraphics, not declared by this group: B2): 0x4EB0B0 stores the result of TOSWBitmap32.Create (class reference 0x4C1FAC, constructor 0x4C2214)",
+     "type_evidence": "TOSWBitmap32: its native class, declared by the seventieth route (META19, wave 14) (before: its nearest declarable ancestor TPersistent, B2)",
      "code": [
       {
        "va": "004EB0E7",
@@ -46220,21 +46220,7 @@
        "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
       }
      ],
-     "comment": "identifier not evidenced; role from code",
-     "type_code": [
-      {
-       "va": "004EB0DB",
-       "routine": "004EB0B0",
-       "insn": "mov eax, dword ptr [0x4c1fac]",
-       "note": "GetBitmap32 0x4EB0B0: loads the TOSWBitmap32 class reference (VMT self cell 0x4C1FAC)",
-       "routine_proof": "decomp/experiments/game-template-bodies-133-20261123/proof.json"
-      }
-     ],
-     "type_rule": "nearest declarable ancestor",
-     "native_type": "TOSWBitmap32",
-     "not_declarable": {
-      "TOSWBitmap32": "game class (InstanceSize $18) not declared by this group"
-     }
+     "comment": "identifier not evidenced; role from code"
     },
     {
      "name": "FDDSImage",
@@ -47077,6 +47063,161 @@
    "properties": [],
    "accessors": [],
    "route": "seventieth route (META19, wave 14): own fields from RTTI and installed code"
+  },
+  {
+   "cls": "TOSWBitmap32",
+   "vmt": "004C1FF8",
+   "unit": "OSWGraphics",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TPersistent",
+   "parent_instance_size": 4,
+   "instance_size": 24,
+   "fields": [
+    {
+     "name": "FData",
+     "offset": 4,
+     "size": 4,
+     "type": "Pointer",
+     "evidence": "code",
+     "name_evidence": "GLScene GLGraphics.TGLBitmap32.FData (same offset and role)",
+     "type_evidence": "Pointer: the pixel buffer: ReallocMem(FData, FDataSize) (lea of the field), FreeMem, Move source / destination",
+     "code": [
+      {
+       "va": "004C22B6",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 4], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FData := nil after FreeMem",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C22F1",
+       "routine": "004C2284",
+       "insn": "mov edx, dword ptr [ebx + 4]",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): Move(Source.FData^, FData^, FDataSize)",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C2265",
+       "routine": "004C224C",
+       "insn": "mov dword ptr [esi + 4], eax",
+       "note": "Destroy 0x4C224C (own method, esi = Self): FData := nil after FreeMem",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWidth",
+     "offset": 8,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene GLGraphics.TGLBitmap32.FWidth (same offset and role)",
+     "type_evidence": "Integer: dword copies and clears; image width",
+     "code": [
+      {
+       "va": "004C229C",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 8], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FWidth := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C22DA",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 8], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FWidth := Source.FWidth",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FHeight",
+     "offset": 12,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene GLGraphics.TGLBitmap32.FHeight (same offset and role)",
+     "type_evidence": "Integer: dword copies and clears; image height",
+     "code": [
+      {
+       "va": "004C22A1",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 0xc], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FHeight := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C22E0",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 0xc], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FHeight := Source.FHeight",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FDataSize",
+     "offset": 16,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "GLScene GLGraphics.TGLBitmap32.FDataSize (same offset and role)",
+     "type_evidence": "Integer: the byte size passed to ReallocMem and Move",
+     "code": [
+      {
+       "va": "004C2297",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 0x10], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FDataSize := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C22D4",
+       "routine": "004C2284",
+       "insn": "mov dword ptr [ebx + 0x10], eax",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): FDataSize := Source.FDataSize",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      },
+      {
+       "va": "004C22EE",
+       "routine": "004C2284",
+       "insn": "mov ecx, dword ptr [ebx + 0x10]",
+       "note": "Assign 0x4C2284 (own method, ebx = Self): Move count FDataSize",
+       "routine_proof": "decomp/experiments/game-template-bodies-180-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FVerticalReverseOnAssignFromBitmap",
+     "offset": 20,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "GLScene GLGraphics.TGLBitmap32.FVerticalReverseOnAssignFromBitmap (same offset and role)",
+     "type_evidence": "Boolean: byte compare with 0 deciding the row order when a bitmap is assigned",
+     "code": [
+      {
+       "va": "004C24BF",
+       "routine": "004C2458",
+       "insn": "cmp byte ptr [ebx + 0x14], 0",
+       "note": "AssignFrom24BitsBitmap 0x4C2458 (unit routine, ebx = the bitmap): test",
+       "routine_proof": "decomp/experiments/combined-main-20261122/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "004C2578",
+       "routine": "004C2528",
+       "insn": "cmp byte ptr [ebx + 0x14], 0",
+       "note": "AssignFrom32BitsBitmap 0x4C2528 (unit routine, ebx = the bitmap): test",
+       "routine_proof": "decomp/experiments/asset-resources-88/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "seventieth route (META19, wave 14): own fields from RTTI and installed code"
   }
  ],
  "enums": [
@@ -47386,7 +47527,7 @@
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWSpaceText.pas": "a838080fb2c25aaf3c8bba67803c44360d9daf283c66898733790abc5941a363",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWSpriteFX.pas": "2b6b6265e90133c6b8db7301c3da2eefc6bb0cfe7d52a8434cc1ea6bec5407f3",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWState.pas": "0307e82fa402f0e2de8908b52c91a2394a48c86eba8c43fe6d1f6b919106398c",
-  "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWTexture.pas": "46892ef4d6cade489bc04c8610b999fbb29e797cfefc9dd8a9655fa32064319f",
+  "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWTexture.pas": "086b18426892a0bdab2304c31e8aec750c747ef69e7dc56ce556a9836013b6bf",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWThorFX.pas": "167f0ef7d896421c230b4b10806d5401ec5e5b0205957be5085ac6d4d2462281",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWTrail.pas": "a02e4d12ca0c43dbf0fc97d9f1162fdcda723f64240700b4a8e05aafe3776c39",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWVectorFileObjects.pas": "53aa5df306a947068f8e5a7e80a9178cc845a0ef5134ae976f04d8140071c950",
@@ -47489,7 +47630,8 @@
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/frmAIXArgsEditor.pas": "3a52b5397bd903a9a09000acfb56f3bbc36e548f26e68700193cde5bfa637c41",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/frmAIXVarsEditor.pas": "be2002482cb735115ebc1d0e7f1d06d3efb324ed7456a6ea63fe002fa5301ada",
   "decomp/experiments/class-metadata-witness-70-20261208/declarations/XDScriptEditor.pas": "dbbb486d2b926a52d278ca798d838fdd2fad687bd2bbd3ff96d05d5041326543",
-  "decomp/experiments/class-metadata-witness-70-20261208/declarations/frmScriptFieldsList.pas": "c11b995f17b7b7e26e9e977991465eedbf7de28120e7252c9c044e3464aef920"
+  "decomp/experiments/class-metadata-witness-70-20261208/declarations/frmScriptFieldsList.pas": "c11b995f17b7b7e26e9e977991465eedbf7de28120e7252c9c044e3464aef920",
+  "decomp/experiments/class-metadata-witness-70-20261208/declarations/OSWGraphics.pas": "2e6a48522d607b7941b6119a9b3848254179d6f02ab21a718d841084bfc27831"
  },
  "amended": [
   "TOSWBaseSceneObject",
@@ -47540,7 +47682,8 @@
   "TXMaterialLibraryInterface.FTextureFlags",
   "TXResource.FPFXCollection",
   "TXResource.FPFXSourceLibrary",
-  "TXHighlightEffect.FHighlightRender"
+  "TXHighlightEffect.FHighlightRender",
+  "TOSWDDSImage.FBitmap"
  ],
  "amended_by_earlier_routes": [
   "TOSWCadenceAbleComponent",

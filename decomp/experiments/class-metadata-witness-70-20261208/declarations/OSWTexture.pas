@@ -5,7 +5,7 @@ unit OSWTexture;
 
 interface
 
-uses Classes, OSWMisc, OSWState, OSWVectorTypes, OSWPersistentClasses, OSWContext, OSWGeometry;
+uses Classes, OSWMisc, OSWState, OSWVectorTypes, OSWPersistentClasses, OSWContext, OSWGeometry, OSWGraphics;
 
 type
   { Twenty-fourth route (class-metadata-witness-24, META17), first batch: The texture image editor base class of the
@@ -466,7 +466,7 @@ type
   TOSWDDSImage = class(TOSWTextureImage)
   private
     FDDSFileName: String;                        { 28 }
-    FBitmap: TPersistent;                        { 2C TOSWBitmap32; identifier not evidenced; role from code }
+    FBitmap: TOSWBitmap32;                       { 2C; identifier not evidenced; role from code }
     FDDSImage: TObject;                          { 30 TDDSImage32; identifier not evidenced; role from code }
     FIgnoreDDSDetailLevel: Boolean;              { 34 }
     FImageLoaded: Boolean;                       { 35; identifier not evidenced; role from code }
