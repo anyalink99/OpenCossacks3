@@ -115,5 +115,38 @@ class ThunkTests(unittest.TestCase):
         self.assertEqual(plan.recorded_owners(placements).code, {THUNK: BODY})
 
 
+
+class LostPcharTests(unittest.TestCase):
+    """verify.py's single tolerated full-inventory difference (COORDINATOR 2026-12-08)."""
+    KEY = 'pchar:UtilWindowClass+36@00577d98'
+    VIA = ['pchar', 'layer', 1, 2, 13]
+    LITERAL_OWNER = (LIT, 14, 'clp11.literal@00577d98', 'decomp/experiments/compiled-literal-pools-11-20261207/proof.json')
+
+    def lost(self, via=None, placements=(), recorded=(), full=None, key=KEY):
+        full = plan.Owners([self.LITERAL_OWNER]) if full is None else full
+        return plan.lost_pchar(key, via or self.VIA, LIT, set(placements), plan.Owners(list(recorded)), full)
+
+    def test_accepts_literal_with_named_owner(self):
+        self.assertTrue(self.lost())
+
+    def test_refuses_other_binding_kind(self):
+        self.assertFalse(self.lost(via=['thunk', 'layer', list(BODY), 1, 2, 'user32.dll', 'DefWindowProcA']))
+
+    def test_refuses_selected_binding(self):
+        self.assertFalse(self.lost(placements=[self.KEY]))
+
+    def test_refuses_literal_without_owner(self):
+        self.assertFalse(self.lost(full=plan.Owners([])))
+
+    def test_refuses_owner_outside_literal(self):
+        self.assertFalse(self.lost(full=plan.Owners([(LIT + 14, 4, 'next', 'e')])))
+
+    def test_refuses_unnamed_owner(self):
+        self.assertFalse(self.lost(full=plan.Owners([(LIT, 14, '', 'e')])))
+
+    def test_refuses_literal_owned_in_recorded_replay(self):
+        self.assertFalse(self.lost(recorded=[self.LITERAL_OWNER]))
+
+
 if __name__ == '__main__':
     unittest.main()

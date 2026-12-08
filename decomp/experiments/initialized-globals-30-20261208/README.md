@@ -15,7 +15,7 @@ It extends the approved `object` binding (a cell bound to an object that a prove
   `[thunk, layer, owner, compiled cell, v, DLL, function]`; verify.py --inventory requires it in the inventory and
   physical.pins requires the module's proof.json to be pinned.
 
-[tests.py](tests.py): 20 tests (13 `thunk`: acceptance, other import, unowned thunk, owner of another size, owner not
+[tests.py](tests.py): `thunk` tests (13: acceptance, other import, unowned thunk, owner of another size, owner not
 at the entry, bytes that are not a thunk, value in compiled DATA, non-executable, unknown compiled slot, same name in
 another DLL, inventory reading only 6-byte installed bodies, owner record from a placement; plus IG27's 7 `pchar`).
 
@@ -35,7 +35,12 @@ Claim 7b32ac00 (0x8F6FD0..0x8F6FD4). Install: `verify.py --install --inventory I
 pm check, register `.local/wave13/POOL17/registration-ig30.py.txt`. Follow-up: its HIGHLOW word (next RELOC round).
 Pending: source-edit/runtime stages; full-EXE checkpoint (integrator).
 
-verify.py (batch 30 change): the replay with the full guarded inventory may lack only `pchar` bindings of cells that
-this batch does not select (a `pchar` binding requires that no owner covers the literal, which recorded owners
-cannot express; lpszClassName 0x8F6FF0 is owned by batch 27 and its literal by compiled-literal-pools-11 now); every
-other binding, every recorded placement and the paired objects must be identical, as before.
+verify.py (batch 30 change, COORDINATOR 2026-12-08, accepted only in exactly this form): the replay with the full
+guarded inventory may differ from the replay with the recorded owners in one way only: a `pchar` binding is missing
+whose precondition (no owner covers the literal) no longer holds because the literal now has a named owner in the
+inventory. `plan.lost_pchar` asserts that reason for every missing binding: kind `pchar`, not used by any selected
+row (not in placements.json), no recorded owner covers the literal [T, T + L + 1), and an inventory owner with a
+symbol and evidence covers a byte of it. Here: lpszClassName 0x8F6FF0 (owned by batch 27), literal 0x577D98 owned by
+compiled-literal-pools-11. Every other binding, every recorded placement and the paired objects must be identical.
+tests.py: 27 tests (13 `thunk`, 7 `lost_pchar`: acceptance, other kind, selected binding, literal without owner,
+owner outside the literal, unnamed owner, literal owned in the recorded replay; 7 `pchar`).

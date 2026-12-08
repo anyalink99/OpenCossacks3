@@ -292,6 +292,20 @@ def thunk_match(compiled, native, owners, v, t, start, size, cimports, nimports)
     return got
 
 
+def lost_pchar(key, via, target, placements, recorded, full):
+    """Batch 30 (COORDINATOR 2026-12-08): True only when the binding `key`, present in the replay with the recorded
+    owners and absent in the replay with the full guarded inventory, is a `pchar` binding [pchar, layer, compiled
+    cell, v, L] that no selected row uses (not in placements.json), no recorded owner covers its literal
+    [target, target + L + 1), and a named owner (non-empty symbol and evidence) of the full inventory covers a byte
+    of that literal: its precondition failed for exactly that reason."""
+    if via[0] != 'pchar' or len(via) != 5 or key in placements or not isinstance(via[4], int) or via[4] <= 0:
+        return False
+    span = range(target, target + via[4] + 1)
+    if any(recorded.at(x) is not None for x in span):
+        return False
+    return any((o := full.at(x)) is not None and o[2] and o[3] for x in span)
+
+
 def executable(img, va):
     """Batch 27: True when va lies in a file-backed section with IMAGE_SCN_MEM_EXECUTE (PE section header)."""
     import struct
