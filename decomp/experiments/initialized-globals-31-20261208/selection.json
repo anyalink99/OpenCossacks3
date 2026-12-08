@@ -1,0 +1,99 @@
+{
+ "rows": [
+  {
+   "va": 9391248,
+   "size": 4,
+   "name": "G008F4C90",
+   "type": "Single",
+   "kind": "scalar",
+   "layout": [
+    "Single"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "0.0",
+   "type_source": "slot",
+   "companion": null,
+   "cells": [],
+   "owner": "native_reader_only",
+   "readers": [
+    {
+     "cell": "008FCCE8",
+     "body": "006B4BE4",
+     "symbol": "ScriptMapPlayers.GetOGLTextureLODBias",
+     "ins": "006B4BE5",
+     "text": "mov eax, dword ptr [0x8fcce8]",
+     "deref": {
+      "disp": 0,
+      "width": 4,
+      "write": false
+     },
+     "source_reads": [
+      "Single"
+     ],
+     "source_writes": []
+    },
+    {
+     "cell": "008FCCE8",
+     "body": "006B4BF4",
+     "symbol": "ScriptMapPlayers.SetOGLTextureLODBias",
+     "ins": "006B4BF7",
+     "text": "mov eax, dword ptr [0x8fcce8]",
+     "deref": {
+      "disp": 0,
+      "width": 4,
+      "write": true
+     },
+     "source_reads": [],
+     "source_writes": [
+      "Single"
+     ]
+    }
+   ],
+   "native_hex": "00000000"
+  },
+  {
+   "va": 9424104,
+   "size": 4,
+   "name": "G008FCCE8",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@G008F4C90",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9424104,
+     "target": 9391248,
+     "ref": "@G008F4C90",
+     "symbol": "G008F4C90"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "006B4BE4",
+     "symbol": "ScriptMapPlayers.GetOGLTextureLODBias",
+     "ins": "006B4BE5",
+     "text": "mov eax, dword ptr [0x8fcce8]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "006B4BF4",
+     "symbol": "ScriptMapPlayers.SetOGLTextureLODBias",
+     "ins": "006B4BF7",
+     "text": "mov eax, dword ptr [0x8fcce8]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "904c8f00"
+  }
+ ],
+ "uses": {},
+ "support": {}
+}
