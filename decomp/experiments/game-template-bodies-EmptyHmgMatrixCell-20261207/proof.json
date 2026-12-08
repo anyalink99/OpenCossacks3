@@ -1,0 +1,194 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "cell_bindings": [
+    {
+      "compiled_va": 4210928,
+      "compiled_variable": 4210864,
+      "native_va": 9424108,
+      "native_variable": 9390980
+    }
+  ],
+  "data_ref_bindings": [],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 59,
+  "functions": [
+    {
+      "bounds": "d7-frames-bounds-v3",
+      "code": "565784d2740883c4f0e866f2ffff33c98948048b0df04040008bf18d7808b910000000f3a584d2740fe89ef2ffff648f050000000083c40c5f5ec3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f938d4e63972ebc9d3bfc4aec44c936fec4b4151809f2a350a6a667157c4714f",
+      "compiled_va": 4207864,
+      "graph": {
+        "constructor_pops": [
+          46
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "idr_name": "XLightShader.TXDynamicUniform.Create",
+      "indexed_bytes": 59,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        6,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "GB00858AF0.TX.Create",
+      "name": "Create",
+      "native": "565784d2740883c4f0e8eebdbaff33c98948048b0deccc8f008bf18d7808b910000000f3a584d2740fe826bebaff648f050000000083c40c5f5ec3",
+      "native_chunks": [
+        {
+          "end": 8751915,
+          "start": 8751856
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [
+          46
+        ],
+        "frames": [],
+        "profile": "d7-frames-bounds-v3",
+        "size": 59
+      },
+      "native_sha256": "9eae803993d5cb9025c582ede33f85502560c306554566127d186e1b0bc315d2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207878,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 8751870,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204396,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "eebdbaff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210928,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "eccc8f00",
+          "native_target": 9424108,
+          "offset": 21,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207920,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 8751912,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204484,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "26bebaff",
+          "native_target": 4213060,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "size": 59,
+      "status": "full_pascal_exact",
+      "symbol": "GB00858AF0.TX.Create",
+      "va": 8751856
+    }
+  ],
+  "indexed_bytes": 59,
+  "literal_bindings": [],
+  "literal_object_bindings": [],
+  "module": "game-template-bodies-EmptyHmgMatrixCell-20261207",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9390980,
+      "prefix_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "source_credit": 0,
+      "symbol": "GC00858AF0.EmptyHmgMatrix"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pchar_bindings": [],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "resourcestring_bindings": [],
+  "rules2_bindings": [],
+  "runtime_bindings": {
+    "System.@AfterConstruction": 4213060,
+    "System.@ClassCreate": 4212972
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-EmptyHmgMatrixCell-20261207/GB00858AF0.pas": "927a7184846b213e7638edc3040fca5ecc37d95cf7286ada044ccf89b9330490",
+    "pascal-game-template-bodies-EmptyHmgMatrixCell-20261207/GC00858AF0.pas": "ba321aa5ca6da330dcdfcd905d11769cd9385ec23b9d3360fc10771bc3da2fa5",
+    "pascal-game-template-bodies-EmptyHmgMatrixCell-20261207/GameTemplateBodiesEmptyHmgMatrixCell.dpr": "d03cca4073fef47311aac1ec38990d5eda6f058a1b8591ab81e254903f62381f"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "typeinfo_object_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}
