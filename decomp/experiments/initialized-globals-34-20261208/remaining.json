@@ -1,0 +1,102 @@
+[
+{
+"va": 9380040,
+"size": 12,
+"owner": "accepted_reader",
+"reason": "extent_differs_from_type",
+"type": "Integer",
+"type_source": "instruction"
+},
+{
+"va": 9383068,
+"size": 4,
+"owner": "native_reader_only",
+"reason": "pointer_target_undeclared:accepted_entry:CODE",
+"type": "Pointer",
+"type_source": "companion"
+},
+{
+"va": 9390880,
+"size": 4,
+"owner": "unreferenced",
+"reason": "no_accepted_reader"
+},
+{
+"va": 9391200,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_undeclared:owned:CODE",
+"type": "Pointer",
+"type_source": "instruction"
+},
+{
+"va": 9413880,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "no_typed_reader"
+},
+{
+"va": 9413884,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "no_typed_reader"
+},
+{
+"va": 9414429,
+"size": 3,
+"owner": "unreferenced",
+"reason": "no_accepted_reader"
+},
+{
+"va": 9416804,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "readers_disagree:Byte/Integer"
+},
+{
+"va": 9417482,
+"size": 2,
+"owner": "unreferenced",
+"reason": "no_accepted_reader"
+},
+{
+"va": 9420568,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_undeclared:unowned:BSS",
+"type": "Pointer",
+"type_source": "instruction"
+},
+{
+"va": 9420828,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_not_selected",
+"type": "Pointer",
+"type_source": "instruction"
+},
+{
+"va": 9421112,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_undeclared:unowned:BSS",
+"type": "Pointer",
+"type_source": "instruction"
+},
+{
+"va": 9422340,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_undeclared:unowned:BSS",
+"type": "Pointer",
+"type_source": "instruction"
+},
+{
+"va": 9424192,
+"size": 4,
+"owner": "accepted_reader",
+"reason": "pointer_target_undeclared:unowned:BSS",
+"type": "Pointer",
+"type_source": "instruction"
+}
+]

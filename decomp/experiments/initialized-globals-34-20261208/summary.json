@@ -1,0 +1,25 @@
+{
+ "objects": 17,
+ "bytes": 73,
+ "selected": 3,
+ "selected_bytes": 12,
+ "by_type": {
+  "companion:classref": 4,
+  "instruction:Pointer": 4,
+  "pointee:Byte": 4
+ },
+ "uses": {
+  "GC008800D8": "pascal-game-template-bodies-125-20261123/GC008800D8.pas"
+ },
+ "support_units": 1,
+ "remaining_bytes": 61,
+ "remaining_by_reason": {
+  "accepted_reader|pointer_target_undeclared": 20,
+  "accepted_reader|extent_differs_from_type": 12,
+  "unreferenced|no_accepted_reader": 9,
+  "accepted_reader|no_typed_reader": 8,
+  "native_reader_only|pointer_target_undeclared": 4,
+  "accepted_reader|readers_disagree": 4,
+  "accepted_reader|pointer_target_not_selected": 4
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "va": 9391436,
+   "size": 4,
+   "name": "G008F4D4C",
+   "type": "TGa",
+   "kind": "classref",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "nil",
+   "type_source": "companion",
+   "companion": {
+    "unit": "GC008800D8",
+    "identifier": "dep_008F4D4C",
+    "source": "pascal-game-template-bodies-125-20261123/GC008800D8.pas",
+    "experiment": "game-template-bodies-125-20261123"
+   },
+   "cells": [],
+   "owner": "native_reader_only",
+   "readers": [],
+   "native_hex": "00000000"
+  },
+  {
+   "va": 9414080,
+   "size": 4,
+   "name": "G008FA5C0",
+   "type": "Byte",
+   "kind": "scalar",
+   "layout": [
+    "Byte"
+   ],
+   "type_size": 1,
+   "fill": 3,
+   "value": "1",
+   "type_source": "pointee",
+   "companion": null,
+   "cells": [],
+   "owner": "native_reader_only",
+   "readers": [
+    {
+     "cell": "008FCC08",
+     "companion": "C3PlayerGraph.CurrentSide",
+     "source": "pascal-save-state/C3PlayerGraph.pas",
+     "experiment": "save-replay-13",
+     "pointee": "Byte"
+    }
+   ],
+   "native_hex": "018d4000"
+  },
+  {
+   "va": 9423880,
+   "size": 4,
+   "name": "G008FCC08",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@G008FA5C0",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9423880,
+     "target": 9414080,
+     "ref": "@G008FA5C0",
+     "symbol": "G008FA5C0"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0078EF74",
+     "symbol": "C3PlayerGraph.TPlayerPayload.Load",
+     "ins": "0078EFF8",
+     "text": "mov edx, dword ptr [0x8fcc08]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0078EF74",
+     "symbol": "C3PlayerGraph.TPlayerPayload.Load",
+     "ins": "0078F190",
+     "text": "mov ecx, dword ptr [0x8fcc08]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0078F2F0",
+     "symbol": "C3ClosurePlayers.TPlayerSave.SaveTail",
+     "ins": "0078F33E",
+     "text": "mov edx, dword ptr [0x8fcc08]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0078F2F0",
+     "symbol": "C3ClosurePlayers.TPlayerSave.SaveTail",
+     "ins": "0078F53E",
+     "text": "mov ecx, dword ptr [0x8fcc08]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "c0a58f00"
+  }
+ ],
+ "uses": {
+  "GC008800D8": "pascal-game-template-bodies-125-20261123/GC008800D8.pas"
+ },
+ "support": {
+  "GC008800D8": "pascal-game-template-bodies-125-20261123/GC008800D8.pas"
+ }
+}
