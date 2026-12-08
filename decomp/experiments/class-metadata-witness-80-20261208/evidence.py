@@ -1,6 +1,8 @@
 """Eightieth route (class-metadata-witness-80-20261208): a versioned copy of the seventieth route (class-metadata-witness-70-20261208),
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
-kept unchanged; the eightieth route (FREE20, wave 14) adds declarations only.
+kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
+Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
+witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
@@ -1327,6 +1329,19 @@ def type_stub(native, v, body):
     with any member stays a witness (and vetoes on a mismatch)."""
     p = native.parent(v)
     return body is not None and body.strip() == '' and bool(p) and native.u32(v - 40) != native.u32(p - 40)
+
+
+def equal_size_stub(native, v, body, full):
+    """Eightieth route (COORDINATOR ruling 2026-12-08, extension of Q-META6-1 A, which defines a memberless
+    `class(TParent);` as a type stub): a class of an accepted code layer declared without any member whose native
+    InstanceSize EQUALS its parent's is a type reference of that layer, not a witness of the class, when the class has
+    a full declaration in this route's declarations.json (`full`: VMTs of the declared classes; that declaration is
+    compiled in the declarations group and compared on every witness row). Such a stub is then not compared at all.
+    Without a full declaration nothing changes (the stub stays a witness, tenth route); a stub with any member and a
+    stub whose native class has own fields keep their tenth-route treatment (compared, resp. evidence.type_stub)."""
+    p = native.parent(v)
+    return (body is not None and body.strip() == '' and bool(p) and native.u32(v - 40) == native.u32(p - 40)
+            and v in full)
 
 
 def virtual_slots(native, c, v, byvmt, accepted):

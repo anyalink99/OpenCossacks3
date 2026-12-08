@@ -1,6 +1,8 @@
 """Eightieth route (class-metadata-witness-80-20261208): a versioned copy of the seventieth route (class-metadata-witness-70-20261208),
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
-kept unchanged; the eightieth route (FREE20, wave 14) adds declarations only.
+kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
+Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
+witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
@@ -1261,6 +1263,34 @@ def _plain37(c):
 
 
 refuses('37: an indexed access cited as a plain code item', mutated('TOSWParticleFXRenderer', _plain37))
+# ---- eightieth route (COORDINATOR ruling 2026-12-08, extension of Q-META6-1 A): equal-size stubs ----
+import discover as D80  # noqa: E402
+_ims, _bso80 = byname['TOSWImmaterialSceneObject'], byname['TOSWBaseSceneObject']
+_full80 = {int(c['vmt'], 16) for c in decl['classes']}
+results.append(('80: equal-size memberless stub beside a full declaration is no witness',
+                _ims in _full80 and E.equal_size_stub(native, _ims, '', _full80) is True, ''))
+results.append(('80: likewise with a blank body', E.equal_size_stub(native, _ims, chr(10) + '  ', _full80) is True, ''))
+results.append(('80: a stub with one field stays a witness (compared)',
+                E.equal_size_stub(native, _ims, ' FX: Integer; ', _full80) is False, ''))
+results.append(('80: a stub whose native InstanceSize differs from its parent's is not this rule',
+                E.equal_size_stub(native, _bso80, '', _full80 | {_bso80}) is False, ''))
+results.append(('80: a stub without a full declaration stays a witness (unchanged)',
+                E.equal_size_stub(native, _ims, '', _full80 - {_ims}) is False, ''))
+results.append(('80: a stub whose body is not found stays a witness', E.equal_size_stub(native, _ims, None, _full80) is False, ''))
+
+
+def _row80(group, ok, kind):
+    return dict(cls='OSWScene.TOSWImmaterialSceneObject', vmt=_ims, va=_ims - 60, size=4, role='ti.props', ok=ok,
+                binding=None, fork=False, group=group, kind=kind)
+
+
+results.append(('80: skipped stub + matching full declaration: the class is not bad',
+                _ims not in D80.bad_classes([_row80('declarations', True, 'declared')])[1], ''))
+results.append(('80: skipped stub + MISMATCHING full declaration: the class is refused (bad)',
+                _ims in D80.bad_classes([_row80('declarations', False, 'declared')])[1], ''))
+results.append(('80: compared stub (with a member) that mismatches still refuses the class',
+                _ims in D80.bad_classes([_row80('declarations', True, 'declared'),
+                                         _row80('pascal-game-template-bodies-X', False, 'accepted-layer')])[1], ''))
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))
