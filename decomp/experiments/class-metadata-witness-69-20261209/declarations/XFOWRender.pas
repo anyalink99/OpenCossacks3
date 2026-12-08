@@ -9,6 +9,8 @@ unit XFOWRender;
 
 interface
 
+
+uses OSWScene;
 type
   { Twenty-fourth route (class-metadata-witness-24, META17), first batch: The line-of-sight cell TLOSInfo of
     TLOSData's grid (created by the resize routine sub_007622C4); fields evidenced by the unit's installed routines,
@@ -38,6 +40,11 @@ type
     FStartValue: Single;                         { 14 }
     FTargetValue: Single;                        { 18 }
   end;
+
+type
+  { type stub; layout declared elsewhere or pending (RTTI unit name XFOWRender): the accepted XFOWRender revision declares it member-less; the declared unit XFOWRender of this group holds the stub. }
+  TOSWFOWRender = class(TOSWBaseSceneObject);
+
 
 implementation
 

@@ -20,6 +20,8 @@ type
     of XProject.TXProject (names and EnumUnitName of their native TypeInfo 0x511BC0 / 0x5119A4). }
   TXProjectMode = (pmNone, pmEdit, pmRun);
   TXGameMapType = (gmtOriginal, gmtSave, gmtReplay);
+  { Sixty-ninth route (ANON18): the PropType of TXRenderTree.HDRType (name, values and EnumUnitName XTypes of its native TypeInfo). }
+  TXHDRType = (htNone, htPseudoHDR);
 
 implementation
 

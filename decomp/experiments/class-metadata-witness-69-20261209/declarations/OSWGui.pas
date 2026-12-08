@@ -118,7 +118,7 @@ type
     FTextOffsetX: Integer;                       { 18C }
     FTextOffsetY: Integer;                       { 190 }
     FBitmapFont: TOSWCustomBitmapFont;           { 194 }
-    FSpaceText: TOSWImmaterialSceneObject;       { 198 TOSWSpaceText }
+    FSpaceText: TOSWSceneObject;                 { 198 TOSWSpaceText }
     FTextColor: TVector;                         { 19C }
     FTextBlinkColor: TVector;                    { 1AC }
     FFontName: String;                           { 1BC }

@@ -27,6 +27,11 @@ type
     FSegmentLength: Single;                      { 28 identifier not evidenced; role from code }
   end;
 
+type
+  { type stub; layout declared elsewhere or pending (RTTI unit name XGroupDataViewer): no declaration in the installed routes or accepted layers. }
+  TXGroupDataViewer = class(TOSWBaseSceneObject);
+
+
 implementation
 
 end.

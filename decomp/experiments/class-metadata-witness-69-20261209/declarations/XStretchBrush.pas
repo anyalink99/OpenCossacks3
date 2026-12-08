@@ -4,7 +4,7 @@ unit XStretchBrush;
 
 interface
 
-uses OSWPersistentClasses, OSWVectorTypes;
+uses OSWPersistentClasses, OSWVectorTypes, OSWScene;
 
 type
   { Seventh route (class-metadata-witness-7): persistent object lists of the native unit (RTTI unit name) that add
@@ -75,6 +75,11 @@ type
     FyMax: Integer;                              { 58 }
     FWave: Integer;                              { 5C }
   end;
+
+type
+  { type stub; layout declared elsewhere or pending (RTTI unit name XStretchBrush): no declaration in the installed routes or accepted layers. }
+  TXStretchBrush = class(TOSWBaseSceneObject);
+
 
 implementation
 

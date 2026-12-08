@@ -20,7 +20,7 @@ type
 
   TOSWBaseMeshConnectivity = class(TBaseConnectivity)
   private
-    FGLBaseMesh: TOSWImmaterialSceneObject;      { 08 TOSWBaseMesh }
+    FGLBaseMesh: TOSWSceneObject;                { 08 TOSWBaseMesh }
     FFaceGroupConnectivityList: TList;           { 0C }
   end;
 

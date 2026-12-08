@@ -11,6 +11,11 @@ type
     InstanceSize equals the parent's in the game image. Methods are outside this description. }
   TXVector3fList = class(TAffineVectorList);
 
+type
+  { type stub; layout declared elsewhere or pending (detached TypeInfo unit XViewFrustum): no declaration in the installed routes or accepted layers. }
+  TXViewFrustum = class(TObject);
+
+
 implementation
 
 end.
