@@ -27,7 +27,7 @@ This is an extension of the twentieth route: PACKAGEINFO and segment-layout evid
   * Another suffix address is kept.
   * The ancestor's own name is kept.
   * PACKAGE refuses dsCommon.
-  * The IDR prefix dsCommon is refused in this route.
+  * TDSPasTokenizer moved to dsCommon by IDR prefix is refused, via its segment mate TDSPasToken.
   * A PACKAGE_SEGMENT mate in another unit is refused.
 
 ## Declarations

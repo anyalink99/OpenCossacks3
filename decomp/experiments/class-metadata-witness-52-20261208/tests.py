@@ -1099,7 +1099,7 @@ def _unit52(cls, unit, ue):
 
 
 refuses('52: TDSPasTokenizer in dsCommon by PACKAGEINFO (no T+unit match)', _unit52('TDSPasTokenizer', 'dsCommon', E.PACKAGE))
-refuses('52: TDSPasTokenizer by IDR method prefix dsCommon in this route', _unit52('TDSPasTokenizer', 'dsCommon',
+refuses('52: TDSPasTokenizer moved to dsCommon (IDR prefix) refused by its segment mate TDSPasToken', _unit52('TDSPasTokenizer', 'dsCommon',
                                                                                     'IDR method prefix'))
 refuses('52: TDSPasToken in another unit than its PACKAGE mate', _unit52('TDSPasToken', 'dsCommon', E.PACKAGE_SEGMENT))
 for name, ok, why in results:
