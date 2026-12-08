@@ -46,3 +46,11 @@ Used by the six TVector blend start values of TXLightPatterns in 0x7EA618, whose
 all copies. Tests (`39:`): the six copies are accepted; block_copy38 refuses them for the later write; the TXAir copies
 stay accepted. Refused: a backward jump, a write of ebx before the copy, an indirect jump, eax written before the
 load, a lea off the field start, a copy that is not SizeOf(T).
+
+## Selection (CORE17, 2026-12-09)
+
+Measured on INTEG15's inventory of pack 8 (`inv-pack-8`, 5,619,012) with the materialized project of local main
+1d54fb063 plus the re-discovered route 38 (062a4be9d), which is not yet installed: 24 bytes of InstanceSize, of which
+12 are route 38's (TOSWNonVisualViewer 0x4C90CC, TOSWMemoryViewer 0x4C9294, TXColorTable 0x584650) and 12 are new:
+XColorTable.TXColorTableInterface 0x584ABC, XLightPatterns.TXLightSourceDataList 0x7E6228, XLightPatterns.TXLightPatterns
+0x7E6900. After route 38 is installed the route is re-discovered on that inventory (expected 12 bytes).
