@@ -258,9 +258,26 @@ results.append(('bound() refuses a dep_ name of another address', not E.bound(0x
                 ''))
 
 
+def decl_group_spec():
+    """Fifty-first route: this route's groups.json, with the declarations group of the forty-third route's groups.json
+    (paths moved to this route's declaration copies, each byte-identical to the forty-third route's) when the selection
+    has no row of that group."""
+    spec = json.loads(read(W.EXP + 'groups.json'))
+    if 'declarations' not in spec['groups']:
+        base = 'decomp/experiments/class-metadata-witness-43-20261207/'
+        g = json.loads(read(base + 'groups.json'))['groups']['declarations']
+        text = json.dumps(g).replace(base + 'declarations/', W.EXP + 'declarations/').replace(base + 'witness/', W.EXP + 'witness/')
+        g = json.loads(text)
+        for p in g['declarations']:
+            if p.startswith(W.EXP + 'declarations/'):
+                E.require(read(p) == read(base + p[len(W.EXP):]), 'Declaration copy differs: ' + p)
+        spec['groups']['declarations'] = g
+    return spec
+
+
 def compiled_property_gate():
     """TXTurnObjectBehaviour with its setter bound to the wrong address: the property gate refuses it."""
-    spec = json.loads(read(W.EXP + 'groups.json'))
+    spec = decl_group_spec()
     g = spec['groups']['declarations']
     unit = W.EXP + 'declarations/XBehaviours.pas'
     text = read(unit).replace(b'dep_0062183C', b'dep_0062183D')
@@ -411,7 +428,7 @@ results.append(('V1 resolution clauses to dep_<VA> boundaries are accepted', E.d
 
 def compiled_interface_gate():
     """TPersistentObject with _AddRef and _Release resolved to each other's dep_<VA>: interface_methods refuses."""
-    spec = json.loads(read(W.EXP + 'groups.json'))
+    spec = decl_group_spec()
     unit = W.EXP + 'declarations/OSWPersistentClasses.pas'
     text = read(unit).replace(b'_AddRef = dep_0089D96C', b'_AddRef = dep_0089DXXX').replace(
         b'_Release = dep_0089D978', b'_Release = dep_0089D96C').replace(b'_AddRef = dep_0089DXXX', b'_AddRef = dep_0089D978')
