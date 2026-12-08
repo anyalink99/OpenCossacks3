@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    linked_resource_descriptors_4_20261208 = 'linked-resource-descriptors-4-20261208'
+    if any(r['source'].startswith('resource_import_cells_4/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(linked_resource_descriptors_4_20261208, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed resource import cell v4 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield linked_resource_descriptors_4_20261208, adapter
+        return
     class_witness_51_20261208 = 'class-metadata-witness-51-20261208'
     if any(r['source'].startswith('class_metadata_witness_51a/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_51_20261208, read)
