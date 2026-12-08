@@ -149,7 +149,7 @@ def owners(read, manifest, blob):
     pins(read)
     proof = json.loads(read(EXP + 'proof.json'))
     require(digest(blob) == proof['native_sha256'], 'Wrong initialized-globals-revision-1 DATA proof image')
-    require(not any(e['row'] in manifest['chunks'] for e in superseded(read)['rows']), 'Superseded row installed')
+    require(not any(row in manifest['chunks'] for row in superseded(read)['rows']), 'Superseded row installed')
     generated = chunks(read, manifest)
     require([row for row, _, _ in generated] == mine(manifest) == proof['intervals'], 'Different initialized-globals-revision-1 DATA chunk rows')
     routes = route_producers(read, manifest)
