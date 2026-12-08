@@ -1,0 +1,82 @@
+{
+  "claim": "Exact GLScene Geometry body (source revision of a recovery-named C3 row); fresh MAP/CFG/link proof; native dependencies retain ownership; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GeometryCatalogProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "a5aed2c88db208f12bd82ac5f3597bbd98e5e280583b110794a6fbdde7f33ddb",
+      "file_offset": 661084,
+      "indexed_bytes": 30,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a5aed2c88db208f12bd82ac5f3597bbd98e5e280583b110794a6fbdde7f33ddb",
+        "compiled_va": 4227088,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "a5aed2c88db208f12bd82ac5f3597bbd98e5e280583b110794a6fbdde7f33ddb",
+        "native_va": 4858460,
+        "patches": [],
+        "schema": 1,
+        "size": 30
+      },
+      "name": "SetVector_004A225C",
+      "size": 30,
+      "unit": "Geometry",
+      "va": 4858460
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "geometry-setvector-revision-20261208",
+  "origin": "recovered_pascal",
+  "output_image": "GeometryCatalogProbe.dll",
+  "source_directory": "pascal-glscene-math/2003",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "save-replay-15",
+        "va": 4858460
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-glscene-math/2003/Geometry.pas",
+      "sha256": "41a082e2b6d3a539193b8f14927de926c72e8b342e551dd9ba8b26c232a58dac"
+    },
+    {
+      "path": "pascal-glscene-math/2003/VectorTypes.pas",
+      "sha256": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27"
+    },
+    {
+      "path": "pascal-glscene-math/2003/GLScene.inc",
+      "sha256": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa"
+    },
+    {
+      "path": "pascal-glscene-math/2003/GeometryCatalogProbe.dpr",
+      "sha256": "0ed7194660c51a42a8f5269f2fe6db03bed24b4a26466ffb450c838ee529692c"
+    }
+  ]
+}

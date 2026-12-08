@@ -1,0 +1,141 @@
+{
+  "accepted_count": 1,
+  "behavior_tested": false,
+  "carrier": "geometry-more-2003-20261117",
+  "count": 1,
+  "drm_free_sha256": "60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178",
+  "full_image_tested": false,
+  "full_native_bytes": 30,
+  "functions": [
+    {
+      "boundaries": [],
+      "compiled_graph": [],
+      "compiled_hex": "558bec8b551489108b55108950048b550c8950088b550889500c5dc21000",
+      "compiled_va": 4227088,
+      "indexed_bytes": 30,
+      "label": "2003",
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a5aed2c88db208f12bd82ac5f3597bbd98e5e280583b110794a6fbdde7f33ddb",
+        "compiled_va": 4227088,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "a5aed2c88db208f12bd82ac5f3597bbd98e5e280583b110794a6fbdde7f33ddb",
+        "native_va": 4858460,
+        "patches": [],
+        "schema": 1,
+        "size": 30
+      },
+      "map_key": [
+        1,
+        "Geometry.SetVector",
+        5
+      ],
+      "name": "SetVector_004A225C",
+      "native_graph": [],
+      "native_hex": "558bec8b551489108b55108950048b550c8950088b550889500c5dc21000",
+      "outside_index_bytes": 0,
+      "retired_name": "MakeHeights",
+      "revises": "save-replay-15",
+      "size": 30,
+      "source_owner": {
+        "file": "Geometry.pas",
+        "interface_line": 454,
+        "line_end": 1505,
+        "line_start": 1495,
+        "map_lines": [
+          1496,
+          1497,
+          1498,
+          1499,
+          1500,
+          1501
+        ],
+        "prototype": "procedure SetVector(var v : TVector; const x, y, z : Single; w : Single = 0);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Geometry.SetVector",
+      "unit": "Geometry",
+      "va": 4858460
+    }
+  ],
+  "indexed_bytes": 30,
+  "module": "geometry-setvector-revision-20261208",
+  "outside_index_bytes": 0,
+  "overloads": [
+    {
+      "compiled_va": 4226864,
+      "equal": false,
+      "ordinal": 0,
+      "size": 24
+    },
+    {
+      "compiled_va": 4226888,
+      "equal": false,
+      "ordinal": 1,
+      "size": 17
+    },
+    {
+      "compiled_va": 4226908,
+      "equal": false,
+      "ordinal": 2,
+      "size": 17
+    },
+    {
+      "compiled_va": 4226928,
+      "equal": false,
+      "ordinal": 3,
+      "size": 20
+    },
+    {
+      "compiled_va": 4226948,
+      "equal": false,
+      "ordinal": 4,
+      "size": 20
+    },
+    {
+      "compiled_va": 4227120,
+      "equal": false,
+      "ordinal": 6,
+      "size": 29
+    },
+    {
+      "compiled_va": 4227152,
+      "equal": false,
+      "ordinal": 7,
+      "size": 23
+    }
+  ],
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-glscene-math/2003/GLScene.inc": "acc43c6afa3d467666ef1afb0ef9efb0c049b4e0e37e2b8b408f3be4719b07fa",
+    "pascal-glscene-math/2003/Geometry.pas": "41a082e2b6d3a539193b8f14927de926c72e8b342e551dd9ba8b26c232a58dac",
+    "pascal-glscene-math/2003/GeometryCatalogProbe.dpr": "0ed7194660c51a42a8f5269f2fe6db03bed24b4a26466ffb450c838ee529692c",
+    "pascal-glscene-math/2003/VectorTypes.pas": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27"
+  }
+}
