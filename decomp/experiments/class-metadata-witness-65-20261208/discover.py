@@ -615,6 +615,14 @@ def compare(native, by_chain, nunits, image, group, unnatural, kinds, bodies=Non
                                 and E.anonymous_binding(native, nit, k, na, dict(binding, shared=shared)) is None:
                             binding['shared'] = shared
                         add(na, 4, 'init.' + r, ok, binding)
+                    elif r.startswith('field_type') and E.named_dynarray(native, native.u32(na)) is not None:
+                        # sixty-fifth route (Q-ANON17-W64-1): a named dynamic array, TypeInfo equal byte for byte
+                        nn, wn = E.named_dynarray(native, native.u32(na)), E.named_dynarray(image, image.u32(wa))
+                        ok = na in native.reloc and wn is not None and nn['length'] == wn['length'] \
+                            and native.raw(nn['ti'], nn['length']) == image.raw(wn['ti'], wn['length']) \
+                            and not nn['el_type'] and not nn['el_type2'] \
+                            and native.typeinfo_cells_cache.get((17, nn['name']), []) == [nn['ti']]
+                        add(na, 4, 'init.' + r, ok, dict(target=native.u32(na), item='TypeInfo cell of ' + nn['name']))
                     elif r.startswith('field_type'):
                         nr, wr = W.type_ref(native, native.u32(na)), W.type_ref(image, image.u32(wa))
                         ok = na in native.reloc and nr is not None and nr == wr \

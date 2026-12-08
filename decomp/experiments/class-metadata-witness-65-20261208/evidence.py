@@ -452,6 +452,10 @@ def declared_fields(read, native, decl, meta, idr_text):
                 require(dyn is not None and f['size'] == 4 and dyn['element'].lower() == f['type'][9:].strip().lower()
                         and dyn['element_size'] == ORDINAL_SIZE.get(dyn['element'].lower()),
                         'No anonymous dynamic array InitTable entry: %s.%s' % (c['cls'], f['name']))
+            elif f['evidence'] == 'InitTable' and f.get('named_dynarray'):  # sixty-fifth route (Q-ANON17-W64-1)
+                why = named_dynarray_field(read, native, decl, c, f, init_cells.get(f['offset']))
+                require(why is None, 'Named dynamic array %s.%s: %s' % (c['cls'], f['name'], why))
+                checked += 1
             elif f['evidence'] == 'InitTable':  # sixth route: a managed field that the native InitTable lists
                 tn = init.get(f['offset'])
                 require(tn is not None and f['size'] == 4 and (tn[1].lower() == MANAGED.get(f['type'].lower(), '?')
@@ -925,6 +929,56 @@ def block_start(c, decl, byvmt, mc, pos):
             and any(f.get('align') == 8 for f in anc[0]['fields']) and pos % 8,
             'Block alignment of %s' % c['cls'])
     return (pos + 7) // 8 * 8
+
+
+def named_dynarray(image, cell):
+    """Sixty-fifth route (Q-ANON17-W64-1): the named tkDynArray TypeInfo at the PPTypeInfo `cell` (its own TypeInfo
+    cell, a name that is an identifier): dict(name, ti, length (bytes up to the end of DynUnitName), element_size,
+    el_type, var_type, el_type2, unit), else None."""
+    try:
+        ti = image.u32(cell)
+        n = image.u8(ti + 1)
+        name = image.raw(ti + 2, n).decode('latin1')
+        p = ti + 2 + n
+        if image.u8(ti) != 17 or not re.fullmatch(r'[A-Za-z_]\w*', name) or image.u32(ti - 4) != ti:
+            return None
+        un = image.u8(p + 16)
+        return dict(name=name, ti=ti, length=p + 17 + un - ti, element_size=image.u32(p), el_type=image.u32(p + 4),
+                    var_type=image.u32(p + 8), el_type2=image.u32(p + 12),
+                    unit=image.raw(p + 17, un).decode('latin1'))
+    except (ValueError, IndexError, struct.error, TypeError):
+        return None
+
+
+def named_dynarray_field(read, native, decl, c, f, cell):
+    """Sixty-fifth route (Q-ANON17-W64-1, COORDINATOR 2026-12-08): an InitTable field (`named_dynarray`: true) typed
+    with a NAMED dynamic array. The native InitTable lists a tkDynArray TypeInfo at the field offset whose name is the
+    field type, whose element is unmanaged (elType and elType2 nil) and whose DynUnitName is the class's unit; the
+    unit's declaration file declares, in its interface part, exactly once `<Type> = array of <Element>;` and
+    `<Element> = [packed] record ... end;` (a real record). The witness compile's TypeInfo must equal the native one
+    byte for byte (name, elSize, elType, varType, elType2, DynUnitName; discover.compare). None or the reason."""
+    nd = named_dynarray(native, cell) if cell else None
+    if nd is None:
+        return 'no named tkDynArray InitTable entry at %#x' % f['offset']
+    if f['size'] != 4 or nd['name'].lower() != f['type'].lower():
+        return 'type %s differs from the native %s' % (f['type'], nd['name'])
+    if nd['el_type'] or nd['el_type2']:
+        return 'managed element'
+    if nd['unit'].lower() != c['unit'].lower():
+        return 'DynUnitName %s is not the unit %s' % (nd['unit'], c['unit'])
+    path = next((p for p in decl['files'] if p.endswith('/%s.pas' % c['unit'])), None)
+    if path is None:
+        return 'no declaration file of %s' % c['unit']
+    text = read(path)
+    text = text.decode('latin1') if isinstance(text, bytes) else text
+    head = re.split(r'^\s*implementation\b', text, flags=re.I | re.M)[0]
+    head = re.sub(r'\{[^}]*\}|\(\*.*?\*\)|//[^\n]*', ' ', head, flags=re.S)
+    arr = re.findall(r'(?<![\w.])%s\s*=\s*array\s+of\s+(\w+)\s*;' % re.escape(nd['name']), head, re.I)
+    if len(arr) != 1:
+        return 'no single declaration %s = array of <Element>' % nd['name']
+    if len(re.findall(r'(?<![\w.])%s\s*=\s*(packed\s+)?record\b' % re.escape(arr[0]), head, re.I)) != 1:
+        return 'the element %s is not a record declared once' % arr[0]
+    return None
 
 
 def anonymous_dynarray(image, cell):

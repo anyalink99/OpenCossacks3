@@ -11,7 +11,7 @@ unit OSWGui;
 
 interface
 
-uses Classes, Types, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture;
+uses Classes, Types, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture, OSWBitmapFont;
 
 type
   { the horizontal alignment (TypeInfo 0x866EF8, unit OSWGui) }
@@ -117,7 +117,7 @@ type
     FTextHAlign: TOSWHAlign;                     { 189 }
     FTextOffsetX: Integer;                       { 18C }
     FTextOffsetY: Integer;                       { 190 }
-    FBitmapFont: TOSWUpdateAbleComponent;        { 194 TOSWCustomBitmapFont }
+    FBitmapFont: TOSWCustomBitmapFont;           { 194 }
     FSpaceText: TOSWImmaterialSceneObject;       { 198 TOSWSpaceText }
     FTextColor: TVector;                         { 19C }
     FTextBlinkColor: TVector;                    { 1AC }
