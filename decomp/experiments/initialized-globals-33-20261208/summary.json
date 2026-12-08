@@ -1,0 +1,27 @@
+{
+ "objects": 32,
+ "bytes": 135,
+ "selected": 9,
+ "selected_bytes": 36,
+ "by_type": {
+  "companion:AnsiString": 8,
+  "companion:Cardinal": 16,
+  "instruction:Pointer": 12
+ },
+ "uses": {
+  "GC006C858C": "pascal-game-template-bodies-162-20261123/GC006C858C.pas",
+  "GC0074E67C": "pascal-game-template-bodies-75-20261123/GC0074E67C.pas"
+ },
+ "support_units": 3,
+ "remaining_bytes": 99,
+ "remaining_by_reason": {
+  "accepted_reader|pointer_target_undeclared": 48,
+  "accepted_reader|extent_differs_from_type": 12,
+  "unreferenced|no_accepted_reader": 11,
+  "native_reader_only|slot_reader_not_accepted_entry": 8,
+  "accepted_reader|no_typed_reader": 8,
+  "native_reader_only|pointer_target_undeclared": 4,
+  "accepted_reader|readers_disagree": 4,
+  "accepted_reader|pointer_target_not_selected": 4
+ }
+}

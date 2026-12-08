@@ -1,0 +1,336 @@
+{
+ "rows": [
+  {
+   "va": 9417340,
+   "size": 4,
+   "name": "G008FB27C",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "''",
+   "type_source": "companion",
+   "companion": {
+    "unit": "GB008921F8",
+    "identifier": "dep_008FB27C",
+    "source": "pascal-game-template-bodies-88-20261123/GB008921F8.pas",
+    "experiment": "game-template-bodies-88-20261123"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008921F8",
+     "symbol": "GB008921F8.Finalization",
+     "ins": "0089224E",
+     "text": "mov eax, 0x8fb27c",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "00000000",
+   "accepted_initializer": {
+    "unit": "GB00892270_G6",
+    "identifier": "dep_008FB27C",
+    "source": "pascal-game-template-bodies-277-20261123/GB00892270_G6.pas",
+    "experiment": "game-template-bodies-277-20261123",
+    "type": "AnsiString",
+    "expression": "sAllFilter"
+   }
+  },
+  {
+   "va": 9417356,
+   "size": 4,
+   "name": "G008FB28C",
+   "type": "AnsiString",
+   "kind": "scalar",
+   "layout": [
+    "AnsiString"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "''",
+   "type_source": "companion",
+   "companion": {
+    "unit": "GB00892270_G6",
+    "identifier": "dep_008FB28C",
+    "source": "pascal-game-template-bodies-277-20261123/GB00892270_G6.pas",
+    "experiment": "game-template-bodies-277-20261123"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "008921F8",
+     "symbol": "GB008921F8.Finalization",
+     "ins": "00892226",
+     "text": "mov eax, 0x8fb28c",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "00000000"
+  },
+  {
+   "va": 9417788,
+   "size": 4,
+   "name": "G008FB43C",
+   "type": "Cardinal",
+   "kind": "scalar",
+   "layout": [
+    "Cardinal"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "65533",
+   "type_source": "companion",
+   "companion": {
+    "unit": "C3OSWSerialization",
+    "identifier": "UTF8Replacement",
+    "source": "pascal-terrain-osw/C3OSWSerialization.pas",
+    "experiment": "save-replay-15"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0089D580",
+     "symbol": "C3OSWSerialization.DecodeUTF8",
+     "ins": "0089D62B",
+     "text": "mov cx, word ptr [0x8fb43c]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "fdff0000"
+  },
+  {
+   "va": 9417800,
+   "size": 4,
+   "name": "G008FB448",
+   "type": "Cardinal",
+   "kind": "scalar",
+   "layout": [
+    "Cardinal"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "1023",
+   "type_source": "companion",
+   "companion": {
+    "unit": "C3OSWSerialization",
+    "identifier": "UTF8Mask",
+    "source": "pascal-terrain-osw/C3OSWSerialization.pas",
+    "experiment": "save-replay-15"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0089D580",
+     "symbol": "C3OSWSerialization.DecodeUTF8",
+     "ins": "0089D661",
+     "text": "and ax, word ptr [0x8fb448]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "ff030000"
+  },
+  {
+   "va": 9417804,
+   "size": 4,
+   "name": "G008FB44C",
+   "type": "Cardinal",
+   "kind": "scalar",
+   "layout": [
+    "Cardinal"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "55296",
+   "type_source": "companion",
+   "companion": {
+    "unit": "C3OSWSerialization",
+    "identifier": "UTF8High",
+    "source": "pascal-terrain-osw/C3OSWSerialization.pas",
+    "experiment": "save-replay-15"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0089D580",
+     "symbol": "C3OSWSerialization.DecodeUTF8",
+     "ins": "0089D64A",
+     "text": "add bx, word ptr [0x8fb44c]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "00d80000"
+  },
+  {
+   "va": 9417808,
+   "size": 4,
+   "name": "G008FB450",
+   "type": "Cardinal",
+   "kind": "scalar",
+   "layout": [
+    "Cardinal"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "56320",
+   "type_source": "companion",
+   "companion": {
+    "unit": "C3OSWSerialization",
+    "identifier": "UTF8Low",
+    "source": "pascal-terrain-osw/C3OSWSerialization.pas",
+    "experiment": "save-replay-15"
+   },
+   "cells": [],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "0089D580",
+     "symbol": "C3OSWSerialization.DecodeUTF8",
+     "ins": "0089D668",
+     "text": "add ax, word ptr [0x8fb450]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "00dc0000"
+  },
+  {
+   "va": 9420624,
+   "size": 4,
+   "name": "G008FBF50",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@GC006C858C.dep_008FA520",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420624,
+     "target": 9413920,
+     "ref": "@GC006C858C.dep_008FA520",
+     "symbol": "GC006C858C.dep_008FA520"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "006C85A0",
+     "symbol": "ScriptValues.GetUserProfileCustomsRoot",
+     "ins": "006C85A6",
+     "text": "mov edx, dword ptr [0x8fbf50]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "006C858C",
+     "symbol": "GB006C858C.sub_006C858C",
+     "ins": "006C858F",
+     "text": "mov eax, dword ptr [0x8fbf50]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "20a58f00"
+  },
+  {
+   "va": 9420840,
+   "size": 4,
+   "name": "G008FC028",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@GC0074E67C.dep_008FA528",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9420840,
+     "target": 9413928,
+     "ref": "@GC0074E67C.dep_008FA528",
+     "symbol": "GC0074E67C.dep_008FA528"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00750C70",
+     "symbol": "ResourceProfile.TResourceProfileView.LoadFromDefinition",
+     "ins": "007515D6",
+     "text": "mov ecx, dword ptr [0x8fc028]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0074E67C",
+     "symbol": "GB0074E67C.TXResource.Create",
+     "ins": "0074EB12",
+     "text": "mov edx, dword ptr [0x8fc028]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "28a58f00"
+  },
+  {
+   "va": 9422292,
+   "size": 4,
+   "name": "G008FC5D4",
+   "type": "Pointer",
+   "kind": "scalar",
+   "layout": [
+    "Pointer"
+   ],
+   "type_size": 4,
+   "fill": 0,
+   "value": "@GC0074E67C.dep_008FA524",
+   "type_source": "instruction",
+   "companion": null,
+   "cells": [
+    {
+     "at": 9422292,
+     "target": 9413924,
+     "ref": "@GC0074E67C.dep_008FA524",
+     "symbol": "GC0074E67C.dep_008FA524"
+    }
+   ],
+   "owner": "accepted_reader",
+   "readers": [
+    {
+     "body": "00750C70",
+     "symbol": "ResourceProfile.TResourceProfileView.LoadFromDefinition",
+     "ins": "007515AA",
+     "text": "mov ecx, dword ptr [0x8fc5d4]",
+     "evidence": "pinned_symbol_binding"
+    },
+    {
+     "body": "0074E67C",
+     "symbol": "GB0074E67C.TXResource.Create",
+     "ins": "0074EAFF",
+     "text": "mov edx, dword ptr [0x8fc5d4]",
+     "evidence": "pinned_symbol_binding"
+    }
+   ],
+   "native_hex": "24a58f00"
+  }
+ ],
+ "uses": {
+  "GC006C858C": "pascal-game-template-bodies-162-20261123/GC006C858C.pas",
+  "GC0074E67C": "pascal-game-template-bodies-75-20261123/GC0074E67C.pas"
+ },
+ "support": {
+  "GB00892270_G6": "pascal-game-template-bodies-277-20261123/GB00892270_G6.pas",
+  "GC006C858C": "pascal-game-template-bodies-162-20261123/GC006C858C.pas",
+  "GC0074E67C": "pascal-game-template-bodies-75-20261123/GC0074E67C.pas"
+ }
+}
