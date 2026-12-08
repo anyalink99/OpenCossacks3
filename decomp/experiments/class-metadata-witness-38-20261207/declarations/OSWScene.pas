@@ -7,7 +7,7 @@ unit OSWScene;
 
 interface
 
-uses Classes, OSWCollection, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWContext, OSWTexture, SysUtils, OSWGeometry, Graphics, OSWVectorLists;
+uses Classes, OSWCollection, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWContext, OSWTexture, SysUtils, OSWGeometry;
 
 type
   { Twenty-sixth route (class-metadata-witness-26, META19), fourth batch (Q-META19-1): the OpenGL error exception of
@@ -46,7 +46,6 @@ type
     Q-META12-1; the sixth route typed it TObject while the class had no unit evidence). FChildren has its real class,
     the OSW fork's TPersistentObjectList (seventh route: declared OSWPersistentClasses, owner decision V1). }
   TOSWScene = class;
-  TOSWSceneBuffer = class;
   PMatrix = ^TMatrix;
   TOSWObjectStyle = (osDirectDraw, osIgnoreDepthBuffer, osNoVisibilityCulling);
   TOSWObjectStyles = set of TOSWObjectStyle;
@@ -240,7 +239,7 @@ type
 
   TOSWFogEnvironment = class(TOSWUpdateAbleObject)
   private
-    FSceneBuffer: TOSWSceneBuffer;               { 18 }
+    FSceneBuffer: TOSWUpdateAbleObject;          { 18 TOSWSceneBuffer }
     FFogColor: TOSWColor;                        { 1C }
     FFogStart: Single;                           { 20 }
     FFogEnd: Single;                             { 24 }
@@ -310,166 +309,6 @@ type
   { Thirty-third route (class-metadata-witness-33, CORE14): the scene TOSWScene (GLScene TGLScene), complete
     layout (declarations.json: name_evidence, type_evidence); FTag and FNotifyLockCount are descriptive names,
     identifiers not evidenced; the fields of undeclared classes take their nearest declarable ancestor (B2). }
-  { the rendering context option (native TypeInfo 0x4C6420, EnumUnitName OSWScene; the set TContextOptions is 2
-    bytes) }
-  TContextOption = (roDoubleBuffer, roStencilBuffer, roRenderToWindow, roTwoSideLighting, roStereo, roDestinationAlpha, roNoColorBuffer, roNoColorBufferClear, roNoSwapBuffers);
-  TContextOptions = set of TContextOption;
-
-  { the depth buffer precision (native TypeInfo 0x4C8A14, EnumUnitName OSWScene) }
-  TOSWDepthPrecision = (dpDefault, dp16bits, dp24bits, dp32bits);
-  { the shade model (native TypeInfo 0x4C8AD4, EnumUnitName OSWScene) }
-  TOSWShadeModel = (smDefault, smSmooth, smFlat);
-  { the color buffer depth (native TypeInfo 0x4C8A68, EnumUnitName OSWScene) }
-  TOSWColorDepth = (cdDefault, cd8bits, cd16bits, cd24bits, cdFloat64bits, cdFloat128bits);
-  { The direct render event of the scene buffer (native method TypeInfo 0x4C7864: sender, var rci). }
-  TDirectRenderEvent = procedure(Sender: TObject; var rci: TRenderContextInfo) of object;
-
-  { Thirty-eighth route (class-metadata-witness-38, CORE14): the scene buffer (GLScene TGLSceneBuffer with the fork's
-    matrix stacks, render texture options and deferred lists). }
-  TOSWSceneBuffer = class(TOSWUpdateAbleObject)
-  private
-    FGLStates: TObject;                          { 18 TOSWStateCache }
-    FRendering: Boolean;                         { 1C }
-    FRenderingContext: TOSWContext;              { 20 }
-    FAfterRenderEffects: TPersistentObjectList;  { 24 }
-    FProjectionMatrix: TMatrix;                  { 28 }
-    FModelViewMatrix: TMatrix;                   { 68 }
-    FModelViewMatrixStack: array of TMatrix;     { A8 }
-    FProjectionMatrixStack: array of TMatrix;    { AC }
-    FBaseProjectionMatrix: TMatrix;              { B0 }
-    FCameraAbsolutePosition: TVector;            { F0 }
-    FViewPort: TRectangle;                       { 100 }
-    FFaceCulling: Boolean;                       { 110 }
-    FFogEnable: Boolean;                         { 111 }
-    FLighting: Boolean;                          { 112 }
-    FDepthTest: Boolean;                         { 113 }
-    FBackgroundColor: TColor;                    { 114 }
-    FBackgroundAlpha: Single;                    { 118 }
-    FAmbientColor: TOSWColor;                    { 11C }
-    FAntiAliasing: TOSWAntiAliasing;             { 120 }
-    FDepthPrecision: TOSWDepthPrecision;         { 121 }
-    FColorDepth: TOSWColorDepth;                 { 122 }
-    FContextOptions: TContextOptions;            { 123 }
-    FShadeModel: TOSWShadeModel;                 { 125 }
-    FRenderDPI: Integer;                         { 128 }
-    FFogEnvironment: TOSWFogEnvironment;         { 12C }
-    FAccumBufferBits: Integer;                   { 130 }
-    FRenderTexture: Boolean;                     { 134 }
-    FRenderDepthTexture: Boolean;                { 135 }
-    FRenderTextureMipMap: Boolean;               { 136 }
-    FRenderTextureFormat: TOSWRenderTextureFormat; { 137 }
-    FRenderTextureTarget: TOSWRenderTextureTarget; { 138 }
-    FCamera: TOSWCamera;                         { 13C }
-    FFrameCount: Longint;                        { 140 }
-    FFramesPerSecond: Single;                    { 144 }
-    FFirstPerfCounter: Int64;                    { 148 }
-    FLastFrameTime: Single;                      { 150 }
-    FOnChange: TNotifyEvent;                     { 158 }
-    FOnStructuralChange: TNotifyEvent;           { 160 }
-    FOnPrepareGLContext: TNotifyEvent;           { 168 }
-    FBeforeRender: TNotifyEvent;                 { 170 }
-    FViewerBeforeRender: TNotifyEvent;           { 178 }
-    FPostRender: TNotifyEvent;                   { 180 }
-    FAfterRender: TNotifyEvent;                  { 188 }
-    FInitiateRendering: TDirectRenderEvent;      { 190 }
-    FWrapUpRendering: TDirectRenderEvent;        { 198 }
-    FDrawState: TDrawState;                      { 1A0 }
-    FDeferredObjList: TPersistentObjectList;     { 1A4 }
-    FDeferredDistList: TSingleList;              { 1A8 }
-    procedure dep_004D287C(Value: TOSWFogEnvironment);
-    function dep_004D2888: Boolean;
-    procedure dep_004D274C(Value: TColor);
-    procedure dep_004D275C(Value: TOSWColor);
-    procedure dep_004D27B4(Value: TContextOptions);
-    procedure dep_004D289C(Value: Integer);
-    procedure dep_004D27E0(Value: Boolean);
-    procedure dep_004D27F0(Value: Boolean);
-    procedure dep_004D286C(Value: Boolean);
-    procedure dep_004D2800(Value: Boolean);
-    procedure dep_004D2810(Value: TOSWAntiAliasing);
-    procedure dep_004D2824(Value: TOSWAntiAliasing);
-    procedure dep_004D2834(Value: TOSWDepthPrecision);
-    procedure dep_004D2848(Value: TOSWColorDepth);
-    procedure dep_004D285C(Value: TOSWShadeModel);
-    procedure dep_004D28B0(Value: Boolean);
-    procedure dep_004D28C4(Value: Boolean);
-    procedure dep_004D28D8(Value: Boolean);
-    procedure dep_004D28EC(Value: TOSWRenderTextureFormat);
-    procedure dep_004D2900(Value: TOSWRenderTextureTarget);
-  published
-    property FogEnvironment: TOSWFogEnvironment read FFogEnvironment write dep_004D287C stored dep_004D2888;
-    property BackgroundColor: TColor read FBackgroundColor write dep_004D274C default -16777201;
-    property AmbientColor: TOSWColor read FAmbientColor write dep_004D275C;
-    property ContextOptions: TContextOptions read FContextOptions write dep_004D27B4 default [roDoubleBuffer, roRenderToWindow];
-    property AccumBufferBits: Integer read FAccumBufferBits write dep_004D289C default 0;
-    property DepthTest: Boolean read FDepthTest write dep_004D27E0 default True;
-    property FaceCulling: Boolean read FFaceCulling write dep_004D27F0 default True;
-    property FogEnable: Boolean read FFogEnable write dep_004D286C default False;
-    property Lighting: Boolean read FLighting write dep_004D2800 default True;
-    property AntiAliasing: TOSWAntiAliasing read FAntiAliasing write dep_004D2810 default aaDefault;
-    property DirectAntiAliasing: TOSWAntiAliasing read FAntiAliasing write dep_004D2824;
-    property DepthPrecision: TOSWDepthPrecision read FDepthPrecision write dep_004D2834 default dpDefault;
-    property ColorDepth: TOSWColorDepth read FColorDepth write dep_004D2848 default cdDefault;
-    property ShadeModel: TOSWShadeModel read FShadeModel write dep_004D285C default smDefault;
-    property RenderTexture: Boolean read FRenderTexture write dep_004D28B0;
-    property RenderDepthTexture: Boolean read FRenderDepthTexture write dep_004D28C4;
-    property RenderTextureMipMap: Boolean read FRenderTextureMipMap write dep_004D28D8;
-    property RenderTextureFormat: TOSWRenderTextureFormat read FRenderTextureFormat write dep_004D28EC;
-    property RenderTextureTarget: TOSWRenderTextureTarget read FRenderTextureTarget write dep_004D2900;
-    property OnChange: TNotifyEvent read FOnChange write FOnChange;
-    property OnStructuralChange: TNotifyEvent read FOnStructuralChange write FOnStructuralChange;
-    property BeforeRender: TNotifyEvent read FBeforeRender write FBeforeRender stored False;
-    property InitiateRendering: TDirectRenderEvent read FInitiateRendering write FInitiateRendering stored False;
-    property WrapUpRendering: TDirectRenderEvent read FWrapUpRendering write FWrapUpRendering stored False;
-    property PostRender: TNotifyEvent read FPostRender write FPostRender stored False;
-    property AfterRender: TNotifyEvent read FAfterRender write FAfterRender stored False;
-    property DrawState: TDrawState read FDrawState write FDrawState default dsRendering;
-    property DeferredObjList: TPersistentObjectList read FDeferredObjList write FDeferredObjList;
-    property DeferredDistList: TSingleList read FDeferredDistList write FDeferredDistList;
-  end;
-
-  { Thirty-eighth route: the non-visual viewer (GLScene TGLNonVisualViewer; its cube map fields are not accessed by
-    the routines of the fork). }
-  TOSWNonVisualViewer = class(TComponent)
-  private
-    FBuffer: TOSWSceneBuffer;                    { 30 }
-    FWidth: Integer;                             { 34 }
-    FHeight: Integer;                            { 38 }
-    FCubeMapRotIdx: Integer;                     { 3C: layout from GLScene; no access in the fork }
-    FCubeMapZNear: Single;                       { 40: layout from GLScene; no access in the fork }
-    FCubeMapZFar: Single;                        { 44: layout from GLScene; no access in the fork }
-    FCubeMapTranslation: TAffineVector;          { 48: layout from GLScene; no access in the fork }
-    FCreateTexture: Boolean;                     { 54: layout from GLScene; no access in the fork }
-    function dep_004D2B90: TOSWCamera;
-    procedure dep_004D2B84(Value: TOSWCamera);
-    procedure dep_004D2BC4(Value: Integer);
-    procedure dep_004D2BE8(Value: Integer);
-    function dep_004D2B04: TNotifyEvent;
-    procedure dep_004D2AE8(Value: TNotifyEvent);
-    function dep_004D2B38: TNotifyEvent;
-    procedure dep_004D2B1C(Value: TNotifyEvent);
-    function dep_004D2B6C: TNotifyEvent;
-    procedure dep_004D2B50(Value: TNotifyEvent);
-    procedure dep_004D2B9C(Value: TOSWSceneBuffer);
-  published
-    property Camera: TOSWCamera read dep_004D2B90 write dep_004D2B84;
-    property Width: Integer read FWidth write dep_004D2BC4 default 256;
-    property Height: Integer read FHeight write dep_004D2BE8 default 256;
-    property BeforeRender: TNotifyEvent read dep_004D2B04 write dep_004D2AE8;
-    property PostRender: TNotifyEvent read dep_004D2B38 write dep_004D2B1C;
-    property AfterRender: TNotifyEvent read dep_004D2B6C write dep_004D2B50;
-    property Buffer: TOSWSceneBuffer read FBuffer write dep_004D2B9C;
-  end;
-
-  { Thirty-eighth route: the memory viewer (GLScene TGLMemoryViewer). }
-  TOSWMemoryViewer = class(TOSWNonVisualViewer)
-  private
-    FBufferCount: Integer;                       { 58 }
-    procedure dep_004D2CF8(Value: Integer);
-  published
-    property BufferCount: Integer read FBufferCount write dep_004D2CF8 default 1;
-  end;
-
   TOSWScene = class(TOSWUpdateAbleComponent)
   private
     FUpdateCount: Integer;                       { 30 }
@@ -480,7 +319,7 @@ type
     FLights: TPersistentObjectList;              { 44 }
     FBuffers: TPersistentObjectList;             { 48 }
     FCurrentGLCamera: TOSWCamera;                { 4C }
-    FCurrentBuffer: TOSWSceneBuffer;             { 50 }
+    FCurrentBuffer: TOSWUpdateAbleObject;        { 50 TOSWSceneBuffer }
     FObjectsSorting: TOSWObjectsSorting;         { 54 }
     FVisibilityCulling: TOSWVisibilityCulling;   { 55 }
     FOnProgress: TOSWProgressEvent;              { 58 }
@@ -496,40 +335,6 @@ type
   end;
 
 implementation
-
-function TOSWNonVisualViewer.dep_004D2B90: TOSWCamera; begin end;
-procedure TOSWNonVisualViewer.dep_004D2B84(Value: TOSWCamera); begin end;
-procedure TOSWNonVisualViewer.dep_004D2BC4(Value: Integer); begin end;
-procedure TOSWNonVisualViewer.dep_004D2BE8(Value: Integer); begin end;
-function TOSWNonVisualViewer.dep_004D2B04: TNotifyEvent; begin end;
-procedure TOSWNonVisualViewer.dep_004D2AE8(Value: TNotifyEvent); begin end;
-function TOSWNonVisualViewer.dep_004D2B38: TNotifyEvent; begin end;
-procedure TOSWNonVisualViewer.dep_004D2B1C(Value: TNotifyEvent); begin end;
-function TOSWNonVisualViewer.dep_004D2B6C: TNotifyEvent; begin end;
-procedure TOSWNonVisualViewer.dep_004D2B50(Value: TNotifyEvent); begin end;
-procedure TOSWNonVisualViewer.dep_004D2B9C(Value: TOSWSceneBuffer); begin end;
-procedure TOSWMemoryViewer.dep_004D2CF8(Value: Integer); begin end;
-
-procedure TOSWSceneBuffer.dep_004D287C(Value: TOSWFogEnvironment); begin end;
-function TOSWSceneBuffer.dep_004D2888: Boolean; begin Result := True; end;
-procedure TOSWSceneBuffer.dep_004D274C(Value: TColor); begin end;
-procedure TOSWSceneBuffer.dep_004D275C(Value: TOSWColor); begin end;
-procedure TOSWSceneBuffer.dep_004D27B4(Value: TContextOptions); begin end;
-procedure TOSWSceneBuffer.dep_004D289C(Value: Integer); begin end;
-procedure TOSWSceneBuffer.dep_004D27E0(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D27F0(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D286C(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D2800(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D2810(Value: TOSWAntiAliasing); begin end;
-procedure TOSWSceneBuffer.dep_004D2824(Value: TOSWAntiAliasing); begin end;
-procedure TOSWSceneBuffer.dep_004D2834(Value: TOSWDepthPrecision); begin end;
-procedure TOSWSceneBuffer.dep_004D2848(Value: TOSWColorDepth); begin end;
-procedure TOSWSceneBuffer.dep_004D285C(Value: TOSWShadeModel); begin end;
-procedure TOSWSceneBuffer.dep_004D28B0(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D28C4(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D28D8(Value: Boolean); begin end;
-procedure TOSWSceneBuffer.dep_004D28EC(Value: TOSWRenderTextureFormat); begin end;
-procedure TOSWSceneBuffer.dep_004D2900(Value: TOSWRenderTextureTarget); begin end;
 
 procedure TOSWCamera.dep_004CE890(Value: Single); begin end;
 procedure TOSWCamera.dep_004CE8BC(Value: Single); begin end;

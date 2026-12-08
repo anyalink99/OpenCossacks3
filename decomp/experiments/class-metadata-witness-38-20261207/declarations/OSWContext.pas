@@ -24,10 +24,6 @@ uses
   SysUtils, Classes;
 
 type
-  { the render texture format (native TypeInfo 0x4BF160, EnumUnitName OSWContext) }
-  TOSWRenderTextureFormat = (rtfRGB, rtfRGBA);
-  { the render texture target (native TypeInfo 0x4BF114, EnumUnitName OSWContext) }
-  TOSWRenderTextureTarget = (rttCubeMap, rtt1D, rtt2D);
   TOSWAntiAliasing = (aaDefault, aaNone, aa2x, aa2xHQ, aa4x, aa4xHQ);
   { the rendering context option (declaration of the accepted OSWWin32Context revision; no native TypeInfo record of its own) }
   TOSWRCOption = (rcoDoubleBuffered, rcoStereo);

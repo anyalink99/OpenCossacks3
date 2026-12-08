@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-38-20261207): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Thirty-eighth route (CORE14), batch a: XAir.TXAir, XClouds.TXCloudsCollection, XColorTable.TXStaticColorTables. Batch b: XColorTable.TXColorTable (indexed element items with a class element type). Thirty-eighth route (CORE14), batch c: OSWScene.TOSWSceneBuffer (forms (a) / (b), Q-CORE14-5 gap lea and untyped dynamic arrays, int64 halves). Thirty-eighth route (CORE14), batch d: OSWScene.TOSWNonVisualViewer, TOSWMemoryViewer.",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-38-20261207): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Thirty-eighth route (CORE14), batch a: XAir.TXAir, XClouds.TXCloudsCollection, XColorTable.TXStaticColorTables. Batch b: XColorTable.TXColorTable (indexed element items with a class element type).",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -30950,10 +30950,10 @@
      "name": "FSceneBuffer",
      "offset": 24,
      "size": 4,
-     "type": "TOSWSceneBuffer",
+     "type": "TOSWUpdateAbleObject",
      "evidence": "code",
      "name_evidence": "GLScene TGLFogEnvironment.FSceneBuffer (same place, the first own field, and role): the installed constructor stores its owner here as a TOSWSceneBuffer (AOwner as TOSWSceneBuffer)",
-     "type_evidence": "TOSWSceneBuffer: its native class; the class is declared by the thirty-eighth route (CORE14, wave 14) (before: its nearest declarable ancestor TOSWUpdateAbleObject, B2)",
+     "type_evidence": "TOSWSceneBuffer: the class of the AsClass test before the store; TOSWSceneBuffer is not declared by this route, so the field takes its nearest declarable ancestor TOSWUpdateAbleObject",
      "code": [
       {
        "va": "004D0B31",
@@ -30962,7 +30962,21 @@
        "note": "Create: FSceneBuffer := AOwner as TOSWSceneBuffer",
        "routine_proof": "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json"
       }
-     ]
+     ],
+     "type_code": [
+      {
+       "va": "004D0B26",
+       "routine": "004D0B04",
+       "insn": "mov edx, dword ptr [0x4c8b5c]",
+       "note": "Create: the class reference of TOSWSceneBuffer (VMT self cell 0x4C8B5C) for the AsClass test",
+       "routine_proof": "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWSceneBuffer",
+     "not_declarable": {
+      "TOSWSceneBuffer": "game class (InstanceSize $1AC) not declared by this group"
+     }
     },
     {
      "name": "FFogColor",
@@ -39250,10 +39264,10 @@
      "name": "FCurrentBuffer",
      "offset": 80,
      "size": 4,
-     "type": "TOSWSceneBuffer",
+     "type": "TOSWUpdateAbleObject",
      "evidence": "code",
      "name_evidence": "name of GLScene TGLScene (same role): RenderScene stores the buffer it renders for",
-     "type_evidence": "TOSWSceneBuffer: its native class; the class is declared by the thirty-eighth route (CORE14, wave 14) (before: its nearest declarable ancestor TOSWUpdateAbleObject, B2)",
+     "type_evidence": "TOSWSceneBuffer: RenderScene stores its buffer argument (ebx) here and reads the buffer's camera ($11C) through it; TOSWSceneBuffer is not declared by this group",
      "code": [
       {
        "va": "004D02F5",
@@ -39271,7 +39285,12 @@
        "routine_proof": "decomp/experiments/game-template-bodies-118-20261123/proof.json",
        "routine_kind": "unit routine"
       }
-     ]
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWSceneBuffer",
+     "not_declarable": {
+      "TOSWSceneBuffer": "game class (InstanceSize $1AC) not declared by this group"
+     }
     },
     {
      "name": "FObjectsSorting",
@@ -46349,27 +46368,26 @@
      "type": "TVector",
      "evidence": "code",
      "name_evidence": "descriptive (identifier not evidenced; no RTTI): a vector the reset routine sets to (1, 0, 0, 1)",
-     "type_evidence": "TVector (SizeOf 16): form (a) block copies of its address: four movsd into it (setter 0x58EC10), four movsd from it (0x58EC20)",
+     "type_evidence": "TVector: SetVector 0x4A225C of its address, four movsd copies from the setter 0x58EC10",
      "code": [
+      {
+       "va": "0058EA7B",
+       "routine": "0058EA3C",
+       "insn": "lea eax, [ebx + 0x18]",
+       "note": "the reset routine 0x58EA3C (segment routine, ebx = Self): SetVector(@FColor18, ...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
       {
        "va": "0058EC14",
        "routine": "0058EC10",
        "insn": "lea edi, [eax + 0x18]",
-       "note": "the setter 0x58EC10: lea edi, [Self + $18]; 4 x movsd",
+       "note": "the setter 0x58EC10: @FColor18 (lea), 4 x movsd",
        "routine_proof": "decomp/experiments/save-replay-06/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
-      },
-      {
-       "va": "0058EC2E",
-       "routine": "0058EC20",
-       "insn": "lea esi, [ebx + 0x18]",
-       "note": "the routine 0x58EC20: lea esi, [Self + $18]; 4 x movsd",
-       "routine_proof": "decomp/experiments/save-replay-06/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
+       "routine_kind": "unit routine"
       }
-     ]
+     ],
+     "element_size": 4
     },
     {
      "name": "FColor28",
@@ -46378,18 +46396,26 @@
      "type": "TVector",
      "evidence": "code",
      "name_evidence": "descriptive (identifier not evidenced; no RTTI): a vector the reset routine sets to (1, 0, 0, 1)",
-     "type_evidence": "TVector (SizeOf 16): form (a) block copy of its address: four movsd into it (routine 0x58EC20)",
+     "type_evidence": "TVector: SetVector of its address, four movsd copies from the routine 0x58EC20",
      "code": [
+      {
+       "va": "0058EA91",
+       "routine": "0058EA3C",
+       "insn": "lea eax, [ebx + 0x28]",
+       "note": "the reset routine 0x58EA3C (segment routine, ebx = Self): SetVector(@FColor28, ...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
       {
        "va": "0058EC27",
        "routine": "0058EC20",
        "insn": "lea edi, [ebx + 0x28]",
-       "note": "the routine 0x58EC20: lea edi, [Self + $28]; 4 x movsd",
+       "note": "the routine 0x58EC20: @FColor28 (lea), 4 x movsd",
        "routine_proof": "decomp/experiments/save-replay-06/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
+       "routine_kind": "unit routine"
       }
-     ]
+     ],
+     "element_size": 4
     },
     {
      "name": "FValue38",
@@ -46515,18 +46541,26 @@
      "type": "TVector",
      "evidence": "code",
      "name_evidence": "descriptive (identifier not evidenced; no RTTI): a vector the reset routine sets to (1, 0, 0, 1)",
-     "type_evidence": "TVector (SizeOf 16): form (a) block copy of its address: four movsd from FColor18 into it (routine 0x58EC20)",
+     "type_evidence": "TVector: SetVector of its address, four movsd copies from FColor18 by the routine 0x58EC20",
      "code": [
+      {
+       "va": "0058EABC",
+       "routine": "0058EA3C",
+       "insn": "lea eax, [ebx + 0x48]",
+       "note": "the reset routine 0x58EA3C (segment routine, ebx = Self): SetVector(@FColor48, ...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-22-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
       {
        "va": "0058EC31",
        "routine": "0058EC20",
        "insn": "lea edi, [ebx + 0x48]",
-       "note": "the routine 0x58EC20: lea edi, [Self + $48]; 4 x movsd",
+       "note": "the routine 0x58EC20: @FColor48 (lea), 4 x movsd",
        "routine_proof": "decomp/experiments/save-replay-06/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
+       "routine_kind": "unit routine"
       }
-     ]
+     ],
+     "element_size": 4
     },
     {
      "name": "FSeconds58",
@@ -46677,1238 +46711,6 @@
    "properties": [],
    "accessors": [],
    "route": "thirty-eighth route (CORE14, wave 14): own fields from its constructor (indexed element item) and the InitTable"
-  },
-  {
-   "cls": "TOSWSceneBuffer",
-   "vmt": "004C8BA8",
-   "unit": "OSWScene",
-   "unit_evidence": "RTTI unit name",
-   "parent": "TOSWUpdateAbleObject",
-   "parent_instance_size": 24,
-   "instance_size": 428,
-   "fields": [
-    {
-     "name": "FGLStates",
-     "offset": 24,
-     "size": 4,
-     "type": "TObject",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FGLStates (same role and order)",
-     "type_evidence": "TOSWStateCache: Create stores TOSWStateCache.Create (class reference load 0x4D0E92); TOSWStateCache is not declared by this group, so the field takes its nearest declarable ancestor (B2)",
-     "code": [
-      {
-       "va": "004D0E9C",
-       "routine": "004D0DE8",
-       "insn": "mov dword ptr [esi + 0x18], eax",
-       "note": "Create 0x4D0DE8 (own method, esi = Self): FGLStates := TOSWStateCache.Create",
-       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json"
-      },
-      {
-       "va": "004D0EFF",
-       "routine": "004D0EF4",
-       "insn": "mov eax, dword ptr [esi + 0x18]",
-       "note": "Destroy 0x4D0EF4 (own method, esi = Self): FGLStates.Free",
-       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
-      }
-     ],
-     "type_code": [
-      {
-       "va": "004D0E92",
-       "routine": "004D0DE8",
-       "insn": "mov eax, dword ptr [0x88ed3c]",
-       "note": "Create 0x4D0DE8 (own method, esi = Self): the class reference of TOSWStateCache",
-       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json"
-      }
-     ],
-     "type_rule": "nearest declarable ancestor",
-     "native_type": "TOSWStateCache",
-     "not_declarable": {
-      "TOSWStateCache": "game class (InstanceSize $194) not declared by this group"
-     }
-    },
-    {
-     "name": "FRendering",
-     "offset": 28,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FRendering (same role and order)",
-     "type_evidence": "Boolean: byte stores of 1 / 0 and a byte compare with 0",
-     "code": [
-      {
-       "va": "004D10F6",
-       "routine": "004D10C8",
-       "insn": "mov byte ptr [eax + 0x1c], 1",
-       "note": "SetupRenderingContext 0x4D10C8: FRendering := True",
-       "routine_proof": "decomp/experiments/game-template-bodies-270-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D226D",
-       "routine": "004D224C",
-       "insn": "cmp byte ptr [eax + 0x1c], 0",
-       "note": "Render 0x4D224C: if FRendering then Exit",
-       "routine_proof": "decomp/experiments/game-template-bodies-127-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FRenderingContext",
-     "offset": 32,
-     "size": 4,
-     "type": "TOSWContext",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FRenderingContext (same role and order)",
-     "type_evidence": "TOSWContext: the rendering context that SetupRenderingContext creates and DestroyRC frees (FreeAndNil)",
-     "code": [
-      {
-       "va": "004D1119",
-       "routine": "004D10C8",
-       "insn": "mov dword ptr [eax + 0x20], edi",
-       "note": "SetupRenderingContext 0x4D10C8: FRenderingContext := the created context",
-       "routine_proof": "decomp/experiments/game-template-bodies-270-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D12DB",
-       "routine": "004D12D8",
-       "insn": "cmp dword ptr [ebx + 0x20], 0",
-       "note": "DestroyRC 0x4D12D8: if Assigned(FRenderingContext)",
-       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FAfterRenderEffects",
-     "offset": 36,
-     "size": 4,
-     "type": "TPersistentObjectList",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FAfterRenderEffects (same role and order)",
-     "type_evidence": "TPersistentObjectList: Create stores TPersistentObjectList.Create (class reference 0x89D1DC)",
-     "code": [
-      {
-       "va": "004D0E8D",
-       "routine": "004D0DE8",
-       "insn": "mov dword ptr [esi + 0x24], eax",
-       "note": "Create 0x4D0DE8 (own method, esi = Self): FAfterRenderEffects := TPersistentObjectList.Create",
-       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json"
-      },
-      {
-       "va": "004D0F3B",
-       "routine": "004D0EF4",
-       "insn": "mov eax, dword ptr [esi + 0x24]",
-       "note": "Destroy 0x4D0EF4: FAfterRenderEffects.Free",
-       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
-      }
-     ]
-    },
-    {
-     "name": "FProjectionMatrix",
-     "offset": 40,
-     "size": 64,
-     "type": "TMatrix",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FProjectionMatrix (same role and order)",
-     "type_evidence": "TMatrix (SizeOf 64): form (a) block copies of its address (mov ecx, 16; rep movsd) by PushProjectionMatrix 0x4D19F8",
-     "code": [
-      {
-       "va": "004D1A38",
-       "routine": "004D19F8",
-       "insn": "lea esi, [ebx + 0x28]",
-       "note": "PushProjectionMatrix 0x4D19F8: lea esi, [Self + $28]; mov ecx, $10; rep movsd",
-       "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
-      },
-      {
-       "va": "004D1A45",
-       "routine": "004D19F8",
-       "insn": "lea edi, [ebx + 0x28]",
-       "note": "PushProjectionMatrix 0x4D19F8: lea edi, [Self + $28]; mov ecx, $10; rep movsd",
-       "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
-      }
-     ]
-    },
-    {
-     "name": "FModelViewMatrix",
-     "offset": 104,
-     "size": 64,
-     "type": "TMatrix",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FModelViewMatrix (same role and order)",
-     "type_evidence": "TMatrix (SizeOf 64): form (a) block copies of its address (mov ecx, 16; rep movsd) by PushModelViewMatrix 0x4D1950 / PopModelViewMatrix 0x4D19AC",
-     "code": [
-      {
-       "va": "004D1990",
-       "routine": "004D1950",
-       "insn": "lea esi, [ebx + 0x68]",
-       "note": "PushModelViewMatrix 0x4D1950: lea esi, [Self + $68]; mov ecx, $10; rep movsd",
-       "routine_proof": "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
-      },
-      {
-       "va": "004D19CD",
-       "routine": "004D19AC",
-       "insn": "lea edi, [ebx + 0x68]",
-       "note": "PopModelViewMatrix 0x4D19AC: lea edi, [Self + $68]; mov ecx, $10; rep movsd",
-       "routine_proof": "decomp/experiments/fast-script-98ae/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "block copy"
-      }
-     ]
-    },
-    {
-     "name": "FModelViewMatrixStack",
-     "offset": 168,
-     "size": 4,
-     "type": "array of TMatrix",
-     "evidence": "InitTable",
-     "dyn_rule": "untyped element",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLSceneBuffer"
-     },
-     "name_evidence": "GLScene TGLSceneBuffer.FModelViewMatrixStack (same role and order)",
-     "type_evidence": "array of TMatrix: the native InitTable lists an anonymous unmanaged dynamic array (.92, unit OSWScene, elSize 64, no element TypeInfo) at $A8; PushModelViewMatrix 0x4D1950 calls SetLength on it with that TypeInfo (Q-CORE14-5 part 2); GLScene declares array of TMatrix",
-     "dyn_use": {
-      "va": "004D1968",
-      "routine": "004D1950",
-      "insn": "lea eax, [ebx + 0xa8]",
-      "note": "PushModelViewMatrix 0x4D1950: SetLength(FModelViewMatrixStack, n + 1)",
-      "routine_proof": "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
-      "routine_kind": "unit routine"
-     }
-    },
-    {
-     "name": "FProjectionMatrixStack",
-     "offset": 172,
-     "size": 4,
-     "type": "array of TMatrix",
-     "evidence": "InitTable",
-     "dyn_rule": "untyped element",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLSceneBuffer"
-     },
-     "name_evidence": "descriptive, after GLScene TGLSceneBuffer (fork addition): the projection matrix stack that PushProjectionMatrix 0x4D19F8 grows (as FModelViewMatrixStack for the model view matrix)",
-     "type_evidence": "array of TMatrix: the native InitTable lists an anonymous unmanaged dynamic array (.03, unit OSWScene, elSize 64, no element TypeInfo) at $AC; PushProjectionMatrix 0x4D19F8 calls SetLength on it with that TypeInfo (Q-CORE14-5 part 2); GLScene declares the element type TMatrix for its matrix stack",
-     "dyn_use": {
-      "va": "004D1A10",
-      "routine": "004D19F8",
-      "insn": "lea eax, [ebx + 0xac]",
-      "note": "PushProjectionMatrix 0x4D19F8: SetLength(FProjectionMatrixStack, n + 1)",
-      "routine_proof": "decomp/experiments/game-template-bodies-136-20261123/proof.json",
-      "routine_kind": "unit routine"
-     }
-    },
-    {
-     "name": "FBaseProjectionMatrix",
-     "offset": 176,
-     "size": 64,
-     "type": "TMatrix",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FBaseProjectionMatrix (same role and order)",
-     "type_evidence": "TMatrix: Q-CORE14-5 (A) gap lea: the only access is glGetFloatv(GL_PROJECTION_MATRIX, @FBaseProjectionMatrix) in DoBaseRender 0x4D200C; the field spans to FCameraAbsolutePosition (+$F0, 64 bytes = SizeOf(TMatrix)), as in GLScene",
-     "code": [
-      {
-       "va": "004D20AA",
-       "routine": "004D200C",
-       "insn": "lea eax, [ebx + 0xb0]",
-       "note": "DoBaseRender 0x4D200C: lea eax, [Self + $B0]; push eax; push GL_PROJECTION_MATRIX; call glGetFloatv",
-       "routine_proof": "decomp/experiments/game-template-bodies-72-20261123/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "gap lea"
-      }
-     ],
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLSceneBuffer"
-     }
-    },
-    {
-     "name": "FCameraAbsolutePosition",
-     "offset": 240,
-     "size": 16,
-     "type": "TVector",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FCameraAbsolutePosition (same role and order)",
-     "type_evidence": "TVector: form (a) typed parameter: its address is V2 (const TVector, edx) of the accepted VectorSubtract 0x4A257C",
-     "code": [
-      {
-       "va": "004D1EF7",
-       "routine": "004D1ED8",
-       "insn": "lea edx, [ebx + 0xf0]",
-       "note": "0x4D1ED8: VectorSubtract(..., FCameraAbsolutePosition)",
-       "routine_proof": "decomp/experiments/game-template-bodies-86-20261123/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "typed parameter"
-      }
-     ]
-    },
-    {
-     "name": "FViewPort",
-     "offset": 256,
-     "size": 16,
-     "type": "TRectangle",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FViewPort (same role and order)",
-     "type_evidence": "TRectangle (Left, Top, Width, Height: Integer): form (b) record member reads of Width (+8) and Height (+12) by the getters 0x4D1860 / 0x4D1868",
-     "code": [
-      {
-       "va": "004D1860",
-       "routine": "004D1860",
-       "insn": "mov eax, dword ptr [eax + 0x108]",
-       "note": "GetWidth-like getter 0x4D1860 (eax = Self): Result := FViewPort.Width",
-       "routine_proof": "recovered/project.json:set3",
-       "routine_kind": "unit routine",
-       "kind": "record member"
-      },
-      {
-       "va": "004D1868",
-       "routine": "004D1868",
-       "insn": "mov eax, dword ptr [eax + 0x10c]",
-       "note": "getter 0x4D1868 (eax = Self): Result := FViewPort.Height",
-       "routine_proof": "recovered/project.json:set3",
-       "routine_kind": "unit routine",
-       "kind": "record member"
-      }
-     ]
-    },
-    {
-     "name": "FFaceCulling",
-     "offset": 272,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property FaceCulling reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property FaceCulling"
-    },
-    {
-     "name": "FFogEnable",
-     "offset": 273,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property FogEnable reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property FogEnable"
-    },
-    {
-     "name": "FLighting",
-     "offset": 274,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property Lighting reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property Lighting"
-    },
-    {
-     "name": "FDepthTest",
-     "offset": 275,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property DepthTest reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property DepthTest"
-    },
-    {
-     "name": "FBackgroundColor",
-     "offset": 276,
-     "size": 4,
-     "type": "TColor",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property BackgroundColor reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TColor: the PropInfo type of the published property BackgroundColor"
-    },
-    {
-     "name": "FBackgroundAlpha",
-     "offset": 280,
-     "size": 4,
-     "type": "Single",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FBackgroundAlpha (same role and order)",
-     "type_evidence": "Single: Create stores 1.0 ($3F800000), the render routine pushes it as a Single argument",
-     "code": [
-      {
-       "va": "004D0E21",
-       "routine": "004D0DE8",
-       "insn": "mov dword ptr [esi + 0x118], 0x3f800000",
-       "note": "Create 0x4D0DE8 (own method, esi = Self): FBackgroundAlpha := 1",
-       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json"
-      },
-      {
-       "va": "004D2537",
-       "routine": "004D24D8",
-       "insn": "push dword ptr [eax + 0x118]",
-       "note": "RenderScene 0x4D24D8: push FBackgroundAlpha",
-       "routine_proof": "decomp/experiments/game-template-bodies-127-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FAmbientColor",
-     "offset": 284,
-     "size": 4,
-     "type": "TOSWColor",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property AmbientColor reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWColor: the PropInfo type of the published property AmbientColor"
-    },
-    {
-     "name": "FAntiAliasing",
-     "offset": 288,
-     "size": 1,
-     "type": "TOSWAntiAliasing",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property AntiAliasing reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWAntiAliasing: the PropInfo type of the published property AntiAliasing"
-    },
-    {
-     "name": "FDepthPrecision",
-     "offset": 289,
-     "size": 1,
-     "type": "TOSWDepthPrecision",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property DepthPrecision reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWDepthPrecision: the PropInfo type of the published property DepthPrecision"
-    },
-    {
-     "name": "FColorDepth",
-     "offset": 290,
-     "size": 1,
-     "type": "TOSWColorDepth",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property ColorDepth reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWColorDepth: the PropInfo type of the published property ColorDepth"
-    },
-    {
-     "name": "FContextOptions",
-     "offset": 291,
-     "size": 2,
-     "type": "TContextOptions",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property ContextOptions reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TContextOptions: the PropInfo type of the published property ContextOptions",
-     "align": 1
-    },
-    {
-     "name": "FShadeModel",
-     "offset": 293,
-     "size": 1,
-     "type": "TOSWShadeModel",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property ShadeModel reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWShadeModel: the PropInfo type of the published property ShadeModel"
-    },
-    {
-     "name": "FRenderDPI",
-     "offset": 296,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FRenderDPI (same role and order)",
-     "type_evidence": "Integer: dword stores of 96 and a dword load",
-     "code": [
-      {
-       "va": "004D231B",
-       "routine": "004D224C",
-       "insn": "mov dword ptr [eax + 0x128], 0x60",
-       "note": "Render 0x4D224C: FRenderDPI := 96",
-       "routine_proof": "decomp/experiments/game-template-bodies-127-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D260F",
-       "routine": "004D24D8",
-       "insn": "mov ecx, dword ptr [eax + 0x128]",
-       "note": "RenderScene 0x4D24D8: rci.renderDPI := FRenderDPI",
-       "routine_proof": "decomp/experiments/game-template-bodies-127-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FFogEnvironment",
-     "offset": 300,
-     "size": 4,
-     "type": "TOSWFogEnvironment",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property FogEnvironment reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWFogEnvironment: the PropInfo type of the published property FogEnvironment"
-    },
-    {
-     "name": "FAccumBufferBits",
-     "offset": 304,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property AccumBufferBits reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Integer: the PropInfo type of the published property AccumBufferBits"
-    },
-    {
-     "name": "FRenderTexture",
-     "offset": 308,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property RenderTexture reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property RenderTexture"
-    },
-    {
-     "name": "FRenderDepthTexture",
-     "offset": 309,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property RenderDepthTexture reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property RenderDepthTexture"
-    },
-    {
-     "name": "FRenderTextureMipMap",
-     "offset": 310,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property RenderTextureMipMap reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Boolean: the PropInfo type of the published property RenderTextureMipMap"
-    },
-    {
-     "name": "FRenderTextureFormat",
-     "offset": 311,
-     "size": 1,
-     "type": "TOSWRenderTextureFormat",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property RenderTextureFormat reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWRenderTextureFormat: the PropInfo type of the published property RenderTextureFormat"
-    },
-    {
-     "name": "FRenderTextureTarget",
-     "offset": 312,
-     "size": 1,
-     "type": "TOSWRenderTextureTarget",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property RenderTextureTarget reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWRenderTextureTarget: the PropInfo type of the published property RenderTextureTarget"
-    },
-    {
-     "name": "FCamera",
-     "offset": 316,
-     "size": 4,
-     "type": "TOSWCamera",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FCamera (same role and order)",
-     "type_evidence": "TOSWCamera: the camera that Destroy detaches and the render routines test",
-     "code": [
-      {
-       "va": "004D0F07",
-       "routine": "004D0EF4",
-       "insn": "mov eax, dword ptr [esi + 0x13c]",
-       "note": "Destroy 0x4D0EF4: FCamera",
-       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
-      },
-      {
-       "va": "004D12E9",
-       "routine": "004D12D8",
-       "insn": "mov eax, dword ptr [ebx + 0x13c]",
-       "note": "DestroyRC 0x4D12D8: FCamera",
-       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FFrameCount",
-     "offset": 320,
-     "size": 4,
-     "type": "Longint",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FFrameCount (same role and order)",
-     "type_evidence": "Longint: dword store of 0, inc dword",
-     "code": [
-      {
-       "va": "004D187A",
-       "routine": "004D1870",
-       "insn": "mov dword ptr [eax + 0x140], edx",
-       "note": "ResetPerformanceMonitor 0x4D1870: FFrameCount := 0",
-       "routine_proof": "decomp/experiments/game-template-bodies-66-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D23FE",
-       "routine": "004D224C",
-       "insn": "inc dword ptr [eax + 0x140]",
-       "note": "Render 0x4D224C: Inc(FFrameCount)",
-       "routine_proof": "decomp/experiments/game-template-bodies-127-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FFramesPerSecond",
-     "offset": 324,
-     "size": 4,
-     "type": "Single",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FFramesPerSecond (same role and order)",
-     "type_evidence": "Single: fstp dword of the computed rate",
-     "code": [
-      {
-       "va": "004D1942",
-       "routine": "004D1898",
-       "insn": "fstp dword ptr [ebx + 0x144]",
-       "note": "the monitor routine 0x4D1898: FFramesPerSecond := frames / seconds (fstp dword)",
-       "routine_proof": "decomp/experiments/game-template-bodies-133-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FFirstPerfCounter",
-     "offset": 328,
-     "size": 8,
-     "type": "Int64",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FFirstPerfCounter (same role and order)",
-     "type_evidence": "Int64: loaded into edx:eax and subtracted from a 64-bit counter (sub / sbb); GLScene declares Int64 (int64 halves, logged extension)",
-     "code": [
-      {
-       "va": "004D18F5",
-       "routine": "004D1898",
-       "insn": "mov eax, dword ptr [ebx + 0x148]",
-       "note": "the monitor routine 0x4D1898: counter - FFirstPerfCounter (mov eax / mov edx; sub / sbb)",
-       "routine_proof": "decomp/experiments/game-template-bodies-133-20261123/proof.json",
-       "routine_kind": "unit routine",
-       "kind": "int64 halves"
-      }
-     ],
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLSceneBuffer"
-     },
-     "align": 8
-    },
-    {
-     "name": "FLastFrameTime",
-     "offset": 336,
-     "size": 4,
-     "type": "Single",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FLastFrameTime (same role and order)",
-     "type_evidence": "Single: fstp dword of the frame time",
-     "code": [
-      {
-       "va": "004D18EE",
-       "routine": "004D1898",
-       "insn": "fstp dword ptr [ebx + 0x150]",
-       "note": "the monitor routine 0x4D1898: FLastFrameTime := delta / frequency (fstp dword)",
-       "routine_proof": "decomp/experiments/game-template-bodies-133-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ]
-    },
-    {
-     "name": "FOnChange",
-     "offset": 344,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property OnChange reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TNotifyEvent: the PropInfo type of the published property OnChange",
-     "align": 8
-    },
-    {
-     "name": "FOnStructuralChange",
-     "offset": 352,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property OnStructuralChange reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TNotifyEvent: the PropInfo type of the published property OnStructuralChange",
-     "align": 8
-    },
-    {
-     "name": "FOnPrepareGLContext",
-     "offset": 360,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FOnPrepareGLContext (same role and order)",
-     "type_evidence": "method pointer: Assigned test of the Code high word, call [Code] with Data in eax (TNotifyEvent: Sender in edx)",
-     "code": [
-      {
-       "va": "004D0F7D",
-       "routine": "004D0F68",
-       "insn": "call dword ptr [ebx + 0x168]",
-       "note": "PrepareGLContext 0x4D0F68: call FOnPrepareGLContext (Code)",
-       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D0F77",
-       "routine": "004D0F68",
-       "insn": "mov eax, dword ptr [ebx + 0x16c]",
-       "note": "PrepareGLContext 0x4D0F68: FOnPrepareGLContext Data as Self",
-       "routine_proof": "decomp/experiments/game-template-bodies-51-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ],
-     "element_size": 4,
-     "align": 8
-    },
-    {
-     "name": "FBeforeRender",
-     "offset": 368,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property BeforeRender reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TNotifyEvent: the PropInfo type of the published property BeforeRender",
-     "align": 8
-    },
-    {
-     "name": "FViewerBeforeRender",
-     "offset": 376,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "code",
-     "name_evidence": "GLScene TGLSceneBuffer.FViewerBeforeRender (same role and order)",
-     "type_evidence": "method pointer: Assigned test of the Code high word, call [Code] with Data in eax (TNotifyEvent: Sender in edx)",
-     "code": [
-      {
-       "va": "004D217A",
-       "routine": "004D2140",
-       "insn": "call dword ptr [ebx + 0x178]",
-       "note": "DoBaseRender 0x4D2140: call FViewerBeforeRender (Code)",
-       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json",
-       "routine_kind": "unit routine"
-      },
-      {
-       "va": "004D2174",
-       "routine": "004D2140",
-       "insn": "mov eax, dword ptr [ebx + 0x17c]",
-       "note": "DoBaseRender 0x4D2140: FViewerBeforeRender Data as Self",
-       "routine_proof": "decomp/experiments/game-template-bodies-70-20261123/proof.json",
-       "routine_kind": "unit routine"
-      }
-     ],
-     "element_size": 4,
-     "align": 8
-    },
-    {
-     "name": "FPostRender",
-     "offset": 384,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property PostRender reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TNotifyEvent: the PropInfo type of the published property PostRender",
-     "align": 8
-    },
-    {
-     "name": "FAfterRender",
-     "offset": 392,
-     "size": 8,
-     "type": "TNotifyEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property AfterRender reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TNotifyEvent: the PropInfo type of the published property AfterRender",
-     "align": 8
-    },
-    {
-     "name": "FInitiateRendering",
-     "offset": 400,
-     "size": 8,
-     "type": "TDirectRenderEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property InitiateRendering reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TDirectRenderEvent: the PropInfo type of the published property InitiateRendering",
-     "align": 8
-    },
-    {
-     "name": "FWrapUpRendering",
-     "offset": 408,
-     "size": 8,
-     "type": "TDirectRenderEvent",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property WrapUpRendering reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TDirectRenderEvent: the PropInfo type of the published property WrapUpRendering",
-     "align": 8
-    },
-    {
-     "name": "FDrawState",
-     "offset": 416,
-     "size": 1,
-     "type": "TDrawState",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property DrawState reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TDrawState: the PropInfo type of the published property DrawState"
-    },
-    {
-     "name": "FDeferredObjList",
-     "offset": 420,
-     "size": 4,
-     "type": "TPersistentObjectList",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property DeferredObjList reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TPersistentObjectList: the PropInfo type of the published property DeferredObjList"
-    },
-    {
-     "name": "FDeferredDistList",
-     "offset": 424,
-     "size": 4,
-     "type": "TSingleList",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property DeferredDistList reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TSingleList: the PropInfo type of the published property DeferredDistList"
-    }
-   ],
-   "properties": [
-    "FogEnvironment",
-    "BackgroundColor",
-    "AmbientColor",
-    "ContextOptions",
-    "AccumBufferBits",
-    "DepthTest",
-    "FaceCulling",
-    "FogEnable",
-    "Lighting",
-    "AntiAliasing",
-    "DirectAntiAliasing",
-    "DepthPrecision",
-    "ColorDepth",
-    "ShadeModel",
-    "RenderTexture",
-    "RenderDepthTexture",
-    "RenderTextureMipMap",
-    "RenderTextureFormat",
-    "RenderTextureTarget",
-    "OnChange",
-    "OnStructuralChange",
-    "BeforeRender",
-    "InitiateRendering",
-    "WrapUpRendering",
-    "PostRender",
-    "AfterRender",
-    "DrawState",
-    "DeferredObjList",
-    "DeferredDistList"
-   ],
-   "accessors": [
-    {
-     "property": "FogEnvironment",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D287C",
-     "va": "004D287C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "FogEnvironment",
-     "role": "stored",
-     "kind": "static",
-     "method": "dep_004D2888",
-     "va": "004D2888",
-     "proof": "decomp/experiments/game-template-bodies-151-20261123/proof.json"
-    },
-    {
-     "property": "BackgroundColor",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D274C",
-     "va": "004D274C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "AmbientColor",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D275C",
-     "va": "004D275C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "ContextOptions",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D27B4",
-     "va": "004D27B4",
-     "proof": "decomp/experiments/game-template-bodies-140-20261123/proof.json"
-    },
-    {
-     "property": "AccumBufferBits",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D289C",
-     "va": "004D289C",
-     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-    },
-    {
-     "property": "DepthTest",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D27E0",
-     "va": "004D27E0",
-     "proof": "decomp/experiments/game-template-bodies-60-20261123/proof.json"
-    },
-    {
-     "property": "FaceCulling",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D27F0",
-     "va": "004D27F0",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "FogEnable",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D286C",
-     "va": "004D286C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "Lighting",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2800",
-     "va": "004D2800",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "AntiAliasing",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2810",
-     "va": "004D2810",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "DirectAntiAliasing",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2824",
-     "va": "004D2824",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "DepthPrecision",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2834",
-     "va": "004D2834",
-     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-    },
-    {
-     "property": "ColorDepth",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2848",
-     "va": "004D2848",
-     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-    },
-    {
-     "property": "ShadeModel",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D285C",
-     "va": "004D285C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    },
-    {
-     "property": "RenderTexture",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D28B0",
-     "va": "004D28B0",
-     "proof": "decomp/experiments/game-template-bodies-60-20261123/proof.json"
-    },
-    {
-     "property": "RenderDepthTexture",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D28C4",
-     "va": "004D28C4",
-     "proof": "decomp/experiments/game-template-bodies-60-20261123/proof.json"
-    },
-    {
-     "property": "RenderTextureMipMap",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D28D8",
-     "va": "004D28D8",
-     "proof": "decomp/experiments/game-template-bodies-60-20261123/proof.json"
-    },
-    {
-     "property": "RenderTextureFormat",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D28EC",
-     "va": "004D28EC",
-     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-    },
-    {
-     "property": "RenderTextureTarget",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2900",
-     "va": "004D2900",
-     "proof": "decomp/experiments/game-template-bodies-37-20261123/proof.json"
-    }
-   ],
-   "route": "thirty-eighth route (CORE14, wave 14): own fields from RTTI (published field accessors), its OSWScene routines and the thirty-eighth route's evidence forms; GLScene TGLSceneBuffer names; static accessors bound"
-  },
-  {
-   "cls": "TOSWNonVisualViewer",
-   "vmt": "004C90F4",
-   "unit": "OSWScene",
-   "unit_evidence": "RTTI unit name",
-   "parent": "TComponent",
-   "parent_instance_size": 48,
-   "instance_size": 88,
-   "fields": [
-    {
-     "name": "FBuffer",
-     "offset": 48,
-     "size": 4,
-     "type": "TOSWSceneBuffer",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property Buffer reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "TOSWSceneBuffer: the PropInfo type of the published property Buffer"
-    },
-    {
-     "name": "FWidth",
-     "offset": 52,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property Width reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Integer: the PropInfo type of the published property Width"
-    },
-    {
-     "name": "FHeight",
-     "offset": 56,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property Height reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Integer: the PropInfo type of the published property Height"
-    },
-    {
-     "name": "FCubeMapRotIdx",
-     "offset": 60,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "library tail",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLNonVisualViewer"
-     },
-     "comment": "layout from GLScene; no access in the fork",
-     "align": 4,
-     "name_evidence": "GLScene TGLNonVisualViewer.FCubeMapRotIdx (same role and order) (library tail layout, Q-CORE14-6 (B))",
-     "type_evidence": "Integer: the GLScene member type; no access in the routines of the fork"
-    },
-    {
-     "name": "FCubeMapZNear",
-     "offset": 64,
-     "size": 4,
-     "type": "Single",
-     "evidence": "library tail",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLNonVisualViewer"
-     },
-     "comment": "layout from GLScene; no access in the fork",
-     "align": 4,
-     "name_evidence": "GLScene TGLNonVisualViewer.FCubeMapZNear (same role and order) (library tail layout, Q-CORE14-6 (B))",
-     "type_evidence": "Single: the GLScene member type; no access in the routines of the fork"
-    },
-    {
-     "name": "FCubeMapZFar",
-     "offset": 68,
-     "size": 4,
-     "type": "Single",
-     "evidence": "library tail",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLNonVisualViewer"
-     },
-     "comment": "layout from GLScene; no access in the fork",
-     "align": 4,
-     "name_evidence": "GLScene TGLNonVisualViewer.FCubeMapZFar (same role and order) (library tail layout, Q-CORE14-6 (B))",
-     "type_evidence": "Single: the GLScene member type; no access in the routines of the fork"
-    },
-    {
-     "name": "FCubeMapTranslation",
-     "offset": 72,
-     "size": 12,
-     "type": "TAffineVector",
-     "evidence": "library tail",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLNonVisualViewer"
-     },
-     "comment": "layout from GLScene; no access in the fork",
-     "align": 4,
-     "name_evidence": "GLScene TGLNonVisualViewer.FCubeMapTranslation (same role and order) (library tail layout, Q-CORE14-6 (B))",
-     "type_evidence": "TAffineVector: the GLScene member type; no access in the routines of the fork"
-    },
-    {
-     "name": "FCreateTexture",
-     "offset": 84,
-     "size": 1,
-     "type": "Boolean",
-     "evidence": "library tail",
-     "library": {
-      "unit": "decomp/recovered/pascal-glscene-lifecycle/svn-2004-06-30-GLScene/GLScene.pas",
-      "cls": "TGLNonVisualViewer"
-     },
-     "comment": "layout from GLScene; no access in the fork",
-     "align": 1,
-     "name_evidence": "GLScene TGLNonVisualViewer.FCreateTexture (same role and order) (library tail layout, Q-CORE14-6 (B))",
-     "type_evidence": "Boolean: the GLScene member type; no access in the routines of the fork"
-    }
-   ],
-   "properties": [
-    "Camera",
-    "Width",
-    "Height",
-    "BeforeRender",
-    "PostRender",
-    "AfterRender",
-    "Buffer"
-   ],
-   "accessors": [
-    {
-     "property": "Camera",
-     "role": "read",
-     "kind": "static",
-     "method": "dep_004D2B90",
-     "va": "004D2B90",
-     "proof": "recovered/project.json:set5"
-    },
-    {
-     "property": "Camera",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2B84",
-     "va": "004D2B84",
-     "proof": "decomp/experiments/game-template-bodies-7-20261123/proof.json"
-    },
-    {
-     "property": "Width",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2BC4",
-     "va": "004D2BC4",
-     "proof": "decomp/experiments/game-template-bodies-177-20261123/proof.json"
-    },
-    {
-     "property": "Height",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2BE8",
-     "va": "004D2BE8",
-     "proof": "decomp/experiments/game-template-bodies-175-20261123/proof.json"
-    },
-    {
-     "property": "BeforeRender",
-     "role": "read",
-     "kind": "static",
-     "method": "dep_004D2B04",
-     "va": "004D2B04",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "BeforeRender",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2AE8",
-     "va": "004D2AE8",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "PostRender",
-     "role": "read",
-     "kind": "static",
-     "method": "dep_004D2B38",
-     "va": "004D2B38",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "PostRender",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2B1C",
-     "va": "004D2B1C",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "AfterRender",
-     "role": "read",
-     "kind": "static",
-     "method": "dep_004D2B6C",
-     "va": "004D2B6C",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "AfterRender",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2B50",
-     "va": "004D2B50",
-     "proof": "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json"
-    },
-    {
-     "property": "Buffer",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2B9C",
-     "va": "004D2B9C",
-     "proof": "decomp/experiments/script-services-91/proof.json"
-    }
-   ],
-   "route": "thirty-eighth route (CORE14, wave 14): own fields from RTTI (published field accessors); +$3C..+$57 never accessed: GLScene members (library tail layout, Q-CORE14-6 (B)); static accessors bound"
-  },
-  {
-   "cls": "TOSWMemoryViewer",
-   "vmt": "004C92BC",
-   "unit": "OSWScene",
-   "unit_evidence": "RTTI unit name",
-   "parent": "TOSWNonVisualViewer",
-   "parent_instance_size": 88,
-   "instance_size": 92,
-   "fields": [
-    {
-     "name": "FBufferCount",
-     "offset": 88,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "PropInfo field accessor",
-     "name_evidence": "the published property BufferCount reads it (PropInfo field accessor); F + property name",
-     "type_evidence": "Integer: the PropInfo type of the published property BufferCount"
-    }
-   ],
-   "properties": [
-    "BufferCount"
-   ],
-   "accessors": [
-    {
-     "property": "BufferCount",
-     "role": "write",
-     "kind": "static",
-     "method": "dep_004D2CF8",
-     "va": "004D2CF8",
-     "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
-    }
-   ],
-   "route": "thirty-eighth route (CORE14, wave 14): own field from RTTI (published field accessor); static accessors bound"
   }
  ],
  "enums": [
@@ -48181,36 +46983,6 @@
    "name": "TXPFXType",
    "unit": "XParticleFX",
    "declaration": "TXPFXType = (pfxNone, pfxPerlin, pfxFire, pfxTracer, pfxThor, pfxFountain, pfxTrail, pfxAtmosphere, pfxSprite, pfxAnimatedSprite);"
-  },
-  {
-   "name": "TOSWDepthPrecision",
-   "unit": "OSWScene",
-   "declaration": "TOSWDepthPrecision = (dpDefault, dp16bits, dp24bits, dp32bits);"
-  },
-  {
-   "name": "TOSWColorDepth",
-   "unit": "OSWScene",
-   "declaration": "TOSWColorDepth = (cdDefault, cd8bits, cd16bits, cd24bits, cdFloat64bits, cdFloat128bits);"
-  },
-  {
-   "name": "TOSWShadeModel",
-   "unit": "OSWScene",
-   "declaration": "TOSWShadeModel = (smDefault, smSmooth, smFlat);"
-  },
-  {
-   "name": "TContextOption",
-   "unit": "OSWScene",
-   "declaration": "TContextOption = (roDoubleBuffer, roStencilBuffer, roRenderToWindow, roTwoSideLighting, roStereo, roDestinationAlpha, roNoColorBuffer, roNoColorBufferClear, roNoSwapBuffers);"
-  },
-  {
-   "name": "TOSWRenderTextureFormat",
-   "unit": "OSWContext",
-   "declaration": "TOSWRenderTextureFormat = (rtfRGB, rtfRGBA);"
-  },
-  {
-   "name": "TOSWRenderTextureTarget",
-   "unit": "OSWContext",
-   "declaration": "TOSWRenderTextureTarget = (rttCubeMap, rtt1D, rtt2D);"
   }
  ],
  "files": {
@@ -48226,7 +46998,7 @@
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWAtmosphere.pas": "eec7dab010703ade369286db185f6350d80fb1f04d351d43c065e7953471470e",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWBehaviours.pas": "b2123e27cfc6d0fbbfcf598e1a646d68f18b62881de934621b95b19654e8e576",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWBitmapFont.pas": "6da9d8b0817f9fd0c36b9495c88ddd17b34ef52e723b13b6c3d7b37de1c2dfb8",
-  "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWContext.pas": "6f2f939db34afe6d2513a4cd1b06430bcc4b45f362225e1e24baeab8a6a3b207",
+  "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWContext.pas": "6cecba36f8ac03033473b6c78b2a059e67a70d4213a7385a546998a00a1a304f",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWFile3DS.pas": "67629f718fd791df8adfcb1a457c03c6b7c4a850a179243eb8c37d6b12773d16",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWFileLWO.pas": "8da7ba818a6f89105f539f3c852dcbc5094c9c24f130303cc9eeaffe8efe6df3",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWFileMD2.pas": "d77521ecd3c71e83cec094df91b8f695947c2550cd0eb9f24cac829c63c2aaca",
@@ -48242,7 +47014,7 @@
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWMovement.pas": "7fa76e633a0476940b68cea741aa7bd0e4cf2ee06af9e362bae01a8fcecb6593",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWObjects.pas": "630b37c5f2e3171061a937f9ff86114bc4eb80a9a0093fbcce9bba561f2990b6",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWPersistentClasses.pas": "79f364127a18c4fea8e47d36917725e3b939edf88c762b1d552d7562b9edc206",
-  "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWScene.pas": "c38746d680720e023e1c1ace99a211cee46f551e3f8b81a5b65df64c1aab1428",
+  "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWScene.pas": "925a54738a73e9249a09bdfd230e040ced793784cc1338746b96616079430673",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWSound.pas": "02e26c593dacef7beda504a2b3cf5e7668f24d0c21b416f4c24899cebe77ce51",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWSoundFileObjects.pas": "e28ea2c92699907fab40dfd5ec8c27ec68174577cf1b7120d7bed01fa738c1c8",
   "decomp/experiments/class-metadata-witness-38-20261207/declarations/OSWSpaceText.pas": "a838080fb2c25aaf3c8bba67803c44360d9daf283c66898733790abc5941a363",
@@ -48396,9 +47168,7 @@
   "TXCliffBlockSetLibrary.FMaterialLibraryInterface",
   "TConnectivity.FFaceVisible",
   "TXMaterialLibraryInterface.FTextureFlags",
-  "TXResource.FPFXCollection",
-  "TOSWFogEnvironment.FSceneBuffer",
-  "TOSWScene.FCurrentBuffer"
+  "TXResource.FPFXCollection"
  ],
  "amended_by_earlier_routes": [
   "TOSWCadenceAbleComponent",
