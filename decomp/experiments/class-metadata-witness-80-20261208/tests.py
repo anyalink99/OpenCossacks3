@@ -1272,7 +1272,7 @@ results.append(('80: equal-size memberless stub beside a full declaration is no 
 results.append(('80: likewise with a blank body', E.equal_size_stub(native, _ims, chr(10) + '  ', _full80) is True, ''))
 results.append(('80: a stub with one field stays a witness (compared)',
                 E.equal_size_stub(native, _ims, ' FX: Integer; ', _full80) is False, ''))
-results.append(('80: a stub whose native InstanceSize differs from its parent's is not this rule',
+results.append(('80: a stub whose native InstanceSize differs from the parent InstanceSize is not this rule',
                 E.equal_size_stub(native, _bso80, '', _full80 | {_bso80}) is False, ''))
 results.append(('80: a stub without a full declaration stays a witness (unchanged)',
                 E.equal_size_stub(native, _ims, '', _full80 - {_ims}) is False, ''))
