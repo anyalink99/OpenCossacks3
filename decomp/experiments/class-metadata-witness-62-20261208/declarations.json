@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-62-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters. Sixty-first route (ANON17), batch b: XTrigger.TXTriggerEvent (GLScene TTimeEvent fork) with TXTriggerEventType / TXTriggerEventMode. Sixty-first route (ANON17), batch c: XSedimentInterface.TXParticleItem with TXBillboardType. Sixty-first route (ANON17), batch d: OSWMovement.TOSWMovementPath (GLScene TGLMovementPath fork) with OSWObjects.TLineSplineMode. Sixty-second route (ANON17), batch a: XLightShader.TXLightShader with TXShaderType / TXShaderTarget (scalar indexed element form). Sixty-second route (ANON17), batch b: XQueryMachine.TXExecutedEvent, TXQueryMachine (amends TXQueries.FOwner). Sixty-second route (ANON17), batch c: frmAIXEditor.TAIXEditorState (new declaration unit).",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-62-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters. Sixty-first route (ANON17), batch b: XTrigger.TXTriggerEvent (GLScene TTimeEvent fork) with TXTriggerEventType / TXTriggerEventMode. Sixty-first route (ANON17), batch c: XSedimentInterface.TXParticleItem with TXBillboardType. Sixty-first route (ANON17), batch d: OSWMovement.TOSWMovementPath (GLScene TGLMovementPath fork) with OSWObjects.TLineSplineMode. Sixty-second route (ANON17), batch a: XLightShader.TXLightShader with TXShaderType / TXShaderTarget (scalar indexed element form). Sixty-second route (ANON17), batch b: XQueryMachine.TXExecutedEvent, TXQueryMachine (amends TXQueries.FOwner). Sixty-second route (ANON17), batch c: frmAIXEditor.TAIXEditorState (new declaration unit). Sixty-second route (ANON17), batch d: XGroupDataViewer.TXPlayerZonesCollection. Sixty-second route (ANON17), batch e: OSWSpriteFX.TOSWBSpriteFX.",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -49564,6 +49564,636 @@
     }
    ],
    "route": "sixty-second route (ANON17, wave 14): own fields from the installed constructor, destructor and add-state routine (descriptive role names; B2)"
+  },
+  {
+   "cls": "TXPlayerZonesCollection",
+   "vmt": "005D6E98",
+   "unit": "XGroupDataViewer",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TCollection",
+   "parent_instance_size": 24,
+   "instance_size": 44,
+   "fields": [
+    {
+     "name": "FOwner",
+     "offset": 24,
+     "size": 4,
+     "type": "TOSWBaseSceneObject",
+     "evidence": "code",
+     "name_evidence": "the constructor stores its argument here before TCollection.Create; its only creator, TXGroupDataViewer.Create 0x5D831C, passes Self (as for TXGroupDataViewerCollection.FOwner); the outline routine calls the owner's height event through it",
+     "type_evidence": "TXGroupDataViewer (InstanceSize $15C, not declared by this group), declared as its nearest declarable ancestor TOSWBaseSceneObject (B2)",
+     "code": [
+      {
+       "va": "005D902E",
+       "routine": "005D901C",
+       "insn": "mov dword ptr [esi + 0x18], ecx",
+       "note": "Create 0x5D901C (esi = Self): FOwner := AOwner (ecx)",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "005D90D5",
+       "routine": "005D90C8",
+       "insn": "mov eax, dword ptr [esi + 0x18]",
+       "note": "zone outline routine 0x5D90C8 (unit routine; esi = Self: called by the viewer routine 0x5D948C for the collection): reads FOwner for its height event",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXGroupDataViewer",
+     "not_declarable": {
+      "TXGroupDataViewer": "game class (InstanceSize $15C) not declared by this group"
+     }
+    },
+    {
+     "name": "FFollowGround",
+     "offset": 28,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): when set, the outline routine asks the owner's height event for the ground height of both vertices and adds FHeight; otherwise it uses FHeight alone",
+     "type_evidence": "Boolean: set to True by the constructor, only compared with 0",
+     "code": [
+      {
+       "va": "005D9040",
+       "routine": "005D901C",
+       "insn": "mov byte ptr [esi + 0x1c], 1",
+       "note": "Create 0x5D901C (esi = Self): FFollowGround := True",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "005D93CB",
+       "routine": "005D90C8",
+       "insn": "cmp byte ptr [esi + 0x1c], 0",
+       "note": "zone outline routine 0x5D90C8 (unit routine; esi = Self: called by the viewer routine 0x5D948C for the collection): if FFollowGround",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FRadiusFactor",
+     "offset": 32,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the outline routine multiplies each zone item's radius (+$34) by it before it scales the outline vectors",
+     "type_evidence": "Single: set to 0.5 ($3F000000) by the constructor, loaded with fld dword",
+     "code": [
+      {
+       "va": "005D9044",
+       "routine": "005D901C",
+       "insn": "mov dword ptr [esi + 0x20], 0x3f000000",
+       "note": "Create 0x5D901C (esi = Self): FRadiusFactor := 0.5",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "005D91D2",
+       "routine": "005D90C8",
+       "insn": "fld dword ptr [esi + 0x20]",
+       "note": "zone outline routine 0x5D90C8 (unit routine; esi = Self: called by the viewer routine 0x5D948C for the collection): fld FRadiusFactor",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FHeight",
+     "offset": 36,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the outline routine adds it to the ground heights when FFollowGround is set and uses it as the vertex height otherwise",
+     "type_evidence": "Single: cleared by the constructor, fadd dword / copied as the vertex coordinate",
+     "code": [
+      {
+       "va": "005D904D",
+       "routine": "005D901C",
+       "insn": "mov dword ptr [esi + 0x24], eax",
+       "note": "Create 0x5D901C (esi = Self): FHeight := 0",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "005D9406",
+       "routine": "005D90C8",
+       "insn": "fadd dword ptr [esi + 0x24]",
+       "note": "zone outline routine 0x5D90C8 (unit routine; esi = Self: called by the viewer routine 0x5D948C for the collection): fadd FHeight",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FSegmentLength",
+     "offset": 40,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the outline routine divides the length of each outline edge by it and takes the ceiling as the number of segments it draws",
+     "type_evidence": "Single: set to 1.0 ($3F800000) by the constructor, fdiv dword",
+     "code": [
+      {
+       "va": "005D9050",
+       "routine": "005D901C",
+       "insn": "mov dword ptr [esi + 0x28], 0x3f800000",
+       "note": "Create 0x5D901C (esi = Self): FSegmentLength := 1.0",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "005D934A",
+       "routine": "005D90C8",
+       "insn": "fdiv dword ptr [esi + 0x28]",
+       "note": "zone outline routine 0x5D90C8 (unit routine; esi = Self: called by the viewer routine 0x5D948C for the collection): fdiv FSegmentLength",
+       "routine_proof": "decomp/experiments/game-template-bodies-119-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "route": "sixty-second route (ANON17, wave 14): own fields from the installed constructor and the zone outline routine (descriptive role names; B2 owner as for TXGroupDataViewerCollection)"
+  },
+  {
+   "cls": "TOSWBSpriteFX",
+   "vmt": "007F8A60",
+   "unit": "OSWSpriteFX",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWObjectPostEffect",
+   "parent_instance_size": 16,
+   "instance_size": 60,
+   "fields": [
+    {
+     "name": "FManager",
+     "offset": 16,
+     "size": 4,
+     "type": "TOSWSpriteFXManager",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the manager setter 0x7F9B4C removes the effect from the old object (0x7F8E08) and adds it to the new one (0x7F8DA8), routines of TOSWSpriteFXManager",
+     "type_evidence": "TOSWSpriteFXManager: the object whose add / remove routines the setter calls",
+     "code": [
+      {
+       "va": "007F9B96",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x10], eax",
+       "note": "Create 0x7F9B74 (ebx = Self): FManager := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007F9B52",
+       "routine": "007F9B4C",
+       "insn": "mov eax, dword ptr [ebx + 0x10]",
+       "note": "manager setter 0x7F9B4C (unit routine; ebx = Self): reads FManager",
+       "routine_proof": "decomp/experiments/game-template-bodies-21-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FSprite",
+     "offset": 20,
+     "size": 4,
+     "type": "TOSWCustomSceneObject",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the constructor creates the sprite of the effect (TOSWSprite.Create 0x87579C) and stores itself in it; the loaders set the sprite options through it",
+     "type_evidence": "TOSWSprite (not declared by this group), declared as its nearest declarable ancestor TOSWCustomSceneObject (B2)",
+     "code": [
+      {
+       "va": "007F9BA9",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x14], esi",
+       "note": "Create 0x7F9B74 (ebx = Self): FSprite := TOSWSprite.Create(nil)",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA065",
+       "routine": "007F9FD0",
+       "insn": "mov eax, dword ptr [edi + 0x14]",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): UseLifeColor goes to FSprite",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TOSWSprite",
+     "not_declarable": {
+      "TOSWSprite": "game class (InstanceSize $17C) not declared by this group"
+     },
+     "type_code": [
+      {
+       "va": "007F9B9D",
+       "routine": "007F9B74",
+       "insn": "mov eax, dword ptr [0x873b88]",
+       "note": "Create 0x7F9B74 (ebx = Self): loads the TOSWSprite class reference (VMT self cell 0x873B88)",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnEndTimeFree",
+     "offset": 24,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'OnEndTimeFree' (literal 0x7FA320); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BB2",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x18], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FOnEndTimeFree",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA083",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x18], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FOnEndTimeFree := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnEndTimeHide",
+     "offset": 25,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'OnEndTimeHide' (literal 0x7FA338); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BB6",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x19], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FOnEndTimeHide",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA09B",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x19], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FOnEndTimeHide := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnEndTimeDisable",
+     "offset": 26,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'OnEndTimeDisable' (literal 0x7FA350); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BBA",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x1a], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FOnEndTimeDisable",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA0B3",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x1a], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FOnEndTimeDisable := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnEndTimeFreeOwner",
+     "offset": 27,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'OnEndTimeFreeOwner' (literal 0x7FA36C); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BBE",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x1b], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FOnEndTimeFreeOwner",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA0CB",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x1b], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FOnEndTimeFreeOwner := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnEndTimeState",
+     "offset": 28,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FABDC stores it when the attribute name is 'OnEndTimeState' (literal 0x7FAC9C); F + attribute name",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the String attribute loader; the native InitTable of the class lists a String at +$1C",
+     "code": [
+      {
+       "va": "007F9BC2",
+       "routine": "007F9B74",
+       "insn": "lea eax, [ebx + 0x1c]",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FOnEndTimeState",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FAC32",
+       "routine": "007FABDC",
+       "insn": "lea eax, [ebx + 0x1c]",
+       "note": "String attribute loader 0x7FABDC (unit routine; ebx = Self): FOnEndTimeState := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-46-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUnscale",
+     "offset": 32,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'Unscale' (literal 0x7FA490); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BCA",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x20], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FUnscale",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA249",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x20], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FUnscale := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUnrotate",
+     "offset": 33,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'Unrotate' (literal 0x7FA4A0); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BCE",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x21], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FUnrotate",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA25E",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x21], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FUnrotate := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUnposition",
+     "offset": 34,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'Unposition' (literal 0x7FA4B4); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BD2",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x22], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FUnposition",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA273",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x22], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FUnposition := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUseTLF",
+     "offset": 35,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'UseTLF' (literal 0x7FA4C8); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BD6",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x23], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FUseTLF",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA288",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x23], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FUseTLF := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FUseAnim",
+     "offset": 36,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'UseAnim' (literal 0x7FA4D8); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BDA",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x24], 0",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FUseAnim",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA29D",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x24], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FUseAnim := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimIgnoreBlend",
+     "offset": 37,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7F9FD0 stores it when the attribute name is 'AnimIgnoreBlend' (literal 0x7FA4E8); F + attribute name",
+     "type_evidence": "Boolean: a byte the constructor sets to 0 / 1 and the Boolean attribute loader sets from its Boolean value",
+     "code": [
+      {
+       "va": "007F9BDE",
+       "routine": "007F9B74",
+       "insn": "mov byte ptr [ebx + 0x25], 1",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimIgnoreBlend",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA2B2",
+       "routine": "007F9FD0",
+       "insn": "mov byte ptr [edi + 0x25], bl",
+       "note": "Boolean attribute loader 0x7F9FD0 (unit routine; edi = Self, bl = the value): FAnimIgnoreBlend := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-23-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimNameOnly",
+     "offset": 40,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FABDC stores it when the attribute name is 'AnimNameOnly' (literal 0x7FACB4); F + attribute name",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the String attribute loader; the native InitTable of the class lists a String at +$28",
+     "code": [
+      {
+       "va": "007F9BE2",
+       "routine": "007F9B74",
+       "insn": "lea eax, [ebx + 0x28]",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimNameOnly",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FAC4F",
+       "routine": "007FABDC",
+       "insn": "lea eax, [ebx + 0x28]",
+       "note": "String attribute loader 0x7FABDC (unit routine; ebx = Self): FAnimNameOnly := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-46-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimIndOnly",
+     "offset": 44,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FA4F8 stores it when the attribute name is 'AnimIndOnly' (literal 0x7FA54C); F + attribute name",
+     "type_evidence": "Integer: the constructor sets it to -1, the Integer attribute loader stores its Integer value (dword)",
+     "code": [
+      {
+       "va": "007F9BEA",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x2c], 0xffffffff",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimIndOnly",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA511",
+       "routine": "007FA4F8",
+       "insn": "mov dword ptr [ebx + 0x2c], edi",
+       "note": "Integer attribute loader 0x7FA4F8 (unit routine; ebx = Self, edi = the value): FAnimIndOnly := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimStartFrame",
+     "offset": 48,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FA4F8 stores it when the attribute name is 'AnimStartFrame' (literal 0x7FA560); F + attribute name",
+     "type_evidence": "Integer: the constructor sets it to -1, the Integer attribute loader stores its Integer value (dword)",
+     "code": [
+      {
+       "va": "007F9BF1",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x30], 0xffffffff",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimStartFrame",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA526",
+       "routine": "007FA4F8",
+       "insn": "mov dword ptr [ebx + 0x30], edi",
+       "note": "Integer attribute loader 0x7FA4F8 (unit routine; ebx = Self, edi = the value): FAnimStartFrame := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimEndFrame",
+     "offset": 52,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FA4F8 stores it when the attribute name is 'AnimEndFrame' (literal 0x7FA578); F + attribute name",
+     "type_evidence": "Integer: the constructor sets it to -1, the Integer attribute loader stores its Integer value (dword)",
+     "code": [
+      {
+       "va": "007F9BF8",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x34], 0xffffffff",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimEndFrame",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA53B",
+       "routine": "007FA4F8",
+       "insn": "mov dword ptr [ebx + 0x34], edi",
+       "note": "Integer attribute loader 0x7FA4F8 (unit routine; ebx = Self, edi = the value): FAnimEndFrame := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-36-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FAnimFadeTime",
+     "offset": 56,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the attribute loader 0x7FA588 stores it when the attribute name is 'AnimFadeTime' (literal 0x7FABCC); F + attribute name",
+     "type_evidence": "Single: the constructor sets 0.5 ($3F000000), the Single attribute loader stores its Single value; compared with fld / fcomp dword",
+     "code": [
+      {
+       "va": "007F9BFF",
+       "routine": "007F9B74",
+       "insn": "mov dword ptr [ebx + 0x38], 0x3f000000",
+       "note": "Create 0x7F9B74 (ebx = Self): initial value of FAnimFadeTime",
+       "routine_proof": "decomp/experiments/game-template-bodies-80-20261123/proof.json"
+      },
+      {
+       "va": "007FA965",
+       "routine": "007FA588",
+       "insn": "mov dword ptr [ebx + 0x38], eax",
+       "note": "Single attribute loader 0x7FA588 (unit routine; ebx = Self): FAnimFadeTime := the value",
+       "routine_proof": "decomp/experiments/game-template-bodies-59-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "route": "sixty-second route (ANON17, wave 14): own fields from the installed constructor and attribute loaders (names of the XML attributes; FManager / FSprite descriptive; B2)"
   }
  ],
  "enums": [
@@ -49901,7 +50531,7 @@
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWSound.pas": "02e26c593dacef7beda504a2b3cf5e7668f24d0c21b416f4c24899cebe77ce51",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWSoundFileObjects.pas": "e28ea2c92699907fab40dfd5ec8c27ec68174577cf1b7120d7bed01fa738c1c8",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWSpaceText.pas": "a838080fb2c25aaf3c8bba67803c44360d9daf283c66898733790abc5941a363",
-  "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWSpriteFX.pas": "2b6b6265e90133c6b8db7301c3da2eefc6bb0cfe7d52a8434cc1ea6bec5407f3",
+  "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWSpriteFX.pas": "2cc5f4f2902c10657e322334fc98024eb73ad25b671539f8c5bc472a2fb4c0b9",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWState.pas": "0307e82fa402f0e2de8908b52c91a2394a48c86eba8c43fe6d1f6b919106398c",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWTexture.pas": "62fb18beba8c638ff301f9598b95992390a040e0904a4b81f3a76ef8f9843e32",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWThorFX.pas": "167f0ef7d896421c230b4b10806d5401ec5e5b0205957be5085ac6d4d2462281",
@@ -49970,7 +50600,7 @@
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XWideTable.pas": "7954bbee8a44f2baf15fccf66c66157841d672ade14bafb5213497880b86807c",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XTileSeason.pas": "27781f91a04c6a3081745400e24688eed776ae635cdec4c4c34b3012193dead4",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XTrigger.pas": "31a55fc83cf86cf9711168e1a335a2134abe458804bac53acc38cd149b888fff",
-  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XGroupDataViewer.pas": "e54254da4de0dc81d48afc5c6e3485ff53283eab16ade2646319847ec66ef9c2",
+  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XGroupDataViewer.pas": "b52031bad6ba0ee1e10e33137c7c03059f1d9f12cd9873d89095bf4b6d52a8d1",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XMMPrimitives.pas": "72d88a4abbd6999228f1c52dce741ea196f377e6c24e0524e3b9d45ad737836e",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWCadencer.pas": "424ab51b13068853a1fd91f9e8923c34d53c3392fe38d1db0ed43ef03484affb",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWParticleFX.pas": "09f70f6d5c11b988d23f571c53b0d31331b5075e97664670fc4c50bb93068f86",

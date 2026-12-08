@@ -41,6 +41,32 @@ type
     property Sorting: TSpriteFXSorting read FSorting write FSorting;
   end;
 
+  { Sixty-second route (class-metadata-witness-62, ANON17): the sprite effect. Names of the XML attributes that its
+    attribute loaders 0x7F9FD0 / 0x7FA4F8 / 0x7FA588 / 0x7FABDC compare before they store each field; FManager and
+    FSprite are descriptive (identifier not evidenced; role from code); TOSWSprite as its nearest declarable ancestor
+    (B2). declarations.json cites the native accesses. }
+  TOSWBSpriteFX = class(TOSWObjectPostEffect)
+  private
+    FManager: TOSWSpriteFXManager;               { 10 identifier not evidenced; role from code }
+    FSprite: TOSWCustomSceneObject;              { 14 TOSWSprite; identifier not evidenced; role from code }
+    FOnEndTimeFree: Boolean;                     { 18 }
+    FOnEndTimeHide: Boolean;                     { 19 }
+    FOnEndTimeDisable: Boolean;                  { 1A }
+    FOnEndTimeFreeOwner: Boolean;                { 1B }
+    FOnEndTimeState: String;                     { 1C }
+    FUnscale: Boolean;                           { 20 }
+    FUnrotate: Boolean;                          { 21 }
+    FUnposition: Boolean;                        { 22 }
+    FUseTLF: Boolean;                            { 23 }
+    FUseAnim: Boolean;                           { 24 }
+    FAnimIgnoreBlend: Boolean;                   { 25 }
+    FAnimNameOnly: String;                       { 28 }
+    FAnimIndOnly: Integer;                       { 2C }
+    FAnimStartFrame: Integer;                    { 30 }
+    FAnimEndFrame: Integer;                      { 34 }
+    FAnimFadeTime: Single;                       { 38 }
+  end;
+
 implementation
 
 procedure TOSWSpriteFXManager.dep_007F8E50(Value: TOSWCadencer); begin end;
