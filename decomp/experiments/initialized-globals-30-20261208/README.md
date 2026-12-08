@@ -34,3 +34,8 @@ settings hash; verify recompiles fresh):
 Claim 7b32ac00 (0x8F6FD0..0x8F6FD4). Install: `verify.py --install --inventory INV`, then `verify.py --inventory INV`,
 pm check, register `.local/wave13/POOL17/registration-ig30.py.txt`. Follow-up: its HIGHLOW word (next RELOC round).
 Pending: source-edit/runtime stages; full-EXE checkpoint (integrator).
+
+verify.py (batch 30 change): the replay with the full guarded inventory may lack only `pchar` bindings of cells that
+this batch does not select (a `pchar` binding requires that no owner covers the literal, which recorded owners
+cannot express; lpszClassName 0x8F6FF0 is owned by batch 27 and its literal by compiled-literal-pools-11 now); every
+other binding, every recorded placement and the paired objects must be identical, as before.

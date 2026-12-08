@@ -64,7 +64,14 @@ def witness(manifest, workers, inventory=None):
         physical.require(set(recorded.rows) <= set(full.rows), 'Recorded owner not in the guarded inventory')
         physical.require(set(recorded.code.items()) <= set(full.code.items()), 'Recorded thunk body not in the guarded inventory')
         again, place2 = plan.replay(native, installed, pairings, images, full, nrel)
-        physical.require(place2.cells == place.cells and place2.via == place.via
+        # batch 30: a `pchar` binding requires that no owner covers the literal, which the recorded owners (kept
+        # only for positive bindings) cannot express; with the full inventory such a binding of an unselected cell
+        # (here lpszClassName, owned by batch 27, literal owned by compiled-literal-pools-11) is refused. Only such
+        # bindings may be missing from the full-inventory replay; every other binding must be identical.
+        missing = [k for k in place.via if k not in place2.via]
+        physical.require(all(place.via[k][0] == 'pchar' and k not in placements for k in missing),
+                         'Bindings differ with the full inventory owners: ' + ', '.join(missing))
+        physical.require(all(place2.via[k] == place.via.get(k) and place2.cells[k] == place.cells.get(k) for k in place2.via)
                          and sorted(again) == sorted(records), 'Bindings differ with the full inventory owners')
     physical.require(sorted('%08x' % c for c in records) == sorted(pairings), 'Pairings not reproduced')
     for key, entry in placements.items():
