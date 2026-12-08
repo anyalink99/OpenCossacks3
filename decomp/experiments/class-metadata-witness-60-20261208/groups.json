@@ -30,6 +30,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWFireFX.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWFountainFX.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometry.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometryBB.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGraph.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGraphicsFormats.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGui.pas",
@@ -60,6 +61,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XAnimation.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBaseActor.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBrush.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XButton.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XCameraTrack.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XCastleCollection.pas",
@@ -95,6 +97,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XLightSourceManager.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XLocaleTable.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMMPrimitives.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XManager.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMapCover.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMapGenerator.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMaterialLibraryContainer.pas",
@@ -121,6 +124,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStateMachine.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStateMachineLibrary.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStretchBrush.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrain.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrainData.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrainDataLite.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTile.pas",
@@ -173,6 +177,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWFireFX.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWFountainFX.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometry.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometryBB.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGraph.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGraphicsFormats.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGui.pas",
@@ -203,6 +208,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XAnimation.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBaseActor.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBehaviours.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBrush.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XButton.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XCameraTrack.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XCastleCollection.pas",
@@ -238,6 +244,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XLightSourceManager.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XLocaleTable.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMMPrimitives.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XManager.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMapCover.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMapGenerator.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMaterialLibraryContainer.pas",
@@ -264,6 +271,7 @@
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStateMachine.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStateMachineLibrary.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStretchBrush.pas",
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrain.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrainData.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrainDataLite.pas",
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTile.pas",
@@ -360,6 +368,10 @@
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometry.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/OSWGeometryBB.pas": {
      "kind": "declared",
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
@@ -480,6 +492,10 @@
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBehaviours.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XBrush.pas": {
      "kind": "declared",
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
@@ -623,6 +639,10 @@
      "kind": "declared",
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XManager.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
+    },
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XMapCover.pas": {
      "kind": "declared",
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
@@ -724,6 +744,10 @@
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
     "decomp/experiments/class-metadata-witness-60-20261208/declarations/XStretchBrush.pas": {
+     "kind": "declared",
+     "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
+    },
+    "decomp/experiments/class-metadata-witness-60-20261208/declarations/XTerrain.pas": {
      "kind": "declared",
      "pin": "decomp/experiments/class-metadata-witness-60-20261208/declarations.json"
     },
