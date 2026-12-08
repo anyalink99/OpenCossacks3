@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "meaning": "For every absorbing layer (tools/recovery_source_absorption.py FIELD source_absorption), the number of source revisions recorded (decomp/recovered/source-revisions.json followed by source-revisions-2.json) before the commit that declared the absorption: revisions[:recorded_revisions_before] are older than the absorption, revisions[recorded_revisions_before:] newer. Checked against Git by check_chronology.py (every older revision commit is an ancestor of the absorption commit, no newer one is).",
+ "absorptions": [
+  {"layer": "game-template-bodies-353-20261123", "commit": "43e494c3eb9839848a5736982f43a13229bcb126", "recorded_revisions_before": 35},
+  {"layer": "game-template-bodies-354-20261123", "commit": "c93ceaebac39b7533ce025cf55e1d7a2fc384345", "recorded_revisions_before": 35},
+  {"layer": "game-template-bodies-355-20261123", "commit": "cc9d4190300ca7262a3c43f170e74a83c90ecd7d", "recorded_revisions_before": 35}
+ ]
+}
