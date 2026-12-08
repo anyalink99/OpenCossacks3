@@ -1,0 +1,176 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXManager.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "323201ea8b4a2f1d7c625bffcc6f3d3dec39d1c19d1c31ba5cbe4ab7956a1215",
+      "file_offset": 3389160,
+      "indexed_bytes": 0,
+      "instructions": 22,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ca9313d6797fb193fe6348076d5c035d9e90aec098ecd4e28347553f966f5a7d",
+        "compiled_va": 4268564,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          2,
+          2,
+          6,
+          2,
+          2,
+          3,
+          6,
+          5,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "323201ea8b4a2f1d7c625bffcc6f3d3dec39d1c19d1c31ba5cbe4ab7956a1215",
+        "native_va": 7586536,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4206836,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6586ccff",
+            "native_target": 4213076,
+            "offset": 3,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267940,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a91e1600",
+            "native_target": 9036212,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206132,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4d82ccff",
+            "native_target": 4212068,
+            "offset": 43,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268622,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 7586594,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206812,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1a86ccff",
+            "native_target": 4213052,
+            "offset": 54,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 61
+      },
+      "map_symbol": "XManager.TXEditManager.Destroy",
+      "name": "Destroy",
+      "size": 61,
+      "unit": "XManager",
+      "va": 7586536
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51.json",
+    "sha256": "8a9daf9e1be7724402112c77d1c3cac816cbb79c5cc5df0792ed9dee52ea1f51"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XManager-20261208",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXManager.dll",
+  "source_directory": "pascal-game-template-bodies-XManager-20261208",
+  "source_revision": {
+    "retires": [
+      {
+        "module": "game-template-bodies-94-20261123",
+        "va": 7586536
+      }
+    ],
+    "schema": 1
+  },
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/GameTemplateBodiesXManager.dpr",
+      "sha256": "c980fd1b8b19cf25ba6df7affde613a23dc18b5ebeb3dad9d34924cfb9a14d4e"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/OSWApplicationFileIO.pas",
+      "sha256": "a4edabbac5e2677fd04f4afbf9ab7b85398188d4b9efaa33ebc70d692b7499a4"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/OSWGeometryBB.pas",
+      "sha256": "4242c2effe788d7cff85bf959822ac8881d324ff01c1d763f23c6df1195254b2"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/OSWPersistentClasses.pas",
+      "sha256": "37c046556939c8398c0308a1ba7bd5abb14f00a7d5c34a00d396a5990aec19da"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/OSWVectorTypes.pas",
+      "sha256": "8caf974a177fbf9a8642cd2cddad4319b0ad389b0f3fbbd570b2ce5f1d2460dc"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/XBrush.pas",
+      "sha256": "f9bb70aefd737690f41c8f20d5c9e4131b0155282649a9a0027cd7fded5a5869"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/XManager.pas",
+      "sha256": "2ed4ca43de7c06767107f82044de89135632434a5b8e4ef65a09bd3384b699a7"
+    },
+    {
+      "path": "pascal-game-template-bodies-XManager-20261208/XTerrain.pas",
+      "sha256": "afbd4b7f616054b9ccf4e7246455e470cb01e9cadbc29fc8713d754e3d824313"
+    }
+  ]
+}
