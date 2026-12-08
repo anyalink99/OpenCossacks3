@@ -1,6 +1,15 @@
 """Sixty-fifth route (class-metadata-witness-65-20261208): a versioned copy of the sixty-fourth route (class-metadata-witness-64-20261208),
 chunk prefix class_metadata_witness_65a/, measurement variables CW65_*. Every gate, rule and test of the sixty-fourth route is
-kept unchanged; the sixty-fifth route (ANON17, wave 14) adds declarations only.
+kept; the sixty-fifth route (ANON17, wave 14) adds declarations and two COORDINATOR rule extensions (2026-12-08):
+* Q-ANON17-W65-1, LIBRARY BLOCK ALIGNMENT: `block_align` may name a library ancestor (`library_unit`) that is in the
+  native parent chain and not declared by the group; its InstanceSize and a descendant's block start come from a
+  probe compile of the pinned library with the witness compiler (witness.library_block: `TProbe = class(<Unit>.
+  <Ancestor>) Probe: Byte; end;`). The compiled InstanceSize must equal the native ancestor's, and the block start
+  must equal the parent InstanceSize rounded up to 8 (parent InstanceSize not a multiple of 8).
+* Q-ANON17-W64-1, NAMED DYNAMIC ARRAYS: an InitTable field with `named_dynarray` is typed with a named tkDynArray of
+  the class's unit (evidence.named_dynarray_field: native name = field type, unmanaged element, DynUnitName = unit, the
+  unit declares `T = array of E` once and E as a record); the witness TypeInfo must equal the native one byte for
+  byte (evidence.named_dynarray_equal in discover.compare).
 
 Sixty-fourth route (class-metadata-witness-64-20261208): a versioned copy of the sixty-third route (class-metadata-witness-63-20261208),
 chunk prefix class_metadata_witness_64a/, measurement variables CW64_*. Every gate, rule and test of the sixty-third route is
@@ -1311,6 +1320,69 @@ def _plain62(c):
 
 
 refuses('62: a scalar indexed access cited as a plain code item', mutated('TXLightShader', _plain62))
+
+
+# ---- sixty-fifth route (ANON17): Q-ANON17-W65-1 library block alignment, Q-ANON17-W64-1 named dynamic arrays ----
+results.append(('65: TXProgressControl block start $40 from the library probe TThread',
+                W.library_block('Classes', 'TThread') == (0x3C, 0x40), ''))
+refuses('65: block_align naming a library class outside the parent chain (TList)',
+        mutated('TXProgressControl', lambda c: c['block_align'].update(ancestor='TList')))
+refuses('65: block_align naming a wrong library unit (SysUtils.TThread)',
+        mutated('TXProgressControl', lambda c: c['block_align'].update(library_unit='SysUtils')))
+refuses('65: block_align naming a library class of the chain whose block differs (System.TObject)',
+        mutated('TXProgressControl', lambda c: c['block_align'].update(ancestor='TObject', library_unit='System')))
+
+
+class _Patched:
+    """The native image with some bytes replaced (named dynamic array TypeInfo mutations)."""
+    def __init__(self, base, patches):
+        self.base, self.patches = base, patches
+
+    def raw(self, a, n):
+        return bytes(self.patches.get(a + i, b) for i, b in enumerate(self.base.raw(a, n)))
+
+    def u8(self, a):
+        return self.raw(a, 1)[0]
+
+    def u32(self, a):
+        return struct.unpack('<I', self.raw(a, 4))[0]
+
+
+_c65 = next(c for c in decl['classes'] if c['cls'] == 'TOSWCustomBitmapFont')
+_f65 = next(f for f in _c65['fields'] if f['name'] == 'FCharInfos')
+_cell65 = next(native.u32(a) for a, _, r in native.record(native.u32(int(_c65['vmt'], 16) - 64))
+               if r.startswith('field_type#') and native.u32(a + 4) == 0x40)
+_nd65 = E.named_dynarray(native, _cell65)
+_p65 = _nd65['ti'] + 2 + len(_nd65['name'])  # elSize, elType, varType, elType2
+
+
+def _no65(c=None, f=None, image=None):
+    def run():
+        why = E.named_dynarray_field(read, image or native, decl, c or _c65, f or _f65, _cell65)
+        if why:
+            raise ValueError(why)
+    return run
+
+
+def _ne65(patches):
+    def run():
+        why = E.named_dynarray_equal(native, _cell65, _Patched(native, patches), _cell65)
+        if why:
+            raise ValueError(why)
+    return run
+
+
+results.append(('65: FCharInfos (TOSWCharInfoArray) static and byte-equal TypeInfo accepted',
+                E.named_dynarray_field(read, native, decl, _c65, _f65, _cell65) is None
+                and E.named_dynarray_equal(native, _cell65, native, _cell65) is None, ''))
+refuses('65: a named dynamic array field with a wrong type name', _no65(f=dict(_f65, type='TOSWCharInfoList')))
+refuses('65: a named dynamic array declared in another unit (DynUnitName differs)', _no65(c=dict(_c65, unit='OSWGui')))
+refuses('65: a named dynamic array whose element is managed (elType2 set)',
+        _no65(image=_Patched(native, {_p65 + 12: 0x44})))
+refuses('65: a witness TypeInfo with a wrong element size ($28)', _ne65({_p65: 0x28}))
+refuses('65: a witness TypeInfo with a managed element (elType set)', _ne65({_p65 + 4: 0x44}))
+refuses('65: a witness TypeInfo with a wrong unit name', _ne65({_p65 + 17: ord('X')}))
+
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))

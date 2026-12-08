@@ -1,6 +1,15 @@
 """Sixty-fifth route (class-metadata-witness-65-20261208): a versioned copy of the sixty-fourth route (class-metadata-witness-64-20261208),
 chunk prefix class_metadata_witness_65a/, measurement variables CW65_*. Every gate, rule and test of the sixty-fourth route is
-kept unchanged; the sixty-fifth route (ANON17, wave 14) adds declarations only.
+kept; the sixty-fifth route (ANON17, wave 14) adds declarations and two COORDINATOR rule extensions (2026-12-08):
+* Q-ANON17-W65-1, LIBRARY BLOCK ALIGNMENT: `block_align` may name a library ancestor (`library_unit`) that is in the
+  native parent chain and not declared by the group; its InstanceSize and a descendant's block start come from a
+  probe compile of the pinned library with the witness compiler (witness.library_block: `TProbe = class(<Unit>.
+  <Ancestor>) Probe: Byte; end;`). The compiled InstanceSize must equal the native ancestor's, and the block start
+  must equal the parent InstanceSize rounded up to 8 (parent InstanceSize not a multiple of 8).
+* Q-ANON17-W64-1, NAMED DYNAMIC ARRAYS: an InitTable field with `named_dynarray` is typed with a named tkDynArray of
+  the class's unit (evidence.named_dynarray_field: native name = field type, unmanaged element, DynUnitName = unit, the
+  unit declares `T = array of E` once and E as a record); the witness TypeInfo must equal the native one byte for
+  byte (evidence.named_dynarray_equal in discover.compare).
 
 Sixty-fourth route (class-metadata-witness-64-20261208): a versioned copy of the sixty-third route (class-metadata-witness-63-20261208),
 chunk prefix class_metadata_witness_64a/, measurement variables CW64_*. Every gate, rule and test of the sixty-third route is
@@ -617,10 +626,8 @@ def compare(native, by_chain, nunits, image, group, unnatural, kinds, bodies=Non
                         add(na, 4, 'init.' + r, ok, binding)
                     elif r.startswith('field_type') and E.named_dynarray(native, native.u32(na)) is not None:
                         # sixty-fifth route (Q-ANON17-W64-1): a named dynamic array, TypeInfo equal byte for byte
-                        nn, wn = E.named_dynarray(native, native.u32(na)), E.named_dynarray(image, image.u32(wa))
-                        ok = na in native.reloc and wn is not None and nn['length'] == wn['length'] \
-                            and native.raw(nn['ti'], nn['length']) == image.raw(wn['ti'], wn['length']) \
-                            and not nn['el_type'] and not nn['el_type2'] \
+                        nn = E.named_dynarray(native, native.u32(na))
+                        ok = na in native.reloc and E.named_dynarray_equal(native, native.u32(na), image, image.u32(wa)) is None \
                             and native.typeinfo_cells_cache.get((17, nn['name']), []) == [nn['ti']]
                         add(na, 4, 'init.' + r, ok, dict(target=native.u32(na), item='TypeInfo cell of ' + nn['name']))
                     elif r.startswith('field_type'):
