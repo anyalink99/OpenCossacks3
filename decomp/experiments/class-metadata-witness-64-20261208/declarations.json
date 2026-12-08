@@ -51920,16 +51920,6 @@
    "instance_size": 392,
    "fields": [
     {
-     "name": "FUnknown17C",
-     "offset": 380,
-     "size": 4,
-     "type": "Integer",
-     "evidence": "filler",
-     "comment": "no access in any build; type not evidenced; owner decision 2026-12-07",
-     "name_evidence": "FUnknown<OFFSET> (owner decision 2026-12-07 (a))",
-     "type_evidence": "the simplest unmanaged field of the 4-byte span +$17C..+$17F between the parent InstanceSize $17C and FXTiles; no access in the constructor 0x5A59FC, the setters or the render routine 0x5A5AA0"
-    },
-    {
      "name": "FXTiles",
      "offset": 384,
      "size": 4,
@@ -51970,7 +51960,12 @@
      "proof": "decomp/experiments/game-template-bodies-87-20261123/proof.json"
     }
    ],
-   "route": "sixty-fourth route (ANON17, wave 14): own fields from RTTI (published field accessors)"
+   "route": "sixty-fourth route (ANON17, wave 14): own fields from RTTI (published field accessors)",
+   "block_align": {
+    "align": 8,
+    "ancestor": "TOSWSprite",
+    "note": "own field block starts at the parent InstanceSize $17C rounded up to 8, the largest field alignment of the ancestors (TOSWSprite.FOnEndTimeReached, a method pointer, align 8); measured by the witness compile (an Integer at $17C gives InstanceSize $18C, native $188)"
+   }
   }
  ],
  "enums": [
@@ -52412,7 +52407,7 @@
   "decomp/experiments/class-metadata-witness-64-20261208/declarations/XSedimentInterface.pas": "36eba7c21a9698ef2ed0c6e157a6ee7dc96f60c9b9da32ad4093089eceba40dc",
   "decomp/experiments/class-metadata-witness-64-20261208/declarations/frmAIXEditor.pas": "b938fc029000aef1ace6a0aae9d7faafad2080a0ccadc0fdf7044d7b72e7fd2f",
   "decomp/experiments/class-metadata-witness-64-20261208/declarations/XMeshObjectsLibrary.pas": "aa082cee6e943fa0aa9fd26b6105a49b76c6bf96d5173209683daeb89249cb87",
-  "decomp/experiments/class-metadata-witness-64-20261208/declarations/OSWHUDObjects.pas": "d2295f9dc1ebc40c2c846dc259f1a2c8c3a0a4d139f439eeb19ebd84bd40fc1e"
+  "decomp/experiments/class-metadata-witness-64-20261208/declarations/OSWHUDObjects.pas": "4d1042bb8fde34c82c23db497630a1cb1ad6f2750e775ba64055a226164b8f8d"
  },
  "amended": [
   "TOSWBaseSceneObject",
