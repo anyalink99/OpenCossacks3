@@ -1,0 +1,5 @@
+# Source revision v2 of dsCompiler-20261202: descriptive role names (wave 14 CLS18)
+
+No byte credit. the accepted row 0x52F200 (101 B) of the published revision layer [game-template-bodies-dsCompiler-20261202](../game-template-bodies-dsCompiler-20261202/README.md) move unchanged into this layer (the v1 layer is fully retired, source revision v3, owner decision Q-ANONI3). The sources are v1's with one change: the placeholder-shaped field names F4/F8/FC/F10 of TDSCompileLoopInfo, TDSCompileProgInfo, TDSCompilerFuncCall and TDSVarsList (and the item member C) get descriptive role names (coordinator decision 2026-12-08: "identifier not evidenced; role from code"; each new name carries that comment and the code that shows its role). No layout, type, declaration order or statement changes; the compiled bytes are those of v1. The builder and verify.py are v1's with the names changed.
+
+Purpose: the class witness routes refuse placeholder-shaped member names (natural()); with role names the layer's complete layouts can serve as accepted-layer witnesses (L1). Names are listed for the post-100% naturalness audit. Behavior and source-edit tests: pending.
