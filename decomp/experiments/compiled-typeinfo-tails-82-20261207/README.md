@@ -26,3 +26,5 @@ Discovery (wave 14 ANON17, clone C:/Temp/w14-ANON17 with the OSWObjects revision
 16 fields, 72 B (0x877EF0..0x877F37), no mismatch; tests 10/10.
 
 Full EXE checkpoint, source-edit and runtime stages are pending.
+
+Integration note (wave 14 INTEG15, pack 7): the XManager source revision was frozen before this batch was installed, so batch 83's six TXBrush/TXEvent tails became selectable here too; excluded-reservations.json adds batch 83's claimed ranges (the batch-81 convention), and the rediscovered targets must still equal this batch's queued range 0x877EF0..0x877F38.
