@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    compiled_typeinfo_vmt_interfaces_2_20261207 = 'compiled-typeinfo-vmt-interfaces-2-20261207'
+    if any(r['source'].startswith('compiled_typeinfo_vmt_interfaces_2_31/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(compiled_typeinfo_vmt_interfaces_2_20261207, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed compiled VMT interface batch 2 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield compiled_typeinfo_vmt_interfaces_2_20261207, adapter
+        return
     relocation_block_layout_15_20261208 = 'relocation-block-layout-15-20261208'
     if any(r['source'].startswith('relocation_block_layout_32n/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(relocation_block_layout_15_20261208, read)
