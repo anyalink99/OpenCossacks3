@@ -2,7 +2,8 @@
 (class-metadata-witness-43-20261207), chunk prefix class_metadata_witness_52a/, measurement variables CW52_*. Every
 gate, rule and test is kept; the route adds declarations and the field evidence kind 'filler' of CORE14's
 thirty-sixth route (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer /
-Word / Byte).
+Word / Byte), and excludes from the IDR method prefixes of a class the names of inherited
+virtual methods (idr_own_prefixes52, COORDINATOR 2026-12-08).
 
 Forty-third route (class-metadata-witness-43-20261207): a versioned copy of the route class-metadata-witness-42-20261207,
 chunk prefix class_metadata_witness_43a/, measurement variables CW43_*. Every gate, rule and test of the earlier route is

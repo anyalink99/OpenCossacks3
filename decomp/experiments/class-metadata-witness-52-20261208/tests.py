@@ -2,7 +2,8 @@
 (class-metadata-witness-43-20261207), chunk prefix class_metadata_witness_52a/, measurement variables CW52_*. Every
 gate, rule and test is kept; the route adds declarations and the field evidence kind 'filler' of CORE14's
 thirty-sixth route (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer /
-Word / Byte).
+Word / Byte), and excludes from the IDR method prefixes of a class the names of inherited
+virtual methods (idr_own_prefixes52, COORDINATOR 2026-12-08).
 
 Forty-third route (class-metadata-witness-43-20261207): a versioned copy of the route class-metadata-witness-42-20261207,
 chunk prefix class_metadata_witness_43a/, measurement variables CW43_*. Every gate, rule and test of the earlier route is
@@ -1075,6 +1076,32 @@ refuses('51: a filler that is not the simplest field (Word on an aligned dword)'
         _filler51('TX64_Commands', 'FCommands', typ='Word', size=2))
 refuses('51: a filler with another name', _filler51('TX64_Commands', 'FCommands', name='FCommandList'))
 refuses('51: a filler without the owner comment', _filler51('TX64_Commands', 'FCommands', comment='unused'))
+# fifty-second route (CLS19; COORDINATOR 2026-12-08): IDR prefixes of inherited virtual methods do not count
+_m52 = {c['name']: c for c in meta['classes'] if native.u32(c['vmt'] - 76) == c['vmt']}
+results.append(('52: TDSPasTokenizer has no own IDR prefix (0x517364 = inherited slot 2 of TDSTokenizer)',
+                E.idr_own_prefixes52(meta, idr, _m52['TDSPasTokenizer']) == set(), ''))
+results.append(('52: the forty-third route rule kept that prefix (dsCommon)', 'dsCommon.TDSPasTokenizer.Create_00517364' in idr, ''))
+results.append(('52: a prefix at a non-inherited own address is kept (synthetic own override 0x5190F0)',
+                E.idr_own_prefixes52(meta, ' 0001:001180F0 dsCommon.TDSPasTokenizer.Make_005190F0\n',
+                                     _m52['TDSPasTokenizer']) == {'dsCommon'}, ''))
+results.append(('52: a prefix whose suffix is another address is kept',
+                E.idr_own_prefixes52(meta, ' 0001:00116364 dsCommon.TDSPasTokenizer.Create_00517368\n',
+                                     _m52['TDSPasTokenizer']) == {'dsCommon'}, ''))
+results.append(('52: an inherited address under another class name does not clear this class (TDSTokenizer keeps it)',
+                E.idr_own_prefixes52(meta, ' 0001:00116364 dsCommon.TDSTokenizer.Create_00517364\n',
+                                     _m52['TDSTokenizer']) == {'dsCommon'}, ''))
+
+
+def _unit52(cls, unit, ue):
+    def change(c):
+        c['unit'], c['unit_evidence'] = unit, ue
+    return mutated(cls, change)
+
+
+refuses('52: TDSPasTokenizer in dsCommon by PACKAGEINFO (no T+unit match)', _unit52('TDSPasTokenizer', 'dsCommon', E.PACKAGE))
+refuses('52: TDSPasTokenizer by IDR method prefix dsCommon in this route', _unit52('TDSPasTokenizer', 'dsCommon',
+                                                                                    'IDR method prefix'))
+refuses('52: TDSPasToken in another unit than its PACKAGE mate', _unit52('TDSPasToken', 'dsCommon', E.PACKAGE_SEGMENT))
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))

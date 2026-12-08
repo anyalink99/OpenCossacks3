@@ -9,7 +9,26 @@ Generators live in `.local/wave13/CLS19/tools`:
 * `mkdecl52.py` and `lib52.py`: the declarations.
 * `pins52.py`: the pins.
 
-Every gate, rule and test of the forty-third route is kept. The route adds no new rule.
+Every gate, rule and test of the forty-third route is kept. The route adds one strict rule.
+
+## IDR prefixes of inherited virtual methods (COORDINATOR 2026-12-08)
+
+This is an extension of the twentieth route: PACKAGEINFO and segment-layout evidence outrank IDR prefixes.
+
+* `idr_own_prefixes52` replaces the prefix set in `_no_other_unit`.
+* An IDR name `Unit.<class>.Name_XXXXXXXX`, at its own address, does not count as a method prefix of the class when two
+  conditions hold:
+  * the address fills the same VMT slot of the class and of a proper ancestor;
+  * so the body is the ancestor's, and IDR named it after a descendant.
+* Every other prefix is kept.
+* Tests (`tests52.py.txt`):
+  * TDSPasTokenizer is cleared.
+  * A synthetic own override is kept.
+  * Another suffix address is kept.
+  * The ancestor's own name is kept.
+  * PACKAGE refuses dsCommon.
+  * The IDR prefix dsCommon is refused in this route.
+  * A PACKAGE_SEGMENT mate in another unit is refused.
 
 ## Declarations
 
@@ -31,6 +50,21 @@ Every gate, rule and test of the forty-third route is kept. The route adds no ne
   * The fields are `FAlignment` (the member alignment selector, Byte), `FIncludeFlags` and `FExcludeFlags` (flags ORed
     into / masked out of each member variable's flags, Integer by decision A width typing).
 * **dsTypeString** (PACKAGEINFO unit of the class name): TDSTypeString, with no own fields.
+* **dsPasTokenizer** (PACKAGEINFO unit of the class name): TDSPasTokenizer, with the fiftieth route's fields, now typed
+  TDSPasToken. Its segment mate TDSPasToken (PACKAGE_SEGMENT) is also declared here. `FKeyword` (+20, Byte) holds the
+  keyword code: the scanner 0x51881C stores it with kind 6, 0x519134 compares it, and 0x518804 / 0x518810 clear / copy it.
+  * Evidence:
+    * PACKAGEINFO lists dsCommon (#245) and dsPasTokenizer (#256) as distinct units.
+    * Segment `_Unit177` holds both VMTs and their own methods, apart from the dsCommon segment (the RTTI unit of
+      TDSList).
+    * The only IDR name `dsCommon.TDSPasTokenizer.Create_00517364` is TDSTokenizer's inherited virtual constructor
+      (slot 2).
+  * **Supersession (COORDINATOR 2026-12-08):** this replaces the fiftieth route's placement of TDSPasTokenizer in
+    dsCommon (unit evidence "IDR method prefix", an IDR misattribution).
+    * The fiftieth route's frozen files and its credit stay untouched.
+    * This route never compiles that declaration: its dsCommon.pas is the forty-third route's copy, which does not
+      declare TDSPasTokenizer (`mkdecl52.py` asserts it).
+    * The duplicate is on the post-100% naturalness-audit list.
 * **Amendments:**
   * TDSCompileLoopInfo.FContinueLabel / FBreakLabel change from TDSBaseObject (B2) to TDSLabel, since the class is now
     declared.
@@ -42,8 +76,6 @@ Every gate, rule and test of the forty-third route is kept. The route adds no ne
   a dword plus a word. That needs a record-layout evidence form (thirty-seventh / thirty-eighth route lineage).
 * **TDSProgram.** The spans +60, +78 and +7C are blocked by unattributed accesses. The Q-DATAFLOW-1 measurement settles
   0 of 23 spans; see `.local/wave13/CLS19/measure*.out`.
-* **TDSPasToken.** The unit evidence conflicts: its segment mate TDSPasTokenizer has the PACKAGEINFO name
-  dsPasTokenizer, but the installed fiftieth route places it in dsCommon.
 * **TDSWatcher.** No build has TypeInfo for it: not the DRM-free or Steam builds, GOG 5965, the oldest Steam depot,
   Real Warfare, XIII Century or Eador.
 

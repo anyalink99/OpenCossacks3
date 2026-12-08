@@ -2,7 +2,8 @@
 (class-metadata-witness-43-20261207), chunk prefix class_metadata_witness_52a/, measurement variables CW52_*. Every
 gate, rule and test is kept; the route adds declarations and the field evidence kind 'filler' of CORE14's
 thirty-sixth route (OWNER DECISION 2026-12-07: a never-accessed span declared with FUnknown<OFFSET> Integer /
-Word / Byte).
+Word / Byte), and excludes from the IDR method prefixes of a class the names of inherited
+virtual methods (idr_own_prefixes52, COORDINATOR 2026-12-08).
 
 Forty-third route (class-metadata-witness-43-20261207): a versioned copy of the route class-metadata-witness-42-20261207,
 chunk prefix class_metadata_witness_43a/, measurement variables CW43_*. Every gate, rule and test of the earlier route is
@@ -1273,6 +1274,28 @@ def sibling_record(cite, path_root=None):
     return ss(ti + 1), unit, vmt, u32(vmt - 40), pname
 
 
+def idr_own_prefixes52(meta, idr_text, c):
+    """Fifty-second route (CLS19; COORDINATOR 2026-12-08: PACKAGEINFO / segment-layout evidence outranks IDR prefixes,
+    an extension of the twentieth route, strict): the IDR method prefixes `Unit.<class>.Name_XXXXXXXX` of the game class
+    c, except a name at exactly its own address XXXXXXXX that is an INHERITED virtual method: the same address fills
+    the same slot of c's VMT and of a proper ancestor's VMT (metadata virtual_methods), so the body belongs to the
+    ancestor and IDR named it after a descendant (TDSPasTokenizer: 0x517364 is slot 2 of TDSTokenizer). Every other
+    prefix is kept."""
+    byvmt = {x['vmt']: x for x in meta['classes']}
+    ancestors, p = set(), c['parent']
+    while p in byvmt:
+        ancestors |= {(s['slot'], s['address']) for s in byvmt[p]['virtual_methods']}
+        p = byvmt[p]['parent']
+    inherited = {a for k, a in {(s['slot'], s['address']) for s in c['virtual_methods']} & ancestors}
+    out = set()
+    for off, unit, cls, va in re.findall(r'^\s*0001:([0-9A-Fa-f]+)\s+(\w+)\.(\w+)\.\w+_([0-9A-Fa-f]{8})\s*$', idr_text,
+                                         re.M):
+        a = int(off, 16) + 0x401000
+        if cls == c['name'] and not (a == int(va, 16) and a in inherited):
+            out.add(unit)
+    return out
+
+
 def _no_other_unit(native, meta, idr_text, c, v):
     """The class has none of the earlier unit evidence: no metadata (RTTI) unit, vmtTypeInfo nil, no detached class
     TypeInfo, no Q-META12-1 segment TypeInfo unit; its VMT is placed (B1) in an unnamed segment `_UnitNNN` and every
@@ -1284,8 +1307,7 @@ def _no_other_unit(native, meta, idr_text, c, v):
     seg = _placed(syms, [a for a, _ in syms], v - 76)
     if not seg or not re.match(r'_Unit\d+$', seg):
         return None
-    prefixes = {u for u, cl in re.findall(r'^\s*0001:[0-9A-Fa-f]+\s+(\w+)\.(\w+)\.\w+_[0-9A-Fa-f]{8}\s*$', idr_text, re.M)
-                if cl == c['name']}
+    prefixes = idr_own_prefixes52(meta, idr_text, c)  # fifty-second route (CLS19): inherited slots excluded
     return seg if prefixes <= {seg} else None
 
 
