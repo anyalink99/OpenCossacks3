@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-62-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters. Sixty-first route (ANON17), batch b: XTrigger.TXTriggerEvent (GLScene TTimeEvent fork) with TXTriggerEventType / TXTriggerEventMode. Sixty-first route (ANON17), batch c: XSedimentInterface.TXParticleItem with TXBillboardType. Sixty-first route (ANON17), batch d: OSWMovement.TOSWMovementPath (GLScene TGLMovementPath fork) with OSWObjects.TLineSplineMode. Sixty-second route (ANON17), batch a: XLightShader.TXLightShader with TXShaderType / TXShaderTarget (scalar indexed element form).",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-62-20261208): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Sixty-first route (ANON17), batch a: XLightShader.TXDynamicUniform, TXDynamicUniforms, TXShaderUniform, TXCustomShader (detached PropInfo fields), TXCustomShaderEnv, with TXShaderRegister / TXShaderRegisters. Sixty-first route (ANON17), batch b: XTrigger.TXTriggerEvent (GLScene TTimeEvent fork) with TXTriggerEventType / TXTriggerEventMode. Sixty-first route (ANON17), batch c: XSedimentInterface.TXParticleItem with TXBillboardType. Sixty-first route (ANON17), batch d: OSWMovement.TOSWMovementPath (GLScene TGLMovementPath fork) with OSWObjects.TLineSplineMode. Sixty-second route (ANON17), batch a: XLightShader.TXLightShader with TXShaderType / TXShaderTarget (scalar indexed element form). Sixty-second route (ANON17), batch b: XQueryMachine.TXExecutedEvent, TXQueryMachine (amends TXQueries.FOwner). Sixty-second route (ANON17), batch c: frmAIXEditor.TAIXEditorState (new declaration unit).",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -24680,10 +24680,10 @@
      "name": "FOwner",
      "offset": 8,
      "size": 4,
-     "type": "TOSWUpdateAbleComponent",
+     "type": "TXQueryMachine",
      "evidence": "code",
      "name_evidence": "descriptive: the owner object - the installed constructor TXQueries.Create stores its register argument (ecx); TXQueryMachine.Create (0x5E2924) creates three TXQueries objects (0x5E2997, 0x5E29A8, 0x5E29E0) with ecx = its own Self (ebx) and stores them in its fields +$4C, +$54, +$64",
-     "type_evidence": "TXQueryMachine (the caller passes its own Self), declared as its nearest declarable ancestor TOSWUpdateAbleComponent (B2)",
+     "type_evidence": "TXQueryMachine (the caller passes its own Self), declared as its nearest declarable ancestor TOSWUpdateAbleComponent (B2); TXQueryMachine: its native class, declared by the sixty-second route (ANON17, wave 14) (before: its nearest declarable ancestor TOSWUpdateAbleComponent, B2)",
      "code": [
       {
        "va": "005E2568",
@@ -24692,12 +24692,7 @@
        "note": "Create: FOwner := AOwner (the ecx argument)",
        "routine_proof": "decomp/experiments/game-template-bodies-19-20261123/proof.json"
       }
-     ],
-     "type_rule": "nearest declarable ancestor",
-     "native_type": "TXQueryMachine",
-     "not_declarable": {
-      "TXQueryMachine": "game class (InstanceSize $A0) not declared by this group"
-     }
+     ]
     }
    ],
    "properties": [],
@@ -48737,6 +48732,838 @@
     }
    ],
    "route": "sixty-second route (ANON17, wave 14): own fields from RTTI (published field accessors) and installed code (descriptive role names; the shader stack by the scalar indexed element form)"
+  },
+  {
+   "cls": "TXExecutedEvent",
+   "vmt": "005E05E8",
+   "unit": "XQueryMachine",
+   "unit_evidence": "IDR method prefix",
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "instance_size": 12,
+   "fields": [
+    {
+     "name": "FSender",
+     "offset": 4,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the constructor stores its register argument; the execute routine 0x5E2AE0 passes its own object argument (the caller of the script run) only when it is not nil",
+     "type_evidence": "TObject: an object reference of several callers (no single class)",
+     "code": [
+      {
+       "va": "005E0A57",
+       "routine": "005E0A48",
+       "insn": "mov dword ptr [eax + 4], ecx",
+       "note": "Create 0x5E0A48 (eax = Self): FSender := ecx",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FEventKind",
+     "offset": 8,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the constructor stores its stack byte argument, the event code the callers of the execute routine pass (0 by the load events, 1 / 7 by the query and progress events)",
+     "type_evidence": "width typing (A): one consistent width 1",
+     "code": [
+      {
+       "va": "005E0A5D",
+       "routine": "005E0A48",
+       "insn": "mov byte ptr [eax + 8], cl",
+       "note": "Create 0x5E0A48 (eax = Self): FEventKind := the byte argument",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "route": "sixty-second route (ANON17, wave 14): own fields from the installed constructor (descriptive role names)"
+  },
+  {
+   "cls": "TXQueryMachine",
+   "vmt": "005E08A4",
+   "unit": "XQueryMachine",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWUpdateAbleComponent",
+   "parent_instance_size": 48,
+   "instance_size": 160,
+   "fields": [
+    {
+     "name": "FStateMachine",
+     "offset": 48,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the constructor creates the state machine (TXStateMachine.Create 0x862740) and stores itself in it; the save routine writes the 'file' attribute of the 'statemachine' element from it",
+     "type_evidence": "TXStateMachine (no unit evidence), declared as its nearest declarable ancestor TObject (B2)",
+     "code": [
+      {
+       "va": "005E2988",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x30], esi",
+       "note": "Create 0x5E2924 (ebx = Self): FStateMachine := TXStateMachine.Create",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E417A",
+       "routine": "005E40E8",
+       "insn": "mov eax, dword ptr [ebx + 0x30]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): reads FStateMachine for its file name",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXStateMachine",
+     "not_declarable": {
+      "TXStateMachine": "game class of an unnamed IDR unit (_Unit323): no unit evidence, not declared by this group"
+     },
+     "type_code": [
+      {
+       "va": "005E297C",
+       "routine": "005E2924",
+       "insn": "mov eax, dword ptr [0x86245c]",
+       "note": "Create 0x5E2924 (ebx = Self): loads the TXStateMachine class reference (VMT self cell 0x86245C)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FExecutedEvent",
+     "offset": 52,
+     "size": 4,
+     "type": "TXExecutedEvent",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the execute routine 0x5E2AE0 stores the TXExecutedEvent it creates here for the time of the script run, saving the previous one on FEventStack and restoring it after",
+     "type_evidence": "TXExecutedEvent: the execute routine stores the result of TXExecutedEvent.Create 0x5E0A48 here",
+     "code": [
+      {
+       "va": "005E294B",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x34], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FExecutedEvent := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FEventStack",
+     "offset": 56,
+     "size": 4,
+     "type": "TPersistentObjectList",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the execute routine 0x5E2AE0 pushes the current executed event on this list and pops it back after the run",
+     "type_evidence": "TPersistentObjectList: the constructor stores the result of TPersistentObjectList.Create (VMT self cell 0x89D1DC, constructor 0x89DD0C) here",
+     "code": [
+      {
+       "va": "005E295A",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x38], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FEventStack := TPersistentObjectList.Create",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E2B94",
+       "routine": "005E2B68",
+       "insn": "mov eax, dword ptr [ebx + 0x38]",
+       "note": "load routine 0x5E2B68 (unit routine; ebx = Self): clears FEventStack",
+       "routine_proof": "decomp/experiments/game-template-bodies-75-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQueryFiles",
+     "offset": 60,
+     "size": 4,
+     "type": "TStringList",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the load routine 0x5E2B68 adds the file name of every item of the 'queries' element to it and then loads each existing file",
+     "type_evidence": "TStringList: the constructor stores the result of TStringList.Create (VMT self cell 0x4229D8) here",
+     "code": [
+      {
+       "va": "005E29D4",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x3c], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FQueryFiles := TStringList.Create",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E2BBA",
+       "routine": "005E2B68",
+       "insn": "mov eax, dword ptr [ebx + 0x3c]",
+       "note": "load routine 0x5E2B68 (unit routine; ebx = Self): FQueryFiles.Clear",
+       "routine_proof": "decomp/experiments/game-template-bodies-75-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FOnInitial",
+     "offset": 64,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'OnInitial' (literal 0x5E438C) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$40",
+     "code": [
+      {
+       "va": "005E295D",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x40]",
+       "note": "Create 0x5E2924 (ebx = Self): FOnInitial := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E418E",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x40]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FOnInitial as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FOnAfterLoad",
+     "offset": 68,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'OnAfterLoad' (literal 0x5E43A0) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$44",
+     "code": [
+      {
+       "va": "005E2965",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x44]",
+       "note": "Create 0x5E2924 (ebx = Self): FOnAfterLoad := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E419F",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x44]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FOnAfterLoad as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FOnBeforeSave",
+     "offset": 72,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'OnBeforeSave' (literal 0x5E43B4) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$48",
+     "code": [
+      {
+       "va": "005E296D",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x48]",
+       "note": "Create 0x5E2924 (ebx = Self): FOnBeforeSave := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E41B0",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x48]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FOnBeforeSave as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQueries",
+     "offset": 76,
+     "size": 4,
+     "type": "TXQueries",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the 'queries' element (literal 0x5E456C)",
+     "type_evidence": "TXQueries: the constructor stores the result of TXQueries.Create 0x5E2544 (owner = Self) here",
+     "code": [
+      {
+       "va": "005E299C",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x4c], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FQueries := TXQueries.Create(Self)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E42F7",
+       "routine": "005E40E8",
+       "insn": "mov eax, dword ptr [ebx + 0x4c]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): writes FQueries as the 'queries' element",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FLocaleTableList",
+     "offset": 80,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the query string routines 0x5E23F0 / 0x5E2430 reach the machine through their owner list and translate through this object with the TXLocaleTableList lookup 0x5DE22C",
+     "type_evidence": "TXLocaleTableList (not declared by this group), declared as its nearest declarable ancestor TObject (B2)",
+     "code": [
+      {
+       "va": "005E2977",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x50], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FLocaleTableList := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXLocaleTableList",
+     "not_declarable": {
+      "TXLocaleTableList": "game class not declared by this group"
+     }
+    },
+    {
+     "name": "FCustomQueries",
+     "offset": 84,
+     "size": 4,
+     "type": "TXQueries",
+     "evidence": "code",
+     "name_evidence": "descriptive after the 'custom' element (literal 0x5E457C) as which the save routine 0x5E40E8 writes it",
+     "type_evidence": "TXQueries: the constructor stores the result of TXQueries.Create 0x5E2544 (owner = Self) here",
+     "code": [
+      {
+       "va": "005E29AD",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x54], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FCustomQueries := TXQueries.Create(Self)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4316",
+       "routine": "005E40E8",
+       "insn": "mov eax, dword ptr [ebx + 0x54]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): writes FCustomQueries as the 'custom' element",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FCustomOnInitial",
+     "offset": 88,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'CustomOnInitial' (literal 0x5E43CC) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$58",
+     "code": [
+      {
+       "va": "005E29B0",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x58]",
+       "note": "Create 0x5E2924 (ebx = Self): FCustomOnInitial := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E41C1",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x58]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FCustomOnInitial as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FCustomOnAfterLoad",
+     "offset": 92,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'CustomOnAfterLoad' (literal 0x5E43E4) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$5C",
+     "code": [
+      {
+       "va": "005E29B8",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x5c]",
+       "note": "Create 0x5E2924 (ebx = Self): FCustomOnAfterLoad := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E41D2",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x5c]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FCustomOnAfterLoad as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FCustomOnBeforeSave",
+     "offset": 96,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'CustomOnBeforeSave' (literal 0x5E4400) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$60",
+     "code": [
+      {
+       "va": "005E29C0",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x60]",
+       "note": "Create 0x5E2924 (ebx = Self): FCustomOnBeforeSave := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E41E3",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x60]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FCustomOnBeforeSave as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestQueries",
+     "offset": 100,
+     "size": 4,
+     "type": "TXQueries",
+     "evidence": "code",
+     "name_evidence": "descriptive after the 'quest' element (literal 0x5E458C) as which the save routine 0x5E40E8 writes it",
+     "type_evidence": "TXQueries: the constructor stores the result of TXQueries.Create 0x5E2544 (owner = Self) here",
+     "code": [
+      {
+       "va": "005E29E5",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x64], eax",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestQueries := TXQueries.Create(Self)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnInitial",
+     "offset": 104,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnInitial' (literal 0x5E441C) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$68",
+     "code": [
+      {
+       "va": "005E29E8",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x68]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnInitial := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E41F4",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x68]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnInitial as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnAfterLoad",
+     "offset": 108,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnAfterLoad' (literal 0x5E4434) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$6C",
+     "code": [
+      {
+       "va": "005E29F0",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x6c]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnAfterLoad := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4205",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x6c]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnAfterLoad as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnBeforeSave",
+     "offset": 112,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnBeforeSave' (literal 0x5E4450) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$70",
+     "code": [
+      {
+       "va": "005E29F8",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x70]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnBeforeSave := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4216",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x70]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnBeforeSave as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnProgress",
+     "offset": 116,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnProgress' (literal 0x5E446C) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$74",
+     "code": [
+      {
+       "va": "005E2A00",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x74]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnProgress := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4227",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x74]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnProgress as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestProgressInterval",
+     "offset": 120,
+     "size": 4,
+     "type": "Integer",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestProgressInterval' (literal 0x5E4484) with the integer writer",
+     "type_evidence": "Integer: set to 1000 by the constructor, written with the integer attribute writer 0x897DB8, loaded with fild by the progress routine 0x5E4B60",
+     "code": [
+      {
+       "va": "005E2A08",
+       "routine": "005E2924",
+       "insn": "mov dword ptr [ebx + 0x78], 0x3e8",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestProgressInterval := 1000",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4238",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x78]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestProgressInterval as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestProgress",
+     "offset": 128,
+     "size": 8,
+     "align": 8,
+     "type": "Double",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the progress routine 0x5E4B60 adds the scaled elapsed time divided by FQuestProgressInterval, runs FQuestOnProgress when it exceeds 1 and keeps its fraction",
+     "type_evidence": "Double: fadd / fstp / fld qword (the constructor and load routine clear it as two dwords)",
+     "code": [
+      {
+       "va": "005E4B9D",
+       "routine": "005E4B60",
+       "insn": "fadd qword ptr [ebx + 0x80]",
+       "note": "progress routine 0x5E4B60 (unit routine; ebx = Self): fadd FQuestProgress",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      },
+      {
+       "va": "005E4BA3",
+       "routine": "005E4B60",
+       "insn": "fstp qword ptr [ebx + 0x80]",
+       "note": "the same: fstp FQuestProgress",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      },
+      {
+       "va": "005E4BD4",
+       "routine": "005E4B60",
+       "insn": "fstp qword ptr [ebx + 0x80]",
+       "note": "the same: FQuestProgress := Frac(FQuestProgress)",
+       "routine_proof": "decomp/experiments/game-template-bodies-89-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnAfterBattle",
+     "offset": 136,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnAfterBattle' (literal 0x5E44A4) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$88",
+     "code": [
+      {
+       "va": "005E2A1D",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x88]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnAfterBattle := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4249",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x88]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnAfterBattle as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnBeforeBattle",
+     "offset": 140,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnBeforeBattle' (literal 0x5E44C0) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$8C",
+     "code": [
+      {
+       "va": "005E2A28",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x8c]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnBeforeBattle := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E425D",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x8c]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnBeforeBattle as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnChangeArmy",
+     "offset": 144,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnChangeArmy' (literal 0x5E44DC) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$90",
+     "code": [
+      {
+       "va": "005E2A33",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x90]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnChangeArmy := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4271",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x90]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnChangeArmy as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnChangeInventory",
+     "offset": 148,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnChangeInventory' (literal 0x5E44F8) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$94",
+     "code": [
+      {
+       "va": "005E2A3E",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x94]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnChangeInventory := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4285",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x94]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnChangeInventory as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnCollideObject",
+     "offset": 152,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnCollideObject' (literal 0x5E4518) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$98",
+     "code": [
+      {
+       "va": "005E2A49",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x98]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnCollideObject := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E4299",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x98]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnCollideObject as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    },
+    {
+     "name": "FQuestOnUncollideObject",
+     "offset": 156,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the save routine 0x5E40E8 writes it as the XML attribute 'QuestOnUncollideObject' (literal 0x5E4538) of the 'statemachine' element; the load routine 0x5E2B68 reads the same attribute into it",
+     "type_evidence": "String: LStrClr in the constructor, LStrAsg in the load routine; the native InitTable of the class lists a String at +$9C",
+     "code": [
+      {
+       "va": "005E2A54",
+       "routine": "005E2924",
+       "insn": "lea eax, [ebx + 0x9c]",
+       "note": "Create 0x5E2924 (ebx = Self): FQuestOnUncollideObject := '' (lea for LStrClr)",
+       "routine_proof": "decomp/experiments/game-template-bodies-91-20261123/proof.json"
+      },
+      {
+       "va": "005E42AD",
+       "routine": "005E40E8",
+       "insn": "mov ecx, dword ptr [ebx + 0x9c]",
+       "note": "save routine 0x5E40E8 (unit routine; ebx = Self): passes FQuestOnUncollideObject as the attribute value",
+       "routine_proof": "decomp/experiments/game-template-bodies-73-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ]
+    }
+   ],
+   "route": "sixty-second route (ANON17, wave 14): own fields from installed code (XML attribute names of the save / load routines; descriptive role names)"
+  },
+  {
+   "cls": "TAIXEditorState",
+   "vmt": "008C2548",
+   "unit": "frmAIXEditor",
+   "unit_evidence": "IDR method prefix",
+   "parent": "TObject",
+   "parent_instance_size": 4,
+   "instance_size": 12,
+   "fields": [
+    {
+     "name": "FState",
+     "offset": 4,
+     "size": 4,
+     "type": "TObject",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the constructor stores its register argument, the state object that the add-state routine 0x8C6FA4 receives (a state of the edited state machine, sub 0x863AA0, or a new TXDWSState in ACAddStateExecute 0x8C4A4C)",
+     "type_evidence": "TXBaseState (the state class of the state machine, unnamed IDR unit), declared as its nearest declarable ancestor TObject (B2)",
+     "code": [
+      {
+       "va": "008C3E17",
+       "routine": "008C3DF4",
+       "insn": "mov dword ptr [edi + 4], esi",
+       "note": "Create 0x8C3DF4 (edi = Self): FState := the register argument (esi = ecx)",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TXBaseState",
+     "not_declarable": {
+      "TXBaseState": "game class of an unnamed IDR unit (_Unit323): no unit evidence, not declared by this group"
+     }
+    },
+    {
+     "name": "FEditor",
+     "offset": 8,
+     "size": 4,
+     "type": "TCustomControl",
+     "evidence": "code",
+     "comment": "identifier not evidenced; role from code",
+     "name_evidence": "descriptive (identifier not evidenced; role from code): the add-state routine stores the TSynEdit it creates for the state here, parents it and sets its highlighter; the destructor frees it",
+     "type_evidence": "TSynEdit, declared as its nearest declarable ancestor TCustomControl (B2)",
+     "code": [
+      {
+       "va": "008C3E14",
+       "routine": "008C3DF4",
+       "insn": "mov dword ptr [edi + 8], eax",
+       "note": "Create 0x8C3DF4 (edi = Self): FEditor := nil",
+       "routine_proof": "decomp/experiments/game-template-bodies-12-20261123/proof.json"
+      },
+      {
+       "va": "008C6FCD",
+       "routine": "008C6FA4",
+       "insn": "mov dword ptr [ebx + 8], edi",
+       "note": "add-state routine 0x8C6FA4 (unit routine; ebx = the new TAIXEditorState that it has just created with TAIXEditorState.Create 0x8C3DF4): FEditor := TSynEdit.Create(...)",
+       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json",
+       "routine_kind": "unit routine"
+      },
+      {
+       "va": "008C3E43",
+       "routine": "008C3E38",
+       "insn": "mov eax, dword ptr [esi + 8]",
+       "note": "Destroy 0x8C3E38 (esi = Self): FEditor.Free",
+       "routine_proof": "decomp/experiments/game-template-bodies-40-20261123/proof.json"
+      }
+     ],
+     "type_code": [
+      {
+       "va": "008C6FC1",
+       "routine": "008C6FA4",
+       "insn": "mov eax, dword ptr [0x8aa640]",
+       "note": "add-state routine 0x8C6FA4 (unit routine; ebx = the new TAIXEditorState that it has just created with TAIXEditorState.Create 0x8C3DF4): loads the TSynEdit class reference (VMT self cell 0x8AA640) for the object stored at +8",
+       "routine_proof": "decomp/experiments/game-template-bodies-71-20261123/proof.json",
+       "routine_kind": "unit routine"
+      }
+     ],
+     "type_rule": "nearest declarable ancestor",
+     "native_type": "TSynEdit",
+     "not_declarable": {
+      "TSynEdit": "library class of the SynEdit units (accepted upstream), which this witness group does not compile",
+      "TCustomSynEdit": "library class of the SynEdit units (accepted upstream), which this witness group does not compile"
+     }
+    }
+   ],
+   "route": "sixty-second route (ANON17, wave 14): own fields from the installed constructor, destructor and add-state routine (descriptive role names; B2)"
   }
  ],
  "enums": [
@@ -49138,7 +49965,7 @@
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XLanPublicServer.pas": "d899e2e9d6cfd546886c218dd0c7ea9c23e650fcbf8a561e8950e967d5c93e5e",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XConfig.pas": "f7b332ddb5245e9a9113a81d892ded3eed6996788fed0a97200737dcd02ef7f1",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/x64_Tokenizer.pas": "139b276f9aa71bcb8891e7c6b78b68291f8110b83658c7fb416981ba515e05b6",
-  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XQueryMachine.pas": "9c4bfe7581ad57e16188c5ad06639d8eadc81d812eaa911a05aceeb02692f29e",
+  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XQueryMachine.pas": "a49b95afd54779cb600c9b99f1d1dfc4af71bd724351990818f7fb469aa61492",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XStateMachineLibrary.pas": "eebad3eb00e92da8038e98bc473b279132e5662ba6a04dd54dbbb2f11682ced3",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XWideTable.pas": "7954bbee8a44f2baf15fccf66c66157841d672ade14bafb5213497880b86807c",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XTileSeason.pas": "27781f91a04c6a3081745400e24688eed776ae635cdec4c4c34b3012193dead4",
@@ -49175,7 +50002,8 @@
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/OSWWin32Context.pas": "1816f906a2de2a240ae7769cd32bb9c71fd0f0bd59d542c762224a1c0bf9fa55",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XCameraTrack.pas": "448734446f0cd5f3c355ba4014b55065273f6dd748bf48004e54ef25b809eebc",
   "decomp/experiments/class-metadata-witness-62-20261208/declarations/XParticleFX.pas": "8feb3961c1aa3ff1a11e873341c1b3b80cbee363abb34305e5df8985e9764549",
-  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XSedimentInterface.pas": "36eba7c21a9698ef2ed0c6e157a6ee7dc96f60c9b9da32ad4093089eceba40dc"
+  "decomp/experiments/class-metadata-witness-62-20261208/declarations/XSedimentInterface.pas": "36eba7c21a9698ef2ed0c6e157a6ee7dc96f60c9b9da32ad4093089eceba40dc",
+  "decomp/experiments/class-metadata-witness-62-20261208/declarations/frmAIXEditor.pas": "b938fc029000aef1ace6a0aae9d7faafad2080a0ccadc0fdf7044d7b72e7fd2f"
  },
  "amended": [
   "TOSWBaseSceneObject",
@@ -49226,7 +50054,8 @@
   "TXMaterialLibraryInterface.FTextureFlags",
   "TXResource.FPFXCollection",
   "TXPHDRCollection.FLightShader",
-  "TOSWAnimatedSpriteFXRenderer.FLightShader"
+  "TOSWAnimatedSpriteFXRenderer.FLightShader",
+  "TXQueries.FOwner"
  ],
  "amended_by_earlier_routes": [
   "TOSWCadenceAbleComponent",
