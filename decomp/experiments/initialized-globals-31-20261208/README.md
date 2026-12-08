@@ -42,5 +42,5 @@ pointer in the reader layer, which the stand-in is not; batch 2's rule is the ap
 excluded-reservations.json: `reservations.py` on `recovery.py status` (all active claims, including POOL17's IG29 and
 IG30) plus the five intervals DATA14W keeps. Claim 28d8ce28 (0x8F4C90..0x8F4C94, 0x8FCCE8..0x8FCCEC). Install as batch
 29: `verify.py --install`, inputs-sha256.json from the proof, `verify.py`, pm check, register
-`.local/wave13/POOL17/registration-ig31.py.txt`. Demonstration edit: batch 29's pointer variant (G008FCCE8 redirected).
+`.local/wave13/POOL17/registration-ig31.py.txt`. Demonstration edit (verify.py, batch 31 variant): G008F4C90 0.0 -> 1.0 (the first Single/Double scalar with a decimal literal); the challenge still requires that only its bytes change.
 Follow-up: the HIGHLOW word of 0x8FCCE8 (next RELOC round). Pending: source-edit/runtime stages; full-EXE checkpoint.

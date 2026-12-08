@@ -222,9 +222,19 @@ def manifest_section_raw(manifest):
 def edit_unit(unit_text, rows):
     """Demonstration edit: the first Integer scalar with a nonzero value gets value + 1; without one (batch 29: every
     object is a pointer), the first Pointer scalar whose single cell names another object of this unit is redirected
-    to the next object of this unit with a different address (challenge: exactly that cell's bytes change)."""
+    to the next object of this unit with a different address (challenge: exactly that cell's bytes change); batch 31:
+    before that, the first Single/Double scalar with a decimal literal gets value + 1."""
     row = next((r for r in rows if r['type'] == 'Integer' and r['kind'] == 'scalar' and r['value'] not in ('0',)
                 and not r['cells'] and re.fullmatch(r'-?\d+', r['value']) and int(r['value']) < 2 ** 31 - 1), None)
+    if row is None:  # batch 31: the first Single/Double scalar with a decimal literal gets value + 1
+        row = next((r for r in rows if r['type'] in ('Single', 'Double') and r['kind'] == 'scalar' and not r['cells']
+                    and re.fullmatch(r'-?\d+\.\d+', r['value'])), None)
+        if row is not None:
+            text = unit_text.decode('latin1')
+            old = f'  {row["name"]}: {row["type"]} = {row["value"]};'
+            require(text.count(old) == 1, 'Edit target not unique')
+            new = f'  {row["name"]}: {row["type"]} = {float(row["value"]) + 1!r};'
+            return text.replace(old, new).encode('latin1'), row, None
     if row is None:
         names = {r['name']: r['va'] for r in rows}
         row = next(r for r in rows if r['type'] == 'Pointer' and r['kind'] == 'scalar' and len(r['cells']) == 1
