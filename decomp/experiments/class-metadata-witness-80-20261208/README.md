@@ -16,7 +16,7 @@ no witness of the class (none of its rows is compared) when the class has a full
 declarations.json, which the declarations group compiles and compares on every witness row. Without a full
 declaration nothing changes; a stub with any member is compared as before. The class verdict (a class is refused when
 one of its unbound rows fails or differs from another observation) is factored out as `discover.bad_classes`, unchanged.
-Tests (nine, `tests.py`, "80:"): stub beside a full declaration skipped (empty and blank body); a stub with one field,
+Tests (nine for this rule, `tests.py`, "80:"): stub beside a full declaration skipped (empty and blank body); a stub with one field,
 a stub whose native class has own fields, a stub without a full declaration and an unknown body stay witnesses; a
 skipped stub with a matching full declaration leaves the class good; a skipped stub with a MISMATCHING full
 declaration and a compared mismatching stub both refuse the class.
@@ -26,6 +26,14 @@ pascal-game-template-bodies-WideDelimiters-20261205, -OSWSceneRenderPoint-202612
 -OSWObjectsLines-20261207 (0 own published properties against 15 / 16 native), no longer veto the scene-object
 subtree. TOSWCameraInvariantObject stays refused: OSWSceneRenderPoint declares it with a member (FCamInvarianceMode)
 and no published properties (compared, mismatch).
+
+## Extension (FREE20, logged): fully retired revision layers
+
+Owner decision Q-ANONI3 lets a source revision v2 retire every row of its v1 layer; the retired layer stays in the
+manifest without functions. `discover.retired_layer` skips such a layer as a witness group when a frozen revision's
+selection.json names it (`revises`); a layer with functions, or one no revision names, is unchanged (four tests). The
+camera revisions XCameraTrack2-20261209 and OSWSceneRenderPoint2-20261209 (FREE20) retire XCameraTrack-20261204 and
+OSWSceneRenderPoint-20261207, whose v1 declarations lacked the published sections.
 
 ## Declarations
 

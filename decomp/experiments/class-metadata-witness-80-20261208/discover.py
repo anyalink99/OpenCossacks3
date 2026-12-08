@@ -2,7 +2,9 @@
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
 kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
 Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
-witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
+witness of a class that has a full declaration in this route (evidence.equal_size_stub), and one FREE20
+extension of Q-ANONI3: a fully retired revision layer (no function, named by a frozen revision) is no witness
+(discover.retired_layer; thirteen tests).
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
@@ -370,10 +372,38 @@ def library_classes(split=False):
     return (names, gl - names) if split else names | gl
 
 
+def revised_layers():
+    """Eightieth route: names of the layers a frozen source revision revises (`revises` of the selection.json of every
+    experiment with a proof.json)."""
+    out = set()
+    for q in (ROOT / 'decomp/experiments').glob('*/selection.json'):
+        if not (q.parent / 'proof.json').exists():
+            continue
+        try:
+            rows = json.loads(q.read_bytes())
+        except ValueError:
+            continue
+        if isinstance(rows, list):
+            out |= {r['revises'] for r in rows if isinstance(r, dict) and isinstance(r.get('revises'), str)}
+    return out
+
+
+def retired_layer(layer, revised):
+    """Eightieth route (FREE20 extension of owner decision Q-ANONI3, which retires every row of a v1 layer whose v2
+    revision moves them): a Pascal layer that holds no accepted function any more and that a frozen source revision
+    names as revised (its directory `pascal-<experiment>` for `revises: <experiment>`) is no accepted layer: its sources
+    are no witness of any class. A layer with functions, or one no revision names, is unchanged."""
+    name = str(layer.get('source_directory', ''))
+    return not layer.get('functions') and name.startswith('pascal-') and name[len('pascal-'):] in revised
+
+
 def candidate_groups(manifest, bundle):
     pins, forks, fork_stems, libnames, official = provenance_index()
     layers = {}
+    revised = revised_layers()
     for i, layer in enumerate([manifest['pascal'], *manifest['pascal_layers']]):
+        if retired_layer(layer, revised):
+            continue  # eightieth route: a fully retired revision layer is no witness (Q-ANONI3)
         if not str(layer.get('entry_point', '')).lower().endswith('.dpr') or 'DCC32' not in str(layer.get('compiler')):
             continue
         if layer.get('compiler_profile') not in PROFILES:

@@ -2,7 +2,9 @@
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
 kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
 Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
-witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
+witness of a class that has a full declaration in this route (evidence.equal_size_stub), and one FREE20
+extension of Q-ANONI3: a fully retired revision layer (no function, named by a frozen revision) is no witness
+(discover.retired_layer; thirteen tests).
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
