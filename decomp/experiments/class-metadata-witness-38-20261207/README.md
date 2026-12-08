@@ -184,7 +184,15 @@ Tests (`38:`) cover both sides.
 
 ## Selection
 
-32 bytes in 5 classes, measured on INTEG15's guarded inventory of main 6fd6f73a4 (pack 6, 5,618,162: route 37
+**Rediscovered 2026-12-09 (CORE17) on INTEG15's inventory of pack 8 (`inv-pack-8`, 5,619,012) at local main 1d54fb063
+with the materialized project: 12 bytes in 3 classes** (TOSWNonVisualViewer, TOSWMemoryViewer, TXColorTable
+InstanceSize). TOSWSceneBuffer (20 B) is no longer selected: the accepted layer
+pascal-game-template-bodies-OSWSceneRenderPoint-20261207 (OSWScene source revision 273eb1839, partial TOSWSceneBuffer
+layout +$18..+$AC) now compiles in the witness run and its InstanceSize disagrees with the native value, so the route's
+unchanged mismatch gate excludes the class. The declaration stays (amendments keep compiling); selecting it again needs
+a source revision of that layer's TOSWSceneBuffer to the full layout. No check was changed.
+
+Original measurement: 32 bytes in 5 classes, measured on INTEG15's guarded inventory of main 6fd6f73a4 (pack 6, 5,618,162: route 37
 installed); the branch is rebased on 6fd6f73a4:
 
 | Class | Bytes | Rows |
