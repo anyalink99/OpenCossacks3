@@ -37,4 +37,17 @@ Profile basis (v7 on 1775a20ba, timed without cProfile):
 
 ## Proof
 
-v11 outputs are compared with the stored v10 outputs of the same trees; see PROOF.
+Run in the clone C:/Temp/w14-PERF15-run on 2026-12-08, one single-process inventory at a time through bigjob.sh. The
+v11 outputs are compared with the stored v10 outputs of the same trees. All 12 v10 files are byte-identical,
+summary.json included, on both trees:
+
+| tree | v10 | v11 | peak working set (v10 / v11) | reads shared | parses shared |
+|---|---|---|---|---|---|
+| b64fa70f7 (pack 5) | 645 s | 467 s | 19.8 / 25.9 GB | 221,302 of 238,570 | 1,870 of 2,047 |
+| c6d717321 (main) | 427 s | 396 s | 19.7 / 25.5 GB | 220,455 of 237,710 | 1,869 of 2,046 |
+
+Every shared file was re-verified by SHA-256 after the run (17,268 and 17,255 files).
+
+Cost: about 6 GB more peak memory (the shared file bytes and up to 3 GiB of parse copies). Under the 2026-12-08 rule
+(one job above 10 GB machine-wide, at least 24 GB free before starting), use v11 only when at least about 32 GB is
+free; otherwise use v10, which gives the same outputs.
