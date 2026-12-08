@@ -11,6 +11,14 @@ uses Classes, OSWGui;
 type
   TXGUICameraControl = class(TOSWBaseGuiControl);
 
+  { Sixty-fifth route (class-metadata-witness-65, ANON17): the progress thread that TXBaseControl creates
+    (0x76B808); FBaseControl is descriptive. Its own field block starts at $40 (TThread's InstanceSize $3C rounded
+    up to the 8-byte alignment of TThread.FOnTerminate). }
+  TXProgressControl = class(TThread)
+  private
+    FBaseControl: TOSWImageGuiControl;           { 40 TXBaseControl; identifier not evidenced; role from code }
+  end;
+
 implementation
 
 end.

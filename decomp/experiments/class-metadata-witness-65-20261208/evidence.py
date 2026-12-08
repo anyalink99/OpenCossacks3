@@ -908,6 +908,18 @@ def block_start(c, decl, byvmt, mc, pos):
     while p in byvmt:
         chain.append(byvmt[p]['name'])
         p = byvmt[p]['parent']
+    if ba.get('library_unit'):  # sixty-fifth route (Q-ANON17-W65-1): a library ancestor, layout from the compiled library
+        import witness
+        native_size = [byvmt[v]['size'] for v in byvmt if byvmt[v]['name'] == ba.get('ancestor')
+                       and byvmt[v]['name'] in chain]
+        require(ba.get('align') == 8 and ba.get('ancestor') in chain and len(set(native_size)) == 1
+                and not any(x['cls'] == ba['ancestor'] for x in decl['classes']) and pos % 8,
+                'Block alignment of %s' % c['cls'])
+        size, start = witness.library_block(ba['library_unit'], ba['ancestor'])
+        require(size == native_size[0] and start == (pos + 7) // 8 * 8 and size <= pos,
+                'Library block alignment of %s: %s.%s compiles to InstanceSize %#x, block start %#x'
+                % (c['cls'], ba['library_unit'], ba['ancestor'], size, start))
+        return start
     anc = [x for x in decl['classes'] if x['cls'] == ba.get('ancestor')]
     require(ba.get('align') == 8 and ba.get('ancestor') in chain and len(anc) == 1
             and any(f.get('align') == 8 for f in anc[0]['fields']) and pos % 8,

@@ -467,6 +467,44 @@ class Image:
         return out
 
 
+NL = chr(10)
+_LIBRARY_BLOCKS = {}
+
+
+def library_block(unit, ancestor):
+    """Sixty-fifth route (Q-ANON17-W65-1, COORDINATOR 2026-12-08): (InstanceSize of the library class `ancestor`,
+    start of a descendant's own field block) as the pinned library of groups.json compiles them: a probe library
+    `uses <unit>` declares `TProbe = class(<ancestor>) Probe: Byte; end;` with the witness compiler, flags and
+    library path; the block start is TProbe's InstanceSize - 4 (one Byte padded to the dword InstanceSize). Raises
+    ValueError when the probe does not compile or either class is not in the probe's image."""
+    key = (unit, ancestor)
+    if key in _LIBRARY_BLOCKS:
+        return _LIBRARY_BLOCKS[key]
+    require(re.fullmatch(r'[A-Za-z_]\w*', unit or '') and re.fullmatch(r'[A-Za-z_]\w*', ancestor or ''),
+            'Library block probe names')
+    spec = json.loads((HERE / 'groups.json').read_bytes())
+    source = NL.join(['library ClassWitness;', 'uses %s;' % unit, 'type', '  TProbe = class(%s.%s)' % (unit, ancestor),
+                      '    Probe: Byte;', '  end;', 'function Keep: TClass;', 'begin', '  Result := TProbe;', 'end;',
+                      'exports Keep;', 'begin', 'end.', ''])
+    with tempfile.TemporaryDirectory(prefix='cwlb-', dir=os.environ.get('C3_CLASS_WITNESS_STORAGE')) as tmp:
+        work = Path(tmp)
+        (work / 'ClassWitness.dpr').write_text(source, encoding='latin1', newline=NL)
+        (work / 'build').mkdir()
+        flags = FLAGS + ['-U' + str(ROOT / spec['library'])]
+        run = subprocess.run([str(ROOT / spec['compiler']), *flags, 'ClassWitness.dpr'], cwd=work,
+                             capture_output=True, text=True, errors='replace',
+                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        require(run.returncode == 0, 'Library block probe does not compile: %s.%s: %s' % (unit, ancestor, run.stdout[-600:]))
+        image = Image((work / 'build/ClassWitness.dll').read_bytes(),
+                      (work / 'build/ClassWitness.map').read_text(encoding='latin1'))
+    vm = {n: v for v, n in image.vmts().items()}
+    require('TProbe' in vm and ancestor in vm, 'Library block probe classes: %s.%s' % (unit, ancestor))
+    probe = vm['TProbe']
+    require(image.u32(image.u32(probe - 36)) == vm[ancestor], 'Library block probe parent: %s.%s' % (unit, ancestor))
+    _LIBRARY_BLOCKS[key] = (image.u32(vm[ancestor] - 40), image.u32(probe - 40) - 4)
+    return _LIBRARY_BLOCKS[key]
+
+
 def compile_group(reader, spec, group):
     """Fresh DCC32 compile of one witness group; returns the parsed Image with its detailed MAP."""
     g = spec['groups'][group]
