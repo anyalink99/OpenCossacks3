@@ -62,6 +62,20 @@ type
     FMaxAngle: Single;                           { 50 }
   end;
 
+  { Sixty-third route (class-metadata-witness-63, ANON17): TXFormationLogicAntiCover named from the published properties of the sibling
+    builds' class TypeInfo (Real Warfare / XIII Century editor.exe); other fields FUnknown<OFFSET> (COORDINATOR
+    2026-12-08) or descriptive (identifier not evidenced; role from code); B2 types with the real class in the
+    comment. declarations.json cites the native accesses. }
+  TXFormationLogicAntiCover = class(TXFormationLogicBase)
+  private
+    FStretchGroups: TObject;                     { 48 TXStretchGroupCollection; identifier not evidenced; role from code }
+    FxMin: Integer;                              { 4C }
+    FxMax: Integer;                              { 50 }
+    FyMin: Integer;                              { 54 }
+    FyMax: Integer;                              { 58 }
+    FWave: Integer;                              { 5C }
+  end;
+
 implementation
 
 end.
