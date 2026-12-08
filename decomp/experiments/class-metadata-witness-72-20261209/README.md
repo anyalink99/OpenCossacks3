@@ -40,9 +40,10 @@ none either, so it is not added. No declaration of this route uses the new kind 
 
 ## Selection
 
-Measured on inventory pack 7 (route 38 not installed): 16 B = route 38's TOSWNonVisualViewer, TOSWMemoryViewer,
-TXColorTable (12 B) + XStars.TXStar InstanceSize 0x58ADC4 (4 B, new; claim ef8d1fef). discover --check passed and
-tests 279/279 in the LIGHT lane. After the fixed route 38 is installed, rebase and rediscover: expected 4 B.
+Rebased on CORE17's fixed route 38 (work/core17-38 062a4be9d). Rediscovered on INTEG15 inventory pack 8
+(route 38 not installed): 16 B = route 38's TOSWNonVisualViewer, TOSWMemoryViewer, TXColorTable (12 B) +
+XStars.TXStar InstanceSize 0x58ADC4 (4 B, new; claim ef8d1fef). discover --check passed and tests 279/279 in the
+LIGHT lane. Once route 38 is installed, this route's own share is 4 B.
 
 ## Naturalness-audit list (new)
 
