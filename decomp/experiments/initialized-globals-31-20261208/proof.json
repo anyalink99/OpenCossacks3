@@ -1,0 +1,105 @@
+{
+ "bytes_by_type": {
+  "instruction:Pointer": 4,
+  "slot:Single": 4
+ },
+ "compiler": {
+  "accepted_initializers": {
+   "agree": [],
+   "differ": []
+  },
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "targets": 1
+ },
+ "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+ "inputs": {
+  "decomp/experiments/fixed-map-bindings-127/setdown_data.py": "50ae42c80c53f3b38b3354f88cf6274ce8d5fda3b732d2207f8260b84ac92198",
+  "decomp/experiments/initialized-globals-31-20261208/census.py": "e2c6e0edc8fa8a5353bcd45e565b83a4df593a7318abe1b4671ba90e3692dd8d",
+  "decomp/experiments/initialized-globals-31-20261208/compile.py": "039c2235b2b5a9a6f6b4250735d6a5dbeaabc6b683a529e73cdbf4cf3ce4005c",
+  "decomp/experiments/initialized-globals-31-20261208/discover.py": "60327635d171b4d88d0dc69249a68dfda9c3c718026e39a7ec4d73324bc2badc",
+  "decomp/experiments/initialized-globals-31-20261208/emit.py": "6cb1586dc961ef7252117cdf1fedaf0161ff04bbad239150ac0204b8bdcffd2b",
+  "decomp/experiments/initialized-globals-31-20261208/excluded-reservations.json": "9671c079ac59f3f2425d7ba185b9b17b9014c4643cfa23d632d641cf9e8e6b85",
+  "decomp/experiments/initialized-globals-31-20261208/generate.py": "d982d0672c33ed33741ee115c73883c4bf93730b9f6ebbc578b983fb09053ccf",
+  "decomp/experiments/initialized-globals-31-20261208/physical.py": "8005615f9fa4ed0d2c96dca7b69e1298e337207f3951069ef4e4ff7d34309b2c",
+  "decomp/experiments/initialized-globals-31-20261208/recovery-targets.json": "cbc31e3350c81adfa85e4d58e80c3037df1d48638b5ba108b21b42f581cc1dd0",
+  "decomp/experiments/initialized-globals-31-20261208/remaining.json": "602cfc7ccb1954bce6d8c6f500ddbc1abd8f9c434726c0bdd7ffcdca87511ebb",
+  "decomp/experiments/initialized-globals-31-20261208/reservations.py": "fdab4c373f1605239f1d2ba196ca9b1a3458e72b18553c8c5211952cc8578547",
+  "decomp/experiments/initialized-globals-31-20261208/selection.json": "6c2da0dcb5c8dd449fe3011b2b590a87f35dfaa01b352e61d8b9462feed25585",
+  "decomp/experiments/initialized-globals-31-20261208/slot.py": "a86a5cf03f776043f06d78fc72b2cb1b6fb5b20831a2a894b9ba4105911ef5ad",
+  "decomp/experiments/initialized-globals-31-20261208/tests.py": "028eddfd12852a9d4836a66076234d5b5a4b4369b0545c943c1e36ab27b73d6c",
+  "decomp/experiments/initialized-globals-31-20261208/verify.py": "34411e186f0171edcb108ab538c05f7f16c835f3af12c210a816f5ffb1f2ec9b",
+  "decomp/recovered/source-data.json": "2696dccb5a19bc76131d821f59ce7f807800a363b832b48cdcb599a3bf13abee",
+  "decomp/recovered/source-initialized-data/InitializedGlobals31.pas": "5d8ceedb65dcc3bf487e81264308ebff1d68138a8f6e791840198ffa0c0175da",
+  "decomp/recovered/tools/Delphi7/bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "decomp/recovered/tools/Delphi7/lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f",
+  "decomp/recovered/tools/Delphi7/lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+  "decomp/recovered/tools/nasm.exe": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+ },
+ "intervals": [
+  {
+   "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "fallbacks": [],
+   "file_offset": 5193360,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_31_32/globals_008f4c90.asm",
+   "source_sha256": "90d1c8f756c40ae6cecdfb1d9cc7961e0d161979a2f7b5ec515a6482a91dc22e",
+   "va": 9391248
+  },
+  {
+   "baseline_sha256": "b430d8a3527e6e4098eac4169b28437d230b5108f8d07e450bbc84e2fe7ea2d3",
+   "fallbacks": [],
+   "file_offset": 5226216,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_31_32/globals_008fcce8.asm",
+   "source_sha256": "518b4485f88f566c25cf90861dc22a1a6f104889f8941aed5be8546b689534c7",
+   "va": 9424104
+  }
+ ],
+ "mixed_test": {
+  "edit": {
+   "after": "803f",
+   "before": "0000",
+   "changed_file_offsets": [
+    5193362,
+    5193363
+   ],
+   "object": "G008F4C90"
+  },
+  "inverted_bytes": 8,
+  "restored_whole_file_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+  "template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+ },
+ "module": "initialized-globals-31-20261208",
+ "objects": 2,
+ "objects_list": [
+  {
+   "name": "G008F4C90",
+   "size": 4,
+   "type": "Single",
+   "type_source": "slot",
+   "va": 9391248
+  },
+  {
+   "name": "G008FCCE8",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9424104
+  }
+ ],
+ "opaque_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+ "physical_bytes": 8,
+ "pointer_cells": {
+  "in_unit": 4,
+  "readers_in_ledger": 2
+ },
+ "unit": "decomp/recovered/source-initialized-data/InitializedGlobals31.pas"
+}
