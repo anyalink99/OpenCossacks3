@@ -1,0 +1,31 @@
+{
+ "owners": [
+  {
+   "evidence": "decomp/experiments/initialized-globals-20261130/proof.json",
+   "experiment": "initialized-globals-20261130",
+   "size": 6,
+   "symbol": "InitializedGlobals.G008FA722",
+   "va": 9414434
+  }
+ ],
+ "reason": "G008FA722: array[0..5] of Byte = (2, 3, 4, 141, 64, 0) covers the tail of the typed constant SignIndices: array[-2..2] of Byte = (0, 1, 2, 3, 4) at 0x8FA720 (read by 0x8312D0 as [reg + 0x8FA722]) plus the 8D4000 fill after it",
+ "rows": [
+  {
+   "baseline_sha256": "7c6672275b4d3cea79c58bc96369f09f06a47cde92d1d3f3b582a173f1404213",
+   "fallbacks": [],
+   "file_offset": 5216546,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 6,
+   "source": "asm/initialized_globals_008fa722.asm",
+   "source_sha256": "25a7d7f74b6f33be6ef32852ae7b823e061221150550098cd296412f3f090951",
+   "va": 9414434
+  }
+ ],
+ "scope": [
+  9414432,
+  9414440
+ ]
+}
