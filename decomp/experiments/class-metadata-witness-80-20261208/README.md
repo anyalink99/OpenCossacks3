@@ -60,7 +60,12 @@ Non-published names are descriptive ("identifier not evidenced; role from code")
 
 ## Selection
 
-Discover on inv-pack-8: 48 B = the ten InstanceSize rows of route 70 (installed after that inventory; they drop out on
-a newer base) + **8 B new**: InstanceSize of TOSWSceneObject (0x4C7514) and TOSWMesh (0x4F2A24), claim b890406e.
+Discovered on top of the two camera source revisions (FREE20, same branch, installed first): XCameraTrack2-20261209
+(TXCameraTrackList's published section) and OSWSceneRenderPoint2-20261209 (TOSWImmaterialSceneObject's published
+section). Discover on inv-pack-8: 52 B = the ten InstanceSize rows of route 70 (installed after that inventory; they
+drop out on a newer base) + **12 B new**: InstanceSize of TOSWSceneObject (0x4C7514), TOSWMesh (0x4F2A24) and
+TXCameraTrackList (0x5978B0; route 34's declaration, no longer contradicted by its layer), claim b890406e. With the
+revisions TOSWCameraInvariantObject and TOSWRenderPoint are witnessed good as well (TOSWRenderPoint's rows: CLS20's
+route, accepted-layer group).
 
 Full EXE checkpoint, source-edit and runtime stages are pending (as for every class witness route).
