@@ -234,12 +234,12 @@ def edit_unit(unit_text, rows):
         text = unit_text.decode('latin1')
         old = f'  {row["name"]}: Pointer = @{old_ref};'
         require(text.count(old) == 1, 'Edit target not unique')
-        return text.replace(old, f'  {row["name"]}: Pointer = @{target};').encode('latin1'), row
+        return text.replace(old, f'  {row["name"]}: Pointer = @{target};').encode('latin1'), row, (target, names[target])
     text = unit_text.decode('latin1')
     old = f'  {row["name"]}: Integer = {row["value"]};'
     require(text.count(old) == 1, 'Edit target not unique')
     new = f'  {row["name"]}: Integer = {int(row["value"]) + 1};'
-    return text.replace(old, new).encode('latin1'), row
+    return text.replace(old, new).encode('latin1'), row, None
 
 
 # ------------------------------------------------------------------ main
@@ -276,11 +276,16 @@ def verify(install=False, prove_only=False, allow=False, emit_dir=None, proof_ou
             (emit_dir / 'chunks.json').write_bytes(jbytes([r for r, _, _ in chunks]))
         return
     require(not differ, 'Compiled objects differ from the native image: ' + ', '.join(differ[:10]))
-    edited_text, edit_row = edit_unit(unit_text, rows)
-    eout, _ = compiler.compile_unit(ROOT, edited_text, selection)
+    edited_text, edit_row, retarget = edit_unit(unit_text, rows)
+    eselection = selection
+    if retarget:  # batch 29: the edited compile is checked against the redirected cell (@new object, its native VA)
+        eselection = json.loads(json.dumps(selection))
+        cell = next(r for r in eselection['rows'] if r['name'] == edit_row['name'])['cells'][0]
+        cell.update(symbol=retarget[0], ref='@' + retarget[0], target=retarget[1])
+    eout, _ = compiler.compile_unit(ROOT, edited_text, eselection)
     ecompiled = {o['name']: o['bytes'] for o in eout}
     require([n for n in compiled if compiled[n] != ecompiled[n]] == [edit_row['name']], 'Edit changed other objects')
-    edited = emit.chunks(rows, ecompiled, data)
+    edited = emit.chunks(eselection['rows'], ecompiled, data)
     test = challenge(manifest, opaque, chunks, edited, edit_row, manifest['original_sha256'])
     by_type = collections.Counter()
     for r in rows:
