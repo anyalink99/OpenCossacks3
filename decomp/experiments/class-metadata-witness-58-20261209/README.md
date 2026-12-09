@@ -35,7 +35,9 @@ own PropInfos (name, type, accessors, stored, index, default, name index) equal 
 
 ## Selection
 
-SELECTION
+New row of the declared TOSWTextureLensFlare (4 B): its InstanceSize 0x57F774. The rest of the selection (136 B) is
+route 57's and routes 54/70/80's, which are installed first; the route is rediscovered on the installed state
+(inv-pack-8: 140 B in all; pins 975, `--check` and tests 235/235 passed).
 
 ## Audit items (after 100%)
 
