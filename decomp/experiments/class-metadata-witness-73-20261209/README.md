@@ -13,6 +13,10 @@ eightieth route, on top of it).
 * **OSWScene.TOSWDirectOpenGL** ($BC, parent TOSWImmaterialSceneObject $A8, RTTI unit; GLScene TGLDirectOpenGL):
   published UseBuildList (+$A8), OnRender (+$B0, TDirectRenderEvent, 8-aligned method pointer) and Blend (+$B8), all
   PropInfo field accessors; the setters are the installed bodies 0x4CEE2C / 0x4CEE6C (dep_<VA> boundaries).
+  Ledger check (META21, coordinator 2026-12-09): both setter VAs are installed bodies in the accepted ledger at
+  local main 52aa568fa, owned by other accepted layers, not by this route: 0x4CEE2C (ranges 0x4CEE2C..0x4CEE5D,
+  game-template-bodies-89-20261123) and 0x4CEE6C (ranges 0x4CEE6C..0x4CEE83, game-template-bodies-87-20261123).
+  So the dep_<VA> boundaries follow the XCameraTrack2 precedent: no placeholder for a VA without an installed body.
   TDirectRenderEvent is declared from its TypeInfo 0x4C7864 (Sender: TObject; var rci: TRenderContextInfo).
 
 ## Selection
