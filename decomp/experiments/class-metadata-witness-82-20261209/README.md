@@ -18,17 +18,6 @@ variables: `CW82_*`.
     object's actor value (+$A4 -> +$B4), then stores and applies the new value.
   - The names are descriptive: identifiers are not evidenced; the roles come from code.
 
-## Declarations (batch b)
-
-- `XBehaviours.TXMoveRotateWaveBehaviour` ($7C, parent TOSWMovement)
-  - Each own field is named F + the XML attribute literal that the XML read routine 0x61C5F4 and the XML write
-    routine 0x61D08C use with it. This follows the route 18 precedent.
-  - Single: PitchAngle .. WaveTimeZ and OffsetTime.
-  - Byte: WaveSinCosX/Y/Z and MovementPathPosition/Scale/Rotate.
-  - Boolean: Enabled and ForceMatrixOnDestroy.
-  - String: the three OnState* fields.
-  - Types come from the access widths, the attribute helpers, the binary stream routines and the InitTable.
-
 ## W67-2 type stubs (AUDIT)
 
 The stubs below are PropType names only. They have no declarations.json entry and give no credit. Discover observes
@@ -43,6 +32,8 @@ The five stubs inherited from route 81 remain in place.
 
 ## Measured, not declared (FREE20/NEXT.md)
 
+- **TXMoveRotateWaveBehaviour.** No X span: its 23 own fields are Self-accessed or named. Their roles need
+  analysis of the 12 routines that use them before descriptive names can be given.
 - **TXRayCastBehaviour, TXPlayer, TXPlayers, TXProgressPlayers, TXArmy, TXArmies.** Their X spans cannot be proved
   by foreign_filler.
 
