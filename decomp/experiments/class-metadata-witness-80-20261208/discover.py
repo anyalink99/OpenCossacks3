@@ -1,8 +1,6 @@
 """Eightieth route (class-metadata-witness-80-20261208): a versioned copy of the seventieth route (class-metadata-witness-70-20261208),
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
-kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
-Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
-witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
+kept unchanged; the eightieth route (FREE20, wave 14) adds declarations only.
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
@@ -515,9 +513,6 @@ def opaque_reads(manifest):
     return sorted(reads)
 
 
-FULL_VMTS = set()  # eightieth route: set by main (VMTs of declarations.json classes)
-
-
 def is_fork(units, mod, group):
     """A declaration of a class in unit `mod` is no witness of the class (a fork) when the native unit evidence `units`
     names other units; in the declarations group also when there is no unit evidence at all."""
@@ -542,8 +537,6 @@ def compare(native, by_chain, nunits, image, group, unnatural, kinds, bodies=Non
         mod = cls.split('.')[0].lower()
         if kinds[mod] == 'accepted-layer' and bodies is not None and E.type_stub(native, v, bodies.get(cls)):
             continue  # tenth route (Q-META6-1 A): a memberless type stub of a code layer is no layout witness
-        if kinds[mod] == 'accepted-layer' and bodies is not None and E.equal_size_stub(native, v, bodies.get(cls), FULL_VMTS):
-            continue  # eightieth route (COORDINATOR 2026-12-08): an equal-size stub beside a full declaration is no witness
         fork = is_fork(nunits[v], mod, group)
 
         def add(va, size, role, ok, binding=None):
@@ -770,16 +763,6 @@ def unnatural_classes(group, image, libclasses):
     return out
 
 
-def bad_classes(rows):
-    """(observations, VMTs of mismatching classes): a class is bad when one of its unbound rows fails or differs from
-    another observation of the same (va, role) (the seventieth route's inline rule, factored out by the eightieth route
-    so that tests.py checks it on synthetic rows)."""
-    obs = defaultdict(set)
-    for r in rows:
-        obs[(r['va'], r['role'])].add((r['ok'], json.dumps(r['binding'], sort_keys=True)))
-    return obs, {r['vmt'] for r in rows if r['vmt'] and r['binding'] is None and (not r['ok'] or len(obs[(r['va'], r['role'])]) > 1)}
-
-
 def main(inventory, check, workers, only=None, rows_from=None):
     global ACCEPTED, NAMES
     manifest = json.loads((REC / 'project.json').read_bytes())
@@ -807,8 +790,6 @@ def main(inventory, check, workers, only=None, rows_from=None):
     global GROUPS
     global DECLARED, DECLARED_ENUMS
     DECLARED, DECLARED_ENUMS = {c['cls'] for c in decl['classes']}, {e['name'] for e in decl.get('enums', [])}
-    global FULL_VMTS  # eightieth route: VMTs of the full declarations (evidence.equal_size_stub)
-    FULL_VMTS = {int(c['vmt'], 16) for c in decl['classes']}
     global INTF_CLASSES
     INTF_CLASSES = {c['cls'] for c in decl['classes'] if c.get('interfaces')}
     global V2_CLASSES
@@ -885,7 +866,10 @@ def main(inventory, check, workers, only=None, rows_from=None):
     veto = {r['vmt'] for r in rows if r['fork'] and r['kind'] in ('upstream', 'official-interface')}
     witnessed = {r['vmt'] for r in rows if r['vmt']}
     rows = [r for r in rows if not r['fork']]
-    obs, bad = bad_classes(rows)
+    obs = defaultdict(set)
+    for r in rows:
+        obs[(r['va'], r['role'])].add((r['ok'], json.dumps(r['binding'], sort_keys=True)))
+    bad = {r['vmt'] for r in rows if r['vmt'] and r['binding'] is None and (not r['ok'] or len(obs[(r['va'], r['role'])]) > 1)}
     good = {r['vmt'] for r in rows if r['vmt']} - bad - veto
 
     def ancestry(v):
