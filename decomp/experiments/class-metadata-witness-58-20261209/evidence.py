@@ -361,6 +361,28 @@ def bound54(target, symbol, kind, accepted, names, own=frozenset(), qualified=No
     return kind == 'accepted-layer' and target in accepted and isinstance(qualified, str) and (target, qualified) in own
 
 
+def property_field_names(native, image, v, wv, names):
+    """Fifty-eighth route (COORDINATOR 2026-12-09, Q-CLS22-58 (b)): None when every name in `names` is exactly 'F' + the
+    name of an own published property of the native class (VMT v) whose GetProc is a field accessor ($FF000000 | X) and
+    the compiled witness class (VMT wv) has the own published property of exactly that name reading the same field X;
+    else the reason. The declaration text (`property P ... read FP`) is checked by discover.property_field_candidates."""
+    nt, wt = native.u32(v - 60), image.u32(wv - 60)
+    if not nt or not wt:
+        return 'no TypeInfo'
+    nps = {p[0]: p for p in native.props(nt)}
+    wps = {p[0]: p for p in image.props(wt)}
+    for name in sorted(names):
+        if len(name) < 2 or name[0] != 'F':
+            return 'not F + property name: ' + name
+        prop = name[1:]
+        a, b = nps.get(prop), wps.get(prop)
+        if a is None or b is None:
+            return 'no own published property %s of the native and compiled class' % prop
+        if a[2] >> 24 != 0xFF or b[2] != a[2]:
+            return 'property %s does not read the field of %s at the same offset' % (prop, name)
+    return None
+
+
 def properties(native, image, v, wv, kind, accepted, names, own=frozenset()):
     """None when every own published property of the witness class equals the native one, else the reason."""
     nt, wt = native.u32(v - 60), image.u32(wv - 60)

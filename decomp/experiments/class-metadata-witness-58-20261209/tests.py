@@ -1366,6 +1366,63 @@ results.append(('54: an unknown (missing) symbol is not bound',
                 _b54(_sr54, None) is False and _b54(_sr54, '') is False, ''))
 results.append(('54: the rule is for accepted-layer witnesses only (a declaration is not bound by it)',
                 _b54(_sr54, _sym54, kind='declared') is False, ''))
+
+# ---- fifty-eighth route (COORDINATOR 2026-12-09, Q-CLS22-58 (b)): property-named fields ----
+import discover as _D58
+
+
+class _I58:
+    """Synthetic image: VMT -> TypeInfo cell at VMT-60; props(ti) -> own PropInfos."""
+    def __init__(self, table):
+        self.table = table
+    def u32(self, a):
+        return 0x9000 + (a + 60) if (a + 60) in self.table else 0
+    def props(self, ti):
+        return self.table[ti - 0x9000]
+
+
+def _p58(name, get):
+    return (name, 0, get, 0, 1, -0x80000000, -0x80000000, 0)
+
+
+_N58 = _I58({0x1000: [_p58('ImgSec0', 0xFF0000C4), _p58('Size', 0xFF0000A4), _p58('Meth', 0x582000)],
+             0x2000: [_p58('ImgSec1', 0xFF0000C8)]})
+_W58 = _I58({0x5000: [_p58('ImgSec0', 0xFF0000C4), _p58('Size', 0xFF0000A4), _p58('Meth', 0x10)]})
+_B58 = 'FImgSec0: TOSWTexture; FSize: Integer; published property ImgSec0: TOSWTexture read FImgSec0 write dep_00583970;'
+results.append(('58: placeholder heuristic matches FImgSec0 (premise)', bool(_D58.PLACEHOLDER.match('FImgSec0')), ''))
+results.append(('58: placeholder_names agrees with natural()',
+               _D58.placeholder_names(_B58) == ['FImgSec0'] and not _D58.natural(_B58)
+               and _D58.natural('FSize: Integer;') and _D58.placeholder_names('FSize: Integer;') == [], ''))
+results.append(('58: candidate when property P reads FP (declaration text)', _D58.property_field_candidates(_B58) == {'FImgSec0'}, ''))
+results.append(('58: positive bind (native and compiled PropInfo read the same field)',
+               E.property_field_names(_N58, _W58, 0x1000, 0x5000, {'FImgSec0'}) is None, ''))
+results.append(('58: name differs from the property by case (declaration text)', _D58.property_field_candidates(
+    'FImgSec0: TOSWTexture; published property ImgSEC0: TOSWTexture read FImgSec0;') is None, ''))
+results.append(('58: name differs from the property by one character (declaration text)', _D58.property_field_candidates(
+    'FImgSec0: TOSWTexture; published property ImgSec1: TOSWTexture read FImgSec0;') is None, ''))
+results.append(('58: name differs from the native property by case (binding)',
+               E.property_field_names(_N58, _W58, 0x1000, 0x5000, {'FIMGSec0'}) is not None, ''))
+results.append(('58: name differs from the native property by one character (binding)',
+               E.property_field_names(_N58, _W58, 0x1000, 0x5000, {'FImgSec9'}) is not None, ''))
+_W58b = _I58({0x5000: [_p58('ImgSec0', 0xFF0000C8)]})
+results.append(('58: property reads another offset',
+               E.property_field_names(_N58, _W58b, 0x1000, 0x5000, {'FImgSec0'}) is not None, ''))
+results.append(('58: hex-looking name without such a property (declaration text)', _D58.property_field_candidates(
+    'FValueA0: Integer; FSize: Integer; published property Size: Integer read FSize;') is None, ''))
+results.append(('58: hex-looking name without such a property (binding)',
+               E.property_field_names(_N58, _W58, 0x1000, 0x5000, {'FValueA0'}) is not None, ''))
+_N58m = _I58({0x1000: [_p58('ImgSec0', 0x582000)]})
+_W58m = _I58({0x5000: [_p58('ImgSec0', 0x582000)]})
+results.append(('58: property read by a method, not a field',
+               E.property_field_names(_N58m, _W58m, 0x1000, 0x5000, {'FImgSec0'}) is not None, ''))
+results.append(('58: property of another class (native VMT of another class)',
+               E.property_field_names(_N58, _W58, 0x2000, 0x5000, {'FImgSec1'}) is not None
+               and E.property_field_names(_N58, _W58, 0x2000, 0x5000, {'FImgSec0'}) is not None, ''))
+results.append(('58: read clause naming another field (declaration text)', _D58.property_field_candidates(
+    'FImgSec0: TOSWTexture; FOther: TOSWTexture; published property ImgSec0: TOSWTexture read FOther;') is None, ''))
+results.append(('58: other placeholder names still refused', _D58.property_field_candidates(
+    'FImgSec0: TOSWTexture; Pad0: Integer; published property ImgSec0: TOSWTexture read FImgSec0;') is None, ''))
+
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))

@@ -4,7 +4,13 @@ Versioned follow-up of CLS22's [class-metadata-witness-57-20261209](../class-met
 the same witness compile, gates, rules, bindings, emitter and replay; chunk prefix `class_metadata_witness_58a/`,
 measurement variables `CW58_*`. Generators (`.local/wave13/CLS22/tools/`): `mkw58.py` (skeleton, copy of route 57),
 `mkdecl58.py` (the declaration below), `pins58.py`; `d58.sh` runs discover (HEAVY), pins, `--check` and tests (LIGHT).
-No new rule.
+One rule (COORDINATOR 2026-12-09, Q-CLS22-58 (b)): a field name that the placeholder heuristic matches
+is not a placeholder when it equals exactly 'F' + the name of a native published property of the same class whose
+PropInfo GetProc is a field accessor at exactly that field's offset (the declaration says `property P ... read FP`, the
+compiled and the native own PropInfo named P read the same field offset; discover.property_field_candidates,
+evidence.property_field_names). Tests ("58:", fifteen): the premise, positive bind, and the refusals: a name that differs
+by case or by one character, a property reading another offset, a hex-looking name without such a property, a property
+read by a method, a property of another class, a read clause naming another field, other placeholder names.
 
 ## Declaration
 
@@ -30,5 +36,10 @@ own PropInfos (name, type, accessors, stored, index, default, name index) equal 
 ## Selection
 
 SELECTION
+
+## Audit items (after 100%)
+
+* The fifty-eighth route's property-named field rule (FImgSec0..FImgSec5 of TOSWTextureLensFlare for the published
+  ImgSec0..ImgSec5).
 
 Full EXE checkpoint, source-edit and runtime stages are pending (as for every class witness route).
