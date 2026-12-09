@@ -46,11 +46,4 @@ The five stubs inherited from route 81 remain in place.
 - **TXRayCastBehaviour, TXPlayer, TXPlayers, TXProgressPlayers, TXArmy, TXArmies.** Their X spans cannot be proved
   by foreign_filler.
 
-## Selection
-
-Discover on inv-pack-8 gives 80 B. This route is stacked on route 81, which is stacked on route 80 and its revisions.
-- 64 B come from routes 80 and 81.
-- **16 B are new:** the InstanceSize of TOSWMovement (0x604630), TXMoveRotateWaveBehaviour (0x612414),
-  TXTLFAnimationBehaviour (0x612D6C) and TXTLFAnimationChildrenBehaviour (0x6130C4). Claim d6c0a3f0.
-
 Full EXE checkpoint, source-edit and runtime stages are pending, as for every class witness route.
