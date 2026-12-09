@@ -115,6 +115,10 @@ OVERRIDES = {
         ['verify.py'], ['../run-20261209-publication-19/igrev1_verify_checkpoint.py', '--inventory', '{inventory}']],
 }
 DATA_CHECK = OWN + 'check_data.py'
+# route 19, Q-PUB-6 (a'): data layers whose inventory check compares the owners they recorded at their freeze; their
+# declared checks receive check_data.py's freeze-time owner view (freeze_view.py) instead of the live inventory
+INVENTORY_AT_FREEZE = ('compiled-pool-pointers-3-20261207', 'compiled-pool-pointers-4-20261208',
+                       'initialized-globals-27-20261207')
 
 
 def require(condition, message):
@@ -370,7 +374,8 @@ def generate(head, source_bytes):
         checks[name] = OVERRIDES.get(name) or layer_checks(text)
         if 'readers_in_ledger' in text.get('proof.json', ''):
             frozen_ledger.append(name)
-    batch = dict(data_checks=[DATA_CHECK], data_overlays=overlays, dcc_checks=[], layer_checks=checks,
+    require(set(INVENTORY_AT_FREEZE) <= set(overlays), 'inventory_at_freeze layer is not a data overlay')
+    batch = dict(inventory_at_freeze=list(INVENTORY_AT_FREEZE), data_checks=[DATA_CHECK], data_overlays=overlays, dcc_checks=[], layer_checks=checks,
                  ledger_at_freeze=frozen_ledger, rounds=names, source_revisions=revisions, dcu_retirements=retirements,
                  source_absorptions=absorptions, fresh_verifiers=fresh, source_bytes=source_bytes)
     reviewed = dict(files=review_rows(before, after))

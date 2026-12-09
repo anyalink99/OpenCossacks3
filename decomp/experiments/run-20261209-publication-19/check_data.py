@@ -24,12 +24,19 @@ steps is dropped or reordered:
   layer's storage adapter.
 
 Before main() runs, check_chronology.py (inventory v10's own verifier of chronology.json against Git) must pass.
+
+Q-PUB-6 (a', coordinator 2026-12-09): the layers of batch.json `inventory_at_freeze` (families that require their
+recorded owners to equal the inventory's) receive, in place of the inventory argument of their declared checks,
+freeze_view.py's freeze-time view of the same inventory (owner rows of layers installed after the layer's freeze removed,
+with the refusals listed there). Their verify.py runs unchanged.
 """
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import types
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +65,7 @@ def load_pinned(path, digest, name):
 
 
 route17 = load_pinned(ROUTE17, ROUTE17_SHA256, '_route19_route17_data_checks')
+freeze_view = route17.load('_route19_freeze_view', HERE / 'freeze_view.py')  # Q-PUB-6 (a')
 
 
 def inventory_views():
@@ -75,9 +83,52 @@ route17.INVENTORY_V7 = INVENTORY_V10
 route17.inventory_views = inventory_views
 
 
+def recorded_owners(experiment):
+    """Owner rows (va, size, symbol, evidence) a batch recorded at its freeze (freeze_view's explicit guard)."""
+    directory = ROOT / 'decomp/experiments' / experiment
+    if experiment.startswith('compiled-pool-pointers-'):
+        owners = json.loads((directory / 'bindings.json').read_bytes())['owners']
+        return [(obj[1], obj[2], obj[0], obj[3]) for _, obj in owners if obj]
+    if experiment.startswith('initialized-globals-'):
+        sys.path.insert(0, str(directory))
+        try:
+            plan = route17.load('_freeze_plan_' + experiment.replace('-', '_'), directory / 'plan.py')
+        finally:
+            sys.path.remove(str(directory))
+        placements = json.loads((directory / 'placements.json').read_bytes())
+        pairings = json.loads((directory / 'pairings.json').read_bytes())
+        return list(plan.recorded_owners(placements, pairings).rows)
+    raise ValueError('No recorded-owner reader for ' + experiment)
+
+
 def main(batch_path=HERE / 'batch.json', inventory=ROOT / '.local/coverage30p19/physical'):
+    """Route 17's main; the layers of batch.json `inventory_at_freeze` (Q-PUB-6) get, wherever their declared check
+    passes the inventory, freeze_view's freeze-time view of it instead (built once per layer)."""
     subprocess.run([sys.executable, str(ROOT / CHRONOLOGY_CHECK)], cwd=ROOT, check=True)
-    return route17.main(batch_path, inventory)
+    batch = json.loads(Path(batch_path).read_bytes())
+    frozen = set(batch.get('inventory_at_freeze', []))
+    require(frozen <= set(batch['data_overlays']), 'Unknown inventory_at_freeze layer')
+    live = Path(inventory).resolve()
+    plain_run = route17.run
+    views, used = {}, set()
+    with tempfile.TemporaryDirectory(dir=ROOT / '.local', prefix='route19-freeze-views-') as work:
+        def run(path, *args, ledger=None):
+            name = Path(path).parent.name
+            if name in frozen and any(Path(str(a)) == live for a in args if isinstance(a, (str, Path))):
+                if name not in views:
+                    views[name], report = freeze_view.build(name, live, work, recorded_owners(name))
+                    print(json.dumps(dict(freeze_view=report)), flush=True)
+                args = [views[name] if isinstance(a, (str, Path)) and Path(str(a)) == live else a for a in args]
+                used.add(name)
+            return plain_run(path, *args, ledger=ledger)
+
+        route17.run = run
+        try:
+            checked = route17.main(batch_path, inventory)
+        finally:
+            route17.run = plain_run
+    require(used == frozen, 'An inventory_at_freeze layer had no inventory check')
+    return checked
 
 
 if __name__ == '__main__':
