@@ -1,5 +1,5 @@
 {
- "note": "Declaration units of the tenth-route witness group (class-metadata-witness-82-20261209): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Seventieth route (META19, wave 14), batch a: OSWTexture.TOSWRefTextureImage, TOSWDDSImage; XParticleFX.TXPFXSourceLibrary (amends TXResource.FPFXSourceLibrary). Seventieth route (META19, wave 14), batch b: XHighlight.TXHighlightRender (amends TXHighlightEffect.FHighlightRender), XMaterialLibraryInterface.TXMaterialLibraryInterfaceItem, frmAIXArgsEditor.TAIXArgsEditor, frmAIXVarsEditor.TAIXVarsEditor. Seventieth route (META19, wave 14), batch c: XDScriptEditor.TExecuteForm. Seventieth route (META19, wave 14), batch d: frmScriptFieldsList.TFrmScriptFields (TScriptFieldSelectEvent). Seventieth route (META19, wave 14), batch e: OSWGraphics.TOSWBitmap32 (amends TOSWDDSImage.FBitmap). Eightieth route (FREE20, wave 14), batch a: OSWScene.TOSWSceneObject (published properties only). Eightieth route (FREE20, wave 14), batch b: OSWMesh.TOSWMesh (new declared unit) and OSWMisc.TMeshMode / TVertexMode. Eighty-first route (FREE20, wave 14), batch a: XRenderPool.TXShaderPoolItem (sibling build segment unit). Eighty-first route (FREE20, wave 14), batch b: the declared unit XAIRegion (TXAIRegion, TXAIRegionManager, TXAIRegionScanMode) with W67-2 type stubs TXSpacePartition, TXPlayers, TXPlayer, TXStateMachine, TXAIRegions. Eighty-second route (FREE20, wave 14), batch a: OSWMovement.TOSWMovement, XBehaviours.TXTLFAnimationBehaviour / TXTLFAnimationChildrenBehaviour; W67-2 type stubs OSWMovement.TOSWMovementPath, XGameObject.TXGameObject.",
+ "note": "Declaration units of the tenth-route witness group (class-metadata-witness-82-20261209): the ninth route's declarations (classes, enumerations and accepted units verbatim; classes listed in `amended` gained properties and V2 slots) plus the tenth route's classes. Pins: files. Thirteenth route: plus the accepted unit XCollisionMask (XWorldDestroy revision). Fourteenth route: plus the declared unit XProperty (unit and published fields from the detached class TypeInfo records, Q-META10-1 / Q-META11-1). Fifteenth route: plus the accepted units OSWZipFile, XRecordPackage, OSWPak and XTopology (XTopZone revision), whose classes take their unit from the TypeInfo records of their unnamed IDR segment (Q-META12-1). Fifteenth route: plus the declared unit OSWContext (context handle classes). Fifteenth route: plus the declared unit OSWFileLWO (TOSWLWOVectorFile). Fifteenth route: plus TXMaterialProperty, TXMeshChildrenProperty and TXActorProperty in XProperty. Plus the XML-attribute property blocks TXMoveProperty .. TXDirectionUpProperty. Sixteenth route: plus the declared unit XScenario (TXAction and the camera actions). Plus TXCollisionMaskProperty, TXFrameAnimationProperty and the declared enumeration units XTypes, XAnimation. Plus the declared unit XRenderPool (pool collections). Plus the declared OSWZipFile (accepted revision types + EZipFileCRCError) in place of the accepted unit. Plus the declared XRecordPackage (accepted revision types + TXPackageWriter) in place of the accepted unit. Seventeenth route: plus TXChildProperty and TXMeshMaterialProperty in XProperty (XML-attribute fields). Plus TXSelectionProperty, TXStateMachineProperty, TXPFXProperty and their XTypes enumerations. Plus TXCollisionMeshProperty (XML-attribute fields). Plus TXProperties. Plus TOSWRBOHandle, TOSWFBOHandle and TOSWAntiAliasing in OSWContext. Plus classes named from the sibling builds' published properties (TXSchemeObject, TXCastleScheme, TXDecalSet, TXLightPatternItem, TXSeasonSetLibrary, TXFormationLogicPoint). Eighteenth route: data classes named after their installed code (TXRayCastBehaviourWheel, TXRayCastBehaviourAxis, TDSCompileLoopInfo, TFontFamily, TFontFamilyMember, TDebugPoint). Second batch: TXLODData, TXDecalChild, TXTargetInfo. Third batch: TFOWLerpData, TFOWLerpInfo. Fourth batch: TXGuiListTab, TXArgInfo. Fifth batch: TXColorTableItem. Sixth batch: TXLightSourceData (+ TLightStyle in OSWScene). Seventh batch: TXTracerFXPoint. Nineteenth route (META14), first batch: TDSConstant (dsBase), TDSToken and TDSTokenizer (dsCommon). Twentieth route (META14): plus the declared units OSWKeyboard (TOSWKeyboard) and XHash (TXHash, TXHash128, TXHashMessageDigest), unit from the PACKAGEINFO unit list (evidence.PACKAGE / PACKAGE_SEGMENT). Second batch: the declared units x64_Library (TX64_Library, TX64_LibMnemonics) and XLanPublicServer (TXLanPublicServer). Third batch: the declared unit XConfig (TXConfig). Fourth batch: TXHashMessageDigest4 (Indy field names), TXHashMessageDigest5 in XHash. Fifth batch: the declared unit x64_Tokenizer (TX64_Tokenizer). Twenty-first route (META15), first batch: TXReadMemoryStream (XHash segment mate), the declared units XQueryMachine (TXQueries, TXResults), XStateMachineLibrary (TXStateMachineLibrary), XWideTable (TXWideTableList) and XTileSeason (TXTileSeasonLibrary). Second batch: TXTileSeason (XTileSeason), TXDonjonColor (XCastleGenerator), TXWideTable (XWideTable). Third batch: TXTriggerEvents (XTrigger), TXGroupDataViewerCollection (XGroupDataViewer), TXMMPrimitiveCollection (XMMPrimitives). Fourth batch: TOSWCustomCadencedComponent (OSWCadencer), TOSWParticleList (OSWParticleFX). Fifth batch: TXMaterialLibraryContainer (XMaterialLibraryContainer). Sixth batch: TXPickedObjects, TXPickedGameObjects (XPicked). Seventh batch: TXPHDRCollection (XPHDR). Eighth batch: TOSWMipmapControl (OSWTexture), TXLightSourceManager (XLightSourceManager). Ninth batch: TXDateTimeManager (XDateTimeManager), TXDecalSetManager (XDecalSet). Tenth batch: TXTerrainSet (XTerrainData). Eleventh batch: TXLocaleTable (XLocaleTable). Twenty-second route (META16), first batch: TXTrackPointMoveInfo, TXTrackPointPreset, TXTrackPointLibrary (XTrackPointPreset). Second batch: TXResource (XResource), TXDisplayMode (XTypes). Third batch: TOSWLightSource, TOSWFogEnvironment, TFogMode, TFogDistance (OSWScene). Fourth batch: TPFXLifeColor (OSWParticleFX). Fifth batch: TXStars (XStars). Sixth batch: TXZBufferEffect, TXHighlightEffect (XObjectEffect). Twenty-third route, first batch: TXTileScheme, TXTileType, TXTileBlock, TXTileBlockLibrary (XTile). Twenty-third route: plus the selectable accepted code layers of `accepted_layers` (L1, Q-META17-2), whose own witness groups are selected like this group. Twenty-fourth route, first batch: TOSWTextureImageEditor (OSWTexture). Twenty-fourth route, first batch: TOSWBlankTIE, TOSWPersistentTIE, TOSWPicFileTIE (OSWTextureImageEditors, Q-META14-2). Twenty-fourth route, first batch: ETextureCombinerError (OSWTextureCombiners, Q-META14-2). Twenty-fourth route, first batch: TLOSInfo (XFOWRender; FChangeTime by Q-META13-4). Twenty-fourth route, second batch: TBaseConnectivity, TConnectivity (OSWSilhouette, Q-META14-2). Twenty-fourth route, second batch: TFaceGroupConnectivity, TOSWBaseMeshConnectivity (OSWBaseMeshSilhouette, Q-META14-2). Twenty-fifth route (META19): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Twenty-fifth route, second batch: OSWGui (TOSWGuiHitMask, TOSWBaseGui, TOSWBaseGuiControl, TOSWBaseGuiTextControl, TOSWDummyGuiControl, TOSWImageGuiControl) and XGui (TXGUICameraControl). Twenty-sixth route, first batch: XGuiBackground (TXGuiBackground), XButton (TXButton, TXButtonItem), XGuiPageControl (TXGuiPageControlItem) and OSWAtmosphere (TOSWBAtmosphereFX). Twenty-sixth route, second batch: XGuiScroll (TXGuiScroll, TXGuiHScroll, TXGuiVScroll). Twenty-sixth route, third batch: XProgressBar (TXProgressBarTypeBase and the random material / text / setup kinds). Twenty-sixth route, fourth batch (Q-META19-1): OSWScene EOpenGLError (VMT 0x4C93B4). Twenty-eighth route: plus TXTerrainData in XTerrainData (TERRAIN follow-up, COORDINATOR Q-META19-2: the accepted revision's grid element records, +$10 the V5 layout-only field). Twenty-eighth route: plus the declared unit XTerrainDataLite (TXTerrainDataLite, segment _Unit266; +$0C the V5 layout-only field). Thirty-first route (META14, wave 14): further selectable accepted code layers appended to `accepted_layers` (L1, Q-META17-2). Thirty-first route (META14, wave 14): plus TXWideStack (XWideTable) and TXStateMachineStack (XStateMachine) with their element records; TXWideTable.FWideStack and TXLocaleTable.FStateMachineStack amended to them. Thirty-second route (META14, wave 14): plus TOSWSoundManager (OSWSound, complete layout; +$78 / +$7C from its descendants' methods, V4) with the enumerations TOSWSoundPlayingMode(s), TOSWSoundEnvironment and the record TOSWSoundGroupInfo. Thirty-third route (CORE14, wave 14): plus TOSWScene (OSWScene, complete layout), TXCliffBlockSetLibrary (XCliff; the PropType of the terrain set library) and TXTerrainSetLibrary (XTerrainData); amended B2 fields TOSWBaseSceneObject.FScene, TXLightSourceManager.FScene, TXResource.FCliffBlockSetLibrary, TXResource.FTerrainSetlibrary, TXSeasonSetLibrary.FTerrainSetLibrary. Batch b: TOSWCamera (OSWScene, complete layout) with TOSWCameraStyle, TOnCustomPerspective, OSWGeometry.TRectangle. Thirty-fourth route (CORE14): OSWCadencer.TOSWCadencer (complete layout; FCurrentTime by Q-CORE14-1) and TOSWCadencedComponent; TOSWCustomCadencedComponent.FCadencer takes TOSWCadencer. Batch b: OSWContext.TOSWContext (layout of the accepted OSWWin32Context revision; FOnDestroyContext by the accepted layer, Q-CORE14-2 alternative) with its enumerations, OSWWin32Context.TOSWWin32Context; amendments TOSWContextHandle.FRenderingContext, TOSWScene.FBaseContext. Batch c: XTrigger.TXTriggerManager, OSWAtmosphere.TOSWAtmosphereFXManager (amendment TOSWBAtmosphereFX.FManager), XCameraTrack.TXCameraTrackList, OSWThorFX.TOSWThorFXManager. Batch d: OSWFireFX.TOSWFireFXManager (with TFireParticle / PFireParticleArray; OSWMisc.TProgressTimes). Thirty-fifth route (CORE14), batch a: OSWTexture.TOSWShader (GLScene TGLShader layout), TOSWLibTexture, TOSWTextureLibrary, TOSWMaterialLibrary; TOSWShaderStyle, TTextureNeededEvent. Batch b: OSWTrail.TOSWTrailFXManager, OSWSpriteFX.TOSWSpriteFXManager (TSpriteFXSorting); TOSWFountainFXManager deferred (no qword access of its TProgressTimes). Batch c: OSWTexture.TOSWTextureImage, TOSWTexture (TOSWTextureChange(s), the hook types, the unit's texture enumerations; OSWMisc TGLMinFilter / TGLMagFilter; the unit's type sections merged). Batch d: OSWTexture.TOSWMaterial, TOSWLibMaterial, TOSWTextureExItem (TBlendingMode, TFaceCulling, TMaterialOption(s)). Thirty-sixth route (CORE14), batch a: XTracerFX.TXTracerFXRenderer, OSWAnimatedSprite.TOSWAnimatedSpriteFXRenderer / TOSWAnimatedSpriteFXManager, XMaterialLibraryInterface.TXMaterialLibraryInterface. Batch b: OSWVectorLists.TSingleList, TByteList. Batch c: OSWFountainFX.TOSWFountainFXManager. Thirty-seventh route (CORE14), batch a: OSWTexture.TRenderContextInfo (Q-CORE14-4 (A)) with TGLSize and TDrawState; OSWGeometry PMatrix, THmgPlane, TFrustum, TRenderContextClippingInfo. Thirty-seventh route (CORE14), batch b: OSWParticleFX.TOSWParticleFXRenderer (TPFXRegion; FRegions by indexed element items, Q-CORE14-3), XParticleFX.TXPFXItem / TXPFXCollection. Seventieth route (META19, wave 14), batch a: OSWTexture.TOSWRefTextureImage, TOSWDDSImage; XParticleFX.TXPFXSourceLibrary (amends TXResource.FPFXSourceLibrary). Seventieth route (META19, wave 14), batch b: XHighlight.TXHighlightRender (amends TXHighlightEffect.FHighlightRender), XMaterialLibraryInterface.TXMaterialLibraryInterfaceItem, frmAIXArgsEditor.TAIXArgsEditor, frmAIXVarsEditor.TAIXVarsEditor. Seventieth route (META19, wave 14), batch c: XDScriptEditor.TExecuteForm. Seventieth route (META19, wave 14), batch d: frmScriptFieldsList.TFrmScriptFields (TScriptFieldSelectEvent). Seventieth route (META19, wave 14), batch e: OSWGraphics.TOSWBitmap32 (amends TOSWDDSImage.FBitmap). Eightieth route (FREE20, wave 14), batch a: OSWScene.TOSWSceneObject (published properties only). Eightieth route (FREE20, wave 14), batch b: OSWMesh.TOSWMesh (new declared unit) and OSWMisc.TMeshMode / TVertexMode. Eighty-first route (FREE20, wave 14), batch a: XRenderPool.TXShaderPoolItem (sibling build segment unit). Eighty-first route (FREE20, wave 14), batch b: the declared unit XAIRegion (TXAIRegion, TXAIRegionManager, TXAIRegionScanMode) with W67-2 type stubs TXSpacePartition, TXPlayers, TXPlayer, TXStateMachine, TXAIRegions. Eighty-second route (FREE20, wave 14), batch a: OSWMovement.TOSWMovement, XBehaviours.TXTLFAnimationBehaviour / TXTLFAnimationChildrenBehaviour; W67-2 type stubs OSWMovement.TOSWMovementPath, XGameObject.TXGameObject. Eighty-second route (FREE20, wave 14), batch b: XBehaviours.TXMoveRotateWaveBehaviour (XML attribute names).",
  "accepted_units": [
   {
    "path": "decomp/recovered/pascal/OSWVectorTypes.pas",
@@ -48568,6 +48568,620 @@
    ],
    "accessors": [],
    "route": "eighty-second route (FREE20, wave 14): own fields from RTTI and installed code"
+  },
+  {
+   "cls": "TXMoveRotateWaveBehaviour",
+   "vmt": "0061243C",
+   "unit": "XBehaviours",
+   "unit_evidence": "RTTI unit name",
+   "parent": "TOSWMovement",
+   "parent_instance_size": 48,
+   "instance_size": 124,
+   "fields": [
+    {
+     "name": "FPitchAngle",
+     "offset": 48,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'PitchAngle' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C664",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x30]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'PitchAngle' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D101",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x30]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'PitchAngle'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FRollAngle",
+     "offset": 52,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'RollAngle' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C67E",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x34]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'RollAngle' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D114",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x34]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'RollAngle'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FTurnAngle",
+     "offset": 56,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'TurnAngle' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C698",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x38]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'TurnAngle' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D127",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x38]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'TurnAngle'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingAmpX",
+     "offset": 60,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingAmpX' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C6B2",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x3c]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingAmpX' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D13A",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x3c]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingAmpX'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingAmpY",
+     "offset": 64,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingAmpY' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C6CC",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x40]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingAmpY' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D14D",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x40]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingAmpY'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingAmpZ",
+     "offset": 68,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingAmpZ' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C6E6",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x44]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingAmpZ' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D160",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x44]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingAmpZ'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingFreqX",
+     "offset": 72,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingFreqX' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C700",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x48]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingFreqX' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D173",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x48]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingFreqX'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingFreqY",
+     "offset": 76,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingFreqY' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C71A",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x4c]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingFreqY' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D186",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x4c]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingFreqY'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWavingFreqZ",
+     "offset": 80,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WavingFreqZ' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C734",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x50]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WavingFreqZ' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D199",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x50]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WavingFreqZ'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveTimeX",
+     "offset": 84,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveTimeX' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C74E",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x54]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveTimeX' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D1AC",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x54]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveTimeX'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveTimeY",
+     "offset": 88,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveTimeY' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C768",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x58]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveTimeY' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D1BF",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x58]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveTimeY'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveTimeZ",
+     "offset": 92,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveTimeZ' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read) and dword push (XML write); the binary stream routines write / read it as a Single",
+     "code": [
+      {
+       "va": "0061C782",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x5c]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveTimeZ' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D1D2",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x5c]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveTimeZ'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveSinCosX",
+     "offset": 96,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveSinCosX' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C7BB",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x60], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveSinCosX' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D1E5",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x60]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveSinCosX'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveSinCosY",
+     "offset": 97,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveSinCosY' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C7F3",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x61], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveSinCosY' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D200",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x61]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveSinCosY'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FWaveSinCosZ",
+     "offset": 98,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'WaveSinCosZ' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C82B",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x62], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'WaveSinCosZ' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D21B",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x62]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'WaveSinCosZ'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FEnabled",
+     "offset": 99,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'Enabled' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Boolean: byte value passed to / stored from the Boolean attribute helpers 0x8967B4 / 0x896E90; the binary stream reads it with ReadBoolean",
+     "code": [
+      {
+       "va": "0061C831",
+       "routine": "0061C5F4",
+       "insn": "mov cl, byte ptr [eax + 0x63]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'Enabled' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D236",
+       "routine": "0061D08C",
+       "insn": "mov cl, byte ptr [eax + 0x63]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'Enabled'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FForceMatrixOnDestroy",
+     "offset": 100,
+     "size": 1,
+     "type": "Boolean",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'ForceMatrixOnDestroy' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Boolean: byte value passed to / stored from the Boolean attribute helpers 0x8967B4 / 0x896E90; the binary stream reads it with ReadBoolean",
+     "code": [
+      {
+       "va": "0061C84A",
+       "routine": "0061C5F4",
+       "insn": "mov cl, byte ptr [eax + 0x64]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'ForceMatrixOnDestroy' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D249",
+       "routine": "0061D08C",
+       "insn": "mov cl, byte ptr [eax + 0x64]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'ForceMatrixOnDestroy'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnStatePathTravelStart",
+     "offset": 104,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'OnStatePathTravelStart' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "String: the native InitTable lists +$68 as String",
+     "code": [
+      {
+       "va": "0061C867",
+       "routine": "0061C5F4",
+       "insn": "mov ecx, dword ptr [eax + 0x68]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'OnStatePathTravelStart' assigned to the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D25C",
+       "routine": "0061D08C",
+       "insn": "mov ecx, dword ptr [eax + 0x68]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'OnStatePathTravelStart'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnStatePathTravelStop",
+     "offset": 108,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'OnStatePathTravelStop' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "String: the native InitTable lists +$6C as String",
+     "code": [
+      {
+       "va": "0061C88C",
+       "routine": "0061C5F4",
+       "insn": "mov ecx, dword ptr [eax + 0x6c]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'OnStatePathTravelStop' assigned to the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D26F",
+       "routine": "0061D08C",
+       "insn": "mov ecx, dword ptr [eax + 0x6c]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'OnStatePathTravelStop'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOnStateAllPathTravelledOver",
+     "offset": 112,
+     "size": 4,
+     "type": "String",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'OnStateAllPathTravelledOver' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "String: the native InitTable lists +$70 as String",
+     "code": [
+      {
+       "va": "0061C8B1",
+       "routine": "0061C5F4",
+       "insn": "mov ecx, dword ptr [eax + 0x70]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'OnStateAllPathTravelledOver' assigned to the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D282",
+       "routine": "0061D08C",
+       "insn": "mov ecx, dword ptr [eax + 0x70]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'OnStateAllPathTravelledOver'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FMovementPathPosition",
+     "offset": 116,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'MovementPathPosition' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C90B",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x74], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'MovementPathPosition' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D295",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x74]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'MovementPathPosition'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FMovementPathScale",
+     "offset": 117,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'MovementPathScale' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C94A",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x75], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'MovementPathScale' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D2B0",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x75]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'MovementPathScale'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FMovementPathRotate",
+     "offset": 118,
+     "size": 1,
+     "type": "Byte",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'MovementPathRotate' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Byte: byte store of the integer attribute value (XML read), movzx to an integer (XML write); the binary stream reads / writes one byte",
+     "code": [
+      {
+       "va": "0061C989",
+       "routine": "0061C5F4",
+       "insn": "mov byte ptr [edx + 0x76], al",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'MovementPathRotate' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D2CB",
+       "routine": "0061D08C",
+       "insn": "movzx eax, byte ptr [eax + 0x76]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'MovementPathRotate'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    },
+    {
+     "name": "FOffsetTime",
+     "offset": 120,
+     "size": 4,
+     "type": "Single",
+     "evidence": "code",
+     "name_evidence": "the XML attribute literal 'OffsetTime' that the XML read routine 0x61C5F4 and the XML write routine 0x61D08C use with this field; F + literal",
+     "type_evidence": "Single: fstp dword of the attribute value (XML read), dword push (XML write); the binary stream writes / reads it as a Single",
+     "code": [
+      {
+       "va": "0061CC95",
+       "routine": "0061C5F4",
+       "insn": "fstp dword ptr [eax + 0x78]",
+       "note": "XML read routine 0x61C5F4 (own, Self): attribute 'OffsetTime' stored into the field",
+       "routine_proof": "decomp/experiments/game-template-bodies-143-20261123/proof.json"
+      },
+      {
+       "va": "0061D4BD",
+       "routine": "0061D08C",
+       "insn": "push dword ptr [eax + 0x78]",
+       "note": "XML write routine 0x61D08C (own, Self): the field written as attribute 'OffsetTime'",
+       "routine_proof": "decomp/experiments/game-template-bodies-96-20261123/proof.json"
+      }
+     ]
+    }
+   ],
+   "properties": [],
+   "accessors": [],
+   "route": "eighty-second route (FREE20, wave 14): own fields from RTTI and installed code"
   }
  ],
  "enums": [
@@ -48901,7 +49515,7 @@
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/WinMain.pas": "12b930ba624e886b2d97ebf41c40c610da8b188577ed0b5322948d09c7239d1b",
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/XAnimation.pas": "c88400210cfc2977921abaf12c1c97272c2669975861d01f6ae997dc5ee5d29d",
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/XBaseActor.pas": "f2b111387517f31ead36b13459cab5bf09ff3e5732654c662bf8ca2abeaaa732",
-  "decomp/experiments/class-metadata-witness-82-20261209/declarations/XBehaviours.pas": "9d757dab05b5ec743b06d82c8ffd0c3c9235b67c2216f354d2a18e7e24cf10e5",
+  "decomp/experiments/class-metadata-witness-82-20261209/declarations/XBehaviours.pas": "34d959b21674cd0735c03c80f6d08523788db039d0535a240bada5f277af8829",
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/XCastleCollection.pas": "30714f7f75695cc0f1f581a5a4d4f34fa2c9a1059342b4443dbaadd4c17acf5f",
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/XCastleGenerator.pas": "9a47eb90b930edc9983a3074afaad625f88f391da01482eb2f7b9f89b482362e",
   "decomp/experiments/class-metadata-witness-82-20261209/declarations/XCastleScheme.pas": "40870a06b8a25e379fbeeed59250903e7b680e005a028e10739c1e642189f9d5",

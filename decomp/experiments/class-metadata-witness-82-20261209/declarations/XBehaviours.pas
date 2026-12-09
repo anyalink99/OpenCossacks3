@@ -7,7 +7,7 @@ unit XBehaviours;
 
 interface
 
-uses Classes, OSWScene, OSWVectorTypes, OSWPersistentClasses, OSWVectorLists, XGameObject;
+uses Classes, OSWScene, OSWVectorTypes, OSWPersistentClasses, OSWVectorLists, XGameObject, OSWMovement;
 
 type
   TXPoolBehaviour = class(TOSWBehaviour)
@@ -259,6 +259,36 @@ type
     FLastIndex: Integer;                         { 18; identifier not evidenced; role from code }
   published
     property TLFObject: TXGameObject read FTLFObject write FTLFObject;
+  end;
+
+  { Eighty-second route (FREE20): the move / rotate / wave behaviour (a movement with waving amplitudes, frequencies
+    and times per axis); field names from its XML attribute literals. }
+  TXMoveRotateWaveBehaviour = class(TOSWMovement)
+  private
+    FPitchAngle: Single;                         { 30 }
+    FRollAngle: Single;                          { 34 }
+    FTurnAngle: Single;                          { 38 }
+    FWavingAmpX: Single;                         { 3C }
+    FWavingAmpY: Single;                         { 40 }
+    FWavingAmpZ: Single;                         { 44 }
+    FWavingFreqX: Single;                        { 48 }
+    FWavingFreqY: Single;                        { 4C }
+    FWavingFreqZ: Single;                        { 50 }
+    FWaveTimeX: Single;                          { 54 }
+    FWaveTimeY: Single;                          { 58 }
+    FWaveTimeZ: Single;                          { 5C }
+    FWaveSinCosX: Byte;                          { 60 }
+    FWaveSinCosY: Byte;                          { 61 }
+    FWaveSinCosZ: Byte;                          { 62 }
+    FEnabled: Boolean;                           { 63 }
+    FForceMatrixOnDestroy: Boolean;              { 64 }
+    FOnStatePathTravelStart: String;             { 68 }
+    FOnStatePathTravelStop: String;              { 6C }
+    FOnStateAllPathTravelledOver: String;        { 70 }
+    FMovementPathPosition: Byte;                 { 74 }
+    FMovementPathScale: Byte;                    { 75 }
+    FMovementPathRotate: Byte;                   { 76 }
+    FOffsetTime: Single;                         { 78 }
   end;
 
 implementation
