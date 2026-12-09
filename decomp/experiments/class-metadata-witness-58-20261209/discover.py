@@ -338,44 +338,6 @@ def natural(body):
     return all(n and not PLACEHOLDER.match(n) for n, _ in fields)
 
 
-def placeholder_names(body):
-    """Fifty-eighth route: the member names of a class body that the placeholder heuristic matches (natural() is
-    unchanged: natural(body) == (body is not None and not placeholder_names(body)))."""
-    body = re.sub(r'\b(private|protected|public|published|automated)\b', ';\0;', body, flags=re.I)
-    fields, in_fields = [], True
-    for stmt in body.split(';'):
-        s = stmt.strip()
-        if s == '\0':
-            in_fields = True
-        elif re.match(r'(class\s+)?(procedure|function|constructor|destructor|property)\b', s, re.I):
-            in_fields = False
-        elif in_fields and (m := re.match(r'([\w\s,]+):(.+)$', s, re.S)):
-            fields += [n.strip() for n in m.group(1).split(',')]
-    return [n for n in fields if not n or PLACEHOLDER.match(n)]
-
-
-def property_field_candidates(body):
-    """Fifty-eighth route (COORDINATOR 2026-12-09, Q-CLS22-58 (b)): the placeholder-shaped names of an otherwise natural
-    class body when each is exactly 'F' + P for a declared `property P ... read FP` (exact case), else None. The native
-    and compiled PropInfo binding is checked after pairing (evidence.property_field_names)."""
-    if body is None:
-        return None
-    names = placeholder_names(body)
-    if not names or not all(n.startswith('F') and len(n) > 1 and re.search(
-            r'\bproperty\s+%s\s*:[^;]*\bread\s+%s\s*(\bwrite\b|\bstored\b|\bdefault\b|\bnodefault\b|\bindex\b|;|$)'
-            % (re.escape(n[1:]), re.escape(n)), body) for n in names):
-        return None
-    return set(names)
-
-
-class Unnatural(set):
-    """Fifty-eighth route: the unnatural 'Unit.Class' keys plus `pending`: 'Unit.Class' -> names admitted only when
-    evidence.property_field_names binds them after pairing."""
-    def __init__(self, *a):
-        super().__init__(*a)
-        self.pending = {}
-
-
 def provenance_index():
     """sha256 -> pin file (accepted upstream.json or reference manifest); GLScene hashes/stems; official units."""
     pins, forks, fork_stems, libnames = {}, set(), set(), set()
@@ -622,8 +584,6 @@ def compare(native, by_chain, nunits, image, group, unnatural, kinds, bodies=Non
         if len(cands) != 1:
             continue
         v = cands[0]
-        if cls in getattr(unnatural, 'pending', {}) and E.property_field_names(native, image, v, wv, unnatural.pending[cls]):
-            continue  # fifty-eighth route (Q-CLS22-58 (b)): a placeholder-shaped name not bound to its native property
         mod = cls.split('.')[0].lower()
         if kinds[mod] == 'accepted-layer' and bodies is not None and E.type_stub(native, v, bodies.get(cls)):
             continue  # tenth route (Q-META6-1 A): a memberless type stub of a code layer is no layout witness
@@ -841,7 +801,7 @@ def unnatural_classes(group, image, libclasses):
     """'Unit.Class' keys read from accepted-layer or declared units that are not natural declarations of game classes.
     Sixth route (B3): in the `declarations` group a GLScene-only name is accepted when the unit is the native unit
     of the unique game class of that name (FORK_UNITS) and is no GLScene, library or official unit name."""
-    out, texts = Unnatural(), {}
+    out, texts = set(), {}
     kinds = {Path(p).stem.lower(): (p, group['provenance'][p]['kind']) for p in group['declarations']}
     for vmt, name in image.vmts().items():
         mod = image.module(vmt)
@@ -851,15 +811,8 @@ def unnatural_classes(group, image, libclasses):
         if path not in texts:
             texts[path] = strip((ROOT / path).read_text(encoding='latin1'))
         fork_ok = group is GROUPS.get('declarations') and (b3_allowed(name, mod) or b3_dup_allowed(name, mod))  # Q-META19-1
-        body = class_body(texts[path], name)
-        if (name in libclasses and not fork_ok):
+        if (name in libclasses and not fork_ok) or not natural(class_body(texts[path], name)):
             out.add('%s.%s' % (mod, name))
-        elif not natural(body):
-            pending = property_field_candidates(body)  # fifty-eighth route (Q-CLS22-58 (b))
-            if pending is None:
-                out.add('%s.%s' % (mod, name))
-            else:
-                out.pending['%s.%s' % (mod, name)] = pending
     return out
 
 
