@@ -22,4 +22,15 @@ adds:
 - The static setters are installed bodies (`dep_<VA>`).
 - TXColorTableInterface comes from route 39.
 
+## Selection
+
+Discover on inv-pack-8, with route 39 and its route 38 below on the same branch, gives 32 B:
+
+- route 39's 24 B;
+- TXCameraTrackList (0x5978B0, 4 B), which belongs to route 80's claim b890406e. It appears here through the shared
+  XCameraTrack2 revision and drops out once route 80 is installed;
+- **4 B new**: the InstanceSize of TXSkyDome (0x58BE14), claim 4590c535.
+
+Tests: 277/277 (route 39's tests plus the 13 ported rule tests). `--check` passed. Both ran in the light lane.
+
 Full EXE checkpoint, source-edit and runtime stages are pending, as for every class witness route.
