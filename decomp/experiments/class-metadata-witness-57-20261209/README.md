@@ -17,7 +17,10 @@ names (FValueA0, FAxis148, FPool1A0, ...) that the witness routes refuse (natura
 
 ## Selection
 
-SELECTION
+New rows from the XSpacePartition2 layer (16 B): TXSpaceSector InstanceSize 0x81ECD8, TXSpacePartition InstanceSize
+0x81EE04 and InitTable 0x81EEE6..0x81EEED (the sectors field: anonymous `array of array of TXSpaceSector` `.5` at
+0x81EDBC, offset BC). The rest of the selection (120 B) is route 54's and routes 70/80's, which are installed first;
+the route is rediscovered on the installed state.
 
 ## Audit items (after 100%)
 
