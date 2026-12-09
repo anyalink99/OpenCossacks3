@@ -53,6 +53,18 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    initialized_globals_revision_1_20261207 = 'initialized-globals-revision-1-20261207'
+    if any(r['source'].startswith('initialized_globals_rev_01/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(initialized_globals_revision_1_20261207, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            # data revision: the superseded owner records (superseded.json) leave the earlier adapter's owners
+            def composed(reader, current, blob, previous=original, name=name):
+                require(current["chunks"] == manifest["chunks"], "Different installed chunks")
+                return adapter.retain(reader, name, previous.owners(reader, dict(current, chunks=prior["chunks"]), blob))
+            yield name, SimpleNamespace(owners=composed)
+        yield initialized_globals_revision_1_20261207, adapter
+        return
     class_witness_70_20261208 = 'class-metadata-witness-70-20261208'
     if any(r['source'].startswith('class_metadata_witness_70a/chunk_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_witness_70_20261208, read)
