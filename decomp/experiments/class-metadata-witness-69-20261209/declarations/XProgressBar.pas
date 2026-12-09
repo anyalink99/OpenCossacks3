@@ -7,7 +7,7 @@ unit XProgressBar;
 
 interface
 
-uses Classes, OSWGui, XGuiLayer;
+uses Classes, OSWGui;
 
 type
   TXProgressBarTypeBase = class(TObject)
@@ -40,11 +40,6 @@ type
   private
     FSetup: TObject;                             { 14 TOSWParserStruct }
   end;
-
-type
-  { type stub; layout declared elsewhere or pending (RTTI unit name XProgressBar): the accepted XProgressBar revision declares it, but its unit uses XProject, which is not in this group. }
-  TXProgressBar = class(TXGuiLayer);
-
 
 implementation
 

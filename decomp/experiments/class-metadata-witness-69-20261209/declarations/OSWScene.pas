@@ -160,36 +160,6 @@ type
   TOSWCameraInvariantObject = class(TOSWImmaterialSceneObject)
   private
     FCamInvarianceMode: TOSWCameraInvarianceMode;
-    procedure dep_004CED44(Value: TOSWCameraInvarianceMode);
-  public
-    { Sixty-ninth route (ANON18): the public property that TOSWDummyCube publishes (its PropInfo: field accessor
-      +$A8, setter 0x4CED44, default cimNone); public, so no PropInfo of this class. }
-    property CamInvarianceMode: TOSWCameraInvarianceMode read FCamInvarianceMode write dep_004CED44;
-  end;
-
-  { Eightieth route (FREE20): the scene object with a material (GLScene TGLSceneObject): no own field; publishes the
-    inherited scene-object properties and introduces Material (TOSWCustomSceneObject's FMaterial at $A0, native
-    setter 0x4CD0F4). }
-  TOSWSceneObject = class(TOSWImmaterialSceneObject)
-  private
-    procedure dep_004CD0F4(Value: TOSWMaterial);
-  published
-    property Material: TOSWMaterial read FMaterial write dep_004CD0F4;
-    property ObjectsSorting;
-    property VisibilityCulling;
-    property Direction;
-    property PitchAngle;
-    property Position;
-    property RollAngle;
-    property Scale;
-    property ShowAxes;
-    property TurnAngle;
-    property Up;
-    property Visible;
-    property OnProgress;
-    property Behaviours;
-    property Effects;
-    property Hint;
   end;
 
   TOSWProxyObjectOption = (pooEffects, pooObjects, pooTransformation);
@@ -416,9 +386,5 @@ procedure TOSWFogEnvironment.dep_004D0BC8(Value: Single); begin end;
 procedure TOSWFogEnvironment.dep_004D0BE4(Value: Single); begin end;
 procedure TOSWFogEnvironment.dep_004D0C9C(Value: TFogMode); begin end;
 procedure TOSWFogEnvironment.dep_004D0CA8(Value: TFogDistance); begin end;
-
-procedure TOSWCameraInvariantObject.dep_004CED44(Value: TOSWCameraInvarianceMode); begin end;
-
-procedure TOSWSceneObject.dep_004CD0F4(Value: TOSWMaterial); begin end;
 
 end.

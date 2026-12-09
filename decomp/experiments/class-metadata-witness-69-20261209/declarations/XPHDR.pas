@@ -19,11 +19,6 @@ type
     FLightPatterns: TCollection;                 { 14 TXLightPatterns }
   end;
 
-type
-  { type stub; layout declared elsewhere or pending (detached TypeInfo unit XPHDR): no declaration in the installed routes or accepted layers. }
-  TXPHDR = class(TObject);
-
-
 implementation
 
 end.

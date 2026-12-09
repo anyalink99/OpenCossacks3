@@ -43,7 +43,7 @@ type
   TOSWBTrailFX = class(TOSWObjectPostEffect)
   private
     FManager: TOSWTrailFXManager;
-    FTrail: TOSWSceneObject;
+    FTrail: TOSWImmaterialSceneObject;
   end;
 
 implementation

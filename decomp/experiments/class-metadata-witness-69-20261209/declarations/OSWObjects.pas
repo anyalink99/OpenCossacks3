@@ -5,7 +5,7 @@ unit OSWObjects;
 
 interface
 
-uses Classes, OSWMisc, OSWTexture, OSWScene, OSWVectorTypes, OSWContext;
+uses Classes, OSWMisc, OSWTexture, OSWScene, OSWVectorTypes;
 
 type
   { Sixty-first route (class-metadata-witness-61, ANON17): the spline mode of the line objects (enumeration TypeInfo of unit
@@ -200,32 +200,9 @@ type
   end;
 
 type
-  { Sixty-ninth route (ANON18): the PropType of TOSWDummyCube.OnVisibilityDetermination; its native tkMethod TypeInfo
-    0x8738F4 lists exactly this signature. }
-  TOSWVisibilityDeterminationEvent = function(Sender: TObject; var rci: TRenderContextInfo): Boolean of object;
+  { type stub; layout declared elsewhere or pending (RTTI unit name OSWObjects): parent of the TXTerrain stub; the accepted OSWObjectsLines revision declares it in its own OSWObjects unit, which cannot join this group beside the declared OSWObjects. }
+  TOSWDummyCube = class(TOSWCameraInvariantObject);
 
-  { Sixty-ninth route (class-metadata-witness-69, ANON18): the dummy cube (GLScene TGLDummyCube). Published properties of
-    the RTTI record; FGroupList from installed code (declarations.json cites it). The own block starts at $B0 (block alignment). }
-  TOSWDummyCube = class(TOSWCameraInvariantObject)
-  private
-    FCubeSize: Single;                           { B0 }
-    FEdgeColor: TOSWColor;                       { B4 }
-    FVisibleAtRunTime: Boolean;                  { B8 }
-    FAmalgamate: Boolean;                        { B9 }
-    FGroupList: TOSWListHandle;                  { BC }
-    FOnVisibilityDetermination: TOSWVisibilityDeterminationEvent;{ C0 }
-    procedure dep_00875708(const Value: Single);
-    procedure dep_00875734(Value: TOSWColor);
-    procedure dep_00875758(Value: Boolean);
-    procedure dep_00875770(Value: Boolean);
-  published
-    property CubeSize: Single read FCubeSize write dep_00875708;
-    property EdgeColor: TOSWColor read FEdgeColor write dep_00875734;
-    property VisibleAtRunTime: Boolean read FVisibleAtRunTime write dep_00875758 default False;
-    property Amalgamate: Boolean read FAmalgamate write dep_00875770 default False;
-    property CamInvarianceMode default cimNone;
-    property OnVisibilityDetermination: TOSWVisibilityDeterminationEvent read FOnVisibilityDetermination write FOnVisibilityDetermination;
-  end;
 
 implementation
 
@@ -256,10 +233,5 @@ function TOSWSprite.dep_00876C74: TOSWFaceProperties; begin Result := nil; end;
 procedure TOSWSprite.dep_00876C8C(Value: TOSWColor); begin end;
 procedure TOSWSprite.dep_00876C98(Value: TOSWColor); begin end;
 procedure TOSWSprite.dep_00876CA4(Value: TOSWColor); begin end;
-
-procedure TOSWDummyCube.dep_00875708(const Value: Single); begin end;
-procedure TOSWDummyCube.dep_00875734(Value: TOSWColor); begin end;
-procedure TOSWDummyCube.dep_00875758(Value: Boolean); begin end;
-procedure TOSWDummyCube.dep_00875770(Value: Boolean); begin end;
 
 end.
