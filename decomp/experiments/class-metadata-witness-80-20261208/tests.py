@@ -2,9 +2,7 @@
 chunk prefix class_metadata_witness_80a/, measurement variables CW80_*. Every gate, rule and test of the seventieth route is
 kept unchanged; the eightieth route (FREE20, wave 14) adds declarations and one COORDINATOR rule (2026-12-08, extension of
 Q-META6-1 A): a memberless stub of an accepted code layer whose native InstanceSize equals the parent InstanceSize is no
-witness of a class that has a full declaration in this route (evidence.equal_size_stub), and one FREE20
-extension of Q-ANONI3: a fully retired revision layer (no function, named by a frozen revision) is no witness
-(discover.retired_layer; thirteen tests).
+witness of a class that has a full declaration in this route (evidence.equal_size_stub; nine tests).
 
 Seventieth route (class-metadata-witness-70-20261208): a versioned copy of the thirty-seventh route (class-metadata-witness-37-20261207),
 chunk prefix class_metadata_witness_70a/, measurement variables CW70_*. Every gate, rule and test of the thirty-seventh route is
@@ -1293,15 +1291,6 @@ results.append(('80: skipped stub + MISMATCHING full declaration: the class is r
 results.append(('80: compared stub (with a member) that mismatches still refuses the class',
                 _ims in D80.bad_classes([_row80('declarations', True, 'declared'),
                                          _row80('pascal-game-template-bodies-X', False, 'accepted-layer')])[1], ''))
-_rev80 = {'game-template-bodies-XDMScript-20261204'}
-results.append(('80: a revised layer without functions is retired (no witness)',
-                D80.retired_layer(dict(source_directory='pascal-game-template-bodies-XDMScript-20261204', functions=[]), _rev80) is True, ''))
-results.append(('80: a revised layer that still holds functions stays a witness',
-                D80.retired_layer(dict(source_directory='pascal-game-template-bodies-XDMScript-20261204', functions=[dict(va=1)]), _rev80) is False, ''))
-results.append(('80: a layer without functions that no revision names stays a witness',
-                D80.retired_layer(dict(source_directory='pascal-game-template-bodies-Other-20261204', functions=[]), _rev80) is False, ''))
-results.append(('80: the frozen revisions name XDMScript-20261204 as revised',
-                'game-template-bodies-XDMScript-20261204' in D80.revised_layers(), ''))
 for name, ok, why in results:
     print('%-58s %s  %s' % (name, 'OK' if ok else 'FAIL', why))
 print(json.dumps(dict(tests=len(results), passed=sum(ok for _, ok, _ in results))))
