@@ -1,0 +1,130 @@
+{
+ "bytes_by_type": {
+  "companion:classref": 4,
+  "instruction:Pointer": 4,
+  "pointee:Byte": 4
+ },
+ "compiler": {
+  "accepted_initializers": {
+   "agree": [],
+   "differ": []
+  },
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "targets": 1
+ },
+ "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+ "inputs": {
+  "decomp/experiments/fixed-map-bindings-127/setdown_data.py": "50ae42c80c53f3b38b3354f88cf6274ce8d5fda3b732d2207f8260b84ac92198",
+  "decomp/experiments/game-template-bodies-125-20261123/targets.json": "bcb17d70c8e0f9b3eaf835b7f552aa41961eb20b7fdd337458c691cbc246744e",
+  "decomp/experiments/initialized-globals-34-20261208/census.py": "e2c6e0edc8fa8a5353bcd45e565b83a4df593a7318abe1b4671ba90e3692dd8d",
+  "decomp/experiments/initialized-globals-34-20261208/compile.py": "6cfd3a8b42bfbc4fdf54b66f47de64947aa6ef890f14f02e3b3c6369add508a4",
+  "decomp/experiments/initialized-globals-34-20261208/discover.py": "65870808692ce59eadcf84dc51cbafa40e8443242a76ad88cc750fc4b8251bfb",
+  "decomp/experiments/initialized-globals-34-20261208/emit.py": "bb798ef2c92256ff0cc4d6d6ee77d1e581bd3b9809078b87d7ed9e18d86fecf9",
+  "decomp/experiments/initialized-globals-34-20261208/excluded-reservations.json": "5fa888ba0921473c7aa6fa0f90f36b3b963c2845762bb5ff0a9f19ba407b6c53",
+  "decomp/experiments/initialized-globals-34-20261208/generate.py": "7344191b5114ea951c9acdbb2025ec56eb0b7bc7507bf21f2f32daa6ce1b0979",
+  "decomp/experiments/initialized-globals-34-20261208/physical.py": "6c8cf8b19d46a491911869731a805d1a74a6159c27ef304fc80a0bc4e92db21a",
+  "decomp/experiments/initialized-globals-34-20261208/recovery-targets.json": "9bd5e6e0d6f52006a33bfee37306c6c98b9570b34e2a04c33b04e1baca2868db",
+  "decomp/experiments/initialized-globals-34-20261208/remaining.json": "aea1da81069c313037888d455b6b8db71f3806e2bc56f9a99371452247b76592",
+  "decomp/experiments/initialized-globals-34-20261208/reservations.py": "fdab4c373f1605239f1d2ba196ca9b1a3458e72b18553c8c5211952cc8578547",
+  "decomp/experiments/initialized-globals-34-20261208/selection.json": "6287aaa615fab2a2d66cfb2b6c93dec77eae8400e5fcc0c3c353f3a93ceeb674",
+  "decomp/experiments/initialized-globals-34-20261208/slot.py": "a86a5cf03f776043f06d78fc72b2cb1b6fb5b20831a2a894b9ba4105911ef5ad",
+  "decomp/experiments/initialized-globals-34-20261208/tests.py": "5c02270ff7573fc16f9653b36716aa1f826303de6604a8a45d2e138ea2715ccc",
+  "decomp/experiments/initialized-globals-34-20261208/verify.py": "a156a6094b5a91617669fd173847319c05b1210beabe42ada5f6761a7a81708c",
+  "decomp/experiments/save-replay-13/native-bindings.json": "84c3eefd8f8478a86f53c19be6f7e015ef0fe247ff68a8e28514b5b42b2a3a8f",
+  "decomp/experiments/save-replay-13/proof.json": "70ee8927ba013e66e77f51e7b0bf726fdd5463a8e46fba8d483d679334e9cc31",
+  "decomp/recovered/pascal-game-template-bodies-125-20261123/GC008800D8.pas": "e0b61ad730335d677d0b3e5d757294a1fcf226ab99cd905a9f441588b0ee73db",
+  "decomp/recovered/pascal-save-state/C3PlayerGraph.pas": "e52c12289c9851844ce3772a6e95b37da60d124cab4b7dac458a447af38c65e0",
+  "decomp/recovered/source-data.json": "2696dccb5a19bc76131d821f59ce7f807800a363b832b48cdcb599a3bf13abee",
+  "decomp/recovered/source-initialized-data/InitializedGlobals34.pas": "a31746a63c90a4c551cd1e93e03f37c0da56ed7bc7090d525f29e1f2ca8e24ba",
+  "decomp/recovered/tools/Delphi7/bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "decomp/recovered/tools/Delphi7/lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f",
+  "decomp/recovered/tools/Delphi7/lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+  "decomp/recovered/tools/nasm.exe": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c"
+ },
+ "intervals": [
+  {
+   "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "fallbacks": [],
+   "file_offset": 5193548,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_34_35/globals_008f4d4c.asm",
+   "source_sha256": "5432c4aeb73f36fb5833b898b6615562a3a61ee90d9391dad6f40b39e291726f",
+   "va": 9391436
+  },
+  {
+   "baseline_sha256": "f3bccc007d722b0d5222ce7078f95e10a725f234935b3191446cba5d6f8758f3",
+   "fallbacks": [],
+   "file_offset": 5216192,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_34_35/globals_008fa5c0.asm",
+   "source_sha256": "58cd423e7005c11eed2363ec1a3f2d77f0fd618a5cc51628e00261d51a0c33a5",
+   "va": 9414080
+  },
+  {
+   "baseline_sha256": "febfc8a497942d6f9a29354817f638aadca48f4873d69739b4cc767002a71281",
+   "fallbacks": [],
+   "file_offset": 5225992,
+   "instructions": 0,
+   "opaque_instruction_bytes": 0,
+   "reassembled_bytes": 0,
+   "reassembled_instructions": 0,
+   "size": 4,
+   "source": "initialized_globals_34_35/globals_008fcc08.asm",
+   "source_sha256": "2a08bf9a375e23895a8a06421ee5872a3b9247ff9bbf498f371283e4eb801d64",
+   "va": 9423880
+  }
+ ],
+ "mixed_test": {
+  "edit": {
+   "after": "02",
+   "before": "01",
+   "changed_file_offsets": [
+    5216192
+   ],
+   "object": "G008FA5C0"
+  },
+  "inverted_bytes": 12,
+  "restored_whole_file_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+  "template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+ },
+ "module": "initialized-globals-34-20261208",
+ "objects": 3,
+ "objects_list": [
+  {
+   "name": "G008F4D4C",
+   "size": 4,
+   "type": "TGa",
+   "type_source": "companion",
+   "va": 9391436
+  },
+  {
+   "name": "G008FA5C0",
+   "size": 4,
+   "type": "Byte",
+   "type_source": "pointee",
+   "va": 9414080
+  },
+  {
+   "name": "G008FCC08",
+   "size": 4,
+   "type": "Pointer",
+   "type_source": "instruction",
+   "va": 9423880
+  }
+ ],
+ "opaque_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+ "physical_bytes": 12,
+ "pointer_cells": {
+  "in_unit": 4,
+  "readers_in_ledger": 4
+ },
+ "unit": "decomp/recovered/source-initialized-data/InitializedGlobals34.pas"
+}
