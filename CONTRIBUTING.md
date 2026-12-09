@@ -487,7 +487,7 @@ setup ссылки на pinned EXE, обязательную полную baseli
 Claim партии данных (fills, typeinfo tails, witnesses, relocation words и т. п.) владеет физическими
 байтами, а не функциями ledger: после публикации её закрывает
 `finish --claim UUID --reason ... --data-inventory DIR`. DIR создаёт
-`python tools/recovery.py data-inventory --output DIR` (вне checkout): guarded inventory v7 запускается
+`python tools/recovery.py data-inventory --output DIR` (вне checkout): guarded inventory v10 запускается
 в чистом checkout с HEAD == remote main, а `provenance.json` фиксирует этот commit, скрипт и sha256
 выходов. Finish требует provenance именно текущего remote main и неизменных выходов; диапазоны обязаны
 покрывать весь файл, а каждый заявленный байт — принадлежать source data/Pascal

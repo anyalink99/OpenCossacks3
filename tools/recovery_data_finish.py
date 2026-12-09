@@ -30,7 +30,9 @@ def experiment_of(task):
     if len(set(names))!=1:raise DataRefusal('data_experiment_unknown','Claim task must name exactly one experiment as (<name>)')
     return names[0]
 
-INVENTORY='decomp/experiments/source-inventory-v7-20261205/inventory.py'
+# guarded inventory v10 (route 19, Q-PUB-4): it runs v9/v8/v7 unchanged from their pinned bytes and is the one that counts
+# trees with revisions recorded after an absorption (v7 refuses them: initialized-globals-2 'Changed input')
+INVENTORY='decomp/experiments/source-inventory-v10-20261208/inventory.py'
 OUTPUTS=('summary.json','physical-ranges.csv','owners.json')
 
 def file_digest(path):
