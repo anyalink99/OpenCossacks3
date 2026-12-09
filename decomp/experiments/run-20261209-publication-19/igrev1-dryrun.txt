@@ -1,0 +1,22 @@
+# Dry runs of 2026-12-09 (PUB19), main tree 0d043d7e6, inventory C:/Temp/integ15/inv-pack-10 (owners of 33b383175 = HEAD's)
+## witness replay, frozen OWN_PROOF (IG26): recorded owners vs full inventory
+recorded subset True
+PLACE bss:G009059DC@009059dc 9460188 ['bss', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F254', 4210880, 9423024, 4216416, 'GC0060F254'] | None None
+PLACE bss:G009059E0@009059e0 9460192 ['bss', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F310', 4210864, 9421312, 4216420, 'GC0060F254'] | None None
+PLACE bss:G009059E4@009059e4 9460196 ['bss', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F3CC', 4210876, 9421480, 4216424, 'GC0060F254'] | None None
+PLACE bss:G009059E8@009059e8 9460200 ['bss', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F488', 4210868, 9419872, 4216428, 'GC0060F254'] | None None
+PLACE bss:G009059EC@009059ec 9460204 ['bss', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F544', 4210872, 9423700, 4216432, 'GC0060F254'] | None None
+PLACE cell:EmptyHmgMatrix@008fccec 9424108 ['self', 'pascal-game-template-bodies-EmptyHmgMatrixCell-20261207#ac06d236d8ac', 'Create', 4210928] | None None
+PLACE cell:G009059DC@008fc8b0 9423024 ['self', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F254', 4210880] | None None
+PLACE cell:G009059E0@008fc200 9421312 ['self', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F310', 4210864] | None None
+PLACE cell:G009059E4@008fc2a8 9421480 ['self', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F3CC', 4210876] | None None
+PLACE cell:G009059E8@008fbc60 9419872 ['self', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F488', 4210868] | None None
+PLACE cell:G009059EC@008fcb54 9423700 ['self', 'pascal-game-template-bodies-ScriptGlobalCells-20261208#9e5d4790ba4c', 'sub_0060F544', 4210872] | None None
+PLACE owned:EmptyHmgMatrix@008f4b84 9390980 ['owned', 'pascal-game-template-bodies-EmptyHmgMatrixCell-20261207#ac06d236d8ac', 'Create', 4210928, 9424108, [9390980, 64, 'data.EmptyHmgMatrix@008f4b84+0', 'decomp/experiments/compiled-data-values-20261130/proof.json']] | None None
+records ['008fbc60', '008fc200', '008fc2a8', '008fc8b0', '008fcb54', '008fccec']
+## witness replay, OWN_PROOF = this experiment's proof
+recorded subset True
+records []
+## igrev1_verify_checkpoint.py --inventory (unchanged verify.py main, corrected binding)
+{"bytes": 29, "fields": 7, "pointer_bytes": 24, "chunks": 7, "witness": {"layers": 3, "objects": 7, "placements": 6}}
+rc 0 (wrapper exit status, rerun separately)

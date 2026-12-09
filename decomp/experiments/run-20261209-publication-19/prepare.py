@@ -108,7 +108,12 @@ VIEWS_INVENTORY = 'decomp/experiments/source-inventory-v10-20261208/inventory.py
 # inventory v4, whose ledger view (index-merge-v1 + index-split-v1) inventory v10 runs underneath (fresh_numerator)
 LEDGER_VIEW_INVENTORY = 'decomp/experiments/source-revision-views-20261201/inventory.py'
 # Explicit layer checks for a family the rule must not decide (none so far); a family listed here is not derived.
-OVERRIDES = {}
+OVERRIDES = {
+    # route 19, Q-PUB-5: the unchanged verify.py plain, then its inventory check through the wrapper that corrects the one
+    # copied binding plan.OWN_PROOF (IG26's proof -> this experiment's own; see igrev1_verify_checkpoint.py)
+    'initialized-globals-revision-1-20261207': [
+        ['verify.py'], ['../run-20261209-publication-19/igrev1_verify_checkpoint.py', '--inventory', '{inventory}']],
+}
 DATA_CHECK = OWN + 'check_data.py'
 
 
