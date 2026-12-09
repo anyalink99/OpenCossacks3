@@ -1,0 +1,40 @@
+# Class metadata witness, route 82 (FREE20, wave 14)
+
+Route 82 is a versioned copy of route 81 (`class-metadata-witness-81-20261209`, FREE20) that adds declarations only.
+Every gate, rule and test of route 81 is unchanged. Chunk prefix: `class_metadata_witness_82a/`. Measurement
+variables: `CW82_*`.
+
+## Declarations (batch a)
+
+- `OSWMovement.TOSWMovement` ($30, parent TOSWBehaviour, RTTI unit name)
+  - Published field accessors: Paths, AutoStartNextPath, ActivePathIndex.
+  - +$18..+$2C: six `FUnknown<OFF>: Integer`. The constructor 0x605958 only zeroes them; their role is not evidenced.
+  - The ActivePath accessors are installed bodies.
+- `XBehaviours.TXTLFAnimationBehaviour` and `TXTLFAnimationChildrenBehaviour` ($1C each, parent TOSWBehaviour)
+  - `FObjects: TPersistentObjectList` and `FMatrices: TMatrixList`: the constructor creates them, the destructor frees
+    them, Assign assigns them, and the update routine pairs object i with matrix i.
+  - Published TLFObject.
+  - `FLastIndex: Integer`: the constructor and Assign set it to -1. The update routine compares it with the TLF
+    object's actor value (+$A4 -> +$B4), then stores and applies the new value.
+  - The names are descriptive: identifiers are not evidenced; the roles come from code.
+
+## W67-2 type stubs (AUDIT)
+
+The stubs below are PropType names only. They have no declarations.json entry and give no credit. Discover observes
+them as "bad" in this route only; a later full declaration must replace each stub.
+
+| Stub | Unit (evidence) | Parent |
+|---|---|---|
+| `TOSWMovementPath` | OSWMovement (RTTI unit name) | TCollectionItem |
+| `TXGameObject` | XGameObject (RTTI unit name) | TOSWBaseSceneObject |
+
+The five stubs inherited from route 81 remain in place.
+
+## Measured, not declared (FREE20/NEXT.md)
+
+- **TXMoveRotateWaveBehaviour.** No X span: its 23 own fields are Self-accessed or named. Their roles need
+  analysis of the 12 routines that use them before descriptive names can be given.
+- **TXRayCastBehaviour, TXPlayer, TXPlayers, TXProgressPlayers, TXArmy, TXArmies.** Their X spans cannot be proved
+  by foreign_filler.
+
+Full EXE checkpoint, source-edit and runtime stages are pending, as for every class witness route.
