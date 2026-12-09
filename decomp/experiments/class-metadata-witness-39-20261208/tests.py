@@ -1557,9 +1557,9 @@ refuses('39: a backward jump in the routine (jne at 0x7EA62C retargeted to 0x7EA
 refuses('39: a write of ebx before the copy (mov ebx, [eax + $0C] at 0x7EA6B7)',
         _no39(image=_patched38(0x7EA6B7, bytes.fromhex('8b400c'), bytes.fromhex('8b580c'))))
 refuses('39: an indirect jump in the routine (jmp eax at 0x7EA623)',
-        _no39(image=_patched38(0x7EA623, bytes.fromhex('8bc3'), bytes.fromhex('ffe0'))))
+        _no39(image=_patched38(0x7EA623, bytes.fromhex('89d8'), bytes.fromhex('ffe0'))))
 refuses('39: eax written before the prologue load (mov eax, edx at 0x7EA61F)',
-        _no39(image=_patched38(0x7EA61F, bytes.fromhex('8bf2'), bytes.fromhex('8bc2'))))
+        _no39(image=_patched38(0x7EA61F, bytes.fromhex('89d6'), bytes.fromhex('89d0'))))
 refuses('39: the lea is not at the field start (FStartSkyUpStartColor declared at +$3C)',
         _no39(f=dict(_f39, offset=0x3C)))
 refuses('39: the copy is not SizeOf(T) (the field typed TAffineVector, 12 bytes)',
