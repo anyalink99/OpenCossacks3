@@ -53,6 +53,50 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    class_witness_202_20261214 = 'class-metadata-witness-202-20261214'
+    if any(r['source'].startswith('class_metadata_witness_202a/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_witness_202_20261214, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed class witness 202 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield class_witness_202_20261214, adapter
+        return
+    class_witness_201_20261214 = 'class-metadata-witness-201-20261214'
+    if any(r['source'].startswith('class_metadata_witness_201a/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_witness_201_20261214, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed class witness 201 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield class_witness_201_20261214, adapter
+        return
+    fastcode_uppercase_slot_20261214 = 'fastcode-uppercase-slot-20261214'
+    if any(r['source'].startswith('fastcode-uppercase-data/') for r in manifest['chunks']):
+        adapter = load_storage_adapter(fastcode_uppercase_slot_20261214, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed FastcodeUpperCaseSlot chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield fastcode_uppercase_slot_20261214, adapter
+        return
+    vmt_header_pointers_4_20261214 = 'vmt-header-pointers-4-20261214'
+    if any(r['source'].startswith('vmt_header_pointers_33/chunk_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(vmt_header_pointers_4_20261214, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed VMT header pointer 4 chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield vmt_header_pointers_4_20261214, adapter
+        return
     initialized_globals_37_20261208 = 'initialized-globals-37-20261208'
     if any(r['source'].startswith('initialized_globals_37_01/') for r in manifest['chunks']):
         adapter = load_storage_adapter(initialized_globals_37_20261208, read)
