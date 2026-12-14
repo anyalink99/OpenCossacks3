@@ -1,5 +1,5 @@
 """Atomic cross-clone claims and guarded publication through ordinary Git refs."""
-import datetime,hashlib,json,os,secrets,subprocess,sys,time,uuid
+import datetime,hashlib,json,os,secrets,shutil,subprocess,sys,time,uuid
 from pathlib import Path
 
 COORD='recovery-coordination'
@@ -399,7 +399,7 @@ class Repository:
         receipt.update(head=head,remote_base=base)
         path.write_bytes(encoded(receipt))
         return receipt
-    def validate(self,identity,commands):
+    def validate(self,identity,commands,sparse=None,extra_sparse=(),cleanup_sparse=True):
         row,base,_=self.current(identity)
         self.require_publication_window(row)
         if self.dirty():raise Refusal('dirty_worktree','Commit the proposed source/proofs first; no stash/reset is performed')
@@ -408,7 +408,41 @@ class Repository:
         if not all(any(a<=lo and hi<=b for a,b in proved)for target in row['targets']for lo,hi in target['ranges']):
             raise Refusal('ledger_missing','Commit the proved claimed intervals to the accepted ledger before validation')
         head=self.rev();work=self.local/('validation-'+str(uuid.uuid4()))
-        self.git('worktree','add','--detach',str(work),head)
+        # Use fast sparse checkout (~1.5s vs ~150s for 54k files) by default unless legacy full-tree runner or C3_FULL_WORKTREE=1.
+        legacy_full_markers=('validation-fast-119','validation-fast-120','checkpoint-route-','recovery-iteration-','run-2026')
+        needs_full=os.environ.get('C3_FULL_WORKTREE')=='1' or any(
+            any(m in str(arg).replace('\\','/') for m in legacy_full_markers)
+            for cmd in commands for arg in cmd
+        )
+        use_sparse=(not needs_full) if sparse is None else bool(sparse)
+        if use_sparse:
+            patterns=[
+                '/tools/','/decomp/toolchain/','/recovery/','/decomp/recovered/tools/nasm.exe',
+                '/decomp/recovered/project-manifest.json','/decomp/recovered/project-manifest/base.json',
+                '/decomp/recovered/project-manifest/data-layers/','/decomp/recovered/source-data.json',
+                '/decomp/experiments/source-inventory-v13-20261214/','/decomp/experiments/fast-publication-template-20261214/',
+                '/decomp/experiments/drm-free-reference-20261127/',
+                *extra_sparse,
+            ]
+            diff_raw=self.git('diff','--name-status','--no-renames',f'{base}..{head}').stdout
+            for line in diff_raw.splitlines():
+                if '\t' in line:
+                    st,rel=line.split('\t',1)
+                    if st.strip()!='D':patterns.append('/'+rel.strip().lstrip('/'))
+            patterns=list(dict.fromkeys(patterns))
+            self.git('worktree','add','--detach','--no-checkout',str(work),head)
+            subprocess.run(['git','sparse-checkout','init','--no-cone'],cwd=work,check=True,capture_output=True)
+            subprocess.run(['git','sparse-checkout','set','--no-cone','--stdin'],cwd=work,
+                           input=('\n'.join(patterns)+'\n').encode('utf-8'),check=True,capture_output=True)
+            subprocess.run(['git','checkout',head],cwd=work,check=True,capture_output=True)
+            for rel_bin in ('decomp/game/cossacks.exe','decomp/game-g/cossacks.exe'):
+                src_bin=self.root/rel_bin;dst_bin=work/rel_bin
+                if src_bin.is_file() and not dst_bin.exists():
+                    dst_bin.parent.mkdir(parents=True,exist_ok=True)
+                    try:os.link(src_bin,dst_bin)
+                    except OSError:shutil.copy2(src_bin,dst_bin)
+        else:
+            self.git('worktree','add','--detach',str(work),head)
         results=[]
         for command in commands:
             result=subprocess.run(command,cwd=work,capture_output=True,text=True,encoding='utf-8',errors='replace')
@@ -416,8 +450,12 @@ class Repository:
             results.append({'command':command,'exit_code':result.returncode})
             if result.returncode:raise Refusal('validation_failed',str(work)+' (logs preserved)')
         self.current(identity)
-        receipt={'claim':identity,'head':head,'remote_base':base,'validated_at':now(),'commands':results,'worktree':str(work)}
-        (self.local/(identity+'.validation.json')).write_bytes(encoded(receipt));return receipt
+        receipt={'claim':identity,'head':head,'remote_base':base,'validated_at':now(),'sparse':use_sparse,'commands':results,'worktree':str(work)}
+        (self.local/(identity+'.validation.json')).write_bytes(encoded(receipt))
+        if use_sparse and cleanup_sparse and work.exists():
+            subprocess.run(['git','worktree','remove','--force',str(work)],cwd=self.root,capture_output=True)
+            shutil.rmtree(work,ignore_errors=True)
+        return receipt
     def publish(self,identity):
         row,base,_=self.current(identity)
         self.require_publication_window(row)

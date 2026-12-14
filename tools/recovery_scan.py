@@ -24,7 +24,7 @@ def arguments(parser):
     parser.add_argument('--live-queue',type=Path,help='Atomically updated ready queue for a concurrent reader')
     parser.add_argument('--unit',action='append',default=[])
     parser.add_argument('--min-size',type=int,help='Override the size floor for all candidates. Defaults: unique named bodies 1 byte, others 64.')
-    parser.add_argument('--workers',type=int,choices=range(1,5),help='Process count (defaults to two, or a measured frontier recommendation)')
+    parser.add_argument('--workers',type=int,choices=range(1,17),help='Process count (defaults to two, or up to 16 cores)')
     parser.add_argument('--named-only',action='store_true')
     parser.add_argument('--no-import-bindings',action='store_true',help='Control run without named PE import witnesses')
     parser.add_argument('--cache',type=Path,default=ROOT/'.local/recovery-scan/refusals')

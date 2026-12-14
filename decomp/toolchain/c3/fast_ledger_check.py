@@ -50,29 +50,34 @@ def fast_ledger_check(root: Path, anchor: dict, head_rev: str = 'HEAD') -> dict:
     t0 = time.perf_counter()
     GMA.verify_anchor_against_git(root, anchor)
     base_rev = anchor['base_rev']
+
+    # Direct Git OID check on exact ledger-affecting inputs (works even when unrelated tools/docs changed!)
+    ledger_inputs = [
+        'recovery/accepted.json',
+        'decomp/reference/native_ranges.json',
+        'decomp/recovered/project-manifest/layers',
+        'decomp/toolchain/c3/source_coverage.py',
+        'tools/recovery_source_absorption.py',
+    ]
+    ledger_path = root / 'recovery/accepted.json'
+    if _git_blob_oid_check(root, base_rev, head_rev, ledger_inputs):
+        # Also ensure no pre-existing experiment report under decomp/experiments/ was modified!
+        changes = GMA.diff_name_status(root, base_rev, head_rev)
+        exp_modified = [p for st, p in changes if st != 'A' and p.startswith('decomp/experiments/')]
+        if not exp_modified:
+            led = json.loads(ledger_path.read_bytes())
+            require(led.get('binary_sha256') == anchor['binary_sha256'], 'Ledger binary_sha256 mismatch')
+            require(set(led.get('experiments', [])) == set(led.get('experiment_verifiers', {})),
+                    'Incomplete experiment_verifiers map')
+            return {
+                'status': 'current',
+                'mode': 'git_merkle_unchanged',
+                'source': led['source'],
+                'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
+            }
+
     delta = GMA.classify_delta(root, base_rev, head_rev, allow_inventory_registration=True)
     require(delta.can_use_delta, 'Fast ledger check refused: ' + '; '.join(delta.invalidation_reasons))
-
-    ledger_path = root / 'recovery/accepted.json'
-    if not delta.ledger_changed and not delta.added_pascal_layers:
-        # Prove recovery/accepted.json, native_ranges.json, and all pascal_layers are unchanged vs BASE!
-        same = _git_blob_oid_check(root, base_rev, head_rev, [
-            'recovery/accepted.json',
-            'decomp/reference/native_ranges.json',
-            'decomp/recovered/project-manifest/layers',
-        ])
-        require(same, 'Ledger or Pascal layers diverged from BASE without delta classification')
-        # Fast JSON sanity check + verifier existence check (via git ls-tree so it works even in sparse worktrees!)
-        led = json.loads(ledger_path.read_bytes())
-        require(led.get('binary_sha256') == anchor['binary_sha256'], 'Ledger binary_sha256 mismatch')
-        require(set(led.get('experiments', [])) == set(led.get('experiment_verifiers', {})),
-                'Incomplete experiment_verifiers map')
-        return {
-            'status': 'current',
-            'mode': 'git_merkle_unchanged',
-            'source': led['source'],
-            'elapsed_ms': round((time.perf_counter() - t0) * 1000.0, 2),
-        }
 
     # Additive ledger update: check only newly added experiments & layers, or fall back cleanly!
     led = json.loads(ledger_path.read_bytes())

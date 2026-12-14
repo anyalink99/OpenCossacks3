@@ -4,8 +4,19 @@ import argparse,json,os,subprocess,sys
 from pathlib import Path
 from recovery_coordination import Repository,Refusal,encoded,digest
 
-def ledger(root,experiments=(),check=False,verifiers=()):
+def ledger(root,experiments=(),check=False,verifiers=(),full=False):
     root=Path(root).resolve();sys.path.insert(0,str(root/'decomp/toolchain/c3'))
+    # Fast O(Delta) shard-only check (~0.5s vs 71.2s!) when recovery/anchor.json exists and no ledger/layer inputs changed.
+    anchor_path=root/'recovery/anchor.json'
+    if check and not full and not experiments and not verifiers and anchor_path.is_file():
+        try:
+            import fast_ledger_check as FLC
+            anchor=json.loads(anchor_path.read_bytes())
+            res=FLC.fast_ledger_check(root,anchor,head_rev='WORKTREE')
+            if res.get('mode')=='git_merkle_unchanged':
+                return {'status':'current','mode':res['mode'],'source':res['source'],'path':str(root/'recovery/accepted.json')}
+        except Exception:
+            pass  # Fall through to full check whenever anchor doesn't apply or anything changed!
     from project_manifest import ensure
     ensure(root/'decomp/recovered')
     from source_coverage import measure,union
@@ -63,7 +74,8 @@ def experiment_scripts(root,ledger):
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default=os.environ.get('C3_RECOVERY_REMOTE','origin'));ap.add_argument('--main',default=os.environ.get('C3_RECOVERY_MAIN','main'))
     commands=ap.add_subparsers(dest='action',required=True)
-    commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
+    commands.add_parser('doctor');commands.add_parser('sync')
+    status_p=commands.add_parser('status');status_p.add_argument('--compact',action='store_true',help='compact summary of active claims instead of dumping 27 MB claims.json')
     archive=commands.add_parser('archive-evidence',help='Query the verified VCL and GLScene archive')
     archive.add_argument('options',nargs=argparse.REMAINDER)
     vcl=commands.add_parser('vcl-receipt',help='Trace Delphi inputs and repeat the six installed Forms/Graphics proofs')
@@ -128,9 +140,9 @@ def main(argv=None):
     run.add_argument('command',nargs=argparse.REMAINDER)
     reserve=commands.add_parser('reserve',help='Extend an active claim before dispatching newly discovered native targets')
     reserve.add_argument('--claim',required=True);reserve.add_argument('--batch',required=True,type=Path)
-    validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
+    validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[]);validate.add_argument('--full',action='store_true',help='force full historical validation instead of O(Delta) sparse checkpoint')
     early=commands.add_parser('preflight');early.add_argument('--base',default='origin/main')
-    reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
+    reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true');reg.add_argument('--full',action='store_true',help='force full 437 MB manifest materialization and full history measure')
     assets=commands.add_parser('runtime-assets');assets.add_argument('--installed',type=Path,required=True);assets.add_argument('--destination',type=Path,required=True)
     args=ap.parse_args(argv);root=args.repo.resolve()
     if args.action=='catalog':
@@ -214,7 +226,7 @@ def main(argv=None):
         if args.action=='doctor':result=doctor(root)
         elif args.action=='ghidra-init':result=initialize_ghidra(root)
         else:result=install(root,args.ghidra_install,args.uv,args.reference_exe,args.install_rpc,args.skip_venv,args.ghidra_project)
-    elif args.action=='ledger':result=ledger(root,args.experiment,args.check,args.experiment_verifier)
+    elif args.action=='ledger':result=ledger(root,args.experiment,args.check,args.experiment_verifier,full=getattr(args,'full',False))
     elif args.action=='preflight':
         from recovery_preflight import preflight
         result=preflight(Repository(root,args.remote,args.main),args.base)
@@ -225,7 +237,11 @@ def main(argv=None):
         result={'status':'copied','manifest':str(args.destination/'owned-assets.json'),'folders':list(result['folders'])}
     else:
         repo=Repository(root,args.remote,args.main)
-        if args.action in ['sync','status']:result=repo.sync()
+        if args.action=='status' and getattr(args,'compact',False):
+            sys.path.insert(0,str(root/'decomp/toolchain/c3'))
+            import fast_recovery_ops as FRO
+            result=FRO.cmd_status(args.remote,fetch=False)
+        elif args.action in ['sync','status']:result=repo.sync()
         elif args.action=='claim':
             if args.range and not args.ownership:raise Refusal('ownership_missing','Explicit unindexed ranges need independent ownership evidence/note')
             result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership,args.upstream_input)
@@ -259,6 +275,9 @@ def main(argv=None):
             result=repo.run(args.claim,command,manifest=args.batch,maintenance=args.maintenance)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':
+            if not getattr(args,'full',False) and not args.proof_script and (root/'recovery/anchor.json').is_file() and (root/'tools/publish_checkpoint.py').is_file():
+                return subprocess.run([sys.executable,str(root/'tools/publish_checkpoint.py'),
+                                       'validate','--claim',args.claim],cwd=root).returncode
             if (root/'decomp/recovered/project-manifest.json').exists():
                 if args.proof_script:
                     raise Refusal('manifest_proof_assignment',
