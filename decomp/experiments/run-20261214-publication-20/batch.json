@@ -1,0 +1,42 @@
+{
+  "data_checks": [
+    "decomp/experiments/run-20261214-publication-20/check_data.py"
+  ],
+  "data_overlays": [
+    "vmt-header-pointers-4-20261214",
+    "fastcode-uppercase-slot-20261214",
+    "class-metadata-witness-201-20261214",
+    "class-metadata-witness-202-20261214"
+  ],
+  "dcc_checks": [],
+  "dcu_retirements": [],
+  "fresh_verifiers": 0,
+  "inventory_at_freeze": [],
+  "layer_checks": {
+    "class-metadata-witness-201-20261214": [
+      [
+        "verify.py"
+      ]
+    ],
+    "class-metadata-witness-202-20261214": [
+      [
+        "verify.py"
+      ]
+    ],
+    "fastcode-uppercase-slot-20261214": [
+      [
+        "verify.py"
+      ]
+    ],
+    "vmt-header-pointers-4-20261214": [
+      [
+        "verify.py"
+      ]
+    ]
+  },
+  "ledger_at_freeze": [],
+  "rounds": [],
+  "source_absorptions": [],
+  "source_bytes": 5619589,
+  "source_revisions": []
+}
