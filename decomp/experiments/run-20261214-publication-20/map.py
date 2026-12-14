@@ -67,7 +67,8 @@ def history(physical, output):
     targets = {ref: chunk_digest(chunks_at(ref)) for ref in [previous['snapshot_commit'], *days.values()]}
     families = []
     for path in [HERE.parent / 'run-20261205-publication-17/batch.json',
-                 HERE.parent / 'run-20261206-publication-18/batch.json', HERE / 'batch.json']:
+                 HERE.parent / 'run-20261206-publication-18/batch.json',
+                 HERE.parent / 'run-20261209-publication-19/batch.json', HERE / 'batch.json']:
         families.extend(json.loads(path.read_bytes())['data_overlays'])
     matched = {}
     manifest = {'chunks': chunks_at(head)}
