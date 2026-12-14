@@ -1,0 +1,63 @@
+{
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "declaration_probe_sha256": "4a8abd280b9ac2958ea9f742e065bd6fb783c13e148ffc87a298555a74693ae2",
+  "physical_bytes": 8,
+  "inputs": {
+    "decomp/experiments/fastcode-uppercase-slot-20261214/producer.py": "e99476390dc7adaf88b32ea8c9d8576a1331722d1a00120c076fb26c9f5baa2c",
+    "decomp/experiments/fastcode-uppercase-slot-20261214/verify.py": "f711532ce9589615cea0b8ab1d3be5419959129a133b39b54d14a2690d46dcb7",
+    "decomp/experiments/fastcode-uppercase-slot-20261214/physical.py": "58191bb9d37a344506effa00b33c46efdcd2e645242cfbfb600878e4c409204c"
+  },
+  "cells": [
+    {
+      "name": "FastcodeUpperCaseIA32",
+      "symbol": "FastcodeUpperCaseUnit.FastcodeUpperCaseIA32",
+      "target_symbol": "RTLAnsiBuffersProbe.UpperCase",
+      "compiled_va": 4210864,
+      "compiled_target": 4207960,
+      "va": 9383068,
+      "file_offset": 5185180,
+      "target_va": 4242668,
+      "installed_bytes": "ecbc4000",
+      "chunk": {
+        "source": "fastcode-uppercase-data/FastcodeUpperCaseIA32.asm",
+        "va": 9383068,
+        "file_offset": 5185180,
+        "size": 4,
+        "baseline_sha256": "af81d80c0884a61800d0c257dc5f3735ec1dd23328863f998d936d2e01c928f0",
+        "source_sha256": "56f056cf5a4872456030190fbba5819bacbd5278b387a3a21015b0d33c3097ec",
+        "fallbacks": [],
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0
+      }
+    },
+    {
+      "name": "dep_008F2C9C",
+      "symbol": "GCFastCodeDispatchInit.dep_008F2C9C",
+      "target_symbol": "FastcodeUpperCaseUnit.FastcodeUpperCaseIA32",
+      "compiled_va": 4210868,
+      "compiled_target": 4210864,
+      "va": 9420828,
+      "file_offset": 5222940,
+      "target_va": 9383068,
+      "installed_bytes": "9c2c8f00",
+      "chunk": {
+        "source": "fastcode-uppercase-data/dep_008F2C9C.asm",
+        "va": 9420828,
+        "file_offset": 5222940,
+        "size": 4,
+        "baseline_sha256": "252aaf12c56b6da3caafb56ba010b230a352487a667bc3ac00d5b02992b001c8",
+        "source_sha256": "712648c63a53a3499ff2e5b833195f0618e7c969f2eec2d0cbb4a691a0ff4764",
+        "fallbacks": [],
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0
+      }
+    }
+  ],
+  "poisoned_replay_exact": true,
+  "declaration_edit_redirected_slot": true
+}
