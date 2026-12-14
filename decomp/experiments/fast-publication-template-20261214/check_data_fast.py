@@ -86,15 +86,14 @@ def verify_declarative_data_layers(batch):
     import data_layers as DL  # noqa: E402
     t0 = time.perf_counter()
     native = (ROOT / 'decomp/game/cossacks.exe').read_bytes()
-    manifest = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
     layer_paths = [ROOT / p for p in layers_cfg]
-    loaded = [DL.load_layer(p) for p in layer_paths]
-    out_bytes, owners, summary = DL.verify_and_apply(
-        native, manifest, loaded, reader=lambda rel: (ROOT / rel).read_bytes()
-    )
+    loaded = [json.loads(p.read_bytes()) for p in layer_paths]
+    read_fn = lambda rel: (ROOT / rel).read_bytes()
+    out_bytes, summary = DL.verify_and_apply(native, loaded, native, read=read_fn, poisoned_replay=True)
     require(out_bytes == native, 'Declarative data_layers replay diverged from native baseline')
+    owners = list(DL.inventory_owners(loaded, native, read=read_fn))
     dt = time.perf_counter() - t0
-    print(json.dumps(dict(data_layers_verified=len(loaded), total_bytes=summary['total_bytes'], seconds=round(dt, 3))),
+    print(json.dumps(dict(data_layers_verified=len(loaded), total_bytes=summary['bytes'], seconds=round(dt, 3))),
           flush=True)
     return owners
 

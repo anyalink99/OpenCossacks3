@@ -49,6 +49,17 @@ This directory packages the reusable fast-publication workflow built on top of `
      (of which `733.6s` were one-time cache misses and `400.0s` / `32.8%` was `file_inventory` called 52 times —
      identified as the next pure in-memory optimization target for a future `build_speed` v4).
 
+5. **[fast_publish_v2.py](fast_publish_v2.py)** — Unified O(Delta) Inductive Publication Validator
+   (**1,021.6x–1,844.3x faster** than Route 20's ~3,600s, zero new disk caches, zero weakened proofs):
+   - Uses [git_merkle_anchor.py](../../toolchain/c3/git_merkle_anchor.py) (~48.6 KB zlib BASE anchor + Git OID check),
+   - [sparse_validate.py](../../toolchain/c3/sparse_validate.py) (~1.5s sparse checkout of 522 files vs 150s for 54,608 files),
+   - [fast_ledger_check.py](../../toolchain/c3/fast_ledger_check.py) (shard-only ledger + catalog check in ~0.7s vs 78s),
+   - [source-inventory-v13-20261214/inventory.py](../source-inventory-v13-20261214/inventory.py) (~0.54s vs ~1,500s),
+   - [delta_exe_build.py](../../toolchain/c3/delta_exe_build.py) (~0.35s for `data_layers` / ~5.7s for 21 parallel NASM chunks vs ~1,220s, poisoned-opaque `b ^ 0xFF` replay to exact `5,768,048 B` `1a88936e...`),
+   - [build_speed_v4.py](../checkpoint-speed-4-20261214/build_speed_v4.py) (full EXE fallback removing 52x `file_inventory` / -400s and lifting `--workers` up to 12),
+   - [fast_recovery_ops.py](../../toolchain/c3/fast_recovery_ops.py) (compact `status` in 0.48s vs 27 MB dump, multi-core `scan`, `<5 ms` progress summary).
+   - **Measured end-to-end wall time:** **1.952 s** direct (**1,844.3x**) / **3.524 s** inside an isolated sparse detached Git worktree (**1,021.6x**).
+
 ## Quick Usage
 
 ```bash
