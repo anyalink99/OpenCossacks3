@@ -63,7 +63,17 @@ def history(physical, output):
     published = route.git('show', BASE + ':docs/recovery-progress-history/daily.csv').decode()
     rows = [r for r in csv.DictReader(io.StringIO(published)) if r['date'] <= '2026-12-02']
     previous = rows[-1]
-    days = {str(day): ref for day, ref in collect.day_commits(head).items() if str(day) > previous['date']}
+    def day_commits_py310(rev):
+        from datetime import datetime
+        out = {}
+        log = collect.git('log', '--first-parent', '--reverse', '--format=%H %cI', rev, '--', *collect.COVERAGE_INPUTS)
+        for line in log.decode().splitlines():
+            commit, ts = line.split()
+            if ts.endswith('Z'):
+                ts = ts[:-1] + '+00:00'
+            out[collect.kyiv_day(datetime.fromisoformat(ts))] = commit
+        return out
+    days = {str(day): ref for day, ref in day_commits_py310(head).items() if str(day) > previous['date']}
     targets = {ref: chunk_digest(chunks_at(ref)) for ref in [previous['snapshot_commit'], *days.values()]}
     families = []
     for path in [HERE.parent / 'run-20261205-publication-17/batch.json',
@@ -139,6 +149,6 @@ def build(physical, output):
 
 if __name__ == '__main__':
     replacements = dict(HERE=HERE, BASE=BASE, OUTPUT=ROOT / '.local/coverage30p20', build=build,
-                        INVENTORY=HERE.parent / 'source-inventory-v7-20261205/inventory.py')
+                        INVENTORY=HERE.parent / 'source-inventory-v10-20261208/inventory.py')
     with patch.multiple(route, **replacements):
         route.main()
