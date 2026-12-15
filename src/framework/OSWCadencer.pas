@@ -2,7 +2,7 @@ unit OSWCadencer;
 
 interface
 
-uses OSWMisc, OSWScene, Classes, {$IFDEF LINUX}LMessages, SyncObjs{$ELSE}Messages{$ENDIF};
+uses OSWMisc, OSWScene, Classes, {$IFDEF LINUX}LMessages, SyncObjs{$ELSE}{$IFDEF FPC}LMessages, {$ENDIF}Messages{$ENDIF};
 
 type
   TOSWCadencerMode = (cmManual, cmASAP, cmApplicationIdle); // @size $01
@@ -116,6 +116,9 @@ type
     FConsecutiveTicks: Integer; // @offset $08
     FTimer: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $0C
     procedure WindowProc(var Message: TMessage); // @addr $50A884
+    {$IFDEF FPC}
+    procedure LCLWindowProc(var Message: TLMessage);
+    {$ENDIF}
     {$ENDIF}
   public
     constructor Create; // @addr $50A7EC
@@ -128,7 +131,7 @@ procedure UnregisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A7A0
 
 implementation
 
-uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$ENDIF};
+uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$IFDEF FPC}, LCLIntf{$ENDIF}{$ENDIF};
 
 var
   {$IFNDEF LINUX}
@@ -235,7 +238,11 @@ begin
   end;
   FCriticalSection.Release;
   {$ELSE}
+  {$IFDEF FPC}
+  FWindow := LCLIntf.AllocateHWnd(LCLWindowProc);
+  {$ELSE}
   FWindow := Classes.AllocateHWnd(WindowProc);
+  {$ENDIF}
   PostMessage(FWindow, CadencerTickMessage, 0, 0);
   {$ENDIF}
 end;
@@ -253,11 +260,31 @@ begin
   FCriticalSection.Free;
   {$ELSE}
   if FTimer <> 0 then KillTimer(FWindow, FTimer);
+  {$IFDEF FPC}
+  if FWindow <> 0 then LCLIntf.DeallocateHWnd(FWindow);
+  {$ELSE}
   Classes.DeallocateHWnd(FWindow);
+  {$ENDIF}
   {$ENDIF}
   inherited Destroy;
 end;
 { @end $50A844 }
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure TASAPHandler.LCLWindowProc(var Message: TLMessage);
+var
+  WinMsg: TMessage;
+begin
+  WinMsg.Msg := Message.Msg;
+  WinMsg.WParam := Message.WParam;
+  WinMsg.LParam := Message.LParam;
+  WinMsg.Result := Message.Result;
+  WindowProc(WinMsg);
+  Message.Result := WinMsg.Result;
+end;
+{$ENDIF}
+{$ENDIF}
 
 {$IFDEF LINUX}
 procedure TASAPHandler.TimerProc;
