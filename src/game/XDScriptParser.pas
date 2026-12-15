@@ -95,7 +95,40 @@ function DScriptParserIsValueExistsByKeyByHandle(aparser: Integer; const akey: A
 
 implementation
 
-uses Classes, Math;
+uses Classes, Math{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function ParserObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterParserChildren(Node: TOSWParserStruct); forward;
+
+procedure UnregisterParserTree(Node: TOSWParserStruct);
+begin
+  if Node = nil then Exit;
+  UnregisterParserChildren(Node);
+  ScriptUnregisterObj(Node);
+end;
+
+procedure UnregisterParserChildren(Node: TOSWParserStruct);
+var
+  I: Integer;
+begin
+  if Node = nil then Exit;
+  for I := Node.GetCount - 1 downto 0 do
+    UnregisterParserTree(Node.GetChildByIndex(I));
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $6E7CEC RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -196,19 +229,30 @@ begin
   if aparser <> '' then
   begin
     DMScript.FActiveParser := DMScript.FParserRoot.AddChild(aparser);
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(DMScript.FActiveParser);
+    {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
   end
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9C60 }
 
 { @routine $6E9CAC DScriptParserClearByHandle }
 procedure DScriptParserClearByHandle(const aparser: Integer); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).Clear;
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(Parser);
+    {$ENDIF}{$ENDIF}
+    Parser.Clear;
+  end;
 end;
 { @end $6E9CAC }
 
@@ -222,6 +266,9 @@ begin
   begin
     if DMScript.FActiveParser = Parser then
       DMScript.FActiveParser := nil;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserTree(Parser);
+    {$ENDIF}{$ENDIF}
     Parser.Free;
   end;
 end;
@@ -229,11 +276,17 @@ end;
 
 { @routine $6E9D0C DScriptParserFreeByHandle }
 procedure DScriptParserFreeByHandle(const aparser: Integer); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
   begin
-    if DMScript.FActiveParser = TOSWParserStruct(PtrInt(aparser)) then DMScript.FActiveParser := nil;
-    TOSWParserStruct(PtrInt(aparser)).Free;
+    if DMScript.FActiveParser = Parser then DMScript.FActiveParser := nil;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserTree(Parser);
+    {$ENDIF}{$ENDIF}
+    Parser.Free;
   end;
 end;
 { @end $6E9D0C }
@@ -241,6 +294,9 @@ end;
 { @routine $6E9D4C DScriptParserFreeAll }
 procedure DScriptParserFreeAll; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterParserChildren(DMScript.FParserRoot);
+  {$ENDIF}{$ENDIF}
   DMScript.FParserRoot.Clear;
   DMScript.FActiveParser := nil;
 end;
@@ -250,7 +306,7 @@ end;
 function DScriptParserSelectMap: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FProject.FMap.FParserSelectMap;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9D64 }
 
@@ -258,7 +314,7 @@ end;
 function DScriptParserSelectUser: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FProject.FUserProfile.FParserSelectUser;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9D88 }
 
@@ -266,7 +322,7 @@ end;
 function DScriptParserSelectRecordManager: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FProject.FRecordManager.FParserSelectRecordManager;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9DAC }
 
@@ -274,7 +330,7 @@ end;
 function DScriptParserSelectCurrentStateMachine: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FCurrentStateMachine.FStack.FData;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9DD0 }
 
@@ -288,7 +344,7 @@ begin
     DMScript.FActiveParser := GameObject.GetStateMachine.FStack.FData
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9DF4 }
 
@@ -302,7 +358,7 @@ begin
     DMScript.FActiveParser := Group.FStateMachine.FStack.FData
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9E3C }
 
@@ -316,7 +372,7 @@ begin
     DMScript.FActiveParser := Player.FStateMachine.FStack.FData
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9E80 }
 
@@ -324,7 +380,7 @@ end;
 function DScriptParserCreateCurrentStateMachine: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FCurrentStateMachine.FStack.GetOrCreateStack;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9EC4 }
 
@@ -338,7 +394,7 @@ begin
     DMScript.FActiveParser := GameObject.GetStateMachine.FStack.GetOrCreateStack
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9EEC }
 
@@ -351,11 +407,14 @@ begin
   if Group <> nil then
   begin
     DMScript.FActiveParser := Group.FStateMachine.FStack.GetOrCreateStack;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(DMScript.FActiveParser);
+    {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
   end
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9F38 }
 
@@ -371,13 +430,16 @@ begin
   end
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6E9F8C }
 
 { @routine $6E9FD4 DScriptParserFreeCurrentStateMachine }
 procedure DScriptParserFreeCurrentStateMachine; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterParserTree(DMScript.FCurrentStateMachine.FStack.FData);
+  {$ENDIF}{$ENDIF}
   DMScript.FCurrentStateMachine.FStack.FreeStack;
 end;
 { @end $6E9FD4 }
@@ -389,7 +451,12 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserTree(GameObject.GetStateMachine.FStack.FData);
+    {$ENDIF}{$ENDIF}
     GameObject.GetStateMachine.FStack.FreeStack;
+  end;
 end;
 { @end $6E9FE8 }
 
@@ -400,7 +467,12 @@ var
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserTree(Group.FStateMachine.FStack.FData);
+    {$ENDIF}{$ENDIF}
     Group.FStateMachine.FStack.FreeStack;
+  end;
 end;
 { @end $6EA014 }
 
@@ -411,7 +483,12 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserTree(Player.FStateMachine.FStack.FData);
+    {$ENDIF}{$ENDIF}
     Player.FStateMachine.FStack.FreeStack;
+  end;
 end;
 { @end $6EA038 }
 
@@ -420,9 +497,20 @@ function DScriptParserSelectStateMachineByHandle(const handle: Integer): Integer
 var
   Machine: TXStateMachine;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine <> nil then
+    DMScript.FActiveParser := Machine.FStack.FData
+  else
+    DMScript.FActiveParser := nil;
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
   DMScript.FActiveParser := Machine.FStack.FData;
-  Result := PtrInt(DMScript.FActiveParser);
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  DMScript.FActiveParser := Machine.FStack.FData;
+  {$ENDIF}
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA05C }
 
@@ -431,16 +519,42 @@ function DScriptParserCreateStateMachineByHandle(const handle: Integer): Integer
 var
   Machine: TXStateMachine;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine <> nil then
+    DMScript.FActiveParser := Machine.FStack.GetOrCreateStack
+  else
+    DMScript.FActiveParser := nil;
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
   DMScript.FActiveParser := Machine.FStack.GetOrCreateStack;
-  Result := PtrInt(DMScript.FActiveParser);
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  DMScript.FActiveParser := Machine.FStack.GetOrCreateStack;
+  {$ENDIF}
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA080 }
 
 { @routine $6EA0A8 DScriptParserFreeStateMachineByHandle }
 procedure DScriptParserFreeStateMachineByHandle(const handle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Machine: TXStateMachine;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine <> nil then
+  begin
+    UnregisterParserTree(Machine.FStack.FData);
+    Machine.FStack.FreeStack;
+  end;
+  {$ELSE}
   TXStateMachine(PtrInt(handle)).FStack.FreeStack;
+  {$ENDIF}{$ELSE}
+  TXStateMachine(PtrInt(handle)).FStack.FreeStack;
+  {$ENDIF}
 end;
 { @end $6EA0A8 }
 
@@ -448,47 +562,53 @@ end;
 function DScriptParserSelectByKey(const aparser: AnsiString): Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FParserRoot.GetChild(aparser);
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA0BC }
 
 { @routine $6EA0E8 DScriptParserSelectByHandle }
 function DScriptParserSelectByHandle(const aparser: Integer): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    DMScript.FActiveParser := TOSWParserStruct(PtrInt(aparser))
-  else
-    DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  DMScript.FActiveParser := Parser;
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA0E8 }
 
 { @routine $6EA120 DScriptParserSelectByHandleByKey }
 function DScriptParserSelectByHandleByKey(const aparser: Integer; const akey: AnsiString): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
   begin
-    DMScript.FActiveParser := TOSWParserStruct(PtrInt(aparser));
+    DMScript.FActiveParser := Parser;
     DMScript.FActiveParser := DMScript.FActiveParser.GetChild(akey);
   end
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA120 }
 
 { @routine $6EA174 DScriptParserSelectByHandleByIndex }
 function DScriptParserSelectByHandleByIndex(const aparser: Integer; index: Integer): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
   begin
-    DMScript.FActiveParser := TOSWParserStruct(PtrInt(aparser));
+    DMScript.FActiveParser := Parser;
     if Cardinal(index) < DMScript.FActiveParser.GetCount then
       DMScript.FActiveParser := DMScript.FActiveParser.GetChildByIndex(index)
     else DMScript.FActiveParser := nil;
   end
   else DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EA174 }
 
@@ -503,6 +623,9 @@ begin
     Parser := DMScript.FParserRoot.GetChild(aparser);
     if Parser <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterParserChildren(DMScript.FActiveParser);
+      {$ENDIF}{$ENDIF}
       DMScript.FActiveParser.Clear;
       DMScript.FActiveParser.Assign(Parser, True);
       Result := True;
@@ -522,6 +645,9 @@ begin
     Parser := DMScript.FParserRoot.GetChild(aparser);
     if Parser <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterParserChildren(Parser);
+      {$ENDIF}{$ENDIF}
       Parser.Clear;
       Parser.Assign(DMScript.FActiveParser, True);
       Result := True;
@@ -532,12 +658,18 @@ end;
 
 { @routine $6EA298 DScriptParserCopyFromByHandle }
 function DScriptParserCopyFromByHandle(const aparser: Integer): Boolean; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
   Result := False;
-  if (DMScript.FActiveParser <> nil) and (DMScript.GetParserStructByHandle(aparser) <> nil) then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if (DMScript.FActiveParser <> nil) and (Parser <> nil) then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(DMScript.FActiveParser);
+    {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
-    DMScript.FActiveParser.Assign(TOSWParserStruct(PtrInt(aparser)), True);
+    DMScript.FActiveParser.Assign(Parser, True);
     Result := True;
   end;
 end;
@@ -545,12 +677,18 @@ end;
 
 { @routine $6EA2E8 DScriptParserCopyToByHandle }
 function DScriptParserCopyToByHandle(const aparser: Integer): Boolean; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
   Result := False;
-  if (DMScript.FActiveParser <> nil) and (DMScript.GetParserStructByHandle(aparser) <> nil) then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if (DMScript.FActiveParser <> nil) and (Parser <> nil) then
   begin
-    TOSWParserStruct(PtrInt(aparser)).Clear;
-    TOSWParserStruct(PtrInt(aparser)).Assign(DMScript.FActiveParser, True);
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(Parser);
+    {$ENDIF}{$ENDIF}
+    Parser.Clear;
+    Parser.Assign(DMScript.FActiveParser, True);
     Result := True;
   end;
 end;
@@ -586,6 +724,9 @@ begin
   begin
     Document := TOSWParserEx.Create;
     try
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterParserChildren(DMScript.FActiveParser);
+      {$ENDIF}{$ENDIF}
       DMScript.FActiveParser.Clear;
       if Document.LoadFromFile(afilename) then
       begin
@@ -603,13 +744,15 @@ end;
 function DScriptParserSaveToFileByHandle(const parser: Integer; const filename: AnsiString): Boolean; stdcall;
 var
   Document: TOSWParserEx;
+  ParserObj: TOSWParserStruct;
 begin
   Result := False;
-  if DMScript.GetParserStructByHandle(parser) <> nil then
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
   begin
     Document := TOSWParserEx.Create;
     try
-      Document.AddSection(nil, '', '', '').Assign(TOSWParserStruct(PtrInt(parser)), True);
+      Document.AddSection(nil, '', '', '').Assign(ParserObj, True);
       Document.SaveToFile(filename);
       Result := True;
     finally
@@ -623,16 +766,21 @@ end;
 function DScriptParserLoadFromFileByHandle(const parser: Integer; const filename: AnsiString): Boolean; stdcall;
 var
   Document: TOSWParserEx;
+  ParserObj: TOSWParserStruct;
 begin
   Result := False;
-  if DMScript.GetParserStructByHandle(parser) <> nil then
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
   begin
     Document := TOSWParserEx.Create;
     try
-      TOSWParserStruct(PtrInt(parser)).Clear;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterParserChildren(ParserObj);
+      {$ENDIF}{$ENDIF}
+      ParserObj.Clear;
       if Document.LoadFromFile(filename) then
       begin
-        if Document.GetCount > 0 then TOSWParserStruct(PtrInt(parser)).Assign(Document.GetSection(0), True);
+        if Document.GetCount > 0 then ParserObj.Assign(Document.GetSection(0), True);
         Result := True;
       end;
     finally
@@ -651,6 +799,9 @@ begin
   Result := False;
   if DMScript.FActiveParser <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterParserChildren(DMScript.FActiveParser);
+    {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
     Files := TStringList.Create;
     DMScript.RefreshFileList(aroot, Files);
@@ -746,42 +897,57 @@ end;
 
 { @routine $6EA8B4 DScriptParserSetValueByKeyByHandle }
 procedure DScriptParserSetValueByKeyByHandle(aparser: Integer; const akey: AnsiString; const avalue: AnsiString); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).WriteAsString(akey, avalue);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Parser.WriteAsString(akey, avalue);
 end;
 { @end $6EA8B4 }
 
 { @routine $6EA8E0 DScriptParserSetWideValueByKeyByHandle }
 procedure DScriptParserSetWideValueByKeyByHandle(aparser: Integer; const akey: AnsiString; avaluearg: Integer); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
   avaluearg := ClampValue(avaluearg, 0, 255);
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).WriteAsWideString(akey, gWideStrings[avaluearg]);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Parser.WriteAsWideString(akey, gWideStrings[avaluearg]);
 end;
 { @end $6EA8E0 }
 
 { @routine $6EA924 DScriptParserSetIntValueByKeyByHandle }
 procedure DScriptParserSetIntValueByKeyByHandle(aparser: Integer; const akey: AnsiString; const avalue: Integer); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).WriteAsInteger(akey, avalue);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Parser.WriteAsInteger(akey, avalue);
 end;
 { @end $6EA924 }
 
 { @routine $6EA950 DScriptParserSetFloatValueByKeyByHandle }
 procedure DScriptParserSetFloatValueByKeyByHandle(aparser: Integer; const akey: AnsiString; const avalue: Single); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).WriteAsSingle(akey, avalue);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Parser.WriteAsSingle(akey, avalue);
 end;
 { @end $6EA950 }
 
 { @routine $6EA97C DScriptParserSetBoolValueByKeyByHandle }
 procedure DScriptParserSetBoolValueByKeyByHandle(aparser: Integer; const akey: AnsiString; const avalue: Boolean); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    TOSWParserStruct(PtrInt(aparser)).WriteAsBoolean(akey, avalue);
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Parser.WriteAsBoolean(akey, avalue);
 end;
 { @end $6EA97C }
 
@@ -838,9 +1004,12 @@ end;
 
 { @routine $6EAAFC DScriptParserGetValueByKeyByHandle }
 function DScriptParserGetValueByKeyByHandle(aparser: Integer; const akey: AnsiString): AnsiString; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).ReadAsString(akey, '')
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.ReadAsString(akey, '')
   else
     Result := EmptyStr;
 end;
@@ -848,10 +1017,13 @@ end;
 
 { @routine $6EAB3C DScriptParserGetWideValueByKeyByHandle }
 procedure DScriptParserGetWideValueByKeyByHandle(aparser: Integer; const akey: AnsiString; avaluearg: Integer); stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
   avaluearg := ClampValue(avaluearg, 0, 255);
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    gWideStrings[avaluearg] := TOSWParserStruct(PtrInt(aparser)).ReadAsWideString(akey, '')
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    gWideStrings[avaluearg] := Parser.ReadAsWideString(akey, '')
   else
     gWideStrings[avaluearg] := EmptyWideStr;
 end;
@@ -859,9 +1031,12 @@ end;
 
 { @routine $6EABD4 DScriptParserGetIntValueByKeyByHandle }
 function DScriptParserGetIntValueByKeyByHandle(aparser: Integer; const akey: AnsiString): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).ReadAsInteger(akey, 0)
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.ReadAsInteger(akey, 0)
   else
     Result := 0;
 end;
@@ -869,17 +1044,23 @@ end;
 
 { @routine $6EAC00 DScriptParserGetFloatValueByKeyByHandle }
 function DScriptParserGetFloatValueByKeyByHandle(aparser: Integer; const akey: AnsiString): Single; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then Result := TOSWParserStruct(PtrInt(aparser)).ReadAsSingle(akey, 0)
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then Result := Parser.ReadAsSingle(akey, 0)
   else Result := 0;
 end;
 { @end $6EAC00 }
 
 { @routine $6EAC38 DScriptParserGetBoolValueByKeyByHandle }
 function DScriptParserGetBoolValueByKeyByHandle(aparser: Integer; const akey: AnsiString): Boolean; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).ReadAsBoolean(akey, False)
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.ReadAsBoolean(akey, False)
   else
     Result := False;
 end;
@@ -951,9 +1132,12 @@ end;
 
 { @routine $6EAE48 DScriptParserGetValueByIndexByHandle }
 function DScriptParserGetValueByIndexByHandle(parser, index: Integer): AnsiString; stdcall;
+var
+  ParserObj: TOSWParserStruct;
 begin
-  if ((DMScript.GetParserStructByHandle(parser) <> nil) and (index >= 0)) and (index < TOSWParserStruct(PtrInt(parser)).GetCount) then
-    Result := TOSWParserStruct(PtrInt(parser)).GetChildByIndex(index).Value
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if (ParserObj <> nil) and (index >= 0) and (index < ParserObj.GetCount) then
+    Result := ParserObj.GetChildByIndex(index).Value
   else
     Result := EmptyStr;
 end;
@@ -961,10 +1145,13 @@ end;
 
 { @routine $6EAEA4 DScriptParserGetWideValueByIndexByHandle }
 procedure DScriptParserGetWideValueByIndexByHandle(parser, index: Integer; ValueArg: Integer); stdcall;
+var
+  ParserObj: TOSWParserStruct;
 begin
   ValueArg := ClampValue(ValueArg, 0, 255);
-  if (DMScript.GetParserStructByHandle(parser) <> nil) and (index >= 0) and (index < TOSWParserStruct(PtrInt(parser)).GetCount) then
-    gWideStrings[ValueArg] := TOSWParserStruct(PtrInt(parser)).GetChildByIndex(index).GetAsWideString
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if (ParserObj <> nil) and (index >= 0) and (index < ParserObj.GetCount) then
+    gWideStrings[ValueArg] := ParserObj.GetChildByIndex(index).GetAsWideString
   else
     gWideStrings[ValueArg] := EmptyWideStr;
 end;
@@ -972,9 +1159,12 @@ end;
 
 { @routine $6EAF50 DScriptParserGetIntValueByIndexByHandle }
 function DScriptParserGetIntValueByIndexByHandle(parser, index: Integer): Integer; stdcall;
+var
+  ParserObj: TOSWParserStruct;
 begin
-  if ((DMScript.GetParserStructByHandle(parser) <> nil) and (index >= 0)) and (index < TOSWParserStruct(PtrInt(parser)).GetCount) then
-    Result := TOSWParserStruct(PtrInt(parser)).GetChildByIndex(index).GetAsInteger
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if (ParserObj <> nil) and (index >= 0) and (index < ParserObj.GetCount) then
+    Result := ParserObj.GetChildByIndex(index).GetAsInteger
   else
     Result := 0;
 end;
@@ -982,9 +1172,12 @@ end;
 
 { @routine $6EAF94 DScriptParserGetFloatValueByIndexByHandle }
 function DScriptParserGetFloatValueByIndexByHandle(parser: Integer; index: Integer): Single; stdcall;
+var
+  ParserObj: TOSWParserStruct;
 begin
-  if (DMScript.GetParserStructByHandle(parser) <> nil) and (index >= 0) and (index < TOSWParserStruct(PtrInt(parser)).GetCount) then
-    Result := TOSWParserStruct(PtrInt(parser)).GetChildByIndex(index).GetAsSingle
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if (ParserObj <> nil) and (index >= 0) and (index < ParserObj.GetCount) then
+    Result := ParserObj.GetChildByIndex(index).GetAsSingle
   else
     Result := 0;
 end;
@@ -992,9 +1185,12 @@ end;
 
 { @routine $6EAFE4 DScriptParserGetBoolValueByIndexByHandle }
 function DScriptParserGetBoolValueByIndexByHandle(parser, index: Integer): Boolean; stdcall;
+var
+  ParserObj: TOSWParserStruct;
 begin
-  if ((DMScript.GetParserStructByHandle(parser) <> nil) and (index >= 0)) and (index < TOSWParserStruct(PtrInt(parser)).GetCount) then
-    Result := TOSWParserStruct(PtrInt(parser)).GetChildByIndex(index).GetAsBoolean
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if (ParserObj <> nil) and (index >= 0) and (index < ParserObj.GetCount) then
+    Result := ParserObj.GetChildByIndex(index).GetAsBoolean
   else
     Result := False;
 end;
@@ -1002,9 +1198,12 @@ end;
 
 { @routine $6EB028 DScriptParserGetCountByHandle }
 function DScriptParserGetCountByHandle(handle: Integer): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(handle) <> nil then
-    Result := TOSWParserStruct(PtrInt(handle)).GetCount
+  Parser := DMScript.GetParserStructByHandle(handle);
+  if Parser <> nil then
+    Result := Parser.GetCount
   else
     Result := 0;
 end;
@@ -1061,9 +1260,12 @@ end;
 
 { @routine $6EB0D0 DScriptParserGetKeyName }
 function DScriptParserGetKeyName(aparser: Integer): AnsiString; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).Name
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.Name
   else
     Result := '';
 end;
@@ -1071,19 +1273,25 @@ end;
 
 { @routine $6EB104 DScriptParserGetKeyIndex }
 function DScriptParserGetKeyIndex(aparser: Integer; aIndex: Integer): AnsiString; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if (DMScript.GetParserStructByHandle(aparser) <> nil) and
-    (Cardinal(aIndex) < TOSWParserStruct(PtrInt(aparser)).GetCount) then
-    Result := TOSWParserStruct(PtrInt(aparser)).GetChildByIndex(aIndex).Name
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if (Parser <> nil) and
+    (Cardinal(aIndex) < Parser.GetCount) then
+    Result := Parser.GetChildByIndex(aIndex).Name
   else Result := '';
 end;
 { @end $6EB104 }
 
 { @routine $6EB168 DScriptParserGetFullKeyName }
 function DScriptParserGetFullKeyName(aparser: Integer): AnsiString; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).GetFullKey
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.GetFullKey
   else
     Result := '';
 end;
@@ -1092,7 +1300,7 @@ end;
 { @routine $6EB19C DScriptParserGetActiveParserHandle }
 function DScriptParserGetActiveParserHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EB19C }
 
@@ -1100,11 +1308,13 @@ end;
 function DScriptParserGetMaxIntNameOfKey(aparser: Integer): Integer; stdcall;
 var
   I: Integer;
+  Parser: TOSWParserStruct;
 begin
   Result := -1;
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    for I := TOSWParserStruct(PtrInt(aparser)).GetCount - 1 downto 0 do
-      Result := Math.Max(Result, StrToIntDef(TOSWParserStruct(PtrInt(aparser)).GetChildByIndex(I).Name, -1));
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    for I := Parser.GetCount - 1 downto 0 do
+      Result := Math.Max(Result, StrToIntDef(Parser.GetChildByIndex(I).Name, -1));
 end;
 { @end $6EB1A8 }
 
@@ -1144,22 +1354,28 @@ end;
 
 { @routine $6EB388 DScriptParserAddChildByIndex }
 function DScriptParserAddChildByIndex(aparser: Integer; const achild: AnsiString): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
   begin
-    DMScript.FActiveParser := TOSWParserStruct(PtrInt(aparser)).AddChild(achild);
+    DMScript.FActiveParser := Parser.AddChild(achild);
   end
   else
     DMScript.FActiveParser := nil;
-  Result := PtrInt(DMScript.FActiveParser);
+  Result := ParserObjToScriptHandle(DMScript.FActiveParser);
 end;
 { @end $6EB388 }
 
 { @routine $6EB3CC DScriptParserGetIndexOf }
 function DScriptParserGetIndexOf(aparser: Integer): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if (DMScript.GetParserStructByHandle(aparser) <> nil) and (TOSWParserStruct(PtrInt(aparser)).FParent <> nil) then
-    Result := TOSWParserStruct(PtrInt(aparser)).FParent.IndexOf(TOSWParserStruct(PtrInt(aparser)))
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if (Parser <> nil) and (Parser.FParent <> nil) then
+    Result := Parser.FParent.IndexOf(Parser)
   else
     Result := -1;
 end;
@@ -1167,9 +1383,12 @@ end;
 
 { @routine $6EB400 DScriptParserGetParent }
 function DScriptParserGetParent(aparser: Integer): Integer; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := PtrInt(TOSWParserStruct(PtrInt(aparser)).FParent)
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := ParserObjToScriptHandle(Parser.FParent)
   else
     Result := 0;
 end;
@@ -1177,9 +1396,12 @@ end;
 
 { @routine $6EB424 DScriptParserIsValueExistsByKeyByHandle }
 function DScriptParserIsValueExistsByKeyByHandle(aparser: Integer; const akey: AnsiString): Boolean; stdcall;
+var
+  Parser: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(aparser) <> nil then
-    Result := TOSWParserStruct(PtrInt(aparser)).IsExists(akey)
+  Parser := DMScript.GetParserStructByHandle(aparser);
+  if Parser <> nil then
+    Result := Parser.IsExists(akey)
   else
     Result := False;
 end;

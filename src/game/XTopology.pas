@@ -71,7 +71,7 @@ type
     procedure SaveToBinStream(Stream: TStream); // @addr $7DA414
     procedure LoadFromBinStream(Stream: TStream); // @addr $7DA868
     constructor Create(Owner: TXTopology); // @addr $7D9FC4
-    destructor Destroy; // @addr $7DA104
+    destructor Destroy; override; // @addr $7DA104
     procedure AddNeighbour(ZoneIndex, FromColumn, FromRow, ToColumn, ToRow: Integer); // @addr $7DA198
     function GetLinkIndex(ZoneIndex: Integer): Integer; // @addr $7DA334
     function CheckTrace(ZoneIndex: Integer): Boolean; // @addr $7DA370
@@ -212,7 +212,8 @@ begin
   if Assigned(FOwner) and (FOwner.FBufferSize > 0) then
   begin
     GetMem(FBuffer, FOwner.FBufferSize);
-    FillChar(FBuffer^, FOwner.FBufferSize, 0);
+    if Assigned(FBuffer) then
+      FillChar(FBuffer^, FOwner.FBufferSize, 0);
   end
   else
     FBuffer := nil;
@@ -228,7 +229,10 @@ end;
 destructor TXTopZone.Destroy;
 begin
   if Assigned(FBuffer) then
+  begin
     FreeMem(FBuffer);
+    FBuffer := nil;
+  end;
   SetLength(FExitPoints, 0);
   SetLength(FTrackPoints, 0);
   SetLength(FConnections, 0);
@@ -243,6 +247,9 @@ var
   StartX, StartY, FinishX, FinishY: Single;
   Index, BestCost, BestIndex, NewIndex: Integer;
 begin
+  if not Assigned(FOwner) or not IsInRangeI(ZoneIndex, 0, High(FOwner.FZones)) or
+     not Assigned(FOwner.FZones[ZoneIndex]) then
+    Exit;
   BestCost := -1;
   BestIndex := -1;
   for Index := Low(FNeighbours) to High(FNeighbours) do
@@ -442,11 +449,17 @@ begin
     if Assigned(FOwner) and (FOwner.FBufferSize > 0) then
     begin
       ReallocMem(FBuffer, FOwner.FBufferSize);
-      FillChar(FBuffer^, FOwner.FBufferSize, 0);
+      if Assigned(FBuffer) then
+        FillChar(FBuffer^, FOwner.FBufferSize, 0);
     end
     else
+    begin
+      if Assigned(FBuffer) then
+        FreeMem(FBuffer);
       FBuffer := nil;
+    end;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FNeighbours, Count);
     for Index := 0 to Count - 1 do
       with FNeighbours[Index] do
@@ -458,6 +471,7 @@ begin
         Stream.Read(TargetColumn, SizeOf(TargetColumn));
         Stream.Read(TargetRow, SizeOf(TargetRow));
         Stream.Read(PointCount, SizeOf(PointCount));
+        if PointCount < 0 then PointCount := 0;
         SetLength(Points, PointCount);
         for PointIndex := 0 to PointCount - 1 do
           with Points[PointIndex] do
@@ -469,6 +483,7 @@ begin
           end;
       end;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FConnections, Count);
     for Index := 0 to Count - 1 do
       with FConnections[Index] do
@@ -477,6 +492,7 @@ begin
         Stream.Read(Distance, SizeOf(Distance));
       end;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FTrackPoints, Count);
     for Index := 0 to Count - 1 do
       with FTrackPoints[Index] do
@@ -487,6 +503,7 @@ begin
         Stream.Read(Flags, SizeOf(Flags));
       end;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FExitPoints, Count);
     for Index := 0 to Count - 1 do
       with FExitPoints[Index] do
@@ -513,13 +530,15 @@ begin
   FWorld := nil;
   FTopologyPriority := 90;
   FPathPriority := 70;
+  FTopologyQTIndex := -1;
+  FPathQTIndex := -1;
   FPosSearchRadius := 7;
   FBufferSize := 0;
   FConnectionRadius := 0;
   FMaxBypassIndex := -1;
   SetSize(NewWidth, NewHeight);
-  for Row := 0 to NewWidth - 1 do
-    for Column := 0 to NewHeight - 1 do
+  for Row := 0 to FWidth - 1 do
+    for Column := 0 to FHeight - 1 do
     begin
       FZoneIndex[Row, Column] := -1;
       FRoutingIndex[Row, Column] := -1;
@@ -554,7 +573,7 @@ begin
   SetLength(FRoutingIndex, 0, 0);
   SetLength(FZonePairs, 0, 0);
   for Index := High(FZones) downto 0 do
-    FZones[Index].Destroy;
+    FZones[Index].Free;
   SetLength(FZones, 0);
   inherited Destroy;
 end;
@@ -617,8 +636,11 @@ begin
     with TXWorld(FWorld) do
     begin
       FTopologyPriority := val;
-      FPriorityLevels[FTopologyQTIndex].Priority := val;
-      RecalcQuadTree(FTopologyQTIndex);
+      if (FTopologyQTIndex >= 0) and (FTopologyQTIndex <= High(FPriorityLevels)) then
+      begin
+        FPriorityLevels[FTopologyQTIndex].Priority := val;
+        RecalcQuadTree(FTopologyQTIndex);
+      end;
     end;
 end;
 { @end $7DB0D0 }
@@ -630,8 +652,11 @@ begin
     with TXWorld(FWorld) do
     begin
       FPathPriority := val;
-      FPriorityLevels[FPathQTIndex].Priority := val;
-      RecalcQuadTree(FPathQTIndex);
+      if (FPathQTIndex >= 0) and (FPathQTIndex <= High(FPriorityLevels)) then
+      begin
+        FPriorityLevels[FPathQTIndex].Priority := val;
+        RecalcQuadTree(FPathQTIndex);
+      end;
     end;
 end;
 { @end $7DB0F8 }
@@ -639,15 +664,29 @@ end;
 { @routine $7DB120 TXTopology_SetBufferSize }
 procedure TXTopology.SetBufferSize(val: Integer);
 var
-  Index: Integer;
+  Index, OldSize: Integer;
+  WasNil: Boolean;
 begin
+  if val < 0 then
+    val := 0;
   if val <> FBufferSize then
   begin
+    OldSize := FBufferSize;
+    if OldSize < 0 then
+      OldSize := 0;
     for Index := Low(FZones) to High(FZones) do
     begin
+      if not Assigned(FZones[Index]) then
+        Continue;
+      WasNil := FZones[Index].FBuffer = nil;
       ReallocMem(FZones[Index].FBuffer, val);
-      if val > FBufferSize then
-        FillChar(PByte(PtrUInt(FZones[Index].FBuffer) + PtrUInt(FBufferSize))^, val - FBufferSize, 0);
+      if (val > 0) and Assigned(FZones[Index].FBuffer) then
+      begin
+        if WasNil then
+          FillChar(FZones[Index].FBuffer^, val, 0)
+        else if val > OldSize then
+          FillChar(PByte(PtrUInt(FZones[Index].FBuffer) + PtrUInt(OldSize))^, val - OldSize, 0);
+      end;
     end;
     FBufferSize := val;
   end;
@@ -657,6 +696,8 @@ end;
 { @routine $7DB17C TXTopology_SetConnectionRadius }
 procedure TXTopology.SetConnectionRadius(val: Integer);
 begin
+  if val < 0 then
+    val := 0;
   if val <> FConnectionRadius then
   begin
     FConnectionRadius := val;
@@ -675,7 +716,10 @@ end;
 { @routine $7DB1C4 TXTopology_CheckCollision }
 function TXTopology.CheckCollision(Row, Column: Integer): Boolean;
 begin
-  Result := not TXWorld(FWorld).FPriorityProbe.TestMaskWithWorld(Row, Column);
+  if Assigned(FWorld) and Assigned(TXWorld(FWorld).FPriorityProbe) then
+    Result := not TXWorld(FWorld).FPriorityProbe.TestMaskWithWorld(Row, Column)
+  else
+    Result := False;
 end;
 { @end $7DB1C4 }
 
@@ -685,6 +729,11 @@ var
   GridX, GridY: Single;
   CellX, CellY, I, J: Integer;
 begin
+  if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+  begin
+    Result := False;
+    Exit;
+  end;
   GridX := 2 * X + TXWorld(FWorld).Width / 2;
   GridY := 2 * Y + TXWorld(FWorld).Height / 2;
   CellX := Math.Floor(GridX);
@@ -693,7 +742,7 @@ begin
   begin
     if Abs(GridY - CellY) < 1e-6 then
     begin
-      // The native corner check carries the incoming Boolean register value.
+      Result := True;
       for I := -1 to 0 do
         for J := -1 to 0 do
         begin
@@ -719,6 +768,8 @@ procedure TXTopology.SetSize(NewWidth, NewHeight: Integer);
 var
   Row, Column: Integer;
 begin
+  if NewWidth < 0 then NewWidth := 0;
+  if NewHeight < 0 then NewHeight := 0;
   FWidth := NewWidth;
   FHeight := NewHeight;
   SetLength(FZoneIndex, NewWidth, NewHeight);
@@ -740,6 +791,11 @@ function TXTopology.TraceLine(Level: Integer; StartX, StartY, EndX, EndY: Single
 var
   Start, Finish, Previous, Hit: TAffineVector;
 begin
+  if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+  begin
+    Result := False;
+    Exit;
+  end;
   Start := AffineVectorMake(StartX, 0, StartY);
   Finish := AffineVectorMake(EndX, 0, EndY);
   Result := TXWorld(FWorld).FPriorityProbe.TraceLineQuadTree(
@@ -753,6 +809,15 @@ function TXTopology.TraceLine(Level: Integer; StartX, StartY, EndX, EndY: Single
 var
   Start, Finish, Previous, Hit: TAffineVector;
 begin
+  if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+  begin
+    PreviousX := 0;
+    PreviousY := 0;
+    HitX := 0;
+    HitY := 0;
+    Result := False;
+    Exit;
+  end;
   Start := AffineVectorMake(StartX, 0, StartY);
   Finish := AffineVectorMake(EndX, 0, EndY);
   Result := TXWorld(FWorld).FPriorityProbe.TraceLineQuadTree(
@@ -915,7 +980,7 @@ begin
     StartX := Points[First].X;
     StartY := Points[First].Y;
     Next := GetNextIndex(First);
-    if Next <= High(Points) then
+    if (Next >= 0) and (Next <= High(Points)) then
     begin
       EndX := Points[Next].X;
       EndY := Points[Next].Y;
@@ -944,6 +1009,8 @@ begin
         begin
           GetPathUncollidedPoint(Points, First, Hit);
           Next := GetNextIndex(First);
+          if (Next < 0) or (Next > High(Points)) then
+            Break;
           X := Math.Floor(2 * Hit[0] + TXWorld(FWorld).Width / 2);
           Y := Math.Floor(2 * Hit[2] + TXWorld(FWorld).Height / 2);
           Reachable := CheckCollision(X, Y);
@@ -981,6 +1048,8 @@ begin
                 begin
                   GetPathUncollidedPoint(Points, First, NextHit);
                   Next := GetNextIndex(First);
+                  if (Next < 0) or (Next > High(Points)) then
+                    Break;
                   X := Math.Floor(2 * NextHit[0] + TXWorld(FWorld).Width / 2);
                   Y := Math.Floor(2 * NextHit[2] + TXWorld(FWorld).Height / 2);
                   if not CheckCollision(X, Y) then
@@ -995,6 +1064,9 @@ begin
           else
             DetourReachable := True;
         until DetourReachable or (1 / Sqrt(2.0) < Factor) or (VectorDistance2D(Candidate, NextHit) = 0);
+
+        if (Next < 0) or (Next > High(Points)) then
+          Break;
 
         if not GetPathAroundCollision(Previous[0], Previous[2], Hit[0], Hit[2], Detour) then
           Result := False;
@@ -1032,7 +1104,7 @@ begin
           if (Cell.X = TargetCell.X) and (Cell.Y = TargetCell.Y) then
           begin
             Detour[High(Detour)].X := Points[Next].X;
-            Detour[High(Detour)].Y := Points[Cardinal(Next)].Y;
+            Detour[High(Detour)].Y := Points[Next].Y;
           end
           else
           begin
@@ -1076,7 +1148,9 @@ begin
       end
       else
         First := GetNextIndex(First);
-    end;
+    end
+    else
+      Break;
   end;
   SetLength(Detour, 0);
 end;
@@ -1134,14 +1208,16 @@ var
 begin
   for I := MinI to MaxI do
     for J := MinJ to MaxJ do
-      if GetTopZonesMap(I, J) >= 0 then
+    begin
+      ZoneIndex := GetTopZonesMap(I, J);
+      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) then
       begin
-        ZoneIndex := GetTopZonesMap(I, J);
         if FZones[ZoneIndex].FMinI > I then FZones[ZoneIndex].FMinI := I;
         if FZones[ZoneIndex].FMaxI < I then FZones[ZoneIndex].FMaxI := I;
         if J < FZones[ZoneIndex].FMinJ then FZones[ZoneIndex].FMinJ := J;
         if J > FZones[ZoneIndex].FMaxJ then FZones[ZoneIndex].FMaxJ := J;
       end;
+    end;
 end;
 { @end $7DC66C }
 
@@ -1178,7 +1254,8 @@ begin
           for NeighbourIndex := High(FZones[ZoneIndex].FNeighbours) downto 0 do
           begin
             Target := FZones[ZoneIndex].FNeighbours[NeighbourIndex].Zone;
-            if not FZones[Target].FChecked then
+            if IsInRangeI(Target, 0, High(FZones)) and Assigned(FZones[Target]) and
+               not FZones[Target].FChecked then
             begin
               FZones[Target].FRegion := Region;
               FZones[Target].FChecked := True;
@@ -1208,14 +1285,24 @@ var
 
   // @nested $7DC87C Check
   function Check(Row, Column: Integer): Boolean; // @addr $7DC87C
+  var
+    ZoneIdx: Integer;
   begin
-    if IsInRangeI(GetTopZonesMap(Row, Column), 0, High(FZones)) then
-      Result := FZones[GetTopZonesMap(Row, Column)].FRegion = Region
+    ZoneIdx := GetTopZonesMap(Row, Column);
+    if IsInRangeI(ZoneIdx, 0, High(FZones)) and Assigned(FZones[ZoneIdx]) then
+      Result := FZones[ZoneIdx].FRegion = Region
     else
       Result := False;
   end;
 
 begin
+  if not Assigned(FWorld) then
+  begin
+    NearestX := X;
+    NearestY := Y;
+    Result := False;
+    Exit;
+  end;
   ClampValue(X, -FWidth / 4, FWidth / 4);
   ClampValue(Y, -FHeight / 4, FHeight / 4);
   NearestX := X;
@@ -1226,7 +1313,8 @@ begin
     Cell := TXWorld(FWorld).PositionToWorld(AffineVectorMake(X, 0, Y));
     CenterX := Cell.X;
     CenterY := Cell.Y;
-    if IsInRangeI(GetTopZonesMap(CenterX, CenterY), 0, High(FZones)) then
+    if IsInRangeI(GetTopZonesMap(CenterX, CenterY), 0, High(FZones)) and
+       Assigned(FZones[GetTopZonesMap(CenterX, CenterY)]) then
       CurrentRegion := FZones[GetTopZonesMap(CenterX, CenterY)].FRegion
     else
       CurrentRegion := -1;
@@ -1247,30 +1335,30 @@ begin
         if (FoundX < 0) or (FoundY < 0) then
           for Offset := 0 to 2 * Radius do
           begin
-            // Three native branches read the existing stack value for Distance.
+            Distance := Abs(Radius - Offset);
             if Check(CenterX - Radius, CenterY - Radius + Offset) and
-              (Abs(Radius - Offset) < BestDistance) then
+              (Distance < BestDistance) then
             begin
               FoundX := CenterX - Radius;
               FoundY := CenterY - Radius + Offset;
               BestDistance := Distance;
             end;
             if Check(CenterX + Radius, CenterY - Radius + Offset) and
-              (Abs(Radius - Offset) < BestDistance) then
+              (Distance < BestDistance) then
             begin
               FoundX := CenterX + Radius;
               FoundY := CenterY - Radius + Offset;
               BestDistance := Distance;
             end;
             if Check(CenterX - Radius + Offset, CenterY - Radius) and
-              (Abs(Radius - Offset) < BestDistance) then
+              (Distance < BestDistance) then
             begin
               FoundX := CenterX - Radius + Offset;
               FoundY := CenterY - Radius;
-              BestDistance := Abs(Radius - Offset);
+              BestDistance := Distance;
             end;
             if Check(CenterX - Radius + Offset, CenterY + Radius) and
-              (Abs(Radius - Offset) < BestDistance) then
+              (Distance < BestDistance) then
             begin
               FoundX := CenterX - Radius + Offset;
               FoundY := CenterY + Radius;
@@ -1294,11 +1382,15 @@ procedure TXTopology.BuildTopology;
 var
   SavedPriority, I, J: Integer;
 begin
+  if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+    Exit;
   with TXWorld(FWorld).FPriorityProbe do
   begin
     SavedPriority := Priority;
     Priority := FTopologyPriority;
   end;
+  for I := High(FZones) downto 0 do
+    FZones[I].Free;
   SetLength(FZones, 0);
   for I := 0 to FWidth - 1 do
     for J := 0 to FHeight - 1 do
@@ -1351,6 +1443,8 @@ var
   end;
 
 begin
+  if FZoneSize <= 0 then
+    Exit;
   HalfI := FZoneSize div 2;
   HalfJ := FZoneSize div 2;
   BlockCountI := FWidth div FZoneSize;
@@ -1461,7 +1555,7 @@ begin
       begin
         X := (I + 0.5 - FWidth / 2) / 2;
         Y := (J + 0.5 - FHeight / 2) / 2;
-        if IsInRange(Next, 0, High(FZones)) then
+        if IsInRangeI(Next, 0, High(FZones)) then
         begin
           ZoneIndex := Next;
           Next := GetNextFreeZone(Next);
@@ -1523,6 +1617,8 @@ var
   end;
 
 begin
+  if (FWidth <= 0) or (FHeight <= 0) then
+    Exit;
   FirstI := ClampValue(Math.Floor(2 * MinI + FWidth / 2), 0, FWidth - 1);
   LastI := ClampValue(Math.Ceil(2 * MaxI + FWidth / 2), 0, FWidth - 1);
   FirstJ := ClampValue(Math.Floor(2 * MinJ + FHeight / 2), 0, FHeight - 1);
@@ -1541,7 +1637,7 @@ begin
     for I := FirstJ to LastJ do
     begin
       ZoneIndex := GetTopZonesMap(Index, I);
-      if (ZoneIndex >= 0) and FZones[ZoneIndex].FChecked then
+      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FChecked then
         with FZones[ZoneIndex] do
         begin
           FCenterX := Index + FCenterX;
@@ -1573,7 +1669,7 @@ begin
     for I := FirstJ to LastJ do
     begin
       ZoneIndex := GetTopZonesMap(Index, I);
-      if (ZoneIndex >= 0) and FZones[ZoneIndex].FChecked then
+      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FChecked then
         SetTopDistMap(Index, I, -1);
     end;
   for Index := Low(FZones) to High(FZones) do
@@ -1620,8 +1716,12 @@ var
       (Source <> GetTopZonesMap(ToI, ToJ)) then
     begin
       Target := GetTopZonesMap(ToI, ToJ);
-      FZones[Source].AddNeighbour(Target, FromI, FromJ, ToI, ToJ);
-      FZones[Target].AddNeighbour(Source, ToI, ToJ, FromI, FromJ);
+      if IsInRangeI(Source, 0, High(FZones)) and IsInRangeI(Target, 0, High(FZones)) and
+         Assigned(FZones[Source]) and Assigned(FZones[Target]) then
+      begin
+        FZones[Source].AddNeighbour(Target, FromI, FromJ, ToI, ToJ);
+        FZones[Target].AddNeighbour(Source, ToI, ToJ, FromI, FromJ);
+      end;
     end;
   end;
 
@@ -1679,10 +1779,13 @@ var
   end;
 
 begin
+  if FConnectionRadius < 0 then
+    Exit;
   for I := High(FZones) downto Low(FZones) do
-    FZones[I].FChecked := False;
+    if Assigned(FZones[I]) then
+      FZones[I].FChecked := False;
   for Source := High(FZones) downto Low(FZones) do
-    if Refresh or (High(FZones[Source].FConnections) < 0) then
+    if Assigned(FZones[Source]) and (Refresh or (High(FZones[Source].FConnections) < 0)) then
     begin
       Count := 0;
       SetLength(FZones[Source].FConnections, Sqr(2 * FConnectionRadius + 1));
@@ -1691,16 +1794,21 @@ begin
         for I := Count - 1 downto 0 do
         begin
           ZoneIndex := FZones[Source].FConnections[I].Zone;
+          if not IsInRangeI(ZoneIndex, 0, High(FZones)) or not Assigned(FZones[ZoneIndex]) then
+            Continue;
           for N := High(FZones[ZoneIndex].FNeighbours) downto Low(FZones[ZoneIndex].FNeighbours) do
           begin
             NeighbourIndex := FZones[ZoneIndex].FNeighbours[N].Zone;
-            if not FZones[NeighbourIndex].FChecked then
+            if IsInRangeI(NeighbourIndex, 0, High(FZones)) and Assigned(FZones[NeighbourIndex]) and
+               not FZones[NeighbourIndex].FChecked then
               AddNeighbour(Source, NeighbourIndex, Distance);
           end;
         end;
       SetLength(FZones[Source].FConnections, Count);
       for I := High(FZones[Source].FConnections) downto Low(FZones[Source].FConnections) do
-        FZones[FZones[Source].FConnections[I].Zone].FChecked := False;
+        if IsInRangeI(FZones[Source].FConnections[I].Zone, 0, High(FZones)) and
+           Assigned(FZones[FZones[Source].FConnections[I].Zone]) then
+          FZones[FZones[Source].FConnections[I].Zone].FChecked := False;
     end;
 end;
 { @end $7DDE58 }
@@ -1799,6 +1907,8 @@ var
   end;
 
 begin
+  if (FWidth <= 0) or (FHeight <= 0) or not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+    Exit;
   MinI := ClampValue(MinI, 0, FWidth - 1);
   MinJ := ClampValue(MinJ, 0, FHeight - 1);
   MaxI := ClampValue(MaxI, 0, FWidth - 1);
@@ -1812,10 +1922,11 @@ begin
     if World.FPrioritiesDirty then World.RecalcAllQuadTrees;
 
     for I := 0 to High(FZones) do
-    begin
-      FZones[I].FZoneFlags := 0;
-      FZones[I].FChecked := FZones[I].FCellCount = 0;
-    end;
+      if Assigned(FZones[I]) then
+      begin
+        FZones[I].FZoneFlags := 0;
+        FZones[I].FChecked := FZones[I].FCellCount = 0;
+      end;
 
     LowZone := High(FZones) + 1;
     HighZone := -1;
@@ -1823,7 +1934,7 @@ begin
       for J := MinJ to MaxJ do
       begin
         ZoneIndex := GetTopZonesMap(I, J);
-        if ZoneIndex >= 0 then
+        if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) then
         begin
           FZones[ZoneIndex].FZoneFlags := 1;
           FZones[ZoneIndex].FChecked := True;
@@ -1840,7 +1951,7 @@ begin
       for J := 0 to FHeight - 1 do
       begin
         ZoneIndex := GetTopZonesMap(I, J);
-        if (ZoneIndex > High(FZones)) or ((ZoneIndex >= 0) and (FZones[ZoneIndex].FZoneFlags <> 0)) then
+        if (ZoneIndex > High(FZones)) or ((ZoneIndex >= 0) and Assigned(FZones[ZoneIndex]) and (FZones[ZoneIndex].FZoneFlags <> 0)) then
         begin
           SetTopZonesMap(I, J, -1);
           SetTopDistMap(I, J, -1);
@@ -1860,57 +1971,65 @@ begin
     BoundsMinJ := FHeight - 1;
     BoundsMaxJ := 0;
     for I := LowZone to HighZone do
-      with FZones[I] do
-        if FZoneFlags <> 0 then
-        begin
-          ResetExtents(BoundsMinI, BoundsMinJ, BoundsMaxI, BoundsMaxJ);
-          for J := High(FZones[I].FNeighbours) downto 0 do
-            FZones[FNeighbours[J].Zone].ResetExtents(BoundsMinI, BoundsMinJ, BoundsMaxI, BoundsMaxJ);
-        end;
+      if Assigned(FZones[I]) then
+        with FZones[I] do
+          if FZoneFlags <> 0 then
+          begin
+            ResetExtents(BoundsMinI, BoundsMinJ, BoundsMaxI, BoundsMaxJ);
+            for J := High(FZones[I].FNeighbours) downto 0 do
+              if IsInRangeI(FNeighbours[J].Zone, 0, High(FZones)) and Assigned(FZones[FNeighbours[J].Zone]) then
+                FZones[FNeighbours[J].Zone].ResetExtents(BoundsMinI, BoundsMinJ, BoundsMaxI, BoundsMaxJ);
+          end;
 
     BuildMainZones(AreaMinI, AreaMinJ, AreaMaxI, AreaMaxJ);
     BuildAdditionalZones(AreaMinI, AreaMinJ, AreaMaxI, AreaMaxJ);
     ShiftZoneCenters(Left, Top, Right, Bottom);
 
     for I := 0 to High(FZones) do
-      with FZones[I] do
-      begin
-        FBlocked := False;
-        RefreshConnections := False;
-        if FZoneFlags <> 0 then
+      if Assigned(FZones[I]) then
+        with FZones[I] do
         begin
-          FBlocked := True;
-          RefreshConnections := True;
-        end
-        else
-        begin
-          for J := 0 to High(FNeighbours) do
-            if FZones[FNeighbours[J].Zone].FZoneFlags <> 0 then
-            begin
-              FBlocked := True;
-              Break;
-            end;
-          for J := 0 to High(FConnections) do
-            if FZones[FConnections[J].Zone].FZoneFlags <> 0 then
-            begin
-              RefreshConnections := True;
-              Break;
-            end;
+          FBlocked := False;
+          RefreshConnections := False;
+          if FZoneFlags <> 0 then
+          begin
+            FBlocked := True;
+            RefreshConnections := True;
+          end
+          else
+          begin
+            for J := 0 to High(FNeighbours) do
+              if IsInRangeI(FNeighbours[J].Zone, 0, High(FZones)) and Assigned(FZones[FNeighbours[J].Zone]) and
+                 (FZones[FNeighbours[J].Zone].FZoneFlags <> 0) then
+              begin
+                FBlocked := True;
+                Break;
+              end;
+            for J := 0 to High(FConnections) do
+              if IsInRangeI(FConnections[J].Zone, 0, High(FZones)) and Assigned(FZones[FConnections[J].Zone]) and
+                 (FZones[FConnections[J].Zone].FZoneFlags <> 0) then
+              begin
+                RefreshConnections := True;
+                Break;
+              end;
+          end;
+          if FBlocked then SetLength(FNeighbours, 0);
+          if RefreshConnections then SetLength(FConnections, 0);
         end;
-        if FBlocked then SetLength(FNeighbours, 0);
-        if RefreshConnections then SetLength(FConnections, 0);
-      end;
 
     for I := 0 to High(FZones) do
-      with FZones[I] do
-        for J := High(FNeighbours) downto 0 do
-          if FZones[FNeighbours[J].Zone].FBlocked then
-          begin
-            FCellCount := High(FNeighbours) + 1;
-            for N := J to FCellCount - 2 do
-              FNeighbours[N] := FNeighbours[N + 1];
-            SetLength(FNeighbours, FCellCount - 1);
-          end;
+      if Assigned(FZones[I]) then
+        with FZones[I] do
+          for J := High(FNeighbours) downto 0 do
+            if not IsInRangeI(FNeighbours[J].Zone, 0, High(FZones)) or
+               not Assigned(FZones[FNeighbours[J].Zone]) or
+               FZones[FNeighbours[J].Zone].FBlocked then
+            begin
+              FCellCount := High(FNeighbours) + 1;
+              for N := J to FCellCount - 2 do
+                FNeighbours[N] := FNeighbours[N + 1];
+              SetLength(FNeighbours, FCellCount - 1);
+            end;
 
     AreaMinI := FWidth - 1;
     AreaMaxI := 0;
@@ -1920,7 +2039,7 @@ begin
       for J := 0 to FHeight - 1 do
       begin
         ZoneIndex := GetTopZonesMap(I, J);
-        if (ZoneIndex >= 0) and FZones[ZoneIndex].FBlocked then
+        if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FBlocked then
         begin
           if I < AreaMinI then AreaMinI := I;
           if I > AreaMaxI then AreaMaxI := I;
@@ -2005,6 +2124,12 @@ var
   end;
 
 begin
+  if not IsInRangeI(Source, 0, High(FZones)) or not IsInRangeI(Target, 0, High(FZones)) or
+     not Assigned(FZones[Source]) or not Assigned(FZones[Target]) then
+  begin
+    SetLength(Points, 0);
+    Exit;
+  end;
   Neighbour := FZones[Source].GetLinkIndex(Target);
   if Neighbour >= 0 then
   begin
@@ -2023,6 +2148,11 @@ begin
       FinishJ := FZones[Source].FNeighbours[Neighbour].TargetRow;
       StartDistance := GetTopDistMap(StartI, StartJ);
       FinishDistance := GetTopDistMap(FinishI, FinishJ);
+      if (StartDistance < 0) or (FinishDistance < 0) then
+      begin
+        SetLength(Points, 0);
+        Exit;
+      end;
       TrackSize := StartDistance + FinishDistance + 1 + 1;
       SetLength(Points, TrackSize);
       CellI := StartI;
@@ -2127,6 +2257,11 @@ var
   var
     MinI, MaxI, MinJ, MaxJ, I, J: Integer;
   begin
+    if not (IsInRangeI(CellI, 0, High(FZonePairs)) and IsInRangeI(CellJ, 0, High(FZonePairs[CellI]))) then
+    begin
+      Result := -1;
+      Exit;
+    end;
     if Id < 0 then
     begin
       Result := FZonePairs[CellI, CellJ].Second;
@@ -2163,7 +2298,9 @@ var
     Result := 0;
     SetLength(Points, 0);
     AddPoint(StartPoint[0], StartPoint[2]);
-    if Id >= 0 then
+    if (Id >= 0) and
+       IsInRangeI(EndI, 0, High(FZonePairs)) and IsInRangeI(EndJ, 0, High(FZonePairs[EndI])) and
+       IsInRangeI(StartI, 0, High(FZonePairs)) and IsInRangeI(StartJ, 0, High(FZonePairs[StartI])) then
     begin
       EndCost := FZonePairs[EndI, EndJ].Second;
       CurrentCost := FZonePairs[StartI, StartJ].Second;
@@ -2345,14 +2482,16 @@ var
     else
     begin
       Result := False;
-      LinkI := CurrentI;
-      LinkJ := CurrentJ;
+      LinkI := -1;
+      LinkJ := -1;
     end;
   end;
 
 begin
   SetLength(Points, 0);
   Result := False;
+  if (FWidth <= 0) or (FHeight <= 0) or not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+    Exit;
   StartPoint := AffineVectorMake(StartX, 0, StartY);
   EndPoint := AffineVectorMake(EndX, 0, EndY);
   World := TXWorld(FWorld);
@@ -2361,10 +2500,10 @@ begin
     IsInRange(EndX, -World.Width / 4, World.Width / 4) and
     IsInRange(EndY, -World.Height / 4, World.Height / 4) then
   begin
-    StartI := Math.Floor(StartX * 2) + World.Width div 2;
-    StartJ := Math.Floor(StartY * 2) + World.Height div 2;
-    EndI := Math.Floor(EndX * 2) + World.Width div 2;
-    EndJ := Math.Floor(EndY * 2) + World.Height div 2;
+    StartI := ClampValue(Math.Floor(StartX * 2) + World.Width div 2, 0, FWidth - 1);
+    StartJ := ClampValue(Math.Floor(StartY * 2) + World.Height div 2, 0, FHeight - 1);
+    EndI := ClampValue(Math.Floor(EndX * 2) + World.Width div 2, 0, FWidth - 1);
+    EndJ := ClampValue(Math.Floor(EndY * 2) + World.Height div 2, 0, FHeight - 1);
     BlockedI := -1;
     BlockedJ := -1;
     for I := -1 to 1 do
@@ -2439,9 +2578,12 @@ var
 
 begin
   SetLength(Points, 0);
-  if GetTopZonesMap(StartI, StartJ) = ZoneIndex then
+  if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and
+     (GetTopZonesMap(StartI, StartJ) = ZoneIndex) then
   begin
     Distance := GetTopDistMap(StartI, StartJ);
+    if Distance < 0 then
+      Exit;
     StartDistance := Distance;
     CellI := StartI;
     CellJ := StartJ;
@@ -2475,21 +2617,22 @@ var
   Distance: Single;
 begin
   Result := -1;
-  if IsInRangeI(Destination, 0, High(FZones)) then
+  if IsInRangeI(Destination, 0, High(FZones)) and Assigned(FZones[Destination]) then
   begin
     Remaining := 0;
     for I := 0 to High(FZones) do
-      with FZones[I] do
-      begin
-        FDistance := High(Integer);
-        FPrevious := -1;
-        FVisited := False;
-        if FNeedPath then
+      if Assigned(FZones[I]) then
+        with FZones[I] do
         begin
-          SetLength(FTrackPoints, 0);
-          Remaining := Remaining + 1;
+          FDistance := High(Integer);
+          FPrevious := -1;
+          FVisited := False;
+          if FNeedPath then
+          begin
+            SetLength(FTrackPoints, 0);
+            Remaining := Remaining + 1;
+          end;
         end;
-      end;
 
     if FZones[Destination].FNeedPath then
     begin
@@ -2514,7 +2657,8 @@ begin
         for I := 0 to High(FNeighbours) do
         begin
           Neighbour := FNeighbours[I].Zone;
-          if not FZones[Neighbour].FVisited then
+          if IsInRangeI(Neighbour, 0, High(FZones)) and Assigned(FZones[Neighbour]) and
+             not FZones[Neighbour].FVisited then
           begin
             Distance := Sqrt(Sqr(FCenterX - FZones[Neighbour].FCenterX)
               + Sqr(FCenterY - FZones[Neighbour].FCenterY))
@@ -2530,7 +2674,7 @@ begin
       Distance := High(Integer);
       CurrentIndex := -1;
       for I := 0 to High(FZones) do
-        if not FZones[I].FVisited and (FZones[I].FDistance < Distance) then
+        if Assigned(FZones[I]) and not FZones[I].FVisited and (FZones[I].FDistance < Distance) then
         begin
           CurrentIndex := I;
           Distance := FZones[I].FDistance;
@@ -2549,14 +2693,17 @@ begin
     end;
 
     for Source := 0 to High(FZones) do
-      if FZones[Source].FNeedPath and FZones[Source].FVisited then
+      if Assigned(FZones[Source]) and FZones[Source].FNeedPath and FZones[Source].FVisited then
       begin
         PointCount := 1;
         Neighbour := Source;
         repeat
           Neighbour := FZones[Neighbour].FPrevious;
           PointCount := PointCount + 1;
-        until Neighbour = Destination;
+        until (Neighbour = Destination) or not IsInRangeI(Neighbour, 0, High(FZones)) or
+              not Assigned(FZones[Neighbour]) or (PointCount > High(FZones) + 2);
+        if Neighbour <> Destination then
+          Continue;
 
         with FZones[Source] do
         begin
@@ -2581,8 +2728,14 @@ function TXTopology.GetDeikstraPath(Destination, Source: Integer): Boolean; // @
 var
   I: Integer;
 begin
+  if not IsInRangeI(Destination, 0, High(FZones)) or not IsInRangeI(Source, 0, High(FZones)) then
+  begin
+    Result := False;
+    Exit;
+  end;
   for I := 0 to High(FZones) do
-    FZones[I].FNeedPath := I = Source;
+    if Assigned(FZones[I]) then
+      FZones[I].FNeedPath := I = Source;
   Result := GetDeikstraPath(Destination, True) >= 0;
 end;
 { @end $7E0810 }
@@ -2590,65 +2743,77 @@ end;
 { @routine $7E0854 TXTopology_GetGraphWavePath }
 function TXTopology.GetGraphWavePath(Destination: Integer; IncludeConnectionPaths: Boolean): Boolean;
 var
-  I, ZoneIndex, HopCount, Previous, SourceZone, Target, Remaining, Added, NewCount: Integer;
+  I, ZoneIndex, HopCount, Previous, SourceZone, Target, Remaining, Added, NewCount, NeighbourZone: Integer;
   OldDistance, CurrentDistance, NewDistance: Single;
   Changed: Boolean;
 begin
   Result := False;
+  if not IsInRangeI(Destination, 0, High(FZones)) or not Assigned(FZones[Destination]) then
+    Exit;
   for I := 0 to High(FZones) do
-    with FZones[I] do
-    begin
-      FDistance := -1;
-      FPrevious := -1;
-      FChecked := False;
-      SetLength(FTrackPoints, 0);
-    end;
+    if Assigned(FZones[I]) then
+      with FZones[I] do
+      begin
+        FDistance := -1;
+        FPrevious := -1;
+        FChecked := False;
+        SetLength(FTrackPoints, 0);
+      end;
 
   FZones[Destination].FDistance := 0;
   Changed := True;
   CurrentDistance := 0;
   Remaining := 0;
   for I := 0 to High(FZones) do
-    if FZones[I].FNeedPath then Remaining := Remaining + 1;
+    if Assigned(FZones[I]) and FZones[I].FNeedPath then Remaining := Remaining + 1;
 
   while Changed do
   begin
     Changed := False;
     for I := 0 to High(FZones) do
-      with FZones[I] do
-        if (FDistance = CurrentDistance) and not FChecked then
-        begin
-          for ZoneIndex := 0 to High(FNeighbours) do
-            if FZones[FNeighbours[ZoneIndex].Zone].FDistance < 0 then
+      if Assigned(FZones[I]) then
+        with FZones[I] do
+          if (FDistance = CurrentDistance) and not FChecked then
+          begin
+            for ZoneIndex := 0 to High(FNeighbours) do
             begin
-              FZones[FNeighbours[ZoneIndex].Zone].FDistance := FDistance + 1;
-              FZones[FNeighbours[ZoneIndex].Zone].FPrevious := I;
-              if FZones[FNeighbours[ZoneIndex].Zone].FNeedPath then Remaining := Remaining - 1;
-            end
-            else if FDistance + 1 = FZones[FNeighbours[ZoneIndex].Zone].FDistance then
-            begin
-              Previous := FZones[FNeighbours[ZoneIndex].Zone].FPrevious;
-              NewDistance := Sqr(FCenterX - FZones[FNeighbours[ZoneIndex].Zone].FCenterX)
-                + Sqr(FCenterY - FZones[FNeighbours[ZoneIndex].Zone].FCenterY);
-              OldDistance := Sqr(FZones[Previous].FCenterX - FZones[FNeighbours[ZoneIndex].Zone].FCenterX)
-                + Sqr(FZones[Previous].FCenterY - FZones[FNeighbours[ZoneIndex].Zone].FCenterY);
-              if NewDistance < OldDistance then
-                FZones[FNeighbours[ZoneIndex].Zone].FPrevious := I;
+              NeighbourZone := FNeighbours[ZoneIndex].Zone;
+              if not IsInRangeI(NeighbourZone, 0, High(FZones)) or not Assigned(FZones[NeighbourZone]) then
+                Continue;
+              if FZones[NeighbourZone].FDistance < 0 then
+              begin
+                FZones[NeighbourZone].FDistance := FDistance + 1;
+                FZones[NeighbourZone].FPrevious := I;
+                if FZones[NeighbourZone].FNeedPath then Remaining := Remaining - 1;
+              end
+              else if FDistance + 1 = FZones[NeighbourZone].FDistance then
+              begin
+                Previous := FZones[NeighbourZone].FPrevious;
+                if IsInRangeI(Previous, 0, High(FZones)) and Assigned(FZones[Previous]) then
+                begin
+                  NewDistance := Sqr(FCenterX - FZones[NeighbourZone].FCenterX)
+                    + Sqr(FCenterY - FZones[NeighbourZone].FCenterY);
+                  OldDistance := Sqr(FZones[Previous].FCenterX - FZones[NeighbourZone].FCenterX)
+                    + Sqr(FZones[Previous].FCenterY - FZones[NeighbourZone].FCenterY);
+                  if NewDistance < OldDistance then
+                    FZones[NeighbourZone].FPrevious := I;
+                end;
+              end;
             end;
-          FChecked := True;
-          if Remaining > 0 then Changed := True;
-        end;
+            FChecked := True;
+            if Remaining > 0 then Changed := True;
+          end;
     CurrentDistance := CurrentDistance + 1;
   end;
 
   for ZoneIndex := 0 to High(FZones) do
-    if FZones[ZoneIndex].FNeedPath and (FZones[ZoneIndex].FDistance >= 0) then
+    if Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FNeedPath and (FZones[ZoneIndex].FDistance >= 0) then
     begin
       HopCount := OSWGeometry.Round(FZones[ZoneIndex].FDistance);
       SetLength(FZones[ZoneIndex].FTrackPoints, HopCount + 1);
       Previous := ZoneIndex;
       for I := HopCount downto 0 do
-        if Previous >= 0 then
+        if IsInRangeI(Previous, 0, High(FZones)) and Assigned(FZones[Previous]) then
           with FZones[Previous] do
           begin
             Self.FZones[ZoneIndex].FTrackPoints[HopCount - I].X := FCenterX;
@@ -2716,7 +2881,7 @@ var
   SavedComparison: TXCollisionTestPriorityOption;
   Arrow: Byte;
 begin
-  if FPathGameObjects.Count <= 0 then Exit;
+  if (FPathGameObjects.Count <= 0) or not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then Exit;
   SavedPriority := GetCollisionInterface.Priority;
   SavedComparison := GetCollisionInterface.PriorityComparison;
   GetCollisionInterface.Priority := Priority;
@@ -2803,7 +2968,7 @@ begin
     Row := OSWGeometry.FastFloor(2 * StartX) + FWidth div 2;
     Column := OSWGeometry.FastFloor(2 * StartZ) + FHeight div 2;
     Destination := GetTopZonesMap(Row, Column);
-    if Destination >= 0 then
+    if IsInRangeI(Destination, 0, High(FZones)) and Assigned(FZones[Destination]) then
     begin
       FZones[Destination].FPathObjectCount := 1;
       FZones[Destination].FArea := Index;
@@ -2840,7 +3005,7 @@ begin
     Row := OSWGeometry.FastFloor(2 * StartX) + FWidth div 2;
     Column := OSWGeometry.FastFloor(2 * StartZ) + FHeight div 2;
     Index1 := GetTopZonesMap(Row, Column);
-    if Index1 >= 0 then
+    if IsInRangeI(Index1, 0, High(FZones)) and Assigned(FZones[Index1]) then
     begin
       for I := 0 to FZones[Index1].FPathObjectCount - 1 do
       begin
@@ -2885,7 +3050,8 @@ begin
     Row := Math.Floor(2 * StartX) + FWidth div 2;
     Column := Math.Floor(2 * StartZ) + FHeight div 2;
     Destination := GetTopZonesMap(Row, Column);
-    if Destination >= 0 then FZones[Destination].FBlocked := True;
+    if IsInRangeI(Destination, 0, High(FZones)) and Assigned(FZones[Destination]) then
+      FZones[Destination].FBlocked := True;
   end;
   GetCollisionInterface.PriorityComparison := SavedComparison;
 
@@ -2920,7 +3086,8 @@ begin
         Row := OSWGeometry.FastFloor(2 * StartX) + FWidth div 2;
         Column := OSWGeometry.FastFloor(2 * StartZ) + FHeight div 2;
         Index := GetTopZonesMap(Row, Column);
-        if Index >= 0 then FZones[Index].FNeedPath := True;
+        if IsInRangeI(Index, 0, High(FZones)) and Assigned(FZones[Index]) then
+          FZones[Index].FNeedPath := True;
       end;
       GetGraphWavePath(Destination, True);
       for I := 0 to High(FZones) do
@@ -2943,7 +3110,8 @@ begin
           Row := Math.Floor(2 * StartX) + FWidth div 2;
           Column := Math.Floor(2 * StartZ) + FHeight div 2;
           SourceZone := GetTopZonesMap(Row, Column);
-          if (SourceZone >= 0) and (High(FZones[SourceZone].FTrackPoints) >= 0) then
+          if IsInRangeI(SourceZone, 0, High(FZones)) and Assigned(FZones[SourceZone]) and
+             (High(FZones[SourceZone].FTrackPoints) >= 0) then
           begin
             if (PreviousSourceZone >= 0) and (SourceZone <> PreviousSourceZone) then
             begin
@@ -3062,17 +3230,18 @@ begin
                           Break;
                         end;
                       CandidateIndex := -1;
-                      for K := RouteLast - 2 downto Index do
-                      begin
-                        LinePoint := AffineVectorMake(FZones[SourceZone].FTrackPoints[K].X, 0,
-                          FZones[SourceZone].FTrackPoints[K].Y);
-                        if TraceLine(Level, LinePoint[0], LinePoint[2],
-                          FZones[SourceZone].FTrackPoints[Index].X, FZones[SourceZone].FTrackPoints[Index].Y) then
+                      if Index >= 0 then
+                        for K := RouteLast - 2 downto Index do
                         begin
-                          CandidateIndex := K;
-                          Break;
+                          LinePoint := AffineVectorMake(FZones[SourceZone].FTrackPoints[K].X, 0,
+                            FZones[SourceZone].FTrackPoints[K].Y);
+                          if TraceLine(Level, LinePoint[0], LinePoint[2],
+                            FZones[SourceZone].FTrackPoints[Index].X, FZones[SourceZone].FTrackPoints[Index].Y) then
+                          begin
+                            CandidateIndex := K;
+                            Break;
+                          end;
                         end;
-                      end;
                     end
                     else
                     begin
@@ -3251,7 +3420,8 @@ begin
                           Index := K;
                           Break;
                         end;
-                      for K := 1 to Index do
+                      if Index >= 0 then
+                        for K := 1 to Index do
                         begin
                           LinePoint := AffineVectorMake(FZones[SourceZone].FTrackPoints[K].X, 0,
                             FZones[SourceZone].FTrackPoints[K].Y);
@@ -3412,15 +3582,17 @@ begin
     Exit;
   end;
 
-  if InRange(stind, 0, High(FZones)) and InRange(endind, 0, High(FZones)) then
+  if IsInRangeI(stind, 0, High(FZones)) and IsInRangeI(endind, 0, High(FZones)) and
+     Assigned(FZones[stind]) and Assigned(FZones[endind]) then
   begin
     for Index := Low(FZones) to High(FZones) do
-      with FZones[Index] do
-      begin
-        FDistance := -1;
-        FPrevious := -1;
-        FChecked := False;
-      end;
+      if Assigned(FZones[Index]) then
+        with FZones[Index] do
+        begin
+          FDistance := -1;
+          FPrevious := -1;
+          FChecked := False;
+        end;
 
     FZones[stind].FDistance := 0;
     Distance := 0;
@@ -3430,15 +3602,18 @@ begin
     begin
       Changed := 0;
       for Index := Low(FZones) to High(FZones) do
-        with FZones[Index] do
-          if (Distance = FDistance) and not FChecked then
-          begin
-            for Neighbour := Low(FNeighbours) to High(FNeighbours) do
-              if FZones[FNeighbours[Neighbour].Zone].FDistance < 0 then
-                FZones[FNeighbours[Neighbour].Zone].FDistance := Distance + 1;
-            FChecked := True;
-            Changed := Changed + 1;
-          end;
+        if Assigned(FZones[Index]) then
+          with FZones[Index] do
+            if (Distance = FDistance) and not FChecked then
+            begin
+              for Neighbour := Low(FNeighbours) to High(FNeighbours) do
+                if IsInRangeI(FNeighbours[Neighbour].Zone, 0, High(FZones)) and
+                   Assigned(FZones[FNeighbours[Neighbour].Zone]) and
+                   (FZones[FNeighbours[Neighbour].Zone].FDistance < 0) then
+                  FZones[FNeighbours[Neighbour].Zone].FDistance := Distance + 1;
+              FChecked := True;
+              Changed := Changed + 1;
+            end;
       Distance := Distance + 1;
     end;
     Result := OSWGeometry.Round(FZones[endind].FDistance);
@@ -3456,13 +3631,19 @@ var
   StartCell, FinishCell: TCellPoint;
   Index, Last, SavedPriority: Integer;
 begin
+  if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
+  begin
+    Result := -1;
+    Exit;
+  end;
   Start := AffineVectorMake(stx, 0, sty);
   Finish := AffineVectorMake(endx, 0, endy);
   StartCell := TXWorld(FWorld).PositionToWorld(Start);
   FinishCell := TXWorld(FWorld).PositionToWorld(Finish);
   StartZone := GetTopZonesMap(StartCell.X, StartCell.Y);
   FinishZone := GetTopZonesMap(FinishCell.X, FinishCell.Y);
-  if (StartZone >= 0) and (FinishZone >= 0) then
+  if IsInRangeI(StartZone, 0, High(FZones)) and IsInRangeI(FinishZone, 0, High(FZones)) and
+     Assigned(FZones[StartZone]) and Assigned(FZones[FinishZone]) then
   begin
     if birregular then
       Level := FPathQTIndex
@@ -3473,7 +3654,8 @@ begin
     else
     begin
       for Index := Low(FZones) to High(FZones) do
-        FZones[Index].FNeedPath := False;
+        if Assigned(FZones[Index]) then
+          FZones[Index].FNeedPath := False;
       FZones[StartZone].FNeedPath := True;
       GetGraphWavePath(FinishZone, True);
       with FZones[StartZone] do
@@ -3511,10 +3693,11 @@ var
   Index: Integer;
 begin
   for Index := 0 to High(FZones) do
-  begin
-    SetLength(FZones[Index].FTrackPoints, 0);
-    SetLength(FZones[Index].FExitPoints, 0);
-  end;
+    if Assigned(FZones[Index]) then
+    begin
+      SetLength(FZones[Index].FTrackPoints, 0);
+      SetLength(FZones[Index].FExitPoints, 0);
+    end;
 end;
 { @end $7E38C4 }
 
@@ -3525,7 +3708,8 @@ var
 begin
   Stream := CreateFileStream(filename, fmCreate, False);
   try
-    SaveToBinStream(Stream);
+    if Assigned(Stream) then
+      SaveToBinStream(Stream);
   finally
     Stream.Free;
   end;
@@ -3591,7 +3775,8 @@ begin
     Count := High(FZones) + 1;
     Stream.Write(Count, SizeOf(Count));
     for Row := 0 to Count - 1 do
-      FZones[Row].SaveToBinStream(Stream);
+      if Assigned(FZones[Row]) then
+        FZones[Row].SaveToBinStream(Stream);
     Version := 0;
     Stream.Write(Version, SizeOf(Version));
   end;
@@ -3603,10 +3788,12 @@ procedure TXTopology.LoadFromBinFile(const filename: AnsiString);
 var
   Stream: TStream;
 begin
+  Stream := nil;
   if FileStreamExists(filename) then
     try
       Stream := CreateFileStream(filename, $20, False);
-      LoadFromBinStream(Stream);
+      if Assigned(Stream) then
+        LoadFromBinStream(Stream);
     finally
       Stream.Free;
     end;
@@ -3626,6 +3813,8 @@ begin
   begin
     Stream.Read(FWidth, SizeOf(FWidth));
     Stream.Read(FHeight, SizeOf(FHeight));
+    if FWidth < 0 then FWidth := 0;
+    if FHeight < 0 then FHeight := 0;
     Stream.Read(FZoneSize, SizeOf(FZoneSize));
     Stream.Read(FMaxZoneSize, SizeOf(FMaxZoneSize));
     Stream.Read(FTopologyPriority, SizeOf(FTopologyPriority));
@@ -3634,23 +3823,30 @@ begin
     Stream.Read(FPathQTIndex, SizeOf(FPathQTIndex));
     Stream.Read(FPosSearchRadius, SizeOf(FPosSearchRadius));
     Stream.Read(FBufferSize, SizeOf(FBufferSize));
+    if FBufferSize < 0 then FBufferSize := 0;
     Stream.Read(FConnectionRadius, SizeOf(FConnectionRadius));
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     FPathGameObjects.Clear;
     for I := 0 to Count - 1 do
     begin
       Stream.Read(ObjectID, SizeOf(ObjectID));
-      GameObject := gProject.FPlayers.GetGameObjectByUniqID(ObjectID);
-      if Assigned(GameObject) then
-        FPathGameObjects.Add(GameObject);
+      if Assigned(gProject) and Assigned(gProject.FPlayers) then
+      begin
+        GameObject := gProject.FPlayers.GetGameObjectByUniqID(ObjectID);
+        if Assigned(GameObject) then
+          FPathGameObjects.Add(GameObject);
+      end;
     end;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     FPathGroups.Clear;
     for I := 0 to Count - 1 do
     begin
       Stream.Read(PlayerIndex, SizeOf(PlayerIndex));
       GroupName := LoadStrStream(Stream);
-      if (PlayerIndex >= 0) and (PlayerIndex < gProject.FPlayers.Count) then
+      if Assigned(gProject) and Assigned(gProject.FPlayers) and
+         (PlayerIndex >= 0) and (PlayerIndex < gProject.FPlayers.Count) then
       begin
         Group := TXGroups(gProject.FPlayers.GetPlayer(PlayerIndex).FGroups).GetGroupByName(GroupName);
         if Assigned(Group) then
@@ -3680,10 +3876,16 @@ begin
         Stream.Read(Count, SizeOf(Count));
         FZonePairs[I, J].Second := Count;
       end;
+    for I := High(FZones) downto 0 do
+      FZones[I].Free;
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FZones, Count);
     for I := 0 to Count - 1 do
+    begin
+      FZones[I] := TXTopZone.Create(Self);
       FZones[I].LoadFromBinStream(Stream);
+    end;
     Stream.Read(Version, SizeOf(Version));
   end;
 end;

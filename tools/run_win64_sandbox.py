@@ -23,6 +23,7 @@ Key safety & isolation features:
 Modes:
   python tools/run_win64_sandbox.py --prepare
   python tools/run_win64_sandbox.py --smoke 4
+  python tools/run_win64_sandbox.py --diag-smoke --timeout 15 --screenshot diag.png
   python tools/run_win64_sandbox.py --launch
   python tools/run_win64_sandbox.py --clean
   python tools/run_win64_sandbox.py --status --json
@@ -44,6 +45,7 @@ import struct
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -74,6 +76,19 @@ LIST_MODULES_ALL = 0x03
 
 WM_CLOSE = 0x0010
 CSIDL_PERSONAL = 0x0005
+
+SEM_FAILCRITICALERRORS = 0x0001
+SEM_NOGPFAULTERRORBOX = 0x0002
+SEM_NOOPENFILEERRORBOX = 0x8000
+
+PW_CLIENTONLY = 0x00000001
+PW_RENDERFULLCONTENT = 0x00000002
+SRCCOPY = 0x00CC0020
+CAPTUREBLT = 0x40000000
+BI_RGB = 0
+DIB_RGB_COLORS = 0
+
+CREATE_NEW_PROCESS_GROUP = 0x00000200
 
 PFD_DOUBLEBUFFER = 0x00000001
 PFD_DRAW_TO_WINDOW = 0x00000004
@@ -192,6 +207,60 @@ class PROCESS_MEMORY_COUNTERS_EX(ctypes.Structure):
         ("PeakPagefileUsage", ctypes.c_size_t),
         ("PrivateUsage", ctypes.c_size_t),
     ]
+
+
+class BITMAPINFOHEADER(ctypes.Structure):
+    _fields_ = [
+        ("biSize", wintypes.DWORD),
+        ("biWidth", wintypes.LONG),
+        ("biHeight", wintypes.LONG),
+        ("biPlanes", wintypes.WORD),
+        ("biBitCount", wintypes.WORD),
+        ("biCompression", wintypes.DWORD),
+        ("biSizeImage", wintypes.DWORD),
+        ("biXPelsPerMeter", wintypes.LONG),
+        ("biYPelsPerMeter", wintypes.LONG),
+        ("biClrUsed", wintypes.DWORD),
+        ("biClrImportant", wintypes.DWORD),
+    ]
+
+
+class BITMAPINFO(ctypes.Structure):
+    _fields_ = [
+        ("bmiHeader", BITMAPINFOHEADER),
+        ("bmiColors", wintypes.DWORD * 3),
+    ]
+
+
+class _SilentErrorMode:
+    """Temporarily set SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX.
+
+    Child processes created via CreateProcess/subprocess.Popen inherit this error mode,
+    preventing Windows crash popups, missing-DLL dialogs, and error ding sounds.
+    """
+
+    def __init__(self, enabled: bool = True) -> None:
+        self.enabled = enabled
+        self._prev_mode: int | None = None
+
+    def __enter__(self) -> "_SilentErrorMode":
+        if not self.enabled or os.name != "nt":
+            return self
+        kernel32 = ctypes.windll.kernel32
+        kernel32.SetErrorMode.argtypes = [wintypes.UINT]
+        kernel32.SetErrorMode.restype = wintypes.UINT
+        flags = SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX
+        prev = int(kernel32.SetErrorMode(flags))
+        self._prev_mode = prev
+        kernel32.SetErrorMode(prev | flags)
+        return self
+
+    def __exit__(self, _exc_type: Any, _exc_val: Any, _exc_tb: Any) -> None:
+        if self._prev_mode is not None and os.name == "nt":
+            kernel32 = ctypes.windll.kernel32
+            kernel32.SetErrorMode.argtypes = [wintypes.UINT]
+            kernel32.SetErrorMode.restype = wintypes.UINT
+            kernel32.SetErrorMode(self._prev_mode)
 
 
 def ensure_windows() -> None:
@@ -880,14 +949,26 @@ def prepare_sandbox(
 
     # 2. Stage cossacks64.exe
     staged_exe = sandbox_abs / "cossacks64.exe"
-    shutil.copy2(exe_abs, staged_exe)
+    try:
+        shutil.copy2(exe_abs, staged_exe)
+    except PermissionError as exc:
+        raise PermissionError(
+            f"Cannot update {staged_exe} (file is locked). "
+            "Is cossacks64.exe already running? Close it and try again."
+        ) from exc
 
     # 3. Stage verified 64-bit runtime DLLs
     staged_dlls: list[dict[str, Any]] = []
     for dll_name in REQUIRED_RUNTIME_DLLS:
         src_dll = runtime_dir.resolve() / dll_name
         dst_dll = sandbox_abs / dll_name
-        shutil.copy2(src_dll, dst_dll)
+        try:
+            shutil.copy2(src_dll, dst_dll)
+        except PermissionError as exc:
+            raise PermissionError(
+                f"Cannot update {dst_dll} (file is locked). "
+                "Is cossacks64.exe already running? Close it and try again."
+            ) from exc
         pe = inspect_pe_header(dst_dll)
         staged_dlls.append({
             "name": dll_name,
@@ -954,11 +1035,26 @@ def inspect_window_opengl(hwnd: int) -> dict[str, Any]:
     user32 = ctypes.windll.user32
     gdi32 = ctypes.windll.gdi32
 
+    user32.GetDC.argtypes = [wintypes.HWND]
+    user32.GetDC.restype = wintypes.HDC
+    user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+    user32.ReleaseDC.restype = ctypes.c_int
+
+    gdi32.GetPixelFormat.argtypes = [wintypes.HDC]
+    gdi32.GetPixelFormat.restype = ctypes.c_int
+    gdi32.DescribePixelFormat.argtypes = [
+        wintypes.HDC,
+        ctypes.c_int,
+        wintypes.UINT,
+        ctypes.POINTER(PIXELFORMATDESCRIPTOR),
+    ]
+    gdi32.DescribePixelFormat.restype = ctypes.c_int
+
     hdc = user32.GetDC(wintypes.HWND(hwnd))
     if not hdc:
         return {"has_dc": False, "pixel_format": 0, "opengl_supported": False}
     try:
-        pf = int(gdi32.GetPixelFormat(wintypes.HDC(hdc)))
+        pf = int(gdi32.GetPixelFormat(hdc))
         if pf <= 0:
             return {"has_dc": True, "pixel_format": 0, "opengl_supported": False}
         pfd = PIXELFORMATDESCRIPTOR()
@@ -966,7 +1062,7 @@ def inspect_window_opengl(hwnd: int) -> dict[str, Any]:
         pfd.nVersion = 1
         max_pf = int(
             gdi32.DescribePixelFormat(
-                wintypes.HDC(hdc), pf, ctypes.sizeof(PIXELFORMATDESCRIPTOR), ctypes.byref(pfd)
+                hdc, pf, ctypes.sizeof(PIXELFORMATDESCRIPTOR), ctypes.byref(pfd)
             )
         )
         flags = int(pfd.dwFlags)
@@ -987,7 +1083,7 @@ def inspect_window_opengl(hwnd: int) -> dict[str, Any]:
             "flags_hex": f"0x{flags:08X}",
         }
     finally:
-        user32.ReleaseDC(wintypes.HWND(hwnd), wintypes.HDC(hdc))
+        user32.ReleaseDC(wintypes.HWND(hwnd), hdc)
 
 
 def _read_dialog_child_texts(hwnd: int) -> list[str]:
@@ -1010,8 +1106,36 @@ def _read_dialog_child_texts(hwnd: int) -> list[str]:
     return texts
 
 
+def _enum_child_opengl_windows(parent_hwnd: int) -> list[dict[str, Any]]:
+    """Inspect child HWNDs (e.g. OpenGL viewport controls inside TMainForm) for OpenGL PFDs."""
+    user32 = ctypes.windll.user32
+    WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    gl_children: list[dict[str, Any]] = []
+
+    def _child_cb(child_hwnd: int, _lparam: int) -> bool:
+        gl_info = inspect_window_opengl(child_hwnd)
+        if gl_info.get("opengl_supported"):
+            cls_buf = ctypes.create_unicode_buffer(256)
+            user32.GetClassNameW(child_hwnd, cls_buf, 256)
+            wrect = RECT()
+            user32.GetWindowRect(child_hwnd, ctypes.byref(wrect))
+            gl_children.append({
+                "hwnd": f"0x{child_hwnd:X}",
+                "class_name": cls_buf.value,
+                "visible": bool(user32.IsWindowVisible(child_hwnd)),
+                "width": int(wrect.right - wrect.left),
+                "height": int(wrect.bottom - wrect.top),
+                "opengl": gl_info,
+            })
+        return True
+
+    cb = WNDENUMPROC(_child_cb)
+    user32.EnumChildWindows(wintypes.HWND(parent_hwnd), cb, 0)
+    return gl_children
+
+
 def enum_process_windows(pid: int) -> list[dict[str, Any]]:
-    """Enumerate all top-level Win32 windows owned by `pid`."""
+    """Enumerate all top-level Win32 windows owned by `pid` (plus child OpenGL viewports)."""
     user32 = ctypes.windll.user32
     WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 
@@ -1038,6 +1162,7 @@ def enum_process_windows(pid: int) -> list[dict[str, Any]]:
         user32.GetClientRect(hwnd, ctypes.byref(crect))
 
         gl_info = inspect_window_opengl(hwnd)
+        child_gl = _enum_child_opengl_windows(hwnd)
         entry: dict[str, Any] = {
             "hwnd": f"0x{hwnd:X}",
             "hwnd_int": int(hwnd),
@@ -1050,6 +1175,7 @@ def enum_process_windows(pid: int) -> list[dict[str, Any]]:
             "client_width": int(crect.right - crect.left),
             "client_height": int(crect.bottom - crect.top),
             "opengl": gl_info,
+            "child_opengl_windows": child_gl,
         }
         if cls_buf.value == "#32770" and visible:
             entry["dialog_texts"] = _read_dialog_child_texts(hwnd)
@@ -1069,6 +1195,13 @@ def get_process_memory_win32(pid: int) -> dict[str, Any] | None:
     kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
     kernel32.OpenProcess.restype = wintypes.HANDLE
     kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+    psapi.GetProcessMemoryInfo.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(PROCESS_MEMORY_COUNTERS_EX),
+        wintypes.DWORD,
+    ]
+    psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
 
     hproc = kernel32.OpenProcess(
         PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, False, pid
@@ -1206,6 +1339,8 @@ def graceful_terminate_process(
         return {"method": "already-exited", "exit_code": proc.returncode}
 
     user32 = ctypes.windll.user32
+    user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    user32.PostMessageW.restype = wintypes.BOOL
     windows = enum_process_windows(pid)
     posted_count = 0
     for w in windows:
@@ -1246,8 +1381,472 @@ def graceful_terminate_process(
 
 
 # ---------------------------------------------------------------------------
-# Log Inspection
+# Zero-Dependency OpenGL Window Screenshot Capture (PrintWindow + BitBlt)
 # ---------------------------------------------------------------------------
+
+def _png_chunk(chunk_type: bytes, data: bytes) -> bytes:
+    crc = zlib.crc32(chunk_type)
+    crc = zlib.crc32(data, crc) & 0xFFFFFFFF
+    return struct.pack(">I", len(data)) + chunk_type + data + struct.pack(">I", crc)
+
+
+def _encode_png_rgb(width: int, height: int, rgb: bytes | bytearray) -> bytes:
+    """Zero-dependency pure-stdlib 24-bit RGB PNG encoder."""
+    stride = width * 3
+    mv = memoryview(rgb)
+    raw_rows = bytearray((stride + 1) * height)
+    dst_off = 0
+    for y in range(height):
+        raw_rows[dst_off] = 0
+        raw_rows[dst_off + 1 : dst_off + 1 + stride] = mv[y * stride : (y + 1) * stride]
+        dst_off += stride + 1
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    idat = zlib.compress(bytes(raw_rows), level=6)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", idat)
+        + _png_chunk(b"IEND", b"")
+    )
+
+
+def _encode_bmp_bgra(width: int, height: int, bgra: bytes | bytearray) -> bytes:
+    """Zero-dependency 32-bit top-down BGRA BMP encoder."""
+    pixel_bytes = len(bgra)
+    file_size = 14 + 40 + pixel_bytes
+    bfh = struct.pack("<2sIHHI", b"BM", file_size, 0, 0, 54)
+    bih = struct.pack(
+        "<IiiHHIIiiII", 40, width, -height, 1, 32, 0, pixel_bytes, 2835, 2835, 0, 0
+    )
+    return bfh + bih + bytes(bgra)
+
+
+def _bgra_to_rgb_and_stats(
+    width: int, height: int, bgra: bytes | bytearray
+) -> tuple[bytearray, dict[str, Any]]:
+    """Convert 32-bit BGRA pixels to 24-bit RGB and compute fast blank/content stats."""
+    total_pixels = width * height
+    rgb = bytearray(total_pixels * 3)
+    rgb[0::3] = bgra[2::4]  # R
+    rgb[1::3] = bgra[1::4]  # G
+    rgb[2::3] = bgra[0::4]  # B
+
+    is_all_black = not any(rgb)
+
+    step = max(1, total_pixels // 65536)
+    sampled = 0
+    non_black_sampled = 0
+    sum_r = 0
+    sum_g = 0
+    sum_b = 0
+    min_luma = 255.0
+    max_luma = 0.0
+    sum_luma = 0.0
+    unique_colors: set[tuple[int, int, int]] = set()
+    cap_unique = 4096
+
+    mv = memoryview(rgb)
+    for px in range(0, total_pixels, step):
+        off = px * 3
+        r = mv[off]
+        g = mv[off + 1]
+        b = mv[off + 2]
+        sampled += 1
+        if r or g or b:
+            non_black_sampled += 1
+        sum_r += r
+        sum_g += g
+        sum_b += b
+        luma = 0.299 * r + 0.587 * g + 0.114 * b
+        if luma < min_luma:
+            min_luma = luma
+        if luma > max_luma:
+            max_luma = luma
+        sum_luma += luma
+        if len(unique_colors) < cap_unique:
+            unique_colors.add((r, g, b))
+
+    if sampled == 0:
+        min_luma = 0.0
+        mean_rgb = [0.0, 0.0, 0.0]
+        mean_luma = 0.0
+        non_black_ratio = 0.0
+    else:
+        mean_rgb = [
+            round(sum_r / sampled, 2),
+            round(sum_g / sampled, 2),
+            round(sum_b / sampled, 2),
+        ]
+        mean_luma = round(sum_luma / sampled, 2)
+        non_black_ratio = round(non_black_sampled / sampled, 4)
+
+    is_uniform = len(unique_colors) <= 1
+    if is_uniform and not is_all_black and total_pixels > 1:
+        first_px = bytes(rgb[0:3])
+        if rgb != first_px * total_pixels:
+            is_uniform = False
+
+    is_blank = is_all_black or is_uniform
+    stats = {
+        "width": width,
+        "height": height,
+        "total_pixels": total_pixels,
+        "sampled_pixels": sampled,
+        "non_black_sampled": non_black_sampled,
+        "non_black_ratio": non_black_ratio,
+        "unique_colors_sampled": len(unique_colors),
+        "unique_colors_capped": len(unique_colors) >= cap_unique,
+        "mean_rgb": mean_rgb,
+        "min_luma": round(min_luma, 2),
+        "max_luma": round(max_luma, 2),
+        "mean_luma": mean_luma,
+        "is_all_black": is_all_black,
+        "is_uniform": is_uniform,
+        "is_blank": is_blank,
+    }
+    return rgb, stats
+
+
+def select_main_window(windows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Pick the primary game window (preferring visible OpenGL non-dialog windows)."""
+    candidates = [w for w in windows if w.get("width", 0) > 0 and w.get("height", 0) > 0]
+    if not candidates:
+        return None
+
+    def _score(w: dict[str, Any]) -> tuple[int, int, int, int]:
+        visible = 1 if w.get("visible") and not w.get("minimized") else 0
+        has_gl = (
+            1
+            if w.get("opengl", {}).get("opengl_supported") or w.get("child_opengl_windows")
+            else 0
+        )
+        not_dialog = 0 if w.get("class_name") == "#32770" else 1
+        area = int(w.get("width", 0)) * int(w.get("height", 0))
+        return (visible, has_gl and not_dialog, not_dialog, area)
+
+    return max(candidates, key=_score)
+
+
+def _capture_hwnd_dib(
+    hwnd: int, method: str
+) -> tuple[dict[str, Any], bytes | None, bytearray | None]:
+    """Capture a Win32 window into a 32-bit top-down BGRA DIB using `method`."""
+    user32 = ctypes.windll.user32
+    gdi32 = ctypes.windll.gdi32
+
+    user32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(RECT)]
+    user32.GetWindowRect.restype = wintypes.BOOL
+    user32.GetWindowDC.argtypes = [wintypes.HWND]
+    user32.GetWindowDC.restype = wintypes.HDC
+    user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+    user32.ReleaseDC.restype = ctypes.c_int
+    user32.PrintWindow.argtypes = [wintypes.HWND, wintypes.HDC, wintypes.UINT]
+    user32.PrintWindow.restype = wintypes.BOOL
+
+    gdi32.CreateCompatibleDC.argtypes = [wintypes.HDC]
+    gdi32.CreateCompatibleDC.restype = wintypes.HDC
+    gdi32.DeleteDC.argtypes = [wintypes.HDC]
+    gdi32.DeleteDC.restype = wintypes.BOOL
+    gdi32.CreateCompatibleBitmap.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int]
+    gdi32.CreateCompatibleBitmap.restype = wintypes.HBITMAP
+    gdi32.SelectObject.argtypes = [wintypes.HDC, wintypes.HGDIOBJ]
+    gdi32.SelectObject.restype = wintypes.HGDIOBJ
+    gdi32.DeleteObject.argtypes = [wintypes.HGDIOBJ]
+    gdi32.DeleteObject.restype = wintypes.BOOL
+    gdi32.BitBlt.argtypes = [
+        wintypes.HDC, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        wintypes.HDC, ctypes.c_int, ctypes.c_int, wintypes.DWORD,
+    ]
+    gdi32.BitBlt.restype = wintypes.BOOL
+    gdi32.GetDIBits.argtypes = [
+        wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT,
+        ctypes.c_void_p, ctypes.POINTER(BITMAPINFO), wintypes.UINT,
+    ]
+    gdi32.GetDIBits.restype = ctypes.c_int
+    gdi32.GdiFlush.argtypes = []
+    gdi32.GdiFlush.restype = wintypes.BOOL
+
+    rect = RECT()
+    if not user32.GetWindowRect(wintypes.HWND(hwnd), ctypes.byref(rect)):
+        return {"method": method, "ok": False, "error": "GetWindowRect failed"}, None, None
+
+    width = int(rect.right - rect.left)
+    height = int(rect.bottom - rect.top)
+    if width <= 0 or height <= 0:
+        return {
+            "method": method,
+            "ok": False,
+            "error": f"Invalid window dimensions {width}x{height}",
+        }, None, None
+
+    hdc_win = user32.GetWindowDC(wintypes.HWND(hwnd))
+    if not hdc_win:
+        return {"method": method, "ok": False, "error": "GetWindowDC failed"}, None, None
+
+    hdc_mem = None
+    hbmp = None
+    old_obj = None
+    selected = False
+    try:
+        hdc_mem = gdi32.CreateCompatibleDC(hdc_win)
+        if not hdc_mem:
+            return {"method": method, "ok": False, "error": "CreateCompatibleDC failed"}, None, None
+
+        hbmp = gdi32.CreateCompatibleBitmap(hdc_win, width, height)
+        if not hbmp:
+            return {"method": method, "ok": False, "error": "CreateCompatibleBitmap failed"}, None, None
+
+        old_obj = gdi32.SelectObject(hdc_mem, hbmp)
+        if not old_obj:
+            return {"method": method, "ok": False, "error": "SelectObject failed"}, None, None
+        selected = True
+
+        api_detail = method
+        if method == "print_window_full":
+            ok = bool(user32.PrintWindow(wintypes.HWND(hwnd), hdc_mem, PW_RENDERFULLCONTENT))
+            api_detail = "PrintWindow(PW_RENDERFULLCONTENT=2)"
+            if not ok:
+                ok = bool(user32.PrintWindow(wintypes.HWND(hwnd), hdc_mem, 0))
+                api_detail = "PrintWindow(0)"
+        elif method == "bitblt_window_dc":
+            ok = bool(
+                gdi32.BitBlt(hdc_mem, 0, 0, width, height, hdc_win, 0, 0, SRCCOPY | CAPTUREBLT)
+            )
+            api_detail = "GetWindowDC+BitBlt(SRCCOPY|CAPTUREBLT)"
+            if not ok:
+                ok = bool(gdi32.BitBlt(hdc_mem, 0, 0, width, height, hdc_win, 0, 0, SRCCOPY))
+                api_detail = "GetWindowDC+BitBlt(SRCCOPY)"
+        else:
+            return {"method": method, "ok": False, "error": f"Unknown method: {method}"}, None, None
+
+        gdi32.GdiFlush()
+        gdi32.SelectObject(hdc_mem, old_obj)
+        selected = False
+
+        if not ok:
+            return {
+                "method": method,
+                "api_detail": api_detail,
+                "ok": False,
+                "error": f"{api_detail} returned FALSE",
+            }, None, None
+
+        bmi = BITMAPINFO()
+        bmi.bmiHeader.biSize = ctypes.sizeof(BITMAPINFOHEADER)
+        bmi.bmiHeader.biWidth = width
+        bmi.bmiHeader.biHeight = -height
+        bmi.bmiHeader.biPlanes = 1
+        bmi.bmiHeader.biBitCount = 32
+        bmi.bmiHeader.biCompression = BI_RGB
+
+        buf_size = width * height * 4
+        buf = (ctypes.c_ubyte * buf_size)()
+        lines = int(
+            gdi32.GetDIBits(hdc_mem, hbmp, 0, height, buf, ctypes.byref(bmi), DIB_RGB_COLORS)
+        )
+        if lines <= 0:
+            return {
+                "method": method,
+                "api_detail": api_detail,
+                "ok": False,
+                "error": f"GetDIBits returned {lines}",
+            }, None, None
+
+        bgra = bytes(buf)
+        rgb, stats = _bgra_to_rgb_and_stats(width, height, bgra)
+        return (
+            {
+                "method": method,
+                "api_detail": api_detail,
+                "ok": True,
+                "stats": stats,
+            },
+            bgra,
+            rgb,
+        )
+    finally:
+        if selected and hdc_mem and old_obj:
+            gdi32.SelectObject(hdc_mem, old_obj)
+        if hbmp:
+            gdi32.DeleteObject(hbmp)
+        if hdc_mem:
+            gdi32.DeleteDC(hdc_mem)
+        user32.ReleaseDC(wintypes.HWND(hwnd), hdc_win)
+
+
+def capture_window_screenshot(
+    windows: list[dict[str, Any]], output_path: Path
+) -> dict[str, Any]:
+    """Capture main window using BOTH PrintWindow(PW_RENDERFULLCONTENT=2) and GetWindowDC+BitBlt.
+
+    Picks whichever capture is non-blank (highest color richness), writes PNG (or BMP),
+    and reports pixel stats for both attempts.
+    """
+    out_abs = output_path.resolve()
+    target = select_main_window(windows)
+    if target is None:
+        return {
+            "captured": False,
+            "reason": "no-valid-window",
+            "output_path": str(out_abs),
+            "attempts": {},
+        }
+
+    hwnd_int = int(target["hwnd_int"])
+    attempts: dict[str, dict[str, Any]] = {}
+    candidates: list[tuple[tuple[int, int, float, int], str, dict[str, Any], bytes, bytearray]] = []
+
+    for method in ("print_window_full", "bitblt_window_dc"):
+        info, bgra, rgb = _capture_hwnd_dib(hwnd_int, method)
+        attempts[method] = info
+        if info.get("ok") and bgra is not None and rgb is not None:
+            st = info["stats"]
+            score = (
+                0 if st["is_blank"] else 1,
+                int(st["unique_colors_sampled"]),
+                float(st["non_black_ratio"]),
+                1 if method == "print_window_full" else 0,
+            )
+            candidates.append((score, method, info, bgra, rgb))
+
+    target_summary = {
+        "hwnd": target["hwnd"],
+        "class_name": target["class_name"],
+        "title": target["title"],
+        "visible": target["visible"],
+        "width": target["width"],
+        "height": target["height"],
+    }
+
+    if not candidates:
+        return {
+            "captured": False,
+            "reason": "all-capture-methods-failed",
+            "output_path": str(out_abs),
+            "target_window": target_summary,
+            "attempts": attempts,
+        }
+
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    _, best_method, best_info, best_bgra, best_rgb = candidates[0]
+    best_stats = best_info["stats"]
+
+    out_abs.parent.mkdir(parents=True, exist_ok=True)
+    if out_abs.suffix.lower() == ".bmp":
+        payload = _encode_bmp_bgra(best_stats["width"], best_stats["height"], best_bgra)
+        fmt = "bmp"
+    else:
+        payload = _encode_png_rgb(best_stats["width"], best_stats["height"], best_rgb)
+        fmt = "png"
+    out_abs.write_bytes(payload)
+
+    return {
+        "captured": True,
+        "output_path": str(out_abs),
+        "format": fmt,
+        "bytes_written": len(payload),
+        "target_window": target_summary,
+        "selected_method": best_method,
+        "selected_api": best_info.get("api_detail", best_method),
+        "selected_stats": best_stats,
+        "attempts": attempts,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Log Inspection & Diagnostic Dumping
+# ---------------------------------------------------------------------------
+
+def _read_log_file_record(
+    path: Path, since_epoch: float | None = None, max_lines: int = 300
+) -> dict[str, Any]:
+    st = path.stat()
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1251", errors="replace")
+    all_lines = text.splitlines()
+    truncated = len(all_lines) > max_lines
+    if truncated:
+        head_n = max_lines // 2
+        tail_n = max_lines - head_n
+        kept_lines = all_lines[:head_n] + [
+            f"... ({len(all_lines) - max_lines} middle line(s) omitted) ..."
+        ] + all_lines[-tail_n:]
+    else:
+        kept_lines = all_lines
+    return {
+        "name": path.name,
+        "path": str(path),
+        "size_bytes": st.st_size,
+        "mtime": st.st_mtime,
+        "from_current_run": (
+            since_epoch is None or st.st_mtime >= since_epoch - 1.0
+        ),
+        "line_count": len(all_lines),
+        "truncated": truncated,
+        "lines": kept_lines,
+    }
+
+
+def collect_diag_logs(
+    sandbox_dir: Path,
+    save_dir: Path | None = None,
+    since_epoch: float | None = None,
+) -> dict[str, Any]:
+    """Locate and read newest `log/*.log` plus any `cossacks64_script_vm.log` / crash logs."""
+    sandbox_abs = sandbox_dir.resolve()
+    log_dir = sandbox_abs / "log"
+
+    newest_engine_log: dict[str, Any] | None = None
+    if log_dir.is_dir():
+        all_logs = sorted(
+            (p for p in log_dir.glob("*.log") if p.is_file()),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        current_logs = [
+            p for p in all_logs
+            if since_epoch is None or p.stat().st_mtime >= since_epoch - 1.0
+        ]
+        chosen = current_logs[0] if current_logs else (all_logs[0] if all_logs else None)
+        if chosen is not None:
+            newest_engine_log = _read_log_file_record(chosen, since_epoch=since_epoch)
+
+    # Search for cossacks64_script_vm.log and any script_vm/crash logs across sandbox/log/save_dir
+    search_dirs: list[Path] = [sandbox_abs, log_dir]
+    if save_dir is not None:
+        save_abs = save_dir.resolve()
+        if all(os.path.normcase(str(save_abs)) != os.path.normcase(str(d)) for d in search_dirs):
+            search_dirs.append(save_abs)
+
+    extra_seen: set[str] = set()
+    script_vm_logs: list[dict[str, Any]] = []
+    priority_names = ("cossacks64_script_vm.log", "cossacks_script_vm.log", "script_vm.log")
+    for d in search_dirs:
+        if not d.is_dir():
+            continue
+        candidates: list[Path] = []
+        for pname in priority_names:
+            cand = d / pname
+            if cand.is_file():
+                candidates.append(cand)
+        for pattern in ("*script_vm*.log", "*crash*.log"):
+            for cand in sorted(d.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True):
+                if cand.is_file():
+                    candidates.append(cand)
+        for cand in candidates:
+            key = os.path.normcase(str(cand.resolve()))
+            if key in extra_seen:
+                continue
+            extra_seen.add(key)
+            script_vm_logs.append(_read_log_file_record(cand, since_epoch=since_epoch))
+
+    return {
+        "newest_engine_log": newest_engine_log,
+        "script_vm_and_crash_logs": script_vm_logs,
+    }
 
 def summarize_sandbox_logs(log_dir: Path, since_epoch: float | None = None) -> dict[str, Any]:
     """Read and summarize generated `log/*.log` files inside the sandbox."""
@@ -1314,8 +1913,12 @@ def run_smoke_test(
     duration_s: float,
     windowed: bool = True,
     extra_game_args: list[str] | None = None,
+    silent_error_mode: bool = True,
+    screenshot_path: Path | None = None,
+    save_dir: Path | None = None,
+    diag_mode: bool = False,
 ) -> dict[str, Any]:
-    """Launch `cossacks64.exe` in sandbox, gather Win32/GL/RAM telemetry, exit cleanly."""
+    """Launch `cossacks64.exe` in sandbox, gather Win32/GL/RAM/screenshot telemetry, exit cleanly."""
     sandbox_abs = sandbox_dir.resolve()
     exe_path = sandbox_abs / "cossacks64.exe"
     if not exe_path.is_file():
@@ -1351,12 +1954,13 @@ def run_smoke_test(
 
     launch_epoch = time.time()
     t0 = time.perf_counter()
-    proc = subprocess.Popen(
-        cmd,
-        cwd=str(sandbox_abs),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    with _SilentErrorMode(enabled=silent_error_mode):
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(sandbox_abs),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
     pid = proc.pid
 
     boot_to_first_window_s: float | None = None
@@ -1371,6 +1975,7 @@ def run_smoke_test(
     early_exit_code: int | None = None
     early_exit_elapsed_s: float | None = None
     tasklist_checked = False
+    screenshot_info: dict[str, Any] | None = None
 
     deadline = t0 + max(0.5, duration_s)
     while True:
@@ -1396,7 +2001,7 @@ def run_smoke_test(
                         break
             if boot_to_opengl_window_s is None:
                 for w in windows:
-                    if w["opengl"].get("opengl_supported"):
+                    if w["opengl"].get("opengl_supported") or w.get("child_opengl_windows"):
                         boot_to_opengl_window_s = round(elapsed, 3)
                         break
 
@@ -1415,7 +2020,7 @@ def run_smoke_test(
             break
         time.sleep(0.05)
 
-    # Final live snapshot right before shutdown if still alive
+    # Final live snapshot + screenshot right before shutdown if still alive
     alive_at_end = proc.poll() is None
     if alive_at_end:
         last_windows = enum_process_windows(pid)
@@ -1426,13 +2031,23 @@ def run_smoke_test(
         if last_mem_tasklist is None:
             last_mem_tasklist = get_process_memory_tasklist(pid)
         last_modules = enum_process_modules(pid)
+        if screenshot_path is not None:
+            screenshot_info = capture_window_screenshot(last_windows, screenshot_path)
+    elif screenshot_path is not None:
+        screenshot_info = {
+            "captured": False,
+            "reason": "process-exited-early",
+            "output_path": str(screenshot_path.resolve()),
+            "attempts": {},
+        }
 
     termination = graceful_terminate_process(proc, pid, grace_s=3.0)
     total_runtime_s = round(time.perf_counter() - t0, 3)
 
     # Give filesystem a brief moment to settle flushed logs
-    time.sleep(0.1)
+    time.sleep(0.15)
     logs = summarize_sandbox_logs(sandbox_abs / "log", since_epoch=launch_epoch)
+    diag_logs = collect_diag_logs(sandbox_abs, save_dir=save_dir, since_epoch=launch_epoch)
 
     # Post-launch untouched verification
     steam_after = snapshot_dir_readonly(game_dir)
@@ -1447,7 +2062,11 @@ def run_smoke_test(
     steam_data_diff = compare_snapshots(steam_data_before, steam_data_after)
     docs_diff = compare_snapshots(docs_before, docs_after)
 
-    opengl_windows = [w for w in last_windows if w["opengl"].get("opengl_supported")]
+    opengl_windows = [
+        w
+        for w in last_windows
+        if w["opengl"].get("opengl_supported") or w.get("child_opengl_windows")
+    ]
     visible_windows = [w for w in last_windows if w["visible"]]
     error_dialogs = [
         {
@@ -1461,6 +2080,8 @@ def run_smoke_test(
 
     return {
         "ok": alive_at_end and not early_exit,
+        "diag_mode": diag_mode,
+        "silent_error_mode": silent_error_mode,
         "alive_at_end": alive_at_end,
         "early_exit": early_exit,
         "early_exit_code": early_exit_code,
@@ -1495,8 +2116,10 @@ def run_smoke_test(
             "peak_working_set_mb": round(peak_working_set_mb, 2),
             "tasklist": last_mem_tasklist,
         },
+        "screenshot": screenshot_info,
         "termination": termination,
         "logs": logs,
+        "diag_logs": diag_logs,
         "isolation_verification": {
             "steam_root_untouched": steam_diff["untouched"],
             "steam_data_untouched": steam_data_diff["untouched"],
@@ -1513,8 +2136,10 @@ def run_interactive_launch(
     sandbox_dir: Path,
     windowed: bool = False,
     extra_game_args: list[str] | None = None,
+    detach: bool = False,
+    save_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Launch `cossacks64.exe` interactively inside the isolated sandbox and wait for exit."""
+    """Launch `cossacks64.exe` interactively inside the isolated sandbox without killing it."""
     sandbox_abs = sandbox_dir.resolve()
     exe_path = sandbox_abs / "cossacks64.exe"
     if not exe_path.is_file():
@@ -1528,19 +2153,56 @@ def run_interactive_launch(
 
     launch_epoch = time.time()
     t0 = time.perf_counter()
+    if detach:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(sandbox_abs),
+            creationflags=CREATE_NEW_PROCESS_GROUP,
+            close_fds=True,
+        )
+        time.sleep(0.5)
+        rc = proc.poll()
+        elapsed = round(time.perf_counter() - t0, 3)
+        if rc is None:
+            return {
+                "ok": True,
+                "detached": True,
+                "pid": proc.pid,
+                "command": cmd,
+                "exit_code": None,
+                "exit_code_formatted": "RUNNING",
+                "runtime_s": elapsed,
+            }
+        logs = summarize_sandbox_logs(sandbox_abs / "log", since_epoch=launch_epoch)
+        diag_logs = collect_diag_logs(sandbox_abs, save_dir=save_dir, since_epoch=launch_epoch)
+        return {
+            "ok": rc == 0,
+            "detached": True,
+            "pid": proc.pid,
+            "command": cmd,
+            "exit_code": rc,
+            "exit_code_formatted": format_exit_code(rc),
+            "runtime_s": elapsed,
+            "logs": logs,
+            "diag_logs": diag_logs,
+        }
+
     proc = subprocess.Popen(cmd, cwd=str(sandbox_abs))
     rc = proc.wait()
     elapsed = round(time.perf_counter() - t0, 3)
     logs = summarize_sandbox_logs(sandbox_abs / "log", since_epoch=launch_epoch)
+    diag_logs = collect_diag_logs(sandbox_abs, save_dir=save_dir, since_epoch=launch_epoch)
 
     return {
         "ok": rc == 0,
+        "detached": False,
         "pid": proc.pid,
         "command": cmd,
         "exit_code": rc,
         "exit_code_formatted": format_exit_code(rc),
         "runtime_s": elapsed,
         "logs": logs,
+        "diag_logs": diag_logs,
     }
 
 
@@ -1617,10 +2279,47 @@ def print_prepare_summary(manifest: dict[str, Any]) -> None:
     print(f"  INI files   : {', '.join(Path(p).name for p in manifest['ini_files'])}")
 
 
+def print_diag_logs(diag_logs: dict[str, Any], max_print_lines: int = 200) -> None:
+    print("\n=== Diagnostic Log Dump ===")
+    newest = diag_logs.get("newest_engine_log")
+    if newest:
+        tag = "current run" if newest.get("from_current_run") else "previous run"
+        print(
+            f"  Newest engine log: {newest['path']} "
+            f"({newest['size_bytes']:,} bytes, {newest['line_count']} lines, {tag})"
+        )
+        lines = newest.get("lines", [])
+        for ln in lines[:max_print_lines]:
+            print(f"    | {ln}")
+        if len(lines) > max_print_lines:
+            print(f"    | ... ({len(lines) - max_print_lines} more line(s) truncated)")
+    else:
+        print("  Newest engine log: (none found)")
+
+    extra_logs = diag_logs.get("script_vm_and_crash_logs", [])
+    if not extra_logs:
+        print("  Script VM / crash logs: (none found)")
+    else:
+        print(f"  Script VM / crash logs: {len(extra_logs)} file(s)")
+        for rec in extra_logs:
+            tag = "current run" if rec.get("from_current_run") else "previous run"
+            print(
+                f"    - {rec['path']} "
+                f"({rec['size_bytes']:,} bytes, {rec['line_count']} lines, {tag})"
+            )
+            lines = rec.get("lines", [])
+            for ln in lines[:max_print_lines]:
+                print(f"        | {ln}")
+            if len(lines) > max_print_lines:
+                print(f"        | ... ({len(lines) - max_print_lines} more line(s) truncated)")
+
+
 def print_smoke_summary(smoke: dict[str, Any]) -> None:
     status = "PASS (ALIVE)" if smoke["ok"] else "FAIL (EARLY EXIT)"
-    print(f"\n=== Win64 Live Smoke Test: {status} ===")
+    title = "Win64 Silent Diagnostic Smoke" if smoke.get("diag_mode") else "Win64 Live Smoke Test"
+    print(f"\n=== {title}: {status} ===")
     print(f"  PID           : {smoke['pid']}")
+    print(f"  Silent ErrMode: {smoke.get('silent_error_mode', False)}")
     print(f"  Duration      : {smoke['total_runtime_s']}s (target {smoke['smoke_target_s']}s)")
     if smoke["early_exit"]:
         print(
@@ -1688,16 +2387,52 @@ def print_smoke_summary(smoke: dict[str, Any]) -> None:
         f"documents_cossacks_untouched={iso['documents_cossacks_untouched']}"
     )
 
-    logs = smoke["logs"]
-    print(f"  Logs Generated: {logs['file_count']} file(s), {logs['total_lines']} line(s)")
-    for lf in logs["files"]:
-        print(f"    - {lf['name']} ({lf['size_bytes']:,} bytes, {lf['line_count']} lines)")
-        for line in lf["head"][:10]:
-            print(f"        | {line}")
-        if lf["line_count"] > 10 and lf["tail"]:
-            print("        | ...")
-            for line in lf["tail"][-5:]:
+    shot = smoke.get("screenshot")
+    if shot is not None:
+        if shot.get("captured"):
+            st = shot["selected_stats"]
+            tw = shot["target_window"]
+            print(
+                f"  Screenshot    : SAVED {shot['output_path']} "
+                f"({shot['bytes_written']:,} bytes, {shot['format'].upper()}, "
+                f"{st['width']}x{st['height']}, method={shot['selected_api']})"
+            )
+            print(
+                f"    Target Win  : {tw['hwnd']} class={tw['class_name']!r} "
+                f"title={tw['title']!r} vis={tw['visible']}"
+            )
+            for m_name, m_info in shot.get("attempts", {}).items():
+                if m_info.get("ok"):
+                    ms = m_info["stats"]
+                    print(
+                        f"    [{m_name}] {m_info.get('api_detail', m_name)}: "
+                        f"non_black={ms['non_black_ratio']:.2%}, "
+                        f"unique_colors={ms['unique_colors_sampled']}"
+                        f"{'+' if ms['unique_colors_capped'] else ''}, "
+                        f"mean_rgb={ms['mean_rgb']}, mean_luma={ms['mean_luma']}, "
+                        f"all_black={ms['is_all_black']}, blank={ms['is_blank']}"
+                    )
+                else:
+                    print(f"    [{m_name}] FAILED: {m_info.get('error')}")
+        else:
+            print(
+                f"  Screenshot    : NOT CAPTURED (reason={shot.get('reason')}, "
+                f"target={shot.get('output_path')})"
+            )
+
+    if smoke.get("diag_mode") and smoke.get("diag_logs") is not None:
+        print_diag_logs(smoke["diag_logs"])
+    else:
+        logs = smoke["logs"]
+        print(f"  Logs Generated: {logs['file_count']} file(s), {logs['total_lines']} line(s)")
+        for lf in logs["files"]:
+            print(f"    - {lf['name']} ({lf['size_bytes']:,} bytes, {lf['line_count']} lines)")
+            for line in lf["head"][:10]:
                 print(f"        | {line}")
+            if lf["line_count"] > 10 and lf["tail"]:
+                print("        | ...")
+                for line in lf["tail"][-5:]:
+                    print(f"        | {line}")
 
 
 def print_clean_summary(clean: dict[str, Any]) -> None:
@@ -1738,6 +2473,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=float,
         metavar="SECONDS",
         help="Prepare sandbox, launch cossacks64.exe for SECONDS, collect Win32/OpenGL/RAM/log telemetry, and exit cleanly.",
+    )
+    mode.add_argument(
+        "--diag-smoke",
+        action="store_true",
+        help=(
+            "Silent diagnostic smoke run: inherits SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOGPFAULTERRORBOX) "
+            "(no popups/dings), waits --timeout seconds, captures OpenGL screenshot via PrintWindow+BitBlt, "
+            "dumps newest log/*.log and cossacks64_script_vm.log, and terminates cleanly."
+        ),
     )
     mode.add_argument(
         "--launch",
@@ -1790,14 +2534,33 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Do not auto-invoke fetch_win64_runtime_dlls.py if 64-bit audio DLLs are missing.",
     )
     parser.add_argument(
+        "--timeout",
+        type=float,
+        default=15.0,
+        metavar="SECONDS",
+        help="Duration in seconds for --diag-smoke before screenshot & clean exit (default: 15).",
+    )
+    parser.add_argument(
+        "--screenshot",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="Output PNG/BMP path for window screenshot in --diag-smoke or --smoke (default in --diag-smoke: <sandbox>/diag_screenshot.png).",
+    )
+    parser.add_argument(
         "--fullscreen",
         action="store_true",
-        help="In --smoke mode, do not force `-res DisplayMode dmWindow`.",
+        help="In --smoke/--diag-smoke mode, do not force `-res DisplayMode dmWindow`.",
     )
     parser.add_argument(
         "--windowed",
         action="store_true",
         help="In --launch mode, pass `-res DisplayMode dmWindow`.",
+    )
+    parser.add_argument(
+        "--detach",
+        action="store_true",
+        help="In --launch mode, return immediately after starting cossacks64.exe instead of waiting for exit.",
     )
     parser.add_argument(
         "--game-arg",
@@ -1851,8 +2614,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(status_res, indent=2))
             return 0
 
-        # Modes requiring game discovery + sandbox staging (--prepare, --smoke, --launch)
+        # Modes requiring game discovery + sandbox staging (--prepare, --smoke, --diag-smoke, --launch)
         game_dir, discovery_source, checked = discover_game_dir(args.game_dir)
+        is_smoke_mode = (args.smoke is not None) or args.diag_smoke
         manifest = prepare_sandbox(
             game_dir=game_dir,
             sandbox_dir=args.sandbox_dir,
@@ -1860,10 +2624,11 @@ def main(argv: list[str] | None = None) -> int:
             runtime_dir=args.runtime_dir,
             link_mods=args.link_mods,
             auto_fetch_dlls=not args.no_auto_fetch,
-            seed_video_info=args.smoke is not None,
+            seed_video_info=is_smoke_mode,
         )
         manifest["discovery_source"] = discovery_source
         manifest["discovery_candidates_checked"] = checked
+        resolved_save_dir = Path(manifest["save_isolation"]["resolved_save_dir"])
 
         if args.prepare:
             report = {"mode": "prepare", "ok": True, "prepare": manifest}
@@ -1873,20 +2638,28 @@ def main(argv: list[str] | None = None) -> int:
                 print_prepare_summary(manifest)
             return 0
 
-        if args.smoke is not None:
+        if args.smoke is not None or args.diag_smoke:
+            duration_s = args.timeout if args.diag_smoke else float(args.smoke)
+            shot_path = args.screenshot
+            if args.diag_smoke and shot_path is None:
+                shot_path = args.sandbox_dir.resolve() / "diag_screenshot.png"
             smoke_res = run_smoke_test(
                 sandbox_dir=args.sandbox_dir,
                 game_dir=game_dir,
-                duration_s=args.smoke,
+                duration_s=duration_s,
                 windowed=not args.fullscreen,
                 extra_game_args=args.game_arg,
+                silent_error_mode=True,
+                screenshot_path=shot_path,
+                save_dir=resolved_save_dir,
+                diag_mode=args.diag_smoke,
             )
             smoke_ok = smoke_res["ok"] and (
                 not args.strict or len(smoke_res["windows"]["error_dialogs"]) == 0
             )
             smoke_res["strict_ok"] = smoke_ok
             report = {
-                "mode": "smoke",
+                "mode": "diag-smoke" if args.diag_smoke else "smoke",
                 "ok": smoke_ok,
                 "prepare": manifest,
                 "smoke": smoke_res,
@@ -1907,6 +2680,8 @@ def main(argv: list[str] | None = None) -> int:
                 sandbox_dir=args.sandbox_dir,
                 windowed=args.windowed,
                 extra_game_args=args.game_arg,
+                detach=args.detach,
+                save_dir=resolved_save_dir,
             )
             report = {
                 "mode": "launch",
@@ -1918,10 +2693,18 @@ def main(argv: list[str] | None = None) -> int:
             if args.json:
                 print(json.dumps(report, indent=2))
             else:
-                print(
-                    f"Exited after {launch_res['runtime_s']}s with code "
-                    f"{launch_res['exit_code_formatted']}."
-                )
+                if launch_res.get("detached") and launch_res.get("exit_code") is None:
+                    print(
+                        f"Started cossacks64.exe (PID {launch_res['pid']}) in "
+                        f"{manifest['sandbox_dir']}."
+                    )
+                else:
+                    print(
+                        f"Exited after {launch_res['runtime_s']}s with code "
+                        f"{launch_res['exit_code_formatted']}."
+                    )
+                    if not launch_res["ok"] and launch_res.get("diag_logs") is not None:
+                        print_diag_logs(launch_res["diag_logs"], max_print_lines=80)
             return exit_code
 
     except Exception as exc:

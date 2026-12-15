@@ -72,6 +72,8 @@ begin
     EnableModernDpiAwareness;
   CrashCfg := DefaultCrashGuardConfig;
   CrashCfg.LogDirectory := 'logs';
+  CrashCfg.EnableVectoredHandler := False;
+  CrashCfg.CatchFirstChanceFatal := False;
   CrashCfg.WriteMiniDump := True;
   InstallCrashGuard(CrashCfg);
   {$ENDIF}
@@ -107,8 +109,18 @@ begin
     {$ENDIF}
     gAppExeName := Application.ExeName;
     SetTitle(Application, 'Cossacks III');
+    {$IFDEF FPC}
+    try
+      Application.CreateForm(TMainForm, MainForm);
+      if (MainForm <> nil) and (MainForm.Project <> nil) then Application.Run;
+    except
+      on E: Exception do
+        eLog('OnException: engine.dpr: %s: %s', [E.ClassName, E.Message]);
+    end;
+    {$ELSE}
     Application.CreateForm(TMainForm, MainForm);
     if MainForm.Project <> nil then Application.Run;
+    {$ENDIF}
     FileIO.Free;
     if gNeedRestart then
     {$IFDEF LINUX}

@@ -54,16 +54,144 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def collect_search_paths(root: Path, delphi_lib: Path) -> list[Path]:
+def find_delphi7_graphics_pas(root: Path) -> Path | None:
+    """Locate stock Delphi 7 Graphics.pas for the GSC TBitmap.ReadDIB VCL patch."""
+    candidates = (
+        root / "decomp" / "reference" / "delphi7" / "Source" / "Vcl" / "Graphics.pas",
+        root / ".local" / "reference" / "d7-official-20261115" / "extracted" / "Install"
+        / "program files" / "Borland" / "Delphi7" / "Source" / "Vcl" / "Graphics.pas",
+    )
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    local_ref = root / ".local" / "reference"
+    if local_ref.is_dir():
+        for match in local_ref.rglob("Graphics.pas"):
+            if match.parent.name.lower() == "vcl" and match.is_file():
+                return match
+    return None
+
+
+def prepare_patched_graphics_vcl(
+    root: Path,
+    out_dir: Path,
+    dcc32: Path,
+    delphi_lib: Path,
+    *,
+    incremental: bool = False,
+) -> dict[str, Any]:
+    """Compile GSC's 1-line TBitmap.ReadDIB VCL patch into <out_dir>/vcl/Graphics.dcu.
+
+    Retail Cossacks 3 ships ~237 uncompressed BI_RGB BMPs (including cursors and fonts)
+    whose header biSizeImage includes 2 trailing padding bytes beyond the page-aligned
+    CreateDIBSection buffer (e.g. 4098 vs 4096, 262146 vs 262144). Stock Delphi 7.1
+    Graphics.dcu checks `if biSizeImage = 0 then` and passes the oversized count to
+    Stream.ReadBuffer -> Win32 ReadFile hits the unmapped guard page (ERROR_NOACCESS)
+    -> EReadError('Stream read error'). Retail cossacks.exe patches Graphics.pas:5911
+    to `if bmiHeader.biCompression = BI_RGB then`, always recomputing biSizeImage.
+    """
+    src_pas = find_delphi7_graphics_pas(root)
+    vcl_dir = out_dir / "vcl"
+    vcl_src_dir = out_dir / "vcl_src"
+    patched_dcu = vcl_dir / "Graphics.dcu"
+    patched_pas = vcl_src_dir / "Graphics.pas"
+
+    if src_pas is None:
+        return {
+            "patched": False,
+            "vcl_dir": None,
+            "source": None,
+            "reason": "Stock Delphi 7 Graphics.pas not found (relying on OSWGraphicsFormats BMP guard)",
+        }
+
+    raw = src_pas.read_text(encoding="latin1")
+    target_lf = (
+        "        // biSizeImage can be zero. If zero, compute the size.\n"
+        "        if biSizeImage = 0 then            // top-down DIBs have negative height"
+    )
+    replacement_lf = (
+        "        // Recompute the image size for uncompressed bitmap data (GSC VCL patch).\n"
+        "        if bmiHeader.biCompression = BI_RGB then"
+    )
+    target_crlf = target_lf.replace("\n", "\r\n")
+    replacement_crlf = replacement_lf.replace("\n", "\r\n")
+
+    if target_crlf in raw:
+        patched_text = raw.replace(target_crlf, replacement_crlf, 1)
+    elif target_lf in raw:
+        patched_text = raw.replace(target_lf, replacement_lf, 1)
+    else:
+        raise RuntimeError(f"Expected TBitmap.ReadDIB pattern not found in {src_pas}")
+
+    vcl_dir.mkdir(parents=True, exist_ok=True)
+    vcl_src_dir.mkdir(parents=True, exist_ok=True)
+
+    need_compile = not (incremental and patched_dcu.is_file() and patched_pas.is_file())
+    if patched_pas.is_file():
+        if patched_pas.read_text(encoding="latin1") != patched_text:
+            patched_pas.write_text(patched_text, encoding="latin1")
+            need_compile = True
+    else:
+        patched_pas.write_text(patched_text, encoding="latin1")
+        need_compile = True
+
+    if need_compile:
+        if patched_dcu.exists():
+            patched_dcu.unlink()
+        cmd = [
+            str(dcc32),
+            "-Q",
+            "-B",
+            "-$O+",
+            "-$R-",
+            "-$Q-",
+            "-$B-",
+            "-$C-",
+            f"-U{delphi_lib}",
+            f"-I{delphi_lib}",
+            f"-R{delphi_lib}",
+            f"-N{vcl_dir}",
+            str(patched_pas),
+        ]
+        proc = subprocess.run(
+            cmd,
+            cwd=str(vcl_src_dir),
+            capture_output=True,
+            text=True,
+            encoding="latin1",
+            errors="replace",
+        )
+        if proc.returncode != 0 or not patched_dcu.is_file():
+            out = (proc.stdout + "\n" + proc.stderr).strip()
+            raise RuntimeError(f"Failed to compile patched Graphics.pas (exit={proc.returncode}):\n{out}")
+
+    return {
+        "patched": True,
+        "vcl_dir": vcl_dir,
+        "source": str(src_pas),
+        "dcu": str(patched_dcu),
+        "recompiled": need_compile,
+    }
+
+
+def collect_search_paths(
+    root: Path,
+    delphi_lib: Path,
+    *,
+    vcl_override_dir: Path | None = None,
+) -> list[Path]:
     """Return ordered DCC32 search paths:
-    Delphi71/lib, src/resources, src/vendor/*, src, src/framework, src/game.
+    [patched VCL dir], Delphi71/lib, src/resources, src/vendor/*, src, src/framework, src/game.
     """
     src_dir = root / "src"
     vendor_dir = src_dir / "vendor"
-    paths: list[Path] = [
+    paths: list[Path] = []
+    if vcl_override_dir is not None and vcl_override_dir.is_dir():
+        paths.append(vcl_override_dir)
+    paths.extend([
         delphi_lib,
         src_dir / "resources",
-    ]
+    ])
     if vendor_dir.is_dir():
         for entry in sorted(vendor_dir.iterdir(), key=lambda p: p.name.lower()):
             if entry.is_dir():
@@ -420,6 +548,17 @@ def verify_pe_image(built_path: Path, reference_path: Path | None) -> dict[str, 
         f"{built['total_import_dlls']} unique DLLs ({built['total_import_descriptors']} descriptors), {built['total_import_functions']} functions",
     )
 
+    built_bytes = built_path.read_bytes()
+    has_gsc_readdib_patch = b"\x8b\x45\xc4\x83\x78\x10\x00" in built_bytes
+    record(
+        "vcl_readdib_bi_rgb_patch",
+        has_gsc_readdib_patch,
+        "TBitmap.ReadDIB checks biCompression = BI_RGB (GSC VCL patch present)"
+        if has_gsc_readdib_patch
+        else "TBitmap.ReadDIB uses stock Delphi 7.1 biSizeImage = 0 check (Graphics.pas not available)",
+        warn_only=True,
+    )
+
     comparison: dict[str, Any] | None = None
     if reference_path is not None and reference_path.is_file():
         ref = parse_pe(reference_path)
@@ -535,6 +674,12 @@ def print_summary(result: dict[str, Any]) -> None:
     print(f"  Size     : {result['size_bytes']:,} bytes")
     print(f"  SHA-256  : {result['sha256']}")
     print(f"  DCUs     : {result['dcu_count']} files in {result['dcu_dir']}")
+    vcl_patch = result.get("graphics_vcl_patch")
+    if vcl_patch:
+        if vcl_patch.get("patched"):
+            print(f"  VCL Patch: Graphics.dcu patched (TBitmap.ReadDIB BI_RGB) -> {vcl_patch['dcu']}")
+        else:
+            print(f"  VCL Patch: skipped ({vcl_patch.get('reason', 'not found')})")
 
     pe_res = result.get("pe_verification")
     if pe_res:
@@ -643,7 +788,18 @@ def main(argv: list[str] | None = None) -> int:
         if stale.exists():
             stale.unlink()
 
-    search_paths = collect_search_paths(ROOT, delphi_lib)
+    vcl_patch = prepare_patched_graphics_vcl(
+        ROOT,
+        out_dir,
+        dcc32,
+        delphi_lib,
+        incremental=args.incremental,
+    )
+    search_paths = collect_search_paths(
+        ROOT,
+        delphi_lib,
+        vcl_override_dir=vcl_patch["vcl_dir"],
+    )
     cmd = build_dcc32_command(
         dcc32=dcc32,
         dpr=dpr,
@@ -722,6 +878,12 @@ def main(argv: list[str] | None = None) -> int:
         "map_file": map_file_str,
         "dcu_dir": str(dcu_dir),
         "dcu_count": dcu_count,
+        "graphics_vcl_patch": {
+            "patched": vcl_patch["patched"],
+            "source": vcl_patch.get("source"),
+            "dcu": vcl_patch.get("dcu"),
+            "reason": vcl_patch.get("reason"),
+        },
         "size_bytes": size_bytes,
         "sha256": digest,
         "pe_verification": pe_verification,

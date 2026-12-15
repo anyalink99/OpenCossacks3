@@ -405,8 +405,24 @@ begin
   end;
   if FProjectMode = pmRun then
   begin
-    FMap.DoInitState;
-    FGameManager.GetGuiBaseControl.DoCreateGUI;
+    try
+      FMap.DoInitState;
+    except
+      on E: Exception do
+      begin
+        eLog('OnException: DoInitState: %s: %s', [E.ClassName, E.Message]);
+        UnlockUpdating;
+      end;
+    end;
+    try
+      FGameManager.GetGuiBaseControl.DoCreateGUI;
+    except
+      on E: Exception do
+      begin
+        eLog('OnException: DoCreateGUI: %s: %s', [E.ClassName, E.Message]);
+        UnlockUpdating;
+      end;
+    end;
   end;
   if RestartProgress then UpdateProgressThreads;
 end;
@@ -1302,7 +1318,11 @@ begin
       Source.Free;
     end;
   except
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: CreateCurrentFrameSnapshot: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $712E88 }
@@ -2430,8 +2450,11 @@ begin
     if not GetIsMouseNavigationMode then
       TXCursorLayer(GetCursorLayer).MouseMove(X, Y);
   except
-    eLog('OnException: MouseMove');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseMove: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $716A2C }
@@ -2453,8 +2476,11 @@ begin
     SetVector(FPreviousMousePlane, FMousePlane);
     TXCursorLayer(GetCursorLayer).MouseMove(X, Y);
   except
-    eLog('OnException: MouseDown');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseDown: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $716B80 }
@@ -2474,8 +2500,11 @@ begin
     SetVector(FPreviousMousePlane, FMousePlane);
     TXCursorLayer(GetCursorLayer).MouseMove(X, Y);
   except
-    eLog('OnException: MouseUp');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseUp: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $716CE0 }
@@ -2492,8 +2521,11 @@ begin
     SetVector(FPreviousMousePlane, FMousePlane);
     TXCursorLayer(GetCursorLayer).MouseMove(FMouseX, FMouseY);
   except
-    eLog('OnException: MouseWheelUp');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseWheelUp: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $716E2C }
@@ -2510,8 +2542,11 @@ begin
     SetVector(FPreviousMousePlane, FMousePlane);
     TXCursorLayer(GetCursorLayer).MouseMove(FMouseX, FMouseY);
   except
-    eLog('OnException: MouseWheelDown');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseWheelDown: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $716F68 }
@@ -2528,8 +2563,11 @@ begin
     SetVector(FPreviousMousePlane, FMousePlane);
     TXCursorLayer(GetCursorLayer).MouseMove(FMouseX, FMouseY);
   except
-    eLog('OnException: MouseWheel');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: MouseWheel: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $7170A4 }
@@ -2543,8 +2581,11 @@ begin
     else if FProjectMode = pmRun then
       FGameManager.KeyDown(Sender, Key, Shift);
   except
-    eLog('OnException: KeyDown');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: KeyDown: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $7171E4 }
@@ -2558,8 +2599,11 @@ begin
     else if FProjectMode = pmRun then
       FGameManager.KeyUp(Sender, Key, Shift);
   except
-    eLog('OnException: KeyUp');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: KeyUp: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $7172B0 }
@@ -2584,8 +2628,11 @@ begin
     if Assigned(FRenderer) then FRenderer.Tree.DoResize;
     DoClipCursor(FClipCursor);
   except
-    eLog('OnException: Resize');
-    UnlockUpdating;
+    on E: Exception do
+    begin
+      eLog('OnException: Resize: %s: %s', [E.ClassName, E.Message]);
+      UnlockUpdating;
+    end;
   end;
 end;
 { @end $717384 }

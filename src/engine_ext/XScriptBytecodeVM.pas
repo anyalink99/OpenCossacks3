@@ -57,7 +57,7 @@ const
   XSCRIPT_DEFAULT_MAX_STACK        = 16384;
   XSCRIPT_DEFAULT_MAX_CALL_DEPTH   = 512;
   XSCRIPT_DEFAULT_MAX_LOCALS       = 65536;
-  XSCRIPT_DEFAULT_MAX_INSTRUCTIONS = Int64(10000000); { 10M ops watchdog; 0 = unlimited }
+  XSCRIPT_DEFAULT_MAX_INSTRUCTIONS = Int64(0); { 0 = unlimited (matches Win32 native scripts); set > 0 for watchdog }
   XSCRIPT_DEFAULT_MAX_GLOBALS      = 1024;
 
 type
@@ -128,6 +128,7 @@ type
     opNot,            { Pop a -> Push (not a) if SubOp=0 else logical (Ord(a = 0)) }
     opShl,            { Pop b, a -> Push a shl (b and 63) }
     opShr,            { Pop b, a -> Push logical shr (SubOp=0) or arithmetic sar (SubOp=1) }
+    opCastInt,        { Narrow/sign-extend top Int64 to TXScriptIndKind(SubOp) }
 
     { Floating-Point (Single) ALU & Conversions }
     opAddF,           { Pop b, a -> Push Single(a) + Single(b) }
@@ -160,8 +161,9 @@ type
     opHandleFromObj,  { Pop Ptr/Obj -> Push 31-bit TScriptHandle (SubOp=1: RegisterObject, 0: GetOrRegisterHandle) }
     opObjFromHandle,  { Pop TScriptHandle -> Push native Pointer (SubOp=1: ResolveObject, 0: ResolveHandle) }
 
-    { Native stdcall Host Callback Dispatch (XScriptWin64FFI) }
-    opCallHost        { Invoke HostFuncs[Imm32] via XScriptWin64FFI.InvokeWin64HostCallback }
+    { Native stdcall Host Callback Dispatch (XScriptWin64FFI) & Direct Cross-Module Calls }
+    opCallHost,       { Invoke HostFuncs[Imm32] via XScriptWin64FFI.InvokeWin64HostCallback }
+    opCallExternal    { Direct cross-module bytecode call to PXScriptEntryPoint(Imm64) in same VM }
   );
 
   { Comparison predicate encoded in Instr.SubOp for opCmpI / opCmpF / opStrCmp / opJmpIfCmpI }
@@ -210,6 +212,10 @@ type
     hpkSingle,        { Single (XMM0..XMM3 on Win64) }
     hpkDouble,        { Double (promoted from Single) }
     hpkAnsiString,    { const or by-value AnsiString (pinned during call) }
+    hpkVarInt8,       { var ShortInt (post-call sign-extended if inside VM arena) }
+    hpkVarUInt8,      { var Byte/Char (post-call zero-extended if inside VM arena) }
+    hpkVarInt16,      { var SmallInt (post-call sign-extended if inside VM arena) }
+    hpkVarUInt16,     { var Word (post-call zero-extended if inside VM arena) }
     hpkVarInt32,      { var Integer (post-call sign-extended if inside VM arena) }
     hpkVarUInt32,     { var LongWord (post-call zero-extended if inside VM arena) }
     hpkVarInt64,      { var Int64 }
@@ -454,6 +460,7 @@ type
     function EmitNot(Logical: Boolean = False): Integer;
     function EmitShl: Integer;
     function EmitShr(Arithmetic: Boolean = False): Integer;
+    function EmitCastInt(Kind: TXScriptIndKind): Integer;
 
     { Floating-Point ALU & Conversions }
     function EmitAddF: Integer;
@@ -490,8 +497,10 @@ type
     function EmitHandleFromObj(IsObject: Boolean = True): Integer;
     function EmitObjFromHandle(IsObject: Boolean = True): Integer;
 
-    { Host Callback Dispatch }
+    { Host Callback Dispatch & Cross-Module Calls }
     function EmitCallHost(HostFuncId: Integer): Integer;
+    function EmitCallExternal(EntryPtr: Pointer; ArgCount: SmallInt;
+      HasReturnVal: Boolean = True): Integer;
 
     { Finalize & validate }
     function Build: TXScriptModule;
@@ -501,6 +510,7 @@ type
 
   { Internal call frame state }
   TXScriptCallFrame = record
+    Module: TXScriptModule;
     FuncId: Integer;
     ReturnPC: Integer;
     LocalBase: Integer;
@@ -844,6 +854,7 @@ begin
     opNot:           Result := 'NOT';
     opShl:           Result := 'SHL';
     opShr:           Result := 'SHR';
+    opCastInt:       Result := 'CAST_INT';
     opAddF:          Result := 'ADD_F';
     opSubF:          Result := 'SUB_F';
     opMulF:          Result := 'MUL_F';
@@ -868,6 +879,7 @@ begin
     opHandleFromObj: Result := 'HANDLE_FROM_OBJ';
     opObjFromHandle: Result := 'OBJ_FROM_HANDLE';
     opCallHost:      Result := 'CALL_HOST';
+    opCallExternal:  Result := 'CALL_EXT';
   else
     Result := 'UNKNOWN';
   end;
@@ -1404,6 +1416,11 @@ begin
   Result := EmitRaw(opShr, Byte(Ord(Arithmetic)), 0, 0, 0);
 end;
 
+function TXScriptBytecodeBuilder.EmitCastInt(Kind: TXScriptIndKind): Integer;
+begin
+  Result := EmitRaw(opCastInt, Byte(Kind), 0, 0, 0);
+end;
+
 function TXScriptBytecodeBuilder.EmitAddF: Integer;
 begin
   Result := EmitRaw(opAddF, 0, 0, 0, 0);
@@ -1544,6 +1561,12 @@ end;
 function TXScriptBytecodeBuilder.EmitCallHost(HostFuncId: Integer): Integer;
 begin
   Result := EmitRaw(opCallHost, 0, 0, HostFuncId, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitCallExternal(EntryPtr: Pointer;
+  ArgCount: SmallInt; HasReturnVal: Boolean): Integer;
+begin
+  Result := EmitRaw(opCallExternal, Byte(Ord(HasReturnVal)), ArgCount, 0, Int64(PtrUInt(EntryPtr)));
 end;
 
 function TXScriptBytecodeBuilder.Build: TXScriptModule;
@@ -1692,6 +1715,14 @@ begin
   if not IsAddressInVMArena(Addr) then
     Exit;
   case Kind of
+    hpkVarInt8:
+      PInt64VM(Addr)^ := Int64(ShortInt(PByteVM(Addr)^));
+    hpkVarUInt8:
+      PInt64VM(Addr)^ := Int64(PByteVM(Addr)^);
+    hpkVarInt16:
+      PInt64VM(Addr)^ := Int64(PSmallIntVM(Addr)^);
+    hpkVarUInt16:
+      PInt64VM(Addr)^ := Int64(PWordVM(Addr)^);
     hpkVarInt32:
       PInt64VM(Addr)^ := Int64(PInt32VM(Addr)^);
     hpkVarUInt32:
@@ -1864,9 +1895,13 @@ function TXScriptVM.Execute(Module: TXScriptModule; FuncId: Integer;
 var
   CodePtr: PXScriptInstrBuf;
   CodeLen: Integer;
+  ActiveModule: TXScriptModule;
+  ExtEntry: PXScriptEntryPoint;
   StackPtr: PInt64Buf;
   LocalsPtr: PInt64Buf;
   Instr: PXScriptInstr;
+  LastOp: TXScriptOpCode;
+  CurFuncName: AnsiString;
 
   PC, SP, FrameTop, LocalBase, LocalTop: Integer;
   MaxSP, MaxFrames, MaxLocals: Integer;
@@ -1923,6 +1958,41 @@ var
       Result := -1
     else
       Result := FFrames[FIdx].LocalBase;
+  end;
+
+  function FormatCallStack: AnsiString;
+  var
+    StartIdx, FIdx, FnId: Integer;
+    ModRef, PrevMod: TXScriptModule;
+    FrameLabel: AnsiString;
+  begin
+    Result := '';
+    if FrameTop < 0 then
+      Exit;
+    StartIdx := FrameTop - 15;
+    if StartIdx < 0 then
+      StartIdx := 0;
+    if StartIdx > 0 then
+      Result := '... -> ';
+    PrevMod := nil;
+    for FIdx := StartIdx to FrameTop do
+    begin
+      ModRef := FFrames[FIdx].Module;
+      FnId := FFrames[FIdx].FuncId;
+      if (ModRef <> nil) and (FnId >= 0) and (FnId < Length(ModRef.FFunctions)) then
+      begin
+        if (ModRef <> PrevMod) and (ModRef.Name <> '') then
+          FrameLabel := ModRef.Name + '.' + ModRef.FFunctions[FnId].Name
+        else
+          FrameLabel := ModRef.FFunctions[FnId].Name;
+      end
+      else
+        FrameLabel := '<unknown>';
+      if FIdx > StartIdx then
+        Result := Result + ' -> ';
+      Result := Result + FrameLabel;
+      PrevMod := ModRef;
+    end;
   end;
 
   function EvalCmpInt(Left, Right: Int64; Cmp: Byte): Boolean;
@@ -2020,8 +2090,9 @@ begin
     Exit;
   end;
 
-  CodePtr := @Module.FCode[0];
-  CodeLen := Length(Module.FCode);
+  ActiveModule := Module;
+  CodePtr := @ActiveModule.FCode[0];
+  CodeLen := Length(ActiveModule.FCode);
   StackPtr := @FStack[0];
   LocalsPtr := @FLocals[0];
 
@@ -2035,6 +2106,7 @@ begin
   HostCalls := 0;
   ScriptCalls := 1;
 
+  FFrames[0].Module := ActiveModule;
   FFrames[0].FuncId := FuncId;
   FFrames[0].ReturnPC := -1;
   FFrames[0].LocalBase := 0;
@@ -2084,8 +2156,10 @@ begin
   Running := True;
   Aborted := False;
   SlotIdx := 0;
+  LastOp := opNop;
 
   try
+    try
     while Running do
     begin
       if (PC < 0) or (PC >= CodeLen) then
@@ -2105,6 +2179,7 @@ begin
       end;
 
       Instr := @CodePtr[PC];
+      LastOp := Instr^.Op;
       Inc(PC);
 
       case Instr^.Op of
@@ -2243,8 +2318,8 @@ begin
               Aborted := True;
               Break;
             end;
-            if (Instr^.Imm32 >= 0) and (Instr^.Imm32 < Length(Module.FConstStrings)) then
-              FStrStack[SP] := Module.FConstStrings[Instr^.Imm32]
+            if (Instr^.Imm32 >= 0) and (Instr^.Imm32 < Length(ActiveModule.FConstStrings)) then
+              FStrStack[SP] := ActiveModule.FConstStrings[Instr^.Imm32]
             else
               FStrStack[SP] := '';
             FStackKinds[SP] := cSlotKindString;
@@ -2378,7 +2453,7 @@ begin
                 indInt64:      StackPtr[SP] := PInt64VM(Addr)^;
                 indPointer:    StackPtr[SP] := Int64(PtrUInt(PPointerVM(Addr)^));
                 indFloat:      StackPtr[SP] := Int64(PUInt32VM(Addr)^);
-                indBoolean:    StackPtr[SP] := Ord(PBooleanVM(Addr)^);
+                indBoolean:    StackPtr[SP] := Ord(PByteVM(Addr)^ <> 0);
                 indAnsiString:
                   begin
                     FStrStack[SP] := PAnsiStringVM(Addr)^;
@@ -2575,7 +2650,7 @@ begin
               indInt64:      StackPtr[SP - 1] := PInt64VM(Addr)^;
               indPointer:    StackPtr[SP - 1] := Int64(PtrUInt(PPointerVM(Addr)^));
               indFloat:      StackPtr[SP - 1] := Int64(PUInt32VM(Addr)^);
-              indBoolean:    StackPtr[SP - 1] := Ord(PBooleanVM(Addr)^);
+              indBoolean:    StackPtr[SP - 1] := Ord(PByteVM(Addr)^ <> 0);
               indAnsiString:
                 begin
                   FStrStack[SP - 1] := PAnsiStringVM(Addr)^;
@@ -2812,6 +2887,21 @@ begin
             Dec(SP);
           end;
 
+        opCastInt:
+          begin
+            A64 := StackPtr[SP - 1];
+            case TXScriptIndKind(Instr^.SubOp) of
+              indInt8:    StackPtr[SP - 1] := Int64(Byte(A64));
+              indInt16:   StackPtr[SP - 1] := Int64(SmallInt(Word(A64)));
+              indUInt16:  StackPtr[SP - 1] := Int64(Word(A64));
+              indInt32:   StackPtr[SP - 1] := Int64(Int32(LongWord(A64 and $FFFFFFFF)));
+              indUInt32:  StackPtr[SP - 1] := Int64(LongWord(A64 and $FFFFFFFF));
+              indBoolean: StackPtr[SP - 1] := Ord(A64 <> 0);
+            else
+              ;
+            end;
+          end;
+
         {-----------------------------------------------------------------------
           Floating-Point (Single) ALU & Conversions
         -----------------------------------------------------------------------}
@@ -2953,7 +3043,7 @@ begin
         opCallScript:
           begin
             CalleeId := Instr^.Imm32;
-            if (CalleeId < 0) or (CalleeId >= Length(Module.FFunctions)) then
+            if (CalleeId < 0) or (CalleeId >= Length(ActiveModule.FFunctions)) then
             begin
               SetError(vmErrInvalidFunction, PC - 1,
                 Format('opCallScript: invalid callee FuncId %d', [CalleeId]));
@@ -2976,7 +3066,7 @@ begin
               Break;
             end;
 
-            FuncDesc := Module.FFunctions[CalleeId];
+            FuncDesc := ActiveModule.FFunctions[CalleeId];
             if LocalTop + FuncDesc.LocalCount > MaxLocals then
             begin
               SetError(vmErrLocalOverflow, PC - 1, 'opCallScript: local frame arena overflow');
@@ -3004,6 +3094,7 @@ begin
             if FrameTop + 1 > PeakFrameTop then
               PeakFrameTop := FrameTop + 1;
 
+            FFrames[FrameTop].Module := ActiveModule;
             FFrames[FrameTop].FuncId := CalleeId;
             FFrames[FrameTop].ReturnPC := PC;
             FFrames[FrameTop].LocalBase := LocalTop;
@@ -3144,6 +3235,12 @@ begin
               PC := FFrames[FrameTop].ReturnPC;
               Dec(FrameTop);
               LocalBase := FFrames[FrameTop].LocalBase;
+              if FFrames[FrameTop].Module <> ActiveModule then
+              begin
+                ActiveModule := FFrames[FrameTop].Module;
+                CodePtr := @ActiveModule.FCode[0];
+                CodeLen := Length(ActiveModule.FCode);
+              end;
             end;
           end;
 
@@ -3382,7 +3479,7 @@ begin
         opCallHost:
           begin
             HostIdx := Instr^.Imm32;
-            if (HostIdx < 0) or (HostIdx >= Length(Module.FHostFuncs)) then
+            if (HostIdx < 0) or (HostIdx >= Length(ActiveModule.FHostFuncs)) then
             begin
               SetError(vmErrInvalidHostFunc, PC - 1,
                 Format('opCallHost: invalid HostFuncId %d', [HostIdx]));
@@ -3390,12 +3487,12 @@ begin
               Break;
             end;
 
-            ParamCount := Length(Module.FHostFuncs[HostIdx].Params);
+            ParamCount := Length(ActiveModule.FHostFuncs[HostIdx].Params);
             if SP < ParamCount then
             begin
               SetError(vmErrStackUnderflow, PC - 1,
                 Format('opCallHost(%s): stack underflow (need %d args)',
-                  [Module.FHostFuncs[HostIdx].Name, ParamCount]));
+                  [ActiveModule.FHostFuncs[HostIdx].Name, ParamCount]));
               Aborted := True;
               Break;
             end;
@@ -3407,7 +3504,7 @@ begin
             for K := 0 to ParamCount - 1 do
             begin
               VarAddrs[K] := nil;
-              case Module.FHostFuncs[HostIdx].Params[K] of
+              case ActiveModule.FHostFuncs[HostIdx].Params[K] of
                 hpkInt32:
                   FFIArgs[K] := FFIArgInt32(Integer(StackPtr[BaseArgSP + K]));
                 hpkUInt32:
@@ -3433,6 +3530,7 @@ begin
                     FStrStack[BaseArgSP + K] := '';
                     FStackKinds[BaseArgSP + K] := cSlotKindRaw;
                   end;
+                hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
                 hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean,
                 hpkVarPointer, hpkVarSingle, hpkVarAnsiString:
                   begin
@@ -3457,16 +3555,16 @@ begin
               try
                 if ParamCount = 0 then
                   InvokeHostTyped(
-                    Module.FHostFuncs[HostIdx].Address,
+                    ActiveModule.FHostFuncs[HostIdx].Address,
                     [],
-                    Module.FHostFuncs[HostIdx].ReturnKind,
+                    ActiveModule.FHostFuncs[HostIdx].ReturnKind,
                     FFIRes
                   )
                 else
                   InvokeHostTyped(
-                    Module.FHostFuncs[HostIdx].Address,
+                    ActiveModule.FHostFuncs[HostIdx].Address,
                     Slice(FFIArgs, ParamCount),
-                    Module.FHostFuncs[HostIdx].ReturnKind,
+                    ActiveModule.FHostFuncs[HostIdx].ReturnKind,
                     FFIRes
                   );
               except
@@ -3474,7 +3572,7 @@ begin
                 begin
                   SetError(vmErrHostException, PC - 1,
                     Format('Host callback "%s" raised %s: %s',
-                      [Module.FHostFuncs[HostIdx].Name, E.ClassName, E.Message]));
+                      [ActiveModule.FHostFuncs[HostIdx].Name, E.ClassName, E.Message]));
                   Aborted := True;
                 end;
               end;
@@ -3483,7 +3581,7 @@ begin
               if HasPinnedStr then
               begin
                 for K := 0 to ParamCount - 1 do
-                  if Module.FHostFuncs[HostIdx].Params[K] = hpkAnsiString then
+                  if ActiveModule.FHostFuncs[HostIdx].Params[K] = hpkAnsiString then
                     PinnedStrings[K] := '';
               end;
             end;
@@ -3493,15 +3591,15 @@ begin
 
             Inc(HostCalls);
 
-            { Sign-/zero-extend any mutated 32-bit/1-byte VM var slots }
+            { Sign-/zero-extend any mutated 32-bit/16-bit/1-byte VM var slots }
             for K := 0 to ParamCount - 1 do
             begin
               if VarAddrs[K] <> nil then
-                NormalizeVMVarSlot(Module.FHostFuncs[HostIdx].Params[K], VarAddrs[K]);
+                NormalizeVMVarSlot(ActiveModule.FHostFuncs[HostIdx].Params[K], VarAddrs[K]);
             end;
 
             { Push host return value onto operand stack }
-            if Module.FHostFuncs[HostIdx].ReturnKind <> frkVoid then
+            if ActiveModule.FHostFuncs[HostIdx].ReturnKind <> frkVoid then
             begin
               if SP >= MaxSP then
               begin
@@ -3509,15 +3607,15 @@ begin
                 Aborted := True;
                 Break;
               end;
-              case Module.FHostFuncs[HostIdx].ReturnKind of
-                frkInt32:
+              case ActiveModule.FHostFuncs[HostIdx].ReturnKind of
+                frkInt8, frkInt16, frkInt32:
                   StackPtr[SP] := Int64(FFIRes.Int32Value);
-                frkUInt32:
+                frkUInt8, frkUInt16, frkUInt32:
                   StackPtr[SP] := Int64(FFIRes.UInt32Value);
                 frkInt64:
                   StackPtr[SP] := FFIRes.Int64Value;
                 frkPtrInt:
-                  if Module.FHostFuncs[HostIdx].ReturnAsHandle then
+                  if ActiveModule.FHostFuncs[HostIdx].ReturnAsHandle then
                     StackPtr[SP] := Int64(GetActiveHandleTable.GetOrRegisterHandle(FFIRes.PtrValue))
                   else
                     StackPtr[SP] := Int64(PtrUInt(FFIRes.PtrValue));
@@ -3545,6 +3643,110 @@ begin
             end;
           end;
 
+        opCallExternal:
+          begin
+            Addr := Pointer(PtrUInt(Instr^.Imm64));
+            if not IsBytecodeEntryPoint(Addr) then
+            begin
+              SetError(vmErrInvalidFunction, PC - 1,
+                Format('opCallExternal: target 0x%s is not a valid bytecode entry point',
+                  [IntToHex(PtrUInt(Addr), 16)]));
+              Aborted := True;
+              Break;
+            end;
+            ExtEntry := PXScriptEntryPoint(Addr);
+            if (ExtEntry^.Module = nil) or (Length(ExtEntry^.Module.FCode) = 0) or
+               (ExtEntry^.FuncId < 0) or (ExtEntry^.FuncId >= Length(ExtEntry^.Module.FFunctions)) then
+            begin
+              SetError(vmErrInvalidFunction, PC - 1,
+                Format('opCallExternal: invalid module or FuncId %d', [ExtEntry^.FuncId]));
+              Aborted := True;
+              Break;
+            end;
+            if FrameTop + 1 >= MaxFrames then
+            begin
+              SetError(vmErrCallStackOverflow, PC - 1,
+                Format('Call stack overflow in opCallExternal (MaxCallDepth=%d)', [MaxFrames]));
+              Aborted := True;
+              Break;
+            end;
+
+            ArgCount := Instr^.ArgA;
+            if SP < ArgCount then
+            begin
+              SetError(vmErrStackUnderflow, PC - 1,
+                Format('opCallExternal(%s): stack underflow (need %d args)',
+                  [ExtEntry^.Module.FFunctions[ExtEntry^.FuncId].Name, ArgCount]));
+              Aborted := True;
+              Break;
+            end;
+
+            FuncDesc := ExtEntry^.Module.FFunctions[ExtEntry^.FuncId];
+            if LocalTop + FuncDesc.LocalCount > MaxLocals then
+            begin
+              SetError(vmErrLocalOverflow, PC - 1, 'opCallExternal: local frame arena overflow');
+              Aborted := True;
+              Break;
+            end;
+
+            if ExtEntry^.Module.FGlobalCount > Length(FGlobals) then
+              EnsureGlobalCapacity(ExtEntry^.Module.FGlobalCount - 1);
+
+            BaseArgSP := SP - ArgCount;
+            Inc(FrameTop);
+            if FrameTop + 1 > PeakFrameTop then
+              PeakFrameTop := FrameTop + 1;
+
+            FFrames[FrameTop].Module := ExtEntry^.Module;
+            FFrames[FrameTop].FuncId := ExtEntry^.FuncId;
+            FFrames[FrameTop].ReturnPC := PC;
+            FFrames[FrameTop].LocalBase := LocalTop;
+            FFrames[FrameTop].LocalCount := FuncDesc.LocalCount;
+            FFrames[FrameTop].StackBase := BaseArgSP;
+            FFrames[FrameTop].DisplayFrame := -1;
+            FFrames[FrameTop].HasReturnVal := (Instr^.SubOp and 1) <> 0;
+            FFrames[FrameTop].HasStrings := False;
+
+            { Transfer arguments directly into callee's local slots 0..ArgCount-1 (unlimited count!) }
+            for K := 0 to ArgCount - 1 do
+            begin
+              SlotIdx := LocalTop + K;
+              if FStackKinds[BaseArgSP + K] = cSlotKindString then
+              begin
+                FLocalStrings[SlotIdx] := FStrStack[BaseArgSP + K];
+                FLocalKinds[SlotIdx] := cSlotKindString;
+                FFrames[FrameTop].HasStrings := True;
+                FStrStack[BaseArgSP + K] := '';
+                FStackKinds[BaseArgSP + K] := cSlotKindRaw;
+                LocalsPtr[SlotIdx] := 0;
+              end
+              else
+              begin
+                LocalsPtr[SlotIdx] := StackPtr[BaseArgSP + K];
+                FLocalKinds[SlotIdx] := cSlotKindRaw;
+              end;
+            end;
+
+            { Zero-initialize remaining non-param locals }
+            for K := ArgCount to FuncDesc.LocalCount - 1 do
+            begin
+              LocalsPtr[LocalTop + K] := 0;
+              FLocalKinds[LocalTop + K] := cSlotKindRaw;
+            end;
+
+            SP := BaseArgSP;
+            LocalBase := LocalTop;
+            LocalTop := LocalTop + FuncDesc.LocalCount;
+            if LocalTop > PeakLocalTop then
+              PeakLocalTop := LocalTop;
+
+            ActiveModule := ExtEntry^.Module;
+            CodePtr := @ActiveModule.FCode[0];
+            CodeLen := Length(ActiveModule.FCode);
+            PC := FuncDesc.EntryPC;
+            Inc(ScriptCalls);
+          end;
+
       else
         begin
           SetError(vmErrInvalidOpcode, PC - 1,
@@ -3552,6 +3754,21 @@ begin
           Aborted := True;
           Break;
         end;
+      end;
+    end;
+    except
+      on E: Exception do
+      begin
+        if (ActiveModule <> nil) and (FrameTop >= 0) and
+           (FFrames[FrameTop].FuncId >= 0) and
+           (FFrames[FrameTop].FuncId < Length(ActiveModule.FFunctions)) then
+          CurFuncName := ActiveModule.Name + '.' + ActiveModule.FFunctions[FFrames[FrameTop].FuncId].Name
+        else
+          CurFuncName := '<unknown>';
+        SetError(vmErrHostException, PC - 1,
+          Format('VM exception in %s @ %s: %s: %s',
+            [CurFuncName, ScriptOpCodeName(LastOp), E.ClassName, E.Message]));
+        Aborted := True;
       end;
     end;
 
@@ -3574,6 +3791,17 @@ begin
         ResultVal.PtrVal := Pointer(PtrUInt(StackPtr[SP]));
         ResultVal.StrVal := '';
       end;
+    end;
+
+    if Aborted and (FStats.LastError <> vmOk) then
+    begin
+      CurFuncName := FormatCallStack;
+      if CurFuncName <> '' then
+        FStats.LastErrorMessage := FStats.LastErrorMessage +
+          ' [op=' + ScriptOpCodeName(LastOp) + ', stack=' + CurFuncName + ']'
+      else
+        FStats.LastErrorMessage := FStats.LastErrorMessage +
+          ' [op=' + ScriptOpCodeName(LastOp) + ']';
     end;
 
     Result := not Aborted;

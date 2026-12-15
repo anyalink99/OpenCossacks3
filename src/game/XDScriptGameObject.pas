@@ -953,7 +953,56 @@ function DScriptGetGameObjectMyValueIndExisted(const index: Integer): Boolean; s
 implementation
 
 uses OSWSerializer, OSWVectorTypes, OSWVectorFileObjects, XTypes, XMisc, XCastleCollection, XWallConstructor, XCollisionMask, XBehaviours,
-  XStateMachineLibrary, OSWCollection, XStateMachine, OSWTexture, XDecal, XSpacePartition, XRenderer, OSWGeometryBB, XLODProxyActor, XRace, XObjectCollection, XLODActor, XBaseActor, OSWPersistentClasses, XPath, XWorld, XPicked, XManager, XTile, OSWBehaviours;
+  XStateMachineLibrary, OSWCollection, XStateMachine, OSWTexture, XDecal, XSpacePartition, XRenderer, OSWGeometryBB, XLODProxyActor, XRace, XObjectCollection, XLODActor, XBaseActor, OSWPersistentClasses, XPath, XWorld, XPicked, XManager, XTile, OSWBehaviours{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function GameObjectObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterGameObjectCollection(Col: TOSWCollection);
+var
+  I: Integer;
+begin
+  if Col = nil then Exit;
+  for I := Col.FCount - 1 downto 0 do
+    ScriptUnregisterObj(Col.GetItems(I));
+end;
+
+procedure UnregisterGameObjectTree(Obj: TXGameObject);
+var
+  I: Integer;
+  Child: TOSWBaseSceneObject;
+begin
+  if Obj = nil then Exit;
+  for I := Obj.GetCount - 1 downto 0 do
+  begin
+    Child := Obj.Get(I);
+    if Child is TXGameObject then
+      UnregisterGameObjectTree(TXGameObject(Child))
+    else
+      ScriptUnregisterObj(Child);
+  end;
+  if Obj.GetBehavioursStored then
+    UnregisterGameObjectCollection(Obj.Behaviours);
+  if Obj.GetEffectsStored then
+    UnregisterGameObjectCollection(Obj.Effects);
+  if Obj.FDecal <> nil then
+    ScriptUnregisterObj(Obj.FDecal);
+  if Obj.GetStateMachine <> nil then
+    ScriptUnregisterObj(Obj.GetStateMachine);
+  ScriptUnregisterObj(Obj);
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $62BA2C RegisterUnit1 }
 function RegisterUnit1(ScriptUnit: TDSUnit): Boolean;
@@ -2228,7 +2277,7 @@ end;
 function DScriptGetGameObjectMyHandle: Integer; stdcall;
 begin
   if DMScript.GetIsGameObject then
-    Result := PtrInt(TXGameObject(DMScript.GetTagObject))
+    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject))
   else
     Result := 0;
 end;
@@ -3998,6 +4047,10 @@ begin
     else Item := nil;
     if Item <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if Obj.GetBehavioursStored then UnregisterGameObjectCollection(Obj.Behaviours);
+      if Obj.GetEffectsStored then UnregisterGameObjectCollection(Obj.Effects);
+      {$ENDIF}{$ENDIF}
       if Obj.GetBehavioursStored then TOSWCollection(Obj.Behaviours).Clear;
       if Obj.GetEffectsStored then TOSWCollection(Obj.Effects).Clear;
       Obj.SetProperty(Item.GetProperties.FActor);
@@ -4029,6 +4082,10 @@ begin
     if Objects <> nil then Item := Objects.FindObjectItemBaseName(anewbase) else Item := nil;
     if Item <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if GameObject.GetBehavioursStored then UnregisterGameObjectCollection(GameObject.Behaviours);
+      if GameObject.GetEffectsStored then UnregisterGameObjectCollection(GameObject.Effects);
+      {$ENDIF}{$ENDIF}
       if GameObject.GetBehavioursStored then GameObject.Behaviours.Clear;
       if GameObject.GetEffectsStored then GameObject.Effects.Clear;
       GameObject.SetLODActor(Item.GetLODActor);
@@ -6132,7 +6189,12 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    if GameObject.GetEffectsStored then UnregisterGameObjectCollection(GameObject.Effects);
+    {$ENDIF}{$ENDIF}
     GameObject.Effects.Clear;
+  end;
 end;
 { @end $64B530 }
 
@@ -6336,7 +6398,13 @@ end;
 procedure DScriptMyGameObjectPFXClear; stdcall;
 begin
   if DMScript.GetIsGameObject then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    if TXGameObject(DMScript.GetTagObject).GetEffectsStored then
+      UnregisterGameObjectCollection(TXGameObject(DMScript.GetTagObject).Effects);
+    {$ENDIF}{$ENDIF}
     TXGameObject(DMScript.GetTagObject).Effects.Clear;
+  end;
 end;
 { @end $64B994 }
 
@@ -6449,7 +6517,13 @@ begin
     begin
       BaseSceneObject := GameObject.Get(Index);
       if ((BaseSceneObject is TXGameObject)) and (SameText(TXGameObject(BaseSceneObject).GetCustomName, scustom)) then
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        DMScript.FIntegerArray.Push(Pointer(PtrInt(GameObjectObjToScriptHandle(TXGameObject(BaseSceneObject)))));
+        {$ELSE}
         DMScript.FIntegerArray.Push(TXGameObject(BaseSceneObject));
+        {$ENDIF}{$ELSE}
+        DMScript.FIntegerArray.Push(TXGameObject(BaseSceneObject));
+        {$ENDIF}
     end;
   Result := DMScript.FIntegerArray.Count;
 end;
@@ -6475,7 +6549,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   Result := 0;
-  if GameObject <> nil then Result := PtrInt(GameObject.GetChildGameObject(index));
+  if GameObject <> nil then Result := GameObjectObjToScriptHandle(GameObject.GetChildGameObject(index));
 end;
 { @end $64BD58 }
 
@@ -6486,7 +6560,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   Result := 0;
-  if GameObject <> nil then Result := PtrInt(GameObject.FindChildGameObject(arace, abase, True));
+  if GameObject <> nil then Result := GameObjectObjToScriptHandle(GameObject.FindChildGameObject(arace, abase, True));
 end;
 { @end $64BD80 }
 
@@ -6497,7 +6571,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   Result := 0;
-  if GameObject <> nil then Result := PtrInt(GameObject.FindChildGameObject(aname, True));
+  if GameObject <> nil then Result := GameObjectObjToScriptHandle(GameObject.FindChildGameObject(aname, True));
 end;
 { @end $64BDB0 }
 
@@ -7160,7 +7234,7 @@ end;
 function DScriptGetGameObjectMyCollidedGOHandle(index: Integer): Integer; stdcall;
 begin
   if DMScript.GetIsGameObject then
-    Result := PtrInt(TXGameObject(DMScript.GetTagObject).GetCollidedObject(index))
+    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject).GetCollidedObject(index))
   else
     Result := 0;
 end;
@@ -7175,7 +7249,7 @@ begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
   begin
-    Result := PtrInt(GameObject.GetCollidedObject(index));
+    Result := GameObjectObjToScriptHandle(GameObject.GetCollidedObject(index));
   end
   else Result := 0;
 end;
@@ -7194,7 +7268,7 @@ begin
     {$ELSE}
     if GameObject.FStateTargetObject is TXGameObject then
     {$ENDIF}
-      Result := PtrInt(GameObject.FStateTargetObject)
+      Result := GameObjectObjToScriptHandle(GameObject.FStateTargetObject)
     else Result := 0;
   end
   else Result := 0;
@@ -7210,8 +7284,8 @@ begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
   begin
-    Target := TObject(PtrInt(stohandle));
-    if DMScript.GetGameObjectByHandle(PtrInt(Target)) <> nil then
+    Target := DMScript.GetGameObjectByHandle(stohandle);
+    if Target <> nil then
       GameObject.SetStateTargetObject(Target)
     else GameObject.SetStateTargetObject(nil);
   end;
@@ -7833,7 +7907,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FOwnerPlayer)
+    Result := GameObjectObjToScriptHandle(GameObject.FOwnerPlayer)
   else
     Result := 0;
 end;
@@ -7843,7 +7917,7 @@ end;
 function DScriptGetGameObjectMyStateCollisionObject: Integer; stdcall;
 begin
   if DMScript.GetIsGameObject then
-    Result := PtrInt(TXGameObject(DMScript.GetTagObject).FLastCollisionOther)
+    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject).FLastCollisionOther)
   else
     Result := 0;
 end;
@@ -7856,7 +7930,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FLastCollisionOther)
+    Result := GameObjectObjToScriptHandle(GameObject.FLastCollisionOther)
   else
     Result := 0;
 end;
@@ -8651,7 +8725,7 @@ begin
   if GameObject <> nil then
   begin
     Index := GameObject.Effects.IndexOfName(key);
-    if Index >= 0 then Result := PtrInt(GameObject.Effects.GetEffect(Index));
+    if Index >= 0 then Result := GameObjectObjToScriptHandle(GameObject.Effects.GetEffect(Index));
   end;
 end;
 { @end $64E478 }
@@ -8757,7 +8831,7 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then
-    Result := PtrInt(Player.GetGameObjectByCustomName(name))
+    Result := GameObjectObjToScriptHandle(Player.GetGameObjectByCustomName(name))
   else
     Result := 0;
 end;
@@ -8770,7 +8844,7 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then
-    Result := PtrInt(Player.GetGameObject(index))
+    Result := GameObjectObjToScriptHandle(Player.GetGameObject(index))
   else
     Result := 0;
 end;
@@ -9138,7 +9212,7 @@ end;
 { @routine $64EEF4 DScriptGetGameObjectHandleByUniqueId }
 function DScriptGetGameObjectHandleByUniqueId(uniqueid: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FPlayers.GetGameObjectByUniqID(uniqueid));
+  Result := GameObjectObjToScriptHandle(DMScript.FProject.FPlayers.GetGameObjectByUniqID(uniqueid));
 end;
 { @end $64EEF4 }
 
@@ -10435,10 +10509,10 @@ var
   begin
     if (GameObject.FParent <> nil) and (GameObject.FParent is TXGameObject) then
     begin
-      if GameObject.FActive then Result := PtrInt(GameObject)
+      if GameObject.FActive then Result := GameObjectObjToScriptHandle(GameObject)
       else Result := GetRoot(TXGameObject(GameObject.FParent));
     end
-    else Result := PtrInt(GameObject);
+    else Result := GameObjectObjToScriptHandle(GameObject);
   end;
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
@@ -10555,7 +10629,7 @@ end;
 { @routine $650BB8 DScriptGameObjectPCBAddPOByHandle }
 function DScriptGameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer; stdcall;
 var
-  GameObject: TXGameObject;
+  GameObject, Target: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
@@ -10563,7 +10637,8 @@ begin
   if GameObject <> nil then
     Behaviour := TXProgressChildrenBehaviour(GameObject.Behaviours.GetOrCreate(TXProgressChildrenBehaviour));
   if Behaviour = nil then Exit;
-  if DMScript.GetGameObjectByHandle(go) <> nil then Behaviour.AddPO(TXGameObject(PtrInt(go)));
+  Target := DMScript.GetGameObjectByHandle(go);
+  if Target <> nil then Behaviour.AddPO(Target);
 end;
 { @end $650BB8 }
 
@@ -10589,7 +10664,7 @@ end;
 { @routine $650C50 DScriptGameObjectPCBRemovePOByHandle }
 function DScriptGameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer; stdcall;
 var
-  GameObject: TXGameObject;
+  GameObject, Target: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
@@ -10598,7 +10673,15 @@ begin
     Behaviour := TXProgressChildrenBehaviour(GameObject.Behaviours.GetOrCreate(TXProgressChildrenBehaviour));
   if Behaviour <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Target := DMScript.GetGameObjectByHandle(go);
+    if Target <> nil then
+      Behaviour.RemovePO(Target);
+    {$ELSE}
     Behaviour.RemovePO(TXGameObject(PtrInt(go)));
+    {$ENDIF}{$ELSE}
+    Behaviour.RemovePO(TXGameObject(PtrInt(go)));
+    {$ENDIF}
   end;
 end;
 { @end $650C50 }
@@ -10648,15 +10731,16 @@ end;
 { @routine $650D0C DScriptGameObjectPCBIndexOfPOByHandle }
 function DScriptGameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer): Integer; stdcall;
 var
-  GameObject: TXGameObject;
+  GameObject, Target: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   Behaviour := nil;
   if GameObject <> nil then
     Behaviour := TXProgressChildrenBehaviour(GameObject.Behaviours.GetOrCreate(TXProgressChildrenBehaviour));
-  if (Behaviour <> nil) and (DMScript.GetGameObjectByHandle(go) <> nil) then
-    Result := Behaviour.IndexOfPO(TXGameObject(PtrInt(go)))
+  Target := DMScript.GetGameObjectByHandle(go);
+  if (Behaviour <> nil) and (Target <> nil) then
+    Result := Behaviour.IndexOfPO(Target)
   else Result := -1;
 end;
 { @end $650D0C }
@@ -10673,7 +10757,7 @@ begin
     Behaviour := TXProgressChildrenBehaviour(
       TOSWCollection(Obj.Behaviours).GetOrCreate(TXProgressChildrenBehaviour));
   if Behaviour <> nil then
-    Result := PtrInt(Behaviour.GetPO(index))
+    Result := GameObjectObjToScriptHandle(Behaviour.GetPO(index))
   else
     Result := 0;
 end;
@@ -12405,7 +12489,7 @@ begin
       Child := TXGameObject(GameObject.GetChildGameObject(Index));
       if Pos(LowerCase(csubbasename), LowerCase(Child.GetBaseName)) > 0 then
       begin
-        Result := PtrInt(Child);
+        Result := GameObjectObjToScriptHandle(Child);
         Break;
       end;
     end;
@@ -12428,7 +12512,7 @@ begin
       Child := TXGameObject(GameObject.GetChildGameObject(Index));
       if Pos(LowerCase(csubbasename), LowerCase(Child.GetBaseName)) > 0 then
       begin
-        Result := PtrInt(Child);
+        Result := GameObjectObjToScriptHandle(Child);
         Break;
       end;
     end;
@@ -12474,7 +12558,7 @@ begin
   if GameObject <> nil then
   begin
     Child := GameObject.FastAddNewGameObject(basename, racename);
-    if Child <> nil then Result := PtrInt(Child)
+    if Child <> nil then Result := GameObjectObjToScriptHandle(Child)
     else Result := 0;
   end;
 end;
@@ -12508,7 +12592,7 @@ begin
       Animation.TLFObject := TLFObject;
     end;
     Animation.AddObject(Item);
-    Result := PtrInt(Animation);
+    Result := GameObjectObjToScriptHandle(Animation);
   end;
 end;
 { @end $653390 }
@@ -12550,6 +12634,9 @@ begin
       if GameObject.Behaviours.GetItems(Index) is TXTLFAnimationChildrenBehaviour then
       begin
         TXTLFAnimationChildrenBehaviour(GameObject.Behaviours.GetItems(Index)).CleanObjects;
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        ScriptUnregisterObj(GameObject.Behaviours.GetItems(Index));
+        {$ENDIF}{$ENDIF}
         GameObject.Behaviours.GetItems(Index).Destroy;
       end;
   end;
@@ -12584,7 +12671,7 @@ begin
       Animation.TLFObject := TLFObject;
     end;
     Animation.AddObject(Item);
-    Result := PtrInt(Animation);
+    Result := GameObjectObjToScriptHandle(Animation);
   end;
 end;
 { @end $653548 }
@@ -12707,6 +12794,9 @@ begin
       if GameObject.Behaviours.GetItems(Index) is TXTLFAnimationBehaviour then
       begin
         TXTLFAnimationBehaviour(GameObject.Behaviours.GetItems(Index)).CleanObjects;
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        ScriptUnregisterObj(GameObject.Behaviours.GetItems(Index));
+        {$ENDIF}{$ENDIF}
         GameObject.Behaviours.GetItems(Index).Destroy;
       end;
     GameObject.TryRootUseNoChildrenRecTransformation;
@@ -12723,6 +12813,9 @@ begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterGameObjectTree(GameObject);
+    {$ENDIF}{$ENDIF}
     GameObject.Destroy;
   end;
 end;
@@ -13193,7 +13286,7 @@ begin
           ((Value = fgameobjectstackval_equal) and
           ((Other.FStatesTagDirect and fcstatestagstatemove_and) <= fcenummovewalk_lequal)) then
         begin
-          Result := PtrInt(Other);
+          Result := GameObjectObjToScriptHandle(Other);
           Exit;
         end;
         end;
@@ -13458,7 +13551,7 @@ begin
   end
   else
     GameObject := TXGameObject(Player.AddNewGameObject(racename, basename, Position, nil, nil, nil, nil, nil, nil, nil));
-  Result := PtrInt(GameObject);
+  Result := GameObjectObjToScriptHandle(GameObject);
 end;
 { @end $654E0C }
 
@@ -13624,7 +13717,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FParent)
+    Result := GameObjectObjToScriptHandle(GameObject.FParent)
   else
     Result := 0;
 end;
@@ -13845,6 +13938,10 @@ begin
     begin
       Direction := GameObject.FDirection.GetAsAffineVector;
       Up := GameObject.FUp.GetAsAffineVector;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if GameObject.GetBehavioursStored then UnregisterGameObjectCollection(GameObject.Behaviours);
+      if GameObject.GetEffectsStored then UnregisterGameObjectCollection(GameObject.Effects);
+      {$ENDIF}{$ENDIF}
       if GameObject.GetBehavioursStored then GameObject.Behaviours.Clear;
       if GameObject.GetEffectsStored then GameObject.Effects.Clear;
       GameObject.DeleteGameObjects;
@@ -13894,7 +13991,7 @@ begin
       if Distance < BestDistance then
       begin
         BestDistance := Distance;
-        Result := PtrInt(Other);
+        Result := GameObjectObjToScriptHandle(Other);
       end;
     end;
   end;
@@ -13996,7 +14093,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FMoveData.FWantWallCell)
+    Result := GameObjectObjToScriptHandle(GameObject.FMoveData.FWantWallCell)
   else
     Result := 0;
 end;
@@ -14011,7 +14108,7 @@ begin
   if GameObject <> nil then
   begin
     if GameObject.FMoveData.FWantWallCell <> nil then
-      Result := PtrInt(TXCastleWallCell(GameObject.FMoveData.FWantWallCell).Wall)
+      Result := GameObjectObjToScriptHandle(TXCastleWallCell(GameObject.FMoveData.FWantWallCell).Wall)
     else Result := 0;
   end
   else Result := 0;
@@ -14028,7 +14125,7 @@ begin
   if GameObject <> nil then
   begin
     Block := TXWallConstructor(DMScript.FProject.WallConstructor).GetWallBlockByGameObjectCustomName(GameObject.GetCustomName);
-    Result := PtrInt(TXWallConstructor(DMScript.FProject.WallConstructor).GetWallByWallBlock(Block));
+    Result := GameObjectObjToScriptHandle(TXWallConstructor(DMScript.FProject.WallConstructor).GetWallByWallBlock(Block));
   end
   else
     Result := 0;
@@ -14042,7 +14139,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FMoveData.FActiveWallCell)
+    Result := GameObjectObjToScriptHandle(GameObject.FMoveData.FActiveWallCell)
   else
     Result := 0;
 end;
@@ -14092,7 +14189,7 @@ begin
       Item.Interval := interval;
       Item.Enabled := enabled;
     end;
-    Result := PtrInt(Item);
+    Result := GameObjectObjToScriptHandle(Item);
   end;
 end;
 { @end $655C38 }
@@ -14107,7 +14204,12 @@ begin
   if (GameObject <> nil) and GameObject.GetBehavioursStored then
     for Index := GameObject.Behaviours.FCount - 1 downto 0 do
       if GameObject.Behaviours.GetItems(Index) is TXProgressStateMachineBehaviour then
+      begin
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        ScriptUnregisterObj(GameObject.Behaviours.GetItems(Index));
+        {$ENDIF}{$ENDIF}
         GameObject.Behaviours.GetItems(Index).Destroy;
+      end;
 end;
 { @end $655D20 }
 
@@ -14582,7 +14684,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
-    Result := PtrInt(DMScript.FProject.Resources.FPFXSourceLibrary.GetOrCreateEffect(GameObject, sourcename, key))
+    Result := GameObjectObjToScriptHandle(DMScript.FProject.Resources.FPFXSourceLibrary.GetOrCreateEffect(GameObject, sourcename, key))
   else
     Result := 0;
 end;
@@ -14595,7 +14697,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
-    Result := PtrInt(DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(GameObject, managername, key))
+    Result := GameObjectObjToScriptHandle(DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(GameObject, managername, key))
   else
     Result := 0;
 end;
@@ -14624,7 +14726,7 @@ begin
           FTarget.SetCoordinate(2, z);
         end;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656674 }
 
@@ -14646,7 +14748,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FGlowSize := glowsize;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $6566F8 }
 
@@ -14668,7 +14770,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FVibrate := vibrate;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656754 }
 
@@ -14696,7 +14798,7 @@ begin
           FInnerColor.SetColorComponent(3, a);
         end;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $6567B0 }
 
@@ -14724,7 +14826,7 @@ begin
           FOuterColor.SetColorComponent(3, a);
         end;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656844 }
 
@@ -14752,7 +14854,7 @@ begin
           FCoreColor.SetColorComponent(3, a);
         end;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $6568D8 }
 
@@ -14774,7 +14876,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FCore := core;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $65696C }
 
@@ -14796,7 +14898,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FGlow := glow;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $6569C8 }
 
@@ -14818,7 +14920,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FWildness := wildness;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656A24 }
 
@@ -14840,7 +14942,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FZWrite := zwrite;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656A80 }
 
@@ -14862,7 +14964,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FZTest := ztest;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656ADC }
 
@@ -14884,7 +14986,7 @@ begin
       {$ENDIF}
       TOSWBThorFX(Effect).FOnCalcPointState := oncalcpointstate;
     end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656B38 }
 
@@ -14906,7 +15008,7 @@ begin
     {$ENDIF}
       TOSWBThorFX(Effect).FCoreBlendingMode := TBlendingMode(GetEnumByName(cTBlendingMode, coreblendingmode, Ord(TOSWBThorFX(Effect).FCoreBlendingMode)));
   end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656B98 }
 
@@ -14928,7 +15030,7 @@ begin
     {$ENDIF}
       TOSWBThorFX(Effect).FGlowBlendingMode := TBlendingMode(GetEnumByName(cTBlendingMode, glowblendingmode, Ord(TOSWBThorFX(Effect).FGlowBlendingMode)));
   end;
-  Result := PtrInt(Effect);
+  Result := GameObjectObjToScriptHandle(Effect);
 end;
 { @end $656C0C }
 
@@ -14967,7 +15069,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.FDecal)
+    Result := GameObjectObjToScriptHandle(GameObject.FDecal)
   else
     Result := 0;
 end;
@@ -14977,15 +15079,30 @@ end;
 procedure DScriptSetGameObjectDecalHandleByHandle(const gohnd, dechnd: Integer); stdcall;
 var
   GameObject: TXGameObject;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Decal: TXDecal;
+  {$ENDIF}{$ENDIF}
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
   begin
     if GameObject.FDecal <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      ScriptUnregisterObj(GameObject.FDecal);
+      {$ENDIF}{$ENDIF}
       TXDecalManager(DMScript.FProject.GetDecalManager).DeleteDecalAndFree(GameObject.FDecal);
       GameObject.FDecal := nil;
     end;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Decal := DMScript.GetDecalByHandle(dechnd);
+    if Decal <> nil then
+    begin
+      GameObject.FDecal := Decal;
+      Decal.Tag := PtrInt(GameObject);
+      TOSWBaseSceneObject(GameObject).CoordinateChanged(GameObject.FPosition);
+    end;
+    {$ELSE}
     if (dechnd <> 0) and
       {$IFDEF LINUX}IsValidObjectAddr(dechnd, TXDecal){$ELSE}(TObject(PtrInt(dechnd)) is TXDecal){$ENDIF} then
     begin
@@ -14993,6 +15110,15 @@ begin
       TXDecal(PtrInt(dechnd)).Tag := PtrInt(GameObject);
       TOSWBaseSceneObject(GameObject).CoordinateChanged(GameObject.FPosition);
     end;
+    {$ENDIF}{$ELSE}
+    if (dechnd <> 0) and
+      {$IFDEF LINUX}IsValidObjectAddr(dechnd, TXDecal){$ELSE}(TObject(PtrInt(dechnd)) is TXDecal){$ENDIF} then
+    begin
+      GameObject.FDecal := TXDecal(PtrInt(dechnd));
+      TXDecal(PtrInt(dechnd)).Tag := PtrInt(GameObject);
+      TOSWBaseSceneObject(GameObject).CoordinateChanged(GameObject.FPosition);
+    end;
+    {$ENDIF}
   end;
 end;
 { @end $656D64 }
@@ -15006,6 +15132,9 @@ begin
   if GameObject <> nil then
     if GameObject.FDecal <> nil then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      ScriptUnregisterObj(GameObject.FDecal);
+      {$ENDIF}{$ENDIF}
       TXDecalManager(DMScript.FProject.GetDecalManager).DeleteDecalAndFree(GameObject.FDecal);
       GameObject.FDecal := nil;
     end;
@@ -15578,7 +15707,7 @@ begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
   begin
-    Result := PtrInt(GameObject.GetLibMaterial);
+    Result := GameObjectObjToScriptHandle(GameObject.GetLibMaterial);
   end
   else Result := 0;
 end;

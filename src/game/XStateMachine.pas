@@ -282,7 +282,27 @@ const
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO;
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM{$ENDIF}{$ENDIF};
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+function ParseStackIntOrHandle(const S: AnsiString): Integer;
+var
+  Val32: Integer;
+  Val64: Int64;
+begin
+  if TryStrToInt(S, Val32) then
+  begin
+    Result := Val32;
+    Exit;
+  end;
+  if TryStrToInt64(S, Val64) and IsValidObjectAddr(PtrInt(Val64), TObject) then
+    Result := ScriptObjToHandle(TObject(PtrInt(Val64)))
+  else
+    Result := 0;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $862740 TXStateMachine_Create }
 constructor TXStateMachine.Create;
@@ -302,6 +322,9 @@ end;
 { @routine $8627B8 TXStateMachine_Destroy }
 destructor TXStateMachine.Destroy;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ScriptUnregisterObj(Self);
+  {$ENDIF}{$ENDIF}
   Clear;
   FStack.Free;
   FStates.Free;
@@ -628,8 +651,11 @@ begin
   begin
     Previous := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Self;
-    GetStates(Index).Evaluate;
-    DMScript.FCurrentStateMachine := Previous;
+    try
+      GetStates(Index).Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Previous;
+    end;
   end;
 end;
 { @end $8638E0 }
@@ -643,8 +669,11 @@ begin
   begin
     Previous := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Self;
-    GetStates(Stateind).Evaluate;
-    DMScript.FCurrentStateMachine := Previous;
+    try
+      GetStates(Stateind).Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Previous;
+    end;
   end;
 end;
 { @end $863934 }
@@ -658,8 +687,11 @@ begin
   begin
     Previous := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Self;
-    FCurrentState.Evaluate;
-    DMScript.FCurrentStateMachine := Previous;
+    try
+      FCurrentState.Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Previous;
+    end;
   end;
 end;
 { @end $863984 }
@@ -673,8 +705,11 @@ begin
   begin
     Saved := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Self;
-    FCurrentState.Evaluate;
-    DMScript.FCurrentStateMachine := Saved;
+    try
+      FCurrentState.Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Saved;
+    end;
   end;
 end;
 { @end $8639CC }
@@ -956,7 +991,13 @@ end;
 { @routine $86409C TXStateMachine_GetIntValue }
 function TXStateMachine.GetIntValue(const AName: AnsiString): Integer;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ParseStackIntOrHandle(FStack.GetValueByName(AName));
+  {$ELSE}
   Result := StrToIntDef(FStack.GetValueByName(AName), 0);
+  {$ENDIF}{$ELSE}
+  Result := StrToIntDef(FStack.GetValueByName(AName), 0);
+  {$ENDIF}
 end;
 { @end $86409C }
 
@@ -1016,7 +1057,13 @@ end;
 { @routine $8642F8 TXStateMachine_GetIntValueByInd }
 function TXStateMachine.GetIntValueByInd(const Index: Integer): Integer;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ParseStackIntOrHandle(FStack.GetValueByIndex(Index));
+  {$ELSE}
   Result := StrToIntDef(FStack.GetValueByIndex(Index), 0);
+  {$ENDIF}{$ELSE}
+  Result := StrToIntDef(FStack.GetValueByIndex(Index), 0);
+  {$ENDIF}
 end;
 { @end $8642F8 }
 
@@ -1286,6 +1333,9 @@ end;
 { @routine $86498C TXDWSState_Destroy }
 destructor TXDWSState.Destroy;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ScriptUnregisterObj(Self);
+  {$ENDIF}{$ENDIF}
   Flush;
   FCode.Free;
   FBreakpoints := nil;
@@ -1382,8 +1432,27 @@ var
 begin
   if not FCompiled then Compile;
   if FProgram <> nil then
+  try
     if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
-      TDSProgram(FProgram).Evaluate
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      EntryPoint := TDSProgram(FProgram).Address;
+      if EntryPoint <> nil then
+      begin
+        if IsBytecodeEntryPoint(EntryPoint) then
+        begin
+          if not ExecuteBytecodeEntryPoint(EntryPoint, [], 'TXDWSState.Evaluate(' + FName + ')') then
+            {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
+        end
+        else
+          {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): blocked non-bytecode entry 0x%x', [FName, PtrUInt(EntryPoint)]){$ENDIF};
+      end;
+      {$ELSE}
+      TDSProgram(FProgram).Evaluate;
+      {$ENDIF}{$ELSE}
+      TDSProgram(FProgram).Evaluate;
+      {$ENDIF}
+    end
     else if TDSProgram(FProgram).Address <> nil then
     begin
       EntryPoint := TDSProgram(FProgram).Address;
@@ -1406,6 +1475,13 @@ begin
       end;
       {$ENDIF}
     end;
+  except
+    on E: Exception do
+    begin
+      {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
+      raise;
+    end;
+  end;
 end;
 { @end $864AEC }
 
@@ -1418,8 +1494,11 @@ begin
   begin
     Previous := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Machine;
-    Evaluate;
-    DMScript.FCurrentStateMachine := Previous;
+    try
+      Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Previous;
+    end;
   end;
 end;
 { @end $864B74 }
@@ -1436,9 +1515,12 @@ begin
     Machine.FTagObjectByStateMachine := PtrInt(Tag);
     Previous := DMScript.FCurrentStateMachine;
     DMScript.FCurrentStateMachine := Machine;
-    Evaluate;
-    DMScript.FCurrentStateMachine := Previous;
-    Machine.FTagObjectByStateMachine := PreviousTag;
+    try
+      Evaluate;
+    finally
+      DMScript.FCurrentStateMachine := Previous;
+      Machine.FTagObjectByStateMachine := PreviousTag;
+    end;
   end;
 end;
 { @end $864BB8 }
@@ -1450,8 +1532,11 @@ var
 begin
   Previous := DMScript.FCurrentStateMachine;
   DMScript.FCurrentStateMachine := Machine;
-  Evaluate;
-  DMScript.FCurrentStateMachine := Previous;
+  try
+    Evaluate;
+  finally
+    DMScript.FCurrentStateMachine := Previous;
+  end;
 end;
 { @end $864C08 }
 
@@ -1465,14 +1550,21 @@ begin
   Machine.FTagObjectByStateMachine := PtrInt(Tag);
   Previous := DMScript.FCurrentStateMachine;
   DMScript.FCurrentStateMachine := Machine;
-  Evaluate;
-  DMScript.FCurrentStateMachine := Previous;
-  Machine.FTagObjectByStateMachine := PreviousTag;
+  try
+    Evaluate;
+  finally
+    DMScript.FCurrentStateMachine := Previous;
+    Machine.FTagObjectByStateMachine := PreviousTag;
+  end;
 end;
 { @end $864C34 }
 
 { @routine $864C6C TXDWSState_Compile }
 procedure TXDWSState.Compile;
+{$IFNDEF UTILITY}
+var
+  MsgIdx: Integer;
+{$ENDIF}
 begin
   Flush;
   if Length(Trim(FCode.Text)) > 0 then
@@ -1485,7 +1577,14 @@ begin
   begin
     TDSProgram(FProgram).DebugOwner := Self;
     SetupArgsIndices;
-    {$IFNDEF UTILITY}if FCompileFailed then eLog('Compile script error: %s', [FName]){$ENDIF};
+    {$IFNDEF UTILITY}
+    if FCompileFailed then
+    begin
+      eLog('Compile script error: %s', [FName]);
+      for MsgIdx := 0 to DMScript.Messages.Count - 1 do
+        eLog('  [%s] %s', [FName, DMScript.Messages[MsgIdx]]);
+    end;
+    {$ENDIF}
   end;
 end;
 { @end $864C6C }

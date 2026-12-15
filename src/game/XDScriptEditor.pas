@@ -87,7 +87,7 @@ type
 implementation
 
 uses OSWScene, XEditorBrushes, {$IFDEF LINUX}LCLType, LCLIntf, MouseAndKeyInput{$ELSE}Windows{$ENDIF}, ExtCtrls, SysUtils, OSWGeometry, OSWKeyboard, XPlayer,
-  {$IFDEF EDITOR}WinMain, Menus, StrUtils, Dialogs, frmCapture,{$ENDIF} XProfiler;
+  {$IFDEF EDITOR}WinMain, Menus, StrUtils, Dialogs, frmCapture,{$ENDIF} XProfiler{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 type
   TKeyName = packed record // @size $101
@@ -1208,35 +1208,84 @@ end;
 { @routine $5FB310 DScriptEditorProfManagerGetProfilerHandleByName }
 function DScriptEditorProfManagerGetProfilerHandleByName(const sname: AnsiString): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(ProfilerManager.GetProfilerByName(sname));
+  {$ELSE}
   Result := PtrInt(ProfilerManager.GetProfilerByName(sname));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(ProfilerManager.GetProfilerByName(sname));
+  {$ENDIF}
 end;
 { @end $5FB310 }
 
 { @routine $5FB324 DScriptEditorProfManagerCreateProfiler }
 function DScriptEditorProfManagerCreateProfiler(const sname: AnsiString): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(ProfilerManager.CreateProfiler(sname));
+  {$ELSE}
   Result := PtrInt(ProfilerManager.CreateProfiler(sname));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(ProfilerManager.CreateProfiler(sname));
+  {$ENDIF}
 end;
 { @end $5FB324 }
 
 { @routine $5FB338 DScriptEditorProfManagerDestroyProfiler }
 procedure DScriptEditorProfManagerDestroyProfiler(const sname: AnsiString); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Item: TProfilerItem;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Item := ProfilerManager.GetProfilerByName(sname);
+  if Item <> nil then
+  begin
+    ScriptUnregisterObj(Item);
+    Item.Free;
+  end;
+  {$ELSE}
   ProfilerManager.GetProfilerByName(sname).Free;
+  {$ENDIF}{$ELSE}
+  ProfilerManager.GetProfilerByName(sname).Free;
+  {$ENDIF}
 end;
 { @end $5FB338 }
 
 { @routine $5FB354 DScriptEditorProfilerBegin }
 procedure DScriptEditorProfilerBegin(profhandle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Item: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Item := ScriptHandleToObj(profhandle, TProfilerItem);
+  if Item <> nil then TProfilerItem(Item).BeginProfiler;
+  {$ELSE}
   if profhandle <> 0 then TProfilerItem(PtrInt(profhandle)).BeginProfiler;
+  {$ENDIF}{$ELSE}
+  if profhandle <> 0 then TProfilerItem(PtrInt(profhandle)).BeginProfiler;
+  {$ENDIF}
 end;
 { @end $5FB354 }
 
 { @routine $5FB368 DScriptEditorProfilerEnd }
 procedure DScriptEditorProfilerEnd(profhandle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Item: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Item := ScriptHandleToObj(profhandle, TProfilerItem);
+  if Item <> nil then TProfilerItem(Item).EndProfiler;
+  {$ELSE}
   if profhandle <> 0 then TProfilerItem(PtrInt(profhandle)).EndProfiler;
+  {$ENDIF}{$ELSE}
+  if profhandle <> 0 then TProfilerItem(PtrInt(profhandle)).EndProfiler;
+  {$ENDIF}
 end;
 { @end $5FB368 }
 
@@ -1500,21 +1549,39 @@ end;
 { @routine $5FB828 DScriptEditorBrushAddTargetObject }
 procedure DScriptEditorBrushAddTargetObject(const hnd: Integer); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.FProject.FEditManager.EditorBrush.AddTargetObject(TOSWBaseSceneObject(ScriptHandleToObj(hnd, TOSWBaseSceneObject)));
+  {$ELSE}
   DMScript.FProject.FEditManager.EditorBrush.AddTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  DMScript.FProject.FEditManager.EditorBrush.AddTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $5FB828 }
 
 { @routine $5FB848 DScriptEditorBrushRemoveTargetObject }
 procedure DScriptEditorBrushRemoveTargetObject(const hnd: Integer); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.FProject.FEditManager.EditorBrush.RemoveTargetObject(TOSWBaseSceneObject(ScriptHandleToObj(hnd, TOSWBaseSceneObject)));
+  {$ELSE}
   DMScript.FProject.FEditManager.EditorBrush.RemoveTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  DMScript.FProject.FEditManager.EditorBrush.RemoveTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $5FB848 }
 
 { @routine $5FB868 DScriptEditorBrushIndexOfTargetObject }
 function DScriptEditorBrushIndexOfTargetObject(const hnd: Integer): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := DMScript.FProject.FEditManager.EditorBrush.IndexOfTargetObject(TOSWBaseSceneObject(ScriptHandleToObj(hnd, TOSWBaseSceneObject)));
+  {$ELSE}
   Result := DMScript.FProject.FEditManager.EditorBrush.IndexOfTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  Result := DMScript.FProject.FEditManager.EditorBrush.IndexOfTargetObject(TOSWBaseSceneObject(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $5FB868 }
 

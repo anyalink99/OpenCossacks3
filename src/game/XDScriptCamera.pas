@@ -160,7 +160,18 @@ procedure DScriptSetCameraEventDistance(const dist: Single); stdcall; // @addr $
 
 implementation
 
-uses XTypes, XGameObject, OSWVectorTypes, XMisc, OSWGeometry, XMath, XTerrain, OSWMisc;
+uses XTypes, XGameObject, OSWVectorTypes, XMisc, OSWGeometry, XMath, XTerrain, OSWMisc{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function CameraObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
 
 { @routine $5FB8C8 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -738,7 +749,7 @@ end;
 { @routine $5FF794 DScriptGetCameraElasticTargetObject }
 function DScriptGetCameraElasticTargetObject: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.Camera.FElasticTargetObject);
+  Result := CameraObjToScriptHandle(DMScript.FProject.Camera.FElasticTargetObject);
 end;
 { @end $5FF794 }
 
@@ -1059,7 +1070,7 @@ end;
 function DScriptGetCameraMarkObjectHandle: Integer; stdcall;
 begin
   if DMScript.FProject <> nil then
-    Result := PtrInt(DMScript.FProject.Camera.GetMarkObject)
+    Result := CameraObjToScriptHandle(DMScript.FProject.Camera.GetMarkObject)
   else
     Result := 0;
 end;
@@ -1712,14 +1723,14 @@ end;
 { @routine $600FCC DScriptGetCameraHandle }
 function DScriptGetCameraHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.Camera);
+  Result := CameraObjToScriptHandle(DMScript.FProject.Camera);
 end;
 { @end $600FCC }
 
 { @routine $600FDC DScriptGetCameraTargetHandle }
 function DScriptGetCameraTargetHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.Camera.TargetObject);
+  Result := CameraObjToScriptHandle(DMScript.FProject.Camera.TargetObject);
 end;
 { @end $600FDC }
 

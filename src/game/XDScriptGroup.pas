@@ -360,7 +360,18 @@ function DScriptGetGroupNoRebuildCmdsByHandle(grhandle: Integer): Boolean; stdca
 
 implementation
 
-uses XMisc, XTypes, OSWUtils, OSWSerializer, XMath, XSpacePartition, XCollisionMask, XTrackPoint, XDScriptMisc, XProperty, XMap, XProject, XTrackNode, XWorld, XRenderer, XStretchBrush, XMaterialLibraryInterface;
+uses XMisc, XTypes, OSWUtils, OSWSerializer, XMath, XSpacePartition, XCollisionMask, XTrackPoint, XDScriptMisc, XProperty, XMap, XProject, XTrackNode, XWorld, XRenderer, XStretchBrush, XMaterialLibraryInterface{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function GroupObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
 
 { @routine $65791C RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -865,7 +876,7 @@ begin
   else
     GameObject := nil;
   if GameObject <> nil then
-    Result := PtrInt(GameObject)
+    Result := GroupObjToScriptHandle(GameObject)
   else
     Result := 0;
 end;
@@ -877,7 +888,14 @@ var
   Group: TXGroup;
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
-  if Group <> nil then Group.Destroy;
+  if Group <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(Group.FStateMachine);
+    ScriptUnregisterObj(Group);
+    {$ENDIF}{$ENDIF}
+    Group.Destroy;
+  end;
 end;
 { @end $660DF4 }
 
@@ -1131,7 +1149,7 @@ begin
   Group := DMScript.GetGroupByHandle(resgrhandle);
   if (Group <> nil) and (Obj <> nil) then Nearest := Group.GetNearestObjectDistance(Obj)
   else Nearest := nil;
-  if Nearest <> nil then Result := PtrInt(Nearest) else Result := 0;
+  if Nearest <> nil then Result := GroupObjToScriptHandle(Nearest) else Result := 0;
 end;
 { @end $66120C }
 
@@ -1955,7 +1973,7 @@ var
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
-    Result := PtrInt(Group.GameObjectsGrid.GetGameObject(row, col))
+    Result := GroupObjToScriptHandle(Group.GameObjectsGrid.GetGameObject(row, col))
   else
     Result := 0;
 end;
@@ -1967,7 +1985,7 @@ var
   Group: TXGroup;
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
-  if Group <> nil then Result := PtrInt(Group.GameObjectsGrid.GetNearestGameObject(row, col, rownearest, colnearest))
+  if Group <> nil then Result := GroupObjToScriptHandle(Group.GameObjectsGrid.GetNearestGameObject(row, col, rownearest, colnearest))
   else Result := 0;
 end;
 { @end $661E8C }
@@ -2177,7 +2195,7 @@ var
   Group: TXGroup;
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
-  if Group <> nil then Result := PtrInt(Group.GetNearestObject(index))
+  if Group <> nil then Result := GroupObjToScriptHandle(Group.GetNearestObject(index))
   else Result := 0;
 end;
 { @end $6621D0 }
@@ -2520,7 +2538,7 @@ begin
     if Group.FStateTargetObject is TXGroup then
     {$ENDIF}
       Result := GetScriptHandleByGroup(TXGroup(Group.FStateTargetObject))
-    else Result := PtrInt(Group.FStateTargetObject);
+    else Result := GroupObjToScriptHandle(Group.FStateTargetObject);
   end
   else Result := 0;
 end;
@@ -2531,6 +2549,7 @@ procedure DScriptSetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer
 var
   Group, Target: TXGroup;
   TargetHandle: Integer;
+  TargetObj: TXGameObject;
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
@@ -2538,8 +2557,12 @@ begin
     TargetHandle := stohandle;
     Target := DMScript.GetGroupByHandle(TargetHandle);
     if Target <> nil then Group.SetStateTargetObject(Target)
-    else if DMScript.GetGameObjectByHandle(TargetHandle) <> nil then Group.SetStateTargetObject(TObject(PtrInt(TargetHandle)))
-    else Group.SetStateTargetObject(nil);
+    else
+    begin
+      TargetObj := DMScript.GetGameObjectByHandle(TargetHandle);
+      if TargetObj <> nil then Group.SetStateTargetObject(TargetObj)
+      else Group.SetStateTargetObject(nil);
+    end;
   end;
 end;
 { @end $6627AC }
@@ -2746,7 +2769,7 @@ var
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
-    Result := PtrInt(Group.GetPlayer)
+    Result := GroupObjToScriptHandle(Group.GetPlayer)
   else
     Result := 0;
 end;
@@ -4601,7 +4624,7 @@ var
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
-    Result := PtrInt(Group.Flagman)
+    Result := GroupObjToScriptHandle(Group.Flagman)
   else
     Result := 0;
 end;
@@ -5274,7 +5297,7 @@ begin
     for I := 0 to Group.GetCountGameObjects - 1 do
     begin
       UnitObject := Group.GetGameObject(I);
-      TargetHandle := PtrInt(Other.GetGameObject(I mod TargetCount));
+      TargetHandle := GroupObjToScriptHandle(Other.GetGameObject(I mod TargetCount));
       if TargetHandle <> 0 then
       begin
         gIntRegister0 := TargetHandle;

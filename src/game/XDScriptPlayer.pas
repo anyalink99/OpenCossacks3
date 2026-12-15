@@ -319,7 +319,39 @@ function DScriptGetProgressMaxDisabled: Boolean; stdcall; // @addr $69A6C0
 
 implementation
 
-uses Classes, XTypes, OSWVectorLists, OSWUtils, XCastleCollection, XWallConstructor, OSWScene, XCollisionMask, XPath, XMath, XGameObject, XRace, XObjectCollection, XMisc;
+uses Classes, XTypes, OSWVectorLists, OSWUtils, XCastleCollection, XWallConstructor, OSWScene, XCollisionMask, XPath, XMath, XGameObject, XRace, XObjectCollection, XMisc{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function PlayerObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterPlayerGameObjects(Player: TXPlayer);
+var
+  I: Integer;
+begin
+  if Player = nil then Exit;
+  for I := Player.CountOfGameObject - 1 downto 0 do
+    ScriptUnregisterObj(Player.GetGameObject(I));
+end;
+
+procedure UnregisterPlayerAndObjects(Player: TXPlayer);
+begin
+  if Player = nil then Exit;
+  UnregisterPlayerGameObjects(Player);
+  ScriptUnregisterObj(Player.FStateMachine);
+  ScriptUnregisterObj(Player);
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $68B7D8 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -1075,7 +1107,7 @@ end;
 function DScriptGetPlayerHandleByIndex(playerindex: Integer): Integer; stdcall;
 begin
   if DMScript.GetPlayers <> nil then
-    Result := PtrInt(DMScript.GetPlayers.GetPlayer(playerindex))
+    Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayer(playerindex))
   else
     Result := 0;
   if Result = 0 then
@@ -1137,7 +1169,7 @@ end;
 function DScriptGetPlayerHandleInterfaceIO: Integer; stdcall;
 begin
   if DMScript.FProject.FGameManager <> nil then
-    Result := PtrInt(DMScript.FProject.FGameManager.Player)
+    Result := PlayerObjToScriptHandle(DMScript.FProject.FGameManager.Player)
   else
     Result := 0;
 end;
@@ -1179,7 +1211,7 @@ begin
   Player.SetPlayerRace(DMScript.FProject.Races.GetRaceByName(racename));
   Player.FCurrentPlayerName := playername;
   Player.SetControlMode(StringToControlMode(controlmode));
-  Result := PtrInt(Player);
+  Result := PlayerObjToScriptHandle(Player);
 end;
 { @end $694A88 }
 
@@ -1192,7 +1224,7 @@ begin
   Player.SetPlayerRace(DMScript.FProject.Races.GetRaceByName(racename));
   Player.FCurrentPlayerName := playername;
   Player.SetControlMode(StringToControlMode(controlmode));
-  Result := PtrInt(Player);
+  Result := PlayerObjToScriptHandle(Player);
 end;
 { @end $694AE0 }
 
@@ -1208,7 +1240,7 @@ begin
     Player.FCurrentPlayerName := playername;
     Player.SetControlMode(StringToControlMode(controlmode));
   end;
-  Result := PtrInt(Player);
+  Result := PlayerObjToScriptHandle(Player);
 end;
 { @end $694B38 }
 
@@ -1248,7 +1280,16 @@ end;
 
 { @routine $694C50 DScriptClearPlayers }
 procedure DScriptClearPlayers; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if DMScript.FProject.FPlayers <> nil then
+    for I := DMScript.FProject.FPlayers.Count - 1 downto 0 do
+      UnregisterPlayerAndObjects(DMScript.FProject.FPlayers.GetPlayer(I));
+  {$ENDIF}{$ENDIF}
   DMScript.FProject.FPlayers.Clear;
 end;
 { @end $694C50 }
@@ -1334,7 +1375,7 @@ begin
     Position[2] := positionz;
     Obj := Player.AddNewGameObject(racename, basename, Position,
       nil, nil, nil, nil, nil, nil, nil);
-    if Obj <> nil then Result := PtrInt(Obj) else Result := 0;
+    if Obj <> nil then Result := PlayerObjToScriptHandle(Obj) else Result := 0;
   end;
 end;
 { @end $694D9C }
@@ -1355,7 +1396,7 @@ begin
     Position[2] := positionz;
     Obj := Player.AddNewGameObject(racename, basename, Position,
       nil, nil, nil, nil, nil, nil, nil);
-    if Obj <> nil then Result := PtrInt(Obj);
+    if Obj <> nil then Result := PlayerObjToScriptHandle(Obj);
   end;
 end;
 { @end $694E10 }
@@ -1425,7 +1466,7 @@ begin
     RelationIndex := index;
     if Player <> nil then
       if (RelationIndex >= 0) and (RelationIndex < Player.CountOfEnemyPlayers) then
-        Result := Integer(DMScript.GetPlayers.GetPlayerByName(Player.GetEnemyPlayer(RelationIndex).FCurrentPlayerName));
+        Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(Player.GetEnemyPlayer(RelationIndex).FCurrentPlayerName));
   end;
 end;
 { @end $694F50 }
@@ -1456,7 +1497,7 @@ begin
     RelationIndex := index;
     if Player <> nil then
       if (RelationIndex >= 0) and (RelationIndex < Player.CountOfFriendPlayers) then
-        Result := Integer(DMScript.GetPlayers.GetPlayerByName(Player.GetFriendPlayer(RelationIndex).FCurrentPlayerName));
+        Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(Player.GetFriendPlayer(RelationIndex).FCurrentPlayerName));
   end;
 end;
 { @end $694FD8 }
@@ -1464,7 +1505,7 @@ end;
 { @routine $69503C DScriptGetPlayerHandleByName }
 function DScriptGetPlayerHandleByName(const playername: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername));
+  Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(playername));
 end;
 { @end $69503C }
 
@@ -2970,7 +3011,7 @@ end;
 function DScriptGetPlayerCurrentPlHandle: Integer; stdcall;
 begin
   if DMScript.GetIsPlayerObject then
-    Result := PtrInt(TXPlayer(DMScript.GetTagObject))
+    Result := PlayerObjToScriptHandle(TXPlayer(DMScript.GetTagObject))
   else
     Result := 0;
 end;
@@ -3719,6 +3760,9 @@ begin
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterPlayerAndObjects(Player);
+    {$ENDIF}{$ENDIF}
     DMScript.FProject.RenderTree.FGroupDataViewer.Clear;
     DMScript.FProject.FPlayers.Remove(Player);
   end;
@@ -4339,7 +4383,7 @@ begin
                 end;
                 if Distance > BestDistance then
                 begin
-                  Result := PtrInt(GameObject);
+                  Result := PlayerObjToScriptHandle(GameObject);
                   BestDistance := Distance;
                 end;
               end;
@@ -4352,7 +4396,7 @@ end;
 function DScriptGetPlayerStretchLogicLinesGO(plhandle: Integer): Integer; stdcall;
 begin
   if DMScript.GetPlayerByHandle(plhandle) <> nil then
-    Result := PtrInt(DMScript.GetPlayers.FStretchLines.FWallObject)
+    Result := PlayerObjToScriptHandle(DMScript.GetPlayers.FStretchLines.FWallObject)
   else
     Result := 0;
 end;
@@ -4861,7 +4905,12 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterPlayerGameObjects(Player);
+    {$ENDIF}{$ENDIF}
     Player.DestroyGameObjects;
+  end;
 end;
 { @end $699CCC }
 
@@ -5343,7 +5392,7 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
-    Result := PtrInt(Player.FObjectPartition.GetProgressSection(psindex).GetGameObject(goindex))
+    Result := PlayerObjToScriptHandle(Player.FObjectPartition.GetProgressSection(psindex).GetGameObject(goindex))
   else
     Result := 0;
 end;

@@ -219,7 +219,114 @@ function DScriptSizeOfSerialTypes: Integer; stdcall; // @addr $6C5790
 
 implementation
 
-uses Classes, debug, dsTypeClass, OSWSerializer, XProperty;
+uses Classes, debug, dsTypeClass, OSWSerializer, XProperty{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function StateMachineObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+function StateMachinePtrToScriptAddr(Ptr: Pointer): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptPtrToHandle(Ptr);
+  {$ELSE}
+  Result := Integer(PtrInt(Ptr));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Ptr);
+  {$ENDIF}
+end;
+
+function StateMachineAddrToScriptPtr(Addr: Integer): Pointer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptHandleToPtr(TScriptHandle(Addr));
+  {$ELSE}
+  Result := Pointer(PtrInt(Addr));
+  {$ENDIF}{$ELSE}
+  Result := Pointer(PtrInt(Addr));
+  {$ENDIF}
+end;
+
+function StateMachineRawTagToScriptHandle(RawTag: PtrInt): Integer;
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if RawTag = 0 then
+    Result := 0
+  else if (RawTag < Low(Int32)) or (RawTag > High(Int32)) then
+    Result := ScriptObjToHandle(TObject(RawTag))
+  else if RawTag < 0 then
+    Result := Integer(RawTag)
+  else if GlobalScriptHandleTable.IsValidHandle(TScriptHandle(RawTag)) then
+    Result := Integer(RawTag)
+  else if (RawTag >= $10000) and (DMScript.GetDetectClassInstance(RawTag) <> nil) then
+    Result := ScriptObjToHandle(TObject(RawTag))
+  else
+    Result := Integer(RawTag);
+  {$ELSE}
+  Result := Integer(RawTag);
+  {$ENDIF}{$ELSE}
+  Result := RawTag;
+  {$ENDIF}
+end;
+
+function StateMachineTagHandleToObj(TagHandle: Integer): TObject;
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if TagHandle = 0 then
+    Result := nil
+  else if TagHandle > 0 then
+  begin
+    Result := ScriptHandleToObj(TScriptHandle(TagHandle));
+    if Result = nil then
+      Result := TObject(PtrInt(TagHandle));
+  end
+  else
+    Result := TObject(PtrInt(TagHandle));
+  {$ELSE}
+  Result := TObject(PtrInt(TagHandle));
+  {$ENDIF}{$ELSE}
+  Result := TObject(PtrInt(TagHandle));
+  {$ENDIF}
+end;
+
+function ArraySlotToScriptInt(Slot: Pointer): Integer;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Raw: PtrInt;
+{$ENDIF}{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Raw := PtrInt(Slot);
+  if (Raw < Low(Int32)) or (Raw > High(Int32)) then
+    Result := ScriptObjToHandle(TObject(Slot))
+  else
+    Result := Integer(Raw);
+  {$ELSE}
+  Result := Integer(PtrInt(Slot));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Slot);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterStateMachineStates(Machine: TXStateMachine);
+var
+  I: Integer;
+begin
+  if Machine = nil then Exit;
+  for I := Machine.StateCount - 1 downto 0 do
+    ScriptUnregisterObj(Machine.GetStates(I));
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $6BE510 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -444,7 +551,7 @@ end;
 function DScriptCurrentStateOwner: Integer; stdcall;
 begin
   if DMScript.FCurrentStateMachine.FCurrentState <> nil then
-    Result := PtrInt(DMScript.FCurrentStateMachine.FCurrentState.GetOwner)
+    Result := StateMachineObjToScriptHandle(DMScript.FCurrentStateMachine.FCurrentState.GetOwner)
   else
     Result := 0;
 end;
@@ -735,7 +842,7 @@ end;
 { @routine $6C35F8 DScriptArrayPopValue }
 function DScriptArrayPopValue: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FIntegerArray.Pop);
+  Result := ArraySlotToScriptInt(DMScript.FIntegerArray.Pop);
 end;
 { @end $6C35F8 }
 
@@ -751,7 +858,7 @@ end;
 function DScriptArrayGetValueByIndex(index: Integer): Integer; stdcall;
 begin
   if (index >= 0) and (index < DMScript.FIntegerArray.Count) then
-    Result := PtrInt(DMScript.FIntegerArray.Get(index))
+    Result := ArraySlotToScriptInt(DMScript.FIntegerArray.Get(index))
   else
     Result := 0;
 end;
@@ -759,8 +866,20 @@ end;
 
 { @routine $6C3668 DScriptArrayGetIndexByValue }
 function DScriptArrayGetIndexByValue(value: Integer): Integer; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
   Result := DMScript.FIntegerArray.IndexOf(Pointer(PtrInt(value)));
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if (Result < 0) and (value > 0) then
+  begin
+    Obj := ScriptHandleToObj(TScriptHandle(value));
+    if Obj <> nil then
+      Result := DMScript.FIntegerArray.IndexOf(Obj);
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $6C3668 }
 
@@ -903,7 +1022,14 @@ var
   Machine: TXStateMachine;
   SavedTag: PtrInt;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine = nil then Exit;
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   SavedTag := Machine.FTagObjectByStateMachine;
   Machine.FStack.Clear;
   Machine.FTagObjectByStateMachine := SavedTag;
@@ -916,7 +1042,15 @@ var
   Machine: TXStateMachine;
   SavedTag: PtrInt;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine = nil then Exit;
+  UnregisterStateMachineStates(Machine);
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   SavedTag := Machine.FTagObjectByStateMachine;
   Machine.Clear;
   Machine.FTagObjectByStateMachine := SavedTag;
@@ -929,7 +1063,15 @@ var
   Machine: TXStateMachine;
   SavedTag: PtrInt;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine = nil then Exit;
+  UnregisterStateMachineStates(Machine);
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   SavedTag := Machine.FTagObjectByStateMachine;
   Machine.ClearStates;
   Machine.FTagObjectByStateMachine := SavedTag;
@@ -942,7 +1084,14 @@ var
   Machine: TXStateMachine;
   NewState: TXDWSState;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine = nil then Exit;
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   NewState := TXDWSState.Create;
   NewState.FName := state;
   Machine.AddState(NewState);
@@ -955,7 +1104,14 @@ var
   Machine: TXStateMachine;
   S: TXDWSState;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine = nil then Exit;
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   S := TXDWSState(Machine.StateByName(state));
   if S = nil then
   begin
@@ -973,9 +1129,18 @@ var
   Machine: TXStateMachine;
   SavedTag: PtrInt;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  {$ELSE}
   Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}{$ELSE}
+  Machine := TXStateMachine(PtrInt(handle));
+  {$ENDIF}
   if Machine <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterStateMachineStates(Machine);
+    {$ENDIF}{$ENDIF}
     SavedTag := Machine.FTagObjectByStateMachine;
     Machine.LoadFromTextFile(filename);
     Machine.FTagObjectByStateMachine := SavedTag;
@@ -985,25 +1150,42 @@ end;
 
 { @routine $6C3AF4 DScriptGetStateMachineFileName }
 function DScriptGetStateMachineFileName(const handle: Integer): AnsiString; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Machine: TXStateMachine;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Machine := DMScript.GetStateMachineByHandle(handle);
+  if Machine <> nil then
+    Result := Machine.FFileScript
+  else
+    Result := '';
+  {$ELSE}
   if handle <> 0 then
     Result := TXStateMachine(PtrInt(handle)).FFileScript
   else
     Result := '';
+  {$ENDIF}{$ELSE}
+  if handle <> 0 then
+    Result := TXStateMachine(PtrInt(handle)).FFileScript
+  else
+    Result := '';
+  {$ENDIF}
 end;
 { @end $6C3AF4 }
 
 { @routine $6C3B1C DScriptStateMachineLibraryGet }
 function DScriptStateMachineLibraryGet(const filename: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(TXStateMachineLibrary(DMScript.FProject.MachineLibrary).Get(filename));
+  Result := StateMachineObjToScriptHandle(TXStateMachineLibrary(DMScript.FProject.MachineLibrary).Get(filename));
 end;
 { @end $6C3B1C }
 
 { @routine $6C3B38 DScriptStateMachineLibraryGetOrAdd }
 function DScriptStateMachineLibraryGetOrAdd(const filename: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(TXStateMachineLibrary(DMScript.FProject.MachineLibrary).GetOrAdd(filename));
+  Result := StateMachineObjToScriptHandle(TXStateMachineLibrary(DMScript.FProject.MachineLibrary).GetOrAdd(filename));
 end;
 { @end $6C3B38 }
 
@@ -1021,7 +1203,7 @@ begin
       S := Machine.StateByName(compilestate);
       if (S <> nil) and not S.FCompiled then S.Compile;
     end;
-  Result := PtrInt(Machine);
+  Result := StateMachineObjToScriptHandle(Machine);
 end;
 { @end $6C3B54 }
 
@@ -1053,15 +1235,15 @@ end;
 procedure DScriptStateMachineExecuteState(const handle: Integer; const state: AnsiString; const taghandle: Integer); stdcall;
 var
   StateMachine: TXStateMachine;
-  Index: Integer;
+  SavedTag: PtrInt;
 begin
   StateMachine := DMScript.GetStateMachineByHandle(handle);
   if StateMachine <> nil then
   begin
-    Index := StateMachine.FTagObjectByStateMachine;
-    StateMachine.FTagObjectByStateMachine := taghandle;
+    SavedTag := StateMachine.FTagObjectByStateMachine;
+    StateMachine.FTagObjectByStateMachine := PtrInt(StateMachineTagHandleToObj(taghandle));
     StateMachine.ExecuteState(state);
-    StateMachine.FTagObjectByStateMachine := Index;
+    StateMachine.FTagObjectByStateMachine := SavedTag;
   end;
 end;
 { @end $6C3C08 }
@@ -1342,7 +1524,7 @@ end;
 { @routine $6C3FD4 DScriptGetCurrentStateMachineHandle }
 function DScriptGetCurrentStateMachineHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FCurrentStateMachine);
+  Result := StateMachineObjToScriptHandle(DMScript.FCurrentStateMachine);
 end;
 { @end $6C3FD4 }
 
@@ -1514,7 +1696,7 @@ begin
   if func <> '' then
   begin
     Proc := DMScript.GetFunction(func);
-    if Proc <> nil then Result := PtrInt(Proc.Address)
+    if Proc <> nil then Result := StateMachinePtrToScriptAddr(Proc.Address)
     else Result := 0;
   end
   else Result := 0;
@@ -1524,63 +1706,63 @@ end;
 { @routine $6C43D8 DScriptGetAddrGlobal }
 function DScriptGetAddrGlobal(const keyclass, keyvar: AnsiString): Integer; stdcall;
 begin
-  Result := DMScript.GetAddressGlobalVariable(keyclass, keyvar);
+  Result := StateMachinePtrToScriptAddr(Pointer(DMScript.GetAddressGlobalVariable(keyclass, keyvar)));
 end;
 { @end $6C43D8 }
 
 { @routine $6C43F0 DScriptGetAddrInteger }
 function DScriptGetAddrInteger(var v: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C43F0 }
 
 { @routine $6C43FC DScriptGetAddrFloat }
 function DScriptGetAddrFloat(var v: Single): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C43FC }
 
 { @routine $6C4408 DScriptGetAddrString }
 function DScriptGetAddrString(var v: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C4408 }
 
 { @routine $6C4414 DScriptGetAddrBoolean }
 function DScriptGetAddrBoolean(var v: Boolean): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C4414 }
 
 { @routine $6C4420 DScriptGetAddrPointer }
 function DScriptGetAddrPointer(var v: Pointer): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C4420 }
 
 { @routine $6C442C DScriptGetAddrByte }
 function DScriptGetAddrByte(var v: Byte): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C442C }
 
 { @routine $6C4438 DScriptGetAddrChar }
 function DScriptGetAddrChar(var v: Char): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C4438 }
 
 { @routine $6C4444 DScriptGetAddrWord }
 function DScriptGetAddrWord(var v: Word): Integer; stdcall;
 begin
-  Result := PtrInt(@v);
+  Result := StateMachinePtrToScriptAddr(@v);
 end;
 { @end $6C4444 }
 
@@ -1664,14 +1846,14 @@ end;
 { @routine $6C44F4 DScriptAddrToPointer }
 function DScriptAddrToPointer(const addr: Integer): Pointer; stdcall;
 begin
-  Result := Pointer(PtrInt(addr));
+  Result := StateMachineAddrToScriptPtr(addr);
 end;
 { @end $6C44F4 }
 
 { @routine $6C4500 DScriptPointerToAddr }
 function DScriptPointerToAddr(const p: Pointer): Integer; stdcall;
 begin
-  Result := PtrInt(p);
+  Result := StateMachinePtrToScriptAddr(p);
 end;
 { @end $6C4500 }
 
@@ -1871,14 +2053,14 @@ end;
 { @routine $6C4AF0 DScriptStateMachineGetMapSMHandle }
 function DScriptStateMachineGetMapSMHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.StateMachine);
+  Result := StateMachineObjToScriptHandle(DMScript.FProject.FMap.StateMachine);
 end;
 { @end $6C4AF0 }
 
 { @routine $6C4B00 DScriptStateMachineGetGUISMHandle }
 function DScriptStateMachineGetGUISMHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.FStateMachine);
+  Result := StateMachineObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.FStateMachine);
 end;
 { @end $6C4B00 }
 
@@ -1889,7 +2071,7 @@ var
 begin
   Race := DMScript.FProject.Races.GetRaceByName(racename);
   if Race <> nil then
-    Result := PtrInt(Race.FGroupsStateMachine)
+    Result := StateMachineObjToScriptHandle(Race.FGroupsStateMachine)
   else
     Result := 0;
 end;
@@ -1902,7 +2084,7 @@ var
 begin
   Race := DMScript.FProject.Races.GetRaceByName(racename);
   if Race <> nil then
-    Result := PtrInt(Race.FGlobalStateMachine)
+    Result := StateMachineObjToScriptHandle(Race.FGlobalStateMachine)
   else
     Result := 0;
 end;
@@ -1915,7 +2097,7 @@ var
 begin
   ObjectItem := DMScript.FProject.Races.GetObjectItemByRaceNameAndBaseName(racename, basename);
   if ((ObjectItem <> nil) and (ObjectItem.GetProperties <> nil)) and (ObjectItem.GetProperties.FStateMachine <> nil) then
-    Result := PtrInt(ObjectItem.GetProperties.FStateMachine.FStateMachine)
+    Result := StateMachineObjToScriptHandle(ObjectItem.GetProperties.FStateMachine.FStateMachine)
   else
     Result := 0;
 end;
@@ -1928,7 +2110,7 @@ var
 begin
   Race := DMScript.FProject.Races.GetRaceByIndex(raceind);
   if Race <> nil then
-    Result := PtrInt(Race.FGroupsStateMachine)
+    Result := StateMachineObjToScriptHandle(Race.FGroupsStateMachine)
   else
     Result := 0;
 end;
@@ -1941,7 +2123,7 @@ var
 begin
   Race := DMScript.FProject.Races.GetRaceByIndex(raceind);
   if Race <> nil then
-    Result := PtrInt(Race.FGlobalStateMachine)
+    Result := StateMachineObjToScriptHandle(Race.FGlobalStateMachine)
   else
     Result := 0;
 end;
@@ -1958,7 +2140,7 @@ begin
   begin
     Item := Race.GetObjectItemByBaseName(basename);
     if (Item <> nil) and (Item.GetProperties <> nil) and (Item.GetProperties.FStateMachine <> nil) then
-      Result := PtrInt(Item.GetProperties.FStateMachine.FStateMachine)
+      Result := StateMachineObjToScriptHandle(Item.GetProperties.FStateMachine.FStateMachine)
     else Result := 0;
   end
   else Result := 0;
@@ -1972,7 +2154,7 @@ var
 begin
   StateMachine := DMScript.GetStateMachineByHandle(smhnd);
   if StateMachine <> nil then
-    Result := StateMachine.FOwnerHnd
+    Result := StateMachineObjToScriptHandle(TObject(StateMachine.FOwnerHnd))
   else
     Result := 0;
 end;
@@ -2011,7 +2193,7 @@ var
 begin
   StateMachine := DMScript.GetStateMachineByHandle(smhnd);
   if StateMachine <> nil then
-    Result := PtrInt(StateMachine.GetStates(stateind))
+    Result := StateMachineObjToScriptHandle(StateMachine.GetStates(stateind))
   else
     Result := 0;
 end;
@@ -2023,7 +2205,7 @@ var
   Machine: TXStateMachine;
 begin
   Machine := DMScript.GetStateMachineByHandle(smhnd);
-  if Machine <> nil then Result := PtrInt(Machine.StateByName(statename))
+  if Machine <> nil then Result := StateMachineObjToScriptHandle(Machine.StateByName(statename))
   else Result := 0;
 end;
 { @end $6C4D10 }
@@ -2064,7 +2246,7 @@ begin
   if S <> nil then
   begin
     Machine := DMScript.GetStateMachineByHandle(smhnd);
-    if Machine <> nil then S.ExecuteTag(Machine, TObject(PtrInt(taghandle)));
+    if Machine <> nil then S.ExecuteTag(Machine, StateMachineTagHandleToObj(taghandle));
   end;
 end;
 { @end $6C4D94 }
@@ -2094,7 +2276,7 @@ begin
   if S <> nil then
   begin
     Machine := DMScript.GetStateMachineByHandle(smhnd);
-    if Machine <> nil then S.DirectExecuteTag(Machine, TObject(PtrInt(taghandle)));
+    if Machine <> nil then S.DirectExecuteTag(Machine, StateMachineTagHandleToObj(taghandle));
   end;
 end;
 { @end $6C4E08 }
@@ -2342,7 +2524,7 @@ var
 begin
   State := DMScript.GetStateByHandle(statehnd);
   if State <> nil then
-    Result := PtrInt(State.GetOwner)
+    Result := StateMachineObjToScriptHandle(State.GetOwner)
   else
     Result := 0;
 end;
@@ -2355,7 +2537,7 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
-    Result := PtrInt(GameObject.GetStateMachine)
+    Result := StateMachineObjToScriptHandle(GameObject.GetStateMachine)
   else
     Result := 0;
 end;
@@ -2368,7 +2550,7 @@ var
 begin
   Group := DMScript.GetGroupByHandle(grhnd);
   if Group <> nil then
-    Result := PtrInt(Group.FStateMachine)
+    Result := StateMachineObjToScriptHandle(Group.FStateMachine)
   else
     Result := 0;
 end;
@@ -2381,7 +2563,7 @@ var
 begin
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Player <> nil then
-    Result := PtrInt(Player.FStateMachine)
+    Result := StateMachineObjToScriptHandle(Player.FStateMachine)
   else
     Result := 0;
 end;
@@ -2390,7 +2572,7 @@ end;
 { @routine $6C5344 DScriptGetCurrentStateHandle }
 function DScriptGetCurrentStateHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FCurrentStateMachine.FCurrentState);
+  Result := StateMachineObjToScriptHandle(DMScript.FCurrentStateMachine.FCurrentState);
 end;
 { @end $6C5344 }
 
@@ -2455,7 +2637,7 @@ var
 begin
   StateMachine := DMScript.GetStateMachineByHandle(smhnd);
   if StateMachine <> nil then
-    Result := StateMachine.FTagObjectByStateMachine
+    Result := StateMachineRawTagToScriptHandle(StateMachine.FTagObjectByStateMachine)
   else
     Result := 0;
 end;
@@ -2512,35 +2694,65 @@ end;
 { @routine $6C5554 DScriptGetStreamSizeTypeBase }
 function DScriptGetStreamSizeTypeBase(const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := DMScript.GetStreamSizeTypeBase(TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  {$ELSE}
   Result := DMScript.GetStreamSizeTypeBase(TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}{$ELSE}
+  Result := DMScript.GetStreamSizeTypeBase(TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}
 end;
 { @end $6C5554 }
 
 { @routine $6C5578 DScriptSaveStreamTypeBase }
 procedure DScriptSaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.SaveStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  {$ELSE}
   DMScript.SaveStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}{$ELSE}
+  DMScript.SaveStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}
 end;
 { @end $6C5578 }
 
 { @routine $6C55A0 DScriptLoadStreamTypeBase }
 procedure DScriptLoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.LoadStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  {$ELSE}
   DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}{$ELSE}
+  DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}
 end;
 { @end $6C55A0 }
 
 { @routine $6C55C8 DScriptMergeStreamTypeBase }
 procedure DScriptMergeStreamTypeBase(const fs: Integer; const typdst: Pointer; const addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean; const typsrc: Pointer; const compared: Boolean); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.LoadStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc, compared);
+  {$ELSE}
   DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, TXStateMachine(PtrInt(sm)), useproc, compared);
+  {$ENDIF}{$ELSE}
+  DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, TXStateMachine(PtrInt(sm)), useproc, compared);
+  {$ENDIF}
 end;
 { @end $6C55C8 }
 
 { @routine $6C55F8 DScriptSeekStreamTypeBase }
 procedure DScriptSeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.SeekStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  {$ELSE}
   DMScript.SeekStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}{$ELSE}
+  DMScript.SeekStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), nam, TXStateMachine(PtrInt(sm)), useproc);
+  {$ENDIF}
 end;
 { @end $6C55F8 }
 
@@ -2634,17 +2846,23 @@ end;
 
 { @routine $6C5738 DScriptSaveSerialToParser }
 procedure DScriptSaveSerialToParser(const parserhnd: Integer; clean: Boolean); stdcall;
+var
+  Node: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(parserhnd) <> nil then
-    DMScript.SaveSerialToParser(TOSWParserStruct(PtrInt(parserhnd)), clean);
+  Node := DMScript.GetParserStructByHandle(parserhnd);
+  if Node <> nil then
+    DMScript.SaveSerialToParser(Node, clean);
 end;
 { @end $6C5738 }
 
 { @routine $6C5764 DScriptLoadSerialFromParser }
 procedure DScriptLoadSerialFromParser(const parserhnd: Integer; clean: Boolean); stdcall;
+var
+  Node: TOSWParserStruct;
 begin
-  if DMScript.GetParserStructByHandle(parserhnd) <> nil then
-    DMScript.LoadSerialFromParser(TOSWParserStruct(PtrInt(parserhnd)), clean);
+  Node := DMScript.GetParserStructByHandle(parserhnd);
+  if Node <> nil then
+    DMScript.LoadSerialFromParser(Node, clean);
 end;
 { @end $6C5764 }
 

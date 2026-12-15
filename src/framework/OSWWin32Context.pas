@@ -189,10 +189,24 @@ begin
         HookCallbacks[WriteIndex] := HookCallbacks[Index];
         Inc(WriteIndex);
       end;
+    {$IFDEF FPC}
+    if WriteIndex < HookCount then
+    begin
+      HookCount := WriteIndex;
+      SetLength(HookWindows, HookCount);
+      SetLength(HookCallbacks, HookCount);
+      if HookCount = 0 then
+      begin
+        UnhookWindowsHookEx(WindowHook);
+        WindowHook := 0;
+      end;
+    end;
+    {$ELSE}
     Dec(HookCount);
     SetLength(HookWindows, HookCount);
     SetLength(HookCallbacks, HookCount);
     if HookCount = 0 then UnhookWindowsHookEx(WindowHook);
+    {$ENDIF}
   end;
 end;
 { @end $577CD4 }
@@ -400,6 +414,13 @@ procedure TOSWWin32Context.ChooseAcceleratedFormats(Device: TOSWDeviceContext; M
   // @nested $5781F0 TryFormats
   procedure TryFormats; // @addr $5781F0
   begin
+    {$IFDEF FPC}
+    if not Assigned(wglChoosePixelFormatARB) then
+    begin
+      FormatCount := 0;
+      Exit;
+    end;
+    {$ENDIF}
     if not wglChoosePixelFormatARB(OSWOpenGLTokens.HDC(Device), Pointer(FPixelAttributes),
       Pointer(FFloatPixelAttributes), 32, PGLint(Formats), @FormatCount) then
       FormatCount := 0;
@@ -417,7 +438,11 @@ begin
       AddPixelAttribute(WGL_PIXEL_TYPE_ARB, WGL_TYPE_RGBA_ARB);
       AddPixelAttribute(WGL_FLOAT_COMPONENTS_NV, 1);
     end;
-  end;
+  end
+  {$IFDEF FPC}
+  else
+    AddPixelAttribute(WGL_PIXEL_TYPE_ARB, WGL_TYPE_RGBA_ARB)
+  {$ENDIF};
   if BufferCount > 1 then AddPixelAttribute(WGL_AUX_BUFFERS_ARB, BufferCount - 1);
   AddPixelAttribute(WGL_COLOR_BITS_ARB, FColorBits);
   if FAlphaBits > 0 then AddPixelAttribute(WGL_ALPHA_BITS_ARB, FAlphaBits);
@@ -609,7 +634,11 @@ begin
     iLayerType := PFD_MAIN_PLANE;
   end;
   Format := 0;
-  if not IsMesaGL and not FTemporaryContext and
+  {$IFDEF FPC}
+  if not FTemporaryContext then
+    Format := GetPixelFormat(OutputDC);
+  {$ENDIF}
+  if (Format = 0) and not IsMesaGL and not FTemporaryContext and
     not (ObjectType in [OBJ_METADC, OBJ_MEMDC, OBJ_ENHMETADC]) then
   begin
     UtilityWindow := CreateUtilityWindow;
@@ -622,7 +651,7 @@ begin
         DoActivate;
         try
           ClearGLError;
-          if WGL_ARB_pixel_format then
+          if WGL_ARB_pixel_format {$IFDEF FPC}and Assigned(wglChoosePixelFormatARB){$ENDIF} then
           begin
             ClearPixelAttributes;
             AddPixelAttribute(WGL_DRAW_TO_WINDOW_ARB, 1);
@@ -631,7 +660,8 @@ begin
             ChooseAcceleratedFormats(OutputDC, 32, @Formats[0], FormatCount, 1);
             if Integer(FormatCount) > 0 then
             begin
-              if WGL_ARB_multisample and (FAntiAliasing in [aaDefault, aaNone]) then
+              if WGL_ARB_multisample and (FAntiAliasing in [aaDefault, aaNone])
+                {$IFDEF FPC}and Assigned(wglGetPixelFormatAttribivARB){$ENDIF} then
               begin
                 Attribute := WGL_SAMPLE_BUFFERS_ARB;
                 for Index := 0 to FormatCount - 1 do
@@ -870,7 +900,8 @@ end;
 { @routine $579248 TOSWWin32Context_DoDestroyContext }
 procedure TOSWWin32Context.DoDestroyContext;
 begin
-  if UseWindowDestroyHook then UnTrackWindow(WindowFromDC(FDeviceContext));
+  if UseWindowDestroyHook {$IFDEF FPC}and not FTemporaryContext and (FDeviceContext <> 0){$ENDIF} then
+    UnTrackWindow(WindowFromDC(FDeviceContext));
   if FPbuffer <> 0 then
   begin
     wglReleasePbufferDCARB(FPbuffer, OSWOpenGLTokens.HDC(FDeviceContext));

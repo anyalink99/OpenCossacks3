@@ -903,6 +903,9 @@ type
     procedure DoStructuralChange; // @addr $4D2938
     procedure PrepareOSWContext; // @addr $4D0F68
     procedure ClearBuffers; // @addr $4D1FBC
+    {$IFDEF FPC}
+    procedure ClearAndSwap;
+    {$ENDIF}
     procedure PrepareRenderingMatrices(const View: TRectangle; DPI: Integer; Pick: POSWRect); // @addr $4D200C
   public
     FOnBeforeDraw: TDirectRenderEvent; // @offset $190
@@ -6873,6 +6876,16 @@ begin
         SetupRenderingContext;
         Color := ConvertWinColor(FBackgroundColor, 1);
         glClearColor(Color[0], Color[1], Color[2], Color[3]);
+        {$IFDEF FPC}
+        if not Offscreen then
+        begin
+          if GL_EXT_framebuffer_object and Assigned(glBindFramebufferEXT) then
+            glBindFramebufferEXT($8D40, 0);
+          ClearBuffers;
+          if not (roNoSwapBuffers in FContextOptions) then
+            RenderingContext.SwapBuffers;
+        end;
+        {$ENDIF}
       finally
         RenderingContext.Deactivate;
       end;
@@ -7633,6 +7646,37 @@ begin
 end;
 { @end $4D1FBC }
 
+{$IFDEF FPC}
+procedure TOSWSceneBuffer.ClearAndSwap;
+var
+  Background: TVector;
+begin
+  if not FRendering and Assigned(RenderingContext) and RenderingContext.IsValid and not RenderingContext.GetActive then
+  begin
+    Background := ConvertWinColor(FBackgroundColor, BackgroundAlpha);
+    FRendering := True;
+    try
+      RenderingContext.Activate;
+      try
+        ClearGLError;
+        if GL_EXT_framebuffer_object and Assigned(glBindFramebufferEXT) then
+          glBindFramebufferEXT($8D40, 0);
+        if (Viewport.Right > 0) and (Viewport.Bottom > 0) then
+          glViewport(Viewport.Left, Viewport.Top, Viewport.Right, Viewport.Bottom);
+        glClearColor(Background[0], Background[1], Background[2], Background[3]);
+        ClearBuffers;
+        if not (roNoSwapBuffers in FContextOptions) then
+          RenderingContext.SwapBuffers;
+      finally
+        RenderingContext.Deactivate;
+      end;
+    finally
+      FRendering := False;
+    end;
+  end;
+end;
+{$ENDIF}
+
 { @routine $4D2004 TOSWSceneBuffer_NotifyChange }
 procedure TOSWSceneBuffer.NotifyChange(Sender: TObject);
 begin
@@ -7933,6 +7977,12 @@ begin
           OSWCrossPlatform.QueryPerformanceCounter(FFirstPerformanceCounter);
         PixelsPerInch := 96;
         ClearGLError;
+        {$IFDEF FPC}
+        if GL_EXT_framebuffer_object and Assigned(glBindFramebufferEXT) then
+          glBindFramebufferEXT($8D40, 0);
+        if (Viewport.Right > 0) and (Viewport.Bottom > 0) then
+          glViewport(Viewport.Left, Viewport.Top, Viewport.Right, Viewport.Bottom);
+        {$ENDIF}
         SetupRenderingContext;
         glClearColor(Background[0], Background[1], Background[2], Background[3]);
         ClearBuffers;

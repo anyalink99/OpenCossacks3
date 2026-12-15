@@ -646,7 +646,32 @@ procedure DScriptSetGUIProgressControlPriority(const v: Integer); stdcall; // @a
 
 implementation
 
-uses XTypes, XGameObject, OSWCrossPlatform, OSWVectorTypes, Graphics, Forms, Controls, {$IFDEF LINUX}MouseAndKeyInput{$ELSE}Windows{$ENDIF}, OSWTexture, Clipbrd, OSWUtils, OSWScreen, Types, OSWSerializer, OSWKeyboard, XMMPrimitives, XProgressBar, XPlayer, XGroup, XMaterialLibraryInterface, XMisc, OSWContext, OSWFullScreenViewer, XCursor, OSWGraphicsFormats, OSWApplicationFileIO;
+uses XTypes, XGameObject, OSWCrossPlatform, OSWVectorTypes, Graphics, Forms, Controls, {$IFDEF LINUX}MouseAndKeyInput{$ELSE}Windows{$ENDIF}, OSWTexture, Clipbrd, OSWUtils, OSWScreen, Types, OSWSerializer, OSWKeyboard, XMMPrimitives, XProgressBar, XPlayer, XGroup, XMaterialLibraryInterface, XMisc, OSWContext, OSWFullScreenViewer, XCursor, OSWGraphicsFormats, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function GuiObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterGuiControlTree(Control: TOSWBaseSceneObject);
+var
+  I: Integer;
+begin
+  if Control = nil then Exit;
+  for I := Control.GetCount - 1 downto 0 do
+    UnregisterGuiControlTree(Control.Get(I));
+  ScriptUnregisterObj(Control);
+end;
+{$ENDIF}
+{$ENDIF}
 
 var
   LastSnapshotFileName: AnsiString = ''; // @addr $8FA3B0
@@ -1457,7 +1482,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if Control <> nil then
-    Result := PtrInt(Control.FParent)
+    Result := GuiObjToScriptHandle(Control.FParent)
   else
     Result := 0;
 end;
@@ -1483,7 +1508,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(ahandle);
   if (Control <> nil) and (Cardinal(aindex) < Control.GetCount) then
-    Result := PtrInt(Control.Get(aindex))
+    Result := GuiObjToScriptHandle(Control.Get(aindex))
   else
     Result := 0;
 end;
@@ -1492,7 +1517,7 @@ end;
 { @routine $674250 DScriptAddNewElementTop }
 function DScriptAddNewElementTop(const buttonname: AnsiString; const elementname: AnsiString; tag: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.AddNewElement(buttonname, elementname, tag));
+  Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.AddNewElement(buttonname, elementname, tag));
 end;
 { @end $674250 }
 
@@ -1503,7 +1528,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(parent);
   if Control <> nil then
-    Result := PtrInt(DMScript.FProject.GetGuiBaseControl.AddNewElementParent(buttonname, elementname, tag, Control))
+    Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.AddNewElementParent(buttonname, elementname, tag, Control))
   else
     Result := 0;
 end;
@@ -1520,7 +1545,7 @@ begin
   begin
     Container := TXGuiLayer(Control.AddNewChild(TXGuiLayer));
     Container.FName := elementname;
-    Result := PtrInt(Container);
+    Result := GuiObjToScriptHandle(Container);
   end
   else
     Result := 0;
@@ -1530,7 +1555,7 @@ end;
 { @routine $6742F4 DScriptAddNewElementTopByClassName }
 function DScriptAddNewElementTopByClassName(const elementname: AnsiString; const classname: AnsiString; tag: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.AddNewElementByClassName(elementname, classname, tag));
+  Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.AddNewElementByClassName(elementname, classname, tag));
 end;
 { @end $6742F4 }
 
@@ -1541,7 +1566,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(parent);
   if Control <> nil then
-    Result := PtrInt(DMScript.FProject.GetGuiBaseControl.AddNewElementByClassNameParent(elementname, classname, tag, Control))
+    Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.AddNewElementByClassNameParent(elementname, classname, tag, Control))
   else Result := 0;
 end;
 { @end $674318 }
@@ -1551,11 +1576,12 @@ function DScriptAddNewElementLayer(index: Integer; const buttonname: AnsiString)
 var
   Control: TOSWBaseGuiControl;
 begin
+  Result := 0;
   if DMScript.FProject <> nil then
   begin
     Control := DMScript.GetElementByHandle(index);
     if (Control <> nil) and (Control is TXButton) then
-      DMScript.FProject.GetGuiBaseControl.AddNewElementLayer(TXButton(Control), buttonname);
+      Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.AddNewElementLayer(TXButton(Control), buttonname));
   end;
 end;
 { @end $674358 }
@@ -1567,7 +1593,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(parent);
   if Control <> nil then
-    Result := PtrInt(Control.GetElementByName(elementname))
+    Result := GuiObjToScriptHandle(Control.GetElementByName(elementname))
   else
     Result := 0;
 end;
@@ -1580,7 +1606,7 @@ var
 begin
   Control := DMScript.FProject.GetGuiBaseControl.FBottomLayer.GetElementByName(elementname);
   if Control <> nil then
-    Result := PtrInt(Control)
+    Result := GuiObjToScriptHandle(Control)
   else
     Result := 0;
 end;
@@ -1897,7 +1923,15 @@ begin
     Exit;
   Control := DMScript.GetElementByHandle(index);
   if Control <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    if Control is TOSWBaseSceneObject then
+      UnregisterGuiControlTree(TOSWBaseSceneObject(Control))
+    else
+      ScriptUnregisterObj(Control);
+    {$ENDIF}{$ENDIF}
     Control.Destroy;
+  end;
 end;
 { @end $67495C }
 
@@ -1916,7 +1950,12 @@ begin
     begin
       Child := Control.Get(I);
       if Child is TOSWBaseGuiControl then
+      begin
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        UnregisterGuiControlTree(Child);
+        {$ENDIF}{$ENDIF}
         Child.Destroy;
+      end;
     end;
 end;
 { @end $67498C }
@@ -3354,7 +3393,7 @@ end;
 { @routine $6764D8 DScriptGetGUIProgressBarElementHandle }
 function DScriptGetGUIProgressBarElementHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.RenderTree.FProgressBar);
+  Result := GuiObjToScriptHandle(DMScript.FProject.RenderTree.FProgressBar);
 end;
 { @end $6764D8 }
 
@@ -3867,7 +3906,7 @@ begin
   if (cmdindex >= 0) and (cmdindex < DMScript.FProject.FGameManager.FCommands.Count) then
   begin
     Cmd := DMScript.FProject.FGameManager.FCommands.GetItems(cmdindex);
-    Result := PtrInt(DMScript.FProject.GetGuiBaseControl.FTopLayer.ChildElementByName(Cmd.FButtonName));
+    Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.FTopLayer.ChildElementByName(Cmd.FButtonName));
   end
   else
     Result := 0;
@@ -4383,7 +4422,7 @@ var
   Control: TOSWBaseGuiControl;
 begin
   Control := DMScript.GetElementByHandle(index);
-  if (Control <> nil) and (Control is TXGuiLayer) then Result := PtrInt(TXGuiLayer(Control).GetVScroll)
+  if (Control <> nil) and (Control is TXGuiLayer) then Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetVScroll)
   else Result := 0;
 end;
 { @end $678398 }
@@ -4394,7 +4433,7 @@ var
   Control: TOSWBaseGuiControl;
 begin
   Control := DMScript.GetElementByHandle(index);
-  if (Control <> nil) and (Control is TXGuiLayer) then Result := PtrInt(TXGuiLayer(Control).GetHScroll)
+  if (Control <> nil) and (Control is TXGuiLayer) then Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetHScroll)
   else Result := 0;
 end;
 { @end $6783D0 }
@@ -4496,19 +4535,19 @@ begin
   Control := DMScript.GetElementByHandle(wndindex);
   if (Control <> nil) and (Control is TXGuiLayer) then
     case buttonid of
-      0: Result := PtrInt(TXGuiLayer(Control).GetHScroll.FStartButton);
-      1: Result := PtrInt(TXGuiLayer(Control).GetHScroll.FThumb);
-      2: Result := PtrInt(TXGuiLayer(Control).GetHScroll.FEndButton);
-      3: Result := PtrInt(TXGuiLayer(Control).GetVScroll.FStartButton);
-      4: Result := PtrInt(TXGuiLayer(Control).GetVScroll.FThumb);
-      5: Result := PtrInt(TXGuiLayer(Control).GetVScroll.FEndButton);
+      0: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetHScroll.FStartButton);
+      1: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetHScroll.FThumb);
+      2: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetHScroll.FEndButton);
+      3: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetVScroll.FStartButton);
+      4: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetVScroll.FThumb);
+      5: Result := GuiObjToScriptHandle(TXGuiLayer(Control).GetVScroll.FEndButton);
     else Result := 0;
     end
   else if (Control <> nil) and (Control is TXGuiScroll) then
     case buttonid of
-      0: Result := PtrInt(TXGuiScroll(Control).FStartButton);
-      1: Result := PtrInt(TXGuiScroll(Control).FThumb);
-      2: Result := PtrInt(TXGuiScroll(Control).FEndButton);
+      0: Result := GuiObjToScriptHandle(TXGuiScroll(Control).FStartButton);
+      1: Result := GuiObjToScriptHandle(TXGuiScroll(Control).FThumb);
+      2: Result := GuiObjToScriptHandle(TXGuiScroll(Control).FEndButton);
     else Result := 0;
     end
   else Result := 0;
@@ -4608,7 +4647,7 @@ end;
 { @routine $678828 DScriptGetGUIElementUnderMouse }
 function DScriptGetGUIElementUnderMouse: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.ElementUnderMouse);
+  Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.ElementUnderMouse);
 end;
 { @end $678828 }
 
@@ -4633,7 +4672,7 @@ end;
 { @routine $678894 DScriptGetGUIFocusedElementHandle }
 function DScriptGetGUIFocusedElementHandle: Integer; stdcall;
 begin
-  Result := PtrInt(GetFocusedControl);
+  Result := GuiObjToScriptHandle(GetFocusedControl);
 end;
 { @end $678894 }
 
@@ -5628,7 +5667,7 @@ begin
   if (Control <> nil) and (Control is TXGuiComboBox) then
     Control := TXGuiComboBox(Control).FListBox;
   if (Control <> nil) and (Control is TXGuiListBox) then
-    Result := PtrInt(Control)
+    Result := GuiObjToScriptHandle(Control)
   else
     Result := 0;
 end;
@@ -5643,7 +5682,7 @@ begin
   if (Control <> nil) and (Control is TXGuiListBox) then
     Control := TXGuiListBox(Control).FComboBox;
   if (Control <> nil) and (Control is TXGuiComboBox) then
-    Result := PtrInt(Control)
+    Result := GuiObjToScriptHandle(Control)
   else
     Result := 0;
 end;
@@ -5658,7 +5697,7 @@ begin
   if (Control <> nil) and (Control is TXGuiComboBox) then
     Control := TXGuiComboBox(Control).FListBox;
   if (Control <> nil) and (Control is TXGuiListBox) then
-    Result := PtrInt(TXGuiListBox(Control).FScrollBar)
+    Result := GuiObjToScriptHandle(TXGuiListBox(Control).FScrollBar)
   else Result := 0;
 end;
 { @end $67A2DC }
@@ -5679,7 +5718,7 @@ end;
 { @routine $67A384 DScriptGetGUIComboBoxCurrent }
 function DScriptGetGUIComboBoxCurrent: Integer; stdcall;
 begin
-  Result := PtrInt(ActiveDropDownComboBox);
+  Result := GuiObjToScriptHandle(ActiveDropDownComboBox);
 end;
 { @end $67A384 }
 
@@ -5814,7 +5853,7 @@ begin
   begin
     Page := TXGuiPageControl(Control).AddPage(sname);
     if Page <> nil then Page.Tag := atag;
-    Result := PtrInt(Page);
+    Result := GuiObjToScriptHandle(Page);
   end
   else Result := 0;
 end;
@@ -5838,7 +5877,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and ((Control is TXGuiPageControl)) then
-    Result := PtrInt(TXGuiPageControl(Control).GetActivePage)
+    Result := GuiObjToScriptHandle(TXGuiPageControl(Control).GetActivePage)
   else
     Result := 0;
 end;
@@ -6018,7 +6057,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and ((Control is TXGroupHUDCollection)) then
-    Result := Integer(TXGroupHUDCollection(Control).GetGroupHUDItemByHandle(DMScript.GetGroupByHandle(agroup)))
+    Result := GuiObjToScriptHandle(TXGroupHUDCollection(Control).GetGroupHUDItemByHandle(DMScript.GetGroupByHandle(agroup)))
   else
     Result := 0;
 end;
@@ -6031,7 +6070,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and ((Control is TXGroupHUDCollection)) then
-    Result := Integer(TXGroupHUDCollection(Control).AddGroup(DMScript.GetGroupByHandle(agroup)))
+    Result := GuiObjToScriptHandle(TXGroupHUDCollection(Control).AddGroup(DMScript.GetGroupByHandle(agroup)))
   else
     Result := 0;
 end;
@@ -6079,7 +6118,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and ((Control is TXGroupHUDCollection)) then
-    Result := Integer(TXGroupHUDCollection(Control).GetGameObjectHUDItemByHandle(TXGameObject(PtrInt(agameobject))))
+    Result := GuiObjToScriptHandle(TXGroupHUDCollection(Control).GetGameObjectHUDItemByHandle(DMScript.GetGameObjectByHandle(agameobject)))
   else
     Result := 0;
 end;
@@ -6090,9 +6129,10 @@ function DScriptGUIGroupHUDCollectionAddGameObject(aindex: Integer; agameobject:
 var
   Control: TOSWBaseGuiControl;
 begin
+  Result := 0;
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and (Control is TXGroupHUDCollection) then
-    Result := Integer(TXGroupHUDCollection(Control).AddGameObject(TXGameObject(PtrInt(agameobject))));
+    Result := GuiObjToScriptHandle(TXGroupHUDCollection(Control).AddGameObject(DMScript.GetGameObjectByHandle(agameobject)));
 end;
 { @end $67ADD0 }
 
@@ -6103,7 +6143,7 @@ var
 begin
   Control := DMScript.GetElementByHandle(aindex);
   if (Control <> nil) and (Control is TXGroupHUDCollection) then
-    TXGroupHUDCollection(Control).DeleteGameObject(TXGameObject(PtrInt(agameobject)));
+    TXGroupHUDCollection(Control).DeleteGameObject(DMScript.GetGameObjectByHandle(agameobject));
 end;
 { @end $67AE10 }
 
@@ -6323,7 +6363,13 @@ end;
 { @routine $67B714 DScriptSetGUIPlayerByHandle }
 procedure DScriptSetGUIPlayerByHandle(plhandle: Integer); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  DMScript.FProject.FGameManager.Player := DMScript.GetPlayerByHandle(plhandle);
+  {$ELSE}
   DMScript.FProject.FGameManager.Player := TXPlayer(PtrInt(plhandle));
+  {$ENDIF}{$ELSE}
+  DMScript.FProject.FGameManager.Player := TXPlayer(PtrInt(plhandle));
+  {$ENDIF}
 end;
 { @end $67B714 }
 
@@ -7224,14 +7270,14 @@ end;
 { @routine $67CAF8 DScriptGUITestElementUnderMouse }
 function DScriptGUITestElementUnderMouse: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.TestElementUnderMouse);
+  Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.TestElementUnderMouse);
 end;
 { @end $67CAF8 }
 
 { @routine $67CB0C DScriptGUIUpdateElementUnderMouse }
 function DScriptGUIUpdateElementUnderMouse: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.GetGuiBaseControl.UpdateElementUnderMouse);
+  Result := GuiObjToScriptHandle(DMScript.FProject.GetGuiBaseControl.UpdateElementUnderMouse);
 end;
 { @end $67CB0C }
 
@@ -7965,7 +8011,7 @@ end;
 { @routine $67DC98 DScriptGUIEventSender }
 function DScriptGUIEventSender: Integer; stdcall;
 begin
-  Result := DMScript.FProject.GetGuiBaseControl.FSender;
+  Result := GuiObjToScriptHandle(TObject(DMScript.FProject.GetGuiBaseControl.FSender));
 end;
 { @end $67DC98 }
 

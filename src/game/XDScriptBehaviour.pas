@@ -199,12 +199,50 @@ function GetBaseSceneObjectByHandle(Handle: PtrInt): TOSWBaseSceneObject; // @ad
 
 implementation
 
-uses OSWTexture, XHighlight, XObjectEffect;
+uses OSWTexture, XHighlight, XObjectEffect{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function BehaviourObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+function ResolveBehaviourObjHandle(Handle: PtrInt; ExpectedClass: TClass): TObject;
+begin
+  Result := nil;
+  if (Handle > 0) and (Handle <= High(Int32)) then
+    Result := ScriptHandleToObj(TScriptHandle(Handle), ExpectedClass);
+end;
+
+procedure UnregisterBehaviourCollection(Col: TOSWCollection);
+var
+  I: Integer;
+begin
+  if Col = nil then Exit;
+  for I := Col.FCount - 1 downto 0 do
+    ScriptUnregisterObj(Col.GetItems(I));
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $6D8714 GetSourcePFXEffectByHandle }
 function GetSourcePFXEffectByHandle(Handle: PtrInt): TOSWSourcePFXEffect;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWSourcePFXEffect(ResolveBehaviourObjHandle(Handle, TOSWSourcePFXEffect));
+    {$ELSE}
+    Result := TOSWSourcePFXEffect(Handle);
+    if not (TObject(Result) is TOSWSourcePFXEffect) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWSourcePFXEffect) then
       Result := TOSWSourcePFXEffect(Handle)
@@ -214,6 +252,7 @@ begin
     if not (TObject(Result) is TOSWSourcePFXEffect) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -224,6 +263,13 @@ end;
 function GetFireFXByHandle(Handle: PtrInt): TOSWBFireFX;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWBFireFX(ResolveBehaviourObjHandle(Handle, TOSWBFireFX));
+    {$ELSE}
+    Result := TOSWBFireFX(Handle);
+    if not (TObject(Result) is TOSWBFireFX) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWBFireFX) then
       Result := TOSWBFireFX(Handle)
@@ -233,6 +279,7 @@ begin
     if not (TObject(Result) is TOSWBFireFX) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -243,6 +290,13 @@ end;
 function GetInertiaByHandle(Handle: PtrInt): TOSWBInertia;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWBInertia(ResolveBehaviourObjHandle(Handle, TOSWBInertia));
+    {$ELSE}
+    Result := TOSWBInertia(Handle);
+    if not (TObject(Result) is TOSWBInertia) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWBInertia) then
       Result := TOSWBInertia(Handle)
@@ -252,6 +306,7 @@ begin
     if not (TObject(Result) is TOSWBInertia) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -262,6 +317,13 @@ end;
 function GetBaseBehaviourByHandle(Handle: PtrInt): TOSWBaseBehaviour;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWBaseBehaviour(ResolveBehaviourObjHandle(Handle, TOSWBaseBehaviour));
+    {$ELSE}
+    Result := TOSWBaseBehaviour(Handle);
+    if not (TObject(Result) is TOSWBaseBehaviour) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWBaseBehaviour) then
       Result := TOSWBaseBehaviour(Handle)
@@ -271,6 +333,7 @@ begin
     if not (TObject(Result) is TOSWBaseBehaviour) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -281,6 +344,13 @@ end;
 function GetObjectEffectByHandle(Handle: PtrInt): TOSWObjectEffect;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWObjectEffect(ResolveBehaviourObjHandle(Handle, TOSWObjectEffect));
+    {$ELSE}
+    Result := TOSWObjectEffect(Handle);
+    if not (TObject(Result) is TOSWObjectEffect) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWObjectEffect) then
       Result := TOSWObjectEffect(Handle)
@@ -290,6 +360,7 @@ begin
     if not (TObject(Result) is TOSWObjectEffect) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -300,6 +371,13 @@ end;
 function GetBehaviourByHandle(Handle: PtrInt): TOSWBehaviour;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWBehaviour(ResolveBehaviourObjHandle(Handle, TOSWBehaviour));
+    {$ELSE}
+    Result := TOSWBehaviour(Handle);
+    if not (TObject(Result) is TOSWBehaviour) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWBehaviour) then
       Result := TOSWBehaviour(Handle)
@@ -309,6 +387,7 @@ begin
     if not (TObject(Result) is TOSWBehaviour) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -319,6 +398,13 @@ end;
 function GetParserStructByHandle(Handle: PtrInt): TOSWParserStruct;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWParserStruct(ResolveBehaviourObjHandle(Handle, TOSWParserStruct));
+    {$ELSE}
+    Result := TOSWParserStruct(Handle);
+    if not (TObject(Result) is TOSWParserStruct) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWParserStruct) then
       Result := TOSWParserStruct(Handle)
@@ -328,6 +414,7 @@ begin
     if not (TObject(Result) is TOSWParserStruct) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -338,6 +425,13 @@ end;
 function GetBaseSceneObjectByHandle(Handle: PtrInt): TOSWBaseSceneObject;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWBaseSceneObject(ResolveBehaviourObjHandle(Handle, TOSWBaseSceneObject));
+    {$ELSE}
+    Result := TOSWBaseSceneObject(Handle);
+    if not (TObject(Result) is TOSWBaseSceneObject) then
+      Result := nil;
+    {$ENDIF}{$ELSE}
     {$IFDEF LINUX}
     if IsValidObjectAddr(Handle, TOSWBaseSceneObject) then
       Result := TOSWBaseSceneObject(Handle)
@@ -347,6 +441,7 @@ begin
     if not (TObject(Result) is TOSWBaseSceneObject) then
     {$ENDIF}
       Result := nil;
+    {$ENDIF}
   except
     Result := nil;
   end;
@@ -585,7 +680,12 @@ var
 begin
   Item := GetBaseBehaviourByHandle(behaviour);
   if Item <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(Item);
+    {$ENDIF}{$ENDIF}
     Item.Destroy;
+  end;
 end;
 { @end $6DD66C }
 
@@ -615,7 +715,7 @@ begin
         if usecurrentparser then
         Item.LoadFromStruct(DMScript.FActiveParser);
         Item.Reset;
-        Result := PtrInt(Item);
+        Result := BehaviourObjToScriptHandle(Item);
       end;
     end;
 end;
@@ -665,7 +765,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DD738 }
 
@@ -676,7 +776,12 @@ var
 begin
   Obj := DMScript.GetGameObjectByHandle(gohnd);
   if (Obj <> nil) and Obj.GetBehavioursStored then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterBehaviourCollection(Obj.Behaviours);
+    {$ENDIF}{$ENDIF}
     Obj.Behaviours.Clear;
+  end;
 end;
 { @end $6DD844 }
 
@@ -710,7 +815,7 @@ begin
     begin
       ItemClass := FindOSWCollectionItemClass(classname);
       if (ItemClass <> nil) and TClass(ItemClass).InheritsFrom(TOSWBaseBehaviour) then
-      Result := PtrInt(Obj.Behaviours.GetByClass(ItemClass));
+      Result := BehaviourObjToScriptHandle(Obj.Behaviours.GetByClass(ItemClass));
     end;
 end;
 { @end $6DD8E8 }
@@ -731,7 +836,7 @@ begin
       Found := Obj.Behaviours.GetBehaviour(I)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DD948 }
@@ -750,7 +855,7 @@ begin
       Found := Obj.Behaviours.GetBehaviour(index)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DD9AC }
@@ -794,7 +899,7 @@ begin
         if usecurrentparser then
         Item.LoadFromStruct(DMScript.FActiveParser);
         Item.Reset;
-        Result := PtrInt(Item);
+        Result := BehaviourObjToScriptHandle(Item);
       end;
     end;
 end;
@@ -844,7 +949,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DDAE8 }
 
@@ -855,7 +960,12 @@ var
 begin
   Obj := GetBaseSceneObjectByHandle(objhnd);
   if (Obj <> nil) and Obj.GetBehavioursStored then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterBehaviourCollection(Obj.Behaviours);
+    {$ENDIF}{$ENDIF}
     Obj.Behaviours.Clear;
+  end;
 end;
 { @end $6DDBEC }
 
@@ -895,7 +1005,7 @@ begin
     begin
       ItemClass := FindOSWCollectionItemClass(classname);
       if (ItemClass <> nil) and TClass(ItemClass).InheritsFrom(TOSWBaseBehaviour) then
-      Result := PtrInt(Obj.Behaviours.GetByClass(ItemClass));
+      Result := BehaviourObjToScriptHandle(Obj.Behaviours.GetByClass(ItemClass));
     end;
 end;
 { @end $6DDC94 }
@@ -916,7 +1026,7 @@ begin
       Found := Obj.Behaviours.GetBehaviour(I)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DDCF0 }
@@ -935,7 +1045,7 @@ begin
       Found := Obj.Behaviours.GetBehaviour(index)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DDD50 }
@@ -980,7 +1090,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DDDD4 }
 
@@ -1022,7 +1132,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DDE74 }
 
@@ -1033,7 +1143,12 @@ var
 begin
   Obj := DMScript.GetGameObjectByHandle(gohnd);
   if (Obj <> nil) and Obj.GetEffectsStored then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterBehaviourCollection(Obj.Effects);
+    {$ENDIF}{$ENDIF}
     Obj.Effects.Clear;
+  end;
 end;
 { @end $6DDF5C }
 
@@ -1066,7 +1181,7 @@ begin
     begin
       ItemClass := FindOSWCollectionItemClass(classname);
       if (ItemClass <> nil) and TClass(ItemClass).InheritsFrom(TOSWBaseBehaviour) then
-      Result := PtrInt(Obj.Effects.GetByClass(ItemClass));
+      Result := BehaviourObjToScriptHandle(Obj.Effects.GetByClass(ItemClass));
     end;
 end;
 { @end $6DDFF8 }
@@ -1087,7 +1202,7 @@ begin
       Found := Obj.Effects.GetEffect(I)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DE058 }
@@ -1106,7 +1221,7 @@ begin
       Found := Obj.Effects.GetEffect(index)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DE0BC }
@@ -1151,7 +1266,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DE14C }
 
@@ -1193,7 +1308,7 @@ begin
         end;
       end;
     end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6DE1E4 }
 
@@ -1204,7 +1319,12 @@ var
 begin
   Obj := GetBaseSceneObjectByHandle(objhnd);
   if (Obj <> nil) and Obj.GetEffectsStored then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterBehaviourCollection(Obj.Effects);
+    {$ENDIF}{$ENDIF}
     Obj.Effects.Clear;
+  end;
 end;
 { @end $6DE2C8 }
 
@@ -1220,7 +1340,7 @@ begin
     begin
       ItemClass := FindOSWCollectionItemClass(classname);
       if (ItemClass <> nil) and TClass(ItemClass).InheritsFrom(TOSWBaseBehaviour) then
-      Result := PtrInt(Obj.Effects.GetByClass(ItemClass));
+      Result := BehaviourObjToScriptHandle(Obj.Effects.GetByClass(ItemClass));
     end;
 end;
 { @end $6DE2F8 }
@@ -1241,7 +1361,7 @@ begin
       Found := Obj.Effects.GetEffect(I)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DE354 }
@@ -1260,7 +1380,7 @@ begin
       Found := Obj.Effects.GetEffect(index)
     else
       Found := nil;
-      Result := PtrInt(Found);
+      Result := BehaviourObjToScriptHandle(Found);
     end;
 end;
 { @end $6DE3B4 }
@@ -1346,7 +1466,7 @@ var
 begin
   Item := GetBaseBehaviourByHandle(behaviour);
   if Item <> nil then
-    Result := PtrInt(Item.OwnerBaseSceneObject)
+    Result := BehaviourObjToScriptHandle(Item.OwnerBaseSceneObject)
   else
     Result := 0;
 end;
@@ -1603,7 +1723,13 @@ var
   W: Single;
   ThrowBehaviour: TXThrowBehaviour;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ThrowBehaviour := TXThrowBehaviour(ResolveBehaviourObjHandle(behaviour, TXThrowBehaviour));
+  {$ELSE}
   ThrowBehaviour := TXThrowBehaviour(PtrInt(behaviour));
+  {$ENDIF}{$ELSE}
+  ThrowBehaviour := TXThrowBehaviour(PtrInt(behaviour));
+  {$ENDIF}
   {$IFDEF LINUX}
   if IsValidObject(ThrowBehaviour, TXThrowBehaviour) then
   {$ELSE}
@@ -1624,13 +1750,30 @@ end;
 
 { @routine $6DE920 DScriptSetupThrowBehaviourSpeed }
 procedure DScriptSetupThrowBehaviourSpeed(behaviour: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  ThrowBehaviour: TXThrowBehaviour;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ThrowBehaviour := TXThrowBehaviour(ResolveBehaviourObjHandle(behaviour, TXThrowBehaviour));
+  if ThrowBehaviour <> nil then
+    ThrowBehaviour.SetupSpeedByDirection;
+  {$ELSE}
   {$IFDEF LINUX}
   if IsValidObject(Pointer(PtrInt(behaviour)), TXThrowBehaviour) then
   {$ELSE}
   if behaviour <> 0 then
   {$ENDIF}
     TXThrowBehaviour(PtrInt(behaviour)).SetupSpeedByDirection;
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObject(Pointer(PtrInt(behaviour)), TXThrowBehaviour) then
+  {$ELSE}
+  if behaviour <> 0 then
+  {$ENDIF}
+    TXThrowBehaviour(PtrInt(behaviour)).SetupSpeedByDirection;
+  {$ENDIF}
 end;
 { @end $6DE920 }
 
@@ -1644,7 +1787,7 @@ begin
   if Obj <> nil then
   begin
     Inertia := GetOrCreateInertia(Obj);
-    Result := PtrInt(Inertia);
+    Result := BehaviourObjToScriptHandle(Inertia);
   end
   else Result := 0;
 end;
@@ -1750,7 +1893,12 @@ var
 begin
   PFXItem := DMScript.FProject.Resources.FParticleFX.GetItemsByName(managername);
   if PFXItem <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(PFXItem);
+    {$ENDIF}{$ENDIF}
     PFXItem.Free;
+  end;
 end;
 { @end $6DEBB4 }
 
@@ -2970,7 +3118,7 @@ begin
       end;
     end;
   end;
-  Result := PtrInt(Item);
+  Result := BehaviourObjToScriptHandle(Item);
 end;
 { @end $6E06F0 }
 

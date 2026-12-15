@@ -315,7 +315,64 @@ implementation
 uses {$IFNDEF LINUX}dsDep, {$ENDIF}XMisc, OSWVectorTypes, {$IFNDEF LINUX}XRegDep, {$ENDIF}Forms,
   {$IFDEF LINUX}DynLibs, FileUtil{$ELSE}Windows{$ENDIF}, OSWRegExpr, OSWUtils, dsBase, OSWMisc, Classes, Graphics, XMath, {$IFDEF LINUX}BMP, {$ENDIF}TGA,
   {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWCrossPlatform, Types, XMapCover, XMapGenerator,
-  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream;
+  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function MiscObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+function ResolveMiscRegExpr(Handle: Integer): TRegExpr; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TRegExpr(ScriptHandleToObj(Handle, TRegExpr));
+  {$ELSE}
+  if (Handle <> 0) and (TObject(PtrInt(Handle)) is TRegExpr) then
+    Result := TRegExpr(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObjectAddr(Handle, TRegExpr) then
+    Result := TRegExpr(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ELSE}
+  if (Handle <> 0) and (TObject(PtrInt(Handle)) is TRegExpr) then
+    Result := TRegExpr(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ENDIF}
+  {$ENDIF}
+end;
+
+function ResolveMiscStream(Handle: Integer): TStream; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TStream(ScriptHandleToObj(Handle, TStream));
+  {$ELSE}
+  Result := TStream(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  Result := TStream(PtrInt(Handle));
+  {$ENDIF}
+end;
+
+function ResolveMiscBitmap(Handle: Integer): TBitmap; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TBitmap(ScriptHandleToObj(Handle, TBitmap));
+  {$ELSE}
+  Result := TBitmap(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  Result := TBitmap(PtrInt(Handle));
+  {$ENDIF}
+end;
 
 var
   RandomExtKey: Int64; // @addr $9048D4
@@ -885,7 +942,19 @@ end;
 
 { @routine $60DE5C DScriptGetObjectClassNameByHandle }
 function DScriptGetObjectClassNameByHandle(ahandle: Integer): AnsiString; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Obj := ScriptHandleToObj(ahandle);
+  if Obj <> nil then Result := Obj.ClassName
+  else Result := '';
+  {$ELSE}
+  if (ahandle > 0) and (TObject(PtrInt(ahandle)) <> nil) then Result := TObject(PtrInt(ahandle)).ClassName
+  else Result := '';
+  {$ENDIF}{$ELSE}
   {$IFDEF LINUX}
   try
     if IsValidObjectAddr(ahandle, TObject) then Result := TObject(PtrInt(ahandle)).ClassName
@@ -896,6 +965,7 @@ begin
   {$ELSE}
   if (ahandle > 0) and (TObject(PtrInt(ahandle)) <> nil) then Result := TObject(PtrInt(ahandle)).ClassName
   else Result := '';
+  {$ENDIF}
   {$ENDIF}
 end;
 { @end $60DE5C }
@@ -2230,41 +2300,58 @@ var
 begin
   ExpressionObject := TRegExpr.Create;
   ExpressionObject.Expression := expression;
-  Result := PtrInt(ExpressionObject);
+  Result := MiscObjToScriptHandle(ExpressionObject);
 end;
 { @end $60FB84 }
 
 { @routine $60FBA8 DScriptRegExprFree }
 procedure DScriptRegExprFree(const reghnd: Integer); stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then
-    TRegExpr(PtrInt(reghnd)).Free;
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(Expr);
+    {$ENDIF}{$ENDIF}
+    Expr.Free;
+  end;
 end;
 { @end $60FBA8 }
 
 { @routine $60FBD0 DScriptRegExprExpression }
 procedure DScriptRegExprExpression(const reghnd: Integer; const expression: AnsiString); stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then
-    TRegExpr(PtrInt(reghnd)).Expression := expression;
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then
+    Expr.Expression := expression;
 end;
 { @end $60FBD0 }
 
 { @routine $60FBFC DScriptRegExprExec }
 function DScriptRegExprExec(const reghnd: Integer; const input: AnsiString): Boolean; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).Exec(input)
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.Exec(input)
   else Result := False;
 end;
 { @end $60FBFC }
 
 { @routine $60FC2C DScriptRegExprExecPos }
 function DScriptRegExprExecPos(const reghnd: Integer; const input: AnsiString; offset: Integer): Boolean; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then
   begin
-    TRegExpr(PtrInt(reghnd)).InputString := input;
-    Result := TRegExpr(PtrInt(reghnd)).ExecPos(offset);
+    Expr.InputString := input;
+    Result := Expr.ExecPos(offset);
   end
   else Result := False;
 end;
@@ -2272,40 +2359,55 @@ end;
 
 { @routine $60FC6C DScriptRegExprExecNext }
 function DScriptRegExprExecNext(const reghnd: Integer): Boolean; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).ExecNext
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.ExecNext
   else Result := False;
 end;
 { @end $60FC6C }
 
 { @routine $60FC98 DScriptRegExprMatchCount }
 function DScriptRegExprMatchCount(const reghnd: Integer): Integer; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).SubExprMatchCount
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.SubExprMatchCount
   else Result := 0;
 end;
 { @end $60FC98 }
 
 { @routine $60FCC4 DScriptRegExprMatchPos }
 function DScriptRegExprMatchPos(const reghnd, idx: Integer): Integer; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).MatchPos[idx]
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.MatchPos[idx]
   else Result := 0;
 end;
 { @end $60FCC4 }
 
 { @routine $60FCF4 DScriptRegExprMatchLen }
 function DScriptRegExprMatchLen(const reghnd, idx: Integer): Integer; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).MatchLen[idx]
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.MatchLen[idx]
   else Result := 0;
 end;
 { @end $60FCF4 }
 
 { @routine $60FD24 DScriptRegExprMatch }
 function DScriptRegExprMatch(const reghnd, idx: Integer): AnsiString; stdcall;
+var
+  Expr: TRegExpr;
 begin
-  if {$IFDEF LINUX}IsValidObjectAddr(reghnd, TRegExpr){$ELSE}(reghnd <> 0) and (TObject(PtrInt(reghnd)) is TRegExpr){$ENDIF} then Result := TRegExpr(PtrInt(reghnd)).Match[idx]
+  Expr := ResolveMiscRegExpr(reghnd);
+  if Expr <> nil then Result := Expr.Match[idx]
   else Result := '';
 end;
 { @end $60FD24 }
@@ -2348,7 +2450,7 @@ end;
 function DScriptOpenFileRead(const filename: AnsiString): Integer; stdcall;
 begin
   if FileStreamExists(filename) then
-    Result := PtrInt(CreateFileStream(filename, 32, False))
+    Result := MiscObjToScriptHandle(CreateFileStream(filename, 32, False))
   else
     Result := 0;
 end;
@@ -2357,16 +2459,24 @@ end;
 { @routine $60FE0C DScriptOpenFileWrite }
 function DScriptOpenFileWrite(const filename: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(CreateFileStream(filename, fmCreate, False));
+  Result := MiscObjToScriptHandle(CreateFileStream(filename, fmCreate, False));
 end;
 { @end $60FE0C }
 
 { @routine $60FE24 DScriptCloseFile }
 procedure DScriptCloseFile(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Free;
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      ScriptUnregisterObj(Stream);
+      {$ENDIF}{$ENDIF}
+      Stream.Free;
+    end;
   except
   end;
 end;
@@ -2374,11 +2484,14 @@ end;
 
 { @routine $60FE60 DScriptSizeFile }
 function DScriptSizeFile(const fs: Integer): Integer; stdcall;
+var
+  Stream: TStream;
 begin
   Result := 0;
   try
-    if fs <> 0 then
-      Result := TStream(PtrInt(fs)).Size;
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Result := Stream.Size;
   except
   end;
 end;
@@ -2386,10 +2499,13 @@ end;
 
 { @routine $60FEAC DScriptWriteInteger }
 procedure DScriptWriteInteger(const fs: Integer; const val: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Write(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Write(val, SizeOf(val));
   except
   end;
 end;
@@ -2397,10 +2513,13 @@ end;
 
 { @routine $60FEF0 DScriptWriteFloat }
 procedure DScriptWriteFloat(const fs: Integer; const val: Single); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Write(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Write(val, SizeOf(val));
   except
   end;
 end;
@@ -2408,10 +2527,13 @@ end;
 
 { @routine $60FF34 DScriptWriteBoolean }
 procedure DScriptWriteBoolean(const fs: Integer; const val: Boolean); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Write(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Write(val, SizeOf(val));
   except
   end;
 end;
@@ -2419,10 +2541,13 @@ end;
 
 { @routine $60FF78 DScriptWriteString }
 procedure DScriptWriteString(const fs: Integer; const val: AnsiString); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      SaveStrStream(TStream(PtrInt(fs)), val);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      SaveStrStream(Stream, val);
   except
   end;
 end;
@@ -2430,10 +2555,13 @@ end;
 
 { @routine $60FFB8 DScriptWriteByte }
 procedure DScriptWriteByte(const fs: Integer; const val: Byte); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Write(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Write(val, SizeOf(val));
   except
   end;
 end;
@@ -2441,10 +2569,13 @@ end;
 
 { @routine $60FFFC DScriptWriteBuffer }
 procedure DScriptWriteBuffer(const fs: Integer; const val: Pointer; const size: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Write(val^, size);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Write(val^, size);
   except
   end;
 end;
@@ -2452,10 +2583,13 @@ end;
 
 { @routine $610040 DScriptReadInteger }
 procedure DScriptReadInteger(const fs: Integer; var val: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Read(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Read(val, SizeOf(val));
   except
   end;
 end;
@@ -2463,10 +2597,13 @@ end;
 
 { @routine $610084 DScriptReadFloat }
 procedure DScriptReadFloat(const fs: Integer; var val: Single); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Read(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Read(val, SizeOf(val));
   except
   end;
 end;
@@ -2474,10 +2611,13 @@ end;
 
 { @routine $6100C8 DScriptReadBoolean }
 procedure DScriptReadBoolean(const fs: Integer; var val: Boolean); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Read(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Read(val, SizeOf(val));
   except
   end;
 end;
@@ -2485,10 +2625,13 @@ end;
 
 { @routine $61010C DScriptReadString }
 procedure DScriptReadString(const fs: Integer; var val: AnsiString); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      val := LoadStrStream(TStream(PtrInt(fs)));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      val := LoadStrStream(Stream);
   except
   end;
 end;
@@ -2496,10 +2639,13 @@ end;
 
 { @routine $610188 DScriptReadByte }
 procedure DScriptReadByte(const fs: Integer; var val: Byte); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Read(val, SizeOf(val));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Read(val, SizeOf(val));
   except
   end;
 end;
@@ -2507,10 +2653,13 @@ end;
 
 { @routine $6101CC DScriptReadBuffer }
 procedure DScriptReadBuffer(const fs: Integer; var val: Pointer; const size: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Read(val^, size);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Read(val^, size);
   except
   end;
 end;
@@ -2518,10 +2667,13 @@ end;
 
 { @routine $610210 DScriptSeekInteger }
 procedure DScriptSeekInteger(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Seek(Int64(SizeOf(Integer)), soCurrent);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Seek(Int64(SizeOf(Integer)), soCurrent);
   except
   end;
 end;
@@ -2529,10 +2681,13 @@ end;
 
 { @routine $610254 DScriptSeekFloat }
 procedure DScriptSeekFloat(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Seek(Int64(SizeOf(Single)), soCurrent);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Seek(Int64(SizeOf(Single)), soCurrent);
   except
   end;
 end;
@@ -2540,10 +2695,13 @@ end;
 
 { @routine $610298 DScriptSeekBoolean }
 procedure DScriptSeekBoolean(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Seek(Int64(SizeOf(Boolean)), soCurrent);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Seek(Int64(SizeOf(Boolean)), soCurrent);
   except
   end;
 end;
@@ -2551,10 +2709,13 @@ end;
 
 { @routine $6102DC DScriptSeekString }
 procedure DScriptSeekString(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      SeekStrStream(TStream(PtrInt(fs)));
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      SeekStrStream(Stream);
   except
   end;
 end;
@@ -2562,10 +2723,13 @@ end;
 
 { @routine $610318 DScriptSeekByte }
 procedure DScriptSeekByte(const fs: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Seek(Int64(SizeOf(Byte)), soCurrent);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Seek(Int64(SizeOf(Byte)), soCurrent);
   except
   end;
 end;
@@ -2573,10 +2737,13 @@ end;
 
 { @routine $61035C DScriptSeekBuffer }
 procedure DScriptSeekBuffer(const fs, size: Integer); stdcall;
+var
+  Stream: TStream;
 begin
   try
-    if fs <> 0 then
-      TStream(PtrInt(fs)).Seek(Int64(size), soCurrent);
+    Stream := ResolveMiscStream(fs);
+    if Stream <> nil then
+      Stream.Seek(Int64(size), soCurrent);
   except
   end;
 end;
@@ -2585,23 +2752,31 @@ end;
 { @routine $6103A4 DScriptCreateBitmap }
 function DScriptCreateBitmap: Integer; stdcall;
 begin
-  Result := PtrInt({$IFDEF LINUX}TBMPImage{$ELSE}TBitmap{$ENDIF}.Create);
+  Result := MiscObjToScriptHandle({$IFDEF LINUX}TBMPImage{$ELSE}TBitmap{$ENDIF}.Create);
 end;
 { @end $6103A4 }
 
 { @routine $6103B4 DScriptCreateBitmapTGA }
 function DScriptCreateBitmapTGA: Integer; stdcall;
 begin
-  Result := PtrInt(TTGAImage.Create);
+  Result := MiscObjToScriptHandle(TTGAImage.Create);
 end;
 { @end $6103B4 }
 
 { @routine $6103C4 DScriptFreeBitmap }
 procedure DScriptFreeBitmap(const bitmap: Integer); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
-      TBitmap(PtrInt(bitmap)).Free;
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      ScriptUnregisterObj(Bmp);
+      {$ENDIF}{$ENDIF}
+      Bmp.Free;
+    end;
   except
   end;
 end;
@@ -2609,10 +2784,13 @@ end;
 
 { @routine $610400 DScriptLoadBitmap }
 procedure DScriptLoadBitmap(const bitmap: Integer; const filename: AnsiString); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
-      TBitmap(PtrInt(bitmap)).LoadFromFile(filename);
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
+      Bmp.LoadFromFile(filename);
   except
   end;
 end;
@@ -2620,10 +2798,13 @@ end;
 
 { @routine $610440 DScriptSaveBitmap }
 procedure DScriptSaveBitmap(const bitmap: Integer; const filename: AnsiString); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
-      TBitmap(PtrInt(bitmap)).SaveToFile(filename);
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
+      Bmp.SaveToFile(filename);
   except
   end;
 end;
@@ -2631,12 +2812,15 @@ end;
 
 { @routine $610480 DScriptSetBitmapSize }
 procedure DScriptSetBitmapSize(const bitmap, AWidth, AHeight: Integer); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
     begin
-      TBitmap(PtrInt(bitmap)).Width := AWidth;
-      TBitmap(PtrInt(bitmap)).Height := AHeight;
+      Bmp.Width := AWidth;
+      Bmp.Height := AHeight;
     end;
   except
   end;
@@ -2645,12 +2829,15 @@ end;
 
 { @routine $6104CC DScriptGetBitmapSize }
 procedure DScriptGetBitmapSize(const bitmap: Integer; var AWidth, AHeight: Integer); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
     begin
-      AWidth := TBitmap(PtrInt(bitmap)).Width;
-      AHeight := TBitmap(PtrInt(bitmap)).Height;
+      AWidth := Bmp.Width;
+      AHeight := Bmp.Height;
     end;
   except
   end;
@@ -2659,17 +2846,20 @@ end;
 
 { @routine $61051C DScriptSetBitmapFormat }
 procedure DScriptSetBitmapFormat(const bitmap, numbit: Integer); stdcall;
+var
+  Bmp: TBitmap;
 begin
   try
-    if bitmap <> 0 then
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then
       case numbit of
-        1: TBitmap(PtrInt(bitmap)).PixelFormat := pf1bit;
-        4: TBitmap(PtrInt(bitmap)).PixelFormat := pf4bit;
-        8: TBitmap(PtrInt(bitmap)).PixelFormat := pf8bit;
-        15: TBitmap(PtrInt(bitmap)).PixelFormat := pf15bit;
-        16: TBitmap(PtrInt(bitmap)).PixelFormat := pf16bit;
-        24: TBitmap(PtrInt(bitmap)).PixelFormat := pf24bit;
-        32: TBitmap(PtrInt(bitmap)).PixelFormat := pf32bit;
+        1: Bmp.PixelFormat := pf1bit;
+        4: Bmp.PixelFormat := pf4bit;
+        8: Bmp.PixelFormat := pf8bit;
+        15: Bmp.PixelFormat := pf15bit;
+        16: Bmp.PixelFormat := pf16bit;
+        24: Bmp.PixelFormat := pf24bit;
+        32: Bmp.PixelFormat := pf32bit;
       end;
   except
   end;
@@ -2678,9 +2868,15 @@ end;
 
 { @routine $6105F0 DScriptGetBitmapFormat }
 function DScriptGetBitmapFormat(const bitmap: Integer): Integer; stdcall;
+var
+  Bmp: TBitmap;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := 0;
+  {$ENDIF}{$ENDIF}
   try
-    if bitmap <> 0 then Result := PixelFormatToColorBits(TBitmap(PtrInt(bitmap)).PixelFormat);
+    Bmp := ResolveMiscBitmap(bitmap);
+    if Bmp <> nil then Result := PixelFormatToColorBits(Bmp.PixelFormat);
   except
   end;
 end;
@@ -2689,19 +2885,21 @@ end;
 { @routine $61063C DScriptSetBitmapPixel }
 procedure DScriptSetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: Single); stdcall;
 var
+  Bmp: TBitmap;
   Row: PByteArray;
 begin
   try
-    if (bitmap <> 0) and (x >= 0) and (x < TBitmap(PtrInt(bitmap)).Width) and
-      (y >= 0) and (y < TBitmap(PtrInt(bitmap)).Height) then
+    Bmp := ResolveMiscBitmap(bitmap);
+    if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
+      (y >= 0) and (y < Bmp.Height) then
     begin
       {$IFDEF LINUX}
-      Row := PByteArray(TBitmap(PtrInt(bitmap)).RawImage.GetLineStart(y));
+      Row := PByteArray(Bmp.RawImage.GetLineStart(y));
       {$ENDIF}
-      if TBitmap(PtrInt(bitmap)).PixelFormat = pf32bit then
+      if Bmp.PixelFormat = pf32bit then
       begin
         {$IFNDEF LINUX}
-        Row := TBitmap(PtrInt(bitmap)).ScanLine[y];
+        Row := Bmp.ScanLine[y];
         {$ENDIF}
         Row^[4 * x] := OSWGeometry.Round(b * 255);
         Row^[4 * x + 1] := OSWGeometry.Round(g * 255);
@@ -2716,7 +2914,7 @@ begin
         Row^[3 * x + 2] := OSWGeometry.Round(r * 255);
       end;
       {$ELSE}
-        TBitmap(PtrInt(bitmap)).Canvas.Pixels[x, y] := OSWCrossPlatform.RGB(r, g, b);
+        Bmp.Canvas.Pixels[x, y] := OSWCrossPlatform.RGB(r, g, b);
       {$ENDIF}
     end;
   except
@@ -2727,20 +2925,22 @@ end;
 { @routine $610750 DScriptGetBitmapPixel }
 procedure DScriptGetBitmapPixel(const bitmap, x, y: Integer; var r, g, b, a: Single); stdcall;
 var
+  Bmp: TBitmap;
   Row: PByteArray;
   {$IFNDEF LINUX}Color: Cardinal;{$ENDIF}
 begin
   try
-    if (bitmap <> 0) and (x >= 0) and (x < TBitmap(PtrInt(bitmap)).Width) and
-      (y >= 0) and (y < TBitmap(PtrInt(bitmap)).Height) then
+    Bmp := ResolveMiscBitmap(bitmap);
+    if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
+      (y >= 0) and (y < Bmp.Height) then
     begin
       {$IFDEF LINUX}
-      Row := PByteArray(TBitmap(PtrInt(bitmap)).RawImage.GetLineStart(y));
+      Row := PByteArray(Bmp.RawImage.GetLineStart(y));
       {$ENDIF}
-      if TBitmap(PtrInt(bitmap)).PixelFormat = pf32bit then
+      if Bmp.PixelFormat = pf32bit then
       begin
         {$IFNDEF LINUX}
-        Row := TBitmap(PtrInt(bitmap)).ScanLine[y];
+        Row := Bmp.ScanLine[y];
         {$ENDIF}
         b := Row^[4 * x] / 255;
         g := Row^[4 * x + 1] / 255;
@@ -2755,7 +2955,7 @@ begin
         r := Row^[3 * x + 2] * (1 / 255);
         a := 0;
         {$ELSE}
-        Color := Graphics.ColorToRGB(TBitmap(PtrInt(bitmap)).Canvas.Pixels[x, y]);
+        Color := Graphics.ColorToRGB(Bmp.Canvas.Pixels[x, y]);
         r := OSWCrossPlatform.GetRValue(Color) / 255;
         g := OSWCrossPlatform.GetGValue(Color) / 255;
         b := OSWCrossPlatform.GetBValue(Color) / 255;
@@ -2810,7 +3010,14 @@ begin
   try
     CoInitialize(nil);
     try
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      Root := DMScript.GetParserStructByHandle(parser);
+      if Root = nil then Exit;
+      {$ELSE}
       Root := TOSWParserStruct(PtrInt(parser));
+      {$ENDIF}{$ELSE}
+      Root := TOSWParserStruct(PtrInt(parser));
+      {$ENDIF}
       Locator := CreateOleObject('WbemScripting.SWbemLocator');
       Services := Locator.ConnectServer('localhost', 'root\CIMV2', '', '');
       Controllers := Services.ExecQuery(
@@ -2981,15 +3188,28 @@ var
   Snapshot: THandle;
   Entry: TProcessEntry32;
   Node: TOSWParserStruct;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Root: TOSWParserStruct;
+  {$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Root := DMScript.GetParserStructByHandle(parser);
+    if Root = nil then Exit;
+    {$ENDIF}{$ENDIF}
     Snapshot := CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
     if Snapshot = 0 then Exit;
     try
       Entry.dwSize := SizeOf(Entry);
       if not Process32First(Snapshot, Entry) then Exit;
       repeat
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        Node := Root.AddChild('*');
+        {$ELSE}
         Node := TOSWParserStruct(PtrInt(parser)).AddChild('*');
+        {$ENDIF}{$ELSE}
+        Node := TOSWParserStruct(PtrInt(parser)).AddChild('*');
+        {$ENDIF}
         Node.Value := Format('%s %d', [PChar(@Entry.szExeFile), Entry.cntUsage]);
       until not Process32Next(Snapshot, Entry);
     finally
@@ -3078,7 +3298,13 @@ end;
 function DScriptLoadLibrary(const libname: AnsiString): Integer; stdcall;
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptPtrToHandle(Pointer({$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.LoadLibrary(PChar(libname))));
+    {$ELSE}
     Result := PtrInt({$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.LoadLibrary(PChar(libname)));
+    {$ENDIF}{$ELSE}
+    Result := PtrInt({$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.LoadLibrary(PChar(libname)));
+    {$ENDIF}
   except
     Result := 0;
   end;
@@ -3087,9 +3313,24 @@ end;
 
 { @routine $61179C DScriptFreeLibrary }
 function DScriptFreeLibrary(handle: Integer): Boolean; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  LibPtr: Pointer;
+{$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    LibPtr := ScriptHandleToPtr(handle);
+    if LibPtr <> nil then
+    begin
+      ScriptUnregisterHandle(handle);
+      {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.FreeLibrary(THandle(PtrUInt(LibPtr)));
+    end;
+    {$ELSE}
     if handle <> 0 then {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.FreeLibrary(THandle(PtrUInt(handle)));
+    {$ENDIF}{$ELSE}
+    if handle <> 0 then {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.FreeLibrary(THandle(PtrUInt(handle)));
+    {$ENDIF}
     Result := True;
   except
     Result := False;
@@ -3099,13 +3340,32 @@ end;
 
 { @routine $6117E0 DScriptGetProcAddress }
 function DScriptGetProcAddress(handle: Integer; const funcname: AnsiString; var addr: Pointer): Boolean; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  LibPtr: Pointer;
+{$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    LibPtr := ScriptHandleToPtr(handle);
+    if LibPtr <> nil then
+    begin
+      addr := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(LibPtr)), PChar(funcname));
+      Result := True;
+    end
+    {$ELSE}
     if handle <> 0 then
     begin
       addr := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(handle)), PChar(funcname));
       Result := True;
     end
+    {$ENDIF}{$ELSE}
+    if handle <> 0 then
+    begin
+      addr := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(handle)), PChar(funcname));
+      Result := True;
+    end
+    {$ENDIF}
     else
     begin
       addr := nil;
@@ -3122,11 +3382,25 @@ end;
 function DScriptAddProcAddress(handle: Integer; const funcname, funcargsdesc: AnsiString): Boolean; stdcall;
 var
   Address: Pointer;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  LibPtr: Pointer;
+  {$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    LibPtr := ScriptHandleToPtr(handle);
+    if LibPtr <> nil then
+    begin
+      Address := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(LibPtr)), PChar(funcname));
+    {$ELSE}
     if handle <> 0 then
     begin
       Address := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(handle)), PChar(funcname));
+    {$ENDIF}{$ELSE}
+    if handle <> 0 then
+    begin
+      Address := {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF}.GetProcAddress(THandle(PtrUInt(handle)), PChar(funcname));
+    {$ENDIF}
       if Assigned(Address) then
       begin
         if not DScriptIsFunctionExists(funcargsdesc) then

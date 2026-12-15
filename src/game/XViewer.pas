@@ -915,6 +915,8 @@ begin
   FWindow.Visible := False;
 {$IFDEF FPC}
   FWindow.DoubleBuffered := False;
+  FWindow.FBuffer.SetBackgroundColor(0);
+  FFullScreenViewer.FBuffer.SetBackgroundColor(0);
 {$ENDIF}
   FMemoryViewer := TOSWMemoryViewer.Create(Self);
   FMode := vmNone;

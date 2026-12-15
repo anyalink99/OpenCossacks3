@@ -1167,13 +1167,6 @@ type
     HostId: Integer;
   end;
 
-  TVMCrossCacheItem = record
-    ArgCount: Integer;
-    StrMask: LongWord;
-    HasRet: Boolean;
-    HostId: Integer;
-  end;
-
   TVMLabelMapItem = record
     Sym: TDSLabel;
     LabelId: Integer;
@@ -1216,7 +1209,13 @@ begin
   begin
     case Arg.ValueType.TypeKind of
       dstcInteger:
-        if Arg.ValueType.Signed then Result := hpkVarInt32 else Result := hpkVarUInt32;
+        case Arg.ValueType.GetSize of
+          1: Result := hpkVarUInt8;
+          2: if Arg.ValueType.Signed then Result := hpkVarInt16 else Result := hpkVarUInt16;
+          4: if Arg.ValueType.Signed then Result := hpkVarInt32 else Result := hpkVarUInt32;
+        else
+          Result := hpkVarInt64;
+        end;
       dstcBoolean: Result := hpkVarBoolean;
       dstcFloat:   Result := hpkVarSingle;
       dstcPointer: Result := hpkVarPointer;
@@ -1249,7 +1248,13 @@ begin
   end;
   case RetType.TypeKind of
     dstcInteger:
-      if RetType.Signed then Result := frkInt32 else Result := frkUInt32;
+      case RetType.GetSize of
+        1: Result := frkUInt8;
+        2: if RetType.Signed then Result := frkInt16 else Result := frkUInt16;
+        4: if RetType.Signed then Result := frkInt32 else Result := frkUInt32;
+      else
+        Result := frkInt64;
+      end;
     dstcBoolean: Result := frkBoolean;
     dstcFloat:   Result := frkSingle;
     dstcPointer: Result := frkPtrInt;
@@ -1290,8 +1295,6 @@ var
   Module: TXScriptModule;
   HostCache: array of TVMHostCacheItem;
   HostCacheCount: Integer;
-  CrossCache: array of TVMCrossCacheItem;
-  CrossCacheCount: Integer;
   ZeroMemHostId: Integer;
   RangeErrHostId: Integer;
   AllocBufHostId: Integer;
@@ -1519,67 +1522,6 @@ var
     Inc(HostCacheCount);
   end;
 
-  function GetOrRegisterCrossCall(ArgCount: Integer; StrMask: LongWord; HasRet: Boolean): Integer;
-  var
-    K, NewCap: Integer;
-    Tramp: Pointer;
-    ParamKinds: array of TXScriptHostParamKind;
-    RetKind: TFFIReturnKind;
-  begin
-    Result := -1;
-    if (ArgCount < 0) or (ArgCount > cScriptCrossModuleMaxArgs) then
-      Exit;
-    for K := 0 to CrossCacheCount - 1 do
-      if (CrossCache[K].ArgCount = ArgCount) and
-         (CrossCache[K].StrMask = StrMask) and
-         (CrossCache[K].HasRet = HasRet) then
-      begin
-        Result := CrossCache[K].HostId;
-        Exit;
-      end;
-
-    Tramp := GetCrossModuleCallTrampoline(ArgCount);
-    if Tramp = nil then
-      Exit;
-
-    SetLength(ParamKinds, ArgCount + 2);
-    for K := 0 to ArgCount - 1 do
-    begin
-      if (K < 32) and ((StrMask and (LongWord(1) shl K)) <> 0) then
-        ParamKinds[K] := hpkAnsiString
-      else
-        ParamKinds[K] := hpkInt64;
-    end;
-    ParamKinds[ArgCount] := hpkPointer;
-    ParamKinds[ArgCount + 1] := hpkUInt32;
-
-    if HasRet then
-      RetKind := frkInt64
-    else
-      RetKind := frkVoid;
-
-    Result := Builder.RegisterHostFunc(
-      '__CrossModuleCall_' + IntToStr(ArgCount),
-      Tramp,
-      ParamKinds,
-      RetKind,
-      False
-    );
-
-    if CrossCacheCount >= Length(CrossCache) then
-    begin
-      NewCap := Length(CrossCache) * 2;
-      if NewCap < 16 then
-        NewCap := 16;
-      SetLength(CrossCache, NewCap);
-    end;
-    CrossCache[CrossCacheCount].ArgCount := ArgCount;
-    CrossCache[CrossCacheCount].StrMask := StrMask;
-    CrossCache[CrossCacheCount].HasRet := HasRet;
-    CrossCache[CrossCacheCount].HostId := Result;
-    Inc(CrossCacheCount);
-  end;
-
   function ResolveLocalBinding(CurLIdx: Integer; V: TDSVariable;
     out OwnerLIdx: Integer; out BindingIdx: Integer; out DepthDiff: Byte): Boolean;
   var
@@ -1654,6 +1596,17 @@ var
     Bind := Layouts[OwnerLIdx].Locals[BIdx];
     if dsoReference in V.Flags then
     begin
+      { TDSVariable.CreateInitialize adds +1 to Indirection for dsoReference.
+        EmitLoadLocal(Bind.Slot) already dereferences the slot (level 1),
+        so only (V.Indirection - 1) additional pointer dereferences are needed. }
+      Builder.EmitLoadLocal(Bind.Slot, DepthDiff);
+      for K := 2 to V.Indirection do
+        Builder.EmitLoadInd(indPointer);
+    end
+    else if (dsoArgument in V.Flags) and (V.ValueType <> nil) and
+            (IsClassType(V.ValueType) or IsArrayType(V.ValueType)) then
+    begin
+      { By-value class/array parameters receive a pointer in their parameter slot }
       Builder.EmitLoadLocal(Bind.Slot, DepthDiff);
       for K := 1 to V.Indirection do
         Builder.EmitLoadInd(indPointer);
@@ -1705,7 +1658,11 @@ var
           dstcBoolean: Builder.EmitPushInt32(Ord(C.BooleanValue));
           dstcString:  Builder.EmitPushStr(C.TextValue);
           dstcPointer: Builder.EmitPushPtr(Pointer(C.GetAsImmidiate));
-          dstcInteger: Builder.EmitPushInt32(C.IntegerValue);
+          dstcInteger:
+            if C.ValueType.Signed then
+              Builder.EmitPushInt32(C.IntegerValue)
+            else
+              Builder.EmitPushInt64(Int64(LongWord(C.IntegerValue)));
         else
           Builder.EmitPushInt64(Int64(C.GetAsImmidiate));
         end;
@@ -1830,13 +1787,41 @@ var
       Builder.EmitPushPtr(nil);
   end;
 
+  procedure EmitNarrowForType(AType: TDSTypeBase);
+  begin
+    if AType = nil then
+      Exit;
+    case AType.TypeKind of
+      dstcInteger:
+        if AType.GetSize <= 4 then
+          Builder.EmitCastInt(VMTypeToIndKind(AType));
+      dstcBoolean:
+        Builder.EmitCastInt(indBoolean);
+    else
+      ;
+    end;
+  end;
+
+  procedure EmitUnsignedMaskForType(AType: TDSTypeBase);
+  begin
+    if (AType = nil) or (AType.TypeKind <> dstcInteger) then
+      Exit;
+    case AType.GetSize of
+      1: Builder.EmitCastInt(indInt8);
+      2: Builder.EmitCastInt(indUInt16);
+      4: Builder.EmitCastInt(indUInt32);
+    else
+      ;
+    end;
+  end;
+
   procedure LowerProgram(LIdx: Integer);
   var
     Prog: TDSProgram;
     IR: TDSVMLinkerProg;
     LabelMap: array of TVMLabelMapItem;
     LabelMapCount: Integer;
-    CmdIdx, CalleeLIdx, HostId, K, ArgCnt, TotalArgs: Integer;
+    CmdIdx, CalleeLIdx, HostId, K, TotalArgs: Integer;
     Cmd: TDSVMCommand;
     DestVar: TDSVariable;
     SrcData, LeftData, RightData: TDSBaseDataObject;
@@ -1844,13 +1829,11 @@ var
     TargetLbl: TDSLabel;
     LblId: Integer;
     CmpOp: TXScriptCmpOp;
-    UseFloat, UseUnsigned: Boolean;
+    UseFloat, UseUnsigned, HasScalarRet: Boolean;
     DisplayDiff: Byte;
     LevelDelta: Integer;
     OwnerLIdx, BIdx: Integer;
     DepthDiff: Byte;
-    StrMask: LongWord;
-    ArgSym: TDSVariable;
     LastWasExit: Boolean;
     LastMarkedLabelPC: Integer;
 
@@ -1978,6 +1961,12 @@ var
               begin
                 Builder.EmitClearSlot(Layouts[OwnerLIdx].Locals[BIdx].Slot);
               end
+              else if (DestVar.ValueType <> nil) and IsStringType(DestVar.ValueType) and
+                      (DestVar.Indirection = 0) then
+              begin
+                Builder.EmitPushStr('');
+                EmitStoreValue(LIdx, DestVar);
+              end
               else if (DestVar.ValueType <> nil) and (DestVar.ValueType.GetSize > 0) then
               begin
                 EmitLoadAddress(LIdx, DestVar);
@@ -2008,6 +1997,9 @@ var
               else
               begin
                 EmitLoadValue(LIdx, SrcData);
+                if (DestVar.ValueType <> SrcData.ValueType) and
+                   (IsIntegerType(DestVar.ValueType) or IsBooleanType(DestVar.ValueType)) then
+                  EmitNarrowForType(DestVar.ValueType);
                 EmitStoreValue(LIdx, DestVar);
               end;
             end;
@@ -2027,8 +2019,8 @@ var
             SrcData := TDSBaseDataObject(Cmd.Obj2);
             if (DestVar <> nil) and (SrcData <> nil) then
             begin
-              UseFloat := IsFloatType(DestVar.ValueType) or
-                ((Cmd.Op = vmoMathDiv) and IsFloatType(SrcData.ValueType));
+              UseFloat := (Cmd.Op <> vmoMathMod) and
+                (IsFloatType(DestVar.ValueType) or IsFloatType(SrcData.ValueType));
               EmitLoadValue(LIdx, DestVar);
               if UseFloat and not IsFloatType(DestVar.ValueType) then
                 Builder.EmitIntToFloat;
@@ -2045,6 +2037,11 @@ var
                 else
                   Builder.EmitModI;
                 end;
+                if not IsFloatType(DestVar.ValueType) then
+                begin
+                  Builder.EmitFloatToInt;
+                  EmitNarrowForType(DestVar.ValueType);
+                end;
               end
               else
               begin
@@ -2057,6 +2054,8 @@ var
                 else
                   ;
                 end;
+                if IsIntegerType(DestVar.ValueType) then
+                  EmitNarrowForType(DestVar.ValueType);
               end;
               EmitStoreValue(LIdx, DestVar);
             end;
@@ -2069,16 +2068,19 @@ var
             if (DestVar <> nil) and (SrcData <> nil) then
             begin
               EmitLoadValue(LIdx, DestVar);
+              if Cmd.Op = vmoBitShr then
+                EmitUnsignedMaskForType(DestVar.ValueType);
               EmitLoadValue(LIdx, SrcData);
               case Cmd.Op of
                 vmoBitAnd: Builder.EmitAnd;
                 vmoBitOr:  Builder.EmitOr;
                 vmoBitXor: Builder.EmitXor;
                 vmoBitShl: Builder.EmitShl;
-                vmoBitShr: Builder.EmitShr(IsSigned(DestVar));
+                vmoBitShr: Builder.EmitShr(False);
               else
                 ;
               end;
+              EmitNarrowForType(DestVar.ValueType);
               EmitStoreValue(LIdx, DestVar);
             end;
           end;
@@ -2090,6 +2092,7 @@ var
             begin
               EmitLoadValue(LIdx, DestVar);
               Builder.EmitNot(False);
+              EmitNarrowForType(DestVar.ValueType);
               EmitStoreValue(LIdx, DestVar);
             end;
           end;
@@ -2131,7 +2134,13 @@ var
               else
               begin
                 EmitLoadValue(LIdx, LeftData);
+                if (not IsPointerType(LeftData.ValueType)) and (not IsPointerType(RightData.ValueType)) and
+                   (IsSigned(LeftData) <> IsSigned(RightData)) then
+                  Builder.EmitCastInt(indInt32);
                 EmitLoadValue(LIdx, RightData);
+                if (not IsPointerType(LeftData.ValueType)) and (not IsPointerType(RightData.ValueType)) and
+                   (IsSigned(LeftData) <> IsSigned(RightData)) then
+                  Builder.EmitCastInt(indInt32);
                 Builder.EmitJmpIfCmpI(CmpOp, LblId);
               end;
             end;
@@ -2280,18 +2289,10 @@ var
                 end
                 else if IsBytecodeEntryPoint(TargetFn.Address) then
                 begin
-                  { Cross-module bytecode call (e.g., state script -> FFramework function) }
-                  ArgCnt := TargetFn.GetArgsCount;
-                  StrMask := 0;
-                  for K := 0 to ArgCnt - 1 do
-                  begin
-                    ArgSym := TargetFn.GetArgByIndex(K);
-                    if (K < 32) and (ArgSym <> nil) and (not (dsoReference in ArgSym.Flags)) and
-                       IsStringType(ArgSym.ValueType) then
-                      StrMask := StrMask or (LongWord(1) shl K);
-                  end;
-
-                  TotalArgs := ArgCnt;
+                  { Direct cross-module bytecode call inside the same TXScriptVM instance
+                    (supports unlimited arguments, zero string copies, and shared FLocals arena
+                    so var parameters stay normalized across module boundaries). }
+                  TotalArgs := TargetFn.GetArgsCount;
                   if VMIsHiddenReturnType(TargetFn.ReturnType) then
                   begin
                     { Hidden result slot passed as last arg if not already in Arguments }
@@ -2304,30 +2305,19 @@ var
                     end;
                   end;
 
-                  HostId := GetOrRegisterCrossCall(
-                    TotalArgs,
-                    StrMask,
-                    (TargetFn.ReturnType <> nil) and not VMIsHiddenReturnType(TargetFn.ReturnType)
+                  HasScalarRet := (TargetFn.ReturnType <> nil) and
+                    not VMIsHiddenReturnType(TargetFn.ReturnType);
+                  Builder.EmitCallExternal(
+                    TargetFn.Address,
+                    SmallInt(TotalArgs),
+                    HasScalarRet
                   );
-                  if HostId >= 0 then
+                  if HasScalarRet then
                   begin
-                    Builder.EmitPushPtr(TargetFn.Address);
-                    Builder.EmitPushInt32(Int32(StrMask));
-                    Builder.EmitCallHost(HostId);
-                    if (TargetFn.ReturnType <> nil) and not VMIsHiddenReturnType(TargetFn.ReturnType) then
-                    begin
-                      if DestVar <> nil then
-                        EmitStoreValue(LIdx, DestVar)
-                      else
-                        Builder.EmitPop;
-                    end;
-                  end
-                  else
-                  begin
-                    for K := 1 to TotalArgs do
+                    if DestVar <> nil then
+                      EmitStoreValue(LIdx, DestVar)
+                    else
                       Builder.EmitPop;
-                    EmitDiagMsg('Unsupported cross-module call "' + TargetFn.Name +
-                      '" (argc=' + IntToStr(TotalArgs) + ')');
                   end;
                 end
                 else
@@ -2435,8 +2425,6 @@ begin
 
   HostCache := nil;
   HostCacheCount := 0;
-  CrossCache := nil;
-  CrossCacheCount := 0;
 
   Builder := TXScriptBytecodeBuilder.Create(ModuleName);
   try
@@ -2990,6 +2978,24 @@ begin
       TargetDepth := GetLabelLevel(ProgramCommands, TDSLabel(ProgramCommands.Items[Index].First.Value), TargetIndex);
       if TargetDepth < 0 then
         Exit;
+      {$IFDEF DS_USE_BYTECODE_VM}
+      NeedsFinalizer := False;
+      for ItemIndex := Variables.Count - 1 downto 0 do
+      begin
+        if Variables.GetItemByIndex(ItemIndex).Depth < TargetDepth then
+          Break;
+        if Variables.GetItemByIndex(ItemIndex).Depth = TargetDepth then
+          if Variables.GetItemByIndex(ItemIndex).CommandIndex < TargetIndex then
+            Continue;
+        NeedsFinalizer := True;
+        Break;
+      end;
+      if not NeedsFinalizer then
+      begin
+        Index := Index + 1;
+        Continue;
+      end;
+      {$ENDIF}
       Buffer.Clear;
       CleanupLabel := CreateLabel;
       Item := ProgramCommands.Items[Index];

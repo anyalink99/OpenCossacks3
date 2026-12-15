@@ -120,11 +120,12 @@ var
   OSWViewerClassRegistered: Boolean = False;
 
 type
-  TWSOSWSceneViewer = class(TWSWinControl)
+  TWSOSWSceneViewer = class(TWin32WSWinControl)
   published
     class function CreateHandle(const AWinControl: TWinControl;
       const AParams: TCreateParams): HWND; override;
     class function GetDoubleBuffered(const AWinControl: TWinControl): Boolean; override;
+    class procedure Invalidate(const AWinControl: TWinControl); override;
   end;
 
 function OSWViewerWindowProc(Window: HWND; Msg: UINT; WParam: Windows.WPARAM;
@@ -132,22 +133,27 @@ function OSWViewerWindowProc(Window: HWND; Msg: UINT; WParam: Windows.WPARAM;
 var
   PaintMsg: TLMPaint;
   WinCtrl: TWinControl;
+  ClientRect: TRect;
+  Paint: TPaintStruct;
 begin
   case Msg of
     WM_ERASEBKGND:
       begin
         WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
-        if (WinCtrl is TOSWSceneViewer) and TOSWSceneViewer(WinCtrl).FGLAvailable then
+        if (WinCtrl is TOSWSceneViewer) and TOSWSceneViewer(WinCtrl).GetIsRenderingContextAvailable then
         begin
           Result := 1;
           Exit;
         end;
-        Result := WindowProc(Window, Msg, WParam, LParam);
+        if (WParam <> 0) and Windows.GetClientRect(Window, ClientRect) then
+          Windows.FillRect(HDC(WParam), ClientRect, Windows.GetStockObject(BLACK_BRUSH));
+        Result := 1;
+        Exit;
       end;
     WM_PAINT:
       begin
         WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
-        if Assigned(WinCtrl) then
+        if WinCtrl is TOSWSceneViewer then
         begin
           FillChar(PaintMsg, SizeOf(PaintMsg), 0);
           PaintMsg.Msg := LM_PAINT;
@@ -156,7 +162,16 @@ begin
           Result := PaintMsg.Result;
         end
         else
-          Result := WindowProc(Window, Msg, WParam, LParam);
+        begin
+          Windows.BeginPaint(Window, Paint);
+          try
+            if Paint.hdc <> 0 then
+              Windows.FillRect(Paint.hdc, Paint.rcPaint, Windows.GetStockObject(BLACK_BRUSH));
+          finally
+            Windows.EndPaint(Window, Paint);
+          end;
+          Result := 0;
+        end;
       end;
   else
     Result := WindowProc(Window, Msg, WParam, LParam);
@@ -171,7 +186,7 @@ begin
     Exit;
   FillChar(WndCls, SizeOf(WndCls), 0);
   WndCls.style := CS_HREDRAW or CS_VREDRAW or CS_OWNDC or CS_DBLCLKS;
-  WndCls.lpfnWndProc := @WindowProc;
+  WndCls.lpfnWndProc := @OSWViewerWindowProc;
   WndCls.hInstance := System.HInstance;
   WndCls.hCursor := Windows.LoadCursor(0, IDC_ARROW);
   WndCls.hbrBackground := 0;
@@ -191,10 +206,15 @@ begin
   with Params do
   begin
     if OSWViewerClassRegistered then
-      pClassName := @OSWViewerClsName[0]
+    begin
+      pClassName := @OSWViewerClsName[0];
+      SubClassWndProc := nil;
+    end
     else
+    begin
       pClassName := @ClsName[0];
-    SubClassWndProc := @OSWViewerWindowProc;
+      SubClassWndProc := @OSWViewerWindowProc;
+    end;
   end;
   FinishCreateWindow(AWinControl, Params, False);
   if Params.WindowInfo <> nil then
@@ -205,6 +225,12 @@ end;
 class function TWSOSWSceneViewer.GetDoubleBuffered(const AWinControl: TWinControl): Boolean;
 begin
   Result := False;
+end;
+
+class procedure TWSOSWSceneViewer.Invalidate(const AWinControl: TWinControl);
+begin
+  if AWinControl.HandleAllocated then
+    Windows.InvalidateRect(AWinControl.Handle, nil, False);
 end;
 
 procedure LCLRecreateWnd(AControl: TWinControl);
@@ -350,6 +376,11 @@ end;
 
 { @routine $579FE8 TOSWSceneViewer_CreateWnd }
 procedure TOSWSceneViewer.CreateWnd;
+{$IFDEF FPC}
+var
+  ClientRect: TRect;
+  ViewW, ViewH: Integer;
+{$ENDIF}
 begin
   inherited CreateWnd;
   if FGLAvailable and not FModeUpdating and HandleAllocated then
@@ -359,7 +390,18 @@ begin
       ReleaseDC(Handle, FDeviceContext);
       FDeviceContext := 0;
     end;
+    {$IFDEF FPC}
+    ViewW := Width;
+    ViewH := Height;
+    if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+    begin
+      ViewW := ClientRect.Right;
+      ViewH := ClientRect.Bottom;
+    end;
+    FBuffer.Resize(ViewW, ViewH);
+    {$ELSE}
     FBuffer.Resize(Width, Height);
+    {$ENDIF}
     FDeviceContext := GetDC(Handle);
     if FDeviceContext <> 0 then
       FBuffer.CreateRC(FDeviceContext, False, 1);
@@ -394,10 +436,29 @@ end;
 
 { @routine $57A098 TOSWSceneViewer_WMSize }
 procedure TOSWSceneViewer.WMSize(var Message: TMessage);
+{$IFDEF FPC}
+var
+  ClientRect: TRect;
+  ViewW, ViewH: Integer;
+{$ENDIF}
 begin
   inherited;
   if FBuffer <> nil then
+  begin
+    {$IFDEF FPC}
+    ViewW := TWMSize(Message).Width;
+    ViewH := TWMSize(Message).Height;
+    if HandleAllocated and Windows.GetClientRect(Handle, ClientRect) and
+      (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+    begin
+      ViewW := ClientRect.Right;
+      ViewH := ClientRect.Bottom;
+    end;
+    FBuffer.Resize(ViewW, ViewH);
+    {$ELSE}
     FBuffer.Resize(TWMSize(Message).Width, TWMSize(Message).Height);
+    {$ENDIF}
+  end;
 end;
 { @end $57A098 }
 
@@ -406,6 +467,10 @@ procedure TOSWSceneViewer.WMPaint(var Message: TMessage);
 var
   Origin: TPoint;
   Paint: TPaintStruct;
+  {$IFDEF FPC}
+  ClientRect: TRect;
+  ViewW, ViewH: Integer;
+  {$ENDIF}
 begin
   if not HandleAllocated then
   begin
@@ -420,14 +485,44 @@ begin
     FLastClientOrigin := Origin;
   end;
   {$IFDEF FPC}
+  ViewW := Width;
+  ViewH := Height;
+  if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+  begin
+    ViewW := ClientRect.Right;
+    ViewH := ClientRect.Bottom;
+  end;
+  if (FBuffer <> nil) and (ViewW > 0) and (ViewH > 0) and
+    ((FBuffer.Viewport.Right <> ViewW) or (FBuffer.Viewport.Bottom <> ViewH)) then
+    FBuffer.Resize(ViewW, ViewH);
   if TLMPaint(Message).PaintStruct <> nil then
   begin
-    if GetIsRenderingContextAvailable and (Width > 0) and (Height > 0) then
-      FBuffer.Render(nil);
+    if GetIsRenderingContextAvailable and (ViewW > 0) and (ViewH > 0) then
+    begin
+      if Assigned(FBuffer.Camera) and Assigned(FBuffer.Camera.Scene) then
+        FBuffer.Render(nil)
+      else
+        FBuffer.ClearAndSwap;
+    end;
     Message.Result := 0;
     Exit;
   end;
-  {$ENDIF}
+  BeginPaint(Handle, Paint);
+  try
+    if GetIsRenderingContextAvailable and (ViewW > 0) and (ViewH > 0) then
+    begin
+      if Assigned(FBuffer.Camera) and Assigned(FBuffer.Camera.Scene) then
+        FBuffer.Render(nil)
+      else
+        FBuffer.ClearAndSwap;
+    end
+    else if Paint.hdc <> 0 then
+      Windows.FillRect(Paint.hdc, Paint.rcPaint, Windows.GetStockObject(BLACK_BRUSH));
+  finally
+    EndPaint(Handle, Paint);
+    Message.Result := 0;
+  end;
+  {$ELSE}
   BeginPaint(Handle, Paint);
   try
     if GetIsRenderingContextAvailable and (Width > 0) and (Height > 0) then
@@ -436,6 +531,7 @@ begin
     EndPaint(Handle, Paint);
     Message.Result := 0;
   end;
+  {$ENDIF}
 end;
 { @end $57A0C0 }
 
@@ -594,20 +690,42 @@ end;
 
 { @routine $57A3F0 TOSWSceneViewer_EndUpdate }
 procedure TOSWSceneViewer.EndUpdate;
+{$IFDEF FPC}
+var
+  ClientRect: TRect;
+  ViewW, ViewH: Integer;
+{$ENDIF}
 begin
   FModeUpdating := False;
   if FGLAvailable and (FBuffer <> nil) then
   begin
-    FBuffer.Resize(Width, Height);
     if not HandleAllocated then
     begin
+      FBuffer.Resize(Width, Height);
       HandleNeeded;
       Exit;
     end;
+    {$IFDEF FPC}
+    ViewW := Width;
+    ViewH := Height;
+    if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+    begin
+      ViewW := ClientRect.Right;
+      ViewH := ClientRect.Bottom;
+    end;
+    FBuffer.Resize(ViewW, ViewH);
+    {$ELSE}
+    FBuffer.Resize(Width, Height);
+    {$ENDIF}
     if FDeviceContext = 0 then
       FDeviceContext := GetDC(Handle);
     if FDeviceContext <> 0 then
+    begin
       FBuffer.CreateRC(FDeviceContext, False, 1);
+      {$IFDEF FPC}
+      Windows.InvalidateRect(Handle, nil, False);
+      {$ENDIF}
+    end;
   end;
 end;
 { @end $57A3F0 }

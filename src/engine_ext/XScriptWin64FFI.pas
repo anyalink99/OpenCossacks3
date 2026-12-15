@@ -80,8 +80,12 @@ type
 
   TFFIReturnKind = (
     frkVoid,       { procedure (no return value) }
-    frkInt32,      { Integer / SmallInt / Byte / Char / Word (RAX / EAX) }
-    frkUInt32,     { LongWord / Cardinal (RAX / EAX) }
+    frkInt8,       { ShortInt (AL sign-extended) }
+    frkUInt8,      { Byte / AnsiChar (AL zero-extended) }
+    frkInt16,      { SmallInt (AX sign-extended) }
+    frkUInt16,     { Word (AX zero-extended) }
+    frkInt32,      { Integer / LongInt (EAX sign-extended) }
+    frkUInt32,     { LongWord / Cardinal (EAX zero-extended) }
     frkInt64,      { Int64 / QWord (RAX / EDX:EAX) }
     frkPtrInt,     { PtrInt / Pointer (RAX / EAX) }
     frkBoolean,    { Boolean (AL <> 0) }
@@ -526,6 +530,28 @@ begin
   case ReturnKind of
     frkVoid:
       ;
+    frkInt8:
+      begin
+        ResultValue.Int32Value := ShortInt(Byte(RawInt and $FF));
+        ResultValue.Int64Value := ResultValue.Int32Value;
+      end;
+    frkUInt8:
+      begin
+        ResultValue.UInt32Value := Byte(RawInt and $FF);
+        ResultValue.Int32Value := Integer(ResultValue.UInt32Value);
+        ResultValue.Int64Value := Int64(ResultValue.UInt32Value);
+      end;
+    frkInt16:
+      begin
+        ResultValue.Int32Value := SmallInt(Word(RawInt and $FFFF));
+        ResultValue.Int64Value := ResultValue.Int32Value;
+      end;
+    frkUInt16:
+      begin
+        ResultValue.UInt32Value := Word(RawInt and $FFFF);
+        ResultValue.Int32Value := Integer(ResultValue.UInt32Value);
+        ResultValue.Int64Value := Int64(ResultValue.UInt32Value);
+      end;
     frkInt32:
       begin
         ResultValue.Int32Value := Integer(LongWord(RawInt and $FFFFFFFF));

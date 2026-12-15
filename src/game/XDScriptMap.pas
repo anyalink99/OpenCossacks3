@@ -141,7 +141,18 @@ procedure DScriptNewMap(const awidth, aheight, atilebrush: Integer); stdcall; //
 
 implementation
 
-uses XTile, SysUtils, Math, XGameObject, XMath, XCollisionMask, XPath;
+uses XTile, SysUtils, Math, XGameObject, XMath, XCollisionMask, XPath{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function MapObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
 
 var
   MaskObject: TXCollisionMask; // @addr $904900
@@ -731,7 +742,23 @@ end;
 
 { @routine $68A5C0 DScriptClearTrackNodeList }
 procedure DScriptClearTrackNodeList(const group: AnsiString); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  TrackNodeList: TXTrackNodeList;
+  I: Integer;
+  Node: TXTrackNode;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  TrackNodeList := DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList;
+  if TrackNodeList <> nil then
+    for I := TrackNodeList.Count - 1 downto 0 do
+    begin
+      Node := TrackNodeList.GetTrackNode(I);
+      if (Node <> nil) and ((group = '') or SameText(Node.GroupName, group)) then
+        ScriptUnregisterObj(Node);
+    end;
+  {$ENDIF}{$ENDIF}
   DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.ClearByGroup(group);
 end;
 { @end $68A5C0 }
@@ -739,14 +766,14 @@ end;
 { @routine $68A5E8 DScriptAddTrackNode }
 function DScriptAddTrackNode(const group: AnsiString; const x, y, z: Single; const alayer: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.AddTrackNode(group, x, y, z, alayer, True));
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.AddTrackNode(group, x, y, z, alayer, True));
 end;
 { @end $68A5E8 }
 
 { @routine $68A61C DScriptAddTrackNodeCheckPos }
 function DScriptAddTrackNodeCheckPos(const group: AnsiString; const x, y, z: Single; const alayer: Integer; const checkpos: Boolean): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.AddTrackNode(group, x, y, z, alayer, checkpos));
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.AddTrackNode(group, x, y, z, alayer, checkpos));
 end;
 { @end $68A61C }
 
@@ -763,7 +790,7 @@ begin
   with DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList do
   begin
     if (index > -1) and (index < Count) then
-      Result := PtrInt(GetTrackNode(index))
+      Result := MapObjToScriptHandle(GetTrackNode(index))
     else
       Result := 0;
   end;
@@ -773,7 +800,7 @@ end;
 { @routine $68A6B0 DScriptGetTrackNodeHandleByPosition }
 function DScriptGetTrackNodeHandleByPosition(const x, y, z: Single): Integer; stdcall;
 begin
-  Result := Integer(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByPosition(AffineVectorMake(x, y, z)));
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByPosition(AffineVectorMake(x, y, z)));
 end;
 { @end $68A6B0 }
 
@@ -808,7 +835,7 @@ begin
   if Target <> nil then
   begin
     Position := Target.FPosition.GetAsAffineVector;
-    Result := PtrInt(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByPosition(Position));
+    Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByPosition(Position));
   end;
 end;
 { @end $68A76C }
@@ -876,7 +903,7 @@ var
   Node: TXTrackNode;
 begin
   Node := DMScript.GetTrackNodeByHandle(tnhandle);
-  if Node <> nil then Result := PtrInt(Node.Links.Items[index])
+  if Node <> nil then Result := MapObjToScriptHandle(TObject(Node.Links.Items[index]))
   else Result := 0;
 end;
 { @end $68A8CC }
@@ -912,7 +939,7 @@ end;
 { @routine $68A964 DScriptGetTrackNodeHandleByLayerByIndex }
 function DScriptGetTrackNodeHandleByLayerByIndex(const layer, index: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByLayerByIndex(layer, index));
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetTrackNodeByLayerByIndex(layer, index));
 end;
 { @end $68A964 }
 
@@ -1115,7 +1142,7 @@ end;
 { @routine $68AD64 DScriptGetNearestTrackNodeHandle }
 function DScriptGetNearestTrackNodeHandle(const x, y: Single; layer: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetNearestTrackNode(x, y, layer));
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.GetNearestTrackNode(x, y, layer));
 end;
 { @end $68AD64 }
 
@@ -1194,7 +1221,16 @@ end;
 
 { @routine $68AE98 DScriptDeleteTrackNodeByIndex }
 procedure DScriptDeleteTrackNodeByIndex(const index: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  TrackNodeList: TXTrackNodeList;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  TrackNodeList := DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList;
+  if (TrackNodeList <> nil) and (index >= 0) and (index < TrackNodeList.Count) then
+    ScriptUnregisterObj(TrackNodeList.GetTrackNode(index));
+  {$ENDIF}{$ENDIF}
   DMScript.FProject.FMap.FWorld.FTrackNodes.GetActiveTrackNodeList.DeleteTrackNode(index);
 end;
 { @end $68AE98 }
@@ -1262,10 +1298,10 @@ begin
   begin
     if (index > -1) and (index < Count) then
     begin
-      Result := PtrInt(GetTrackNodeList(index));
+      Result := MapObjToScriptHandle(GetTrackNodeList(index));
       SelectedIndex := index;
     end
-    else Result := PtrInt(AddTrackNodeList);
+    else Result := MapObjToScriptHandle(AddTrackNodeList);
   end;
 end;
 { @end $68AFAC }
@@ -1288,7 +1324,7 @@ end;
 { @routine $68B030 DScriptGetMapInitMachineHandle }
 function DScriptGetMapInitMachineHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FMap.StateMachine);
+  Result := MapObjToScriptHandle(DMScript.FProject.FMap.StateMachine);
 end;
 { @end $68B030 }
 
@@ -1415,7 +1451,7 @@ end;
 function DScriptMapUniqueGOListByIndex(index: Integer): Integer; stdcall;
 begin
   if (index > 0) and (index < DMScript.FProject.GetSpacePartition.FUniqueObjects.Count) then
-    Result := PtrInt(DMScript.FProject.GetSpacePartition.FUniqueObjects.Get(index))
+    Result := MapObjToScriptHandle(TObject(DMScript.FProject.GetSpacePartition.FUniqueObjects.Get(index)))
   else
     Result := 0;
 end;

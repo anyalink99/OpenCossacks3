@@ -649,7 +649,39 @@ procedure DScriptReloadProjectNeeded; stdcall; // @addr $6B8E6C
 
 implementation
 
-uses XSpacePartition, XSeasonType, OSWCadencer, OSWVectorTypes, OSWCrossPlatform, XWaterField, XFOWRender, OSWUtils, XCollisionMask, XMath, XGroup, XPicked, XMovement, XMapCover, XMapGenerator, XGlobalMap, OSWFileOSM, OSWOpenGL, XDScriptMisc, XCamera, XDecalSet, XWallConstructor, XCastleCollection, XMisc, XMaterialLibraryInterface, XProperty, OSWScreen, Forms{$IFNDEF LINUX}, ShellAPI{$ENDIF};
+uses XSpacePartition, XSeasonType, OSWCadencer, OSWVectorTypes, OSWCrossPlatform, XWaterField, XFOWRender, OSWUtils, XCollisionMask, XMath, XGroup, XPicked, XMovement, XMapCover, XMapGenerator, XGlobalMap, OSWFileOSM, OSWOpenGL, XDScriptMisc, XCamera, XDecalSet, XWallConstructor, XCastleCollection, XMisc, XMaterialLibraryInterface, XProperty, OSWScreen, Forms{$IFNDEF LINUX}, ShellAPI{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function ProjectObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterProjectParserChildren(Node: TOSWParserStruct);
+var
+  I: Integer;
+  Child: TOSWParserStruct;
+begin
+  if Node = nil then Exit;
+  for I := Node.GetCount - 1 downto 0 do
+  begin
+    Child := Node.GetChildByIndex(I);
+    if Child <> nil then
+    begin
+      UnregisterProjectParserChildren(Child);
+      ScriptUnregisterObj(Child);
+    end;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $69A70C RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -2526,7 +2558,7 @@ end;
 function DScriptGetGameObjectRayCastByIndex(index: Integer): Integer; stdcall;
 begin
   if (index < 0) or (index >= DMScript.FObjectArray.Count) then Result := 0
-  else Result := PtrInt(DMScript.FObjectArray.Get(index));
+  else Result := ProjectObjToScriptHandle(TObject(DMScript.FObjectArray.Get(index)));
 end;
 { @end $6AAD74 }
 
@@ -2559,7 +2591,7 @@ begin
       DMScript.FProject.FMouseY);
     Finish := VectorCombine(Start, VectorDirection(Start, Finish), DMScript.FProject.Camera.DepthOfView);
     DMScript.FProject.FGameManager.RayTrace(DMScript.FObjectArray, Start, Finish, HitObject, Hit);
-    if HitObject <> nil then Result := PtrInt(HitObject)
+    if HitObject <> nil then Result := ProjectObjToScriptHandle(HitObject)
     else Result := 0;
   end
   else Result := 0;
@@ -2586,7 +2618,7 @@ begin
     int_x := Hit[0];
     int_y := Hit[1];
     int_z := Hit[2];
-    if HitObject <> nil then Result := PtrInt(HitObject)
+    if HitObject <> nil then Result := ProjectObjToScriptHandle(HitObject)
     else Result := 0;
   end
   else Result := 0;
@@ -2598,7 +2630,7 @@ function DScriptGetStretchGameObject: Integer; stdcall;
 begin
   if DMScript.FProject.FGameManager.StretchGameObject <> nil then
   begin
-    Result := PtrInt(DMScript.FProject.FGameManager.StretchGameObject);
+    Result := ProjectObjToScriptHandle(DMScript.FProject.FGameManager.StretchGameObject);
     Exit;
   end;
   Result := 0;
@@ -2872,7 +2904,7 @@ end;
 function DScriptGetUserStretchIntGameObjectHandleByIndex(index: Integer): Integer; stdcall;
 begin
   if (index >= 0) and (index < DMScript.FProject.FGameManager.FStretchGroupCollection.GetGroupsCount) then
-    Result := PtrInt(DMScript.FProject.FGameManager.FStretchGroupCollection.Infos.GetItems(index).WallObject)
+    Result := ProjectObjToScriptHandle(DMScript.FProject.FGameManager.FStretchGroupCollection.Infos.GetItems(index).WallObject)
   else
     Result := 0;
 end;
@@ -3490,14 +3522,30 @@ end;
 
 { @routine $6ACC60 DScriptDestroyEditManagerPickedObjects }
 procedure DScriptDestroyEditManagerPickedObjects; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  for I := DMScript.FProject.FEditManager.FPickedObjects.CountOfPickedObjects - 1 downto 0 do
+    ScriptUnregisterObj(DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(I));
+  {$ENDIF}{$ENDIF}
   DMScript.FProject.FEditManager.FPickedObjects.DestroyPickedObjects;
 end;
 { @end $6ACC60 }
 
 { @routine $6ACC78 DScriptDestroyGameManagerPickedObjects }
 procedure DScriptDestroyGameManagerPickedObjects; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  for I := DMScript.FProject.FGameManager.FPickedObjects.CountOfPickedObjects - 1 downto 0 do
+    ScriptUnregisterObj(DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(I));
+  {$ENDIF}{$ENDIF}
   DMScript.FProject.FGameManager.FPickedObjects.DestroyPickedObjects;
 end;
 { @end $6ACC78 }
@@ -4053,6 +4101,9 @@ begin
   Result := False;
   if DMScript.FActiveParser <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterProjectParserChildren(DMScript.FActiveParser);
+    {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
     ReadVideoModes;
     for I := {$IFDEF LINUX}0{$ELSE}1{$ENDIF} to vNumberVideoModes - 1 do
@@ -4185,7 +4236,7 @@ end;
 function DScriptGetCurrentAIRegionHandle: Integer; stdcall;
 begin
   if DMScript.GetAIRegionManager.FCurrentRegion <> nil then
-    Result := PtrInt(DMScript.GetAIRegionManager.FCurrentRegion)
+    Result := ProjectObjToScriptHandle(DMScript.GetAIRegionManager.FCurrentRegion)
   else
     Result := 0;
 end;
@@ -4218,14 +4269,14 @@ end;
 { @routine $6AEFDC DScriptGetAIRegionHandleByName }
 function DScriptGetAIRegionHandleByName(const name: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetAIRegionManager.FRegions.FindName(name));
+  Result := ProjectObjToScriptHandle(DMScript.GetAIRegionManager.FRegions.FindName(name));
 end;
 { @end $6AEFDC }
 
 { @routine $6AEFF8 DScriptGetAIRegionHandleByIndex }
 function DScriptGetAIRegionHandleByIndex(const index: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetAIRegionManager.FRegions.GetItems(index));
+  Result := ProjectObjToScriptHandle(DMScript.GetAIRegionManager.FRegions.GetItems(index));
 end;
 { @end $6AEFF8 }
 
@@ -4249,7 +4300,7 @@ var
 begin
   AIRegion := DMScript.GetAIRegionManager.FRegions.Add;
   AIRegion.FName := name;
-  Result := PtrInt(AIRegion);
+  Result := ProjectObjToScriptHandle(AIRegion);
 end;
 { @end $6AF038 }
 
@@ -4328,7 +4379,7 @@ var
 begin
   AIRegion := DMScript.GetAIRegionByHandle(reghnd);
   if AIRegion <> nil then
-    Result := PtrInt(AIRegion.GetObject(index))
+    Result := ProjectObjToScriptHandle(AIRegion.GetObject(index))
   else
     Result := 0;
 end;
@@ -4461,13 +4512,35 @@ var
   Region: TXAIRegion;
 begin
   Region := DMScript.GetAIRegionByHandle(reghnd);
-  if Region <> nil then DMScript.GetAIRegionManager.FRegions.Delete(Region.Index);
+  if Region <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(Region.FStateMachine);
+    ScriptUnregisterObj(Region);
+    {$ENDIF}{$ENDIF}
+    DMScript.GetAIRegionManager.FRegions.Delete(Region.Index);
+  end;
 end;
 { @end $6AF348 }
 
 { @routine $6AF380 DScriptDeleteAIRegionByIndex }
 procedure DScriptDeleteAIRegionByIndex(const airegind: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Region: TXAIRegion;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if (airegind >= 0) and (airegind < DMScript.GetAIRegionManager.FRegions.Count) then
+  begin
+    Region := DMScript.GetAIRegionManager.FRegions.GetItems(airegind);
+    if Region <> nil then
+    begin
+      ScriptUnregisterObj(Region.FStateMachine);
+      ScriptUnregisterObj(Region);
+    end;
+  end;
+  {$ENDIF}{$ENDIF}
   DMScript.GetAIRegionManager.FRegions.Delete(airegind);
 end;
 { @end $6AF380 }
@@ -4488,15 +4561,39 @@ end;
 
 { @routine $6AF3D4 DScriptAIRegionFromParserStruct }
 procedure DScriptAIRegionFromParserStruct(const parser: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  ParserObj: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
+    DMScript.GetAIRegionManager.FromParserStruct(ParserObj);
+  {$ELSE}
   DMScript.GetAIRegionManager.FromParserStruct(TOSWParserStruct(PtrInt(parser)));
+  {$ENDIF}{$ELSE}
+  DMScript.GetAIRegionManager.FromParserStruct(TOSWParserStruct(PtrInt(parser)));
+  {$ENDIF}
 end;
 { @end $6AF3D4 }
 
 { @routine $6AF3F0 DScriptAIRegionToParserStruct }
 procedure DScriptAIRegionToParserStruct(const parser: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  ParserObj: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
+    DMScript.GetAIRegionManager.ToParserStruct(ParserObj);
+  {$ELSE}
   DMScript.GetAIRegionManager.ToParserStruct(TOSWParserStruct(PtrInt(parser)));
+  {$ENDIF}{$ELSE}
+  DMScript.GetAIRegionManager.ToParserStruct(TOSWParserStruct(PtrInt(parser)));
+  {$ENDIF}
 end;
 { @end $6AF3F0 }
 
@@ -4507,7 +4604,7 @@ var
 begin
   AIRegion := DMScript.GetAIRegionByHandle(reghnd);
   if AIRegion <> nil then
-    Result := PtrInt(AIRegion.FStateMachine)
+    Result := ProjectObjToScriptHandle(AIRegion.FStateMachine)
   else
     Result := 0;
 end;
@@ -4520,7 +4617,7 @@ var
 begin
   AIRegion := DMScript.GetAIRegionManager.FRegions.FindName(regname);
   if AIRegion <> nil then
-    Result := PtrInt(AIRegion.FStateMachine)
+    Result := ProjectObjToScriptHandle(AIRegion.FStateMachine)
   else
     Result := 0;
 end;
@@ -4605,7 +4702,7 @@ var
 begin
   AIRegion := DMScript.GetAIRegionByHandle(reghnd);
   if AIRegion <> nil then
-    Result := PtrInt(AIRegion.ScanPlayer)
+    Result := ProjectObjToScriptHandle(AIRegion.ScanPlayer)
   else
     Result := 0;
 end;
@@ -5592,7 +5689,7 @@ end;
 function DScriptGetGameObjectListByIndex(index: Integer): Integer; stdcall;
 begin
   if (index >= 0) and (index < DMScript.FObjectList.Count) then
-    Result := PtrInt(DMScript.FObjectList.Get(index))
+    Result := ProjectObjToScriptHandle(TObject(DMScript.FObjectList.Get(index)))
   else Result := 0;
 end;
 { @end $6B1AE0 }
@@ -6026,7 +6123,7 @@ begin
           Obj := Player.GetGameObject(I);
           Group.AddGameObject(Obj);
         end;
-        Result := PtrInt(Group);
+        Result := ProjectObjToScriptHandle(Group);
       end;
       if movetopar then
       begin
@@ -6051,7 +6148,7 @@ begin
             Obj := Player.GetGameObject(I);
             if Obj <> NewParent then Obj.MoveToParent(NewParent);
           end;
-        Result := PtrInt(NewParent);
+        Result := ProjectObjToScriptHandle(NewParent);
       end;
     end;
   end;
@@ -6090,7 +6187,7 @@ begin
           Obj := Player.GetGameObject(I);
           Group.AddGameObject(Obj);
         end;
-        Result := PtrInt(Group);
+        Result := ProjectObjToScriptHandle(Group);
       end;
       if movetopar then
       begin
@@ -6115,7 +6212,7 @@ begin
             Obj := Player.GetGameObject(I);
             if Obj <> NewParent then Obj.MoveToParent(NewParent);
           end;
-        Result := PtrInt(NewParent);
+        Result := ProjectObjToScriptHandle(NewParent);
       end;
     end;
   end;
@@ -6472,14 +6569,20 @@ end;
 { @routine $6B37AC DScriptFindUniqIdByGameObject }
 function DScriptFindUniqIdByGameObject(const gohnd: Integer): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := DMScript.FProject.FPlayers.FindUniqIdByGameObject(DMScript.GetGameObjectByHandle(gohnd));
+  {$ELSE}
   Result := DMScript.FProject.FPlayers.FindUniqIdByGameObject(TXGameObject(PtrInt(gohnd)));
+  {$ENDIF}{$ELSE}
+  Result := DMScript.FProject.FPlayers.FindUniqIdByGameObject(TXGameObject(PtrInt(gohnd)));
+  {$ENDIF}
 end;
 { @end $6B37AC }
 
 { @routine $6B37C8 DScriptFindGameObjectByUniqId }
 function DScriptFindGameObjectByUniqId(const id: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FPlayers.GetGameObjectByUniqID(id));
+  Result := ProjectObjToScriptHandle(DMScript.FProject.FPlayers.GetGameObjectByUniqID(id));
 end;
 { @end $6B37C8 }
 
@@ -6490,7 +6593,7 @@ var
 begin
   Decal := TXDecalManager(DMScript.FProject.GetDecalManager).AddNewDecal(decalname);
   if Decal <> nil then Decal.FPosition.SetAsAffineVector(AffineVectorMake(x, 0, y));
-  Result := PtrInt(Decal);
+  Result := ProjectObjToScriptHandle(Decal);
 end;
 { @end $6B37E4 }
 
@@ -6500,7 +6603,13 @@ var
   Decal: TXDecal;
 begin
   Decal := DMScript.GetDecalByHandle(dhandle);
-  if Decal <> nil then Decal.Destroy;
+  if Decal <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(Decal);
+    {$ENDIF}{$ENDIF}
+    Decal.Destroy;
+  end;
 end;
 { @end $6B382C }
 
@@ -6843,7 +6952,7 @@ begin
       end;
     end;
   end;
-  Result := PtrInt(Decal);
+  Result := ProjectObjToScriptHandle(Decal);
 end;
 { @end $6B3FC0 }
 
@@ -7008,7 +7117,13 @@ var
 begin
   Decal := DMScript.GetDecalByHandle(dechnd);
   if Decal <> nil then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ProjectObjToScriptHandle(DMScript.GetGameObjectByHandle(Decal.Tag))
+    {$ELSE}
     Result := Decal.Tag
+    {$ENDIF}{$ELSE}
+    Result := Decal.Tag
+    {$ENDIF}
   else
     Result := 0;
 end;
@@ -7080,21 +7195,21 @@ var
   Decal: TXDecal;
 begin
   Decal := TXDecalManager(DMScript.FProject.GetDecalManager).GetDecal(decname);
-  Result := PtrInt(Decal);
+  Result := ProjectObjToScriptHandle(Decal);
 end;
 { @end $6B455C }
 
 { @routine $6B45B4 DScriptDecalManagerGetDecalHandleByNameExt }
 function DScriptDecalManagerGetDecalHandleByNameExt(decname, libmatname: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(TXDecalManager(DMScript.FProject.GetDecalManager).GetDecal(decname, libmatname));
+  Result := ProjectObjToScriptHandle(TXDecalManager(DMScript.FProject.GetDecalManager).GetDecal(decname, libmatname));
 end;
 { @end $6B45B4 }
 
 { @routine $6B461C DScriptDecalManagerGetDecalHandleByIndex }
 function DScriptDecalManagerGetDecalHandleByIndex(decindex: Integer): Integer; stdcall;
 begin
-  Result := PtrInt(TXDecalManager(DMScript.FProject.GetDecalManager).GetDecal(decindex));
+  Result := ProjectObjToScriptHandle(TXDecalManager(DMScript.FProject.GetDecalManager).GetDecal(decindex));
 end;
 { @end $6B461C }
 
@@ -7107,15 +7222,38 @@ end;
 
 { @routine $6B464C DScriptDecalManagerClear }
 procedure DScriptDecalManagerClear; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Mgr: TXDecalManager;
+  I: Integer;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Mgr := TXDecalManager(DMScript.FProject.GetDecalManager);
+  if Mgr <> nil then
+    for I := Mgr.GetDecalCount - 1 downto 0 do
+      ScriptUnregisterObj(Mgr.GetDecal(I));
+  {$ENDIF}{$ENDIF}
   TXDecalManager(DMScript.FProject.GetDecalManager).Clear;
 end;
 { @end $6B464C }
 
 { @routine $6B4660 DScriptAddObjectToDestroyList }
 procedure DScriptAddObjectToDestroyList(handle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Obj := ScriptHandleToObj(handle);
+  if Obj <> nil then
+    DMScript.FProject.GetSpacePartition.AddToDestroyList(Obj);
+  {$ELSE}
   DMScript.FProject.GetSpacePartition.AddToDestroyList(TObject(PtrInt(handle)));
+  {$ENDIF}{$ELSE}
+  DMScript.FProject.GetSpacePartition.AddToDestroyList(TObject(PtrInt(handle)));
+  {$ENDIF}
 end;
 { @end $6B4660 }
 
@@ -7284,7 +7422,7 @@ var
 begin
   LODActorLibItem := DMScript.FProject.Resources.FLODActorLibrary.GetLibItems(index);
   if LODActorLibItem <> nil then
-    Result := PtrInt(LODActorLibItem.FActor)
+    Result := ProjectObjToScriptHandle(LODActorLibItem.FActor)
   else
     Result := 0;
 end;
@@ -7361,7 +7499,7 @@ var
   Item: TXLODActorLibItem;
 begin
   Item := DMScript.FProject.Resources.FLODActorLibrary.GetLibItemsByName(libactorname);
-  if Item <> nil then Result := PtrInt(Item.FActor) else Result := 0;
+  if Item <> nil then Result := ProjectObjToScriptHandle(Item.FActor) else Result := 0;
 end;
 { @end $6B4C08 }
 
@@ -8225,23 +8363,48 @@ begin
 end;
 { @end $6B6448 }
 
+function GetSafeTopologyWorld: TXWorld; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  if (DMScript <> nil) and (DMScript.FProject <> nil) and (DMScript.FProject.FMap <> nil) then
+    Result := DMScript.FProject.FMap.FWorld
+  else
+    Result := nil;
+end;
+
+function GetSafeTopology: TXTopology; {$IFDEF FPC}inline;{$ENDIF}
+var
+  World: TXWorld;
+begin
+  World := GetSafeTopologyWorld;
+  if World <> nil then
+    Result := World.FTopology
+  else
+    Result := nil;
+end;
+
+function GetSafeTopologyZone(Topology: TXTopology; Index: Integer): TXTopZone; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  if (Topology <> nil) and (Index >= 0) and (Index <= High(Topology.FZones)) then
+    Result := Topology.FZones[Index]
+  else
+    Result := nil;
+end;
+
 { @routine $6B6460 DScriptTopologyCreate }
 procedure DScriptTopologyCreate; stdcall;
 var
   World: TXWorld;
 begin
-  if DMScript.FProject.FMap.FWorld <> nil then
-  begin
-    World := DMScript.FProject.FMap.FWorld;
-    World.FTopology := TXTopology.Create(DMScript.FProject.FMap.FWorld, World.Width, World.Height);
-  end;
+  World := GetSafeTopologyWorld;
+  if World <> nil then
+    World.FTopology := TXTopology.Create(World, World.Width, World.Height);
 end;
 { @end $6B6460 }
 
 { @routine $6B64A8 DScriptIsTopologyExist }
 function DScriptIsTopologyExist: Boolean; stdcall;
 begin
-  Result := DMScript.FProject.FMap.FWorld.FTopology <> nil;
+  Result := GetSafeTopology <> nil;
 end;
 { @end $6B64A8 }
 
@@ -8249,18 +8412,26 @@ end;
 procedure DScriptTopologyAddPathGameObjectByHandle(gohandle: Integer); stdcall;
 var
   Item: TXGameObject;
+  Topology: TXTopology;
 begin
-  Item := DMScript.GetGameObjectByHandle(gohandle);
-  if (Item <> nil) and (DMScript.FProject.FMap.FWorld.FTopology <> nil) then
-    DMScript.FProject.FMap.FWorld.FTopology.AddPathGameObject(Item);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+  begin
+    Item := DMScript.GetGameObjectByHandle(gohandle);
+    if Item <> nil then
+      Topology.AddPathGameObject(Item);
+  end;
 end;
 { @end $6B64C0 }
 
 { @routine $6B6508 DScriptTopologyClearPathGameObjects }
 procedure DScriptTopologyClearPathGameObjects; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.ClearPathGameObjects;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.ClearPathGameObjects;
 end;
 { @end $6B6508 }
 
@@ -8268,26 +8439,37 @@ end;
 procedure DScriptTopologyAddPathGroupByHandle(grhandle: Integer); stdcall;
 var
   Item: TXGroup;
+  Topology: TXTopology;
 begin
-  Item := DMScript.GetGroupByHandle(grhandle);
-  if (Item <> nil) and (DMScript.FProject.FMap.FWorld.FTopology <> nil) then
-    DMScript.FProject.FMap.FWorld.FTopology.AddPathGroup(Item);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+  begin
+    Item := DMScript.GetGroupByHandle(grhandle);
+    if Item <> nil then
+      Topology.AddPathGroup(Item);
+  end;
 end;
 { @end $6B6534 }
 
 { @routine $6B657C DScriptTopologyClearPathGroups }
 procedure DScriptTopologyClearPathGroups; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.ClearPathGroups;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.ClearPathGroups;
 end;
 { @end $6B657C }
 
 { @routine $6B65A8 DScriptTopologyGetPath }
 procedure DScriptTopologyGetPath; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.GetPath;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.GetPath;
 end;
 { @end $6B65A8 }
 
@@ -8295,30 +8477,38 @@ end;
 procedure DScriptTopologyGetPathExt(quadtree, prior: Integer; tpo: AnsiString); stdcall;
 var
   Mode: Integer;
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and (Topology.DefCollisionInterface <> nil) then
   begin
-    Mode := GetEnumByName(cTXCollisionTestPriorityOption, tpo, Ord(DMScript.FProject.FMap.FWorld.FTopology.DefCollisionInterface.PriorityComparison));
-    DMScript.FProject.FMap.FWorld.FTopology.GetPath(quadtree, prior, TXCollisionTestPriorityOption(Mode));
+    Mode := GetEnumByName(cTXCollisionTestPriorityOption, tpo, Ord(Topology.DefCollisionInterface.PriorityComparison));
+    Topology.GetPath(quadtree, prior, TXCollisionTestPriorityOption(Mode));
   end;
 end;
 { @end $6B65D4 }
 
 { @routine $6B6670 DScriptTopologyBuild }
 procedure DScriptTopologyBuild; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.BuildTopology;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.BuildTopology;
 end;
 { @end $6B6670 }
 
 { @routine $6B669C DScriptTopologyRecalcAllQuadTrees }
 procedure DScriptTopologyRecalcAllQuadTrees; stdcall;
+var
+  World: TXWorld;
 begin
-  if DMScript.FProject.FMap.FWorld <> nil then
+  World := GetSafeTopologyWorld;
+  if World <> nil then
   begin
-    DMScript.FProject.FMap.FWorld.FTrackPriorityChanges := True;
-    DMScript.FProject.FMap.FWorld.RecalcAllQuadTrees;
+    World.FTrackPriorityChanges := True;
+    World.RecalcAllQuadTrees;
   end;
 end;
 { @end $6B669C }
@@ -8329,23 +8519,26 @@ var
   Topology: TXTopology;
   MinI, MinJ, MaxI, MaxJ: Integer;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Topology := GetSafeTopology;
+  if Topology <> nil then
   begin
-    Topology := DMScript.FProject.FMap.FWorld.FTopology;
     MinI := Floor(2 * minx + Topology.Width / 2);
     MinJ := Floor(2 * miny + Topology.Height / 2);
     MaxI := Floor(2 * maxx + Topology.Width / 2);
     MaxJ := Floor(2 * maxy + Topology.Height / 2);
-    DMScript.FProject.FMap.FWorld.FTopology.UpdateTopology(MinI, MinJ, MaxI, MaxJ);
+    Topology.UpdateTopology(MinI, MinJ, MaxI, MaxJ);
   end;
 end;
 { @end $6B66D4 }
 
 { @routine $6B67B8 DScriptTopologyGetZoneSize }
 function DScriptTopologyGetZoneSize: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.ZoneSize
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.ZoneSize
   else
     Result := 0;
 end;
@@ -8353,17 +8546,23 @@ end;
 
 { @routine $6B67E4 DScriptTopologySetZoneSize }
 procedure DScriptTopologySetZoneSize(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.ZoneSize := val;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.ZoneSize := val;
 end;
 { @end $6B67E4 }
 
 { @routine $6B6818 DScriptTopologyGetMaxZoneSize }
 function DScriptTopologyGetMaxZoneSize: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.MaxZoneSize
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.MaxZoneSize
   else
     Result := 0;
 end;
@@ -8371,17 +8570,23 @@ end;
 
 { @routine $6B6844 DScriptTopologySetMaxZoneSize }
 procedure DScriptTopologySetMaxZoneSize(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.MaxZoneSize := val;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.MaxZoneSize := val;
 end;
 { @end $6B6844 }
 
 { @routine $6B6878 DScriptTopologyGetTopologyQuadTree }
 function DScriptTopologyGetTopologyQuadTree: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.TopologyQTIndex
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.TopologyQTIndex
   else
     Result := -1;
 end;
@@ -8389,17 +8594,23 @@ end;
 
 { @routine $6B68A8 DScriptTopologySetTopologyQuadTree }
 procedure DScriptTopologySetTopologyQuadTree(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.TopologyQTIndex := val;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.TopologyQTIndex := val;
 end;
 { @end $6B68A8 }
 
 { @routine $6B68DC DScriptTopologyGetPathQuadTree }
 function DScriptTopologyGetPathQuadTree: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.PathQTIndex
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.PathQTIndex
   else
     Result := -1;
 end;
@@ -8407,17 +8618,23 @@ end;
 
 { @routine $6B690C DScriptTopologySetPathQuadTree }
 procedure DScriptTopologySetPathQuadTree(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.PathQTIndex := val;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.PathQTIndex := val;
 end;
 { @end $6B690C }
 
 { @routine $6B6940 DScriptTopologyGetTopologyPriority }
 function DScriptTopologyGetTopologyPriority: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.TopologyPriority
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.TopologyPriority
   else
     Result := 0;
 end;
@@ -8425,17 +8642,23 @@ end;
 
 { @routine $6B696C DScriptTopologySetTopologyPriority }
 procedure DScriptTopologySetTopologyPriority(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.SetTopologyPriority(val);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.SetTopologyPriority(val);
 end;
 { @end $6B696C }
 
 { @routine $6B69A0 DScriptTopologyGetPathPriority }
 function DScriptTopologyGetPathPriority: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.PathPriority
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.PathPriority
   else
     Result := -1;
 end;
@@ -8443,17 +8666,23 @@ end;
 
 { @routine $6B69D0 DScriptTopologySetPathPriority }
 procedure DScriptTopologySetPathPriority(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.SetPathPriority(val);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.SetPathPriority(val);
 end;
 { @end $6B69D0 }
 
 { @routine $6B6A04 DScriptTopologyGetPosSearchRadius }
 function DScriptTopologyGetPosSearchRadius: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.PosSearchRadius
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.PosSearchRadius
   else
     Result := -1;
 end;
@@ -8461,19 +8690,26 @@ end;
 
 { @routine $6B6A34 DScriptTopologySetPosSearchRadius }
 procedure DScriptTopologySetPosSearchRadius(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.PosSearchRadius := val;
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.PosSearchRadius := val;
 end;
 { @end $6B6A34 }
 
 { @routine $6B6A68 DScriptTopologyGetBypassMap }
 procedure DScriptTopologyGetBypassMap(i, j: Integer; var index, val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and (i >= 0) and (i <= High(Topology.FZonePairs)) and
+     (j >= 0) and (j <= High(Topology.FZonePairs[i])) then
   begin
-    index := DMScript.FProject.FMap.FWorld.FTopology.FZonePairs[i, j].First;
-    val := DMScript.FProject.FMap.FWorld.FTopology.FZonePairs[i, j].Second;
+    index := Topology.FZonePairs[i, j].First;
+    val := Topology.FZonePairs[i, j].Second;
   end
   else
   begin
@@ -8485,9 +8721,12 @@ end;
 
 { @routine $6B6AE0 DScriptTopologyGetPathDistance }
 function DScriptTopologyGetPathDistance(stx, sty, endx, endy: Single; birregular: Boolean): Single; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.GetPathDistance(stx, sty, endx, endy, birregular)
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.GetPathDistance(stx, sty, endx, endy, birregular)
   else
     Result := -1.0;
 end;
@@ -8495,9 +8734,12 @@ end;
 
 { @routine $6B6B34 DScriptTopologyGetBufferSize }
 function DScriptTopologyGetBufferSize: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.BufferSize
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.BufferSize
   else
     Result := 0;
 end;
@@ -8505,17 +8747,23 @@ end;
 
 { @routine $6B6B60 DScriptTopologySetBufferSize }
 procedure DScriptTopologySetBufferSize(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.SetBufferSize(val);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.SetBufferSize(val);
 end;
 { @end $6B6B60 }
 
 { @routine $6B6B94 DScriptTopologyGetConnectionRadius }
 function DScriptTopologyGetConnectionRadius: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.ConnectionRadius
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.ConnectionRadius
   else
     Result := 0;
 end;
@@ -8523,46 +8771,54 @@ end;
 
 { @routine $6B6BC0 DScriptTopologySetConnectionRadius }
 procedure DScriptTopologySetConnectionRadius(val: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.SetConnectionRadius(val);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.SetConnectionRadius(val);
 end;
 { @end $6B6BC0 }
 
 { @routine $6B6BF4 DScriptTopologyGetZoneIndex }
 function DScriptTopologyGetZoneIndex(x, y: Single): Integer; stdcall;
 var
+  World: TXWorld;
   I, J: Integer;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  World := GetSafeTopologyWorld;
+  if (World <> nil) and (World.FTopology <> nil) then
   begin
-    with DMScript.FProject.FMap.FWorld do
-    begin
-      I := OSWGeometry.Floor(2 * x + Width div 2);
-      J := OSWGeometry.Floor(2 * y + Height div 2);
-      Result := FTopology.GetTopZonesMap(I, J);
-    end;
+    I := OSWGeometry.Floor(2 * x + World.Width div 2);
+    J := OSWGeometry.Floor(2 * y + World.Height div 2);
+    Result := World.FTopology.GetTopZonesMap(I, J);
   end
-  else Result := -1;
+  else
+    Result := -1;
 end;
 { @end $6B6BF4 }
 
 { @routine $6B6C88 DScriptTopologyGetZoneIndexByArrayIndices }
 function DScriptTopologyGetZoneIndexByArrayIndices(i, j: Integer): Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    with DMScript.FProject.FMap.FWorld.FTopology do
-      if (i >= 0) and (i < Width) and (j >= 0) and (j < Height) then
-        Result := GetTopZonesMap(i, j)
-      else Result := -1;
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and (i >= 0) and (i < Topology.Width) and (j >= 0) and (j < Topology.Height) then
+    Result := Topology.GetTopZonesMap(i, j)
+  else
+    Result := -1;
 end;
 { @end $6B6C88 }
 
 { @routine $6B6CE4 DScriptTopologyGetZonesCount }
 function DScriptTopologyGetZonesCount: Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) then
-    Result := High(DMScript.FProject.FMap.FWorld.FTopology.FZones) + 1
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Length(Topology.FZones)
   else
     Result := 0;
 end;
@@ -8570,27 +8826,31 @@ end;
 
 { @routine $6B6D18 DScriptTopologyGetZoneCenterByIndex }
 procedure DScriptTopologyGetZoneCenterByIndex(ind: Integer; var x, y: Single); stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    begin
-      x := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FCenterX;
-      y := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FCenterY;
-    end
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+  begin
+    x := Zone.FCenterX;
+    y := Zone.FCenterY;
+  end
   else
-    begin
-      x := 0;
-      y := 0;
-    end;
+  begin
+    x := 0;
+    y := 0;
+  end;
 end;
 { @end $6B6D18 }
 
 { @routine $6B6DC8 DScriptTopologyGetZoneTrackPointsCountByIndex }
 function DScriptTopologyGetZoneTrackPointsCountByIndex(ind: Integer): Integer; stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := High(DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FTrackPoints) + 1
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Result := Length(Zone.FTrackPoints)
   else
     Result := 0;
 end;
@@ -8599,22 +8859,13 @@ end;
 { @routine $6B6E50 DScriptTopologyGetZoneTrackPointCoordsByIndex }
 procedure DScriptTopologyGetZoneTrackPointCoordsByIndex(tzind, tpind: Integer; var x, y: Single); stdcall;
 var
-  Topology: TXTopology;
+  Zone: TXTopZone;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Zone := GetSafeTopologyZone(GetSafeTopology, tzind);
+  if (Zone <> nil) and (tpind >= 0) and (tpind <= High(Zone.FTrackPoints)) then
   begin
-    Topology := DMScript.FProject.FMap.FWorld.FTopology;
-    if OSWGeometry.IsInRange(tzind, 0, High(Topology.FZones)) and
-       OSWGeometry.IsInRange(tpind, 0, High(Topology.FZones[tzind].FTrackPoints)) then
-    begin
-      x := Topology.FZones[tzind].FTrackPoints[tpind].X;
-      y := Topology.FZones[tzind].FTrackPoints[tpind].Y;
-    end
-    else
-    begin
-      x := 0;
-      y := 0;
-    end;
+    x := Zone.FTrackPoints[tpind].X;
+    y := Zone.FTrackPoints[tpind].Y;
   end
   else
   begin
@@ -8626,10 +8877,12 @@ end;
 
 { @routine $6B6F3C DScriptTopologyGetZoneWeightByIndex }
 function DScriptTopologyGetZoneWeightByIndex(ind: Integer): Single; stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FWeight
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Result := Zone.FWeight
   else
     Result := 0;
 end;
@@ -8637,19 +8890,23 @@ end;
 
 { @routine $6B6FC8 DScriptTopologySetZoneWeightByIndex }
 procedure DScriptTopologySetZoneWeightByIndex(ind: Integer; val: Single); stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FWeight := val;
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Zone.FWeight := val;
 end;
 { @end $6B6FC8 }
 
 { @routine $6B7048 DScriptTopologyGetZoneBufferByIndex }
 function DScriptTopologyGetZoneBufferByIndex(ind: Integer): Pointer; stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FBuffer
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Result := Zone.FBuffer
   else
     Result := nil;
 end;
@@ -8657,10 +8914,12 @@ end;
 
 { @routine $6B70CC DScriptTopologyGetZoneConnectionsCountByIndex }
 function DScriptTopologyGetZoneConnectionsCountByIndex(zone: Integer): Integer; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := High(DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FConnections) + 1
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if TopZone <> nil then
+    Result := Length(TopZone.FConnections)
   else
     Result := 0;
 end;
@@ -8668,11 +8927,12 @@ end;
 
 { @routine $6B7154 DScriptTopologyGetZoneConnectionByIndex }
 function DScriptTopologyGetZoneConnectionByIndex(zone, ind: Integer): Integer; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FConnections)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FConnections[ind].Zone
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if (TopZone <> nil) and (ind >= 0) and (ind <= High(TopZone.FConnections)) then
+    Result := TopZone.FConnections[ind].Zone
   else
     Result := -1;
 end;
@@ -8680,11 +8940,12 @@ end;
 
 { @routine $6B7228 DScriptTopologyGetZoneConnectionDistByIndex }
 function DScriptTopologyGetZoneConnectionDistByIndex(zone, ind: Integer): Integer; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FConnections)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FConnections[ind].Distance
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if (TopZone <> nil) and (ind >= 0) and (ind <= High(TopZone.FConnections)) then
+    Result := TopZone.FConnections[ind].Distance
   else
     Result := -1;
 end;
@@ -8692,10 +8953,12 @@ end;
 
 { @routine $6B72FC DScriptTopologyGetZoneNeighboursCountByIndex }
 function DScriptTopologyGetZoneNeighboursCountByIndex(zone: Integer): Integer; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := High(DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FNeighbours) + 1
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if TopZone <> nil then
+    Result := Length(TopZone.FNeighbours)
   else
     Result := 0;
 end;
@@ -8703,11 +8966,12 @@ end;
 
 { @routine $6B7384 DScriptTopologyGetZoneNeighbourByIndex }
 function DScriptTopologyGetZoneNeighbourByIndex(zone, ind: Integer): Integer; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FNeighbours)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FNeighbours[ind].Zone
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if (TopZone <> nil) and (ind >= 0) and (ind <= High(TopZone.FNeighbours)) then
+    Result := TopZone.FNeighbours[ind].Zone
   else
     Result := -1;
 end;
@@ -8715,10 +8979,12 @@ end;
 
 { @routine $6B7460 DScriptTopologyGetZoneNeedPathByIndex }
 function DScriptTopologyGetZoneNeedPathByIndex(zone: Integer): Boolean; stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FNeedPath
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if TopZone <> nil then
+    Result := TopZone.FNeedPath
   else
     Result := False;
 end;
@@ -8726,41 +8992,46 @@ end;
 
 { @routine $6B74E4 DScriptTopologySetZoneNeedPathByIndex }
 procedure DScriptTopologySetZoneNeedPathByIndex(zone: Integer; needpath: Boolean); stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    DMScript.FProject.FMap.FWorld.FTopology.FZones[zone].FNeedPath := needpath;
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if TopZone <> nil then
+    TopZone.FNeedPath := needpath;
 end;
 { @end $6B74E4 }
 
 { @routine $6B7564 DScriptTopologyGetZoneExtents }
 procedure DScriptTopologyGetZoneExtents(zone: Integer; var imin, jmin, imax, jmax: Integer); stdcall;
+var
+  TopZone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    with DMScript.FProject.FMap.FWorld.FTopology.FZones[zone] do
-    begin
-      imin := FMinI;
-      jmin := FMinJ;
-      imax := FMaxI;
-      jmax := FMaxJ;
-    end
+  TopZone := GetSafeTopologyZone(GetSafeTopology, zone);
+  if TopZone <> nil then
+  begin
+    imin := TopZone.FMinI;
+    jmin := TopZone.FMinJ;
+    imax := TopZone.FMaxI;
+    jmax := TopZone.FMaxJ;
+  end
   else
-    begin
-      imin := -1;
-      jmin := -1;
-      imax := -1;
-      jmax := -1;
-    end;
+  begin
+    imin := -1;
+    jmin := -1;
+    imax := -1;
+    jmax := -1;
+  end;
 end;
 { @end $6B7564 }
 
 { @routine $6B7624 DScriptTopologyGetZoneCheckedByIndex }
 function DScriptTopologyGetZoneCheckedByIndex(ind: Integer): Boolean; stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FChecked
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Result := Zone.FChecked
   else
     Result := False;
 end;
@@ -8768,19 +9039,23 @@ end;
 
 { @routine $6B76A8 DScriptTopologySetZoneCheckedByIndex }
 procedure DScriptTopologySetZoneCheckedByIndex(ind: Integer; val: Boolean); stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FChecked := val;
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Zone.FChecked := val;
 end;
 { @end $6B76A8 }
 
 { @routine $6B7728 DScriptTopologyGetZoneRegionByIndex }
 function DScriptTopologyGetZoneRegionByIndex(ind: Integer): Integer; stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FRegion
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Result := Zone.FRegion
   else
     Result := -1;
 end;
@@ -8788,18 +9063,23 @@ end;
 
 { @routine $6B77AC DScriptTopologySetZoneRegionByIndex }
 procedure DScriptTopologySetZoneRegionByIndex(ind: Integer; val: Integer); stdcall;
+var
+  Zone: TXTopZone;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and
-     OSWGeometry.IsInRange(ind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    DMScript.FProject.FMap.FWorld.FTopology.FZones[ind].FRegion := val;
+  Zone := GetSafeTopologyZone(GetSafeTopology, ind);
+  if Zone <> nil then
+    Zone.FRegion := val;
 end;
 { @end $6B77AC }
 
 { @routine $6B782C DScriptTopologyGetPositionInRegion }
 function DScriptTopologyGetPositionInRegion(x, y: Single; region, rad: Integer; var resX, resY: Single): Boolean; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.GetPositionInRegion(x, y, region, rad, resX, resY)
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.GetPositionInRegion(x, y, region, rad, resX, resY)
   else
   begin
     Result := False;
@@ -8812,18 +9092,18 @@ end;
 { @routine $6B7884 DScriptTopologyGetDistValue }
 function DScriptTopologyGetDistValue(x, y: Single): Integer; stdcall;
 var
+  Topology: TXTopology;
   I, J: Integer;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Topology := GetSafeTopology;
+  if Topology <> nil then
   begin
-    with DMScript.FProject.FMap.FWorld.FTopology do
-    begin
-      I := OSWGeometry.Floor(2 * x + Width div 2);
-      J := OSWGeometry.Floor(2 * y + Height div 2);
-      Result := GetTopDistMap(I, J);
-    end;
+    I := OSWGeometry.Floor(2 * x + Topology.Width div 2);
+    J := OSWGeometry.Floor(2 * y + Topology.Height div 2);
+    Result := Topology.GetTopDistMap(I, J);
   end
-  else Result := -1;
+  else
+    Result := -1;
 end;
 { @end $6B7884 }
 
@@ -8833,53 +9113,69 @@ var
   Topology: TXTopology;
   I: Integer;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  Result := False;
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and
+     (stind >= 0) and (stind <= High(Topology.FZones)) and (Topology.FZones[stind] <> nil) and
+     (endind >= 0) and (endind <= High(Topology.FZones)) and (Topology.FZones[endind] <> nil) then
   begin
-    Topology := DMScript.FProject.FMap.FWorld.FTopology;
-    if OSWGeometry.IsInRange(stind, 0, High(Topology.FZones)) and OSWGeometry.IsInRange(endind, 0, High(Topology.FZones)) then
-    begin
-      for I := 0 to High(Topology.FZones) - 1 do Topology.FZones[I].FNeedPath := False;
-      Topology.FZones[endind].FNeedPath := True;
-      Topology.GetGraphWavePath(stind, False);
-      Result := High(Topology.FZones[endind].FTrackPoints) >= 0;
-    end
-    else Result := False;
+    for I := 0 to High(Topology.FZones) do
+      if Topology.FZones[I] <> nil then
+        Topology.FZones[I].FNeedPath := False;
+    Topology.FZones[endind].FNeedPath := True;
+    Topology.GetGraphWavePath(stind, False);
+    Result := Length(Topology.FZones[endind].FTrackPoints) > 0;
   end;
 end;
 { @end $6B791C }
 
 { @routine $6B79FC DScriptTopologyGetPathToZone }
 procedure DScriptTopologyGetPathToZone(zone: Integer); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and OSWGeometry.IsInRange(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    DMScript.FProject.FMap.FWorld.FTopology.GetGraphWavePath(zone, False);
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and (zone >= 0) and (zone <= High(Topology.FZones)) and (Topology.FZones[zone] <> nil) then
+    Topology.GetGraphWavePath(zone, False);
 end;
 { @end $6B79FC }
 
 { @routine $6B7A7C DScriptTopologyGetZonesWeightPath }
 function DScriptTopologyGetZonesWeightPath(stind, endind: Integer): Boolean; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and IsInRangeI(stind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) and
-    IsInRangeI(endind, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.GetDeikstraPath(stind, endind)
-  else Result := False;
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and
+     (stind >= 0) and (stind <= High(Topology.FZones)) and (Topology.FZones[stind] <> nil) and
+     (endind >= 0) and (endind <= High(Topology.FZones)) and (Topology.FZones[endind] <> nil) then
+    Result := Topology.GetDeikstraPath(stind, endind)
+  else
+    Result := False;
 end;
 { @end $6B7A7C }
 
 { @routine $6B7B10 DScriptTopologyGetWeightPathFromZone }
 function DScriptTopologyGetWeightPathFromZone(zone: Integer; onlyNearest: Boolean): Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if (DMScript.FProject.FMap.FWorld.FTopology <> nil) and IsInRangeI(zone, 0, High(DMScript.FProject.FMap.FWorld.FTopology.FZones)) then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.GetDeikstraPath(zone, onlyNearest)
-  else Result := -1;
+  Topology := GetSafeTopology;
+  if (Topology <> nil) and (zone >= 0) and (zone <= High(Topology.FZones)) and (Topology.FZones[zone] <> nil) then
+    Result := Topology.GetDeikstraPath(zone, onlyNearest)
+  else
+    Result := -1;
 end;
 { @end $6B7B10 }
 
 { @routine $6B7B78 DScriptTopologyGetZonesGraphDist }
 function DScriptTopologyGetZonesGraphDist(stind, endind, maxdist: Integer): Integer; stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    Result := DMScript.FProject.FMap.FWorld.FTopology.GetGraphDistance(stind, endind, maxdist)
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Result := Topology.GetGraphDistance(stind, endind, maxdist)
   else
     Result := -1;
 end;
@@ -8888,35 +9184,40 @@ end;
 { @routine $6B7BB8 DScriptTopologyGetPathAroundCollision }
 procedure DScriptTopologyGetPathAroundCollision(xStart, yStart, xEnd, yEnd: Single); stdcall;
 var
+  World: TXWorld;
   SavedPriority: Integer;
   Points: TXTopTrackPoints;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
+  World := GetSafeTopologyWorld;
+  if (World <> nil) and (World.FTopology <> nil) and (World.FPriorityProbe <> nil) then
   begin
-    with DMScript.FProject.FMap.FWorld do
-    begin
-      SavedPriority := FPriorityProbe.Priority;
-      FPriorityProbe.Priority := FTopology.PathPriority;
-      FTopology.GetPathAroundCollision(xStart, yStart, xEnd, yEnd, Points);
-      FPriorityProbe.Priority := SavedPriority;
-    end;
+    SavedPriority := World.FPriorityProbe.Priority;
+    World.FPriorityProbe.Priority := World.FTopology.PathPriority;
+    World.FTopology.GetPathAroundCollision(xStart, yStart, xEnd, yEnd, Points);
+    World.FPriorityProbe.Priority := SavedPriority;
   end;
 end;
 { @end $6B7BB8 }
 
 { @routine $6B7C48 DScriptTopologySaveToFile }
 procedure DScriptTopologySaveToFile(const filename: AnsiString); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.SaveToBinFile(filename);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.SaveToBinFile(filename);
 end;
 { @end $6B7C48 }
 
 { @routine $6B7C7C DScriptTopologyLoadFromFile }
 procedure DScriptTopologyLoadFromFile(const filename: AnsiString); stdcall;
+var
+  Topology: TXTopology;
 begin
-  if DMScript.FProject.FMap.FWorld.FTopology <> nil then
-    DMScript.FProject.FMap.FWorld.FTopology.LoadFromBinFile(filename);
+  Topology := GetSafeTopology;
+  if Topology <> nil then
+    Topology.LoadFromBinFile(filename);
 end;
 { @end $6B7C7C }
 
@@ -8946,7 +9247,7 @@ begin
   if (DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(index) <> nil) and
     (DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(index) is TXGroup) then
     Result := GetScriptHandleByGroup(TXGroup(DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(index)))
-  else Result := PtrInt(DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(index));
+  else Result := ProjectObjToScriptHandle(DMScript.FProject.FEditManager.FPickedObjects.GetPickedObject(index));
 end;
 { @end $6B7D54 }
 
@@ -8963,7 +9264,7 @@ begin
   if (DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(index) <> nil) and
     (DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(index) is TXGroup) then
     Result := GetScriptHandleByGroup(TXGroup(DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(index)))
-  else Result := PtrInt(DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(index));
+  else Result := ProjectObjToScriptHandle(DMScript.FProject.FGameManager.FPickedObjects.GetPickedObject(index));
 end;
 { @end $6B7DF4 }
 
@@ -9135,9 +9436,22 @@ end;
 
 { @routine $6B8268 DScriptAddFOWPlayers }
 procedure DScriptAddFOWPlayers(hnd: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Player: TXPlayer;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Player := DMScript.GetPlayerByHandle(hnd);
+  if (Player <> nil) and (DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.IndexOf(Player) = -1) then
+    DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.Add(Player);
+  {$ELSE}
   if DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.IndexOf(Pointer(PtrInt(hnd))) = -1 then
     DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.Add(Pointer(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  if DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.IndexOf(Pointer(PtrInt(hnd))) = -1 then
+    DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FPlayers.Add(Pointer(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $6B8268 }
 
@@ -9150,16 +9464,41 @@ end;
 
 { @routine $6B82E8 DScriptAddFOWObjects }
 procedure DScriptAddFOWObjects(hnd: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Obj := ScriptHandleToObj(hnd, TOSWBaseSceneObject);
+  if (Obj <> nil) and (DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.IndexOf(Obj) = -1) then
+    DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Add(Obj);
+  {$ELSE}
   if DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.IndexOf(Pointer(PtrInt(hnd))) = -1 then
     DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Add(Pointer(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  if DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.IndexOf(Pointer(PtrInt(hnd))) = -1 then
+    DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Add(Pointer(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $6B82E8 }
 
 { @routine $6B8344 DScriptDelFOWObjects }
 procedure DScriptDelFOWObjects(hnd: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Obj := ScriptHandleToObj(hnd, TOSWBaseSceneObject);
+  if Obj <> nil then
+    DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Remove(Obj);
+  {$ELSE}
   DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Remove(Pointer(PtrInt(hnd)));
+  {$ENDIF}{$ELSE}
+  DMScript.FProject.RenderTree.FFogOfWar.FLineOfSight.FObjects.Remove(Pointer(PtrInt(hnd)));
+  {$ENDIF}
 end;
 { @end $6B8344 }
 
@@ -9448,8 +9787,20 @@ end;
 
 { @routine $6B89DC DScriptModLibraryGetParser }
 procedure DScriptModLibraryGetParser(const parser: Integer; full: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  ParserObj: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
+    vApplicationFileIO.FMods.SaveToParser(ParserObj, full);
+  {$ELSE}
   vApplicationFileIO.FMods.SaveToParser(TOSWParserStruct(PtrInt(parser)), full);
+  {$ENDIF}{$ELSE}
+  vApplicationFileIO.FMods.SaveToParser(TOSWParserStruct(PtrInt(parser)), full);
+  {$ENDIF}
 end;
 { @end $6B89DC }
 
@@ -9540,8 +9891,20 @@ end;
 
 { @routine $6B8C24 DScriptDlcLibraryGetParser }
 procedure DScriptDlcLibraryGetParser(const parser: Integer; full: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  ParserObj: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ParserObj := DMScript.GetParserStructByHandle(parser);
+  if ParserObj <> nil then
+    vApplicationFileIO.FDlc.SaveToParser(ParserObj, full);
+  {$ELSE}
   vApplicationFileIO.FDlc.SaveToParser(TOSWParserStruct(PtrInt(parser)), full);
+  {$ENDIF}{$ELSE}
+  vApplicationFileIO.FDlc.SaveToParser(TOSWParserStruct(PtrInt(parser)), full);
+  {$ENDIF}
 end;
 { @end $6B8C24 }
 

@@ -246,7 +246,7 @@ var
 implementation
 
 uses XLanManager, dsBase, Classes, SysUtils, XLan, XLanPublicServer, OSWGeometry, {$IFNDEF LINUX}XInternet, {$ENDIF}
-  XGroup, XGameObject, XPlayer, XStateMachine, XGui, XMap{$IFDEF EDITOR}, OSWUtils{$ENDIF};
+  XGroup, XGameObject, XPlayer, XStateMachine, XGui, XMap{$IFDEF EDITOR}, OSWUtils{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 { @routine $67E420 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -675,7 +675,20 @@ end;
 procedure DScriptLanGetServersListToParser(aparserhandle: Integer); stdcall;
 var
   I: Integer;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node: TOSWParserStruct;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node := DMScript.GetParserStructByHandle(aparserhandle);
+  if Node <> nil then
+  begin
+    Node.Clear;
+    for I := 0 to DMScript.FProject.FRecordManager.GetServersCount - 1 do
+      DMScript.FProject.FRecordManager.GetServerInfo(I).WriteToParser(
+        Node.AddChild('*'));
+  end;
+  {$ELSE}
   if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
   begin
     TOSWParserStruct(PtrInt(aparserhandle)).Clear;
@@ -683,6 +696,15 @@ begin
       DMScript.FProject.FRecordManager.GetServerInfo(I).WriteToParser(
         TOSWParserStruct(PtrInt(aparserhandle)).AddChild('*'));
   end;
+  {$ENDIF}{$ELSE}
+  if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
+  begin
+    TOSWParserStruct(PtrInt(aparserhandle)).Clear;
+    for I := 0 to DMScript.FProject.FRecordManager.GetServersCount - 1 do
+      DMScript.FProject.FRecordManager.GetServerInfo(I).WriteToParser(
+        TOSWParserStruct(PtrInt(aparserhandle)).AddChild('*'));
+  end;
+  {$ENDIF}
 end;
 { @end $6841E4 }
 
@@ -896,9 +918,22 @@ end;
 
 { @routine $6846FC DScriptLanPublicServerSendSessionParser }
 procedure DScriptLanPublicServerSendSessionParser(idprivate, idparser, parserhandle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Node: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node := DMScript.GetParserStructByHandle(parserhandle);
+  if Node <> nil then
+    DMScript.FProject.FRecordManager.PublicSrvSendSessionParser(idprivate, idparser, Node);
+  {$ELSE}
   if DMScript.GetParserStructByHandle(parserhandle) <> nil then
     DMScript.FProject.FRecordManager.PublicSrvSendSessionParser(idprivate, idparser, TOSWParserStruct(PtrInt(parserhandle)));
+  {$ENDIF}{$ELSE}
+  if DMScript.GetParserStructByHandle(parserhandle) <> nil then
+    DMScript.FProject.FRecordManager.PublicSrvSendSessionParser(idprivate, idparser, TOSWParserStruct(PtrInt(parserhandle)));
+  {$ENDIF}
 end;
 { @end $6846FC }
 
@@ -1443,8 +1478,28 @@ end;
 function DScriptLanGetServerInfoToParser(aip: Integer; aparserhandle: Integer): Boolean; stdcall;
 var
   Written: Boolean;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node: TOSWParserStruct;
+  {$ENDIF}{$ENDIF}
 begin
   Written := False;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node := DMScript.GetParserStructByHandle(aparserhandle);
+  if Node <> nil then
+  begin
+    Node.Clear;
+    if aip = DMScript.FProject.FRecordManager.FServerInfo.ID then
+    begin
+      DMScript.FProject.FRecordManager.FServerInfo.WriteToParser(Node);
+      Written := True;
+    end
+    else if DMScript.FProject.FRecordManager.GetServerInfoByID(aip) <> nil then
+    begin
+      DMScript.FProject.FRecordManager.GetServerInfoByID(aip).WriteToParser(Node);
+      Written := True;
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
   begin
     with TOSWParserStruct(PtrInt(aparserhandle)) do
@@ -1462,6 +1517,25 @@ begin
       end;
     end;
   end;
+  {$ENDIF}{$ELSE}
+  if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
+  begin
+    with TOSWParserStruct(PtrInt(aparserhandle)) do
+    begin
+      Clear;
+      if aip = DMScript.FProject.FRecordManager.FServerInfo.ID then
+      begin
+        DMScript.FProject.FRecordManager.FServerInfo.WriteToParser(TOSWParserStruct(PtrInt(aparserhandle)));
+        Written := True;
+      end
+      else if DMScript.FProject.FRecordManager.GetServerInfoByID(aip) <> nil then
+      begin
+        DMScript.FProject.FRecordManager.GetServerInfoByID(aip).WriteToParser(TOSWParserStruct(PtrInt(aparserhandle)));
+        Written := True;
+      end;
+    end;
+  end;
+  {$ENDIF}
   Result := Written;
 end;
 { @end $685428 }
@@ -1554,9 +1628,22 @@ end;
 
 { @routine $685760 DScriptLanSendParser }
 procedure DScriptLanSendParser(const aid: Integer; const aparserhandle: Integer); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Node: TOSWParserStruct;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Node := DMScript.GetParserStructByHandle(aparserhandle);
+  if Node <> nil then
+    DMScript.FProject.FRecordManager.SendParser(aid, Node);
+  {$ELSE}
   if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
     DMScript.FProject.FRecordManager.SendParser(aid, TOSWParserStruct(PtrInt(aparserhandle)));
+  {$ENDIF}{$ELSE}
+  if DMScript.GetParserStructByHandle(aparserhandle) <> nil then
+    DMScript.FProject.FRecordManager.SendParser(aid, TOSWParserStruct(PtrInt(aparserhandle)));
+  {$ENDIF}
 end;
 { @end $685760 }
 
@@ -1564,7 +1651,13 @@ end;
 function DScriptLanSelectParser: Integer; stdcall;
 begin
   DMScript.FActiveParser := DMScript.FProject.FRecordManager.FSelectParser;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(DMScript.FActiveParser);
+  {$ELSE}
   Result := PtrInt(DMScript.FActiveParser);
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(DMScript.FActiveParser);
+  {$ENDIF}
 end;
 { @end $685794 }
 
@@ -2374,6 +2467,16 @@ begin
   {$IFNDEF LINUX}
   try
     Response := WinHTTPGet(url, conntimeout, recvtimeout, sendtimeout, maxfilesize);
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Target := DMScript.GetParserStructByHandle(parser);
+    if Target = nil then Exit;
+    Data := TStringStream.Create(Response);
+    try
+      Target.LoadFromBinStream(Data);
+    finally
+      Data.Free;
+    end;
+    {$ELSE}
     try
       Target := TOSWParserStruct(PtrInt(parser));
       Data := TStringStream.Create(Response);
@@ -2381,6 +2484,15 @@ begin
     finally
       Data.Free;
     end;
+    {$ENDIF}{$ELSE}
+    try
+      Target := TOSWParserStruct(PtrInt(parser));
+      Data := TStringStream.Create(Response);
+      Target.LoadFromBinStream(Data);
+    finally
+      Data.Free;
+    end;
+    {$ENDIF}
   except
   end;
   {$ENDIF}

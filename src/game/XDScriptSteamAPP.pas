@@ -468,7 +468,7 @@ procedure _SteamCB_OnSetPersonaNameResponse(Success: Boolean; LocalSuccess: Bool
 
 implementation
 
-uses OSWCrossPlatform, XDMScript, XProject, OSWGeometry, debug, XSteamApp, OSWApplicationFileIO;
+uses OSWCrossPlatform, XDMScript, XProject, OSWGeometry, debug, XSteamApp, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 var
   SteamInitialized: Boolean = False; // @addr $8FA4F4
@@ -2408,7 +2408,13 @@ end;
 function DScriptSteamSyncWorkshopItems(const parser: Integer): Integer; stdcall;
 begin
   if IsSteamRunning and (SteamCallbacksManager <> nil) and SteamCallbacksManager.IsWorkshopPrepared then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := SteamCallbacksManager.SyncWorkshopItems(DMScript.GetParserStructByHandle(parser))
+    {$ELSE}
     Result := SteamCallbacksManager.SyncWorkshopItems(TOSWParserStruct(PtrInt(parser)))
+    {$ENDIF}{$ELSE}
+    Result := SteamCallbacksManager.SyncWorkshopItems(TOSWParserStruct(PtrInt(parser)))
+    {$ENDIF}
   else Result := 0;
 end;
 { @end $6FB008 }
@@ -5444,7 +5450,13 @@ end;
 { @routine $7046A8 TSteamCallbacksManager_SetCallbackAddress }
 procedure TSteamCallbacksManager.SetupCallbacks(Index, Address: Integer); // @identity SetCallbackAddress
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  SetupCallbacks(Index, ScriptHandleToPtr(Address));
+  {$ELSE}
   SetupCallbacks(Index, Pointer(PtrInt(Address)));
+  {$ENDIF}{$ELSE}
+  SetupCallbacks(Index, Pointer(PtrInt(Address)));
+  {$ENDIF}
 end;
 { @end $7046A8 }
 
@@ -5481,7 +5493,13 @@ end;
 function TSteamCallbacksManager.GetCallbacksAddr(Index: Integer): Integer;
 begin
   if (Index >= 0) and (Index < NativeCallbacks.Count) then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptPtrToHandle(ScriptCallbacks.Data^[Index])
+    {$ELSE}
     Result := PtrInt(ScriptCallbacks.Data^[Index])
+    {$ENDIF}{$ELSE}
+    Result := PtrInt(ScriptCallbacks.Data^[Index])
+    {$ENDIF}
   else
     Result := 0;
 end;

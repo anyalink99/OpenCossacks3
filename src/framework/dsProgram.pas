@@ -113,13 +113,36 @@ const
   cGetModuleHandleExFlagUnchangedRefCount = LongWord($00000002);
   cGetModuleHandleExFlagFromAddress       = LongWord($00000004);
   cScriptVMPoolCapacity                   = 16;
-  cScriptVMMaxDiagLogs                    = 256;
+  cScriptVMMaxDiagLogs                    = 2048;
+  cScriptVMMaxTraceLogs                   = 65536;
+  cScriptVMDiagLogFile                    = 'cossacks64_script_vm.log';
+  cGenericWrite                           = LongWord($40000000);
+  cFileShareReadWrite                     = LongWord($00000003);
+  cOpenAlways                             = LongWord(4);
+  cFileAttributeNormal                    = LongWord($00000080);
+  cFileEnd                                = LongWord(2);
+  cInvalidHandleValue                     = PtrInt(-1);
 
 procedure Kernel32_OutputDebugStringA(lpOutputString: PAnsiChar); stdcall;
   external 'kernel32.dll' name 'OutputDebugStringA';
 function Kernel32_GetModuleHandleExA(dwFlags: LongWord; lpModuleName: Pointer;
   var phModule: PtrUInt): LongBool; stdcall;
   external 'kernel32.dll' name 'GetModuleHandleExA';
+function Kernel32_CreateFileA(lpFileName: PAnsiChar; dwDesiredAccess, dwShareMode: LongWord;
+  lpSecurityAttributes: Pointer; dwCreationDisposition, dwFlagsAndAttributes: LongWord;
+  hTemplateFile: THandle): THandle; stdcall;
+  external 'kernel32.dll' name 'CreateFileA';
+function Kernel32_SetFilePointer(hFile: THandle; lDistanceToMove: LongInt;
+  lpDistanceToMoveHigh: Pointer; dwMoveMethod: LongWord): LongWord; stdcall;
+  external 'kernel32.dll' name 'SetFilePointer';
+function Kernel32_WriteFile(hFile: THandle; lpBuffer: Pointer; nNumberOfBytesToWrite: LongWord;
+  var lpNumberOfBytesWritten: LongWord; lpOverlapped: Pointer): LongBool; stdcall;
+  external 'kernel32.dll' name 'WriteFile';
+function Kernel32_CloseHandle(hObject: THandle): LongBool; stdcall;
+  external 'kernel32.dll' name 'CloseHandle';
+function Kernel32_GetEnvironmentVariableA(lpName, lpBuffer: PAnsiChar;
+  nSize: LongWord): LongWord; stdcall;
+  external 'kernel32.dll' name 'GetEnvironmentVariableA';
 
 var
   gScriptVMPoolLock: TRTLCriticalSection;
@@ -127,18 +150,104 @@ var
   gScriptVMPool: array[0..cScriptVMPoolCapacity - 1] of TXScriptVM;
   gScriptVMPoolCount: Integer = 0;
   gScriptVMDiagCount: Integer = 0;
+  gScriptVMTraceChecked: Boolean = False;
+  gScriptVMTraceEnabled: Boolean = False;
+  gScriptVMMaxOpsChecked: Boolean = False;
+  gScriptVMMaxOpsOverride: Int64 = XSCRIPT_DEFAULT_MAX_INSTRUCTIONS;
+
+function GetConfiguredScriptMaxOps: Int64;
+var
+  Buf: array[0..63] of AnsiChar;
+  Len: LongWord;
+  Parsed: Int64;
+begin
+  if not gScriptVMMaxOpsChecked then
+  begin
+    gScriptVMMaxOpsOverride := XSCRIPT_DEFAULT_MAX_INSTRUCTIONS;
+    Buf[0] := #0;
+    Len := Kernel32_GetEnvironmentVariableA('COSSACKS_SCRIPT_MAX_OPS', @Buf[0], SizeOf(Buf));
+    if (Len > 0) and TryStrToInt64(AnsiString(PAnsiChar(@Buf[0])), Parsed) and (Parsed >= 0) then
+      gScriptVMMaxOpsOverride := Parsed;
+    gScriptVMMaxOpsChecked := True;
+  end;
+  Result := gScriptVMMaxOpsOverride;
+end;
+
+function IsScriptVMTraceEnabled: Boolean;
+var
+  Buf: array[0..31] of AnsiChar;
+  Len: LongWord;
+begin
+  if not gScriptVMTraceChecked then
+  begin
+    Buf[0] := #0;
+    Len := Kernel32_GetEnvironmentVariableA('COSSACKS_SCRIPT_TRACE', @Buf[0], SizeOf(Buf));
+    gScriptVMTraceEnabled := (Len > 0) and (Buf[0] <> '0');
+    gScriptVMTraceChecked := True;
+  end;
+  Result := gScriptVMTraceEnabled;
+end;
+
+procedure AppendScriptVMDiagFile(const Line: AnsiString);
+var
+  H: THandle;
+  Written: LongWord;
+begin
+  if Length(Line) = 0 then
+    Exit;
+  try
+    H := Kernel32_CreateFileA(
+      PAnsiChar(cScriptVMDiagLogFile),
+      cGenericWrite,
+      cFileShareReadWrite,
+      nil,
+      cOpenAlways,
+      cFileAttributeNormal,
+      0
+    );
+    if PtrInt(H) <> cInvalidHandleValue then
+    begin
+      try
+        Kernel32_SetFilePointer(H, 0, nil, cFileEnd);
+        Written := 0;
+        Kernel32_WriteFile(H, PAnsiChar(Line), LongWord(Length(Line)), Written, nil);
+      finally
+        Kernel32_CloseHandle(H);
+      end;
+    end;
+  except
+    { Never let diagnostic file I/O disturb script execution }
+  end;
+end;
 
 procedure LogScriptVMDiagnostic(const Msg: AnsiString);
 var
-  CountNow: Integer;
+  CountNow, MaxLogs: Integer;
   Line: AnsiString;
 begin
+  if IsScriptVMTraceEnabled then
+    MaxLogs := cScriptVMMaxTraceLogs
+  else
+    MaxLogs := cScriptVMMaxDiagLogs;
+
   if gScriptVMPoolLockReady then
   begin
     EnterCriticalSection(gScriptVMPoolLock);
     try
       Inc(gScriptVMDiagCount);
       CountNow := gScriptVMDiagCount;
+      if CountNow <= MaxLogs then
+      begin
+        Line := '[XScriptVM64] ' + Msg + #13#10;
+        Kernel32_OutputDebugStringA(PAnsiChar(Line));
+        AppendScriptVMDiagFile(Line);
+      end
+      else if CountNow = MaxLogs + 1 then
+      begin
+        Line := '[XScriptVM64] Diagnostic log limit reached; suppressing further messages.' + #13#10;
+        Kernel32_OutputDebugStringA(PAnsiChar(Line));
+        AppendScriptVMDiagFile(Line);
+      end;
     finally
       LeaveCriticalSection(gScriptVMPoolLock);
     end;
@@ -147,17 +256,12 @@ begin
   begin
     Inc(gScriptVMDiagCount);
     CountNow := gScriptVMDiagCount;
-  end;
-
-  if CountNow <= cScriptVMMaxDiagLogs then
-  begin
-    Line := '[XScriptVM64] ' + Msg + #13#10;
-    Kernel32_OutputDebugStringA(PAnsiChar(Line));
-  end
-  else if CountNow = cScriptVMMaxDiagLogs + 1 then
-  begin
-    Line := '[XScriptVM64] Diagnostic log limit reached; suppressing further messages.' + #13#10;
-    Kernel32_OutputDebugStringA(PAnsiChar(Line));
+    if CountNow <= MaxLogs then
+    begin
+      Line := '[XScriptVM64] ' + Msg + #13#10;
+      Kernel32_OutputDebugStringA(PAnsiChar(Line));
+      AppendScriptVMDiagFile(Line);
+    end;
   end;
 end;
 
@@ -177,6 +281,8 @@ begin
 end;
 
 function AcquireScriptVM: TXScriptVM;
+var
+  Cfg: TXScriptVMConfig;
 begin
   Result := nil;
   if gScriptVMPoolLockReady then
@@ -194,7 +300,11 @@ begin
     end;
   end;
   if Result = nil then
-    Result := TXScriptVM.Create;
+  begin
+    Cfg := DefaultScriptVMConfig;
+    Cfg.MaxInstructions := GetConfiguredScriptMaxOps;
+    Result := TXScriptVM.Create(Cfg);
+  end;
 end;
 
 procedure ReleaseScriptVM(VM: TXScriptVM);
@@ -273,15 +383,34 @@ begin
 
   VM := AcquireScriptVM;
   try
+    if IsScriptVMTraceEnabled then
+    begin
+      FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
+      LogScriptVMDiagnostic(
+        'TRACE ENTER ' + CallerTag + ' -> "' + EP^.Module.Name + '.' + FuncName +
+        '" (argc=' + IntToStr(Length(RawArgs)) + ')'
+      );
+    end;
     Result := VM.Execute(EP^.Module, EP^.FuncId, VMArgs, ResultVal);
     if not Result then
     begin
       FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
       LogScriptVMDiagnostic(
-        'VM runtime error in ' + CallerTag + ' -> "' + FuncName +
+        'VM runtime error in ' + CallerTag + ' -> "' + EP^.Module.Name + '.' + FuncName +
         '" [' + ScriptVMErrorName(VM.Stats.LastError) +
-        ' @ PC ' + IntToStr(VM.Stats.LastErrorPC) + ']: ' +
+        ' @ PC ' + IntToStr(VM.Stats.LastErrorPC) +
+        ', ops=' + IntToStr(VM.Stats.InstructionsExecuted) + ']: ' +
         VM.Stats.LastErrorMessage
+      );
+    end
+    else if IsScriptVMTraceEnabled then
+    begin
+      FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
+      LogScriptVMDiagnostic(
+        'TRACE EXIT ' + CallerTag + ' -> "' + EP^.Module.Name + '.' + FuncName +
+        '" (ops=' + IntToStr(VM.Stats.InstructionsExecuted) +
+        ', hostCalls=' + IntToStr(VM.Stats.HostCallsExecuted) +
+        ', scriptCalls=' + IntToStr(VM.Stats.ScriptCallsExecuted) + ')'
       );
     end;
   finally

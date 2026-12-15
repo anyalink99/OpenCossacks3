@@ -220,6 +220,62 @@ procedure DScriptQueryMachineExecuteQuestOnUncollideObject; stdcall; // @addr $6
 
 implementation
 
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+uses XScriptHandleTable;
+{$ENDIF}
+{$ENDIF}
+
+function QueryObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterQueryResultObj(R: TXResult);
+begin
+  if R = nil then Exit;
+  ScriptUnregisterObj(R.FCustomParser);
+  ScriptUnregisterObj(R);
+end;
+
+procedure UnregisterQueryResultsTree(Rs: TXResults);
+var
+  I: Integer;
+begin
+  if Rs = nil then Exit;
+  for I := Rs.Count - 1 downto 0 do
+    UnregisterQueryResultObj(Rs.Get(I));
+  ScriptUnregisterObj(Rs);
+end;
+
+procedure UnregisterQueryObj(Q: TXQuery);
+begin
+  if Q = nil then Exit;
+  UnregisterQueryResultsTree(Q.FResults);
+  ScriptUnregisterObj(Q.FCustomParser);
+  ScriptUnregisterObj(Q);
+end;
+
+procedure UnregisterQueriesTree(Qs: TXQueries);
+var
+  I: Integer;
+begin
+  if Qs = nil then Exit;
+  for I := Qs.Count - 1 downto 0 do
+    UnregisterQueryObj(Qs.Get(I));
+  ScriptUnregisterObj(Qs);
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $6E0900 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
 begin
@@ -454,7 +510,22 @@ end;
 
 { @routine $6E5E14 DScriptQueryMachineDestroy }
 procedure DScriptQueryMachineDestroy; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  QM: TXQueryMachine;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  QM := DMScript.FQueryMachine;
+  if QM <> nil then
+  begin
+    UnregisterQueriesTree(QM.FQueries);
+    UnregisterQueriesTree(QM.FCustomQueries);
+    UnregisterQueriesTree(QM.FQuestQueries);
+    ScriptUnregisterObj(QM.FStateMachine);
+    ScriptUnregisterObj(QM);
+  end;
+  {$ENDIF}{$ENDIF}
   DMScript.DestroyQueryMachine;
 end;
 { @end $6E5E14 }
@@ -490,20 +561,23 @@ end;
 { @routine $6E5E90 DScriptQueryMachineCustomQueryLast }
 function DScriptQueryMachineCustomQueryLast: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.CustomQueryLast);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.CustomQueryLast);
 end;
 { @end $6E5E90 }
 
 { @routine $6E5EA0 DScriptQueryMachineCustomQueryGet }
 function DScriptQueryMachineCustomQueryGet(const id: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.CustomQueryGet(id));
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.CustomQueryGet(id));
 end;
 { @end $6E5EA0 }
 
 { @routine $6E5EBC DScriptQueryMachineCustomQueryDelete }
 procedure DScriptQueryMachineCustomQueryDelete(const id: AnsiString); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterQueryObj(DMScript.GetQueryMachine.CustomQueryGet(id));
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.CustomQueryDelete(id);
 end;
 { @end $6E5EBC }
@@ -511,6 +585,9 @@ end;
 { @routine $6E5ED8 DScriptQueryMachineCustomQueryDeleteLast }
 procedure DScriptQueryMachineCustomQueryDeleteLast; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterQueryObj(DMScript.GetQueryMachine.CustomQueryLast);
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.CustomQueryDeleteLast;
 end;
 { @end $6E5ED8 }
@@ -518,13 +595,24 @@ end;
 { @routine $6E5EE8 DScriptQueryMachineCustomQueryCreate }
 function DScriptQueryMachineCustomQueryCreate(const id: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.CustomQueryCreate(id));
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.CustomQueryCreate(id));
 end;
 { @end $6E5EE8 }
 
 { @routine $6E5F04 DScriptQueryMachineCustomQueriesClear }
 procedure DScriptQueryMachineCustomQueriesClear; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+  Qs: TXQueries;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Qs := DMScript.GetQueryMachine.FCustomQueries;
+  if Qs <> nil then
+    for I := Qs.Count - 1 downto 0 do
+      UnregisterQueryObj(Qs.Get(I));
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.CustomQueriesClear;
 end;
 { @end $6E5F04 }
@@ -539,7 +627,7 @@ end;
 { @routine $6E5F24 DScriptQueryMachineGetStateMachineHandle }
 function DScriptQueryMachineGetStateMachineHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.FStateMachine);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.FStateMachine);
 end;
 { @end $6E5F24 }
 
@@ -547,8 +635,17 @@ end;
 procedure DScriptQueryMachineExecuteState(const state: AnsiString; const exechandle: Integer; const execevent: AnsiString); stdcall;
 var
   EventKind: TQueryOnEvent;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ExecObj: TObject;
+  {$ENDIF}{$ENDIF}
 begin
   EventKind := TQueryOnEvent(GetEnumByName(cTQueryOnEvent, execevent, Ord(qoeNone)));
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ExecObj := DMScript.GetQueryMachineQueryByHandle(exechandle);
+  if ExecObj = nil then
+    ExecObj := DMScript.GetQueryMachineResultByHandle(exechandle);
+  DMScript.GetQueryMachine.ExecuteState(state, ExecObj, EventKind);
+  {$ELSE}
   if DMScript.GetQueryMachineQueryByHandle(exechandle) <> nil then
     DMScript.GetQueryMachine.ExecuteState(state, TObject(PtrInt(exechandle)), EventKind)
   else
@@ -556,6 +653,15 @@ begin
       DMScript.GetQueryMachine.ExecuteState(state, TObject(PtrInt(exechandle)), EventKind)
     else
       DMScript.GetQueryMachine.ExecuteState(state, nil, EventKind);
+  {$ENDIF}{$ELSE}
+  if DMScript.GetQueryMachineQueryByHandle(exechandle) <> nil then
+    DMScript.GetQueryMachine.ExecuteState(state, TObject(PtrInt(exechandle)), EventKind)
+  else
+    if DMScript.GetQueryMachineResultByHandle(exechandle) <> nil then
+      DMScript.GetQueryMachine.ExecuteState(state, TObject(PtrInt(exechandle)), EventKind)
+    else
+      DMScript.GetQueryMachine.ExecuteState(state, nil, EventKind);
+  {$ENDIF}
 end;
 { @end $6E5F34 }
 
@@ -583,7 +689,7 @@ end;
 { @routine $6E600C DScriptQueryMachineGetExecutedHandle }
 function DScriptQueryMachineGetExecutedHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.FExecutedEvent.FOwner);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.FExecutedEvent.FOwner);
 end;
 { @end $6E600C }
 
@@ -681,14 +787,14 @@ end;
 { @routine $6E619C DScriptQueryMachineGetQueriesHandle }
 function DScriptQueryMachineGetQueriesHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.FQueries);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.FQueries);
 end;
 { @end $6E619C }
 
 { @routine $6E61AC DScriptQueryMachineGetCustomQueriesHandle }
 function DScriptQueryMachineGetCustomQueriesHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.FCustomQueries);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.FCustomQueries);
 end;
 { @end $6E61AC }
 
@@ -699,7 +805,7 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
-    Result := PtrInt(Queries.Add)
+    Result := QueryObjToScriptHandle(Queries.Add)
   else
     Result := 0;
 end;
@@ -712,7 +818,12 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterQueryObj(Queries.Get(index));
+    {$ENDIF}{$ENDIF}
     Queries.Delete(index);
+  end;
 end;
 { @end $6E61E4 }
 
@@ -723,7 +834,7 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
-    Result := PtrInt(Queries.Insert(index))
+    Result := QueryObjToScriptHandle(Queries.Insert(index))
   else
     Result := 0;
 end;
@@ -738,7 +849,12 @@ begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   Query := DMScript.GetQueryMachineQueryByHandle(queryhandle);
   if (Queries <> nil) and (Query <> nil) then
-    Result := Queries.Remove(Query)
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterQueryObj(Query);
+    {$ENDIF}{$ENDIF}
+    Result := Queries.Remove(Query);
+  end
   else
     Result := -1;
 end;
@@ -761,10 +877,19 @@ end;
 procedure DScriptQueryMachineQueriesClear(const querieshandle: Integer); stdcall;
 var
   Queries: TXQueries;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  I: Integer;
+  {$ENDIF}{$ENDIF}
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    for I := Queries.Count - 1 downto 0 do
+      UnregisterQueryObj(Queries.Get(I));
+    {$ENDIF}{$ENDIF}
     Queries.Clear;
+  end;
 end;
 { @end $6E6290 }
 
@@ -803,7 +928,7 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
-    Result := PtrInt(Queries.Get(index))
+    Result := QueryObjToScriptHandle(Queries.Get(index))
   else
     Result := 0;
 end;
@@ -816,7 +941,7 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
-    Result := PtrInt(Queries.Get(cid))
+    Result := QueryObjToScriptHandle(Queries.Get(cid))
   else
     Result := 0;
 end;
@@ -829,7 +954,7 @@ var
 begin
   Queries := DMScript.GetQueryMachineQueriesByHandle(querieshandle);
   if Queries <> nil then
-    Result := PtrInt(Queries.GetOrAdd(cid))
+    Result := QueryObjToScriptHandle(Queries.GetOrAdd(cid))
   else
     Result := 0;
 end;
@@ -842,7 +967,7 @@ var
 begin
   Query := DMScript.GetQueryMachineQueryByHandle(queryhandle);
   if Query <> nil then
-    Result := PtrInt(Query.FQueries)
+    Result := QueryObjToScriptHandle(Query.FQueries)
   else
     Result := 0;
 end;
@@ -925,7 +1050,7 @@ var
 begin
   Query := DMScript.GetQueryMachineQueryByHandle(queryhandle);
   if Query <> nil then
-    Result := PtrInt(Query.FResults)
+    Result := QueryObjToScriptHandle(Query.FResults)
   else
     Result := 0;
 end;
@@ -1396,7 +1521,7 @@ var
 begin
   Query := DMScript.GetQueryMachineQueryByHandle(queryhandle);
   if Query <> nil then
-    Result := PtrInt(Query.FCustomParser)
+    Result := QueryObjToScriptHandle(Query.FCustomParser)
   else
     Result := 0;
 end;
@@ -1409,7 +1534,7 @@ var
 begin
   QueryResults := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if QueryResults <> nil then
-    Result := PtrInt(QueryResults.FQuery)
+    Result := QueryObjToScriptHandle(QueryResults.FQuery)
   else
     Result := 0;
 end;
@@ -1435,7 +1560,7 @@ var
 begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if Results <> nil then
-    Result := PtrInt(Results.Add)
+    Result := QueryObjToScriptHandle(Results.Add)
   else
     Result := 0;
 end;
@@ -1448,7 +1573,12 @@ var
 begin
   QueryResults := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if QueryResults <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterQueryResultObj(QueryResults.Get(index));
+    {$ENDIF}{$ENDIF}
     QueryResults.Delete(index);
+  end;
 end;
 { @end $6E6B88 }
 
@@ -1459,7 +1589,7 @@ var
 begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if Results <> nil then
-    Result := PtrInt(Results.Insert(index))
+    Result := QueryObjToScriptHandle(Results.Insert(index))
   else
     Result := 0;
 end;
@@ -1474,7 +1604,12 @@ begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   QueryResult := DMScript.GetQueryMachineResultByHandle(resulthandle);
   if (Results <> nil) and (QueryResult <> nil) then
-    Result := Results.Remove(QueryResult)
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterQueryResultObj(QueryResult);
+    {$ENDIF}{$ENDIF}
+    Result := Results.Remove(QueryResult);
+  end
   else
     Result := -1;
 end;
@@ -1497,10 +1632,19 @@ end;
 procedure DScriptQueryMachineResultsClear(const resultshandle: Integer); stdcall;
 var
   QueryResults: TXResults;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  I: Integer;
+  {$ENDIF}{$ENDIF}
 begin
   QueryResults := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if QueryResults <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    for I := QueryResults.Count - 1 downto 0 do
+      UnregisterQueryResultObj(QueryResults.Get(I));
+    {$ENDIF}{$ENDIF}
     QueryResults.Clear;
+  end;
 end;
 { @end $6E6C34 }
 
@@ -1539,7 +1683,7 @@ var
 begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if Results <> nil then
-    Result := PtrInt(Results.Get(index))
+    Result := QueryObjToScriptHandle(Results.Get(index))
   else
     Result := 0;
 end;
@@ -1552,7 +1696,7 @@ var
 begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if Results <> nil then
-    Result := PtrInt(Results.Get(cid))
+    Result := QueryObjToScriptHandle(Results.Get(cid))
   else
     Result := 0;
 end;
@@ -1565,7 +1709,7 @@ var
 begin
   Results := DMScript.GetQueryMachineResultsByHandle(resultshandle);
   if Results <> nil then
-    Result := PtrInt(Results.GetOrAdd(cid))
+    Result := QueryObjToScriptHandle(Results.GetOrAdd(cid))
   else
     Result := 0;
 end;
@@ -1578,7 +1722,7 @@ var
 begin
   QueryResult := DMScript.GetQueryMachineResultByHandle(resulthandle);
   if QueryResult <> nil then
-    Result := PtrInt(QueryResult.FResults)
+    Result := QueryObjToScriptHandle(QueryResult.FResults)
   else
     Result := 0;
 end;
@@ -1591,7 +1735,7 @@ var
 begin
   QueryResult := DMScript.GetQueryMachineResultByHandle(resulthandle);
   if QueryResult <> nil then
-    Result := PtrInt(QueryResult.GetQuery)
+    Result := QueryObjToScriptHandle(QueryResult.GetQuery)
   else
     Result := 0;
 end;
@@ -2346,7 +2490,7 @@ var
 begin
   QueryResult := DMScript.GetQueryMachineResultByHandle(resulthandle);
   if QueryResult <> nil then
-    Result := PtrInt(QueryResult.FCustomParser)
+    Result := QueryObjToScriptHandle(QueryResult.FCustomParser)
   else
     Result := 0;
 end;
@@ -2369,20 +2513,23 @@ end;
 { @routine $6E7804 DScriptQueryMachineQuestQueryLast }
 function DScriptQueryMachineQuestQueryLast: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.QuestQueryLast);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.QuestQueryLast);
 end;
 { @end $6E7804 }
 
 { @routine $6E7814 DScriptQueryMachineQuestQueryGet }
 function DScriptQueryMachineQuestQueryGet(const id: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.QuestQueryGet(id));
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.QuestQueryGet(id));
 end;
 { @end $6E7814 }
 
 { @routine $6E7830 DScriptQueryMachineQuestQueryDelete }
 procedure DScriptQueryMachineQuestQueryDelete(const id: AnsiString); stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterQueryObj(DMScript.GetQueryMachine.QuestQueryGet(id));
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.QuestQueryDelete(id);
 end;
 { @end $6E7830 }
@@ -2390,6 +2537,9 @@ end;
 { @routine $6E784C DScriptQueryMachineQuestQueryDeleteLast }
 procedure DScriptQueryMachineQuestQueryDeleteLast; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterQueryObj(DMScript.GetQueryMachine.QuestQueryLast);
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.QuestQueryDeleteLast;
 end;
 { @end $6E784C }
@@ -2397,20 +2547,31 @@ end;
 { @routine $6E785C DScriptQueryMachineQuestQueryCreate }
 function DScriptQueryMachineQuestQueryCreate(const id: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.QuestQueryCreate(id));
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.QuestQueryCreate(id));
 end;
 { @end $6E785C }
 
 { @routine $6E7878 DScriptQueryMachineQuestQueryAddNew }
 function DScriptQueryMachineQuestQueryAddNew(const id: AnsiString): Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.QuestQueryAddNew(id));
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.QuestQueryAddNew(id));
 end;
 { @end $6E7878 }
 
 { @routine $6E7894 DScriptQueryMachineQuestQueriesClear }
 procedure DScriptQueryMachineQuestQueriesClear; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+  Qs: TXQueries;
+{$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Qs := DMScript.GetQueryMachine.FQuestQueries;
+  if Qs <> nil then
+    for I := Qs.Count - 1 downto 0 do
+      UnregisterQueryObj(Qs.Get(I));
+  {$ENDIF}{$ENDIF}
   DMScript.GetQueryMachine.QuestQueriesClear;
 end;
 { @end $6E7894 }
@@ -2467,7 +2628,7 @@ end;
 { @routine $6E795C DScriptQueryMachineGetQuestQueriesHandle }
 function DScriptQueryMachineGetQuestQueriesHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.GetQueryMachine.FQuestQueries);
+  Result := QueryObjToScriptHandle(DMScript.GetQueryMachine.FQuestQueries);
 end;
 { @end $6E795C }
 

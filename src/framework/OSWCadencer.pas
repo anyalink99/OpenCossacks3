@@ -2,7 +2,7 @@ unit OSWCadencer;
 
 interface
 
-uses OSWMisc, OSWScene, Classes, {$IFDEF LINUX}LMessages, SyncObjs{$ELSE}{$IFDEF FPC}LMessages, {$ENDIF}Messages{$ENDIF};
+uses OSWMisc, OSWScene, Classes, {$IFDEF LINUX}LMessages, SyncObjs{$ELSE}Messages{$ENDIF};
 
 type
   TOSWCadencerMode = (cmManual, cmASAP, cmApplicationIdle); // @size $01
@@ -115,15 +115,22 @@ type
     FWindow: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $04
     FConsecutiveTicks: Integer; // @offset $08
     FTimer: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $0C
-    procedure WindowProc(var Message: TMessage); // @addr $50A884
     {$IFDEF FPC}
-    procedure LCLWindowProc(var Message: TLMessage);
+    FTickPending: Boolean;
+    procedure PostTick;
     {$ENDIF}
+    procedure WindowProc(var Message: TMessage); // @addr $50A884
     {$ENDIF}
   public
     constructor Create; // @addr $50A7EC
     destructor Destroy; override; // @addr $50A844
   end;
+
+type
+  TCadencerExceptionLogProc = procedure(const Context, ExcClass, ExcMsg: AnsiString);
+
+var
+  vOnCadencerException: TCadencerExceptionLogProc = nil;
 
 function GetASAPCadencerCount: Integer; // @addr $50A70C
 procedure RegisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A724
@@ -131,7 +138,7 @@ procedure UnregisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A7A0
 
 implementation
 
-uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$IFDEF FPC}, LCLIntf{$ENDIF}{$ENDIF};
+uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$ENDIF};
 
 var
   {$IFNDEF LINUX}
@@ -142,7 +149,58 @@ var
   CounterFrequency: Int64; // @addr $902F00
   {$IFNDEF LINUX}
   HandlingCadencerTick: Boolean; // @addr $902F08
+  {$IFDEF FPC}
+  CadencerWndClassRegistered: Boolean = False;
   {$ENDIF}
+  {$ENDIF}
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  cHwndMessage = HWND(-3);
+  cCadencerWndClassNameW: array[0..17] of WideChar = (
+    'O', 'S', 'W', 'C', 'a', 'd', 'e', 'n', 'c', 'e', 'r', 'M', 's', 'g', 'W', 'n', 'd', #0);
+
+function CadencerMsgWndProc(Wnd: HWND; Msg: UINT; WParam: Windows.WPARAM;
+  LParam: Windows.LPARAM): LRESULT; stdcall;
+var
+  Handler: TASAPHandler;
+  WinMsg: TMessage;
+begin
+  Handler := TASAPHandler(GetWindowLongPtrW(Wnd, GWLP_USERDATA));
+  if Assigned(Handler) and ((Msg = CadencerTickMessage) or (Msg = WM_TIMER)) then
+  begin
+    WinMsg.Msg := Msg;
+    WinMsg.WParam := WParam;
+    WinMsg.LParam := LParam;
+    WinMsg.Result := 0;
+    Handler.WindowProc(WinMsg);
+    Result := WinMsg.Result;
+    Exit;
+  end;
+  Result := DefWindowProcW(Wnd, Msg, WParam, LParam);
+end;
+
+function EnsureCadencerWndClass: Boolean;
+var
+  WC: WNDCLASSW;
+begin
+  if CadencerWndClassRegistered then
+  begin
+    Result := True;
+    Exit;
+  end;
+  FillChar(WC, SizeOf(WC), 0);
+  WC.lpfnWndProc := @CadencerMsgWndProc;
+  WC.hInstance := System.HInstance;
+  WC.lpszClassName := @cCadencerWndClassNameW[0];
+  if (Windows.RegisterClassW(@WC) <> 0) or
+     (Windows.GetLastError = ERROR_CLASS_ALREADY_EXISTS) then
+    CadencerWndClassRegistered := True;
+  Result := CadencerWndClassRegistered;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $50A70C GetASAPCadencerCount }
 function GetASAPCadencerCount: Integer;
@@ -160,7 +218,13 @@ begin
     if ActiveCadencers.IndexOf(Cadencer) < 0 then
     begin
       ActiveCadencers.Add(Cadencer);
-      if ASAPHandler = nil then ASAPHandler := TASAPHandler.Create;
+      if ASAPHandler = nil then ASAPHandler := TASAPHandler.Create
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      else if (not HandlingCadencerTick) and (ASAPHandler.FTimer = 0) and (not ASAPHandler.FTickPending) then
+        ASAPHandler.PostTick;
+      {$ENDIF}
+      {$ENDIF};
     end;
   end
   else if Cadencer.FMode = cmApplicationIdle then
@@ -239,11 +303,20 @@ begin
   FCriticalSection.Release;
   {$ELSE}
   {$IFDEF FPC}
-  FWindow := LCLIntf.AllocateHWnd(LCLWindowProc);
+  FTickPending := False;
+  FWindow := 0;
+  if EnsureCadencerWndClass then
+  begin
+    FWindow := CreateWindowExW(0, @cCadencerWndClassNameW[0], nil, 0,
+      0, 0, 0, 0, cHwndMessage, 0, System.HInstance, nil);
+    if FWindow <> 0 then
+      SetWindowLongPtrW(FWindow, GWLP_USERDATA, PtrInt(Self));
+  end;
+  PostTick;
   {$ELSE}
   FWindow := Classes.AllocateHWnd(WindowProc);
-  {$ENDIF}
   PostMessage(FWindow, CadencerTickMessage, 0, 0);
+  {$ENDIF}
   {$ENDIF}
 end;
 { @end $50A7EC }
@@ -261,7 +334,13 @@ begin
   {$ELSE}
   if FTimer <> 0 then KillTimer(FWindow, FTimer);
   {$IFDEF FPC}
-  if FWindow <> 0 then LCLIntf.DeallocateHWnd(FWindow);
+  if FWindow <> 0 then
+  begin
+    SetWindowLongPtrW(FWindow, GWLP_USERDATA, 0);
+    DestroyWindow(FWindow);
+    FWindow := 0;
+  end;
+  FTickPending := False;
   {$ELSE}
   Classes.DeallocateHWnd(FWindow);
   {$ENDIF}
@@ -272,16 +351,10 @@ end;
 
 {$IFDEF FPC}
 {$IFNDEF LINUX}
-procedure TASAPHandler.LCLWindowProc(var Message: TLMessage);
-var
-  WinMsg: TMessage;
+procedure TASAPHandler.PostTick;
 begin
-  WinMsg.Msg := Message.Msg;
-  WinMsg.WParam := Message.WParam;
-  WinMsg.LParam := Message.LParam;
-  WinMsg.Result := Message.Result;
-  WindowProc(WinMsg);
-  Message.Result := WinMsg.Result;
+  if (FWindow <> 0) and (CadencerTickMessage <> 0) then
+    FTickPending := PostMessage(FWindow, CadencerTickMessage, 0, 0);
 end;
 {$ENDIF}
 {$ENDIF}
@@ -312,7 +385,11 @@ begin
   begin
     KillTimer(FWindow, FTimer);
     FTimer := 0;
-  end;
+  end
+  {$IFDEF FPC}
+  else if Message.Msg = CadencerTickMessage then
+    FTickPending := False
+  {$ENDIF};
   if (Message.Msg <> WM_TIMER) and (Cardinal(GetMessageTime) = GetTickCount) then
   begin
     Inc(FConsecutiveTicks);
@@ -350,19 +427,25 @@ begin
                 Cadencer.FProgressErrors := 0;
                 {$ENDIF}
               except
-                {$IFDEF COMPANION}
-                Application.HandleException(Self);
-                Cadencer.SetEnabled(False);
-                {$ELSE}
-                if Cadencer.FProgressErrors > 500 then
+                on E: Exception do
                 begin
+                  if Assigned(vOnCadencerException) and
+                     ((Cadencer.FProgressErrors < 10) or ((Cadencer.FProgressErrors mod 100) = 0)) then
+                    vOnCadencerException('OSWCadencer.Progress', E.ClassName, E.Message);
+                  {$IFDEF COMPANION}
                   Application.HandleException(Self);
                   Cadencer.SetEnabled(False);
-                end
-                else if Cadencer.FScene <> nil then
-                  Cadencer.FScene.UnlockUpdating;
-                Inc(Cadencer.FProgressErrors);
-                {$ENDIF}
+                  {$ELSE}
+                  if Cadencer.FProgressErrors > 500 then
+                  begin
+                    Application.HandleException(Self);
+                    Cadencer.SetEnabled(False);
+                  end
+                  else if Cadencer.FScene <> nil then
+                    Cadencer.FScene.UnlockUpdating;
+                  Inc(Cadencer.FProgressErrors);
+                  {$ENDIF}
+                end;
               end;
           end;
         end;
@@ -376,7 +459,11 @@ begin
           ASAPHandler := nil;
         end
         else
+          {$IFDEF FPC}
+          PostTick;
+          {$ELSE}
           PostMessage(FWindow, CadencerTickMessage, 0, 0);
+          {$ENDIF}
       end;
     finally
       HandlingCadencerTick := False;
@@ -840,4 +927,13 @@ initialization
 finalization
   if Assigned(ActiveCadencers) then FreeAndNil(ActiveCadencers);
   if Assigned(ASAPHandler) then FreeAndNil(ASAPHandler);
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if CadencerWndClassRegistered then
+  begin
+    Windows.UnregisterClassW(@cCadencerWndClassNameW[0], System.HInstance);
+    CadencerWndClassRegistered := False;
+  end;
+  {$ENDIF}
+  {$ENDIF}
 end.

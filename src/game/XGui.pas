@@ -299,7 +299,41 @@ const
 
 implementation
 
-uses XTypes, OSWSerializer, XMisc, SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}XProject, XDScriptLan, XDScriptMisc, OSWKeyboard, XGuiComboBox, XGuiPageControl, XGuiBackground, XFont, XWideFont, debug, OSWApplicationFileIO;
+uses XTypes, OSWSerializer, XMisc, SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}XProject, XDScriptLan, XDScriptMisc, OSWKeyboard, XGuiComboBox, XGuiPageControl, XGuiBackground, XFont, XWideFont, debug, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function GuiElementHandleStr(Obj: TObject): AnsiString;
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := IntToStr(ScriptObjToHandle(Obj));
+  {$ELSE}
+  Result := IntToStr(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := IntToStr(PtrInt(Obj));
+  {$ENDIF}
+end;
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterGuiControlTree(Control: TOSWBaseSceneObject);
+var
+  I: Integer;
+begin
+  if Control = nil then Exit;
+  for I := Control.GetCount - 1 downto 0 do
+    UnregisterGuiControlTree(Control.Get(I));
+  ScriptUnregisterObj(Control);
+end;
+
+procedure UnregisterGuiControlChildren(Control: TOSWBaseSceneObject);
+var
+  I: Integer;
+begin
+  if Control = nil then Exit;
+  for I := Control.GetCount - 1 downto 0 do
+    UnregisterGuiControlTree(Control.Get(I));
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $76B750 StringToShortcutPress }
 function StringToShortcutPress(Name: AnsiString): TXShortCutPressInfo;
@@ -482,11 +516,26 @@ end;
 
 { @routine $76BC54 TXBaseControl_Destroy }
 destructor TXBaseControl.Destroy;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Idx: Integer;
+{$ENDIF}{$ENDIF}
 begin
   DestroyProgressControlThread;
   ClearElements;
   UnregisterAllShortcuts;
   FreeAndNil(FShortcuts);
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterGuiControlTree(FMiniMap);
+  UnregisterGuiControlTree(FBottomLayer);
+  UnregisterGuiControlTree(FInputLayer);
+  UnregisterGuiControlTree(FTopLayer);
+  for Idx := 0 to FRemovedControls.Count - 1 do
+    UnregisterGuiControlTree(TOSWBaseSceneObject(FRemovedControls.List^[Idx]));
+  for Idx := 0 to FDeferredChanges.Count - 1 do
+    UnregisterGuiControlTree(TDelayTimeFree(FDeferredChanges.List^[Idx]).Control);
+  ScriptUnregisterObj(Self);
+  {$ENDIF}{$ENDIF}
   FreeAndNil(FMiniMap);
   FreeAndNil(FBottomLayer);
   FreeAndNil(FInputLayer);
@@ -636,6 +685,10 @@ begin
   if Scene <> nil then Scene.BeginLock;
   if IsObjectDelayDestroy(FLastPress) then FLastPress := nil;
   if (FHintControl <> nil) and IsObjectDelayDestroy(FHintControl) then FHintControl := nil;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  for Index := 0 to FRemovedControls.Count - 1 do
+    UnregisterGuiControlTree(TOSWBaseSceneObject(FRemovedControls.List^[Index]));
+  {$ENDIF}{$ENDIF}
   FRemovedControls.Clean;
   ProgressDelayTimeFree(Times);
   if Scene <> nil then Scene.EndLock;
@@ -851,13 +904,31 @@ end;
 procedure TXBaseControl.StateMachineEvaluate;
 begin
   if Scene <> nil then Scene.BeginLock;
-  if Assigned(FStateMachine) then
-  begin
-    FStateMachine.FTagObjectByStateMachine := PtrInt(Self);
-    FStateMachine.Evaluate;
+  try
+    try
+      if Assigned(FStateMachine) then
+      begin
+        FStateMachine.FTagObjectByStateMachine := PtrInt(Self);
+        FStateMachine.Evaluate;
+      end;
+    except
+      on E: Exception do
+      begin
+        {$IFNDEF UTILITY}
+        if Assigned(FStateMachine) then
+          eLog('TXBaseControl.StateMachineEvaluate(%s) exception: %s: %s',
+            [FStateMachine.GetCurrentStateName, E.ClassName, E.Message])
+        else
+          eLog('TXBaseControl.StateMachineEvaluate exception: %s: %s',
+            [E.ClassName, E.Message]);
+        {$ENDIF}
+        raise;
+      end;
+    end;
+  finally
+    FStatePending := False;
+    if Scene <> nil then Scene.EndLock;
   end;
-  FStatePending := False;
-  if Scene <> nil then Scene.EndLock;
 end;
 { @end $76C95C }
 
@@ -871,8 +942,11 @@ begin
     PreviousIndex := FStateMachine.FCurrentStateIndex;
     FStateMachine.SwitchToStateByIndex(Index);
     FStateMachine.FTagObjectByStateMachine := PtrInt(Self);
-    FStateMachine.Evaluate;
-    FStateMachine.SetCurrentIndex(PreviousIndex);
+    try
+      FStateMachine.Evaluate;
+    finally
+      FStateMachine.SetCurrentIndex(PreviousIndex);
+    end;
   end;
 end;
 { @end $76C98C }
@@ -1145,7 +1219,7 @@ begin
   begin
     if (FStateOnHintGUI <> '') and (FStateMachine <> nil) then
     begin
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(FHintControl)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(FHintControl));
       FStateMachine.SetValue('tag', IntToStr(FHintControl.Tag));
       FStateMachine.SwitchToState(FStateOnHintGUI);
       StateMachineEvaluate;
@@ -1372,7 +1446,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geMouseUp, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'button');
       FStateMachine.SetValue('Press', 'u');
@@ -1405,7 +1479,7 @@ begin
     begin
       SetEvent(geMouseDown, TOSWBaseGuiControl(Sender));
       SetLastDouble(Sender);
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'button');
       FStateMachine.SetValue('Press', 'd');
@@ -1437,7 +1511,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geClick, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'button');
       FStateMachine.SetValue('Press', 'c');
@@ -1483,7 +1557,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geMouseEnter, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'mouseenter');
       DoOnMouseEnterGUI;
@@ -1500,7 +1574,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geMouseLeave, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'mouseleave');
       DoOnMouseLeaveGUI;
@@ -1517,7 +1591,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geSelect, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'select');
       if TOSWBaseGuiControl(Sender).FScriptStateIndex >= 0 then
@@ -1538,7 +1612,7 @@ begin
   if (Sender is TOSWBaseGuiControl) and (FStateMachine <> nil) then
     with TOSWBaseGuiControl(Sender) do
     begin
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'fade');
       FStateMachine.SetValue('Press', 'in');
@@ -1559,7 +1633,7 @@ begin
   if (Sender is TOSWBaseGuiControl) and (FStateMachine <> nil) then
     with TOSWBaseGuiControl(Sender) do
     begin
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'fade');
       FStateMachine.SetValue('Press', 'out');
@@ -1580,7 +1654,7 @@ begin
   if (Sender is TOSWBaseGuiControl) and (FStateMachine <> nil) then
     with TOSWBaseGuiControl(Sender) do
     begin
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'fade');
       FStateMachine.SetValue('Press', 'freeze');
@@ -1602,7 +1676,7 @@ begin
     with TOSWBaseGuiControl(Sender) do
     begin
       SetEvent(geScroll, TOSWBaseGuiControl(Sender));
-      FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Sender)));
+      FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Sender));
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'scroll');
       SetLastDouble(nil);
@@ -1994,6 +2068,11 @@ end;
 procedure TXBaseControl.ClearElements;
 begin
   if Scene <> nil then Scene.BeginLock;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterGuiControlChildren(FBottomLayer);
+  UnregisterGuiControlChildren(FInputLayer);
+  UnregisterGuiControlChildren(FTopLayer);
+  {$ENDIF}{$ENDIF}
   FBottomLayer.DeleteChildren;
   FInputLayer.DeleteChildren;
   FTopLayer.DeleteChildren;
@@ -2349,7 +2428,7 @@ procedure TXBaseControl.InternalHookEvent(Control: TOSWBaseGuiControl; EventCode
 begin
   if (FStateOnGUIHookEvent <> '') and (FStateMachine <> nil) then
   begin
-    FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Control)));
+    FStateMachine.SetValue('ElementHandle', GuiElementHandleStr(Control));
     if Control <> nil then
       FStateMachine.SetValue('tag', IntToStr(Control.Tag))
     else
@@ -2523,7 +2602,12 @@ var
   Index: Integer;
 begin
   for Index := 0 to FDeferredChanges.Count - 1 do
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterGuiControlTree(TDelayTimeFree(FDeferredChanges.List^[Index]).Control);
+    {$ENDIF}{$ENDIF}
     TDelayTimeFree(FDeferredChanges.List^[Index]).Control.Free;
+  end;
   FDeferredChanges.Clean;
 end;
 
@@ -2539,6 +2623,9 @@ begin
     Entry.RemainingTime := Entry.RemainingTime - Times.DeltaTime;
     if Entry.RemainingTime <= 0 then
     begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterGuiControlTree(Entry.Control);
+      {$ENDIF}{$ENDIF}
       Entry.Control.Free;
       Entry.Free;
       FDeferredChanges.Delete(Index);
@@ -2798,6 +2885,8 @@ begin
       StateMachineEvaluate;
     end;
   except
+    on E: Exception do
+      {$IFNDEF UTILITY}eLog('TXBaseControl.EvaluateDelayTimeExec(%d) exception: %s: %s', [Ind, E.ClassName, E.Message]){$ENDIF};
   end;
 end;
 { @end $77110C }
@@ -2911,8 +3000,11 @@ begin
     FControl.DoProgressGUI;
     FControl.FProgressDeltaTime := System.Frac(FControl.FProgressDeltaTime);
   except
-    {$IFNDEF UTILITY}eLog('OnException: ProgressGUI'){$ENDIF};
-    if FControl.Scene <> nil then FControl.Scene.UnlockUpdating;
+    on E: Exception do
+    begin
+      {$IFNDEF UTILITY}eLog('OnException: ProgressGUI (%s: %s)', [E.ClassName, E.Message]){$ENDIF};
+      if FControl.Scene <> nil then FControl.Scene.UnlockUpdating;
+    end;
   end;
 end;
 { @end $771310 }
@@ -2923,8 +3015,11 @@ begin
   try
     if TOSWKeyboard.UpdateKeysUpState then FControl.ProgressShortcuts;
   except
-    {$IFNDEF UTILITY}eLog('OnException: ProgressKey'){$ENDIF};
-    if FControl.Scene <> nil then FControl.Scene.UnlockUpdating;
+    on E: Exception do
+    begin
+      {$IFNDEF UTILITY}eLog('OnException: ProgressKey (%s: %s)', [E.ClassName, E.Message]){$ENDIF};
+      if FControl.Scene <> nil then FControl.Scene.UnlockUpdating;
+    end;
   end;
 end;
 { @end $7713DC }

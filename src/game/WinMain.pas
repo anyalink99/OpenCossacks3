@@ -2,9 +2,16 @@ unit WinMain;
 
 interface
 
-uses {$IFNDEF LINUX}AppEvnts,{$ENDIF} Classes, Controls, Dialogs, ExtCtrls, Forms,
+uses {$IFNDEF LINUX}AppEvnts,{$ENDIF} Classes, Controls, Dialogs, ExtCtrls, Forms, SysUtils,
   {$IFNDEF LINUX}Messages,{$ENDIF}{$IFDEF FPC} LCLType, LMessages,{$ENDIF}
   Types, XLocaleTable, XProject{$IFNDEF LINUX}, XVideoPlayer{$ENDIF}, XTypes;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  WM_START_ENGINE = WM_APP + 101;
+{$ENDIF}
+{$ENDIF}
 
 type
   TFileNameChar = Char;
@@ -51,6 +58,7 @@ type
     procedure WMSysCommand(var Message: TLMSysCommand); message LM_SYSCOMMAND;
 {$IFNDEF LINUX}
     procedure WMHotKey(var Message: TWMHotKey); message WM_HOTKEY;
+    procedure WMStartEngine(var Message: TLMessage); message WM_START_ENGINE;
 {$ENDIF}
     procedure CNKeyDown(var Message: TLMKey); message CN_KEYDOWN;
     procedure CNKeyUp(var Message: TLMKey); message CN_KEYUP;
@@ -87,6 +95,8 @@ type
     FVideoStatusFile: AnsiString; // @offset $31C
 {$IFDEF FPC}
     FBorderlessFullscreen: Boolean;
+    FStartedRunMode: Boolean;
+    procedure FormShow(Sender: TObject);
 {$ENDIF}
     procedure VideoFinished(Sender: TObject); // @addr $8F0A08
     procedure VideoTimerTick(Sender: TObject); // @addr $8F0A1C
@@ -102,6 +112,7 @@ type
     function EngineMessageDlg(const Msg, Caption, YesText, NoText, OKText, CancelText: AnsiString; Kind: TMsgDlgType; Buttons: TMsgDlgButtons): Integer; // @addr $8EE490
     procedure InitEngine(DisplayMode: TXDisplayMode); // @addr $8EE5B8
     procedure OnFrameTimer(Sender: TObject); // @addr $8F0A78
+    procedure ApplicationEventsException(Sender: TObject; E: Exception);
     procedure RegisterHotKeys; // @addr $8F07B0
     procedure UnregisterHotKeys; // @addr $8F07E4
     destructor Destroy; override; // @addr $8F0858
@@ -117,7 +128,7 @@ var
 
 implementation
 
-uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, StdCtrls, SysUtils,
+uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, OSWCadencer, StdCtrls,
   {$IFDEF LINUX}LCLIntf,{$ELSE}Windows, XMonitorApi,{$ENDIF}
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
@@ -138,6 +149,11 @@ type
 
 const
   ProjectFileName = {$IFDEF LINUX}'data/projects/project.main.prj'{$ELSE}'data\projects\project.main.prj'{$ENDIF};
+
+procedure LogCadencerException(const Context, ExcClass, ExcMsg: AnsiString);
+begin
+  eLog('OnException [%s]: %s: %s', [Context, ExcClass, ExcMsg]);
+end;
 
 function ParseIniBool(const Value: AnsiString; Default: Boolean): Boolean;
 var
@@ -419,6 +435,12 @@ end;
 { @routine $8EEE1C TMainForm_FormDestroy }
 procedure TMainForm.FormDestroy(Sender: TObject);
 begin
+  if @OSWCadencer.vOnCadencerException = @LogCadencerException then
+    OSWCadencer.vOnCadencerException := nil;
+  if Assigned(Application) and (TMethod(Application.OnException).Data = Pointer(Self)) then
+    Application.OnException := nil;
+  if Assigned(ApplicationEvents) then
+    ApplicationEvents.OnException := nil;
   if Assigned(Project) then
   begin
     if Assigned(Timer) then
@@ -463,6 +485,8 @@ begin
   Timer := nil;
 {$IFDEF FPC}
   FBorderlessFullscreen := False;
+  FStartedRunMode := False;
+  OnShow := FormShow;
 {$ENDIF}
 {$ENDIF}
   Project := nil;
@@ -510,6 +534,11 @@ begin
   {$IFDEF LINUX}FHideHelloScreen := False;{$ENDIF}
   if FastBoot then
     FHideHelloScreen := True;
+
+  OSWCadencer.vOnCadencerException := LogCadencerException;
+  Application.OnException := ApplicationEventsException;
+  if Assigned(ApplicationEvents) then
+    ApplicationEvents.OnException := ApplicationEventsException;
 
   Parser := TOSWParserEx.Create;
   Parser.LoadFromFile(ProjectFileName);
@@ -696,7 +725,8 @@ begin
   Parser.Free;
 
 {$IFDEF LINUX}
-  if Project.FProjectMode <> pmRun then FormPaint(Self);
+  if Assigned(Project) and (Project.FProjectMode <> pmRun) then
+    FormPaint(Self);
 {$ELSE}
   if VideoPlayList <> nil then
   begin
@@ -819,48 +849,64 @@ var
   Settings: TOSWParserEx;
 begin
   if Assigned(Project) and Assigned(Project.FViewer) and (Project.GetRender <> nil) and
-    (Project.GetScene <> nil) {$IFNDEF LINUX}and (Project.GetScene.CurrentBuffer = nil){$ENDIF} then
+    (Project.GetScene <> nil) and
+    {$IFDEF FPC}
+      {$IFDEF LINUX}(Project.FProjectMode <> pmRun)
+      {$ELSE}(not FStartedRunMode) and Showing and (Project.FProjectMode <> pmRun)
+      {$ENDIF}
+    {$ELSE}(Project.GetScene.CurrentBuffer = nil)
+    {$ENDIF} then
   begin
+    {$IFDEF FPC}{$IFNDEF LINUX}FStartedRunMode := True;{$ENDIF}{$ENDIF}
     if Project.FViewer.GetViewerMode = vmWindow then OnPaint := nil;
     Project.FViewer.FFullScreenViewer.FOnPaint := nil;
     Project.FViewer.FFullScreenViewer.FSuppressRendering := False;
-    Project.FViewer.Render(Project.RenderTree.FProgressBar);
-    Project.SetMode(pmRun);
-    if GetAppParamExist then
-      Project.FStartMapFile := GetAppParamDef('startmapfile', Project.FStartMapFile);
-    if (Project.FStartMapFile <> '') and FileStreamExists(Project.FStartMapFile) then
-      Project.LoadFromFileGameMap(Project.FStartMapFile, '', False)
-    else if Project.FRegenerateMapNeeded then
-      Project.GenerateGameMap(False);
-    if GetAppParamExist then
-    begin
-      if GetAppParamCom(StartScriptOption, 1) > 0 then
-        Project.EvaluateScript(GetAppParamDef(StartScriptOption, ''));
-      if GetAppParamCom(StartThreadOption, 1) > 0 then
-        Project.EvaluateThread(GetAppParamDef(StartThreadOption, ''));
-    end;
+    try
+      Project.FViewer.Render(Project.RenderTree.FProgressBar);
+      Project.SetMode(pmRun);
+      if GetAppParamExist then
+        Project.FStartMapFile := GetAppParamDef('startmapfile', Project.FStartMapFile);
+      if (Project.FStartMapFile <> '') and FileStreamExists(Project.FStartMapFile) then
+        Project.LoadFromFileGameMap(Project.FStartMapFile, '', False)
+      else if Project.FRegenerateMapNeeded then
+        Project.GenerateGameMap(False);
+      if GetAppParamExist then
+      begin
+        if GetAppParamCom(StartScriptOption, 1) > 0 then
+          Project.EvaluateScript(GetAppParamDef(StartScriptOption, ''));
+        if GetAppParamCom(StartThreadOption, 1) > 0 then
+          Project.EvaluateThread(GetAppParamDef(StartThreadOption, ''));
+      end;
 {$IFNDEF LINUX}
-    if FVideoRunMarker = 0 then
-    begin
-      Settings := TOSWParserEx.Create;
-      if FileExists(FVideoStatusFile) then Settings.LoadFromFile(FVideoStatusFile);
-      if Settings.GetCount = 0 then Settings.AddSection(nil, '', '', '');
-      Settings.GetSection(0).WriteAsInteger('Run', 0);
-      Settings.SaveToFile(FVideoStatusFile);
-      Settings.Free;
-    end;
+      if FVideoRunMarker = 0 then
+      begin
+        Settings := TOSWParserEx.Create;
+        if FileExists(FVideoStatusFile) then Settings.LoadFromFile(FVideoStatusFile);
+        if Settings.GetCount = 0 then Settings.AddSection(nil, '', '', '');
+        Settings.GetSection(0).WriteAsInteger('Run', 0);
+        Settings.SaveToFile(FVideoStatusFile);
+        Settings.Free;
+      end;
 {$ENDIF}
-    if Timer = nil then
-    begin
-      Timer := TTimer.Create(Self);
-      Timer.Interval := 1000;
-      Timer.OnTimer := OnFrameTimer;
-      Timer.Enabled := True;
-    end;
-    if Project.FViewer.GetViewerMode = vmFullScreen then
-    begin
-      ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_RESTORE);
-      ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_MAXIMIZE);
+      if Timer = nil then
+      begin
+        Timer := TTimer.Create(Self);
+        Timer.Interval := 1000;
+        Timer.OnTimer := OnFrameTimer;
+        Timer.Enabled := True;
+      end;
+      if Project.FViewer.GetViewerMode = vmFullScreen then
+      begin
+        ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_RESTORE);
+        ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_MAXIMIZE);
+      end;
+    except
+      on E: Exception do
+      begin
+        eLog('OnException: FormPaint: %s: %s', [E.ClassName, E.Message]);
+        if Assigned(Project) then
+          Project.UnlockUpdating;
+      end;
     end;
   end;
 end;
@@ -1153,6 +1199,39 @@ begin
   end;
 end;
 { @end $8F0A78 }
+
+procedure TMainForm.ApplicationEventsException(Sender: TObject; E: Exception);
+var
+  SenderName: AnsiString;
+begin
+  if Assigned(Sender) then
+    SenderName := Sender.ClassName
+  else
+    SenderName := 'Application';
+  if Assigned(E) then
+    eLog('OnException [%s]: %s: %s', [SenderName, E.ClassName, E.Message])
+  else
+    eLog('OnException [%s]: <nil exception>', [SenderName]);
+  if Assigned(Project) then
+    Project.UnlockUpdating;
+end;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure TMainForm.FormShow(Sender: TObject);
+begin
+  if (not FStartedRunMode) and Assigned(Project) and (Project.FProjectMode <> pmRun) and HandleAllocated then
+    PostMessage(Handle, WM_START_ENGINE, 0, 0);
+end;
+
+procedure TMainForm.WMStartEngine(var Message: TLMessage);
+begin
+  Message.Result := 0;
+  if (not FStartedRunMode) and Assigned(Project) and (Project.FProjectMode <> pmRun) then
+    FormPaint(Self);
+end;
+{$ENDIF}
+{$ENDIF}
 
 // @unit-initialization $8F0ACC
 // @unit-finalization $8F0A9C

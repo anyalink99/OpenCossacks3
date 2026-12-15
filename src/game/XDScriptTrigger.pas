@@ -25,6 +25,23 @@ procedure DScriptTriggerManagerToParserStruct(const parser: Integer); stdcall; /
 
 implementation
 
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+uses XScriptHandleTable;
+{$ENDIF}
+{$ENDIF}
+
+function TriggerObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(PtrInt(Obj));
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
 { @routine $6C5804 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
 begin
@@ -106,9 +123,27 @@ end;
 
 { @routine $6C5E50 DScriptTriggerManagerClear }
 procedure DScriptTriggerManagerClear; stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+  Trigger: TXTrigger;
+{$ENDIF}{$ENDIF}
 begin
   if DMScript.GetTriggerManager <> nil then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    for I := DMScript.GetTriggerManager.Count - 1 downto 0 do
+    begin
+      Trigger := DMScript.GetTriggerManager.GetTrigger(I);
+      if Trigger <> nil then
+      begin
+        ScriptUnregisterObj(Trigger.FStateMachine);
+        ScriptUnregisterObj(Trigger);
+      end;
+    end;
+    {$ENDIF}{$ENDIF}
     DMScript.GetTriggerManager.Clear;
+  end;
 end;
 { @end $6C5E50 }
 
@@ -166,7 +201,7 @@ begin
   else
     Trigger := nil;
   if Trigger <> nil then
-    Result := PtrInt(Trigger.FStateMachine)
+    Result := TriggerObjToScriptHandle(Trigger.FStateMachine)
   else
     Result := 0;
 end;
@@ -208,7 +243,13 @@ end;
 procedure DScriptTriggerManagerFromParserStruct(const parser: Integer); stdcall;
 begin
   if DMScript.GetTriggerManager <> nil then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    DMScript.GetTriggerManager.FromParserStruct(DMScript.GetParserStructByHandle(parser));
+    {$ELSE}
     DMScript.GetTriggerManager.FromParserStruct(TOSWParserStruct(PtrInt(parser)));
+    {$ENDIF}{$ELSE}
+    DMScript.GetTriggerManager.FromParserStruct(TOSWParserStruct(PtrInt(parser)));
+    {$ENDIF}
 end;
 { @end $6C6024 }
 
@@ -216,7 +257,13 @@ end;
 procedure DScriptTriggerManagerToParserStruct(const parser: Integer); stdcall;
 begin
   if DMScript.GetTriggerManager <> nil then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    DMScript.GetTriggerManager.ToParserStruct(DMScript.GetParserStructByHandle(parser));
+    {$ELSE}
     DMScript.GetTriggerManager.ToParserStruct(TOSWParserStruct(PtrInt(parser)));
+    {$ENDIF}{$ELSE}
+    DMScript.GetTriggerManager.ToParserStruct(TOSWParserStruct(PtrInt(parser)));
+    {$ENDIF}
 end;
 { @end $6C604C }
 

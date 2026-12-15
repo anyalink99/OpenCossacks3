@@ -110,7 +110,90 @@ procedure DScriptSetFullAmbientSoundVolume(value: Single); stdcall; // @addr $6B
 function DScriptSoundManagerRequestSource(const slibrary, ssoundname: AnsiString): Boolean; stdcall; // @addr $6BCBC0
 
 implementation
-uses OSWScene, OSWSerializer;
+uses OSWScene, OSWSerializer{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+function SoundObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+function ResolveAmbientThread(Handle: Integer): TXAmbientThreadItem; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TXAmbientThreadItem(ScriptHandleToObj(Handle, TXAmbientThreadItem));
+  {$ELSE}
+  Result := TXAmbientThreadItem(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObject(Pointer(PtrInt(Handle)), TXAmbientThreadItem) then
+    Result := TXAmbientThreadItem(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ELSE}
+  Result := TXAmbientThreadItem(PtrInt(Handle));
+  {$ENDIF}
+  {$ENDIF}
+end;
+
+function ResolveSoundItem(Handle: Integer): TXSoundItem; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TXSoundItem(ScriptHandleToObj(Handle, TXSoundItem));
+  {$ELSE}
+  Result := TXSoundItem(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObject(Pointer(PtrInt(Handle)), TXSoundItem) then
+    Result := TXSoundItem(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ELSE}
+  Result := TXSoundItem(PtrInt(Handle));
+  {$ENDIF}
+  {$ENDIF}
+end;
+
+function ResolveSoundEmitter(Handle: Integer): TOSWBSoundEmitter; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TOSWBSoundEmitter(ScriptHandleToObj(Handle, TOSWBSoundEmitter));
+  {$ELSE}
+  Result := TOSWBSoundEmitter(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObject(Pointer(PtrInt(Handle)), TOSWBSoundEmitter) then
+    Result := TOSWBSoundEmitter(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ELSE}
+  Result := TOSWBSoundEmitter(PtrInt(Handle));
+  {$ENDIF}
+  {$ENDIF}
+end;
+
+function ResolveSoundSceneObject(Handle: Integer): TOSWBaseSceneObject; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := TOSWBaseSceneObject(ScriptHandleToObj(Handle, TOSWBaseSceneObject));
+  {$ELSE}
+  Result := TOSWBaseSceneObject(PtrInt(Handle));
+  {$ENDIF}{$ELSE}
+  {$IFDEF LINUX}
+  if IsValidObject(Pointer(PtrInt(Handle)), TOSWBaseSceneObject) then
+    Result := TOSWBaseSceneObject(PtrInt(Handle))
+  else
+    Result := nil;
+  {$ELSE}
+  Result := TOSWBaseSceneObject(PtrInt(Handle));
+  {$ENDIF}
+  {$ENDIF}
+end;
 
 
 { @routine $6B8EB4 RegisterUnit }
@@ -234,9 +317,9 @@ begin
   end;
   Thread := DMScript.FProject.GetAmbientSound.GetItemByName(name);
   if Thread <> nil then
-    Result := PtrInt(Thread)
+    Result := SoundObjToScriptHandle(Thread)
   else
-    Result := PtrInt(DMScript.FProject.GetAmbientSound.AddThread(name));
+    Result := SoundObjToScriptHandle(DMScript.FProject.GetAmbientSound.AddThread(name));
 end;
 { @end $6BB324 }
 
@@ -254,13 +337,12 @@ end;
 
 { @routine $6BB3C0 DScriptSetSndAmbientThreadSetPlaying }
 procedure DScriptSetSndAmbientThreadSetPlaying(value: Boolean; thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetPlaying(value, False, 0);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetPlaying(value, False, 0);
 end;
 { @end $6BB3C0 }
 
@@ -271,19 +353,15 @@ var
   Time: Single;
 begin
   if DMScript.FProject = nil then Exit;
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-    {$IFDEF LINUX}
-    if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-    {$ELSE}
-    if ThreadItem <> nil then
-    {$ENDIF}
-    begin
-      Time := fadetime;
-      if Time > 0 then
-        ThreadItem.SetPlaying(playing, True, Time)
-      else
-        ThreadItem.SetPlaying(playing, False, 0);
-    end;
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+  begin
+    Time := fadetime;
+    if Time > 0 then
+      ThreadItem.SetPlaying(playing, True, Time)
+    else
+      ThreadItem.SetPlaying(playing, False, 0);
+  end;
 end;
 { @end $6BB3DC }
 
@@ -296,12 +374,8 @@ var
 begin
   if DMScript.FProject <> nil then
   begin
-    ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-    {$IFDEF LINUX}
-    if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-    {$ELSE}
+    ThreadItem := ResolveAmbientThread(thread);
     if ThreadItem <> nil then
-    {$ENDIF}
     begin
       Time := fadein;
       if Time > 0 then
@@ -328,13 +402,14 @@ end;
 
 { @routine $6BB4D0 DScriptGetSndAmbientThreadSetPlaying }
 function DScriptGetSndAmbientThreadSetPlaying(thread: Integer): Boolean; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FPlaying;
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FPlaying
+  else
+    Result := False;
 end;
 { @end $6BB4D0 }
 
@@ -344,7 +419,7 @@ begin
   if DMScript.FProject = nil then
     Result := 0
   else
-    Result := PtrInt(DMScript.FProject.GetAmbientSound.GetItemByName(name));
+    Result := SoundObjToScriptHandle(DMScript.FProject.GetAmbientSound.GetItemByName(name));
 end;
 { @end $6BB4E4 }
 
@@ -353,13 +428,9 @@ function DScriptAddSndAmbientThreadSound(const name: AnsiString; thread: Integer
 var
   ThreadItem: TXAmbientThreadItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
-    Result := PtrInt(ThreadItem.FSounds.Add(name))
+    Result := SoundObjToScriptHandle(ThreadItem.FSounds.Add(name))
   else
     Result := 0;
 end;
@@ -370,13 +441,9 @@ function DScriptGetSndAmbientThreadSoundHandleByName(const name: AnsiString; thr
 var
   ThreadItem: TXAmbientThreadItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
-    Result := PtrInt(ThreadItem.FSounds.GetItemByName(name))
+    Result := SoundObjToScriptHandle(ThreadItem.FSounds.GetItemByName(name))
   else
     Result := 0;
 end;
@@ -387,13 +454,9 @@ function DScriptGetSndAmbientThreadSoundHandleByIndex(index: Integer; thread: In
 var
   ThreadItem: TXAmbientThreadItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
-    Result := PtrInt(ThreadItem.FSounds.GetItems(index))
+    Result := SoundObjToScriptHandle(ThreadItem.FSounds.GetItems(index))
   else
     Result := 0;
 end;
@@ -405,12 +468,8 @@ var
   ThreadItem: TXAmbientThreadItem;
   Item: TXSoundItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     Item := ThreadItem.FSounds.GetItemByName(name);
     if Item = nil then
@@ -428,25 +487,23 @@ end;
 
 { @routine $6BB5A8 DScriptSetSndAmbientThreadPriority }
 procedure DScriptSetSndAmbientThreadPriority(value: Integer; thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetPriority(value);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetPriority(value);
 end;
 { @end $6BB5A8 }
 
 { @routine $6BB5C0 DScriptGetSndAmbientThreadPriority }
 function DScriptGetSndAmbientThreadPriority(thread: Integer): Integer; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FPriority
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FPriority
   else
     Result := 0;
 end;
@@ -454,25 +511,23 @@ end;
 
 { @routine $6BB5D8 DScriptSetSndAmbientThreadPause }
 procedure DScriptSetSndAmbientThreadPause(value: Boolean; thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetPause(value);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetPause(value);
 end;
 { @end $6BB5D8 }
 
 { @routine $6BB5F0 DScriptGetSndAmbientThreadPause }
 function DScriptGetSndAmbientThreadPause(thread: Integer): Boolean; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FPause
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FPause
   else
     Result := False;
 end;
@@ -480,25 +535,23 @@ end;
 
 { @routine $6BB608 DScriptSetSndAmbientThreadMute }
 procedure DScriptSetSndAmbientThreadMute(value: Boolean; thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetMute(value);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetMute(value);
 end;
 { @end $6BB608 }
 
 { @routine $6BB620 DScriptGetSndAmbientThreadMute }
 function DScriptGetSndAmbientThreadMute(thread: Integer): Boolean; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FMute
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FMute
   else
     Result := False;
 end;
@@ -506,25 +559,23 @@ end;
 
 { @routine $6BB638 DScriptSetSndAmbientThreadLoop }
 procedure DScriptSetSndAmbientThreadLoop(value: Boolean; thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetLoops(value);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetLoops(value);
 end;
 { @end $6BB638 }
 
 { @routine $6BB650 DScriptGetSndAmbientThreadLoop }
 function DScriptGetSndAmbientThreadLoop(thread: Integer): Boolean; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FLoop
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FLoop
   else
     Result := False;
 end;
@@ -532,25 +583,23 @@ end;
 
 { @routine $6BB668 DScriptSetSndAmbientThreadSoundVolume }
 procedure DScriptSetSndAmbientThreadSoundVolume(value: Single; threadsound: Integer); stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    TXSoundItem(PtrInt(threadsound)).SetVolume(value);
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Item.SetVolume(value);
 end;
 { @end $6BB668 }
 
 { @routine $6BB680 DScriptGetSndAmbientThreadSoundVolume }
 function DScriptGetSndAmbientThreadSoundVolume(threadsound: Integer): Single; stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    Result := TXSoundItem(PtrInt(threadsound)).FVolume
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Result := Item.FVolume
   else
     Result := 0;
 end;
@@ -558,25 +607,23 @@ end;
 
 { @routine $6BB6A0 DScriptSetSndAmbientThreadSoundFrequency }
 procedure DScriptSetSndAmbientThreadSoundFrequency(value: Integer; threadsound: Integer); stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    TXSoundItem(PtrInt(threadsound)).SetFrequency(value);
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Item.SetFrequency(value);
 end;
 { @end $6BB6A0 }
 
 { @routine $6BB6B8 DScriptGetSndAmbientThreadSoundFrequency }
 function DScriptGetSndAmbientThreadSoundFrequency(threadsound: Integer): Integer; stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    Result := TXSoundItem(PtrInt(threadsound)).FFrequency
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Result := Item.FFrequency
   else
     Result := 0;
 end;
@@ -584,25 +631,23 @@ end;
 
 { @routine $6BB6D0 DScriptSetSndAmbientThreadSoundDelay }
 procedure DScriptSetSndAmbientThreadSoundDelay(value: Single; threadsound: Integer); stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    TXSoundItem(PtrInt(threadsound)).SetDelay(value);
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Item.SetDelay(value);
 end;
 { @end $6BB6D0 }
 
 { @routine $6BB6E8 DScriptGetSndAmbientThreadSoundDelay }
 function DScriptGetSndAmbientThreadSoundDelay(threadsound: Integer): Single; stdcall;
+var
+  Item: TXSoundItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(threadsound)), TXSoundItem) then
-  {$ELSE}
-  if threadsound <> 0 then
-  {$ENDIF}
-    Result := TXSoundItem(PtrInt(threadsound)).FDelay
+  Item := ResolveSoundItem(threadsound);
+  if Item <> nil then
+    Result := Item.FDelay
   else
     Result := 0;
 end;
@@ -610,25 +655,23 @@ end;
 
 { @routine $6BB708 DScriptSetSndAmbientThreadUseRanges }
 procedure DScriptSetSndAmbientThreadUseRanges(thread: Integer; use: Boolean); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).SetUseRange(use);
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.SetUseRange(use);
 end;
 { @end $6BB708 }
 
 { @routine $6BB720 DScriptGetSndAmbientThreadUseRanges }
 function DScriptGetSndAmbientThreadUseRanges(thread: Integer): Boolean; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FUseRanges
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FUseRanges
   else
     Result := False;
 end;
@@ -639,12 +682,8 @@ procedure DScriptSetSndAmbientThreadRanges(thread: Integer; low: Single; high: S
 var
   ThreadItem: TXAmbientThreadItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     ThreadItem.FLowRange := low;
     ThreadItem.FHighRange := high;
@@ -657,12 +696,8 @@ procedure DScriptGetSndAmbientThreadRanges(thread: Integer; var low: Single; var
 var
   ThreadItem: TXAmbientThreadItem;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     low := ThreadItem.FLowRange;
     high := ThreadItem.FHighRange;
@@ -672,13 +707,12 @@ end;
 
 { @routine $6BB774 DScriptGetSndAmbientThreadCurrentRange }
 function DScriptGetSndAmbientThreadCurrentRange(thread: Integer): Integer; stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    Result := TXAmbientThreadItem(PtrInt(thread)).FCurrentRange
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    Result := ThreadItem.FCurrentRange
   else
     Result := 255;
 end;
@@ -686,37 +720,34 @@ end;
 
 { @routine $6BB790 DScriptSetSndAmbientThreadCurrentRange }
 procedure DScriptSetSndAmbientThreadCurrentRange(thread: Integer; arange: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).FCurrentRange := arange;
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.FCurrentRange := arange;
 end;
 { @end $6BB790 }
 
 { @routine $6BB7A4 DScriptSetSndSoundMute }
 procedure DScriptSetSndSoundMute(value: Boolean; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).SetMute(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.SetMute(value);
 end;
 { @end $6BB7A4 }
 
 { @routine $6BB7BC DScriptSetSndAmbientThreadResetCurrentDelay }
 procedure DScriptSetSndAmbientThreadResetCurrentDelay(thread: Integer); stdcall;
+var
+  ThreadItem: TXAmbientThreadItem;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(thread)), TXAmbientThreadItem) then
-  {$ELSE}
-  if thread <> 0 then
-  {$ENDIF}
-    TXAmbientThreadItem(PtrInt(thread)).ResetDelay;
+  ThreadItem := ResolveAmbientThread(thread);
+  if ThreadItem <> nil then
+    ThreadItem.ResetDelay;
 end;
 { @end $6BB7BC }
 
@@ -730,12 +761,8 @@ var
 begin
   Result := 0;
   if DMScript.FProject = nil then Exit;
-  SceneObject := TOSWBaseSceneObject(PtrInt(owner));
-  {$IFDEF LINUX}
-  if IsValidObject(SceneObject, TOSWBaseSceneObject) then
-  {$ELSE}
+  SceneObject := ResolveSoundSceneObject(owner);
   if TObject(SceneObject) is TOSWBaseSceneObject then
-  {$ENDIF}
   begin
     LibraryItem := DMScript.FProject.Resources.FSoundLibraryCollection.FindName(libraryname);
     if LibraryItem <> nil then
@@ -744,7 +771,7 @@ begin
       if Emitter <> nil then Emitter.FSource.SetSoundLibrary(LibraryItem.FSoundLibrary);
       Sample := Emitter.FSource.Sample;
       if Sample <> nil then Emitter.FSource.Assign(Sample);
-      Result := PtrInt(Emitter);
+      Result := SoundObjToScriptHandle(Emitter);
     end;
   end;
 end;
@@ -754,15 +781,20 @@ end;
 function DScriptSndRemoveSound(emittertag: Integer; owner: Integer): Integer; stdcall;
 var
   I: Integer;
+  SceneObject: TOSWBaseSceneObject;
   Emitter: TOSWBSoundEmitter;
 begin
-  if owner <> 0 then
-    for I := TOSWBaseSceneObject(PtrInt(owner)).Behaviours.FCount - 1 downto 0 do
+  SceneObject := ResolveSoundSceneObject(owner);
+  if SceneObject <> nil then
+    for I := SceneObject.Behaviours.FCount - 1 downto 0 do
     begin
-      Emitter := TOSWBSoundEmitter(TOSWBaseSceneObject(PtrInt(owner)).Behaviours.GetBehaviour(I));
+      Emitter := TOSWBSoundEmitter(SceneObject.Behaviours.GetBehaviour(I));
       if (Emitter is TOSWBSoundEmitter) and (Emitter.FEmitterID = emittertag) then
       begin
-        TOSWBaseSceneObject(PtrInt(owner)).Behaviours.Delete(I);
+        SceneObject.Behaviours.Delete(I);
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        ScriptUnregisterObj(Emitter);
+        {$ENDIF}{$ENDIF}
         Emitter.Free;
         Break;
       end;
@@ -772,25 +804,23 @@ end;
 
 { @routine $6BB8B8 DScriptSetSndSoundVolume }
 procedure DScriptSetSndSoundVolume(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetVolume(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetVolume(value);
 end;
 { @end $6BB8B8 }
 
 { @routine $6BB8D4 DScriptGetSndSoundVolume }
 function DScriptGetSndSoundVolume(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FVolume
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FVolume
   else
     Result := 0;
 end;
@@ -801,25 +831,20 @@ procedure DScriptSetSndSoundFrequency(value: Integer; sound: Integer); stdcall;
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
     Emitter.FSource.SetFrequency(value);
 end;
 { @end $6BB8F8 }
 
 { @routine $6BB914 DScriptGetSndSoundFrequency }
 function DScriptGetSndSoundFrequency(sound: Integer): Integer; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FFrequency
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FFrequency
   else
     Result := 0;
 end;
@@ -831,12 +856,8 @@ var
   Emitter: TOSWBSoundEmitter;
   Sample: TOSWSoundSample;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
   begin
     Emitter.FSource.SetSoundName(value);
     Sample := Emitter.FSource.Sample;
@@ -847,13 +868,12 @@ end;
 
 { @routine $6BB964 DScriptGetSndSoundSourceName }
 function DScriptGetSndSoundSourceName(sound: Integer): AnsiString; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FSourceName
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FSourceName
   else
     Result := '';
 end;
@@ -861,40 +881,37 @@ end;
 
 { @routine $6BB990 DScriptSetSndSoundFadePlaying }
 procedure DScriptSetSndSoundFadePlaying(fadein: Boolean; fadetime: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
     if fadein then
-      TOSWBSoundEmitter(PtrInt(sound)).SetPlaying(True, True, fadetime)
+      Emitter.SetPlaying(True, True, fadetime)
     else
-      TOSWBSoundEmitter(PtrInt(sound)).SetPlaying(False, True, fadetime);
+      Emitter.SetPlaying(False, True, fadetime);
 end;
 { @end $6BB990 }
 
 { @routine $6BB9C0 DScriptSetSndSoundPlaying }
 procedure DScriptSetSndSoundPlaying(value: Boolean; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).SetPlaying(value, False, 0);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.SetPlaying(value, False, 0);
 end;
 { @end $6BB9C0 }
 
 { @routine $6BB9DC DScriptGetSndSoundPlaying }
 function DScriptGetSndSoundPlaying(sound: Integer): Boolean; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).GetPlaying
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.GetPlaying
   else
     Result := False;
 end;
@@ -902,13 +919,12 @@ end;
 
 { @routine $6BB9F4 DScriptGetSndSoundMute }
 function DScriptGetSndSoundMute(sound: Integer): Boolean; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FMute
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FMute
   else
     Result := False;
 end;
@@ -916,25 +932,23 @@ end;
 
 { @routine $6BBA0C DScriptSetSndSoundPause }
 procedure DScriptSetSndSoundPause(value: Boolean; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).SetPause(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.SetPause(value);
 end;
 { @end $6BBA0C }
 
 { @routine $6BBA24 DScriptGetSndSoundPause }
 function DScriptGetSndSoundPause(sound: Integer): Boolean; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FPause
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FPause
   else
     Result := False;
 end;
@@ -945,12 +959,8 @@ procedure DScriptSetSndSoundLoop(value: Boolean; sound: Integer); stdcall;
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
     if value then
       Emitter.FSource.SetNbLoops(2)
     else
@@ -960,13 +970,12 @@ end;
 
 { @routine $6BBA6C DScriptGetSndSoundLoop }
 function DScriptGetSndSoundLoop(sound: Integer): Boolean; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FLoops > 1
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FLoops > 1
   else
     Result := False;
 end;
@@ -977,25 +986,20 @@ procedure DScriptSetSndSoundPriority(value: Integer; sound: Integer); stdcall;
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
     Emitter.FSource.SetPriority(value);
 end;
 { @end $6BBA88 }
 
 { @routine $6BBAA4 DScriptGetSndSoundPriority }
 function DScriptGetSndSoundPriority(sound: Integer): Integer; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FPriority
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FPriority
   else
     Result := 0;
 end;
@@ -1003,25 +1007,23 @@ end;
 
 { @routine $6BBABC DScriptSetSndSoundGroup }
 procedure DScriptSetSndSoundGroup(value: Integer; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.FGroup := value;
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.FGroup := value;
 end;
 { @end $6BBABC }
 
 { @routine $6BBAD4 DScriptGetSndSoundGroup }
 function DScriptGetSndSoundGroup(sound: Integer): Integer; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FGroup
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FGroup
   else
     Result := 0;
 end;
@@ -1029,25 +1031,23 @@ end;
 
 { @routine $6BBAEC DScriptSetSndSoundRadius }
 procedure DScriptSetSndSoundRadius(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetVolumeRadius(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetVolumeRadius(value);
 end;
 { @end $6BBAEC }
 
 { @routine $6BBB08 DScriptSetSndSoundMaxRadius }
 procedure DScriptSetSndSoundMaxRadius(maxradius: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetMaxVolumeRadius(maxradius);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetMaxVolumeRadius(maxradius);
 end;
 { @end $6BBB08 }
 
@@ -1056,12 +1056,8 @@ procedure DScriptSetSndSoundRadiuses(rmaxvolume: Single; radius: Single; sound: 
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
   begin
     Emitter.FSource.SetMaxVolumeRadius(rmaxvolume);
     Emitter.FSource.SetVolumeRadius(radius);
@@ -1071,13 +1067,12 @@ end;
 
 { @routine $6BBB4C DScriptGetSndSoundRadius }
 function DScriptGetSndSoundRadius(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FRadius
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FRadius
   else
     Result := 0;
 end;
@@ -1085,13 +1080,12 @@ end;
 
 { @routine $6BBB70 DScriptGetSndSoundMaxRadius }
 function DScriptGetSndSoundMaxRadius(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FMaxRadius
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FMaxRadius
   else
     Result := 0;
 end;
@@ -1099,25 +1093,23 @@ end;
 
 { @routine $6BBB94 DScriptSetSndSoundMinDist }
 procedure DScriptSetSndSoundMinDist(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetMinDistance(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetMinDistance(value);
 end;
 { @end $6BBB94 }
 
 { @routine $6BBBB0 DScriptGetSndSoundMinDist }
 function DScriptGetSndSoundMinDist(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FMinDist
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FMinDist
   else
     Result := 0;
 end;
@@ -1125,25 +1117,23 @@ end;
 
 { @routine $6BBBD4 DScriptSetSndSoundMaxDist }
 procedure DScriptSetSndSoundMaxDist(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetMaxDistance(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetMaxDistance(value);
 end;
 { @end $6BBBD4 }
 
 { @routine $6BBBF0 DScriptGetSndSoundMaxDist }
 function DScriptGetSndSoundMaxDist(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FMaxDist
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FMaxDist
   else
     Result := 0;
 end;
@@ -1151,25 +1141,23 @@ end;
 
 { @routine $6BBC14 DScriptSetSndSoundInsideConeAngle }
 procedure DScriptSetSndSoundInsideConeAngle(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetInsideConeAngle(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetInsideConeAngle(value);
 end;
 { @end $6BBC14 }
 
 { @routine $6BBC30 DScriptGetSndSoundInsideConeAngle }
 function DScriptGetSndSoundInsideConeAngle(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FInsideConeAngle
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FInsideConeAngle
   else
     Result := 0;
 end;
@@ -1177,25 +1165,23 @@ end;
 
 { @routine $6BBC54 DScriptSetSndSoundOutsideConeAngle }
 procedure DScriptSetSndSoundOutsideConeAngle(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetOutsideConeAngle(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetOutsideConeAngle(value);
 end;
 { @end $6BBC54 }
 
 { @routine $6BBC70 DScriptGetSndSoundOutsideConeAngle }
 function DScriptGetSndSoundOutsideConeAngle(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FOutsideConeAngle
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FOutsideConeAngle
   else
     Result := 0;
 end;
@@ -1203,25 +1189,23 @@ end;
 
 { @routine $6BBC94 DScriptSetSndSoundConeOutsideVolume }
 procedure DScriptSetSndSoundConeOutsideVolume(value: Single; sound: Integer); stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    TOSWBSoundEmitter(PtrInt(sound)).FSource.SetConeOutsideVolume(value);
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Emitter.FSource.SetConeOutsideVolume(value);
 end;
 { @end $6BBC94 }
 
 { @routine $6BBCB0 DScriptGetSndSoundConeOutsideVolume }
 function DScriptGetSndSoundConeOutsideVolume(sound: Integer): Single; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FConeOutsideVolume
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FConeOutsideVolume
   else
     Result := 0;
 end;
@@ -1232,25 +1216,20 @@ procedure DScriptSetSndSoundKillSndOutRad(value: Boolean; sound: Integer); stdca
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
     Emitter.FSource.SetKillSndOutOfRad(value);
 end;
 { @end $6BBCD4 }
 
 { @routine $6BBCF0 DScriptGetSndSoundKillSndOutRad }
 function DScriptGetSndSoundKillSndOutRad(sound: Integer): Boolean; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FKillSndOutRad
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FKillSndOutRad
   else
     Result := False;
 end;
@@ -1261,25 +1240,20 @@ procedure DScriptSetSndSoundRandomOffset(value: Integer; sound: Integer); stdcal
 var
   Emitter: TOSWBSoundEmitter;
 begin
-  Emitter := TOSWBSoundEmitter(PtrInt(sound));
-  {$IFDEF LINUX}
-  if IsValidObject(Emitter, TOSWBSoundEmitter) then
-  {$ELSE}
+  Emitter := ResolveSoundEmitter(sound);
   if Emitter <> nil then
-  {$ENDIF}
     Emitter.FSource.SetRandomOffset(value);
 end;
 { @end $6BBD08 }
 
 { @routine $6BBD24 DScriptGetSndSoundRandomOffset }
 function DScriptGetSndSoundRandomOffset(sound: Integer): Integer; stdcall;
+var
+  Emitter: TOSWBSoundEmitter;
 begin
-  {$IFDEF LINUX}
-  if IsValidObject(Pointer(PtrInt(sound)), TOSWBSoundEmitter) then
-  {$ELSE}
-  if sound <> 0 then
-  {$ENDIF}
-    Result := TOSWBSoundEmitter(PtrInt(sound)).FSource.FRandomOffset
+  Emitter := ResolveSoundEmitter(sound);
+  if Emitter <> nil then
+    Result := Emitter.FSource.FRandomOffset
   else
     Result := 0;
 end;
@@ -1355,7 +1329,7 @@ end;
 { @routine $6BBF6C DScriptGetSoundManagerListenerHandle }
 function DScriptGetSoundManagerListenerHandle: Integer; stdcall;
 begin
-  Result := PtrInt(DMScript.FProject.FSoundManager.GetListener);
+  Result := SoundObjToScriptHandle(DMScript.FProject.FSoundManager.GetListener);
 end;
 { @end $6BBF6C }
 
@@ -1615,12 +1589,8 @@ var
   Sample: TOSWSoundSample;
   SoundIndex: Integer;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     for SoundIndex := ThreadItem.FSounds.Count - 1 downto 0 do
     begin
@@ -1643,12 +1613,8 @@ var
   SoundIndex: Integer;
   Sample: TOSWSoundSample;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     for SoundIndex := ThreadItem.FSounds.Count - 1 downto 0 do
     begin
@@ -1670,12 +1636,8 @@ var
   SoundIndex: Integer;
   Sample: TOSWSoundSample;
 begin
-  ThreadItem := TXAmbientThreadItem(PtrInt(thread));
-  {$IFDEF LINUX}
-  if IsValidObject(ThreadItem, TXAmbientThreadItem) then
-  {$ELSE}
+  ThreadItem := ResolveAmbientThread(thread);
   if ThreadItem <> nil then
-  {$ENDIF}
   begin
     for SoundIndex := ThreadItem.FSounds.Count - 1 downto 0 do
     begin

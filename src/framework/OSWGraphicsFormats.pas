@@ -137,8 +137,35 @@ end;
 
 { @routine $4E6624 TOSWGraphicFormats_LoadGraphicsFromFileStream }
 class function TOSWGraphicFormats.LoadGraphicsFromFileStream(const FileName: AnsiString; const Graphic: TGraphic; Stream: TStream): Boolean;
+{$IFNDEF FPC}
+type
+  TBMPHeader54 = packed record
+    bfType: Word;
+    bfSize: LongWord;
+    bfReserved1: Word;
+    bfReserved2: Word;
+    bfOffBits: LongWord;
+    biSize: LongWord;
+    biWidth: LongInt;
+    biHeight: LongInt;
+    biPlanes: Word;
+    biBitCount: Word;
+    biCompression: LongWord;
+    biSizeImage: LongWord;
+    biXPelsPerMeter: LongInt;
+    biYPelsPerMeter: LongInt;
+    biClrUsed: LongWord;
+    biClrImportant: LongWord;
+  end;
+  PBMPHeader54 = ^TBMPHeader54;
+{$ENDIF}
 var
   OwnedStream: TStream;
+  {$IFNDEF FPC}
+  StartPos, Remaining, RowBytes, ExpectedImageSize: Int64;
+  Hdr: TBMPHeader54;
+  Sanitized: TMemoryStream;
+  {$ENDIF}
 begin
   Result := False;
   if Graphic = nil then Exit;
@@ -150,6 +177,44 @@ begin
   else
     OwnedStream := nil;
   try
+    {$IFNDEF FPC}
+    { Fallback guard against stock Delphi 7.1 TBitmap.ReadDIB bug on uncompressed BI_RGB
+      BMPs whose header biSizeImage includes trailing padding beyond the page-aligned DIB
+      section buffer (e.g. retail cursors/fonts with 4098 vs 4096 or 262146 vs 262144). }
+    if (Stream <> nil) and (Graphic is TBitmap) then
+    begin
+      StartPos := Stream.Position;
+      Remaining := Stream.Size - StartPos;
+      if Remaining >= SizeOf(TBMPHeader54) then
+      begin
+        Stream.Read(Hdr, SizeOf(Hdr));
+        Stream.Position := StartPos;
+        if (Hdr.bfType = $4D42) and (Hdr.biSize >= 40) and
+           (Hdr.biCompression = 0) and (Hdr.biSizeImage <> 0) and
+           (Hdr.biWidth > 0) and (Hdr.biHeight <> 0) and (Hdr.biBitCount > 0) then
+        begin
+          RowBytes := ((Int64(Hdr.biWidth) * Hdr.biBitCount + 31) div 32) * 4;
+          ExpectedImageSize := RowBytes * Abs(Hdr.biHeight);
+          if Int64(Hdr.biSizeImage) <> ExpectedImageSize then
+          begin
+            Sanitized := TMemoryStream.Create;
+            try
+              Sanitized.Size := Remaining;
+              if Remaining > 0 then
+                Stream.ReadBuffer(Sanitized.Memory^, Remaining);
+              PBMPHeader54(Sanitized.Memory)^.biSizeImage := LongWord(ExpectedImageSize);
+              Sanitized.Position := 0;
+              Graphic.LoadFromStream(Sanitized);
+              Result := True;
+              Exit;
+            finally
+              Sanitized.Free;
+            end;
+          end;
+        end;
+      end;
+    end;
+    {$ENDIF}
     Graphic.LoadFromStream(Stream);
     Result := True;
   finally

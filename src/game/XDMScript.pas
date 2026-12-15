@@ -363,7 +363,7 @@ uses debug, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGrou
   XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine,
   XDScriptParser, XDScriptEditor, XDScriptDebug, XDScriptSteamAPP, SysUtils, OSWUtils, XMisc,
-  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM{$ENDIF}{$ENDIF};
+  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 const
   ExactSerializedType: Integer = 1; // @addr $8FA4F8
@@ -411,8 +411,18 @@ begin
   try
     Result := False;
     if Value = nil then Exit;
+    if PtrUInt(Value) < $10000 then Exit;
+    {$IFDEF CPUX86_64}
+    if PtrUInt(Value) > $00007FFFFFFF0000 then Exit;
+    if (PtrUInt(Value) and 7) <> 0 then Exit;
+    {$ENDIF}
     VMT := PPointer(Value)^;
     if VMT = nil then Exit;
+    if PtrUInt(VMT) < $10000 then Exit;
+    {$IFDEF CPUX86_64}
+    if PtrUInt(VMT) > $00007FFFFFFF0000 then Exit;
+    if (PtrUInt(VMT) and 7) <> 0 then Exit;
+    {$ENDIF}
     Result := VMT^.vInstanceSize = -VMT^.vInstanceSize2;
   except
     Result := False;
@@ -436,6 +446,26 @@ begin
   if Handle = 0 then Result := False
   else Result := IsObject(Pointer(Handle)) and (TObject(Handle) is ExpectedClass);
 end;
+
+{$IFDEF CPUX86_64}
+function ResolveScriptObjectHandle(Handle: PtrInt; ExpectedClass: TClass): TObject;
+begin
+  Result := nil;
+  if Handle = 0 then Exit;
+  if (Handle > 0) and (Handle <= High(Int32)) then
+  begin
+    Result := ScriptHandleToObj(TScriptHandle(Handle), ExpectedClass);
+    if Result <> nil then Exit;
+  end;
+  if ExpectedClass = nil then
+  begin
+    if IsValidObjectAddr(Handle) then
+      Result := TObject(Handle);
+  end
+  else if IsValidObjectAddr(Handle, ExpectedClass) then
+    Result := TObject(Handle);
+end;
+{$ENDIF}
 {$ENDIF}
 
 { @routine $705944 DMScript }
@@ -499,7 +529,8 @@ begin
   {$IFDEF FPC}
   if IsBytecodeEntryPoint(Entry) then
   begin
-    ExecuteBytecodeEntryPoint(Entry, Args, 'InvokeScriptStdCallWin64');
+    if not ExecuteBytecodeEntryPoint(Entry, Args, 'InvokeScriptStdCallWin64') then
+      {$IFNDEF UTILITY}eLog('InvokeScriptStdCallWin64: bytecode VM error at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Args)]){$ENDIF};
     Exit;
   end;
   if not IsNativeImageCodeAddress(Entry) then
@@ -508,6 +539,7 @@ begin
       'Blocked non-bytecode InvokeScriptStdCallWin64 at 0x' +
       IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Args)) + ')'
     );
+    {$IFNDEF UTILITY}eLog('Blocked non-bytecode InvokeScriptStdCallWin64 at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Args)]){$ENDIF};
     Exit;
   end;
   {$ENDIF}
@@ -554,16 +586,20 @@ begin
   {$IFDEF FPC}
   if IsBytecodeEntryPoint(Entry) then
   begin
-    ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptMethod');
+    if not ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptMethod') then
+      {$IFNDEF UTILITY}eLog('CallScriptMethod: bytecode VM error at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Arguments)]){$ENDIF};
     Exit;
   end;
   if IsNativeImageCodeAddress(Entry) then
     InvokeScriptStdCallWin64(Entry, Arguments)
   else
+  begin
     LogScriptVMDiagnostic(
       'Blocked non-bytecode CallScriptMethod at 0x' +
       IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Arguments)) + ')'
     );
+    {$IFNDEF UTILITY}eLog('Blocked non-bytecode CallScriptMethod at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Arguments)]){$ENDIF};
+  end;
   {$ELSE}
   InvokeScriptStdCallWin64(Entry, Arguments);
   {$ENDIF}
@@ -598,13 +634,15 @@ begin
   {$IFDEF FPC}
   if IsBytecodeEntryPoint(Entry) then
   begin
-    ExecuteBytecodeEntryPoint(Entry, [Argument], 'CallScriptProcArg');
+    if not ExecuteBytecodeEntryPoint(Entry, [Argument], 'CallScriptProcArg') then
+      {$IFNDEF UTILITY}eLog('CallScriptProcArg: bytecode VM error at 0x%x', [PtrUInt(Entry)]){$ENDIF};
     Exit;
   end;
   LogScriptVMDiagnostic(
     'Blocked non-bytecode CallScriptProcArg at 0x' +
     IntToHex(PtrUInt(Entry), 16)
   );
+  {$IFNDEF UTILITY}eLog('Blocked non-bytecode CallScriptProcArg at 0x%x', [PtrUInt(Entry)]){$ENDIF};
   {$ELSE}
   InvokeScriptStdCallWin64(Entry, [nil, Argument]);
   {$ENDIF}
@@ -635,13 +673,15 @@ begin
   {$IFDEF FPC}
   if IsBytecodeEntryPoint(Entry) then
   begin
-    ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptProc');
+    if not ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptProc') then
+      {$IFNDEF UTILITY}eLog('CallScriptProc: bytecode VM error at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Arguments)]){$ENDIF};
     Exit;
   end;
   LogScriptVMDiagnostic(
     'Blocked non-bytecode CallScriptProc at 0x' +
     IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Arguments)) + ')'
   );
+  {$IFNDEF UTILITY}eLog('Blocked non-bytecode CallScriptProc at 0x%x (argc=%d)', [PtrUInt(Entry), Length(Arguments)]){$ENDIF};
   {$ELSE}
   SetLength(FullArgs, Length(Arguments) + 1);
   FullArgs[0] := nil;
@@ -805,7 +845,16 @@ end;
 { @routine $705D38 TXDMScript_GetTagObject }
 function TXDMScript.GetTagObject: TObject;
 begin
-  if FCurrentStateMachine <> nil then Result := TObject(FCurrentStateMachine.FTagObjectByStateMachine) else Result := nil;
+  if FCurrentStateMachine <> nil then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ResolveScriptObjectHandle(FCurrentStateMachine.FTagObjectByStateMachine, nil)
+    {$ELSE}
+    Result := TObject(FCurrentStateMachine.FTagObjectByStateMachine)
+    {$ENDIF}{$ELSE}
+    Result := TObject(FCurrentStateMachine.FTagObjectByStateMachine)
+    {$ENDIF}
+  else
+    Result := nil;
 end;
 { @end $705D38 }
 
@@ -976,15 +1025,22 @@ end;
 function TXDMScript.GetQueryMachineResultsByHandle(Handle: PtrInt): TXResults;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXResults) then
-      Result := TXResults(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXResults(ResolveScriptObjectHandle(Handle, TXResults));
     {$ELSE}
     Result := TXResults(Handle);
     if not (TObject(Result) is TXResults) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXResults) then
+      Result := TXResults(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXResults(Handle);
+    if not (TObject(Result) is TXResults) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -995,15 +1051,22 @@ end;
 function TXDMScript.GetQueryMachineQueriesByHandle(Handle: PtrInt): TXQueries;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXQueries) then
-      Result := TXQueries(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXQueries(ResolveScriptObjectHandle(Handle, TXQueries));
     {$ELSE}
     Result := TXQueries(Handle);
     if not (TObject(Result) is TXQueries) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXQueries) then
+      Result := TXQueries(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXQueries(Handle);
+    if not (TObject(Result) is TXQueries) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1014,15 +1077,22 @@ end;
 function TXDMScript.GetQueryMachineResultByHandle(Handle: PtrInt): TXResult;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXResult) then
-      Result := TXResult(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXResult(ResolveScriptObjectHandle(Handle, TXResult));
     {$ELSE}
     Result := TXResult(Handle);
     if not (TObject(Result) is TXResult) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXResult) then
+      Result := TXResult(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXResult(Handle);
+    if not (TObject(Result) is TXResult) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1033,15 +1103,22 @@ end;
 function TXDMScript.GetQueryMachineQueryByHandle(Handle: PtrInt): TXQuery;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXQuery) then
-      Result := TXQuery(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXQuery(ResolveScriptObjectHandle(Handle, TXQuery));
     {$ELSE}
     Result := TXQuery(Handle);
     if not (TObject(Result) is TXQuery) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXQuery) then
+      Result := TXQuery(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXQuery(Handle);
+    if not (TObject(Result) is TXQuery) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1052,15 +1129,22 @@ end;
 function TXDMScript.GetStateMachineByHandle(Handle: PtrInt): TXStateMachine;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXStateMachine) then
-      Result := TXStateMachine(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXStateMachine(ResolveScriptObjectHandle(Handle, TXStateMachine));
     {$ELSE}
     Result := TXStateMachine(Handle);
     if not (TObject(Result) is TXStateMachine) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXStateMachine) then
+      Result := TXStateMachine(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXStateMachine(Handle);
+    if not (TObject(Result) is TXStateMachine) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1071,15 +1155,22 @@ end;
 function TXDMScript.GetStateByHandle(Handle: PtrInt): TXBaseState;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXBaseState) then
-      Result := TXBaseState(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXBaseState(ResolveScriptObjectHandle(Handle, TXBaseState));
     {$ELSE}
     Result := TXBaseState(Handle);
     if not (TObject(Result) is TXBaseState) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXBaseState) then
+      Result := TXBaseState(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXBaseState(Handle);
+    if not (TObject(Result) is TXBaseState) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1090,15 +1181,22 @@ end;
 function TXDMScript.GetGameObjectByHandle(Handle: PtrInt): TXGameObject;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXGameObject) then
-      Result := TXGameObject(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXGameObject(ResolveScriptObjectHandle(Handle, TXGameObject));
     {$ELSE}
     Result := TXGameObject(Handle);
     if not (TObject(Result) is TXGameObject) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXGameObject) then
+      Result := TXGameObject(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXGameObject(Handle);
+    if not (TObject(Result) is TXGameObject) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1135,15 +1233,22 @@ end;
 function TXDMScript.GetPlayerByHandle(Handle: PtrInt): TXPlayer;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXPlayer) then
-      Result := TXPlayer(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXPlayer(ResolveScriptObjectHandle(Handle, TXPlayer));
     {$ELSE}
     Result := TXPlayer(Handle);
     if not (TObject(Result) is TXPlayer) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXPlayer) then
+      Result := TXPlayer(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXPlayer(Handle);
+    if not (TObject(Result) is TXPlayer) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1166,14 +1271,24 @@ begin
       Result := FProject.GetGuiBaseControl
     else
     begin
-      {$IFDEF FPC}
-      if IsValidObjectAddr(Handle, TOSWBaseGuiControl) then
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      Result := TOSWBaseGuiControl(ResolveScriptObjectHandle(Handle, TOSWBaseGuiControl));
       {$ELSE}
       if TObject(Handle) is TOSWBaseGuiControl then
-      {$ENDIF}
         Result := TOSWBaseGuiControl(Handle)
       else
         Result := nil;
+      {$ENDIF}{$ELSE}{$IFDEF FPC}
+      if IsValidObjectAddr(Handle, TOSWBaseGuiControl) then
+        Result := TOSWBaseGuiControl(Handle)
+      else
+        Result := nil;
+      {$ELSE}
+      if TObject(Handle) is TOSWBaseGuiControl then
+        Result := TOSWBaseGuiControl(Handle)
+      else
+        Result := nil;
+      {$ENDIF}{$ENDIF}
     end;
   except
     Result := nil;
@@ -1197,14 +1312,24 @@ begin
       Result := FProject.GetGuiBaseControl
     else
     begin
-      {$IFDEF FPC}
-      if IsValidObjectAddr(Handle, TOSWBaseGuiControl) then
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      Result := TOSWBaseGuiControl(ResolveScriptObjectHandle(Handle, TOSWBaseGuiControl));
       {$ELSE}
       if (FastMM4.DetectClassInstance(Pointer(Handle)) <> nil) and (TObject(Handle) is TOSWBaseGuiControl) then
-      {$ENDIF}
         Result := TOSWBaseGuiControl(Handle)
       else
         Result := nil;
+      {$ENDIF}{$ELSE}{$IFDEF FPC}
+      if IsValidObjectAddr(Handle, TOSWBaseGuiControl) then
+        Result := TOSWBaseGuiControl(Handle)
+      else
+        Result := nil;
+      {$ELSE}
+      if (FastMM4.DetectClassInstance(Pointer(Handle)) <> nil) and (TObject(Handle) is TOSWBaseGuiControl) then
+        Result := TOSWBaseGuiControl(Handle)
+      else
+        Result := nil;
+      {$ENDIF}{$ENDIF}
     end;
   except
     Result := nil;
@@ -1216,15 +1341,22 @@ end;
 function TXDMScript.GetAIRegionByHandle(Handle: PtrInt): TXAIRegion;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXAIRegion) then
-      Result := TXAIRegion(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXAIRegion(ResolveScriptObjectHandle(Handle, TXAIRegion));
     {$ELSE}
     Result := TXAIRegion(Handle);
     if not (TObject(Result) is TXAIRegion) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXAIRegion) then
+      Result := TXAIRegion(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXAIRegion(Handle);
+    if not (TObject(Result) is TXAIRegion) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1235,15 +1367,22 @@ end;
 function TXDMScript.GetDecalByHandle(Handle: PtrInt): TXDecal;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXDecal) then
-      Result := TXDecal(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXDecal(ResolveScriptObjectHandle(Handle, TXDecal));
     {$ELSE}
     Result := TXDecal(Handle);
     if not (TObject(Result) is TXDecal) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXDecal) then
+      Result := TXDecal(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXDecal(Handle);
+    if not (TObject(Result) is TXDecal) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1254,15 +1393,22 @@ end;
 function TXDMScript.GetTrackNodeByHandle(Handle: PtrInt): TXTrackNode;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXTrackNode) then
-      Result := TXTrackNode(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXTrackNode(ResolveScriptObjectHandle(Handle, TXTrackNode));
     {$ELSE}
     Result := TXTrackNode(Handle);
     if not (TObject(Result) is TXTrackNode) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXTrackNode) then
+      Result := TXTrackNode(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXTrackNode(Handle);
+    if not (TObject(Result) is TXTrackNode) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1273,15 +1419,22 @@ end;
 function TXDMScript.GetLODActorByHandle(Handle: PtrInt): TXLODActor;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TXLODActor) then
-      Result := TXLODActor(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TXLODActor(ResolveScriptObjectHandle(Handle, TXLODActor));
     {$ELSE}
     Result := TXLODActor(Handle);
     if not (TObject(Result) is TXLODActor) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TXLODActor) then
+      Result := TXLODActor(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TXLODActor(Handle);
+    if not (TObject(Result) is TXLODActor) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1292,15 +1445,22 @@ end;
 function TXDMScript.GetParserStructByHandle(Handle: PtrInt): TOSWParserStruct;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TOSWParserStruct) then
-      Result := TOSWParserStruct(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWParserStruct(ResolveScriptObjectHandle(Handle, TOSWParserStruct));
     {$ELSE}
     Result := TOSWParserStruct(Handle);
     if not (TObject(Result) is TOSWParserStruct) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TOSWParserStruct) then
+      Result := TOSWParserStruct(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TOSWParserStruct(Handle);
+    if not (TObject(Result) is TOSWParserStruct) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1311,15 +1471,22 @@ end;
 function TXDMScript.GetLibMaterialByHandle(Handle: PtrInt): TOSWLibMaterial;
 begin
   try
-    {$IFDEF FPC}
-    if IsValidObjectAddr(Handle, TOSWLibMaterial) then
-      Result := TOSWLibMaterial(Handle)
-    else
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := TOSWLibMaterial(ResolveScriptObjectHandle(Handle, TOSWLibMaterial));
     {$ELSE}
     Result := TOSWLibMaterial(Handle);
     if not (TObject(Result) is TOSWLibMaterial) then
-    {$ENDIF}
       Result := nil;
+    {$ENDIF}{$ELSE}{$IFDEF FPC}
+    if IsValidObjectAddr(Handle, TOSWLibMaterial) then
+      Result := TOSWLibMaterial(Handle)
+    else
+      Result := nil;
+    {$ELSE}
+    Result := TOSWLibMaterial(Handle);
+    if not (TObject(Result) is TOSWLibMaterial) then
+      Result := nil;
+    {$ENDIF}{$ENDIF}
   except
     Result := nil;
   end;
@@ -1333,6 +1500,13 @@ var
   Instance: TObject;
 begin
   try
+    {$IFDEF CPUX86_64}
+    if (Handle > 0) and (Handle <= High(Int32)) then
+    begin
+      Result := ScriptDetectClass(TScriptHandle(Handle));
+      if Result <> nil then Exit;
+    end;
+    {$ENDIF}
     if IsValidObjectAddr(Handle, TObject) then Instance := TObject(Handle)
     else Instance := nil;
     if Instance <> nil then Result := Instance.ClassType
@@ -1496,6 +1670,8 @@ begin
       DefinitionsFile := FileName;
     LoadGlobal(DefinitionsFile, True);
   except
+    on E: Exception do
+      {$IFNDEF UTILITY}eLog('TXDMScript.ReloadGlobal exception: %s: %s', [E.ClassName, E.Message]){$ENDIF};
   end;
 end;
 { @end $706A80 }
@@ -2788,6 +2964,10 @@ begin
         System.PByte(Data)^ := Byte(Node.GetAsInteger)
       else if ValueType.GetSize = 2 then
         PSmallInt(Data)^ := SmallInt(Node.GetAsInteger)
+      {$IFDEF CPUX86_64}
+      else if ValueType.GetSize = SizeOf(Pointer) then
+        PPtrInt(Data)^ := Node.GetAsInteger
+      {$ENDIF}
       else
         PInteger(Data)^ := Node.GetAsInteger;
     dstcFloat: PSingle(Data)^ := Node.GetAsSingle;
@@ -3042,8 +3222,19 @@ begin
     Previous := FCurrentStateMachine;
     FEvaluationStateMachine.FTagObjectByStateMachine := PtrInt(Target);
     FCurrentStateMachine := FEvaluationStateMachine;
-    ProgramObject.Evaluate;
-    FCurrentStateMachine := Previous;
+    try
+      try
+        ProgramObject.Evaluate;
+      except
+        on E: Exception do
+        begin
+          {$IFNDEF UTILITY}eLog('TXDMScript.EvaluateProg exception: %s: %s', [E.ClassName, E.Message]);{$ENDIF}
+          raise;
+        end;
+      end;
+    finally
+      FCurrentStateMachine := Previous;
+    end;
   end;
 end;
 { @end $70AC58 }
@@ -4587,21 +4778,32 @@ begin
     if IsBytecodeEntryPoint(Entry) then
     begin
       case Handler.GetArgsCount of
-        0: ExecuteBytecodeEntryPoint(Entry, [], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        1: ExecuteBytecodeEntryPoint(Entry, [Arg0], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        2: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        3: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        4: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        5: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        6: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
-        7: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        0: if not ExecuteBytecodeEntryPoint(Entry, [], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        1: if not ExecuteBytecodeEntryPoint(Entry, [Arg0], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        2: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        3: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        4: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        5: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        6: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
+        7: if not ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')') then
+             {$IFNDEF UTILITY}eLog('TXSerialProcInfo.CallProc(%s): bytecode VM error', [Handler.Name]){$ENDIF};
       end;
     end
     else
+    begin
       LogScriptVMDiagnostic(
         'Blocked non-bytecode TXSerialProcInfo.CallProc("' + Handler.Name +
         '") at 0x' + IntToHex(PtrUInt(Entry), 16)
       );
+      {$IFNDEF UTILITY}eLog('Blocked non-bytecode TXSerialProcInfo.CallProc(%s) at 0x%x', [Handler.Name, PtrUInt(Entry)]){$ENDIF};
+    end;
     {$ELSE}
     case Handler.GetArgsCount of
       0: InvokeScriptStdCallWin64(Entry, [nil]);

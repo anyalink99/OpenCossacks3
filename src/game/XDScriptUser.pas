@@ -70,7 +70,7 @@ function DScriptGetUserProfileStateMachineHandle: Integer; stdcall; // @addr $6C
 
 implementation
 
-uses SysUtils, OSWApplicationFileIO;
+uses SysUtils, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 { @routine $6C60AC RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -631,7 +631,13 @@ end;
 { @routine $6C85B8 DScriptGetUserProfileStateMachineHandle }
 function DScriptGetUserProfileStateMachineHandle: Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  Result := ScriptObjToHandle(DMScript.FProject.FUserProfile.FStateMachine);
+  {$ELSE}
   Result := PtrInt(DMScript.FProject.FUserProfile.FStateMachine);
+  {$ENDIF}{$ELSE}
+  Result := PtrInt(DMScript.FProject.FUserProfile.FStateMachine);
+  {$ENDIF}
 end;
 { @end $6C85B8 }
 

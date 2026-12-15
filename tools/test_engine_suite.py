@@ -733,8 +733,8 @@ def run_win32_check() -> dict[str, Any]:
         proc.returncode == 0
         and payload is not None
         and bool(payload.get("ok"))
-        and pe_total == 11
-        and pe_passed == 11
+        and pe_total >= 11
+        and pe_passed == pe_total
     )
 
     detail = (
