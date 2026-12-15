@@ -1,5 +1,11 @@
 unit XMath;
 
+{$IFDEF FPC}
+  {$MODE DELPHI}
+  {$OPTIMIZATION ON}
+  {$R-}{$Q-}
+{$ENDIF}
+
 interface
 
 uses Math, OSWVectorTypes, OSWGeometry, OSWVectorLists;
@@ -49,49 +55,49 @@ function IsPolygonConvex(Polygon: TAffineVectorList): Boolean; // @unbound
 function IsPointInNonConvexQuad(AX, AZ, BX, BZ, CX, CZ, DX, DZ, X, Z: Single): Boolean; // @unbound
 function IsPointInNonConvexQuadMy(AX, AZ, BX, BZ, CX, CZ, DX, DZ, X, Z: Single): Boolean; // @unbound
 
-function MinAbs(A, B: Integer): Integer; // @addr $50DBB8
-function Matrix2bType(Flags: TMatrix2b): TMatrix2bType; // @addr $50DC48 @ida "unsigned char __usercall $name@<al>(unsigned int Flags@<eax>);"
-function Matrix2lNorm(const Levels: TMatrix2l): Integer; // @addr $50DC8C
+function MinAbs(A, B: Integer): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $50DBB8
+function Matrix2bType(Flags: TMatrix2b): TMatrix2bType; {$IFDEF FPC}inline;{$ENDIF} // @addr $50DC48 @ida "unsigned char __usercall $name@<al>(unsigned int Flags@<eax>);"
+function Matrix2lNorm(const Levels: TMatrix2l): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $50DC8C
 function Matrices2bToStr(const First, Second: TMatrix2l; Flags: TMatrix2b): AnsiString; // @addr $50DCCC @ida "void __userpurge $name(const int *First@<eax>, const int *Second@<edx>, unsigned int Flags@<ecx>, void *Result@<^0>);"
-function BoolToByte(Value: Boolean): Byte; // @addr $50FC1C
-function Matrix2lMake(A, B, C, D: ShortInt): TMatrix2l; // @addr $50FDA8 @ida "void __userpurge $name(signed char A@<al>, signed char B@<dl>, signed char C@<cl>, int *Result@<^0>, signed char D@<^4>);"
+function BoolToByte(Value: Boolean): Byte; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC1C
+function Matrix2lMake(A, B, C, D: ShortInt): TMatrix2l; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FDA8 @ida "void __userpurge $name(signed char A@<al>, signed char B@<dl>, signed char C@<cl>, int *Result@<^0>, signed char D@<^4>);"
 
-procedure SwapF(var A, B: Single); // @addr $50DBDC
+procedure SwapF(var A, B: Single); {$IFDEF FPC}inline;{$ENDIF} // @addr $50DBDC
 function GetAngleBetweenVectors(const FromDirection, ToDirection: TAffineVector): Single; // @addr $510BBC
 function AngleBySinCos(Sine, Cosine: Single): Single; // @addr $50DBF0
-function Det(A11, A12, A21, A22: Single): Single; // @addr $50DFE0
+function Det(A11, A12, A21, A22: Single): Single; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $50DFE0
 function LineIntersection(X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single;
   var X, Y: Single): Boolean; // @addr $50DFF8
 
-function ProjectPointOnLine(const Point, Origin, Direction: TVector3f): TVector3f; // @addr $50E688 @ida "void __userpurge $name(const float *Point@<eax>, const float *Origin@<edx>, const float *Direction@<ecx>, float *Result@<^0>);"
-function IsInRangeI(Value, Minimum, Maximum: Integer): Boolean; // @addr $50FBA0
-function IsInRangeF(Value, Minimum, Maximum: Single): Boolean; // @addr $50FBB4
-function Quadratic(X, Y: Integer; WeightX, WeightY: Single): Single; // @addr $50FBE4
-function VectorEqualsEpsilon(const A, B: TVector3f; Epsilon: Single): Boolean; overload; // @addr $50FD08 @identity VectorsEqualWithin
-function VectorEqualsEpsilon(const A, B: TVector3f): Boolean; overload; // @addr $50FD4C
-function IsMatrix2bSubMatrix(Pattern, Value: TMatrix2b): Boolean; // @addr $50FDE0 @ida "bool __usercall $name@<al>(unsigned int Pattern@<eax>, unsigned int Value@<edx>);"
-function Matrix2bMetrix(Value: TMatrix2b): Byte; // @addr $50FE30 @ida "unsigned char __usercall $name@<al>(unsigned int Value@<eax>);"
-function ByteNot(Index: Byte): Byte; // @addr $50FC28
-function MaxMatrix2b(A, B: TMatrix2b): TMatrix2b; // @addr $50FE58 @ida "unsigned int __usercall $name@<eax>(unsigned int A@<eax>, unsigned int B@<edx>);"
-function MinMatrix2b(A, B: TMatrix2b): TMatrix2b; // @addr $50FE94 @ida "unsigned int __usercall $name@<eax>(unsigned int A@<eax>, unsigned int B@<edx>);"
+function ProjectPointOnLine(const Point, Origin, Direction: TVector3f): TVector3f; {$IFDEF FPC}inline;{$ENDIF} // @addr $50E688 @ida "void __userpurge $name(const float *Point@<eax>, const float *Origin@<edx>, const float *Direction@<ecx>, float *Result@<^0>);"
+function IsInRangeI(Value, Minimum, Maximum: Integer): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FBA0
+function IsInRangeF(Value, Minimum, Maximum: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FBB4
+function Quadratic(X, Y: Integer; WeightX, WeightY: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FBE4
+function VectorEqualsEpsilon(const A, B: TVector3f; Epsilon: Single): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FD08 @identity VectorsEqualWithin
+function VectorEqualsEpsilon(const A, B: TVector3f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FD4C
+function IsMatrix2bSubMatrix(Pattern, Value: TMatrix2b): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FDE0 @ida "bool __usercall $name@<al>(unsigned int Pattern@<eax>, unsigned int Value@<edx>);"
+function Matrix2bMetrix(Value: TMatrix2b): Byte; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FE30 @ida "unsigned char __usercall $name@<al>(unsigned int Value@<eax>);"
+function ByteNot(Index: Byte): Byte; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC28
+function MaxMatrix2b(A, B: TMatrix2b): TMatrix2b; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FE58 @ida "unsigned int __usercall $name@<eax>(unsigned int A@<eax>, unsigned int B@<edx>);"
+function MinMatrix2b(A, B: TMatrix2b): TMatrix2b; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FE94 @ida "unsigned int __usercall $name@<eax>(unsigned int A@<eax>, unsigned int B@<edx>);"
 procedure ChangeQuadrangleYZ(var Quad: TQuad); // @addr $50FED0
-function PointInRect(X, Y: Single; const Rect: TXFloatRect): Boolean; // @addr $50FEF4
-function IntersectRects(const A, B: TXFloatRect): Boolean; // @addr $50FF30
-function CircleIntersectCircle(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; // @addr $51004C
-function VectorDistance2D(const A, B: TVector3f): Single; // @addr $5103E0
-function IsPointInFOV(const Origin, Direction: TVector3f; Angle: Single; const Point: TVector3f): Boolean; // @addr $510414
-function GetDirectionViaAngle(Angle: Single): TAffineVector; // @addr $510464 @ida "void __userpurge $name(float *Result@<eax>, float Angle@<^0>);"
-function VectorDirection(const A, B: TVector4f): TVector4f; overload; // @addr $5104C0 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorDirection4
-function VectorDirection(const A, B: TVector3f): TVector3f; overload; // @addr $510528 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-function VectorInvDirection(const A, B: TVector3f): TVector3f; overload; // @addr $51058C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+function PointInRect(X, Y: Single; const Rect: TXFloatRect): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FEF4
+function IntersectRects(const A, B: TXFloatRect): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FF30
+function CircleIntersectCircle(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $51004C
+function VectorDistance2D(const A, B: TVector3f): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $5103E0
+function IsPointInFOV(const Origin, Direction: TVector3f; Angle: Single; const Point: TVector3f): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $510414
+function GetDirectionViaAngle(Angle: Single): TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @addr $510464 @ida "void __userpurge $name(float *Result@<eax>, float Angle@<^0>);"
+function VectorDirection(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $5104C0 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorDirection4
+function VectorDirection(const A, B: TVector3f): TVector3f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $510528 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+function VectorInvDirection(const A, B: TVector3f): TVector3f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $51058C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
 function DirectionToAngle(const V: TAffineVector): Single; // @addr $5105F0
 function GetCirclesCountAroundCircle(InsideRadius, OutsideRadius: Single): Integer; // @addr $5106B4
-function AngleToDirection(Angle: Single): TVector3f; // @addr $510674 @ida "void __userpurge $name(float *Result@<eax>, float Angle@<^0>);"
+function AngleToDirection(Angle: Single): TVector3f; {$IFDEF FPC}inline;{$ENDIF} // @addr $510674 @ida "void __userpurge $name(float *Result@<eax>, float Angle@<^0>);"
 function CirclesIntersection(X1, Y1, Radius1, X2, Y2, Radius2: Single;
   var FirstX, FirstY, SecondX, SecondY: Single): Boolean; // @addr $510718
-function IsCirclesIntersection(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; // @addr $51098C
-function IsCirclesInside(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; // @addr $5109DC
-function IsPointInCircle(CenterX, CenterY, Radius, X, Y: Single): Boolean; // @addr $510A18
+function IsCirclesIntersection(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $51098C
+function IsCirclesInside(X1, Y1, Radius1, X2, Y2, Radius2: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $5109DC
+function IsPointInCircle(CenterX, CenterY, Radius, X, Y: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $510A18
 
 function LineAlphaIntersection(X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single; Strict: Boolean; var X, Y: Single): Boolean; // @addr $50E4D0
 
@@ -127,15 +133,15 @@ procedure ShakeTrapezium(var Quad: TQuad; const Reference: TQuad); // @addr $50F
 function LineIntersectionOutside(X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single; var X, Y: Single): Boolean; // @unbound
 function LineIntersectionOutside2(X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single; var X, Y: Single): Boolean; // @addr $50E164
 
-procedure SetVector2f(var Dest: TVector2f; const Source: TVector2f); overload; // @addr $50FC34
-procedure AddVector2f(var V: TVector2f; const Other: TVector2f); // @addr $50FC40
-function Vector2fAdd(const A, B: TVector2f): TVector2f; // @addr $50FC54 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-procedure SubtractVector2f(var V: TVector2f; const Other: TVector2f); // @addr $50FC70
-function Vector2fSubtract(const A, B: TVector2f): TVector2f; // @addr $50FC84 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-procedure ScaleVector2f(var V: TVector2f; Factor: Single); // @addr $50FCA0
-function Vector2fScale(const V: TVector2f; Factor: Single): TVector2f; // @addr $50FCBC @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Factor@<^0>);"
-function Vector2fDotProduct(const A, B: TVector2f): Single; // @addr $50FCDC
-function Vector2fNorm(const V: TVector2f): Single; // @addr $50FCF4
+procedure SetVector2f(var Dest: TVector2f; const Source: TVector2f); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC34
+procedure AddVector2f(var V: TVector2f; const Other: TVector2f); {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC40
+function Vector2fAdd(const A, B: TVector2f): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC54 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+procedure SubtractVector2f(var V: TVector2f; const Other: TVector2f); {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC70
+function Vector2fSubtract(const A, B: TVector2f): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FC84 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+procedure ScaleVector2f(var V: TVector2f; Factor: Single); {$IFDEF FPC}inline;{$ENDIF} // @addr $50FCA0
+function Vector2fScale(const V: TVector2f; Factor: Single): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FCBC @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Factor@<^0>);"
+function Vector2fDotProduct(const A, B: TVector2f): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FCDC
+function Vector2fNorm(const V: TVector2f): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $50FCF4
 function LightInfiniteLineIntersection(X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single; var HitX, HitY: Single): Boolean; // @addr $50E43C
 
 const
@@ -157,86 +163,86 @@ function Mask2ToTile(Mask, Variant: Byte): Byte; // @addr $50DAEC
 function MaskToTile(Mask, Variant: Byte; TileType: TXTileType): Byte; // @addr $50DB08
 
 function AddressSort(A, B: Pointer): Integer; // @unbound
-procedure SwapV(var A, B: TVector4f); overload; // @unbound
-procedure SwapV(var A, B: TVector3f); overload; // @unbound
+procedure SwapV(var A, B: TVector4f); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SwapV(var A, B: TVector3f); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure OrthogonalBasisProjection(A, B: TVector3f; var First, Second, Third, Fourth: TVector3f); // @unbound
-function Matrix2bNorm(M: TMatrix2b): Integer; // @unbound
-function Matrix2iNorm(M: TMatrix2i): Integer; // @unbound
+function Matrix2bNorm(M: TMatrix2b): Integer; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2iNorm(M: TMatrix2i): Integer; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function Matrices2bToInt(First, Second: TMatrix2i; Flags: TMatrix2b): Integer; // @unbound
 function EqualQuadrangles(const A, B: TQuad): Boolean; // @unbound
 function SubtractQuadrangles(const A, B: TQuad): Single; // @unbound
 function NullQuadrangle(const Quad: TQuad): Boolean; // @unbound
 function QuadrangleSegmentIntersect(const Quad: TQuad; A, B: TVector3f): Boolean; // @unbound
-function VectorInvDirection(const A, B: TVector4f): TVector4f; overload; // @unbound
+function VectorInvDirection(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure TurnAngle(Angle: Single; var Up, Direction: TVector4f); // @unbound
 procedure RollAngle(Angle: Single; var Up, Direction: TVector4f); // @unbound
 procedure PitchAngle(Angle: Single; var Up, Direction: TVector4f); // @unbound
 
-function MaxAbs(A, B: Integer): Integer; // @unbound
+function MaxAbs(A, B: Integer): Integer; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function BinaryCompound(var Value: Integer): Byte; // @unbound
-procedure Swap(var A, B: Byte); // @unbound
-function PointerToInteger(Value: Pointer): Integer; // @unbound
+procedure Swap(var A, B: Byte); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function PointerToInteger(Value: Pointer): Integer; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function Elliptic(X, Y: Integer; WeightX, WeightY, PowerX, PowerY: Single): Single; // @unbound
 procedure SubtractAffineComponent(var V: TVector4f); // @unbound
 
-function BinToSign(Value: Byte): ShortInt; // @unbound
-function BinToBool(Value: Byte): Boolean; // @unbound
-function ByteToBool(Value: Byte): Boolean; // @unbound
-function ByteOr(A, B: Byte): Byte; // @unbound
-function ByteAnd(A, B: Byte): Byte; // @unbound
-function ByteXor(A, B: Byte): Byte; // @unbound
+function BinToSign(Value: Byte): ShortInt; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BinToBool(Value: Byte): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function ByteToBool(Value: Byte): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function ByteOr(A, B: Byte): Byte; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function ByteAnd(A, B: Byte): Byte; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function ByteXor(A, B: Byte): Byte; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 
-function Matrix2bEquals(A, B: TMatrix2b): Boolean; // @unbound
-procedure BoolSetVector(var Dest: TVector4b; X, Y, Z, W: Boolean); // @unbound
-procedure BoolVectorAnd(var Dest: TVector4b; A, B: TVector4b); overload; // @unbound
-function BoolVectorAnd(A, B: TVector4b): TVector4b; overload; // @unbound
-procedure BoolVectorOr(var Dest: TVector4b; A, B: TVector4b); overload; // @unbound
-function BoolVectorOr(A, B: TVector4b): TVector4b; overload; // @unbound
-procedure BoolVectorXor(var Dest: TVector4b; A, B: TVector4b); overload; // @unbound
-function BoolVectorXor(A, B: TVector4b): TVector4b; overload; // @unbound
-procedure BoolVectorAdd(var Dest: TVector4b; A, B: TVector4b); overload; // @unbound
-function BoolVectorAdd(A, B: TVector4b): TVector4b; overload; // @unbound
-procedure BoolVectorNot(var V: TVector4b); // @unbound
-function NotBoolVector(V: TVector4b): TVector4b; // @unbound
-function BoolVectorAsMatrix(V: TVector4b): TMatrix2b; // @unbound
-function BoolMatrixAsVector(M: TMatrix2b): TVector4b; // @unbound
-function BoolVectorDotProduct(A, B: TVector4b): Boolean; // @unbound
-procedure BoolMatrixMultiply(var Dest: TMatrix2b; A, B: TMatrix2b); overload; // @unbound
-function BoolMatrixMultiply(A, B: TMatrix2b): TMatrix2b; overload; // @unbound
+function Matrix2bEquals(A, B: TMatrix2b): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolSetVector(var Dest: TVector4b; X, Y, Z, W: Boolean); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolVectorAnd(var Dest: TVector4b; A, B: TVector4b); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorAnd(A, B: TVector4b): TVector4b; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolVectorOr(var Dest: TVector4b; A, B: TVector4b); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorOr(A, B: TVector4b): TVector4b; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolVectorXor(var Dest: TVector4b; A, B: TVector4b); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorXor(A, B: TVector4b): TVector4b; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolVectorAdd(var Dest: TVector4b; A, B: TVector4b); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorAdd(A, B: TVector4b): TVector4b; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolVectorNot(var V: TVector4b); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function NotBoolVector(V: TVector4b): TVector4b; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorAsMatrix(V: TVector4b): TMatrix2b; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolMatrixAsVector(M: TMatrix2b): TVector4b; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolVectorDotProduct(A, B: TVector4b): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure BoolMatrixMultiply(var Dest: TMatrix2b; A, B: TMatrix2b); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function BoolMatrixMultiply(A, B: TMatrix2b): TMatrix2b; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 
-procedure SetVector2i(var Dest: TVector2i; X, Y: Integer); overload; // @unbound
-procedure SetVector2i(var Dest: TVector2i; V: TVector2i); overload; // @unbound
-function Vector2iMake(X, Y: Integer): TVector2i; // @unbound
-procedure SetVector2f(var Dest: TVector2f; X, Y: Single); overload; // @unbound
-function Vector2fMake(X, Y: Single): TVector2f; // @unbound
-procedure AddScaledVector2f(var A: TVector2f; const B: TVector2f; ScaleA, ScaleB: Single); // @unbound
-function Vector2fAddScaled(const A, B: TVector2f; ScaleA, ScaleB: Single): TVector2f; // @unbound
-procedure NegateVector2f(var V: TVector2f); // @unbound
-function Vector2fNegate(const V: TVector2f): TVector2f; // @unbound
-function Vector2fLength(const V: TVector2f): Single; // @unbound
-procedure NormalizeVector2f(var V: TVector2f); // @unbound
-function Vector2fNormalize(const V: TVector2f): TVector2f; // @unbound
-function VectorEqualsEpsilon(const A, B: TVector4f): Boolean; overload; // @unbound
-function XYEqualsEpsilon(const A, B: TVector3f): Boolean; overload; // @unbound
-function XYEqualsEpsilon(const A, B: TVector4f): Boolean; overload; // @unbound
-function XZEqualsEpsilon(const A, B: TVector3f): Boolean; overload; // @unbound
-function XZEqualsEpsilon(const A, B: TVector4f): Boolean; overload; // @unbound
+procedure SetVector2i(var Dest: TVector2i; X, Y: Integer); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetVector2i(var Dest: TVector2i; V: TVector2i); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2iMake(X, Y: Integer): TVector2i; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetVector2f(var Dest: TVector2f; X, Y: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2fMake(X, Y: Single): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure AddScaledVector2f(var A: TVector2f; const B: TVector2f; ScaleA, ScaleB: Single); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2fAddScaled(const A, B: TVector2f; ScaleA, ScaleB: Single): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure NegateVector2f(var V: TVector2f); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2fNegate(const V: TVector2f): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2fLength(const V: TVector2f): Single; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure NormalizeVector2f(var V: TVector2f); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Vector2fNormalize(const V: TVector2f): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorEqualsEpsilon(const A, B: TVector4f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function XYEqualsEpsilon(const A, B: TVector3f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function XYEqualsEpsilon(const A, B: TVector4f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function XZEqualsEpsilon(const A, B: TVector3f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function XZEqualsEpsilon(const A, B: TVector4f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 
-procedure SetMatrix2f(var Dest: TMatrix2f; const A, B: TVector2f); overload; // @unbound
-procedure SetMatrix2f(var Dest: TMatrix2f; const M: TMatrix2f); overload; // @unbound
-function Matrix2fMake(const A, B: TVector2f): TMatrix2f; // @unbound
-procedure AddMatrix2f(var A: TMatrix2f; const B: TMatrix2f); // @unbound
-function Matrix2fAdd(const A, B: TMatrix2f): TMatrix2f; // @unbound
-procedure MultiplyMatrix2f(var Dest: TMatrix2f; const A, B: TMatrix2f); // @unbound
-function Matrix2fMultiply(const A, B: TMatrix2f): TMatrix2f; // @unbound
-procedure TransposeMatrix2f(var M: TMatrix2f); // @unbound
-procedure ScaleMatrix2f(var M: TMatrix2f; Factor: Single); // @unbound
-function Matrix2fScale(const M: TMatrix2f; Factor: Single): TMatrix2f; // @unbound
-function Matrix2fTranspose(const M: TMatrix2f): TMatrix2f; // @unbound
-function Matrix2fDeterminant(const M: TMatrix2f): Single; // @unbound
+procedure SetMatrix2f(var Dest: TMatrix2f; const A, B: TVector2f); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetMatrix2f(var Dest: TMatrix2f; const M: TMatrix2f); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fMake(const A, B: TVector2f): TMatrix2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure AddMatrix2f(var A: TMatrix2f; const B: TMatrix2f); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fAdd(const A, B: TMatrix2f): TMatrix2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MultiplyMatrix2f(var Dest: TMatrix2f; const A, B: TMatrix2f); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fMultiply(const A, B: TMatrix2f): TMatrix2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure TransposeMatrix2f(var M: TMatrix2f); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure ScaleMatrix2f(var M: TMatrix2f; Factor: Single); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fScale(const M: TMatrix2f; Factor: Single): TMatrix2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fTranspose(const M: TMatrix2f): TMatrix2f; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Matrix2fDeterminant(const M: TMatrix2f): Single; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure InvertMatrix2f(var M: TMatrix2f); // @unbound
 function Matrix2fInvert(const M: TMatrix2f): TMatrix2f; // @unbound
-function Matrix2iEquals(const A, B: TMatrix2f): Boolean; // @unbound
+function Matrix2iEquals(const A, B: TMatrix2f): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 
 implementation
 
@@ -447,6 +453,17 @@ begin
 end;
 
 function AddressSort(A, B: Pointer): Integer;
+{$IFDEF CPUX86_64}
+var
+  First, Second: PtrUInt;
+begin
+  First := PtrUInt(A);
+  Second := PtrUInt(B);
+  if First < Second then Result := 1
+  else if First = Second then Result := 0
+  else Result := -1;
+end;
+{$ELSE}
 var
   First, Second: Integer;
 begin
@@ -456,6 +473,7 @@ begin
   else if First = Second then Result := 0
   else Result := -1;
 end;
+{$ENDIF}
 
 function MaxAbs(A, B: Integer): Integer;
 begin
@@ -727,6 +745,7 @@ var
   FromFirst, FromSecond, UnusedFirst, UnusedSecond: TVector3f;
 begin
   // On a failed intersection the release returns the false value still in AL.
+  Result := False;
   if InfiniteLineIntersection(X1, Y1, X2, Y2, X3, Y3, X4, Y4, X, Y) then
   begin
     SetVector(FromFirst, X - X1, 0, Y - Y1);
@@ -1405,7 +1424,11 @@ end;
 
 function PointerToInteger(Value: Pointer): Integer;
 begin
+{$IFDEF CPUX86_64}
+  Result := Integer(PtrUInt(Value));
+{$ELSE}
   Result := Integer(Value);
+{$ENDIF}
 end;
 
 { @routine $50FBE4 Quadratic }
@@ -2318,6 +2341,7 @@ function CirclesIntersection(X1, Y1, Radius1, X2, Y2, Radius2: Single;
 var
   A, B, C, Distance, Slope, Intercept: Single;
 begin
+  Result := False;
   Distance := Sqrt(Sqr(X1 - X2) + Sqr(Y1 - Y2));
   if (Radius1 + Radius2 > Distance) and (Abs(Radius1 - Radius2) < Distance) then
     if Abs(X1 - X2) > Epsilon then
@@ -2333,6 +2357,7 @@ begin
       FirstX := Slope * FirstY + Intercept;
       SecondY := (-B - Sqrt(Sqr(B) - 4 * A * C)) / (2 * A);
       SecondX := Slope * SecondY + Intercept;
+      Result := True;
     end
     else if Abs(Y1 - Y2) > Epsilon then
     begin
@@ -2341,6 +2366,7 @@ begin
       SecondY := FirstY;
       FirstX := Sqrt(Sqr(Radius1) - Sqr(FirstY - Y1)) + X1;
       SecondX := X1 - Sqrt(Sqr(Radius1) - Sqr(FirstY - Y1));
+      Result := True;
     end;
 end;
 { @end $510718 }

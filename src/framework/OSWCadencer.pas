@@ -181,6 +181,63 @@ begin
   Result := DefWindowProcW(Wnd, Msg, WParam, LParam);
 end;
 
+procedure PumpPendingMessagesOnce;
+const
+  cMaxMessagesPerFrame = 256;
+  cMaxTimersAfterPaint = 16;
+var
+  Msg: TMsg;
+  Dispatched: Integer;
+  TimerCount: Integer;
+  Painted: Boolean;
+begin
+  Dispatched := 0;
+  Painted := False;
+  while (Dispatched < cMaxMessagesPerFrame) and
+        Windows.PeekMessageW(Msg, 0, 0, 0, PM_REMOVE) do
+  begin
+    if Msg.message = WM_QUIT then
+    begin
+      Windows.PostQuitMessage(Integer(Msg.wParam));
+      if Assigned(Application) then
+        Application.Terminate;
+      Break;
+    end;
+    if (CadencerTickMessage <> 0) and (Msg.message = CadencerTickMessage) then
+    begin
+      if Assigned(ASAPHandler) then
+        ASAPHandler.FTickPending := False;
+      Continue;
+    end;
+    if Msg.message = WM_PAINT then
+      Painted := True;
+    Windows.TranslateMessage(@Msg);
+    Windows.DispatchMessageW(@Msg);
+    Inc(Dispatched);
+    if Assigned(Application) and Application.Terminated then
+      Break;
+    // Cap to at most one WM_PAINT per cadencer tick so high-frequency input
+    // (e.g. 1000 Hz mouse move -> InvalidateRect) cannot trap the loop in
+    // back-to-back renders and starve simulation.
+    if Painted then
+      Break;
+  end;
+  if Painted then
+  begin
+    // WM_TIMER has lower Win32 priority than WM_PAINT, so drain ready timers
+    // explicitly without permitting another WM_PAINT in the same tick.
+    TimerCount := 0;
+    while (TimerCount < cMaxTimersAfterPaint) and
+          Windows.PeekMessageW(Msg, 0, WM_TIMER, WM_TIMER, PM_REMOVE) do
+    begin
+      Windows.TranslateMessage(@Msg);
+      Windows.DispatchMessageW(@Msg);
+      Inc(TimerCount);
+    end;
+  end;
+  CheckSynchronize;
+end;
+
 function EnsureCadencerWndClass: Boolean;
 var
   WC: WNDCLASSW;
@@ -353,8 +410,12 @@ end;
 {$IFNDEF LINUX}
 procedure TASAPHandler.PostTick;
 begin
-  if (FWindow <> 0) and (CadencerTickMessage <> 0) then
+  if (FWindow <> 0) and (CadencerTickMessage <> 0) and (not FTickPending) then
+  begin
     FTickPending := PostMessage(FWindow, CadencerTickMessage, 0, 0);
+    if (not FTickPending) and (FTimer = 0) then
+      FTimer := SetTimer(FWindow, 1, 1, nil);
+  end;
 end;
 {$ENDIF}
 {$ENDIF}
@@ -376,6 +437,11 @@ procedure TASAPHandler.WindowProc(var Message: TMessage);
 var
   Index: Integer;
   Cadencer: TOSWCadencer;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  AnyProgressed: Boolean;
+  {$ENDIF}
+  {$ENDIF}
 begin
   {$IFDEF LINUX}
   if (ASAPHandler <> nil) and (ActiveCadencers <> nil) and (ActiveCadencers.Count <> 0) then
@@ -383,8 +449,11 @@ begin
   {$ELSE}
   if Message.Msg = WM_TIMER then
   begin
-    KillTimer(FWindow, FTimer);
-    FTimer := 0;
+    if FTimer <> 0 then
+    begin
+      KillTimer(FWindow, FTimer);
+      FTimer := 0;
+    end;
   end
   {$IFDEF FPC}
   else if Message.Msg = CadencerTickMessage then
@@ -413,6 +482,13 @@ begin
       if (Message.Msg = CadencerTickMessage) or (Message.Msg = WM_TIMER) then
       begin
         {$ENDIF}
+        {$IFDEF FPC}
+        {$IFNDEF LINUX}
+        AnyProgressed := False;
+        if Assigned(ActiveCadencers) then
+        begin
+        {$ENDIF}
+        {$ENDIF}
         for Index := ActiveCadencers.Count - 1 downto 0 do
         begin
           Cadencer := TOSWCadencer(ActiveCadencers[Index]);
@@ -422,6 +498,11 @@ begin
             if Application.Terminated then Cadencer.SetEnabled(False)
             else
               try
+                {$IFDEF FPC}
+                {$IFNDEF LINUX}
+                AnyProgressed := True;
+                {$ENDIF}
+                {$ENDIF}
                 Cadencer.Progress;
                 {$IFNDEF COMPANION}
                 Cadencer.FProgressErrors := 0;
@@ -460,13 +541,24 @@ begin
         end
         else
           {$IFDEF FPC}
-          PostTick;
+          if AnyProgressed then
+            PostTick
+          else if FTimer = 0 then
+            FTimer := SetTimer(FWindow, 1, 1, nil);
           {$ELSE}
           PostMessage(FWindow, CadencerTickMessage, 0, 0);
           {$ENDIF}
+        {$IFDEF FPC}
+        end;
+        {$ENDIF}
       end;
     finally
       HandlingCadencerTick := False;
+      {$IFDEF FPC}
+      if (ASAPHandler = Self) and Assigned(ActiveCadencers) and (ActiveCadencers.Count > 0) and
+         (FTimer = 0) and (not FTickPending) then
+        PostTick;
+      {$ENDIF}
     end;
     {$ENDIF}
   end;
@@ -731,7 +823,15 @@ begin
   if FSleepLength >= 0 then SysUtils.Sleep(FSleepLength);
   if FMode = cmASAP then
   begin
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    PumpPendingMessagesOnce;
+    {$ELSE}
     Application.ProcessMessages;
+    {$ENDIF}
+    {$ELSE}
+    Application.ProcessMessages;
+    {$ENDIF}
     if (ActiveCadencers = nil) or (ActiveCadencers.IndexOf(Self) < 0) then Exit;
   end;
   Inc(FProgressDepth);
@@ -758,6 +858,11 @@ begin
     begin
       FProgressTime.NewTime := GetCurrentTime;
       FProgressTime.DeltaTime := FProgressTime.NewTime - FLastTime;
+      if FProgressTime.DeltaTime < 0 then
+      begin
+        FLastTime := FProgressTime.NewTime;
+        FProgressTime.DeltaTime := 0;
+      end;
     end;
     if (FProgressTime.DeltaTime >= FMinDeltaTime) and (FProgressTime.DeltaTime >= FFixedDeltaTime) then
     begin
@@ -827,8 +932,16 @@ begin
     cmRTC: Result := Now * 86400;
     cmPerformanceCounter:
       begin
-        OSWCrossPlatform.QueryPerformanceCounter(Counter);
-        Result := Counter / CounterFrequency;
+        if CounterFrequency <= 0 then
+          if not OSWCrossPlatform.QueryPerformanceFrequency(CounterFrequency) then
+            CounterFrequency := 0;
+        if CounterFrequency > 0 then
+        begin
+          OSWCrossPlatform.QueryPerformanceCounter(Counter);
+          Result := Counter / CounterFrequency;
+        end
+        else
+          Result := Now * 86400;
       end;
     cmExternal: Result := CurrentTime;
   else

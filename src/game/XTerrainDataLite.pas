@@ -412,11 +412,7 @@ begin
   SetLength(Surfaces, Width, Height);
   SetLength(Heights, Width + 1, Height + 1);
   for X := 0 to Width do
-    for Y := 0 to Height do
-    begin
-      HeightData := @Heights[X, Y];
-      Stream.Read(HeightData^, 4);
-    end;
+    Stream.Read(Heights[X, 0], (Height + 1) * SizeOf(Single));
   if Legacy then
   begin
     for X := 0 to Width - 1 do
@@ -429,13 +425,9 @@ begin
         SurfaceData^.Color := cNullTileInf.Color;
       end;
   end
-  else
+  else if Height > 0 then
     for X := 0 to Width - 1 do
-      for Y := 0 to Height - 1 do
-      begin
-        SurfaceData := @Surfaces[X, Y];
-        Stream.Read(SurfaceData^, 24);
-      end;
+      Stream.Read(Surfaces[X, 0], Height * SizeOf(TXTileInf));
 end;
 { @end $59C17C }
 

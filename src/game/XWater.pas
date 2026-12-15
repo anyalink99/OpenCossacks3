@@ -232,41 +232,47 @@ end;
 procedure TXWaterManager.SetMap(Value: TObject);
 begin
   Map := Value;
-  if Map <> nil then Shader.LightShader := TXMap(Map).GetRenderTree.FShadowMap.LightShader
-  else Shader.LightShader := nil;
+  if (Map <> nil) and (TXMap(Map).GetRenderTree <> nil) and (TXMap(Map).GetRenderTree.FShadowMap <> nil) then
+    Shader.LightShader := TXMap(Map).GetRenderTree.FShadowMap.LightShader
+  else
+    Shader.LightShader := nil;
   PrepareReflectionObjects;
 end;
 { @end $851D44 }
 
 { @routine $851D84 TXWaterManager_PrepareReflectionObjects }
 procedure TXWaterManager.PrepareReflectionObjects;
+var
+  RenderTree: TXRenderTree;
 begin
   if Map <> nil then
   begin
+    RenderTree := TXMap(Map).GetRenderTree;
+    if RenderTree = nil then Exit;
     Shader.ReflectionObjectsClear;
     case Quality of
       wrmLow, wrmMedium:
-        Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.Environment);
+        Shader.ReflectionObjectsAdd(RenderTree.Environment);
       wrmHigh:
         begin
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.Environment);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FTerrain);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FSpacePartition);
+          Shader.ReflectionObjectsAdd(RenderTree.Environment);
+          Shader.ReflectionObjectsAdd(RenderTree.FTerrain);
+          Shader.ReflectionObjectsAdd(RenderTree.FSpacePartition);
         end;
       wrmUltra:
         begin
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.Environment);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FTerrain);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FSpacePartition);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FTracerRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FThorRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FFountainRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FFireRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FTrailRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FAtmosphereRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FParticleRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FSpriteRenderer);
-          Shader.ReflectionObjectsAdd(TXMap(Map).GetRenderTree.FAnimatedSpriteRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.Environment);
+          Shader.ReflectionObjectsAdd(RenderTree.FTerrain);
+          Shader.ReflectionObjectsAdd(RenderTree.FSpacePartition);
+          Shader.ReflectionObjectsAdd(RenderTree.FTracerRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FThorRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FFountainRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FFireRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FTrailRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FAtmosphereRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FParticleRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FSpriteRenderer);
+          Shader.ReflectionObjectsAdd(RenderTree.FAnimatedSpriteRenderer);
         end;
     end;
   end;
@@ -358,26 +364,42 @@ end;
 
 { @routine $8520A8 TXWaterManager_DoWaterShaderApply }
 procedure TXWaterManager.DoWaterShaderApply(Sender: TObject; var RCI: TRenderContextInfo);
+var
+  RenderTree: TXRenderTree;
+  Terrain: TXTerrain;
+  TerrainData: TXTerrainData;
 begin
-  if not Shader.ShaderActive then
+  if (Shader <> nil) and (not Shader.ShaderActive) then
   begin
-    if Map <> nil then WaterReflectionPlane[1] := TXMap(Map).GetTerrain.TerrainData.GetMinHeight;
-    Shader.ReflectionClipPlane := WaterReflectionPlane;
-    if (Map <> nil) and TXMap(Map).GetRenderTree.FHorizon.FEnabled then
-      Shader.ReflectionDistance := TXMap(Map).GetRenderTree.FHorizon.GetHDepthOfView
-    else Shader.ReflectionDistance := TOSWScene(RCI.Scene).CurrentCamera.DepthOfView;
-    if (Map <> nil) and (Current <> nil) and Current.HeightMapEnable then
+    RenderTree := nil;
+    Terrain := nil;
+    TerrainData := nil;
+    if Map <> nil then
     begin
-      Shader.HeightMapTexture := TXMap(Map).GetTerrain.TerrainData.GetHMapTexture;
-      Shader.HMapTarget := TXMap(Map).GetTerrain.TerrainData.TextureTarget;
+      RenderTree := TXMap(Map).GetRenderTree;
+      Terrain := TXMap(Map).GetTerrain;
+      if Terrain <> nil then
+        TerrainData := Terrain.TerrainData;
+    end;
+    if TerrainData <> nil then
+      WaterReflectionPlane[1] := TerrainData.GetMinHeight;
+    Shader.ReflectionClipPlane := WaterReflectionPlane;
+    if (RenderTree <> nil) and (RenderTree.FHorizon <> nil) and RenderTree.FHorizon.FEnabled then
+      Shader.ReflectionDistance := RenderTree.FHorizon.GetHDepthOfView
+    else if (RCI.Scene <> nil) and (TOSWScene(RCI.Scene).CurrentCamera <> nil) then
+      Shader.ReflectionDistance := TOSWScene(RCI.Scene).CurrentCamera.DepthOfView;
+    if (Map <> nil) and (TerrainData <> nil) and (Current <> nil) and Current.HeightMapEnable then
+    begin
+      Shader.HeightMapTexture := TerrainData.GetHMapTexture;
+      Shader.HMapTarget := TerrainData.TextureTarget;
       Shader.HMapWidth := TXMap(Map).FWidth;
       Shader.HMapHeight := TXMap(Map).FHeight;
-      Shader.HMapMin := TXMap(Map).GetTerrain.TerrainData.GetMinHeight;
-      Shader.HMapMax := TXMap(Map).GetTerrain.TerrainData.GetMaxHeight;
+      Shader.HMapMin := TerrainData.GetMinHeight;
+      Shader.HMapMax := TerrainData.GetMaxHeight;
     end
     else Shader.HeightMapTexture := nil;
-    if (Map <> nil) and (Current <> nil) and Current.ShadowMapEnable then
-      Shader.ShadowMap := TXMap(Map).GetRenderTree.FShadowMap
+    if (RenderTree <> nil) and (Current <> nil) and Current.ShadowMapEnable then
+      Shader.ShadowMap := RenderTree.FShadowMap
     else Shader.ShadowMap := nil;
     RCI.States.ApplyShader(Shader, @RCI, Self);
   end;
@@ -439,7 +461,8 @@ begin
   LayerCount := Node.ReadAsInteger('LayerCount', 0);
   CustomEnable := Node.ReadAsBoolean('CustomEnable', CustomEnable);
   CustomShaderID := Node.ReadAsInteger('CustomShaderID', CustomShaderID);
-  CustomUniforms.LoadFromStruct(Node.GetChild('CustomUniforms'));
+  Child := Node.GetChild('CustomUniforms');
+  if Assigned(Child) then CustomUniforms.LoadFromStruct(Child);
   CustomReflection := Node.ReadAsBoolean('CustomReflection', CustomReflection);
   CustomReflectionUnit := Node.ReadAsInteger('CustomReflectionUnit', CustomReflectionUnit);
   CustomLibMaterialName := Node.ReadAsString('CustomLibMaterialName', CustomLibMaterialName);
@@ -708,9 +731,12 @@ begin
   if FileName <> '' then
   begin
     Parser := TOSWParserEx.Create;
-    ToParserStruct(Parser.AddSection(nil, '', '', ''));
-    Parser.SaveToFile(FileName);
-    Parser.Destroy;
+    try
+      ToParserStruct(Parser.AddSection(nil, '', '', ''));
+      Parser.SaveToFile(FileName);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 
@@ -722,9 +748,12 @@ begin
   if FileStreamExists(FileName) then
   begin
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromFile(FileName);
-    if Assigned(Parser.GetSection(0)) then FromParserStruct(Parser.GetSection(0));
-    Parser.Destroy;
+    try
+      Parser.LoadFromFile(FileName);
+      if Parser.GetSection(0) <> nil then FromParserStruct(Parser.GetSection(0));
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 { @end $853448 }

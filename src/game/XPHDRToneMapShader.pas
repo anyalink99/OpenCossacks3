@@ -14,6 +14,40 @@ type
   TXToneMapEffect = (tphdreContrast, tphdreGamma, tphdreSSAO, tphdreFXAA); // @size $01
   TXToneMapEffects = set of TXToneMapEffect; // @size $01
 
+  TToneUniformLocations = record
+    ProgramHandle: Integer;
+    TexUnit0: Integer;
+    TexUnit1: Integer;
+    TexUnit2: Integer;
+    TexUnit3: Integer;
+    BlurOpacity: Integer;
+    HdrIntencity: Integer;
+    MulColor: Integer;
+    BrightMax: Integer;
+    Bright: Integer;
+    Saturate: Integer;
+    Contrast: Integer;
+    AvgLumR: Integer;
+    AvgLumG: Integer;
+    AvgLumB: Integer;
+    AfterBlur: Integer;
+    VignetteInner: Integer;
+    VignetteOuter: Integer;
+    VignetteAdjust: Integer;
+    FocalLength: Integer;
+    FocalDNear: Integer;
+    FocalDFar: Integer;
+    SsaoNearFar: Integer;
+    SsaoCap: Integer;
+    SsaoMultiplier: Integer;
+    SsaoRange: Integer;
+    SsaoDepthTolerance: Integer;
+    SsaoColor: Integer;
+    ViewPort: Integer;
+    ColorCurveSampler: Integer;
+    Fade: Integer;
+  end;
+
   TXPHDRToneMapShader = class(TOSWShader) // @size $25C
   public
     FEnabled: Boolean; // @offset $48
@@ -231,6 +265,15 @@ type
     constructor Create(AOwner: TComponent); override; // @addr $5BDC1C @slot $2C
     function DoUnApply(var Context: TRenderContextInfo): Boolean; override; // @addr $5D0D04 @slot $40
     procedure DoApply(var Context: TRenderContextInfo; Sender: TObject); override; // @addr $5D0774 @slot $3C
+    procedure PushUniform; override;
+    procedure PopUniform; override;
+    function GetAttribLocation(const Name: AnsiString): Integer; override;
+    function GetUniformLocation(const Name: AnsiString): Integer; override;
+  private
+    FUniformLocations: array[TToneVariant] of TToneUniformLocations;
+    FActiveProgram: TOSWProgramHandle;
+    function GetCurrentVariant: TToneVariant;
+    procedure CacheUniformLocations(Variant: TToneVariant; Handle: TOSWProgramHandle);
   end;
 
 const
@@ -2220,6 +2263,8 @@ begin
   FSSAOColor := cDefSSAOColor;
   FToneMapMode := tphdrmToneDof;
   FFeatures := [];
+  FillChar(FUniformLocations, SizeOf(FUniformLocations), 0);
+  FActiveProgram := nil;
 end;
 { @end $5BDC1C }
 
@@ -2772,8 +2817,18 @@ end;
 
 { @routine $5CF6A4 TXPHDRToneMapShader_DestroyProgram }
 procedure TXPHDRToneMapShader.DestroyProgram(var ProgramHandle: TOSWProgramHandle);
+var
+  V: TToneVariant;
 begin
-  if Assigned(ProgramHandle) then ProgramHandle.Destroy;
+  if Assigned(ProgramHandle) then
+  begin
+    if FActiveProgram = ProgramHandle then
+      FActiveProgram := nil;
+    for V := Low(TToneVariant) to High(TToneVariant) do
+      if FPrograms[V] = ProgramHandle then
+        FUniformLocations[V].ProgramHandle := 0;
+    ProgramHandle.Destroy;
+  end;
   ProgramHandle := nil;
 end;
 { @end $5CF6A4 }
@@ -3130,175 +3185,135 @@ begin
 end;
 { @end $5D00CC }
 
-{ @routine $5D0160 TXPHDRToneMapShader_GetProgCurrent }
-function TXPHDRToneMapShader.GetProgCurrent: TOSWProgramHandle;
+function TXPHDRToneMapShader.GetCurrentVariant: TToneVariant;
 begin
   if FToneMapMode = tphdrmToneDof then
   begin
     if (tphdreSSAO in FFeatures) and (tphdreFXAA in FFeatures) then
       if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        Result := FPrograms[tvToneDOFContGammaSSAOFXAA]
+        Result := tvToneDOFContGammaSSAOFXAA
       else if tphdreContrast in FFeatures then
-        Result := FPrograms[tvToneDOFContSSAOFXAA]
+        Result := tvToneDOFContSSAOFXAA
       else if tphdreGamma in FFeatures then
-        Result := FPrograms[tvToneDOFGammaSSAOFXAA]
+        Result := tvToneDOFGammaSSAOFXAA
       else
-        Result := FPrograms[tvToneDOFSSAOFXAA]
+        Result := tvToneDOFSSAOFXAA
     else if tphdreSSAO in FFeatures then
       if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        Result := FPrograms[tvToneDOFContGammaSSAO]
+        Result := tvToneDOFContGammaSSAO
       else if tphdreContrast in FFeatures then
-        Result := FPrograms[tvToneDOFContSSAO]
+        Result := tvToneDOFContSSAO
       else if tphdreGamma in FFeatures then
-        Result := FPrograms[tvToneDOFGammaSSAO]
+        Result := tvToneDOFGammaSSAO
       else
-        Result := FPrograms[tvToneDOFSSAO]
+        Result := tvToneDOFSSAO
     else if tphdreFXAA in FFeatures then
       if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        Result := FPrograms[tvToneDOFContGammaFXAA]
+        Result := tvToneDOFContGammaFXAA
       else if tphdreContrast in FFeatures then
-        Result := FPrograms[tvToneDOFContFXAA]
+        Result := tvToneDOFContFXAA
       else if tphdreGamma in FFeatures then
-        Result := FPrograms[tvToneDOFGammaFXAA]
+        Result := tvToneDOFGammaFXAA
       else
-        Result := FPrograms[tvToneDOFFXAA]
+        Result := tvToneDOFFXAA
     else
       if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        Result := FPrograms[tvToneDOFContGamma]
+        Result := tvToneDOFContGamma
       else if tphdreContrast in FFeatures then
-        Result := FPrograms[tvToneDOFCont]
+        Result := tvToneDOFCont
       else if tphdreGamma in FFeatures then
-        Result := FPrograms[tvToneDOFGamma]
+        Result := tvToneDOFGamma
       else
-        Result := FPrograms[tvToneDOF];
+        Result := tvToneDOF;
   end
   else
   begin
     if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-      Result := FPrograms[tvToneContGamma]
+      Result := tvToneContGamma
     else if tphdreContrast in FFeatures then
-      Result := FPrograms[tvToneCont]
+      Result := tvToneCont
     else if tphdreGamma in FFeatures then
-      Result := FPrograms[tvToneGamma]
+      Result := tvToneGamma
     else
-      Result := FPrograms[tvTone];
+      Result := tvTone;
   end;
+end;
+
+procedure TXPHDRToneMapShader.CacheUniformLocations(Variant: TToneVariant; Handle: TOSWProgramHandle);
+begin
+  with FUniformLocations[Variant] do
+  begin
+    TexUnit0 := Handle.GetUniformLocation('texUnit0');
+    TexUnit1 := Handle.GetUniformLocation('texUnit1');
+    TexUnit2 := Handle.GetUniformLocation('texUnit2');
+    TexUnit3 := Handle.GetUniformLocation('texUnit3');
+    BlurOpacity := Handle.GetUniformLocation('blurOpacity');
+    HdrIntencity := Handle.GetUniformLocation('hdrIntencity');
+    MulColor := Handle.GetUniformLocation('mulColor');
+    BrightMax := Handle.GetUniformLocation('brightMax');
+    Bright := Handle.GetUniformLocation('bright');
+    Saturate := Handle.GetUniformLocation('saturate');
+    Contrast := Handle.GetUniformLocation('contrast');
+    AvgLumR := Handle.GetUniformLocation('avgLumR');
+    AvgLumG := Handle.GetUniformLocation('avgLumG');
+    AvgLumB := Handle.GetUniformLocation('avgLumB');
+    AfterBlur := Handle.GetUniformLocation('afterBlur');
+    VignetteInner := Handle.GetUniformLocation('vignetteInner');
+    VignetteOuter := Handle.GetUniformLocation('vignetteOuter');
+    VignetteAdjust := Handle.GetUniformLocation('vignetteAdjust');
+    FocalLength := Handle.GetUniformLocation('focalLength');
+    FocalDNear := Handle.GetUniformLocation('focalDNear');
+    FocalDFar := Handle.GetUniformLocation('focalDFar');
+    SsaoNearFar := Handle.GetUniformLocation('ssaoNearFar');
+    SsaoCap := Handle.GetUniformLocation('ssaoCap');
+    SsaoMultiplier := Handle.GetUniformLocation('ssaoMultiplier');
+    SsaoRange := Handle.GetUniformLocation('ssaoRange');
+    SsaoDepthTolerance := Handle.GetUniformLocation('ssaoDepthTolerance');
+    SsaoColor := Handle.GetUniformLocation('ssaoColor');
+    ViewPort := Handle.GetUniformLocation('viewPort');
+    ColorCurveSampler := Handle.GetUniformLocation('colorCurveSampler');
+    Fade := Handle.GetUniformLocation('fade');
+    ProgramHandle := Handle.Handle;
+  end;
+end;
+
+{ @routine $5D0160 TXPHDRToneMapShader_GetProgCurrent }
+function TXPHDRToneMapShader.GetProgCurrent: TOSWProgramHandle;
+begin
+  Result := FPrograms[GetCurrentVariant];
 end;
 { @end $5D0160 }
 
 { @routine $5D031C TXPHDRToneMapShader_GetOrCreateProgCurr }
 function TXPHDRToneMapShader.GetOrCreateProgCurr: TOSWProgramHandle;
+var
+  Variant: TToneVariant;
 begin
-  if FToneMapMode = tphdrmToneDof then
-  begin
-    if (tphdreSSAO in FFeatures) and (tphdreFXAA in FFeatures) then
-      if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        begin
-          if FPrograms[tvToneDOFContGammaSSAOFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContGammaSSAOFXAA];
-        end
-      else if tphdreContrast in FFeatures then
-        begin
-          if FPrograms[tvToneDOFContSSAOFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContSSAOFXAA];
-        end
-      else if tphdreGamma in FFeatures then
-        begin
-          if FPrograms[tvToneDOFGammaSSAOFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFGammaSSAOFXAA];
-        end
-      else
-        begin
-          if FPrograms[tvToneDOFSSAOFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFSSAOFXAA];
-        end
-    else if tphdreSSAO in FFeatures then
-      if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        begin
-          if FPrograms[tvToneDOFContGammaSSAO] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContGammaSSAO];
-        end
-      else if tphdreContrast in FFeatures then
-        begin
-          if FPrograms[tvToneDOFContSSAO] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContSSAO];
-        end
-      else if tphdreGamma in FFeatures then
-        begin
-          if FPrograms[tvToneDOFGammaSSAO] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFGammaSSAO];
-        end
-      else
-        begin
-          if FPrograms[tvToneDOFSSAO] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFSSAO];
-        end
-    else if tphdreFXAA in FFeatures then
-      if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        begin
-          if FPrograms[tvToneDOFContGammaFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContGammaFXAA];
-        end
-      else if tphdreContrast in FFeatures then
-        begin
-          if FPrograms[tvToneDOFContFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContFXAA];
-        end
-      else if tphdreGamma in FFeatures then
-        begin
-          if FPrograms[tvToneDOFGammaFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFGammaFXAA];
-        end
-      else
-        begin
-          if FPrograms[tvToneDOFFXAA] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFFXAA];
-        end
-    else
-      if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-        begin
-          if FPrograms[tvToneDOFContGamma] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFContGamma];
-        end
-      else if tphdreContrast in FFeatures then
-        begin
-          if FPrograms[tvToneDOFCont] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFCont];
-        end
-      else if tphdreGamma in FFeatures then
-        begin
-          if FPrograms[tvToneDOFGamma] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOFGamma];
-        end
-      else
-        begin
-          if FPrograms[tvToneDOF] = nil then CreatePrograms;
-          Result := FPrograms[tvToneDOF];
-        end;
-  end
-  else
-  begin
-    if (tphdreContrast in FFeatures) and (tphdreGamma in FFeatures) then
-      begin
-        if FPrograms[tvToneContGamma] = nil then CreatePrograms;
-        Result := FPrograms[tvToneContGamma];
-      end
-    else if tphdreContrast in FFeatures then
-      begin
-        if FPrograms[tvToneCont] = nil then CreatePrograms;
-        Result := FPrograms[tvToneCont];
-      end
-    else if tphdreGamma in FFeatures then
-      begin
-        if FPrograms[tvToneGamma] = nil then CreatePrograms;
-        Result := FPrograms[tvToneGamma];
-      end
-    else
-      begin
-        if FPrograms[tvTone] = nil then CreatePrograms;
-        Result := FPrograms[tvTone];
-      end;
-  end;
+  Variant := GetCurrentVariant;
+  if FPrograms[Variant] = nil then
+    case Variant of
+      tvTone: CreateToneProgram;
+      tvToneCont: CreateToneContProgram;
+      tvToneGamma: CreateToneGammaProgram;
+      tvToneContGamma: CreateToneContGammaProgram;
+      tvToneDOF: CreateToneDOFProgram;
+      tvToneDOFCont: CreateToneDOFContProgram;
+      tvToneDOFGamma: CreateToneDOFGammaProgram;
+      tvToneDOFContGamma: CreateToneDOFContGammaProgram;
+      tvToneDOFSSAO: CreateToneDOFSSAOProgram;
+      tvToneDOFContSSAO: CreateToneDOFContSSAOProgram;
+      tvToneDOFGammaSSAO: CreateToneDOFGammaSSAOProgram;
+      tvToneDOFContGammaSSAO: CreateToneDOFContGammaSSAOProgram;
+      tvToneDOFFXAA: CreateToneDOFFXAAProgram;
+      tvToneDOFContFXAA: CreateToneDOFContFXAAProgram;
+      tvToneDOFGammaFXAA: CreateToneDOFGammaFXAAProgram;
+      tvToneDOFContGammaFXAA: CreateToneDOFContGammaFXAAProgram;
+      tvToneDOFSSAOFXAA: CreateToneDOFSSAOFXAAProgram;
+      tvToneDOFContSSAOFXAA: CreateToneDOFContSSAOFXAAProgram;
+      tvToneDOFGammaSSAOFXAA: CreateToneDOFGammaSSAOFXAAProgram;
+      tvToneDOFContGammaSSAOFXAA: CreateToneDOFContGammaSSAOFXAAProgram;
+    end;
+  Result := FPrograms[Variant];
 end;
 { @end $5D031C }
 
@@ -3389,59 +3404,79 @@ end;
 { @routine $5D0774 TXPHDRToneMapShader_DoApply }
 procedure TXPHDRToneMapShader.DoApply(var Context: TRenderContextInfo; Sender: TObject);
 var
+  Variant: TToneVariant;
   Handle: TOSWProgramHandle;
+  UseSSAO: Boolean;
 begin
+  FActiveProgram := nil;
   if GetEnable then
   begin
+    Variant := GetCurrentVariant;
     Handle := GetOrCreateProgCurr;
+    if (Handle = nil) or (Handle.Handle = 0) then Exit;
+    FActiveProgram := Handle;
     Handle.UseProgramObject;
-    Handle.SetUniform1i('texUnit0', 0);
-    Handle.SetUniform1i('texUnit1', 1);
-    Handle.SetUniform1i('texUnit2', 2);
-    Handle.SetUniform1f('blurOpacity', FBlurOpacity);
-    Handle.SetUniform1f('hdrIntencity', FHDRIntensity);
-    Handle.SetUniform4f('mulColor', FMulColor);
-    Handle.SetUniform1f('brightMax', FBrightMax);
-    if tphdreContrast in FFeatures then
+    if FUniformLocations[Variant].ProgramHandle <> Handle.Handle then
+      CacheUniformLocations(Variant, Handle);
+    with FUniformLocations[Variant] do
     begin
-      Handle.SetUniform1f('bright', FBright);
-      Handle.SetUniform1f('saturate', FSaturate);
-      Handle.SetUniform1f('contrast', FContrast);
-      Handle.SetUniform1f('avgLumR', FAvgLumR);
-      Handle.SetUniform1f('avgLumG', FAvgLumG);
-      Handle.SetUniform1f('avgLumB', FAvgLumB);
-      Handle.SetUniform1f('afterBlur', FAfterBlur);
-      Handle.SetUniform1f('vignetteInner', FVignetteInner);
-      Handle.SetUniform1f('vignetteOuter', FVignetteOuter);
-      Handle.SetUniform1f('vignetteAdjust', FVignetteAdjust);
-    end;
-    if FToneMapMode = tphdrmToneDof then
-    begin
-      Handle.SetUniform1i('texUnit3', 3);
-      Handle.SetUniform1f('focalLength', FFocalLength);
-      Handle.SetUniform1f('focalDNear', FFocalDNear);
-      Handle.SetUniform1f('focalDFar', FFocalDFar);
-      if GetSSAOEnable then
+      if TexUnit0 >= 0 then Handle.SetUniformL1i(TexUnit0, 0);
+      if TexUnit1 >= 0 then Handle.SetUniformL1i(TexUnit1, 1);
+      if TexUnit2 >= 0 then Handle.SetUniformL1i(TexUnit2, 2);
+      if BlurOpacity >= 0 then Handle.SetUniformL1f(BlurOpacity, FBlurOpacity);
+      UseSSAO := (FToneMapMode = tphdrmToneDof) and GetSSAOEnable;
+      if HdrIntencity >= 0 then
       begin
-        if Assigned(Context.Scene) and Assigned(TOSWScene(Context.Scene).CurrentCamera) then
-          Handle.SetUniform2f('ssaoNearFar', Vector2fMake(TOSWScene(Context.Scene).CurrentCamera.GetZNear,
-            TOSWScene(Context.Scene).CurrentCamera.GetZFar * FSSAODepthMul))
+        if UseSSAO then
+          Handle.SetUniformL1f(HdrIntencity, FHDRIntensity * FSSAOToneHDRIntMul)
         else
-          Handle.SetUniform2f('ssaoNearFar', Vector2fMake(0, Context.Frustum.FarClip * FSSAODepthMul));
-        Handle.SetUniform1f('ssaoCap', FSsaoCap);
-        Handle.SetUniform1f('ssaoMultiplier', FSsaoMultiplier);
-        Handle.SetUniform1f('ssaoRange', FSsaoRange);
-        Handle.SetUniform1f('ssaoDepthTolerance', FSsaoDepthTolerance);
-        Handle.SetUniform3f('ssaoColor', FSSAOColor);
-        Handle.SetUniform1f('hdrIntencity', FHDRIntensity * FSSAOToneHDRIntMul);
+          Handle.SetUniformL1f(HdrIntencity, FHDRIntensity);
       end;
-      if GetFXAAEnable or GetSSAOEnable then
-        Handle.SetUniform2f('viewPort', Vector2fMake(Context.ViewportSize.cx, Context.ViewportSize.cy));
-    end;
-    if tphdreGamma in FFeatures then
-    begin
-      Handle.SetUniform1i('colorCurveSampler', 4);
-      Handle.SetUniform1f('fade', FGammaFade);
+      if MulColor >= 0 then Handle.SetUniformL4f(MulColor, FMulColor);
+      if BrightMax >= 0 then Handle.SetUniformL1f(BrightMax, FBrightMax);
+      if tphdreContrast in FFeatures then
+      begin
+        if Bright >= 0 then Handle.SetUniformL1f(Bright, FBright);
+        if Saturate >= 0 then Handle.SetUniformL1f(Saturate, FSaturate);
+        if Contrast >= 0 then Handle.SetUniformL1f(Contrast, FContrast);
+        if AvgLumR >= 0 then Handle.SetUniformL1f(AvgLumR, FAvgLumR);
+        if AvgLumG >= 0 then Handle.SetUniformL1f(AvgLumG, FAvgLumG);
+        if AvgLumB >= 0 then Handle.SetUniformL1f(AvgLumB, FAvgLumB);
+        if AfterBlur >= 0 then Handle.SetUniformL1f(AfterBlur, FAfterBlur);
+        if VignetteInner >= 0 then Handle.SetUniformL1f(VignetteInner, FVignetteInner);
+        if VignetteOuter >= 0 then Handle.SetUniformL1f(VignetteOuter, FVignetteOuter);
+        if VignetteAdjust >= 0 then Handle.SetUniformL1f(VignetteAdjust, FVignetteAdjust);
+      end;
+      if FToneMapMode = tphdrmToneDof then
+      begin
+        if TexUnit3 >= 0 then Handle.SetUniformL1i(TexUnit3, 3);
+        if FocalLength >= 0 then Handle.SetUniformL1f(FocalLength, FFocalLength);
+        if FocalDNear >= 0 then Handle.SetUniformL1f(FocalDNear, FFocalDNear);
+        if FocalDFar >= 0 then Handle.SetUniformL1f(FocalDFar, FFocalDFar);
+        if UseSSAO then
+        begin
+          if SsaoNearFar >= 0 then
+          begin
+            if (Context.Scene <> nil) and (TOSWScene(Context.Scene).CurrentCamera <> nil) then
+              Handle.SetUniformL2f(SsaoNearFar, Vector2fMake(TOSWScene(Context.Scene).CurrentCamera.GetZNear,
+                TOSWScene(Context.Scene).CurrentCamera.GetZFar * FSSAODepthMul))
+            else
+              Handle.SetUniformL2f(SsaoNearFar, Vector2fMake(0, Context.Frustum.FarClip * FSSAODepthMul));
+          end;
+          if SsaoCap >= 0 then Handle.SetUniformL1f(SsaoCap, FSsaoCap);
+          if SsaoMultiplier >= 0 then Handle.SetUniformL1f(SsaoMultiplier, FSsaoMultiplier);
+          if SsaoRange >= 0 then Handle.SetUniformL1f(SsaoRange, FSsaoRange);
+          if SsaoDepthTolerance >= 0 then Handle.SetUniformL1f(SsaoDepthTolerance, FSsaoDepthTolerance);
+          if SsaoColor >= 0 then Handle.SetUniformL3f(SsaoColor, FSSAOColor);
+        end;
+        if (GetFXAAEnable or UseSSAO) and (ViewPort >= 0) then
+          Handle.SetUniformL2f(ViewPort, Vector2fMake(Context.ViewportSize.cx, Context.ViewportSize.cy));
+      end;
+      if tphdreGamma in FFeatures then
+      begin
+        if ColorCurveSampler >= 0 then Handle.SetUniformL1i(ColorCurveSampler, 4);
+        if Fade >= 0 then Handle.SetUniformL1f(Fade, FGammaFade);
+      end;
     end;
   end;
 end;
@@ -3451,9 +3486,46 @@ end;
 function TXPHDRToneMapShader.DoUnApply(var Context: TRenderContextInfo): Boolean;
 begin
   Result := False;
-  GetProgCurrent.EndUseProgramObject;
+  if Assigned(FActiveProgram) then
+  begin
+    if Assigned(glUseProgramObjectARB) then
+      FActiveProgram.EndUseProgramObject;
+    FActiveProgram := nil;
+  end
+  else if GetSupport and Assigned(glUseProgramObjectARB) then
+    glUseProgramObjectARB(0);
 end;
 { @end $5D0D04 }
+
+procedure TXPHDRToneMapShader.PushUniform;
+begin
+end;
+
+procedure TXPHDRToneMapShader.PopUniform;
+begin
+end;
+
+function TXPHDRToneMapShader.GetAttribLocation(const Name: AnsiString): Integer;
+var
+  Prog: TOSWProgramHandle;
+begin
+  Prog := GetProgCurrent;
+  if Assigned(Prog) and (Prog.Handle <> 0) then
+    Result := Prog.GetAttribLocation(Name)
+  else
+    Result := -1;
+end;
+
+function TXPHDRToneMapShader.GetUniformLocation(const Name: AnsiString): Integer;
+var
+  Prog: TOSWProgramHandle;
+begin
+  Prog := GetProgCurrent;
+  if Assigned(Prog) and (Prog.Handle <> 0) then
+    Result := Prog.GetUniformLocation(Name)
+  else
+    Result := -1;
+end;
 
 { @routine $5D0D1C TXPHDRToneMapShader_LoadProgramsFromFiles }
 procedure TXPHDRToneMapShader.LoadProgramsFromFiles;

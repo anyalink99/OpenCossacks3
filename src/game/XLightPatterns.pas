@@ -1402,18 +1402,21 @@ var
   Item: TXLightPattern;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  if Parser.GetCount = 0 then Exit;
-  Root := Parser.GetSection(0).GetChild('LightPatterns');
-  if Root = nil then Exit;
-  Clear;
-  for I := 0 to Root.GetCount - 1 do
-  begin
-    Item := AddLightPattern;
-    Child := Root.GetChildByIndex(I);
-    Item.LoadFromStruct(Child);
+  try
+    Parser.LoadFromStream(Stream);
+    if Parser.GetCount = 0 then Exit;
+    Root := Parser.GetSection(0).GetChild('LightPatterns');
+    if Root = nil then Exit;
+    Clear;
+    for I := 0 to Root.GetCount - 1 do
+    begin
+      Item := AddLightPattern;
+      Child := Root.GetChildByIndex(I);
+      Item.LoadFromStruct(Child);
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $7E9EC8 }
 

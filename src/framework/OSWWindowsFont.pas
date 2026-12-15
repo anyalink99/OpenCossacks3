@@ -29,7 +29,36 @@ type
 implementation
 
 {$IFDEF WINDOWS_FONT_GENERATOR}
-uses {$IFDEF LINUX}IntfGraphics,{$ELSE}SysUtils,{$ENDIF} Math, OSWOpenGL, OSWGeometry, OSWGraphics, OSWUtils;
+uses {$IFDEF FPC}IntfGraphics, {$ENDIF}{$IFNDEF LINUX}SysUtils, {$ENDIF}Math, OSWOpenGL, OSWGeometry, OSWGraphics, OSWUtils;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  CP_ACP = 0;
+
+function OSWWinFontMultiByteToWideChar(CodePage: Cardinal; dwFlags: Cardinal;
+  lpMultiByteStr: PAnsiChar; cchMultiByte: Integer; lpWideCharStr: PWideChar;
+  cchWideChar: Integer): Integer; stdcall;
+  external 'kernel32.dll' name 'MultiByteToWideChar';
+
+function AnsiCharToLCLUTF8(Ch: Char): AnsiString;
+var
+  WCh: WideChar;
+  WLen: Integer;
+begin
+  if Ord(Ch) < 128 then
+  begin
+    Result := Ch;
+    Exit;
+  end;
+  WLen := OSWWinFontMultiByteToWideChar(CP_ACP, 0, @Ch, 1, @WCh, 1);
+  if WLen = 1 then
+    Result := UTF8Encode(WideString(WCh))
+  else
+    Result := Ch;
+end;
+{$ENDIF}
+{$ENDIF}
 
 constructor TOSWWindowsBitmapFont.Create(AOwner: TComponent);
 begin
@@ -38,6 +67,11 @@ end;
 
 destructor TOSWWindowsBitmapFont.Destroy;
 begin
+  if FBitmap <> nil then
+  begin
+    FBitmap.Free;
+    FBitmap := nil;
+  end;
   inherited Destroy;
 end;
 
@@ -71,6 +105,7 @@ var
     X, Y, Col, Row, LastX, LastY: Integer;
     Found: Boolean;
     AtlasX, AtlasY, CellW, CellH, GlyphW, GlyphH, NewSize: Integer;
+    CharText: AnsiString;
   begin
     Result := False;
     AtlasX := 0;
@@ -176,11 +211,18 @@ var
       Rectangle(Classes.Rect(AtlasX, AtlasY, AtlasX + CellW, AtlasY + CellH));
       Brush.Style := bsClear;
       Pen.Color := clBlue;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      CharText := AnsiCharToLCLUTF8(Ch);
+      {$ELSE}
+      CharText := Ch;
+      {$ENDIF}{$ELSE}
+      CharText := Ch;
+      {$ENDIF}
       if (MinWidth = 0) and (MinHeight = 0) then
         TextOut(OffsetX + AtlasX + Col + 1 - Info.OffsX,
-          OffsetY + AtlasY + Row + 1 - Info.OffsY, Ch)
+          OffsetY + AtlasY + Row + 1 - Info.OffsY, CharText)
       else
-        TextOut(OffsetX + AtlasX, OffsetY + AtlasY, Ch);
+        TextOut(OffsetX + AtlasX, OffsetY + AtlasY, CharText);
     end;
     Info.PixelW := GlyphW;
     Info.PixelH := GlyphH;
@@ -208,12 +250,20 @@ var
   procedure PrintChar(var Info: TOSWCharInfo; Bitmap: TBitmap; Ch: Char);
   var
     X, Y, Left, Top, Right, Bottom: Integer;
+    CharText: AnsiString;
   begin
     Info.Rect := NullHmgVector;
     Info.OffsX := 0;
     Info.OffsY := 0;
-    Info.Width := Bitmap.Canvas.TextWidth(Ch);
-    FFontHeight := Max(FFontHeight, Bitmap.Canvas.TextHeight(Ch));
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    CharText := AnsiCharToLCLUTF8(Ch);
+    {$ELSE}
+    CharText := Ch;
+    {$ENDIF}{$ELSE}
+    CharText := Ch;
+    {$ENDIF}
+    Info.Width := Bitmap.Canvas.TextWidth(CharText);
+    FFontHeight := Max(FFontHeight, Bitmap.Canvas.TextHeight(CharText));
     Left := -1;
     Top := -1;
     Right := -1;
@@ -225,7 +275,7 @@ var
       Brush.Style := bsSolid;
       Brush.Color := clBlack;
       FillRect(Classes.Rect(0, 0, 128, 128));
-      TextOut(0, 0, Ch);
+      TextOut(0, 0, CharText);
     end;
 
     for X := Bitmap.Width - 1 downto 0 do
@@ -314,9 +364,7 @@ begin
     Sample.Canvas.Font.Color := clWhite;
     Sample.Canvas.Brush.Style := bsSolid;
     Sample.Canvas.Brush.Color := clBlack;
-    { Both passes start at zero in the editor and Linux builds, reading
-      the byte before the first AnsiString character on the first iteration. }
-    for Index := 0 to Length(Characters) do
+    for Index := 1 to Length(Characters) do
     begin
       Ch := Characters[Index];
       Info := GetCharInfo(Ord(Ch));
@@ -335,7 +383,7 @@ begin
         Brush.Color := clBlack;
         FillRect(Classes.Rect(0, 0, FBitmap.Width, FBitmap.Height));
       end;
-      for Index := 0 to Length(Characters) do
+      for Index := 1 to Length(Characters) do
       begin
         Ch := Characters[Index];
         Info := GetCharInfo(Ord(Ch));
@@ -371,7 +419,7 @@ procedure TOSWWindowsBitmapFont.EndGen;
 var
   Bitmap32: TOSWBitmap32;
   Info: POSWCharInfo;
-{$IFDEF LINUX}
+{$IFDEF FPC}
   Image: TLazIntfImage;
   Pixels: POSWPixel32Array;
 {$ELSE}
@@ -399,17 +447,21 @@ begin
         Info^.Rect[3] := (FBitmap.Height - Info^.Rect[3]) / FBitmap.Height;
       end;
     end;
-{$IFDEF LINUX}
+{$IFDEF FPC}
     Image := FBitmap.CreateIntfImage;
     try
 {$ENDIF}
       for Y := 0 to FBitmap.Height - 1 do
       begin
-{$IFDEF LINUX}
-        Pixels := Image.GetDataLineStart(Y);
-        for X := 0 to FBitmap.Width - 1 do
-          with Pixels^[X] do
-            if R <> 0 then A := (Integer(R) + G + B) div 3;
+{$IFDEF FPC}
+        if Image.DataDescription.BitsPerPixel = 32 then
+        begin
+          Pixels := Image.GetDataLineStart(Y);
+          if Pixels <> nil then
+            for X := 0 to FBitmap.Width - 1 do
+              with Pixels^[X] do
+                if R <> 0 then A := (Integer(R) + G + B) div 3;
+        end;
 {$ELSE}
         Pixels := FBitmap.ScanLine[Y];
         for X := 0 to FBitmap.Width - 1 do
@@ -418,7 +470,7 @@ begin
               Pixels^[(X shl 2) + 1] + Pixels^[(X shl 2) + 2]) div 3;
 {$ENDIF}
       end;
-{$IFDEF LINUX}
+{$IFDEF FPC}
       FBitmap.LoadFromIntfImage(Image);
     finally
       Image.Free;

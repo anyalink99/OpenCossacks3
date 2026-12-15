@@ -106,14 +106,14 @@ function GetCrossModuleCallTrampoline(ArgCount: Integer): Pointer;
 
 implementation
 
-uses dsTypeArray, dsTypeClass, dsDebugger{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils{$ENDIF}{$ENDIF};
+uses dsTypeArray, dsTypeClass, dsDebugger{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils, XScriptJIT64{$ENDIF}{$ENDIF};
 
 {$IFDEF CPUX86_64}{$IFDEF FPC}
 const
   cGetModuleHandleExFlagUnchangedRefCount = LongWord($00000002);
   cGetModuleHandleExFlagFromAddress       = LongWord($00000004);
   cScriptVMPoolCapacity                   = 16;
-  cScriptVMMaxDiagLogs                    = 2048;
+  cScriptVMMaxDiagLogs                    = 50;
   cScriptVMMaxTraceLogs                   = 65536;
   cScriptVMDiagLogFile                    = 'cossacks64_script_vm.log';
   cGenericWrite                           = LongWord($40000000);
@@ -149,11 +149,17 @@ var
   gScriptVMPoolLockReady: Boolean = False;
   gScriptVMPool: array[0..cScriptVMPoolCapacity - 1] of TXScriptVM;
   gScriptVMPoolCount: Integer = 0;
+  gTrackedThreadVMs: array of TXScriptVM;
+  gTrackedThreadVMCount: Integer = 0;
   gScriptVMDiagCount: Integer = 0;
   gScriptVMTraceChecked: Boolean = False;
   gScriptVMTraceEnabled: Boolean = False;
   gScriptVMMaxOpsChecked: Boolean = False;
   gScriptVMMaxOpsOverride: Int64 = XSCRIPT_DEFAULT_MAX_INSTRUCTIONS;
+
+threadvar
+  gThreadScriptVM: TXScriptVM;
+  gThreadScriptVMInUse: Boolean;
 
 function GetConfiguredScriptMaxOps: Int64;
 var
@@ -283,7 +289,16 @@ end;
 function AcquireScriptVM: TXScriptVM;
 var
   Cfg: TXScriptVMConfig;
+  NewCap: Integer;
 begin
+  { Lock-free fast path: reuse current thread's cached VM (zero EnterCriticalSection!) }
+  if (gThreadScriptVM <> nil) and (not gThreadScriptVMInUse) then
+  begin
+    gThreadScriptVMInUse := True;
+    Result := gThreadScriptVM;
+    Exit;
+  end;
+
   Result := nil;
   if gScriptVMPoolLockReady then
   begin
@@ -305,6 +320,30 @@ begin
     Cfg.MaxInstructions := GetConfiguredScriptMaxOps;
     Result := TXScriptVM.Create(Cfg);
   end;
+
+  { Cache first VM acquired on this thread for subsequent lock-free ticks }
+  if gThreadScriptVM = nil then
+  begin
+    gThreadScriptVM := Result;
+    gThreadScriptVMInUse := True;
+    if gScriptVMPoolLockReady then
+    begin
+      EnterCriticalSection(gScriptVMPoolLock);
+      try
+        if gTrackedThreadVMCount >= Length(gTrackedThreadVMs) then
+        begin
+          NewCap := Length(gTrackedThreadVMs) * 2;
+          if NewCap < 8 then
+            NewCap := 8;
+          SetLength(gTrackedThreadVMs, NewCap);
+        end;
+        gTrackedThreadVMs[gTrackedThreadVMCount] := Result;
+        Inc(gTrackedThreadVMCount);
+      finally
+        LeaveCriticalSection(gScriptVMPoolLock);
+      end;
+    end;
+  end;
 end;
 
 procedure ReleaseScriptVM(VM: TXScriptVM);
@@ -313,6 +352,12 @@ var
 begin
   if VM = nil then
     Exit;
+  { Lock-free fast path: release current thread's cached VM }
+  if VM = gThreadScriptVM then
+  begin
+    gThreadScriptVMInUse := False;
+    Exit;
+  end;
   Stored := False;
   if gScriptVMPoolLockReady then
   begin
@@ -336,6 +381,8 @@ procedure ShutdownScriptVMPool;
 var
   I: Integer;
 begin
+  gThreadScriptVM := nil;
+  gThreadScriptVMInUse := False;
   if not gScriptVMPoolLockReady then
     Exit;
   EnterCriticalSection(gScriptVMPoolLock);
@@ -346,6 +393,13 @@ begin
       gScriptVMPool[I] := nil;
     end;
     gScriptVMPoolCount := 0;
+    for I := 0 to gTrackedThreadVMCount - 1 do
+    begin
+      gTrackedThreadVMs[I].Free;
+      gTrackedThreadVMs[I] := nil;
+    end;
+    gTrackedThreadVMCount := 0;
+    gTrackedThreadVMs := nil;
   finally
     LeaveCriticalSection(gScriptVMPoolLock);
   end;
@@ -353,17 +407,44 @@ begin
   DoneCriticalSection(gScriptVMPoolLock);
 end;
 
+function IsScriptJITEnabled: Boolean;
+var
+  Buf: array[0..31] of AnsiChar;
+  Len: LongWord;
+begin
+  Buf[0] := #0;
+  Len := Kernel32_GetEnvironmentVariableA('COSSACKS_JIT', @Buf[0], SizeOf(Buf));
+  Result := (Len > 0) and (Buf[0] = '1');
+end;
+
+function ExecuteVMOrJIT(VM: TXScriptVM; Module: TXScriptModule; FuncId: Integer;
+  const Args: array of TXScriptValue; out ResultVal: TXScriptValue): Boolean;
+begin
+  if IsScriptJITEnabled then
+    Result := GlobalScriptJIT64.ExecuteJIT(VM, Module, FuncId, Args, ResultVal)
+  else
+    Result := VM.Execute(Module, FuncId, Args, ResultVal);
+end;
+
 function ExecuteBytecodeEntryPointRaw(Entry: Pointer; const RawArgs: array of Pointer;
   out ResultVal: TXScriptValue; const CallerTag: AnsiString): Boolean;
 var
   EP: PXScriptEntryPoint;
   VM: TXScriptVM;
+  FixedArgs: array[0..15] of TXScriptValue;
   VMArgs: array of TXScriptValue;
-  I: Integer;
+  ArgCnt, I: Integer;
   FuncName: AnsiString;
+  TraceOn: Boolean;
 begin
   Result := False;
-  ResultVal := XValNone;
+  ResultVal.Kind := xvkNone;
+  ResultVal.IntVal := 0;
+  ResultVal.FloatVal := 0.0;
+  ResultVal.PtrVal := nil;
+  if Pointer(ResultVal.StrVal) <> nil then
+    ResultVal.StrVal := '';
+
   if not IsBytecodeEntryPoint(Entry) then
     Exit;
 
@@ -377,21 +458,46 @@ begin
     Exit;
   end;
 
-  SetLength(VMArgs, Length(RawArgs));
-  for I := 0 to Length(RawArgs) - 1 do
-    VMArgs[I] := XValPtr(RawArgs[I]);
+  ArgCnt := Length(RawArgs);
+  if gScriptVMTraceChecked then
+    TraceOn := gScriptVMTraceEnabled
+  else
+    TraceOn := IsScriptVMTraceEnabled;
 
   VM := AcquireScriptVM;
   try
-    if IsScriptVMTraceEnabled then
+    if TraceOn then
     begin
       FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
       LogScriptVMDiagnostic(
         'TRACE ENTER ' + CallerTag + ' -> "' + EP^.Module.Name + '.' + FuncName +
-        '" (argc=' + IntToStr(Length(RawArgs)) + ')'
+        '" (argc=' + IntToStr(ArgCnt) + ')'
       );
     end;
-    Result := VM.Execute(EP^.Module, EP^.FuncId, VMArgs, ResultVal);
+
+    { Zero-heap-allocation dispatch for 0..16 arguments (native x86-64 JIT when COSSACKS_JIT=1) }
+    if ArgCnt = 0 then
+      Result := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, [], ResultVal)
+    else if ArgCnt <= 16 then
+    begin
+      for I := 0 to ArgCnt - 1 do
+      begin
+        FixedArgs[I].Kind := xvkPtr;
+        FixedArgs[I].IntVal := Int64(PtrUInt(RawArgs[I]));
+        FixedArgs[I].FloatVal := 0.0;
+        FixedArgs[I].PtrVal := RawArgs[I];
+        FixedArgs[I].StrVal := '';
+      end;
+      Result := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, Slice(FixedArgs, ArgCnt), ResultVal);
+    end
+    else
+    begin
+      SetLength(VMArgs, ArgCnt);
+      for I := 0 to ArgCnt - 1 do
+        VMArgs[I] := XValPtr(RawArgs[I]);
+      Result := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, VMArgs, ResultVal);
+    end;
+
     if not Result then
     begin
       FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
@@ -403,7 +509,7 @@ begin
         VM.Stats.LastErrorMessage
       );
     end
-    else if IsScriptVMTraceEnabled then
+    else if TraceOn then
     begin
       FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
       LogScriptVMDiagnostic(
@@ -431,9 +537,11 @@ function XScriptCrossModuleDispatch(Entry: Pointer; const RawArgs: array of Int6
 var
   EP: PXScriptEntryPoint;
   VM: TXScriptVM;
+  FixedArgs: array[0..15] of TXScriptValue;
   VMArgs: array of TXScriptValue;
   ResVal: TXScriptValue;
-  I: Integer;
+  ArgCnt, I: Integer;
+  ExecOk: Boolean;
   FuncName: AnsiString;
 begin
   Result := 0;
@@ -453,23 +561,52 @@ begin
     Exit;
   end;
 
-  SetLength(VMArgs, Length(RawArgs));
-  for I := 0 to Length(RawArgs) - 1 do
-  begin
-    if (I < 32) and ((StrMask and (LongWord(1) shl I)) <> 0) then
-    begin
-      if RawArgs[I] <> 0 then
-        VMArgs[I] := XValStr(AnsiString(PAnsiChar(PtrUInt(RawArgs[I]))))
-      else
-        VMArgs[I] := XValStr('');
-    end
-    else
-      VMArgs[I] := XValInt(RawArgs[I]);
-  end;
-
+  ArgCnt := Length(RawArgs);
   VM := AcquireScriptVM;
   try
-    if VM.Execute(EP^.Module, EP^.FuncId, VMArgs, ResVal) then
+    if ArgCnt = 0 then
+      ExecOk := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, [], ResVal)
+    else if ArgCnt <= 16 then
+    begin
+      for I := 0 to ArgCnt - 1 do
+      begin
+        if (I < 32) and ((StrMask and (LongWord(1) shl I)) <> 0) then
+        begin
+          if RawArgs[I] <> 0 then
+            FixedArgs[I] := XValStr(AnsiString(PAnsiChar(PtrUInt(RawArgs[I]))))
+          else
+            FixedArgs[I] := XValStr('');
+        end
+        else
+        begin
+          FixedArgs[I].Kind := xvkInt;
+          FixedArgs[I].IntVal := RawArgs[I];
+          FixedArgs[I].FloatVal := 0.0;
+          FixedArgs[I].PtrVal := nil;
+          FixedArgs[I].StrVal := '';
+        end;
+      end;
+      ExecOk := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, Slice(FixedArgs, ArgCnt), ResVal);
+    end
+    else
+    begin
+      SetLength(VMArgs, ArgCnt);
+      for I := 0 to ArgCnt - 1 do
+      begin
+        if (I < 32) and ((StrMask and (LongWord(1) shl I)) <> 0) then
+        begin
+          if RawArgs[I] <> 0 then
+            VMArgs[I] := XValStr(AnsiString(PAnsiChar(PtrUInt(RawArgs[I]))))
+          else
+            VMArgs[I] := XValStr('');
+        end
+        else
+          VMArgs[I] := XValInt(RawArgs[I]);
+      end;
+      ExecOk := ExecuteVMOrJIT(VM, EP^.Module, EP^.FuncId, VMArgs, ResVal);
+    end;
+
+    if ExecOk then
       Result := ResVal.IntVal
     else
     begin
@@ -899,7 +1036,23 @@ begin
     Depth := 0;
   if ReturnType <> nil then
     if IsClassType(ReturnType) or IsStringType(ReturnType) or IsArrayType(ReturnType) then
-      ResultVariable := inherited CreateVariable(ResultName, [dsoReference, dsoArgument], ReturnType, 0, Point(0, 0))
+    begin
+      {$IFDEF CPUX86_64}
+        {$IFDEF FPC}
+      { Keep hidden String/Class/Array result out of declared Arguments[] so
+        BeginCall/PassCallArg/EndCall match declared params and DoLink passes
+        the hidden destination address in the trailing parameter slot. }
+      ResultVariable := TDSVariable.CreateInitialize(ResultName,
+        [dsoReference, dsoProgramStack], Self, ReturnType, 0, Point(0, 0));
+      if ResultVariable <> nil then
+        AddVariable(ResultVariable);
+        {$ELSE}
+      ResultVariable := inherited CreateVariable(ResultName, [dsoReference, dsoArgument], ReturnType, 0, Point(0, 0));
+        {$ENDIF}
+      {$ELSE}
+      ResultVariable := inherited CreateVariable(ResultName, [dsoReference, dsoArgument], ReturnType, 0, Point(0, 0));
+      {$ENDIF}
+    end
     else
       ResultVariable := CreateVariable(ResultName, [], ReturnType, 0, Point(0, 0));
 end;
@@ -929,7 +1082,10 @@ begin
   MainBlock := nil;
   {$IFDEF CPUX86_64}{$IFDEF FPC}
   if FBytecodeModule <> nil then
+  begin
+    GlobalScriptJIT64.InvalidateModule(FBytecodeModule);
     FreeAndNil(FBytecodeModule);
+  end;
   {$ENDIF}{$ENDIF}
 end;
 { @end $51D3BC }
@@ -939,7 +1095,10 @@ procedure TDSProgram.AttachBytecodeEntry(AEntry: PXScriptEntryPoint; AOwnedModul
 begin
   ClearBytecodeEntry;
   if (FBytecodeModule <> nil) and (FBytecodeModule <> AOwnedModule) then
+  begin
+    GlobalScriptJIT64.InvalidateModule(FBytecodeModule);
     FreeAndNil(FBytecodeModule);
+  end;
   FBytecodeEntry := AEntry;
   FBytecodeModule := AOwnedModule;
   if AEntry <> nil then

@@ -14,6 +14,8 @@ type
       TargetX, TargetY: Integer): Boolean; // @addr $85BC44
     procedure SortedInsert(Item: Pointer;
       TargetX, TargetY: Word); // @addr $85BD04
+    procedure HeapPush(Item: Pointer; TargetX, TargetY: Integer);
+    function HeapPop(TargetX, TargetY: Integer): Pointer;
     function IsFunctionHLess(First, Second: TXAStarCell; TargetX, TargetY: Integer): Boolean; // @unbound
     function IsFunctionGLess(const First, Second: TXAStarCell; TargetX, TargetY: Integer): Boolean; // @unbound
   end;
@@ -218,6 +220,11 @@ procedure TXAStarList.SortedInsert(Item: Pointer;
 var
   Index, Step, SearchX: Integer;
 begin
+  if FCount <= 0 then
+  begin
+    Add(TObject(Item));
+    Exit;
+  end;
   Step := FCount div 2;
   Index := FCount div 2 + FCount mod 2;
   while Step > 0 do
@@ -248,13 +255,80 @@ begin
 end;
 { @end $85BD04 }
 
+procedure TXAStarList.HeapPush(Item: Pointer; TargetX, TargetY: Integer);
+var
+  Pos, Parent, NewCap: Integer;
+  ParentItem: TObject;
+begin
+  if FCount = FCapacity then
+  begin
+    NewCap := FCapacity * 2;
+    if NewCap < 256 then NewCap := 256;
+    SetCapacity(NewCap);
+  end;
+  Pos := FCount;
+  Inc(FCount);
+  while Pos > 0 do
+  begin
+    Parent := (Pos - 1) shr 1;
+    ParentItem := FList^[Parent];
+    if IsFunctionFLess(PXAStarCell(Item)^, PXAStarCell(ParentItem)^, TargetX, TargetY) then
+    begin
+      FList^[Pos] := ParentItem;
+      Pos := Parent;
+    end
+    else
+      Break;
+  end;
+  FList^[Pos] := TObject(Item);
+end;
+
+function TXAStarList.HeapPop(TargetX, TargetY: Integer): Pointer;
+var
+  Pos, Left, Right, Best: Integer;
+  LastItem: TObject;
+begin
+  if FCount <= 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  Result := Pointer(FList^[0]);
+  Dec(FCount);
+  if FCount > 0 then
+  begin
+    LastItem := FList^[FCount];
+    Pos := 0;
+    while True do
+    begin
+      Left := (Pos shl 1) + 1;
+      if Left >= FCount then Break;
+      Best := Left;
+      Right := Left + 1;
+      if (Right < FCount) and
+         IsFunctionFLess(PXAStarCell(FList^[Right])^, PXAStarCell(FList^[Left])^, TargetX, TargetY) then
+        Best := Right;
+      if IsFunctionFLess(PXAStarCell(FList^[Best])^, PXAStarCell(LastItem)^, TargetX, TargetY) then
+      begin
+        FList^[Pos] := FList^[Best];
+        Pos := Best;
+      end
+      else
+        Break;
+    end;
+    FList^[Pos] := LastItem;
+  end;
+end;
+
 { @routine $85BE1C TXPath_Create }
 constructor TXPath.Create;
 begin
   FOpenLists[1] := TXAStarList.Create;
   FOpenLists[1].FReleaseStorageOnClear := False;
+  FOpenLists[1].GrowthDelta := 256;
   FOpenLists[2] := TXAStarList.Create;
   FOpenLists[2].FReleaseStorageOnClear := False;
+  FOpenLists[2].GrowthDelta := 256;
   FWorld := nil;
   FCollision := nil;
   FStartPoint.X := 0;
@@ -306,6 +380,7 @@ begin
   Result := False;
   for I := 0 to PointCount - 2 do
   begin
+    if I > PointCount - 2 then Break;
     StartPoint := FPoints[I];
     AdjacentPoint := FPoints[I + 1];
     DX1 := AdjacentPoint.X - StartPoint.X;
@@ -425,6 +500,7 @@ begin
   Result := False;
   for I := 0 to PointCount - 2 do
   begin
+    if I > PointCount - 2 then Break;
     StartPoint := FPoints[I];
     AdjacentPoint := FPoints[I + 1];
     DX1 := AdjacentPoint.X - StartPoint.X;
@@ -531,18 +607,23 @@ end;
 { @routine $85C838 TXPath_ClearMapCells }
 procedure TXPath.ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn: Integer);
 var
-  CellSize: Word;
-  Rows, Columns: Integer;
+  MaxR, MaxC: Integer;
   Grid: PXAStarCellArray;
+  CollisionIntf: TXCollisionInterface;
   Row, Column: Integer;
 begin
-  CellSize := TXWorld(FWorld).CellSize;
+  if (FWorld = nil) or (FCollision = nil) then Exit;
   Grid := TXWorld(FWorld).GetPathCellsAsAddress;
-  Rows := TXWorld(FWorld).GetPathCellsHeight + 1;
-  Columns := TXWorld(FWorld).GetPathCellsWidth + 1;
+  MaxR := TXWorld(FWorld).GetPathCellsHeight;
+  MaxC := TXWorld(FWorld).GetPathCellsWidth;
+  if MinRow < 0 then MinRow := 0;
+  if MaxRow > MaxR then MaxRow := MaxR;
+  if MinColumn < 0 then MinColumn := 0;
+  if MaxColumn > MaxC then MaxColumn := MaxC;
+  CollisionIntf := TXCollisionInterface(FCollision);
   for Row := MinRow to MaxRow do
     for Column := MinColumn to MaxColumn do
-      if not TXCollisionInterface(FCollision).TestMaskWithWorld(Column, Row) then Grid^[Row][Column].Cost := -2
+      if not CollisionIntf.TestMaskWithWorld(Column, Row) then Grid^[Row][Column].Cost := -2
       else Grid^[Row][Column].Cost := $7FFF;
 end;
 { @end $85C838 }
@@ -626,16 +707,19 @@ procedure TXPath.GetNearestCell(Row, Column, Radius: Integer; var FoundRow, Foun
 var
   Rows, Columns, LastRow, LastColumn, Distance: Integer;
   MinRow, MinColumn, MaxRow, MaxColumn: Integer;
+  ScanMinR, ScanMaxR, ScanMinC, ScanMaxC: Integer;
   Grid: PXAStarCellArray;
   R, C: Integer;
+  Expanded: Boolean;
 begin
+  FoundRow := -1;
+  FoundColumn := -1;
+  if (FWorld = nil) or (FCollision = nil) then Exit;
   if TXWorld(FWorld).PathGridDirty then
   begin
     ClearMapCells(0, 0, TXWorld(FWorld).Height, TXWorld(FWorld).Width);
     TXWorld(FWorld).PathGridDirty := False;
   end;
-  FoundRow := -1;
-  FoundColumn := -1;
   MinRow := $7FFFFFFF;
   MinColumn := $7FFFFFFF;
   MaxRow := -$7FFFFFFF;
@@ -643,10 +727,11 @@ begin
   Grid := TXWorld(FWorld).GetPathCellsAsAddress;
   Rows := TXWorld(FWorld).GetPathCellsHeight;
   Columns := TXWorld(FWorld).GetPathCellsWidth;
+  if (Rows <= 0) or (Columns <= 0) then Exit;
   LastRow := Rows - 1;
   LastColumn := Columns - 1;
-  Row := ClampValue(Row, 0, Rows);
-  Column := ClampValue(Column, 0, Columns);
+  Row := ClampValue(Row, 0, LastRow);
+  Column := ClampValue(Column, 0, LastColumn);
   if Grid^[Row][Column].Cost = $7FFF then
   begin
     FoundRow := Row;
@@ -658,12 +743,24 @@ begin
   Distance := 1;
   while Distance < Radius do
   begin
-    for R := Row - Radius to Row + Radius do
-      for C := Column - Radius to Column + Radius do
-        if IsInRangeI(R, 0, Rows) and IsInRangeI(C, 0, Columns) then
-          if Grid^[R][C].Cost = Distance then
+    Expanded := False;
+    ScanMinR := MinRow;
+    ScanMaxR := MaxRow;
+    ScanMinC := MinColumn;
+    ScanMaxC := MaxColumn;
+    if ScanMinR < Row - Radius then ScanMinR := Row - Radius;
+    if ScanMaxR > Row + Radius then ScanMaxR := Row + Radius;
+    if ScanMinC < Column - Radius then ScanMinC := Column - Radius;
+    if ScanMaxC > Column + Radius then ScanMaxC := Column + Radius;
+    if ScanMinR < 0 then ScanMinR := 0;
+    if ScanMaxR > Rows then ScanMaxR := Rows;
+    if ScanMinC < 0 then ScanMinC := 0;
+    if ScanMaxC > Columns then ScanMaxC := Columns;
+    for R := ScanMinR to ScanMaxR do
+      for C := ScanMinC to ScanMaxC do
+        if Grid^[R][C].Cost = Distance then
         begin
-          if IsInRangeI(R + 1, 0, LastRow) and IsInRangeI(C, 0, LastColumn) then
+          if (R + 1 >= 0) and (R + 1 <= LastRow) and (C >= 0) and (C <= LastColumn) then
           begin
             if Grid^[R + 1][C].Cost = $7FFF then
             begin
@@ -676,9 +773,10 @@ begin
             begin
               Grid^[R + 1][C].Cost := Distance + 1;
               EnlargeBounds(R + 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R - 1, 0, LastRow) and IsInRangeI(C, 0, LastColumn) then
+          if (R - 1 >= 0) and (R - 1 <= LastRow) and (C >= 0) and (C <= LastColumn) then
           begin
             if Grid^[R - 1][C].Cost = $7FFF then
             begin
@@ -691,9 +789,10 @@ begin
             begin
               Grid^[R - 1][C].Cost := Distance + 1;
               EnlargeBounds(R - 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R, 0, LastRow) and IsInRangeI(C - 1, 0, LastColumn) then
+          if (R >= 0) and (R <= LastRow) and (C - 1 >= 0) and (C - 1 <= LastColumn) then
           begin
             if Grid^[R][C - 1].Cost = $7FFF then
             begin
@@ -706,9 +805,10 @@ begin
             begin
               Grid^[R][C - 1].Cost := Distance + 1;
               EnlargeBounds(R, C - 1, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R, 0, LastRow) and IsInRangeI(C + 1, 0, LastColumn) then
+          if (R >= 0) and (R <= LastRow) and (C + 1 >= 0) and (C + 1 <= LastColumn) then
           begin
             if Grid^[R][C + 1].Cost = $7FFF then
             begin
@@ -721,9 +821,11 @@ begin
             begin
               Grid^[R][C + 1].Cost := Distance + 1;
               EnlargeBounds(R, C + 1, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
         end;
+    if not Expanded then Break;
     Inc(Distance);
   end;
   ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
@@ -736,39 +838,46 @@ procedure TXPath.GetNearestCell(Row, Column: Integer; var Layer: Integer; MaxLay
   var MinRow, MinColumn, MaxRow, MaxColumn: Integer); // @identity GetNearestCellForGroup
 var
   Cost: Integer;
-  // Untouched native EBP-$14 slot; original local name and type are lost.
-  UnreferencedLocal14: Integer;
   Rows, Columns, Idle: Integer;
+  ScanMinR, ScanMaxR, ScanMinC, ScanMaxC: Integer;
   Expanded, Found: Boolean;
-  CellSize: Word;
   Grid: PXAStarCellArray;
+  CollisionIntf: TXCollisionInterface;
   R, C: Integer;
 begin
+  FoundRow := -1;
+  FoundColumn := -1;
+  if (FWorld = nil) or (FCollision = nil) then Exit;
   if TXWorld(FWorld).PathGridDirty then
   begin
     ClearMapCells(0, 0, TXWorld(FWorld).Height, TXWorld(FWorld).Width);
     TXWorld(FWorld).PathGridDirty := False;
   end;
-  CellSize := TXWorld(FWorld).CellSize;
   Grid := TXWorld(FWorld).GetPathCellsAsAddress;
   Rows := TXWorld(FWorld).GetPathCellsHeight;
   Columns := TXWorld(FWorld).GetPathCellsWidth;
+  if (Row < 0) or (Row > Rows) or (Column < 0) or (Column > Columns) then Exit;
+  CollisionIntf := TXCollisionInterface(FCollision);
   Grid^[Row][Column].Cost := 1;
   EnlargeBounds(Row, Column, MinRow, MinColumn, MaxRow, MaxColumn);
-  FoundRow := -1;
-  FoundColumn := -1;
-  Expanded := True;
   Idle := 0;
   while (Idle < MaxIdle) and (Layer < MaxLayer) do
   begin
     Expanded := False;
     Found := False;
-    for R := Row - Layer - 1 to Row + Layer + 1 do
-      for C := Column - Layer - 1 to Column + Layer + 1 do
-        if IsInRange(R, 0, Rows) and IsInRangeI(C, 0, Columns) and
-           (Grid^[R][C].Cost = Layer) then
+    ScanMinR := Row - Layer - 1;
+    ScanMaxR := Row + Layer + 1;
+    ScanMinC := Column - Layer - 1;
+    ScanMaxC := Column + Layer + 1;
+    if ScanMinR < 0 then ScanMinR := 0;
+    if ScanMaxR > Rows then ScanMaxR := Rows;
+    if ScanMinC < 0 then ScanMinC := 0;
+    if ScanMaxC > Columns then ScanMaxC := Columns;
+    for R := ScanMinR to ScanMaxR do
+      for C := ScanMinC to ScanMaxC do
+        if Grid^[R][C].Cost = Layer then
         begin
-          if IsInRange(R, 0, Rows) and IsInRangeI(C - 1, 0, Columns) and
+          if (C - 1 >= 0) and (C - 1 <= Columns) and
              ((Grid^[R][C - 1].Cost = $7FFF) or (Grid^[R][C - 1].Cost = -1)) then
           begin
             Cost := Grid^[R][C - 1].Cost;
@@ -779,7 +888,7 @@ begin
             end;
             Expanded := True;
             if not Found then
-              if (Cost = $7FFF) and TXCollisionInterface(FCollision).TestMaskWithWorld(C - 1, R) and
+              if (Cost = $7FFF) and CollisionIntf.TestMaskWithWorld(C - 1, R) and
                 not CheckGroupsIntersection(Collection, Group, R, C - 1, GroupIndex) then
               begin
                 FoundRow := R;
@@ -787,7 +896,7 @@ begin
                 Found := True;
               end;
           end;
-          if IsInRange(R, 0, Rows) and IsInRangeI(C + 1, 0, Columns) and
+          if (C + 1 >= 0) and (C + 1 <= Columns) and
              ((Grid^[R][C + 1].Cost = $7FFF) or (Grid^[R][C + 1].Cost = -1)) then
           begin
             Cost := Grid^[R][C + 1].Cost;
@@ -798,7 +907,7 @@ begin
             end;
             Expanded := True;
             if not Found then
-              if (Cost = $7FFF) and TXCollisionInterface(FCollision).TestMaskWithWorld(C + 1, R) and
+              if (Cost = $7FFF) and CollisionIntf.TestMaskWithWorld(C + 1, R) and
                 not CheckGroupsIntersection(Collection, Group, R, C + 1, GroupIndex) then
               begin
                 FoundRow := R;
@@ -806,7 +915,7 @@ begin
                 Found := True;
               end;
           end;
-          if IsInRange(R - 1, 0, Rows) and IsInRangeI(C, 0, Columns) and
+          if (R - 1 >= 0) and (R - 1 <= Rows) and
              ((Grid^[R - 1][C].Cost = $7FFF) or (Grid^[R - 1][C].Cost = -1)) then
           begin
             Cost := Grid^[R - 1][C].Cost;
@@ -817,7 +926,7 @@ begin
             end;
             Expanded := True;
             if not Found then
-              if (Cost = $7FFF) and TXCollisionInterface(FCollision).TestMaskWithWorld(C, R - 1) and
+              if (Cost = $7FFF) and CollisionIntf.TestMaskWithWorld(C, R - 1) and
                 not CheckGroupsIntersection(Collection, Group, R - 1, C, GroupIndex) then
               begin
                 FoundRow := R - 1;
@@ -825,7 +934,7 @@ begin
                 Found := True;
               end;
           end;
-          if IsInRange(R + 1, 0, Rows) and IsInRangeI(C, 0, Columns) and
+          if (R + 1 >= 0) and (R + 1 <= Rows) and
              ((Grid^[R + 1][C].Cost = $7FFF) or (Grid^[R + 1][C].Cost = -1)) then
           begin
             Cost := Grid^[R + 1][C].Cost;
@@ -836,7 +945,7 @@ begin
             end;
             Expanded := True;
             if not Found then
-              if (Cost = $7FFF) and TXCollisionInterface(FCollision).TestMaskWithWorld(C, R + 1) and
+              if (Cost = $7FFF) and CollisionIntf.TestMaskWithWorld(C, R + 1) and
                 not CheckGroupsIntersection(Collection, Group, R + 1, C, GroupIndex) then
               begin
                 FoundRow := R + 1;
@@ -856,22 +965,19 @@ procedure TXPath.GetNearestCellByPriority(Row, Column, Radius, Priority: Integer
 var
   Rows, Columns, LastRow, LastColumn, Distance: Integer;
   MinRow, MinColumn, MaxRow, MaxColumn: Integer;
+  ScanMinR, ScanMaxR, ScanMinC, ScanMaxC: Integer;
   Grid: PXAStarCellArray;
   R, C: Integer;
-
-  function CheckCell(ARow, AColumn: Integer): Boolean;
-  begin
-    Result := TXWorld(FWorld).Cells[ARow, AColumn].Priority = Priority;
-  end;
-
+  Expanded: Boolean;
 begin
+  FoundRow := -1;
+  FoundColumn := -1;
+  if (FWorld = nil) or (FCollision = nil) then Exit;
   if TXWorld(FWorld).PathGridDirty then
   begin
     ClearMapCells(0, 0, TXWorld(FWorld).Height, TXWorld(FWorld).Width);
     TXWorld(FWorld).PathGridDirty := False;
   end;
-  FoundRow := -1;
-  FoundColumn := -1;
   MinRow := $7FFFFFFF;
   MinColumn := $7FFFFFFF;
   MaxRow := -$7FFFFFFF;
@@ -879,10 +985,11 @@ begin
   Grid := TXWorld(FWorld).GetPathCellsAsAddress;
   Rows := TXWorld(FWorld).GetPathCellsHeight;
   Columns := TXWorld(FWorld).GetPathCellsWidth;
+  if (Rows <= 0) or (Columns <= 0) then Exit;
   LastRow := Rows - 1;
   LastColumn := Columns - 1;
-  Row := ClampValue(Row, 0, Rows);
-  Column := ClampValue(Column, 0, Columns);
+  Row := ClampValue(Row, 0, LastRow);
+  Column := ClampValue(Column, 0, LastColumn);
   if TXWorld(FWorld).Cells[Row, Column].Priority = Priority then
   begin
     FoundRow := Row;
@@ -894,14 +1001,26 @@ begin
   Distance := 1;
   while Distance < Radius do
   begin
-    for R := Row - Radius to Row + Radius do
-      for C := Column - Radius to Column + Radius do
-        if IsInRangeI(R, 0, Rows) and IsInRangeI(C, 0, Columns) then
-          if Grid^[R][C].Cost = Distance then
+    Expanded := False;
+    ScanMinR := MinRow;
+    ScanMaxR := MaxRow;
+    ScanMinC := MinColumn;
+    ScanMaxC := MaxColumn;
+    if ScanMinR < Row - Radius then ScanMinR := Row - Radius;
+    if ScanMaxR > Row + Radius then ScanMaxR := Row + Radius;
+    if ScanMinC < Column - Radius then ScanMinC := Column - Radius;
+    if ScanMaxC > Column + Radius then ScanMaxC := Column + Radius;
+    if ScanMinR < 0 then ScanMinR := 0;
+    if ScanMaxR > Rows then ScanMaxR := Rows;
+    if ScanMinC < 0 then ScanMinC := 0;
+    if ScanMaxC > Columns then ScanMaxC := Columns;
+    for R := ScanMinR to ScanMaxR do
+      for C := ScanMinC to ScanMaxC do
+        if Grid^[R][C].Cost = Distance then
         begin
-          if IsInRangeI(R + 1, 0, LastRow) and IsInRangeI(C, 0, LastColumn) then
+          if (R + 1 >= 0) and (R + 1 <= LastRow) and (C >= 0) and (C <= LastColumn) then
           begin
-            if TXWorld(FWorld).Cells[R, C].Priority = Priority then
+            if TXWorld(FWorld).Cells[R + 1, C].Priority = Priority then
             begin
               FoundRow := R + 1;
               FoundColumn := C;
@@ -912,9 +1031,10 @@ begin
             begin
               Grid^[R + 1][C].Cost := Distance + 1;
               EnlargeBounds(R + 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R - 1, 0, LastRow) and IsInRangeI(C, 0, LastColumn) then
+          if (R - 1 >= 0) and (R - 1 <= LastRow) and (C >= 0) and (C <= LastColumn) then
           begin
             if TXWorld(FWorld).Cells[R - 1, C].Priority = Priority then
             begin
@@ -927,9 +1047,10 @@ begin
             begin
               Grid^[R - 1][C].Cost := Distance + 1;
               EnlargeBounds(R - 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R, 0, LastRow) and IsInRangeI(C - 1, 0, LastColumn) then
+          if (R >= 0) and (R <= LastRow) and (C - 1 >= 0) and (C - 1 <= LastColumn) then
           begin
             if TXWorld(FWorld).Cells[R, C - 1].Priority = Priority then
             begin
@@ -942,9 +1063,10 @@ begin
             begin
               Grid^[R][C - 1].Cost := Distance + 1;
               EnlargeBounds(R, C - 1, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
-          if IsInRangeI(R, 0, LastRow) and IsInRangeI(C + 1, 0, LastColumn) then
+          if (R >= 0) and (R <= LastRow) and (C + 1 >= 0) and (C + 1 <= LastColumn) then
           begin
             if TXWorld(FWorld).Cells[R, C + 1].Priority = Priority then
             begin
@@ -957,9 +1079,11 @@ begin
             begin
               Grid^[R][C + 1].Cost := Distance + 1;
               EnlargeBounds(R, C + 1, MinRow, MinColumn, MaxRow, MaxColumn);
+              Expanded := True;
             end;
           end;
         end;
+    if not Expanded then Break;
     Inc(Distance);
   end;
   ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
@@ -1007,50 +1131,84 @@ end;
 function TXPath.GetPath: Boolean;
 type
   TSearchValues = array[1..2] of Integer;
+const
+  FLAG_CLOSED1 = 1;
+  FLAG_CLOSED2 = 2;
+  FLAG_OPEN1   = 4;
+  FLAG_OPEN2   = 8;
 var
   StartRow, StartColumn, EndRow, EndColumn, FirstPoint: Integer;
-  Row, Column, ReservedRow, RowPlus, RowMinus, ColumnPlus, ColumnMinus: Integer;
-  BlockSize, WorldWidth, WorldHeight: Integer;
+  Row, Column, RowPlus, RowMinus, ColumnPlus, ColumnMinus: Integer;
+  BlockSize, WorldWidth, WorldHeight, Head2: Integer;
   TargetRows, TargetColumns: TSearchValues;
+  CandidatePtr: PXAStarCell;
   Candidate: TXAStarCell;
-  ForwardEnd, ReverseEnd: TPathPoint;
   NextCost, OffsetX, OffsetY, Rows, Columns, LastRow, LastColumn, CellSize: Word;
   Costs: TSearchValues;
   Grid: PXAStarCellArray;
   DirtyGrid: PXPathCellChangedArray;
+  WorldObj: TXWorld;
+  CollisionIntf: TXCollisionInterface;
   SearchIndex, PathIndex: Integer;
 
-  function NeighbourChecked(Side, Row, Column, NeighbourRow, NeighbourColumn: Integer;
-    var FromRow, FromColumn, ToRow, ToColumn: Integer): Boolean;
+  procedure ProcessNeighbor(NR, NC: Integer; Dir: TXRotationDirection);
+  var
+    Neighbor: PXAStarCell;
   begin
-    if TXWorld(FWorld).GetPathCellsAsAddress^[NeighbourRow][NeighbourColumn].Flags = 3 - Side then
-    begin
-      FromRow := Row;
-      FromColumn := Column;
-      ToRow := NeighbourRow;
-      ToColumn := NeighbourColumn;
-      Result := True;
+    if not CollisionIntf.TestMaskWithWorld(NC * CellSize + OffsetX, NR * CellSize + OffsetY) then
       Exit;
+    Neighbor := @Grid^[NR][NC];
+    if SearchIndex = 2 then
+    begin
+      if (Neighbor^.Flags and (FLAG_CLOSED2 or FLAG_OPEN2)) = 0 then
+      begin
+        Neighbor^.Flags := Neighbor^.Flags or FLAG_OPEN2;
+        DirtyGrid^[NR div BlockSize][NC div BlockSize].Dirty := True;
+        FOpenLists[2].Add(TObject(Neighbor));
+      end;
+    end
+    else
+    begin
+      if Neighbor^.Cost > Candidate.Cost then
+      begin
+        NextCost := Costs[1] + 1;
+        if NextCost < Neighbor^.Cost then
+        begin
+          Neighbor^.Cost := NextCost;
+          DirtyGrid^[NR div BlockSize][NC div BlockSize].Dirty := True;
+          Neighbor^.Direction := Dir;
+        end;
+        if (Neighbor^.Flags and (FLAG_CLOSED1 or FLAG_OPEN1)) = 0 then
+        begin
+          Neighbor^.Flags := Neighbor^.Flags or FLAG_OPEN1;
+          DirtyGrid^[NR div BlockSize][NC div BlockSize].Dirty := True;
+          FOpenLists[1].HeapPush(Neighbor, TargetRows[1], TargetColumns[1]);
+        end;
+      end;
     end;
-    Result := False;
   end;
 
 begin
-  if TXWorld(FWorld).PathGridDirty then
+  Result := False;
+  if (FWorld = nil) or (FCollision = nil) then Exit;
+  WorldObj := TXWorld(FWorld);
+  CollisionIntf := TXCollisionInterface(FCollision);
+  if WorldObj.PathGridDirty then
   begin
-    WorldWidth := TXWorld(FWorld).Width;
-    WorldHeight := TXWorld(FWorld).Height;
+    WorldWidth := WorldObj.Width;
+    WorldHeight := WorldObj.Height;
     ClearMapCells(0, 0, WorldHeight, WorldWidth);
-    TXWorld(FWorld).PathGridDirty := False;
+    WorldObj.PathGridDirty := False;
   end;
-  CellSize := TXWorld(FWorld).CellSize;
-  Grid := TXWorld(FWorld).GetPathCellsAsAddress;
-  DirtyGrid := TXWorld(FWorld).GetPathCellChangedAsAddress;
-  Rows := TXWorld(FWorld).GetPathCellsHeight + 1;
-  Columns := TXWorld(FWorld).GetPathCellsWidth + 1;
+  CellSize := WorldObj.CellSize;
+  if CellSize = 0 then Exit;
+  Grid := WorldObj.GetPathCellsAsAddress;
+  DirtyGrid := WorldObj.GetPathCellChangedAsAddress;
+  Rows := WorldObj.GetPathCellsHeight + 1;
+  Columns := WorldObj.GetPathCellsWidth + 1;
   LastRow := Rows - 1;
   LastColumn := Columns - 1;
-  BlockSize := TXWorld(FWorld).BlockSize;
+  BlockSize := WorldObj.BlockSize;
   FOpenLists[1].Clear;
   FOpenLists[2].Clear;
   StartRow := FStartPoint.Y div CellSize;
@@ -1058,332 +1216,176 @@ begin
   EndRow := FEndPoint.Y div CellSize;
   EndColumn := FEndPoint.X div CellSize;
   if (StartRow < 0) or (StartRow >= Rows) or (StartColumn < 0) or (StartColumn >= Columns) then
-  begin
-    Result := False;
     Exit;
-  end;
+  if (EndRow < 0) or (EndRow >= Rows) or (EndColumn < 0) or (EndColumn >= Columns) then
+    Exit;
   if (StartRow = EndRow) and (StartColumn = EndColumn) then
-  begin
-    Result := False;
     Exit;
-  end;
-  if (FWorld <> nil) and (FCollision <> nil) then
-  begin
-    if not TXCollisionInterface(FCollision).TestMaskWithWorld(FEndPoint.X, FEndPoint.Y) then
+  if not CollisionIntf.TestMaskWithWorld(FEndPoint.X, FEndPoint.Y) then
+    Exit;
+
+  FCount := 0;
+  OffsetX := FStartPoint.X mod CellSize;
+  OffsetY := FStartPoint.Y mod CellSize;
+  Costs[1] := 0;
+  Costs[2] := 0;
+  TargetRows[1] := EndRow;
+  TargetColumns[1] := EndColumn;
+  TargetRows[2] := StartRow;
+  TargetColumns[2] := StartColumn;
+
+  Grid^[StartRow][StartColumn].Cost := 0;
+  Grid^[StartRow][StartColumn].Flags := Grid^[StartRow][StartColumn].Flags or FLAG_OPEN1;
+  DirtyGrid^[StartRow div BlockSize][StartColumn div BlockSize].Dirty := True;
+  FOpenLists[1].HeapPush(@Grid^[StartRow][StartColumn], EndRow, EndColumn);
+
+  Grid^[EndRow][EndColumn].Flags := Grid^[EndRow][EndColumn].Flags or FLAG_OPEN2;
+  DirtyGrid^[EndRow div BlockSize][EndColumn div BlockSize].Dirty := True;
+  FOpenLists[2].Add(TObject(@Grid^[EndRow][EndColumn]));
+  Head2 := 0;
+
+  SearchIndex := 1;
+  repeat
+    if SearchIndex = 1 then
     begin
-      Result := False;
-      Exit;
-    end;
-    FCount := 0;
-    OffsetX := FStartPoint.X mod CellSize;
-    OffsetY := FStartPoint.Y mod CellSize;
-    Costs[1] := 0;
-    Costs[2] := 0;
-    TargetRows[1] := EndRow;
-    TargetColumns[1] := EndColumn;
-    TargetRows[2] := StartRow;
-    TargetColumns[2] := StartColumn;
-    with Grid^[StartRow][StartColumn] do Cost := 0;
-    DirtyGrid^[StartRow div BlockSize][StartColumn div BlockSize].Dirty := True;
-    FOpenLists[1].Add(@Grid^[StartRow, StartColumn]);
-    FOpenLists[2].Add(@Grid^[EndRow][EndColumn]);
-    SearchIndex := 1;
-    repeat
-      Candidate := PXAStarCell(FOpenLists[SearchIndex].First)^;
-      Row := Candidate.X;
-      Column := Candidate.Y;
-      RowPlus := Row + 1;
-      ColumnPlus := Column + 1;
-      RowMinus := Row - 1;
-      ColumnMinus := Column - 1;
-      Costs[SearchIndex] := Candidate.Cost;
-      if (LastRow >= RowPlus) and (LastColumn >= ColumnPlus) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnPlus * CellSize + OffsetX, RowPlus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowPlus][ColumnPlus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][ColumnPlus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowPlus][ColumnPlus]);
-          1:
-            if Grid^[RowPlus][ColumnPlus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowPlus][ColumnPlus] do
-                if NextCost < Cost then
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowPlus div BlockSize][ColumnPlus div BlockSize].Dirty := True;
-                  Direction := rdSouthEast;
-                end;
-              if ((Grid^[RowPlus][ColumnPlus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][ColumnPlus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowPlus][ColumnPlus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (RowMinus >= 0) and (LastColumn >= ColumnPlus) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnPlus * CellSize + OffsetX, RowMinus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowMinus][ColumnPlus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][ColumnPlus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowMinus][ColumnPlus]);
-          1:
-            if Grid^[RowMinus][ColumnPlus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowMinus][ColumnPlus] do
-                if NextCost < Cost then
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowMinus div BlockSize][ColumnPlus div BlockSize].Dirty := True;
-                  Direction := rdNorthEast;
-                end;
-              if ((Grid^[RowMinus][ColumnPlus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][ColumnPlus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowMinus][ColumnPlus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (LastRow >= RowPlus) and (ColumnMinus >= 0) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnMinus * CellSize + OffsetX, RowPlus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowPlus][ColumnMinus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][ColumnMinus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowPlus][ColumnMinus]);
-          1:
-            if Grid^[RowPlus][ColumnMinus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowPlus][ColumnMinus] do
-                if NextCost < Cost then
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowPlus div BlockSize][ColumnMinus div BlockSize].Dirty := True;
-                  Direction := rdSouthWest;
-                end;
-              if ((Grid^[RowPlus][ColumnMinus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][ColumnMinus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowPlus][ColumnMinus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (RowMinus >= 0) and (ColumnMinus >= 0) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnMinus * CellSize + OffsetX, RowMinus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowMinus][ColumnMinus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][ColumnMinus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowMinus][ColumnMinus]);
-          1:
-            if Grid^[RowMinus][ColumnMinus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowMinus][ColumnMinus] do
-                if NextCost < Cost then
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowMinus div BlockSize][ColumnMinus div BlockSize].Dirty := True;
-                  Direction := rdNorthWest;
-                end;
-              if ((Grid^[RowMinus][ColumnMinus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][ColumnMinus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowMinus][ColumnMinus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (LastRow >= RowPlus) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(Column * CellSize + OffsetX, RowPlus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowPlus][Column].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][Column]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowPlus][Column]);
-          1:
-            if Grid^[RowPlus][Column].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowPlus][Column] do
-                if NextCost < Cost then
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowPlus div BlockSize][Column div BlockSize].Dirty := True;
-                  Direction := rdSouth;
-                end;
-              if ((Grid^[RowPlus][Column].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowPlus][Column]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowPlus][Column], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (RowMinus >= 0) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(Column * CellSize + OffsetX, RowMinus * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[RowMinus][Column].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][Column]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[RowMinus][Column]);
-          1:
-            if Grid^[RowMinus][Column].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[RowMinus][Column] do
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[RowMinus div BlockSize][Column div BlockSize].Dirty := True;
-                  Direction := rdNorth;
-                end;
-              if ((Grid^[RowMinus][Column].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[RowMinus][Column]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[RowMinus][Column], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (LastColumn >= ColumnPlus) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnPlus * CellSize + OffsetX, Row * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[Row][ColumnPlus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[Row][ColumnPlus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[Row][ColumnPlus]);
-          1:
-            if Grid^[Row][ColumnPlus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[Row][ColumnPlus] do
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[Row div BlockSize][ColumnPlus div BlockSize].Dirty := True;
-                  Direction := rdEast;
-                end;
-              if ((Grid^[Row][ColumnPlus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[Row][ColumnPlus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[Row][ColumnPlus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      if (ColumnMinus >= 0) then
-        if TXCollisionInterface(FCollision).TestMaskWithWorld(ColumnMinus * CellSize + OffsetX, Row * CellSize + OffsetY) then
-        case SearchIndex of
-          2:
-            if ((Grid^[Row][ColumnMinus].Flags div 2) = 0) and
-               (FOpenLists[SearchIndex].IndexOf(@Grid^[Row][ColumnMinus]) = -1) then
-              FOpenLists[SearchIndex].Add(@Grid^[Row][ColumnMinus]);
-          1:
-            if Grid^[Row][ColumnMinus].Cost > Grid^[Row][Column].Cost then
-            begin
-              NextCost := Costs[SearchIndex] + 1;
-              with Grid^[Row][ColumnMinus] do
-                begin
-                  Cost := NextCost;
-                  DirtyGrid^[Row div BlockSize][ColumnMinus div BlockSize].Dirty := True;
-                  Direction := rdWest;
-                end;
-              if ((Grid^[Row][ColumnMinus].Flags mod 2) = 0) and
-                 (FOpenLists[SearchIndex].IndexOf(@Grid^[Row][ColumnMinus]) = -1) then
-                FOpenLists[SearchIndex].SortedInsert(@Grid^[Row][ColumnMinus], TargetRows[SearchIndex], TargetColumns[SearchIndex]);
-            end;
-        end;
-      Inc(Grid^[Row][Column].Flags, SearchIndex);
-      DirtyGrid^[Row div BlockSize][Column div BlockSize].Dirty := True;
-      FOpenLists[SearchIndex].Delete(FOpenLists[SearchIndex].IndexOf(@Grid^[Row][Column]));
-      Costs[SearchIndex] := Costs[SearchIndex] + 1;
-      SearchIndex := 3 - SearchIndex;
-    until (Grid^[TargetRows[1]][TargetColumns[1]].Cost = Costs[1]) or
-          (Costs[SearchIndex] > TXWorld(FWorld).MaxPathCost) or (FOpenLists[SearchIndex].Count = 0);
-    if Grid^[FEndPoint.Y div CellSize][FEndPoint.X div CellSize].Cost = Costs[1] then
-    begin
-      Inc(Costs[1]);
-      SetLength(FWorldPoints, Costs[1] + 3);
-      SetLength(FPoints, Costs[1] + 3);
-      FPoints[Costs[1] - 1].X := FEndPoint.X div CellSize;
-      FPoints[Costs[1] - 1].Y := FEndPoint.Y div CellSize;
-      PathIndex := Costs[1] - 1;
-      Row := Costs[1] - 1;
-      while PathIndex > 0 do
-      begin
-        if FPoints[Row].X - 1 >= 0 then
-          if Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X - 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y;
-            end;
-        if FPoints[Row].X + 1 < Columns then
-          if Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X + 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y;
-            end;
-        if FPoints[Row].Y - 1 >= 0 then
-          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X;
-              FPoints[Row - 1].Y := FPoints[Row].Y - 1;
-            end;
-        if FPoints[Row].Y + 1 < Rows then
-          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X;
-              FPoints[Row - 1].Y := FPoints[Row].Y + 1;
-            end;
-        if (FPoints[Row].X - 1 >= 0) and (FPoints[Row].Y - 1 >= 0) then
-          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X - 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y - 1;
-            end;
-        // The native +X/-Y bound reads the world-point array here.
-        if (FWorldPoints[Row].X + 1 < Columns) and (FPoints[Row].Y - 1 >= 0) then
-          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X + 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y - 1;
-            end;
-        if (FPoints[Row].X - 1 >= 0) and (FPoints[Row].Y + 1 < Rows) then
-          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X - 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y + 1;
-            end;
-        if (FPoints[Row].X + 1 < Columns) and (FPoints[Row].Y + 1 < Rows) then
-          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost < PathIndex then
-            if Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost >= 0 then
-            begin
-              PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost;
-              FPoints[Row - 1].X := FPoints[Row].X + 1;
-              FPoints[Row - 1].Y := FPoints[Row].Y + 1;
-            end;
-        Dec(Row);
-      end;
-      FirstPoint := Row;
-      for PathIndex := 0 to Costs[1] - FirstPoint do
-        FPoints[PathIndex] := FPoints[PathIndex + FirstPoint];
-      Dec(Costs[1], FirstPoint);
-      SmoothPath(Costs[1]);
-      for Row := Costs[1] - 1 downto 0 do
-      begin
-        FWorldPoints[Row].X := FPoints[Row].X * CellSize + OffsetX;
-        FWorldPoints[Row].Y := FPoints[Row].Y * CellSize + OffsetY;
-      end;
-      FCount := Costs[1];
-      TXWorld(FWorld).ResetPathCells;
-      Result := True;
+      CandidatePtr := PXAStarCell(FOpenLists[1].HeapPop(EndRow, EndColumn));
+      Candidate := CandidatePtr^;
+      CandidatePtr^.Flags := (CandidatePtr^.Flags and not FLAG_OPEN1) or FLAG_CLOSED1;
     end
     else
     begin
-      TXWorld(FWorld).ResetPathCells;
-      Result := False;
+      CandidatePtr := PXAStarCell(FOpenLists[2].List^[Head2]);
+      Inc(Head2);
+      Candidate := CandidatePtr^;
+      CandidatePtr^.Flags := (CandidatePtr^.Flags and not FLAG_OPEN2) or FLAG_CLOSED2;
     end;
+    Row := Candidate.X;
+    Column := Candidate.Y;
+    DirtyGrid^[Row div BlockSize][Column div BlockSize].Dirty := True;
+    RowPlus := Row + 1;
+    ColumnPlus := Column + 1;
+    RowMinus := Row - 1;
+    ColumnMinus := Column - 1;
+    Costs[SearchIndex] := Candidate.Cost;
+    if (LastRow >= RowPlus) and (LastColumn >= ColumnPlus) then
+      ProcessNeighbor(RowPlus, ColumnPlus, rdSouthEast);
+    if (RowMinus >= 0) and (LastColumn >= ColumnPlus) then
+      ProcessNeighbor(RowMinus, ColumnPlus, rdNorthEast);
+    if (LastRow >= RowPlus) and (ColumnMinus >= 0) then
+      ProcessNeighbor(RowPlus, ColumnMinus, rdSouthWest);
+    if (RowMinus >= 0) and (ColumnMinus >= 0) then
+      ProcessNeighbor(RowMinus, ColumnMinus, rdNorthWest);
+    if (LastRow >= RowPlus) then
+      ProcessNeighbor(RowPlus, Column, rdSouth);
+    if (RowMinus >= 0) then
+      ProcessNeighbor(RowMinus, Column, rdNorth);
+    if (LastColumn >= ColumnPlus) then
+      ProcessNeighbor(Row, ColumnPlus, rdEast);
+    if (ColumnMinus >= 0) then
+      ProcessNeighbor(Row, ColumnMinus, rdWest);
+    Costs[SearchIndex] := Costs[SearchIndex] + 1;
+    SearchIndex := 3 - SearchIndex;
+  until (Grid^[EndRow][EndColumn].Cost = Costs[1]) or
+        (Costs[SearchIndex] > WorldObj.MaxPathCost) or
+        ((SearchIndex = 1) and (FOpenLists[1].Count = 0)) or
+        ((SearchIndex = 2) and (Head2 >= FOpenLists[2].Count));
+
+  if Grid^[EndRow][EndColumn].Cost = Costs[1] then
+  begin
+    Inc(Costs[1]);
+    SetLength(FWorldPoints, Costs[1] + 3);
+    SetLength(FPoints, Costs[1] + 3);
+    FPoints[Costs[1] - 1].X := EndColumn;
+    FPoints[Costs[1] - 1].Y := EndRow;
+    PathIndex := Costs[1] - 1;
+    Row := Costs[1] - 1;
+    while (PathIndex > 0) and (Row > 0) do
+    begin
+      if FPoints[Row].X - 1 >= 0 then
+        if Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y][FPoints[Row].X - 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X - 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y;
+          end;
+      if FPoints[Row].X + 1 < Columns then
+        if Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y][FPoints[Row].X + 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X + 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y;
+          end;
+      if FPoints[Row].Y - 1 >= 0 then
+        if Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X;
+            FPoints[Row - 1].Y := FPoints[Row].Y - 1;
+          end;
+      if FPoints[Row].Y + 1 < Rows then
+        if Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X;
+            FPoints[Row - 1].Y := FPoints[Row].Y + 1;
+          end;
+      if (FPoints[Row].X - 1 >= 0) and (FPoints[Row].Y - 1 >= 0) then
+        if Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X - 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X - 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y - 1;
+          end;
+      if (FPoints[Row].X + 1 < Columns) and (FPoints[Row].Y - 1 >= 0) then
+        if Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y - 1][FPoints[Row].X + 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X + 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y - 1;
+          end;
+      if (FPoints[Row].X - 1 >= 0) and (FPoints[Row].Y + 1 < Rows) then
+        if Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X - 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X - 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y + 1;
+          end;
+      if (FPoints[Row].X + 1 < Columns) and (FPoints[Row].Y + 1 < Rows) then
+        if Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost < PathIndex then
+          if Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost >= 0 then
+          begin
+            PathIndex := Grid^[FPoints[Row].Y + 1][FPoints[Row].X + 1].Cost;
+            FPoints[Row - 1].X := FPoints[Row].X + 1;
+            FPoints[Row - 1].Y := FPoints[Row].Y + 1;
+          end;
+      Dec(Row);
+    end;
+    FirstPoint := Row;
+    for PathIndex := 0 to Costs[1] - FirstPoint do
+      FPoints[PathIndex] := FPoints[PathIndex + FirstPoint];
+    Dec(Costs[1], FirstPoint);
+    SmoothPath(Costs[1]);
+    for Row := Costs[1] - 1 downto 0 do
+    begin
+      FWorldPoints[Row].X := FPoints[Row].X * CellSize + OffsetX;
+      FWorldPoints[Row].Y := FPoints[Row].Y * CellSize + OffsetY;
+    end;
+    FCount := Costs[1];
+    WorldObj.ResetPathCells;
+    Result := True;
   end
-  else Result := False;
+  else
+  begin
+    WorldObj.ResetPathCells;
+    Result := False;
+  end;
 end;
 { @end $85DDF0 }
 
@@ -1550,6 +1552,7 @@ var
   gMTPathPool: TPathWorkerPool = nil;
   gMTPathConfig: TPathConfig;
   gMTPathConfigLoaded: Boolean = False;
+  gMTPathAllocatedCells: Integer = 0;
 
 function ResolveMTPathIniFileName(const IniFileName: string): string;
 var
@@ -1599,9 +1602,13 @@ begin
       gMTPathConfig := LoadPathfindConfigFromIni(IniPath);
       gMTPathConfigLoaded := True;
       gMTPathPool := TPathWorkerPool.CreateFromIni(IniPath, InitialGridCells);
+      gMTPathAllocatedCells := InitialGridCells;
     end
-    else if InitialGridCells > 0 then
+    else if InitialGridCells > gMTPathAllocatedCells then
+    begin
       gMTPathPool.PreallocateScratch(InitialGridCells);
+      gMTPathAllocatedCells := InitialGridCells;
+    end;
     Result := gMTPathPool;
   finally
     if gMTPathPoolLock <> nil then
@@ -1616,6 +1623,7 @@ begin
   try
     FreeAndNil(gMTPathPool);
     gMTPathConfigLoaded := False;
+    gMTPathAllocatedCells := 0;
   finally
     if gMTPathPoolLock <> nil then
       gMTPathPoolLock.Leave;
@@ -1625,8 +1633,9 @@ end;
 function BuildMTPathSnapshotFromWorld(WorldObj: TObject; Version: LongWord): TPathGridSnapshot;
 var
   WObj: TXWorld;
-  W, H, X, Y, Prio: Integer;
-  Mask, PrioByte: Byte;
+  W, H, X, Y, Prio, MaxY, MaxX, RowOffset: Integer;
+  PassPtr, PrioPtr: PByte;
+  Cell: TXCell;
 begin
   Result := nil;
   if (WorldObj = nil) or not (WorldObj is TXWorld) then
@@ -1638,29 +1647,44 @@ begin
     Exit;
 
   Result := TPathGridSnapshot.Create(W, H, WObj.CellSize, WObj.BlockSize);
-  for Y := 0 to H - 1 do
-    for X := 0 to W - 1 do
+  PassPtr := Result.PassMaskData;
+  PrioPtr := Result.PriorityData;
+  MaxY := High(WObj.Cells);
+  if MaxY >= H then MaxY := H - 1;
+  for Y := 0 to MaxY do
+  begin
+    RowOffset := Y * W;
+    MaxX := High(WObj.Cells[Y]);
+    if MaxX >= W then MaxX := W - 1;
+    PassPtr := Result.PassMaskData;
+    Inc(PassPtr, RowOffset);
+    PrioPtr := Result.PriorityData;
+    Inc(PrioPtr, RowOffset);
+    for X := 0 to MaxX do
     begin
-      if (Y <= High(WObj.Cells)) and (X <= High(WObj.Cells[Y])) and Assigned(WObj.Cells[Y, X]) then
-        Prio := WObj.Cells[Y, X].Priority
+      Cell := WObj.Cells[Y, X];
+      if Cell <> nil then
+        Prio := Cell.Priority
       else
         Prio := 0;
 
       if Prio < 0 then
-        PrioByte := 0
+        PrioPtr^ := 0
       else if Prio > 255 then
-        PrioByte := 255
+        PrioPtr^ := 255
       else
-        PrioByte := Byte(Prio);
+        PrioPtr^ := Byte(Prio);
 
       // Mirrors TXWorld.UpdatePathCells threshold (Priority > 1 -> obstacle)
       if Prio > 1 then
-        Mask := PATH_LAYER_NONE
+        PassPtr^ := PATH_LAYER_NONE
       else
-        Mask := PATH_LAYER_TERRAIN;
+        PassPtr^ := PATH_LAYER_TERRAIN;
 
-      Result.SetCell(X, Y, Mask, PrioByte, 0);
+      Inc(PrioPtr);
+      Inc(PassPtr);
     end;
+  end;
   Result.Seal(Version);
 end;
 
@@ -1696,9 +1720,12 @@ end;
 
 procedure TXPath.ApplyMTPathResult(const Res: TPathResult);
 var
-  I, CellSize, OffsetX, OffsetY: Integer;
+  I, Len, CellSize, OffsetX, OffsetY: Integer;
 begin
-  if (not Res.Found) or (Res.PathLength <= 0) then
+  Len := Res.PathLength;
+  if Len > Length(Res.Points) then
+    Len := Length(Res.Points);
+  if (not Res.Found) or (Len <= 0) then
   begin
     FCount := 0;
     Exit;
@@ -1710,16 +1737,16 @@ begin
   OffsetX := FStartPoint.X mod CellSize;
   OffsetY := FStartPoint.Y mod CellSize;
 
-  SetLength(FPoints, Res.PathLength);
-  SetLength(FWorldPoints, Res.PathLength);
-  for I := 0 to Res.PathLength - 1 do
+  SetLength(FPoints, Len);
+  SetLength(FWorldPoints, Len);
+  for I := 0 to Len - 1 do
   begin
     FPoints[I].X := Res.Points[I].X;
     FPoints[I].Y := Res.Points[I].Y;
     FWorldPoints[I].X := Res.Points[I].X * CellSize + OffsetX;
     FWorldPoints[I].Y := Res.Points[I].Y * CellSize + OffsetY;
   end;
-  FCount := Res.PathLength;
+  FCount := Len;
 end;
 {$ENDIF}
 

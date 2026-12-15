@@ -530,6 +530,7 @@ end;
 { @routine $7550F8 TXPattern_GetCollisionMaskValue }
 function TXPattern.GetCollisionMaskValue(Y, X: Integer): Integer;
 begin
+  Result := 0;
   if (Y > -FOwner.FWorld.Height div 2) and (Y < FOwner.FWorld.Height div 2) and
      (X > -FOwner.FWorld.Width div 2) and (X < FOwner.FWorld.Width div 2) then
     Result := FOwner.FWorld.Cells[Y + FOwner.FWorld.Height div 2, X + FOwner.FWorld.Width div 2].Priority;
@@ -1043,11 +1044,108 @@ var
   PatternWater: TXPatternWater;
   Decal: TXDecal;
   Water: TXWaterField;
+  CosA, SinA: Integer;
+  MidX, MidY, SmoothDist: Single;
+  NeedSeasonTranslate: Boolean;
+  SeasonMap: array[0..255] of SmallInt;
+  LoadStream: TStream;
+  LoadParser: TOSWParserEx;
+  LoadSection, LoadChild: TOSWParserStruct;
+  PatIdx: Integer;
+
+  function MapSeasonCorner(Index: Byte): Byte;
+  var
+    Mapped: SmallInt;
+    Tile: TXTileBlock;
+    SeasonalTile: TXTileSeason;
+    TexName: AnsiString;
+    MappedIndex: Integer;
+  begin
+    Mapped := SeasonMap[Index];
+    if Mapped >= 0 then
+    begin
+      Result := Byte(Mapped);
+      Exit;
+    end;
+    MappedIndex := Index;
+    TexName := '';
+    Tile := TXMap(FOwner.FMap).FSeasonSet.GetSeason(FNativeSeason).GetTileBlock(Index);
+    if Tile <> nil then
+    begin
+      SeasonalTile := TXTileSeasonLibrary(FOwner.FTileSeasonLibrary).GetTileSeasonByTexName(Tile.FTileBlockName);
+      if SeasonalTile <> nil then
+        TexName := SeasonalTile.GetTexNameBySeason(TXMap(FOwner.FMap).FSeasonSet.DefaultIndex);
+    end;
+    if TexName <> '' then
+    begin
+      MappedIndex := TXMap(FOwner.FMap).FSeasonSet.GetSeason(
+        TXMap(FOwner.FMap).FSeasonSet.DefaultIndex).FindTileBlock(TexName);
+      if MappedIndex < 0 then MappedIndex := Index;
+    end;
+    SeasonMap[Index] := SmallInt(MappedIndex);
+    Result := Byte(MappedIndex);
+  end;
+
 begin
   if not TerrainLoaded then LoadBin;
-  if not ObjectsLoaded then LoadObj;
-  if not DecalsLoaded then LoadDecals;
-  if not WatersLoaded then LoadWaters;
+  if (not ObjectsLoaded or not DecalsLoaded or not WatersLoaded) and
+     (FOwner <> nil) and
+     ((Ord(not ObjectsLoaded) + Ord(not DecalsLoaded) + Ord(not WatersLoaded)) > 1) and
+     FileStreamExists(FOwner.FFileName) then
+  begin
+    PatIdx := FOwner.FPatterns.IndexOf(Self);
+    if (PatIdx >= 0) and (PatIdx < FOwner.FPatterns.Count) then
+    begin
+      LoadStream := CreateFileStream(FOwner.FFileName, 0, False);
+      LoadParser := TOSWParserEx.Create;
+      try
+        LoadParser.LoadFromStream(LoadStream);
+        if PatIdx < LoadParser.GetCount then
+        begin
+          LoadSection := LoadParser.GetSection(PatIdx);
+          if not SameText(LoadSection.ReadAsString('Name', ''), FName) then
+            LoadSection := FOwner.GetPatternParserStructByPatternName(LoadParser, FName);
+        end
+        else LoadSection := FOwner.GetPatternParserStructByPatternName(LoadParser, FName);
+        if Assigned(LoadSection) then
+        begin
+          if not ObjectsLoaded then
+          begin
+            LoadChild := LoadSection.GetChild('Objects');
+            if Assigned(LoadChild) then
+              for I := 0 to LoadChild.GetCount - 1 do
+                Add.LoadFromStruct(LoadChild.GetChildByIndex(I));
+          end;
+          if not DecalsLoaded then
+          begin
+            LoadChild := LoadSection.GetChild('Decals');
+            if Assigned(LoadChild) then
+              for I := 0 to LoadChild.GetCount - 1 do
+                AddDecal.LoadFromStruct(LoadChild.GetChildByIndex(I));
+          end;
+          if not WatersLoaded then
+          begin
+            LoadChild := LoadSection.GetChild('Waters');
+            if Assigned(LoadChild) then
+              for I := 0 to LoadChild.GetCount - 1 do
+                AddWater.LoadFromStruct(LoadChild.GetChildByIndex(I));
+          end;
+        end;
+      finally
+        LoadParser.Free;
+        LoadStream.Free;
+      end;
+    end;
+    ObjectsLoaded := True;
+    DecalsLoaded := True;
+    WatersLoaded := True;
+  end
+  else
+  begin
+    if not ObjectsLoaded then LoadObj;
+    if not DecalsLoaded then LoadDecals;
+    if not WatersLoaded then LoadWaters;
+  end;
   if Abs(Angle - Round(Angle / (Pi / 2)) * (Pi / 2)) < XMath.Epsilon then
   begin
     SetAffineVector(OriginOffset, FOffsetX, 0, FOffsetZ);
@@ -1066,10 +1164,14 @@ begin
   MinY := Floor(OriginY - HalfHeight);
   MaxX := FWidth + MinX - 1;
   MaxY := FHeight + MinY - 1;
-  CenterX := Floor((MinX + MaxX) / 2) + 0.5;
-  ObjectOriginX := (MinX + MaxX) / 2 - CenterX;
-  CenterY := Floor((MinY + MaxY) / 2) + 0.5;
-  ObjectOriginY := (MinY + MaxY) / 2 - CenterY;
+  MidX := (MinX + MaxX) / 2;
+  MidY := (MinY + MaxY) / 2;
+  CosA := Round(Cos(Angle));
+  SinA := Round(Sin(Angle));
+  CenterX := Floor(MidX) + 0.5;
+  ObjectOriginX := MidX - CenterX;
+  CenterY := Floor(MidY) + 0.5;
+  ObjectOriginY := MidY - CenterY;
   SetVector(GridOffset, ObjectOriginX, 0, ObjectOriginY);
   RotateVectorAroundY(GridOffset, 2 * Pi - Angle);
   ObjectOriginX := GridOffset[0] + CenterX;
@@ -1081,10 +1183,10 @@ begin
     for Col := MinX to MaxX - 1 do
     begin
       SkipCell := FTileFlags[Row - MinY][Col - MinX];
-      TargetY := Round(Round(Cos(Angle)) * (Row - CenterY + 0.5) +
-        Round(Sin(Angle)) * (Col - CenterX + 0.5) + CenterY - 0.5);
-      TargetX := Round(Round(Cos(Angle)) * (Col - CenterX + 0.5) -
-        Round(Sin(Angle)) * (Row - CenterY + 0.5) + CenterX - 0.5);
+      TargetY := Round(CosA * (Row - CenterY + 0.5) +
+        SinA * (Col - CenterX + 0.5) + CenterY - 0.5);
+      TargetX := Round(CosA * (Col - CenterX + 0.5) -
+        SinA * (Row - CenterY + 0.5) + CenterX - 0.5);
       if FPatternMaskStand and SkipCell then SetPatternMaskValue(TargetY, TargetX, SkipCell);
       if FPatternMaskReverceStand and not SkipCell then SetPatternMaskValue(TargetY, TargetX, not SkipCell);
       Mask[Row - MinY][Col - MinX] := SkipCell;
@@ -1097,10 +1199,10 @@ begin
     for Row := MinY to MaxY do
       for Col := MinX to MaxX do
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA +
+          (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA -
+          (Row - MidY) * SinA + MidX);
         HeightValue := FHeights[Row - MinY][Col - MinX];
         if not FHeightFieldReplaceForWater then
           HeightValue := (HeightValue - FHeightFieldMin) * HeightScale + FHeightFieldMin
@@ -1115,25 +1217,40 @@ begin
               FTerrainScale + HeightValue + FHeightFieldOffset + GetHeightValue(TargetY, TargetX));
       end;
   if FTilesStand then
+  begin
+    NeedSeasonTranslate := FEnabled and (FNativeSeason <> TXMap(FOwner.FMap).FSeasonSet.DefaultIndex);
+    if NeedSeasonTranslate then
+      for I := 0 to 255 do SeasonMap[I] := -1;
     for Row := MinY to MaxY - 1 do
       for Col := MinX to MaxX - 1 do
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Round(Cos(Angle))) +
-          (Col - (MinX + MaxX) / 2) * Round(Round(Sin(Angle))) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Round(Cos(Angle))) -
-          (Row - (MinY + MaxY) / 2) * Round(Round(Sin(Angle))) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA +
+          (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA -
+          (Row - MidY) * SinA + MidX);
         Surface := FTileData[Row - MinY][Col - MinX];
         if not Mask[Row - MinY][Col - MinX] then
-          SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), True);
+        begin
+          Surface := TurnTileInf(Surface, Angle);
+          if NeedSeasonTranslate then
+          begin
+            Surface.Corners[0, 0] := MapSeasonCorner(Surface.Corners[0, 0]);
+            Surface.Corners[0, 1] := MapSeasonCorner(Surface.Corners[0, 1]);
+            Surface.Corners[1, 1] := MapSeasonCorner(Surface.Corners[1, 1]);
+            Surface.Corners[1, 0] := MapSeasonCorner(Surface.Corners[1, 0]);
+          end;
+          SetTileInfValue(TargetY, TargetX, Surface, False);
+        end;
       end;
+  end;
   if FCollisionStand then
     for Row := MinY to MaxY - 1 do
       for Col := MinX to MaxX - 1 do
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA +
+          (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA -
+          (Row - MidY) * SinA + MidX);
         Priorities := FVertexData[Row - MinY][Col - MinX];
         if not Mask[Row - MinY][Col - MinX] then
         begin
@@ -1153,10 +1270,10 @@ begin
     for Row := MinY to MaxY - 1 do
       for Col := MinX to MaxX - 1 do
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA +
+          (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA -
+          (Row - MidY) * SinA + MidX);
         Cliff := FCollisionData[Row - MinY][Col - MinX];
         if not Mask[Row - MinY][Col - MinX] then
           SetCliffInfValue(TargetY, TargetX, TurnCliffInf(Cliff, Angle));
@@ -1166,10 +1283,10 @@ begin
     for Row := MinY to MaxY do
       for Col := MinX to MaxX do
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA +
+          (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA -
+          (Row - MidY) * SinA + MidX);
         if not Mask[Row - MinY][Col - MinX] and
           ((Row = MinY) or (Row = MaxY) or (Col = MinX) or (Col = MaxX) or
            Mask[Row - MinY + 1][Col - MinX] or Mask[Row - MinY - 1][Col - MinX] or
@@ -1177,13 +1294,20 @@ begin
            Mask[Row - MinY + 1][Col - MinX + 1] or
            Mask[Row - MinY + 1][Col - MinX - 1] or Mask[Row - MinY - 1][Col - MinX - 1] or
            Mask[Row - MinY - 1][Col - MinX + 1]) then
-          for I := 0 to FHeightFieldSmoothFactor - 1 do
-            TerrainSmooth(Round((TargetX - OriginX) *
-              (FHeightFieldSmoothRadius - FHeightFieldSmoothOffset) /
-              Sqrt(Sqr(TargetX - OriginX) + Sqr(TargetY - OriginY)) + TargetX),
-              Round(((FHeightFieldSmoothRadius - FHeightFieldSmoothOffset) * 0.8) * (TargetY - OriginY) /
-              Sqrt(Sqr(TargetX - OriginX) + Sqr(TargetY - OriginY)) + TargetY),
-              FHeightFieldSmoothRadius, 0);
+        begin
+          SmoothDist := Sqrt(Sqr(TargetX - OriginX) + Sqr(TargetY - OriginY));
+          if SmoothDist > 1e-6 then
+            for I := 0 to FHeightFieldSmoothFactor - 1 do
+              TerrainSmooth(Round((TargetX - OriginX) *
+                (FHeightFieldSmoothRadius - FHeightFieldSmoothOffset) /
+                SmoothDist + TargetX),
+                Round(((FHeightFieldSmoothRadius - FHeightFieldSmoothOffset) * 0.8) * (TargetY - OriginY) /
+                SmoothDist + TargetY),
+                FHeightFieldSmoothRadius, 0)
+          else
+            for I := 0 to FHeightFieldSmoothFactor - 1 do
+              TerrainSmooth(TargetX, TargetY, FHeightFieldSmoothRadius, 0);
+        end;
       end;
   if HasCliffEdge then
   begin
@@ -1777,6 +1901,7 @@ begin
     Section := Node.AddChild('Waters');
     for I := 0 to FWaters.Count - 1 do
       GetWater(I).SaveToStruct(Section.AddChild('*'));
+    Result := True;
   end
   else Result := False;
 end;
@@ -1787,8 +1912,34 @@ var
   LegacyFormat: Boolean;
   Stream: TStream;
   FileName: AnsiString;
-  X, Y, FileSize: Integer;
+  X, Y, FileSize, Offset, RowBytes: Integer;
   Legacy: array[0..4] of Byte;
+  Buf: array of Byte;
+
+  procedure ReadBytes(var Dest; Count: Integer);
+  var
+    Avail: Integer;
+  begin
+    if Count <= 0 then Exit;
+    if Offset >= FileSize then
+    begin
+      FillChar(Dest, Count, 0);
+      Exit;
+    end;
+    Avail := FileSize - Offset;
+    if Avail >= Count then
+    begin
+      Move(Buf[Offset], Dest, Count);
+      Inc(Offset, Count);
+    end
+    else
+    begin
+      Move(Buf[Offset], Dest, Avail);
+      FillChar(PAnsiChar(@Dest)[Avail], Count - Avail, 0);
+      Offset := FileSize;
+    end;
+  end;
+
 begin
   if not TerrainLoaded then
   begin
@@ -1796,8 +1947,21 @@ begin
     if FileStreamExists(FileName) then
     begin
       Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
-      Stream.Read(FWidth, SizeOf(FWidth));
-      Stream.Read(FHeight, SizeOf(FHeight));
+      try
+        FileSize := Integer(Stream.Size);
+        if FileSize < SizeOf(FWidth) + SizeOf(FHeight) then
+        begin
+          TerrainLoaded := True;
+          Exit;
+        end;
+        SetLength(Buf, FileSize);
+        Stream.Read(Buf[0], FileSize);
+      finally
+        Stream.Free;
+      end;
+      Offset := 0;
+      ReadBytes(FWidth, SizeOf(FWidth));
+      ReadBytes(FHeight, SizeOf(FHeight));
       Dec(FWidth);
       Dec(FHeight);
       FTileFlags := nil;
@@ -1805,48 +1969,64 @@ begin
       FTileData := nil;
       FVertexData := nil;
       FCollisionData := nil;
+      if (FWidth < 0) or (FHeight < 0) then
+      begin
+        Inc(FWidth);
+        Inc(FHeight);
+        TerrainLoaded := True;
+        Exit;
+      end;
       SetLength(FTileFlags, FHeight, FWidth);
       SetLength(FHeights, FHeight + 1, FWidth + 1);
       SetLength(FTileData, FHeight, FWidth);
       SetLength(FVertexData, FHeight, FWidth);
       SetLength(FCollisionData, FHeight, FWidth);
-      for Y := 0 to FHeight - 1 do
-        for X := 0 to FWidth - 1 do
-          Stream.Read(FTileFlags[Y, X], SizeOf(FTileFlags[Y, X]));
+      if FWidth > 0 then
+      begin
+        RowBytes := FWidth * SizeOf(Boolean);
+        for Y := 0 to FHeight - 1 do
+          ReadBytes(FTileFlags[Y, 0], RowBytes);
+      end;
+      RowBytes := (FWidth + 1) * SizeOf(Single);
       for Y := 0 to FHeight do
-        for X := 0 to FWidth do
-          Stream.Read(FHeights[Y, X], SizeOf(FHeights[Y, X]));
-      FileSize := Stream.Size;
-      LegacyFormat := Stream.Position + SizeOf(TXTileInf) * FWidth * FHeight +
-         SizeOf(TVector4f) * FWidth * FHeight + SizeOf(TXCliffInf) * FWidth * FHeight > Stream.Size;
+        ReadBytes(FHeights[Y, 0], RowBytes);
+      LegacyFormat := Int64(Offset) + Int64(SizeOf(TXTileInf)) * FWidth * FHeight +
+         Int64(SizeOf(TVector4f)) * FWidth * FHeight + Int64(SizeOf(TXCliffInf)) * FWidth * FHeight > FileSize;
       if LegacyFormat then
       begin
         for Y := 0 to FHeight - 1 do
           for X := 0 to FWidth - 1 do
           begin
-            Stream.Read(Legacy, SizeOf(Legacy));
+            ReadBytes(Legacy[0], SizeOf(Legacy));
             Move(Legacy[0], FTileData[Y, X].Corners, 4);
             FTileData[Y, X].Variant := Legacy[4];
             FTileData[Y, X].Color := cNullTileInf.Color;
           end;
       end
-      else
-        for Y := 0 to FHeight - 1 do
-          for X := 0 to FWidth - 1 do
-            Stream.Read(FTileData[Y, X], SizeOf(FTileData[Y, X]));
-      for Y := 0 to FHeight - 1 do
-        for X := 0 to FWidth - 1 do
-          Stream.Read(FVertexData[Y, X], SizeOf(FVertexData[Y, X]));
-      if Stream.Position < FileSize then
+      else if FWidth > 0 then
       begin
+        RowBytes := FWidth * SizeOf(TXTileInf);
         for Y := 0 to FHeight - 1 do
-          for X := 0 to FWidth - 1 do
-            Stream.Read(FCollisionData[Y, X], SizeOf(FCollisionData[Y, X]));
+          ReadBytes(FTileData[Y, 0], RowBytes);
+      end;
+      if FWidth > 0 then
+      begin
+        RowBytes := FWidth * SizeOf(TXCollisionInf);
+        for Y := 0 to FHeight - 1 do
+          ReadBytes(FVertexData[Y, 0], RowBytes);
+      end;
+      if Offset < FileSize then
+      begin
+        if FWidth > 0 then
+        begin
+          RowBytes := FWidth * SizeOf(TXCliffInf);
+          for Y := 0 to FHeight - 1 do
+            ReadBytes(FCollisionData[Y, 0], RowBytes);
+        end;
         FHasCollision := True;
       end;
       Inc(FWidth);
       Inc(FHeight);
-      Stream.Free;
     end;
     TerrainLoaded := True;
   end;
@@ -2111,26 +2291,29 @@ begin
   begin
     Stream := CreateFileStream(FFileName, 0, False);
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromStream(Stream);
-    if Index < Parser.GetCount then
-    begin
-      Section := Parser.GetSection(Index);
-      if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
-        Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    end
-    else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    if Assigned(Section) then
-    begin
-      Node := Section.GetChild('Objects');
-      if Assigned(Node) then
+    try
+      Parser.LoadFromStream(Stream);
+      if Index < Parser.GetCount then
       begin
-        for I := 0 to Node.GetCount - 1 do
-          Pattern.Add.LoadFromStruct(Node.GetChildByIndex(I));
-        Result := True;
+        Section := Parser.GetSection(Index);
+        if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
+          Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      end
+      else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      if Assigned(Section) then
+      begin
+        Node := Section.GetChild('Objects');
+        if Assigned(Node) then
+        begin
+          for I := 0 to Node.GetCount - 1 do
+            Pattern.Add.LoadFromStruct(Node.GetChildByIndex(I));
+          Result := True;
+        end;
       end;
+    finally
+      Parser.Free;
+      Stream.Free;
     end;
-    Parser.Free;
-    Stream.Free;
   end;
 end;
 { @end $75D340 }
@@ -2149,26 +2332,29 @@ begin
   begin
     Stream := CreateFileStream(FFileName, 0, False);
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromStream(Stream);
-    if Index < Parser.GetCount then
-    begin
-      Section := Parser.GetSection(Index);
-      if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
-        Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    end
-    else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    if Assigned(Section) then
-    begin
-      Node := Section.GetChild('Decals');
-      if Assigned(Node) then
+    try
+      Parser.LoadFromStream(Stream);
+      if Index < Parser.GetCount then
       begin
-        for I := 0 to Node.GetCount - 1 do
-          Pattern.AddDecal.LoadFromStruct(Node.GetChildByIndex(I));
-        Result := True;
+        Section := Parser.GetSection(Index);
+        if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
+          Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      end
+      else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      if Assigned(Section) then
+      begin
+        Node := Section.GetChild('Decals');
+        if Assigned(Node) then
+        begin
+          for I := 0 to Node.GetCount - 1 do
+            Pattern.AddDecal.LoadFromStruct(Node.GetChildByIndex(I));
+          Result := True;
+        end;
       end;
+    finally
+      Parser.Free;
+      Stream.Free;
     end;
-    Parser.Free;
-    Stream.Free;
   end;
 end;
 { @end $75D4C0 }
@@ -2187,26 +2373,29 @@ begin
   begin
     Stream := CreateFileStream(FFileName, 0, False);
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromStream(Stream);
-    if Index < Parser.GetCount then
-    begin
-      Section := Parser.GetSection(Index);
-      if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
-        Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    end
-    else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-    if Assigned(Section) then
-    begin
-      Node := Section.GetChild('Waters');
-      if Assigned(Node) then
+    try
+      Parser.LoadFromStream(Stream);
+      if Index < Parser.GetCount then
       begin
-        for I := 0 to Node.GetCount - 1 do
-          Pattern.AddWater.LoadFromStruct(Node.GetChildByIndex(I));
-        Result := True;
+        Section := Parser.GetSection(Index);
+        if not SameText(Section.ReadAsString('Name', ''), Pattern.FName) then
+          Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      end
+      else Section := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+      if Assigned(Section) then
+      begin
+        Node := Section.GetChild('Waters');
+        if Assigned(Node) then
+        begin
+          for I := 0 to Node.GetCount - 1 do
+            Pattern.AddWater.LoadFromStruct(Node.GetChildByIndex(I));
+          Result := True;
+        end;
       end;
+    finally
+      Parser.Free;
+      Stream.Free;
     end;
-    Parser.Free;
-    Stream.Free;
   end;
 end;
 { @end $75D640 }
@@ -2233,79 +2422,64 @@ var
 begin
   Stream := nil;
   Parser := nil;
-  for I := 0 to FPatterns.Count - 1 do
-  begin
-    Pattern := TXPattern(FPatterns.List^[I]);
-    if Terrain and not Pattern.TerrainLoaded then Pattern.LoadBin;
-    if Contents and not Pattern.ObjectsLoaded then
+  try
+    for I := 0 to FPatterns.Count - 1 do
     begin
-      if Parser = nil then LoadStreamToParser;
-      if Assigned(Parser) then
+      Pattern := TXPattern(FPatterns.List^[I]);
+      if Terrain and not Pattern.TerrainLoaded then Pattern.LoadBin;
+      if Contents and (not Pattern.ObjectsLoaded or not Pattern.DecalsLoaded or not Pattern.WatersLoaded) then
       begin
-        if I < Parser.GetCount then
+        if Parser = nil then LoadStreamToParser;
+        Node := nil;
+        if Assigned(Parser) then
         begin
-          Node := Parser.GetSection(I);
-          if not SameText(Pattern.FName, Node.ReadAsString('Name', '')) then
-            Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        end
-        else Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        if Assigned(Node) then
+          if I < Parser.GetCount then
+          begin
+            Node := Parser.GetSection(I);
+            if not SameText(Pattern.FName, Node.ReadAsString('Name', '')) then
+              Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+          end
+          else Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
+        end;
+        if not Pattern.ObjectsLoaded then
         begin
-          Objects := Node.GetChild('Objects');
-          if Assigned(Objects) then
-            for J := 0 to Objects.GetCount - 1 do
-              Pattern.Add.LoadFromStruct(Objects.GetChildByIndex(J));
+          if Assigned(Node) then
+          begin
+            Objects := Node.GetChild('Objects');
+            if Assigned(Objects) then
+              for J := 0 to Objects.GetCount - 1 do
+                Pattern.Add.LoadFromStruct(Objects.GetChildByIndex(J));
+          end;
+          Pattern.ObjectsLoaded := True;
+        end;
+        if not Pattern.DecalsLoaded then
+        begin
+          if Assigned(Node) then
+          begin
+            Decals := Node.GetChild('Decals');
+            if Assigned(Decals) then
+              for J := 0 to Decals.GetCount - 1 do
+                Pattern.AddDecal.LoadFromStruct(Decals.GetChildByIndex(J));
+          end;
+          Pattern.DecalsLoaded := True;
+        end;
+        if not Pattern.WatersLoaded then
+        begin
+          if Assigned(Node) then
+          begin
+            Waters := Node.GetChild('Waters');
+            if Assigned(Waters) then
+              for J := 0 to Waters.GetCount - 1 do
+                Pattern.AddWater.LoadFromStruct(Waters.GetChildByIndex(J));
+          end;
+          Pattern.WatersLoaded := True;
         end;
       end;
-      Pattern.ObjectsLoaded := True;
     end;
-    if Contents and not Pattern.DecalsLoaded then
-    begin
-      if Parser = nil then LoadStreamToParser;
-      if Assigned(Parser) then
-      begin
-        if I < Parser.GetCount then
-        begin
-          Node := Parser.GetSection(I);
-          if not SameText(Pattern.FName, Node.ReadAsString('Name', '')) then
-            Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        end
-        else Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        if Assigned(Node) then
-        begin
-          Decals := Node.GetChild('Decals');
-          if Assigned(Decals) then
-            for J := 0 to Decals.GetCount - 1 do
-              Pattern.AddDecal.LoadFromStruct(Decals.GetChildByIndex(J));
-        end;
-      end;
-      Pattern.DecalsLoaded := True;
-    end;
-    if Contents and not Pattern.WatersLoaded then
-    begin
-      if Parser = nil then LoadStreamToParser;
-      if Assigned(Parser) then
-      begin
-        if I < Parser.GetCount then
-        begin
-          Node := Parser.GetSection(I);
-          if not SameText(Pattern.FName, Node.ReadAsString('Name', '')) then
-            Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        end
-        else Node := GetPatternParserStructByPatternName(Parser, Pattern.FName);
-        if Assigned(Node) then
-        begin
-          Waters := Node.GetChild('Waters');
-          if Assigned(Waters) then
-            for J := 0 to Waters.GetCount - 1 do
-              Pattern.AddWater.LoadFromStruct(Waters.GetChildByIndex(J));
-        end;
-      end;
-      Pattern.WatersLoaded := True;
-    end;
+  finally
+    Parser.Free;
+    Stream.Free;
   end;
-  Parser.Free;
-  Stream.Free;
 end;
 { @end $75D81C }
 

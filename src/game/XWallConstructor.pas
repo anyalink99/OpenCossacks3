@@ -660,6 +660,8 @@ begin
 
       if NewBlockPlaced or FillGap then
       begin
+        First := nil;
+        Last := nil;
         if AlignWallLength then Span := 0.5 * WallTemplate.FSize else Span := 0;
         for I := 0 to BlockCount - 1 do
         begin
@@ -690,7 +692,7 @@ begin
           Prior := GetCurrentMainWallBlock;
           Span := Span + WallTemplate.FSize;
         end;
-        CreateWallByWallBlocks(First, Last);
+        if (First <> nil) and (Last <> nil) then CreateWallByWallBlocks(First, Last);
       end;
     end;
   end;
@@ -1426,6 +1428,8 @@ var
   Across, Opposite: TAffineVector;
   Bounds: TAABB;
 begin
+  Result := nil;
+  if (FirstBlock = nil) or (LastBlock = nil) then Exit;
   Result := TXCastleWall.Create;
   BlockObject := GetGameObjectByWallBlock(FirstBlock);
   Bounds := BlockObject.AxisAlignedBoundingBox;

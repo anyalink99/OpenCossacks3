@@ -294,8 +294,7 @@ end;
 { @routine $53E4F0 TWideStrings_Add }
 function TWideStrings.Add(const Value: WideString): Integer;
 begin
-  AddObject(Value, nil);
-  { Both shipped builds discard the list index and leave Result unassigned. }
+  Result := AddObject(Value, nil);
 end;
 { @end $53E4F0 }
 
@@ -309,7 +308,7 @@ begin
   begin
     Item := FList[I];
     if Item <> nil then
-      if SameText(Value, Item^.Text) then
+      if WideSameText(Value, Item^.Text) then
       begin
         Result := I;
         Break;

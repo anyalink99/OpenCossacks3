@@ -349,6 +349,312 @@ implementation
 
 uses {$IFDEF FPC}GraphType,{$ENDIF} XProject, XMapGenerator, XWallConstructor, XPattern, XDecalSet, OSWApplicationFileIO;
 
+{$IFDEF FPC}
+type
+  TCastleHackBitmap = class(TBitmap);
+  TCastleHackSharedImage = class(TSharedImage);
+
+function CastlePrepareRawImageForWrite(Bmp: TBitmap): PRawImage; inline;
+begin
+  Result := TCastleHackBitmap(Bmp).GetRawImagePtr;
+  if (Result = nil) or (Result^.Data = nil) then Exit;
+  if Bmp.BitmapHandleAllocated or
+     (TCastleHackBitmap(Bmp).FSharedImage.SaveStream <> nil) or
+     (TCastleHackSharedImage(TCastleHackBitmap(Bmp).FSharedImage).RefCount > 1) then
+  begin
+    Bmp.BeginUpdate(False);
+    Bmp.EndUpdate(False);
+    Result := TCastleHackBitmap(Bmp).GetRawImagePtr;
+  end;
+end;
+
+function CastleGetPixel(Bmp: TBitmap; X, Y: Integer): TColor;
+var
+  RawImg: PRawImage;
+  Desc: PRawImageDescription;
+  LineY: Integer;
+  PixelPtr: PByte;
+  RIdx, GIdx, BIdx, GrayVal: Byte;
+begin
+  if Bmp = nil then
+  begin
+    Result := TColor(-1);
+    Exit;
+  end;
+  RawImg := TCastleHackBitmap(Bmp).GetRawImagePtr;
+  if (RawImg <> nil) and (RawImg^.Data <> nil) then
+  begin
+    Desc := @RawImg^.Description;
+    if (X >= 0) and (Y >= 0) and
+       (Cardinal(X) < Desc^.Width) and (Cardinal(Y) < Desc^.Height) then
+    begin
+      if Desc^.LineOrder = riloBottomToTop then
+        LineY := Integer(Desc^.Height) - 1 - Y
+      else
+        LineY := Y;
+      PixelPtr := RawImg^.Data;
+      Inc(PixelPtr, PtrUInt(LineY) * Desc^.BytesPerLine);
+      if (Desc^.PaletteColorCount = 0) and
+         (Desc^.RedPrec = 8) and (Desc^.GreenPrec = 8) and (Desc^.BluePrec = 8) then
+      begin
+        if Desc^.BitsPerPixel = 32 then
+        begin
+          if Desc^.ByteOrder = riboMSBFirst then
+          begin
+            RIdx := (Desc^.RedShift shr 3) xor 3;
+            GIdx := (Desc^.GreenShift shr 3) xor 3;
+            BIdx := (Desc^.BlueShift shr 3) xor 3;
+          end
+          else
+          begin
+            RIdx := Desc^.RedShift shr 3;
+            GIdx := Desc^.GreenShift shr 3;
+            BIdx := Desc^.BlueShift shr 3;
+          end;
+          Inc(PixelPtr, PtrUInt(X) * 4);
+          Result := TColor(
+            Integer(PByteArray(PixelPtr)^[RIdx]) or
+            (Integer(PByteArray(PixelPtr)^[GIdx]) shl 8) or
+            (Integer(PByteArray(PixelPtr)^[BIdx]) shl 16));
+          Exit;
+        end
+        else if Desc^.BitsPerPixel = 24 then
+        begin
+          if Desc^.ByteOrder = riboMSBFirst then
+          begin
+            RIdx := Byte(2 - (Desc^.RedShift shr 3));
+            GIdx := Byte(2 - (Desc^.GreenShift shr 3));
+            BIdx := Byte(2 - (Desc^.BlueShift shr 3));
+          end
+          else
+          begin
+            RIdx := Desc^.RedShift shr 3;
+            GIdx := Desc^.GreenShift shr 3;
+            BIdx := Desc^.BlueShift shr 3;
+          end;
+          Inc(PixelPtr, PtrUInt(X) * 3);
+          Result := TColor(
+            Integer(PByteArray(PixelPtr)^[RIdx]) or
+            (Integer(PByteArray(PixelPtr)^[GIdx]) shl 8) or
+            (Integer(PByteArray(PixelPtr)^[BIdx]) shl 16));
+          Exit;
+        end;
+      end
+      else if (Desc^.BitsPerPixel = 8) and (Desc^.PaletteColorCount = 0) and
+              (Desc^.Format = ricfGray) and (Desc^.RedPrec = 8) then
+      begin
+        Inc(PixelPtr, PtrUInt(X));
+        GrayVal := PixelPtr^;
+        Result := TColor(
+          Integer(GrayVal) or
+          (Integer(GrayVal) shl 8) or
+          (Integer(GrayVal) shl 16));
+        Exit;
+      end;
+    end;
+  end;
+  Result := Bmp.Canvas.Pixels[X, Y];
+end;
+
+procedure CastleFloodFill(Bmp: TBitmap; StartX, StartY: Integer; SurfaceColor, FillCol: TColor);
+var
+  RawImg: PRawImage;
+  Desc: PRawImageDescription;
+  SurfRGB, FillRGB: Cardinal;
+  SurfR, SurfG, SurfB, FillR, FillG, FillB: Byte;
+  RIdx, GIdx, BIdx, BytesPerPix: Byte;
+  WidthInt, HeightInt, Top, Cap, CX, CY, NX, NY: Integer;
+  BytesPerLine: PtrUInt;
+  BottomToTop: Boolean;
+  DataBase, PixelPtr: PByte;
+  StackX, StackY: array of Integer;
+
+  procedure PushPoint(PX, PY: Integer); inline;
+  begin
+    if Top >= Cap then
+    begin
+      if Cap = 0 then Cap := 256 else Cap := Cap * 2;
+      SetLength(StackX, Cap);
+      SetLength(StackY, Cap);
+    end;
+    StackX[Top] := PX;
+    StackY[Top] := PY;
+    Inc(Top);
+  end;
+
+  function GetPixelPtr(PX, PY: Integer): PByte; inline;
+  var
+    LY: Integer;
+  begin
+    if BottomToTop then
+      LY := HeightInt - 1 - PY
+    else
+      LY := PY;
+    Result := DataBase;
+    Inc(Result, PtrUInt(LY) * BytesPerLine + PtrUInt(PX) * BytesPerPix);
+  end;
+
+begin
+  if Bmp = nil then Exit;
+  SurfRGB := Cardinal(Graphics.ColorToRGB(SurfaceColor)) and $00FFFFFF;
+  FillRGB := Cardinal(Graphics.ColorToRGB(FillCol)) and $00FFFFFF;
+  if SurfRGB = FillRGB then Exit;
+
+  RawImg := CastlePrepareRawImageForWrite(Bmp);
+  if (RawImg <> nil) and (RawImg^.Data <> nil) then
+  begin
+    Desc := @RawImg^.Description;
+    if (StartX >= 0) and (StartY >= 0) and
+       (Cardinal(StartX) < Desc^.Width) and (Cardinal(StartY) < Desc^.Height) and
+       (Desc^.PaletteColorCount = 0) and
+       (Desc^.RedPrec = 8) and (Desc^.GreenPrec = 8) and (Desc^.BluePrec = 8) and
+       ((Desc^.BitsPerPixel = 24) or (Desc^.BitsPerPixel = 32)) then
+    begin
+      if Desc^.BitsPerPixel = 32 then
+      begin
+        BytesPerPix := 4;
+        if Desc^.ByteOrder = riboMSBFirst then
+        begin
+          RIdx := (Desc^.RedShift shr 3) xor 3;
+          GIdx := (Desc^.GreenShift shr 3) xor 3;
+          BIdx := (Desc^.BlueShift shr 3) xor 3;
+        end
+        else
+        begin
+          RIdx := Desc^.RedShift shr 3;
+          GIdx := Desc^.GreenShift shr 3;
+          BIdx := Desc^.BlueShift shr 3;
+        end;
+      end
+      else
+      begin
+        BytesPerPix := 3;
+        if Desc^.ByteOrder = riboMSBFirst then
+        begin
+          RIdx := Byte(2 - (Desc^.RedShift shr 3));
+          GIdx := Byte(2 - (Desc^.GreenShift shr 3));
+          BIdx := Byte(2 - (Desc^.BlueShift shr 3));
+        end
+        else
+        begin
+          RIdx := Desc^.RedShift shr 3;
+          GIdx := Desc^.GreenShift shr 3;
+          BIdx := Desc^.BlueShift shr 3;
+        end;
+      end;
+
+      SurfR := Byte(SurfRGB);
+      SurfG := Byte(SurfRGB shr 8);
+      SurfB := Byte(SurfRGB shr 16);
+      FillR := Byte(FillRGB);
+      FillG := Byte(FillRGB shr 8);
+      FillB := Byte(FillRGB shr 16);
+
+      WidthInt := Integer(Desc^.Width);
+      HeightInt := Integer(Desc^.Height);
+      BytesPerLine := Desc^.BytesPerLine;
+      BottomToTop := Desc^.LineOrder = riloBottomToTop;
+      DataBase := RawImg^.Data;
+
+      PixelPtr := GetPixelPtr(StartX, StartY);
+      if (PByteArray(PixelPtr)^[RIdx] <> SurfR) or
+         (PByteArray(PixelPtr)^[GIdx] <> SurfG) or
+         (PByteArray(PixelPtr)^[BIdx] <> SurfB) then
+        Exit;
+
+      PByteArray(PixelPtr)^[RIdx] := FillR;
+      PByteArray(PixelPtr)^[GIdx] := FillG;
+      PByteArray(PixelPtr)^[BIdx] := FillB;
+
+      Top := 0;
+      Cap := 0;
+      PushPoint(StartX, StartY);
+      while Top > 0 do
+      begin
+        Dec(Top);
+        CX := StackX[Top];
+        CY := StackY[Top];
+
+        NX := CX - 1;
+        if NX >= 0 then
+        begin
+          PixelPtr := GetPixelPtr(NX, CY);
+          if (PByteArray(PixelPtr)^[RIdx] = SurfR) and
+             (PByteArray(PixelPtr)^[GIdx] = SurfG) and
+             (PByteArray(PixelPtr)^[BIdx] = SurfB) then
+          begin
+            PByteArray(PixelPtr)^[RIdx] := FillR;
+            PByteArray(PixelPtr)^[GIdx] := FillG;
+            PByteArray(PixelPtr)^[BIdx] := FillB;
+            PushPoint(NX, CY);
+          end;
+        end;
+
+        NX := CX + 1;
+        if NX < WidthInt then
+        begin
+          PixelPtr := GetPixelPtr(NX, CY);
+          if (PByteArray(PixelPtr)^[RIdx] = SurfR) and
+             (PByteArray(PixelPtr)^[GIdx] = SurfG) and
+             (PByteArray(PixelPtr)^[BIdx] = SurfB) then
+          begin
+            PByteArray(PixelPtr)^[RIdx] := FillR;
+            PByteArray(PixelPtr)^[GIdx] := FillG;
+            PByteArray(PixelPtr)^[BIdx] := FillB;
+            PushPoint(NX, CY);
+          end;
+        end;
+
+        NY := CY - 1;
+        if NY >= 0 then
+        begin
+          PixelPtr := GetPixelPtr(CX, NY);
+          if (PByteArray(PixelPtr)^[RIdx] = SurfR) and
+             (PByteArray(PixelPtr)^[GIdx] = SurfG) and
+             (PByteArray(PixelPtr)^[BIdx] = SurfB) then
+          begin
+            PByteArray(PixelPtr)^[RIdx] := FillR;
+            PByteArray(PixelPtr)^[GIdx] := FillG;
+            PByteArray(PixelPtr)^[BIdx] := FillB;
+            PushPoint(CX, NY);
+          end;
+        end;
+
+        NY := CY + 1;
+        if NY < HeightInt then
+        begin
+          PixelPtr := GetPixelPtr(CX, NY);
+          if (PByteArray(PixelPtr)^[RIdx] = SurfR) and
+             (PByteArray(PixelPtr)^[GIdx] = SurfG) and
+             (PByteArray(PixelPtr)^[BIdx] = SurfB) then
+          begin
+            PByteArray(PixelPtr)^[RIdx] := FillR;
+            PByteArray(PixelPtr)^[GIdx] := FillG;
+            PByteArray(PixelPtr)^[BIdx] := FillB;
+            PushPoint(CX, NY);
+          end;
+        end;
+      end;
+      Exit;
+    end;
+  end;
+
+  Bmp.Canvas.Brush.Color := FillCol;
+  Bmp.Canvas.FloodFill(StartX, StartY, SurfaceColor, fsSurface);
+end;
+{$ELSE}
+function CastleGetPixel(Bmp: TBitmap; X, Y: Integer): TColor;
+begin
+  Result := Bmp.Canvas.Pixels[X, Y];
+end;
+
+procedure CastleFloodFill(Bmp: TBitmap; StartX, StartY: Integer; SurfaceColor, FillCol: TColor);
+begin
+  Bmp.Canvas.Brush.Color := FillCol;
+  Bmp.Canvas.FloodFill(StartX, StartY, SurfaceColor, fsSurface);
+end;
+{$ENDIF}
+
 { @routine $7292B4 TXVariationItem_Create }
 constructor TXVariationItem.Create(Collection: TCollection);
 begin
@@ -1802,7 +2108,7 @@ begin
   for X := 0 to Bitmap.Width - 1 do
     for Y := 0 to Bitmap.Height - 1 do
     begin
-      Color := Bitmap.Canvas.Pixels[X, Y];
+      Color := CastleGetPixel(Bitmap, X, Y);
       Blue := Color div 65536;
       Green := Color mod 65536 div 256;
       Red := Color mod 256;
@@ -1825,17 +2131,16 @@ begin
               Tower.Green := Green;
               Tower.Blue := Blue;
               for Right := X to Bitmap.Width - 1 do
-                if Bitmap.Canvas.Pixels[Right, Y] <> Color then Break;
+                if CastleGetPixel(Bitmap, Right, Y) <> Color then Break;
               for Bottom := Y to Bitmap.Height - 1 do
-                if Bitmap.Canvas.Pixels[X, Bottom] <> Color then Break;
+                if CastleGetPixel(Bitmap, X, Bottom) <> Color then Break;
               Tower.X := (X + Right) / 2 - (Bitmap.Width + 1) / 2;
               Tower.Z := (Y + Bottom) / 2 - (Bitmap.Height + 1) / 2;
               Tower.PixelX := (X + Right) div 2;
               Tower.PixelY := (Y + Bottom) div 2;
               Tower.Block := TXMainWallBlockItem(Block.Block);
               Tower.Variation := Variation.VariationItem;
-              Bitmap.Canvas.Brush.Color := FillColor;
-              Bitmap.Canvas.FloodFill(X, Y, Color, fsSurface);
+              CastleFloodFill(Bitmap, X, Y, Color, FillColor);
             end;
           end;
       with SelectedCastleType.ResolvedDonjonColorMap.DonjonColorList do
@@ -1844,28 +2149,26 @@ begin
           begin
             Donjon := Donjons.AddSchemeDonjon;
             for Right := X to Bitmap.Width - 1 do
-              if Bitmap.Canvas.Pixels[Right, Y] <> Color then Break;
+              if CastleGetPixel(Bitmap, Right, Y) <> Color then Break;
             for Bottom := Y to Bitmap.Height - 1 do
-              if Bitmap.Canvas.Pixels[X, Bottom] <> Color then Break;
+              if CastleGetPixel(Bitmap, X, Bottom) <> Color then Break;
             Donjon.X := (X + Right) / 2 - (Bitmap.Width + 1) / 2;
             Donjon.Z := (Y + Bottom) / 2 - (Bitmap.Height + 1) / 2;
             Donjon.PixelX := (X + Right) div 2;
             Donjon.PixelY := (Y + Bottom) div 2;
             Donjon.Patterns := GetDonjonColor(I).DonjonPatterns;
-            Bitmap.Canvas.Brush.Color := FillColor;
-            Bitmap.Canvas.FloodFill(X, Y, Color, fsSurface);
+            CastleFloodFill(Bitmap, X, Y, Color, FillColor);
           end;
       if (Red = RoadPointsColor.Red) and (Green = RoadPointsColor.Green) and
          (Blue = RoadPointsColor.Blue) then
       begin
         for Right := X to Bitmap.Width - 1 do
-          if Bitmap.Canvas.Pixels[Right, Y] <> Color then Break;
+          if CastleGetPixel(Bitmap, Right, Y) <> Color then Break;
         for Bottom := Y to Bitmap.Height - 1 do
-          if Bitmap.Canvas.Pixels[X, Bottom] <> Color then Break;
+          if CastleGetPixel(Bitmap, X, Bottom) <> Color then Break;
         RoadNode := Roads.AddDecalTrackNode;
         RoadNode.SetPosition(AffineVectorMake((X + Right) / 2, 0, (Y + Bottom) / 2));
-        Bitmap.Canvas.Brush.Color := FillColor;
-        Bitmap.Canvas.FloodFill(X, Y, Color, fsSurface);
+        CastleFloodFill(Bitmap, X, Y, Color, FillColor);
       end;
     end;
   for X := 0 to Towers.Count - 1 do
@@ -1995,7 +2298,7 @@ begin
       LastColor := -1;
       for Y := Y1 to Y2 do
       begin
-        Color := Bitmap.Canvas.Pixels[X, Y];
+        Color := CastleGetPixel(Bitmap, X, Y);
         if Color <> LastColor then
         begin
           Blue := Color div 65536;
@@ -2021,7 +2324,7 @@ begin
         ConnectionPixels := 0;
         for Y := Y1 to Y2 do
         begin
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          if CastleGetPixel(Bitmap, X, Y) = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end
@@ -2033,7 +2336,7 @@ begin
               ConnectionPixels := 1;
               Break;
             end;
-            if Color = Bitmap.Canvas.Pixels[X, Y] then WallPixels := WallPixels + 1;
+            if Color = CastleGetPixel(Bitmap, X, Y) then WallPixels := WallPixels + 1;
             ConnectionPixels := ConnectionPixels + 1;
           end;
         end;
@@ -2052,7 +2355,7 @@ begin
       Found := False;
       for X := X1 to X2 do
       begin
-        Color := Bitmap.Canvas.Pixels[X, Y];
+        Color := CastleGetPixel(Bitmap, X, Y);
         if Color <> LastColor then
         begin
           Blue := Color div 65536;
@@ -2077,7 +2380,7 @@ begin
         WallPixels := 0;
         for X := X1 to X2 do
         begin
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          if CastleGetPixel(Bitmap, X, Y) = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end
@@ -2089,7 +2392,7 @@ begin
               ConnectionPixels := 1;
               Break;
             end;
-            if Color = Bitmap.Canvas.Pixels[X, Y] then WallPixels := WallPixels + 1;
+            if Color = CastleGetPixel(Bitmap, X, Y) then WallPixels := WallPixels + 1;
             ConnectionPixels := ConnectionPixels + 1;
           end;
         end;
@@ -2113,7 +2416,7 @@ begin
       for X := X1 to X2 do
       begin
         Y := OSWGeometry.Floor((1 - X * LineX) / LineY);
-        Color := Bitmap.Canvas.Pixels[X, Y];
+        Color := CastleGetPixel(Bitmap, X, Y);
         if Color <> LastColor then
         begin
           Blue := Color div 65536;
@@ -2139,7 +2442,7 @@ begin
         for X := X1 to X2 do
         begin
           Y := OSWGeometry.Floor((1 - X * LineX) / LineY);
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          if CastleGetPixel(Bitmap, X, Y) = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end
@@ -2151,7 +2454,7 @@ begin
               ConnectionPixels := 1;
               Break;
             end;
-            if Color = Bitmap.Canvas.Pixels[X, Y] then WallPixels := WallPixels + 1;
+            if Color = CastleGetPixel(Bitmap, X, Y) then WallPixels := WallPixels + 1;
             ConnectionPixels := ConnectionPixels + 1;
           end;
         end;
@@ -2175,7 +2478,7 @@ begin
       for Y := Y1 to Y2 do
       begin
         X := OSWGeometry.Floor((1 - Y * LineY) / LineX);
-        Color := Bitmap.Canvas.Pixels[X, Y];
+        Color := CastleGetPixel(Bitmap, X, Y);
         if Color <> LastColor then
         begin
           Blue := Color div 65536;
@@ -2200,7 +2503,7 @@ begin
         for Y := Y1 to Y2 do
         begin
           X := OSWGeometry.Floor((1 - Y * LineY) / LineX);
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          if CastleGetPixel(Bitmap, X, Y) = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end
@@ -2212,7 +2515,7 @@ begin
               ConnectionPixels := 1;
               Break;
             end;
-            if Color = Bitmap.Canvas.Pixels[X, Y] then WallPixels := WallPixels + 1;
+            if Color = CastleGetPixel(Bitmap, X, Y) then WallPixels := WallPixels + 1;
             ConnectionPixels := ConnectionPixels + 1;
           end;
         end;
@@ -2244,6 +2547,7 @@ var
   X2, Red, Green, Blue: Integer;
   LineX, LineY: Single;
   Y1, X1, Y2, X, Y: Integer;
+  PixelColor: TColor;
 begin
   if (Bitmap.Width > 0) and (Bitmap.Height > 0) then
   begin
@@ -2267,10 +2571,11 @@ begin
       ConnectionPixels := 0;
       for Y := Y1 to Y2 do
       begin
-        Blue := Bitmap.Canvas.Pixels[X, Y] div 65536;
-        Green := Bitmap.Canvas.Pixels[X, Y] mod 65536 div 256;
-        Red := Bitmap.Canvas.Pixels[X, Y] mod 256;
-        if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+        PixelColor := CastleGetPixel(Bitmap, X, Y);
+        Blue := PixelColor div 65536;
+        Green := PixelColor mod 65536 div 256;
+        Red := PixelColor mod 256;
+        if PixelColor = FillColor then
         begin
           if WallPixels > 0 then CrossedFill := True;
         end
@@ -2299,10 +2604,11 @@ begin
       WallPixels := 0;
       for X := X1 to X2 do
       begin
-        Blue := Bitmap.Canvas.Pixels[X, Y] div 65536;
-        Green := Bitmap.Canvas.Pixels[X, Y] mod 65536 div 256;
-        Red := Bitmap.Canvas.Pixels[X, Y] mod 256;
-        if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+        PixelColor := CastleGetPixel(Bitmap, X, Y);
+        Blue := PixelColor div 65536;
+        Green := PixelColor mod 65536 div 256;
+        Red := PixelColor mod 256;
+        if PixelColor = FillColor then
         begin
           if WallPixels > 0 then CrossedFill := True;
         end
@@ -2338,10 +2644,11 @@ begin
         for X := X1 to X2 do
         begin
           Y := OSWGeometry.Floor((1 - X * LineX) / LineY);
-          Blue := Bitmap.Canvas.Pixels[X, Y] div 65536;
-          Green := Bitmap.Canvas.Pixels[X, Y] mod 65536 div 256;
-          Red := Bitmap.Canvas.Pixels[X, Y] mod 256;
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          PixelColor := CastleGetPixel(Bitmap, X, Y);
+          Blue := PixelColor div 65536;
+          Green := PixelColor mod 65536 div 256;
+          Red := PixelColor mod 256;
+          if PixelColor = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end
@@ -2375,10 +2682,11 @@ begin
         for Y := Y1 to Y2 do
         begin
           X := OSWGeometry.Floor((1 - Y * LineY) / LineX);
-          Blue := Bitmap.Canvas.Pixels[X, Y] div 65536;
-          Green := Bitmap.Canvas.Pixels[X, Y] mod 65536 div 256;
-          Red := Bitmap.Canvas.Pixels[X, Y] mod 256;
-          if Bitmap.Canvas.Pixels[X, Y] = FillColor then
+          PixelColor := CastleGetPixel(Bitmap, X, Y);
+          Blue := PixelColor div 65536;
+          Green := PixelColor mod 65536 div 256;
+          Red := PixelColor mod 256;
+          if PixelColor = FillColor then
           begin
             if WallPixels > 0 then CrossedFill := True;
           end

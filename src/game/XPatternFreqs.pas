@@ -102,9 +102,14 @@ end;
 
 function TXPatternFreqs.GetRandomPatternFreq: TXPatternFreq;
 var
-  I: Integer;
+  I, SelectedIdx: Integer;
   Selected, Total: Single;
 begin
+  if Count = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
   Total := 0;
   for I := 0 to Count - 1 do Total := Total + GetPatternFreq(I).Frequency;
   if Total = 0 then
@@ -114,12 +119,17 @@ begin
   end;
   Selected := Random * Total;
   Total := 0;
+  SelectedIdx := Count - 1;
   for I := 0 to Count - 1 do
   begin
     Total := Total + GetPatternFreq(I).Frequency;
-    if Total > Selected then Break;
+    if Total > Selected then
+    begin
+      SelectedIdx := I;
+      Break;
+    end;
   end;
-  Result := GetPatternFreq(I);
+  Result := GetPatternFreq(SelectedIdx);
 end;
 
 

@@ -379,14 +379,14 @@ end;
 { @routine $779234 TXTerrainBorders_DestroyFBO }
 procedure TXTerrainBorders.DestroyFBO;
 begin
-  Framebuffers[bdNorthWest].Destroy;
-  Framebuffers[bdNorth].Destroy;
-  Framebuffers[bdNorthEast].Destroy;
-  Framebuffers[bdWest].Destroy;
-  Framebuffers[bdEast].Destroy;
-  Framebuffers[bdSouthWest].Destroy;
-  Framebuffers[bdSouth].Destroy;
-  Framebuffers[bdSouthEast].Destroy;
+  Framebuffers[bdNorthWest].Free;
+  Framebuffers[bdNorth].Free;
+  Framebuffers[bdNorthEast].Free;
+  Framebuffers[bdWest].Free;
+  Framebuffers[bdEast].Free;
+  Framebuffers[bdSouthWest].Free;
+  Framebuffers[bdSouth].Free;
+  Framebuffers[bdSouthEast].Free;
 end;
 { @end $779234 }
 
@@ -870,6 +870,7 @@ begin
   if (Terrain.TerrainSet <> nil) and (Terrain.TerrainSet.GetDefaultTileBlock <> nil) then
     MaterialIndex := Terrain.TerrainSet.GetDefaultTileBlock.FLibMatIndex;
   if (Terrain.FHeightField.MaterialLibrary <> nil) and
+    (MaterialIndex >= 0) and
     (MaterialIndex < Terrain.FHeightField.MaterialLibrary.Materials.Count) then
     TerrainMaterial := Terrain.FHeightField.MaterialLibrary.Materials.GetItems(MaterialIndex).Material;
   if TerrainMaterial <> nil then
@@ -1095,13 +1096,16 @@ var
   BlendSource: TBlendFunction;
   BlendDestination: TDstBlendFunction;
   Depth: TComparisonFunction;
-  ColorMaterial, Lighting, Fog, TextureEnabled: Boolean;
-  Y, X, Layer: Integer;
+  ColorMaterial, Lighting, Fog, TextureEnabled, TexMatIdentity: Boolean;
+  Y, X, Layer, ActiveMatIndex, MatIndex: Integer;
   U, V, StepX, StepY: Single;
   Faces: TMultMaterialLayerArray;
   Count: Byte;
   Color: TVector4f;
+  SeasonMat: TMatrix;
+  MatLib: TOSWLibMaterials;
 begin
+  if (Grid = nil) or (Grid.Width <= 0) or (Grid.Height <= 0) then Exit;
   PrepareMaterial(Material);
   if not Material.GetTexture.IsHandleAllocated then Material.GetTexture.GetHandle;
   if not GL_EXT_framebuffer_object then Exit;
@@ -1128,6 +1132,13 @@ begin
   RCI.States.SetDepthFunc(cfLEqual);
   StepX := BorderTextureSize / Grid.Width;
   StepY := BorderTextureSize / Grid.Height;
+  TexMatIdentity := Terrain.FHeightField.GetSeasonSet.TextureMatrixIdentity;
+  if not TexMatIdentity then
+    SeasonMat := Terrain.FHeightField.GetSeasonSet.TextureMatrix
+  else
+    SeasonMat := IdentityHmgMatrix;
+  MatLib := Terrain.FHeightField.MaterialLibrary.Materials;
+  ActiveMatIndex := -1;
   for X := 0 to Grid.Height - 1 do
   begin
     V := TextureOrigin + X * StepY;
@@ -1137,14 +1148,26 @@ begin
       MultMaterial2Field(Grid, Y - Grid.Width div 2, X - Grid.Height div 2, Faces, Count);
       for Layer := 0 to Count - 1 do
       begin
-        if Terrain.FHeightField.GetSeasonSet.TextureMatrixIdentity then
-          Terrain.FHeightField.MaterialLibrary.Materials.GetItems(Faces[Layer].MaterialIndex).Apply(RCI)
-        else
-          Terrain.FHeightField.MaterialLibrary.Materials.GetItems(Faces[Layer].MaterialIndex).ApplyCustTexMatrix(
-            RCI, Terrain.FHeightField.GetSeasonSet.TextureMatrix);
-        RCI.States.Disable(stLighting);
-        RCI.States.Disable(stFog);
-        glBegin(7);
+        MatIndex := Faces[Layer].MaterialIndex;
+        if MatIndex <> ActiveMatIndex then
+        begin
+          if ActiveMatIndex >= 0 then
+          begin
+            glEnd;
+            if TexMatIdentity then
+              MatLib.GetItems(ActiveMatIndex).UnApply(RCI)
+            else
+              MatLib.GetItems(ActiveMatIndex).UnApplyCustTexMatrix(RCI);
+          end;
+          ActiveMatIndex := MatIndex;
+          if TexMatIdentity then
+            MatLib.GetItems(ActiveMatIndex).Apply(RCI)
+          else
+            MatLib.GetItems(ActiveMatIndex).ApplyCustTexMatrix(RCI, SeasonMat);
+          RCI.States.Disable(stLighting);
+          RCI.States.Disable(stFog);
+          glBegin(7);
+        end;
         glMultiTexCoord2fARB($84C0, Faces[Layer].TextureCoords[3].S, Faces[Layer].TextureCoords[3].T);
         glMultiTexCoord2fARB($84C1, Faces[Layer].SecondTextureCoords[0].S, Faces[Layer].SecondTextureCoords[0].T);
         glVertex2f(U, V);
@@ -1157,13 +1180,16 @@ begin
         glMultiTexCoord2fARB($84C0, Faces[Layer].TextureCoords[0].S, Faces[Layer].TextureCoords[0].T);
         glMultiTexCoord2fARB($84C1, Faces[Layer].SecondTextureCoords[3].S, Faces[Layer].SecondTextureCoords[3].T);
         glVertex2f(U, V + StepY);
-        glEnd;
-        if Terrain.FHeightField.GetSeasonSet.TextureMatrixIdentity then
-          Terrain.FHeightField.MaterialLibrary.Materials.GetItems(Faces[Layer].MaterialIndex).UnApply(RCI)
-        else
-          Terrain.FHeightField.MaterialLibrary.Materials.GetItems(Faces[Layer].MaterialIndex).UnApplyCustTexMatrix(RCI);
       end;
     end;
+  end;
+  if ActiveMatIndex >= 0 then
+  begin
+    glEnd;
+    if TexMatIdentity then
+      MatLib.GetItems(ActiveMatIndex).UnApply(RCI)
+    else
+      MatLib.GetItems(ActiveMatIndex).UnApplyCustTexMatrix(RCI);
   end;
   RCI.States.ResetGLMaterialColors;
   if UseColor <> hfcmNone then
@@ -1225,7 +1251,7 @@ begin
   glPopMatrix;
   glMatrixMode($1700);
   glPopMatrix;
-  if Material.GetTexture.IsMipMapped then
+  if Material.GetTexture.IsMipMapped and Assigned(glGenerateMipmapEXT) then
   begin
     Material.GetTexture.Apply(RCI);
     glGenerateMipmapEXT(Material.GetTexture.Image.NativeTextureTarget);
@@ -1332,50 +1358,58 @@ begin
 
   if tdlcTiles in Dirty[bdNorthWest] then
   begin
-    if Fields[bdNorthWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorthWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorthWest], Fields[bdNorthWest].Material, Framebuffers[bdNorthWest]);
+    if Fields[bdNorthWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorthWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdNorth] then
   begin
-    if Fields[bdNorth].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorth], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorth], Fields[bdNorth].Material, Framebuffers[bdNorth]);
+    if Fields[bdNorth].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorth], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdNorthEast] then
   begin
-    if Fields[bdNorthEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorthEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorthEast], Fields[bdNorthEast].Material, Framebuffers[bdNorthEast]);
+    if Fields[bdNorthEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorthEast], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdWest] then
   begin
-    if Fields[bdWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdWest], Fields[bdWest].Material, Framebuffers[bdWest]);
+    if Fields[bdWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdEast] then
   begin
-    if Fields[bdEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdEast], Fields[bdEast].Material, Framebuffers[bdEast]);
+    if Fields[bdEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdEast], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouthWest] then
   begin
-    if Fields[bdSouthWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouthWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouthWest], Fields[bdSouthWest].Material, Framebuffers[bdSouthWest]);
+    if Fields[bdSouthWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouthWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouth] then
   begin
-    if Fields[bdSouth].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouth], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouth], Fields[bdSouth].Material, Framebuffers[bdSouth]);
+    if Fields[bdSouth].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouth], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouthEast] then
   begin
-    if Fields[bdSouthEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouthEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouthEast], Fields[bdSouthEast].Material, Framebuffers[bdSouthEast]);
+    if Fields[bdSouthEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouthEast], tdlcTiles);
   end;
 
   if Terrain.FHeightField.ShadowMap.LightShader.Enabled and Terrain.FHeightField.ShadowMap.LightShader.GetGLSLSupport then
@@ -2045,50 +2079,58 @@ begin
 
   if tdlcTiles in Dirty[bdNorthWest] then
   begin
-    if Fields[bdNorthWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorthWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorthWest], Fields[bdNorthWest].Material, Framebuffers[bdNorthWest]);
+    if Fields[bdNorthWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorthWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdNorth] then
   begin
-    if Fields[bdNorth].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorth], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorth], Fields[bdNorth].Material, Framebuffers[bdNorth]);
+    if Fields[bdNorth].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorth], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdNorthEast] then
   begin
-    if Fields[bdNorthEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdNorthEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdNorthEast], Fields[bdNorthEast].Material, Framebuffers[bdNorthEast]);
+    if Fields[bdNorthEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdNorthEast], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdWest] then
   begin
-    if Fields[bdWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdWest], Fields[bdWest].Material, Framebuffers[bdWest]);
+    if Fields[bdWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdEast] then
   begin
-    if Fields[bdEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdEast], Fields[bdEast].Material, Framebuffers[bdEast]);
+    if Fields[bdEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdEast], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouthWest] then
   begin
-    if Fields[bdSouthWest].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouthWest], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouthWest], Fields[bdSouthWest].Material, Framebuffers[bdSouthWest]);
+    if Fields[bdSouthWest].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouthWest], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouth] then
   begin
-    if Fields[bdSouth].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouth], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouth], Fields[bdSouth].Material, Framebuffers[bdSouth]);
+    if Fields[bdSouth].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouth], tdlcTiles);
   end;
 
   if tdlcTiles in Dirty[bdSouthEast] then
   begin
-    if Fields[bdSouthEast].Material.GetTexture.IsHandleAllocated then Exclude(Dirty[bdSouthEast], tdlcTiles);
     RenderTilesToTexture(RCI, Grids[bdSouthEast], Fields[bdSouthEast].Material, Framebuffers[bdSouthEast]);
+    if Fields[bdSouthEast].Material.GetTexture.IsHandleAllocated or (not GL_EXT_framebuffer_object) then
+      Exclude(Dirty[bdSouthEast], tdlcTiles);
   end;
 
   vBordersTriangleCount := 0;
@@ -2822,7 +2864,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2844,7 +2886,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2866,7 +2908,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2888,7 +2930,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2910,7 +2952,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2932,7 +2974,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2954,7 +2996,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2976,7 +3018,7 @@ begin
       Format := OpenGLTextureFormat;
       glTexImage2D(Target, 0, Format, BorderTextureSize, BorderTextureSize, 0, $1907, $1401, nil);
       if not GL_EXT_framebuffer_object then Exit;
-      if IsMipMapped then glGenerateMipmapEXT(Target);
+      if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
       FBO.Initialize(Target, GetHandle, BorderTextureSize, BorderTextureSize, FBO.DepthBuffer, False);
     end;
@@ -2995,7 +3037,10 @@ end;
 { @routine $7891F8 TXTerrainBorders_GetTriangleCount }
 function TXTerrainBorders.GetTriangleCount(Grid: TXTerrainDataLite): Integer;
 begin
-  Result := OSWGeometry.Round((4 * Grid.Width * Grid.Height) / (SamplingStep * SamplingStep));
+  if (Grid = nil) or (SamplingStep <= 0) then
+    Result := 0
+  else
+    Result := OSWGeometry.Round((4 * Grid.Width * Grid.Height) / (SamplingStep * SamplingStep));
 end;
 { @end $7891F8 }
 

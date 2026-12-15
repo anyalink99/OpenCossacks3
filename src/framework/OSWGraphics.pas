@@ -204,20 +204,25 @@ end;
 procedure BGR24ToRGBA32(Source, Destination: Pointer; PixelCount: Integer);
 {$IFDEF CPUX86_64}
 var
-  Src, Dst: PByte;
+  Src: PByte;
+  Dst: PCardinal;
+  V: Cardinal;
 begin
+  if PixelCount <= 0 then Exit;
   Src := PByte(Source);
-  Dst := PByte(Destination);
-  while PixelCount > 0 do
+  Dst := PCardinal(Destination);
+  while PixelCount > 1 do
   begin
-    PByteArray(Dst)^[0] := PByteArray(Src)^[2];
-    PByteArray(Dst)^[1] := PByteArray(Src)^[1];
-    PByteArray(Dst)^[2] := PByteArray(Src)^[0];
-    PByteArray(Dst)^[3] := $FF;
+    V := PCardinal(Src)^;
+    Dst^ := SwapEndian(Cardinal((V shl 8) or $FF));
     Inc(Src, 3);
-    Inc(Dst, 4);
+    Inc(Dst);
     Dec(PixelCount);
   end;
+  Dst^ := Cardinal(PByteArray(Src)^[2]) or
+          (Cardinal(PByteArray(Src)^[1]) shl 8) or
+          (Cardinal(PByteArray(Src)^[0]) shl 16) or
+          $FF000000;
 end;
 {$ELSE}
 asm
@@ -256,20 +261,23 @@ end;
 procedure RGB24ToRGBA32(Source, Destination: Pointer; PixelCount: Integer);
 {$IFDEF CPUX86_64}
 var
-  Src, Dst: PByte;
+  Src: PByte;
+  Dst: PCardinal;
 begin
+  if PixelCount <= 0 then Exit;
   Src := PByte(Source);
-  Dst := PByte(Destination);
-  while PixelCount > 0 do
+  Dst := PCardinal(Destination);
+  while PixelCount > 1 do
   begin
-    PByteArray(Dst)^[0] := PByteArray(Src)^[0];
-    PByteArray(Dst)^[1] := PByteArray(Src)^[1];
-    PByteArray(Dst)^[2] := PByteArray(Src)^[2];
-    PByteArray(Dst)^[3] := $FF;
+    Dst^ := PCardinal(Src)^ or $FF000000;
     Inc(Src, 3);
-    Inc(Dst, 4);
+    Inc(Dst);
     Dec(PixelCount);
   end;
+  Dst^ := Cardinal(PByteArray(Src)^[0]) or
+          (Cardinal(PByteArray(Src)^[1]) shl 8) or
+          (Cardinal(PByteArray(Src)^[2]) shl 16) or
+          $FF000000;
 end;
 {$ELSE}
 asm
@@ -302,24 +310,32 @@ end;
 procedure BGRA32ToRGBA32(Source, Destination: Pointer; PixelCount: Integer);
 {$IFDEF CPUX86_64}
 var
-  Src, Dst: PByte;
-  B, G, R, A: Byte;
+  Src64, Dst64: PQWord;
+  Src32, Dst32: PCardinal;
+  Q: QWord;
+  V: Cardinal;
+  Pairs: Integer;
 begin
-  Src := PByte(Source);
-  Dst := PByte(Destination);
-  while PixelCount > 0 do
+  if PixelCount <= 0 then Exit;
+  Src64 := PQWord(Source);
+  Dst64 := PQWord(Destination);
+  Pairs := PixelCount shr 1;
+  while Pairs > 0 do
   begin
-    B := PByteArray(Src)^[0];
-    G := PByteArray(Src)^[1];
-    R := PByteArray(Src)^[2];
-    A := PByteArray(Src)^[3];
-    PByteArray(Dst)^[0] := R;
-    PByteArray(Dst)^[1] := G;
-    PByteArray(Dst)^[2] := B;
-    PByteArray(Dst)^[3] := A;
-    Inc(Src, 4);
-    Inc(Dst, 4);
-    Dec(PixelCount);
+    Q := Src64^;
+    Dst64^ := (Q and QWord($FF00FF00FF00FF00)) or
+              ((Q and QWord($00FF000000FF0000)) shr 16) or
+              ((Q and QWord($000000FF000000FF)) shl 16);
+    Inc(Src64);
+    Inc(Dst64);
+    Dec(Pairs);
+  end;
+  if (PixelCount and 1) <> 0 then
+  begin
+    Src32 := PCardinal(Src64);
+    Dst32 := PCardinal(Dst64);
+    V := Src32^;
+    Dst32^ := (V and $FF00FF00) or ((V and $00FF0000) shr 16) or ((V and $000000FF) shl 16);
   end;
 end;
 {$ELSE}
@@ -399,7 +415,8 @@ begin
       Self.FWidth := FWidth;
       Self.FHeight := FHeight;
       ReallocMem(Self.FData, Self.FDataSize);
-      Move(FData^, Self.FData^, Self.FDataSize);
+      if Self.FDataSize > 0 then
+        Move(FData^, Self.FData^, Self.FDataSize);
     end;
   end
   else if Source is TGraphic then
@@ -424,7 +441,7 @@ begin
         end
         else
         begin
-          Bitmap.Width := (GraphicSource.Width and $FFFC) + 4;
+          Bitmap.Width := (GraphicSource.Width and (not 3)) + 4;
           Bitmap.Canvas.StretchDraw(Classes.Rect(0, 0, Bitmap.Width, Bitmap.Height), GraphicSource);
         end;
         AssignFrom24BitsBitmap(Bitmap);
@@ -438,6 +455,42 @@ begin
 end;
 { @end $4C2284 }
 
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure BGRX32ToRGBA32(Source, Destination: Pointer; PixelCount: Integer);
+var
+  Src, Dst: PCardinal;
+  V: Cardinal;
+begin
+  Src := PCardinal(Source);
+  Dst := PCardinal(Destination);
+  while PixelCount > 0 do
+  begin
+    V := Src^;
+    Dst^ := (V and $0000FF00) or ((V and $00FF0000) shr 16) or ((V and $000000FF) shl 16) or $FF000000;
+    Inc(Src);
+    Inc(Dst);
+    Dec(PixelCount);
+  end;
+end;
+
+procedure RGBX32ToRGBA32(Source, Destination: Pointer; PixelCount: Integer);
+var
+  Src, Dst: PCardinal;
+begin
+  Src := PCardinal(Source);
+  Dst := PCardinal(Destination);
+  while PixelCount > 0 do
+  begin
+    Dst^ := Src^ or $FF000000;
+    Inc(Src);
+    Inc(Dst);
+    Dec(PixelCount);
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $4C2458 TOSWBitmap32_AssignFrom24BitsBitmap }
 procedure TOSWBitmap32.AssignFrom24BitsBitmap(Bitmap: TBitmap);
 var
@@ -448,7 +501,11 @@ var
   Image: TLazIntfImage;
 {$ELSE}
   Source, Destination: PChar;
-  I, SourceStride, DestinationOffset: Integer;
+  I: Integer;
+  SourceStride, DestinationOffset: {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
+{$IFDEF FPC}
+  Is32Bpp: Boolean;
+{$ENDIF}
 {$ENDIF}
 begin
   FWidth := Bitmap.Width;
@@ -483,13 +540,23 @@ begin
     Image.Free;
   end;
 {$ELSE}
-  if FHeight > 0 then
+  if (FWidth > 0) and (FHeight > 0) then
   begin
-    DestinationOffset := (FWidth * 4) * (FHeight - 1);
+{$IFDEF FPC}
+    Is32Bpp := Bitmap.RawImage.Description.BitsPerPixel = 32;
+{$ENDIF}
+    DestinationOffset := {$IFDEF CPUX86_64}PtrInt(FWidth){$ELSE}FWidth{$ENDIF} * 4 * (FHeight - 1);
     Destination := FData;
     Inc(Destination, DestinationOffset);
     if FHeight = 1 then
-      BGR24ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth)
+    begin
+{$IFDEF FPC}
+      if Is32Bpp then
+        BGRX32ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth)
+      else
+{$ENDIF}
+        BGR24ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth);
+    end
     else
     begin
       if FReadBottomUp then
@@ -504,7 +571,12 @@ begin
       end;
       for I := 0 to FHeight - 1 do
       begin
-        BGR24ToRGBA32(Source, Destination, FWidth);
+{$IFDEF FPC}
+        if Is32Bpp then
+          BGRX32ToRGBA32(Source, Destination, FWidth)
+        else
+{$ENDIF}
+          BGR24ToRGBA32(Source, Destination, FWidth);
         Dec(Destination, FWidth * 4);
         Inc(Source, SourceStride);
       end;
@@ -523,7 +595,11 @@ var
   Image: TLazIntfImage;
 {$ELSE}
   Source, Destination: PChar;
-  I, SourceStride, DestinationOffset: Integer;
+  I: Integer;
+  SourceStride, DestinationOffset: {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
+{$IFDEF FPC}
+  Is32Bpp: Boolean;
+{$ENDIF}
 {$ENDIF}
 begin
   FWidth := Bitmap.Width;
@@ -558,13 +634,23 @@ begin
     Image.Free;
   end;
 {$ELSE}
-  if FHeight > 0 then
+  if (FWidth > 0) and (FHeight > 0) then
   begin
-    DestinationOffset := (FWidth * 4) * (FHeight - 1);
+{$IFDEF FPC}
+    Is32Bpp := Bitmap.RawImage.Description.BitsPerPixel = 32;
+{$ENDIF}
+    DestinationOffset := {$IFDEF CPUX86_64}PtrInt(FWidth){$ELSE}FWidth{$ENDIF} * 4 * (FHeight - 1);
     Destination := FData;
     Inc(Destination, DestinationOffset);
     if FHeight = 1 then
-      RGB24ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth)
+    begin
+{$IFDEF FPC}
+      if Is32Bpp then
+        RGBX32ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth)
+      else
+{$ENDIF}
+        RGB24ToRGBA32(BitmapScanline(Bitmap, 0), Destination, FWidth);
+    end
     else
     begin
       if FReadBottomUp then
@@ -579,7 +665,12 @@ begin
       end;
       for I := 0 to FHeight - 1 do
       begin
-        RGB24ToRGBA32(Source, Destination, FWidth);
+{$IFDEF FPC}
+        if Is32Bpp then
+          RGBX32ToRGBA32(Source, Destination, FWidth)
+        else
+{$ENDIF}
+          RGB24ToRGBA32(Source, Destination, FWidth);
         Dec(Destination, FWidth * 4);
         Inc(Source, SourceStride);
       end;
@@ -598,7 +689,11 @@ var
   Image: TLazIntfImage;
 {$ELSE}
   Source, Destination: PChar;
-  I, SourceStride: Integer;
+  I: Integer;
+  SourceStride: {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
+{$IFDEF FPC}
+  Is24Bpp: Boolean;
+{$ENDIF}
 {$ENDIF}
 begin
   FWidth := Bitmap.Width;
@@ -633,9 +728,12 @@ begin
     Image.Free;
   end;
 {$ELSE}
-  if FHeight > 0 then
+  if (FWidth > 0) and (FHeight > 0) then
   begin
-    Destination := @PChar(FData)[(FWidth * 4) * (FHeight - 1)];
+{$IFDEF FPC}
+    Is24Bpp := Bitmap.RawImage.Description.BitsPerPixel = 24;
+{$ENDIF}
+    Destination := PChar(FData) + {$IFDEF CPUX86_64}PtrInt(FWidth){$ELSE}FWidth{$ENDIF} * 4 * (FHeight - 1);
     if FReadBottomUp then
     begin
       Source := BitmapScanline(Bitmap, FHeight - 1);
@@ -650,7 +748,12 @@ begin
     end;
     for I := 0 to FHeight - 1 do
     begin
-      BGRA32ToRGBA32(Source, Destination, FWidth);
+{$IFDEF FPC}
+      if Is24Bpp then
+        BGR24ToRGBA32(Source, Destination, FWidth)
+      else
+{$ENDIF}
+        BGRA32ToRGBA32(Source, Destination, FWidth);
       Dec(Destination, FWidth * 4);
       Inc(Source, SourceStride);
     end;
@@ -707,14 +810,19 @@ var
   Raw: TRawImage;
 {$ELSE}
   Source, Destination: PChar;
-  X, Y, Offset: Integer;
+  Y: Integer;
+  DestStride: {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
 {$ENDIF}
 begin
   if Bitmap = nil then Result := TBitmap.Create else Result := Bitmap;
   Result.PixelFormat := pf32bit;
+  {$IFDEF FPC}
+  Result.SetSize(FWidth, FHeight);
+  {$ELSE}
   Result.Width := FWidth;
   Result.Height := FHeight;
-  if FHeight > 0 then
+  {$ENDIF}
+  if (FWidth > 0) and (FHeight > 0) then
   begin
 {$IFDEF LINUX}
     Raw.Init;
@@ -726,20 +834,27 @@ begin
     Raw.Data := FData;
     Result.LoadFromRawImage(Raw, False);
 {$ELSE}
-    Source := @PChar(FData)[(FWidth * 4) * (FHeight - 1)];
-    for Y := 0 to FHeight - 1 do
-    begin
-      Destination := BitmapScanline(Result, Y);
-      for X := 0 to FWidth - 1 do
+    {$IFDEF FPC}
+    Result.BeginUpdate(False);
+    try
+    {$ENDIF}
+      Source := PChar(FData) + {$IFDEF CPUX86_64}PtrInt(FWidth){$ELSE}FWidth{$ENDIF} * 4 * (FHeight - 1);
+      Destination := BitmapScanline(Result, 0);
+      if FHeight > 1 then
+        DestStride := PChar(BitmapScanline(Result, 1)) - Destination
+      else
+        DestStride := 0;
+      for Y := 0 to FHeight - 1 do
       begin
-        Offset := X * 4;
-        Destination[Offset] := Source[Offset + 2];
-        Destination[Offset + 1] := Source[Offset + 1];
-        Destination[Offset + 2] := Source[Offset];
-        Destination[Offset + 3] := Source[Offset + 3];
+        BGRA32ToRGBA32(Source, Destination, FWidth);
+        Dec(Source, FWidth * 4);
+        Inc(Destination, DestStride);
       end;
-      Dec(Source, FWidth * 4);
+    {$IFDEF FPC}
+    finally
+      Result.EndUpdate(False);
     end;
+    {$ENDIF}
 {$ENDIF}
   end;
 end;
@@ -758,7 +873,7 @@ var
   AlignedWidth: Integer;
 begin
   if (Value and 3) > 0 then
-    AlignedWidth := (Value and $FFFC) + 4
+    AlignedWidth := (Value and (not 3)) + 4
   else
     AlignedWidth := Value;
   if AlignedWidth <> FWidth then
@@ -830,7 +945,7 @@ var
   Color: Cardinal;
   I: Integer;
 begin
-  Color := PCardinal(@Value)^ and $FFFFFF;
+  Color := Cardinal(Value.R) or (Cardinal(Value.G) shl 8) or (Cardinal(Value.B) shl 16);
   for I := 0 to FDataSize div 4 - 1 do
     if (PCardinal(@POSWPixel32Array(FData)^[I])^ and $FFFFFF) = Color then
       POSWPixel32Array(FData)^[I].A := 0
@@ -1179,12 +1294,14 @@ begin
         begin
           if WrapS then
             Horizontal := (Integer(Row^[(X - 1) and MaxX].G) - Integer(Row^[(X + 1) and MaxX].G)) * Scale
+          else if FWidth <= 1 then
+            Horizontal := 0
           else if X = 0 then
             Horizontal := (Integer(Row^[X].G) - Integer(Row^[X + 1].G)) * Scale
           else if X < FWidth - 1 then
-            Horizontal := (Integer(Row^[X - 1].G) - Integer(Row^[X].G)) * Scale
+            Horizontal := (Integer(Row^[X - 1].G) - Integer(Row^[X + 1].G)) * Scale
           else
-            Horizontal := (Integer(Row^[X - 1].G) - Integer(Row^[X + 1].G)) * Scale;
+            Horizontal := (Integer(Row^[X - 1].G) - Integer(Row^[X].G)) * Scale;
           Vertical := (Integer(Above^[X].G) - Integer(Below^[X].G)) * Scale;
           ComponentScale := RSqrt(Horizontal * Horizontal + Vertical * Vertical + 1) * 127;
           with Dest^ do

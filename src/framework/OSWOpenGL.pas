@@ -1904,7 +1904,7 @@ function IsMesaGL: Boolean; // @addr $4BDC84
 
 implementation
 
-uses {$IFDEF LINUX}Dynlibs, Math{$ELSE}Windows{$ENDIF};
+uses {$IFDEF LINUX}Dynlibs, Math{$ELSE}Windows{$IFDEF CPUX86_64}, Math{$ENDIF}{$ENDIF};
 
 var
   CachedVendor: TGLVendor = dglNone; // @addr $8F4CDC
@@ -1930,7 +1930,7 @@ begin
       CachedVendor := dglNVIDIA
     else if Pos('intel', Vendor) > 0 then
       CachedVendor := dglINTEL
-    else if Pos('ati', Vendor) > 0 then
+    else if (Pos('ati', Vendor) > 0) or (Pos('amd', Vendor) > 0) then
       CachedVendor := dglATI
     else if Pos('vmware', Vendor) > 0 then
       CachedVendor := dglVMWARE;
@@ -2020,6 +2020,10 @@ begin
     Result := Dynlibs.GetProcAddress(OpenGLLibrary, ProcName);
 {$ELSE}
   Result := wglGetProcAddress(ProcName);
+  {$IFDEF FPC}
+  if (PtrUInt(Result) <= 3) or (Result = Pointer(PtrInt(-1))) then
+    Result := nil;
+  {$ENDIF}
 {$ENDIF}
 end;
 { @end $4B02FC }
@@ -3444,7 +3448,7 @@ begin
   GL_ARB_instanced_arrays := CheckExtension('GL_ARB_instanced_arrays');
   GL_ARB_map_buffer_range := CheckExtension('GL_ARB_map_buffer_range');
   GL_ARB_matrix_palette := CheckExtension('GL_ARB_matrix_palette');
-  GL_ARB_multisample := CheckExtension(' GL_ARB_multisample');
+  GL_ARB_multisample := CheckExtension('GL_ARB_multisample');
   GL_ARB_multitexture := CheckExtension('GL_ARB_multitexture');
   GL_ARB_occlusion_query := CheckExtension('GL_ARB_occlusion_query');
   GL_ARB_occlusion_query2 := CheckExtension('GL_ARB_occlusion_query2');
@@ -3851,6 +3855,9 @@ initialization
   SetExceptionMask([exInvalidOp..exPrecision]);
   {$ELSE}
   Set8087CW($133F);
+  {$IFDEF CPUX86_64}
+  SetExceptionMask([exInvalidOp..exPrecision]);
+  {$ENDIF}
   {$ENDIF}
 // @unit-finalization $4BDCA8
 finalization

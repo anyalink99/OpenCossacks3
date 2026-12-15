@@ -1,4 +1,5 @@
 unit XCamera;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 uses OSWVectorTypes, Classes, OSWMisc, OSWScene, OSWGeometry, OSWVectorLists,
@@ -297,7 +298,9 @@ type
     FModernController: TModernCameraController;
     FModernConfigGen: LongWord;
     FModernVanillaFocalLength: Single;
+    FModernAppliedFocalLength: Single;
     FModernFocalLengthApplied: Boolean;
+    FRayCastCandidates: TObject;
     procedure SyncModernCameraConfig;
     function IsModernCameraEnabled: Boolean;
     function IsCameraTrackPlaying: Boolean;
@@ -531,7 +534,9 @@ begin
   FModernController := TModernCameraController.CreateWithConfig(GetModernCameraConfig);
   FModernConfigGen := gModernCameraConfigGen;
   FModernVanillaFocalLength := 50;
+  FModernAppliedFocalLength := 50;
   FModernFocalLengthApplied := False;
+  FRayCastCandidates := TPersistentObjectList.Create;
 {$ENDIF}
   ResetCamera;
 end;
@@ -573,6 +578,7 @@ destructor TXCamera.Destroy;
 begin
 {$IFDEF FPC}
   FreeAndNil(FModernController);
+  FreeAndNil(FRayCastCandidates);
 {$ENDIF}
   FBoundary.Free;
   inherited Destroy;
@@ -826,7 +832,10 @@ begin
     begin
       FSmoothedMaxTargetHeight := FMaxTargetHeight;
       SetElasticCameraDist(FTargetPosition[1] - Height);
-      FZoomRatio := (FElasticDistance - FRestrictInfo.MinSphereLength) / (FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength);
+      if FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength > 0.000001 then
+        FZoomRatio := (FElasticDistance - FRestrictInfo.MinSphereLength) / (FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength)
+      else
+        FZoomRatio := 0;
     end
     else
     begin
@@ -907,11 +916,12 @@ end;
 procedure TXCamera.DoProgress(const Times: TProgressTimes);
 begin
   inherited DoProgress(Times);
-  if FProgressEnabled then
+  if FProgressEnabled and (TargetObject <> nil) then
   begin
     FCameraPosition := FPosition.GetAsAffineVector;
     FTargetPosition := TargetObject.FPosition.GetAsAffineVector;
-    if FBounded then
+    if FBounded and Assigned(gProject) and (gProject.GetDateTimeManager <> nil) and
+       (FBoundaryRefreshInterval > 0.000001) then
     begin
       FBoundaryRefreshProgress := gProject.GetDateTimeManager.GetCurrentIntervalFactor * (Times.DeltaTime * 1000) / FBoundaryRefreshInterval + FBoundaryRefreshProgress;
       if FBoundaryRefreshProgress > 1 then
@@ -975,25 +985,38 @@ end;
 
 { @routine $7A66D0 TXCamera_DoMoveToPosition }
 procedure TXCamera.DoMoveToPosition(const Times: TProgressTimes);
+var
+  DurationSec: Double;
 begin
   if FTransitionActive then
   begin
-    FTransitionTime := FTransitionTime + Times.DeltaTime;
-    if FTransitionTime > FOwner.FTransitionDuration / 1000 then
+    if (FOwner = nil) or (FOwner.FTransitionDuration <= 0.000001) then
     begin
-      FTransitionTime := FOwner.FTransitionDuration / 1000;
+      if FBounded then RestrictAimPosition(FTargetFrom, FTargetTo);
+      FCameraPosition := FCameraTo;
+      FTargetPosition := FTargetTo;
+      FTransitionTime := 0;
+      SetMoveToPosition(False);
+      if FFreeRotation then FZoomRatio := GetHeightFactorByPosition(FTargetPosition);
+      Exit;
+    end;
+    DurationSec := FOwner.FTransitionDuration / 1000;
+    FTransitionTime := FTransitionTime + Times.DeltaTime;
+    if FTransitionTime > DurationSec then
+    begin
+      FTransitionTime := DurationSec;
       SetMoveToPosition(False);
     end;
     FCameraPosition := VectorLerp(FCameraFrom, FCameraTo,
-      -Cos(FTransitionTime / (FOwner.FTransitionDuration / 1000) * Pi) / 2 + 0.5);
+      -Cos(FTransitionTime / DurationSec * Pi) / 2 + 0.5);
     if FBounded then RestrictAimPosition(FTargetFrom, FTargetTo);
     FTargetPosition := VectorLerp(FTargetFrom, FTargetTo,
-      -Cos(FTransitionTime / (FOwner.FTransitionDuration / 1000) * Pi) / 2 + 0.5);
+      -Cos(FTransitionTime / DurationSec * Pi) / 2 + 0.5);
     if VectorEqualsEpsilon(FCameraPosition, FCameraTo, 0.0033) and
       VectorEqualsEpsilon(FTargetPosition, FTargetTo, 0.0033) and
       (Abs(FocalLength - FEndFocalLength) < 0.0033) then
     begin
-      FTransitionTime := FOwner.FTransitionDuration / 1000;
+      FTransitionTime := DurationSec;
       SetMoveToPosition(False);
     end;
     if FFreeRotation then FZoomRatio := GetHeightFactorByPosition(FTargetPosition);
@@ -1082,7 +1105,10 @@ begin
     FElasticTargetObject.FObjectData.FMain.FTargetObject) then
   begin
     TargetHeight := 0;
-    DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime;
+    if FElasticInfo.IntervalTime > 0 then
+      DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime
+    else
+      DeltaTime := 1;
     if DeltaTime > 1 then DeltaTime := 1;
     if FAllowElasticMode then TargetHeight := FTargetPosition[1];
     GroundTarget[0] := FElasticTargetObject.FPosition.GetAsAffineVector[0];
@@ -1129,7 +1155,10 @@ var
 
 begin
   if not Passive then DoMoveElasticTarget(DeltaTime);
-  DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime;
+  if FElasticInfo.IntervalTime > 0 then
+    DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime
+  else
+    DeltaTime := 0;
   ManualMove := False;
   if (FElasticTargetObject = nil) and (emMovement in FElasticModes) and not Passive then
   begin
@@ -1171,7 +1200,10 @@ begin
       Height := FTargetPosition[1] + FCameraPosition[1] - Height;
       if Height < FRestrictInfo.MinSphereHeight then Height := FRestrictInfo.MinSphereHeight
       else if Height > FRestrictInfo.SphereHeight then Height := FRestrictInfo.SphereHeight;
-      Height := (Height - FRestrictInfo.MinSphereHeight) / (FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight);
+      if FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight > 0.000001 then
+        Height := (Height - FRestrictInfo.MinSphereHeight) / (FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight)
+      else
+        Height := 0;
       FTargetPosition := VectorAdd(FTargetPosition, VectorScale(FDirectionFrom,
         (FElasticInfo.HeightVelocityFactor * Height + FCurrentMoveVelocity) * Step * FElasticMoveFactor));
     end;
@@ -1193,8 +1225,16 @@ begin
         FElasticModes := FElasticModes - [emDistance];
         NewRadius := FElasticDistance;
       end;
-      FCameraPosition[0] := FCameraPosition[0] * NewRadius / Radius;
-      FCameraPosition[2] := FCameraPosition[2] * NewRadius / Radius;
+      if Radius > 0.000001 then
+      begin
+        FCameraPosition[0] := FCameraPosition[0] * NewRadius / Radius;
+        FCameraPosition[2] := FCameraPosition[2] * NewRadius / Radius;
+      end
+      else
+      begin
+        FCameraPosition[0] := 0;
+        FCameraPosition[2] := NewRadius;
+      end;
     end;
   Radius := VectorLength(FCameraPosition[0], FCameraPosition[2]);
   if (Radius < FRestrictInfo.MinSphereLength) and not Passive then
@@ -1459,8 +1499,8 @@ end;
 { @routine $7A8388 TXCamera_DoMoveFreeRotation }
 procedure TXCamera.DoMoveFreeRotation(DeltaTime: Double; Passive: Boolean);
 var
-  Step, Height, Powered, Terrain, Limit, NewHeight, Distance: Single;
-  ManualMove: Boolean;
+  Step, RotStep, Height, Powered, Terrain, Limit, NewHeight, Distance, HeightSpan: Single;
+  ManualMove, DidRotateStep: Boolean;
   ClampedTarget, Delta: TAffineVector;
   Plane: TVector4f;
 
@@ -1483,7 +1523,10 @@ var
   end;
 
 begin
-  DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime;
+  if FElasticInfo.IntervalTime > 0 then
+    DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime
+  else
+    DeltaTime := 0;
   ManualMove := False;
   if (FElasticTargetObject = nil) and (emMovement in FElasticModes) and not Passive then
   begin
@@ -1525,7 +1568,10 @@ begin
       Height := FTargetPosition[1] + FCameraPosition[1] - Height;
       if Height < FRestrictInfo.MinSphereHeight then Height := FRestrictInfo.MinSphereHeight
       else if Height > FRestrictInfo.SphereHeight then Height := FRestrictInfo.SphereHeight;
-      Height := (Height - FRestrictInfo.MinSphereHeight) / (FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight);
+      if FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight > 0.000001 then
+        Height := (Height - FRestrictInfo.MinSphereHeight) / (FRestrictInfo.SphereHeight - FRestrictInfo.MinSphereHeight)
+      else
+        Height := 0;
       FTargetPosition := VectorAdd(FTargetPosition, VectorScale(FDirectionFrom,
         (FElasticInfo.HeightVelocityFactor * Height + FCurrentMoveVelocity) * Step * FElasticMoveFactor));
     end;
@@ -1548,23 +1594,42 @@ begin
     if FTargetPosition[1] < FMaxTargetHeight then
     begin
       FSmoothedMaxTargetHeight := FMaxTargetHeight;
-      FZoomRatio := (FTargetPosition[1] - FRestrictInfo.MinSphereLength - Height) /
-        (FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height);
+      HeightSpan := FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height;
+      if HeightSpan > 0.000001 then
+        FZoomRatio := (FTargetPosition[1] - FRestrictInfo.MinSphereLength - Height) / HeightSpan
+      else
+        FZoomRatio := 0;
     end
     else if FTargetPosition[1] < FSmoothedMaxTargetHeight then FSmoothedMaxTargetHeight := FTargetPosition[1]
     else FTargetPosition[1] := FSmoothedMaxTargetHeight;
   end
   else FSmoothedMaxTargetHeight := FMaxTargetHeight;
+  DidRotateStep := False;
+  RotStep := 0;
   if (emRotation in FElasticModes) and not Passive then
     if CalcFrameDelta(FElapsedStepTime[4], FElasticInfo.StepTimeRotation) then
-      RotateVectorAroundY(FCameraPosition, FElasticRotateFactor * Step * FElasticInfo.RotationVelocity);
-  if (emVRotation in FElasticModes) and not Passive then
-    if CalcFrameDelta(FElapsedStepTime[4], FElasticInfo.StepTimeRotation) then
     begin
-      RotateVector(FCameraPosition, FHorizontalLeft, FElasticVRotateFactor * Step * FElasticInfo.RotationVelocity);
-      FPitchAngle := FPitchAngle + OSWGeometry.RadToDeg(FElasticVRotateFactor * Step * FElasticInfo.RotationVelocity);
+      DidRotateStep := True;
+      RotStep := Step;
+      RotateVectorAroundY(FCameraPosition, FElasticRotateFactor * Step * FElasticInfo.RotationVelocity);
+    end;
+  if (emVRotation in FElasticModes) and not Passive then
+  begin
+    if not DidRotateStep then
+    begin
+      if CalcFrameDelta(FElapsedStepTime[4], FElasticInfo.StepTimeRotation) then
+      begin
+        DidRotateStep := True;
+        RotStep := Step;
+      end;
+    end;
+    if DidRotateStep then
+    begin
+      RotateVector(FCameraPosition, FHorizontalLeft, FElasticVRotateFactor * RotStep * FElasticInfo.RotationVelocity);
+      FPitchAngle := FPitchAngle + OSWGeometry.RadToDeg(FElasticVRotateFactor * RotStep * FElasticInfo.RotationVelocity);
       RestrictPitchAngle;
     end;
+  end;
   if (emDistance in FElasticModes) and not Passive then
     if CalcFrameDelta(FElapsedStepTime[7], FElasticInfo.StepTimeCameraDistance) then
     begin
@@ -1582,8 +1647,11 @@ begin
       end;
       FTargetPosition[1] := NewHeight;
     end;
-  FZoomRatio := (FTargetPosition[1] - FRestrictInfo.MinSphereLength - Height) /
-    (FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height);
+  HeightSpan := FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height;
+  if HeightSpan > 0.000001 then
+    FZoomRatio := (FTargetPosition[1] - FRestrictInfo.MinSphereLength - Height) / HeightSpan
+  else
+    FZoomRatio := 0;
   FZoomRatio := ClampValue(FZoomRatio, 0, 1);
   Powered := OSWGeometry.Power(FZoomRatio, FFreeRotationInfo.AngleLerpPower);
   FPitchMinimum := OSWGeometry.Lerp(FFreeRotationInfo.MinHeightMinAngle, FFreeRotationInfo.MaxHeightMinAngle, Powered);
@@ -1806,9 +1874,18 @@ begin
   FHorizontalForward[1] := 0;
   if Factor < 0.000001 then
   begin
-    Factor := RSqrt(VectorNorm(FViewUp[0], FViewUp[2]));
-    FHorizontalForward[0] := FViewUp[0] * Factor;
-    FHorizontalForward[2] := FViewUp[2] * Factor;
+    Factor := VectorNorm(FViewUp[0], FViewUp[2]);
+    if Factor > 1e-12 then
+    begin
+      Factor := RSqrt(Factor);
+      FHorizontalForward[0] := FViewUp[0] * Factor;
+      FHorizontalForward[2] := FViewUp[2] * Factor;
+    end
+    else
+    begin
+      FHorizontalForward[0] := 0;
+      FHorizontalForward[2] := -1;
+    end;
   end
   else
   begin
@@ -1831,11 +1908,12 @@ begin
     OriginalPosition := FPosition.GetAsAffineVector;
     V := OriginalPosition;
     Distance := VectorLength(V);
+    if Distance <= 0.000001 then Exit;
     ScaleVector(V, 1 / Distance);
     Axis := VectorCrossProduct(FUp.GetAsAffineVector, V);
     if VectorNorm(Axis) < 0.001 * 0.001 then Axis := XVector
     else NormalizeVector(Axis);
-    Angle := ArcCos(VectorDotProduct(FUp.GetAsAffineVector, V));
+    Angle := ArcCos(ClampValue(VectorDotProduct(FUp.GetAsAffineVector, V), -1, 1));
     Angle := ClampValue(Angle, 0.025, Pi - 0.025);
     V := FUp.GetAsAffineVector;
     RotateVector(V, Axis, -Angle);
@@ -1981,6 +2059,10 @@ begin
   Stream.Read(Value, 4); FUp.SetCoordinate(1, Value);
   Stream.Read(Value, 4); FUp.SetCoordinate(2, Value);
   Stream.Read(Value, 4); SetFocalLength(Value);
+{$IFDEF FPC}
+  FModernVanillaFocalLength := Value;
+  FModernFocalLengthApplied := False;
+{$ENDIF}
   Stream.Read(Value, 4); SetDepthOfView(Value);
   FTargetTo := TargetObject.FPosition.GetAsAffineVector;
   FCameraTo := FPosition.GetAsAffineVector;
@@ -2026,7 +2108,15 @@ begin
   Stream.Write(FUp.FCoords[0], 4);
   Stream.Write(FUp.FCoords[1], 4);
   Stream.Write(FUp.FCoords[2], 4);
+{$IFDEF FPC}
+  if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) then
+    Value := FModernVanillaFocalLength
+  else
+    Value := FocalLength;
+  Stream.Write(Value, 4);
+{$ELSE}
   Stream.Write(FocalLength, 4);
+{$ENDIF}
   Stream.Write(DepthOfView, 4);
   Value := FMoveScale; Stream.Write(Value, 4);
   Value := FRotateScale; Stream.Write(Value, 4);
@@ -2491,9 +2581,12 @@ begin
   if FileName <> '' then
   begin
     Parser := TOSWParserEx.Create;
-    ToParserStruct(Parser.AddSection(nil, '', '', ''));
-    Parser.SaveToFile(FileName);
-    Parser.Destroy;
+    try
+      ToParserStruct(Parser.AddSection(nil, '', '', ''));
+      Parser.SaveToFile(FileName);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 { @end $7AA988 }
@@ -2506,9 +2599,12 @@ begin
   if FileStreamExists(FileName) then
   begin
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromFile(FileName);
-    if Assigned(Parser.GetSection(0)) then FromParserStruct(Parser.GetSection(0), Replace);
-    Parser.Destroy;
+    try
+      Parser.LoadFromFile(FileName);
+      if Assigned(Parser.GetSection(0)) then FromParserStruct(Parser.GetSection(0), Replace);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 { @end $7AA9D0 }
@@ -2575,7 +2671,7 @@ begin
       end;
     FInfoSmoothingChange := Node.ReadAsBoolean('SmoothingChange', False);
     FTransitionDuration := Node.ReadAsSingle('SmoothingTime', 0);
-    if Group.GetCount > 0 then
+    if Assigned(Group) and (Group.GetCount > 0) then
     begin
       Smooth := FInfoSmoothingChange;
       FInfoSmoothingChange := False;
@@ -2675,7 +2771,10 @@ begin
   begin
     if FElasticTargetObject = nil then Height := TerrainRayCastByPosition(FTargetPosition[0], FTargetPosition[2])
     else Height := FElasticTargetObject.FPosition.FCoords[1];
-    Ratio := (Value - FRestrictInfo.MinSphereLength) / (FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength);
+    if FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength > 0.000001 then
+      Ratio := (Value - FRestrictInfo.MinSphereLength) / (FRestrictInfo.SphereLength - FRestrictInfo.MinSphereLength)
+    else
+      Ratio := 0;
     Distance := OSWGeometry.Lerp(FRestrictInfo.MinSphereLength + Height, FSmoothedMaxTargetHeight, Ratio);
     FDesiredTargetHeight := Distance;
   end;
@@ -2894,7 +2993,10 @@ end;
 { @routine $7AC19C TXCamera_GetElasticCameraHeight }
 function TXCamera.GetElasticCameraHeight(X, Z: Single): Single;
 begin
-  Result := (Sin(VectorLength(X, Z) * (Pi / 2) / FRestrictInfo.SphereLength - Pi / 2) + 1) * FRestrictInfo.SphereHeight;
+  if FRestrictInfo.SphereLength > 0.000001 then
+    Result := (Sin(VectorLength(X, Z) * (Pi / 2) / FRestrictInfo.SphereLength - Pi / 2) + 1) * FRestrictInfo.SphereHeight
+  else
+    Result := FRestrictInfo.SphereHeight;
 end;
 { @end $7AC19C }
 
@@ -3122,14 +3224,18 @@ end;
 
 { @routine $7AC51C TXCamera_GetHeightFactorByPosition }
 function TXCamera.GetHeightFactorByPosition(const Point: TAffineVector): Single;
-var AboveTerrain, Height: Single;
+var AboveTerrain, Height, Span: Single;
 begin
   if Point[1] > FSmoothedMaxTargetHeight then Result := 1
   else
   begin
     Height := TerrainRayCastByPosition(Point[0], Point[2]);
     AboveTerrain := Point[1] - Height;
-    Result := (AboveTerrain - FRestrictInfo.MinSphereLength) / (FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height);
+    Span := FSmoothedMaxTargetHeight - FRestrictInfo.MinSphereLength - Height;
+    if Span > 0.000001 then
+      Result := (AboveTerrain - FRestrictInfo.MinSphereLength) / Span
+    else
+      Result := 0;
     Result := ClampValue(Result, 0, 1);
   end;
 end;
@@ -3487,6 +3593,10 @@ begin
     begin
       Factor := OSWGeometry.Power(Ratio, FFocalLengthPower);
       SetFocalLength(OSWGeometry.Lerp(FStartFocalLength, FEndFocalLength, Factor));
+{$IFDEF FPC}
+      FModernVanillaFocalLength := FocalLength;
+      FModernFocalLengthApplied := False;
+{$ENDIF}
     end;
     if FDynamicDOF then
     begin
@@ -3498,7 +3608,14 @@ begin
   end
   else
   begin
-    if FDynamicFocalLength or FTransitionActive or FMoveToTarget then SetFocalLength(FEndFocalLength);
+    if FDynamicFocalLength or FTransitionActive or FMoveToTarget then
+    begin
+      SetFocalLength(FEndFocalLength);
+{$IFDEF FPC}
+      FModernVanillaFocalLength := FocalLength;
+      FModernFocalLengthApplied := False;
+{$ENDIF}
+    end;
     if FDynamicDOF then
     begin
       FLengthDOF := FEndLengthDOF;
@@ -3540,6 +3657,10 @@ begin
       begin
         Factor := OSWGeometry.Power(Ratio, FFocalLengthPower);
         SetFocalLength(OSWGeometry.Lerp(FMinFocalLength, FMaxFocalLength, Factor));
+{$IFDEF FPC}
+        FModernVanillaFocalLength := FocalLength;
+        FModernFocalLengthApplied := False;
+{$ENDIF}
       end;
       if FDynamicDOF then
       begin
@@ -3551,7 +3672,14 @@ begin
     end
     else
     begin
-      if FDynamicFocalLength then SetFocalLength(FMaxFocalLength);
+      if FDynamicFocalLength then
+      begin
+        SetFocalLength(FMaxFocalLength);
+{$IFDEF FPC}
+        FModernVanillaFocalLength := FocalLength;
+        FModernFocalLengthApplied := False;
+{$ENDIF}
+      end;
       if FDynamicDOF then
       begin
         FLengthDOF := FMaxLengthDOF;
@@ -3766,7 +3894,9 @@ begin
           Break;
         end;
     end
-    else
+    else if Assigned(FOwner) and (FOwner.FProject is TXProject) and
+            (TXProject(FOwner.FProject).RenderTree <> nil) and
+            Assigned(TXProject(FOwner.FProject).RenderTree.FShadowMap) then
     begin
       with TXProject(FOwner.FProject).RenderTree.FShadowMap.FFrustum do
       begin
@@ -3820,8 +3950,16 @@ begin
       FFogDistance := (LeftDistance + RightDistance + CenterDistance + FFogDistance) / (Count + 1);
     end;
   end;
-  Distance := ClampValue(FFogDistance + FDynFogOffset, 0, MaximumDistance);
-  Blend := OSWGeometry.Power((MaximumDistance - Distance) / MaximumDistance, FDynFogPower);
+  if MaximumDistance > 0.000001 then
+  begin
+    Distance := ClampValue(FFogDistance + FDynFogOffset, 0, MaximumDistance);
+    Blend := OSWGeometry.Power((MaximumDistance - Distance) / MaximumDistance, FDynFogPower);
+  end
+  else
+  begin
+    Distance := 0;
+    Blend := 0;
+  end;
 end;
 { @end $7AE320 }
 
@@ -3868,8 +4006,11 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  if Parser.LoadFromFile(FileName) then LoadFromStruct(Parser.GetSection(0));
-  Parser.Free;
+  try
+    if Parser.LoadFromFile(FileName) then LoadFromStruct(Parser.GetSection(0));
+  finally
+    Parser.Free;
+  end;
 end;
 { @end $7AEA0C }
 
@@ -3878,9 +4019,12 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  SaveToStruct(Parser.AddSection(nil, '', '', ''));
-  Parser.SaveToFile(FileName);
-  Parser.Free;
+  try
+    SaveToStruct(Parser.AddSection(nil, '', '', ''));
+    Parser.SaveToFile(FileName);
+  finally
+    Parser.Free;
+  end;
 end;
 
 function TXCamera.GetElasticRotateMode: Boolean;
@@ -4067,8 +4211,8 @@ end;
 { @routine $7AF0DC TXCamera_GetElasticTObjCamAngle }
 function TXCamera.GetElasticTObjCamAngle: Single;
 begin
-  Result := ArcCos(VectorAngleCosine(
-    AffineVectorMake(FPosition.FCoords[0], 0, FPosition.FCoords[2]), XVector));
+  Result := ArcCos(ClampValue(VectorAngleCosine(
+    AffineVectorMake(FPosition.FCoords[0], 0, FPosition.FCoords[2]), XVector), -1, 1));
 end;
 { @end $7AF0DC }
 
@@ -4106,9 +4250,18 @@ end;
 
 { @routine $7AF1E8 TXCamera_SetElasticTObjCamDistance }
 procedure TXCamera.SetElasticTObjCamDistance(Distance: Single);
+var
+  CurLen: Single;
 begin
   FFollowPosition[1] := 0;
-  FFollowPosition := VectorScale(FFollowPosition, Distance / VectorLength(FFollowPosition));
+  CurLen := VectorLength(FFollowPosition);
+  if CurLen > 0.000001 then
+    FFollowPosition := VectorScale(FFollowPosition, Distance / CurLen)
+  else
+  begin
+    FFollowPosition[0] := 0;
+    FFollowPosition[2] := Distance;
+  end;
   FFollowPosition[1] := GetElasticCameraHeight(FFollowPosition[0], FFollowPosition[2]);
   FElasticModes := FElasticModes + [emTargetObjRotate];
 end;
@@ -4129,53 +4282,79 @@ var
     Origin, Point: TVector;
     Scale: TAffineVector;
     I: Integer;
+    ChildObj: TXGameObject;
   begin
     for I := 0 to Parent.GetCount - 1 do
       if Parent.Get(I) is TXGameObject then
       begin
-        Origin := VectorMake(X, 1, Z, 1);
-        SetVector(Scale, Parent.Get(I).GetAbsoluteScale);
-        Origin[1] := Origin[1] + Parent.Get(I).GetAbsolutePosition[1] +
-          MaxXYZComponent(VectorScale(TXGameObject(Parent.Get(I)).FActor.GetMaxExtent, Scale));
-        if TXGameObject(Parent.Get(I)).OctreeRayCastIntersect(Origin, CameraProbeDirection, @Point, @Origin) then
+        ChildObj := TXGameObject(Parent.Get(I));
+        if Assigned(ChildObj.FActor) then
         begin
-          if Point[1] > Height then
+          Origin := VectorMake(X, 1, Z, 1);
+          SetVector(Scale, ChildObj.GetAbsoluteScale);
+          Origin[1] := Origin[1] + ChildObj.GetAbsolutePosition[1] +
+            MaxXYZComponent(VectorScale(ChildObj.FActor.GetMaxExtent, Scale));
+          if ChildObj.OctreeRayCastIntersect(Origin, CameraProbeDirection, @Point, @Origin) then
           begin
-            Height := Point[1];
-            Plane := Origin;
+            if Point[1] > Height then
+            begin
+              Height := Point[1];
+              Plane := Origin;
+            end;
+            Result := True;
           end;
-          Result := True;
         end;
-        DoChildrenRayCastIntersect(TXGameObject(Parent.Get(I)));
+        DoChildrenRayCastIntersect(ChildObj);
       end;
   end;
 begin
   Result := False;
   Height := -3.4e38;
+  if not (Assigned(FOwner) and (FOwner.FProject is TXProject) and
+          (TXProject(FOwner.FProject).GetSpacePartition <> nil)) then
+    Exit;
+{$IFDEF FPC}
+  if FRayCastCandidates = nil then
+    FRayCastCandidates := TPersistentObjectList.Create;
+  Candidates := TPersistentObjectList(FRayCastCandidates);
+  Candidates.Clear;
+{$ELSE}
   Candidates := TPersistentObjectList.Create;
-  TXProject(FOwner.FProject).GetSpacePartition.GetSpaceChildrenInPoint(X, Z, Candidates, 0.5);
-  for I := 0 to Candidates.Count - 1 do
-  begin
-    Candidate := TXSpaceChild(Candidates[I]);
-    if Candidate.GetCameraCollider then
+{$ENDIF}
+  try
+    TXProject(FOwner.FProject).GetSpacePartition.GetSpaceChildrenInPoint(X, Z, Candidates, 0.5);
+    for I := 0 to Candidates.Count - 1 do
     begin
-      Origin := VectorMake(X, 1, Z, 1);
-      SetVector(Scale, Candidate.FSceneObject.GetAbsoluteScale);
-      Origin[1] := Origin[1] + Candidate.FSceneObject.GetAbsolutePosition[1] +
-        MaxXYZComponent(VectorScale(TXGameObject(Candidate.FSceneObject).FActor.GetMaxExtent, Scale));
-      if TXGameObject(Candidate.FSceneObject).OctreeRayCastIntersect(Origin, CameraProbeDirection, @Point, @Origin) then
+      Candidate := TXSpaceChild(Candidates[I]);
+      if Assigned(Candidate) and Candidate.GetCameraCollider and
+         (Candidate.FSceneObject is TXGameObject) then
       begin
-        if Point[1] > Height then
+        if Assigned(TXGameObject(Candidate.FSceneObject).FActor) then
         begin
-          Height := Point[1];
-          Plane := Origin;
+          Origin := VectorMake(X, 1, Z, 1);
+          SetVector(Scale, Candidate.FSceneObject.GetAbsoluteScale);
+          Origin[1] := Origin[1] + Candidate.FSceneObject.GetAbsolutePosition[1] +
+            MaxXYZComponent(VectorScale(TXGameObject(Candidate.FSceneObject).FActor.GetMaxExtent, Scale));
+          if TXGameObject(Candidate.FSceneObject).OctreeRayCastIntersect(Origin, CameraProbeDirection, @Point, @Origin) then
+          begin
+            if Point[1] > Height then
+            begin
+              Height := Point[1];
+              Plane := Origin;
+            end;
+            Result := True;
+          end;
         end;
-        Result := True;
+        DoChildrenRayCastIntersect(TXGameObject(Candidate.FSceneObject));
       end;
-      DoChildrenRayCastIntersect(TXGameObject(Candidate.FSceneObject));
     end;
+  finally
+{$IFDEF FPC}
+    Candidates.Clear;
+{$ELSE}
+    Candidates.Free;
+{$ENDIF}
   end;
-  Candidates.Free;
 end;
 { @end $7AF3B0 }
 
@@ -4185,12 +4364,18 @@ var
   Terrain: TXTerrain;
   Overlay: TXWaterProxy;
 begin
+  Result := 0;
+  if not (Assigned(FOwner) and (FOwner.FProject is TXProject)) then Exit;
   Terrain := TXProject(FOwner.FProject).GetTerrain;
+  if not Assigned(Terrain) then Exit;
   Result := Terrain.RayCastIntersect(X, -Z);
-  Overlay := Terrain.TerrainData.GetWaterProxy(OSWGeometry.Floor(X) + Terrain.Width div 2,
-    OSWGeometry.Floor(Z) + Terrain.Height div 2);
-  if Assigned(Overlay) and (Overlay.GetWaterOffset + Overlay.FPosition.FCoords[1] > Result) then
-    Result := Overlay.GetWaterOffset + Overlay.FPosition.FCoords[1];
+  if Terrain.TerrainData <> nil then
+  begin
+    Overlay := Terrain.TerrainData.GetWaterProxy(OSWGeometry.Floor(X) + Terrain.Width div 2,
+      OSWGeometry.Floor(Z) + Terrain.Height div 2);
+    if Assigned(Overlay) and (Overlay.GetWaterOffset + Overlay.FPosition.FCoords[1] > Result) then
+      Result := Overlay.GetWaterOffset + Overlay.FPosition.FCoords[1];
+  end;
 end;
 { @end $7AF50C }
 
@@ -4278,7 +4463,8 @@ var
 begin
   if not IsModernCameraEnabled then
   begin
-    if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) then
+    if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) and
+       (Abs(FocalLength - FModernAppliedFocalLength) < 0.01) then
       SetFocalLength(FModernVanillaFocalLength);
     FModernFocalLengthApplied := False;
     Exit;
@@ -4290,9 +4476,13 @@ begin
     FCameraPosition[0], FCameraPosition[1], FCameraPosition[2]
   );
 
-  // Yield completely to CameraInfo* transitions, scripted locks, and cutscenes
+  // Yield completely to CameraInfo* transitions, scripted locks, and cutscenes.
+  // Restore vanilla focal length if untouched by the cutscene so exiting never compounds.
   if not IsModernCameraInteractive then
   begin
+    if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) and
+       (Abs(FocalLength - FModernAppliedFocalLength) < 0.01) then
+      SetFocalLength(FModernVanillaFocalLength);
     FModernFocalLengthApplied := False;
     Exit;
   end;
@@ -4314,10 +4504,11 @@ begin
   if (ViewW > 0) and (ViewH > 0) then
     FModernController.SetViewportSize(ViewW, ViewH);
 
-  // Ultrawide Hor+ FOV & TOSWCamera.FocalLength compensation (non-compounding)
+  // Ultrawide Hor+ FOV & TOSWCamera.FocalLength compensation (strictly non-compounding)
   if FModernController.Config.UltrawideFOVCompensation then
   begin
-    if FDynamicFocalLength or (not FModernFocalLengthApplied) then
+    if (not FModernFocalLengthApplied) or
+       (Abs(FocalLength - FModernAppliedFocalLength) >= 0.01) then
       FModernVanillaFocalLength := FocalLength;
     BaseFL := FModernVanillaFocalLength;
     if BaseFL <= 0 then
@@ -4333,12 +4524,14 @@ begin
     if EffFL > 0 then
     begin
       SetFocalLength(EffFL);
+      FModernAppliedFocalLength := FocalLength;
       FModernFocalLengthApplied := True;
     end;
   end
   else if FModernFocalLengthApplied then
   begin
-    if FModernVanillaFocalLength > 0 then
+    if (FModernVanillaFocalLength > 0) and
+       (Abs(FocalLength - FModernAppliedFocalLength) < 0.01) then
       SetFocalLength(FModernVanillaFocalLength);
     FModernFocalLengthApplied := False;
   end;

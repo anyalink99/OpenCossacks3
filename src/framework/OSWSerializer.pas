@@ -16,12 +16,36 @@ type
 
 
   TOSWParserStruct = class(TObject) // @size $1C
+  {$IFDEF FPC}
+  private
+    type
+      TChildHashSlot = record
+        Hash: LongWord;
+        ChildIdx: Integer;
+      end;
+  private
+    FName: AnsiString;
+    FChildHashSlots: array of TChildHashSlot;
+    FChildHashMask: LongWord;
+    FChildHashCount: Integer;
+    FPendingChildIdx: Integer;
+    FChildHashDirty: Boolean;
+    procedure SetName(const NewName: AnsiString);
+    procedure InvalidateChildIndex; inline;
+    procedure InsertChildIntoHash(const ChildName: AnsiString; ChildIdx: Integer);
+    procedure RebuildChildIndex;
+    procedure OnChildRenamed(Child: TOSWParserStruct; const OldName, NewName: AnsiString);
+    function FindChildDirect(const ChildName: AnsiString): TOSWParserStruct;
+    function AddSingleChild(const ChildName: AnsiString): TOSWParserStruct;
+  {$ENDIF}
   public
     FParent: TOSWParserStruct; // @offset $04
     FParser: TOSWParserEx; // @offset $08
     FChildren: TPersistentObjectList; // @offset $0C
     Value: AnsiString; // @offset $10
+    {$IFNDEF FPC}
     Name: AnsiString; // @offset $14
+    {$ENDIF}
     FComments: TOSWParserRef; // @offset $18
     function GetAsInteger: Integer; // @addr $895594
     function GetAsSingle: Single; // @addr $8955A0
@@ -113,9 +137,31 @@ type
     procedure WriteAsWideStringDef(Key: AnsiString; Value: WideString; const Default: WideString); // @unbound
     function GetAbsOwner: TOSWParserStruct; // @unbound
     procedure SwapChild(First, Second: TOSWParserStruct); // @unbound
+    {$IFDEF FPC}
+    property Name: AnsiString read FName write SetName;
+    {$ENDIF}
   end;
 
   TOSWParserEx = class(TObject) // @size $10
+  {$IFDEF FPC}
+  private
+    type
+      TSectionHashSlot = record
+        Hash: LongWord;
+        SectionIdx: Integer;
+      end;
+  private
+    FSectionHashSlots: array of TSectionHashSlot;
+    FSectionHashMask: LongWord;
+    FSectionHashCount: Integer;
+    FPendingSectionIdx: Integer;
+    FSectionHashDirty: Boolean;
+    procedure InvalidateSectionIndex; inline;
+    procedure InsertSectionIntoHash(const SectionName: AnsiString; SectionIdx: Integer);
+    procedure RebuildSectionIndex;
+    procedure OnSectionRenamed(Section: TOSWParserStruct; const OldName, NewName: AnsiString);
+    function FindSectionDirect(const SectionName: AnsiString): TOSWParserStruct;
+  {$ENDIF}
   public
     FNodes: TPersistentObjectList; // @offset $04
     procedure Clear; // @addr $898698
@@ -180,6 +226,87 @@ uses OSWRegExpr, OSWUtils, SysUtils, OSWApplicationFileIO, StrUtils, debug;
 
 const
   BinaryParserSignature: array[0..3] of Byte = ($14, $15, $16, $17); // @addr $8FB2FC
+  {$IFDEF FPC}
+  cParserHashThreshold = 8;
+  {$ENDIF}
+
+{$IFDEF FPC}
+function SerializerHashCI(const S: AnsiString): LongWord; inline;
+var
+  I, Len: Integer;
+  H: LongWord;
+  B: Byte;
+begin
+  H := $811C9DC5;
+  Len := Length(S);
+  for I := 1 to Len do
+  begin
+    B := Ord(S[I]);
+    if (B >= Ord('A')) and (B <= Ord('Z')) then Inc(B, 32);
+    H := (H xor B) * $01000193;
+  end;
+  Result := H;
+end;
+
+function SerializerSameText(const A, B: AnsiString): Boolean; inline;
+var
+  Len, I: Integer;
+  PA, PB: PAnsiChar;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if (Len = 0) or (Pointer(A) = Pointer(B)) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  PA := PAnsiChar(A);
+  PB := PAnsiChar(B);
+  for I := 0 to Len - 1 do
+  begin
+    CA := Ord(PA[I]);
+    CB := Ord(PB[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then Inc(CA, 32);
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then Inc(CB, 32);
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+
+procedure ReplaceBracketsWithDots(var S: AnsiString); inline;
+var
+  I, Len: Integer;
+  HasBracket: Boolean;
+begin
+  Len := Length(S);
+  HasBracket := False;
+  for I := 1 to Len do
+    if (S[I] = '[') or (S[I] = ']') then
+    begin
+      HasBracket := True;
+      Break;
+    end;
+  if HasBracket then
+  begin
+    UniqueString(S);
+    for I := 1 to Len do
+      if (S[I] = '[') or (S[I] = ']') then
+        S[I] := '.';
+  end;
+end;
+{$ENDIF}
 
 var
   LineBuffer: TStrings; // @addr $905320
@@ -258,6 +385,76 @@ end;
 
 { @routine $8951C4 GetRefers }
 function GetRefers(Text: AnsiString; var URL, Key: AnsiString): Boolean;
+{$IFDEF FPC}
+var
+  I, Len, EqPos, EndPos, KeyEnd, KeyStart, KeyLen: Integer;
+  P: PAnsiChar;
+
+  function MatchLiteral6(Base: PAnsiChar; StartIdx: Integer; const Lit: PAnsiChar): Boolean; inline;
+  var
+    K: Integer;
+    C: Byte;
+  begin
+    for K := 0 to 5 do
+    begin
+      C := Ord(Base[StartIdx - 1 + K]);
+      if (C >= Ord('A')) and (C <= Ord('Z')) then Inc(C, 32);
+      if C <> Ord(Lit[K]) then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+    Result := True;
+  end;
+
+begin
+  URL := '';
+  Key := '';
+  Result := False;
+  Len := Length(Text);
+  if Len = 0 then Exit;
+  P := PAnsiChar(Text);
+  I := 1;
+  while I <= Len do
+  begin
+    EqPos := 0;
+    for EndPos := I to Len do
+      if P[EndPos - 1] = '=' then
+      begin
+        EqPos := EndPos;
+        Break;
+      end;
+    if EqPos = 0 then Break;
+    EndPos := EqPos + 1;
+    while (EndPos <= Len) and (P[EndPos - 1] <> ';') do
+      Inc(EndPos);
+    { Match regex (\w*)(\s|)=(\s|)([^;]*) }
+    KeyEnd := EqPos - 1;
+    if (KeyEnd >= I) and (P[KeyEnd - 1] in [' ', #9, #10, #13, #11, #12]) then
+      Dec(KeyEnd);
+    KeyStart := KeyEnd;
+    while (KeyStart >= I) and (P[KeyStart - 1] in ['0'..'9', 'A'..'Z', 'a'..'z', '_']) do
+      Dec(KeyStart);
+    Inc(KeyStart);
+    KeyLen := KeyEnd - KeyStart + 1;
+    if KeyLen = 6 then
+    begin
+      if MatchLiteral6(P, KeyStart, 'refurl') then
+      begin
+        URL := Trim(Copy(Text, EqPos + 1, EndPos - EqPos - 1));
+        Result := True;
+      end
+      else if MatchLiteral6(P, KeyStart, 'refkey') then
+      begin
+        Key := Trim(Copy(Text, EqPos + 1, EndPos - EqPos - 1));
+        Result := True;
+      end;
+    end;
+    I := EndPos + 1;
+  end;
+end;
+{$ELSE}
 var
   Expr: TRegExpr;
   FieldName, FieldValue: AnsiString;
@@ -306,6 +503,7 @@ begin
     until not Expr.ExecNext;
   Expr.Free;
 end;
+{$ENDIF}
 { @end $8951C4 }
 
 function HashOf(Data: Pointer; Count: Integer): LongWord;
@@ -429,6 +627,236 @@ begin
 end;
 { @end $8953E8 }
 
+{$IFDEF FPC}
+procedure TOSWParserStruct.InvalidateChildIndex;
+begin
+  FChildHashDirty := True;
+  FPendingChildIdx := -1;
+end;
+
+procedure TOSWParserStruct.SetName(const NewName: AnsiString);
+var
+  OldName: AnsiString;
+begin
+  if FName = NewName then Exit;
+  OldName := FName;
+  FName := NewName;
+  if FParent <> nil then
+    FParent.OnChildRenamed(Self, OldName, NewName)
+  else if FParser <> nil then
+    FParser.OnSectionRenamed(Self, OldName, NewName);
+end;
+
+procedure TOSWParserStruct.InsertChildIntoHash(const ChildName: AnsiString; ChildIdx: Integer);
+var
+  Cap, OldCap, I, ExistingIdx: Integer;
+  H, Slot, Mask: LongWord;
+  OldSlots: array of TChildHashSlot;
+  Items: PPointerObjectList;
+begin
+  Cap := Length(FChildHashSlots);
+  if Cap = 0 then
+  begin
+    RebuildChildIndex;
+    Exit;
+  end;
+  { Grow table when load factor exceeds ~62.5% }
+  if (FChildHashCount + 1) * 8 > Cap * 5 then
+  begin
+    OldSlots := FChildHashSlots;
+    OldCap := Cap;
+    Cap := Cap shl 1;
+    SetLength(FChildHashSlots, Cap);
+    for I := 0 to Cap - 1 do
+    begin
+      FChildHashSlots[I].Hash := 0;
+      FChildHashSlots[I].ChildIdx := -1;
+    end;
+    Mask := LongWord(Cap - 1);
+    FChildHashMask := Mask;
+    for I := 0 to OldCap - 1 do
+    begin
+      ExistingIdx := OldSlots[I].ChildIdx;
+      if ExistingIdx >= 0 then
+      begin
+        H := OldSlots[I].Hash;
+        Slot := H and Mask;
+        while FChildHashSlots[Slot].ChildIdx >= 0 do
+          Slot := (Slot + 1) and Mask;
+        FChildHashSlots[Slot].Hash := H;
+        FChildHashSlots[Slot].ChildIdx := ExistingIdx;
+      end;
+    end;
+  end;
+  Mask := FChildHashMask;
+  H := SerializerHashCI(ChildName);
+  Slot := H and Mask;
+  Items := FChildren.List;
+  while True do
+  begin
+    ExistingIdx := FChildHashSlots[Slot].ChildIdx;
+    if ExistingIdx < 0 then
+    begin
+      FChildHashSlots[Slot].Hash := H;
+      FChildHashSlots[Slot].ChildIdx := ChildIdx;
+      Inc(FChildHashCount);
+      Exit;
+    end;
+    if (FChildHashSlots[Slot].Hash = H) and
+       SerializerSameText(TOSWParserStruct(Items^[ExistingIdx]).FName, ChildName) then
+      Exit; { Preserve first-child (smallest index) match semantics }
+    Slot := (Slot + 1) and Mask;
+  end;
+end;
+
+procedure TOSWParserStruct.RebuildChildIndex;
+var
+  Cnt, Cap, I, ExistingIdx: Integer;
+  H, Slot, Mask: LongWord;
+  Items: PPointerObjectList;
+  Child: TOSWParserStruct;
+begin
+  Cnt := FChildren.Count;
+  FChildHashDirty := False;
+  FPendingChildIdx := -1;
+  FChildHashCount := 0;
+  if Cnt < cParserHashThreshold then
+  begin
+    FChildHashSlots := nil;
+    FChildHashMask := 0;
+    Exit;
+  end;
+  Cap := 16;
+  while Cap < Cnt * 2 do
+    Cap := Cap shl 1;
+  SetLength(FChildHashSlots, Cap);
+  for I := 0 to Cap - 1 do
+  begin
+    FChildHashSlots[I].Hash := 0;
+    FChildHashSlots[I].ChildIdx := -1;
+  end;
+  Mask := LongWord(Cap - 1);
+  FChildHashMask := Mask;
+  Items := FChildren.List;
+  for I := 0 to Cnt - 1 do
+  begin
+    Child := TOSWParserStruct(Items^[I]);
+    H := SerializerHashCI(Child.FName);
+    Slot := H and Mask;
+    while True do
+    begin
+      ExistingIdx := FChildHashSlots[Slot].ChildIdx;
+      if ExistingIdx < 0 then
+      begin
+        FChildHashSlots[Slot].Hash := H;
+        FChildHashSlots[Slot].ChildIdx := I;
+        Inc(FChildHashCount);
+        Break;
+      end;
+      if (FChildHashSlots[Slot].Hash = H) and
+         SerializerSameText(TOSWParserStruct(Items^[ExistingIdx]).FName, Child.FName) then
+        Break; { Preserve first-child match semantics }
+      Slot := (Slot + 1) and Mask;
+    end;
+  end;
+end;
+
+procedure TOSWParserStruct.OnChildRenamed(Child: TOSWParserStruct; const OldName, NewName: AnsiString);
+var
+  Idx: Integer;
+begin
+  if (OldName = '') and (FPendingChildIdx >= 0) and (FPendingChildIdx < FChildren.Count) and
+     (FChildren.List^[FPendingChildIdx] = Child) then
+  begin
+    Idx := FPendingChildIdx;
+    FPendingChildIdx := -1;
+    if (Length(FChildHashSlots) > 0) and (not FChildHashDirty) then
+      InsertChildIntoHash(NewName, Idx);
+  end
+  else
+    InvalidateChildIndex;
+end;
+
+function TOSWParserStruct.FindChildDirect(const ChildName: AnsiString): TOSWParserStruct;
+var
+  Cnt, I, Idx: Integer;
+  Items: PPointerObjectList;
+  H, Slot, Mask: LongWord;
+  Candidate: TOSWParserStruct;
+begin
+  Cnt := FChildren.Count;
+  if Cnt = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  Items := FChildren.List;
+  if Cnt < cParserHashThreshold then
+  begin
+    for I := 0 to Cnt - 1 do
+    begin
+      Candidate := TOSWParserStruct(Items^[I]);
+      if SerializerSameText(Candidate.FName, ChildName) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+    Result := nil;
+    Exit;
+  end;
+  if FChildHashDirty or (Length(FChildHashSlots) = 0) then
+    RebuildChildIndex
+  else if FPendingChildIdx >= 0 then
+  begin
+    Idx := FPendingChildIdx;
+    FPendingChildIdx := -1;
+    if Idx < Cnt then
+      InsertChildIntoHash(TOSWParserStruct(Items^[Idx]).FName, Idx);
+  end;
+  H := SerializerHashCI(ChildName);
+  Mask := FChildHashMask;
+  Slot := H and Mask;
+  while True do
+  begin
+    Idx := FChildHashSlots[Slot].ChildIdx;
+    if Idx < 0 then
+    begin
+      Result := nil;
+      Exit;
+    end;
+    if FChildHashSlots[Slot].Hash = H then
+    begin
+      Candidate := TOSWParserStruct(Items^[Idx]);
+      if SerializerSameText(Candidate.FName, ChildName) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+    Slot := (Slot + 1) and Mask;
+  end;
+end;
+
+function TOSWParserStruct.AddSingleChild(const ChildName: AnsiString): TOSWParserStruct;
+begin
+  if ChildName <> '*' then
+  begin
+    Result := FindChildDirect(ChildName);
+    if Result = nil then
+    begin
+      Result := TOSWParserStruct.Create(Self);
+      Result.Name := ChildName;
+    end;
+  end
+  else
+  begin
+    Result := TOSWParserStruct.Create(Self);
+    Result.Name := '*';
+  end;
+end;
+{$ENDIF}
+
 { @routine $895430 TOSWParserStruct_AddChild }
 function TOSWParserStruct.AddChild(Key: AnsiString): TOSWParserStruct;
 var
@@ -448,7 +876,11 @@ begin
         Delete(Path, 1, Dot);
       end
       else Part := Path;
+      {$IFDEF FPC}
+      Result := Parent.FindChildDirect(Part);
+      {$ELSE}
       Result := Parent.GetChild(Part);
+      {$ENDIF}
       if Result = nil then
       begin
         Result := TOSWParserStruct.Create(Parent);
@@ -577,6 +1009,13 @@ begin
     Child._Free;
   end;
   FChildren.Clear;
+  {$IFDEF FPC}
+  FChildHashSlots := nil;
+  FChildHashMask := 0;
+  FChildHashCount := 0;
+  FPendingChildIdx := -1;
+  FChildHashDirty := False;
+  {$ENDIF}
   Value := #0;
 end;
 { @end $895878 }
@@ -587,8 +1026,18 @@ begin
   FParent := Parent;
   FParser := nil;
   FComments := nil;
+  {$IFDEF FPC}
+  FName := '';
+  FChildHashSlots := nil;
+  FChildHashMask := 0;
+  FChildHashCount := 0;
+  FPendingChildIdx := -1;
+  FChildHashDirty := False;
+  if Parent <> nil then Parent._AddChild(Self);
+  {$ELSE}
   if Parent <> nil then Parent._AddChild(Self);
   Name := '';
+  {$ENDIF}
   FChildren := TPersistentObjectList.Create;
   FChildren.ReleaseStorageOnClear := False;
   Value := #0;
@@ -618,11 +1067,36 @@ end;
 
 { @routine $8959B8 TOSWParserStruct__AddChild }
 procedure TOSWParserStruct._AddChild(Child: TOSWParserStruct);
+{$IFDEF FPC}
+var
+  NewIdx, PrevIdx: Integer;
+{$ENDIF}
 begin
   if Child <> nil then
   begin
+    {$IFDEF FPC}
+    NewIdx := FChildren.Add(Child);
+    Child.FParser := FParser;
+    if (Length(FChildHashSlots) > 0) and (not FChildHashDirty) then
+    begin
+      if Child.FName <> '' then
+        InsertChildIntoHash(Child.FName, NewIdx)
+      else
+      begin
+        if FPendingChildIdx >= 0 then
+        begin
+          PrevIdx := FPendingChildIdx;
+          FPendingChildIdx := -1;
+          if PrevIdx < FChildren.Count then
+            InsertChildIntoHash(TOSWParserStruct(FChildren.List^[PrevIdx]).FName, PrevIdx);
+        end;
+        FPendingChildIdx := NewIdx;
+      end;
+    end;
+    {$ELSE}
     FChildren.Add(Child);
     Child.FParser := FParser;
+    {$ENDIF}
   end;
 end;
 { @end $8959B8 }
@@ -630,12 +1104,56 @@ end;
 { @routine $8959D8 TOSWParserStruct__RemoveChild }
 procedure TOSWParserStruct._RemoveChild(Child: TOSWParserStruct);
 begin
-  if (Child <> nil) and (FChildren.Remove(Child) >= 0) then Child.FParent := nil;
+  if (Child <> nil) and (FChildren.Remove(Child) >= 0) then
+  begin
+    Child.FParent := nil;
+    {$IFDEF FPC}
+    InvalidateChildIndex;
+    {$ENDIF}
+  end;
 end;
 { @end $8959D8 }
 
 { @routine $8959F8 TOSWParserStruct_GetChild }
 function TOSWParserStruct.GetChild(Key: AnsiString): TOSWParserStruct;
+{$IFDEF FPC}
+var
+  Dot, StartPos, N: Integer;
+  Part, Path: AnsiString;
+  Cur: TOSWParserStruct;
+begin
+  Cur := Self;
+  Path := Key;
+  StartPos := 1;
+  N := Length(Path);
+  while Cur <> nil do
+  begin
+    if (N - StartPos + 1 > 1) and ((Path[StartPos] in [#9, ' ']) or (Path[N] in [#9, ' '])) then
+    begin
+      if StartPos > 1 then Path := Copy(Path, StartPos, N - StartPos + 1);
+      Path := Trim(Path);
+      StartPos := 1;
+      N := Length(Path);
+    end;
+    Dot := PosEx('.', Path, StartPos);
+    if Dot > 0 then
+    begin
+      Part := Copy(Path, StartPos, Dot - StartPos);
+      Cur := Cur.FindChildDirect(Part);
+      StartPos := Dot + 1;
+    end
+    else
+    begin
+      if StartPos = 1 then
+        Result := Cur.FindChildDirect(Path)
+      else
+        Result := Cur.FindChildDirect(Copy(Path, StartPos, N - StartPos + 1));
+      Exit;
+    end;
+  end;
+  Result := nil;
+end;
+{$ELSE}
 var
   I, Dot, N: Integer;
   Part, Path: AnsiString;
@@ -660,6 +1178,7 @@ begin
   end;
   Result := nil;
 end;
+{$ENDIF}
 { @end $8959F8 }
 
 { @routine $895B5C TOSWParserStruct_GetChildWithInd }
@@ -667,7 +1186,7 @@ function TOSWParserStruct.GetChildWithInd(Key: AnsiString): TOSWParserStruct;
 var
   Dot, N: Integer;
   Part, Path, Name, Tail: AnsiString;
-  Index, I: Integer;
+  Index{$IFNDEF FPC}, I{$ENDIF}: Integer;
 begin
   Result := nil;
   Path := Key;
@@ -679,7 +1198,7 @@ begin
   end;
   Dot := Pos('.', Path);
   if Dot > 0 then Part := Copy(Path, 1, Dot - 1) else Part := Path;
-  if IsDelimiterCharExists(Part, '[') and IsDelimiterCharExists(Part, ']') then
+  if {$IFDEF FPC}(Pos('[', Part) > 0) and (Pos(']', Part) > 0){$ELSE}IsDelimiterCharExists(Part, '[') and IsDelimiterCharExists(Part, ']'){$ENDIF} then
   begin
     Index := DoParseKeyIndices(Part, Name, Tail);
     Part := Name;
@@ -689,6 +1208,17 @@ begin
   else
     Index := -1;
   if Result = nil then
+  {$IFDEF FPC}
+  begin
+    Result := FindChildDirect(Part);
+    if Result <> nil then
+    begin
+      if (Index >= 0) and (Result.FChildren.Count > Index) then
+        Result := TOSWParserStruct(Result.FChildren.Get(Index));
+      if Dot <> 0 then Result := Result.GetChildWithInd(Copy(Path, Dot + 1, N));
+    end;
+  end;
+  {$ELSE}
     for I := 0 to FChildren.Count - 1 do
       if SameText(TOSWParserStruct(FChildren.Get(I)).Name, Part) then
       begin
@@ -698,6 +1228,7 @@ begin
         if Dot <> 0 then Result := Result.GetChildWithInd(Copy(Path, Dot + 1, N));
         Break;
       end;
+  {$ENDIF}
 end;
 { @end $895B5C }
 
@@ -1046,7 +1577,9 @@ function TOSWParserStruct.ReadAsVector(Key: AnsiString; const Default: TVector; 
 var
   Node: TOSWParserStruct;
 begin
+  {$IFNDEF FPC}
   if Key = #0 then Node := Self else Node := GetChild(Key);
+  {$ENDIF}
   Result := Default;
   if Key = #0 then Node := Self else Node := GetChild(Key);
   if Node <> nil then
@@ -1211,7 +1744,9 @@ function TOSWParserStruct.ReadAsAffineVector(Key: AnsiString; const Default: TAf
 var
   Node: TOSWParserStruct;
 begin
+  {$IFNDEF FPC}
   if Key = #0 then Node := Self else Node := GetChild(Key);
+  {$ENDIF}
   Result := Default;
   if Key = #0 then Node := Self else Node := GetChild(Key);
   if Node <> nil then
@@ -1243,7 +1778,9 @@ function TOSWParserStruct.ReadAsVector2f(Key: AnsiString; const Default: TVector
 var
   Node: TOSWParserStruct;
 begin
+  {$IFNDEF FPC}
   if Key = #0 then Node := Self else Node := GetChild(Key);
+  {$ENDIF}
   Result := Default;
   if Key = #0 then Node := Self else Node := GetChild(Key);
   if Node <> nil then
@@ -1610,13 +2147,22 @@ end;
 function TOSWParserStruct.LoadFromBinStream(Stream: TStream): Boolean;
 var
   N, I: Integer;
+  {$IFDEF FPC}
+  TmpName: AnsiString;
+  {$ENDIF}
 begin
   Clear;
   Result := True;
   N := 0;
   Stream.Read(N, SizeOf(N));
+  {$IFDEF FPC}
+  SetLength(TmpName, N);
+  if N > 0 then Stream.Read(TmpName[1], N);
+  Name := TmpName;
+  {$ELSE}
   SetLength(Name, N);
   if N > 0 then Stream.Read(Name[1], N);
+  {$ENDIF}
   N := 0;
   Stream.Read(N, SizeOf(N));
   SetLength(Value, N);
@@ -1645,7 +2191,12 @@ begin
   I := IndexOf(First);
   J := IndexOf(Second);
   if (I >= 0) and (J >= 0) and (I <> J) then
+  begin
     FChildren.Exchange(I, J);
+    {$IFDEF FPC}
+    InvalidateChildIndex;
+    {$ENDIF}
+  end;
 end;
 
 { @routine $89847C TOSWParserStruct_IsExists }
@@ -1735,12 +2286,225 @@ begin
   if FParent <> nil then Result := FParent.GetAbsOwner else Result := Self;
 end;
 
+{$IFDEF FPC}
+procedure TOSWParserEx.InvalidateSectionIndex;
+begin
+  FSectionHashDirty := True;
+  FPendingSectionIdx := -1;
+end;
+
+procedure TOSWParserEx.InsertSectionIntoHash(const SectionName: AnsiString; SectionIdx: Integer);
+var
+  Cap, OldCap, I, ExistingIdx: Integer;
+  H, Slot, Mask: LongWord;
+  OldSlots: array of TSectionHashSlot;
+  Items: PPointerObjectList;
+begin
+  Cap := Length(FSectionHashSlots);
+  if Cap = 0 then
+  begin
+    RebuildSectionIndex;
+    Exit;
+  end;
+  if (FSectionHashCount + 1) * 8 > Cap * 5 then
+  begin
+    OldSlots := FSectionHashSlots;
+    OldCap := Cap;
+    Cap := Cap shl 1;
+    SetLength(FSectionHashSlots, Cap);
+    for I := 0 to Cap - 1 do
+    begin
+      FSectionHashSlots[I].Hash := 0;
+      FSectionHashSlots[I].SectionIdx := -1;
+    end;
+    Mask := LongWord(Cap - 1);
+    FSectionHashMask := Mask;
+    for I := 0 to OldCap - 1 do
+    begin
+      ExistingIdx := OldSlots[I].SectionIdx;
+      if ExistingIdx >= 0 then
+      begin
+        H := OldSlots[I].Hash;
+        Slot := H and Mask;
+        while FSectionHashSlots[Slot].SectionIdx >= 0 do
+          Slot := (Slot + 1) and Mask;
+        FSectionHashSlots[Slot].Hash := H;
+        FSectionHashSlots[Slot].SectionIdx := ExistingIdx;
+      end;
+    end;
+  end;
+  Mask := FSectionHashMask;
+  H := SerializerHashCI(SectionName);
+  Slot := H and Mask;
+  Items := FNodes.List;
+  while True do
+  begin
+    ExistingIdx := FSectionHashSlots[Slot].SectionIdx;
+    if ExistingIdx < 0 then
+    begin
+      FSectionHashSlots[Slot].Hash := H;
+      FSectionHashSlots[Slot].SectionIdx := SectionIdx;
+      Inc(FSectionHashCount);
+      Exit;
+    end;
+    if (FSectionHashSlots[Slot].Hash = H) and
+       SerializerSameText(TOSWParserStruct(Items^[ExistingIdx]).FName, SectionName) then
+      Exit;
+    Slot := (Slot + 1) and Mask;
+  end;
+end;
+
+procedure TOSWParserEx.RebuildSectionIndex;
+var
+  Cnt, Cap, I, ExistingIdx: Integer;
+  H, Slot, Mask: LongWord;
+  Items: PPointerObjectList;
+  Sec: TOSWParserStruct;
+begin
+  Cnt := FNodes.Count;
+  FSectionHashDirty := False;
+  FPendingSectionIdx := -1;
+  FSectionHashCount := 0;
+  if Cnt < cParserHashThreshold then
+  begin
+    FSectionHashSlots := nil;
+    FSectionHashMask := 0;
+    Exit;
+  end;
+  Cap := 16;
+  while Cap < Cnt * 2 do
+    Cap := Cap shl 1;
+  SetLength(FSectionHashSlots, Cap);
+  for I := 0 to Cap - 1 do
+  begin
+    FSectionHashSlots[I].Hash := 0;
+    FSectionHashSlots[I].SectionIdx := -1;
+  end;
+  Mask := LongWord(Cap - 1);
+  FSectionHashMask := Mask;
+  Items := FNodes.List;
+  for I := 0 to Cnt - 1 do
+  begin
+    Sec := TOSWParserStruct(Items^[I]);
+    H := SerializerHashCI(Sec.FName);
+    Slot := H and Mask;
+    while True do
+    begin
+      ExistingIdx := FSectionHashSlots[Slot].SectionIdx;
+      if ExistingIdx < 0 then
+      begin
+        FSectionHashSlots[Slot].Hash := H;
+        FSectionHashSlots[Slot].SectionIdx := I;
+        Inc(FSectionHashCount);
+        Break;
+      end;
+      if (FSectionHashSlots[Slot].Hash = H) and
+         SerializerSameText(TOSWParserStruct(Items^[ExistingIdx]).FName, Sec.FName) then
+        Break;
+      Slot := (Slot + 1) and Mask;
+    end;
+  end;
+end;
+
+procedure TOSWParserEx.OnSectionRenamed(Section: TOSWParserStruct; const OldName, NewName: AnsiString);
+var
+  Idx: Integer;
+begin
+  if (OldName = '') and (FPendingSectionIdx >= 0) and (FPendingSectionIdx < FNodes.Count) and
+     (FNodes.List^[FPendingSectionIdx] = Section) then
+  begin
+    Idx := FPendingSectionIdx;
+    FPendingSectionIdx := -1;
+    if (Length(FSectionHashSlots) > 0) and (not FSectionHashDirty) then
+      InsertSectionIntoHash(NewName, Idx);
+  end
+  else
+    InvalidateSectionIndex;
+end;
+
+function TOSWParserEx.FindSectionDirect(const SectionName: AnsiString): TOSWParserStruct;
+var
+  Cnt, I, Idx: Integer;
+  Items: PPointerObjectList;
+  H, Slot, Mask: LongWord;
+  Candidate: TOSWParserStruct;
+begin
+  Cnt := FNodes.Count;
+  if Cnt = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  Items := FNodes.List;
+  if Cnt < cParserHashThreshold then
+  begin
+    for I := 0 to Cnt - 1 do
+    begin
+      Candidate := TOSWParserStruct(Items^[I]);
+      if SerializerSameText(Candidate.FName, SectionName) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+    Result := nil;
+    Exit;
+  end;
+  if FSectionHashDirty or (Length(FSectionHashSlots) = 0) then
+    RebuildSectionIndex
+  else if FPendingSectionIdx >= 0 then
+  begin
+    Idx := FPendingSectionIdx;
+    FPendingSectionIdx := -1;
+    if Idx < Cnt then
+      InsertSectionIntoHash(TOSWParserStruct(Items^[Idx]).FName, Idx);
+  end;
+  H := SerializerHashCI(SectionName);
+  Mask := FSectionHashMask;
+  Slot := H and Mask;
+  while True do
+  begin
+    Idx := FSectionHashSlots[Slot].SectionIdx;
+    if Idx < 0 then
+    begin
+      Result := nil;
+      Exit;
+    end;
+    if FSectionHashSlots[Slot].Hash = H then
+    begin
+      Candidate := TOSWParserStruct(Items^[Idx]);
+      if SerializerSameText(Candidate.FName, SectionName) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+    Slot := (Slot + 1) and Mask;
+  end;
+end;
+{$ENDIF}
+
 { @routine $898698 TOSWParserEx_Clear }
 procedure TOSWParserEx.Clear;
+{$IFDEF FPC}
+var
+  I: Integer;
+begin
+  for I := 0 to FNodes.Count - 1 do
+    TOSWParserStruct(FNodes.List^[I])._Free;
+  FNodes.Clear;
+  FSectionHashSlots := nil;
+  FSectionHashMask := 0;
+  FSectionHashCount := 0;
+  FPendingSectionIdx := -1;
+  FSectionHashDirty := False;
+end;
+{$ELSE}
 begin
   while FNodes.Count <> 0 do TObject(FNodes.Get(0)).Free;
   FNodes.Clear;
 end;
+{$ENDIF}
 { @end $898698 }
 
 { @routine $8986C0 TOSWParserEx_Create }
@@ -1751,6 +2515,13 @@ begin
   FNodes.ReleaseStorageOnClear := False;
   FUseNewStyleKeys := True;
   FWriteMode := psWrite;
+  {$IFDEF FPC}
+  FSectionHashSlots := nil;
+  FSectionHashMask := 0;
+  FSectionHashCount := 0;
+  FPendingSectionIdx := -1;
+  FSectionHashDirty := False;
+  {$ENDIF}
 end;
 { @end $8986C0 }
 
@@ -1810,6 +2581,135 @@ end;
 { @end $898788 }
 
 { @routine $898844 GetLexeme }
+{$IFDEF FPC}
+procedure ParseLexemeFast(const Text: AnsiString; var Lex: TLexeme);
+var
+  CloseBrace, OpenBrace, EqPos, ColonPos, N, StartIdx, EndIdx, I: Integer;
+  S1, E1, S2, E2: Integer;
+  Line, ReferenceText: AnsiString;
+  P: PAnsiChar;
+
+  procedure AssignTrimmedSlice(Base: PAnsiChar; AStart, AEnd: Integer; out Dest: AnsiString); inline;
+  begin
+    while (AStart <= AEnd) and (Base[AStart - 1] <= ' ') do Inc(AStart);
+    while (AEnd >= AStart) and (Base[AEnd - 1] <= ' ') do Dec(AEnd);
+    if AStart > AEnd then
+      Dest := ''
+    else
+      SetString(Dest, Base + (AStart - 1), AEnd - AStart + 1);
+  end;
+
+begin
+  Lex.Key := '';
+  Lex.Value := '';
+  Lex.ReferenceURL := '';
+  Lex.ReferenceKey := '';
+  Lex.Kind := lkComment;
+  N := Length(Text);
+  if N = 0 then Exit;
+  P := PAnsiChar(Text);
+  StartIdx := 1;
+  while (StartIdx <= N) and (P[StartIdx - 1] <= ' ') do
+    Inc(StartIdx);
+  if (StartIdx > N) or (P[StartIdx - 1] = '/') then
+    Exit;
+  EndIdx := N;
+  while (EndIdx >= StartIdx) and (P[EndIdx - 1] <= ' ') do
+    Dec(EndIdx);
+
+  Lex.Kind := lkText;
+  { Single pass over trimmed bounds to locate first '{', '=', ':' }
+  OpenBrace := 0;
+  EqPos := 0;
+  ColonPos := 0;
+  for I := StartIdx to EndIdx do
+  begin
+    case P[I - 1] of
+      '{': if OpenBrace = 0 then OpenBrace := I;
+      '=': if EqPos = 0 then EqPos := I;
+      ':': if ColonPos = 0 then ColonPos := I;
+    end;
+  end;
+
+  if OpenBrace <> 0 then
+  begin
+    CloseBrace := 0;
+    for I := StartIdx to EndIdx do
+      if P[I - 1] = '}' then
+      begin
+        CloseBrace := I;
+        Break;
+      end;
+    if CloseBrace <> 0 then
+    begin
+      AssignTrimmedSlice(P, OpenBrace + 1, CloseBrace - 1, ReferenceText);
+      if GetRefers(ReferenceText, Lex.ReferenceURL, Lex.ReferenceKey) then
+      begin
+        { Reconstruct line without reference block }
+        S1 := StartIdx; E1 := OpenBrace - 1;
+        while (S1 <= E1) and (P[S1 - 1] <= ' ') do Inc(S1);
+        while (E1 >= S1) and (P[E1 - 1] <= ' ') do Dec(E1);
+        S2 := CloseBrace + 1; E2 := EndIdx;
+        while (S2 <= E2) and (P[S2 - 1] <= ' ') do Inc(S2);
+        while (E2 >= S2) and (P[E2 - 1] <= ' ') do Dec(E2);
+        if (S1 <= E1) and (S2 <= E2) then
+        begin
+          SetLength(Line, (E1 - S1 + 1) + (E2 - S2 + 1));
+          Move(P[S1 - 1], Line[1], E1 - S1 + 1);
+          Move(P[S2 - 1], Line[E1 - S1 + 2], E2 - S2 + 1);
+        end
+        else if S1 <= E1 then
+          SetString(Line, P + (S1 - 1), E1 - S1 + 1)
+        else if S2 <= E2 then
+          SetString(Line, P + (S2 - 1), E2 - S2 + 1)
+        else
+          Line := '';
+        P := PAnsiChar(Line);
+        StartIdx := 1;
+        EndIdx := Length(Line);
+        Lex.Kind := lkReference;
+        EqPos := 0;
+        ColonPos := 0;
+        for I := StartIdx to EndIdx do
+        begin
+          if (EqPos = 0) and (P[I - 1] = '=') then EqPos := I
+          else if (ColonPos = 0) and (P[I - 1] = ':') then ColonPos := I;
+        end;
+      end;
+    end;
+  end;
+
+  if EqPos <> 0 then
+  begin
+    AssignTrimmedSlice(P, EqPos + 1, EndIdx, Lex.Value);
+    AssignTrimmedSlice(P, StartIdx, EqPos - 1, Lex.Key);
+    ReplaceBracketsWithDots(Lex.Key);
+    Lex.Kind := lkAssignment;
+  end
+  else if ColonPos <> 0 then
+  begin
+    AssignTrimmedSlice(P, ColonPos + 1, EndIdx, Lex.Key);
+    AssignTrimmedSlice(P, StartIdx, ColonPos - 1, Lex.Value);
+    ReplaceBracketsWithDots(Lex.Value);
+    Lex.Kind := lkDirective;
+  end
+  else
+  begin
+    if StartIdx <= EndIdx then
+      SetString(Lex.Key, P + (StartIdx - 1), EndIdx - StartIdx + 1)
+    else
+      Lex.Key := '';
+    if SerializerSameText(Lex.Key, 'section.begin') or SerializerSameText(Lex.Key, 'section.end') or
+       SerializerSameText(Lex.Key, 'struct.begin') or SerializerSameText(Lex.Key, 'struct.end') then
+      Lex.Kind := lkDirective;
+  end;
+end;
+
+function GetLexeme(const Text: AnsiString): TLexeme;
+begin
+  ParseLexemeFast(Text, Result);
+end;
+{$ELSE}
 function GetLexeme(const Text: AnsiString): TLexeme;
 var
   CloseBrace, Separator, N: Integer;
@@ -1871,6 +2771,7 @@ begin
     end;
   end;
 end;
+{$ENDIF}
 { @end $898844 }
 
 { @routine $898C28 GetStruct }
@@ -1880,7 +2781,14 @@ var
   Start, Dot: Integer;
 begin
   Result := Parent;
+  {$IFDEF FPC}
+  if (Length(Key) > 0) and (Key[1] > ' ') and (Key[Length(Key)] > ' ') then
+    Path := Key
+  else
+    Path := Trim(Key);
+  {$ELSE}
   Path := Trim(Key);
+  {$ENDIF}
   if Path = '' then
     Result := nil
   else
@@ -1890,16 +2798,16 @@ begin
     while Dot <> 0 do
     begin
       Part := Copy(Path, Start, Dot - Start);
-      if Part <> '' then Result := Result.AddChild(Part);
+      if Part <> '' then Result := Result.{$IFDEF FPC}AddSingleChild(Trim(Part)){$ELSE}AddChild(Part){$ENDIF};
       Start := Dot + 1;
       Dot := PosEx('.', Path, Start);
     end;
     if Start = 1 then
-      Result := Result.AddChild(Path)
+      Result := Result.{$IFDEF FPC}AddSingleChild(Path){$ELSE}AddChild(Path){$ENDIF}
     else
     begin
       Part := Copy(Path, Start, Length(Path));
-      if Part <> '' then Result := Result.AddChild(Part);
+      if Part <> '' then Result := Result.{$IFDEF FPC}AddSingleChild(Trim(Part)){$ELSE}AddChild(Part){$ENDIF};
     end;
     Result.SetRefURL(URL);
     Result.SetRefKey(ReferenceKey);
@@ -1911,13 +2819,50 @@ end;
 { @routine $898D6C ParseStruct }
 function ParseStruct(Node: TOSWParserStruct; Lines: TStrings; StartLine: Integer; var LastLine: Integer): Boolean;
 var
-  I: Integer;
+  I{$IFDEF FPC}, LineCount{$ENDIF}: Integer;
   Lexeme: TLexeme;
   Child: TOSWParserStruct;
 begin
   Result := False;
   if (Node <> nil) and (Lines <> nil) then
   begin
+    {$IFDEF FPC}
+    LineCount := Lines.Count;
+    LastLine := LineCount - 1;
+    I := StartLine;
+    while I < LineCount do
+    begin
+      ParseLexemeFast(Lines[I], Lexeme);
+      if Lexeme.Kind = lkComment then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      if Lexeme.Kind = lkDirective then
+      begin
+        Result := False;
+        if SerializerSameText(Lexeme.Key, 'struct.end') then
+        begin
+          Result := True;
+          LastLine := I;
+          Exit;
+        end;
+        if SerializerSameText(Lexeme.Key, 'struct.begin') then
+        begin
+          Child := GetStruct(Lexeme.Value, Node, Lexeme.ReferenceURL, Lexeme.ReferenceKey);
+          Result := ParseStruct(Child, Lines, I + 1, LastLine);
+          if Result then I := LastLine;
+        end;
+        if not Result then Exit;
+      end;
+      if Lexeme.Kind = lkAssignment then
+      begin
+        Child := GetStruct(Lexeme.Key, Node, Lexeme.ReferenceURL, Lexeme.ReferenceKey);
+        if Child <> nil then Child.Value := Lexeme.Value;
+      end;
+      Inc(I);
+    end;
+    {$ELSE}
     LastLine := Lines.Count - 1;
     I := StartLine;
     while I < Lines.Count do
@@ -1952,6 +2897,7 @@ begin
       end;
       Inc(I);
     end;
+    {$ENDIF}
     Result := False;
   end;
 end;
@@ -1960,13 +2906,50 @@ end;
 { @routine $898F04 ParseSection }
 function ParseSection(Node: TOSWParserStruct; Lines: TStrings; StartLine: Integer; var LastLine: Integer): Boolean;
 var
-  I: Integer;
+  I{$IFDEF FPC}, LineCount{$ENDIF}: Integer;
   Lexeme: TLexeme;
   Child: TOSWParserStruct;
 begin
   Result := False;
   if (Node <> nil) and (Lines <> nil) then
   begin
+    {$IFDEF FPC}
+    LineCount := Lines.Count;
+    LastLine := LineCount - 1;
+    I := StartLine;
+    while I < LineCount do
+    begin
+      ParseLexemeFast(Lines[I], Lexeme);
+      if Lexeme.Kind = lkComment then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      if Lexeme.Kind = lkDirective then
+      begin
+        Result := False;
+        if SerializerSameText(Lexeme.Key, 'section.end') then
+        begin
+          Result := True;
+          LastLine := I;
+          Exit;
+        end;
+        if SerializerSameText(Lexeme.Key, 'struct.begin') then
+        begin
+          Child := GetStruct(Lexeme.Value, Node, Lexeme.ReferenceURL, Lexeme.ReferenceKey);
+          Result := ParseStruct(Child, Lines, I + 1, LastLine);
+          if Result then I := LastLine;
+        end;
+        if not Result then Exit;
+      end;
+      if Lexeme.Kind = lkAssignment then
+      begin
+        Child := GetStruct(Lexeme.Key, Node, Lexeme.ReferenceURL, Lexeme.ReferenceKey);
+        if Child <> nil then Child.Value := Lexeme.Value;
+      end;
+      Inc(I);
+    end;
+    {$ELSE}
     LastLine := Lines.Count - 1;
     I := StartLine;
     while I < Lines.Count do
@@ -2001,6 +2984,7 @@ begin
       end;
       Inc(I);
     end;
+    {$ENDIF}
     Result := False;
   end;
 end;
@@ -2071,7 +3055,11 @@ begin
     Result := True;
     while I < Lines.Count do
     begin
+      {$IFDEF FPC}
+      ParseLexemeFast(Lines[I], Lexeme);
+      {$ELSE}
       Lexeme := GetLexeme(Lines[I]);
+      {$ENDIF}
       if Lexeme.Kind = lkComment then
       begin
         Inc(I);
@@ -2079,7 +3067,7 @@ begin
       end;
       if Lexeme.Kind = lkDirective then
       begin
-        Result := SameText(Lexeme.Key, 'section.begin');
+        Result := {$IFDEF FPC}SerializerSameText{$ELSE}SameText{$ENDIF}(Lexeme.Key, 'section.begin');
         if Result then
         begin
           Result := ParseSection(AddSection(nil, Lexeme.Value, Lexeme.ReferenceURL, Lexeme.ReferenceKey),
@@ -2286,7 +3274,13 @@ end;
 { @routine $899DAC TOSWParserEx__RemoveSection }
 procedure TOSWParserEx._RemoveSection(Node: TOSWParserStruct);
 begin
-  if Node <> nil then FNodes.Remove(Node);
+  if Node <> nil then
+  begin
+    FNodes.Remove(Node);
+    {$IFDEF FPC}
+    InvalidateSectionIndex;
+    {$ENDIF}
+  end;
 end;
 { @end $899DAC }
 
@@ -2297,6 +3291,10 @@ end;
 
 { @routine $899DBC TOSWParserEx_AddSection }
 function TOSWParserEx.AddSection(Node: TOSWParserStruct; Name, Value, Comment: AnsiString): TOSWParserStruct;
+{$IFDEF FPC}
+var
+  NewIdx, PrevIdx: Integer;
+{$ENDIF}
 begin
   if Node = nil then Node := TOSWParserStruct.Create(nil);
   Result := Node;
@@ -2304,7 +3302,27 @@ begin
   begin
     if Node.FParent <> nil then Node.FParent._RemoveChild(Node);
     Node.FParser := Self;
+    {$IFDEF FPC}
+    NewIdx := FNodes.Add(Node);
+    if (Length(FSectionHashSlots) > 0) and (not FSectionHashDirty) then
+    begin
+      if Node.FName <> '' then
+        InsertSectionIntoHash(Node.FName, NewIdx)
+      else
+      begin
+        if FPendingSectionIdx >= 0 then
+        begin
+          PrevIdx := FPendingSectionIdx;
+          FPendingSectionIdx := -1;
+          if PrevIdx < FNodes.Count then
+            InsertSectionIntoHash(TOSWParserStruct(FNodes.List^[PrevIdx]).FName, PrevIdx);
+        end;
+        FPendingSectionIdx := NewIdx;
+      end;
+    end;
+    {$ELSE}
     FNodes.Add(Node);
+    {$ENDIF}
     Result.Name := Name;
     Result.SetRefURL(Value);
     Result.SetRefKey(Comment);
@@ -2319,6 +3337,9 @@ var
   I, Count: Integer;
   Node: TOSWParserStruct;
 begin
+  {$IFDEF FPC}
+  Result := True;
+  {$ENDIF}
   Stream.Write(BinaryParserSignature, SizeOf(BinaryParserSignature));
   Count := GetCount;
   Stream.Write(Count, SizeOf(Count));
@@ -2334,15 +3355,27 @@ end;
 function TOSWParserEx.LoadFromBinStream(Stream: TStream): Boolean;
 var
   Count, I: Integer;
+  {$IFDEF FPC}
+  Sig: array[0..3] of Byte;
+  {$ELSE}
   SignatureByte: Byte;
+  {$ENDIF}
 begin
   Result := False;
+  {$IFDEF FPC}
+  if Stream.Read(Sig, SizeOf(Sig)) <> SizeOf(Sig) then
+    Exit;
+  for I := Low(BinaryParserSignature) to High(BinaryParserSignature) do
+    if Sig[I] <> BinaryParserSignature[I] then
+      Exit;
+  {$ELSE}
   for I := Low(BinaryParserSignature) to High(BinaryParserSignature) do
   begin
     Stream.Read(SignatureByte, SizeOf(SignatureByte));
     if SignatureByte <> BinaryParserSignature[I] then
       Exit;
   end;
+  {$ENDIF}
   Count := 0;
   Stream.Read(Count, SizeOf(Count));
   for I := 0 to Count - 1 do
@@ -2381,7 +3414,7 @@ var
   Part, Rest, Path: AnsiString;
   Index: Integer;
   Name, Tail: AnsiString;
-  N, I: Integer;
+  N{$IFNDEF FPC}, I{$ENDIF}: Integer;
   Section: TOSWParserStruct;
 begin
   Section := nil;
@@ -2403,7 +3436,7 @@ begin
     Part := Path;
     Rest := '';
   end;
-  if IsDelimiterCharExists(Part, '[') and IsDelimiterCharExists(Part, ']') then
+  if {$IFDEF FPC}(Pos('[', Part) > 0) and (Pos(']', Part) > 0){$ELSE}IsDelimiterCharExists(Part, '[') and IsDelimiterCharExists(Part, ']'){$ENDIF} then
   begin
     Index := DoParseKeyIndices(Part, Name, Tail);
     Part := Name;
@@ -2412,6 +3445,13 @@ begin
   else
     Index := -1;
   if Section = nil then
+  {$IFDEF FPC}
+  begin
+    Section := FindSectionDirect(Part);
+    if (Section <> nil) and (Index >= 0) and (Section.FChildren.Count > Index) then
+      Section := TOSWParserStruct(Section.FChildren[Index]);
+  end;
+  {$ELSE}
     for I := 0 to GetCount - 1 do
       if SameText(GetSection(I).Name, Part) then
       begin
@@ -2420,6 +3460,7 @@ begin
           Section := TOSWParserStruct(Section.FChildren[Index]);
         Break;
       end;
+  {$ENDIF}
   if Section <> nil then
   begin
     if Rest <> '' then Result := Section.GetChildWithInd(Rest)

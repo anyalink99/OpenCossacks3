@@ -919,10 +919,14 @@ end;
 { @routine $4C0828 TOSWVirtualHandle_DoDestroyHandle }
 procedure TOSWVirtualHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   ClearGLError;
+  {$ENDIF}
   if Assigned(FOnDestroy) then
     FOnDestroy(Self, Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C0828 }
 
@@ -936,9 +940,13 @@ end;
 { @routine $4C0854 TOSWListHandle_DoDestroyHandle }
 procedure TOSWListHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   ClearGLError;
+  {$ENDIF}
   glDeleteLists(Handle, 1);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C0854 }
 
@@ -968,9 +976,13 @@ end;
 { @routine $4C0880 TOSWTextureHandle_DoDestroyHandle }
 procedure TOSWTextureHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   glDeleteTextures(1, @Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C0880 }
 
@@ -986,9 +998,13 @@ end;
 { @routine $4C08B0 TOSWOcclusionQueryHandle_DoDestroyHandle }
 procedure TOSWOcclusionQueryHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   glDeleteQueriesARB(1, @Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C08B0 }
 
@@ -1041,9 +1057,13 @@ end;
 
 procedure TOSWVBOHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   glDeleteBuffersARB(1, @Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 
 procedure TOSWVBOHandle.Bind;
@@ -1097,9 +1117,13 @@ end;
 { @routine $4C0920 TOSWGLSLHandle_DoDestroyHandle }
 procedure TOSWGLSLHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   ClearGLError;
+  {$ENDIF}
   glDeleteObjectARB(Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C0920 }
 
@@ -1539,20 +1563,28 @@ end;
 { @routine $4C1140 TOSWRBOHandle_DoDestroyHandle }
 procedure TOSWRBOHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   if not IgnoreContextActivationFailures then glDeleteRenderbuffersEXT(1, @Handle);
   FStorageAllocated := False;
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C1140 }
 
 { @routine $4C116C TOSWRBOHandle_DirectDestroyHandle }
 procedure TOSWRBOHandle.DirectDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   Handle := 0;
   FStorageAllocated := False;
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
 end;
 { @end $4C116C }
 
@@ -1647,10 +1679,14 @@ end;
 { @routine $4C1484 TOSWFBOHandle_DoDestroyHandle }
 procedure TOSWFBOHandle.DoDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   if (DepthBuffer <> nil) and not FUsesExternalDepthBuffer then DepthBuffer.Destroy;
   if not IgnoreContextActivationFailures then glDeleteFramebuffersEXT(1, @Handle);
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
   Handle := 0;
   FUsesExternalDepthBuffer := False;
   DepthBuffer := nil;
@@ -1662,13 +1698,17 @@ end;
 { @routine $4C14D8 TOSWFBOHandle_DirectDestroyHandle }
 procedure TOSWFBOHandle.DirectDestroyHandle;
 begin
+  {$IFDEF DEBUG}
   glGetError;
+  {$ENDIF}
   if (DepthBuffer <> nil) and not FUsesExternalDepthBuffer then
   begin
     DepthBuffer.DirectDestroyHandle;
     DepthBuffer.Destroy;
   end;
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
   Handle := 0;
   FUsesExternalDepthBuffer := False;
   DepthBuffer := nil;

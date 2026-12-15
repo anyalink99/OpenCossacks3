@@ -63,11 +63,11 @@ end;
 { @routine $764D9C TXPatternMask_Clear }
 procedure TXPatternMask.Clear;
 var
-  X, Y: Integer;
+  Y: Integer;
 begin
-  for Y := 0 to FHeight - 1 do
-    for X := 0 to FWidth - 1 do
-      FCells[Y, X] := False;
+  if FWidth > 0 then
+    for Y := 0 to FHeight - 1 do
+      FillChar(FCells[Y, 0], FWidth * SizeOf(Boolean), 0);
 end;
 { @end $764D9C }
 
@@ -88,16 +88,54 @@ end;
 
 { @routine $764E34 TXPatternMask_DoFill }
 procedure TXPatternMask.DoFill(Y, X, MinY, MinX, MaxY, MaxX: Integer);
+var
+  StackX, StackY: array of Integer;
+  Top, Cap, CurX, CurY, LowY, HighY, LowX, HighX: Integer;
+
+  procedure PushCell(NY, NX: Integer);
+  begin
+    FCells[NY, NX] := True;
+    if Top >= Cap then
+    begin
+      if Cap = 0 then Cap := 256 else Cap := Cap * 2;
+      SetLength(StackX, Cap);
+      SetLength(StackY, Cap);
+    end;
+    StackX[Top] := NX;
+    StackY[Top] := NY;
+    Inc(Top);
+  end;
+
 begin
-  FCells[Y, X] := True;
-  if (Y > MinY) and (Y > 0) and not FCells[Y - 1, X] then
-    DoFill(Y - 1, X, MinY, MinX, MaxY, MaxX);
-  if (Y < MaxY) and (Y < FHeight - 1) and not FCells[Y + 1, X] then
-    DoFill(Y + 1, X, MinY, MinX, MaxY, MaxX);
-  if (X > MinX) and (X > 0) and not FCells[Y, X - 1] then
-    DoFill(Y, X - 1, MinY, MinX, MaxY, MaxX);
-  if (X < MaxX) and (X < FWidth - 1) and not FCells[Y, X + 1] then
-    DoFill(Y, X + 1, MinY, MinX, MaxY, MaxX);
+  if (Y < 0) or (Y >= FHeight) or (X < 0) or (X >= FWidth) then Exit;
+  LowY := MinY;
+  if LowY < 0 then LowY := 0;
+  HighY := MaxY;
+  if HighY > FHeight - 1 then HighY := FHeight - 1;
+  LowX := MinX;
+  if LowX < 0 then LowX := 0;
+  HighX := MaxX;
+  if HighX > FWidth - 1 then HighX := FWidth - 1;
+
+  StackX := nil;
+  StackY := nil;
+  Top := 0;
+  Cap := 0;
+  PushCell(Y, X);
+  while Top > 0 do
+  begin
+    Dec(Top);
+    CurX := StackX[Top];
+    CurY := StackY[Top];
+    if (CurY > LowY) and not FCells[CurY - 1, CurX] then
+      PushCell(CurY - 1, CurX);
+    if (CurY < HighY) and not FCells[CurY + 1, CurX] then
+      PushCell(CurY + 1, CurX);
+    if (CurX > LowX) and not FCells[CurY, CurX - 1] then
+      PushCell(CurY, CurX - 1);
+    if (CurX < HighX) and not FCells[CurY, CurX + 1] then
+      PushCell(CurY, CurX + 1);
+  end;
 end;
 { @end $764E34 }
 
@@ -317,6 +355,7 @@ end;
 function TXPatternMask.MaskToPosition(Y, X: Integer): TAffineVector;
 begin
   Result[0] := X - FWidth div 2;
+  Result[1] := 0;
   Result[2] := Y - FHeight div 2;
 end;
 { @end $765B74 }

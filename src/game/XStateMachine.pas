@@ -15,10 +15,18 @@ type
     Name: AnsiString; // @offset $00
     Value: AnsiString; // @offset $04
     Flags: TXStateMachineStateChanges; // @offset $08
+    NameHash: LongWord;
   end;
   TXBaseState = class;
 
   TXStateMachineStack = class(TObject) // @size $0C
+  private
+    FCount: Integer;
+    FHashSlots: array of Integer; { 1-based item index; 0 = empty }
+    FHashDirty: Boolean;
+    procedure EnsureCapacity(MinCount: Integer);
+    procedure RebuildHash;
+    procedure InsertHashSlot(Index: Integer);
   public
     FItems: array of TXStateMachineStackItem; // @offset $04
     FData: TOSWParserStruct; // @offset $08
@@ -284,19 +292,138 @@ implementation
 
 uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM{$ENDIF}{$ENDIF};
 
+function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
+var
+  I, Len: Integer;
+  C: Byte;
+  H: LongWord;
+begin
+  H := 2166136261;
+  Len := Length(S);
+  for I := 1 to Len do
+  begin
+    C := Byte(S[I]);
+    if (C >= Ord('A')) and (C <= Ord('Z')) then
+      C := C or $20;
+    H := (H xor C) * 16777619;
+  end;
+  Result := H;
+end;
+
+function FastSameTextASCII(const A, B: AnsiString): Boolean; {$IFDEF FPC}inline;{$ENDIF}
+var
+  I, Len: Integer;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if Pointer(A) = Pointer(B) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  for I := 1 to Len do
+  begin
+    CA := Byte(A[I]);
+    CB := Byte(B[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then CA := CA or $20;
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then CB := CB or $20;
+      if CA <> CB then
+      begin
+        if (CA >= $80) or (CB >= $80) then
+        begin
+          Result := SameText(A, B);
+          Exit;
+        end;
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+
+function FastTryParseInt32(const S: AnsiString; out Value: Integer): Boolean; {$IFDEF FPC}inline;{$ENDIF}
+var
+  I, Len: Integer;
+  Neg: Boolean;
+  Acc: Int64;
+  D: Integer;
+  C: AnsiChar;
+begin
+  Len := Length(S);
+  if Len = 0 then
+  begin
+    Value := 0;
+    Result := False;
+    Exit;
+  end;
+  I := 1;
+  C := S[1];
+  Neg := False;
+  if C = '-' then
+  begin
+    Neg := True;
+    Inc(I);
+  end
+  else if C = '+' then
+    Inc(I);
+  if (I <= Len) and (Len - I <= 9) then
+  begin
+    Acc := 0;
+    while I <= Len do
+    begin
+      D := Ord(S[I]) - Ord('0');
+      if (D < 0) or (D > 9) then
+      begin
+        Result := TryStrToInt(S, Value);
+        Exit;
+      end;
+      Acc := Acc * 10 + D;
+      Inc(I);
+    end;
+    if Neg then
+      Acc := -Acc;
+    if (Acc >= Low(Integer)) and (Acc <= High(Integer)) then
+    begin
+      Value := Integer(Acc);
+      Result := True;
+      Exit;
+    end;
+    Value := 0;
+    Result := False;
+    Exit;
+  end;
+  Result := TryStrToInt(S, Value);
+end;
+
 {$IFDEF CPUX86_64}
 {$IFDEF FPC}
-function ParseStackIntOrHandle(const S: AnsiString): Integer;
+function ParseStackIntOrHandle(const S: AnsiString): Integer; inline;
 var
   Val32: Integer;
   Val64: Int64;
 begin
-  if TryStrToInt(S, Val32) then
+  if S = '' then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if FastTryParseInt32(S, Val32) then
   begin
     Result := Val32;
     Exit;
   end;
-  if TryStrToInt64(S, Val64) and IsValidObjectAddr(PtrInt(Val64), TObject) then
+  if TryStrToInt64(S, Val64) and
+     (Val64 > High(Int32)) and (Val64 <= $00007FFFFFFF0000) and
+     ((Val64 and 7) = 0) and
+     IsValidObjectAddr(PtrInt(Val64), TObject) then
     Result := ScriptObjToHandle(TObject(PtrInt(Val64)))
   else
     Result := 0;
@@ -644,17 +771,22 @@ end;
 procedure TXStateMachine.ExecuteState(const state: AnsiString);
 var
   Index: Integer;
+  ScriptMgr: TXDMScript;
   Previous: TXStateMachine;
 begin
   Index := IndexOfState(state);
-  if (Index >= 0) and DMScript.FProject.FRecordManager.ActionRecordExecuteStript(Self, Index) then
+  if Index >= 0 then
   begin
-    Previous := DMScript.FCurrentStateMachine;
-    DMScript.FCurrentStateMachine := Self;
-    try
-      GetStates(Index).Evaluate;
-    finally
-      DMScript.FCurrentStateMachine := Previous;
+    ScriptMgr := DMScript;
+    if ScriptMgr.FProject.FRecordManager.ActionRecordExecuteStript(Self, Index) then
+    begin
+      Previous := ScriptMgr.FCurrentStateMachine;
+      ScriptMgr.FCurrentStateMachine := Self;
+      try
+        TXBaseState(FStates.List^[Index]).Evaluate;
+      finally
+        ScriptMgr.FCurrentStateMachine := Previous;
+      end;
     end;
   end;
 end;
@@ -663,16 +795,21 @@ end;
 { @routine $863934 TXStateMachine_ExecuteStateByIndex }
 procedure TXStateMachine.ExecuteStateByIndex(const Stateind: Integer);
 var
+  ScriptMgr: TXDMScript;
   Previous: TXStateMachine;
 begin
-  if (Stateind >= 0) and DMScript.FProject.FRecordManager.ActionRecordExecuteStript(Self, Stateind) then
+  if (Stateind >= 0) and (Stateind < FStates.Count) then
   begin
-    Previous := DMScript.FCurrentStateMachine;
-    DMScript.FCurrentStateMachine := Self;
-    try
-      GetStates(Stateind).Evaluate;
-    finally
-      DMScript.FCurrentStateMachine := Previous;
+    ScriptMgr := DMScript;
+    if ScriptMgr.FProject.FRecordManager.ActionRecordExecuteStript(Self, Stateind) then
+    begin
+      Previous := ScriptMgr.FCurrentStateMachine;
+      ScriptMgr.FCurrentStateMachine := Self;
+      try
+        TXBaseState(FStates.List^[Stateind]).Evaluate;
+      finally
+        ScriptMgr.FCurrentStateMachine := Previous;
+      end;
     end;
   end;
 end;
@@ -681,16 +818,21 @@ end;
 { @routine $863984 TXStateMachine_Evaluate }
 procedure TXStateMachine.Evaluate;
 var
+  ScriptMgr: TXDMScript;
   Previous: TXStateMachine;
 begin
-  if (FCurrentState <> nil) and DMScript.FProject.FRecordManager.ActionRecordExecuteStript(Self, FCurrentStateIndex) then
+  if FCurrentState <> nil then
   begin
-    Previous := DMScript.FCurrentStateMachine;
-    DMScript.FCurrentStateMachine := Self;
-    try
-      FCurrentState.Evaluate;
-    finally
-      DMScript.FCurrentStateMachine := Previous;
+    ScriptMgr := DMScript;
+    if ScriptMgr.FProject.FRecordManager.ActionRecordExecuteStript(Self, FCurrentStateIndex) then
+    begin
+      Previous := ScriptMgr.FCurrentStateMachine;
+      ScriptMgr.FCurrentStateMachine := Self;
+      try
+        FCurrentState.Evaluate;
+      finally
+        ScriptMgr.FCurrentStateMachine := Previous;
+      end;
     end;
   end;
 end;
@@ -699,16 +841,18 @@ end;
 { @routine $8639CC TXStateMachine_DirectEvaluate }
 procedure TXStateMachine.DirectEvaluate;
 var
+  ScriptMgr: TXDMScript;
   Saved: TXStateMachine;
 begin
-  if Assigned(FCurrentState) then
+  if FCurrentState <> nil then
   begin
-    Saved := DMScript.FCurrentStateMachine;
-    DMScript.FCurrentStateMachine := Self;
+    ScriptMgr := DMScript;
+    Saved := ScriptMgr.FCurrentStateMachine;
+    ScriptMgr.FCurrentStateMachine := Self;
     try
       FCurrentState.Evaluate;
     finally
-      DMScript.FCurrentStateMachine := Saved;
+      ScriptMgr.FCurrentStateMachine := Saved;
     end;
   end;
 end;
@@ -876,19 +1020,29 @@ end;
 { @routine $863C3C TXStateMachine_IndexOfState }
 function TXStateMachine.IndexOfState(const Statename: AnsiString): Integer;
 var
-  I: Integer;
+  I, Count: Integer;
   State: TXBaseState;
 begin
-  Result := FLastIndex;
-  State := GetStates(FLastIndex);
-  if (State <> nil) and SameText(State.FName, Statename) then Exit;
+  Count := FStates.Count;
+  if (FLastIndex >= 0) and (FLastIndex < Count) then
+  begin
+    State := TXBaseState(FStates.List^[FLastIndex]);
+    if (State <> nil) and FastSameTextASCII(State.FName, Statename) then
+    begin
+      Result := FLastIndex;
+      Exit;
+    end;
+  end;
   FLastIndex := -1;
-  for I := 0 to StateCount - 1 do
-    if SameText(GetStates(I).FName, Statename) then
+  for I := 0 to Count - 1 do
+  begin
+    State := TXBaseState(FStates.List^[I]);
+    if (State <> nil) and FastSameTextASCII(State.FName, Statename) then
     begin
       FLastIndex := I;
       Break;
     end;
+  end;
   Result := FLastIndex;
   {$IFNDEF UTILITY}
   if (Result = -1) and (Statename <> '') then
@@ -900,19 +1054,31 @@ end;
 { @routine $863D4C TXStateMachine_StateByName }
 function TXStateMachine.StateByName(const Name: AnsiString): TXBaseState;
 var
-  I: Integer;
+  I, Count: Integer;
+  State: TXBaseState;
 begin
-  Result := GetStates(FLastIndex);
-  if (Result <> nil) and SameText(Result.FName, Name) then Exit;
+  Count := FStates.Count;
+  if (FLastIndex >= 0) and (FLastIndex < Count) then
+  begin
+    State := TXBaseState(FStates.List^[FLastIndex]);
+    if (State <> nil) and FastSameTextASCII(State.FName, Name) then
+    begin
+      Result := State;
+      Exit;
+    end;
+  end;
   FLastIndex := -1;
   Result := nil;
-  for I := 0 to StateCount - 1 do
-    if SameText(GetStates(I).FName, Name) then
+  for I := 0 to Count - 1 do
+  begin
+    State := TXBaseState(FStates.List^[I]);
+    if (State <> nil) and FastSameTextASCII(State.FName, Name) then
     begin
       FLastIndex := I;
-      Result := GetStates(I);
+      Result := State;
       Break;
     end;
+  end;
   {$IFNDEF UTILITY}
   if (Result = nil) and (Name <> '') then
     eLog('error (%s): TXStateMachine.StateByName(%s)', [FFileScript, Name]);
@@ -976,8 +1142,14 @@ end;
 
 { @routine $863FDC TXStateMachine_GetFloatValue }
 function TXStateMachine.GetFloatValue(const AName: AnsiString): Single;
+var
+  S: AnsiString;
 begin
-  Result := OSWUtils.StrToFloatDef(FStack.GetValueByName(AName), 0);
+  S := FStack.GetValueByName(AName);
+  if (S = '') or ((Length(S) = 1) and (S[1] = '0')) then
+    Result := 0
+  else
+    Result := OSWUtils.StrToFloatDef(S, 0);
 end;
 { @end $863FDC }
 
@@ -990,13 +1162,17 @@ end;
 
 { @routine $86409C TXStateMachine_GetIntValue }
 function TXStateMachine.GetIntValue(const AName: AnsiString): Integer;
+var
+  V: Integer;
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
   Result := ParseStackIntOrHandle(FStack.GetValueByName(AName));
   {$ELSE}
-  Result := StrToIntDef(FStack.GetValueByName(AName), 0);
+  if FastTryParseInt32(FStack.GetValueByName(AName), V) then Result := V
+  else Result := 0;
   {$ENDIF}{$ELSE}
-  Result := StrToIntDef(FStack.GetValueByName(AName), 0);
+  if FastTryParseInt32(FStack.GetValueByName(AName), V) then Result := V
+  else Result := 0;
   {$ENDIF}
 end;
 { @end $86409C }
@@ -1012,9 +1188,16 @@ end;
 function TXStateMachine.GetBoolValue(const AName: AnsiString): Boolean;
 var
   S: AnsiString;
+  Len: Integer;
 begin
   S := FStack.GetValueByName(AName);
-  Result := (S = '1') or SameText(S, 'true');
+  Len := Length(S);
+  if Len = 1 then
+    Result := S[1] = '1'
+  else if Len = 4 then
+    Result := FastSameTextASCII(S, 'true')
+  else
+    Result := False;
 end;
 { @end $86414C }
 
@@ -1042,8 +1225,14 @@ end;
 
 { @routine $864238 TXStateMachine_GetFloatValueByInd }
 function TXStateMachine.GetFloatValueByInd(const Index: Integer): Single;
+var
+  S: AnsiString;
 begin
-  Result := OSWUtils.StrToFloatDef(FStack.GetValueByIndex(Index), 0);
+  S := FStack.GetValueByIndex(Index);
+  if (S = '') or ((Length(S) = 1) and (S[1] = '0')) then
+    Result := 0
+  else
+    Result := OSWUtils.StrToFloatDef(S, 0);
 end;
 { @end $864238 }
 
@@ -1056,13 +1245,17 @@ end;
 
 { @routine $8642F8 TXStateMachine_GetIntValueByInd }
 function TXStateMachine.GetIntValueByInd(const Index: Integer): Integer;
+var
+  V: Integer;
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
   Result := ParseStackIntOrHandle(FStack.GetValueByIndex(Index));
   {$ELSE}
-  Result := StrToIntDef(FStack.GetValueByIndex(Index), 0);
+  if FastTryParseInt32(FStack.GetValueByIndex(Index), V) then Result := V
+  else Result := 0;
   {$ENDIF}{$ELSE}
-  Result := StrToIntDef(FStack.GetValueByIndex(Index), 0);
+  if FastTryParseInt32(FStack.GetValueByIndex(Index), V) then Result := V
+  else Result := 0;
   {$ENDIF}
 end;
 { @end $8642F8 }
@@ -1076,8 +1269,18 @@ end;
 
 { @routine $8643A8 TXStateMachine_GetBoolValueByInd }
 function TXStateMachine.GetBoolValueByInd(const Index: Integer): Boolean;
+var
+  S: AnsiString;
+  Len: Integer;
 begin
-  Result := (FStack.GetValueByIndex(Index) = '1') or SameText(FStack.GetValueByIndex(Index), 'true');
+  S := FStack.GetValueByIndex(Index);
+  Len := Length(S);
+  if Len = 1 then
+    Result := S[1] = '1'
+  else if Len = 4 then
+    Result := FastSameTextASCII(S, 'true')
+  else
+    Result := False;
 end;
 { @end $8643A8 }
 
@@ -1421,8 +1624,9 @@ end;
 { @routine $864AEC TXDWSState_Evaluate }
 procedure TXDWSState.Evaluate;
 var
-  I: Integer;
+  I, ArgCount: Integer;
   {$IFDEF CPUX86_64}
+  StackArgs: array[0..15] of Pointer;
   ArgVals: array of Pointer;
   {$ELSE}
   Argument: Pointer;
@@ -1441,7 +1645,7 @@ begin
       begin
         if IsBytecodeEntryPoint(EntryPoint) then
         begin
-          if not ExecuteBytecodeEntryPoint(EntryPoint, [], 'TXDWSState.Evaluate(' + FName + ')') then
+          if not ExecuteBytecodeEntryPoint(EntryPoint, [], FName) then
             {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
         end
         else
@@ -1453,27 +1657,60 @@ begin
       TDSProgram(FProgram).Evaluate;
       {$ENDIF}
     end
-    else if TDSProgram(FProgram).Address <> nil then
+    else
     begin
       EntryPoint := TDSProgram(FProgram).Address;
-      Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
-      {$IFDEF CPUX86_64}
-      SetLength(ArgVals, FArgumentIndices.Count);
-      for I := 0 to FArgumentIndices.Count - 1 do
-        ArgVals[I] := Args.GetOrAddData(FArgumentIndices.Get(I));
-      CallScriptMethod(PtrInt(EntryPoint), ArgVals);
-      {$ELSE}
-      for I := FArgumentIndices.Count - 1 downto 0 do
+      if EntryPoint <> nil then
       begin
-        Argument := Args.GetOrAddData(FArgumentIndices.Get(I));
-        asm
-          push Argument
+        Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
+        ArgCount := FArgumentIndices.Count;
+        {$IFDEF CPUX86_64}
+        if ArgCount <= 16 then
+        begin
+          for I := 0 to ArgCount - 1 do
+            StackArgs[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+          {$IFDEF FPC}
+          if IsBytecodeEntryPoint(EntryPoint) then
+          begin
+            if not ExecuteBytecodeEntryPoint(EntryPoint, Slice(StackArgs, ArgCount), FName) then
+              {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
+          end
+          else
+            CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
+          {$ELSE}
+          CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
+          {$ENDIF}
+        end
+        else
+        begin
+          SetLength(ArgVals, ArgCount);
+          for I := 0 to ArgCount - 1 do
+            ArgVals[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+          {$IFDEF FPC}
+          if IsBytecodeEntryPoint(EntryPoint) then
+          begin
+            if not ExecuteBytecodeEntryPoint(EntryPoint, ArgVals, FName) then
+              {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
+          end
+          else
+            CallScriptMethod(PtrInt(EntryPoint), ArgVals);
+          {$ELSE}
+          CallScriptMethod(PtrInt(EntryPoint), ArgVals);
+          {$ENDIF}
         end;
+        {$ELSE}
+        for I := ArgCount - 1 downto 0 do
+        begin
+          Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+          asm
+            push Argument
+          end;
+        end;
+        asm
+          call EntryPoint
+        end;
+        {$ENDIF}
       end;
-      asm
-        call EntryPoint
-      end;
-      {$ENDIF}
     end;
   except
     on E: Exception do
@@ -1782,6 +2019,9 @@ end;
 constructor TXStateMachineStack.Create;
 begin
   FData := nil;
+  FCount := 0;
+  FHashSlots := nil;
+  FHashDirty := False;
   inherited Create;
 end;
 { @end $8652A4 }
@@ -1799,27 +2039,133 @@ end;
 procedure TXStateMachineStack.Clear;
 begin
   FItems := nil;
+  FCount := 0;
+  FHashSlots := nil;
+  FHashDirty := False;
 end;
 { @end $865314 }
+
+procedure TXStateMachineStack.EnsureCapacity(MinCount: Integer);
+var
+  Cap, NewCap: Integer;
+begin
+  Cap := Length(FItems);
+  if MinCount <= Cap then Exit;
+  if Cap < 8 then NewCap := 8 else NewCap := Cap * 2;
+  if NewCap < MinCount then NewCap := MinCount;
+  SetLength(FItems, NewCap);
+end;
+
+procedure TXStateMachineStack.RebuildHash;
+var
+  HashCap, Mask, I, Slot, Existing: Integer;
+  H: LongWord;
+begin
+  if FCount < 16 then
+  begin
+    FHashSlots := nil;
+    FHashDirty := False;
+    Exit;
+  end;
+  HashCap := 32;
+  while HashCap < FCount * 2 do
+    HashCap := HashCap shl 1;
+  SetLength(FHashSlots, HashCap);
+  FillChar(FHashSlots[0], HashCap * SizeOf(Integer), 0);
+  Mask := HashCap - 1;
+  for I := 0 to FCount - 1 do
+  begin
+    H := FItems[I].NameHash;
+    Slot := Integer(H and LongWord(Mask));
+    Existing := -1;
+    while FHashSlots[Slot] <> 0 do
+    begin
+      Existing := FHashSlots[Slot] - 1;
+      if (FItems[Existing].NameHash = H) and FastSameTextASCII(FItems[Existing].Name, FItems[I].Name) then
+      begin
+        FHashSlots[Slot] := I + 1;
+        Existing := -2;
+        Break;
+      end;
+      Slot := (Slot + 1) and Mask;
+    end;
+    if Existing <> -2 then
+      FHashSlots[Slot] := I + 1;
+  end;
+  FHashDirty := False;
+end;
+
+procedure TXStateMachineStack.InsertHashSlot(Index: Integer);
+var
+  Cap, Mask, Slot, Existing: Integer;
+  H: LongWord;
+begin
+  Cap := Length(FHashSlots);
+  if FHashDirty or (Cap = 0) or (FCount * 2 > Cap) then
+  begin
+    FHashDirty := True;
+    Exit;
+  end;
+  Mask := Cap - 1;
+  H := FItems[Index].NameHash;
+  Slot := Integer(H and LongWord(Mask));
+  while FHashSlots[Slot] <> 0 do
+  begin
+    Existing := FHashSlots[Slot] - 1;
+    if (FItems[Existing].NameHash = H) and FastSameTextASCII(FItems[Existing].Name, FItems[Index].Name) then
+    begin
+      FHashSlots[Slot] := Index + 1;
+      Exit;
+    end;
+    Slot := (Slot + 1) and Mask;
+  end;
+  FHashSlots[Slot] := Index + 1;
+end;
 
 { @routine $865328 TXStateMachineStack_GetCount }
 function TXStateMachineStack.GetCount: Integer;
 begin
-  Result := High(FItems) + 1;
+  Result := FCount;
 end;
 { @end $865328 }
 
 { @routine $865338 TXStateMachineStack_IndexOfName }
 function TXStateMachineStack.IndexOfName(const name: AnsiString): Integer;
 var
-  I: Integer;
+  I, Mask, Slot: Integer;
+  H: LongWord;
 begin
-  for I := High(FItems) downto 0 do
-    if SameText(FItems[I].Name, Name) then
+  if FCount = 0 then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  H := FastLowerHash(name);
+  if FCount < 16 then
+  begin
+    for I := FCount - 1 downto 0 do
+      if (FItems[I].NameHash = H) and FastSameTextASCII(FItems[I].Name, name) then
+      begin
+        Result := I;
+        Exit;
+      end;
+    Result := -1;
+    Exit;
+  end;
+  if FHashDirty or (Length(FHashSlots) = 0) then
+    RebuildHash;
+  Mask := Length(FHashSlots) - 1;
+  Slot := Integer(H and LongWord(Mask));
+  while FHashSlots[Slot] <> 0 do
+  begin
+    I := FHashSlots[Slot] - 1;
+    if (FItems[I].NameHash = H) and FastSameTextASCII(FItems[I].Name, name) then
     begin
       Result := I;
       Exit;
     end;
+    Slot := (Slot + 1) and Mask;
+  end;
   Result := -1;
 end;
 { @end $865338 }
@@ -1828,18 +2174,19 @@ procedure TXStateMachineStack.Swap(Index1, Index2: Integer);
 var
   Item: TXStateMachineStackItem;
 begin
-  if (Index1 >= 0) and (Index1 < GetCount) and (Index2 >= 0) and (Index2 < GetCount) then
+  if (Index1 >= 0) and (Index1 < FCount) and (Index2 >= 0) and (Index2 < FCount) then
   begin
     Item := FItems[Index1];
     FItems[Index1] := FItems[Index2];
     FItems[Index2] := Item;
+    FHashDirty := True;
   end;
 end;
 
 { @routine $865374 TXStateMachineStack_GetNameByIndex }
 function TXStateMachineStack.GetNameByIndex(Index: Integer): AnsiString;
 begin
-  if (Index >= 0) and (Index < GetCount) then Result := FItems[Index].Name
+  if (Index >= 0) and (Index < FCount) then Result := FItems[Index].Name
   else Result := '';
 end;
 { @end $865374 }
@@ -1847,7 +2194,7 @@ end;
 { @routine $8653AC TXStateMachineStack_GetValueByIndex }
 function TXStateMachineStack.GetValueByIndex(Index: Integer): AnsiString;
 begin
-  if (Index >= 0) and (Index < GetCount) then Result := FItems[Index].Value
+  if (Index >= 0) and (Index < FCount) then Result := FItems[Index].Value
   else Result := '';
 end;
 { @end $8653AC }
@@ -1865,20 +2212,17 @@ end;
 
 procedure TXStateMachineStack.RemoveValue(const Name: AnsiString);
 var
-  Index, I: Integer;
+  Index: Integer;
 begin
   Index := IndexOfName(Name);
   if Index >= 0 then
-  begin
-    for I := Index to GetCount - 2 do FItems[I] := FItems[I + 1];
-    SetLength(FItems, High(FItems));
-  end;
+    Delete(Index);
 end;
 
 { @routine $865418 TXStateMachineStack_SetValueByIndex }
 procedure TXStateMachineStack.SetValueByIndex(Index: Integer; const Value: AnsiString);
 begin
-  if (Index >= 0) and (Index < GetCount) then
+  if (Index >= 0) and (Index < FCount) then
   begin
     FItems[Index].Value := Value;
     FItems[Index].Flags := [smscScenario, smscReplay];
@@ -1899,10 +2243,15 @@ begin
   end
   else
   begin
-    SetLength(FItems, High(FItems) + 2);
-    FItems[High(FItems)].Name := Name;
-    FItems[High(FItems)].Value := Value;
-    FItems[High(FItems)].Flags := [smscScenario, smscReplay];
+    EnsureCapacity(FCount + 1);
+    Index := FCount;
+    Inc(FCount);
+    FItems[Index].Name := Name;
+    FItems[Index].NameHash := FastLowerHash(Name);
+    FItems[Index].Value := Value;
+    FItems[Index].Flags := [smscScenario, smscReplay];
+    if FCount >= 16 then
+      InsertHashSlot(Index);
   end;
 end;
 { @end $865458 }
@@ -1910,7 +2259,12 @@ end;
 { @routine $865508 TXStateMachineStack_SetNameByIndex }
 procedure TXStateMachineStack.SetNameByIndex(Index: Integer; const Name: AnsiString);
 begin
-  if (Index >= 0) and (Index < GetCount) then FItems[Index].Name := Name;
+  if (Index >= 0) and (Index < FCount) then
+  begin
+    FItems[Index].Name := Name;
+    FItems[Index].NameHash := FastLowerHash(Name);
+    FHashDirty := True;
+  end;
 end;
 { @end $865508 }
 
@@ -1941,22 +2295,18 @@ begin
     begin
       FItems[Index].Value := Value;
       FItems[Index].Flags := [smscScenario, smscReplay];
-    end
-    else
-    begin
-      SetLength(FItems, High(FItems) + 2);
-      FItems[High(FItems)].Name := Name;
-      FItems[High(FItems)].Value := Value;
-      FItems[High(FItems)].Flags := [smscScenario, smscReplay];
+      Exit;
     end;
-  end
-  else
-  begin
-    SetLength(FItems, High(FItems) + 2);
-    FItems[High(FItems)].Name := Name;
-    FItems[High(FItems)].Value := Value;
-    FItems[High(FItems)].Flags := [smscScenario, smscReplay];
   end;
+  EnsureCapacity(FCount + 1);
+  Index := FCount;
+  Inc(FCount);
+  FItems[Index].Name := Name;
+  FItems[Index].NameHash := FastLowerHash(Name);
+  FItems[Index].Value := Value;
+  FItems[Index].Flags := [smscScenario, smscReplay];
+  if FCount >= 16 then
+    InsertHashSlot(Index);
 end;
 { @end $865534 }
 
@@ -1976,19 +2326,29 @@ var
   I: Integer;
 begin
   Clear;
-  SetLength(FItems, Source.Count);
-  for I := 0 to Source.Count - 1 do
+  FCount := Source.Count;
+  SetLength(FItems, FCount);
+  for I := 0 to FCount - 1 do
   begin
     FItems[I].Name := Source.Names[I];
+    FItems[I].NameHash := FastLowerHash(FItems[I].Name);
     FItems[I].Value := Source.ValueFromIndex[I];
     FItems[I].Flags := [smscScenario, smscReplay];
   end;
+  FHashDirty := FCount >= 16;
 end;
 
 { @routine $865708 TXStateMachineStack_Assign }
 procedure TXStateMachineStack.Assign(Source: TXStateMachineStack);
 begin
-  FItems := Source.FItems;
+  if Source = Self then Exit;
+  FCount := Source.FCount;
+  if FCount > 0 then
+    FItems := Copy(Source.FItems, 0, FCount)
+  else
+    FItems := nil;
+  FHashSlots := nil;
+  FHashDirty := FCount >= 16;
   FreeStack;
   if Assigned(Source.FData) then
   begin
@@ -2005,8 +2365,8 @@ var
   Values: TStringList;
 begin
   Values := TStringList.Create;
-  Values.Capacity := GetCount;
-  Last := GetCount - 1;
+  Values.Capacity := FCount;
+  Last := FCount - 1;
   for I := 0 to Last do Values.Add(FItems[I].Name + '=' + FItems[I].Value);
   Dest.Assign(Values);
   Values.Free;
@@ -2018,10 +2378,15 @@ procedure TXStateMachineStack.Delete(index: Integer);
 var
   I: Integer;
 begin
-  if (Index >= 0) and (Index < GetCount) then
+  if (Index >= 0) and (Index < FCount) then
   begin
-    for I := Index to GetCount - 2 do FItems[I] := FItems[I + 1];
-    SetLength(FItems, High(FItems));
+    for I := Index to FCount - 2 do FItems[I] := FItems[I + 1];
+    Dec(FCount);
+    FItems[FCount].Name := '';
+    FItems[FCount].Value := '';
+    FItems[FCount].NameHash := 0;
+    FItems[FCount].Flags := [];
+    FHashDirty := True;
   end;
 end;
 { @end $86581C }
@@ -2029,7 +2394,7 @@ end;
 { @routine $865888 TXStateMachineStack_GetAsString }
 function TXStateMachineStack.GetAsString(Index: Integer): AnsiString;
 begin
-  if (Index >= 0) and (Index < GetCount) then Result := FItems[Index].Name + '=' + FItems[Index].Value
+  if (Index >= 0) and (Index < FCount) then Result := FItems[Index].Name + '=' + FItems[Index].Value
   else Result := '';
 end;
 { @end $865888 }
@@ -2082,7 +2447,8 @@ begin
     Line := LoadStrStreamSafe(Stream);
     Add(Line);
     Stream.Read(Flags, SizeOf(Flags));
-    FItems[I].Flags := Flags;
+    if I < FCount then
+      FItems[I].Flags := Flags;
   end;
   HasData := Int16ToInt8(Options, 0);
   HasArgs := Int16ToInt8(Options, 1);
@@ -2241,7 +2607,7 @@ var
   Lines: TStringList;
 begin
   Lines := TStringList.Create;
-  for I := High(FItems) downto 0 do
+  for I := FCount - 1 downto 0 do
   begin
     Lines.Text := FItems[I].Value;
     Rows := Lines.Count;
@@ -2269,7 +2635,7 @@ var
   Key, Value: AnsiString;
   UnreferencedWrapLocal: array[0..3] of Byte;
 begin
-  for I := High(FItems) downto 0 do
+  for I := FCount - 1 downto 0 do
   begin
     Key := FItems[I].Name;
     Value := FItems[I].Value;
@@ -2759,12 +3125,20 @@ var
   ArgType: TDSTypeBase;
   AllocSize: Integer;
 begin
-  if Index >= GetDataCount then
+  if (FValues <> nil) and (Index >= 0) and (Index < FValues.Count) then
   begin
-    GetOrCreateData;
-    FValues.SetCount(GetInfoCount);
+    Result := FValues.Data^[Index];
+    if Result <> nil then Exit;
+  end
+  else
+  begin
+    if Index >= GetDataCount then
+    begin
+      GetOrCreateData;
+      FValues.SetCount(GetInfoCount);
+    end;
+    Result := FValues.Data^[Index];
   end;
-  Result := FValues.Data^[Index];
   if Result = nil then
   begin
     Info := GetInfoByInd(Index);
@@ -2931,7 +3305,7 @@ begin
     for I := 0 to Args.FInfo.Count - 1 do
     begin
       Info := TXArgInfo(Args.FInfo.List^[I]);
-      if Assigned(Info) and Info.Active and (Size = Info.Size) and SameText(Key, Info.Key) then
+      if Assigned(Info) and Info.Active and (Size = Info.Size) and FastSameTextASCII(Key, Info.Key) then
       begin
         Result := Info;
         Exit;
@@ -2952,7 +3326,7 @@ begin
     for I := 0 to Args.FInfo.Count - 1 do
     begin
       Info := TXArgInfo(Args.FInfo.List^[I]);
-      if Assigned(Info) and Info.Active and (Size = Info.Size) and SameText(Key, Info.Key) then
+      if Assigned(Info) and Info.Active and (Size = Info.Size) and FastSameTextASCII(Key, Info.Key) then
       begin
         Result := I;
         Exit;

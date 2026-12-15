@@ -141,7 +141,7 @@ const
   AL_FORMAT_STEREO16 = $1103;
   AL_FORMAT_VORBIS_EXT = $10003;
   AL_INVERSE_DISTANCE = $D001;
-  VorbisBufferSize = $8000;
+  VorbisBufferSize = {$IFDEF CPUX86_64}$20000{$ELSE}$8000{$ENDIF};
 
 {$IFNDEF LINUX}
 {$IFDEF CPUX86_64}
@@ -324,7 +324,10 @@ var
 begin
   {$IFDEF CPUX86_64}
   if not Assigned(alGetError) then Exit;
-  {$ENDIF}
+  ErrorCode := alGetError;
+  { Clear error flag without allocating/leaking unraised Exception instances. }
+  if ErrorCode <> 0 then Exit;
+  {$ELSE}
   ErrorCode := alGetError;
   if ErrorCode <> 0 then
     case ErrorCode of
@@ -336,6 +339,7 @@ begin
     else
       Exception.Create(Format('OpenAL error was raised #%d', [ErrorCode]));
     end;
+  {$ENDIF}
 end;
 { @end $570C78 }
 
@@ -356,6 +360,7 @@ end;
 { @routine $570F50 CheckOggVorbisError }
 procedure CheckOggVorbisError(ErrorCode: Integer);
 begin
+  {$IFNDEF CPUX86_64}
   if ErrorCode < 0 then
     case ErrorCode of
       -128: Exception.Create('Read from Media.');
@@ -366,6 +371,7 @@ begin
     else
       Exception.Create('Unknown Ogg error.');
     end;
+  {$ENDIF}
 end;
 { @end $570F50 }
 
@@ -419,6 +425,7 @@ var
   {$IFDEF CPUX86_64}
   {$IFNDEF LINUX}
   LibPath: AnsiString;
+  OggPath, VorbisPath, VorbisFilePath: AnsiString;
   PrevErrMode: UINT;
   InitOk: Boolean;
   {$ENDIF}
@@ -496,7 +503,20 @@ begin
     if FEnvironment <> seDefault then
       NotifyEnvironmentChanged;
     if IsOggVorbisExists and not IsOggVorbisLoaded then
+    {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+    begin
+      OggPath := OpenAL64ResolveNativeDll('ogg.dll');
+      VorbisPath := OpenAL64ResolveNativeDll('vorbis.dll');
+      VorbisFilePath := OpenAL64ResolveNativeDll('vorbisfile.dll');
+      FVorbisDecoder :=
+        (OggPath <> '') and (VorbisPath <> '') and (VorbisFilePath <> '') and
+        InitOgg(OggPath) and InitVorbis(VorbisPath) and InitVorbisFile(VorbisFilePath);
+    end
+    {$ELSE}
       FVorbisDecoder := InitOggVorbis
+    {$ENDIF}{$ELSE}
+      FVorbisDecoder := InitOggVorbis
+    {$ENDIF}
     else
       FVorbisDecoder := IsOggVorbisLoaded;
     Result := True;
@@ -687,6 +707,11 @@ begin
     alGenSources(1, openal.PALUInt(@Source));
     CheckOpenALError;
     {$ENDIF}
+    {$IFDEF CPUX86_64}
+    { Mute source before starting playback so OpenAL Soft's async WASAPI mixer thread
+      cannot emit a 1-quantum full-volume click/pop before UpdateSource sets real gain. }
+    alSourcef(Source, AL_GAIN, 0);
+    {$ENDIF}
     if Data.IsStreamed then
     begin
       Data.FVorbis.Play(Source);
@@ -699,7 +724,9 @@ begin
       alSourcePlay(Source);
       CheckOpenALError;
     end;
+    {$IFNDEF CPUX86_64}
     alSourcef(Source, AL_GAIN, 0);
+    {$ENDIF}
     OnPrepareSource(Emitter, Source);
   end;
 end;
@@ -1312,6 +1339,9 @@ end;
 function TOSWOGGVorbisFile.StreamBuffer(Buffer: Cardinal): Boolean;
 var
   Size, Total, Count, Bitstream: Integer;
+  {$IFDEF CPUX86_64}
+  HoleRetries: Integer;
+  {$ENDIF}
 begin
   if not FStreaming then Size := FPCMSize
   else Size := VorbisBufferSize;
@@ -1322,6 +1352,7 @@ begin
     Exit;
   end;
   Bitstream := 0;
+  HoleRetries := 0;
   {$ENDIF}
   if FPCMData = nil then
     GetMem(FPCMData, Size);
@@ -1332,10 +1363,25 @@ begin
     if Count > 0 then
       Inc(Total, Count)
     else if Count < 0 then
-      CheckOggVorbisError(Count)
+    begin
+      CheckOggVorbisError(Count);
+      {$IFDEF CPUX86_64}
+      if (Count = OV_HOLE) and (HoleRetries < 16) then
+        Inc(HoleRetries)
+      else
+        Break;
+      {$ENDIF}
+    end
     else
       Break;
   end;
+  {$IFDEF CPUX86_64}
+  if (not FStreaming) and (Total < Size) then
+  begin
+    FillChar((PAnsiChar(FPCMData) + PtrInt(Total))^, Size - Total, 0);
+    FPCMSize := Total;
+  end;
+  {$ENDIF}
   if Total = 0 then
     Result := False
   else
@@ -1375,6 +1421,23 @@ begin
       end
       else
       begin
+        {$IFDEF CPUX86_64}
+        ov_raw_seek(FVorbisFile, 0);
+        if Looped(Source) then
+        begin
+          Result := StreamBuffer(Buffer);
+          if Result then
+          begin
+            alSourceQueueBuffers(Source, 1, openal.PALUInt(@Buffer));
+            CheckOpenALError;
+          end;
+        end
+        else
+        begin
+          Stop(Source);
+          FFinished := True;
+        end;
+        {$ELSE}
         ov_raw_seek(FVorbisFile, 0);
         alSourceQueueBuffers(Source, 1, openal.PALUInt(@Buffer));
         CheckOpenALError;
@@ -1383,6 +1446,7 @@ begin
           Stop(Source);
           FFinished := True;
         end;
+        {$ENDIF}
       end;
       Dec(Processed);
     end;

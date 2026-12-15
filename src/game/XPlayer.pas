@@ -396,7 +396,7 @@ function StringToProjectMode(const Name: AnsiString): TXProjectMode; // @unbound
 
 implementation
 
-uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO;
+uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 { @routine $789B54 ProjectModeToString }
 function ProjectModeToString(Mode: TXProjectMode): AnsiString;
@@ -454,6 +454,9 @@ end;
 { @routine $789CA0 TXArmy_Destroy }
 destructor TXArmy.Destroy;
 begin
+  {$IFDEF CPUX86_64}
+  ScriptUnregisterObj(Self);
+  {$ENDIF}
   Groups.Destroy;
   StateStack.Destroy;
   inherited Destroy;
@@ -1220,6 +1223,7 @@ begin
           end;
         end;
         StartingGroup := Leftmost;
+        NextGroup := nil;
         BasePoint := Leftmost.GetCenterFirstRow;
         Along := ZVector;
         BestArea := 3.4e38;
@@ -1653,6 +1657,7 @@ var
   Group: TXGroup;
   FromPoint, ToPoint, Forward, Back, Side: TAffineVector;
 begin
+  Result := rqFront;
   Army := GetArmy(Index);
   if Army = nil then Exit;
   FromPoint := NullVector;
@@ -1684,6 +1689,7 @@ var
   Group: TXGroup;
   FromPoint, ToPoint, Forward, Back, Side: TAffineVector;
 begin
+  Result := rqFront;
   Army := GetArmy(Index);
   OtherArmy := Player.OpponentArmies.GetArmy(OtherIndex);
   if (Army = nil) or (OtherArmy = nil) then Exit;
@@ -1881,7 +1887,11 @@ begin
   if Assigned(FOnReached) and Assigned(FOnReached.Address) then
   begin
     SetLength(Arguments, 2);
+    {$IFDEF CPUX86_64}
+    Arguments[0] := Pointer(PtrInt(ScriptObjToHandle(FOwner.FOwner)));
+    {$ELSE}
     Arguments[0] := FOwner.FOwner;
+    {$ENDIF}
     Arguments[1] := @FInterval;
     CallScriptProc(PtrInt(FOnReached.Address), Arguments);
   end;
@@ -1946,12 +1956,16 @@ begin
       First := 0;
       FRemaining := FObjects.Count;
     end;
+    {$IFDEF FPC}
+    if FElapsed > 1000 then FElapsed := 1;
+    {$ENDIF}
     Fraction := Frac(FElapsed);
     WholeIntervals := OSWGeometry.Trunc(FElapsed);
     if FOwner.FUpdateIntervals then
     begin
       for I := FRemaining - 1 downto First do
       begin
+        if I >= FObjects.Count then Continue;
         Obj := TXGameObject(FObjects.List^[I]);
         Interval := FOwner.GetIntervalGameObject(Obj);
         if Interval <> FInterval then
@@ -1965,7 +1979,8 @@ begin
     end
     else
       for I := FRemaining - 1 downto First do
-        TXGameObject(FObjects.List^[I]).DoPlayerProgress(FProgressTimes);
+        if I < FObjects.Count then
+          TXGameObject(FObjects.List^[I]).DoPlayerProgress(FProgressTimes);
     if FElapsed > 1 then FElapsed := Fraction;
     FRemaining := First;
     if FRemaining = 0 then
@@ -2263,11 +2278,19 @@ end;
 
 { @routine $78E054 TXProgressPartition_Update }
 procedure TXProgressPartition.Update(Obj: TXGameObject);
+var
+  Interval: Integer;
+  AlreadyInSelf: Boolean;
 begin
   if (Obj.FOwnerPlayer <> FOwner) and Assigned(Obj.FOwnerPlayer) then
     TXPlayer(Obj.FOwnerPlayer).FObjectPartition.Remove(Obj);
-  GetOrAddProgressSectionByInterval(GetIntervalGameObject(Obj)).Add(Obj);
-  if FObjects.IndexOf(Obj) = -1 then FObjects.Add(Obj);
+  Interval := GetIntervalGameObject(Obj);
+  AlreadyInSelf := Assigned(Obj.FProgressSection) and
+    (TXProgressSection(Obj.FProgressSection).FOwner = Self);
+  if AlreadyInSelf and (TXProgressSection(Obj.FProgressSection).FInterval = Interval) then
+    Exit;
+  GetOrAddProgressSectionByInterval(Interval).Add(Obj);
+  if not AlreadyInSelf and (FObjects.IndexOf(Obj) = -1) then FObjects.Add(Obj);
 end;
 { @end $78E054 }
 
@@ -2622,6 +2645,11 @@ end;
 { @routine $78E738 TXPlayer_Destroy }
 destructor TXPlayer.Destroy;
 begin
+  {$IFDEF CPUX86_64}
+  ScriptUnregisterObj(FStateMachine);
+  ScriptUnregisterObj(FGroupsStateMachine);
+  ScriptUnregisterObj(Self);
+  {$ENDIF}
   FScheduledGroups.Clear;
   FScheduledObjects.Clear;
   DestroyGameObjects;
@@ -2788,8 +2816,24 @@ begin
     FGlobalStateElapsed := FGlobalStateElapsed + (Times.DeltaTime * 1000 * GetDateTimeManager.GetCurrentIntervalFactor) / FGlobalStateMachineInterval;
     if FGlobalStateElapsed > 1 then
     begin
+      {$IFDEF FPC}
+      if FGlobalStateElapsed > 4 then
+      begin
+        FGlobalStateElapsed := 4;
+        Remainder := 0;
+      end
+      else
+        Remainder := Frac(FGlobalStateElapsed);
+      if FProgressOnce then Steps := 1 else Steps := OSWGeometry.Trunc(FGlobalStateElapsed);
+      if Steps > 4 then
+      begin
+        Steps := 4;
+        Remainder := 0;
+      end;
+      {$ELSE}
       Remainder := Frac(FGlobalStateElapsed);
       if FProgressOnce then Steps := 1 else Steps := OSWGeometry.Trunc(FGlobalStateElapsed);
+      {$ENDIF}
       while Steps > 0 do
       begin
         Dec(Steps);
@@ -4016,7 +4060,8 @@ end;
 { @routine $7908E0 TXPlayers_ExecuteAfterLoad }
 procedure TXPlayers.ExecuteAfterLoad;
 var
-  I, J, SavedTag, SavedState, State: Integer;
+  I, J, SavedState, State: Integer;
+  SavedTag: PtrInt;
   Player: TXPlayer;
   Obj: TXGameObject;
   Group: TXGroup;
@@ -4092,7 +4137,8 @@ end;
 { @routine $790AF0 TXPlayers_ExecuteBeforeSave }
 procedure TXPlayers.ExecuteBeforeSave;
 var
-  I, J, SavedTag, SavedState, State: Integer;
+  I, J, SavedState, State: Integer;
+  SavedTag: PtrInt;
   Player: TXPlayer;
   Obj: TXGameObject;
   Group: TXGroup;

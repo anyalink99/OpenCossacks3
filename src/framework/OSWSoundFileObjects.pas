@@ -1,4 +1,5 @@
 unit OSWSoundFileObjects;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -131,7 +132,7 @@ type
   end;
   POggPageHeader = ^TOggPageHeader;
   TOggPageHeader = packed record // @size $1B
-    CapturePattern: array[0..3] of Char; // @offset $00
+    CapturePattern: array[0..3] of AnsiChar; // @offset $00
     Version: Byte; // @offset $04
     HeaderType: Byte; // @offset $05
     GranulePosition: Int64; // @offset $06
@@ -143,7 +144,7 @@ type
   POggPacketHeader = ^TOggPacketHeader;
   TOggPacketHeader = packed record // @size $10
     Kind: Byte; // @offset $00
-    Signature: array[1..6] of Char; // @offset $01
+    Signature: array[1..6] of AnsiChar; // @offset $01
     Version: Cardinal; // @offset $07
     Channels: Byte; // @offset $0B
     SampleRate: Cardinal; // @offset $0C
@@ -189,11 +190,15 @@ var
   Header: TWaveHdr;
 begin
   Format := Sampling.WaveFormat;
+  Handle := 0;
   {$IFDEF CPUX86_64}
-  waveOutOpen(@Handle, WAVE_MAPPER, @Format, PtrUInt(@WaveOutCallback), 0, CALLBACK_FUNCTION);
+  if waveOutOpen(@Handle, WAVE_MAPPER, @Format, PtrUInt(@WaveOutCallback), 0, CALLBACK_FUNCTION) <> MMSYSERR_NOERROR then
+    Exit;
   {$ELSE}
-  waveOutOpen(@Handle, WAVE_MAPPER, @Format, Cardinal(@WaveOutCallback), 0, CALLBACK_FUNCTION);
+  if waveOutOpen(@Handle, WAVE_MAPPER, @Format, Cardinal(@WaveOutCallback), 0, CALLBACK_FUNCTION) <> MMSYSERR_NOERROR then
+    Exit;
   {$ENDIF}
+  FillChar(Header, SizeOf(Header), 0);
   Header.dwBufferLength := ByteCount;
   Header.lpData := Data;
   Header.dwFlags := 0;
@@ -260,14 +265,19 @@ end;
 {$IFNDEF LINUX}
 { @routine $51313C TOSWSoundSampling_WaveFormat }
 function TOSWSoundSampling.WaveFormat: MMSystem.TWaveFormatEx;
+var
+  BlockAlign: Integer;
 begin
+  FillChar(Result, SizeOf(Result), 0);
   Result.nSamplesPerSec := Frequency;
   Result.nChannels := NbChannels;
   Result.wFormatTag := WAVE_FORMAT_PCM;
   Result.nAvgBytesPerSec := BytesPerSec;
   Result.wBitsPerSample := BitsPerSample;
-  Result.nBlockAlign := 1024;
-  Result.cbSize := SizeOf(MMSystem.TWaveFormatEx);
+  BlockAlign := (BitsPerSample * NbChannels) shr 3;
+  if BlockAlign < 1 then BlockAlign := 1;
+  Result.nBlockAlign := BlockAlign;
+  Result.cbSize := 0;
 end;
 { @end $51313C }
 {$ENDIF}
@@ -297,7 +307,7 @@ end;
 procedure TOSWSoundFile.PlayOnWaveOut;
 begin
   {$IFNDEF LINUX}
-  PlayPCMOnWaveOut(PCMData, LengthInSamples, Sampling);
+  PlayPCMOnWaveOut(PCMData, LengthInBytes, Sampling);
   {$ENDIF}
 end;
 { @end $5131F0 }
@@ -314,8 +324,14 @@ end;
 { @end $513210 }
 
 function TOSWSoundFile.LengthInSec: Single;
+var
+  Rate: Integer;
 begin
-  Result := LengthInBytes / Sampling.BytesPerSec;
+  Rate := Sampling.BytesPerSec;
+  if Rate > 0 then
+    Result := LengthInBytes / Rate
+  else
+    Result := 0;
 end;
 
 { @routine $51323C TOSWWAVFile_CreateCopy }
@@ -326,8 +342,11 @@ begin
   begin
   {$IFNDEF LINUX}
     TOSWWAVFile(Result).WaveFormat := WaveFormat;
+    TOSWWAVFile(Result).PCMOffset := PCMOffset;
   {$ENDIF}
+    TOSWWAVFile(Result).PCMSize := PCMSize;
     TOSWWAVFile(Result).Data := Copy(Data);
+    TOSWWAVFile(Result).Sampling.Assign(Sampling);
   end;
 end;
 { @end $51323C }
@@ -348,32 +367,52 @@ begin
 {$ELSE}
 var
   Chunk: TRIFFChunkInfo;
-  BytesRead, BytesToGo, StartPosition, TotalSize: Integer;
+  BytesRead, BytesToGo: Integer;
+  StartPosition, StreamSize, TotalSize, Remaining: Int64;
   FormatID: Cardinal;
   DataOffset, DataSamples, DataSize: Integer;
 begin
+  FillChar(WaveFormat, SizeOf(WaveFormat), 0);
+  FillChar(Chunk, SizeOf(Chunk), 0);
+  FormatID := 0;
   DataOffset := 0;
+  DataSamples := 0;
   DataSize := 0;
+  PCMOffset := 0;
+  PCMSize := 0;
+  SetLength(Data, 0);
+  if Stream = nil then Exit;
   StartPosition := Stream.Position;
-  Stream.Read(Chunk, SizeOf(Chunk));
-  TotalSize := Chunk.Size + SizeOf(Chunk);
-  Stream.Read(FormatID, SizeOf(FormatID));
-  repeat
-    Stream.Read(Chunk, SizeOf(Chunk));
+  StreamSize := Stream.Size;
+  if StreamSize - StartPosition < SizeOf(Chunk) + SizeOf(FormatID) then Exit;
+  if Stream.Read(Chunk, SizeOf(Chunk)) < SizeOf(Chunk) then Exit;
+  if Chunk.Size < 0 then Exit;
+  TotalSize := Int64(Chunk.Size) + SizeOf(Chunk);
+  if TotalSize > StreamSize - StartPosition then
+    TotalSize := StreamSize - StartPosition;
+  if Stream.Read(FormatID, SizeOf(FormatID)) < SizeOf(FormatID) then Exit;
+  while (Stream.Position - StartPosition) + SizeOf(Chunk) <= TotalSize do
+  begin
+    if Stream.Read(Chunk, SizeOf(Chunk)) < SizeOf(Chunk) then Break;
+    if Chunk.Size < 0 then Break;
+    Remaining := TotalSize - (Stream.Position - StartPosition);
     BytesToGo := Chunk.Size;
+    if BytesToGo > Remaining then
+      BytesToGo := Integer(Remaining);
     if Chunk.ID = mmioStringToFOURCC('fmt ', 0) then
     begin
       if WaveFormat.wFormatTag = 0 then
       begin
-        BytesRead := Chunk.Size;
+        BytesRead := BytesToGo;
         if BytesRead > SizeOf(TWaveFormatEx) then BytesRead := SizeOf(TWaveFormatEx);
-        Stream.Read(WaveFormat, BytesRead);
-        BytesToGo := Chunk.Size - BytesRead;
+        if BytesRead > 0 then
+          BytesRead := Stream.Read(WaveFormat, BytesRead);
+        Dec(BytesToGo, BytesRead);
       end;
     end
     else if Chunk.ID = mmioStringToFOURCC('fact', 0) then
     begin
-      if (DataSamples = 0) and (WaveFormat.wFormatTag = 2) then
+      if (DataSamples = 0) and (WaveFormat.wFormatTag = 2) and (BytesToGo >= SizeOf(DataSamples)) then
       begin
         Stream.Read(DataSamples, SizeOf(DataSamples));
         Dec(BytesToGo, SizeOf(DataSamples));
@@ -381,17 +420,31 @@ begin
     end
     else if Chunk.ID = mmioStringToFOURCC('data', 0) then
     begin
-      DataOffset := Stream.Position - StartPosition;
-      DataSize := Chunk.Size;
+      DataOffset := Integer(Stream.Position - StartPosition);
+      DataSize := BytesToGo;
       Break;
     end;
-    Stream.Seek(BytesToGo, soFromCurrent);
-  until Stream.Position = 2048;
+    { RIFF chunks are word-aligned (even byte boundary) }
+    if ((Chunk.Size and 1) <> 0) and (Int64(BytesToGo) < TotalSize - (Stream.Position - StartPosition)) then
+      Inc(BytesToGo);
+    if BytesToGo > 0 then
+      Stream.Seek(BytesToGo, soFromCurrent);
+  end;
   PCMOffset := DataOffset;
   PCMSize := DataSize;
-  SetLength(Data, TotalSize);
-  Stream.Position := StartPosition;
-  if TotalSize > 0 then Stream.Read(Data[0], TotalSize);
+  if TotalSize > 0 then
+  begin
+    SetLength(Data, Integer(TotalSize));
+    Stream.Position := StartPosition;
+    Stream.Read(Data[0], Integer(TotalSize));
+  end;
+  if (PCMOffset < 0) or (PCMOffset >= Length(Data)) then
+  begin
+    PCMOffset := 0;
+    PCMSize := 0;
+  end
+  else if PCMSize > Length(Data) - PCMOffset then
+    PCMSize := Length(Data) - PCMOffset;
   with WaveFormat do
   begin
     Sampling.Frequency := nSamplesPerSec;
@@ -438,7 +491,10 @@ begin
   {$IFDEF LINUX}
   Result := nil;
   {$ELSE}
-  if Length(Data) > 0 then Result := @Data[PCMOffset] else Result := nil;
+  if (Length(Data) > 0) and (PCMOffset >= 0) and (PCMOffset < Length(Data)) and (PCMSize > 0) then
+    Result := @Data[PCMOffset]
+  else
+    Result := nil;
   {$ENDIF}
 end;
 { @end $513498 }
@@ -457,6 +513,7 @@ begin
   if Assigned(Result) then
   begin
     TOSWMP3File(Result).Data := Copy(Data);
+    TOSWMP3File(Result).Sampling.Assign(Sampling);
   end;
 end;
 { @end $5134BC }
@@ -524,6 +581,7 @@ begin
   if Assigned(Result) then
   begin
     TOSWOGGFile(Result).Data := Copy(Data);
+    TOSWOGGFile(Result).Sampling.Assign(Sampling);
   end;
 end;
 { @end $513594 }
@@ -538,20 +596,27 @@ end;
 { @routine $5135C8 TOSWOGGFile_LoadFromStream }
 procedure TOSWOGGFile.LoadFromStream(Stream: TStream);
 var
-  I, Offset: Integer;
+  I, Offset, DataLen: Integer;
   Page: POggPageHeader;
   Packet: POggPacketHeader;
 begin
-  SetLength(Data, Stream.Size);
-  if Length(Data) > 0 then
+  SetLength(Data, 0);
+  if (Stream = nil) or (Stream.Size <= 0) then Exit;
+  DataLen := Integer(Stream.Size);
+  SetLength(Data, DataLen);
+  if DataLen > 0 then
   begin
-    Stream.Read(Data[0], Length(Data));
+    DataLen := Stream.Read(Data[0], DataLen);
+    if DataLen < Length(Data) then
+      SetLength(Data, DataLen);
+    if DataLen < SizeOf(TOggPageHeader) then Exit;
     Page := @Data[0];
-    Offset := SizeOf(TOggPageHeader) + 1; { Assumes one lacing byte. }
-    { All three zero increments and the 'videe' spelling occur in the
-      Windows reader. Each iteration checks the same packet. }
+    if (Page.CapturePattern[0] <> 'O') or (Page.CapturePattern[1] <> 'g') or
+       (Page.CapturePattern[2] <> 'g') or (Page.CapturePattern[3] <> 'S') then Exit;
+    Offset := SizeOf(TOggPageHeader) + Page.SegmentCount;
     for I := Page.SegmentCount - 1 downto 0 do
     begin
+      if (Offset < 0) or (Offset + SizeOf(TOggPacketHeader) > DataLen) then Break;
       Packet := @Data[Offset];
       if Packet.Kind = 3 then Inc(Offset, 0)
       else if Packet.Kind = 1 then
@@ -562,6 +627,7 @@ begin
         begin
           Sampling.NbChannels := Packet.Channels;
           Sampling.Frequency := Packet.SampleRate;
+          Sampling.BitsPerSample := 16;
           Break;
         end
         else if (Packet.Signature[1] = 't') and (Packet.Signature[2] = 'e') and

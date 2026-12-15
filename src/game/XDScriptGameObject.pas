@@ -956,14 +956,47 @@ uses OSWSerializer, OSWVectorTypes, OSWVectorFileObjects, XTypes, XMisc, XCastle
   XStateMachineLibrary, OSWCollection, XStateMachine, OSWTexture, XDecal, XSpacePartition, XRenderer, OSWGeometryBB, XLODProxyActor, XRace, XObjectCollection, XLODActor, XBaseActor, OSWPersistentClasses, XPath, XWorld, XPicked, XManager, XTile, OSWBehaviours{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 function GameObjectObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Table: TScriptHandleTable;
+  Handle: TScriptHandle;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  Result := ScriptObjToHandle(Obj);
+  if Obj = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  Table := GlobalScriptHandleTable;
+  if Table <> nil then
+  begin
+    Handle := Table.FindHandle(Obj);
+    if (Handle <> 0) and (Table.ResolveObject(Handle, nil) = Obj) then
+    begin
+      Result := Handle;
+      Exit;
+    end;
+    Result := Table.RegisterObject(Obj);
+  end
+  else
+    Result := 0;
   {$ELSE}
   Result := Integer(PtrInt(Obj));
   {$ENDIF}{$ELSE}
   Result := PtrInt(Obj);
   {$ENDIF}
+end;
+
+function GetCurrentMyGameObject: TXGameObject; {$IFDEF FPC}inline;{$ENDIF}
+var
+  Obj: TObject;
+begin
+  Obj := DMScript.GetTagObject;
+  if Obj is TXGameObject then
+    Result := TXGameObject(Obj)
+  else
+    Result := nil;
 end;
 
 {$IFDEF CPUX86_64}
@@ -1973,9 +2006,12 @@ end;
 
 { @routine $645BDC DScriptGetGameObjectMyFrameAnimationName }
 function DScriptGetGameObjectMyFrameAnimationName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetFrameAnimationName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetFrameAnimationName
   else
     Result := '';
 end;
@@ -1983,9 +2019,12 @@ end;
 
 { @routine $645C10 DScriptGameObjectGetMyActorName }
 function DScriptGameObjectGetMyActorName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetActorName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetActorName
   else
     Result := '';
 end;
@@ -2006,9 +2045,12 @@ end;
 
 { @routine $645C78 DScriptSetGameObjectMyActorName }
 procedure DScriptSetGameObjectMyActorName(const actorname: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetActorName(actorname);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetActorName(actorname);
 end;
 { @end $645C78 }
 
@@ -2025,9 +2067,12 @@ end;
 
 { @routine $645CC0 DScriptGetGameObjectMyCurrentFrame }
 function DScriptGetGameObjectMyCurrentFrame: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCurrentFrame
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCurrentFrame
   else
     Result := 0;
 end;
@@ -2048,12 +2093,15 @@ end;
 
 { @routine $645D08 DScriptSetGameObjectMyCurrentFrame }
 procedure DScriptSetGameObjectMyCurrentFrame(currentframe: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).SetCurrentFrame(currentframe);
-    if TXGameObject(DMScript.GetTagObject).GetLODActor.FSpatialData = TXGameObject(DMScript.GetTagObject).FActor then
-      TXGameObject(DMScript.GetTagObject).GetLODActor.DirectCurrentFrame := currentframe;
+    TagGameObject.SetCurrentFrame(currentframe);
+    if TagGameObject.GetLODActor.FSpatialData = TagGameObject.FActor then
+      TagGameObject.GetLODActor.DirectCurrentFrame := currentframe;
   end;
 end;
 { @end $645D08 }
@@ -2075,9 +2123,12 @@ end;
 
 { @routine $645DBC DScriptGetGameObjectMyAnimationMode }
 function DScriptGetGameObjectMyAnimationMode: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := ActorAnimationModeToString(TXGameObject(DMScript.GetTagObject).GetAnimationMode)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := ActorAnimationModeToString(TagGameObject.GetAnimationMode)
   else
     Result := ActorAnimationModeToString(aamNone);
 end;
@@ -2098,9 +2149,12 @@ end;
 
 { @routine $645E34 DScriptSetGameObjectMyAnimationMode }
 procedure DScriptSetGameObjectMyAnimationMode(const animationmode: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetAnimationMode(StringToActorAnimationMode(animationmode));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetAnimationMode(StringToActorAnimationMode(animationmode));
 end;
 { @end $645E34 }
 
@@ -2141,9 +2195,12 @@ end;
 
 { @routine $645EE0 DScriptGetGameObjectMyMaterialName }
 function DScriptGetGameObjectMyMaterialName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if (DMScript.GetIsGameObject) and (TXGameObject(DMScript.GetTagObject).FActor.GetMaterialLibrary <> nil) then
-    Result := TXGameObject(DMScript.GetTagObject).GetMaterialName
+  TagGameObject := GetCurrentMyGameObject;
+  if (TagGameObject <> nil) and (TagGameObject.FActor.GetMaterialLibrary <> nil) then
+    Result := TagGameObject.GetMaterialName
   else
     Result := '';
 end;
@@ -2165,13 +2222,15 @@ end;
 { @routine $645F74 DScriptSetGameObjectMyMaterialName }
 procedure DScriptSetGameObjectMyMaterialName(const materialname: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   MaterialLibrary: TOSWMaterialLibrary;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    MaterialLibrary := TXGameObject(DMScript.GetTagObject).FActor.GetMaterialLibrary;
+    MaterialLibrary := TagGameObject.FActor.GetMaterialLibrary;
     if MaterialLibrary <> nil then
-      TXGameObject(DMScript.GetTagObject).SetMaterialName(materialname);
+      TagGameObject.SetMaterialName(materialname);
   end;
 end;
 { @end $645F74 }
@@ -2190,9 +2249,12 @@ end;
 
 { @routine $645FEC DScriptGetGameObjectMyAnimationCycleName }
 function DScriptGetGameObjectMyAnimationCycleName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.GetAnimationCycleName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.GetAnimationCycleName
   else
     Result := '';
 end;
@@ -2213,9 +2275,12 @@ end;
 
 { @routine $646060 DScriptGetGameObjectMyAnimationControlerEnabled }
 function DScriptGetGameObjectMyAnimationControlerEnabled: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.GetEnabled
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.GetEnabled
   else
     Result := False;
 end;
@@ -2236,9 +2301,12 @@ end;
 
 { @routine $6460B0 DScriptSetGameObjectMyAnimationControlerEnabled }
 procedure DScriptSetGameObjectMyAnimationControlerEnabled(enabled: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetEnabled(enabled);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetEnabled(enabled);
 end;
 { @end $6460B0 }
 
@@ -2255,9 +2323,12 @@ end;
 
 { @routine $646108 DScriptGetGameObjectMyPlayerName }
 function DScriptGetGameObjectMyPlayerName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetPlayerName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetPlayerName
   else
     Result := '';
 end;
@@ -2265,9 +2336,12 @@ end;
 
 { @routine $64613C DScriptGetGameObjectMyCustomName }
 function DScriptGetGameObjectMyCustomName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCustomName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCustomName
   else
     Result := '';
 end;
@@ -2275,9 +2349,12 @@ end;
 
 { @routine $646170 DScriptGetGameObjectMyHandle }
 function DScriptGetGameObjectMyHandle: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject))
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := GameObjectObjToScriptHandle(TagGameObject)
   else
     Result := 0;
 end;
@@ -2285,9 +2362,12 @@ end;
 
 { @routine $64618C DScriptGetGameObjectMyStateMachineActive }
 function DScriptGetGameObjectMyStateMachineActive: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachineActive
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachineActive
   else
     Result := False;
 end;
@@ -2308,9 +2388,12 @@ end;
 
 { @routine $6461D4 DScriptSetGameObjectMyStateMachineActive }
 procedure DScriptSetGameObjectMyStateMachineActive(active: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetStateMachineActive(active);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetStateMachineActive(active);
 end;
 { @end $6461D4 }
 
@@ -2327,9 +2410,12 @@ end;
 
 { @routine $64621C DScriptGetGameObjectMyTrackPointMovementMode }
 function DScriptGetGameObjectMyTrackPointMovementMode: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := MovementModeToString(TXGameObject(DMScript.GetTagObject).FMoveData.GetMovementMode)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := MovementModeToString(TagGameObject.FMoveData.GetMovementMode)
   else
     Result := MovementModeToString(mmNone);
 end;
@@ -2348,9 +2434,12 @@ end;
 
 { @routine $6462A0 DScriptGetGameObjectMyTrackPointMovementModeInt }
 function DScriptGetGameObjectMyTrackPointMovementModeInt: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := Integer(TXGameObject(DMScript.GetTagObject).FMoveData.GetMovementMode)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := Integer(TagGameObject.FMoveData.GetMovementMode)
   else
     Result := 0;
 end;
@@ -2369,9 +2458,12 @@ end;
 
 { @routine $6462FC DScriptSetGameObjectMyTrackPointMovementMode }
 procedure DScriptSetGameObjectMyTrackPointMovementMode(const movementmode: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetMovementMode(StringToMovementMode(movementmode));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetMovementMode(StringToMovementMode(movementmode));
 end;
 { @end $6462FC }
 
@@ -2388,9 +2480,12 @@ end;
 
 { @routine $646364 DScriptGetGameObjectMyTrackPointCurrentPointIndex }
 function DScriptGetGameObjectMyTrackPointCurrentPointIndex: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FCurrentIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FCurrentIndex
   else
     Result := 0;
 end;
@@ -2411,9 +2506,12 @@ end;
 
 { @routine $6463B4 DScriptSetGameObjectMyTrackPointCurrentPointIndex }
 procedure DScriptSetGameObjectMyTrackPointCurrentPointIndex(currentpointindex: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetCurrentPointIndex(currentpointindex);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetCurrentPointIndex(currentpointindex);
 end;
 { @end $6463B4 }
 
@@ -2430,9 +2528,12 @@ end;
 
 { @routine $64640C DScriptGetGameObjectMyTrackPointAnimationNameMove }
 function DScriptGetGameObjectMyTrackPointAnimationNameMove: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FMoveAnimation
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FMoveAnimation
   else
     Result := '';
 end;
@@ -2453,11 +2554,14 @@ end;
 
 { @routine $646488 DScriptSetGameObjectMyTrackPointAnimationNames }
 procedure DScriptSetGameObjectMyTrackPointAnimationNames(const animationnamemove: AnsiString; const animationnamestand: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FMoveData.FMoveAnimation := animationnamemove;
-    TXGameObject(DMScript.GetTagObject).FMoveData.FStopAnimation := animationnamestand;
+    TagGameObject.FMoveData.FMoveAnimation := animationnamemove;
+    TagGameObject.FMoveData.FStopAnimation := animationnamestand;
   end;
 end;
 { @end $646488 }
@@ -2478,9 +2582,12 @@ end;
 
 { @routine $646514 DScriptGetGameObjectMyTrackPointAnimationNameStand }
 function DScriptGetGameObjectMyTrackPointAnimationNameStand: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FStopAnimation
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FStopAnimation
   else
     Result := '';
 end;
@@ -2501,10 +2608,13 @@ end;
 
 { @routine $646590 DScriptGetGameObjectMyTrackPointUseAnimationCycles }
 function DScriptGetGameObjectMyTrackPointUseAnimationCycles: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := tpsUseTreeCycles in TXGameObject(DMScript.GetTagObject).FMoveData.FTurnMode;
+    Result := tpsUseTreeCycles in TagGameObject.FMoveData.FTurnMode;
   end
   else Result := False;
 end;
@@ -2524,11 +2634,13 @@ end;
 { @routine $6465E8 DScriptSetGameObjectMyTrackPointUseAnimationCycles }
 procedure DScriptSetGameObjectMyTrackPointUseAnimationCycles(useanimationcycles: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if useanimationcycles then
       GameObject.FMoveData.FTurnMode := GameObject.FMoveData.FTurnMode + [tpsUseTreeCycles]
     else
@@ -2555,9 +2667,12 @@ end;
 
 { @routine $646690 DScriptGetGameObjectMyTrackPointStartPointIndex }
 function DScriptGetGameObjectMyTrackPointStartPointIndex: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.GetStartPointIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.GetStartPointIndex
   else
     Result := 0;
 end;
@@ -2578,9 +2693,12 @@ end;
 
 { @routine $6466E0 DScriptGetGameObjectMyTrackPointEndPointIndex }
 function DScriptGetGameObjectMyTrackPointEndPointIndex: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.GetEndPointIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.GetEndPointIndex
   else
     Result := 0;
 end;
@@ -2628,12 +2746,15 @@ end;
 
 { @routine $6467AC DScriptGameObjectMyTrackPointClear }
 procedure DScriptGameObjectMyTrackPointClear; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    if TXGameObject(DMScript.GetTagObject).FGroup <> nil then
-      TXGroup(TXGameObject(DMScript.GetTagObject).FGroup).GameObjectCollectingTestChanged(TXGameObject(DMScript.GetTagObject));
-    TXGameObject(DMScript.GetTagObject).FMoveData.ClearPoints;
+    if TagGameObject.FGroup <> nil then
+      TXGroup(TagGameObject.FGroup).GameObjectCollectingTestChanged(TagGameObject);
+    TagGameObject.FMoveData.ClearPoints;
   end;
 end;
 { @end $6467AC }
@@ -2651,11 +2772,14 @@ end;
 
 { @routine $646828 DScriptGameObjectMyTrackPointAdd }
 procedure DScriptGameObjectMyTrackPointAdd(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FMoveData.AddPoint(AffineVectorMake(x, y, z));
-    TXGameObject(DMScript.GetTagObject).FMoveData.GetCurrentTargetPoint;
+    TagGameObject.FMoveData.AddPoint(AffineVectorMake(x, y, z));
+    TagGameObject.FMoveData.GetCurrentTargetPoint;
   end;
 end;
 { @end $646828 }
@@ -2676,11 +2800,14 @@ end;
 
 { @routine $6468D0 DScriptGameObjectMyTrackPointInsert }
 procedure DScriptGameObjectMyTrackPointInsert(ind: Integer; x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FMoveData.InsertPoint(ind, AffineVectorMake(x, y, z));
-    TXGameObject(DMScript.GetTagObject).FMoveData.GetCurrentTargetPoint;
+    TagGameObject.FMoveData.InsertPoint(ind, AffineVectorMake(x, y, z));
+    TagGameObject.FMoveData.GetCurrentTargetPoint;
   end;
 end;
 { @end $6468D0 }
@@ -2729,9 +2856,12 @@ end;
 
 { @routine $646A2C DScriptGetGameObjectMyPositionX }
 function DScriptGetGameObjectMyPositionX: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FPosition.FCoords[0]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FPosition.FCoords[0]
   else
     Result := 0;
 end;
@@ -2739,9 +2869,12 @@ end;
 
 { @routine $646A5C DScriptGetGameObjectMyPositionY }
 function DScriptGetGameObjectMyPositionY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FPosition.FCoords[1]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FPosition.FCoords[1]
   else
     Result := 0;
 end;
@@ -2749,9 +2882,12 @@ end;
 
 { @routine $646A8C DScriptGetGameObjectMyPositionZ }
 function DScriptGetGameObjectMyPositionZ: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FPosition.FCoords[2]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FPosition.FCoords[2]
   else
     Result := 0;
 end;
@@ -2917,15 +3053,18 @@ end;
 
 { @routine $646E4C DScriptSetGameObjectMyPosition }
 procedure DScriptSetGameObjectMyPosition(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FPosition.FCoords[0] := x;
-    TXGameObject(DMScript.GetTagObject).FPosition.FCoords[1] := y;
-    TXGameObject(DMScript.GetTagObject).FPosition.FCoords[2] := z;
-    TXGameObject(DMScript.GetTagObject).TransformationChanged;
-    TXGameObject(DMScript.GetTagObject).RebuildMatrix;
-    TXGameObject(DMScript.GetTagObject).CoordinateChanged(TXGameObject(DMScript.GetTagObject).FPosition);
+    TagGameObject.FPosition.FCoords[0] := x;
+    TagGameObject.FPosition.FCoords[1] := y;
+    TagGameObject.FPosition.FCoords[2] := z;
+    TagGameObject.TransformationChanged;
+    TagGameObject.RebuildMatrix;
+    TagGameObject.CoordinateChanged(TagGameObject.FPosition);
   end;
 end;
 { @end $646E4C }
@@ -2950,9 +3089,12 @@ end;
 
 { @routine $646F2C DScriptGameObjectMyVirtualMove }
 procedure DScriptGameObjectMyVirtualMove(distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).VirtualMove(distance);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.VirtualMove(distance);
 end;
 { @end $646F2C }
 
@@ -2980,17 +3122,23 @@ end;
 
 { @routine $646F94 DScriptGameObjectMyVirtualTurn }
 procedure DScriptGameObjectMyVirtualTurn(angle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).VirtualTurn(angle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.VirtualTurn(angle);
 end;
 { @end $646F94 }
 
 { @routine $646FBC DScriptGameObjectMyLift }
 procedure DScriptGameObjectMyLift(distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).Lift(distance);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Lift(distance);
 end;
 { @end $646FBC }
 
@@ -3007,9 +3155,12 @@ end;
 
 { @routine $647004 DScriptGameObjectMyMove }
 procedure DScriptGameObjectMyMove(distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).Move(distance);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Move(distance);
 end;
 { @end $647004 }
 
@@ -3026,9 +3177,12 @@ end;
 
 { @routine $64704C DScriptGameObjectMyTranslate }
 procedure DScriptGameObjectMyTranslate(tx: Single; ty: Single; tz: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).Translate(tx, ty, tz);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Translate(tx, ty, tz);
 end;
 { @end $64704C }
 
@@ -3045,10 +3199,13 @@ end;
 
 { @routine $6470A4 DScriptGameObjectMyMoveAround }
 procedure DScriptGameObjectMyMoveAround(pitchdelta: Single; turndelta: Single; anx: Single; any: Single; anz: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).MoveObjectAroundPosition(VectorMake(anx, any, anz, 0), pitchdelta, turndelta);
+    TagGameObject.MoveObjectAroundPosition(VectorMake(anx, any, anz, 0), pitchdelta, turndelta);
   end;
 end;
 { @end $6470A4 }
@@ -3068,9 +3225,12 @@ end;
 
 { @routine $647130 DScriptGameObjectMyPitch }
 procedure DScriptGameObjectMyPitch(angle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TOSWBaseSceneObject(DMScript.GetTagObject).Pitch(angle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Pitch(angle);
 end;
 { @end $647130 }
 
@@ -3087,9 +3247,12 @@ end;
 
 { @routine $647178 DScriptGameObjectMyRoll }
 procedure DScriptGameObjectMyRoll(angle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).Roll(angle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Roll(angle);
 end;
 { @end $647178 }
 
@@ -3106,9 +3269,12 @@ end;
 
 { @routine $6471C0 DScriptGameObjectMyTurn }
 procedure DScriptGameObjectMyTurn(angle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TOSWBaseSceneObject(DMScript.GetTagObject).Turn(angle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Turn(angle);
 end;
 { @end $6471C0 }
 
@@ -3125,9 +3291,12 @@ end;
 
 { @routine $647208 DScriptGameObjectMyResetRotations }
 procedure DScriptGameObjectMyResetRotations; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).ResetRotations;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.ResetRotations;
 end;
 { @end $647208 }
 
@@ -3144,9 +3313,12 @@ end;
 
 { @routine $647248 DScriptGameObjectMyResetAndPitchTurnRoll }
 procedure DScriptGameObjectMyResetAndPitchTurnRoll(degx: Single; degy: Single; degz: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).ResetAndPitchTurnRoll(degx, degy, degz);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.ResetAndPitchTurnRoll(degx, degy, degz);
 end;
 { @end $647248 }
 
@@ -3163,9 +3335,12 @@ end;
 
 { @routine $6472A0 DScriptGameObjectMyRotateAbsolute }
 procedure DScriptGameObjectMyRotateAbsolute(rx: Single; ry: Single; rz: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).RotateAbsolute(rx, ry, rz);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.RotateAbsolute(rx, ry, rz);
 end;
 { @end $6472A0 }
 
@@ -3182,9 +3357,12 @@ end;
 
 { @routine $6472F8 DScriptGameObjectMySlide }
 procedure DScriptGameObjectMySlide(distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).Slide(distance);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.Slide(distance);
 end;
 { @end $6472F8 }
 
@@ -3201,10 +3379,13 @@ end;
 
 { @routine $647340 DScriptGameObjectMyPointTo }
 procedure DScriptGameObjectMyPointTo(px: Single; py: Single; pz: Single; upx: Single; upy: Single; upz: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).PointTo(VectorMake(px, py, pz, 0), VectorMake(upx, upy, upz, 0));
+    TagGameObject.PointTo(VectorMake(px, py, pz, 0), VectorMake(upx, upy, upz, 0));
   end;
 end;
 { @end $647340 }
@@ -3225,9 +3406,12 @@ end;
 
 { @routine $6473F4 DScriptGetGameObjectMyPitchAngle }
 function DScriptGetGameObjectMyPitchAngle: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetPitchAngle
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetPitchAngle
   else
     Result := 0;
 end;
@@ -3248,9 +3432,12 @@ end;
 
 { @routine $647454 DScriptSetGameObjectMyPitchAngle }
 procedure DScriptSetGameObjectMyPitchAngle(pitchangle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetPitchAngle(pitchangle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetPitchAngle(pitchangle);
 end;
 { @end $647454 }
 
@@ -3267,9 +3454,12 @@ end;
 
 { @routine $64749C DScriptGetGameObjectMyRollAngle }
 function DScriptGetGameObjectMyRollAngle: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetRollAngle
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetRollAngle
   else
     Result := 0;
 end;
@@ -3290,9 +3480,12 @@ end;
 
 { @routine $6474FC DScriptSetGameObjectMyRollAngle }
 procedure DScriptSetGameObjectMyRollAngle(rollangle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetRollAngle(rollangle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetRollAngle(rollangle);
 end;
 { @end $6474FC }
 
@@ -3309,9 +3502,12 @@ end;
 
 { @routine $647544 DScriptGetGameObjectMyTurnAngle }
 function DScriptGetGameObjectMyTurnAngle: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetTurnAngle
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetTurnAngle
   else
     Result := 0;
 end;
@@ -3332,9 +3528,12 @@ end;
 
 { @routine $6475A4 DScriptSetGameObjectMyTurnAngle }
 procedure DScriptSetGameObjectMyTurnAngle(turnangle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetTurnAngle(turnangle);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetTurnAngle(turnangle);
 end;
 { @end $6475A4 }
 
@@ -3351,9 +3550,12 @@ end;
 
 { @routine $6475EC DScriptGetGameObjectMyScaleX }
 function DScriptGetGameObjectMyScaleX: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FScale.FCoords[0]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FScale.FCoords[0]
   else
     Result := 1;
 end;
@@ -3374,9 +3576,12 @@ end;
 
 { @routine $64764C DScriptGetGameObjectMyScaleY }
 function DScriptGetGameObjectMyScaleY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FScale.FCoords[1]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FScale.FCoords[1]
   else
     Result := 1;
 end;
@@ -3397,9 +3602,12 @@ end;
 
 { @routine $6476AC DScriptGetGameObjectMyScaleZ }
 function DScriptGetGameObjectMyScaleZ: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FScale.FCoords[2]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FScale.FCoords[2]
   else
     Result := 1;
 end;
@@ -3420,9 +3628,12 @@ end;
 
 { @routine $64770C DScriptSetGameObjectMyScale }
 procedure DScriptSetGameObjectMyScale(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FScale.SetVector(x, y, z);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FScale.SetVector(x, y, z);
 end;
 { @end $64770C }
 
@@ -3439,9 +3650,12 @@ end;
 
 { @routine $647768 DScriptGetGameObjectMyTrackPointMoveStepInterval }
 function DScriptGetGameObjectMyTrackPointMoveStepInterval: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FMoveRate
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FMoveRate
   else
     Result := 0;
 end;
@@ -3486,17 +3700,23 @@ end;
 
 { @routine $64780C DScriptSetGameObjectMyTrackPointMoveStepInterval }
 procedure DScriptSetGameObjectMyTrackPointMoveStepInterval(movestepinterval: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FMoveRate := movestepinterval;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FMoveRate := movestepinterval;
 end;
 { @end $64780C }
 
 { @routine $647838 DScriptGetGameObjectMyTrackPointMoveStep }
 function DScriptGetGameObjectMyTrackPointMoveStep: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FSpeed
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FSpeed
   else
     Result := 0;
 end;
@@ -3517,9 +3737,12 @@ end;
 
 { @routine $64789C DScriptSetGameObjectMyTrackPointMoveStep }
 procedure DScriptSetGameObjectMyTrackPointMoveStep(movestep: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetMoveStep(movestep);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetMoveStep(movestep);
 end;
 { @end $64789C }
 
@@ -3536,9 +3759,12 @@ end;
 
 { @routine $6478F4 DScriptGetGameObjectMyTrackPointTurnStepInterval }
 function DScriptGetGameObjectMyTrackPointTurnStepInterval: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FTurnRate
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FTurnRate
   else
     Result := 0;
 end;
@@ -3559,9 +3785,12 @@ end;
 
 { @routine $647944 DScriptSetGameObjectMyTrackPointTurnStepInterval }
 procedure DScriptSetGameObjectMyTrackPointTurnStepInterval(turnstepinterval: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FTurnRate := turnstepinterval;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FTurnRate := turnstepinterval;
 end;
 { @end $647944 }
 
@@ -3578,9 +3807,12 @@ end;
 
 { @routine $647994 DScriptGetGameObjectMyTrackPointTurnStep }
 function DScriptGetGameObjectMyTrackPointTurnStep: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FTurnSpeed
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FTurnSpeed
   else
     Result := 0;
 end;
@@ -3601,9 +3833,12 @@ end;
 
 { @routine $6479F8 DScriptSetGameObjectMyTrackPointTurnStep }
 procedure DScriptSetGameObjectMyTrackPointTurnStep(turnstep: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FTurnSpeed := turnstep;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FTurnSpeed := turnstep;
 end;
 { @end $6479F8 }
 
@@ -3765,9 +4000,12 @@ end;
 
 { @routine $647C80 DScriptGetGameObjectMyVirtualUpX }
 function DScriptGetGameObjectMyVirtualUpX: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FLocalUp[0]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FLocalUp[0]
   else
     Result := 0;
 end;
@@ -3775,9 +4013,12 @@ end;
 
 { @routine $647CB0 DScriptGetGameObjectMyVirtualUpY }
 function DScriptGetGameObjectMyVirtualUpY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FLocalUp[1]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FLocalUp[1]
   else
     Result := 0;
 end;
@@ -3785,9 +4026,12 @@ end;
 
 { @routine $647CE0 DScriptGetGameObjectMyVirtualUpZ }
 function DScriptGetGameObjectMyVirtualUpZ: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FLocalUp[2]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FLocalUp[2]
   else
     Result := 0;
 end;
@@ -3834,10 +4078,13 @@ end;
 
 { @routine $647DA0 DScriptSetGameObjectMyVirtualUp }
 procedure DScriptSetGameObjectMyVirtualUp(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FLocalUp := AffineVectorMake(x, y, z);
+    TagGameObject.FLocalUp := AffineVectorMake(x, y, z);
   end;
 end;
 { @end $647DA0 }
@@ -3893,9 +4140,12 @@ end;
 
 { @routine $647ED0 DScriptGetGameObjectMyStateTargetPositionX }
 function DScriptGetGameObjectMyStateTargetPositionX: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FStateTargetPosition[0]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FStateTargetPosition[0]
   else
     Result := 0;
 end;
@@ -3903,9 +4153,12 @@ end;
 
 { @routine $647F00 DScriptGetGameObjectMyStateTargetPositionY }
 function DScriptGetGameObjectMyStateTargetPositionY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FStateTargetPosition[1]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FStateTargetPosition[1]
   else
     Result := 0;
 end;
@@ -3913,9 +4166,12 @@ end;
 
 { @routine $647F30 DScriptGetGameObjectMyStateTargetPositionZ }
 function DScriptGetGameObjectMyStateTargetPositionZ: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FStateTargetPosition[2]
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FStateTargetPosition[2]
   else
     Result := 0;
 end;
@@ -3923,9 +4179,12 @@ end;
 
 { @routine $647F60 DScriptSetGameObjectMyStateTargetPosition }
 procedure DScriptSetGameObjectMyStateTargetPosition(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetStateTargetPosition(AffineVectorMake(x, y, z));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetStateTargetPosition(AffineVectorMake(x, y, z));
 end;
 { @end $647F60 }
 
@@ -3942,9 +4201,12 @@ end;
 
 { @routine $647FDC DScriptGetGameObjectMyStateMachineInterval }
 function DScriptGetGameObjectMyStateMachineInterval: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachineInterval
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachineInterval
   else
     Result := 0;
 end;
@@ -3965,9 +4227,12 @@ end;
 
 { @routine $648024 DScriptSetGameObjectMyStateMachineInterval }
 procedure DScriptSetGameObjectMyStateMachineInterval(interval: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetStateMachineDirectInterval(interval);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetStateMachineDirectInterval(interval);
 end;
 { @end $648024 }
 
@@ -3984,9 +4249,12 @@ end;
 
 { @routine $64806C DScriptGetGameObjectMyStateName }
 function DScriptGetGameObjectMyStateName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCurrentStateName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCurrentStateName
   else
     Result := '';
 end;
@@ -4008,10 +4276,12 @@ end;
 { @routine $6480D4 DScriptGameObjectMySwitchToState }
 procedure DScriptGameObjectMySwitchToState(const statename: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   State: AnsiString;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   State := statename;
-  if DMScript.GetIsGameObject then TXGameObject(DMScript.GetTagObject).SwitchToState(State);
+  if TagGameObject <> nil then TagGameObject.SwitchToState(State);
 end;
 { @end $6480D4 }
 
@@ -4122,9 +4392,12 @@ end;
 
 { @routine $64840C DScriptGetGameObjectMyBaseName }
 function DScriptGetGameObjectMyBaseName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetBaseName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetBaseName
   else
     Result := '';
 end;
@@ -4182,9 +4455,12 @@ end;
 
 { @routine $6484FC DScriptGetGameObjectMyIndex }
 function DScriptGetGameObjectMyIndex: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetIndex
   else
     Result := 0;
 end;
@@ -4227,9 +4503,12 @@ end;
 
 { @routine $648600 DScriptSetGameObjectMyPlayerName }
 procedure DScriptSetGameObjectMyPlayerName(const newplayername: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetPlayerName(newplayername);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetPlayerName(newplayername);
 end;
 { @end $648600 }
 
@@ -4246,9 +4525,12 @@ end;
 
 { @routine $648648 DScriptSetGameObjectMyVirtualDirection }
 procedure DScriptSetGameObjectMyVirtualDirection(x: Single; y: Single; z: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetVirtualDirection(AffineVectorMake(x, y, z));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetVirtualDirection(AffineVectorMake(x, y, z));
 end;
 { @end $648648 }
 
@@ -4265,9 +4547,12 @@ end;
 
 { @routine $6486C4 DScriptGetGameObjectMyEpsilonDistance }
 function DScriptGetGameObjectMyEpsilonDistance: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FArrivalRadius
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FArrivalRadius
   else
     Result := 1;
 end;
@@ -4288,9 +4573,12 @@ end;
 
 { @routine $64872C DScriptSetGameObjectMyEpsilonDistance }
 procedure DScriptSetGameObjectMyEpsilonDistance(epsilondistance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FArrivalRadius := epsilondistance;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FArrivalRadius := epsilondistance;
 end;
 { @end $64872C }
 
@@ -4307,9 +4595,12 @@ end;
 
 { @routine $64877C DScriptGetGameObjectMyEpsilonAngle }
 function DScriptGetGameObjectMyEpsilonAngle: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FDirectionCosine
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FDirectionCosine
   else
     Result := 1;
 end;
@@ -4330,9 +4621,12 @@ end;
 
 { @routine $6487E4 DScriptSetGameObjectMyEpsilonAngle }
 procedure DScriptSetGameObjectMyEpsilonAngle(epsilonangle: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FDirectionCosine := epsilonangle;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FDirectionCosine := epsilonangle;
 end;
 { @end $6487E4 }
 
@@ -4350,22 +4644,24 @@ end;
 { @routine $648834 DScriptGameObjectMyCreatePath }
 procedure DScriptGameObjectMyCreatePath(startx: Single; starty: Single; startz: Single; endx: Single; endy: Single; endz: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Cell: TCellPoint;
   Position: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.World := TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer).GetWorld;
-    TXCollisionInterface(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.Collision).SetWorld(TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer).GetWorld);
-    TXCollisionInterface(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.Collision).FOwner := DMScript.GetTagObject;
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.World := TXPlayer(TagGameObject.FOwnerPlayer).GetWorld;
+    TXCollisionInterface(TXCollisionInterface(TagGameObject.FCollisionData).Path.Collision).SetWorld(TXPlayer(TagGameObject.FOwnerPlayer).GetWorld);
+    TXCollisionInterface(TXCollisionInterface(TagGameObject.FCollisionData).Path.Collision).FOwner := TagGameObject;
     SetVector(Position, startx, 0, startz);
-    Cell := TXWorld(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).World).PositionToWorld(Position);
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.FStartPoint := TPathPoint(Cell);
+    Cell := TXWorld(TXCollisionInterface(TagGameObject.FCollisionData).World).PositionToWorld(Position);
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.FStartPoint := TPathPoint(Cell);
     SetVector(Position, endx, 0, endz);
-    Cell := TXWorld(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).World).PositionToWorld(Position);
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.FEndPoint := TPathPoint(Cell);
-    if TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.GetPath then
-      TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.BuildPathTrack;
+    Cell := TXWorld(TXCollisionInterface(TagGameObject.FCollisionData).World).PositionToWorld(Position);
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.FEndPoint := TPathPoint(Cell);
+    if TXCollisionInterface(TagGameObject.FCollisionData).Path.GetPath then
+      TXCollisionInterface(TagGameObject.FCollisionData).Path.BuildPathTrack;
   end;
 end;
 { @end $648834 }
@@ -4373,35 +4669,40 @@ end;
 { @routine $6489A8 DScriptGameObjectMyAddPath }
 procedure DScriptGameObjectMyAddPath(endx: Single; endy: Single; endz: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Cell: TCellPoint;
   Position: TAffineVector;
   Count: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.World := TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer).GetWorld;
-    TXCollisionInterface(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.Collision).SetWorld(TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer).GetWorld);
-    TXCollisionInterface(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.Collision).FOwner := DMScript.GetTagObject;
-    Count := TXGameObject(DMScript.GetTagObject).FMoveData.GetPointCount;
-    if Count > 0 then Position := TXGameObject(DMScript.GetTagObject).FMoveData.GetPointsInfo(Count - 1).Position
-    else Position := TXGameObject(DMScript.GetTagObject).FPosition.GetAsAffineVector;
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.World := TXPlayer(TagGameObject.FOwnerPlayer).GetWorld;
+    TXCollisionInterface(TXCollisionInterface(TagGameObject.FCollisionData).Path.Collision).SetWorld(TXPlayer(TagGameObject.FOwnerPlayer).GetWorld);
+    TXCollisionInterface(TXCollisionInterface(TagGameObject.FCollisionData).Path.Collision).FOwner := TagGameObject;
+    Count := TagGameObject.FMoveData.GetPointCount;
+    if Count > 0 then Position := TagGameObject.FMoveData.GetPointsInfo(Count - 1).Position
+    else Position := TagGameObject.FPosition.GetAsAffineVector;
     Position[1] := 0;
-    Cell := TXWorld(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).World).PositionToWorld(Position);
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.FStartPoint := TPathPoint(Cell);
+    Cell := TXWorld(TXCollisionInterface(TagGameObject.FCollisionData).World).PositionToWorld(Position);
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.FStartPoint := TPathPoint(Cell);
     SetVector(Position, endx, 0, endz);
-    Cell := TXWorld(TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).World).PositionToWorld(Position);
-    TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.FEndPoint := TPathPoint(Cell);
-    if TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.GetPath then
-      TXCollisionInterface(TXGameObject(DMScript.GetTagObject).FCollisionData).Path.BuildPathTrack;
+    Cell := TXWorld(TXCollisionInterface(TagGameObject.FCollisionData).World).PositionToWorld(Position);
+    TXCollisionInterface(TagGameObject.FCollisionData).Path.FEndPoint := TPathPoint(Cell);
+    if TXCollisionInterface(TagGameObject.FCollisionData).Path.GetPath then
+      TXCollisionInterface(TagGameObject.FCollisionData).Path.BuildPathTrack;
   end;
 end;
 { @end $6489A8 }
 
 { @routine $648B6C DScriptSetGameObjectMyOffsetY }
 procedure DScriptSetGameObjectMyOffsetY(y: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FObjectData.FOffset.FOffset[1] := y;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FObjectData.FOffset.FOffset[1] := y;
 end;
 { @end $648B6C }
 
@@ -4418,9 +4719,12 @@ end;
 
 { @routine $648BC4 DScriptGetGameObjectMyOffsetY }
 function DScriptGetGameObjectMyOffsetY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetRayCastOffsetY
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetRayCastOffsetY
   else
     Result := 0;
 end;
@@ -4442,15 +4746,17 @@ end;
 { @routine $648C24 DScriptSetGameObjectMyTargetObjectByHandle }
 procedure DScriptSetGameObjectMyTargetObjectByHandle(gohandle: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     GameObject := DMScript.GetGameObjectByHandle(gohandle);
     if GameObject <> nil then
-      TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject := GameObject
+      TagGameObject.FMoveData.FTargetObject := GameObject
     else
-      TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject := nil;
+      TagGameObject.FMoveData.FTargetObject := nil;
   end;
 end;
 { @end $648C24 }
@@ -4470,9 +4776,12 @@ end;
 
 { @routine $648CAC DScriptSetGameObjectMyTargetRotatingMode }
 procedure DScriptSetGameObjectMyTargetRotatingMode(const rotatingmode: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetObservationRotatingMode(StringToObservationRotatingMode(rotatingmode));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetObservationRotatingMode(StringToObservationRotatingMode(rotatingmode));
 end;
 { @end $648CAC }
 
@@ -4490,15 +4799,17 @@ end;
 { @routine $648D14 DScriptGameObjectMySetupRotatingToDirection }
 function DScriptGameObjectMySetupRotatingToDirection(dirx, diry, dirz: Single; const sturnleft: AnsiString; const sturnright: AnsiString; const sidle: AnsiString; fanimangle: Single; animtimeinterval: Integer; fminturnangle: Single; busecycles: Boolean): Boolean; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Angle: Single;
   Facing: TAffineVector;
   Cycles: Integer;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := False;
-  if DMScript.GetIsGameObject then
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     Facing[0] := dirx;
     Facing[1] := diry;
     Facing[2] := dirz;
@@ -4536,15 +4847,17 @@ end;
 { @routine $648EA4 DScriptGameObjectMySetupRotatingToTarget }
 function DScriptGameObjectMySetupRotatingToTarget(posx, posy, posz: Single; const sturnleft: AnsiString; const sturnright: AnsiString; const sidle: AnsiString; fanimangle: Single; animtimeinterval: Integer; fminturnangle: Single; busecycles: Boolean): Boolean; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Angle: Single;
   Facing: TAffineVector;
   Cycles: Integer;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := False;
-  if DMScript.GetIsGameObject then
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     Facing[0] := posx;
     Facing[1] := posy;
     Facing[2] := posz;
@@ -4674,14 +4987,16 @@ end;
 { @routine $649344 DScriptSetGameObjectMyRotatingTargetVector }
 procedure DScriptSetGameObjectMyRotatingTargetVector(x: Single; y: Single; z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Value: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     Value[0] := x;
     Value[1] := y;
     Value[2] := z;
-    TXGameObject(DMScript.GetTagObject).FMoveData.FFacingOrigin := Value;
+    TagGameObject.FMoveData.FFacingOrigin := Value;
   end;
 end;
 { @end $649344 }
@@ -4706,11 +5021,13 @@ end;
 { @routine $6493EC DScriptGetGameObjectMyRotatingTargetVector }
 procedure DScriptGetGameObjectMyRotatingTargetVector(var x: Single; var y: Single; var z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Value: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Value := TXGameObject(DMScript.GetTagObject).FMoveData.GetObservationTargetVector;
+    Value := TagGameObject.FMoveData.GetObservationTargetVector;
     x := Value[0];
     y := Value[1];
     z := Value[2];
@@ -4738,14 +5055,16 @@ end;
 { @routine $649480 DScriptSetGameObjectMyRotatingTargetCoords }
 procedure DScriptSetGameObjectMyRotatingTargetCoords(x: Single; y: Single; z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Value: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     Value[0] := x;
     Value[1] := y;
     Value[2] := z;
-    TXGameObject(DMScript.GetTagObject).FMoveData.FFacingDirection := Value;
+    TagGameObject.FMoveData.FFacingDirection := Value;
   end;
 end;
 { @end $649480 }
@@ -4770,11 +5089,13 @@ end;
 { @routine $649528 DScriptGetGameObjectMyRotatingTargetCoords }
 procedure DScriptGetGameObjectMyRotatingTargetCoords(var x: Single; var y: Single; var z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Value: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Value := TXGameObject(DMScript.GetTagObject).FMoveData.FFacingDirection;
+    Value := TagGameObject.FMoveData.FFacingDirection;
     x := Value[0];
     y := Value[1];
     z := Value[2];
@@ -4825,9 +5146,12 @@ end;
 
 { @routine $649638 DScriptGetGameObjectMyOnStateFrameChanged }
 function DScriptGetGameObjectMyOnStateFrameChanged: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FOnStateFrameChanged
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FOnStateFrameChanged
   else
     Result := '';
 end;
@@ -4835,9 +5159,12 @@ end;
 
 { @routine $649674 DScriptSetGameObjectMyOnStateFrameChanged }
 procedure DScriptSetGameObjectMyOnStateFrameChanged(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetOnStateFrameChanged(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetOnStateFrameChanged(state);
 end;
 { @end $649674 }
 
@@ -4867,9 +5194,12 @@ end;
 
 { @routine $6496F4 DScriptGetGameObjectMyOnStateEndFrameReached }
 function DScriptGetGameObjectMyOnStateEndFrameReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FOnStateEndFrameReached
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FOnStateEndFrameReached
   else
     Result := '';
 end;
@@ -4877,9 +5207,12 @@ end;
 
 { @routine $649730 DScriptSetGameObjectMyOnStateEndFrameReached }
 procedure DScriptSetGameObjectMyOnStateEndFrameReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetOnStateEndFrameReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetOnStateEndFrameReached(state);
 end;
 { @end $649730 }
 
@@ -4909,9 +5242,12 @@ end;
 
 { @routine $6497B0 DScriptGetGameObjectMyOnStateStartFrameReached }
 function DScriptGetGameObjectMyOnStateStartFrameReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FOnStateStartFrameReached
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FOnStateStartFrameReached
   else
     Result := '';
 end;
@@ -4919,9 +5255,12 @@ end;
 
 { @routine $6497EC DScriptSetGameObjectMyOnStateStartFrameReached }
 procedure DScriptSetGameObjectMyOnStateStartFrameReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetOnStateStartFrameReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetOnStateStartFrameReached(state);
 end;
 { @end $6497EC }
 
@@ -4951,9 +5290,12 @@ end;
 
 { @routine $649880 DScriptGetGameObjectMyOnStatePointChanged }
 function DScriptGetGameObjectMyOnStatePointChanged: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FStartScript
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FStartScript
   else
     Result := '';
 end;
@@ -4961,9 +5303,12 @@ end;
 
 { @routine $6498C0 DScriptSetGameObjectMyOnStatePointChanged }
 procedure DScriptSetGameObjectMyOnStatePointChanged(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FStartScript := state;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FStartScript := state;
 end;
 { @end $6498C0 }
 
@@ -4993,9 +5338,12 @@ end;
 
 { @routine $649954 DScriptGetGameObjectMyOnStateEndPointReached }
 function DScriptGetGameObjectMyOnStateEndPointReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FStopState
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FStopState
   else
     Result := '';
 end;
@@ -5003,9 +5351,12 @@ end;
 
 { @routine $649994 DScriptSetGameObjectMyOnStateEndPointReached }
 procedure DScriptSetGameObjectMyOnStateEndPointReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetOnStateEndPointReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetOnStateEndPointReached(state);
 end;
 { @end $649994 }
 
@@ -5035,9 +5386,12 @@ end;
 
 { @routine $649A30 DScriptGetGameObjectMyOnStateStartPointReached }
 function DScriptGetGameObjectMyOnStateStartPointReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FPointScript
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FPointScript
   else
     Result := '';
 end;
@@ -5045,17 +5399,23 @@ end;
 
 { @routine $649A70 DScriptSetGameObjectMyOnStateStartPointReached }
 procedure DScriptSetGameObjectMyOnStateStartPointReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FPointScript := state;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FPointScript := state;
 end;
 { @end $649A70 }
 
 { @routine $649AA0 DScriptSetGameObjectMyFly }
 procedure DScriptSetGameObjectMyFly(fly: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetOrCreateTrackPoint.FUseTurnPosition := fly;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetOrCreateTrackPoint.FUseTurnPosition := fly;
 end;
 { @end $649AA0 }
 
@@ -5073,12 +5433,14 @@ end;
 { @routine $649AFC DScriptSetGameObjectMyArrow }
 procedure DScriptSetGameObjectMyArrow(startpositionx: Single; startpositiony: Single; startpositionz: Single; dirx: Single; diry: Single; dirz: Single; angle: Single; speed: Single; time: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Start: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     Start[0] := startpositionx;
     Start[1] := startpositiony;
     Start[2] := startpositionz;
@@ -5124,33 +5486,45 @@ end;
 
 { @routine $649C84 DScriptGetGameObjectMyTransformedVirtualDirectionX }
 function DScriptGetGameObjectMyTransformedVirtualDirectionX: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionTransformed[0];
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetVirtualDirectionTransformed[0];
 end;
 { @end $649C84 }
 
 { @routine $649CB8 DScriptGetGameObjectMyTransformedVirtualDirectionY }
 function DScriptGetGameObjectMyTransformedVirtualDirectionY: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionTransformed[1];
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetVirtualDirectionTransformed[1];
 end;
 { @end $649CB8 }
 
 { @routine $649CEC DScriptGetGameObjectMyTransformedVirtualDirectionZ }
 function DScriptGetGameObjectMyTransformedVirtualDirectionZ: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionTransformed[2];
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetVirtualDirectionTransformed[2];
 end;
 { @end $649CEC }
 
 { @routine $649D20 DScriptGetGameObjectMyInterval }
 function DScriptGetGameObjectMyInterval: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetLODActor.FInterval
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetLODActor.FInterval
   else
     Result := 0;
 end;
@@ -5158,9 +5532,12 @@ end;
 
 { @routine $649D48 DScriptSetGameObjectMyInterval }
 procedure DScriptSetGameObjectMyInterval(interval: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetLODActor.FInterval := interval;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetLODActor.FInterval := interval;
 end;
 { @end $649D48 }
 
@@ -5190,9 +5567,12 @@ end;
 
 { @routine $649DE8 DScriptGetGameObjectMyAnimationCyclesMode }
 function DScriptGetGameObjectMyAnimationCyclesMode: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := AnimationCyclesModeToString(TXGameObject(DMScript.GetTagObject).FAnimationController.CycleMode)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := AnimationCyclesModeToString(TagGameObject.FAnimationController.CycleMode)
   else
     Result := '';
 end;
@@ -5200,9 +5580,12 @@ end;
 
 { @routine $649E28 DScriptSetGameObjectMyAnimationCyclesMode }
 procedure DScriptSetGameObjectMyAnimationCyclesMode(const animationcyclesmode: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetAnimationCyclesMode(StringToAnimationCyclesMode(animationcyclesmode));
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetAnimationCyclesMode(StringToAnimationCyclesMode(animationcyclesmode));
 end;
 { @end $649E28 }
 
@@ -5232,9 +5615,12 @@ end;
 
 { @routine $649EC0 DScriptGetGameObjectMyOnStateEndCyclesReached }
 function DScriptGetGameObjectMyOnStateEndCyclesReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.FOnStateEndCyclesReached
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.FOnStateEndCyclesReached
   else
     Result := '';
 end;
@@ -5242,9 +5628,12 @@ end;
 
 { @routine $649F00 DScriptSetGameObjectMyOnStateEndCyclesReached }
 procedure DScriptSetGameObjectMyOnStateEndCyclesReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetOnStateEndCyclesReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetOnStateEndCyclesReached(state);
 end;
 { @end $649F00 }
 
@@ -5274,9 +5663,12 @@ end;
 
 { @routine $649F94 DScriptGetGameObjectMyOnStateStartCyclesReached }
 function DScriptGetGameObjectMyOnStateStartCyclesReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.FOnStateStartCyclesReached
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.FOnStateStartCyclesReached
   else
     Result := '';
 end;
@@ -5284,9 +5676,12 @@ end;
 
 { @routine $649FD4 DScriptSetGameObjectMyOnStateStartCyclesReached }
 procedure DScriptSetGameObjectMyOnStateStartCyclesReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetOnStateStartCyclesReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetOnStateStartCyclesReached(state);
 end;
 { @end $649FD4 }
 
@@ -5319,9 +5714,12 @@ end;
 
 { @routine $64A07C DScriptGetGameObjectMyOnStateDistanceToPoint }
 function DScriptGetGameObjectMyOnStateDistanceToPoint: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FEndScript
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FEndScript
   else
     Result := '';
 end;
@@ -5329,11 +5727,14 @@ end;
 
 { @routine $64A0BC DScriptSetGameObjectMyOnStateDistanceToPoint }
 procedure DScriptSetGameObjectMyOnStateDistanceToPoint(const state: AnsiString; distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FMoveData.FEndScript := state;
-    TXGameObject(DMScript.GetTagObject).FMoveData.FStateDistance := distance;
+    TagGameObject.FMoveData.FEndScript := state;
+    TagGameObject.FMoveData.FStateDistance := distance;
   end;
 end;
 { @end $64A0BC }
@@ -5341,13 +5742,15 @@ end;
 { @routine $64A104 DScriptSetGameObjectMyArrowTargetCoords }
 procedure DScriptSetGameObjectMyArrowTargetCoords(startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; speed: Single; time: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Start: TAffineVector;
   Target, Direction: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     Start[0] := startpositionx;
     Start[1] := startpositiony;
     Start[2] := startpositionz;
@@ -5403,13 +5806,15 @@ end;
 { @routine $64A31C DScriptSetGameObjectMyArrowTargetCoordsAngle }
 procedure DScriptSetGameObjectMyArrowTargetCoordsAngle(startpositionx: Single; startpositiony: Single; startpositionz: Single; targetcoordx: Single; targetcoordy: Single; targetcoordz: Single; angle: Single; time: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Start: TAffineVector;
   Target, Direction: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     Start[0] := startpositionx;
     Start[1] := startpositiony;
     Start[2] := startpositionz;
@@ -5498,17 +5903,23 @@ end;
 
 { @routine $64A690 DScriptSetGameObjectMyOnStateDirectionReached }
 procedure DScriptSetGameObjectMyOnStateDirectionReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FFacingScript := state;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FFacingScript := state;
 end;
 { @end $64A690 }
 
 { @routine $64A6C4 DScriptGetGameObjectMyOnStateDirectionReached }
 function DScriptGetGameObjectMyOnStateDirectionReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FFacingScript
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FFacingScript
   else
     Result := '';
 end;
@@ -5540,9 +5951,12 @@ end;
 
 { @routine $64A774 DScriptSetGameObjectMyOnStateArrowTargetReached }
 procedure DScriptSetGameObjectMyOnStateArrowTargetReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FTurnScript := state;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FTurnScript := state;
 end;
 { @end $64A774 }
 
@@ -5570,9 +5984,12 @@ end;
 
 { @routine $64A808 DScriptGetGameObjectMyOnStateArrowTargetReached }
 function DScriptGetGameObjectMyOnStateArrowTargetReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FTurnScript
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FTurnScript
   else
     Result := '';
 end;
@@ -5580,17 +5997,23 @@ end;
 
 { @routine $64A848 DScriptSetGameObjectMyArrowTargetEpsilonDistance }
 procedure DScriptSetGameObjectMyArrowTargetEpsilonDistance(distance: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FArrowTargetEpsilonDistance := distance;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FArrowTargetEpsilonDistance := distance;
 end;
 { @end $64A848 }
 
 { @routine $64A878 DScriptGetGameObjectMyArrowTargetEpsilonDistance }
 function DScriptGetGameObjectMyArrowTargetEpsilonDistance: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FArrowTargetEpsilonDistance;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FArrowTargetEpsilonDistance;
 end;
 { @end $64A878 }
 
@@ -5607,14 +6030,17 @@ end;
 
 { @routine $64A8D0 DScriptGetGameObjectMyTargetObjectPlayerName }
 function DScriptGetGameObjectMyTargetObjectPlayerName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     {$IFDEF LINUX}
-    if IsValidObject(TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject, TXGameObject) then
+    if IsValidObject(TagGameObject.FMoveData.FTargetObject, TXGameObject) then
     {$ELSE}
-    if (TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject is TXGameObject) then
+    if (TagGameObject.FMoveData.FTargetObject is TXGameObject) then
     {$ENDIF}
-      Result := TXGameObject(TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject).GetPlayerName
+      Result := TXGameObject(TagGameObject.FMoveData.FTargetObject).GetPlayerName
     else
       Result := ''
   else
@@ -5624,14 +6050,17 @@ end;
 
 { @routine $64A938 DScriptGetGameObjectMyTargetObjectCustomName }
 function DScriptGetGameObjectMyTargetObjectCustomName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     {$IFDEF LINUX}
-    if IsValidObject(TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject, TXGameObject) then
+    if IsValidObject(TagGameObject.FMoveData.FTargetObject, TXGameObject) then
     {$ELSE}
-    if (TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject is TXGameObject) then
+    if (TagGameObject.FMoveData.FTargetObject is TXGameObject) then
     {$ENDIF}
-      Result := TXGameObject(TXGameObject(DMScript.GetTagObject).FMoveData.FTargetObject).GetCustomName
+      Result := TXGameObject(TagGameObject.FMoveData.FTargetObject).GetCustomName
     else
       Result := ''
   else
@@ -5696,11 +6125,13 @@ end;
 { @routine $64AB14 DScriptGameObjectMyDelayExecuteState }
 procedure DScriptGameObjectMyDelayExecuteState(const state: AnsiString; ftime: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if GameObject <> nil then
       if GameObject.FScheduledDelay >= 0.0 then
       begin
@@ -5726,9 +6157,12 @@ end;
 
 { @routine $64ABE0 DScriptGameObjectMyCancelDelayExecuteState }
 procedure DScriptGameObjectMyCancelDelayExecuteState; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).CancelDelayExecuteState;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.CancelDelayExecuteState;
 end;
 { @end $64ABE0 }
 
@@ -5781,9 +6215,12 @@ end;
 
 { @routine $64ACC4 DScriptGetGameObjectMyPlayableObject }
 function DScriptGetGameObjectMyPlayableObject: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetPlayableObject
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetPlayableObject
   else
     Result := False;
 end;
@@ -5791,25 +6228,34 @@ end;
 
 { @routine $64ACE8 DScriptSetGameObjectMyPlayableObject }
 procedure DScriptSetGameObjectMyPlayableObject(playableobject: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetPlayableObject(playableobject);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetPlayableObject(playableobject);
 end;
 { @end $64ACE8 }
 
 { @routine $64AD10 DScriptSetGameObjectMyOnStateObservationTargetReached }
 procedure DScriptSetGameObjectMyOnStateObservationTargetReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FFacingScript := state;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FFacingScript := state;
 end;
 { @end $64AD10 }
 
 { @routine $64AD44 DScriptGetGameObjectMyOnStateObservationTargetReached }
 function DScriptGetGameObjectMyOnStateObservationTargetReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FFacingScript;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FFacingScript;
 end;
 { @end $64AD44 }
 
@@ -5837,9 +6283,12 @@ end;
 
 { @routine $64ADD8 DScriptGetGameObjectMyGroupName }
 function DScriptGetGameObjectMyGroupName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetGroupName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetGroupName
   else
     Result := '';
 end;
@@ -5883,19 +6332,22 @@ end;
 
 { @routine $64AF0C DScriptSetGameObjectMyPicked }
 procedure DScriptSetGameObjectMyPicked(picked: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FPicked := picked;
+    TagGameObject.FPicked := picked;
     if picked then
     begin
-      if DMScript.FProject.FEditManager <> nil then DMScript.FProject.FEditManager.FPickedObjects.PickObject(TXGameObject(DMScript.GetTagObject));
-      if DMScript.FProject.FGameManager <> nil then TXPickedGameObjects(DMScript.FProject.FGameManager.FPickedObjects).PickGameObject(TXGameObject(DMScript.GetTagObject));
+      if DMScript.FProject.FEditManager <> nil then DMScript.FProject.FEditManager.FPickedObjects.PickObject(TagGameObject);
+      if DMScript.FProject.FGameManager <> nil then TXPickedGameObjects(DMScript.FProject.FGameManager.FPickedObjects).PickGameObject(TagGameObject);
     end
     else
     begin
-      if DMScript.FProject.FEditManager <> nil then DMScript.FProject.FEditManager.FPickedObjects.UnpickObject(TXGameObject(DMScript.GetTagObject));
-      if DMScript.FProject.FGameManager <> nil then TXPickedGameObjects(DMScript.FProject.FGameManager.FPickedObjects).UnpickGameObject(TXGameObject(DMScript.GetTagObject));
+      if DMScript.FProject.FEditManager <> nil then DMScript.FProject.FEditManager.FPickedObjects.UnpickObject(TagGameObject);
+      if DMScript.FProject.FGameManager <> nil then TXPickedGameObjects(DMScript.FProject.FGameManager.FPickedObjects).UnpickGameObject(TagGameObject);
     end;
   end;
 end;
@@ -5916,9 +6368,12 @@ end;
 
 { @routine $64B028 DScriptGetGameObjectMyPicked }
 function DScriptGetGameObjectMyPicked: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FPicked
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FPicked
   else
     Result := False;
 end;
@@ -5927,23 +6382,27 @@ end;
 { @routine $64B04C DScriptGameObjectMyExecuteState }
 procedure DScriptGameObjectMyExecuteState(const state: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   Name: AnsiString;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Name := state;
-  if DMScript.GetIsGameObject then TXGameObject(DMScript.GetTagObject).ExecuteState(Name);
+  if TagGameObject <> nil then TagGameObject.ExecuteState(Name);
 end;
 { @end $64B04C }
 
 { @routine $64B0AC DScriptGetGameObjectMyDistanceTo }
 function DScriptGetGameObjectMyDistanceTo(const toplayername: AnsiString; const tocustomname: AnsiString): Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Other: TOSWBaseSceneObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if DMScript.GetPlayers <> nil then Other := TOSWBaseSceneObject(DMScript.GetPlayers.GetGameObject(toplayername, tocustomname))
     else Other := nil;
-    if Other <> nil then Result := TXGameObject(DMScript.GetTagObject).DistanceTo(Other)
+    if Other <> nil then Result := TagGameObject.DistanceTo(Other)
     else Result := 0;
   end
   else Result := 0;
@@ -6211,20 +6670,25 @@ end;
 
 { @routine $64B594 DScriptMyGameObjectPFXCreate }
 procedure DScriptMyGameObjectPFXCreate(const managername: AnsiString; const key: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
 end;
 { @end $64B594 }
 
 { @routine $64B5D4 DScriptMyGameObjectPFXInitialVelocity }
 procedure DScriptMyGameObjectPFXInitialVelocity(const managername: AnsiString; const key: AnsiString; initialvelocityx: Single; initialvelocityy: Single; initialvelocityz: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6243,11 +6707,13 @@ end;
 { @routine $64B658 DScriptMyGameObjectPFXVelocityDispersion }
 procedure DScriptMyGameObjectPFXVelocityDispersion(const managername: AnsiString; const key: AnsiString; velocitydispersion: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6261,11 +6727,13 @@ end;
 { @routine $64B6B4 DScriptMyGameObjectPFXInitialPosition }
 procedure DScriptMyGameObjectPFXInitialPosition(const managername: AnsiString; const key: AnsiString; initialpositionx: Single; initialpositiony: Single; initialpositionz: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6284,11 +6752,13 @@ end;
 { @routine $64B738 DScriptMyGameObjectPFXPositionDispersion }
 procedure DScriptMyGameObjectPFXPositionDispersion(const managername: AnsiString; const key: AnsiString; positiondispersion: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6302,11 +6772,13 @@ end;
 { @routine $64B794 DScriptMyGameObjectPFXPositionDispersionRange }
 procedure DScriptMyGameObjectPFXPositionDispersionRange(const managername: AnsiString; const key: AnsiString; positiondispersionrangex: Single; positiondispersionrangey: Single; positiondispersionrangez: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6325,11 +6797,13 @@ end;
 { @routine $64B818 DScriptMyGameObjectPFXParticleInterval }
 procedure DScriptMyGameObjectPFXParticleInterval(const managername: AnsiString; const key: AnsiString; particleinterval: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6343,11 +6817,13 @@ end;
 { @routine $64B878 DScriptMyGameObjectPFXVelocityMode }
 procedure DScriptMyGameObjectPFXVelocityMode(const managername: AnsiString; const key: AnsiString; const velocitymode: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   ObjectEffect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    ObjectEffect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+    ObjectEffect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
     {$IFDEF LINUX}
     if IsValidObject(ObjectEffect, TOSWSourcePFXEffect) then
     {$ELSE}
@@ -6361,11 +6837,13 @@ end;
 { @routine $64B8D8 DScriptMyGameObjectPFXDispersionMode }
 procedure DScriptMyGameObjectPFXDispersionMode(const managername: AnsiString; const key: AnsiString; const dispersionmode: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   ObjectEffect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    ObjectEffect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+    ObjectEffect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
     {$IFDEF LINUX}
     if IsValidObject(ObjectEffect, TOSWSourcePFXEffect) then
     {$ELSE}
@@ -6379,11 +6857,13 @@ end;
 { @routine $64B938 DScriptMyGameObjectPFXEnabled }
 procedure DScriptMyGameObjectPFXEnabled(const managername: AnsiString; const key: AnsiString; enabled: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -6396,40 +6876,52 @@ end;
 
 { @routine $64B994 DScriptMyGameObjectPFXClear }
 procedure DScriptMyGameObjectPFXClear; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     {$IFDEF CPUX86_64}{$IFDEF FPC}
-    if TXGameObject(DMScript.GetTagObject).GetEffectsStored then
-      UnregisterGameObjectCollection(TXGameObject(DMScript.GetTagObject).Effects);
+    if TagGameObject.GetEffectsStored then
+      UnregisterGameObjectCollection(TagGameObject.Effects);
     {$ENDIF}{$ENDIF}
-    TXGameObject(DMScript.GetTagObject).Effects.Clear;
+    TagGameObject.Effects.Clear;
   end;
 end;
 { @end $64B994 }
 
 { @routine $64B9B8 DScriptMyGameObjectPFXDelete }
 procedure DScriptMyGameObjectPFXDelete(const managername: AnsiString; const key: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    DMScript.FProject.Resources.FParticleFX.DeleteEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    DMScript.FProject.Resources.FParticleFX.DeleteEffect(TagGameObject, managername, key);
 end;
 { @end $64B9B8 }
 
 { @routine $64B9F8 DScriptGetGameObjectMyGrHandle }
 function DScriptGetGameObjectMyGrHandle: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := 0;
-  if (DMScript.GetIsGameObject) and (TXGameObject(DMScript.GetTagObject).FGroup <> nil) then
-    Result := GetScriptHandleByGroup(TXGroup(TXGameObject(DMScript.GetTagObject).FGroup));
+  if (TagGameObject <> nil) and (TagGameObject.FGroup <> nil) then
+    Result := GetScriptHandleByGroup(TXGroup(TagGameObject.FGroup));
 end;
 { @end $64B9F8 }
 
 { @routine $64BA38 DScriptGetGameObjectMyFBAnimationCycleName }
 function DScriptGetGameObjectMyFBAnimationCycleName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.GetFeedbackAnimationCycleName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.GetFeedbackAnimationCycleName
   else
     Result := '';
 end;
@@ -6450,9 +6942,12 @@ end;
 
 { @routine $64BAAC DScriptSetGameObjectMyLODActorName }
 procedure DScriptSetGameObjectMyLODActorName(const lodactorname: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetLibActorName(lodactorname);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetLibActorName(lodactorname);
 end;
 { @end $64BAAC }
 
@@ -6495,9 +6990,12 @@ end;
 
 { @routine $64BC40 DScriptGetGameObjectMyCountChild }
 function DScriptGetGameObjectMyCountChild: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).CountChildGameObject
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.CountChildGameObject
   else
     Result := 0;
 end;
@@ -6577,9 +7075,12 @@ end;
 
 { @routine $64BDDC DScriptGetGameObjectMyLODActorName }
 function DScriptGetGameObjectMyLODActorName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetLibActorName;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetLibActorName;
 end;
 { @end $64BDDC }
 
@@ -6596,9 +7097,12 @@ end;
 
 { @routine $64BE2C DScriptGetGameObjectMyTrackPointCount }
 function DScriptGetGameObjectMyTrackPointCount: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.GetPointCount
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.GetPointCount
   else
     Result := 0;
 end;
@@ -6706,10 +7210,13 @@ end;
 
 { @routine $64C00C DScriptGetGameObjectMyLODActorNameExists }
 function DScriptGetGameObjectMyLODActorNameExists(const inputstr: AnsiString): Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := False;
-  if DMScript.GetIsGameObject then
-    if Pos(LowerCase(inputstr), LowerCase(TXGameObject(DMScript.GetTagObject).GetLibActorName)) > 0 then Result := True;
+  if TagGameObject <> nil then
+    if Pos(LowerCase(inputstr), LowerCase(TagGameObject.GetLibActorName)) > 0 then Result := True;
 end;
 { @end $64C00C }
 
@@ -6740,13 +7247,15 @@ end;
 { @routine $64C170 DScriptGetGameObjectMyRelativePositionByHandle }
 function DScriptGetGameObjectMyRelativePositionByHandle(gohandle: Integer): AnsiString; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     GameObject := DMScript.GetGameObjectByHandle(gohandle);
     if GameObject <> nil then
-      Result := RelativePositionToString(TXGameObject(DMScript.GetTagObject).GetRelativePosition(GameObject));
+      Result := RelativePositionToString(TagGameObject.GetRelativePosition(GameObject));
   end;
 end;
 { @end $64C170 }
@@ -6778,14 +7287,16 @@ end;
 { @routine $64C1F4 DScriptGetGameObjectMyRelativeAngleByHandle }
 function DScriptGetGameObjectMyRelativeAngleByHandle(gohandle: Integer): Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Other: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     Other := DMScript.GetGameObjectByHandle(gohandle);
     if Other <> nil then
     begin
-      Result := TXGameObject(DMScript.GetTagObject).GetRelativeAngle(Other);
+      Result := TagGameObject.GetRelativeAngle(Other);
       Exit;
     end
     else
@@ -6862,9 +7373,12 @@ end;
 
 { @routine $64C358 DScriptSetGameObjectMyArrowSpeedFactor }
 procedure DScriptSetGameObjectMyArrowSpeedFactor(speedfactor: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FArrowSpeedFactor := speedfactor;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FArrowSpeedFactor := speedfactor;
 end;
 { @end $64C358 }
 
@@ -6921,24 +7435,28 @@ end;
 { @routine $64C45C DScriptGetGameObjectMyRelativeQuarterByHandle }
 function DScriptGetGameObjectMyRelativeQuarterByHandle(targetgohandle: Integer): AnsiString; stdcall;
 var
+  TagGameObject: TXGameObject;
   Target: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then Target := DMScript.GetGameObjectByHandle(targetgohandle)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then Target := DMScript.GetGameObjectByHandle(targetgohandle)
   else Target := nil;
   if Target <> nil then
-    Result := RelativeQuarterToString(TXGameObject(DMScript.GetTagObject).GetRelativeQuarter(Target));
+    Result := RelativeQuarterToString(TagGameObject.GetRelativeQuarter(Target));
 end;
 { @end $64C45C }
 
 { @routine $64C4A4 DScriptGetGameObjectMyRelativeQuarterIntByHandle }
 function DScriptGetGameObjectMyRelativeQuarterIntByHandle(targetgohandle: Integer): Integer; stdcall;
 var
+  TagGameObject: TXGameObject;
   Target: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then Target := DMScript.GetGameObjectByHandle(targetgohandle)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then Target := DMScript.GetGameObjectByHandle(targetgohandle)
   else Target := nil;
   if Target <> nil then
-    Result := Ord(TXGameObject(DMScript.GetTagObject).GetRelativeQuarter(Target));
+    Result := Ord(TagGameObject.GetRelativeQuarter(Target));
 end;
 { @end $64C4A4 }
 
@@ -6971,20 +7489,25 @@ end;
 { @routine $64C574 DScriptGetGameObjectMyEnemyUnit }
 function DScriptGetGameObjectMyEnemyUnit(enemygohandle: Integer): Boolean; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   GameObject := DMScript.GetGameObjectByHandle(enemygohandle);
   Result := False;
-  if (DMScript.GetIsGameObject) and (GameObject <> nil) then
-    Result := TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer).IsEnemyPlayer(TXPlayer(GameObject.FOwnerPlayer));
+  if (TagGameObject <> nil) and (GameObject <> nil) then
+    Result := TXPlayer(TagGameObject.FOwnerPlayer).IsEnemyPlayer(TXPlayer(GameObject.FOwnerPlayer));
 end;
 { @end $64C574 }
 
 { @routine $64C5C4 DScriptGetGameObjectMyOnStateFBEndCyclesReached }
 function DScriptGetGameObjectMyOnStateFBEndCyclesReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FAnimationController.FOnStateFBEndCyclesReached
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FAnimationController.FOnStateFBEndCyclesReached
   else
     Result := '';
 end;
@@ -6992,9 +7515,12 @@ end;
 
 { @routine $64C604 DScriptSetGameObjectMyOnStateFBEndCyclesReached }
 procedure DScriptSetGameObjectMyOnStateFBEndCyclesReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetOnStateFBEndCyclesReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetOnStateFBEndCyclesReached(state);
 end;
 { @end $64C604 }
 
@@ -7025,13 +7551,15 @@ end;
 { @routine $64C698 DScriptGetGameObjectMySqrDistanceTo }
 function DScriptGetGameObjectMySqrDistanceTo(const toplayername: AnsiString; const tocustomname: AnsiString): Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Other: TOSWBaseSceneObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if DMScript.GetPlayers <> nil then Other := TOSWBaseSceneObject(DMScript.GetPlayers.GetGameObject(toplayername, tocustomname))
     else Other := nil;
-    if Other <> nil then Result := TXGameObject(DMScript.GetTagObject).SqrDistanceTo(Other)
+    if Other <> nil then Result := TagGameObject.SqrDistanceTo(Other)
     else Result := 0;
   end
   else Result := 0;
@@ -7067,12 +7595,14 @@ end;
 { @routine $64C754 DScriptGetGameObjectMySqrDistanceToByHandle }
 function DScriptGetGameObjectMySqrDistanceToByHandle(togohandle: Integer): Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Other: TOSWBaseSceneObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     Other := DMScript.GetGameObjectByHandle(togohandle);
-    if Other <> nil then Result := TXGameObject(DMScript.GetTagObject).SqrDistanceTo(Other)
+    if Other <> nil then Result := TagGameObject.SqrDistanceTo(Other)
     else Result := 0;
   end
   else Result := 0;
@@ -7160,24 +7690,28 @@ end;
 { @routine $64C910 DScriptGetGameObjectMyRelativeQuarterExtByHandle }
 function DScriptGetGameObjectMyRelativeQuarterExtByHandle(targetgohandle: Integer; fov: Single): AnsiString; stdcall;
 var
+  TagGameObject: TXGameObject;
   Target: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then Target := DMScript.GetGameObjectByHandle(targetgohandle)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then Target := DMScript.GetGameObjectByHandle(targetgohandle)
   else Target := nil;
   if Target <> nil then
-    Result := RelativeQuarterToString(TXGameObject(DMScript.GetTagObject).GetRelativeQuarterExt(Target, fov));
+    Result := RelativeQuarterToString(TagGameObject.GetRelativeQuarterExt(Target, fov));
 end;
 { @end $64C910 }
 
 { @routine $64C95C DScriptGetGameObjectMyRelativeQuarterIntExtByHandle }
 function DScriptGetGameObjectMyRelativeQuarterIntExtByHandle(targetgohandle: Integer; fov: Single): Integer; stdcall;
 var
+  TagGameObject: TXGameObject;
   Target: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then Target := DMScript.GetGameObjectByHandle(targetgohandle)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then Target := DMScript.GetGameObjectByHandle(targetgohandle)
   else Target := nil;
   if Target <> nil then
-    Result := Ord(TXGameObject(DMScript.GetTagObject).GetRelativeQuarterExt(Target, fov));
+    Result := Ord(TagGameObject.GetRelativeQuarterExt(Target, fov));
 end;
 { @end $64C95C }
 
@@ -7209,9 +7743,12 @@ end;
 
 { @routine $64CA38 DScriptGetGameObjectMyCountCollidedObjects }
 function DScriptGetGameObjectMyCountCollidedObjects: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).CountCollidedObjects
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.CountCollidedObjects
   else
     Result := 0;
 end;
@@ -7232,9 +7769,12 @@ end;
 
 { @routine $64CA80 DScriptGetGameObjectMyCollidedGOHandle }
 function DScriptGetGameObjectMyCollidedGOHandle(index: Integer): Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject).GetCollidedObject(index))
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := GameObjectObjToScriptHandle(TagGameObject.GetCollidedObject(index))
   else
     Result := 0;
 end;
@@ -7368,9 +7908,12 @@ end;
 
 { @routine $64CC50 DScriptGetGameObjectMyOnStateCollectingPointReached }
 function DScriptGetGameObjectMyOnStateCollectingPointReached: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FMoveState
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FMoveState
   else
     Result := '';
 end;
@@ -7378,9 +7921,12 @@ end;
 
 { @routine $64CC90 DScriptSetGameObjectMyOnStateCollectingPointReached }
 procedure DScriptSetGameObjectMyOnStateCollectingPointReached(const state: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.SetOnStateCollectingPointReached(state);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.SetOnStateCollectingPointReached(state);
 end;
 { @end $64CC90 }
 
@@ -7450,11 +7996,13 @@ end;
 { @routine $64CDCC DScriptGetGameObjectMyFromGroupDirectionX }
 function DScriptGetGameObjectMyFromGroupDirectionX: Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Direction: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Direction := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionFromGroup;
+    Direction := TagGameObject.GetVirtualDirectionFromGroup;
     Result := Direction[0];
   end;
 end;
@@ -7463,11 +8011,13 @@ end;
 { @routine $64CE00 DScriptGetGameObjectMyFromGroupDirectionY }
 function DScriptGetGameObjectMyFromGroupDirectionY: Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Direction: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Direction := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionFromGroup;
+    Direction := TagGameObject.GetVirtualDirectionFromGroup;
     Result := Direction[1];
   end;
 end;
@@ -7476,11 +8026,13 @@ end;
 { @routine $64CE34 DScriptGetGameObjectMyFromGroupDirectionZ }
 function DScriptGetGameObjectMyFromGroupDirectionZ: Single; stdcall;
 var
+  TagGameObject: TXGameObject;
   Direction: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Direction := TXGameObject(DMScript.GetTagObject).GetVirtualDirectionFromGroup;
+    Direction := TagGameObject.GetVirtualDirectionFromGroup;
     Result := Direction[2];
   end;
 end;
@@ -7632,9 +8184,12 @@ end;
 
 { @routine $64D0E4 DScriptGetGameObjectMyBoolValue }
 function DScriptGetGameObjectMyBoolValue(const key: AnsiString): Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetBoolValue(key)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetBoolValue(key)
   else
     Result := False;
 end;
@@ -7642,25 +8197,34 @@ end;
 
 { @routine $64D114 DScriptSetGameObjectMyBoolValue }
 procedure DScriptSetGameObjectMyBoolValue(const key: AnsiString; value: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetBoolValue(key, value);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetBoolValue(key, value);
 end;
 { @end $64D114 }
 
 { @routine $64D144 DScriptSetGameObjectMyValueInd }
 procedure DScriptSetGameObjectMyValueInd(index: Integer; const value: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetValueByInd(index, value);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetValueByInd(index, value);
 end;
 { @end $64D144 }
 
 { @routine $64D174 DScriptGetGameObjectMyValueInd }
 function DScriptGetGameObjectMyValueInd(index: Integer): AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetValueByInd(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetValueByInd(index)
   else
     Result := '';
 end;
@@ -7668,9 +8232,12 @@ end;
 
 { @routine $64D1B0 DScriptGetGameObjectMyIntValueInd }
 function DScriptGetGameObjectMyIntValueInd(index: Integer): Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject and TXGameObject(DMScript.GetTagObject).GetStateMachineEnabled then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetIntValueByInd(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if (TagGameObject <> nil) and TagGameObject.GetStateMachineEnabled then
+    Result := TagGameObject.GetStateMachine.GetIntValueByInd(index)
   else
     Result := 0;
 end;
@@ -7678,17 +8245,23 @@ end;
 
 { @routine $64D1F4 DScriptSetGameObjectMyIntValueInd }
 procedure DScriptSetGameObjectMyIntValueInd(index: Integer; value: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject and TXGameObject(DMScript.GetTagObject).GetStateMachineEnabled then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetIntValueByInd(index, value);
+  TagGameObject := GetCurrentMyGameObject;
+  if (TagGameObject <> nil) and TagGameObject.GetStateMachineEnabled then
+    TagGameObject.GetStateMachine.SetIntValueByInd(index, value);
 end;
 { @end $64D1F4 }
 
 { @routine $64D238 DScriptGetGameObjectMyFloatValueInd }
 function DScriptGetGameObjectMyFloatValueInd(index: Integer): Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetFloatValueByInd(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetFloatValueByInd(index)
   else
     Result := 0;
 end;
@@ -7696,17 +8269,23 @@ end;
 
 { @routine $64D274 DScriptSetGameObjectMyFloatValueInd }
 procedure DScriptSetGameObjectMyFloatValueInd(index: Integer; value: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetFloatValueByInd(index, value);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetFloatValueByInd(index, value);
 end;
 { @end $64D274 }
 
 { @routine $64D2A4 DScriptGetGameObjectMyBoolValueInd }
 function DScriptGetGameObjectMyBoolValueInd(index: Integer): Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetBoolValueByInd(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetBoolValueByInd(index)
   else
     Result := False;
 end;
@@ -7714,17 +8293,23 @@ end;
 
 { @routine $64D2D4 DScriptSetGameObjectMyBoolValueInd }
 procedure DScriptSetGameObjectMyBoolValueInd(index: Integer; value: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetBoolValueByInd(index, value);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetBoolValueByInd(index, value);
 end;
 { @end $64D2D4 }
 
 { @routine $64D304 DScriptGetGameObjectMyKeyNameInd }
 function DScriptGetGameObjectMyKeyNameInd(index: Integer): AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetNameByInd(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetNameByInd(index)
   else
     Result := '';
 end;
@@ -7732,17 +8317,23 @@ end;
 
 { @routine $64D340 DScriptSetGameObjectMyKeyNameInd }
 procedure DScriptSetGameObjectMyKeyNameInd(index: Integer; const name: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetNameByInd(index, name);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetNameByInd(index, name);
 end;
 { @end $64D340 }
 
 { @routine $64D370 DScriptGetGameObjectMyCollidedStateName }
 function DScriptGetGameObjectMyCollidedStateName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCollidedStateName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCollidedStateName
   else
     Result := '';
 end;
@@ -7750,9 +8341,12 @@ end;
 
 { @routine $64D3A4 DScriptSetGameObjectMyCollidedStateName }
 procedure DScriptSetGameObjectMyCollidedStateName(const statename: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetCollidedStateName(statename);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetCollidedStateName(statename);
 end;
 { @end $64D3A4 }
 
@@ -7782,9 +8376,12 @@ end;
 
 { @routine $64D420 DScriptGetGameObjectMyUncollidedStateName }
 function DScriptGetGameObjectMyUncollidedStateName: AnsiString; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetUncollidedStateName
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetUncollidedStateName
   else
     Result := '';
 end;
@@ -7792,9 +8389,12 @@ end;
 
 { @routine $64D454 DScriptSetGameObjectMyUncollidedStateName }
 procedure DScriptSetGameObjectMyUncollidedStateName(const statename: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetUncollidedStateName(statename);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetUncollidedStateName(statename);
 end;
 { @end $64D454 }
 
@@ -7824,16 +8424,22 @@ end;
 
 { @routine $64D4D0 DScriptGetGameObjectMyCollisionExecAsFunc }
 function DScriptGetGameObjectMyCollisionExecAsFunc: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  Result := DMScript.GetIsGameObject and TXGameObject(DMScript.GetTagObject).GetCollisionExecAsFunc;
+  TagGameObject := GetCurrentMyGameObject;
+  Result := (TagGameObject <> nil) and TagGameObject.GetCollisionExecAsFunc;
 end;
 { @end $64D4D0 }
 
 { @routine $64D4F8 DScriptSetGameObjectMyCollisionExecAsFunc }
 procedure DScriptSetGameObjectMyCollisionExecAsFunc(val: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetCollisionExecAsFunc(val);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetCollisionExecAsFunc(val);
 end;
 { @end $64D4F8 }
 
@@ -7873,9 +8479,12 @@ end;
 
 { @routine $64D59C DScriptGetGameObjectMyVarsCount }
 function DScriptGetGameObjectMyVarsCount: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetVariablesCount
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetVariablesCount
   else
     Result := 0;
 end;
@@ -7894,9 +8503,12 @@ end;
 
 { @routine $64D5F0 DScriptSetGameObjectMyVarsCount }
 procedure DScriptSetGameObjectMyVarsCount(count: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).GetStateMachine.SetVariablesCount(count);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.GetStateMachine.SetVariablesCount(count);
 end;
 { @end $64D5F0 }
 
@@ -7915,9 +8527,12 @@ end;
 
 { @routine $64D640 DScriptGetGameObjectMyStateCollisionObject }
 function DScriptGetGameObjectMyStateCollisionObject: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := GameObjectObjToScriptHandle(TXGameObject(DMScript.GetTagObject).FLastCollisionOther)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := GameObjectObjToScriptHandle(TagGameObject.FLastCollisionOther)
   else
     Result := 0;
 end;
@@ -7951,9 +8566,12 @@ end;
 
 { @routine $64D6B8 DScriptGetGameObjectMyCollisionRadius }
 function DScriptGetGameObjectMyCollisionRadius: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCollisionRadius
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCollisionRadius
   else
     Result := 0;
 end;
@@ -7999,13 +8617,15 @@ end;
 { @routine $64D758 DScriptSetGameObjectMyChildVisibleByBaseName }
 procedure DScriptSetGameObjectMyChildVisibleByBaseName(const basename: AnsiString; visible: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   Index: Integer;
 begin
-  if DMScript.GetIsGameObject then
-    for Index := 0 to TXGameObject(DMScript.GetTagObject).CountChildGameObject - 1 do
-      if SameText(TXGameObject(TXGameObject(DMScript.GetTagObject).GetChildGameObject(Index)).GetBaseName, basename) then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    for Index := 0 to TagGameObject.CountChildGameObject - 1 do
+      if SameText(TXGameObject(TagGameObject.GetChildGameObject(Index)).GetBaseName, basename) then
       begin
-        TXGameObject(DMScript.GetTagObject).GetChildGameObject(Index).SetVisible(visible);
+        TagGameObject.GetChildGameObject(Index).SetVisible(visible);
         Break;
       end;
 end;
@@ -8013,17 +8633,23 @@ end;
 
 { @routine $64D804 DScriptSetGameObjectMyVisible }
 procedure DScriptSetGameObjectMyVisible(visible: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetVisible(visible);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetVisible(visible);
 end;
 { @end $64D804 }
 
 { @routine $64D82C DScriptGetGameObjectMyVisible }
 function DScriptGetGameObjectMyVisible: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FVisible
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FVisible
   else
     Result := False;
 end;
@@ -8031,10 +8657,13 @@ end;
 
 { @routine $64D84C DScriptGetGameObjectMyCollisionDetection }
 function DScriptGetGameObjectMyCollisionDetection: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := TXSpaceChild(TXGameObject(DMScript.GetTagObject).FSpatialData).FCollisionEnabled;
+    Result := TXSpaceChild(TagGameObject.FSpatialData).FCollisionEnabled;
   end
   else Result := False;
 end;
@@ -8042,9 +8671,12 @@ end;
 
 { @routine $64D874 DScriptSetGameObjectMyCollisionDetection }
 procedure DScriptSetGameObjectMyCollisionDetection(collisiondetection: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXSpaceChild(TXGameObject(DMScript.GetTagObject).FSpatialData).SetCollisionDetection(collisiondetection);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TXSpaceChild(TagGameObject.FSpatialData).SetCollisionDetection(collisiondetection);
 end;
 { @end $64D874 }
 
@@ -8074,9 +8706,12 @@ end;
 
 { @routine $64D8F4 DScriptGetGameObjectMyIsObservationRotatingEnd }
 function DScriptGetGameObjectMyIsObservationRotatingEnd: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.IsObservationRotatingEnd
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.IsObservationRotatingEnd
   else
     Result := False;
 end;
@@ -8097,9 +8732,12 @@ end;
 
 { @routine $64D944 DScriptGetGameObjectMyIsEndPointIndex }
 function DScriptGetGameObjectMyIsEndPointIndex: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.IsEndPointIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.IsEndPointIndex
   else
     Result := False;
 end;
@@ -8133,10 +8771,13 @@ end;
 
 { @routine $64D9B8 DScriptSetGameObjectMyCollisionRadius }
 function DScriptSetGameObjectMyCollisionRadius(r: Single): Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).SetCollisionRadius(r);
+    TagGameObject.SetCollisionRadius(r);
   end;
 end;
 { @end $64D9B8 }
@@ -8172,15 +8813,17 @@ end;
 { @routine $64DA78 DScriptGetGameObjectMyTrackPointCoordsByIndex }
 procedure DScriptGetGameObjectMyTrackPointCoordsByIndex(index: Integer; var x: Single; var y: Single; var z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   PointIndex: Integer;
   Position: TAffineVector;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     PointIndex := index;
-    if (PointIndex > -1) and (PointIndex < TXGameObject(DMScript.GetTagObject).FMoveData.GetPointCount) then
+    if (PointIndex > -1) and (PointIndex < TagGameObject.FMoveData.GetPointCount) then
     begin
-      Position := TXGameObject(DMScript.GetTagObject).FMoveData.GetPointsInfo(PointIndex).Position;
+      Position := TagGameObject.FMoveData.GetPointsInfo(PointIndex).Position;
       x := Position[0];
       y := Position[1];
       z := Position[2];
@@ -8191,17 +8834,23 @@ end;
 
 { @routine $64DAF8 DScriptGetGameObjectMyAutoOffset }
 function DScriptGetGameObjectMyAutoOffset: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetAutoRayCast;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetAutoRayCast;
 end;
 { @end $64DAF8 }
 
 { @routine $64DB1C DScriptSetGameObjectMyAutoOffset }
 procedure DScriptSetGameObjectMyAutoOffset(autooffset: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetAutoRayCast(autooffset);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetAutoRayCast(autooffset);
 end;
 { @end $64DB1C }
 
@@ -8231,28 +8880,37 @@ end;
 
 { @routine $64DB88 DScriptGetGameObjectMyTrackPointAutoChangeDirection }
 function DScriptGetGameObjectMyTrackPointAutoChangeDirection: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FArrowAutoChangeDirection;
+    Result := TagGameObject.FMoveData.FArrowAutoChangeDirection;
   end;
 end;
 { @end $64DB88 }
 
 { @routine $64DBB4 DScriptSetGameObjectMyArrowAutoChangeDir }
 function DScriptSetGameObjectMyArrowAutoChangeDir(arrowautochangedir: Boolean): Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FMoveData.FArrowAutoChangeDirection := arrowautochangedir;
+    TagGameObject.FMoveData.FArrowAutoChangeDirection := arrowautochangedir;
   end;
 end;
 { @end $64DBB4 }
 
 { @routine $64DBE8 DScriptGetGameObjectMyFeedBackPlayed }
 function DScriptGetGameObjectMyFeedBackPlayed: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if (DMScript.GetIsGameObject) and (TXGameObject(DMScript.GetTagObject).FAnimationController.Blend <> nil) then
+  TagGameObject := GetCurrentMyGameObject;
+  if (TagGameObject <> nil) and (TagGameObject.FAnimationController.Blend <> nil) then
   begin
     Result := True;
     Exit;
@@ -8276,9 +8934,12 @@ end;
 
 { @routine $64DC40 DScriptGetGameObjectMyIsGreenPointIndex }
 function DScriptGetGameObjectMyIsGreenPointIndex: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.IsGreenPointIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.IsGreenPointIndex
   else
     Result := False;
 end;
@@ -8299,9 +8960,12 @@ end;
 
 { @routine $64DC90 DScriptGetGameObjectMyIsStartPointIndex }
 function DScriptGetGameObjectMyIsStartPointIndex: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.IsStartPointIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.IsStartPointIndex
   else
     Result := False;
 end;
@@ -8322,9 +8986,12 @@ end;
 
 { @routine $64DCE0 DScriptGetGameObjectMyEnemyInCollisionList }
 function DScriptGetGameObjectMyEnemyInCollisionList: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetEnemyInCollisionList
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetEnemyInCollisionList
   else
     Result := False;
 end;
@@ -8345,9 +9012,12 @@ end;
 
 { @routine $64DD28 DScriptGetGameObjectMyPositionInWater }
 function DScriptGetGameObjectMyPositionInWater: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetPositionInWater
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetPositionInWater
   else
     Result := False;
 end;
@@ -8368,10 +9038,13 @@ end;
 
 { @routine $64DD70 DScriptGetGameObjectMyDepthUnderWater }
 function DScriptGetGameObjectMyDepthUnderWater: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := TXGameObject(DMScript.GetTagObject).GetDepthUnderWater;
+    Result := TagGameObject.GetDepthUnderWater;
   end
   else Result := -1;
 end;
@@ -8405,9 +9078,12 @@ end;
 
 { @routine $64DDF4 DScriptGetGameObjectMyCollidedMySTOCount }
 function DScriptGetGameObjectMyCollidedMySTOCount: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCollidesSTOCounter
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCollidesSTOCounter
   else
     Result := 0;
 end;
@@ -8428,9 +9104,12 @@ end;
 
 { @routine $64DE3C DScriptGetGameObjectMyCollidedFrontFriendsCount }
 function DScriptGetGameObjectMyCollidedFrontFriendsCount: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetCollidesFrontFriendCounter
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetCollidesFrontFriendCounter
   else
     Result := 0;
 end;
@@ -8438,36 +9117,45 @@ end;
 
 { @routine $64DE60 DScriptSetGameObjectMyRuleCollidedExecFr }
 procedure DScriptSetGameObjectMyRuleCollidedExecFr(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQFr(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQFOVFr(fov);
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecMMNoneFr(bignoremovemode);
+      TagGameObject.SetCollidedExecRQFr(TXCollidedExecRQ(cerq));
+      TagGameObject.SetCollidedExecRQFOVFr(fov);
+      TagGameObject.SetCollidedExecMMNoneFr(bignoremovemode);
     end;
 end;
 { @end $64DE60 }
 
 { @routine $64DEAC DScriptSetGameObjectMyRuleCollidedExecEn }
 procedure DScriptSetGameObjectMyRuleCollidedExecEn(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQEn(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQFOVEn(fov);
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecMMNoneEn(bignoremovemode);
+      TagGameObject.SetCollidedExecRQEn(TXCollidedExecRQ(cerq));
+      TagGameObject.SetCollidedExecRQFOVEn(fov);
+      TagGameObject.SetCollidedExecMMNoneEn(bignoremovemode);
     end;
 end;
 { @end $64DEAC }
 
 { @routine $64DEF8 DScriptSetGameObjectMyRuleCollidedExecNl }
 procedure DScriptSetGameObjectMyRuleCollidedExecNl(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQNl(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecRQFOVNl(fov);
-      TXGameObject(DMScript.GetTagObject).SetCollidedExecMMNoneNl(bignoremovemode);
+      TagGameObject.SetCollidedExecRQNl(TXCollidedExecRQ(cerq));
+      TagGameObject.SetCollidedExecRQFOVNl(fov);
+      TagGameObject.SetCollidedExecMMNoneNl(bignoremovemode);
     end;
 end;
 { @end $64DEF8 }
@@ -8519,36 +9207,45 @@ end;
 
 { @routine $64DFF8 DScriptSetGameObjectMyRuleUnCollidedExecFr }
 procedure DScriptSetGameObjectMyRuleUnCollidedExecFr(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQFr(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQFOVFr(fov);
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecMMNoneFr(bignoremovemode);
+      TagGameObject.SetUnCollidedExecRQFr(TXCollidedExecRQ(cerq));
+      TagGameObject.SetUnCollidedExecRQFOVFr(fov);
+      TagGameObject.SetUnCollidedExecMMNoneFr(bignoremovemode);
     end;
 end;
 { @end $64DFF8 }
 
 { @routine $64E044 DScriptSetGameObjectMyRuleUnCollidedExecEn }
 procedure DScriptSetGameObjectMyRuleUnCollidedExecEn(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQEn(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQFOVEn(fov);
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecMMNoneEn(bignoremovemode);
+      TagGameObject.SetUnCollidedExecRQEn(TXCollidedExecRQ(cerq));
+      TagGameObject.SetUnCollidedExecRQFOVEn(fov);
+      TagGameObject.SetUnCollidedExecMMNoneEn(bignoremovemode);
     end;
 end;
 { @end $64E044 }
 
 { @routine $64E090 DScriptSetGameObjectMyRuleUnCollidedExecNl }
 procedure DScriptSetGameObjectMyRuleUnCollidedExecNl(cerq: Integer; fov: Single; bignoremovemode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQNl(TXCollidedExecRQ(cerq));
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecRQFOVNl(fov);
-      TXGameObject(DMScript.GetTagObject).SetUnCollidedExecMMNoneNl(bignoremovemode);
+      TagGameObject.SetUnCollidedExecRQNl(TXCollidedExecRQ(cerq));
+      TagGameObject.SetUnCollidedExecRQFOVNl(fov);
+      TagGameObject.SetUnCollidedExecMMNoneNl(bignoremovemode);
     end;
 end;
 { @end $64E090 }
@@ -8601,14 +9298,16 @@ end;
 { @routine $64E190 DScriptSetGameObjectMyExecuteStateCollidedGameObjects }
 procedure DScriptSetGameObjectMyExecuteStateCollidedGameObjects(const state: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   Machine: TXStateMachine;
   Name: AnsiString;
   StateIndex: Integer;
   GameObject, Other: TXGameObject;
   I: Integer;
 begin
-  GameObject := TXGameObject(DMScript.GetTagObject);
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  GameObject := TagGameObject;
+  if TagGameObject <> nil then
   begin
     StateIndex := -1;
     Name := state;
@@ -8670,11 +9369,13 @@ end;
 { @routine $64E3A8 DScriptSetGameObjectMyLODActorIndex }
 procedure DScriptSetGameObjectMyLODActorIndex(index: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   ActorIndex: Integer; { The native callback reads an uninitialized local. }
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).SetLibActorIndex(ActorIndex);
+    TagGameObject.SetLibActorIndex(ActorIndex);
   end;
 end;
 { @end $64E3A8 }
@@ -8773,11 +9474,13 @@ end;
 { @routine $64E570 DScriptMyGameObjectPFXDisabledIfOwnerInvisible }
 procedure DScriptMyGameObjectPFXDisabledIfOwnerInvisible(const managername: AnsiString; const key: AnsiString; disabledifownerinvisible: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -8791,11 +9494,13 @@ end;
 { @routine $64E5CC DScriptMyGameObjectPFXEffectScale }
 procedure DScriptMyGameObjectPFXEffectScale(const managername: AnsiString; const key: AnsiString; effectscale: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -8809,11 +9514,13 @@ end;
 { @routine $64E62C DScriptMyGameObjectPFXRotationDispersion }
 procedure DScriptMyGameObjectPFXRotationDispersion(const managername: AnsiString; const key: AnsiString; rotationdispersion: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -8865,10 +9572,13 @@ end;
 
 { @routine $64E70C DScriptMyGameObjectPFXSrcLibCreate }
 procedure DScriptMyGameObjectPFXSrcLibCreate(const libsourcename: AnsiString; const key: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    DMScript.FProject.Resources.FPFXSourceLibrary.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), libsourcename, key);
+    DMScript.FProject.Resources.FPFXSourceLibrary.GetOrCreateEffect(TagGameObject, libsourcename, key);
   end;
 end;
 { @end $64E70C }
@@ -8936,12 +9646,14 @@ end;
 { @routine $64E8A4 DScriptMyGameObjectPFXScale }
 procedure DScriptMyGameObjectPFXScale(const managername: AnsiString; const key: AnsiString; x: Single; y: Single; z: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
   ScaleX, ScaleY, ScaleZ: Single;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+    Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
     {$IFDEF LINUX}
     if IsValidObject(Effect, TOSWSourcePFXEffect) then
     {$ELSE}
@@ -9023,39 +9735,41 @@ end;
 { @routine $64EB18 DScriptMyGameObjectPFXIsCreated }
 function DScriptMyGameObjectPFXIsCreated(const managername: AnsiString; const key: AnsiString): Boolean; stdcall;
 var
+  TagGameObject: TXGameObject;
   PFXItem: TXPFXItem;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := False;
-  if DMScript.GetIsGameObject then
+  if TagGameObject <> nil then
   begin
     PFXItem := DMScript.FProject.Resources.FParticleFX.GetItemsByName(managername);
     if PFXItem <> nil then
       if PFXItem.PFXType = pfxPerlin then
-        Result := GetSourcePFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+        Result := GetSourcePFX(TagGameObject, key) <> nil
       else
         if PFXItem.PFXType = pfxFire then
-          Result := GetFireFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+          Result := GetFireFX(TagGameObject, key) <> nil
         else
           if PFXItem.PFXType = pfxTracer then
-            Result := GetTracerFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+            Result := GetTracerFX(TagGameObject, key) <> nil
           else
             if PFXItem.PFXType = pfxThor then
-              Result := GetThorFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+              Result := GetThorFX(TagGameObject, key) <> nil
             else
               if PFXItem.PFXType = pfxFountain then
-                Result := GetFountainFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+                Result := GetFountainFX(TagGameObject, key) <> nil
               else
                 if PFXItem.PFXType = pfxTrail then
-                  Result := GetTrailFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+                  Result := GetTrailFX(TagGameObject, key) <> nil
                 else
                   if PFXItem.PFXType = pfxAtmosphere then
-                    Result := GetAtmosphereFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+                    Result := GetAtmosphereFX(TagGameObject, key) <> nil
                   else
                     if PFXItem.PFXType = pfxSprite then
-                      Result := GetSpriteFX(TXGameObject(DMScript.GetTagObject), key) <> nil
+                      Result := GetSpriteFX(TagGameObject, key) <> nil
                     else
                       if PFXItem.PFXType = pfxAnimatedSprite then
-                        Result := GetAnimatedSpriteFX(TXGameObject(DMScript.GetTagObject), key) <> nil;
+                        Result := GetAnimatedSpriteFX(TagGameObject, key) <> nil;
   end;
 end;
 { @end $64EB18 }
@@ -9078,11 +9792,13 @@ end;
 { @routine $64ECE8 DScriptMyGameObjectPFXSetLifeTime }
 procedure DScriptMyGameObjectPFXSetLifeTime(const managername: AnsiString; const key: AnsiString; lifetime: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TXGameObject(DMScript.GetTagObject), managername, key);
+      Effect := DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(TagGameObject, managername, key);
       {$IFDEF LINUX}
       if IsValidObject(Effect, TOSWSourcePFXEffect) then
       {$ELSE}
@@ -9116,11 +9832,13 @@ end;
 { @routine $64ED98 DScriptGetGameObjectMyTileInPosition }
 function DScriptGetGameObjectMyTileInPosition: Integer; stdcall;
 var
+  TagGameObject: TXGameObject;
   Tile: TXTileBlock;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Tile := TXGameObject(DMScript.GetTagObject).GetTileBlock;
+    Tile := TagGameObject.GetTileBlock;
     if Tile <> nil then Result := Tile.FLibMatIndex
     else Result := 0;
   end
@@ -9251,9 +9969,12 @@ end;
 
 { @routine $64EF8C DScriptSetGameObjectMyStatesTag }
 procedure DScriptSetGameObjectMyStatesTag(astatestag: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).SetTagStates(astatestag);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.SetTagStates(astatestag);
 end;
 { @end $64EF8C }
 
@@ -9270,9 +9991,12 @@ end;
 
 { @routine $64EFD4 DScriptSetGameObjectMyStatesTagDirect }
 procedure DScriptSetGameObjectMyStatesTagDirect(statestag: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FStatesTagDirect := statestag;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FStatesTagDirect := statestag;
 end;
 { @end $64EFD4 }
 
@@ -9289,9 +10013,12 @@ end;
 
 { @routine $64F020 DScriptGetGameObjectMyStatesTag }
 function DScriptGetGameObjectMyStatesTag: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FStatesTagDirect
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FStatesTagDirect
   else
     Result := 0;
 end;
@@ -9312,9 +10039,12 @@ end;
 
 { @routine $64F068 DScriptGetGameObjectMyPrevStatesTag }
 function DScriptGetGameObjectMyPrevStatesTag: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FPrevStatesTag
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FPrevStatesTag
   else
     Result := 0;
 end;
@@ -9335,10 +10065,13 @@ end;
 
 { @routine $64F0B0 DScriptGetGameObjectMyStatesTagForceUpdate }
 function DScriptGetGameObjectMyStatesTagForceUpdate: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := gotuTagStates in TXGameObject(DMScript.GetTagObject).FStateChanges;
+    Result := gotuTagStates in TagGameObject.FStateChanges;
     Exit;
   end;
   Result := False;
@@ -9360,10 +10093,13 @@ end;
 
 { @routine $64F100 DScriptSetGameObjectMyStatesTagForceUpdate }
 procedure DScriptSetGameObjectMyStatesTagForceUpdate; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    TXGameObject(DMScript.GetTagObject).FStateChanges := TXGameObject(DMScript.GetTagObject).FStateChanges + [gotuTagStates];
+    TagGameObject.FStateChanges := TagGameObject.FStateChanges + [gotuTagStates];
   end;
 end;
 { @end $64F100 }
@@ -9530,9 +10266,12 @@ end;
 
 { @routine $64F3D4 DScriptGameObjectMySetFrameAnimation }
 procedure DScriptGameObjectMySetFrameAnimation(const frameanimationname: AnsiString; randomoffsetframeanimation: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetFrameAnimation(frameanimationname, randomoffsetframeanimation, True);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetFrameAnimation(frameanimationname, randomoffsetframeanimation, True);
 end;
 { @end $64F3D4 }
 
@@ -9549,9 +10288,12 @@ end;
 
 { @routine $64F434 DScriptGameObjectMySetFBFrameAnimation }
 procedure DScriptGameObjectMySetFBFrameAnimation(const frameanimationname: AnsiString; randomoffsetframeanimation: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SetFBFrameAnimation(frameanimationname);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SetFBFrameAnimation(frameanimationname);
 end;
 { @end $64F434 }
 
@@ -9568,9 +10310,12 @@ end;
 
 { @routine $64F48C DScriptGameObjectMySwitchToFrameAnimation }
 procedure DScriptGameObjectMySwitchToFrameAnimation(const frameanimationname: AnsiString; randomoffsetframeanimation: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToFrameAnimation(frameanimationname, randomoffsetframeanimation, True);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SwitchToFrameAnimation(frameanimationname, randomoffsetframeanimation, True);
 end;
 { @end $64F48C }
 
@@ -9588,13 +10333,15 @@ end;
 { @routine $64F4EC DScriptGameObjectMySwitchToAnimationCycles }
 procedure DScriptGameObjectMySwitchToAnimationCycles(const name: AnsiString; randomcycles: Boolean; randomframe: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   CycleMode, FrameMode: TXAnimationControllerSwitchAnimation;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then CycleMode := acsaRandom else CycleMode := acsaFirst;
     if randomframe then FrameMode := acsaRandom else FrameMode := acsaFirst;
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToAnimationCycles(name, CycleMode, FrameMode);
+    TagGameObject.FAnimationController.SwitchToAnimationCycles(name, CycleMode, FrameMode);
   end;
 end;
 { @end $64F4EC }
@@ -9621,15 +10368,17 @@ end;
 { @routine $64F584 DScriptGameObjectMySwitchToTreeAnimationCycles }
 procedure DScriptGameObjectMySwitchToTreeAnimationCycles(const name: AnsiString; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   CycleMode, FrameMode, FBCycleMode, FBFrameMode: TXAnimationControllerSwitchAnimation;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then CycleMode := acsaRandom else CycleMode := acsaFirst;
     if randomframe then FrameMode := acsaRandom else FrameMode := acsaFirst;
     if randomfbcycles then FBCycleMode := acsaRandom else FBCycleMode := acsaFirst;
     if randomfbframe then FBFrameMode := acsaRandom else FBFrameMode := acsaFirst;
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToTreeAnimationCycles(name, CycleMode, FrameMode, FBCycleMode, FBFrameMode);
+    TagGameObject.FAnimationController.SwitchToTreeAnimationCycles(name, CycleMode, FrameMode, FBCycleMode, FBFrameMode);
   end;
 end;
 { @end $64F584 }
@@ -9655,13 +10404,15 @@ end;
 { @routine $64F668 DScriptGameObjectMySwitchToFBAnimationCycles }
 procedure DScriptGameObjectMySwitchToFBAnimationCycles(const name: AnsiString; randomcycles: Boolean; randomframe: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   CycleMode, FrameMode: TXAnimationControllerSwitchAnimation;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then CycleMode := acsaRandom else CycleMode := acsaFirst;
     if randomframe then FrameMode := acsaRandom else FrameMode := acsaFirst;
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToFeedbackAnimationCycles(name, CycleMode, FrameMode);
+    TagGameObject.FAnimationController.SwitchToFeedbackAnimationCycles(name, CycleMode, FrameMode);
   end;
 end;
 { @end $64F668 }
@@ -9687,9 +10438,12 @@ end;
 
 { @routine $64F700 DScriptGameObjectMySwitchToAnimationCyclesDefault }
 procedure DScriptGameObjectMySwitchToAnimationCyclesDefault(const name: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToAnimationCycles(name, acsaDefault, acsaDefault);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SwitchToAnimationCycles(name, acsaDefault, acsaDefault);
 end;
 { @end $64F700 }
 
@@ -9706,9 +10460,12 @@ end;
 
 { @routine $64F760 DScriptGameObjectMySwitchToTreeAnimationCyclesDefault }
 procedure DScriptGameObjectMySwitchToTreeAnimationCyclesDefault(const name: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToTreeAnimationCycles(name, acsaDefault, acsaDefault, acsaDefault, acsaDefault);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SwitchToTreeAnimationCycles(name, acsaDefault, acsaDefault, acsaDefault, acsaDefault);
 end;
 { @end $64F760 }
 
@@ -9725,9 +10482,12 @@ end;
 
 { @routine $64F7C8 DScriptGameObjectMySwitchToFBAnimationCyclesDefault }
 procedure DScriptGameObjectMySwitchToFBAnimationCyclesDefault(const name: AnsiString); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FAnimationController.SwitchToFeedbackAnimationCycles(name, acsaDefault, acsaDefault);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FAnimationController.SwitchToFeedbackAnimationCycles(name, acsaDefault, acsaDefault);
 end;
 { @end $64F7C8 }
 
@@ -9744,12 +10504,14 @@ end;
 { @routine $64F824 DScriptGameObjectMySwitchToFrameAnimationBlend }
 procedure DScriptGameObjectMySwitchToFrameAnimationBlend(const name: AnsiString; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   SavedMinimum, SavedMaximum: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinimum := Obj.FActor.FMinFrameBlend;
     SavedMaximum := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -9784,15 +10546,17 @@ end;
 { @routine $64F910 DScriptGameObjectMySwitchToAnimationCyclesBlend }
 procedure DScriptGameObjectMySwitchToAnimationCyclesBlend(const name: AnsiString; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Cycles, Frames: TXAnimationControllerSwitchAnimation;
   SavedMinBlend, SavedMaxBlend: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then Cycles := acsaRandom else Cycles := acsaFirst;
     if randomframe then Frames := acsaRandom else Frames := acsaFirst;
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinBlend := Obj.FActor.FMinFrameBlend;
     SavedMaxBlend := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -9830,15 +10594,17 @@ end;
 { @routine $64FA3C DScriptGameObjectMySwitchToFBAnimationCyclesBlend }
 procedure DScriptGameObjectMySwitchToFBAnimationCyclesBlend(const name: AnsiString; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Cycles, Frames: TXAnimationControllerSwitchAnimation;
   SavedMinBlend, SavedMaxBlend: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then Cycles := acsaRandom else Cycles := acsaFirst;
     if randomframe then Frames := acsaRandom else Frames := acsaFirst;
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinBlend := Obj.FActor.FMinFrameBlend;
     SavedMaxBlend := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -9876,17 +10642,19 @@ end;
 { @routine $64FB68 DScriptGameObjectMySwitchToTreeAnimationCyclesBlend }
 procedure DScriptGameObjectMySwitchToTreeAnimationCyclesBlend(const name: AnsiString; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Cycles, Frames, BlendCycles, BlendFrames: TXAnimationControllerSwitchAnimation;
   SavedMinBlend, SavedMaxBlend: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
     if randomcycles then Cycles := acsaRandom else Cycles := acsaFirst;
     if randomframe then Frames := acsaRandom else Frames := acsaFirst;
     if randomfbcycles then BlendCycles := acsaRandom else BlendCycles := acsaFirst;
     if randomfbframe then BlendFrames := acsaRandom else BlendFrames := acsaFirst;
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinBlend := Obj.FActor.FMinFrameBlend;
     SavedMaxBlend := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -9926,12 +10694,14 @@ end;
 { @routine $64FCEC DScriptGameObjectMySwitchToAnimationCyclesBlendDefault }
 procedure DScriptGameObjectMySwitchToAnimationCyclesBlendDefault(const name: AnsiString; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   SavedMinimum, SavedMaximum: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinimum := Obj.FActor.FMinFrameBlend;
     SavedMaximum := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -9966,12 +10736,14 @@ end;
 { @routine $64FDD4 DScriptGameObjectMySwitchToFBAnimationCyclesBlendDefault }
 procedure DScriptGameObjectMySwitchToFBAnimationCyclesBlendDefault(const name: AnsiString; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   SavedMinimum, SavedMaximum: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinimum := Obj.FActor.FMinFrameBlend;
     SavedMaximum := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -10006,12 +10778,14 @@ end;
 { @routine $64FEBC DScriptGameObjectMySwitchToTreeAnimationCyclesBlendDefault }
 procedure DScriptGameObjectMySwitchToTreeAnimationCyclesBlendDefault(const name: AnsiString; const minframeblend, maxframeblend: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   SavedMinimum, SavedMaximum: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     SavedMinimum := Obj.FActor.FMinFrameBlend;
     SavedMaximum := Obj.FActor.FMaxFrameBlend;
     Obj.FActor.FMinFrameBlend := minframeblend;
@@ -10424,11 +11198,14 @@ end;
 
 { @routine $650708 DScriptGameObjectMyDoRayCastTerrain }
 procedure DScriptGameObjectMyDoRayCastTerrain; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
     begin
-      TXGameObject(DMScript.GetTagObject).FHeightUpdated := False;
-      TXGameObject(DMScript.GetTagObject).DoRayCast(True);
+      TagGameObject.FHeightUpdated := False;
+      TagGameObject.DoRayCast(True);
     end;
 end;
 { @end $650708 }
@@ -10436,18 +11213,20 @@ end;
 { @routine $65073C DScriptGameObjectMyFriendCollidedObjectsExecState }
 procedure DScriptGameObjectMyFriendCollidedObjectsExecState(collidedtag: Integer; const state: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   StateIndex: Integer;
   Other: TXGameObject;
   I: Integer;
   OtherPlayer, OwnerPlayer: TXPlayer;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   StateIndex := -1;
-  if DMScript.GetIsGameObject then
+  if TagGameObject <> nil then
   begin
-    OwnerPlayer := TXPlayer(TXGameObject(DMScript.GetTagObject).FOwnerPlayer);
-    for I := TXGameObject(DMScript.GetTagObject).CountCollidedObjects - 1 downto 0 do
+    OwnerPlayer := TXPlayer(TagGameObject.FOwnerPlayer);
+    for I := TagGameObject.CountCollidedObjects - 1 downto 0 do
     begin
-      Other := TXGameObject(TXGameObject(DMScript.GetTagObject).GetCollidedObject(I));
+      Other := TXGameObject(TagGameObject.GetCollidedObject(I));
       OtherPlayer := TXPlayer(Other.FOwnerPlayer);
       if Other.GetPlayableObject and (Other.FCollidedTag = collidedtag) then
         if (OwnerPlayer = OtherPlayer) or OwnerPlayer.IsFriendPlayer(OtherPlayer) then
@@ -10538,11 +11317,14 @@ end;
 
 { @routine $650A28 DScriptSetGameObjectMyRayCastNormalizeFrameChanged }
 procedure DScriptSetGameObjectMyRayCastNormalizeFrameChanged(mode: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    if mode then TXGameObject(DMScript.GetTagObject).FOnHeightChanged := TXGameObject(DMScript.GetTagObject).RayCastNormalizeFrameChanged
-    else TXGameObject(DMScript.GetTagObject).FOnHeightChanged := nil;
+    if mode then TagGameObject.FOnHeightChanged := TagGameObject.RayCastNormalizeFrameChanged
+    else TagGameObject.FOnHeightChanged := nil;
   end;
 end;
 { @end $650A28 }
@@ -10562,10 +11344,13 @@ end;
 
 { @routine $650AB0 DScriptGetGameObjectMyRayCastNormalizeFrameChanged }
 function DScriptGetGameObjectMyRayCastNormalizeFrameChanged: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := Assigned(TXGameObject(DMScript.GetTagObject).FOnHeightChanged);
+    Result := Assigned(TagGameObject.FOnHeightChanged);
     Exit;
   end;
   Result := False;
@@ -10585,9 +11370,12 @@ end;
 
 { @routine $650B08 DScriptGameObjectMyDoRayCastNormalize }
 procedure DScriptGameObjectMyDoRayCastNormalize(const useanimation: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).DoRayCastNormalize(TXGameObject(DMScript.GetTagObject).GetCurrentFrame, useanimation);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.DoRayCastNormalize(TagGameObject.GetCurrentFrame, useanimation);
 end;
 { @end $650B08 }
 
@@ -10866,11 +11654,13 @@ end;
 { @routine $650F5C DScriptMyGameObjectPFXProgressMode }
 procedure DScriptMyGameObjectPFXProgressMode(const managername: AnsiString; const key: AnsiString; const progressmode: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   ObjectEffect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
-    GameObject := TXGameObject(DMScript.GetTagObject)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    GameObject := TagGameObject
   else
     GameObject := nil;
   if GameObject <> nil then
@@ -10889,11 +11679,13 @@ end;
 { @routine $650FC8 DScriptMyGameObjectPFXMinExpInitSpeed }
 procedure DScriptMyGameObjectPFXMinExpInitSpeed(const managername: AnsiString; const key: AnsiString; const minexpinitspeed: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
-    GameObject := TXGameObject(DMScript.GetTagObject)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    GameObject := TagGameObject
   else
     GameObject := nil;
   if GameObject <> nil then
@@ -10912,11 +11704,13 @@ end;
 { @routine $65102C DScriptMyGameObjectPFXMaxExpInitSpeed }
 procedure DScriptMyGameObjectPFXMaxExpInitSpeed(const managername: AnsiString; const key: AnsiString; const maxexpinitspeed: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
-    GameObject := TXGameObject(DMScript.GetTagObject)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    GameObject := TagGameObject
   else
     GameObject := nil;
   if GameObject <> nil then
@@ -10935,11 +11729,13 @@ end;
 { @routine $651090 DScriptMyGameObjectPFXExpNumbParticles }
 procedure DScriptMyGameObjectPFXExpNumbParticles(const managername: AnsiString; const key: AnsiString; const expnumbparticles: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
-    GameObject := TXGameObject(DMScript.GetTagObject)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    GameObject := TagGameObject
   else
     GameObject := nil;
   if GameObject <> nil then
@@ -10958,11 +11754,13 @@ end;
 { @routine $6510F4 DScriptMyGameObjectPFXSleepTime }
 procedure DScriptMyGameObjectPFXSleepTime(const managername: AnsiString; const key: AnsiString; const sleeptime: Single); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Effect: TOSWObjectEffect;
 begin
-  if DMScript.GetIsGameObject then
-    GameObject := TXGameObject(DMScript.GetTagObject)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    GameObject := TagGameObject
   else
     GameObject := nil;
   if GameObject <> nil then
@@ -11067,11 +11865,13 @@ end;
 { @routine $651370 DScriptGameObjectMyChildToParent }
 procedure DScriptGameObjectMyChildToParent; stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     Obj.UnRequestPools;
     Obj.FPosition.FCoords := Obj.FParent.FPosition.FCoords;
     Obj.FDirection.FCoords := Obj.FParent.FDirection.FCoords;
@@ -11177,13 +11977,15 @@ end;
 { @routine $651610 DScriptSetGameObjectMyUniform1f }
 procedure DScriptSetGameObjectMyUniform1f(const i: Integer; f: Single; children: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Child: TXGameObject;
   ChildIndex: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     if Obj <> nil then
     begin
       if (Obj.DynamicUniforms <> nil) and (i >= 0) and
@@ -11232,14 +12034,16 @@ end;
 { @routine $6517AC DScriptSetGameObjectMyUniform4f }
 procedure DScriptSetGameObjectMyUniform4f(const i: Integer; x, y, z, w: Single; children: Boolean); stdcall;
 var
+  TagGameObject: TXGameObject;
   Obj: TXGameObject;
   Child: TXGameObject;
   ChildIndex: Integer;
   Value: TVector4f;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Obj := TXGameObject(DMScript.GetTagObject);
+    Obj := TagGameObject;
     if Obj <> nil then
     begin
       Value := VectorMake(x, y, z, w);
@@ -12269,10 +13073,13 @@ end;
 
 { @routine $652C7C DScriptGetGameObjectMyMoveRelativeQuarter }
 function DScriptGetGameObjectMyMoveRelativeQuarter: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    Result := Ord(TXGameObject(DMScript.GetTagObject).FMoveData.GetMoveRelativeQuarter);
+    Result := Ord(TagGameObject.FMoveData.GetMoveRelativeQuarter);
   end
   else Result := 0;
 end;
@@ -12298,11 +13105,13 @@ end;
 { @routine $652CD8 DScriptGetGameObjectMyIsVolumeClipped }
 function DScriptGetGameObjectMyIsVolumeClipped: Boolean; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if GameObject.FActive then
       Result := TXSpaceChild(GameObject.FSpatialData).FRenderStamp >= DMScript.FProject.GetRender.Tree.FSpacePartition.FRenderStamp
     else Result := False;
@@ -12376,12 +13185,14 @@ end;
 { @routine $652EDC DScriptGameObjectMyParentToChild }
 procedure DScriptGameObjectMyParentToChild(const togohandle: Integer); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject, Target: TXGameObject;
   ID: Integer;
   UniqueObjects: TPersistentObjectList;
 begin
-  if not DMScript.GetIsGameObject then Exit;
-  GameObject := TXGameObject(DMScript.GetTagObject);
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject = nil then Exit;
+  GameObject := TagGameObject;
   Target := DMScript.GetGameObjectByHandle(togohandle);
   if (GameObject <> nil) and (Target <> nil) then
   begin
@@ -12422,9 +13233,12 @@ end;
 
 { @routine $653028 DScriptGetGameObjectMyValueIndExisted }
 function DScriptGetGameObjectMyValueIndExisted(const index: Integer): Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).GetStateMachine.GetValueExisted(index)
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.GetStateMachine.GetValueExisted(index)
   else
     Result := False;
 end;
@@ -12446,11 +13260,13 @@ end;
 { @routine $65307C DScriptGameObjectMyResetDirUp }
 procedure DScriptGameObjectMyResetDirUp; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if GameObject.FObjectData.GetPropertyEnabled(GameObject.FObjectData.FDirectionUp) then
     begin
       GameObject.FDirection.SetAsVector(GameObject.FObjectData.FDirectionUp.FDirection);
@@ -12500,13 +13316,15 @@ end;
 { @routine $6531EC DScriptGetGameObjectMyChildStrExistsBaseName }
 function DScriptGetGameObjectMyChildStrExistsBaseName(const csubbasename: AnsiString): Integer; stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject, Child: TXGameObject;
   Index: Integer;
 begin
+  TagGameObject := GetCurrentMyGameObject;
   Result := 0;
-  if DMScript.GetIsGameObject then
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     for Index := GameObject.CountChildGameObject - 1 downto 0 do
     begin
       Child := TXGameObject(GameObject.GetChildGameObject(Index));
@@ -13299,13 +14117,15 @@ end;
 { @routine $654854 DScriptDoGameObjectProcLogic0AnimationReachedInf }
 procedure DScriptDoGameObjectProcLogic0AnimationReachedInf(const cenumactionfight, cenumactionresurrect: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Target: TObject;
   CollidedTag, StatesTag: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     StatesTag := GameObject.FStatesTagDirect;
     if GameObject.GetPlayableObject then
     begin
@@ -13350,13 +14170,15 @@ end;
 { @routine $654998 DScriptDoGameObjectProcLogic0AnimationReachedInfArch }
 procedure DScriptDoGameObjectProcLogic0AnimationReachedInfArch(const cenumactionfight, cenumactionresurrect, cgostack_wpnstate: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate, firecontinuestate: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Target: TObject;
   CollidedTag, StatesTag: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     StatesTag := GameObject.FStatesTagDirect;
     if GameObject.GetPlayableObject then
     begin
@@ -13407,14 +14229,16 @@ end;
 { @routine $654B20 DScriptDoGameObjectProcLogic0AnimationReachedCav }
 procedure DScriptDoGameObjectProcLogic0AnimationReachedCav(const cenumactionfight, cgostack_action, cenummovewalk, cenummoverun: Integer; const continueteststate, dofightdefence2continuestate, dospeedcontrolstate: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Target: TObject;
   CollidedTag, StatesTag: Integer;
   Action: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if GameObject.GetPlayableObject then
     begin
       StatesTag := GameObject.FStatesTagDirect;
@@ -13464,14 +14288,16 @@ end;
 { @routine $654C84 DScriptDoGameObjectProcLogic0AnimationReachedCavArch }
 procedure DScriptDoGameObjectProcLogic0AnimationReachedCavArch(const cenumactionfight, cgostack_action, cgostack_wpnstate, cenummovewalk, cenummoverun: Integer; const continuetest, dofightdefence2continue, dospeedcontrol, firecontinue: AnsiString); stdcall;
 var
+  TagGameObject: TXGameObject;
   GameObject: TXGameObject;
   Target: TObject;
   CollidedTag, StatesTag: Integer;
   Action: Integer;
 begin
-  if DMScript.GetIsGameObject then
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
   begin
-    GameObject := TXGameObject(DMScript.GetTagObject);
+    GameObject := TagGameObject;
     if GameObject.GetPlayableObject then
     begin
       StatesTag := GameObject.FStatesTagDirect;
@@ -15407,9 +16233,12 @@ end;
 
 { @routine $6572EC DScriptGetGameObjectMyTrackPointSkipPoints }
 function DScriptGetGameObjectMyTrackPointSkipPoints: Boolean; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FUseSpeedScale
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FUseSpeedScale
   else
     Result := False;
 end;
@@ -15417,9 +16246,12 @@ end;
 
 { @routine $657314 DScriptSetGameObjectMyTrackPointSkipPoints }
 procedure DScriptSetGameObjectMyTrackPointSkipPoints(const val: Boolean); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FUseSpeedScale := val;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FUseSpeedScale := val;
 end;
 { @end $657314 }
 
@@ -15449,9 +16281,12 @@ end;
 
 { @routine $657394 DScriptGetGameObjectMyTrackPointSkipFactor }
 function DScriptGetGameObjectMyTrackPointSkipFactor: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedScale
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FSpeedScale
   else
     Result := 0;
 end;
@@ -15459,9 +16294,12 @@ end;
 
 { @routine $6573C8 DScriptSetGameObjectMyTrackPointSkipFactor }
 procedure DScriptSetGameObjectMyTrackPointSkipFactor(const val: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedScale := val;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FSpeedScale := val;
 end;
 { @end $6573C8 }
 
@@ -15491,9 +16329,12 @@ end;
 
 { @routine $657454 DScriptGetGameObjectMyTrackPointSkipEpsilon }
 function DScriptGetGameObjectMyTrackPointSkipEpsilon: Single; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedOffset
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FSpeedOffset
   else
     Result := 0;
 end;
@@ -15501,9 +16342,12 @@ end;
 
 { @routine $657488 DScriptSetGameObjectMyTrackPointSkipEpsilon }
 procedure DScriptSetGameObjectMyTrackPointSkipEpsilon(const val: Single); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedOffset := val;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FSpeedOffset := val;
 end;
 { @end $657488 }
 
@@ -15533,9 +16377,12 @@ end;
 
 { @routine $657514 DScriptGetGameObjectMyTrackPointSkipQuadTree }
 function DScriptGetGameObjectMyTrackPointSkipQuadTree: Integer; stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    Result := TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedIndex
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    Result := TagGameObject.FMoveData.FSpeedIndex
   else
     Result := 0;
 end;
@@ -15543,9 +16390,12 @@ end;
 
 { @routine $65753C DScriptSetGameObjectMyTrackPointSkipQuadTree }
 procedure DScriptSetGameObjectMyTrackPointSkipQuadTree(const val: Integer); stdcall;
+var
+  TagGameObject: TXGameObject;
 begin
-  if DMScript.GetIsGameObject then
-    TXGameObject(DMScript.GetTagObject).FMoveData.FSpeedIndex := val;
+  TagGameObject := GetCurrentMyGameObject;
+  if TagGameObject <> nil then
+    TagGameObject.FMoveData.FSpeedIndex := val;
 end;
 { @end $65753C }
 

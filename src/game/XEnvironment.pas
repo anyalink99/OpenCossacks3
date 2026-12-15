@@ -1,4 +1,5 @@
 unit XEnvironment;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -199,7 +200,7 @@ var
   SavedFogStart, ScaledFogStart, SavedFogEnd, ScaledFogEnd, Density, ScaledDensity: Single;
 begin
   if Assigned(ColorTableInterface) and Assigned(Scene) and Assigned(Scene.CurrentBuffer) and
-    Assigned(DateTimeManager) and Assigned(LightSourceManager) then
+    Assigned(Scene.CurrentCamera) and Assigned(DateTimeManager) and Assigned(LightSourceManager) then
   begin
     Scene.CurrentBuffer.AmbientColor.SetColorVector(ColorTableInterface.GetAmbient);
     if (LightSourceManager.GetMoonLight <> nil) then
@@ -268,7 +269,8 @@ begin
     if Assigned(HorizonRender) and HorizonRender.FEnabled then
     begin
       Scene.CurrentBuffer.FogEnvironment.SetFogStart(ColorTableInterface.GetHFogStart);
-      if HorizonRender.FFogCorrecting then
+      if HorizonRender.FFogCorrecting and (HorizonRender.GetHeightField <> nil) and
+         (HorizonRender.GetHeightField.TerrainData <> nil) then
         Scene.CurrentBuffer.FogEnvironment.SetFogEnd(Math.Max(
           HorizonRender.GetHeightField.TerrainData.Width,
           HorizonRender.GetHeightField.TerrainData.Height) * ColorTableInterface.GetFogDepthFactor)
@@ -292,8 +294,13 @@ begin
     Distance := VectorLength(Direction);
     CameraDirection[3] := 0;
     NormalizeVector(CameraDirection);
-    Dot := VectorDotProduct(CameraDirection, Direction);
-    FProgressTime := (Dot + Distance) / (Distance * 2);
+    if Distance > 0.000001 then
+    begin
+      Dot := VectorDotProduct(CameraDirection, Direction);
+      FProgressTime := ClampValue((Dot + Distance) / (Distance * 2), 0, 1);
+    end
+    else
+      FProgressTime := 0.5;
     FogColor := VectorLerp(FogBack, FogFront, FProgressTime);
     FogColor[3] := ColorTableInterface.GetFogExpDepthFactor * FogColor[3];
     CloudsBlock.FogColor := VectorLerp(ColorTableInterface.GetCloudFogBackColor,
@@ -391,7 +398,8 @@ procedure TXEnvironment.LFBlend(SwitchFlare: Boolean);
 var
   First, Second: TXLensFlareData;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
   begin
     First := FLightPatterns.FlareData.Get(FlareFileName);
     Second := FLightPatterns.FlareData.Get(FLightPatterns.GetBlendToPattern.LensFlareFile);
@@ -476,69 +484,72 @@ var
   Radius: Single;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  Root := Parser.GetSection(0);
-  if Assigned(Root) then
-  begin
-    Flag := True;
-    Root.DoAsBoolean(Flag, 'visible');
-    FEnvironmentVisible := Flag;
-    Flag := True;
-    Root.DoAsBoolean(Flag, 'active');
-    FActive := Flag;
-    Hour := 7;
-    Root.DoAsInteger(Hour, 'lensflaresunrisehour');
-    FLensFlareSunriseHour := Hour;
-    Hour := 20;
-    Root.DoAsInteger(Hour, 'lensflaredawnhour');
-    FLensFlareDawnHour := Hour;
-    Radius := 100;
-    Root.DoAsSingle(Radius, 'lensflareorbitradius');
-    FLensFlareOrbitRadius := Radius;
-    Hour := 7;
-    Root.DoAsInteger(Hour, 'moonsunrisehour');
-    FMoonSunriseHour := Hour;
-    Hour := 20;
-    Root.DoAsInteger(Hour, 'moondawnhour');
-    FMoonDawnHour := Hour;
-    Radius := 100;
-    Root.DoAsSingle(Radius, 'moonorbitradius');
-    FMoonOrbitRadius := Radius;
-    FileName := '';
-    Root.DoAsString(FileName, 'datetimemanager.loadfromfile');
-    if FileName <> '' then DateTimeManager.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'colortableinterface.loadfromfile');
-    if FileName <> '' then ColorTableInterface.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'skydome.loadfromfile');
-    if FileName <> '' then Sky.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'air.loadfromfile');
-    if FileName <> '' then Air.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'cloudsblock.loadfromfile');
-    if FileName <> '' then CloudsBlock.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'lensflare.loadfromfile');
-    if FileName <> '' then LFLoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'moon.loadfromfile');
-    if FileName <> '' then MoonLoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'lightsourcemanager.loadfromfile');
-    if FileName <> '' then LightSourceManager.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'particlecubemanager.loadfromfile');
-    if FileName <> '' then ParticleCubeManager.LoadFromFile(FileName);
-    FileName := '';
-    Root.DoAsString(FileName, 'particlecubemanager.materiallibraryinterface.loadfromfile');
-    if FileName <> '' then ParticleCubeManager.MaterialLibraryInterface.LoadFromFile(FileName);
-    Flag := False;
-    Root.DoAsBoolean(Flag, 'lensflaretextured');
-    SetLensFlareTextured(Flag);
+  try
+    Parser.LoadFromStream(Stream);
+    Root := Parser.GetSection(0);
+    if Assigned(Root) then
+    begin
+      Flag := True;
+      Root.DoAsBoolean(Flag, 'visible');
+      FEnvironmentVisible := Flag;
+      Flag := True;
+      Root.DoAsBoolean(Flag, 'active');
+      FActive := Flag;
+      Hour := 7;
+      Root.DoAsInteger(Hour, 'lensflaresunrisehour');
+      FLensFlareSunriseHour := Hour;
+      Hour := 20;
+      Root.DoAsInteger(Hour, 'lensflaredawnhour');
+      FLensFlareDawnHour := Hour;
+      Radius := 100;
+      Root.DoAsSingle(Radius, 'lensflareorbitradius');
+      FLensFlareOrbitRadius := Radius;
+      Hour := 7;
+      Root.DoAsInteger(Hour, 'moonsunrisehour');
+      FMoonSunriseHour := Hour;
+      Hour := 20;
+      Root.DoAsInteger(Hour, 'moondawnhour');
+      FMoonDawnHour := Hour;
+      Radius := 100;
+      Root.DoAsSingle(Radius, 'moonorbitradius');
+      FMoonOrbitRadius := Radius;
+      FileName := '';
+      Root.DoAsString(FileName, 'datetimemanager.loadfromfile');
+      if FileName <> '' then DateTimeManager.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'colortableinterface.loadfromfile');
+      if FileName <> '' then ColorTableInterface.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'skydome.loadfromfile');
+      if FileName <> '' then Sky.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'air.loadfromfile');
+      if FileName <> '' then Air.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'cloudsblock.loadfromfile');
+      if FileName <> '' then CloudsBlock.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'lensflare.loadfromfile');
+      if FileName <> '' then LFLoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'moon.loadfromfile');
+      if FileName <> '' then MoonLoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'lightsourcemanager.loadfromfile');
+      if FileName <> '' then LightSourceManager.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'particlecubemanager.loadfromfile');
+      if FileName <> '' then ParticleCubeManager.LoadFromFile(FileName);
+      FileName := '';
+      Root.DoAsString(FileName, 'particlecubemanager.materiallibraryinterface.loadfromfile');
+      if FileName <> '' then ParticleCubeManager.MaterialLibraryInterface.LoadFromFile(FileName);
+      Flag := False;
+      Root.DoAsBoolean(Flag, 'lensflaretextured');
+      SetLensFlareTextured(Flag);
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $59E0D4 }
 
@@ -564,71 +575,74 @@ var
   FileName: AnsiString;
 begin
   Parser := TOSWParserEx.Create;
-  Root := Parser.AddSection(nil, '', '', '');
-  Flag := FEnvironmentVisible;
-  Root.DoAsBoolean(Flag, 'visible');
-  Flag := FActive;
-  Root.DoAsBoolean(Flag, 'active');
-  IntValue := FLensFlareSunriseHour;
-  Root.DoAsInteger(IntValue, 'lensflaresunrisehour');
-  IntValue := FLensFlareDawnHour;
-  Root.DoAsInteger(IntValue, 'lensflaredawnhour');
-  Number := FLensFlareOrbitRadius;
-  Root.DoAsSingle(Number, 'lensflareorbitradius');
-  IntValue := FMoonSunriseHour;
-  Root.DoAsInteger(IntValue, 'moonsunrisehour');
-  IntValue := FMoonDawnHour;
-  Root.DoAsInteger(IntValue, 'moondawnhour');
-  Number := FMoonOrbitRadius;
-  Root.DoAsSingle(Number, 'moonorbitradius');
-  Flag := False;
-  if Assigned(TexturedFlare) then Flag := TexturedFlare.FVisible;
-  Root.DoAsBoolean(Flag, 'lensflaretextured');
-  Flag := FActive;
-  Root.DoAsBoolean(Flag, 'active');
-  if Assigned(DateTimeManager) then
-  begin
-    FileName := DateTimeManager.FileName;
-    Root.DoAsString(FileName, 'datetimemanager.loadfromfile');
+  try
+    Root := Parser.AddSection(nil, '', '', '');
+    Flag := FEnvironmentVisible;
+    Root.DoAsBoolean(Flag, 'visible');
+    Flag := FActive;
+    Root.DoAsBoolean(Flag, 'active');
+    IntValue := FLensFlareSunriseHour;
+    Root.DoAsInteger(IntValue, 'lensflaresunrisehour');
+    IntValue := FLensFlareDawnHour;
+    Root.DoAsInteger(IntValue, 'lensflaredawnhour');
+    Number := FLensFlareOrbitRadius;
+    Root.DoAsSingle(Number, 'lensflareorbitradius');
+    IntValue := FMoonSunriseHour;
+    Root.DoAsInteger(IntValue, 'moonsunrisehour');
+    IntValue := FMoonDawnHour;
+    Root.DoAsInteger(IntValue, 'moondawnhour');
+    Number := FMoonOrbitRadius;
+    Root.DoAsSingle(Number, 'moonorbitradius');
+    Flag := False;
+    if Assigned(TexturedFlare) then Flag := TexturedFlare.FVisible;
+    Root.DoAsBoolean(Flag, 'lensflaretextured');
+    Flag := FActive;
+    Root.DoAsBoolean(Flag, 'active');
+    if Assigned(DateTimeManager) then
+    begin
+      FileName := DateTimeManager.FileName;
+      Root.DoAsString(FileName, 'datetimemanager.loadfromfile');
+    end;
+    if Assigned(ColorTableInterface) then
+    begin
+      FileName := ColorTableInterface.FileName;
+      Root.DoAsString(FileName, 'colortableinterface.loadfromfile');
+    end;
+    if Assigned(Sky) then
+    begin
+      FileName := Sky.FileName;
+      Root.DoAsString(FileName, 'skydome.loadfromfile');
+    end;
+    if Assigned(Air) then
+    begin
+      FileName := Air.FileName;
+      Root.DoAsString(FileName, 'air.loadfromfile');
+    end;
+    if Assigned(CloudsBlock) then
+    begin
+      FileName := CloudsBlock.FileName;
+      Root.DoAsString(FileName, 'cloudsblock.loadfromfile');
+    end;
+    FileName := FlareFileName;
+    Root.DoAsString(FileName, 'lensflare.loadfromfile');
+    FileName := FMoonFileName;
+    Root.DoAsString(FileName, 'moon.loadfromfile');
+    if Assigned(LightSourceManager) then
+    begin
+      FileName := LightSourceManager.FileName;
+      Root.DoAsString(FileName, 'lightsourcemanager.loadfromfile');
+    end;
+    if Assigned(ParticleCubeManager) then
+    begin
+      FileName := ParticleCubeManager.FileName;
+      Root.DoAsString(FileName, 'ParticleCubeManager.loadfromfile');
+      FileName := ParticleCubeManager.MaterialLibraryFileName;
+      Root.DoAsString(FileName, 'ParticleCubeManager.MaterialLibraryInterface.loadfromfile');
+    end;
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
   end;
-  if Assigned(ColorTableInterface) then
-  begin
-    FileName := ColorTableInterface.FileName;
-    Root.DoAsString(FileName, 'colortableinterface.loadfromfile');
-  end;
-  if Assigned(Sky) then
-  begin
-    FileName := Sky.FileName;
-    Root.DoAsString(FileName, 'skydome.loadfromfile');
-  end;
-  if Assigned(Air) then
-  begin
-    FileName := Air.FileName;
-    Root.DoAsString(FileName, 'air.loadfromfile');
-  end;
-  if Assigned(CloudsBlock) then
-  begin
-    FileName := CloudsBlock.FileName;
-    Root.DoAsString(FileName, 'cloudsblock.loadfromfile');
-  end;
-  FileName := FlareFileName;
-  Root.DoAsString(FileName, 'lensflare.loadfromfile');
-  FileName := FMoonFileName;
-  Root.DoAsString(FileName, 'moon.loadfromfile');
-  if Assigned(LightSourceManager) then
-  begin
-    FileName := LightSourceManager.FileName;
-    Root.DoAsString(FileName, 'lightsourcemanager.loadfromfile');
-  end;
-  if Assigned(ParticleCubeManager) then
-  begin
-    FileName := ParticleCubeManager.FileName;
-    Root.DoAsString(FileName, 'ParticleCubeManager.loadfromfile');
-    FileName := ParticleCubeManager.MaterialLibraryFileName;
-    Root.DoAsString(FileName, 'ParticleCubeManager.MaterialLibraryInterface.loadfromfile');
-  end;
-  Parser.SaveToStream(Stream);
-  Parser.Free;
 end;
 
 procedure TXEnvironment.LoadFromBinFile(const FileName: AnsiString);
@@ -778,8 +792,9 @@ var
   Elements: TFlareElements;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  Root := Parser.GetSection(0);
+  try
+    Parser.LoadFromStream(Stream);
+    Root := Parser.GetSection(0);
   if Assigned(Root) then
   begin
     LensFlare.SetSize(Root.ReadAsInteger('size', 50));
@@ -866,7 +881,9 @@ begin
     TexturedFlare.OffsetY := Root.ReadAsSingle('OffsetY', 0);
     SetLensFlareTextured(Root.ReadAsBoolean('lensflaretextured', True));
   end;
-  Parser.Free;
+  finally
+    Parser.Free;
+  end;
 end;
 { @end $59EAD4 }
 
@@ -892,8 +909,8 @@ var
   UnusedNumber: Single;
   Flag: Boolean;
 begin
+  Parser := TOSWParserEx.Create;
   try
-    Parser := TOSWParserEx.Create;
     Root := Parser.AddSection(nil, '', '', '');
     IntValue := LensFlare.Size;
     Root.DoAsInteger(IntValue, 'size');
@@ -997,8 +1014,8 @@ begin
     Root.WriteAsSingle('OffsetX', TexturedFlare.OffsetX);
     Root.WriteAsSingle('OffsetY', TexturedFlare.OffsetY);
     Parser.SaveToStream(Stream);
-    Parser.Free;
   finally
+    Parser.Free;
   end;
 end;
 
@@ -1477,30 +1494,33 @@ var
   Flag: Boolean;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  Root := Parser.GetSection(0);
-  if Assigned(Root) then
-  begin
-    IntValue := 50;
-    Root.DoAsInteger(IntValue, 'size');
-    MoonFlare.SetSize(IntValue);
-    IntValue := 50;
-    Root.DoAsInteger(IntValue, 'numsecs');
-    MoonFlare.SetNumSecs(IntValue);
-    IntValue := 50;
-    Root.DoAsInteger(IntValue, 'seed');
-    MoonFlare.SetSeed(IntValue);
-    Flag := True;
-    Root.DoAsBoolean(Flag, 'autoztest');
-    MoonFlare.SetAutoZTest(Flag);
-    Flag := True;
-    Root.DoAsBoolean(Flag, 'visible');
-    MoonFlare.SetVisible(Flag);
-    MoonFlare.ImgGlow.LoadFromStruct(Root.GetChild('imgglow'));
-    MoonFlare.ImgRays.LoadFromStruct(Root.GetChild('imgrays'));
-    MoonFlare.ImgSecondaries.LoadFromStruct(Root.GetChild('imgsecondaries'));
+  try
+    Parser.LoadFromStream(Stream);
+    Root := Parser.GetSection(0);
+    if Assigned(Root) then
+    begin
+      IntValue := 50;
+      Root.DoAsInteger(IntValue, 'size');
+      MoonFlare.SetSize(IntValue);
+      IntValue := 50;
+      Root.DoAsInteger(IntValue, 'numsecs');
+      MoonFlare.SetNumSecs(IntValue);
+      IntValue := 50;
+      Root.DoAsInteger(IntValue, 'seed');
+      MoonFlare.SetSeed(IntValue);
+      Flag := True;
+      Root.DoAsBoolean(Flag, 'autoztest');
+      MoonFlare.SetAutoZTest(Flag);
+      Flag := True;
+      Root.DoAsBoolean(Flag, 'visible');
+      MoonFlare.SetVisible(Flag);
+      MoonFlare.ImgGlow.LoadFromStruct(Root.GetChild('imgglow'));
+      MoonFlare.ImgRays.LoadFromStruct(Root.GetChild('imgrays'));
+      MoonFlare.ImgSecondaries.LoadFromStruct(Root.GetChild('imgsecondaries'));
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $5A1470 }
 
@@ -1524,22 +1544,25 @@ var
   Flag: Boolean;
 begin
   Parser := TOSWParserEx.Create;
-  Root := Parser.AddSection(nil, '', '', '');
-  IntValue := MoonFlare.Size;
-  Root.DoAsInteger(IntValue, 'size');
-  IntValue := MoonFlare.NumSecs;
-  Root.DoAsInteger(IntValue, 'numsecs');
-  IntValue := MoonFlare.Seed;
-  Root.DoAsInteger(IntValue, 'seed');
-  Flag := MoonFlare.AutoZTest;
-  Root.DoAsBoolean(Flag, 'autoztest');
-  Flag := MoonFlare.Visible;
-  Root.DoAsBoolean(Flag, 'visible');
-  MoonFlare.ImgGlow.SaveToStruct(Root.AddChild('imgglow'));
-  MoonFlare.ImgRays.SaveToStruct(Root.AddChild('imgrays'));
-  MoonFlare.ImgSecondaries.SaveToStruct(Root.AddChild('imgsecondaries'));
-  Parser.SaveToStream(Stream);
-  Parser.Free;
+  try
+    Root := Parser.AddSection(nil, '', '', '');
+    IntValue := MoonFlare.Size;
+    Root.DoAsInteger(IntValue, 'size');
+    IntValue := MoonFlare.NumSecs;
+    Root.DoAsInteger(IntValue, 'numsecs');
+    IntValue := MoonFlare.Seed;
+    Root.DoAsInteger(IntValue, 'seed');
+    Flag := MoonFlare.AutoZTest;
+    Root.DoAsBoolean(Flag, 'autoztest');
+    Flag := MoonFlare.Visible;
+    Root.DoAsBoolean(Flag, 'visible');
+    MoonFlare.ImgGlow.SaveToStruct(Root.AddChild('imgglow'));
+    MoonFlare.ImgRays.SaveToStruct(Root.AddChild('imgrays'));
+    MoonFlare.ImgSecondaries.SaveToStruct(Root.AddChild('imgsecondaries'));
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
+  end;
 end;
 
 procedure TXEnvironment.MoonLoadFromBinFile(const FileName: AnsiString);
@@ -1634,12 +1657,20 @@ function TXEnvironment.LensFlareCoords(StartHour, StartMinute, StartSecond,
       Phase := Pi;
     end;
     if CurrentSeconds > StartSeconds then
-      T := (CurrentSeconds - StartSeconds) / (EndSeconds - StartSeconds)
+    begin
+      if EndSeconds - StartSeconds > 0.000001 then
+        T := (CurrentSeconds - StartSeconds) / (EndSeconds - StartSeconds)
+      else
+        T := 0.5;
+    end
     else
     begin
       EndSeconds := EndSeconds - StartSeconds;
       CurrentSeconds := 86400 - (StartSeconds - CurrentSeconds);
-      T := (CurrentSeconds - EndSeconds) / (86400 - EndSeconds) + 1 - 1 / 24;
+      if 86400 - EndSeconds > 0.000001 then
+        T := (CurrentSeconds - EndSeconds) / (86400 - EndSeconds) + 1 - 1 / 24
+      else
+        T := 0.5;
     end;
     T := OSWGeometry.Lerp(0, Pi, T);
     Result[0] := Cos(T + Phase);
@@ -1649,10 +1680,12 @@ function TXEnvironment.LensFlareCoords(StartHour, StartMinute, StartSecond,
   end;
 
 begin
+  Result := VectorMake(0, 1, 0, 1);
   if Assigned(DateTimeManager) then
   begin
     Result := GetCoords(DateTimeManager.GetHour, DateTimeManager.GetMinute, DateTimeManager.GetSecond);
-    if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+    if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+       (FLightPatterns.GetBlendToPattern <> nil) then
       Result := VectorLerp(Result, GetCoords(FLightPatterns.GetBlendToPattern.Hour,
         FLightPatterns.GetBlendToPattern.Minute, FLightPatterns.GetBlendToPattern.Second), FLightPatterns.BlendFactor);
   end;
@@ -1679,12 +1712,20 @@ function TXEnvironment.LensFlareCoordsEx(StartHour, StartMinute, StartSecond,
       Phase := Pi;
     end;
     if CurrentSeconds > StartSeconds then
-      T := (CurrentSeconds - StartSeconds) / (EndSeconds - StartSeconds)
+    begin
+      if EndSeconds - StartSeconds > 0.000001 then
+        T := (CurrentSeconds - StartSeconds) / (EndSeconds - StartSeconds)
+      else
+        T := 0.5;
+    end
     else
     begin
       EndSeconds := EndSeconds - StartSeconds;
       CurrentSeconds := 86400 - (StartSeconds - CurrentSeconds);
-      T := (CurrentSeconds - EndSeconds) / (86400 - EndSeconds) + 1 - 1 / 24;
+      if 86400 - EndSeconds > 0.000001 then
+        T := (CurrentSeconds - EndSeconds) / (86400 - EndSeconds) + 1 - 1 / 24
+      else
+        T := 0.5;
     end;
     T := OSWGeometry.Lerp(0, Pi, T);
     Result[0] := Cos(T + Phase) * Cos(DegToRad(Angle));
@@ -1694,10 +1735,12 @@ function TXEnvironment.LensFlareCoordsEx(StartHour, StartMinute, StartSecond,
   end;
 
 begin
+  Result := VectorMake(0, 1, 0, 1);
   if Assigned(DateTimeManager) then
   begin
     Result := GetCoords(DateTimeManager.GetHour, DateTimeManager.GetMinute, DateTimeManager.GetSecond);
-    if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+    if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+       (FLightPatterns.GetBlendToPattern <> nil) then
       Result := VectorLerp(Result, GetCoords(FLightPatterns.GetBlendToPattern.Hour,
         FLightPatterns.GetBlendToPattern.Minute, FLightPatterns.GetBlendToPattern.Second), FLightPatterns.BlendFactor);
   end;
@@ -1706,7 +1749,8 @@ end;
 
 function TXEnvironment.DateTimeBlendedYear: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetYear,
       FLightPatterns.GetBlendToPattern.Year, FLightPatterns.BlendFactor))
   else
@@ -1715,7 +1759,8 @@ end;
 
 function TXEnvironment.DateTimeBlendedMonth: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetMonth,
       FLightPatterns.GetBlendToPattern.Month, FLightPatterns.BlendFactor))
   else
@@ -1724,7 +1769,8 @@ end;
 
 function TXEnvironment.DateTimeBlendedDay: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetDay,
       FLightPatterns.GetBlendToPattern.Day, FLightPatterns.BlendFactor))
   else
@@ -1734,7 +1780,8 @@ end;
 { @routine $5A1A1C TXEnvironment_DateTimeBlendedHour }
 function TXEnvironment.DateTimeBlendedHour: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetHour,
       FLightPatterns.GetBlendToPattern.Hour, FLightPatterns.BlendFactor))
   else
@@ -1744,7 +1791,8 @@ end;
 
 function TXEnvironment.DateTimeBlendedMinute: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetMinute,
       FLightPatterns.GetBlendToPattern.Minute, FLightPatterns.BlendFactor))
   else
@@ -1753,7 +1801,8 @@ end;
 
 function TXEnvironment.DateTimeBlendedSecond: Word;
 begin
-  if Assigned(FLightPatterns) and FLightPatterns.IsBlended then
+  if Assigned(FLightPatterns) and FLightPatterns.IsBlended and
+     (FLightPatterns.GetBlendToPattern <> nil) then
     Result := OSWGeometry.Round(OSWGeometry.Lerp(DateTimeManager.GetSecond,
       FLightPatterns.GetBlendToPattern.Second, FLightPatterns.BlendFactor))
   else

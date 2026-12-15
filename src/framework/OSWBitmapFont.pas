@@ -237,6 +237,35 @@ var
   RestoreTagName: AnsiString; // @addr $903028
   ColorStack: TVectorList; // @addr $90302C
 
+{ Fast zero-allocation matcher for FormatTagPattern = '%([\w]*?)\((.*?)\)%'
+  (with Sorokin TRegExpr default ModifierS = True, where '.' matches newlines). }
+function MatchFormatTagAt(const Text: AnsiString; StartPos: Integer;
+  out MatchLen: Integer; out TagName, TagArg: AnsiString): Boolean;
+var
+  Len, P, Q: Integer;
+begin
+  Result := False;
+  Len := Length(Text);
+  if (StartPos < 1) or (StartPos > Len) or (Text[StartPos] <> '%') then Exit;
+  P := StartPos + 1;
+  while (P <= Len) and (Text[P] in ['0'..'9', 'A'..'Z', 'a'..'z', '_']) do
+    Inc(P);
+  if (P > Len) or (Text[P] <> '(') then Exit;
+  Q := P + 1;
+  while Q < Len do
+  begin
+    if (Text[Q] = ')') and (Text[Q + 1] = '%') then
+    begin
+      TagName := Copy(Text, StartPos + 1, P - StartPos - 1);
+      TagArg := Copy(Text, P + 1, Q - P - 1);
+      MatchLen := (Q + 2) - StartPos;
+      Result := True;
+      Exit;
+    end;
+    Inc(Q);
+  end;
+end;
+
 { @routine $53B2C0 GetFormatSyntaxTagStyle }
 function GetFormatSyntaxTagStyle: AnsiString;
 begin
@@ -394,28 +423,23 @@ end;
 { @routine $53B478 FormatPosToTextPos }
 function FormatPosToTextPos(const Text: AnsiString; Last: Integer): Integer;
 var
-  Expr: TRegExpr;
-  I: Integer;
-  C: Char;
+  I, Len, MatchLen: Integer;
+  TagName, TagArg: AnsiString;
 begin
   Result := 0;
-  Expr := TRegExpr.Create;
-  Expr.Expression := FormatTagPattern;
-  Expr.InputString := Text;
+  Len := Length(Text);
+  if Last > Len then Last := Len;
   I := 1;
-  if Text <> '' then
-    while I <= Last do
+  while I <= Last do
+  begin
+    if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
     begin
-      C := Text[I];
-      if (C = '%') and Expr.ExecPos(I) and (I = Expr.MatchPos[0]) then
-      begin
-        I := I + Expr.MatchLen[0];
-        C := Text[I];
-      end;
-      Inc(I);
-      Inc(Result);
+      Inc(I, MatchLen);
+      Continue;
     end;
-  Expr.Free;
+    Inc(I);
+    Inc(Result);
+  end;
 end;
 { @end $53B478 }
 
@@ -574,8 +598,8 @@ end;
 { @routine $53BBA4 StripAndCountFormatTags }
 function FormatTagCount(const Text: AnsiString; var ColorCount, StyleCount, LinkCount: Integer; var Plain: AnsiString): Integer; // @identity StripAndCountFormatTags
 var
-  Expr: TRegExpr;
-  Start: Integer;
+  I, Len, Start, MatchLen: Integer;
+  TagName, TagArg: AnsiString;
 begin
   Start := 1;
   Plain := '';
@@ -583,22 +607,29 @@ begin
   StyleCount := 0;
   LinkCount := 0;
   Result := 0;
-  Expr := TRegExpr.Create;
-  Expr.Expression := FormatTagPattern;
-  if Expr.Exec(Text) then
-    repeat
-      Plain := Plain + Copy(Text, Start, Expr.MatchPos[0] - Start);
-      if SameText(ColorTagName, Expr.Match[1]) then
-        ColorCount := ColorCount + 1
-      else if SameText(StyleTagName, Expr.Match[1]) then
-        StyleCount := StyleCount + 1
-      else if SameText(HrefTagName, Expr.Match[1]) then
-        LinkCount := LinkCount + 1;
-      Result := Result + 1;
-      Start := Expr.MatchPos[0] + Expr.MatchLen[0];
-    until not Expr.ExecNext;
-  Plain := Plain + Copy(Text, Start, MaxInt);
-  Expr.Free;
+  Len := Length(Text);
+  I := 1;
+  while I <= Len do
+  begin
+    if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if I > Start then
+        Plain := Plain + Copy(Text, Start, I - Start);
+      if SameText(ColorTagName, TagName) then
+        Inc(ColorCount)
+      else if SameText(StyleTagName, TagName) then
+        Inc(StyleCount)
+      else if SameText(HrefTagName, TagName) then
+        Inc(LinkCount);
+      Inc(Result);
+      Inc(I, MatchLen);
+      Start := I;
+    end
+    else
+      Inc(I);
+  end;
+  if Start <= Len then
+    Plain := Plain + Copy(Text, Start, Len - Start + 1);
 end;
 { @end $53BBA4 }
 
@@ -620,22 +651,44 @@ end;
 function FormatGetJustTextWithoutTags(const Text: AnsiString; Name: AnsiString): AnsiString;
 var
   Expr: TRegExpr;
-  Start: Integer;
+  Start, I, Len, MatchLen: Integer;
+  TagName, TagArg: AnsiString;
 begin
   Result := '';
-  Expr := TRegExpr.Create;
   if Name = '' then
-    Expr.Expression := FormatTagPattern
-  else
+  begin
+    Len := Length(Text);
+    Start := 1;
+    I := 1;
+    while I <= Len do
+    begin
+      if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+      begin
+        if I > Start then
+          Result := Result + Copy(Text, Start, I - Start);
+        Inc(I, MatchLen);
+        Start := I;
+      end
+      else
+        Inc(I);
+    end;
+    if Start <= Len then
+      Result := Result + Copy(Text, Start, Len - Start + 1);
+    Exit;
+  end;
+  Expr := TRegExpr.Create;
+  try
     Expr.Expression := '%' + Name + '\((.*?)\)%';
-  Start := 1;
-  if Expr.Exec(Text) then
-    repeat
-      Result := Result + Copy(Text, Start, Expr.MatchPos[0] - Start);
-      Start := Expr.MatchPos[0] + Expr.MatchLen[0];
-    until not Expr.ExecNext;
-  Result := Result + Copy(Text, Start, MaxInt);
-  Expr.Free;
+    Start := 1;
+    if Expr.Exec(Text) then
+      repeat
+        Result := Result + Copy(Text, Start, Expr.MatchPos[0] - Start);
+        Start := Expr.MatchPos[0] + Expr.MatchLen[0];
+      until not Expr.ExecNext;
+    Result := Result + Copy(Text, Start, MaxInt);
+  finally
+    Expr.Free;
+  end;
 end;
 { @end $53BD6C }
 
@@ -661,106 +714,90 @@ end;
 
 procedure FormatSetupColorList(const Text: AnsiString; Colors: TVectorList; const Default, Attention, Info, ExtraInfo, Warning: TVector);
 var
-  Segment: AnsiString;
   Color: TVector;
-  I, SegmentLength, Start: Integer;
-  Expr: TRegExpr;
+  I, Len, MatchLen: Integer;
+  TagName, TagArg: AnsiString;
 begin
-  Expr := TRegExpr.Create;
-  Expr.Expression := FormatTagPattern;
-  Start := 1;
   Color := Default;
   Colors.Clear;
-  if Expr.Exec(Text) then
-    repeat
-      Segment := Copy(Text, Start, Expr.MatchPos[0] - Start);
-      SegmentLength := Length(Segment);
-      for I := 1 to SegmentLength do
-        Colors.Add(Color);
-      if SameText(ColorTagName, Expr.Match[1]) then
-        Color := FormatHexToColor(Expr.Match[2], Default, Attention, Info, ExtraInfo, Warning, Color);
-      Start := Expr.MatchPos[0] + Expr.MatchLen[0];
-    until not Expr.ExecNext;
-  Segment := Copy(Text, Start, MaxInt);
-  SegmentLength := Length(Segment);
-  for I := 1 to SegmentLength do
-    Colors.Add(Color);
-  Expr.Free;
+  Len := Length(Text);
+  I := 1;
+  while I <= Len do
+  begin
+    if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if SameText(ColorTagName, TagName) then
+        Color := FormatHexToColor(TagArg, Default, Attention, Info, ExtraInfo, Warning, Color);
+      Inc(I, MatchLen);
+    end
+    else
+    begin
+      Colors.Add(Color);
+      Inc(I);
+    end;
+  end;
 end;
 
 procedure FormatSetupFontList(const Text: AnsiString; Font: TOSWCustomBitmapFont; Fonts: TIntegerList);
 var
-  Segment: AnsiString;
-  I, SegmentLength, Start: Integer;
-  Expr: TRegExpr;
-  StyleIndex: Integer;
+  I, Len, MatchLen, StyleIndex: Integer;
+  TagName, TagArg: AnsiString;
 begin
-  Start := 1;
   StyleIndex := -1;
   Fonts.Clear;
-  Expr := TRegExpr.Create;
-  Expr.Expression := FormatTagPattern;
-  if Expr.Exec(Text) then
-    repeat
-      Segment := Copy(Text, Start, Expr.MatchPos[0] - Start);
-      SegmentLength := Length(Segment);
-      for I := 1 to SegmentLength do
-        Fonts.Add(StyleIndex);
-      if SameText(StyleTagName, Expr.Match[1]) then
-        StyleIndex := Font.GetFamilyIndexByStyle(Expr.Match[2]);
-      Start := Expr.MatchPos[0] + Expr.MatchLen[0];
-    until not Expr.ExecNext;
-  Segment := Copy(Text, Start, MaxInt);
-  SegmentLength := Length(Segment);
-  for I := 1 to SegmentLength do
-    Fonts.Add(StyleIndex);
-  Expr.Free;
+  Len := Length(Text);
+  I := 1;
+  while I <= Len do
+  begin
+    if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if SameText(StyleTagName, TagName) then
+        StyleIndex := Font.GetFamilyIndexByStyle(TagArg);
+      Inc(I, MatchLen);
+    end
+    else
+    begin
+      Fonts.Add(StyleIndex);
+      Inc(I);
+    end;
+  end;
 end;
 
 procedure FormatSetupDataList(const Text: AnsiString; Font: TOSWCustomBitmapFont; Fonts: TIntegerList; Colors: TVectorList; const Default, Attention, Info, ExtraInfo, Warning: TVector);
 var
-  Segment: AnsiString;
   Color: TVector;
-  I, SegmentLength, Start: Integer;
-  Expr: TRegExpr;
-  StyleIndex: Integer;
+  I, Len, MatchLen, StyleIndex: Integer;
+  TagName, TagArg: AnsiString;
 begin
-  Start := 1;
   StyleIndex := -1;
   Fonts.Clear;
   Color := Default;
   Colors.Clear;
-  Expr := TRegExpr.Create;
-  Expr.Expression := FormatTagPattern;
-  if Expr.Exec(Text) then
-    repeat
-      Segment := Copy(Text, Start, Expr.MatchPos[0] - Start);
-      SegmentLength := Length(Segment);
-      for I := 1 to SegmentLength do
-      begin
-        Fonts.Add(StyleIndex);
-        Colors.Add(Color);
-      end;
-      if SameText(StyleTagName, Expr.Match[1]) then
-        StyleIndex := Font.GetFamilyIndexByStyle(Expr.Match[2]);
-      if SameText(ColorTagName, Expr.Match[1]) then
-        Color := FormatHexToColor(Expr.Match[2], Default, Attention, Info, ExtraInfo, Warning, Color);
-      Start := Expr.MatchPos[0] + Expr.MatchLen[0];
-    until not Expr.ExecNext;
-  Segment := Copy(Text, Start, MaxInt);
-  SegmentLength := Length(Segment);
-  for I := 1 to SegmentLength do
+  Len := Length(Text);
+  I := 1;
+  while I <= Len do
   begin
-    Fonts.Add(StyleIndex);
-    Colors.Add(Color);
+    if (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if SameText(StyleTagName, TagName) then
+        StyleIndex := Font.GetFamilyIndexByStyle(TagArg);
+      if SameText(ColorTagName, TagName) then
+        Color := FormatHexToColor(TagArg, Default, Attention, Info, ExtraInfo, Warning, Color);
+      Inc(I, MatchLen);
+    end
+    else
+    begin
+      Fonts.Add(StyleIndex);
+      Colors.Add(Color);
+      Inc(I);
+    end;
   end;
-  Expr.Free;
 end;
 
 { @routine $53C0B0 FormatIgnoreColor }
 function FormatIgnoreColor(const Current: TVector): TVector;
 begin
-  ColorStack.Push(Current);
+  if ColorStack <> nil then ColorStack.Push(Current);
   Result := VectorMake(1, 1, 1, Current[3]);
 end;
 { @end $53C0B0 }
@@ -768,7 +805,7 @@ end;
 { @routine $53C0E0 FormatRestoreColor }
 function FormatRestoreColor(const Current: TVector): TVector;
 begin
-  if ColorStack.Count > 0 then
+  if (ColorStack <> nil) and (ColorStack.Count > 0) then
     Result := ColorStack.Pop
   else
     Result := Current;
@@ -870,7 +907,7 @@ end;
 { @routine $53C318 TOSWCustomBitmapFont_GetCharOffsetX }
 function TOSWCustomBitmapFont.GetCharOffsetX(Index: Integer): Integer;
 begin
-  if Index < FCharCount then
+  if (Index >= 0) and (Index < FCharCount) then
     Result := FCharacters[Index].OffsX
   else
     Result := 0;
@@ -888,7 +925,7 @@ end;
 { @routine $53C340 TOSWCustomBitmapFont_GetCharWidth }
 function TOSWCustomBitmapFont.GetCharWidth(Index: Integer): Integer;
 begin
-  if Index < FCharCount then
+  if (Index >= 0) and (Index < FCharCount) then
     Result := FCharacters[Index].Width
   else
     Result := 0;
@@ -906,32 +943,25 @@ end;
 { @routine $53C368 TOSWCustomBitmapFont_CalcStringWidth }
 function TOSWCustomBitmapFont.CalcStringWidth(const Text: AnsiString; Formatted: Boolean): Integer;
 var
-  Expr: TRegExpr;
-  I, Last: Integer;
+  I, Last, MatchLen: Integer;
   C: Char;
   Font: TOSWCustomBitmapFont;
+  TagName, TagArg: AnsiString;
 begin
-  if Formatted then
-  begin
-    Expr := TRegExpr.Create;
-    Expr.Expression := FormatTagPattern;
-    Expr.InputString := Text;
-  end;
   I := 1;
   Result := 0;
   Font := Self;
   Last := Length(Text);
   while I <= Last do
   begin
-    if Formatted and (Text[I] = '%') and Expr.ExecPos(I) then
-      if I = Expr.MatchPos[0] then
-      begin
-        if SameText(StyleTagName, Expr.Match[1]) then
-          Font := GetFamilyFontByStyle(Expr.Match[2]);
-        I := Expr.MatchPos[0] + Expr.MatchLen[0];
-        Continue;
-      end;
     C := Text[I];
+    if Formatted and (C = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if SameText(StyleTagName, TagName) then
+        Font := GetFamilyFontByStyle(TagArg);
+      Inc(I, MatchLen);
+      Continue;
+    end;
     case C of
       #0..#31:
         begin
@@ -944,31 +974,24 @@ begin
           Inc(I);
         end;
     else
-      if Font.GetCharWidth(Ord(Text[I])) > 0 then
-        Result := Result + Font.GetCharWidth(Ord(Text[I])) + Font.FHSpace;
+      if Font.GetCharWidth(Ord(C)) > 0 then
+        Result := Result + Font.GetCharWidth(Ord(C)) + Font.FHSpace;
       Inc(I);
     end;
   end;
-  if Formatted then Expr.Free;
 end;
 { @end $53C368 }
 
 { @routine $53C558 TOSWCustomBitmapFont_CalcStringRect }
 procedure TOSWCustomBitmapFont.CalcStringRect(const Text: AnsiString; var Width, Height: Integer; Formatted: Boolean);
 var
-  I, Last, W, MaxWidth: Integer;
-  Expr: TRegExpr;
+  I, Last, W, MaxWidth, MatchLen: Integer;
   Font: TOSWCustomBitmapFont;
+  TagName, TagArg: AnsiString;
 begin
   Width := 0;
   Height := 0;
   if Text = '' then Exit;
-  if Formatted then
-  begin
-    Expr := TRegExpr.Create;
-    Expr.Expression := FormatTagPattern;
-    Expr.InputString := Text;
-  end;
   I := 1;
   MaxWidth := 0;
   Font := Self;
@@ -976,11 +999,11 @@ begin
   Height := Font.FFontHeight;
   while I <= Last do
   begin
-    if Formatted and (Text[I] = '%') and Expr.ExecPos(I) and (I = Expr.MatchPos[0]) then
+    if Formatted and (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
     begin
-      if SameText(StyleTagName, Expr.Match[1]) then
-        Font := GetFamilyFontByStyle(Expr.Match[2]);
-      I := Expr.MatchPos[0] + Expr.MatchLen[0];
+      if SameText(StyleTagName, TagName) then
+        Font := GetFamilyFontByStyle(TagArg);
+      Inc(I, MatchLen);
     end
     else
     begin
@@ -1003,11 +1026,10 @@ begin
       else
         W := Font.GetCharWidth(Ord(Text[I]));
       if W > 0 then Width := Width + W + Font.FHSpace;
-      I := I + 1;
+      Inc(I);
     end;
   end;
   if Width < MaxWidth then Width := MaxWidth;
-  if Formatted then Expr.Free;
 end;
 { @end $53C558 }
 
@@ -1016,6 +1038,11 @@ function TOSWCustomBitmapFont.AlignmentAdjustement(const Text: AnsiString; Posit
 var
   N, Last: Integer;
 begin
+  if Alignment = taLeftJustify then
+  begin
+    Result := 0;
+    Exit;
+  end;
   N := 0;
   Last := Length(Text);
   while (Position <= Last) and (Text[Position] <> #13) do
@@ -1024,7 +1051,6 @@ begin
     Inc(N);
   end;
   case Alignment of
-    taLeftJustify: Result := 0;
     taRightJustify: Result := CalcStringWidth(Copy(Text, Position - N, N), Formatted);
   else
     Result := OSWGeometry.Round(CalcStringWidth(Copy(Text, Position - N, N), Formatted) * 0.5);
@@ -1037,11 +1063,15 @@ function TOSWCustomBitmapFont.LayoutAdjustement(const Text: AnsiString; Layout: 
 var
   I, N: Integer;
 begin
+  if Layout = tlTop then
+  begin
+    Result := 0;
+    Exit;
+  end;
   N := 1;
   for I := 1 to Length(Text) do
     if Text[I] = #13 then Inc(N);
   case Layout of
-    tlTop: Result := 0;
     tlBottom: Result := N * (FFontHeight + FVSpace) - FVSpace;
   else
     Result := OSWGeometry.Round((N * (FFontHeight + FVSpace) - FVSpace) * 0.5);
@@ -1052,9 +1082,9 @@ end;
 { @routine $53C8E0 TOSWCustomBitmapFont_CalcStringCoord }
 procedure TOSWCustomBitmapFont.CalcStringCoord(const Text: AnsiString; Position: Integer; var X, Y, StyleIndex: Integer; var Color: TVector; Formatted: Boolean; const Default, Attention, Info, ExtraInfo, Warning: TVector; Alignment: TAlignment; Layout: TOSWTextLayout);
 var
-  Expr: TRegExpr;
-  I, Last, W: Integer;
+  I, Last, W, MatchLen: Integer;
   Font: TOSWCustomBitmapFont;
+  TagName, TagArg: AnsiString;
 begin
   Font := Self;
   StyleIndex := -1;
@@ -1062,26 +1092,19 @@ begin
   X := AlignmentAdjustement(Text, 1, Alignment, Formatted);
   Y := LayoutAdjustement(Text, Layout, Formatted);
   if Text = '' then Exit;
-  if Formatted then
-  begin
-    Expr := TRegExpr.Create;
-    Expr.Expression := FormatTagPattern;
-    Expr.InputString := Text;
-  end;
   I := 1;
   if Length(Text) >= Position then Last := Position else Last := Length(Text);
   while I <= Last do
   begin
-    if Formatted and (Text[I] = '%') and Expr.ExecPos(I) then
-      if I = Expr.MatchPos[0] then
-      begin
-        if SameText(StyleTagName, Expr.Match[1]) then
-          GetFamilyIndexAndFontByStyle(Expr.Match[2], StyleIndex, Font);
-        if SameText(ColorTagName, Expr.Match[1]) then
-          Color := FormatHexToColor(Expr.Match[2], Default, Attention, Info, ExtraInfo, Warning, Color);
-        I := Expr.MatchPos[0] + Expr.MatchLen[0];
-        Continue;
-      end;
+    if Formatted and (Text[I] = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
+    begin
+      if SameText(StyleTagName, TagName) then
+        GetFamilyIndexAndFontByStyle(TagArg, StyleIndex, Font);
+      if SameText(ColorTagName, TagName) then
+        Color := FormatHexToColor(TagArg, Default, Attention, Info, ExtraInfo, Warning, Color);
+      Inc(I, MatchLen);
+      Continue;
+    end;
     if Text[I] = #13 then
     begin
       X := Font.AlignmentAdjustement(Text, I + 1, Alignment, Formatted);
@@ -1100,21 +1123,19 @@ begin
     else
       W := Font.GetCharWidth(Ord(Text[I]));
     if W > 0 then X := X + W + Font.FHSpace;
-    I := I + 1;
+    Inc(I);
   end;
-  if Formatted then Expr.Free;
 end;
 { @end $53C8E0 }
 
 { @routine $53CBAC TOSWCustomBitmapFont_WrapString }
 function TOSWCustomBitmapFont.WrapString(const Text: AnsiString; Width: Integer; Formatted: Boolean): AnsiString;
 var
-  Expr: TRegExpr;
   Font: TOSWCustomBitmapFont;
-  I, LineStart, LineLength, BreakLength, BreakPosition: Integer;
+  I, LineStart, LineLength, BreakLength, BreakPosition, MatchLen: Integer;
   HardBreak: Boolean;
   LineWidth, W: Integer;
-  BreakString: AnsiString;
+  BreakString, TagName, TagArg: AnsiString;
   C: Char;
   CharBytes: Integer;
   BreakChars: TSysCharSet;
@@ -1127,12 +1148,6 @@ var
   end;
 {$ENDIF}
 begin
-  if Formatted then
-  begin
-    Expr := TRegExpr.Create;
-    Expr.Expression := FormatTagPattern;
-    Expr.InputString := Text;
-  end;
   Font := Self;
   Result := '';
   BreakString := #13#10;
@@ -1148,11 +1163,11 @@ begin
   while I <= LineLength do
   begin
     C := Text[I];
-    if Formatted and (C = '%') and Expr.ExecPos(I) and (I = Expr.MatchPos[0]) then
+    if Formatted and (C = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
     begin
-      I := Expr.MatchPos[0] + Expr.MatchLen[0];
-      if SameText(StyleTagName, Expr.Match[1]) then
-        Font := GetFamilyFontByStyle(Expr.Match[2]);
+      Inc(I, MatchLen);
+      if SameText(StyleTagName, TagName) then
+        Font := GetFamilyFontByStyle(TagArg);
       Continue;
     end;
     if C = #9 then
@@ -1167,7 +1182,11 @@ begin
     else
       W := Font.GetCharWidth(Ord(C));
     if W > 0 then LineWidth := LineWidth + W + Font.FHSpace;
+    {$IFDEF FPC}
+    if SysLocale.MBCS and (C in LeadBytes) then
+    {$ELSE}
     if C in LeadBytes then
+    {$ENDIF}
     begin
       {$IFDEF FPC}
       CharBytes := 1;
@@ -1205,7 +1224,6 @@ begin
     end;
   end;
   Result := Result + Copy(Text, LineStart, MaxInt);
-  if Formatted then Expr.Free;
 end;
 { @end $53CBAC }
 
@@ -1403,6 +1421,11 @@ procedure TOSWCustomBitmapFont.RenderString(var RCI: TRenderContextInfo; const T
   var
     N: Integer;
   begin
+    if Alignment = taLeftJustify then
+    begin
+      Result := 0;
+      Exit;
+    end;
     N := 0;
     while (P <= Length(Text)) and (Text[P] <> #13) do
     begin
@@ -1410,7 +1433,6 @@ procedure TOSWCustomBitmapFont.RenderString(var RCI: TRenderContextInfo; const T
       Inc(N);
     end;
     case Alignment of
-      taLeftJustify: Result := 0;
       taRightJustify: Result := -Font.CalcStringWidth(Copy(Text, P - N, N), Formatted);
     else
       Result := OSWGeometry.Round(-Font.CalcStringWidth(Copy(Text, P - N, N), Formatted) * 0.5);
@@ -1422,11 +1444,15 @@ procedure TOSWCustomBitmapFont.RenderString(var RCI: TRenderContextInfo; const T
   var
     I, N: Integer;
   begin
+    if Layout = tlTop then
+    begin
+      Result := 0;
+      Exit;
+    end;
     N := 1;
     for I := 1 to Length(Text) do
       if Text[I] = #13 then Inc(N);
     case Layout of
-      tlTop: Result := 0;
       tlBottom: Result := N * (Font.FFontHeight + Font.FVSpace) - Font.FVSpace;
     else
       Result := OSWGeometry.Round((N * (Font.FFontHeight + Font.FVSpace) - Font.FVSpace) * 0.5);
@@ -1434,7 +1460,7 @@ procedure TOSWCustomBitmapFont.RenderString(var RCI: TRenderContextInfo; const T
   end;
 
 var
-  I, Last: Integer;
+  I, Last, MatchLen: Integer;
   TopLeft, BottomRight: TTexPoint;
   Pen, UpperLeft, LowerRight: TVector;
   DeltaV, SpaceWidth: Single;
@@ -1442,7 +1468,8 @@ var
   Font, NewFont: TOSWCustomBitmapFont;
   Color: TVector;
   Glyph: POSWCharInfo;
-  Expr: TRegExpr;
+  TagName, TagArg: AnsiString;
+  ColorDirty: Boolean;
 begin
   if Text = '' then Exit;
   Font := Self;
@@ -1454,26 +1481,22 @@ begin
     MakePoint(Pen, AlignmentAdjustement(1, Font), LayoutAdjustement(Font), 0);
   DeltaV := -(Font.FFontHeight + Font.FVSpace);
   SpaceWidth := Font.GetCharWidth(32);
-  if Formatted then
-  begin
+  if Formatted and (ColorStack <> nil) then
     ColorStack.Clear;
-    Expr := TRegExpr.Create;
-    Expr.Expression := FormatTagPattern;
-    Expr.InputString := Text;
-  end;
   Font.FMaterial.Apply(RCI);
-  if not Formatted then glColor4fv(@Color);
+  glColor4fv(@Color);
+  ColorDirty := False;
   glBegin(7);
   I := 1;
   Last := Length(Text);
   while I <= Last do
   begin
     C := Text[I];
-    if Formatted and (Text[I] = '%') and Expr.ExecPos(I) and (I = Expr.MatchPos[0]) then
+    if Formatted and (C = '%') and MatchFormatTagAt(Text, I, MatchLen, TagName, TagArg) then
     begin
-      if SameText(StyleTagName, Expr.Match[1]) then
+      if SameText(StyleTagName, TagName) then
       begin
-        NewFont := GetFamilyFontByStyle(Expr.Match[2]);
+        NewFont := GetFamilyFontByStyle(TagArg);
         if Font <> NewFont then
         begin
           glEnd;
@@ -1482,15 +1505,18 @@ begin
           DeltaV := -(Font.FFontHeight + Font.FVSpace);
           SpaceWidth := Font.GetCharWidth(32);
           Font.FMaterial.Apply(RCI);
+          glColor4fv(@Color);
+          ColorDirty := False;
           glBegin(7);
         end;
       end
-      else if SameText(ColorTagName, Expr.Match[1]) then
+      else if SameText(ColorTagName, TagName) then
       begin
-        Color := FormatHexToColor(Expr.Match[2], BaseColor, Attention, Info, ExtraInfo, Warning, Color);
+        Color := FormatHexToColor(TagArg, BaseColor, Attention, Info, ExtraInfo, Warning, Color);
         Color[3] := BaseColor[3];
+        ColorDirty := True;
       end;
-      I := Expr.MatchPos[0] + Expr.MatchLen[0];
+      Inc(I, MatchLen);
     end
     else
     begin
@@ -1511,7 +1537,11 @@ begin
             if Assigned(OnGlyph) then OnGlyph(Self, I, Glyph, Pen);
           end;
       else
-        if not Assigned(Glyph) then Continue;
+        if not Assigned(Glyph) then
+        begin
+          Inc(I);
+          Continue;
+        end;
         UpperLeft := Pen;
         UpperLeft[0] := UpperLeft[0] - Glyph.OffsX;
         UpperLeft[1] := UpperLeft[1] - Glyph.OffsY;
@@ -1519,19 +1549,20 @@ begin
         LowerRight[0] := LowerRight[0] + Glyph.PixelW;
         LowerRight[1] := LowerRight[1] - Glyph.PixelH;
         Font.GetCharTexCoords(C, TopLeft, BottomRight);
-        if Formatted then glColor4fv(@Color);
+        if Formatted and (ColorDirty or Assigned(OnGlyph)) then
+        begin
+          glColor4fv(@Color);
+          ColorDirty := False;
+        end;
         glTexCoord2fv(@TopLeft);
         glVertex4fv(@UpperLeft);
-        if Formatted then glColor4fv(@Color);
         glTexCoord2f(TopLeft.S, BottomRight.T);
         glVertex2f(UpperLeft[0], LowerRight[1]);
-        if Formatted then glColor4fv(@Color);
         glTexCoord2fv(@BottomRight);
         glVertex4fv(@LowerRight);
-        if Formatted then glColor4fv(@Color);
         glTexCoord2f(BottomRight.S, TopLeft.T);
         glVertex2f(LowerRight[0], UpperLeft[1]);
-        if Glyph.Width > 0 then Pen[0] := Pen[0] + Glyph.Width + FHSpace;
+        if Glyph.Width > 0 then Pen[0] := Pen[0] + Glyph.Width + Font.FHSpace;
         if Assigned(OnGlyph) then OnGlyph(Self, I, Glyph, Pen);
       end;
       Inc(I);
@@ -1539,7 +1570,6 @@ begin
   end;
   glEnd;
   Font.FMaterial.UnApply(RCI);
-  if Formatted then Expr.Free;
 end;
 { @end $53D3B8 }
 

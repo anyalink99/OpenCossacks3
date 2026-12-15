@@ -105,6 +105,10 @@ begin
     FileIO.LoadPackegesFromRoot(ExtractFilePath(Application.ExeName), False);
     Application.Initialize;
     {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    Application.MainFormOnTaskBar := True;
+    Application.TaskBarBehavior := tbSingleButton;
+    {$ENDIF}
     InstallLCLFormCompat;
     {$ENDIF}
     gAppExeName := Application.ExeName;

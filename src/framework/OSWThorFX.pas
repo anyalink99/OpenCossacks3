@@ -146,7 +146,7 @@ function GetThorFX(SceneObject: TOSWBaseSceneObject; const Name: AnsiString): TO
 
 implementation
 
-uses XGameObject, XParticleFX, XProject, OSWOpenGL, OSWXOpenGL, OSWVectorLists;
+uses XGameObject, XParticleFX, XProject, OSWOpenGL, OSWXOpenGL, OSWVectorLists{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 
 
@@ -443,7 +443,11 @@ end;
 procedure TOSWBThorFX.SetIntProperty(const Key: AnsiString; Value: Integer);
 begin
   if SameText(Key, 'TargetObject') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    FTargetObject := TOSWBaseSceneObject(ScriptHandleToObj(Value, TOSWBaseSceneObject));
+    {$ELSE}
     FTargetObject := TOSWBaseSceneObject(Value);
+    {$ENDIF}{$ENDIF}
 end;
 { @end $87EC50 }
 
@@ -531,7 +535,11 @@ end;
 function TOSWBThorFX.GetIntProperty(const Key: AnsiString): Integer;
 begin
   if SameText(Key, 'TargetObject') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptObjToHandle(FTargetObject)
+    {$ELSE}
     Result := Integer(FTargetObject)
+    {$ENDIF}{$ENDIF}
   else
     Result := 0;
 end;

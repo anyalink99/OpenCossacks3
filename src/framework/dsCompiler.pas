@@ -3,6 +3,10 @@ unit dsCompiler;
 {$IFDEF CPUX86_64}
   {$IFDEF FPC}
     {$DEFINE DS_USE_BYTECODE_VM}
+    {$OPTIMIZATION ON}
+    {$R-}
+    {$Q-}
+    {$S-}
   {$ENDIF}
 {$ENDIF}
 
@@ -300,12 +304,16 @@ type
     function PrecessVarDestructor(Symbol: TDSVariable): Boolean; // @addr $52F96C
     function PrecessVariables(Variables: TDSVarsList; ProgramCommands: TDSCommandBuffer;
       Buffer: TDSCommandBuffer; Variable: TDSVariable; var Cursor: Integer): Boolean; // @addr $52FBAC
+    {$IFDEF DS_USE_BYTECODE_VM}
+    function PrecessVariablesFast(Variables: TDSVarsList; ProgramCommands: TDSCommandBuffer;
+      Buffer: TDSCommandBuffer): Boolean;
+    {$ENDIF}
     function EndProgram: Boolean; // @addr $5301BC
   end;
 
 implementation
 
-uses SysUtils, Math, dsTypeArray, dsMessages;
+uses SysUtils, Math, dsTypeArray, dsMessages{$IFDEF DS_USE_BYTECODE_VM}, dsTypeString{$ENDIF};
 
 const
   UnknownErrorCategory = 'Internal error: Line: %d, Column: %d: Unknown error category';
@@ -322,20 +330,6 @@ procedure _VMZeroMemory(Buffer: Pointer; Count: Integer); stdcall;
 begin
   if (Buffer <> nil) and (Count > 0) then
     FillChar(Buffer^, Count, 0);
-end;
-
-function _VMAllocFrameBuf(Size: Integer): Pointer; stdcall;
-begin
-  if Size > 0 then
-    Result := AllocMem(Size)
-  else
-    Result := nil;
-end;
-
-procedure _VMFreeFrameBuf(Ptr: Pointer); stdcall;
-begin
-  if Ptr <> nil then
-    FreeMem(Ptr);
 end;
 
 procedure _VMDiagnosticWarn(const Msg: AnsiString); stdcall;
@@ -407,7 +401,7 @@ end;
 
 function TDSVMCommands.InsertCommands(Index: Integer; Source: TDSVMCommands): Boolean;
 var
-  I, MoveCount: Integer;
+  MoveCount: Integer;
 begin
   Result := False;
   if (Source = nil) or (Index < 0) or (Index > Count) then
@@ -421,8 +415,7 @@ begin
   MoveCount := Count - Index;
   if MoveCount > 0 then
     Move(Items[Index], Items[Index + Source.Count], MoveCount * SizeOf(TDSVMCommand));
-  for I := 0 to Source.Count - 1 do
-    Items[Index + I] := Source.Items[I];
+  Move(Source.Items[0], Items[Index], Source.Count * SizeOf(TDSVMCommand));
   Inc(Count, Source.Count);
   Result := True;
 end;
@@ -1140,11 +1133,23 @@ begin
 end;
 
 type
+  TVMPtrMapSlot = record
+    Key: Pointer;
+    Val: Integer;
+  end;
+
+  TVMPtrMap = record
+    Slots: array of TVMPtrMapSlot;
+    Mask: PtrUInt;
+    Count: Integer;
+  end;
+
   TVMLocalBinding = record
     Sym: TDSVariable;
     Slot: SmallInt;
     IsAgg: Boolean;
     AggOffset: Integer;
+    RefCount: Integer;
   end;
 
   TVMProgramLayout = record
@@ -1160,11 +1165,7 @@ type
     ResultInArgs: Boolean;
     Locals: array of TVMLocalBinding;
     LocalMapCount: Integer;
-  end;
-
-  TVMHostCacheItem = record
-    FuncObj: TDSFunction;
-    HostId: Integer;
+    LocalHash: TVMPtrMap;
   end;
 
   TVMLabelMapItem = record
@@ -1172,6 +1173,122 @@ type
     LabelId: Integer;
     Marked: Boolean;
   end;
+
+function VMPtrHash(P: Pointer): PtrUInt; inline;
+var
+  V: PtrUInt;
+begin
+  V := PtrUInt(P);
+  Result := (V shr 4) xor (V shr 13) xor (V shr 22);
+end;
+
+procedure VMPtrMapInit(var M: TVMPtrMap; InitialCap: Integer = 32);
+var
+  Cap: Integer;
+begin
+  Cap := 16;
+  while Cap < InitialCap do
+    Cap := Cap * 2;
+  SetLength(M.Slots, Cap);
+  FillChar(M.Slots[0], Cap * SizeOf(TVMPtrMapSlot), 0);
+  M.Mask := PtrUInt(Cap - 1);
+  M.Count := 0;
+end;
+
+procedure VMPtrMapGrow(var M: TVMPtrMap);
+var
+  OldSlots: array of TVMPtrMapSlot;
+  NewCap, I: Integer;
+  Slot: PtrUInt;
+begin
+  OldSlots := M.Slots;
+  NewCap := Length(OldSlots) * 2;
+  if NewCap < 32 then
+    NewCap := 32;
+  M.Slots := nil;
+  SetLength(M.Slots, NewCap);
+  FillChar(M.Slots[0], NewCap * SizeOf(TVMPtrMapSlot), 0);
+  M.Mask := PtrUInt(NewCap - 1);
+  M.Count := 0;
+  for I := 0 to Length(OldSlots) - 1 do
+  begin
+    if OldSlots[I].Key <> nil then
+    begin
+      Slot := VMPtrHash(OldSlots[I].Key) and M.Mask;
+      while M.Slots[Slot].Key <> nil do
+        Slot := (Slot + 1) and M.Mask;
+      M.Slots[Slot] := OldSlots[I];
+      Inc(M.Count);
+    end;
+  end;
+end;
+
+function VMPtrMapFind(const M: TVMPtrMap; Key: Pointer): Integer; inline;
+var
+  Slot: PtrUInt;
+  K: Pointer;
+begin
+  Result := -1;
+  if (Key = nil) or (Length(M.Slots) = 0) then
+    Exit;
+  Slot := VMPtrHash(Key) and M.Mask;
+  while True do
+  begin
+    K := M.Slots[Slot].Key;
+    if K = nil then
+      Exit;
+    if K = Key then
+    begin
+      Result := M.Slots[Slot].Val;
+      Exit;
+    end;
+    Slot := (Slot + 1) and M.Mask;
+  end;
+end;
+
+procedure VMPtrMapPut(var M: TVMPtrMap; Key: Pointer; Val: Integer);
+var
+  Slot: PtrUInt;
+  K: Pointer;
+begin
+  if Key = nil then
+    Exit;
+  if (Length(M.Slots) = 0) or ((M.Count + 1) * 10 >= Length(M.Slots) * 6) then
+    VMPtrMapGrow(M);
+  Slot := VMPtrHash(Key) and M.Mask;
+  while True do
+  begin
+    K := M.Slots[Slot].Key;
+    if K = nil then
+    begin
+      M.Slots[Slot].Key := Key;
+      M.Slots[Slot].Val := Val;
+      Inc(M.Count);
+      Exit;
+    end;
+    if K = Key then
+    begin
+      M.Slots[Slot].Val := Val;
+      Exit;
+    end;
+    Slot := (Slot + 1) and M.Mask;
+  end;
+end;
+
+function VMIsResultInProgramArgs(Prog: TDSProgram): Boolean;
+var
+  K: Integer;
+begin
+  Result := False;
+  if (Prog = nil) or (Prog.ResultVariable = nil) then
+    Exit;
+  for K := 0 to Prog.GetArgsCount - 1 do
+    if Prog.GetArgByIndex(K) = Prog.ResultVariable then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;
 
 function VMTypeToIndKind(AType: TDSTypeBase): TXScriptIndKind;
 begin
@@ -1291,14 +1408,12 @@ function TDSVMLinker.DoLink: Boolean;
 var
   Layouts: array of TVMProgramLayout;
   LayoutCount: Integer;
+  LayoutHash: TVMPtrMap;
   Builder: TXScriptBytecodeBuilder;
   Module: TXScriptModule;
-  HostCache: array of TVMHostCacheItem;
-  HostCacheCount: Integer;
+  HostHash: TVMPtrMap;
   ZeroMemHostId: Integer;
   RangeErrHostId: Integer;
-  AllocBufHostId: Integer;
-  FreeBufHostId: Integer;
   DiagWarnHostId: Integer;
   I, J: Integer;
   ProgIR: TDSVMLinkerProg;
@@ -1307,33 +1422,16 @@ var
   OwnedMod: TXScriptModule;
 
   function FindLayoutByProg(Prog: TDSProgram): Integer;
-  var
-    K: Integer;
   begin
-    Result := -1;
-    if Prog = nil then
-      Exit;
-    for K := 0 to LayoutCount - 1 do
-      if Layouts[K].Prog = Prog then
-      begin
-        Result := K;
-        Exit;
-      end;
+    Result := VMPtrMapFind(LayoutHash, Prog);
   end;
 
   function FindLocalInLayout(LIdx: Integer; Sym: TDSVariable): Integer;
-  var
-    K: Integer;
   begin
-    Result := -1;
     if (LIdx < 0) or (LIdx >= LayoutCount) or (Sym = nil) then
-      Exit;
-    for K := 0 to Layouts[LIdx].LocalMapCount - 1 do
-      if Layouts[LIdx].Locals[K].Sym = Sym then
-      begin
-        Result := K;
-        Exit;
-      end;
+      Result := -1
+    else
+      Result := VMPtrMapFind(Layouts[LIdx].LocalHash, Sym);
   end;
 
   function AddLocalToLayout(LIdx: Integer; Sym: TDSVariable; ForceParamSlot: Boolean): Integer;
@@ -1354,6 +1452,7 @@ var
     Result := Layouts[LIdx].LocalMapCount;
     Inc(Layouts[LIdx].LocalMapCount);
     Layouts[LIdx].Locals[Result].Sym := Sym;
+    Layouts[LIdx].Locals[Result].RefCount := 0;
 
     IsAgg := (not ForceParamSlot) and (Sym.ValueType <> nil) and
       (IsClassType(Sym.ValueType) or IsArrayType(Sym.ValueType)) and
@@ -1377,6 +1476,8 @@ var
       Layouts[LIdx].Locals[Result].AggOffset := 0;
       Inc(Layouts[LIdx].LocalCount);
     end;
+
+    VMPtrMapPut(Layouts[LIdx].LocalHash, Sym, Result);
   end;
 
   procedure CollectBlockVars(LIdx: Integer; Block: TDSProgramBlock);
@@ -1399,6 +1500,7 @@ var
   procedure CollectReferencedLocal(LIdx: Integer; Obj: TDSBaseObject);
   var
     V: TDSVariable;
+    BIdx: Integer;
   begin
     if (Obj = nil) or not (Obj is TDSVariable) then
       Exit;
@@ -1406,7 +1508,11 @@ var
     if dsoGlobal in V.Flags then
       Exit;
     if VMFindOwningProgram(V) = Layouts[LIdx].Prog then
-      AddLocalToLayout(LIdx, V, False);
+    begin
+      BIdx := AddLocalToLayout(LIdx, V, False);
+      if BIdx >= 0 then
+        Inc(Layouts[LIdx].Locals[BIdx].RefCount);
+    end;
   end;
 
   procedure BuildProgramLayout(LIdx: Integer);
@@ -1422,6 +1528,7 @@ var
     Layouts[LIdx].AggBytes := 0;
     Layouts[LIdx].FrameBufSlot := -1;
     Layouts[LIdx].LocalMapCount := 0;
+    VMPtrMapInit(Layouts[LIdx].LocalHash, 32);
     Layouts[LIdx].HasHiddenReturn := VMIsHiddenReturnType(Prog.ReturnType);
     Layouts[LIdx].HasScalarReturn := (Prog.ReturnType <> nil) and not Layouts[LIdx].HasHiddenReturn;
 
@@ -1455,7 +1562,7 @@ var
     if (Prog.ResultVariable <> nil) and not (dsoGlobal in Prog.ResultVariable.Flags) then
       AddLocalToLayout(LIdx, Prog.ResultVariable, False);
 
-    { 4. Any temporary variables referenced directly in IR commands }
+    { 4. Any temporary variables referenced directly in IR commands + RefCount tracking }
     for K := 0 to Layouts[LIdx].ProgIR.Count - 1 do
     begin
       Cmd := Layouts[LIdx].ProgIR.Items[K];
@@ -1465,7 +1572,7 @@ var
       CollectReferencedLocal(LIdx, Cmd.Obj4);
     end;
 
-    { 5. Reserve 1 hidden slot for heap aggregate frame buffer if needed }
+    { 5. Reserve 1 hidden slot for bump-pointer aggregate frame buffer if needed }
     if Layouts[LIdx].AggBytes > 0 then
     begin
       Layouts[LIdx].FrameBufSlot := SmallInt(Layouts[LIdx].LocalCount);
@@ -1475,18 +1582,15 @@ var
 
   function GetOrRegisterHostFunc(Target: TDSFunction): Integer;
   var
-    K, NewCap, ArgCnt: Integer;
+    K, ArgCnt: Integer;
     ParamKinds: array of TXScriptHostParamKind;
   begin
     Result := -1;
     if (Target = nil) or (Target.Address = nil) then
       Exit;
-    for K := 0 to HostCacheCount - 1 do
-      if HostCache[K].FuncObj = Target then
-      begin
-        Result := HostCache[K].HostId;
-        Exit;
-      end;
+    Result := VMPtrMapFind(HostHash, Target);
+    if Result >= 0 then
+      Exit;
 
     ArgCnt := Target.GetArgsCount;
     if ArgCnt > cScriptFFIMaxArgs then
@@ -1510,16 +1614,7 @@ var
       False
     );
 
-    if HostCacheCount >= Length(HostCache) then
-    begin
-      NewCap := Length(HostCache) * 2;
-      if NewCap < 16 then
-        NewCap := 16;
-      SetLength(HostCache, NewCap);
-    end;
-    HostCache[HostCacheCount].FuncObj := Target;
-    HostCache[HostCacheCount].HostId := Result;
-    Inc(HostCacheCount);
+    VMPtrMapPut(HostHash, Target, Result);
   end;
 
   function ResolveLocalBinding(CurLIdx: Integer; V: TDSVariable;
@@ -1821,32 +1916,35 @@ var
     IR: TDSVMLinkerProg;
     LabelMap: array of TVMLabelMapItem;
     LabelMapCount: Integer;
+    LabelHash: TVMPtrMap;
     CmdIdx, CalleeLIdx, HostId, K, TotalArgs: Integer;
-    Cmd: TDSVMCommand;
-    DestVar: TDSVariable;
+    Cmd, Cmd1, Cmd2: TDSVMCommand;
+    DestVar, FinalDest, VarX: TDSVariable;
     SrcData, LeftData, RightData: TDSBaseDataObject;
     TargetFn: TDSFunction;
     TargetLbl: TDSLabel;
     LblId: Integer;
-    CmpOp: TXScriptCmpOp;
-    UseFloat, UseUnsigned, HasScalarRet: Boolean;
+    CmpOp, StrCmpOp: TXScriptCmpOp;
+    UseFloat, UseUnsigned, HasScalarRet, HandledStrOp, Fused: Boolean;
     DisplayDiff: Byte;
     LevelDelta: Integer;
-    OwnerLIdx, BIdx: Integer;
+    OwnerLIdx, BIdx, TmpBIdx: Integer;
     DepthDiff: Byte;
     LastWasExit: Boolean;
     LastMarkedLabelPC: Integer;
+    Delta32: Int32;
+    FnAddr: Pointer;
 
     function GetOrAllocLabel(Sym: TDSLabel): Integer;
     var
       M, NewCap: Integer;
     begin
-      for M := 0 to LabelMapCount - 1 do
-        if LabelMap[M].Sym = Sym then
-        begin
-          Result := LabelMap[M].LabelId;
-          Exit;
-        end;
+      M := VMPtrMapFind(LabelHash, Sym);
+      if M >= 0 then
+      begin
+        Result := LabelMap[M].LabelId;
+        Exit;
+      end;
       if LabelMapCount >= Length(LabelMap) then
       begin
         NewCap := Length(LabelMap) * 2;
@@ -1858,6 +1956,7 @@ var
       LabelMap[LabelMapCount].Sym := Sym;
       LabelMap[LabelMapCount].LabelId := Result;
       LabelMap[LabelMapCount].Marked := False;
+      VMPtrMapPut(LabelHash, Sym, LabelMapCount);
       Inc(LabelMapCount);
     end;
 
@@ -1869,21 +1968,14 @@ var
       Id := GetOrAllocLabel(Sym);
       Builder.MarkLabel(Id);
       LastMarkedLabelPC := Builder.CurrentPC;
-      for M := 0 to LabelMapCount - 1 do
-        if LabelMap[M].Sym = Sym then
-        begin
-          LabelMap[M].Marked := True;
-          Break;
-        end;
+      M := VMPtrMapFind(LabelHash, Sym);
+      if M >= 0 then
+        LabelMap[M].Marked := True;
     end;
 
     procedure EmitExitSequence;
     begin
-      if Layouts[LIdx].AggBytes > 0 then
-      begin
-        Builder.EmitLoadLocal(Layouts[LIdx].FrameBufSlot, 0);
-        Builder.EmitCallHost(FreeBufHostId);
-      end;
+      { Note: opRet automatically reclaims the bump-pointer aggregate scratch mark! }
       if Layouts[LIdx].HasScalarReturn and (Prog.ResultVariable <> nil) then
       begin
         EmitLoadValue(LIdx, Prog.ResultVariable);
@@ -1893,11 +1985,109 @@ var
         Builder.EmitRet(False);
     end;
 
+    function IsDirectLocalInt32(V: TDSVariable; out SlotOut: SmallInt): Boolean;
+    var
+      OL, BI: Integer;
+      DD: Byte;
+    begin
+      Result := False;
+      SlotOut := -1;
+      if (V = nil) or (dsoGlobal in V.Flags) or (dsoReference in V.Flags) or
+         (V.Indirection <> 0) or (V.ValueType = nil) or
+         (V.ValueType.TypeKind <> dstcInteger) or
+         (V.ValueType.GetSize <> 4) or (not V.ValueType.Signed) then
+        Exit;
+      if ResolveLocalBinding(LIdx, V, OL, BI, DD) and (DD = 0) and
+         (not Layouts[OL].Locals[BI].IsAgg) then
+      begin
+        SlotOut := Layouts[OL].Locals[BI].Slot;
+        Result := (SlotOut >= 0);
+      end;
+    end;
+
+    function IsDeadScalarTmp(V: TDSVariable; ExpectedRefs: Integer): Boolean;
+    var
+      BI: Integer;
+    begin
+      Result := False;
+      if (V = nil) or not (dsoTemporary in V.Flags) or
+         (dsoGlobal in V.Flags) or (dsoReference in V.Flags) or
+         (V.Indirection <> 0) or (V.ValueType = nil) or
+         IsPointerType(V.ValueType) or IsStringType(V.ValueType) or
+         IsClassType(V.ValueType) or IsArrayType(V.ValueType) then
+        Exit;
+      BI := FindLocalInLayout(LIdx, V);
+      Result := (BI >= 0) and (not Layouts[LIdx].Locals[BI].IsAgg) and
+        (Layouts[LIdx].Locals[BI].RefCount = ExpectedRefs);
+    end;
+
+    procedure EmitFusedAluOp(Op: TDSVMOp; LeftObj, RightObj: TDSBaseDataObject;
+      MidType: TDSTypeBase; TargetVar: TDSVariable);
+    var
+      AluFloat: Boolean;
+    begin
+      AluFloat := (Op in [vmoMathAdd, vmoMathSub, vmoMathMul, vmoMathDiv]) and
+        (IsFloatType(MidType) or IsFloatType(LeftObj.ValueType) or IsFloatType(RightObj.ValueType));
+      EmitLoadValue(LIdx, LeftObj);
+      if AluFloat then
+      begin
+        if not IsFloatType(LeftObj.ValueType) then
+          Builder.EmitIntToFloat;
+        EmitLoadValue(LIdx, RightObj);
+        if not IsFloatType(RightObj.ValueType) then
+          Builder.EmitIntToFloat;
+        case Op of
+          vmoMathAdd: Builder.EmitAddF;
+          vmoMathSub: Builder.EmitSubF;
+          vmoMathMul: Builder.EmitMulF;
+          vmoMathDiv: Builder.EmitDivF;
+        else
+          ;
+        end;
+        if not IsFloatType(TargetVar.ValueType) then
+        begin
+          Builder.EmitFloatToInt;
+          EmitNarrowForType(TargetVar.ValueType);
+        end;
+      end
+      else
+      begin
+        if Op = vmoBitShr then
+          EmitUnsignedMaskForType(MidType);
+        EmitLoadValue(LIdx, RightObj);
+        case Op of
+          vmoMathAdd: Builder.EmitAddI;
+          vmoMathSub: Builder.EmitSubI;
+          vmoMathMul: Builder.EmitMulI;
+          vmoMathDiv: Builder.EmitDivI;
+          vmoMathMod: Builder.EmitModI;
+          vmoBitAnd:  Builder.EmitAnd;
+          vmoBitOr:   Builder.EmitOr;
+          vmoBitXor:  Builder.EmitXor;
+          vmoBitShl:  Builder.EmitShl;
+          vmoBitShr:  Builder.EmitShr(False);
+        else
+          ;
+        end;
+        if IsFloatType(TargetVar.ValueType) then
+        begin
+          EmitNarrowForType(MidType);
+          Builder.EmitIntToFloat;
+        end
+        else if IsIntegerType(TargetVar.ValueType) or IsBooleanType(TargetVar.ValueType) then
+          EmitNarrowForType(TargetVar.ValueType);
+      end;
+      EmitStoreValue(LIdx, TargetVar);
+    end;
+
+  var
+    IncSlot: SmallInt;
   begin
     Prog := Layouts[LIdx].Prog;
     IR := Layouts[LIdx].ProgIR;
     LabelMap := nil;
     LabelMapCount := 0;
+    VMPtrMapInit(LabelHash, 32);
     LastWasExit := False;
     LastMarkedLabelPC := -1;
 
@@ -1909,15 +2099,12 @@ var
       Prog.GetLevel
     );
 
-    { Allocate heap aggregate frame buffer on entry if function has local classes/arrays }
+    { Allocate zeroed bump-pointer aggregate frame buffer on entry (1 native opcode, zero FFI!) }
     if Layouts[LIdx].AggBytes > 0 then
-    begin
-      Builder.EmitPushInt32(Layouts[LIdx].AggBytes);
-      Builder.EmitCallHost(AllocBufHostId);
-      Builder.EmitStoreLocal(Layouts[LIdx].FrameBufSlot, 0);
-    end;
+      Builder.EmitAllocFrame(Layouts[LIdx].FrameBufSlot, Layouts[LIdx].AggBytes);
 
-    for CmdIdx := 0 to IR.Count - 1 do
+    CmdIdx := 0;
+    while CmdIdx < IR.Count do
     begin
       Cmd := IR.Items[CmdIdx];
       LastWasExit := False;
@@ -1980,27 +2167,100 @@ var
           begin
             DestVar := TDSVariable(Cmd.Obj1);
             SrcData := TDSBaseDataObject(Cmd.Obj2);
+            Fused := False;
             if (DestVar <> nil) and (SrcData <> nil) then
             begin
-              if IsPointerType(DestVar.ValueType) and not IsPointerType(SrcData.ValueType) and
-                 IsVariable(SrcData) then
+              { Peephole 1 & 2: 3-cmd fusion:
+                  vmoMove(Tmp, Left) + vmoMathOp/BitOp(Tmp, Right) + vmoMove(FinalDest, Tmp)
+                Covers ALL `for i := a to/downto b` loops, `i := i + K`, `i := i - K`,
+                and `z := a op b` assignments! }
+              if (CmdIdx + 2 < IR.Count) and IsDeadScalarTmp(DestVar, 3) then
               begin
-                EmitLoadAddress(LIdx, SrcData);
-                EmitStoreValue(LIdx, DestVar);
-              end
-              else if IsFloatType(DestVar.ValueType) and not IsFloatType(SrcData.ValueType) then
+                Cmd1 := IR.Items[CmdIdx + 1];
+                Cmd2 := IR.Items[CmdIdx + 2];
+                if (Cmd1.Op in [vmoMathAdd, vmoMathSub, vmoMathMul, vmoMathDiv, vmoMathMod,
+                                vmoBitAnd, vmoBitOr, vmoBitXor, vmoBitShl, vmoBitShr]) and
+                   (Cmd1.Obj1 = DestVar) and (Cmd1.Obj2 <> nil) and (Cmd1.Obj2 <> DestVar) and
+                   (Cmd2.Op = vmoMove) and (Cmd2.Obj2 = DestVar) and (Cmd2.Obj1 <> nil) and
+                   (Cmd2.Obj1 is TDSVariable) then
+                begin
+                  FinalDest := TDSVariable(Cmd2.Obj1);
+                  { Ultra-hot loop counter fast path: i := i +/- Const -> single opIncLocal! }
+                  if (FinalDest = SrcData) and
+                     (Cmd1.Op in [vmoMathAdd, vmoMathSub]) and
+                     IsIntegerType(DestVar.ValueType) and
+                     IsConst(Cmd1.Obj2) and IsIntegerData(TDSBaseDataObject(Cmd1.Obj2)) and
+                     IsDirectLocalInt32(FinalDest, IncSlot) then
+                  begin
+                    Delta32 := TDSConstant(Cmd1.Obj2).IntegerValue;
+                    if (Cmd1.Op = vmoMathAdd) or (Delta32 <> Low(Int32)) then
+                    begin
+                      if Cmd1.Op = vmoMathSub then
+                        Delta32 := -Delta32;
+                      Builder.EmitIncLocal(IncSlot, Delta32, True);
+                      Inc(CmdIdx, 3);
+                      Continue;
+                    end;
+                  end;
+
+                  { General 3-cmd ALU fusion (skips all 4 dead Tmp load/store ops!) }
+                  if (FinalDest.ValueType <> nil) and
+                     (not IsPointerType(FinalDest.ValueType)) and
+                     (not IsStringType(FinalDest.ValueType)) and
+                     (not IsPointerType(SrcData.ValueType)) then
+                  begin
+                    EmitFusedAluOp(Cmd1.Op, SrcData, TDSBaseDataObject(Cmd1.Obj2),
+                      DestVar.ValueType, FinalDest);
+                    Inc(CmdIdx, 3);
+                    Continue;
+                  end;
+                end;
+              end;
+
+              { Peephole 3: 2-cmd fusion: vmoMove(Tmp, Left) + vmoMathOp/BitOp(Tmp, Right) }
+              if (CmdIdx + 1 < IR.Count) and
+                 (not (dsoGlobal in DestVar.Flags)) and
+                 (not (dsoReference in DestVar.Flags)) and
+                 (DestVar.Indirection = 0) and
+                 (DestVar.ValueType <> nil) and
+                 (not IsPointerType(DestVar.ValueType)) and
+                 (not IsStringType(DestVar.ValueType)) and
+                 (not IsPointerType(SrcData.ValueType)) then
               begin
-                EmitLoadValue(LIdx, SrcData);
-                Builder.EmitIntToFloat;
-                EmitStoreValue(LIdx, DestVar);
-              end
-              else
+                Cmd1 := IR.Items[CmdIdx + 1];
+                if (Cmd1.Op in [vmoMathAdd, vmoMathSub, vmoMathMul, vmoMathDiv, vmoMathMod,
+                                vmoBitAnd, vmoBitOr, vmoBitXor, vmoBitShl, vmoBitShr]) and
+                   (Cmd1.Obj1 = DestVar) and (Cmd1.Obj2 <> nil) and (Cmd1.Obj2 <> DestVar) then
+                begin
+                  EmitFusedAluOp(Cmd1.Op, SrcData, TDSBaseDataObject(Cmd1.Obj2),
+                    DestVar.ValueType, DestVar);
+                  Inc(CmdIdx, 2);
+                  Continue;
+                end;
+              end;
+
+              if not Fused then
               begin
-                EmitLoadValue(LIdx, SrcData);
-                if (DestVar.ValueType <> SrcData.ValueType) and
-                   (IsIntegerType(DestVar.ValueType) or IsBooleanType(DestVar.ValueType)) then
-                  EmitNarrowForType(DestVar.ValueType);
-                EmitStoreValue(LIdx, DestVar);
+                if IsPointerType(DestVar.ValueType) and not IsPointerType(SrcData.ValueType) and
+                   IsVariable(SrcData) then
+                begin
+                  EmitLoadAddress(LIdx, SrcData);
+                  EmitStoreValue(LIdx, DestVar);
+                end
+                else if IsFloatType(DestVar.ValueType) and not IsFloatType(SrcData.ValueType) then
+                begin
+                  EmitLoadValue(LIdx, SrcData);
+                  Builder.EmitIntToFloat;
+                  EmitStoreValue(LIdx, DestVar);
+                end
+                else
+                begin
+                  EmitLoadValue(LIdx, SrcData);
+                  if (DestVar.ValueType <> SrcData.ValueType) and
+                     (IsIntegerType(DestVar.ValueType) or IsBooleanType(DestVar.ValueType)) then
+                    EmitNarrowForType(DestVar.ValueType);
+                  EmitStoreValue(LIdx, DestVar);
+                end;
               end;
             end;
           end;
@@ -2019,6 +2279,22 @@ var
             SrcData := TDSBaseDataObject(Cmd.Obj2);
             if (DestVar <> nil) and (SrcData <> nil) then
             begin
+              { Direct opIncLocal when adding/subtracting constant to a direct local Int32 }
+              if (Cmd.Op in [vmoMathAdd, vmoMathSub]) and
+                 IsConst(SrcData) and IsIntegerData(SrcData) and
+                 IsDirectLocalInt32(DestVar, IncSlot) then
+              begin
+                Delta32 := TDSConstant(SrcData).IntegerValue;
+                if (Cmd.Op = vmoMathAdd) or (Delta32 <> Low(Int32)) then
+                begin
+                  if Cmd.Op = vmoMathSub then
+                    Delta32 := -Delta32;
+                  Builder.EmitIncLocal(IncSlot, Delta32, True);
+                  Inc(CmdIdx);
+                  Continue;
+                end;
+              end;
+
               UseFloat := (Cmd.Op <> vmoMathMod) and
                 (IsFloatType(DestVar.ValueType) or IsFloatType(SrcData.ValueType));
               EmitLoadValue(LIdx, DestVar);
@@ -2289,20 +2565,13 @@ var
                 end
                 else if IsBytecodeEntryPoint(TargetFn.Address) then
                 begin
-                  { Direct cross-module bytecode call inside the same TXScriptVM instance
-                    (supports unlimited arguments, zero string copies, and shared FLocals arena
-                    so var parameters stay normalized across module boundaries). }
+                  { Direct cross-module bytecode call inside the same TXScriptVM instance }
                   TotalArgs := TargetFn.GetArgsCount;
-                  if VMIsHiddenReturnType(TargetFn.ReturnType) then
+                  if VMIsHiddenReturnType(TargetFn.ReturnType) and
+                     (not VMIsResultInProgramArgs(TDSProgram(TargetFn))) then
                   begin
-                    { Hidden result slot passed as last arg if not already in Arguments }
-                    if (TDSProgram(TargetFn).ResultVariable = nil) or
-                       (TargetFn.GetArgsCount = 0) or
-                       (TargetFn.GetArgByIndex(0) <> TDSProgram(TargetFn).ResultVariable) then
-                    begin
-                      EmitLoadAddress(LIdx, DestVar);
-                      Inc(TotalArgs);
-                    end;
+                    EmitLoadAddress(LIdx, DestVar);
+                    Inc(TotalArgs);
                   end;
 
                   HasScalarRet := (TargetFn.ReturnType <> nil) and
@@ -2322,7 +2591,6 @@ var
                 end
                 else
                 begin
-                  { Uncompiled or non-bytecode script target: pop args and warn safely }
                   for K := 1 to TargetFn.GetArgsCount do
                     Builder.EmitPop;
                   EmitDiagMsg('Blocked call to non-bytecode script function "' + TargetFn.Name + '"');
@@ -2330,12 +2598,82 @@ var
               end
               else if TargetFn.Address <> nil then
               begin
-                { Native Win64 stdcall host callback (XDScript* / dsTypeString*) }
-                HostId := GetOrRegisterHostFunc(TargetFn);
-                if HostId >= 0 then
+                { Inline ALL hot dsTypeString._String* operations directly into native VM opcodes
+                  (ZERO FFI trampoline overhead!) }
+                FnAddr := TargetFn.Address;
+                HandledStrOp := True;
+                if FnAddr = @_StringDestroy then
+                  Builder.EmitStrClearPtr
+                else if FnAddr = @_StringSet then
+                  Builder.EmitStrCopyToPtr
+                else if FnAddr = @_StringAdd then
+                  Builder.EmitStrAppendPtr
+                else if FnAddr = @_StringLength then
                 begin
-                  Builder.EmitCallHost(HostId);
-                  if TargetFn.ReturnType <> nil then
+                  Builder.EmitStrLen;
+                  if DestVar <> nil then
+                    EmitStoreValue(LIdx, DestVar)
+                  else
+                    Builder.EmitPop;
+                end
+                else if FnAddr = @_StringPos then
+                begin
+                  Builder.EmitStrPos;
+                  if DestVar <> nil then
+                    EmitStoreValue(LIdx, DestVar)
+                  else
+                    Builder.EmitPop;
+                end
+                else if FnAddr = @_StringArray then
+                begin
+                  Builder.EmitStrCharAt;
+                  if DestVar <> nil then
+                    EmitStoreValue(LIdx, DestVar)
+                  else
+                    Builder.EmitPop;
+                end
+                else if (FnAddr = @_StringCmpEq) or (FnAddr = @_StringCmpNotEq) or
+                        (FnAddr = @_StringCmpLess) or (FnAddr = @_StringCmpLessEq) or
+                        (FnAddr = @_StringCmpMore) or (FnAddr = @_StringCmpMoreEq) then
+                begin
+                  if FnAddr = @_StringCmpEq then
+                    StrCmpOp := cmpEq
+                  else if FnAddr = @_StringCmpNotEq then
+                    StrCmpOp := cmpNe
+                  else if FnAddr = @_StringCmpLess then
+                    StrCmpOp := cmpLt
+                  else if FnAddr = @_StringCmpLessEq then
+                    StrCmpOp := cmpLe
+                  else if FnAddr = @_StringCmpMore then
+                    StrCmpOp := cmpGt
+                  else
+                    StrCmpOp := cmpGe;
+
+                  Builder.EmitStrCmp(StrCmpOp);
+
+                  { Branch fusion: opStrCmp + dead TempBool + vmoCmpNotEqual/Equal(TempBool, False, Lbl)
+                    -> single opJnz/opJz! }
+                  Fused := False;
+                  if (DestVar <> nil) and (CmdIdx + 1 < IR.Count) and
+                     IsDeadScalarTmp(DestVar, 2) then
+                  begin
+                    Cmd1 := IR.Items[CmdIdx + 1];
+                    if (Cmd1.Op in [vmoCmpNotEqual, vmoCmpEqual]) and
+                       (Cmd1.Obj1 = DestVar) and (Cmd1.First.Value <> nil) and
+                       IsConst(Cmd1.Obj2) and IsBooleanData(TDSBaseDataObject(Cmd1.Obj2)) and
+                       (not TDSConstant(Cmd1.Obj2).BooleanValue) then
+                    begin
+                      LblId := GetOrAllocLabel(TDSLabel(Cmd1.First.Value));
+                      if Cmd1.Op = vmoCmpNotEqual then
+                        Builder.EmitJnz(LblId)
+                      else
+                        Builder.EmitJz(LblId);
+                      Inc(CmdIdx);
+                      Fused := True;
+                    end;
+                  end;
+
+                  if not Fused then
                   begin
                     if DestVar <> nil then
                       EmitStoreValue(LIdx, DestVar)
@@ -2344,10 +2682,29 @@ var
                   end;
                 end
                 else
+                  HandledStrOp := False;
+
+                if not HandledStrOp then
                 begin
-                  for K := 1 to TargetFn.GetArgsCount do
-                    Builder.EmitPop;
-                  EmitDiagMsg('Skipped unsupported host callback "' + TargetFn.Name + '"');
+                  { Native Win64 stdcall host callback (XDScript* / remaining dsTypeString*) }
+                  HostId := GetOrRegisterHostFunc(TargetFn);
+                  if HostId >= 0 then
+                  begin
+                    Builder.EmitCallHost(HostId);
+                    if TargetFn.ReturnType <> nil then
+                    begin
+                      if DestVar <> nil then
+                        EmitStoreValue(LIdx, DestVar)
+                      else
+                        Builder.EmitPop;
+                    end;
+                  end
+                  else
+                  begin
+                    for K := 1 to TargetFn.GetArgsCount do
+                      Builder.EmitPop;
+                    EmitDiagMsg('Skipped unsupported host callback "' + TargetFn.Name + '"');
+                  end;
                 end;
               end
               else
@@ -2366,6 +2723,8 @@ var
           Builder.EmitNop;
         end;
       end;
+
+      Inc(CmdIdx);
     end;
 
     { Bind any referenced-but-unmarked labels safely to the epilogue }
@@ -2393,6 +2752,7 @@ begin
   { 1. Close all symbols and gather TDSProgram compilation units }
   LayoutCount := 0;
   SetLength(Layouts, GetLinkerProgsCount);
+  VMPtrMapInit(LayoutHash, GetLinkerProgsCount * 2 + 16);
   for I := 0 to GetLinkerProgsCount - 1 do
   begin
     ProgIR := GetLinkerProgByIndex(I);
@@ -2403,6 +2763,7 @@ begin
     begin
       Layouts[LayoutCount].ProgIR := ProgIR;
       Layouts[LayoutCount].Prog := TDSProgram(ProgIR.ProgramSymbol);
+      VMPtrMapPut(LayoutHash, Layouts[LayoutCount].Prog, LayoutCount);
       Inc(LayoutCount);
     end;
   end;
@@ -2423,8 +2784,7 @@ begin
   if ModuleName = '' then
     ModuleName := 'ScriptModule';
 
-  HostCache := nil;
-  HostCacheCount := 0;
+  VMPtrMapInit(HostHash, 64);
 
   Builder := TXScriptBytecodeBuilder.Create(ModuleName);
   try
@@ -2434,12 +2794,6 @@ begin
     RangeErrHostId := Builder.RegisterHostFunc(
       '_RuntimeErrorOutOfRange', @_RuntimeErrorOutOfRange,
       [hpkInt32, hpkInt32, hpkAnsiString, hpkInt32], frkVoid, False
-    );
-    AllocBufHostId := Builder.RegisterHostFunc(
-      '_VMAllocFrameBuf', @_VMAllocFrameBuf, [hpkInt32], frkPtrInt, False
-    );
-    FreeBufHostId := Builder.RegisterHostFunc(
-      '_VMFreeFrameBuf', @_VMFreeFrameBuf, [hpkPointer], frkVoid, False
     );
     DiagWarnHostId := Builder.RegisterHostFunc(
       '_VMDiagnosticWarn', @_VMDiagnosticWarn, [hpkAnsiString], frkVoid, False
@@ -3032,6 +3386,325 @@ begin
 end;
 { @end $52FBAC }
 
+{$IFDEF DS_USE_BYTECODE_VM}
+{ O(N) linear-time replacement for PrecessVariables on Win64:
+  - Pre-indexes all x64cstate_Label depths in an O(1) open-addressed pointer hash map
+    (eliminating O(N^2) GetLabelLevel scans on every jump!).
+  - Streams commands append-only into a fresh output buffer (eliminating O(N^2)
+    InsertCommands array Move() shifts on every variable/block/jump!). }
+function TDSCompiler.PrecessVariablesFast(Variables: TDSVarsList;
+  ProgramCommands: TDSCommandBuffer; Buffer: TDSCommandBuffer): Boolean;
+type
+  TLabelInfo = record
+    Depth: Integer;
+    OutIndex: Integer;
+    Visited: Boolean;
+  end;
+var
+  LabelHash: TVMPtrMap;
+  LabelInfos: array of TLabelInfo;
+  LabelCount: Integer;
+  OutCmds: TDSCommandBuffer;
+  ScanIdx, ScanDepth, NewCap, Cursor: Integer;
+  LblPtr: Pointer;
+
+  function ProcessBlock(var InCursor: Integer): Boolean;
+  var
+    Index, ItemIndex, LblIdx: Integer;
+    SavedCommands: TDSCommandBuffer;
+    Symbol: TDSVariable;
+    TargetDepth, TargetIndex: Integer;
+    NextLabel, OriginalLabel, CleanupLabel: TDSLabel;
+    Cmd: TDSCommandItem;
+    NeedsFinalizer: Boolean;
+  begin
+    if InCursor >= ProgramCommands.Count then
+    begin
+      Result := True;
+      Exit;
+    end;
+    Result := False;
+    if ProgramCommands.Items[InCursor].Kind <> x64cstate_BlockBegin then
+      Exit;
+
+    OutCmds.AddCommand(ProgramCommands.Items[InCursor]);
+    Index := InCursor + 1;
+    while Index < ProgramCommands.Count do
+    begin
+      Cmd := ProgramCommands.Items[Index];
+      case Cmd.Kind of
+        x64cstate_BlockBegin:
+          begin
+            Variables.BeginBlock(OutCmds.Count);
+            if not ProcessBlock(Index) then
+              Exit;
+          end;
+
+        x64cstate_NewVariable:
+          begin
+            Symbol := TDSVariable(Cmd.First.Value);
+            Buffer.Clear;
+            SavedCommands := Commands;
+            Commands := Buffer;
+            NeedsFinalizer := False;
+            if not Commands.AddRule_Clear(RootAsProgram, Symbol) then
+            begin
+              Commands := SavedCommands;
+              Exit;
+            end;
+            if not PrecessVarConstructor(Symbol, NeedsFinalizer) then
+            begin
+              Commands := SavedCommands;
+              Exit;
+            end;
+            Commands := SavedCommands;
+            if Buffer.Count > 0 then
+              OutCmds.AttachCommands(Buffer);
+            OutCmds.AddCommand(Cmd);
+            if NeedsFinalizer then
+              Variables.Add(Symbol, OutCmds.Count - 1);
+          end;
+
+        x64cstate_BlockEnd:
+          begin
+            Buffer.Clear;
+            if Variables.Count > 0 then
+            begin
+              SavedCommands := Commands;
+              Commands := Buffer;
+              for ItemIndex := Variables.Count - 1 downto 0 do
+              begin
+                if Variables.GetItemByIndex(ItemIndex).Depth <> Variables.Depth then
+                  Break;
+                Symbol := Variables.GetItemByIndex(ItemIndex).Symbol;
+                if not PrecessVarDestructor(Symbol) then
+                begin
+                  Commands := SavedCommands;
+                  Exit;
+                end;
+              end;
+              Commands := SavedCommands;
+              if Buffer.Count > 0 then
+                OutCmds.AttachCommands(Buffer);
+            end;
+            OutCmds.AddCommand(Cmd);
+            InCursor := Index;
+            Variables.EndBlock;
+            Result := True;
+            Exit;
+          end;
+
+        x64cstate_Exit:
+          begin
+            if Variables.Count > 0 then
+            begin
+              Buffer.Clear;
+              SavedCommands := Commands;
+              Commands := Buffer;
+              for ItemIndex := Variables.Count - 1 downto 0 do
+              begin
+                Symbol := Variables.GetItemByIndex(ItemIndex).Symbol;
+                if not PrecessVarDestructor(Symbol) then
+                begin
+                  Commands := SavedCommands;
+                  Exit;
+                end;
+              end;
+              Commands := SavedCommands;
+              if Buffer.Count > 0 then
+                OutCmds.AttachCommands(Buffer);
+            end;
+            OutCmds.AddCommand(Cmd);
+          end;
+
+        x64cstate_Label:
+          begin
+            OutCmds.AddCommand(Cmd);
+            LblIdx := VMPtrMapFind(LabelHash, Cmd.First.Value);
+            if (LblIdx >= 0) and (not LabelInfos[LblIdx].Visited) then
+            begin
+              LabelInfos[LblIdx].OutIndex := OutCmds.Count - 1;
+              LabelInfos[LblIdx].Visited := True;
+            end;
+          end;
+
+        x64cstate_Jump:
+          begin
+            LblIdx := VMPtrMapFind(LabelHash, Cmd.First.Value);
+            if LblIdx < 0 then
+              Exit;
+            TargetDepth := LabelInfos[LblIdx].Depth;
+            if TargetDepth < 0 then
+              Exit;
+            if LabelInfos[LblIdx].Visited then
+              TargetIndex := LabelInfos[LblIdx].OutIndex
+            else
+              TargetIndex := MaxInt;
+
+            if Variables.Count > 0 then
+            begin
+              Buffer.Clear;
+              SavedCommands := Commands;
+              Commands := Buffer;
+              for ItemIndex := Variables.Count - 1 downto 0 do
+              begin
+                if Variables.GetItemByIndex(ItemIndex).Depth < TargetDepth then
+                  Break;
+                if Variables.GetItemByIndex(ItemIndex).Depth = TargetDepth then
+                  if Variables.GetItemByIndex(ItemIndex).CommandIndex < TargetIndex then
+                    Continue;
+                Symbol := Variables.GetItemByIndex(ItemIndex).Symbol;
+                if not PrecessVarDestructor(Symbol) then
+                begin
+                  Commands := SavedCommands;
+                  Exit;
+                end;
+              end;
+              Commands := SavedCommands;
+              if Buffer.Count > 0 then
+                OutCmds.AttachCommands(Buffer);
+            end;
+            OutCmds.AddCommand(Cmd);
+          end;
+
+        x64cstate_CondJump:
+          begin
+            LblIdx := VMPtrMapFind(LabelHash, Cmd.First.Value);
+            if LblIdx < 0 then
+              Exit;
+            TargetDepth := LabelInfos[LblIdx].Depth;
+            if TargetDepth < 0 then
+              Exit;
+            if LabelInfos[LblIdx].Visited then
+              TargetIndex := LabelInfos[LblIdx].OutIndex
+            else
+              TargetIndex := MaxInt;
+
+            NeedsFinalizer := False;
+            if Variables.Count > 0 then
+            begin
+              for ItemIndex := Variables.Count - 1 downto 0 do
+              begin
+                if Variables.GetItemByIndex(ItemIndex).Depth < TargetDepth then
+                  Break;
+                if Variables.GetItemByIndex(ItemIndex).Depth = TargetDepth then
+                  if Variables.GetItemByIndex(ItemIndex).CommandIndex < TargetIndex then
+                    Continue;
+                NeedsFinalizer := True;
+                Break;
+              end;
+            end;
+
+            if not NeedsFinalizer then
+            begin
+              OutCmds.AddCommand(Cmd);
+            end
+            else
+            begin
+              Buffer.Clear;
+              CleanupLabel := CreateLabel;
+              OriginalLabel := TDSLabel(Cmd.First.Value);
+              Cmd.First.Value := CleanupLabel;
+              OutCmds.AddCommand(Cmd);
+              SavedCommands := Commands;
+              Commands := Buffer;
+              NextLabel := CreateLabel;
+              if not ADD_JUMP(NextLabel) or not SetLabel(CleanupLabel) then
+              begin
+                Commands := SavedCommands;
+                Exit;
+              end;
+              for ItemIndex := Variables.Count - 1 downto 0 do
+              begin
+                if Variables.GetItemByIndex(ItemIndex).Depth < TargetDepth then
+                  Break;
+                if Variables.GetItemByIndex(ItemIndex).Depth = TargetDepth then
+                  if Variables.GetItemByIndex(ItemIndex).CommandIndex < TargetIndex then
+                    Continue;
+                Symbol := Variables.GetItemByIndex(ItemIndex).Symbol;
+                if not PrecessVarDestructor(Symbol) then
+                begin
+                  Commands := SavedCommands;
+                  Exit;
+                end;
+              end;
+              if not ADD_JUMP(OriginalLabel) or not SetLabel(NextLabel) then
+              begin
+                Commands := SavedCommands;
+                Exit;
+              end;
+              Commands := SavedCommands;
+              if Buffer.Count > 0 then
+                OutCmds.AttachCommands(Buffer);
+            end;
+          end;
+      else
+        OutCmds.AddCommand(Cmd);
+      end;
+      Inc(Index);
+    end;
+    Result := Variables.Depth = 0;
+  end;
+
+begin
+  if ProgramCommands.Count = 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  { Single O(N) pre-index pass over all labels }
+  VMPtrMapInit(LabelHash, 64);
+  LabelInfos := nil;
+  LabelCount := 0;
+  ScanDepth := -1;
+  for ScanIdx := 0 to ProgramCommands.Count - 1 do
+  begin
+    case ProgramCommands.Items[ScanIdx].Kind of
+      x64cstate_BlockBegin: Inc(ScanDepth);
+      x64cstate_BlockEnd:   Dec(ScanDepth);
+      x64cstate_Label:
+        begin
+          LblPtr := ProgramCommands.Items[ScanIdx].First.Value;
+          if (LblPtr <> nil) and (VMPtrMapFind(LabelHash, LblPtr) < 0) then
+          begin
+            if LabelCount >= Length(LabelInfos) then
+            begin
+              NewCap := Length(LabelInfos) * 2;
+              if NewCap < 32 then
+                NewCap := 32;
+              SetLength(LabelInfos, NewCap);
+            end;
+            LabelInfos[LabelCount].Depth := ScanDepth;
+            LabelInfos[LabelCount].OutIndex := -1;
+            LabelInfos[LabelCount].Visited := False;
+            VMPtrMapPut(LabelHash, LblPtr, LabelCount);
+            Inc(LabelCount);
+          end;
+        end;
+    else
+      ;
+    end;
+  end;
+
+  OutCmds := TDSCommandBuffer.Create;
+  try
+    OutCmds.Grow(ProgramCommands.Count + 32);
+    Cursor := 0;
+    Result := ProcessBlock(Cursor);
+    if Result then
+    begin
+      ProgramCommands.Items := OutCmds.Items;
+      ProgramCommands.Count := OutCmds.Count;
+      OutCmds.Items := nil;
+      OutCmds.Count := 0;
+    end;
+  finally
+    OutCmds.Free;
+  end;
+end;
+{$ENDIF}
+
 { @routine $530098 TDSCompiler_AbortProgram }
 procedure TDSCompiler.AbortProgram;
 begin
@@ -3114,7 +3787,11 @@ begin
     LinkedProgram := Linker.GetLinkerProgByIndex(Index);
     Cursor := 0;
     Variables.Clear;
+    {$IFDEF DS_USE_BYTECODE_VM}
+    Result := PrecessVariablesFast(Variables, LinkedProgram, Buffer);
+    {$ELSE}
     Result := PrecessVariables(Variables, LinkedProgram, Buffer, nil, Cursor);
+    {$ENDIF}
     LinkedProgram.ProgramSymbol.EndCompile;
     if not Result then
       Break;

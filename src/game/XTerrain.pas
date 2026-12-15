@@ -347,8 +347,8 @@ var
   // @nested $80D584 IsIDStringNull
   function IsIDStringNull(Pattern: ShortString): Boolean; // @addr $80D584
   begin
-    Result := not IsIDStringRamped(Pattern) and
-      ((Pattern[0] = Pattern[1]) and (Pattern[1] = Pattern[2]) and (Pattern[2] = Pattern[3]));
+    Result := not IsIDStringRamped(Pattern) and (Length(Pattern) >= 4) and
+      ((Pattern[1] = Pattern[2]) and (Pattern[2] = Pattern[3]) and (Pattern[3] = Pattern[4]));
   end;
 
 begin
@@ -364,6 +364,7 @@ begin
               TerrainData.GetWaterProxy(X, Y).Destroy;
               TerrainData.SetWaterProxy(X, Y, nil);
             end;
+            Cell := TerrainData.GetCliffInf(X, Y);
             TXCliffBlock(TerrainData.GetCliffProxy(X, Y).MasterObject).CountOfClients :=
               TXCliffBlock(TerrainData.GetCliffProxy(X, Y).MasterObject).CountOfClients - 1;
             if TXCliffBlock(TerrainData.GetCliffProxy(X, Y).MasterObject).CountOfClients < 1 then
@@ -372,7 +373,6 @@ begin
             SpacePartition.Remove(TerrainData.GetCliffProxy(X, Y), False);
             TerrainData.GetCliffProxy(X, Y).Destroy;
             TerrainData.SetCliffProxy(X, Y, nil);
-            Cell := TerrainData.GetCliffInf(X, Y);
             Cell.NeedsUpdate := False;
             TerrainData.SetCliffInf(X, Y, Cell);
             if not IsIDStringNull(Pattern) then
@@ -484,7 +484,7 @@ end;
 { @routine $80E208 TXTerrain_GetRampVertexValue }
 function TXTerrain.GetRampVertexValue(X, Y: Integer): Boolean;
 begin
-  if IsInRangeI(X, 0, 2 * Width - 1) and IsInRangeI(Y, 0, 2 * Width - 1) then
+  if IsInRangeI(X, 0, 2 * Width - 1) and IsInRangeI(Y, 0, 2 * Height - 1) then
     Result := TerrainData.GetCliffInf(X shr 1, Y shr 1).Flags[X and 1, Y and 1]
   else Result := False;
 end;
@@ -694,7 +694,7 @@ begin
     if not Valid and GetRampVertexValue(X, Y) then
       for I := X + FirstX to X + LastX do
         for J := Y + FirstY to Y + LastY do
-          if IsInRangeI(I, 0, Width * 2 - 1) and IsInRangeI(J, 0, Height * 2) then
+          if IsInRangeI(I, 0, Width * 2 - 1) and IsInRangeI(J, 0, Height * 2 - 1) then
           begin
             Cell := TerrainData.GetCliffInf(I shr 1, J shr 1);
             Cell.Flags[I and 1, J and 1] := False;
@@ -1001,6 +1001,9 @@ var Grid: TXTerrainDataLite;
   Plane: TVector4f;
   A, B, C: TAffineVector;
 begin
+  Grid := nil;
+  GridX := 0;
+  GridY := 0;
   FloorX := OSWGeometry.Floor(X);
   FloorY := OSWGeometry.Floor(Y);
   HalfWidth := Width div 2;
@@ -1219,7 +1222,7 @@ var
   function Clamp(Value: Single): Single;
   begin
     if Value >= 0 then Result := Value - 0.000005
-    else if Value < 0 then Result := Value + 0.000005;
+    else Result := Value + 0.000005;
   end;
 
   function ProductToSign(P, Q: TPoint2f): ShortInt;
@@ -1228,6 +1231,7 @@ var
   end;
 
 begin
+  Result := 0;
   if not Assigned(TerrainData) or (X < -Width div 2) or (X > Width div 2) or
     (Y < -Height div 2) or (Y > Height div 2) then Exit;
   SetRoundMode(rmNearest);
@@ -1335,6 +1339,7 @@ begin
   HalfX := MaxX div 2;
   HalfY := MaxY div 2;
   Step := VectorScale(RayVector, 2);
+  FineStep := Step;
   Position := RayStart;
   Previous := Position;
   SetVector(Corners[0], XMath.Epsilon, 0, XMath.Epsilon);
@@ -1362,6 +1367,7 @@ begin
       if IntersectPoint <> nil then
       begin
         Side := 3.4e38;
+        Closest := Corners[0];
         Finish := VectorAdd(Previous, FineStep);
         for I := 0 to 3 do
         begin
@@ -1477,6 +1483,9 @@ var Grid: TXTerrainDataLite;
   Color: TVector4f;
   GridX, GridY, FloorX, FloorY: Integer;
 begin
+  Grid := nil;
+  GridX := 0;
+  GridY := 0;
   X := Position[0];
   Y := Position[2];
   FloorX := OSWGeometry.Floor(X);

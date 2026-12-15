@@ -373,7 +373,7 @@ begin
                 AlphaIndices[Index] := NewIndex;
                 Inc(NewIndex);
               end;
-              TerrainSet.GetTileBlock(I).FAlphaLibMatIndex := AlphaIndices[Index];
+              TXTileBlock(TileBlocks.List^[I]).FAlphaLibMatIndex := AlphaIndices[Index];
               Index := TXTileBlock(TileBlocks.List^[I]).FLibMatIndex;
               if Index < MaterialLibrary.Materials.Count then
               begin
@@ -846,6 +846,7 @@ end;
 { @routine $82E5F4 TXTerrainSetLibrary_AddSet }
 function TXTerrainSetLibrary.AddSet(Item: TXTerrainSet): Integer;
 begin
+  Result := -1;
   if Assigned(Item) and (IndexOf(Item.Name) < 0) then
   begin
     Add(Item);
@@ -1493,8 +1494,10 @@ begin
       end;
       glGetIntegerv($0D33, @MaximumSize);
     end;
+    if (Width <= 0) or (Height <= 0) then Exit;
     if TextureWidth > MaximumSize then TextureWidth := MaximumSize;
     if TextureHeight > MaximumSize then TextureHeight := MaximumSize;
+    if (TextureWidth <= 0) or (TextureHeight <= 0) then Exit;
     if HeightPixels = nil then GetMem(HeightPixels, TextureWidth * TextureHeight);
     if TextureWidth * TextureHeight <> TextureSize then
     begin
@@ -1510,8 +1513,16 @@ begin
       for Y := 0 to TextureHeight - 1 do
       begin
         Sample := Heights[OSWGeometry.Round(X / ScaleX), OSWGeometry.Round(Y / ScaleY)] - Minimum;
-        Alpha := OSWGeometry.Round(Sample / (Maximum - Minimum) * 255);
-        HeightPixels^[(TextureHeight - 1 - Y) * TextureHeight + X] := Alpha;
+        if Maximum > Minimum then
+        begin
+          MaximumSize := OSWGeometry.Round(Sample / (Maximum - Minimum) * 255);
+          if MaximumSize < 0 then Alpha := 0
+          else if MaximumSize > 255 then Alpha := 255
+          else Alpha := Byte(MaximumSize);
+        end
+        else
+          Alpha := 0;
+        HeightPixels^[(TextureHeight - 1 - Y) * TextureWidth + X] := Alpha;
       end;
     if HeightTexture.Handle = 0 then
     begin
@@ -1523,8 +1534,10 @@ begin
     glTexParameteri(TextureTarget, $2801, $2601);
     glTexParameteri(TextureTarget, $2800, $2601);
     glTexParameteri(TextureTarget, $8191, 0);
+    glPixelStorei($0CF5, 1);
     if not Update then glTexImage2D(TextureTarget, 0, $1906, TextureWidth, TextureHeight, 0, $1906, $1401, HeightPixels)
     else glTexSubImage2D(TextureTarget, 0, 0, 0, TextureWidth, TextureHeight, $1906, $1401, HeightPixels);
+    glPixelStorei($0CF5, 4);
     TextureDirty := False;
   end;
 end;
@@ -1768,11 +1781,7 @@ begin
   SetLength(OtherObjects, Width, Height);
   ResetProxyData;
   for X := 0 to Width do
-    for Y := 0 to Height do
-    begin
-      HeightData := @Heights[X, Y];
-      Stream.Read(HeightData^, 4);
-    end;
+    Stream.Read(Heights[X, 0], (Height + 1) * SizeOf(Single));
   if Legacy then
   begin
     for X := 0 to Width - 1 do
@@ -2175,6 +2184,7 @@ begin
   if (Brush.Mode = stCliff) and (Brush.CliffLevel > -1) then
     if IsInRange(Brush.X, Brush.Y) then
     begin
+      Radius := 0;
       Action := IntToCliffApply[Sign(Brush.TargetLevel -
         Cliffs[Brush.X shr 1, Brush.Y shr 1].Corners[Brush.X and 1, Brush.Y and 1])];
       if Action <> caNone then

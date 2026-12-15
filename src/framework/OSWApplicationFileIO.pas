@@ -113,7 +113,8 @@ var
 
 function IsReadOnlyFileMode(Mode: Word): Boolean;
 begin
-  Result := ((Mode and 3) = fmOpenRead) and ((Mode and fmOpenWrite) = 0) and (Mode <> fmCreate);
+  { In FPC, fmCreate = $FF00 (unlike Delphi's $FFFF), so (fmCreate and 3) = 0! }
+  Result := ((Mode and fmCreate) <> fmCreate) and ((Mode and 3) = fmOpenRead);
 end;
 
 function IsVfsCacheBypassed: Boolean;
@@ -208,11 +209,28 @@ begin
   if (CacheKey = '') or IsVfsCacheBypassed then
     Exit;
   Cache := GetVfsAssetCache;
-  if (Cache = nil) or (not Cache.Enabled) then
+  if Cache = nil then
     Exit;
   if (not Cache.CachePakReads) and (not Cache.CacheLooseFiles) then
     Exit;
+  { OpenReadView checks FEnabled inside its own read lock (avoids redundant lock roundtrip) }
   Result := Cache.OpenReadView(CacheKey);
+end;
+
+function WillVfsAssetCacheStore(FromPak: Boolean): Boolean;
+var
+  Cache: TAssetMemoryCache;
+begin
+  Result := False;
+  if IsVfsCacheBypassed then
+    Exit;
+  Cache := GetVfsAssetCache;
+  if Cache = nil then
+    Exit;
+  if FromPak then
+    Result := Cache.CachePakReads
+  else
+    Result := Cache.CacheLooseFiles;
 end;
 
 function TryStoreInVfsAssetCache(const CacheKey: AnsiString; Source: TStream;
@@ -225,7 +243,7 @@ begin
   if (Source = nil) or (CacheKey = '') or IsVfsCacheBypassed then
     Exit;
   Cache := GetVfsAssetCache;
-  if (Cache = nil) or (not Cache.Enabled) then
+  if Cache = nil then
     Exit;
   if FromPak then
   begin
@@ -238,6 +256,7 @@ begin
       Exit;
   end;
   try
+    { PutStream checks FEnabled inside its own lock }
     if Cache.PutStream(CacheKey, Source) then
     begin
       CachedView := Cache.OpenReadView(CacheKey);
@@ -341,6 +360,21 @@ end;
 
 { @routine $4C31D4 FillStreamZeroBytes }
 procedure FillStreamZeroBytes(Stream: TStream; Count: Integer);
+{$IFDEF FPC}
+var
+  Zeros: array[0..1023] of Byte;
+  Chunk: Integer;
+begin
+  if Count <= 0 then Exit;
+  FillChar(Zeros, SizeOf(Zeros), 0);
+  while Count > 0 do
+  begin
+    if Count > SizeOf(Zeros) then Chunk := SizeOf(Zeros) else Chunk := Count;
+    Stream.Write(Zeros, Chunk);
+    Dec(Count, Chunk);
+  end;
+end;
+{$ELSE}
 var
   Zero: Cardinal;
   BytesToWrite: Integer;
@@ -351,6 +385,7 @@ begin
   BytesToWrite := Count mod SizeOf(Zero);
   if BytesToWrite > 0 then Stream.Write(Zero, BytesToWrite);
 end;
+{$ENDIF}
 { @end $4C31D4 }
 
 { @routine $4C322C CreateDirectories }
@@ -398,17 +433,22 @@ begin
     begin
       if ActiveFileIO <> nil then
       begin
-        Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory);
         {$IFDEF FPC}{$IFNDEF LINUX}
+        { Avoid double full-file copy when XAssetCache will immediately copy into TAssetBuffer }
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory and (not (IsReadOnly and WillVfsAssetCacheStore(True))));
         if Result <> nil then
           FromPak := True;
-        {$ENDIF}{$ENDIF}
+        {$ELSE}
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory);
+        {$ENDIF}{$ELSE}
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory);
+        {$ENDIF}
       end;
       if Result = nil then
       begin
-        if ((Mode and fmOpenWrite) <> 0){$IFDEF LINUX} or (Mode = fmCreate){$ENDIF} then
+        if ((Mode and fmOpenWrite) <> 0){$IFDEF FPC} or ((Mode and fmCreate) = fmCreate){$ENDIF} then
           CreateDirectories(ExtractFilePath(FileName));
-        if InMemory then
+        if InMemory{$IFDEF FPC}{$IFNDEF LINUX} and (not (IsReadOnly and WillVfsAssetCacheStore(False))){$ENDIF}{$ENDIF} then
           Result := TOSWDMemoryStream.Create(OSWDirSeparators(FileName), Mode)
         else
           Result := TFileStream.Create(OSWDirSeparators(FileName), Mode);
@@ -469,7 +509,7 @@ begin
       end;
       if Result = nil then
       begin
-        if ((Mode and fmOpenWrite) <> 0){$IFDEF LINUX} or (Mode = fmCreate){$ENDIF} then
+        if ((Mode and fmOpenWrite) <> 0){$IFDEF FPC} or ((Mode and fmCreate) = fmCreate){$ENDIF} then
         begin
           CreateDirectories(ExtractFilePath(FileName));
           Result := TOSWZipWriter.Create(OSWDirSeparators(FileName));
@@ -480,7 +520,7 @@ begin
           Result := TFileStream.Create(OSWDirSeparators(FileName), Mode);
       end;
     end;
-    if ((Mode and fmOpenWrite) = 0){$IFDEF LINUX} and (Mode <> fmCreate){$ENDIF} and TZipFile.IsZipStream(Result) then
+    if ((Mode and fmOpenWrite) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} and TZipFile.IsZipStream(Result) then
       Result := TOSWZipReader.Create(Result, True);
     {$IFDEF FPC}{$IFNDEF LINUX}
     if IsReadOnly and (Result <> nil) and (ZipKey <> '') and
@@ -522,17 +562,26 @@ begin
     begin
       if ActiveFileIO <> nil then
       begin
-        Result := ActiveFileIO.GetFileStream(FileName, Mode, True);
         {$IFDEF FPC}{$IFNDEF LINUX}
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, not (IsReadOnly and WillVfsAssetCacheStore(True)));
         if Result <> nil then
           FromPak := True;
-        {$ENDIF}{$ENDIF}
+        {$ELSE}
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, True);
+        {$ENDIF}{$ELSE}
+        Result := ActiveFileIO.GetFileStream(FileName, Mode, True);
+        {$ENDIF}
       end;
       if Result = nil then
       begin
-        if ((Mode and fmOpenWrite) <> 0) or (Mode = fmCreate) then
+        if ((Mode and fmOpenWrite) <> 0) or ((Mode and fmCreate) = fmCreate) then
           CreateDirectories(ExtractFilePath(FileName));
-        Result := TOSWMemoryStream.Create(OSWDirSeparators(FileName), Mode);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if IsReadOnly and WillVfsAssetCacheStore(False) then
+          Result := TFileStream.Create(OSWDirSeparators(FileName), Mode)
+        else
+        {$ENDIF}{$ENDIF}
+          Result := TOSWMemoryStream.Create(OSWDirSeparators(FileName), Mode);
       end;
     end;
     {$IFDEF FPC}{$IFNDEF LINUX}
@@ -649,7 +698,7 @@ end;
 { @routine $4C398C TOSWApplicationFileIO_GetFileStream }
 function TOSWApplicationFileIO.GetFileStream(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream;
 begin
-  if (Mode and 3) = 0 then Result := FPaks.LoadFile(FileName, InMemory)
+  if ((Mode and 3) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} then Result := FPaks.LoadFile(FileName, InMemory)
   else Result := nil;
 end;
 { @end $4C398C }

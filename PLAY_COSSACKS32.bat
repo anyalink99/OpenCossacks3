@@ -19,7 +19,7 @@ if not errorlevel 1 (
     )
 )
 
-%PY_CMD% tools\run_win32_sandbox.py --launch %*
+%PY_CMD% tools\run_win32_sandbox.py --launch --detach %*
 set "RC=%ERRORLEVEL%"
 if not "%RC%"=="0" (
     echo.

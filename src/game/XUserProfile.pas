@@ -56,7 +56,30 @@ var
 
 implementation
 
-uses SysUtils, XProject, OSWCrossPlatform, OSWApplicationFileIO{$IFDEF LINUX}, OSWFileStream{$ENDIF};
+uses SysUtils, XProject, OSWCrossPlatform, OSWApplicationFileIO{$IFDEF LINUX}, OSWFileStream{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterUserParserTree(Node: TOSWParserStruct);
+var
+  I: Integer;
+begin
+  if Node = nil then Exit;
+  for I := Node.GetCount - 1 downto 0 do
+    UnregisterUserParserTree(Node.GetChildByIndex(I));
+  ScriptUnregisterObj(Node);
+end;
+
+procedure UnregisterUserParserChildren(Node: TOSWParserStruct);
+var
+  I: Integer;
+begin
+  if Node = nil then Exit;
+  for I := Node.GetCount - 1 downto 0 do
+    UnregisterUserParserTree(Node.GetChildByIndex(I));
+end;
+{$ENDIF}
+{$ENDIF}
 
 {$IFNDEF FPC}
 type
@@ -101,6 +124,9 @@ begin
   FCustoms.Free;
   FProfiles.Free;
   FStateMachine.Free;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  UnregisterUserParserTree(FParserSelectUser);
+  {$ENDIF}{$ENDIF}
   FParserSelectUser.Free;
   inherited Destroy;
 end;
@@ -155,6 +181,9 @@ begin
     begin
       FProfileName := Normalized;
       FStateMachine.FStack.Clear;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterUserParserChildren(FParserSelectUser);
+      {$ENDIF}{$ENDIF}
       FParserSelectUser.Clear;
       RefreshSavesList;
       RefreshReplaysList;
@@ -243,8 +272,14 @@ begin
       Parser.LoadFromFile(DefaultProfileConfig);
       FProfileName := Name;
       Node := Parser.GetSection(0);
-      TXProject(FProject).LoadFromEngineIniStruct(Node.GetChild('Engine.static'));
-      FStateMachine.FStack.LoadFromStruct(Node.GetChild('Game.static'));
+      if Node <> nil then
+      begin
+        TXProject(FProject).LoadFromEngineIniStruct(Node.GetChild('Engine.static'));
+        FStateMachine.FStack.LoadFromStruct(Node.GetChild('Game.static'));
+      end;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterUserParserChildren(FParserSelectUser);
+      {$ENDIF}{$ENDIF}
       FParserSelectUser.Clear;
       NeedsSave := True;
     end
@@ -254,6 +289,9 @@ begin
       Node := Parser.GetSection(0);
       TXProject(FProject).LoadFromEngineIniStruct(Node.GetChild('Engine'));
       FStateMachine.FStack.LoadFromStruct(Node.GetChild('Variables'));
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterUserParserChildren(FParserSelectUser);
+      {$ENDIF}{$ENDIF}
       FParserSelectUser.Clear;
       FParserSelectUser.Assign(Node.GetChild('UserStruct'), True);
       NeedsSave := False;
@@ -264,6 +302,9 @@ begin
     begin
       Node := Parser.GetSection(0);
       FStateMachine.FStack.LoadFromStruct(Node.GetChild('Variables'));
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterUserParserChildren(FParserSelectUser);
+      {$ENDIF}{$ENDIF}
       FParserSelectUser.Clear;
       FParserSelectUser.Assign(Node.GetChild('UserStruct'), True);
     end;

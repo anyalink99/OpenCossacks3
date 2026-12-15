@@ -1,4 +1,5 @@
 unit XParticleFX;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -89,6 +90,16 @@ type
     FAnimatedSpriteFXRenderer: TOSWAnimatedSpriteFXRenderer; // @offset $40
     FMaterialInterface: TXMaterialLibraryInterface; // @offset $44
     FRayCastFunction: TXRayCastFunction; // @offset $48
+{$IFDEF CPUX86_64}
+    FNameBuckets: array of Integer;
+    FNameIndexCount: Integer;
+    FNameIndexDirty: Boolean;
+    procedure InvalidateNameIndex;
+    procedure RebuildNameIndex;
+  protected
+    procedure Notify(Item: TCollectionItem; Action: TCollectionNotification); override;
+  public
+{$ENDIF}
     function GetItems(Index: Integer): TXPFXItem; // @addr $760444
     function GetItemsByName(Name: AnsiString): TXPFXItem; // @addr $76046C
     procedure SetPerlinFXRenderer(Value: TOSWParticleFXRenderer); // @addr $760534
@@ -185,6 +196,9 @@ type
     procedure SetSpriteData(Value: TOSWBSpriteFX); // @addr $761154
     procedure SetAnimatedSpriteData(Value: TOSWBAnimatedSpriteFX); // @addr $761164
     procedure SetupEffect(Effect: TOSWObjectEffect); // @addr $76176C
+{$IFDEF CPUX86_64}
+    procedure SetupEffectWithItem(Effect: TOSWObjectEffect; Item: TXPFXItem);
+{$ENDIF}
     function GetOrCreateEffect(Owner: TOSWBaseSceneObject; const Key: AnsiString): TOSWObjectEffect; // @addr $761960
     procedure Assign(Source: TPersistent); override; // @addr $76147C @slot $08
     constructor Create(Collection: TCollection); override; // @addr $761270 @slot $1C
@@ -222,6 +236,16 @@ type
   TXPFXSourceLibrary = class(TCollection) // @size $1C
   public
     FPFXCollection: TXPFXCollection; // @offset $18
+{$IFDEF CPUX86_64}
+    FNameBuckets: array of Integer;
+    FNameIndexCount: Integer;
+    FNameIndexDirty: Boolean;
+    procedure InvalidateNameIndex;
+    procedure RebuildNameIndex;
+  protected
+    procedure Notify(Item: TCollectionItem; Action: TCollectionNotification); override;
+  public
+{$ENDIF}
     destructor Destroy; override; // @addr $761B8C
     function GetLibSource(Index: Integer): TXPFXLibSource; // @addr $761A98
     function GetLibSourceByName(Name: AnsiString): TXPFXLibSource; // @addr $761AC0
@@ -251,6 +275,24 @@ uses XGameObject, XDScriptMisc, OSWGeometry, OSWObjects, OSWCollection, OSWAppli
 type
   PtrInt = Integer;
   PtrUInt = Cardinal;
+{$ENDIF}
+
+{$IFDEF CPUX86_64}
+function HashAsciiLower(const S: AnsiString): Cardinal;
+var
+  I, Len: Integer;
+  C: Byte;
+begin
+  Result := 2166136261;
+  Len := Length(S);
+  for I := 1 to Len do
+  begin
+    C := Byte(S[I]);
+    if (C >= Ord('A')) and (C <= Ord('Z')) then
+      Inc(C, 32);
+    Result := (Result xor C) * 16777619;
+  end;
+end;
 {$ENDIF}
 
 { @routine $75F3C0 TXPFXItem_GetPFXType }
@@ -285,7 +327,7 @@ begin
   begin
     if Assigned(FManager) then
     begin
-      FManager.Destroy;
+      FManager.Free;
       FManager := nil;
     end;
     if Value = pfxPerlin then
@@ -349,7 +391,8 @@ begin
         TOSWSpriteFXManager(FManager).SetCadencer(GetCadencer);
         TOSWSpriteFXManager(FManager).SetRenderer(GetSpriteFXRenderer);
         TOSWSpriteFXManager(FManager).SetMaterialLibrary(GetMaterialLibrary);
-        TOSWSpriteFXManager(FManager).OnEndTimeReached := TXPFXCollection(Collection).DoSpriteEndTime;
+        if Assigned(Collection) then
+          TOSWSpriteFXManager(FManager).OnEndTimeReached := TXPFXCollection(Collection).DoSpriteEndTime;
         TOSWSpriteFXManager(FManager).LibManagerName := FName;
       end
     else if Value = pfxAnimatedSprite then
@@ -358,10 +401,13 @@ begin
         TOSWAnimatedSpriteFXManager(FManager).SetCadencer(GetCadencer);
         TOSWAnimatedSpriteFXManager(FManager).SetRenderer(GetAnimatedSpriteFXRenderer);
         TOSWAnimatedSpriteFXManager(FManager).SetMaterialLibrary(GetMaterialLibrary);
-        TOSWAnimatedSpriteFXManager(FManager).OnEndTimeReached := TXPFXCollection(Collection).DoAnimatedSpriteEndTime;
-        TOSWAnimatedSpriteFXManager(FManager).OnFrameChanged := TXPFXCollection(Collection).DoAnimatedSpriteChangeFrame;
-        TOSWAnimatedSpriteFXManager(FManager).OnEndFrameReached := TXPFXCollection(Collection).DoAnimatedSpriteEndFrame;
-        TOSWAnimatedSpriteFXManager(FManager).OnStartFrameReached := TXPFXCollection(Collection).DoAnimatedSpriteStartFrame;
+        if Assigned(Collection) then
+        begin
+          TOSWAnimatedSpriteFXManager(FManager).OnEndTimeReached := TXPFXCollection(Collection).DoAnimatedSpriteEndTime;
+          TOSWAnimatedSpriteFXManager(FManager).OnFrameChanged := TXPFXCollection(Collection).DoAnimatedSpriteChangeFrame;
+          TOSWAnimatedSpriteFXManager(FManager).OnEndFrameReached := TXPFXCollection(Collection).DoAnimatedSpriteEndFrame;
+          TOSWAnimatedSpriteFXManager(FManager).OnStartFrameReached := TXPFXCollection(Collection).DoAnimatedSpriteStartFrame;
+        end;
         TOSWAnimatedSpriteFXManager(FManager).LibManagerName := FName;
       end;
   end;
@@ -529,7 +575,10 @@ end;
 constructor TXPFXItem.Create(Collection: TCollection);
 begin
   inherited Create(Collection);
-  FName := Format('PFXManager%d', [Collection.Count]);
+  if Assigned(Collection) then
+    FName := Format('PFXManager%d', [Collection.Count])
+  else
+    FName := 'PFXManager0';
   FManager := nil;
 end;
 { @end $75FAA0 }
@@ -539,7 +588,7 @@ destructor TXPFXItem.Destroy;
 begin
   if Assigned(FManager) then
   begin
-    FManager.Destroy;
+    FManager.Free;
     FManager := nil;
   end;
   inherited Destroy;
@@ -762,6 +811,10 @@ end;
 procedure TXPFXItem.SetName(const Value: AnsiString);
 begin
   FName := Value;
+{$IFDEF CPUX86_64}
+  if Collection is TXPFXCollection then
+    TXPFXCollection(Collection).InvalidateNameIndex;
+{$ENDIF}
   if PFXType = pfxPerlin then
     TOSWPerlinPFXManager(FManager).LibManagerName := Value
   else if PFXType = pfxFire then
@@ -808,12 +861,89 @@ begin
     end;
 end;
 
+{$IFDEF CPUX86_64}
+procedure TXPFXCollection.InvalidateNameIndex;
+begin
+  FNameIndexDirty := True;
+end;
+
+procedure TXPFXCollection.Notify(Item: TCollectionItem; Action: TCollectionNotification);
+begin
+  inherited Notify(Item, Action);
+  FNameIndexDirty := True;
+end;
+
+procedure TXPFXCollection.RebuildNameIndex;
+var
+  BucketCount, Mask, I, Slot: Integer;
+  Item: TXPFXItem;
+begin
+  FNameIndexCount := Count;
+  FNameIndexDirty := False;
+  if Count <= 0 then
+  begin
+    SetLength(FNameBuckets, 0);
+    Exit;
+  end;
+  BucketCount := 16;
+  while BucketCount < Count * 2 do
+    BucketCount := BucketCount shl 1;
+  SetLength(FNameBuckets, BucketCount);
+  for I := 0 to BucketCount - 1 do
+    FNameBuckets[I] := -1;
+  Mask := BucketCount - 1;
+  for I := 0 to Count - 1 do
+  begin
+    Item := TXPFXItem(inherited GetItem(I));
+    if Item <> nil then
+    begin
+      Slot := Integer(HashAsciiLower(Item.FName) and Cardinal(Mask));
+      while FNameBuckets[Slot] <> -1 do
+        Slot := (Slot + 1) and Mask;
+      FNameBuckets[Slot] := I;
+    end;
+  end;
+end;
+{$ENDIF}
+
 { @routine $76046C TXPFXCollection_GetItemsByName }
 function TXPFXCollection.GetItemsByName(Name: AnsiString): TXPFXItem;
 var
   I: Integer;
+{$IFDEF CPUX86_64}
+  BucketCount, Mask, Slot, Idx: Integer;
+  Candidate: TXPFXItem;
+{$ENDIF}
 begin
   Result := nil;
+{$IFDEF CPUX86_64}
+  if Count <= 0 then Exit;
+  if FNameIndexDirty or (FNameIndexCount <> Count) or (Length(FNameBuckets) = 0) then
+    RebuildNameIndex;
+  BucketCount := Length(FNameBuckets);
+  if BucketCount > 0 then
+  begin
+    Mask := BucketCount - 1;
+    Slot := Integer(HashAsciiLower(Name) and Cardinal(Mask));
+    for I := 0 to BucketCount - 1 do
+    begin
+      Idx := FNameBuckets[Slot];
+      if Idx < 0 then
+        Exit;
+      if (Idx < Count) then
+      begin
+        Candidate := TXPFXItem(inherited GetItem(Idx));
+        if (Candidate <> nil) and SameText(Candidate.FName, Name) then
+        begin
+          Result := Candidate;
+          Exit;
+        end;
+      end;
+      Slot := (Slot + 1) and Mask;
+    end;
+    Exit;
+  end;
+{$ENDIF}
   for I := 0 to Count - 1 do
     if SameText(GetItems(I).FName, Name) then
     begin
@@ -1002,6 +1132,10 @@ begin
   FAnimatedSpriteFXRenderer := nil;
   FMaterialInterface := nil;
   FRayCastFunction := nil;
+{$IFDEF CPUX86_64}
+  FNameIndexCount := 0;
+  FNameIndexDirty := True;
+{$ENDIF}
   gManagerCollection := Self;
 end;
 { @end $76072C }
@@ -1009,6 +1143,8 @@ end;
 { @routine $7607B4 TXPFXCollection_Destroy }
 destructor TXPFXCollection.Destroy;
 begin
+  if gManagerCollection = Self then
+    gManagerCollection := nil;
   inherited Destroy;
 end;
 { @end $7607B4 }
@@ -1142,7 +1278,7 @@ var
   Item: TXPFXItem;
 begin
   Result := nil;
-  if FEnabled then
+  if FEnabled and Assigned(Owner) then
   begin
     Item := GetItemsByName(ManagerName);
     if Assigned(Item) then
@@ -1205,6 +1341,7 @@ var
   Item: TXPFXItem;
   Effect: TOSWObjectEffect;
 begin
+  if not Assigned(Owner) then Exit;
   Item := GetItemsByName(ManagerName);
   if Assigned(Item) then
   begin
@@ -1289,10 +1426,13 @@ begin
   if Assigned(Stream) then
   begin
     Parser := TOSWParserEx.Create;
-    for I := 0 to Count - 1 do
-      GetItems(I).SaveToStruct(Parser.AddSection(nil, '', '', ''));
-    Parser.SaveToStream(Stream);
-    Parser.Free;
+    try
+      for I := 0 to Count - 1 do
+        GetItems(I).SaveToStruct(Parser.AddSection(nil, '', '', ''));
+      Parser.SaveToStream(Stream);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 
@@ -1320,10 +1460,16 @@ var
   I: Integer;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  Clear;
-  for I := 0 to Parser.GetCount - 1 do Add.LoadFromStruct(Parser.GetSection(I));
-  Parser.Free;
+  try
+    Parser.LoadFromStream(Stream);
+    Clear;
+    for I := 0 to Parser.GetCount - 1 do Add.LoadFromStruct(Parser.GetSection(I));
+  finally
+    Parser.Free;
+  end;
+{$IFDEF CPUX86_64}
+  FNameIndexDirty := True;
+{$ENDIF}
 end;
 { @end $760D44 }
 
@@ -1353,7 +1499,8 @@ procedure TXPFXCollection.SetRayCastFunction(const Value: TXRayCastFunction);
 var
   I: Integer;
 begin
-  if TMethod(Value).Code <> TMethod(FRayCastFunction).Code then
+  if (TMethod(Value).Code <> TMethod(FRayCastFunction).Code) or
+     (TMethod(Value).Data <> TMethod(FRayCastFunction).Data) then
   begin
     FRayCastFunction := Value;
     for I := 0 to Count - 1 do GetItems(I).SetRayCastFunction(Value);
@@ -1368,7 +1515,8 @@ var
   SavedX, SavedY, SavedZ: Single;
   SavedSender, SavedPoint, SavedLimit: PtrInt;
 begin
-  if TOSWBThorFX(Sender).FOnCalcPointState <> '' then
+  if Assigned(Sender) and (TOSWBThorFX(Sender).FOnCalcPointState <> '') and
+     Assigned(TOSWBThorFX(Sender).FOwner) and Assigned(TOSWBThorFX(Sender).FManager) then
   begin
     GameOwner := TOSWBThorFX(Sender).FOwner.Owner;
     if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1403,7 +1551,9 @@ var
   GameOwner: TOSWBaseSceneObject;
   Position: TAffineVector;
 begin
-  if Assigned(FRayCastFunction) then
+  if Assigned(FRayCastFunction) and Assigned(Sender) and Assigned(Particle) and
+     Assigned(TOSWBFountainFX(Sender).FOwner) and
+     (TOSWBFountainFX(Sender).FOwner.Owner is TOSWBaseSceneObject) then
   begin
     GameOwner := TOSWBaseSceneObject(TOSWBFountainFX(Sender).FOwner.Owner);
     Position := GameOwner.LocalToAbsolute(Particle^.Position);
@@ -1417,8 +1567,10 @@ procedure TXPFXCollection.DoSpriteEndTime(Sender: TObject);
 var
   GameOwner: TPersistent;
 begin
+  if not Assigned(Sender) then Exit;
   with TOSWSprite(Sender) do
-    if TOSWBSpriteFX(FSpatialData).FOnEndTimeState <> '' then
+    if Assigned(FSpatialData) and (TOSWBSpriteFX(FSpatialData).FOnEndTimeState <> '') and
+       Assigned(TOSWBSpriteFX(FSpatialData).FOwner) then
     begin
       GameOwner := TOSWBSpriteFX(FSpatialData).FOwner.Owner;
       if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1432,8 +1584,10 @@ procedure TXPFXCollection.DoAnimatedSpriteEndTime(Sender: TObject);
 var
   GameOwner: TPersistent;
 begin
+  if not Assigned(Sender) then Exit;
   with TOSWAnimatedSprite(Sender) do
-    if TOSWBAnimatedSpriteFX(FSpatialData).FOnEndTimeState <> '' then
+    if Assigned(FSpatialData) and (TOSWBAnimatedSpriteFX(FSpatialData).FOnEndTimeState <> '') and
+       Assigned(TOSWBAnimatedSpriteFX(FSpatialData).FOwner) then
     begin
       GameOwner := TOSWBAnimatedSpriteFX(FSpatialData).FOwner.Owner;
       if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1447,8 +1601,10 @@ procedure TXPFXCollection.DoAnimatedSpriteChangeFrame(Sender: TObject);
 var
   GameOwner: TPersistent;
 begin
+  if not Assigned(Sender) then Exit;
   with TOSWAnimatedSprite(Sender) do
-    if TOSWBAnimatedSpriteFX(FSpatialData).FOnFrameState <> '' then
+    if Assigned(FSpatialData) and (TOSWBAnimatedSpriteFX(FSpatialData).FOnFrameState <> '') and
+       Assigned(TOSWBAnimatedSpriteFX(FSpatialData).FOwner) then
     begin
       GameOwner := TOSWBAnimatedSpriteFX(FSpatialData).FOwner.Owner;
       if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1462,8 +1618,10 @@ procedure TXPFXCollection.DoAnimatedSpriteEndFrame(Sender: TObject);
 var
   GameOwner: TPersistent;
 begin
+  if not Assigned(Sender) then Exit;
   with TOSWAnimatedSprite(Sender) do
-    if TOSWBAnimatedSpriteFX(FSpatialData).FOnEndFrameState <> '' then
+    if Assigned(FSpatialData) and (TOSWBAnimatedSpriteFX(FSpatialData).FOnEndFrameState <> '') and
+       Assigned(TOSWBAnimatedSpriteFX(FSpatialData).FOwner) then
     begin
       GameOwner := TOSWBAnimatedSpriteFX(FSpatialData).FOwner.Owner;
       if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1477,8 +1635,10 @@ procedure TXPFXCollection.DoAnimatedSpriteStartFrame(Sender: TObject);
 var
   GameOwner: TPersistent;
 begin
+  if not Assigned(Sender) then Exit;
   with TOSWAnimatedSprite(Sender) do
-    if TOSWBAnimatedSpriteFX(FSpatialData).FOnStartFrameState <> '' then
+    if Assigned(FSpatialData) and (TOSWBAnimatedSpriteFX(FSpatialData).FOnStartFrameState <> '') and
+       Assigned(TOSWBAnimatedSpriteFX(FSpatialData).FOwner) then
     begin
       GameOwner := TOSWBAnimatedSpriteFX(FSpatialData).FOwner.Owner;
       if (GameOwner is TXGameObject) and TXGameObject(GameOwner).GetStateMachineEnabled then
@@ -1602,6 +1762,10 @@ begin
   SpriteData.SetName(Value);
   AnimatedSpriteData.SetName(Value);
   SourceName := Value;
+{$IFDEF CPUX86_64}
+  if Collection is TXPFXSourceLibrary then
+    TXPFXSourceLibrary(Collection).InvalidateNameIndex;
+{$ENDIF}
 end;
 { @end $7611EC }
 
@@ -1613,31 +1777,41 @@ begin
   FFireData := TOSWBFireFX.Create(nil);
   FTracerData := TXTracerFX.Create(nil);
   FThorData := TOSWBThorFX.Create(nil);
-  ThorData.OnCalcPoint := TXPFXSourceLibrary(Collection).PFXCollection.DoThorCalcPoint;
+  if Assigned(Collection) and Assigned(TXPFXSourceLibrary(Collection).PFXCollection) then
+    ThorData.OnCalcPoint := TXPFXSourceLibrary(Collection).PFXCollection.DoThorCalcPoint;
   FFountainData := TOSWBFountainFX.Create(nil);
-  FountainData.OnRayCast := TXPFXSourceLibrary(Collection).PFXCollection.DoFountainCalcFloor;
+  if Assigned(Collection) and Assigned(TXPFXSourceLibrary(Collection).PFXCollection) then
+    FountainData.OnRayCast := TXPFXSourceLibrary(Collection).PFXCollection.DoFountainCalcFloor;
   FTrailData := TOSWBTrailFX.Create(nil);
   FAtmosphereData := TOSWBAtmosphereFX.Create(nil);
   FSpriteData := TOSWBSpriteFX.Create(nil);
   FAnimatedSpriteData := TOSWBAnimatedSpriteFX.Create(nil);
   LibManagerName := '';
-  SourceID := Collection.Count;
-  SetLibSourceName(Format('LibSourceName%d', [Collection.Count]));
+  if Assigned(Collection) then
+  begin
+    SourceID := Collection.Count;
+    SetLibSourceName(Format('LibSourceName%d', [Collection.Count]));
+  end
+  else
+  begin
+    SourceID := 0;
+    SetLibSourceName('LibSourceName0');
+  end;
 end;
 { @end $761270 }
 
 { @routine $7613FC TXPFXLibSource_Destroy }
 destructor TXPFXLibSource.Destroy;
 begin
-  SourceData.Destroy;
-  FireData.Destroy;
-  TracerData.Destroy;
-  ThorData.Destroy;
-  FountainData.Destroy;
-  TrailData.Destroy;
-  AtmosphereData.Destroy;
-  SpriteData.Destroy;
-  AnimatedSpriteData.Destroy;
+  SourceData.Free;
+  FireData.Free;
+  TracerData.Free;
+  ThorData.Free;
+  FountainData.Free;
+  TrailData.Free;
+  AtmosphereData.Free;
+  SpriteData.Free;
+  AnimatedSpriteData.Free;
   inherited Destroy;
 end;
 { @end $7613FC }
@@ -1666,6 +1840,7 @@ end;
 function TXPFXLibSource.SaveToStruct(Node: TOSWParserStruct): Boolean;
 begin
   Result := False;
+  if not Assigned(Node) then Exit;
   Node.WriteAsString('LibManagerName', LibManagerName);
   Node.WriteAsInteger('LibSourceID', SourceID);
   Node.WriteAsString('LibSourceName', SourceName);
@@ -1684,6 +1859,7 @@ end;
 function TXPFXLibSource.LoadFromStruct(Node: TOSWParserStruct): Boolean;
 begin
   Result := False;
+  if not Assigned(Node) then Exit;
   if Node.GetChild('source') = nil then SourceData.LoadFromStruct(Node)
   else SourceData.LoadFromStruct(Node.GetChild('source'));
   FireData.LoadFromStruct(Node.GetChild('fire'));
@@ -1700,12 +1876,9 @@ begin
 end;
 { @end $761510 }
 
-{ @routine $76176C TXPFXLibSource_SetupEffect }
-procedure TXPFXLibSource.SetupEffect(Effect: TOSWObjectEffect);
-var
-  Item: TXPFXItem;
+{$IFDEF CPUX86_64}
+procedure TXPFXLibSource.SetupEffectWithItem(Effect: TOSWObjectEffect; Item: TXPFXItem);
 begin
-  Item := TXPFXSourceLibrary(Collection).PFXCollection.GetItemsByName(LibManagerName);
   if Assigned(Item) then
   begin
     if (Item.PFXType = pfxPerlin) and (Effect is TOSWSourcePFXEffect) then
@@ -1753,6 +1926,65 @@ begin
       end;
   end;
 end;
+{$ENDIF}
+
+{ @routine $76176C TXPFXLibSource_SetupEffect }
+procedure TXPFXLibSource.SetupEffect(Effect: TOSWObjectEffect);
+var
+  Item: TXPFXItem;
+begin
+  Item := TXPFXSourceLibrary(Collection).PFXCollection.GetItemsByName(LibManagerName);
+{$IFDEF CPUX86_64}
+  SetupEffectWithItem(Effect, Item);
+{$ELSE}
+  if Assigned(Item) then
+  begin
+    if (Item.PFXType = pfxPerlin) and (Effect is TOSWSourcePFXEffect) then
+      begin
+        TOSWSourcePFXEffect(Effect).SetManager(TOSWPerlinPFXManager(Item.FManager));
+        TOSWSourcePFXEffect(Effect).AssignData(SourceData);
+      end
+    else if (Item.PFXType = pfxFire) and (Effect is TOSWBFireFX) then
+      begin
+        TOSWBFireFX(Effect).SetManager(TOSWFireFXManager(Item.FManager));
+      end
+    else if (Item.PFXType = pfxTracer) and (Effect is TXTracerFX) then
+      begin
+        TXTracerFXManager(Item.FManager).SetupTracerFX(TXTracerFX(Effect));
+      end
+    else if (Item.PFXType = pfxThor) and (Effect is TOSWBThorFX) then
+      begin
+        TOSWBThorFX(Effect).SetManager(TOSWThorFXManager(Item.FManager));
+        TOSWBThorFX(Effect).AssignData(ThorData);
+      end
+    else if (Item.PFXType = pfxFountain) and (Effect is TOSWBFountainFX) then
+      begin
+        TOSWBFountainFX(Effect).SetManager(TOSWFountainFXManager(Item.FManager));
+        TOSWBFountainFX(Effect).AssignData(FountainData);
+      end
+    else if (Item.PFXType = pfxTrail) and (Effect is TOSWBTrailFX) then
+      begin
+        TOSWBTrailFX(Effect).SetManager(TOSWTrailFXManager(Item.FManager));
+        TOSWBTrailFX(Effect).AssignData(TrailData);
+      end
+    else if (Item.PFXType = pfxAtmosphere) and (Effect is TOSWBAtmosphereFX) then
+      begin
+        TOSWBAtmosphereFX(Effect).SetManager(TOSWAtmosphereFXManager(Item.FManager));
+        TOSWBAtmosphereFX(Effect).AssignData(AtmosphereData);
+      end
+    else if (Item.PFXType = pfxSprite) and (Effect is TOSWBSpriteFX) then
+      begin
+        TOSWBSpriteFX(Effect).SetManager(TOSWSpriteFXManager(Item.FManager));
+        TOSWBSpriteFX(Effect).AssignData(SpriteData);
+      end
+    else if (Item.PFXType = pfxAnimatedSprite) and (Effect is TOSWBAnimatedSpriteFX) then
+      begin
+        TOSWBAnimatedSpriteFX(Effect).SetManager(TOSWAnimatedSpriteFXManager(Item.FManager));
+        TOSWBAnimatedSpriteFX(Effect).AssignData(AnimatedSpriteData);
+      end;
+  end;
+{$ENDIF}
+end;
 { @end $76176C }
 
 { @routine $761960 TXPFXLibSource_GetOrCreateEffect }
@@ -1760,6 +1992,11 @@ function TXPFXLibSource.GetOrCreateEffect(Owner: TOSWBaseSceneObject; const Key:
 var
   Item: TXPFXItem;
 begin
+  if not Assigned(Owner) then
+  begin
+    Result := nil;
+    Exit;
+  end;
   Item := TXPFXSourceLibrary(Collection).PFXCollection.GetItemsByName(LibManagerName);
   if Assigned(Item) and (Item.PFXType = pfxPerlin) then
     Result := GetOrCreateSourcePFX(Owner, Key)
@@ -1780,7 +2017,11 @@ begin
   else if Assigned(Item) and (Item.PFXType = pfxAnimatedSprite) then
     Result := GetOrCreateAnimatedSpriteFX(Owner, Key)
   else Result := nil;
+{$IFDEF CPUX86_64}
+  if Assigned(Result) then SetupEffectWithItem(Result, Item);
+{$ELSE}
   if Assigned(Result) then SetupEffect(Result);
+{$ENDIF}
 end;
 { @end $761960 }
 
@@ -2024,12 +2265,89 @@ begin
     end;
 end;
 
+{$IFDEF CPUX86_64}
+procedure TXPFXSourceLibrary.InvalidateNameIndex;
+begin
+  FNameIndexDirty := True;
+end;
+
+procedure TXPFXSourceLibrary.Notify(Item: TCollectionItem; Action: TCollectionNotification);
+begin
+  inherited Notify(Item, Action);
+  FNameIndexDirty := True;
+end;
+
+procedure TXPFXSourceLibrary.RebuildNameIndex;
+var
+  BucketCount, Mask, I, Slot: Integer;
+  Src: TXPFXLibSource;
+begin
+  FNameIndexCount := Count;
+  FNameIndexDirty := False;
+  if Count <= 0 then
+  begin
+    SetLength(FNameBuckets, 0);
+    Exit;
+  end;
+  BucketCount := 16;
+  while BucketCount < Count * 2 do
+    BucketCount := BucketCount shl 1;
+  SetLength(FNameBuckets, BucketCount);
+  for I := 0 to BucketCount - 1 do
+    FNameBuckets[I] := -1;
+  Mask := BucketCount - 1;
+  for I := 0 to Count - 1 do
+  begin
+    Src := TXPFXLibSource(inherited GetItem(I));
+    if Src <> nil then
+    begin
+      Slot := Integer(HashAsciiLower(Src.SourceName) and Cardinal(Mask));
+      while FNameBuckets[Slot] <> -1 do
+        Slot := (Slot + 1) and Mask;
+      FNameBuckets[Slot] := I;
+    end;
+  end;
+end;
+{$ENDIF}
+
 { @routine $761AC0 TXPFXSourceLibrary_GetLibSourceByName }
 function TXPFXSourceLibrary.GetLibSourceByName(Name: AnsiString): TXPFXLibSource;
 var
   I: Integer;
+{$IFDEF CPUX86_64}
+  BucketCount, Mask, Slot, Idx: Integer;
+  Candidate: TXPFXLibSource;
+{$ENDIF}
 begin
   Result := nil;
+{$IFDEF CPUX86_64}
+  if Count <= 0 then Exit;
+  if FNameIndexDirty or (FNameIndexCount <> Count) or (Length(FNameBuckets) = 0) then
+    RebuildNameIndex;
+  BucketCount := Length(FNameBuckets);
+  if BucketCount > 0 then
+  begin
+    Mask := BucketCount - 1;
+    Slot := Integer(HashAsciiLower(Name) and Cardinal(Mask));
+    for I := 0 to BucketCount - 1 do
+    begin
+      Idx := FNameBuckets[Slot];
+      if Idx < 0 then
+        Exit;
+      if Idx < Count then
+      begin
+        Candidate := TXPFXLibSource(inherited GetItem(Idx));
+        if (Candidate <> nil) and SameText(Candidate.SourceName, Name) then
+        begin
+          Result := Candidate;
+          Exit;
+        end;
+      end;
+      Slot := (Slot + 1) and Mask;
+    end;
+    Exit;
+  end;
+{$ENDIF}
   for I := 0 to Count - 1 do
     if SameText(GetLibSource(I).SourceName, Name) then
     begin
@@ -2069,6 +2387,10 @@ constructor TXPFXSourceLibrary.Create;
 begin
   inherited Create(TXPFXLibSource);
   PFXCollection := nil;
+{$IFDEF CPUX86_64}
+  FNameIndexCount := 0;
+  FNameIndexDirty := True;
+{$ENDIF}
 end;
 { @end $761B4C }
 
@@ -2144,10 +2466,13 @@ begin
   if Assigned(Stream) then
   begin
     Parser := TOSWParserEx.Create;
-    for I := 0 to Count - 1 do
-      GetLibSource(I).SaveToStruct(Parser.AddSection(nil, '', '', ''));
-    Parser.SaveToStream(Stream);
-    Parser.Free;
+    try
+      for I := 0 to Count - 1 do
+        GetLibSource(I).SaveToStruct(Parser.AddSection(nil, '', '', ''));
+      Parser.SaveToStream(Stream);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 
@@ -2175,10 +2500,16 @@ var
   I: Integer;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  Clear;
-  for I := 0 to Parser.GetCount - 1 do Add.LoadFromStruct(Parser.GetSection(I));
-  Parser.Free;
+  try
+    Parser.LoadFromStream(Stream);
+    Clear;
+    for I := 0 to Parser.GetCount - 1 do Add.LoadFromStruct(Parser.GetSection(I));
+  finally
+    Parser.Free;
+  end;
+{$IFDEF CPUX86_64}
+  FNameIndexDirty := True;
+{$ENDIF}
 end;
 { @end $761C94 }
 

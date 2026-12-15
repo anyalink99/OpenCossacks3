@@ -298,7 +298,7 @@ begin
     if Links[I] = Node then
     begin
       Links.Delete(I);
-      LinkNames.Delete(I);
+      if I < LinkNames.Count then LinkNames.Delete(I);
     end;
 end;
 { @end $7E4954 }
@@ -342,15 +342,22 @@ end;
 
 { @routine $7E4A64 TXTrackNodeList_DeleteTrackNode }
 procedure TXTrackNodeList.DeleteTrackNode(Index: Integer);
-var I, J: Integer;
+var
+  I, J: Integer;
+  TargetNode, CurrNode: TXTrackNode;
 begin
+  TargetNode := GetTrackNode(Index);
+  if TargetNode = nil then Exit;
   for I := 0 to FCount - 1 do
-    for J := GetTrackNode(I).Links.Count - 1 downto 0 do
-      if GetTrackNode(I).Links[J] = GetTrackNode(Index) then
+  begin
+    CurrNode := TXTrackNode(FList^[I]);
+    for J := CurrNode.Links.Count - 1 downto 0 do
+      if CurrNode.Links[J] = TargetNode then
       begin
-        GetTrackNode(I).Links.Delete(J);
-        GetTrackNode(I).LinkNames.Delete(J);
+        CurrNode.Links.Delete(J);
+        if J < CurrNode.LinkNames.Count then CurrNode.LinkNames.Delete(J);
       end;
+  end;
   DeleteAndFree(Index);
   DoCachingIndicies;
 end;
@@ -399,7 +406,7 @@ var I: Integer;
 begin
   Result := -1;
   for I := 0 to FCount - 1 do
-    if GetTrackNode(I) = Node then
+    if TXTrackNode(FList^[I]) = Node then
     begin
       Result := I;
       Exit;
@@ -413,9 +420,9 @@ var I: Integer;
 begin
   Result := nil;
   for I := 0 to FCount - 1 do
-    if GetTrackNode(I).Name = Value then
+    if TXTrackNode(FList^[I]).Name = Value then
     begin
-      Result := GetTrackNode(I);
+      Result := TXTrackNode(FList^[I]);
       Break;
     end;
 end;
@@ -426,9 +433,9 @@ function TXTrackNodeList.GetTrackNodeByPosition(Position: TVector3f): TXTrackNod
 var I: Integer;
 begin
   for I := 0 to FCount - 1 do
-    if VectorEqualsEpsilon(Position, GetTrackNode(I).Position) then
+    if VectorEqualsEpsilon(Position, TXTrackNode(FList^[I]).Position) then
     begin
-      Result := GetTrackNode(I);
+      Result := TXTrackNode(FList^[I]);
       Exit;
     end;
   Result := nil;
@@ -441,7 +448,7 @@ var
 begin
   Result := -1;
   for I := 0 to FCount - 1 do
-    if GetTrackNode(I).Name = Name then
+    if TXTrackNode(FList^[I]).Name = Name then
     begin
       Result := I;
       Exit;
@@ -453,7 +460,7 @@ function TXTrackNodeList.GetIndexByTrackNode(Node: TXTrackNode): Integer;
 var I: Integer;
 begin
   for I := 0 to FCount - 1 do
-    if GetTrackNode(I) = Node then
+    if TXTrackNode(FList^[I]) = Node then
     begin
       Result := I;
       Exit;
@@ -492,6 +499,8 @@ begin
   Stream.Read(PositionSpread, SizeOf(PositionSpread));
   Stream.Read(NodeCount, SizeOf(NodeCount));
   Stream.Seek(16, soCurrent);
+  if NodeCount > Capacity then
+    Capacity := NodeCount;
   for I := 0 to NodeCount - 1 do
   begin
     Node := AddTrackNode;
@@ -532,35 +541,146 @@ end;
 
 { @routine $7E4E68 TXTrackNodeList_FindNeighbourNodesByNames }
 procedure TXTrackNodeList.FindNeighbourNodesByNames;
+type
+  TNodeNameEntry = record
+    Name: AnsiString;
+    Order: Integer;
+    Node: TXTrackNode;
+  end;
 var
   I, J: Integer;
-  LinkedNode: TXTrackNode;
-begin
-  for I := 0 to FCount - 1 do
-    with GetTrackNode(I) do
+  CurrNode, LinkedNode: TXTrackNode;
+  Entries: array of TNodeNameEntry;
+
+  function CompareEntry(const A, B: TNodeNameEntry): Integer;
+  begin
+    if A.Name < B.Name then Result := -1
+    else if A.Name > B.Name then Result := 1
+    else Result := A.Order - B.Order;
+  end;
+
+  procedure SortEntries(Lo, Hi: Integer);
+  var
+    L, R: Integer;
+    Pivot, Temp: TNodeNameEntry;
+  begin
+    while Lo < Hi do
     begin
-      Links.Clear;
-      for J := 0 to LinkNames.Count - 1 do
+      L := Lo;
+      R := Hi;
+      Pivot := Entries[(Lo + Hi) shr 1];
+      repeat
+        while CompareEntry(Entries[L], Pivot) < 0 do Inc(L);
+        while CompareEntry(Entries[R], Pivot) > 0 do Dec(R);
+        if L <= R then
+        begin
+          if L <> R then
+          begin
+            Temp := Entries[L];
+            Entries[L] := Entries[R];
+            Entries[R] := Temp;
+          end;
+          Inc(L);
+          Dec(R);
+        end;
+      until L > R;
+      if (R - Lo) < (Hi - L) then
       begin
-        LinkedNode := GetTrackNodeByName(LinkNames[J]);
-        if LinkedNode <> nil then Links.Add(LinkedNode);
+        if Lo < R then SortEntries(Lo, R);
+        Lo := L;
+      end
+      else
+      begin
+        if L < Hi then SortEntries(L, Hi);
+        Hi := R;
       end;
     end;
+  end;
+
+  function FindByNameFast(const TargetName: AnsiString): TXTrackNode;
+  var
+    Lo, Hi, Mid: Integer;
+  begin
+    Result := nil;
+    Lo := 0;
+    Hi := High(Entries);
+    while Lo <= Hi do
+    begin
+      Mid := (Lo + Hi) shr 1;
+      if Entries[Mid].Name < TargetName then
+        Lo := Mid + 1
+      else if Entries[Mid].Name > TargetName then
+        Hi := Mid - 1
+      else
+      begin
+        // Walk back to first occurrence to preserve exact GetTrackNodeByName semantics
+        while (Mid > 0) and (Entries[Mid - 1].Name = TargetName) do
+          Dec(Mid);
+        Result := Entries[Mid].Node;
+        Exit;
+      end;
+    end;
+  end;
+
+begin
+  if FCount > 32 then
+  begin
+    SetLength(Entries, FCount);
+    for I := 0 to FCount - 1 do
+    begin
+      CurrNode := TXTrackNode(FList^[I]);
+      Entries[I].Name := CurrNode.Name;
+      Entries[I].Order := I;
+      Entries[I].Node := CurrNode;
+    end;
+    SortEntries(0, FCount - 1);
+    for I := 0 to FCount - 1 do
+    begin
+      CurrNode := TXTrackNode(FList^[I]);
+      CurrNode.Links.Clear;
+      for J := 0 to CurrNode.LinkNames.Count - 1 do
+      begin
+        LinkedNode := FindByNameFast(CurrNode.LinkNames[J]);
+        if LinkedNode <> nil then CurrNode.Links.Add(LinkedNode);
+      end;
+    end;
+  end
+  else
+  begin
+    for I := 0 to FCount - 1 do
+    begin
+      CurrNode := TXTrackNode(FList^[I]);
+      CurrNode.Links.Clear;
+      for J := 0 to CurrNode.LinkNames.Count - 1 do
+      begin
+        LinkedNode := GetTrackNodeByName(CurrNode.LinkNames[J]);
+        if LinkedNode <> nil then CurrNode.Links.Add(LinkedNode);
+      end;
+    end;
+  end;
   ReflectTrackNodeConnections;
 end;
 { @end $7E4E68 }
 
 { @routine $7E4F34 TXTrackNodeList_ReflectTrackNodeConnections }
 procedure TXTrackNodeList.ReflectTrackNodeConnections;
-var I, J: Integer;
+var
+  I, J: Integer;
+  CurrNode, OtherNode: TXTrackNode;
 begin
   for I := 0 to FCount - 1 do
-    for J := 0 to GetTrackNode(I).Links.Count - 1 do
-      if TXTrackNode(GetTrackNode(I).Links[J]).LinkNames.IndexOf(GetTrackNode(I).Name) = -1 then
+  begin
+    CurrNode := TXTrackNode(FList^[I]);
+    for J := 0 to CurrNode.Links.Count - 1 do
+    begin
+      OtherNode := TXTrackNode(CurrNode.Links[J]);
+      if (OtherNode <> nil) and (OtherNode.Links.IndexOf(CurrNode) = -1) then
       begin
-        TXTrackNode(GetTrackNode(I).Links[J]).LinkNames.Add(GetTrackNode(I).Name);
-        TXTrackNode(GetTrackNode(I).Links[J]).Links.Add(GetTrackNode(I));
+        OtherNode.LinkNames.Add(CurrNode.Name);
+        OtherNode.Links.Add(CurrNode);
       end;
+    end;
+  end;
 end;
 { @end $7E4F34 }
 
@@ -678,15 +798,15 @@ end;
 { @routine $7E52A4 TXTrackNodeList_GetTrackNodePath }
 function TXTrackNodeList.GetTrackNodePath(StartIndex, EndIndex: Integer; ClearPath: Boolean): Boolean;
 var
-  Start, Finish, Node: TXTrackNode;
-  CurrentIndex, I, OldCount, NewCount: Integer;
+  Start, Finish, Node, CurrNode, NextNode: TXTrackNode;
+  CurrentIndex, I, OldCount, NewCount, MinDedup: Integer;
   ContinueSearch: Boolean;
-  StepCost: Single;
+  StepCost, NewCost, CurrCost: Single;
 begin
   Result := False;
-  if not IsInRange(StartIndex, 0, FCount - 1) or not IsInRange(EndIndex, 0, FCount - 1) then Exit;
-  Start := GetTrackNode(StartIndex);
-  Finish := GetTrackNode(EndIndex);
+  if (StartIndex < 0) or (StartIndex >= FCount) or (EndIndex < 0) or (EndIndex >= FCount) then Exit;
+  Start := TXTrackNode(FList^[StartIndex]);
+  Finish := TXTrackNode(FList^[EndIndex]);
   if ClearPath then Path.Clear;
   if StartIndex = EndIndex then
   begin
@@ -696,43 +816,49 @@ begin
     Exit;
   end;
   for I := 0 to FCount - 1 do
-    with GetTrackNode(I) do
-    begin
-      Cost := 3.4e38;
-      Visited := False;
-      Previous := nil;
-    end;
+  begin
+    Node := TXTrackNode(FList^[I]);
+    Node.Cost := 3.4e38;
+    Node.Visited := False;
+    Node.Previous := nil;
+  end;
   Start.Cost := 0;
   CurrentIndex := StartIndex;
   ContinueSearch := True;
   while ContinueSearch do
   begin
-    for I := 0 to GetTrackNode(CurrentIndex).Links.Count - 1 do
-      if (TXTrackNode(GetTrackNode(CurrentIndex).Links[I]) = Finish) or
-         TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Enabled then
-        if not TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Visited then
+    CurrNode := TXTrackNode(FList^[CurrentIndex]);
+    CurrCost := CurrNode.Cost;
+    for I := 0 to CurrNode.Links.Count - 1 do
+    begin
+      NextNode := TXTrackNode(CurrNode.Links[I]);
+      if (NextNode = Finish) or NextNode.Enabled then
+        if not NextNode.Visited then
         begin
-          StepCost := TrackNodesDist(GetTrackNode(CurrentIndex), TXTrackNode(GetTrackNode(CurrentIndex).Links[I]));
-          if (GetTrackNode(CurrentIndex).Cost + StepCost < TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Cost) or
-            ((GetTrackNode(CurrentIndex).Cost + StepCost = TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Cost) and
-             (TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Previous <> nil) and
-             (TXTrackNode(GetTrackNode(CurrentIndex).Links[I]).Previous.Weight < GetTrackNode(CurrentIndex).Weight)) then
-            with TXTrackNode(GetTrackNode(CurrentIndex).Links[I]) do
-            begin
-              Cost := GetTrackNode(CurrentIndex).Cost + StepCost;
-              Previous := GetTrackNode(CurrentIndex);
-            end;
+          StepCost := TrackNodesDist(CurrNode, NextNode);
+          NewCost := CurrCost + StepCost;
+          if (NewCost < NextNode.Cost) or
+            ((NewCost = NextNode.Cost) and
+             (NextNode.Previous <> nil) and
+             (NextNode.Previous.Weight < CurrNode.Weight)) then
+          begin
+            NextNode.Cost := NewCost;
+            NextNode.Previous := CurrNode;
+          end;
         end;
-    GetTrackNode(CurrentIndex).Visited := True;
+    end;
+    CurrNode.Visited := True;
     StepCost := 3.4e38;
     CurrentIndex := -1;
     for I := 0 to FCount - 1 do
-      if (GetTrackNode(I) = Finish) or GetTrackNode(I).Enabled then
-        if not GetTrackNode(I).Visited and (GetTrackNode(I).Cost < StepCost) then
-        begin
-          CurrentIndex := I;
-          StepCost := GetTrackNode(I).Cost;
-        end;
+    begin
+      Node := TXTrackNode(FList^[I]);
+      if ((Node = Finish) or Node.Enabled) and (not Node.Visited) and (Node.Cost < StepCost) then
+      begin
+        CurrentIndex := I;
+        StepCost := Node.Cost;
+      end;
+    end;
     ContinueSearch := CurrentIndex > -1;
     if Finish.Visited then ContinueSearch := False;
   end;
@@ -740,15 +866,16 @@ begin
   begin
     OldCount := Path.Count;
     Node := Finish;
-    CurrentIndex := 0;
-    while Node <> Start do
+    while (Node <> nil) and (Node <> Start) do
     begin
       Path.Add(Node.AdjustedPosition);
       Node := Node.Previous;
-      Inc(CurrentIndex);
     end;
-    Path.Add(Node.AdjustedPosition);
-    for I := Path.Count - 1 downto OldCount do
+    if Node <> nil then
+      Path.Add(Node.AdjustedPosition);
+    MinDedup := OldCount;
+    if MinDedup < 1 then MinDedup := 1;
+    for I := Path.Count - 1 downto MinDedup do
       if VectorDistance2D(Path[I], Path[I - 1]) < 1e-6 then Path.Delete(I);
     NewCount := Path.Count;
     for I := OldCount to OldCount + (NewCount - OldCount - 1) div 2 do
@@ -867,21 +994,25 @@ end;
 function TXTrackNodeList.GetNearestTrackNode(X, Z: Single; Kind: Integer): TXTrackNode;
 var
   I: Integer;
+  Node: TXTrackNode;
   Distance, BestDistance: Single;
 begin
   BestDistance := 3.4e38;
   Result := nil;
   for I := 0 to FCount - 1 do
-    if (Kind = -1) or (GetTrackNode(I).Kind = Kind) then
-      if IsPositionInTrackNodeArea(X, Z, GetTrackNode(I)) then
+  begin
+    Node := TXTrackNode(FList^[I]);
+    if (Kind = -1) or (Node.Kind = Kind) then
+      if IsPositionInTrackNodeArea(X, Z, Node) then
       begin
-        Distance := Sqr(GetTrackNode(I).Position[0] - X) + Sqr(GetTrackNode(I).Position[2] - Z);
+        Distance := Sqr(Node.Position[0] - X) + Sqr(Node.Position[2] - Z);
         if Distance < BestDistance then
         begin
           BestDistance := Distance;
-          Result := GetTrackNode(I);
+          Result := Node;
         end;
       end;
+  end;
 end;
 { @end $7E5890 }
 
@@ -936,6 +1067,11 @@ begin
   begin
     StartNode := GetNearestTrackNode(StartPosition[0], StartPosition[2], -1);
     EndNode := GetNearestTrackNode(EndPosition[0], EndPosition[2], -1);
+    if (StartNode = nil) or (EndNode = nil) then
+    begin
+      Result := False;
+      Exit;
+    end;
     OffsetTrackNodePositions;
     Points := TAffineVectorList.Create;
     Search := TXGroup(Group).FCollisionInterface.Path;
@@ -944,7 +1080,7 @@ begin
     Search.GetPath;
     Search.BuildPathTrack(Points);
     MakeTrace(Group, Points);
-    Points.Delete(Points.Count - 1);
+    if Points.Count > 0 then Points.Delete(Points.Count - 1);
     Path.Clear;
     Path.Assign(Points);
     Result := GetTrackNodePath(StartNode, EndNode, False);
@@ -955,7 +1091,7 @@ begin
       Search.GetPath;
       Search.BuildPathTrack(Points);
       MakeTrace(Group, Points);
-      Points.Delete(0);
+      if Points.Count > 0 then Points.Delete(0);
       Path.Add(Points);
     end
     else Path.Clear;
@@ -968,6 +1104,7 @@ end;
 function TXTrackNodeList.GetPointsPath(StartPosition, EndPosition: TVector3f): Boolean;
 begin
   // The shipped overload leaves its result unset.
+  Result := False;
 end;
 
 procedure TXTrackNodeList.CopyTrackPointsToGameObject(Obj: TObject; ClearPoints: Boolean);
@@ -1146,7 +1283,7 @@ end;
 procedure TXTrackNodeSet.LoadFromStream(Stream: TStream);
 var
   Parser: TOSWParserEx;
-  Lists, Node: TOSWParserStruct;
+  Section, Lists, Node: TOSWParserStruct;
   List: TXTrackNodeList;
   I: Integer;
 begin
@@ -1154,17 +1291,21 @@ begin
   Parser := TOSWParserEx.Create;
   Parser.LoadFromStream(Stream);
   CleanFree;
-  Lists := Parser.GetSection(0).GetChild('TrackNodeSet');
-  if Assigned(Lists) then
+  Section := Parser.GetSection(0);
+  if Assigned(Section) then
   begin
-    for I := 0 to Lists.GetCount - 1 do
+    Lists := Section.GetChild('TrackNodeSet');
+    if Assigned(Lists) then
     begin
-      Node := Lists.GetChildByIndex(I);
-      List := AddTrackNodeList;
-      List.LoadFromStruct(Node);
+      for I := 0 to Lists.GetCount - 1 do
+      begin
+        Node := Lists.GetChildByIndex(I);
+        List := AddTrackNodeList;
+        List.LoadFromStruct(Node);
+      end;
+      SelectedIndex := Lists.ReadAsInteger('ActiveListIndex', SelectedIndex);
     end;
   end;
-  SelectedIndex := Lists.ReadAsInteger('ActiveListIndex', SelectedIndex);
   Parser.Free;
 end;
 

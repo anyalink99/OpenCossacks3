@@ -897,7 +897,27 @@ const
 
 implementation
 
-uses XTypes, XDMScript, XPlayer, XSpacePartition, XDateTimeManager, XMath, XGui, XTrackPoint, XDScriptMisc, XGroup, OSWUtils;
+uses XTypes, XDMScript, XPlayer, XSpacePartition, XDateTimeManager, XMath, XGui, XTrackPoint, XDScriptMisc, XGroup, OSWUtils{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+
+function BehaviourObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := Integer(Obj);
+  {$ENDIF}
+end;
+
+function BehaviourScriptHandleToObj(Handle: Integer; ExpectedClass: TClass = nil): TObject; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}
+  Result := ScriptHandleToObj(TScriptHandle(Handle), ExpectedClass);
+  {$ELSE}
+  Result := TObject(Handle);
+  if (ExpectedClass <> nil) and (Result <> nil) and not (Result is ExpectedClass) then
+    Result := nil;
+  {$ENDIF}
+end;
 
 { @routine $613C1C TXPoolBehaviour_WriteToFiler }
 procedure TXPoolBehaviour.WriteToFiler(Writer: TWriter);
@@ -1327,13 +1347,21 @@ end;
 
 { @routine $614A58 TXProgressChildrenBehaviour_SetIntProperty }
 procedure TXProgressChildrenBehaviour.SetIntProperty(const Key: AnsiString; Value: Integer);
+var
+  Obj: TXGameObject;
 begin
   if SameText(Key, 'Add') then
-    AddPO(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then AddPO(Obj);
+  end
   else if SameText(Key, 'Delete') then
     DeletePO(Value)
   else if SameText(Key, 'Remove') then
-    RemovePO(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then RemovePO(Obj);
+  end
   else if SameText(Key, 'Clear') then
     ClearPO;
 end;
@@ -1353,7 +1381,10 @@ end;
 function TXProgressChildrenBehaviour.GetIntProperty(const Key: AnsiString): Integer;
 begin
   if SameText(Key, 'Clear') then
-    ClearPO
+  begin
+    ClearPO;
+    Result := 0;
+  end
   else if SameText(Key, 'Count') then
     Result := CountPO
   else
@@ -2207,7 +2238,9 @@ function TXCondBehavNode.Evaluate: Boolean;
 var
   Machine: TXStateMachine;
   Obj: TXGameObject;
+  TargetVal: PtrInt;
 begin
+  Result := False;
   if FCondEval = cbeAlways then Result := True
   else if FCondEval = cbeEvaluateStack then
   begin
@@ -2266,13 +2299,20 @@ begin
     Obj := GetGameObject;
     if Obj <> nil then
     begin
+      {$IFDEF CPUX86_64}
+      if Obj.FStateTargetObject = nil then TargetVal := 0
+      else if Obj.FStateTargetObject is TXGroup then TargetVal := GetScriptHandleByGroup(TXGroup(Obj.FStateTargetObject))
+      else TargetVal := ScriptObjToHandle(Obj.FStateTargetObject);
+      {$ELSE}
+      TargetVal := PtrInt(Obj.FStateTargetObject);
+      {$ENDIF}
       case FCondComp of
-        cbcEqual: Result := FValInt = PtrInt(Obj.FStateTargetObject);
-        cbcLequal: Result := FValInt <= PtrInt(Obj.FStateTargetObject);
-        cbcGequal: Result := FValInt >= PtrInt(Obj.FStateTargetObject);
-        cbcLess: Result := FValInt < PtrInt(Obj.FStateTargetObject);
-        cbcGreater: Result := FValInt > PtrInt(Obj.FStateTargetObject);
-        cbcNotequal: Result := FValInt <> PtrInt(Obj.FStateTargetObject);
+        cbcEqual: Result := FValInt = TargetVal;
+        cbcLequal: Result := FValInt <= TargetVal;
+        cbcGequal: Result := FValInt >= TargetVal;
+        cbcLess: Result := FValInt < TargetVal;
+        cbcGreater: Result := FValInt > TargetVal;
+        cbcNotequal: Result := FValInt <> TargetVal;
       end;
       if FChildren.Count > 0 then
         case FCondLogChildren of
@@ -2825,10 +2865,7 @@ end;
 procedure TXConditionMachineBehaviour.SetIntProperty(const Key: AnsiString; Value: Integer);
 begin
   if SameText(Key, 'CustomMachine') or SameText(Key, 'StateMachine') then
-  begin
-    if TObject(PtrInt(Value)) is TXStateMachine then FStateMachine := TXStateMachine(PtrInt(Value))
-    else FStateMachine := nil;
-  end
+    FStateMachine := TXStateMachine(BehaviourScriptHandleToObj(Value, TXStateMachine))
   else if SameText(Key, 'StateIndex') then FStateIndex := Value
   else if SameText(Key, 'Interval') then FInterval := Value
   else FConditions.SetIntProperty(Key, Value);
@@ -2873,7 +2910,7 @@ end;
 function TXConditionMachineBehaviour.GetIntProperty(const Key: AnsiString): Integer;
 begin
   if SameText(Key, 'CustomMachine') or SameText(Key, 'StateMachine') then
-    Result := Integer(GetStateMachine)
+    Result := BehaviourObjToScriptHandle(GetStateMachine)
   else if SameText(Key, 'StateIndex') then
     Result := FStateIndex
   else if SameText(Key, 'Interval') then
@@ -3192,7 +3229,7 @@ begin
   else if SameText(Key, 'Interval') then
     Result := FInterval
   else if SameText(Key, 'StateMachine') then
-    Result := Integer(FStateMachine)
+    Result := BehaviourObjToScriptHandle(FStateMachine)
   else
     Result := 0;
 end;
@@ -4690,9 +4727,9 @@ function TXRotationBehaviour.GetIntProperty(const Key: AnsiString): Integer;
 begin
   Result := 0;
   if SameText(Key, 'TargetObj') then
-    Result := Integer(FTargetObj)
+    Result := BehaviourObjToScriptHandle(FTargetObj)
   else if SameText(Key, 'ReachedObj') then
-    Result := Integer(FReachedObj);
+    Result := BehaviourObjToScriptHandle(FReachedObj);
 end;
 { @end $61EF20 }
 
@@ -4806,19 +4843,18 @@ procedure TXTiltBehaviour.Assign(Source: TPersistent);
 begin
   if Source is TXTiltBehaviour then
   begin
-    // The native copy reads these offsets from the class reference.
-    FPreviousDirection := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FPreviousDirection;
-    FLeftBorder := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FLeftBorder;
-    FRightBorder := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FRightBorder;
-    FProgressTime := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FProgressTime;
-    FDeltaTime := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FDeltaTime;
-    FMaxAngle := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FMaxAngle;
-    FTiltKoef := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FTiltKoef;
-    FReachHeight := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FReachHeight;
-    FHeight := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FHeight;
-    FReachHeightSpeed := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FReachHeightSpeed;
-    FCalculatedBorders := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FCalculatedBorders;
-    FSpeedDir := TXTiltBehaviour(Pointer(TXTiltBehaviour)).FSpeedDir;
+    FPreviousDirection := TXTiltBehaviour(Source).FPreviousDirection;
+    FLeftBorder := TXTiltBehaviour(Source).FLeftBorder;
+    FRightBorder := TXTiltBehaviour(Source).FRightBorder;
+    FProgressTime := TXTiltBehaviour(Source).FProgressTime;
+    FDeltaTime := TXTiltBehaviour(Source).FDeltaTime;
+    FMaxAngle := TXTiltBehaviour(Source).FMaxAngle;
+    FTiltKoef := TXTiltBehaviour(Source).FTiltKoef;
+    FReachHeight := TXTiltBehaviour(Source).FReachHeight;
+    FHeight := TXTiltBehaviour(Source).FHeight;
+    FReachHeightSpeed := TXTiltBehaviour(Source).FReachHeightSpeed;
+    FCalculatedBorders := TXTiltBehaviour(Source).FCalculatedBorders;
+    FSpeedDir := TXTiltBehaviour(Source).FSpeedDir;
   end;
   inherited Assign(Source);
 end;
@@ -6009,19 +6045,30 @@ end;
 
 { @routine $6225A0 TXTLFAnimationBehaviour_SetIntProperty }
 procedure TXTLFAnimationBehaviour.SetIntProperty(const Key: AnsiString; Value: Integer);
+var
+  Obj: TXGameObject;
 begin
   if SameText(Key, 'AddObject') then
-    AddObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then AddObject(Obj);
+  end
   else if SameText(Key, 'SetTLFObject') then
-    FTLFObject := TXGameObject(PtrInt(Value))
+    FTLFObject := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject))
   else if SameText(Key, 'RemoveAndDestroyObject') then
-    RemoveAndDestroyObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then RemoveAndDestroyObject(Obj);
+  end
   else if SameText(Key, 'DeleteAndDestroyObject') then
     DeleteAndDestroyObject(Value)
   else if SameText(Key, 'CleanObjects') then
     CleanObjects
   else if SameText(Key, 'RemoveObject') then
-    RemoveObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then RemoveObject(Obj);
+  end
   else if SameText(Key, 'DeleteObject') then
     DeleteObject(Value)
   else
@@ -6688,6 +6735,7 @@ begin
             FHSpeed := Sqrt(2 * RemainingHorizontal);
             FOnceEnergyLoss := -1;
           end;
+          ImpactTime := Elapsed;
           if (HorizontalEnergy > MinEnergy) or (KineticY > MinEnergy) then
           begin
             Finished := False;
@@ -6721,7 +6769,7 @@ begin
               if FFallen then FVSpeed := FVSpeed - FVDeceleration * ImpactTime;
               if FOnTerrainCollideEvent <> '' then
               begin
-                gIntRegister0 := PtrInt(Self);
+                gIntRegister0 := BehaviourObjToScriptHandle(Self);
                 gBoolRegister0 := FFallen;
                 ExecuteState(FOnTerrainCollideEvent);
               end;
@@ -7069,19 +7117,30 @@ end;
 
 { @routine $625468 TXTLFAnimationChildrenBehaviour_SetIntProperty }
 procedure TXTLFAnimationChildrenBehaviour.SetIntProperty(const Key: AnsiString; Value: Integer);
+var
+  Obj: TXGameObject;
 begin
   if SameText(Key, 'AddObject') then
-    AddObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then AddObject(Obj);
+  end
   else if SameText(Key, 'SetTLFObject') then
-    FTLFObject := TXGameObject(PtrInt(Value))
+    FTLFObject := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject))
   else if SameText(Key, 'RemoveAndDestroyObject') then
-    RemoveAndDestroyObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then RemoveAndDestroyObject(Obj);
+  end
   else if SameText(Key, 'DeleteAndDestroyObject') then
     DeleteAndDestroyObject(Value)
   else if SameText(Key, 'CleanObjects') then
     CleanObjects
   else if SameText(Key, 'RemoveObject') then
-    RemoveObject(TXGameObject(PtrInt(Value)))
+  begin
+    Obj := TXGameObject(BehaviourScriptHandleToObj(Value, TXGameObject));
+    if Obj <> nil then RemoveObject(Obj);
+  end
   else if SameText(Key, 'DeleteObject') then
     DeleteObject(Value)
   else
@@ -8223,11 +8282,25 @@ end;
 
 { @routine $628AC0 TXDecalChildrenBehaviour_SetIntProperty }
 procedure TXDecalChildrenBehaviour.SetIntProperty(const Key: AnsiString; Value: Integer);
+var
+  DecalObj: TXDecal;
 begin
-  if SameText(Key, 'Add') and (TObject(PtrInt(Value)) is TXDecal) then Add(TXDecal(PtrInt(Value)))
-  else if SameText(Key, 'Remove') and (TObject(PtrInt(Value)) is TXDecal) then Remove(TXDecal(PtrInt(Value)))
+  if SameText(Key, 'Add') then
+  begin
+    DecalObj := TXDecal(BehaviourScriptHandleToObj(Value, TXDecal));
+    if DecalObj <> nil then Add(DecalObj);
+  end
+  else if SameText(Key, 'Remove') then
+  begin
+    DecalObj := TXDecal(BehaviourScriptHandleToObj(Value, TXDecal));
+    if DecalObj <> nil then Remove(DecalObj);
+  end
   else if SameText(Key, 'Delete') then Delete(Value)
-  else if SameText(Key, 'RemoveAndDestroy') and (TObject(PtrInt(Value)) is TXDecal) then RemoveAndDestroy(TXDecal(PtrInt(Value)))
+  else if SameText(Key, 'RemoveAndDestroy') then
+  begin
+    DecalObj := TXDecal(BehaviourScriptHandleToObj(Value, TXDecal));
+    if DecalObj <> nil then RemoveAndDestroy(DecalObj);
+  end
   else if SameText(Key, 'DeleteAndDestroy') then DeleteAndDestroy(Value);
 end;
 { @end $628AC0 }
@@ -8288,18 +8361,24 @@ var
   Index: Integer;
   Name, Tail: AnsiString;
   Entry: TXDecalChild;
+  DecalObj: TXDecal;
 begin
   Result := -1;
   if SameText(Key, 'Count') or SameText(Key, 'GetCount') then Result := GetCount
   else
   begin
     Index := DoParseKeyIndices(Key, Name, Tail);
-    if (Index >= 0) and (Index < GetCount) then
+    if SameText(Name, 'IndexOf') then
+    begin
+      DecalObj := TXDecal(BehaviourScriptHandleToObj(Index, TXDecal));
+      if DecalObj <> nil then Result := IndexOf(DecalObj);
+    end
+    else if (Index >= 0) and (Index < GetCount) then
     begin
       Entry := GetDecalChild(Index);
-      if Assigned(Entry) and (SameText(Name, 'Get') or SameText(Name, 'Decal')) then Result := PtrInt(Entry.Decal);
-    end
-    else if (TObject(PtrInt(Index)) is TXDecal) and SameText(Name, 'IndexOf') then Result := IndexOf(TXDecal(PtrInt(Index)));
+      if Assigned(Entry) and (SameText(Name, 'Get') or SameText(Name, 'Decal')) then
+        Result := BehaviourObjToScriptHandle(Entry.Decal);
+    end;
   end;
 end;
 { @end $628EF4 }
@@ -8977,11 +9056,24 @@ procedure TXDelayDestroyListBehaviour.SetIntProperty(const Key: AnsiString; Valu
 var
   Index: Integer;
   Name, Tail: AnsiString;
+  Obj: TObject;
 begin
-  if SameText(Key, 'Add') then Add(TObject(PtrInt(Value)))
-  else if SameText(Key, 'Remove') then Remove(TObject(PtrInt(Value)))
+  if SameText(Key, 'Add') then
+  begin
+    Obj := BehaviourScriptHandleToObj(Value);
+    if Obj <> nil then Add(Obj);
+  end
+  else if SameText(Key, 'Remove') then
+  begin
+    Obj := BehaviourScriptHandleToObj(Value);
+    if Obj <> nil then Remove(Obj);
+  end
   else if SameText(Key, 'Delete') then Delete(Value)
-  else if SameText(Key, 'RemoveDestroy') then RemoveDestroy(TObject(PtrInt(Value)))
+  else if SameText(Key, 'RemoveDestroy') then
+  begin
+    Obj := BehaviourScriptHandleToObj(Value);
+    if Obj <> nil then RemoveDestroy(Obj);
+  end
   else if SameText(Key, 'DeleteDestroy') then DeleteDestroy(Value)
   else if SameText(Key, 'Clear') then Clear
   else if SameText(Key, 'Clean') then Clean
@@ -8989,7 +9081,7 @@ begin
   begin
     Index := DoParseKeyIndices(Key, Name, Tail);
     if (Index >= 0) and (Index < GetCount) and (SameText(Name, 'Set') or SameText(Name, 'Object')) then
-      Get(Index).Target := TObject(PtrInt(Value));
+      Get(Index).Target := BehaviourScriptHandleToObj(Value);
   end;
 end;
 { @end $62A834 }
@@ -9030,7 +9122,7 @@ begin
   begin
     Index := DoParseKeyIndices(Key, Name, Tail);
     if (Index >= 0) and (Index < GetCount) and (SameText(Name, 'Get') or SameText(Name, 'Object')) then
-      Result := PtrInt(Get(Index).Target);
+      Result := BehaviourObjToScriptHandle(Get(Index).Target);
   end;
 end;
 { @end $62AB10 }

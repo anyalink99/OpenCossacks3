@@ -252,6 +252,7 @@ type
     FCurrentSend: TSendData; // @offset $44
     FPriorityQueueScale: Integer; // @offset $48
     FLock: SyncObjs.TCriticalSection;
+    FWakeEvent: SyncObjs.TEvent;
     procedure SafeClean; // @addr $5BB178
     procedure SafeDelete; // @addr $5BB184
     procedure ChangePriority; // @addr $5BB1F0
@@ -264,6 +265,7 @@ type
     procedure Send(Packet: TXPackage; SenderID, ReceiverID: Integer; Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF}); // @addr $5BB2C4
     procedure CancelSocket(Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF});
     procedure CancelAll;
+    procedure Wake;
     property PriorityQueueScale: Integer read FPriorityQueueScale write FPriorityQueueScale;
   end;
 
@@ -493,6 +495,7 @@ begin
   if not FUpdateThread.Terminated then
   begin
     FUpdateThread.Terminate;
+    FUpdateThread.Wake;
     if FUpdateThread.Suspended then
       FUpdateThread.Resume;
     FUpdateThread.WaitFor;
@@ -1929,7 +1932,8 @@ begin
       Stream := TMemoryStream.Create;
       try
         FParserID := Packet.ReadInteger;
-        Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize);
+        if Packet.GetSize > Packet.FReadPosition then
+          Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize - Packet.FReadPosition);
         Stream.Position := 0;
         FSelectParser.LoadFromBinStream(Stream);
         DoLanOnParserReceive(Sender);
@@ -2038,7 +2042,8 @@ begin
       Stream := TMemoryStream.Create;
       try
         FParserID := Packet.ReadInteger;
-        Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize);
+        if Packet.GetSize > Packet.FReadPosition then
+          Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize - Packet.FReadPosition);
         Stream.Position := 0;
         FSelectParser.LoadFromBinStream(Stream);
         DoLanOnParserReceive(Sender);
@@ -2492,7 +2497,8 @@ begin
       try
         Stream := TMemoryStream.Create;
         FParserID := Packet.ReadInteger;
-        Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize);
+        if Packet.GetSize > Packet.FReadPosition then
+          Stream.WriteBuffer(Packet.GetData^[Packet.FReadPosition], Packet.GetSize - Packet.FReadPosition);
         Stream.Position := 0;
         FSelectParser.LoadFromBinStream(Stream);
         if FPublicServerGetRegIDFrom <> FMyInfoID then DoLanOnCommand(leSessionParser);
@@ -3603,6 +3609,8 @@ begin
       end;
       ChangePriority;
     end
+    else if FWakeEvent <> nil then
+      FWakeEvent.WaitFor(50)
     else
       SysUtils.Sleep(1);
   end;
@@ -3634,6 +3642,7 @@ constructor TSendDataThread.Create;
 begin
   inherited Create(True);
   FLock := SyncObjs.TCriticalSection.Create;
+  FWakeEvent := SyncObjs.TEvent.Create(nil, False, False, '');
   FPendingSends := TPersistentObjectList.Create;
   FPendingSends.ReleaseStorageOnClear := False;
   Priority := tpLowest;
@@ -3647,6 +3656,7 @@ end;
 destructor TSendDataThread.Destroy;
 begin
   FPendingSends.CleanFree;
+  FWakeEvent.Free;
   FLock.Free;
   inherited Destroy;
 end;
@@ -3670,9 +3680,17 @@ begin
     finally
       FLock.Release;
     end;
+    if FWakeEvent <> nil then
+      FWakeEvent.SetEvent;
   end;
 end;
 { @end $5BB2C4 }
+
+procedure TSendDataThread.Wake;
+begin
+  if FWakeEvent <> nil then
+    FWakeEvent.SetEvent;
+end;
 
 procedure TSendDataThread.CancelSocket(Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF});
 var

@@ -148,36 +148,49 @@ end;
 { @routine $7390F0 TXMap_DoTerrainDataChange }
 procedure TXMap.DoTerrainDataChange(X, Y: Single);
 var
+  SP: TXSpacePartition;
   Sector: TXSpaceSector;
+  Obj: TObject;
   I: Integer;
 begin
-  Sector := GetSpacePartition.GetSpaceSectorByPosition(X, Y);
+  SP := GetSpacePartition;
+  if SP = nil then Exit;
+  Sector := SP.GetSpaceSectorByPosition(X, Y);
   if Sector <> nil then
     for I := 0 to Sector.Count - 1 do
-      if Sector.GetSpaceChild(I).FSceneObject is TXGameObject then
+    begin
+      Obj := Sector.GetSpaceChild(I).FSceneObject;
+      if Obj is TXGameObject then
       begin
-        with TXGameObject(Sector.GetSpaceChild(I).FSceneObject) do
-          if GetAutoRayCast then
-          begin
-            TXGameObject(Sector.GetSpaceChild(I).FSceneObject).FHeightUpdated := False;
-            TXGameObject(Sector.GetSpaceChild(I).FSceneObject).DoRayCast(True);
-          end;
+        if TXGameObject(Obj).GetAutoRayCast then
+        begin
+          TXGameObject(Obj).FHeightUpdated := False;
+          TXGameObject(Obj).DoRayCast(True);
+        end;
       end
-      else if Sector.GetSpaceChild(I).FSceneObject is TXWaterProxy then
-        TXWaterProxy(Sector.GetSpaceChild(I).FSceneObject).HeightsCached := False
-      else if Sector.GetSpaceChild(I).FSceneObject is TXDecal then
-        Sector.GetSpaceChild(I).FSceneObject.TransformationChanged;
+      else if Obj is TXWaterProxy then
+        TXWaterProxy(Obj).HeightsCached := False
+      else if Obj is TXDecal then
+        TXDecal(Obj).TransformationChanged;
+    end;
 end;
 { @end $7390F0 }
 
 { @routine $7391F8 TXMap_DoSeasonSetChanged }
 procedure TXMap.DoSeasonSetChanged;
 var
+  SP: TXSpacePartition;
+  Obj: TObject;
   I: Integer;
 begin
-  for I := 0 to GetSpacePartition.GetCount - 1 do
-    if GetSpacePartition.Get(I) is TXGameObject then
-      TXGameObject(GetSpacePartition.Get(I)).DoSeasonChanged;
+  SP := GetSpacePartition;
+  if SP <> nil then
+    for I := 0 to SP.GetCount - 1 do
+    begin
+      Obj := SP.Get(I);
+      if Obj is TXGameObject then
+        TXGameObject(Obj).DoSeasonChanged;
+    end;
   TXProject(FProjectOwner).RenderTree.FMiniMap.Changed := False;
   FDecalManager.SeasonChanged;
 end;
@@ -508,7 +521,8 @@ end;
 { @routine $739D3C TXMap_SaveToBinStream }
 procedure TXMap.SaveToBinStream(Stream: TStream);
 var
-  Index, Column, Priority, Version: Integer;
+  Index, Column, Version, WorldW, WorldH: Integer;
+  RowBuf: array of LongInt;
 begin
   if Stream <> nil then
   begin
@@ -518,12 +532,18 @@ begin
     Stream.Write(FHeight, SizeOf(FHeight));
     Stream.Write(CellsPerTile, SizeOf(CellsPerTile));
     Stream.Write(FCellSize, SizeOf(FCellSize));
-    for Index := 0 to FWorld.Height - 1 do
-      for Column := 0 to FWorld.Width - 1 do
+    WorldW := FWorld.Width;
+    WorldH := FWorld.Height;
+    if (WorldW > 0) and (WorldH > 0) then
+    begin
+      SetLength(RowBuf, WorldW);
+      for Index := 0 to WorldH - 1 do
       begin
-        Priority := FWorld.Cells[Index, Column].Priority;
-        Stream.Write(Priority, SizeOf(Priority));
+        for Column := 0 to WorldW - 1 do
+          RowBuf[Column] := FWorld.Cells[Index, Column].Priority;
+        Stream.Write(RowBuf[0], WorldW * SizeOf(LongInt));
       end;
+    end;
     Version := 7;
     SaveInt32Stream(Stream, Version);
     FWorld.FTrackNodes.SaveToBinStream(Stream);
@@ -596,8 +616,9 @@ var
   TileCells: Byte;
   Width, Height: Integer;
   CellSize: Single;
-  Row, Column, Priority: Integer;
-  SavedSeason: TXSeasonSet;
+  Row, Column, WorldW, WorldH: Integer;
+  RowBuf: array of LongInt;
+  SavedSeason, FoundSeason: TXSeasonSet;
   Version: Integer;
   LegacyTerrain: Boolean;
 begin
@@ -623,12 +644,19 @@ begin
       Stream.Read(CellSize, SizeOf(CellSize));
       if not PreserveTerrain then
         SetSpacePartitionSize(Width, Height, TileCells, FCellSize);
-      for Row := 0 to FWorld.Height - 1 do
-        for Column := 0 to FWorld.Width - 1 do
+      WorldW := FWorld.Width;
+      WorldH := FWorld.Height;
+      if (WorldW > 0) and (WorldH > 0) then
+      begin
+        SetLength(RowBuf, WorldW);
+        for Row := 0 to WorldH - 1 do
         begin
-          Stream.Read(Priority, SizeOf(Priority));
-          FWorld.Cells[Row, Column].Priority := Priority;
+          FillChar(RowBuf[0], WorldW * SizeOf(LongInt), 0);
+          Stream.Read(RowBuf[0], WorldW * SizeOf(LongInt));
+          for Column := 0 to WorldW - 1 do
+            FWorld.Cells[Row, Column].Priority := RowBuf[Column];
         end;
+      end;
       FWorld.PathGridDirty := True;
       Version := LoadInt32Stream(Stream);
       LegacyTerrain := True;
@@ -662,9 +690,14 @@ begin
       if not PreserveTerrain then
       begin
         SavedSeason.LoadAsBinary(Stream);
-        FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName).SetDefaultIndex(SavedSeason.DefaultIndex);
-        SetSeasonSet(FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName));
-        GetTerrain.SetTerrainSet(FSeasonSet.GetDefaultSeason);
+        FoundSeason := FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName);
+        if FoundSeason <> nil then
+        begin
+          FoundSeason.SetDefaultIndex(SavedSeason.DefaultIndex);
+          SetSeasonSet(FoundSeason);
+        end;
+        if GetTerrain.TerrainSet <> FSeasonSet.GetDefaultSeason then
+          GetTerrain.SetTerrainSet(FSeasonSet.GetDefaultSeason);
         FSeasonSet.FTerrainSetLibrary.CliffLibrary.Unload;
         GetTerrain.Update;
         FDecalManager.LoadFromBinStream(Stream);
@@ -751,7 +784,8 @@ end;
 
 procedure TXMap.ExportToBinStream(Stream: TStream);
 var
-  Row, Column, Priority: Integer;
+  Row, Column, WorldW, WorldH: Integer;
+  RowBuf: array of LongInt;
 begin
   if Stream <> nil then
   begin
@@ -760,12 +794,18 @@ begin
     Stream.Write(FHeight, SizeOf(FHeight));
     Stream.Write(CellsPerTile, SizeOf(CellsPerTile));
     Stream.Write(FCellSize, SizeOf(FCellSize));
-    for Row := 0 to FWorld.Height - 1 do
-      for Column := 0 to FWorld.Width - 1 do
+    WorldW := FWorld.Width;
+    WorldH := FWorld.Height;
+    if (WorldW > 0) and (WorldH > 0) then
+    begin
+      SetLength(RowBuf, WorldW);
+      for Row := 0 to WorldH - 1 do
       begin
-        Priority := FWorld.Cells[Row, Column].Priority;
-        Stream.Write(Priority, SizeOf(Priority));
+        for Column := 0 to WorldW - 1 do
+          RowBuf[Column] := FWorld.Cells[Row, Column].Priority;
+        Stream.Write(RowBuf[0], WorldW * SizeOf(LongInt));
       end;
+    end;
     GetTerrain.SaveAsBinary(Stream);
     FSeasonSet.SaveAsBinary(Stream);
     FDecalManager.SaveToBinStream(Stream);
@@ -779,14 +819,19 @@ var
   TileCells: Byte;
   Width, Height: Integer;
   CellSize: Single;
-  Row, Column, Priority: Integer;
-  SavedSeason: TXSeasonSet;
+  Row, Column, WorldW, WorldH: Integer;
+  RowBuf: array of LongInt;
+  SavedSeason, FoundSeason: TXSeasonSet;
 begin
   SavedSeason := TXSeasonSet.Create;
   SavedSeason.SetTerrainSetLibrary(FSeasonSet.FTerrainSetLibrary);
   if Stream <> nil then
   begin
-    if not SeekToEndOfStrStream(Stream, 'TerrainMapBegin') then Exit;
+    if not SeekToEndOfStrStream(Stream, 'TerrainMapBegin') then
+    begin
+      SavedSeason.Free;
+      Exit;
+    end;
     if (GetRenderTree <> nil) and (GetRenderTree.Scene <> nil) then
       GetRenderTree.Scene.BeginUpdate;
     FDecalManager.Clear;
@@ -797,20 +842,32 @@ begin
     if Width = FWidth then
       if Height = FHeight then
       begin
-        for Row := 0 to FWorld.Height - 1 do
-          for Column := 0 to FWorld.Width - 1 do
+        WorldW := FWorld.Width;
+        WorldH := FWorld.Height;
+        if (WorldW > 0) and (WorldH > 0) then
+        begin
+          SetLength(RowBuf, WorldW);
+          for Row := 0 to WorldH - 1 do
           begin
-            Stream.Read(Priority, SizeOf(Priority));
-            FWorld.Cells[Row, Column].Priority := Priority;
+            FillChar(RowBuf[0], WorldW * SizeOf(LongInt), 0);
+            Stream.Read(RowBuf[0], WorldW * SizeOf(LongInt));
+            for Column := 0 to WorldW - 1 do
+              FWorld.Cells[Row, Column].Priority := RowBuf[Column];
           end;
+        end;
         FWorld.PathGridDirty := True;
         GetTerrain.LoadAsBinary(Stream, False);
         FWorld.UpdateMapData(Self);
         FWorld.RecalcAllQuadTrees;
         SavedSeason.LoadAsBinary(Stream);
-        FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName).SetDefaultIndex(SavedSeason.DefaultIndex);
-        SetSeasonSet(FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName));
-        GetTerrain.SetTerrainSet(FSeasonSet.GetDefaultSeason);
+        FoundSeason := FSeasonSet.FSeasonSetLibrary.GetSet(SavedSeason.FName);
+        if FoundSeason <> nil then
+        begin
+          FoundSeason.SetDefaultIndex(SavedSeason.DefaultIndex);
+          SetSeasonSet(FoundSeason);
+        end;
+        if GetTerrain.TerrainSet <> FSeasonSet.GetDefaultSeason then
+          GetTerrain.SetTerrainSet(FSeasonSet.GetDefaultSeason);
         FSeasonSet.FTerrainSetLibrary.CliffLibrary.Unload;
         GetTerrain.Update;
         FDecalManager.LoadFromBinStream(Stream);

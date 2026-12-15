@@ -516,7 +516,7 @@ const
 
 implementation
 
-uses XLODActor, XMeshObjectsLibrary, OSWVectorFileObjects, XRace, XSpacePartition, XShadowMap, XDateTimeManager, XGameObject, XProject, XLODProxyActor, OSWOpenGL, OSWUtils;
+uses XLODActor, XMeshObjectsLibrary, OSWVectorFileObjects, XRace, XSpacePartition, XShadowMap, XDateTimeManager, XGameObject, XProject, XLODProxyActor, OSWOpenGL, OSWUtils{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 {$IFNDEF FPC}
 type
@@ -2811,7 +2811,11 @@ begin
   else if SameText(Key, 'CurrIndex') then
     FCurrIndex := Value
   else if SameText(Key, 'OnReachedObject') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    FOnReachedObject := ScriptHandleToObj(Value)
+    {$ELSE}
     FOnReachedObject := TObject(PtrInt(Value))
+    {$ENDIF}{$ENDIF}
   else begin
     Index := DoParseKeyIndices(Key, Member, Tail);
     if (Index >= 0) and (Index < Count) then
@@ -3037,7 +3041,11 @@ begin
   else if SameText(Key, 'NextIndex') then
     Result := GetNextIndex
   else if SameText(Key, 'OnReachedObject') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptObjToHandle(FOnReachedObject)
+    {$ELSE}
     Result := Integer(FOnReachedObject)
+    {$ENDIF}{$ENDIF}
   else begin
     Index := DoParseKeyIndices(Key, Member, Tail);
     if (Index >= 0) and (Index < Count) then
@@ -5763,7 +5771,11 @@ begin
   if SameText(Key, 'MaterialIndex') then
     FMaterialIndex := Value
   else if SameText(Key, 'HighlightRender') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    FHighlightRender := TXHighlightRender(ScriptHandleToObj(Value, TXHighlightRender));
+    {$ELSE}
     FHighlightRender := TXHighlightRender(PtrInt(Value));
+    {$ENDIF}{$ENDIF}
 end;
 { @end $6D8204 }
 
@@ -5790,7 +5802,11 @@ begin
   if SameText(Key, 'MaterialIndex') then
     Result := FMaterialIndex
   else if SameText(Key, 'HighlightRender') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptObjToHandle(FHighlightRender)
+    {$ELSE}
     Result := Integer(FHighlightRender)
+    {$ENDIF}{$ENDIF}
   else Result := 0;
 end;
 { @end $6D8318 }

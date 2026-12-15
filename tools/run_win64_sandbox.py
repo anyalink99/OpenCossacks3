@@ -88,7 +88,19 @@ CAPTUREBLT = 0x40000000
 BI_RGB = 0
 DIB_RGB_COLORS = 0
 
+DETACHED_PROCESS = 0x00000008
 CREATE_NEW_PROCESS_GROUP = 0x00000200
+
+DEFAULT_ALSOFT_INI = (
+    "# OpenAL Soft configuration for Cossacks 3 (Win64)\r\n"
+    "[general]\r\n"
+    "stereo-mode = speakers\r\n"
+    "stereo-encoding = panpot\r\n"
+    "cf_level = 0\r\n"
+    "resampler = spline\r\n"
+    "sources = 256\r\n"
+    "output-limiter = true\r\n"
+)
 
 PFD_DOUBLEBUFFER = 0x00000001
 PFD_DRAW_TO_WINDOW = 0x00000004
@@ -775,28 +787,32 @@ def ensure_runtime_dlls(runtime_dir: Path, auto_fetch: bool = True) -> dict[str,
         return missing, details
 
     missing, details = check_present()
+    alsoft_path = runtime_dir / "alsoft.ini"
+    alsoft_missing = not alsoft_path.is_file()
     fetched = False
     fetch_output: str | None = None
 
-    if missing and auto_fetch:
+    if (missing or alsoft_missing) and auto_fetch:
         if not FETCH_DLLS_SCRIPT.is_file():
-            raise FileNotFoundError(
-                f"Missing runtime DLLs ({', '.join(missing)}) in {runtime_dir} "
-                f"and fetcher script not found at {FETCH_DLLS_SCRIPT}."
+            if missing:
+                raise FileNotFoundError(
+                    f"Missing runtime DLLs ({', '.join(missing)}) in {runtime_dir} "
+                    f"and fetcher script not found at {FETCH_DLLS_SCRIPT}."
+                )
+        else:
+            proc = subprocess.run(
+                [sys.executable, str(FETCH_DLLS_SCRIPT), "--out-dir", str(runtime_dir)],
+                capture_output=True,
+                text=True,
+                check=False,
             )
-        proc = subprocess.run(
-            [sys.executable, str(FETCH_DLLS_SCRIPT), "--out-dir", str(runtime_dir)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        fetch_output = (proc.stdout + "\n" + proc.stderr).strip()
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"fetch_win64_runtime_dlls.py failed (exit {proc.returncode}):\n{fetch_output}"
-            )
-        fetched = True
-        missing, details = check_present()
+            fetch_output = (proc.stdout + "\n" + proc.stderr).strip()
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"fetch_win64_runtime_dlls.py failed (exit {proc.returncode}):\n{fetch_output}"
+                )
+            fetched = True
+            missing, details = check_present()
 
     if missing:
         raise RuntimeError(
@@ -809,6 +825,10 @@ def ensure_runtime_dlls(runtime_dir: Path, auto_fetch: bool = True) -> dict[str,
         "auto_fetched": fetched,
         "fetch_output": fetch_output,
         "dlls": details,
+        "alsoft_ini": {
+            "path": str(alsoft_path),
+            "exists": alsoft_path.is_file(),
+        },
     }
 
 
@@ -985,6 +1005,30 @@ def prepare_sandbox(
             + ", ".join(d["name"] for d in stray_32)
         )
 
+    # 3b. Stage OpenAL Soft configuration (alsoft.ini)
+    src_alsoft = runtime_dir.resolve() / "alsoft.ini"
+    dst_alsoft = sandbox_abs / "alsoft.ini"
+    if src_alsoft.is_file():
+        shutil.copy2(src_alsoft, dst_alsoft)
+        alsoft_info = {
+            "path": str(dst_alsoft),
+            "source": str(src_alsoft),
+            "action": "copied-from-runtime",
+        }
+    elif not dst_alsoft.is_file():
+        dst_alsoft.write_text(DEFAULT_ALSOFT_INI, encoding="ascii")
+        alsoft_info = {
+            "path": str(dst_alsoft),
+            "source": "default",
+            "action": "created-default",
+        }
+    else:
+        alsoft_info = {
+            "path": str(dst_alsoft),
+            "source": "existing",
+            "action": "kept-existing",
+        }
+
     # 4. Write isolated cossacks.ini AND cossacks64.ini
     save_isolation = compute_isolated_save_dir_setting(sandbox_abs)
     ini_content = render_isolated_ini(save_isolation["value"])
@@ -1014,6 +1058,7 @@ def prepare_sandbox(
         "runtime_dir": str(runtime_dir.resolve()),
         "runtime_auto_fetched": runtime_info["auto_fetched"],
         "staged_dlls": staged_dlls,
+        "alsoft_ini": alsoft_info,
         "junctions": junctions,
         "linked_paks": linked_paks,
         "ini_files": ini_paths,
@@ -2157,10 +2202,13 @@ def run_interactive_launch(
         proc = subprocess.Popen(
             cmd,
             cwd=str(sandbox_abs),
-            creationflags=CREATE_NEW_PROCESS_GROUP,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
             close_fds=True,
         )
-        time.sleep(0.5)
+        time.sleep(0.25)
         rc = proc.poll()
         elapsed = round(time.perf_counter() - t0, 3)
         if rc is None:
@@ -2235,6 +2283,7 @@ def inspect_sandbox_status(sandbox_dir: Path) -> dict[str, Any]:
     exe_pe = inspect_pe_header(sandbox_abs / "cossacks64.exe")
     dlls = {name: inspect_pe_header(sandbox_abs / name) for name in REQUIRED_RUNTIME_DLLS}
     stray_32 = scan_stray_32bit_dlls(sandbox_abs)
+    alsoft_ini_path = sandbox_abs / "alsoft.ini"
     logs = summarize_sandbox_logs(sandbox_abs / "log")
 
     return {
@@ -2244,6 +2293,11 @@ def inspect_sandbox_status(sandbox_dir: Path) -> dict[str, Any]:
         "junctions": junctions,
         "exe": exe_pe,
         "runtime_dlls": dlls,
+        "alsoft_ini": {
+            "path": str(alsoft_ini_path),
+            "exists": alsoft_ini_path.is_file(),
+            "size_bytes": alsoft_ini_path.stat().st_size if alsoft_ini_path.is_file() else 0,
+        },
         "stray_32bit_dlls": stray_32,
         "logs": logs,
     }
@@ -2277,6 +2331,9 @@ def print_prepare_summary(manifest: dict[str, Any]) -> None:
         f"(touches_documents={iso['touches_documents']})"
     )
     print(f"  INI files   : {', '.join(Path(p).name for p in manifest['ini_files'])}")
+    if manifest.get("alsoft_ini"):
+        ai = manifest["alsoft_ini"]
+        print(f"  OpenAL cfg  : {Path(ai['path']).name} [{ai['action']}]")
 
 
 def print_diag_logs(diag_logs: dict[str, Any], max_print_lines: int = 200) -> None:
@@ -2563,6 +2620,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="In --launch mode, return immediately after starting cossacks64.exe instead of waiting for exit.",
     )
     parser.add_argument(
+        "--wait",
+        action="store_true",
+        help="In --launch mode, wait for cossacks64.exe to exit (overrides --detach).",
+    )
+    parser.add_argument(
         "--game-arg",
         action="append",
         default=[],
@@ -2680,7 +2742,7 @@ def main(argv: list[str] | None = None) -> int:
                 sandbox_dir=args.sandbox_dir,
                 windowed=args.windowed,
                 extra_game_args=args.game_arg,
-                detach=args.detach,
+                detach=args.detach and not args.wait,
                 save_dir=resolved_save_dir,
             )
             report = {

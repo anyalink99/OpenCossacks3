@@ -12,6 +12,9 @@ type
   TXWaterShader = class;
 
   TXWaterUniforms = class(TObject) // @size $80
+  private
+    FCachedProgram: Integer;
+    FCachedLocations: array[TXWaterState] of Integer;
   public
     ReflectTex: AnsiString; // @offset $04
     WaveTex: AnsiString; // @offset $08
@@ -48,6 +51,7 @@ type
     procedure Default; // @addr $853AD4
     procedure Assign(Source: TXWaterUniforms); // @addr $853EF0
     procedure LoadFromStruct(Node: TOSWParserStruct); // @addr $854398
+    procedure InvalidateCache;
     constructor Create; // @addr $853EBC
     procedure SaveToStruct(Node: TOSWParserStruct); // @unbound
   end;
@@ -56,6 +60,10 @@ type
   public
     procedure DoApply(var RCI: TRenderContextInfo; Sender: TObject); override; // @addr $856530 @slot $3C
     function DoUnApply(var RCI: TRenderContextInfo): Boolean; override; // @addr $856E2C @slot $40
+    procedure PushUniform; override;
+    procedure PopUniform; override;
+    function GetAttribLocation(const Name: AnsiString): Integer; override;
+    function GetUniformLocation(const Name: AnsiString): Integer; override;
     procedure Loaded; override; // @addr $855B30 @slot $0C
     function GenerateVPProgram: AnsiString; // @addr $854AC0
     function GenerateFPProgram: AnsiString; // @addr $8551D8
@@ -244,8 +252,14 @@ begin
   ShadowColor := 'shadowColor';
   CameraModel := 'cameraModel';
   States := [Low(TXWaterState)..High(TXWaterState)];
+  InvalidateCache;
 end;
 { @end $853AD4 }
+
+procedure TXWaterUniforms.InvalidateCache;
+begin
+  FCachedProgram := 0;
+end;
 
 { @routine $853EBC TXWaterUniforms_Create }
 constructor TXWaterUniforms.Create;
@@ -290,84 +304,134 @@ begin
     ShadowSize := Source.ShadowSize;
     ShadowColor := Source.ShadowColor;
     CameraModel := Source.CameraModel;
+    InvalidateCache;
   end;
 end;
 { @end $853EF0 }
 
 { @routine $854054 TXWaterUniforms_Bind }
 procedure TXWaterUniforms.Bind(var RCI: TRenderContextInfo; Shader: TXWaterShader);
+var
+  Prog: TOSWProgramHandle;
+  Applied: TXCustomShader;
 begin
-  if wstReflectTex in States then
-    Shader.WaterProgram.SetUniform1i(ReflectTex, Shader.MirrorTexUnit);
-  if wstWaveTex in States then
-    Shader.WaterProgram.SetUniform1i(WaveTex, Shader.NormalTexUnit);
-  if wstTime in States then
-    Shader.WaterProgram.SetUniform1f(Time, Shader.Time * Shader.Speed);
-  if wstEyePos in States then
-    Shader.WaterProgram.SetUniform4f(EyePos, RCI.CameraPosition);
-  if wstDeepColor in States then
-    Shader.WaterProgram.SetUniform4f(DeepColor, Shader.DeepColor);
-  if wstShallowColor in States then
-    Shader.WaterProgram.SetUniform4f(ShallowColor, Shader.ShallowColor);
-  if wstReflectAmount in States then
-    Shader.WaterProgram.SetUniform1f(ReflectAmount, Shader.ReflectionAmount);
-  if wstWaterAmount in States then
-    Shader.WaterProgram.SetUniform1f(WaterAmount, Shader.WaterAmount);
-  if wstFresnelPower in States then
-    Shader.WaterProgram.SetUniform1f(FresnelPower, Shader.FresnelPower);
-  if wstFresnelBias in States then
-    Shader.WaterProgram.SetUniform1f(FresnelBias, Shader.FresnelBias);
-  if wstHdrMultiplier in States then
-    Shader.WaterProgram.SetUniform1f(HdrMultiplier, Shader.HDRMultiplier);
-  if wstWaveFreq in States then
-    Shader.WaterProgram.SetUniform1f(WaveFreq, Shader.WaveFreq);
-  if wstWaveAmp in States then
-    Shader.WaterProgram.SetUniform1f(WaveAmp, Shader.WaveAmp);
-  if wstDistFactor in States then
-    Shader.WaterProgram.SetUniform1f(DistFactor, Shader.DistFactor);
-  if wstBumpFactor in States then
-    Shader.WaterProgram.SetUniform1f(BumpFactor, Shader.BumpFactor);
-  if wstTexScaleS in States then
-    Shader.WaterProgram.SetUniform1f(TexScaleS, Shader.TexScaleS);
-  if wstTexScaleT in States then
-    Shader.WaterProgram.SetUniform1f(TexScaleT, Shader.TexScaleT);
-  if wstWaveDir0 in States then
-    Shader.WaterProgram.SetUniform2f(WaveDir0, Shader.WaveDir0);
-  if wstWaveDir1 in States then
-    Shader.WaterProgram.SetUniform2f(WaveDir1, Shader.WaveDir1);
-  if wstFogEnabled in States then
+  if Shader = nil then Exit;
+  Prog := Shader.WaterProgram;
+  if (Prog = nil) and Shader.CustomEnable and Assigned(Shader.LightShader) then
   begin
-    if stFog in RCI.States.EnabledStates then
-      Shader.WaterProgram.SetUniform1i(FogEnabled, Ord(TOSWSceneBuffer(RCI.Buffer).FogEnvironment.FogMode) + 1)
+    Applied := Shader.LightShader.GetAppliedShader;
+    if Applied <> nil then
+      Prog := Applied.FProgramHandle;
+  end;
+  if (Prog = nil) or (Prog.Handle = 0) then Exit;
+
+  if FCachedProgram <> Prog.Handle then
+  begin
+    FCachedLocations[wstReflectTex] := Prog.GetUniformLocation(ReflectTex);
+    FCachedLocations[wstWaveTex] := Prog.GetUniformLocation(WaveTex);
+    FCachedLocations[wstTime] := Prog.GetUniformLocation(Time);
+    FCachedLocations[wstEyePos] := Prog.GetUniformLocation(EyePos);
+    FCachedLocations[wstDeepColor] := Prog.GetUniformLocation(DeepColor);
+    FCachedLocations[wstShallowColor] := Prog.GetUniformLocation(ShallowColor);
+    FCachedLocations[wstReflectAmount] := Prog.GetUniformLocation(ReflectAmount);
+    FCachedLocations[wstWaterAmount] := Prog.GetUniformLocation(WaterAmount);
+    FCachedLocations[wstFresnelPower] := Prog.GetUniformLocation(FresnelPower);
+    FCachedLocations[wstFresnelBias] := Prog.GetUniformLocation(FresnelBias);
+    FCachedLocations[wstHdrMultiplier] := Prog.GetUniformLocation(HdrMultiplier);
+    FCachedLocations[wstWaveFreq] := Prog.GetUniformLocation(WaveFreq);
+    FCachedLocations[wstWaveAmp] := Prog.GetUniformLocation(WaveAmp);
+    FCachedLocations[wstDistFactor] := Prog.GetUniformLocation(DistFactor);
+    FCachedLocations[wstBumpFactor] := Prog.GetUniformLocation(BumpFactor);
+    FCachedLocations[wstTexScaleS] := Prog.GetUniformLocation(TexScaleS);
+    FCachedLocations[wstTexScaleT] := Prog.GetUniformLocation(TexScaleT);
+    FCachedLocations[wstWaveDir0] := Prog.GetUniformLocation(WaveDir0);
+    FCachedLocations[wstWaveDir1] := Prog.GetUniformLocation(WaveDir1);
+    FCachedLocations[wstFogEnabled] := Prog.GetUniformLocation(FogEnabled);
+    FCachedLocations[wstHMapTex] := Prog.GetUniformLocation(HMapTex);
+    FCachedLocations[wstHMapWidth] := Prog.GetUniformLocation(HMapWidth);
+    FCachedLocations[wstHMapHeight] := Prog.GetUniformLocation(HMapHeight);
+    FCachedLocations[wstHMapMin] := Prog.GetUniformLocation(HMapMin);
+    FCachedLocations[wstHMapMax] := Prog.GetUniformLocation(HMapMax);
+    FCachedLocations[wstShadowed] := Prog.GetUniformLocation(Shadowed);
+    FCachedLocations[wstShadowTex] := Prog.GetUniformLocation(ShadowTex);
+    FCachedLocations[wstShadowSize] := Prog.GetUniformLocation(ShadowSize);
+    FCachedLocations[wstShadowColor] := Prog.GetUniformLocation(ShadowColor);
+    FCachedLocations[wstCameraModel] := Prog.GetUniformLocation(CameraModel);
+    FCachedProgram := Prog.Handle;
+  end;
+
+  if (wstReflectTex in States) and (FCachedLocations[wstReflectTex] >= 0) then
+    Prog.SetUniformL1i(FCachedLocations[wstReflectTex], Shader.MirrorTexUnit);
+  if (wstWaveTex in States) and (FCachedLocations[wstWaveTex] >= 0) then
+    Prog.SetUniformL1i(FCachedLocations[wstWaveTex], Shader.NormalTexUnit);
+  if (wstTime in States) and (FCachedLocations[wstTime] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstTime], Shader.Time * Shader.Speed);
+  if (wstEyePos in States) and (FCachedLocations[wstEyePos] >= 0) then
+    Prog.SetUniformL4f(FCachedLocations[wstEyePos], RCI.CameraPosition);
+  if (wstDeepColor in States) and (FCachedLocations[wstDeepColor] >= 0) then
+    Prog.SetUniformL4f(FCachedLocations[wstDeepColor], Shader.DeepColor);
+  if (wstShallowColor in States) and (FCachedLocations[wstShallowColor] >= 0) then
+    Prog.SetUniformL4f(FCachedLocations[wstShallowColor], Shader.ShallowColor);
+  if (wstReflectAmount in States) and (FCachedLocations[wstReflectAmount] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstReflectAmount], Shader.ReflectionAmount);
+  if (wstWaterAmount in States) and (FCachedLocations[wstWaterAmount] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstWaterAmount], Shader.WaterAmount);
+  if (wstFresnelPower in States) and (FCachedLocations[wstFresnelPower] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstFresnelPower], Shader.FresnelPower);
+  if (wstFresnelBias in States) and (FCachedLocations[wstFresnelBias] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstFresnelBias], Shader.FresnelBias);
+  if (wstHdrMultiplier in States) and (FCachedLocations[wstHdrMultiplier] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstHdrMultiplier], Shader.HDRMultiplier);
+  if (wstWaveFreq in States) and (FCachedLocations[wstWaveFreq] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstWaveFreq], Shader.WaveFreq);
+  if (wstWaveAmp in States) and (FCachedLocations[wstWaveAmp] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstWaveAmp], Shader.WaveAmp);
+  if (wstDistFactor in States) and (FCachedLocations[wstDistFactor] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstDistFactor], Shader.DistFactor);
+  if (wstBumpFactor in States) and (FCachedLocations[wstBumpFactor] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstBumpFactor], Shader.BumpFactor);
+  if (wstTexScaleS in States) and (FCachedLocations[wstTexScaleS] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstTexScaleS], Shader.TexScaleS);
+  if (wstTexScaleT in States) and (FCachedLocations[wstTexScaleT] >= 0) then
+    Prog.SetUniformL1f(FCachedLocations[wstTexScaleT], Shader.TexScaleT);
+  if (wstWaveDir0 in States) and (FCachedLocations[wstWaveDir0] >= 0) then
+    Prog.SetUniformL2f(FCachedLocations[wstWaveDir0], Shader.WaveDir0);
+  if (wstWaveDir1 in States) and (FCachedLocations[wstWaveDir1] >= 0) then
+    Prog.SetUniformL2f(FCachedLocations[wstWaveDir1], Shader.WaveDir1);
+  if (wstFogEnabled in States) and (FCachedLocations[wstFogEnabled] >= 0) then
+  begin
+    if (stFog in RCI.States.EnabledStates) and Assigned(RCI.Buffer) then
+      Prog.SetUniformL1i(FCachedLocations[wstFogEnabled], Ord(TOSWSceneBuffer(RCI.Buffer).FogEnvironment.FogMode) + 1)
     else
-      Shader.WaterProgram.SetUniform1i(FogEnabled, 0);
+      Prog.SetUniformL1i(FCachedLocations[wstFogEnabled], 0);
   end;
   if Assigned(Shader.HeightMapTexture) and (Shader.HeightMapTexture.Handle <> 0) then
   begin
-    if wstHMapTex in States then
-      Shader.WaterProgram.SetUniform1i(HMapTex, Shader.HeightMapTexUnit);
-    if wstHMapWidth in States then
-      Shader.WaterProgram.SetUniform1i(HMapWidth, Shader.HMapWidth);
-    if wstHMapHeight in States then
-      Shader.WaterProgram.SetUniform1i(HMapHeight, Shader.HMapHeight);
-    if wstHMapMin in States then
-      Shader.WaterProgram.SetUniform1f(HMapMin, Shader.HMapMin);
-    if wstHMapMax in States then
-      Shader.WaterProgram.SetUniform1f(HMapMax, Shader.HMapMax);
+    if (wstHMapTex in States) and (FCachedLocations[wstHMapTex] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstHMapTex], Shader.HeightMapTexUnit);
+    if (wstHMapWidth in States) and (FCachedLocations[wstHMapWidth] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstHMapWidth], Shader.HMapWidth);
+    if (wstHMapHeight in States) and (FCachedLocations[wstHMapHeight] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstHMapHeight], Shader.HMapHeight);
+    if (wstHMapMin in States) and (FCachedLocations[wstHMapMin] >= 0) then
+      Prog.SetUniformL1f(FCachedLocations[wstHMapMin], Shader.HMapMin);
+    if (wstHMapMax in States) and (FCachedLocations[wstHMapMax] >= 0) then
+      Prog.SetUniformL1f(FCachedLocations[wstHMapMax], Shader.HMapMax);
   end;
   if Assigned(Shader.ShadowMap) then
   begin
-    if wstShadowed in States then
-      Shader.WaterProgram.SetUniform1i(Shadowed, Integer(Shader.ShadowMap.GetShadowed and
+    if (wstShadowed in States) and (FCachedLocations[wstShadowed] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstShadowed], Integer(Shader.ShadowMap.GetShadowed and
         (Shader.ShadowMap.GetDepthHandle <> 0)));
-    if wstShadowTex in States then
-      Shader.WaterProgram.SetUniform1i(ShadowTex, Shader.ShadowMap.GetDepthUnit);
-    if wstShadowSize in States then
-      Shader.WaterProgram.SetUniform1i(ShadowSize, Shader.ShadowMap.FViewportWidth);
-    if wstShadowColor in States then
-      Shader.WaterProgram.SetUniform4f(ShadowColor, Shader.ShadowMap.FLightDiffuse.Channels);
-    if wstCameraModel in States then
-      Shader.WaterProgram.SetUniformMatrix4f(CameraModel, Shader.LightShader.Environment.CameraMVM);
+    if (wstShadowTex in States) and (FCachedLocations[wstShadowTex] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstShadowTex], Shader.ShadowMap.GetDepthUnit);
+    if (wstShadowSize in States) and (FCachedLocations[wstShadowSize] >= 0) then
+      Prog.SetUniformL1i(FCachedLocations[wstShadowSize], Shader.ShadowMap.FViewportWidth);
+    if (wstShadowColor in States) and (FCachedLocations[wstShadowColor] >= 0) then
+      Prog.SetUniformL4f(FCachedLocations[wstShadowColor], Shader.ShadowMap.FLightDiffuse.Channels);
+    if (wstCameraModel in States) and (FCachedLocations[wstCameraModel] >= 0) and
+       Assigned(Shader.LightShader) and Assigned(Shader.LightShader.Environment) then
+      Prog.SetUniformMatrixL4f(FCachedLocations[wstCameraModel], Shader.LightShader.Environment.CameraMVM);
   end;
 end;
 { @end $854054 }
@@ -441,6 +505,7 @@ begin
   ShadowSize := Node.ReadAsString('fShadowSize', ShadowSize);
   ShadowColor := Node.ReadAsString('fShadowColor', ShadowColor);
   CameraModel := Node.ReadAsString('fCameraModel', CameraModel);
+  InvalidateCache;
 end;
 { @end $854398 }
 
@@ -688,6 +753,30 @@ begin
 end;
 { @end $855B30 }
 
+procedure TXWaterShader.PushUniform;
+begin
+end;
+
+procedure TXWaterShader.PopUniform;
+begin
+end;
+
+function TXWaterShader.GetAttribLocation(const Name: AnsiString): Integer;
+begin
+  if Assigned(WaterProgram) and (WaterProgram.Handle <> 0) then
+    Result := WaterProgram.GetAttribLocation(Name)
+  else
+    Result := -1;
+end;
+
+function TXWaterShader.GetUniformLocation(const Name: AnsiString): Integer;
+begin
+  if Assigned(WaterProgram) and (WaterProgram.Handle <> 0) then
+    Result := WaterProgram.GetUniformLocation(Name)
+  else
+    Result := -1;
+end;
+
 { @routine $855B38 TXWaterShader_CreateReflectionProgram }
 procedure TXWaterShader.CreateReflectionProgram;
 var
@@ -722,6 +811,8 @@ end;
 { @routine $855D10 TXWaterShader_DestroyReflectionProgram }
 procedure TXWaterShader.DestroyReflectionProgram;
 begin
+  if Assigned(ShaderUniforms) then
+    ShaderUniforms.InvalidateCache;
   if Assigned(WaterProgram) then
   begin
     try
@@ -778,7 +869,7 @@ begin
     glTexParameteri(GetGLMirrorTextureType, $2801, $2601);
     glTexParameteri(GetGLMirrorTextureType, $2800, $2601);
     glTexImage2D(GetGLMirrorTextureType, 0, $8058, ReflectionWidth, ReflectionHeight, 0, $1908, $1401, nil);
-    if GetGLFBOSupport then
+    if GetGLFBOSupport and Assigned(Framebuffer) then
     begin
       Framebuffer.DestroyHandle;
       Framebuffer.Initialize(GetGLMirrorTextureType, ReflectionTexture.Handle, ReflectionWidth,
@@ -878,7 +969,10 @@ function TXWaterShader.GetCurrentAlpha(Depth: Single): Single;
 begin
   if Depth > MaxDepth then Depth := MaxDepth
   else if Depth < MinDepth then Depth := MinDepth;
-  Result := OSWGeometry.Lerp(MinAlpha, MaxAlpha, (Depth - MinDepth) / (MaxDepth - MinDepth));
+  if MaxDepth = MinDepth then
+    Result := MaxAlpha
+  else
+    Result := OSWGeometry.Lerp(MinAlpha, MaxAlpha, (Depth - MinDepth) / (MaxDepth - MinDepth));
 end;
 { @end $856028 }
 
@@ -985,12 +1079,16 @@ procedure TXWaterShader.DoRenderMirrorTexture(var RCI: TRenderContextInfo);
 var
   TextureEnabled: Boolean;
 begin
-  glActiveTextureARB(WaterTextureUnit3);
-  TextureEnabled := glIsEnabled(WaterTexture2D);
-  if TextureEnabled then glDisable(WaterTexture2D);
-  glActiveTextureARB(WaterTextureUnit0);
+  TextureEnabled := False;
+  if GL_ARB_multitexture and Assigned(glActiveTextureARB) then
+  begin
+    glActiveTextureARB(WaterTextureUnit3);
+    TextureEnabled := glIsEnabled(WaterTexture2D);
+    if TextureEnabled then glDisable(WaterTexture2D);
+    glActiveTextureARB(WaterTextureUnit0);
+  end;
   RenderMirrorTexture(RCI);
-  if TextureEnabled then
+  if TextureEnabled and GL_ARB_multitexture and Assigned(glActiveTextureARB) then
   begin
     glActiveTextureARB(WaterTextureUnit3);
     glEnable(WaterTexture2D);
@@ -1009,7 +1107,7 @@ begin
   if CustomEnable and GL_ARB_multitexture then
   begin
     SavedTextureEnabled := stTexture2D in RCI.States.EnabledStates;
-    if GetGLSLEnable and LightShader.IsExistShaderByID(CustomShaderID) then
+    if GetGLSLEnable and Assigned(LightShader) and LightShader.IsExistShaderByID(CustomShaderID) then
     begin
       Shader := LightShader.GetShaderByID(CustomShaderID);
       LightShader.PrepareShaderByID(CustomShaderID);
@@ -1070,8 +1168,11 @@ begin
   begin
     SavedTextureEnabled := stTexture2D in RCI.States.EnabledStates;
     if WaterProgram = nil then CreateReflectionProgram;
-    WaterProgram.UseProgramObject;
-    ShaderUniforms.Bind(RCI, Self);
+    if Assigned(WaterProgram) and (WaterProgram.Handle <> 0) then
+    begin
+      WaterProgram.UseProgramObject;
+      ShaderUniforms.Bind(RCI, Self);
+    end;
     if NormalMapMaterial <> nil then
     begin
       glActiveTextureARB(WaterTextureUnit0 + NormalTexUnit);
@@ -1134,7 +1235,7 @@ begin
     Matrix0[3][1] := Time * DiffuseTexScale0[3];
     glLoadMatrixf(@Matrix0);
     glMatrixMode($1700);
-    if GL_ARB_multitexture then
+    if GL_ARB_multitexture and Assigned(glActiveTextureARB) then
     begin
       glActiveTextureARB(WaterTextureUnit0 + 1);
       RCI.States.PerformEnable(stTexture2D);
@@ -1204,7 +1305,7 @@ begin
       CustomMaterial.UnApply(RCI);
       RCI.CurrentLibMaterial := nil;
     end;
-    if GetGLSLEnable and LightShader.IsExistShaderByID(CustomShaderID) then
+    if GetGLSLEnable and Assigned(LightShader) and LightShader.IsExistShaderByID(CustomShaderID) then
       LightShader.DoUnApply(RCI);
     if ReflectionActive and GetGLFBOSupport and (RCI.DrawState = dsPrinting) and
       (ReflectionTexture <> nil) and (ReflectionTexture.Handle <> 0) then
@@ -1250,7 +1351,8 @@ begin
       RCI.States.PerformDisable(RCI.States.GetTextureStateByEnum(NormalMapMaterial.Material.GetTexture.Image.NativeTextureTarget));
       glActiveTextureARB(WaterTextureUnit0);
     end;
-    WaterProgram.EndUseProgramObject;
+    if Assigned(WaterProgram) and (WaterProgram.Handle <> 0) then
+      WaterProgram.EndUseProgramObject;
     if ReflectionActive and GetGLFBOSupport and (RCI.DrawState = dsPrinting) and
       (ReflectionTexture <> nil) and (ReflectionTexture.Handle <> 0) then
     begin
@@ -1268,7 +1370,7 @@ begin
       SavedBackColors.Diffuse, SavedBackColors.Specular, SavedBackShininess);
     RCI.States.SetGLState(stCullFace, SavedCullFaceEnabled);
     UnApplyBlendingMode(RCI);
-    if GL_ARB_multitexture then
+    if GL_ARB_multitexture and Assigned(glActiveTextureARB) then
     begin
       glActiveTextureARB(WaterTextureUnit0 + 1);
       RCI.States.SetGLCurrentTexture(1, WaterTexture2D, 0);
@@ -1291,14 +1393,15 @@ end;
 { @routine $8574A4 TXWaterShader_SetMirrorTextureSize }
 procedure TXWaterShader.SetMirrorTextureSize(Width, Height: Integer);
 begin
-  if (Width <> ReflectionWidth) or (Height <> ReflectionHeight) then
-    if (Frac(Ln(Width) / Ln(2)) = 0) and (Frac(Ln(Height) / Ln(2)) = 0) then
-    begin
-      ReflectionWidth := Width;
-      ReflectionHeight := Height;
-      DoDestroyFrameBufferObjectHandle;
-      DoDestroyMirrorTextureHandle;
-    end;
+  if ((Width <> ReflectionWidth) or (Height <> ReflectionHeight)) and
+     (Width > 0) and ((Width and (Width - 1)) = 0) and
+     (Height > 0) and ((Height and (Height - 1)) = 0) then
+  begin
+    ReflectionWidth := Width;
+    ReflectionHeight := Height;
+    DoDestroyFrameBufferObjectHandle;
+    DoDestroyMirrorTextureHandle;
+  end;
 end;
 { @end $8574A4 }
 
@@ -1308,9 +1411,12 @@ begin
   glLoadIdentity;
   glTranslatef(0.5, 0.5, 0);
   glScalef(0.5, 0.5, 0);
-  TOSWScene(RCI.Scene).CurrentCamera.ApplyPerspective(
-    TOSWSceneBuffer(RCI.Buffer).Viewport, RCI.ViewportSize.cx, RCI.ViewportSize.cy, 96);
-  TOSWScene(RCI.Scene).CurrentCamera.Apply;
+  if (RCI.Scene <> nil) and (TOSWScene(RCI.Scene).CurrentCamera <> nil) and (RCI.Buffer <> nil) then
+  begin
+    TOSWScene(RCI.Scene).CurrentCamera.ApplyPerspective(
+      TOSWSceneBuffer(RCI.Buffer).Viewport, RCI.ViewportSize.cx, RCI.ViewportSize.cy, 96);
+    TOSWScene(RCI.Scene).CurrentCamera.Apply;
+  end;
   glScalef(1, -1, 1);
 end;
 { @end $85756C }
@@ -1327,7 +1433,10 @@ var
   SavedClipPlane: array[0..3] of Double;
 begin
   if (not CustomEnable or CustomReflection) and ReflectionEnabled and
-    GL_ARB_multitexture and GetGLFBOSupport and GetGLSLSupport then
+     GL_ARB_multitexture and GetGLFBOSupport and GetGLSLSupport and
+     Assigned(ReflectionTexture) and Assigned(Framebuffer) and
+     (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) and
+     (RCI.Scene <> nil) and (TOSWScene(RCI.Scene).CurrentCamera <> nil) then
   begin
     SetMirrorTextureSize(ReflectionWidth, ReflectionHeight);
     if ReflectionTexture.Handle = 0 then

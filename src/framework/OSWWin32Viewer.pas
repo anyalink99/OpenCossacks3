@@ -9,6 +9,12 @@ type
 
   TOSWSceneViewer = class(TWinControl) // @size $250
   private
+    {$IFDEF FPC}
+    FPaintPending: Boolean;
+    FVSyncApplied: Boolean;
+    FAppliedVSyncMode: TVSyncMode;
+    FAppliedVSyncContext: TOSWContext;
+    {$ENDIF}
     procedure WMEraseBkgnd(var Message: TMessage); message WM_ERASEBKGND; // @addr $57A080 @dmt $14
     procedure WMPaint(var Message: TMessage); message WM_PAINT; // @addr $57A0C0 @dmt $F
     procedure WMSize(var Message: TMessage); message WM_SIZE; // @addr $57A098 @dmt $5
@@ -132,6 +138,7 @@ function OSWViewerWindowProc(Window: HWND; Msg: UINT; WParam: Windows.WPARAM;
   LParam: Windows.LPARAM): LRESULT; stdcall;
 var
   PaintMsg: TLMPaint;
+  WinInfo: PWin32WindowInfo;
   WinCtrl: TWinControl;
   ClientRect: TRect;
   Paint: TPaintStruct;
@@ -139,7 +146,11 @@ begin
   case Msg of
     WM_ERASEBKGND:
       begin
-        WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
+        WinInfo := GetWin32WindowInfo(Window);
+        if WinInfo <> nil then
+          WinCtrl := WinInfo^.WinControl
+        else
+          WinCtrl := nil;
         if (WinCtrl is TOSWSceneViewer) and TOSWSceneViewer(WinCtrl).GetIsRenderingContextAvailable then
         begin
           Result := 1;
@@ -152,7 +163,11 @@ begin
       end;
     WM_PAINT:
       begin
-        WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
+        WinInfo := GetWin32WindowInfo(Window);
+        if WinInfo <> nil then
+          WinCtrl := WinInfo^.WinControl
+        else
+          WinCtrl := nil;
         if WinCtrl is TOSWSceneViewer then
         begin
           FillChar(PaintMsg, SizeOf(PaintMsg), 0);
@@ -264,6 +279,12 @@ begin
   Width := 100;
   Height := 100;
   FVSyncMode := vsmNoSync;
+  {$IFDEF FPC}
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncMode := vsmNoSync;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
   FBuffer := TOSWSceneBuffer.Create(Self);
   FBuffer.FOnViewerBeforeRender := DoBeforeRender;
   FBuffer.FOnChange := DoBufferChange;
@@ -383,6 +404,11 @@ var
 {$ENDIF}
 begin
   inherited CreateWnd;
+  {$IFDEF FPC}
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
   if FGLAvailable and not FModeUpdating and HandleAllocated then
   begin
     if FDeviceContext <> 0 then
@@ -412,6 +438,11 @@ end;
 { @routine $57A040 TOSWSceneViewer_DestroyWnd }
 procedure TOSWSceneViewer.DestroyWnd;
 begin
+  {$IFDEF FPC}
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
   if FBuffer <> nil then
     FBuffer.DestroyRC;
   if FDeviceContext <> 0 then
@@ -446,6 +477,7 @@ begin
   if FBuffer <> nil then
   begin
     {$IFDEF FPC}
+    FPaintPending := False;
     ViewW := TWMSize(Message).Width;
     ViewH := TWMSize(Message).Height;
     if HandleAllocated and Windows.GetClientRect(Handle, ClientRect) and
@@ -454,7 +486,9 @@ begin
       ViewW := ClientRect.Right;
       ViewH := ClientRect.Bottom;
     end;
-    FBuffer.Resize(ViewW, ViewH);
+    if (ViewW > 0) and (ViewH > 0) and
+       ((FBuffer.Viewport.Right <> ViewW) or (FBuffer.Viewport.Bottom <> ViewH)) then
+      FBuffer.Resize(ViewW, ViewH);
     {$ELSE}
     FBuffer.Resize(TWMSize(Message).Width, TWMSize(Message).Height);
     {$ENDIF}
@@ -477,14 +511,10 @@ begin
     Message.Result := 0;
     Exit;
   end;
-  Origin := ClientToScreen(Point(0, 0));
-  if (Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y) then
-  begin
-    if (FBuffer <> nil) and FBuffer.RCInstantiated then
-      PostMessage(Handle, WM_SIZE, 0, LPARAM(Word(Width)) or (LPARAM(Word(Height)) shl 16));
-    FLastClientOrigin := Origin;
-  end;
   {$IFDEF FPC}
+  Origin.X := 0;
+  Origin.Y := 0;
+  Windows.ClientToScreen(Handle, Origin);
   ViewW := Width;
   ViewH := Height;
   if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
@@ -492,11 +522,18 @@ begin
     ViewW := ClientRect.Right;
     ViewH := ClientRect.Bottom;
   end;
+  if (Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y) then
+  begin
+    if (FBuffer <> nil) and FBuffer.RCInstantiated then
+      PostMessage(Handle, WM_SIZE, 0, LPARAM(Word(ViewW)) or (LPARAM(Word(ViewH)) shl 16));
+    FLastClientOrigin := Origin;
+  end;
   if (FBuffer <> nil) and (ViewW > 0) and (ViewH > 0) and
     ((FBuffer.Viewport.Right <> ViewW) or (FBuffer.Viewport.Bottom <> ViewH)) then
     FBuffer.Resize(ViewW, ViewH);
   if TLMPaint(Message).PaintStruct <> nil then
   begin
+    FPaintPending := False;
     if GetIsRenderingContextAvailable and (ViewW > 0) and (ViewH > 0) then
     begin
       if Assigned(FBuffer.Camera) and Assigned(FBuffer.Camera.Scene) then
@@ -508,6 +545,7 @@ begin
     Exit;
   end;
   BeginPaint(Handle, Paint);
+  FPaintPending := False;
   try
     if GetIsRenderingContextAvailable and (ViewW > 0) and (ViewH > 0) then
     begin
@@ -523,6 +561,13 @@ begin
     Message.Result := 0;
   end;
   {$ELSE}
+  Origin := ClientToScreen(Point(0, 0));
+  if (Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y) then
+  begin
+    if (FBuffer <> nil) and FBuffer.RCInstantiated then
+      PostMessage(Handle, WM_SIZE, 0, LPARAM(Word(Width)) or (LPARAM(Word(Height)) shl 16));
+    FLastClientOrigin := Origin;
+  end;
   BeginPaint(Handle, Paint);
   try
     if GetIsRenderingContextAvailable and (Width > 0) and (Height > 0) then
@@ -545,6 +590,11 @@ end;
 { @routine $57A1D8 TOSWSceneViewer_WMDestroy }
 procedure TOSWSceneViewer.WMDestroy(var Message: TMessage);
 begin
+  {$IFDEF FPC}
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
   if FBuffer <> nil then
     FBuffer.DestroyRC;
   if FDeviceContext <> 0 then
@@ -592,15 +642,61 @@ end;
 
 { @routine $57A28C TOSWSceneViewer_DoBeforeRender }
 procedure TOSWSceneViewer.DoBeforeRender(Sender: TObject);
+{$IFDEF FPC}
+var
+  CurCtx: TOSWContext;
+  TargetInterval: Integer;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FBuffer <> nil then
+    CurCtx := FBuffer.RenderingContext
+  else
+    CurCtx := nil;
+  if (not FVSyncApplied) or (FAppliedVSyncMode <> FVSyncMode) or (FAppliedVSyncContext <> CurCtx) then
+  begin
+    if WGL_EXT_swap_control and Assigned(wglSwapIntervalEXT) then
+    begin
+      if FVSyncMode = vsmSync then
+        TargetInterval := 1
+      else
+        TargetInterval := 0;
+      if Assigned(wglGetSwapIntervalEXT) then
+      begin
+        if wglGetSwapIntervalEXT() <> TargetInterval then
+          wglSwapIntervalEXT(TargetInterval);
+      end
+      else
+        wglSwapIntervalEXT(TargetInterval);
+    end;
+    FVSyncApplied := True;
+    FAppliedVSyncMode := FVSyncMode;
+    FAppliedVSyncContext := CurCtx;
+  end;
+  {$ELSE}
   SetupVSync(FVSyncMode);
+  {$ENDIF}
 end;
 { @end $57A28C }
 
 { @routine $57A298 TOSWSceneViewer_DoBufferChange }
 procedure TOSWSceneViewer.DoBufferChange(Sender: TObject);
 begin
-  if not FBuffer.FRendering then Invalidate;
+  if not FBuffer.FRendering then
+  begin
+    {$IFDEF FPC}
+    if not FPaintPending then
+    begin
+      FPaintPending := True;
+      if HandleAllocated then
+        Windows.InvalidateRect(Handle, nil, False)
+      else
+        Invalidate;
+    end;
+    {$ELSE}
+    Invalidate;
+    {$ENDIF}
+  end;
 end;
 { @end $57A298 }
 
@@ -697,6 +793,11 @@ var
 {$ENDIF}
 begin
   FModeUpdating := False;
+  {$IFDEF FPC}
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
   if FGLAvailable and (FBuffer <> nil) then
   begin
     if not HandleAllocated then

@@ -111,16 +111,12 @@ end;
 
 { @routine $4A1708 FastFileExists }
 function FastFileExists(const FileName: AnsiString): Boolean;
-var
-  Handle: {$IFDEF CPUX86_64}THandle{$ELSE}Integer{$ENDIF};
 begin
   if (FileName <> '') and SameText(LastExistingDiskFile, FileName) then
     Result := True
   else
   begin
-    Handle := FileOpen({$IFDEF LINUX}OSWDirSeparators(FileName){$ELSE}FileName{$ENDIF}, fmOpenRead);
-    Result := Handle <> {$IFDEF CPUX86_64}THandle(-1){$ELSE}-1{$ENDIF};
-    FileClose(Handle);
+    Result := (FileName <> '') and FileExists({$IFDEF LINUX}OSWDirSeparators(FileName){$ELSE}FileName{$ENDIF});
     if Result then LastExistingDiskFile := FileName;
   end;
 end;
@@ -234,11 +230,19 @@ end;
 function TOSWProgressStream.GetPositionPercent: Integer;
 var
   Progress: TOSWProgressStreamPositionChange;
+  TotalSize: Int64;
 begin
   Progress := FOnProgress;
   FOnProgress := nil;
-  Result := Round(Position * (100 / Size));
-  FOnProgress := Progress;
+  try
+    TotalSize := Size;
+    if TotalSize > 0 then
+      Result := Round(Position * (100 / TotalSize))
+    else
+      Result := 0;
+  finally
+    FOnProgress := Progress;
+  end;
 end;
 { @end $4A1810 }
 
@@ -304,7 +308,7 @@ begin
   FFileName := FileName;
   FMode := Mode;
   inherited Create;
-  if (FFileName <> '') and ((Mode and fmOpenWrite) = 0){$IFDEF LINUX} and (Mode <> fmCreate){$ENDIF} then
+  if (FFileName <> '') and ((Mode and fmOpenWrite) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} then
   begin
     LoadFromFile(FileName);
     Position := 0;
@@ -315,7 +319,7 @@ end;
 { @routine $4A1A28 TOSWMemoryStream_Destroy }
 destructor TOSWMemoryStream.Destroy;
 begin
-  if (FFileName <> '') and (((FMode and fmOpenWrite) <> 0){$IFDEF LINUX} or (FMode = fmCreate){$ENDIF}) then
+  if (FFileName <> '') and (((FMode and fmOpenWrite) <> 0){$IFDEF FPC} or ((FMode and fmCreate) = fmCreate){$ENDIF}) then
   begin
     Position := 0;
     SaveToFile(FFileName);
@@ -327,7 +331,7 @@ end;
 { @routine $4A1A70 TOSWMemoryStream_Write }
 function TOSWMemoryStream.Write(const Buffer; Count: Integer): Integer;
 var
-  MinimumCapacity, Growth: Integer;
+  MinimumCapacity, Growth: {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
 begin
   MinimumCapacity := Position + Count;
   if MinimumCapacity > Capacity then
@@ -391,7 +395,7 @@ begin
   FDestination := nil;
   if FFileName <> '' then
   begin
-    if ((Mode and fmOpenWrite) = 0){$IFDEF LINUX} and (Mode <> fmCreate){$ENDIF} then
+    if ((Mode and fmOpenWrite) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} then
     begin
       LoadFromFile(FileName);
       Position := 0;
@@ -408,7 +412,7 @@ end;
 { @routine $4A1C1C TOSWDMemoryStream_Destroy }
 destructor TOSWDMemoryStream.Destroy;
 begin
-  if (FDestination <> nil) and (((FMode and fmOpenWrite) <> 0){$IFDEF LINUX} or (FMode = fmCreate){$ENDIF}) then
+  if (FDestination <> nil) and (((FMode and fmOpenWrite) <> 0){$IFDEF FPC} or ((FMode and fmCreate) = fmCreate){$ENDIF}) then
   begin
     if FBufferedBytes > 0 then FDestination.WriteBuffer(Memory^, FBufferedBytes);
     FDestination.Free;
@@ -420,13 +424,13 @@ end;
 { @routine $4A1C68 TOSWDMemoryStream_Write }
 function TOSWDMemoryStream.Write(const Buffer; Count: Integer): Integer;
 begin
-  if Capacity = 0 then
+  if (Capacity = 0) and (FDestination <> nil) then
     Result := FDestination.Write(Buffer, Count)
   else
   begin
     if FBufferedBytes + Count > Capacity then
     begin
-      if FDestination <> nil then
+      if (FDestination <> nil) and (FBufferedBytes > 0) then
       begin
         FDestination.WriteBuffer(Memory^, FBufferedBytes);
         FBufferedBytes := 0;

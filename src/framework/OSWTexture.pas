@@ -2368,7 +2368,7 @@ begin
   Picture.OnChange := nil;
   try
     Picture.Assign(nil);
-    FBitmap := nil;
+    ReleaseBitmap32;
   finally
     Picture.OnChange := PictureChanged;
   end;
@@ -2381,7 +2381,7 @@ function TOSWPicFileImage.GetBitmap32(Target: Cardinal): TOSWBitmap32;
 var
   FileName: AnsiString;
 begin
-  if (GetWidth <= 0) and (FFileName <> '') then
+  if (GetWidth <= 0) and (FFileName <> '') and (not FLoadFailed) then
   begin
     Picture.OnChange := nil;
     try
@@ -2548,7 +2548,7 @@ end;
 { @routine $4EB070 TOSWDDSImage_GetDDSImage32 }
 function TOSWDDSImage.GetDDSImage32(Target: Cardinal): TDDSImage32;
 begin
-  if (not Assigned(FDDSImage.Data)) and (FFileName <> '') then
+  if (not Assigned(FDDSImage.Data)) and (FFileName <> '') and (not FLoadFailed) then
   begin
     if FileStreamExists(FFileName) then
       FDDSImage.LoadFromFile(FFileName, IgnoreDetailLevel)
@@ -3398,13 +3398,19 @@ end;
 procedure TOSWTexture.SetImageClassName(const Value: AnsiString);
 type
   TImageClass = class of TOSWTextureImage;
+var
+  ImageClass: TOSWTextureImageClass;
 begin
   if (Value <> '') and (AnsiString(FImage.ClassName) <> Value) then
   begin
-    FImage.Free;
-    FImage := TImageClass(FindOSWTextureImageClass(Value)).Create(Self);
-    FImage.FOnTextureNeeded := DoOnTextureNeeded;
-    NotifyImageChange;
+    ImageClass := FindOSWTextureImageClass(Value);
+    if ImageClass <> nil then
+    begin
+      FImage.Free;
+      FImage := TImageClass(ImageClass).Create(Self);
+      FImage.FOnTextureNeeded := DoOnTextureNeeded;
+      NotifyImageChange;
+    end;
   end;
 end;
 { @end $4EBF9C }
@@ -3494,11 +3500,17 @@ end;
 
 { @routine $4EC104 TOSWTexture_SetMinFilter }
 procedure TOSWTexture.SetMinFilter(Value: TGLMinFilter);
+var
+  MipmapChanged: Boolean;
 begin
   if Value <> FMinFilter then
   begin
+    MipmapChanged := (Value > miLinear) <> (FMinFilter > miLinear);
     FMinFilter := Value;
-    NotifyParamsChange;
+    if MipmapChanged then
+      NotifyImageChange
+    else
+      NotifyParamsChange;
   end;
 end;
 { @end $4EC104 }
@@ -3599,7 +3611,7 @@ begin
   if Value <> FTextureFormat then
   begin
     FTextureFormat := Value;
-    NotifyParamsChange;
+    NotifyImageChange;
   end;
 end;
 { @end $4EC220 }
@@ -3610,7 +3622,7 @@ begin
   if Value <> FCompression then
   begin
     FCompression := Value;
-    NotifyParamsChange;
+    NotifyImageChange;
   end;
 end;
 { @end $4EC230 }
@@ -3634,7 +3646,7 @@ begin
   if Value <> FMappingMode then
   begin
     MapChanged := ((Value = tmmUser) and (FMappingMode <> tmmUser)) or
-      ((Value = tmmUser) and (FMappingMode <> tmmUser));
+      ((Value <> tmmUser) and (FMappingMode = tmmUser));
     FMappingMode := Value;
     if MapChanged then
     begin
@@ -4118,7 +4130,7 @@ begin
   begin
     glActiveTextureARB($84C0 + Index - 1);
     UnApplyMappingMode(RCI, Index);
-    if (FImage.NativeTextureTarget <> GL_TEXTURE_2D) or (FImage.NativeTextureTarget <> $84F5)
+    if (FImage.NativeTextureTarget <> GL_TEXTURE_2D) and (FImage.NativeTextureTarget <> $84F5)
       or (Assigned(LibMaterial) and not LibMaterial.FTextureMatrixIdentity)
       or Assigned(FOnLoadMatrix) or FUseTextureMatrix then
     begin
@@ -4174,33 +4186,41 @@ var
   CubeFace, Target: Cardinal;
   ImageSize: Integer;
   Face: TOSWCubeMapTarget;
-  ValidSize: Boolean;
+  ValidSize, NeedImage: Boolean;
   CubeImage: TOSWCubeMapImage;
 begin
   if (TextureHandle.Handle = 0) or (FChanges <> []) then
   begin
-    AllocateHandle;
-    Target := FImage.NativeTextureTarget;
-    if (Target <> GL_TEXTURE_CUBE_MAP) or GL_ARB_texture_cube_map then
+    NeedImage := (TextureHandle.Handle = 0) or (tcImage in FChanges);
+    if AllocateHandle = 0 then
     begin
-      if Target = GL_TEXTURE_CUBE_MAP then
+      Result := 0;
+      Exit;
+    end;
+    if NeedImage then
+    begin
+      Target := FImage.NativeTextureTarget;
+      if (Target <> GL_TEXTURE_CUBE_MAP) or GL_ARB_texture_cube_map then
       begin
-        CubeImage := FImage as TOSWCubeMapImage;
-        ImageSize := CubeImage.Picture[cmtPX].Width;
-        ValidSize := ImageSize > 0;
-        if ValidSize then
-          for Face := cmtPX to cmtNZ do
-            with CubeImage.Picture[Face] do
-            begin
-              ValidSize := (Width = ImageSize) and (Height = ImageSize);
-              if not ValidSize then Break;
-            end;
-        if ValidSize then
-          for CubeFace := GL_TEXTURE_CUBE_MAP_POSITIVE_X to GL_TEXTURE_CUBE_MAP_NEGATIVE_Z do
-            PrepareImage(CubeFace);
-      end
-      else
-        PrepareImage(Target);
+        if Target = GL_TEXTURE_CUBE_MAP then
+        begin
+          CubeImage := FImage as TOSWCubeMapImage;
+          ImageSize := CubeImage.Picture[cmtPX].Width;
+          ValidSize := ImageSize > 0;
+          if ValidSize then
+            for Face := cmtPX to cmtNZ do
+              with CubeImage.Picture[Face] do
+              begin
+                ValidSize := (Width = ImageSize) and (Height = ImageSize);
+                if not ValidSize then Break;
+              end;
+          if ValidSize then
+            for CubeFace := GL_TEXTURE_CUBE_MAP_POSITIVE_X to GL_TEXTURE_CUBE_MAP_NEGATIVE_Z do
+              PrepareImage(CubeFace);
+        end
+        else
+          PrepareImage(Target);
+      end;
     end;
   end;
   Result := TextureHandle.Handle;
@@ -4281,7 +4301,7 @@ begin
   end
   else
     Result := TextureInternalFormats[Ord(Format)];
-  if IsFloatType and not GL_ATI_texture_float then
+  if IsFloatType and not (GL_ATI_texture_float or GL_ARB_texture_float) then
     case Format of
       tfRGBAFloat16: Result := $888A;
       tfRGBAFloat32: Result := $888B;
@@ -4399,7 +4419,7 @@ begin
     begin
       glTexParameteri(Target, $2802, $812F);
       glTexParameteri(Target, $2803, $812F);
-      if GL_ATI_texture_float and (FTextureFormat = tfRGBAFloat16) then
+      if (GL_ATI_texture_float or GL_ARB_texture_float) and (FTextureFormat = tfRGBAFloat16) then
       begin
         glTexParameteri(Target, $2801, TextureMinFilters[Ord(FMinFilter)]);
         glTexParameteri(Target, $2800, TextureMagFilters[Ord(FMagFilter)]);
@@ -4440,7 +4460,7 @@ begin
         end
         else if vDefaultFilteringQuality <> tfNone then
         begin
-          if (FTextureFormat = tfAlpha) and (TextureAnisotropy[Ord(FFilteringQuality)] <= vMaxAnisotropy) then
+          if (FTextureFormat = tfAlpha) and (FFilteringQuality <> tfNone) and (TextureAnisotropy[Ord(FFilteringQuality)] <= vMaxAnisotropy) then
             glTexParameteri(Target, $84FE, TextureAnisotropy[Ord(FFilteringQuality)])
           else
           begin
@@ -5027,7 +5047,8 @@ procedure TOSWShaderTexExItem.UnApply(var RCI: TRenderContextInfo);
 begin
   if Applied then
   begin
-    GetLibMat.Material.GetTexture.UnApplyAsTextureN(TextureIndex + 1, RCI, GetLibMat);
+    if GetLibMat <> nil then
+      GetLibMat.Material.GetTexture.UnApplyAsTextureN(TextureIndex + 1, RCI, GetLibMat);
     Applied := False;
   end;
 end;
@@ -6806,6 +6827,7 @@ var
    ss : TStringStream;
    bmp : TBitmap;
    texExItem : TOSWTextureExItem;
+   optByte : Byte;
 begin
    with writer do begin
       WriteInteger(2);
@@ -6856,8 +6878,11 @@ begin
             WriteInteger(Integer(PolygonMode));
          end;
          WriteInteger(Integer(libMat.Material.FBlendingMode));
-         WriteInteger(SizeOf(TMaterialOptions));
-         Write(libMat.Material.FMaterialOptions, SizeOf(TMaterialOptions));
+         optByte := 0;
+         if moIgnoreFog in libMat.Material.FMaterialOptions then optByte := optByte or 1;
+         if moNoLighting in libMat.Material.FMaterialOptions then optByte := optByte or 2;
+         WriteInteger(1);
+         Write(optByte, 1);
          Write(libMat.TextureOffset.AsAddress^, SizeOf(Single)*3);
          Write(libMat.TextureScale.AsAddress^, SizeOf(Single)*3);
          WriteString(libMat.Texture2Name);
@@ -6904,6 +6929,7 @@ var
    ss : TStringStream;
    bmp : TBitmap;
    texExItem : TOSWTextureExItem;
+   optByte, skipByte : Byte;
 begin
    archiveVersion:=reader.ReadInteger;
    if (archiveVersion>=0) and (archiveVersion<=2) then with reader do begin
@@ -6960,7 +6986,15 @@ begin
             end;
             libMat.Material.BlendingMode := TBlendingMode(ReadInteger);
             size:=ReadInteger;
-            Read(libMat.Material.FMaterialOptions, size);
+            libMat.Material.FMaterialOptions := [];
+            if size > 0 then begin
+               optByte := 0;
+               Read(optByte, 1);
+               for tex := 2 to size do
+                  Read(skipByte, 1);
+               if (optByte and 1) <> 0 then Include(libMat.Material.FMaterialOptions, moIgnoreFog);
+               if (optByte and 2) <> 0 then Include(libMat.Material.FMaterialOptions, moNoLighting);
+            end;
             Read(libMat.TextureOffset.AsAddress^, SizeOf(Single)*3);
             Read(libMat.TextureScale.AsAddress^, SizeOf(Single)*3);
             libMat.SetTexture2Name(ReadString);
@@ -7151,10 +7185,13 @@ begin
       Coordinates := Node.GetChild('TextureCoord');
       ImageWidth := Coordinates.ReadAsInteger('ImageW', 0);
       ImageHeight := Coordinates.ReadAsInteger('ImageH', 0);
-      Entry.TextureOffset.SetCoordinate(0, Coordinates.ReadAsInteger('CoordX', 0) / ImageWidth);
-      Entry.TextureOffset.SetCoordinate(1, 1 - Coordinates.ReadAsInteger('CoordY', 0) / ImageHeight);
-      Entry.TextureScale.SetCoordinate(0, Coordinates.ReadAsInteger('CoordW', 0) / ImageWidth);
-      Entry.TextureScale.SetCoordinate(1, Coordinates.ReadAsInteger('CoordH', 0) / ImageHeight);
+      if (ImageWidth > 0) and (ImageHeight > 0) then
+      begin
+        Entry.TextureOffset.SetCoordinate(0, Coordinates.ReadAsInteger('CoordX', 0) / ImageWidth);
+        Entry.TextureOffset.SetCoordinate(1, 1 - Coordinates.ReadAsInteger('CoordY', 0) / ImageHeight);
+        Entry.TextureScale.SetCoordinate(0, Coordinates.ReadAsInteger('CoordW', 0) / ImageWidth);
+        Entry.TextureScale.SetCoordinate(1, Coordinates.ReadAsInteger('CoordH', 0) / ImageHeight);
+      end;
     end;
     Tag := 0;
     Node.DoAsInteger(Tag, 'Tag');
@@ -7313,10 +7350,12 @@ begin
       if (Abs(Color[0]-AColor[0]) < MinDiff) and
          (Abs(Color[1]-AColor[1]) < MinDiff) and
          (Abs(Color[2]-AColor[2]) < MinDiff) and
-         (Abs(Color[3]-AColor[3]) < MinDiff) then Break;
-  if I < Count then Result:=TColorEntry(Items[I]^).Name
-               else
-      Result:=Format('<%.3f %.3f %.3f %.3f>',[AColor[0],AColor[1],AColor[2],AColor[3]]);
+         (Abs(Color[3]-AColor[3]) < MinDiff) then
+      begin
+        Result := Name;
+        Exit;
+      end;
+  Result:=Format('<%.3f %.3f %.3f %.3f>',[AColor[0],AColor[1],AColor[2],AColor[3]]);
 end;
 
 destructor TOSWColorManager.Destroy;
@@ -7514,6 +7553,7 @@ var
 begin
    for i:=0 to Count-1 do begin
       if CompareText(TColorEntry(Items[i]^).Name, aName)=0 then begin
+         FreeMem(Items[i], SizeOf(TColorEntry));
          Delete(i);
          Break;
 	   end;

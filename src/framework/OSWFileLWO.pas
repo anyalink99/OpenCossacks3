@@ -62,16 +62,17 @@ begin
     Mode:=momFaceGroups;
     Idx:=Layr.Items.FindChunk(FindChunkById,@ID_PNTS);
 
-    Pnts:=TLWPnts(Layr.Items[Idx]);
-
     if Idx<>-1 then
-      AddPnts(Pnts,Mesh);
-    Idx:=TLWPnts(Layr.Items[Idx]).Items.FindChunk(FindChunkById,@ID_VMAP);
-
-    while Idx<>-1 do
     begin
-      AddVMap(TLWVMap(Pnts.Items[Idx]),Mesh);
-      Idx := Pnts.Items.FindChunk(FindChunkById,@ID_VMAP,Idx + 1);
+      Pnts:=TLWPnts(Layr.Items[Idx]);
+      AddPnts(Pnts,Mesh);
+      Idx:=Pnts.Items.FindChunk(FindChunkById,@ID_VMAP);
+
+      while Idx<>-1 do
+      begin
+        AddVMap(TLWVMap(Pnts.Items[Idx]),Mesh);
+        Idx := Pnts.Items.FindChunk(FindChunkById,@ID_VMAP,Idx + 1);
+      end;
     end;
     Idx:=Layr.Items.FindChunk(FindChunkById,@ID_POLS);
     while Idx<>-1 do

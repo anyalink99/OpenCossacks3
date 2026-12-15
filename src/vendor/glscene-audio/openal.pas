@@ -525,6 +525,16 @@ const
   ALC_CAPTURE_DEFAULT_DEVICE_SPECIFIER     =$311;
   ALC_CAPTURE_SAMPLES                      =$312;
 
+  //OpenAL Soft extensions (ALC_SOFT_HRTF, ALC_SOFT_output_limiter, ALC_SOFT_output_mode, AL_SOFT_source_spatialize, AL_SOFT_direct_channels)
+  ALC_HRTF_SOFT                            =$1992;
+  ALC_HRTF_STATUS_SOFT                     =$1993;
+  ALC_OUTPUT_LIMITER_SOFT                  =$199A;
+  ALC_OUTPUT_MODE_SOFT                     =$19AC;
+  ALC_STEREO_BASIC_SOFT                    =$19B0;
+  ALC_STEREO_HRTF_SOFT                     =$19B2;
+  AL_DIRECT_CHANNELS_SOFT                  =$1033;
+  AL_SOURCE_SPATIALIZE_SOFT                =$1214;
+
   //EFX Extension
   ALC_EXT_EFX_NAME                         ='ALC_EXT_EFX';
 
@@ -1612,9 +1622,9 @@ var
   //Listener Environment:  default 0.
   alListeneri: procedure(param: TAlenum; value: TALint); cdecl;
 
-  alListener3i: procedure(param: TALenum; value1: TALint; value2: TALint; value3: TALint );
+  alListener3i: procedure(param: TALenum; value1: TALint; value2: TALint; value3: TALint ); cdecl;
 
-  alListeneriv: procedure(param: TALenum; const values: PALint );
+  alListeneriv: procedure(param: TALenum; const values: PALint ); cdecl;
 
   //TODO: verder ontbrekende functies toevoegen.
 
@@ -1969,7 +1979,7 @@ end;
 function alProcedure(ProcName : PChar) : Pointer;
 begin
 Result := NIL;
-if Addr(alGetProcAddress) <> NIL then
+if Assigned(alGetProcAddress) then
  Result := alGetProcAddress(ProcName);
 if result <> NIL then
  exit;
@@ -2201,13 +2211,50 @@ procedure alutInit(argc: PALint; argv: array of PALbyte);
 var
   Context: PALCcontext;
   Device: PALCdevice;
+  {$IFDEF CPUX86_64}
+  Attrs: array[0..10] of TALCint;
+  AttrIdx: Integer;
+  {$ENDIF}
 begin
   //Open device
   Device := alcOpenDevice(nil); // this is supposed to select the "preferred device"
+  {$IFDEF CPUX86_64}
+  if Device = nil then Exit;
+  { Cossacks 3 audio assets are 100% stereo OGGs designed for direct stereo playback
+    matching legacy Creative OpenAL32.dll. OpenAL Soft 1.20+ auto-enables binaural HRTF
+    on headphones/headsets, which convolves all stereo music/UI/SFX through virtual
+    speakers (-40%..-60% level drop and severe phase/frequency coloration). Explicitly
+    disable HRTF, enable the transparent output limiter to prevent clipping during large
+    battles, and request an ample stereo source budget. }
+  AttrIdx := 0;
+  if Assigned(alcIsExtensionPresent) and alcIsExtensionPresent(Device, 'ALC_SOFT_HRTF') then
+  begin
+    Attrs[AttrIdx] := ALC_HRTF_SOFT; Inc(AttrIdx);
+    Attrs[AttrIdx] := ALC_FALSE;     Inc(AttrIdx);
+  end;
+  if Assigned(alcIsExtensionPresent) and alcIsExtensionPresent(Device, 'ALC_SOFT_output_limiter') then
+  begin
+    Attrs[AttrIdx] := ALC_OUTPUT_LIMITER_SOFT; Inc(AttrIdx);
+    Attrs[AttrIdx] := ALC_TRUE;                Inc(AttrIdx);
+  end;
+  Attrs[AttrIdx] := ALC_STEREO_SOURCES; Inc(AttrIdx);
+  Attrs[AttrIdx] := 128;                Inc(AttrIdx);
+  Attrs[AttrIdx] := ALC_MONO_SOURCES;   Inc(AttrIdx);
+  Attrs[AttrIdx] := 128;                Inc(AttrIdx);
+  Attrs[AttrIdx] := 0;
+  Context := alcCreateContext(Device, @Attrs[0]);
+  if Context = nil then
+    Context := alcCreateContext(Device, nil);
+  if Context <> nil then
+    alcMakeContextCurrent(Context)
+  else
+    alcCloseDevice(Device);
+  {$ELSE}
   //Create context(s)
   Context := alcCreateContext(Device, nil);
   //Set active context
   alcMakeContextCurrent(Context);
+  {$ENDIF}
 end;
 
 procedure alutExit;
@@ -2217,12 +2264,22 @@ var
 begin
   //Get active context
   Context := alcGetCurrentContext;
+  {$IFDEF CPUX86_64}
+  if Context = nil then Exit;
+  Device := alcGetContextsDevice(Context);
+  //OpenAL 1.1 spec requires clearing the current context before destroying it
+  alcMakeContextCurrent(nil);
+  alcDestroyContext(Context);
+  if Device <> nil then
+    alcCloseDevice(Device);
+  {$ELSE}
   //Get device for active context
   Device := alcGetContextsDevice(Context);
   //Release context(s)
   alcDestroyContext(Context);
   //Close device
   alcCloseDevice(Device);
+  {$ENDIF}
 end;
 
 function LoadWavStream(Stream: Tstream; var format: TALenum; var data: TALvoid; var size: TALsizei; var freq: TALsizei; var loop: TALint): Boolean;

@@ -173,7 +173,7 @@ begin
   begin
     InternalFormat := OpenGLTextureFormat;
     glTexImage2D(Target, 0, InternalFormat, Image.GetWidth, Image.GetHeight, 0, $1908, $1401, nil);
-    if IsMipMapped then glGenerateMipmapEXT(Target);
+    if IsMipMapped and Assigned(glGenerateMipmapEXT) then glGenerateMipmapEXT(Target);
     FFramebuffer.DestroyHandle;
     FFramebuffer.Initialize(Target, GetHandle, Image.GetWidth, Image.GetHeight,
       FFramebuffer.DepthBuffer, False);
@@ -322,7 +322,8 @@ begin
     NearPlane := FCamera.NearPlane;
     FCamera.SetCameraStyle(csCustom);
     FCamera.OnCustomPerspective := ApplyOrthoMatrix;
-    TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
+    if HaveTerrain then
+      TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
     FMemoryViewer.FBuffer.FDrawState := dsPrinting;
     FMemoryViewer.SetCamera(FCamera);
       FCamera.BeginUpdate;
@@ -362,7 +363,8 @@ begin
         TXRenderTree(FRenderTree).FTerrain.FHeightField.SetColorMode(hfcmNone);
     end;
     PrepareUnvisibleObjects;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
     try
       if BaseObject <> nil then
         FMemoryViewer.Render(BaseObject)
@@ -376,7 +378,8 @@ begin
       else if Scene <> nil then
         Scene.UnlockUpdating;
     end;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
     RestoreUnvisibleObjects;
     FMemoryViewer.CopyToTexture(Texture);
     FCamera.OnCustomPerspective := nil;
@@ -465,7 +468,8 @@ begin
     NearPlane := FCamera.NearPlane;
     FCamera.SetCameraStyle(csCustom);
     FCamera.OnCustomPerspective := ApplyOrthoMatrix;
-    TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
+    if HaveTerrain then
+      TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
     FMemoryViewer.FBuffer.FDrawState := dsPrinting;
     FMemoryViewer.SetCamera(FCamera);
       FCamera.BeginUpdate;
@@ -505,7 +509,8 @@ begin
         TXRenderTree(FRenderTree).FTerrain.FHeightField.SetColorMode(hfcmNone);
     end;
     PrepareUnvisibleObjects;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
     try
       if BaseObject <> nil then
         FMemoryViewer.RenderToFBO(Texture, Framebuffer, BaseObject)
@@ -519,7 +524,8 @@ begin
       else if Scene <> nil then
         Scene.UnlockUpdating;
     end;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
     RestoreUnvisibleObjects;
     FCamera.OnCustomPerspective := nil;
     FCamera.SetCameraStyle(CameraStyle);
@@ -578,7 +584,8 @@ begin
     Buffer.SetFogEnable(EnableFog);
     FCamera.SetCameraStyle(csCustom);
     FCamera.OnCustomPerspective := ApplyOrthoMatrix;
-    TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
+    if HaveTerrain then
+      TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
     Buffer.FDrawState := dsPrinting;
     Buffer.SetCamera(FCamera);
       FCamera.BeginUpdate;
@@ -618,7 +625,8 @@ begin
         TXRenderTree(FRenderTree).FTerrain.FHeightField.SetColorMode(hfcmNone);
     end;
     PrepareUnvisibleObjects;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(False);
     try
       if BaseObject <> nil then
         Buffer.RenderToFBO(Texture, Framebuffer, BaseObject)
@@ -632,7 +640,8 @@ begin
       else if Scene <> nil then
         Scene.UnlockUpdating;
     end;
-    TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
+    if FRenderTree <> nil then
+      TXRenderTree(FRenderTree).FSpacePartition.SetVisible(True);
     RestoreUnvisibleObjects;
     FCamera.OnCustomPerspective := nil;
     FCamera.SetCameraStyle(CameraStyle);
@@ -700,7 +709,8 @@ begin
       FCamera.FPosition.SetCoordinate(2, 0);
       FCamera.FDirection.SetVector(0, -1, 0);
       FCamera.FUp.SetVector(0, 0, -1);
-      FMemoryViewer.FBuffer.AmbientColor.Channels := TXEnvironment(TXRenderTree(FRenderTree).Environment).ColorTableInterface.GetAmbient;
+      if FRenderTree <> nil then
+        FMemoryViewer.FBuffer.AmbientColor.Channels := TXEnvironment(TXRenderTree(FRenderTree).Environment).ColorTableInterface.GetAmbient;
       if HaveTerrain then
       begin
         with TXRenderTree(FRenderTree).FTerrain do
@@ -728,7 +738,8 @@ begin
         BackgroundColor := FMemoryViewer.FBuffer.BackgroundColor;
         FMemoryViewer.FBuffer.SetBackgroundColor(OSWCrossPlatform.RGB(Byte(38), Byte(38), Byte(38)));
       end;
-      TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
+      if HaveTerrain then
+        TXRenderTree(FRenderTree).FTerrain.WaterManager.Shader.ReflectionActive := True;
       FMemoryViewer.FBuffer.FDrawState := dsPrinting;
       PrepareUnvisibleObjects;
       try
@@ -870,6 +881,9 @@ var
   SavedIgnore: Boolean;
 {$ENDIF}
 begin
+{$IFNDEF EDITOR}
+  SavedIgnore := False;
+{$ENDIF}
   FFrustumLine.Free;
   Material.GetTexture.DestroyHandles;
 {$IFNDEF EDITOR}
@@ -1019,6 +1033,8 @@ begin
           try
             FMemoryViewer.Free;
             FMemoryViewer := TOSWMemoryViewer.Create(Self);
+            FMemoryViewer.SetWidth(FTextureWidth);
+            FMemoryViewer.SetHeight(FTextureHeight);
             FMemoryViewer.FBuffer.AmbientColor.SetColorVector(clrWhite);
             FMemoryViewer.FBuffer.SetFogEnable(False);
             FMemoryViewer.FBuffer.SetShadeModel(smSmooth);
@@ -1041,7 +1057,9 @@ var
 begin
   if FUseCustomMaterial then DrawMaterial := FCustomMaterial
   else DrawMaterial := Material;
-  if RCI.IgnoreMaterials or (not DrawMaterial.GetTexture.IsHandleAllocated and not FUseCustomMaterial) then Exit;
+  if RCI.IgnoreMaterials or (not DrawMaterial.GetTexture.IsHandleAllocated and not FUseCustomMaterial) or
+     (RCI.ViewportSize.cx <= 0) or (RCI.ViewportSize.cy <= 0) or
+     (FMapWidth <= 0) or (FMapHeight <= 0) or (FMiniMapZoom <= 0) then Exit;
   DepthTest := stDepthTest in RCI.States.EnabledStates;
   DepthWrite := RCI.States.DepthWriteMask;
   RCI.States.Disable(stDepthTest);
@@ -1103,7 +1121,7 @@ end;
 { @routine $774CEC TXMiniMap_DoAdvRender }
 procedure TXMiniMap.DoAdvRender(var RCI: TRenderContextInfo);
 begin
-  if not RCI.IgnoreMaterials then
+  if (not RCI.IgnoreMaterials) and (FWidth > 0) and (FHeight > 0) then
   begin
     glMatrixMode($1700);
     glPushMatrix;
@@ -1142,9 +1160,11 @@ var
 begin
   if (TXRenderTree(FRenderTree) = nil) or not TXRenderTree(FRenderTree).GetFOWEnable or
     (TXRenderTree(FRenderTree).FFogOfWar.FLineOfSight.FCount = 0) or
-    not TXRenderTree(FRenderTree).FFogOfWar.FBuildReady then Exit;
+    not TXRenderTree(FRenderTree).FFogOfWar.FBuildReady or
+    (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
   Fog := TXRenderTree(FRenderTree).FFogOfWar;
   LineOfSight := Fog.FLineOfSight;
+  if (LineOfSight.FWidth <= 0) or (LineOfSight.FHeight <= 0) then Exit;
   if FOverlayVertices = nil then
   begin
     FOverlayVertices := TTexPointList.Create;
@@ -1212,15 +1232,18 @@ begin
       FOverlayVertices.Add(LastPoint.S + Corner3.S, LastPoint.T + Corner3.T);
       FOverlayVertices.Add(LastPoint.S + Corner4.S, LastPoint.T + Corner4.T);
     end;
-    CellIndex := EndCell + 1;
+    if EndCell < CellIndex then Inc(CellIndex)
+    else CellIndex := EndCell + 1;
   end;
   if FOverlayVertices.Count > 0 then
   begin
     glEnableClientState($8074);
     glVertexPointer(2, $1406, 0, FOverlayVertices.FList);
-    if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FOverlayVertices.Count);
+    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+      glLockArraysEXT(0, FOverlayVertices.Count);
     glDrawArrays(7, 0, FOverlayVertices.Count);
-    if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+      glUnlockArraysEXT;
     glDisableClientState($8074);
   end;
   RCI.States.SetGLState(stColorMaterial, ColorMaterialEnabled);
@@ -1243,7 +1266,7 @@ var
   Scale, UnreferencedScale, HalfWidth, HalfHeight, OffsetX, OffsetY, HalfZoom: Single;
   UnreferencedPoint: TTexPoint;
 begin
-  if FPrimitives.Count = 0 then Exit;
+  if (FPrimitives.Count = 0) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
   Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
   HalfZoom := FMiniMapZoom * 0.5;
   OffsetX := (FMapCenterX - 0.5) * FWidth * FMiniMapZoom / Scale;
@@ -1313,7 +1336,7 @@ var
   OffsetX, OffsetY, Scale: Single;
   I: Integer;
 begin
-  if not FFrustumVisible then Exit;
+  if (not FFrustumVisible) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
   Quad := FVisibleQuad;
   OffsetX := FMapCenterX - 0.5;
   OffsetY := 0.5 - FMapCenterY;
@@ -1564,6 +1587,7 @@ end;
 { @routine $775F00 TXMiniMap_GetAlignX }
 function TXMiniMap.GetAlignX: Single;
 begin
+  Result := 0;
   if FHAlign = halLeft then
     Result := OSWGeometry.Round(FWidth) div 2 + FPosition.FCoords[0]
   else if FHAlign = halMiddle then
@@ -1576,6 +1600,7 @@ end;
 { @routine $775FA0 TXMiniMap_GetAlignY }
 function TXMiniMap.GetAlignY: Single;
 begin
+  Result := 0;
   if FVAlign = valTop then
     Result := OSWGeometry.Round(FHeight) div 2 + FPosition.FCoords[1]
   else if FVAlign = valMiddle then

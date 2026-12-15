@@ -187,6 +187,7 @@ type
     FFadeIn: Boolean; // @offset $3A
     FFadeTime: Single; // @offset $3C
     FDetached: Boolean; // @offset $40
+    FCurrentRangeFloat: Single; // High-FPS smooth range volume accumulator
     constructor Create(AOwner: TXAmbientThreadCollection); virtual; // @addr $8358B4 @slot $00
     destructor Destroy; override; // @addr $8359A0
     procedure UpdateActiveSound; // @addr $835DCC
@@ -483,7 +484,7 @@ end;
 { @routine $833C98 TXSoundVolume_GetConeOutsideVolume }
 function TXSoundVolume.GetConeOutsideVolume: Single;
 begin
-  Result := GetSoundSource.FOutsideConeAngle;
+  Result := GetSoundSource.FConeOutsideVolume;
 end;
 { @end $833C98 }
 
@@ -716,6 +717,12 @@ var
 begin
   if Assigned(Stream) then
   begin
+    Flag := False;
+    Number := 0;
+    Level := 0;
+    X := 0;
+    Y := 0;
+    Z := 0;
     FVolumeName := LoadStrStream(Stream);
     Text := LoadStrStream(Stream);
     Text := LoadStrStream(Stream);
@@ -1007,6 +1014,7 @@ begin
     Stream.Read(FPlaying, SizeOf(FPlaying));
     Stream.Read(FMute, SizeOf(FMute));
     Stream.Read(FPause, SizeOf(FPause));
+    I := 0;
     Stream.Read(I, SizeOf(I));
     for I := I - 1 downto 0 do
       AddSoundVolume.LoadFromBinStream(Stream);
@@ -1104,7 +1112,7 @@ end;
 { @routine $834BFC TXSoundItem_SetVolume }
 procedure TXSoundItem.SetVolume(Value: Single);
 begin
-  if FFrequency <> Value then
+  if FVolume <> Value then
   begin
     FChanges := FChanges + [sscStatus];
     FVolume := Value;
@@ -1320,6 +1328,7 @@ begin
   if Assigned(Stream) then
   begin
     Clear;
+    ItemCount := 0;
     Stream.Read(ItemCount, SizeOf(ItemCount));
     for ItemCount := ItemCount - 1 downto 0 do
       Add('').LoadFromBinStream(Stream);
@@ -1648,7 +1657,7 @@ end;
 { @routine $835544 TXSoundManager_LoadFromFile }
 procedure TXSoundManager.LoadFromFile(const FileName: AnsiString);
 var
-  Index: Integer;
+  Index, GroupIndex: Integer;
   Root, Groups, Group: TOSWParserStruct;
   Parser: TOSWParserEx;
   Settings: TOSWSoundGroupInfo;
@@ -1677,9 +1686,12 @@ begin
             Group := Groups.GetChildByIndex(Index);
             if Group <> nil then
             begin
+              FillChar(Settings, SizeOf(Settings), 0);
               Settings.Enabled := Group.ReadAsBoolean('enabled', False);
               Settings.Power := Group.ReadAsSingle('power', 0);
-              SetSoundGroupInfo(StrToIntDef(Group.Name, 0), Settings);
+              GroupIndex := StrToIntDef(Group.Name, 0);
+              if GroupIndex >= 0 then
+                SetSoundGroupInfo(GroupIndex, Settings);
             end;
           end;
       end;
@@ -1714,6 +1726,7 @@ begin
   FHighRange := 100;
   FUseRanges := False;
   FCurrentRange := 255;
+  FCurrentRangeFloat := 255.0;
   FFadeIn := False;
   FFadeTime := 0;
 end;
@@ -1737,8 +1750,8 @@ end;
 { @routine $8359F4 TXAmbientThreadItem_DoProgress }
 procedure TXAmbientThreadItem.DoProgress(DeltaTime: Double);
 var
-  RangeValue: Single;
-  NextIndex: Integer;
+  RangeValue, LerpT: Single;
+  NextIndex, RangeInt: Integer;
 begin
   if FPlaying then
   begin
@@ -1766,8 +1779,19 @@ begin
           if RangeValue < 0 then RangeValue := 0
           else if RangeValue > 1 then RangeValue := 1;
         end;
-        RangeValue := OSWGeometry.Lerp(FCurrentRange, RangeValue * 255, DeltaTime);
-        FCurrentRange := OSWGeometry.Trunc(RangeValue);
+        if OSWGeometry.Round(FCurrentRangeFloat) <> FCurrentRange then
+          FCurrentRangeFloat := FCurrentRange;
+        if DeltaTime <= 0 then
+          LerpT := 0
+        else if DeltaTime >= 1 then
+          LerpT := 1
+        else
+          LerpT := DeltaTime;
+        FCurrentRangeFloat := OSWGeometry.Lerp(FCurrentRangeFloat, RangeValue * 255.0, LerpT);
+        RangeInt := OSWGeometry.Round(FCurrentRangeFloat);
+        if RangeInt < 0 then RangeInt := 0
+        else if RangeInt > 255 then RangeInt := 255;
+        FCurrentRange := Byte(RangeInt);
       end;
       if FEmitter <> nil then
       begin
@@ -2025,6 +2049,7 @@ end;
 { @routine $83619C TXAmbientThreadCollection_Delete }
 procedure TXAmbientThreadCollection.Delete(Index: Integer);
 begin
+  if (Index < 0) or (Index >= GetCount) then Exit;
   if GetItem(Index).FFadeOnClear and GetItem(Index).FPlaying then
   begin
     GetItem(Index).FDetached := True;
@@ -2121,6 +2146,7 @@ var
 begin
   if not Assigned(Stream) then Exit;
   Clear;
+  I := 0;
   Stream.Read(I, SizeOf(I));
   for I := I - 1 downto 0 do
     AddThread('').LoadFromBinStream(Stream);
@@ -2223,12 +2249,13 @@ begin
   if Assigned(Stream) then
   begin
     FSounds.LoadFromBinStream(Stream);
-    if FOwner.FLibrary <> nil then
+    if (FOwner <> nil) and (FOwner.FLibrary <> nil) then
       for ActiveIndex := FSounds.Count - 1 downto 0 do
       begin
         Sample := FOwner.FLibrary.FSamples.GetByName(FSounds.GetItems(ActiveIndex).FName);
         if Assigned(Sample) then Sample.FRequested := True;
       end;
+    ActiveIndex := -1;
     Stream.Read(ActiveIndex, SizeOf(ActiveIndex));
     FName := LoadStrStream(Stream);
     Stream.Read(FMute, SizeOf(FMute));
@@ -2241,6 +2268,7 @@ begin
     Stream.Read(FHighRange, SizeOf(FHighRange));
     Stream.Read(FUseRanges, SizeOf(FUseRanges));
     Stream.Read(FCurrentRange, SizeOf(FCurrentRange));
+    FCurrentRangeFloat := FCurrentRange;
     FFadeIn := True;
     FFadeTime := 2;
     SetActiveSoundIndex(ActiveIndex);
@@ -2271,6 +2299,7 @@ begin
     FHighRange := Node.ReadAsSingle('RangeHigh', 0);
     FUseRanges := Node.ReadAsBoolean('RangeUse', False);
     FCurrentRange := Node.ReadAsByte('RangeVolume', 0);
+    FCurrentRangeFloat := FCurrentRange;
     FFadeIn := True;
     FFadeTime := 2;
     SetActiveSoundIndex(Node.ReadAsInteger('ActiveSoundIndex', -1));
@@ -2335,6 +2364,7 @@ begin
       FCurrentRange := 0
     else
       FCurrentRange := 255;
+    FCurrentRangeFloat := FCurrentRange;
     if FEmitter <> nil then
       FEmitter.FCurrentRange := FCurrentRange;
   end;

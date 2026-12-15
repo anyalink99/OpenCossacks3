@@ -306,25 +306,30 @@ begin
   end
   else
   begin
-    if Integer(FColorTexture.Handle) > 0 then
+    if FColorTexture.Handle <> 0 then
     begin
       FColorTexture.DestroyHandle;
       FColorBuffer.DirectDestroyHandle;
       ClearGLError;
     end;
-    if Integer(FScratchTexture.Handle) > 0 then
+    if FDepthTexture.Handle <> 0 then
+    begin
+      FDepthTexture.DestroyHandle;
+      ClearGLError;
+    end;
+    if FScratchTexture.Handle <> 0 then
     begin
       FScratchTexture.DestroyHandle;
       FScratchBuffer.DirectDestroyHandle;
       ClearGLError;
     end;
-    if Integer(FBlurTexture.Handle) > 0 then
+    if FBlurTexture.Handle <> 0 then
     begin
       FBlurTexture.DestroyHandle;
       FBlurBuffer.DirectDestroyHandle;
       ClearGLError;
     end;
-    if Integer(FHDRTexture.Handle) > 0 then
+    if FHDRTexture.Handle <> 0 then
     begin
       FHDRTexture.DestroyHandle;
       FHDRBuffer.DirectDestroyHandle;
@@ -383,7 +388,7 @@ end;
 { @routine $5D1C08 TXPHDR_IsFSAAAvailable }
 function TXPHDR.IsFSAAAvailable(var RCI: TRenderContextInfo): Boolean;
 begin
-  if not GetFSAASupport then
+  if (not GetFSAASupport) or (RCI.Buffer = nil) then
   begin
     Result := False;
     Exit;
@@ -401,11 +406,12 @@ var
   Bounds: TRectangle;
   Attachments: array[0..1] of Cardinal;
 begin
-  if GetEnabled then
+  if GetEnabled and (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) then
   begin
     FRendering := True;
     SetBaseTextureSize(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
-    if TOSWSceneBuffer(RCI.Buffer).AntiAliasing <> FMultisampleColor.FAntiAliasing then
+    if (RCI.Buffer <> nil) and
+       (TOSWSceneBuffer(RCI.Buffer).AntiAliasing <> FMultisampleColor.FAntiAliasing) then
     begin
       FMultisampleSizeDirty := True;
       FMultisampleColor.SetAntiAliasing(TOSWSceneBuffer(RCI.Buffer).AntiAliasing);
@@ -424,8 +430,11 @@ begin
         AllocateDepthTextureHandles(RCI);
       if not FDepthAttached then
         DOFAttach(RCI);
-      Attachments[0] := GLColorAttachment;
-      glDrawBuffersARB(1, @Attachments);
+      if Assigned(glDrawBuffersARB) then
+      begin
+        Attachments[0] := GLColorAttachment;
+        glDrawBuffersARB(1, @Attachments);
+      end;
     end
     else if FDepthAttached then
       DOFUnattach(RCI);
@@ -437,7 +446,8 @@ begin
       RCI.States.BindFBOHandle(FMultisampleBuffer);
     end;
     glClear(GLDepthBufferBit);
-    if (RCI.ViewportSize.cx <> FWidth) or (RCI.ViewportSize.cy <> FHeight) then
+    if ((RCI.ViewportSize.cx <> FWidth) or (RCI.ViewportSize.cy <> FHeight)) and
+       (RCI.Scene <> nil) and (TOSWScene(RCI.Scene).CurrentCamera <> nil) then
     begin
       Bounds.Left := 0;
       Bounds.Top := 0;
@@ -501,7 +511,7 @@ var
   TextureState: TOSWState;
   LightingEnabled, BlendEnabled, DepthEnabled: Boolean;
   Color: TVector4f;
-  Pass: Integer;
+  Pass, BlurW, BlurH: Integer;
 
   // @nested $5D1EFC RenderPas
   procedure RenderPas(Shader: TOSWShader; Texture: TOSWTextureHandle; Buffer: TOSWFBOHandle); // @addr $5D1EFC
@@ -527,9 +537,13 @@ var
   end;
 
 begin
-  if GetEnabled then
+  if GetEnabled and (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) then
   begin
-    SetBlurTextureSize(RCI.ViewportSize.cx div 4, RCI.ViewportSize.cy div 4);
+    BlurW := RCI.ViewportSize.cx div 4;
+    if BlurW < 1 then BlurW := 1;
+    BlurH := RCI.ViewportSize.cy div 4;
+    if BlurH < 1 then BlurH := 1;
+    SetBlurTextureSize(BlurW, BlurH);
     if FBlurSizeDirty then
       ReallocateBlurTextureHandles(RCI);
     glMatrixMode(GLModelView);
@@ -581,7 +595,7 @@ var
   DepthEnabled, LightingEnabled, BlendEnabled, TextureEnabled, AlphaEnabled: Boolean;
   TextureState: TOSWState;
 begin
-  if GetEnabled then
+  if GetEnabled and (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) then
   begin
     glMatrixMode(GLModelView);
     glPushMatrix;
@@ -620,7 +634,7 @@ var
   DepthEnabled, LightingEnabled, BlendEnabled, TextureEnabled: Boolean;
   TextureState: TOSWState;
 begin
-  if GetEnabled then
+  if GetEnabled and (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) then
   begin
     glMatrixMode(GLModelView);
     glPushMatrix;
@@ -728,7 +742,7 @@ var
   DepthEnabled, LightingEnabled, BlendEnabled, TextureEnabled: Boolean;
   TextureState: TOSWState;
 begin
-  if GetEnabled then
+  if GetEnabled and (RCI.ViewportSize.cx > 0) and (RCI.ViewportSize.cy > 0) then
   begin
     glMatrixMode(GLModelView);
     glPushMatrix;
@@ -858,6 +872,7 @@ end;
 { @routine $5D2984 TXPHDR_SetBaseTextureSize }
 procedure TXPHDR.SetBaseTextureSize(Width, Height: Integer);
 begin
+  if (Width <= 0) or (Height <= 0) then Exit;
   if Width <> FWidth then
   begin
     FWidth := Width;
@@ -878,6 +893,7 @@ end;
 { @routine $5D29B0 TXPHDR_SetBlurTextureSize }
 procedure TXPHDR.SetBlurTextureSize(Width, Height: Integer);
 begin
+  if (Width <= 0) or (Height <= 0) then Exit;
   if Width <> FBlurWidth then
   begin
     FBlurWidth := Width;
@@ -894,6 +910,7 @@ end;
 { @routine $5D29CC TXPHDR_AllocateFSAAHandles }
 procedure TXPHDR.AllocateFSAAHandles(var RCI: TRenderContextInfo);
 begin
+  if RCI.Buffer = nil then Exit;
   FMultisampleColor.SetHeight(FHeight);
   FMultisampleColor.SetWidth(FWidth);
   FMultisampleColor.SetInternalFormat(GLRGBA8Format);
@@ -908,8 +925,8 @@ begin
   RCI.States.BindFBOHandle(FMultisampleBuffer);
   FMultisampleBuffer.AttachRenderBuffer(GLColorAttachment, FMultisampleColor);
   FMultisampleBuffer.AttachRenderBuffer(GLDepthAttachment, FMultisampleDepth);
-  RCI.States.UnbindFBOHandle(FMultisampleBuffer);
   FMultisampleBuffer.CheckFramebufferStatus;
+  RCI.States.UnbindFBOHandle(FMultisampleBuffer);
 end;
 { @end $5D29CC }
 
@@ -1021,7 +1038,7 @@ end;
 { @routine $5D2EB0 TXPHDR_DestroyBaseTextureHandles }
 procedure TXPHDR.DestroyBaseTextureHandles;
 begin
-  if Integer(FColorTexture.Handle) > 0 then
+  if FColorTexture.Handle <> 0 then
   begin
     FColorTexture.DestroyHandle;
     FColorBuffer.DestroyHandle;
@@ -1033,7 +1050,7 @@ end;
 { @routine $5D2ED0 TXPHDR_DestroyDepthTextureHandles }
 procedure TXPHDR.DestroyDepthTextureHandles(var RCI: TRenderContextInfo);
 begin
-  if Integer(FDepthTexture.Handle) > 0 then
+  if FDepthTexture.Handle <> 0 then
   begin
     DOFUnattach(RCI);
     FDepthTexture.DestroyHandle;
@@ -1045,19 +1062,19 @@ end;
 { @routine $5D2EF4 TXPHDR_DestroyBlurTextureHandles }
 procedure TXPHDR.DestroyBlurTextureHandles;
 begin
-  if Integer(FScratchTexture.Handle) > 0 then
+  if FScratchTexture.Handle <> 0 then
   begin
     FScratchTexture.DestroyHandle;
     FScratchBuffer.DestroyHandle;
     ClearGLError;
   end;
-  if Integer(FBlurTexture.Handle) > 0 then
+  if FBlurTexture.Handle <> 0 then
   begin
     FBlurTexture.DestroyHandle;
     FBlurBuffer.DestroyHandle;
     ClearGLError;
   end;
-  if Integer(FHDRTexture.Handle) > 0 then
+  if FHDRTexture.Handle <> 0 then
   begin
     FHDRTexture.DestroyHandle;
     FHDRBuffer.DestroyHandle;
@@ -1135,7 +1152,8 @@ end;
 { @routine $5D3094 TXPHDR_GetFSAASupport }
 function TXPHDR.GetFSAASupport: Boolean;
 begin
-  Result := GL_EXT_framebuffer_object and GL_EXT_framebuffer_multisample and GL_EXT_framebuffer_blit;
+  Result := GL_EXT_framebuffer_object and GL_EXT_framebuffer_multisample and GL_EXT_framebuffer_blit and
+    Assigned(glBindFramebufferEXT) and Assigned(glBlitFramebufferEXT);
 end;
 { @end $5D3094 }
 
@@ -1143,7 +1161,8 @@ end;
 function TXPHDR.GetHDRSupport: Boolean;
 begin
   Result := GL_EXT_framebuffer_object and GL_ARB_shader_objects and GL_ARB_fragment_shader and
-    GL_ARB_vertex_shader and (GL_EXT_texture_rectangle or GL_ARB_texture_non_power_of_two) and
+    GL_ARB_vertex_shader and GL_ARB_multitexture and Assigned(glActiveTextureARB) and
+    Assigned(glMultiTexCoord2fARB) and (GL_EXT_texture_rectangle or GL_ARB_texture_non_power_of_two) and
     GL_ARB_texture_float;
 end;
 { @end $5D30B8 }
@@ -1248,59 +1267,62 @@ var
   Node: TOSWParserStruct;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromFile(FileName);
-  if Parser.GetCount > 0 then
-  begin
-    Node := Parser.GetSection(0);
-    FFilter.FFragmentFile := Node.ReadAsString('FilterFP', '');
-    FFilter.FVertexFile := Node.ReadAsString('FilterVP', '');
-    FGauss.FFragmentFile := Node.ReadAsString('GaussFP', '');
-    FGauss.FVertexFile := Node.ReadAsString('GaussVP', '');
-    FToneMap.FToneFragmentFile := Node.ReadAsString('ToneFP', '');
-    FToneMap.FToneVertexFile := Node.ReadAsString('ToneVP', '');
-    FToneMap.FToneContFragmentFile := Node.ReadAsString('ToneContFP', '');
-    FToneMap.FToneContVertexFile := Node.ReadAsString('ToneContVP', '');
-    FToneMap.FToneGammaFragmentFile := Node.ReadAsString('ToneGammaFP', '');
-    FToneMap.FToneGammaVertexFile := Node.ReadAsString('ToneGammaVP', '');
-    FToneMap.FToneContGammaFragmentFile := Node.ReadAsString('ToneContGammaFP', '');
-    FToneMap.FToneContGammaVertexFile := Node.ReadAsString('ToneContGammaVP', '');
-    FToneMap.FToneDOFFragmentFile := Node.ReadAsString('ToneDOFFP', '');
-    FToneMap.FToneDOFVertexFile := Node.ReadAsString('ToneDOFVP', '');
-    FToneMap.FToneDOFContFragmentFile := Node.ReadAsString('ToneDOFContFP', '');
-    FToneMap.FToneDOFContVertexFile := Node.ReadAsString('ToneDOFContVP', '');
-    FToneMap.FToneDOFGammaFragmentFile := Node.ReadAsString('ToneDOFGammaFP', '');
-    FToneMap.FToneDOFGammaVertexFile := Node.ReadAsString('ToneDOFGammaVP', '');
-    FToneMap.FToneDOFContGammaFragmentFile := Node.ReadAsString('ToneDOFContGammaFP', '');
-    FToneMap.FToneDOFContGammaVertexFile := Node.ReadAsString('ToneDOFContGammaVP', '');
-    FToneMap.FToneDOFSSAOFragmentFile := Node.ReadAsString('ToneDOFSSAOFP', '');
-    FToneMap.FToneDOFSSAOVertexFile := Node.ReadAsString('ToneDOFSSAOVP', '');
-    FToneMap.FToneDOFContSSAOFragmentFile := Node.ReadAsString('ToneDOFContSSAOFP', '');
-    FToneMap.FToneDOFContSSAOVertexFile := Node.ReadAsString('ToneDOFContSSAOVP', '');
-    FToneMap.FToneDOFGammaSSAOFragmentFile := Node.ReadAsString('ToneDOFGammaSSAOFP', '');
-    FToneMap.FToneDOFGammaSSAOVertexFile := Node.ReadAsString('ToneDOFGammaSSAOVP', '');
-    FToneMap.FToneDOFContGammaSSAOFragmentFile := Node.ReadAsString('ToneDOFContGammaSSAOFP', '');
-    FToneMap.FToneDOFContGammaSSAOVertexFile := Node.ReadAsString('ToneDOFContGammaSSAOVP', '');
-    FToneMap.FToneDOFFXAAFragmentFile := Node.ReadAsString('ToneDOFFXAAFP', '');
-    FToneMap.FToneDOFFXAAVertexFile := Node.ReadAsString('ToneDOFFXAAVP', '');
-    FToneMap.FToneDOFContFXAAFragmentFile := Node.ReadAsString('ToneDOFContFXAAFP', '');
-    FToneMap.FToneDOFContFXAAVertexFile := Node.ReadAsString('ToneDOFContFXAAVP', '');
-    FToneMap.FToneDOFGammaFXAAFragmentFile := Node.ReadAsString('ToneDOFGammaFXAAFP', '');
-    FToneMap.FToneDOFGammaFXAAVertexFile := Node.ReadAsString('ToneDOFGammaFXAAVP', '');
-    FToneMap.FToneDOFContGammaFXAAFragmentFile := Node.ReadAsString('ToneDOFContGammaFXAAFP', '');
-    FToneMap.FToneDOFContGammaFXAAVertexFile := Node.ReadAsString('ToneDOFContGammaFXAAVP', '');
-    FToneMap.FToneDOFSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFSSAOFXAAFP', '');
-    FToneMap.FToneDOFSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFSSAOFXAAVP', '');
-    FToneMap.FToneDOFContSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFContSSAOFXAAFP', '');
-    FToneMap.FToneDOFContSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFContSSAOFXAAVP', '');
-    FToneMap.FToneDOFGammaSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFGammaSSAOFXAAFP', '');
-    FToneMap.FToneDOFGammaSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFGammaSSAOFXAAVP', '');
-    FToneMap.FToneDOFContGammaSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFContGammaSSAOFXAAFP', '');
-    FToneMap.FToneDOFContGammaSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFContGammaSSAOFXAAVP', '');
-    FFilter.LoadProgramsFromFiles;
-    FGauss.LoadProgramsFromFiles;
-    FToneMap.LoadProgramsFromFiles;
+  try
+    Parser.LoadFromFile(FileName);
+    if Parser.GetCount > 0 then
+    begin
+      Node := Parser.GetSection(0);
+      FFilter.FFragmentFile := Node.ReadAsString('FilterFP', '');
+      FFilter.FVertexFile := Node.ReadAsString('FilterVP', '');
+      FGauss.FFragmentFile := Node.ReadAsString('GaussFP', '');
+      FGauss.FVertexFile := Node.ReadAsString('GaussVP', '');
+      FToneMap.FToneFragmentFile := Node.ReadAsString('ToneFP', '');
+      FToneMap.FToneVertexFile := Node.ReadAsString('ToneVP', '');
+      FToneMap.FToneContFragmentFile := Node.ReadAsString('ToneContFP', '');
+      FToneMap.FToneContVertexFile := Node.ReadAsString('ToneContVP', '');
+      FToneMap.FToneGammaFragmentFile := Node.ReadAsString('ToneGammaFP', '');
+      FToneMap.FToneGammaVertexFile := Node.ReadAsString('ToneGammaVP', '');
+      FToneMap.FToneContGammaFragmentFile := Node.ReadAsString('ToneContGammaFP', '');
+      FToneMap.FToneContGammaVertexFile := Node.ReadAsString('ToneContGammaVP', '');
+      FToneMap.FToneDOFFragmentFile := Node.ReadAsString('ToneDOFFP', '');
+      FToneMap.FToneDOFVertexFile := Node.ReadAsString('ToneDOFVP', '');
+      FToneMap.FToneDOFContFragmentFile := Node.ReadAsString('ToneDOFContFP', '');
+      FToneMap.FToneDOFContVertexFile := Node.ReadAsString('ToneDOFContVP', '');
+      FToneMap.FToneDOFGammaFragmentFile := Node.ReadAsString('ToneDOFGammaFP', '');
+      FToneMap.FToneDOFGammaVertexFile := Node.ReadAsString('ToneDOFGammaVP', '');
+      FToneMap.FToneDOFContGammaFragmentFile := Node.ReadAsString('ToneDOFContGammaFP', '');
+      FToneMap.FToneDOFContGammaVertexFile := Node.ReadAsString('ToneDOFContGammaVP', '');
+      FToneMap.FToneDOFSSAOFragmentFile := Node.ReadAsString('ToneDOFSSAOFP', '');
+      FToneMap.FToneDOFSSAOVertexFile := Node.ReadAsString('ToneDOFSSAOVP', '');
+      FToneMap.FToneDOFContSSAOFragmentFile := Node.ReadAsString('ToneDOFContSSAOFP', '');
+      FToneMap.FToneDOFContSSAOVertexFile := Node.ReadAsString('ToneDOFContSSAOVP', '');
+      FToneMap.FToneDOFGammaSSAOFragmentFile := Node.ReadAsString('ToneDOFGammaSSAOFP', '');
+      FToneMap.FToneDOFGammaSSAOVertexFile := Node.ReadAsString('ToneDOFGammaSSAOVP', '');
+      FToneMap.FToneDOFContGammaSSAOFragmentFile := Node.ReadAsString('ToneDOFContGammaSSAOFP', '');
+      FToneMap.FToneDOFContGammaSSAOVertexFile := Node.ReadAsString('ToneDOFContGammaSSAOVP', '');
+      FToneMap.FToneDOFFXAAFragmentFile := Node.ReadAsString('ToneDOFFXAAFP', '');
+      FToneMap.FToneDOFFXAAVertexFile := Node.ReadAsString('ToneDOFFXAAVP', '');
+      FToneMap.FToneDOFContFXAAFragmentFile := Node.ReadAsString('ToneDOFContFXAAFP', '');
+      FToneMap.FToneDOFContFXAAVertexFile := Node.ReadAsString('ToneDOFContFXAAVP', '');
+      FToneMap.FToneDOFGammaFXAAFragmentFile := Node.ReadAsString('ToneDOFGammaFXAAFP', '');
+      FToneMap.FToneDOFGammaFXAAVertexFile := Node.ReadAsString('ToneDOFGammaFXAAVP', '');
+      FToneMap.FToneDOFContGammaFXAAFragmentFile := Node.ReadAsString('ToneDOFContGammaFXAAFP', '');
+      FToneMap.FToneDOFContGammaFXAAVertexFile := Node.ReadAsString('ToneDOFContGammaFXAAVP', '');
+      FToneMap.FToneDOFSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFSSAOFXAAFP', '');
+      FToneMap.FToneDOFSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFSSAOFXAAVP', '');
+      FToneMap.FToneDOFContSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFContSSAOFXAAFP', '');
+      FToneMap.FToneDOFContSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFContSSAOFXAAVP', '');
+      FToneMap.FToneDOFGammaSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFGammaSSAOFXAAFP', '');
+      FToneMap.FToneDOFGammaSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFGammaSSAOFXAAVP', '');
+      FToneMap.FToneDOFContGammaSSAOFXAAFragmentFile := Node.ReadAsString('ToneDOFContGammaSSAOFXAAFP', '');
+      FToneMap.FToneDOFContGammaSSAOFXAAVertexFile := Node.ReadAsString('ToneDOFContGammaSSAOFXAAVP', '');
+      FFilter.LoadProgramsFromFiles;
+      FGauss.LoadProgramsFromFiles;
+      FToneMap.LoadProgramsFromFiles;
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $5D3260 }
 
@@ -1423,7 +1445,7 @@ begin
     HDR.FFilter.FSmoothEnd := HDRSmoothEnd;
     HDR.SetGammaEnabled(GammaEnabled);
     HDR.FToneMap.FGammaFade := GammaFade;
-    if (GammaTexName <> '') and not Assigned(GammaMaterial) then
+    if (GammaTexName <> '') and not Assigned(GammaMaterial) and Assigned(HDR.MaterialLibrary) then
     begin
       GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
       if not Assigned(GammaMaterial) then GammaTexName := '';
@@ -1440,7 +1462,7 @@ var
 begin
   if Assigned(HDR) then
   begin
-    if TwoSideHDREnabled then Base := HDR.Presets.Get(SecondHDRIndex) else Base := nil;
+    if TwoSideHDREnabled and Assigned(HDR.Presets) then Base := HDR.Presets.Get(SecondHDRIndex) else Base := nil;
     if Assigned(Base) and (Base <> Self) then
     begin
       HDR.Enabled := Enabled;
@@ -1482,7 +1504,7 @@ begin
       HDR.FFilter.FSmoothEnd := OSWGeometry.Lerp(Base.HDRSmoothEnd, HDRSmoothEnd, Factor);
       HDR.SetGammaEnabled(GammaEnabled);
       HDR.FToneMap.FGammaFade := OSWGeometry.Lerp(Base.GammaFade, GammaFade, Factor);
-      if (GammaTexName <> '') and not Assigned(GammaMaterial) then
+      if (GammaTexName <> '') and not Assigned(GammaMaterial) and Assigned(HDR.MaterialLibrary) then
       begin
         GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
         if not Assigned(GammaMaterial) then GammaTexName := '';
@@ -1533,7 +1555,6 @@ var
   FromHDRSmoothEnd: Single;
   FromGammaEnabled: Boolean;
   FromGammaFade: Single;
-  FromGammaTexName: AnsiString;
   FromGammaMaterial: TOSWLibMaterial;
   ToEnabled: Boolean;
   ToTMBlurOpacity: Single;
@@ -1571,7 +1592,6 @@ var
   ToHDRSmoothEnd: Single;
   ToGammaEnabled: Boolean;
   ToGammaFade: Single;
-  ToGammaTexName: AnsiString;
   ToGammaMaterial: TOSWLibMaterial;
 begin
   if Assigned(HDR) then
@@ -1582,7 +1602,7 @@ begin
     begin
       FromGammaMaterial := nil;
       ToGammaMaterial := nil;
-      if TwoSideHDREnabled then Base := HDR.Presets.Get(SecondHDRIndex) else Base := nil;
+      if TwoSideHDREnabled and Assigned(HDR.Presets) then Base := HDR.Presets.Get(SecondHDRIndex) else Base := nil;
       if Assigned(Base) and (Base <> Self) then
       begin
         FromEnabled := Enabled;
@@ -1621,12 +1641,11 @@ begin
         FromHDRSmoothEnd := OSWGeometry.Lerp(Base.HDRSmoothEnd, HDRSmoothEnd, FromFactor);
         FromGammaEnabled := GammaEnabled;
         FromGammaFade := OSWGeometry.Lerp(Base.GammaFade, GammaFade, FromFactor);
-        if (GammaTexName <> '') and not Assigned(GammaMaterial) then
+        if (GammaTexName <> '') and not Assigned(GammaMaterial) and Assigned(HDR.MaterialLibrary) then
         begin
           GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
           if not Assigned(GammaMaterial) then GammaTexName := '';
         end;
-        FromGammaTexName := GammaTexName;
         FromGammaMaterial := GammaMaterial;
       end
       else
@@ -1667,15 +1686,14 @@ begin
         FromHDRSmoothEnd := HDRSmoothEnd;
         FromGammaEnabled := GammaEnabled;
         FromGammaFade := GammaFade;
-        if (GammaTexName <> '') and not Assigned(GammaMaterial) then
+        if (GammaTexName <> '') and not Assigned(GammaMaterial) and Assigned(HDR.MaterialLibrary) then
         begin
           GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
           if not Assigned(GammaMaterial) then GammaTexName := '';
         end;
-        FromGammaTexName := GammaTexName;
         FromGammaMaterial := GammaMaterial;
       end;
-      if Other.TwoSideHDREnabled then Base := HDR.Presets.Get(Other.SecondHDRIndex) else Base := nil;
+      if Other.TwoSideHDREnabled and Assigned(HDR.Presets) then Base := HDR.Presets.Get(Other.SecondHDRIndex) else Base := nil;
       if Assigned(Base) and (Base <> Other) then
       begin
         ToEnabled := Other.Enabled;
@@ -1714,12 +1732,11 @@ begin
         ToHDRSmoothEnd := OSWGeometry.Lerp(Base.HDRSmoothEnd, Other.HDRSmoothEnd, ToFactor);
         ToGammaEnabled := Other.GammaEnabled;
         ToGammaFade := OSWGeometry.Lerp(Base.GammaFade, Other.GammaFade, ToFactor);
-        if (Other.GammaTexName <> '') and not Assigned(Other.GammaMaterial) then
+        if (Other.GammaTexName <> '') and not Assigned(Other.GammaMaterial) and Assigned(HDR.MaterialLibrary) then
         begin
           Other.GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(Other.GammaTexName);
           if not Assigned(Other.GammaMaterial) then Other.GammaTexName := '';
         end;
-        ToGammaTexName := Other.GammaTexName;
         ToGammaMaterial := Other.GammaMaterial;
       end
       else
@@ -1760,12 +1777,11 @@ begin
         ToHDRSmoothEnd := Other.HDRSmoothEnd;
         ToGammaEnabled := Other.GammaEnabled;
         ToGammaFade := Other.GammaFade;
-        if (Other.GammaTexName <> '') and not Assigned(Other.GammaMaterial) then
+        if (Other.GammaTexName <> '') and not Assigned(Other.GammaMaterial) and Assigned(HDR.MaterialLibrary) then
         begin
           Other.GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(Other.GammaTexName);
           if not Assigned(Other.GammaMaterial) then Other.GammaTexName := '';
         end;
-        ToGammaTexName := Other.GammaTexName;
         ToGammaMaterial := Other.GammaMaterial;
       end;
       HDR.Enabled := OSWGeometry.Round(OSWGeometry.Lerp(Byte(FromEnabled), Byte(ToEnabled), Transition)) = 1;
@@ -2135,7 +2151,7 @@ begin
   end
   else
   begin
-    HDR.Enabled := False;
+    if Assigned(HDR) then HDR.Enabled := False;
     CurrentIndex := -1;
   end;
 end;
@@ -2149,17 +2165,20 @@ var
   I: Integer;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromFile(FileName);
-  if Parser.GetCount > 0 then
-  begin
-    Node := Parser.GetSection(0);
-    Node := Node.GetChild('Items');
-    if Assigned(Node) then
-      for I := 0 to Node.GetCount - 1 do
-        Add.FromParserStruct(Node.GetChildByIndex(I));
-    SetCurrentHDRIndex(Parser.GetSection(0).ReadAsInteger('CurrentHDRIndex', 0));
+  try
+    Parser.LoadFromFile(FileName);
+    if Parser.GetCount > 0 then
+    begin
+      Node := Parser.GetSection(0);
+      Node := Node.GetChild('Items');
+      if Assigned(Node) then
+        for I := 0 to Node.GetCount - 1 do
+          Add.FromParserStruct(Node.GetChildByIndex(I));
+      SetCurrentHDRIndex(Parser.GetSection(0).ReadAsInteger('CurrentHDRIndex', 0));
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $5D6200 }
 
@@ -2170,13 +2189,16 @@ var
   I: Integer;
 begin
   Parser := TOSWParserEx.Create;
-  Section := Parser.AddSection(nil, '', '', '');
-  Section.WriteAsInteger('CurrentHDRIndex', CurrentIndex);
-  Section := Section.AddChild('Items');
-  for I := 0 to Count - 1 do
-    GetIndexed(I).ToParserStruct(Section.AddChild('*'));
-  Parser.SaveToFile(FileName);
-  Parser.Free;
+  try
+    Section := Parser.AddSection(nil, '', '', '');
+    Section.WriteAsInteger('CurrentHDRIndex', CurrentIndex);
+    Section := Section.AddChild('Items');
+    for I := 0 to Count - 1 do
+      GetIndexed(I).ToParserStruct(Section.AddChild('*'));
+    Parser.SaveToFile(FileName);
+  finally
+    Parser.Free;
+  end;
 end;
 
 { @routine $5D62D0 TXPHDRCollection_SaveToBinStream }

@@ -378,16 +378,12 @@ end;
 
 { @routine $5B3E84 TXPackage_ReadBuffer }
 function TXPackage.ReadBuffer(var buff; const buffsize: Integer): Boolean;
-var
-  I: Integer;
-  Dest: System.PByte;
 begin
   Result := False;
   if (buffsize < 0) or (FReadPosition < 0) then Exit;
   if FReadPosition + buffsize > GetSize then Exit;
-  Dest := @buff;
-  for I := buffsize - 1 downto 0 do
-    System.PByte(PtrUInt(Dest) + PtrUInt(I))^ := FData[FReadPosition + PackageHeaderSize + I];
+  if buffsize > 0 then
+    Move(FData[FReadPosition + PackageHeaderSize], buff, buffsize);
   FReadPosition := FReadPosition + buffsize;
   Result := True;
 end;
@@ -950,24 +946,20 @@ end;
 
 { @routine $5B4594 TXPackageWriter_WriteBufferAtCursor }
 function TXPackageWriter.WriteBufferAtCursor(const Buffer; Count, Position: Integer): Boolean;
-var
-  Index: Integer;
-  Source: Pointer;
 begin
   if not GetIsPackage then
   begin
     Result := False;
     Exit;
   end;
-  if Position > FWritePosition then
+  if (Count < 0) or (Position < 0) or (Position > FWritePosition) then
   begin
     Result := False;
     Exit;
   end;
   if Position + Count > GetCapacity then Grow(Position + Count);
-  Source := @Buffer;
-  for Index := Count - 1 downto 0 do
-    FData[Position + Index] := System.PByte(PtrUInt(Source) + PtrUInt(Index))^;
+  if Count > 0 then
+    Move(Buffer, FData[Position], Count);
   Position := Position + Count;
   with PPackageHeader(FData)^ do
   if Position - PackageHeaderSize > Size then
@@ -981,20 +973,16 @@ end;
 
 { @routine $5B4620 TXPackageWriter_WriteBuffer }
 function TXPackageWriter.WriteBuffer(const buff; const buffsize: Integer): Boolean;
-var
-  Source: System.PByte;
-  I: Integer;
 begin
-  if not GetIsPackage then
+  if (not GetIsPackage) or (buffsize < 0) then
   begin
     Result := False;
     Exit;
   end;
   if FWritePosition + buffsize > GetCapacity then
     Grow(FWritePosition + buffsize);
-  Source := @buff;
-  for I := buffsize - 1 downto 0 do
-    FData[FWritePosition + I] := System.PByte(PtrUInt(Source) + PtrUInt(I))^;
+  if buffsize > 0 then
+    Move(buff, FData[FWritePosition], buffsize);
   Inc(FWritePosition, buffsize);
   with PPackageHeader(FData)^ do Size := FWritePosition - PackageHeaderSize;
   Result := True;

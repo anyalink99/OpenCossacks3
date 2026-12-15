@@ -111,6 +111,9 @@ end;
 { @routine $8D1C5C TXBaseVideoPlayer_Destroy }
 destructor TXBaseVideoPlayer.Destroy;
 begin
+{$IFDEF CPUX86_64}
+  inherited Destroy;
+{$ENDIF}
 end;
 { @end $8D1C5C }
 
@@ -464,8 +467,10 @@ begin
 
     FFileName := AFileName;
     if OwnerWindow <> 0 then
+    begin
       FVideoWindow.Put_Owner(OAHWND(OwnerWindow));
-    FVideoWindow.Put_WindowStyle(WS_CHILD or WS_CLIPSIBLINGS);
+      FVideoWindow.Put_WindowStyle(WS_CHILD or WS_CLIPSIBLINGS);
+    end;
     UpdateVideoWindow;
     Result := True;
   except
@@ -551,6 +556,9 @@ procedure TXVideoPlayer.UpdateVideoWindow;
 var
   VideoWidth, VideoHeight: Longint;
   ScaledHeight: Integer;
+{$IFDEF CPUX86_64}
+  ScaledWidth: Integer;
+{$ENDIF}
 begin
   VideoWidth := 0;
   VideoHeight := 0;
@@ -563,10 +571,16 @@ begin
     end;
     if FVideoWindow <> nil then
     begin
-      if (VideoWidth > 0) and (VideoHeight > 0) and (Width > 0) then
+      if (VideoWidth > 0) and (VideoHeight > 0) and (Width > 0) and (Height > 0) then
       begin
         ScaledHeight := System.Trunc((Width * 1.0) * VideoHeight / VideoWidth);
-        FVideoWindow.SetWindowPosition(Left, Top + (Height - ScaledHeight) div 2, Width, ScaledHeight);
+        if ScaledHeight <= Height then
+          FVideoWindow.SetWindowPosition(Left, Top + (Height - ScaledHeight) div 2, Width, ScaledHeight)
+        else
+        begin
+          ScaledWidth := System.Trunc((Height * 1.0) * VideoWidth / VideoHeight);
+          FVideoWindow.SetWindowPosition(Left + (Width - ScaledWidth) div 2, Top, ScaledWidth, Height);
+        end;
       end
       else
         FVideoWindow.SetWindowPosition(Left, Top, Width, Height);
@@ -700,6 +714,9 @@ begin
     List.Free;
     List := nil;
   end;
+{$IFDEF CPUX86_64}
+  inherited Destroy;
+{$ENDIF}
 end;
 { @end $8D22BC }
 

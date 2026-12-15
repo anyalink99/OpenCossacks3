@@ -304,7 +304,7 @@ var
   gStringRegister6: AnsiString; // @addr $9044C4
   gStringRegister7: AnsiString; // @addr $9044C8
   gIntStateMachineResult: Integer; // @addr $9044CC
-  gIntSafeSleepTime: Integer = 1; // @addr $8FA30C
+  gIntSafeSleepTime: Integer = {$IFDEF FPC}0{$ELSE}1{$ENDIF}; // @addr $8FA30C
 
 var
   gWideStrings: array[0..255] of WideString; // @addr $9044D0
@@ -315,7 +315,7 @@ implementation
 uses {$IFNDEF LINUX}dsDep, {$ENDIF}XMisc, OSWVectorTypes, {$IFNDEF LINUX}XRegDep, {$ENDIF}Forms,
   {$IFDEF LINUX}DynLibs, FileUtil{$ELSE}Windows{$ENDIF}, OSWRegExpr, OSWUtils, dsBase, OSWMisc, Classes, Graphics, XMath, {$IFDEF LINUX}BMP, {$ENDIF}TGA,
   {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWCrossPlatform, Types, XMapCover, XMapGenerator,
-  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream{$IFDEF FPC}, GraphType{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 function MiscObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -373,6 +373,210 @@ begin
   Result := TBitmap(PtrInt(Handle));
   {$ENDIF}
 end;
+
+{$IFDEF FPC}
+type
+  TMiscHackBitmap = class(TBitmap);
+  TMiscHackSharedImage = class(TSharedImage);
+
+function MiscPrepareRawImageForWrite(Bmp: TBitmap): PRawImage; inline;
+begin
+  Result := TMiscHackBitmap(Bmp).GetRawImagePtr;
+  if (Result = nil) or (Result^.Data = nil) then Exit;
+  if Bmp.BitmapHandleAllocated or
+     (TMiscHackBitmap(Bmp).FSharedImage.SaveStream <> nil) or
+     (TMiscHackSharedImage(TMiscHackBitmap(Bmp).FSharedImage).RefCount > 1) then
+  begin
+    Bmp.BeginUpdate(False);
+    Bmp.EndUpdate(False);
+    Result := TMiscHackBitmap(Bmp).GetRawImagePtr;
+  end;
+end;
+
+function MiscFastSetBitmapPixelRGBA(Bmp: TBitmap; X, Y: Integer;
+  R, G, B, A: Byte; WriteAlpha: Boolean): Boolean;
+var
+  RawImg: PRawImage;
+  Desc: PRawImageDescription;
+  LineY: Integer;
+  PixelPtr: PByte;
+  RIdx, GIdx, BIdx, AIdx: Byte;
+begin
+  Result := False;
+  RawImg := MiscPrepareRawImageForWrite(Bmp);
+  if (RawImg = nil) or (RawImg^.Data = nil) then Exit;
+  Desc := @RawImg^.Description;
+  if (X < 0) or (Y < 0) or
+     (Cardinal(X) >= Desc^.Width) or (Cardinal(Y) >= Desc^.Height) then
+    Exit;
+  if Desc^.LineOrder = riloBottomToTop then
+    LineY := Integer(Desc^.Height) - 1 - Y
+  else
+    LineY := Y;
+  PixelPtr := RawImg^.Data;
+  Inc(PixelPtr, PtrUInt(LineY) * Desc^.BytesPerLine);
+  if (Desc^.PaletteColorCount = 0) and
+     (Desc^.RedPrec = 8) and (Desc^.GreenPrec = 8) and (Desc^.BluePrec = 8) then
+  begin
+    if Desc^.BitsPerPixel = 32 then
+    begin
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := (Desc^.RedShift shr 3) xor 3;
+        GIdx := (Desc^.GreenShift shr 3) xor 3;
+        BIdx := (Desc^.BlueShift shr 3) xor 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := (Desc^.AlphaShift shr 3) xor 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := Desc^.AlphaShift shr 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end;
+      Inc(PixelPtr, PtrUInt(X) * 4);
+      PByteArray(PixelPtr)^[RIdx] := R;
+      PByteArray(PixelPtr)^[GIdx] := G;
+      PByteArray(PixelPtr)^[BIdx] := B;
+      if WriteAlpha then
+        PByteArray(PixelPtr)^[AIdx] := A
+      else if Desc^.AlphaPrec = 0 then
+        PByteArray(PixelPtr)^[AIdx] := 0;
+      Result := True;
+      Exit;
+    end
+    else if Desc^.BitsPerPixel = 24 then
+    begin
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := Byte(2 - (Desc^.RedShift shr 3));
+        GIdx := Byte(2 - (Desc^.GreenShift shr 3));
+        BIdx := Byte(2 - (Desc^.BlueShift shr 3));
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+      end;
+      Inc(PixelPtr, PtrUInt(X) * 3);
+      PByteArray(PixelPtr)^[RIdx] := R;
+      PByteArray(PixelPtr)^[GIdx] := G;
+      PByteArray(PixelPtr)^[BIdx] := B;
+      Result := True;
+      Exit;
+    end;
+  end
+  else if (Desc^.BitsPerPixel = 8) and (Desc^.PaletteColorCount = 0) and
+          (Desc^.Format = ricfGray) and (Desc^.RedPrec = 8) and
+          (R = G) and (G = B) then
+  begin
+    Inc(PixelPtr, PtrUInt(X));
+    PixelPtr^ := R;
+    Result := True;
+  end;
+end;
+
+function MiscFastGetBitmapPixelRGBA(Bmp: TBitmap; X, Y: Integer;
+  ReadAlpha: Boolean; out R, G, B, A: Byte): Boolean;
+var
+  RawImg: PRawImage;
+  Desc: PRawImageDescription;
+  LineY: Integer;
+  PixelPtr: PByte;
+  RIdx, GIdx, BIdx, AIdx, GrayVal: Byte;
+begin
+  Result := False;
+  RawImg := TMiscHackBitmap(Bmp).GetRawImagePtr;
+  if (RawImg = nil) or (RawImg^.Data = nil) then Exit;
+  Desc := @RawImg^.Description;
+  if (X < 0) or (Y < 0) or
+     (Cardinal(X) >= Desc^.Width) or (Cardinal(Y) >= Desc^.Height) then
+    Exit;
+  if Desc^.LineOrder = riloBottomToTop then
+    LineY := Integer(Desc^.Height) - 1 - Y
+  else
+    LineY := Y;
+  PixelPtr := RawImg^.Data;
+  Inc(PixelPtr, PtrUInt(LineY) * Desc^.BytesPerLine);
+  if (Desc^.PaletteColorCount = 0) and
+     (Desc^.RedPrec = 8) and (Desc^.GreenPrec = 8) and (Desc^.BluePrec = 8) then
+  begin
+    if Desc^.BitsPerPixel = 32 then
+    begin
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := (Desc^.RedShift shr 3) xor 3;
+        GIdx := (Desc^.GreenShift shr 3) xor 3;
+        BIdx := (Desc^.BlueShift shr 3) xor 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := (Desc^.AlphaShift shr 3) xor 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := Desc^.AlphaShift shr 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end;
+      Inc(PixelPtr, PtrUInt(X) * 4);
+      R := PByteArray(PixelPtr)^[RIdx];
+      G := PByteArray(PixelPtr)^[GIdx];
+      B := PByteArray(PixelPtr)^[BIdx];
+      if ReadAlpha then
+        A := PByteArray(PixelPtr)^[AIdx]
+      else
+        A := 0;
+      Result := True;
+      Exit;
+    end
+    else if Desc^.BitsPerPixel = 24 then
+    begin
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := Byte(2 - (Desc^.RedShift shr 3));
+        GIdx := Byte(2 - (Desc^.GreenShift shr 3));
+        BIdx := Byte(2 - (Desc^.BlueShift shr 3));
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+      end;
+      Inc(PixelPtr, PtrUInt(X) * 3);
+      R := PByteArray(PixelPtr)^[RIdx];
+      G := PByteArray(PixelPtr)^[GIdx];
+      B := PByteArray(PixelPtr)^[BIdx];
+      A := 0;
+      Result := True;
+      Exit;
+    end;
+  end
+  else if (Desc^.BitsPerPixel = 8) and (Desc^.PaletteColorCount = 0) and
+          (Desc^.Format = ricfGray) and (Desc^.RedPrec = 8) then
+  begin
+    Inc(PixelPtr, PtrUInt(X));
+    GrayVal := PixelPtr^;
+    R := GrayVal;
+    G := GrayVal;
+    B := GrayVal;
+    A := 0;
+    Result := True;
+  end;
+end;
+{$ENDIF}
 
 var
   RandomExtKey: Int64; // @addr $9048D4
@@ -700,7 +904,7 @@ procedure DScriptSafeLog(const msg: AnsiString); stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}ScriptLog(msg);
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DA0C }
@@ -710,7 +914,7 @@ procedure DScriptSafeLogEx(const msg: AnsiString); stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}LogEx(msg);
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DA58 }
@@ -720,7 +924,7 @@ procedure DScriptSafeErrorLog(const msg: AnsiString); stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}ScriptErrLog(msg);
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DAA4 }
@@ -730,7 +934,7 @@ procedure DScriptSafeTimeLog(const msg: AnsiString); stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}ScriptTimeLog(msg);
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DAF0 }
@@ -740,7 +944,7 @@ procedure DScriptSafeLogOpen(const msg: AnsiString); stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}oLog('----- ' + msg + ' -----');
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DB3C }
@@ -750,7 +954,7 @@ procedure DScriptSafeLogClose; stdcall;
 begin
   {$IFDEF UTILITY}if gLogFileEnabled then {$ENDIF}cLog;
   {$IFNDEF UTILITY}
-  OSWCrossPlatform.Sleep(gIntSafeSleepTime);
+  {$IFDEF FPC}if gIntSafeSleepTime > 0 then {$ENDIF}OSWCrossPlatform.Sleep(gIntSafeSleepTime);
   {$ENDIF}
 end;
 { @end $60DBC0 }
@@ -1664,13 +1868,24 @@ end;
 
 { @routine $60EE54 DScriptWideStringLoadToStringCoded }
 procedure DScriptWideStringLoadToStringCoded(var str: AnsiString; argres: Integer); stdcall;
+const
+  HexDigits: array[0..15] of AnsiChar = '0123456789ABCDEF';
 var
-  Index: Integer;
+  Index, Len, Code: Integer;
+  WS: WideString;
 begin
   argres := ClampValue(argres, 0, 255);
-  str := '';
-  for Index := 1 to Length(gWideStrings[argres]) do
-    str := str + IntToHex(Ord(gWideStrings[argres][Index]), 4);
+  WS := gWideStrings[argres];
+  Len := Length(WS);
+  SetLength(str, Len * 4);
+  for Index := 1 to Len do
+  begin
+    Code := Ord(WS[Index]);
+    str[(Index - 1) * 4 + 1] := HexDigits[(Code shr 12) and $F];
+    str[(Index - 1) * 4 + 2] := HexDigits[(Code shr 8) and $F];
+    str[(Index - 1) * 4 + 3] := HexDigits[(Code shr 4) and $F];
+    str[(Index - 1) * 4 + 4] := HexDigits[Code and $F];
+  end;
 end;
 { @end $60EE54 }
 
@@ -2186,12 +2401,36 @@ begin
           begin
             Preset := Zone.LocalPresets.GetTerrainLocalPreset(PresetIndex);
             if Preset <> nil then
+              {$IFDEF FPC}
+              if not MiscFastSetBitmapPixelRGBA(Image, X, Y,
+                Byte(Preset.ColorRed), Byte(Preset.ColorGreen), Byte(Preset.ColorBlue), 0, False) then
+                Image.Canvas.Pixels[X, Y] := Preset.ColorRed + (Preset.ColorGreen shl 8) + (Preset.ColorBlue shl 16)
+              {$ELSE}
               Image.Canvas.Pixels[X, Y] := Preset.ColorRed + (Preset.ColorGreen shl 8) + (Preset.ColorBlue shl 16)
-            else Image.Canvas.Pixels[X, Y] := 0;
+              {$ENDIF}
+            else
+              {$IFDEF FPC}
+              if not MiscFastSetBitmapPixelRGBA(Image, X, Y, 0, 0, 0, 0, False) then
+                Image.Canvas.Pixels[X, Y] := 0;
+              {$ELSE}
+              Image.Canvas.Pixels[X, Y] := 0;
+              {$ENDIF}
           end
-          else Image.Canvas.Pixels[X, Y] := 0;
+          else
+            {$IFDEF FPC}
+            if not MiscFastSetBitmapPixelRGBA(Image, X, Y, 0, 0, 0, 0, False) then
+              Image.Canvas.Pixels[X, Y] := 0;
+            {$ELSE}
+            Image.Canvas.Pixels[X, Y] := 0;
+            {$ENDIF}
         end
-        else Image.Canvas.Pixels[X, Y] := 0;
+        else
+          {$IFDEF FPC}
+          if not MiscFastSetBitmapPixelRGBA(Image, X, Y, 0, 0, 0, 0, False) then
+            Image.Canvas.Pixels[X, Y] := 0;
+          {$ELSE}
+          Image.Canvas.Pixels[X, Y] := 0;
+          {$ENDIF}
       end;
     Image.SaveToFile(abmpfilename);
     Image.Destroy;
@@ -2887,12 +3126,28 @@ procedure DScriptSetBitmapPixel(const bitmap, x, y: Integer; const r, g, b, a: S
 var
   Bmp: TBitmap;
   Row: PByteArray;
+  {$IFDEF FPC}
+  RB, GB, BB, AB: Byte;
+  Is32Bit: Boolean;
+  {$ENDIF}
 begin
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
       (y >= 0) and (y < Bmp.Height) then
     begin
+      {$IFDEF FPC}
+      RB := Byte(OSWGeometry.Round(r * 255));
+      GB := Byte(OSWGeometry.Round(g * 255));
+      BB := Byte(OSWGeometry.Round(b * 255));
+      Is32Bit := Bmp.PixelFormat = pf32bit;
+      if Is32Bit then
+        AB := Byte(OSWGeometry.Round(a * 255))
+      else
+        AB := 0;
+      if MiscFastSetBitmapPixelRGBA(Bmp, x, y, RB, GB, BB, AB, Is32Bit) then
+        Exit;
+      {$ENDIF}
       {$IFDEF LINUX}
       Row := PByteArray(Bmp.RawImage.GetLineStart(y));
       {$ENDIF}
@@ -2928,12 +3183,25 @@ var
   Bmp: TBitmap;
   Row: PByteArray;
   {$IFNDEF LINUX}Color: Cardinal;{$ENDIF}
+  {$IFDEF FPC}
+  RB, GB, BB, AB: Byte;
+  {$ENDIF}
 begin
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
       (y >= 0) and (y < Bmp.Height) then
     begin
+      {$IFDEF FPC}
+      if MiscFastGetBitmapPixelRGBA(Bmp, x, y, Bmp.PixelFormat = pf32bit, RB, GB, BB, AB) then
+      begin
+        r := RB / 255;
+        g := GB / 255;
+        b := BB / 255;
+        a := AB / 255;
+        Exit;
+      end;
+      {$ENDIF}
       {$IFDEF LINUX}
       Row := PByteArray(Bmp.RawImage.GetLineStart(y));
       {$ENDIF}
@@ -3225,7 +3493,7 @@ end;
 function DScriptGetProcessMemoryInfo: Integer; stdcall;
 begin
   {$IFNDEF LINUX}
-  Result := Integer(MemoryUsed) div 1024;
+  Result := Integer(MemoryUsed div 1024);
   {$ENDIF}
 end;
 { @end $6116C0 }

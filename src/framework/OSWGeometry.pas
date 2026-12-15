@@ -2,6 +2,8 @@ unit OSWGeometry;
 
 {$IFDEF FPC}
   {$MODE DELPHI}
+  {$OPTIMIZATION ON}
+  {$R-}{$Q-}
 {$ENDIF}
 
 // Vector and matrix routines from the GLScene VectorGeometry lineage.
@@ -167,139 +169,139 @@ type
     Radius: Single; // @offset $0C
   end;
 
-function VectorAngleCombine(const v1, v2 : TAffineVector; f : Single) : TAffineVector; // @unbound
-function IntVectorMake(X, Y, Z, W: Integer): TVector4i; // @addr $4A2208 @ida "void __userpurge $name(int X@<eax>, int Y@<edx>, int Z@<ecx>, int W@<^4>, int *Result@<^0>);"
-function VectorEquals(const A, B: TVector4i): Boolean; overload; // @addr $4A3878 @identity VectorEquals4i
-function Vector2fMake(X, Y: Single): TVector2f; // @addr $4A211C @ida "void __userpurge $name(float *Result@<eax>, float X@<^4>, float Y@<^0>);"
+function VectorAngleCombine(const v1, v2 : TAffineVector; f : Single) : TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function IntVectorMake(X, Y, Z, W: Integer): TVector4i; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2208 @ida "void __userpurge $name(int X@<eax>, int Y@<edx>, int Z@<ecx>, int W@<^4>, int *Result@<^0>);"
+function VectorEquals(const A, B: TVector4i): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3878 @identity VectorEquals4i
+function Vector2fMake(X, Y: Single): TVector2f; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A211C @ida "void __userpurge $name(float *Result@<eax>, float X@<^4>, float Y@<^0>);"
 
 procedure SetMatrix(var Dest: TDoubleMatrix; const Matrix: TMatrix); overload; // @addr $4A3D40 @identity MatrixToDouble
-procedure SetVector(var V: TVector3f; X, Y, Z: Single); overload; // @addr $4A2188 @identity VectorMake
-procedure SetVector(var Dest: TVector3f; const Src: TVector3f); overload; // @addr $4A21B4
-procedure SetVector(var Dest: TVector3f; const Src: TVector4f); overload; // @addr $4A21A0 @identity SetVector4To3
-procedure VectorTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); overload; // @addr $4A4964 @identity TransformPoint
-procedure NormTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); overload; // @addr $4A4A04 @identity TransformNormal
-procedure SetVector(var Dest: TVector4f; const Src: TVector4f); overload; // @addr $4A229C @identity SetVector4
-procedure SetVector(var Dest: TVector4f; X, Y, Z, W: Single); overload; // @addr $4A225C @identity SetPlane
-function VectorSubtract(const A, B: TVector3f): TVector3f; overload; // @addr $4A2504 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-function VectorAdd(const A, B: TVector3f): TVector3f; overload; // @addr $4A2338 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-function VectorScale(const V: TVector3f; Scale: Single): TVector3f; overload; // @addr $4A368C @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);"
-function PlaneEvaluatePoint1(const Plane: TVector4f; const V: TVector3f): Single; overload; // @addr $4A582C @identity PlaneEvaluate
+procedure SetVector(var V: TVector3f; X, Y, Z: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2188 @identity VectorMake
+procedure SetVector(var Dest: TVector3f; const Src: TVector3f); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A21B4
+procedure SetVector(var Dest: TVector3f; const Src: TVector4f); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A21A0 @identity SetVector4To3
+procedure VectorTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4964 @identity TransformPoint
+procedure NormTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4A04 @identity TransformNormal
+procedure SetVector(var Dest: TVector4f; const Src: TVector4f); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A229C @identity SetVector4
+procedure SetVector(var Dest: TVector4f; X, Y, Z, W: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A225C @identity SetPlane
+function VectorSubtract(const A, B: TVector3f): TVector3f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2504 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+function VectorAdd(const A, B: TVector3f): TVector3f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2338 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+function VectorScale(const V: TVector3f; Scale: Single): TVector3f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A368C @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);"
+function PlaneEvaluatePoint1(const Plane: TVector4f; const V: TVector3f): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A582C @identity PlaneEvaluate
 procedure MatrixMultiply(const A, B: TMatrix4f; var Result: TMatrix4f); overload; // @addr $4A4438 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
 function Cast3PlanesIntersect(A, B, C: TVector4f; var Point: TVector3f): Boolean; overload; // @addr $4A7890 @identity IntersectThreePlanes @ida "bool __userpurge $name@<al>(float *A@<eax>, float *B@<edx>, float *C@<ecx>, float *Point@<^0>);"
-function MinInteger(A, B: Integer): Integer; overload; // @addr $4A6D10
-function MaxInteger(A, B: Integer): Integer; overload; // @addr $4A6D18
-function ClampValue(Value, Minimum, Maximum: Integer): Integer; overload; // @addr $4A6E54 @identity ClampInt
-function Sign(Value: Single): Integer; // @addr $4A6AF8
+function MinInteger(A, B: Integer): Integer; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6D10
+function MaxInteger(A, B: Integer): Integer; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6D18
+function ClampValue(Value, Minimum, Maximum: Integer): Integer; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6E54 @identity ClampInt
+function Sign(Value: Single): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6AF8
 
-function VectorCrossProduct(const A, B: TVector3f): TVector3f; overload; // @addr $4A2A60 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
-function VectorCrossProduct(const A, B: TVector4f): TVector4f; overload; // @addr $4A2A94 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorCrossProduct4
-procedure NormalizeVector(var V: TVector3f); overload; // @addr $4A328C
-procedure NormalizeVector(var V: TVector4f); overload; // @addr $4A3418 @identity NormalizeVector4
-function VectorTransform(const V: TVector3f; const M: TMatrix4f): TVector3f; overload; // @addr $4A4910 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);"
-function VectorDotProduct(const A, B: TVector3f): Single; overload; // @addr $4A29D0
-function VectorAngleCosine(const A, B: TVector3f): Single; // @addr $4A3528
+function VectorCrossProduct(const A, B: TVector3f): TVector3f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2A60 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);"
+function VectorCrossProduct(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2A94 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorCrossProduct4
+procedure NormalizeVector(var V: TVector3f); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A328C
+procedure NormalizeVector(var V: TVector4f); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3418 @identity NormalizeVector4
+function VectorTransform(const V: TVector3f; const M: TMatrix4f): TVector3f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4910 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);"
+function VectorDotProduct(const A, B: TVector3f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A29D0
+function VectorAngleCosine(const A, B: TVector3f): Single; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3528
 function ArcCos(Value: Single): Single; overload; // @addr $4A67B8
-function RadToDeg(Value: Single): Single; overload; // @addr $4A6520
-function DegToRad(Value: Extended): Extended; overload; // @addr $4A64B8 @identity DegToRadExtended
-procedure SinCos(Angle: Extended; var Sine, Cosine: Extended); overload; // @addr $4A6624 @identity SinCosExtended
-function DegToRad(Value: Single): Single; overload; // @addr $4A64E4
+function RadToDeg(Value: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6520
+function DegToRad(Value: Extended): Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A64B8 @identity DegToRadExtended
+procedure SinCos(Angle: Extended; var Sine, Cosine: Extended); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6624 @identity SinCosExtended
+function DegToRad(Value: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A64E4
 
-function RSqrt(Value: Single): Single; // @addr $4A6934
+function RSqrt(Value: Single): Single; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6934
 
-function Frac(v: Single): Single; overload; // @addr $4A69FC @identity FracSingle
-function Frac(V: TAffineVector): TAffineVector; overload; // @addr $4A6A20 @ida "void __usercall $name(const float *V@<eax>, float *Result@<edx>);" @identity FracVector3
-function Trunc(Value: Single): Integer; overload; // @addr $4A698C @identity TruncSingle
-function Ceil(Value: Single): Integer; overload; // @addr $4A6A6C @identity CeilSingle
+function Frac(v: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A69FC @identity FracSingle
+function Frac(V: TAffineVector): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6A20 @ida "void __usercall $name(const float *V@<eax>, float *Result@<edx>);" @identity FracVector3
+function Trunc(Value: Single): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A698C @identity TruncSingle
+function Ceil(Value: Single): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6A6C @identity CeilSingle
 
-function MinFloat(A, B: Single): Single; overload; // @addr $4A6B7C
-function MinFloat(A, B: Extended): Extended; overload; // @addr $4A6BA4 @identity MinExtended
+function MinFloat(A, B: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6B7C
+function MinFloat(A, B: Extended): Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6BA4 @identity MinExtended
 {$IFNDEF WIN64}
 function MaxFloat(const v1, v2 : Double) : Double; overload; // @unbound
 {$ENDIF}
-function MaxFloat(A, B: Extended): Extended; overload; // @addr $4A6C14 @identity MaxExtended
-function MaxFloat(A, B: Single): Single; overload; // @addr $4A6BEC
+function MaxFloat(A, B: Extended): Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6C14 @identity MaxExtended
+function MaxFloat(A, B: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6BEC
 
-procedure SetVector(var Dest: TVector4f; const Src: TVector3f; W: Single); overload; // @addr $4A227C @identity SetVector3To4
-function VectorSubtract(const A, B: TVector4f): TVector4f; overload; // @addr $4A257C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorSubtract4
+procedure SetVector(var Dest: TVector4f; const Src: TVector3f; W: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A227C @identity SetVector3To4
+function VectorSubtract(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A257C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorSubtract4
 function RayCastPlaneIntersect(const Start, Direction, PlanePoint, PlaneNormal: TVector4f; Intersection: PVector): Boolean; overload; // @addr $4A74DC @identity RayPlaneIntersect
-function PointIsInHalfSpace(const Point, PlanePoint, PlaneNormal: TVector4f): Boolean; overload; // @addr $4A58DC @identity PointBehindPlane
+function PointIsInHalfSpace(const Point, PlanePoint, PlaneNormal: TVector4f): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A58DC @identity PointBehindPlane
 
-function AffineVectorMake(X, Y, Z: Single): TAffineVector; overload; // @addr $4A2144 @ida "void __userpurge $name(float *Result@<eax>, float X@<^8>, float Y@<^4>, float Z@<^0>);"
-function VectorMake(X, Y, Z, W: Single): TVector4f; overload; // @addr $4A21E8 @ida "void __userpurge $name(float *Result@<eax>, float X@<^12>, float Y@<^8>, float Z@<^4>, float W@<^0>);" @identity VectorMake4
-function PointMake(X, Y, Z: Single): TVector4f; overload; // @addr $4A2224 @ida "void __userpurge $name(float *Result@<eax>, float X@<^8>, float Y@<^4>, float Z@<^0>);"
-function VectorLength(X, Z: Single): Single; overload; // @addr $4A31C8 @identity VectorLengthXZ
-function VectorLengthXZ(const V: TAffineVector): Single; overload; // @addr $4A3214 @identity HorizontalVectorLength
-procedure MakeVector(var Dest: TVector3f; X, Y, Z: Single); overload; // @addr $4A22F4
-function VectorDistance(const A, B: TAffineVector): Single; overload; // @addr $4A3910
-function VectorLerp(const A, B: TAffineVector; T: Single): TAffineVector; overload; // @addr $4A2C00 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T@<^0>);"
-function IsInRange(Value, Lower, Upper: Single): Boolean; overload; // @addr $4A6B30
-function VectorNormalize(const V: TVector3f): TVector3f; overload; // @addr $4A3308 // @ida "void __usercall $name(const TVector3f *V@<eax>, TVector3f *Result@<edx>);"
+function AffineVectorMake(X, Y, Z: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2144 @ida "void __userpurge $name(float *Result@<eax>, float X@<^8>, float Y@<^4>, float Z@<^0>);"
+function VectorMake(X, Y, Z, W: Single): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A21E8 @ida "void __userpurge $name(float *Result@<eax>, float X@<^12>, float Y@<^8>, float Z@<^4>, float W@<^0>);" @identity VectorMake4
+function PointMake(X, Y, Z: Single): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2224 @ida "void __userpurge $name(float *Result@<eax>, float X@<^8>, float Y@<^4>, float Z@<^0>);"
+function VectorLength(X, Z: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A31C8 @identity VectorLengthXZ
+function VectorLengthXZ(const V: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3214 @identity HorizontalVectorLength
+procedure MakeVector(var Dest: TVector3f; X, Y, Z: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A22F4
+function VectorDistance(const A, B: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3910
+function VectorLerp(const A, B: TAffineVector; T: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2C00 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T@<^0>);"
+function IsInRange(Value, Lower, Upper: Single): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6B30
+function VectorNormalize(const V: TVector3f): TVector3f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3308 // @ida "void __usercall $name(const TVector3f *V@<eax>, TVector3f *Result@<edx>);"
 function VectorRotateAroundY(const V: TVector3f; Angle: Single): TVector3f; overload; // @addr $4A3C30 // @ida "void __userpurge $name(const TVector3f *V@<eax>, TVector3f *Result@<edx>, float Angle);"
 function SegmentSegmentDistance(const S0Start, S0Stop, S1Start, S1Stop: TVector3f): Single; // @addr $4A5D98
 procedure RotateVector(var Vector: TVector; const Axis: TAffineVector; Angle: Single); overload; // @addr $4A3A48 @identity RotateVectorAroundAffineAxis
 procedure RotateVector(var V: TVector3f; const Axis: TVector3f; Angle: Single); overload; // @addr $4A3A84
-function VectorCombine(const A, B: TVector3f; WeightA, WeightB: Single): TVector3f; overload; // @addr $4A27D0 @ida "void __userpurge $name(const TVector3f *A@<eax>, const TVector3f *B@<edx>, TVector3f *Result@<ecx>, float WeightB, float WeightA);"
+function VectorCombine(const A, B: TVector3f; WeightA, WeightB: Single): TVector3f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A27D0 @ida "void __userpurge $name(const TVector3f *A@<eax>, const TVector3f *B@<edx>, TVector3f *Result@<ecx>, float WeightB, float WeightA);"
 function SegmentFrustumIntersect(const Frustum: TRenderContextClippingInfo; const A, B: TAffineVector): Boolean; // @unbound
 function CalcTangent(const V1, V2, V3, N1, N2, N3, UV1, UV2, UV3: TAffineVector): TAffineVector; // @unbound
 procedure CalcTriangleBasis(const V1, V2, V3: TAffineVector; S1, T1, S2, T2, S3, T3: Single; var Tangent, Binormal: TAffineVector); // @unbound
 function PointSegmentDistance(const Point, SegmentStart, SegmentStop: TVector3f): Single; // @addr $4A5AD4
-function VectorLength(const V: TVector3f): Single; overload; // @addr $4A31FC
-procedure ScaleVector(var V: TVector3f; Factor: Single); overload; // @addr $4A35D4
-procedure AddVector(var Dest: TVector3f; const V: TVector3f); overload; // @addr $4A23F8
-function VectorAdd(const A, B: TVector4f): TVector4f; overload; // @addr $4A238C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorAdd4
-function VectorScale(const V: TVector4f; Scale: Single): TVector4f; overload; // @addr $4A36CC @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);" @identity VectorScale4
-function VectorDotProduct(const A, B: TVector4f): Single; overload; // @addr $4A29E8 @identity VectorDotProduct4
-function VectorDotProduct(const A: TVector4f; const B: TVector3f): Single; overload; // @addr $4A2A08 @identity VectorDotProduct4To3
-function VectorLength(const V: TVector4f): Single; overload; // @addr $4A3224 @identity VectorLength4
-function VectorNormalize(const V: TVector4f): TVector4f; overload; // @addr $4A34A0 @ida "void __usercall $name(const float *V@<eax>, float *Result@<edx>);" @identity NormalizeVectorResult4
+function VectorLength(const V: TVector3f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A31FC
+procedure ScaleVector(var V: TVector3f; Factor: Single); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A35D4
+procedure AddVector(var Dest: TVector3f; const V: TVector3f); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A23F8
+function VectorAdd(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A238C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorAdd4
+function VectorScale(const V: TVector4f; Scale: Single): TVector4f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A36CC @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);" @identity VectorScale4
+function VectorDotProduct(const A, B: TVector4f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A29E8 @identity VectorDotProduct4
+function VectorDotProduct(const A: TVector4f; const B: TVector3f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2A08 @identity VectorDotProduct4To3
+function VectorLength(const V: TVector4f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3224 @identity VectorLength4
+function VectorNormalize(const V: TVector4f): TVector4f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A34A0 @ida "void __usercall $name(const float *V@<eax>, float *Result@<edx>);" @identity NormalizeVectorResult4
 function VectorRotate(const V, Axis: TAffineVector; Angle: Single): TAffineVector; overload; // @addr $4A3B34 @ida "void __userpurge $name(float *V@<eax>, float *Axis@<edx>, float *Result@<ecx>, float Angle@<^0>);"
 function IntersectLinePlane(const Origin, Direction: TAffineVector; const Plane: TVector; Hit: PAffineVector): Integer; overload; // @addr $4A7C6C @identity IntersectAffineLinePlane
-function VectorDistance2(const A, B: TVector4f): Single; overload; // @addr $4A396C @identity VectorDistanceSquared4
+function VectorDistance2(const A, B: TVector4f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A396C @identity VectorDistanceSquared4
 procedure RotateVector(var V: TVector4f; const Axis: TVector4f; Angle: Single); overload; // @addr $4A3AC4 @identity VectorRotate4
-procedure ScaleVector(var V: TVector4f; Scale: Single); overload; // @addr $4A35F4 @identity ScaleVector4
-function ClampValue(Value, Minimum, Maximum: Single): Single; overload; // @addr $4A6E64 @identity ClampFloat
-procedure VectorScale(const V: TVector; Scale: Single; var Dest: TVector); overload; // @addr $4A36F8 @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);" @identity ScaleVectorTo4
-function Round(Value: Single): Integer; overload; // @addr $4A6A5C
-function VectorTransform(const V: TAffineVector; const M: TAffineMatrix): TAffineVector; overload; // @identity TransformAffine @addr $4A4A50 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);"
-function Floor(Value: Single): Integer; overload; // @addr $4A6AA0 @identity FloorSingle
-function FastFloor(Value: Single): Integer; overload; // @addr $4A6AD4 @identity FloorRoundedSingle
+procedure ScaleVector(var V: TVector4f; Scale: Single); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A35F4 @identity ScaleVector4
+function ClampValue(Value, Minimum, Maximum: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6E64 @identity ClampFloat
+procedure VectorScale(const V: TVector; Scale: Single; var Dest: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A36F8 @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float Scale@<^0>);" @identity ScaleVectorTo4
+function Round(Value: Single): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6A5C
+function VectorTransform(const V: TAffineVector; const M: TAffineMatrix): TAffineVector; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @identity TransformAffine @addr $4A4A50 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);"
+function Floor(Value: Single): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6AA0 @identity FloorSingle
+function FastFloor(Value: Single): Integer; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6AD4 @identity FloorRoundedSingle
 
-function VectorNorm(X, Z: Single): Single; overload; // @addr $4A323C @identity VectorNormXZ
-function VectorNorm(const V: TAffineVector): Single; overload; // @addr $4A3264
+function VectorNorm(X, Z: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A323C @identity VectorNormXZ
+function VectorNorm(const V: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3264
 function VectorRotate(const V, Axis: TVector4f; Angle: Single): TVector4f; overload; // @addr $4A3B68 @ida "void __userpurge $name(const TVector4f *V@<eax>, const TVector4f *Axis@<edx>, TVector4f *Result@<ecx>, float Angle@<^0>);" @identity RotatedVector4
 procedure RotateVectorAroundY(var V: TAffineVector; Angle: Single); // @addr $4A3B9C
-procedure SetAffineVector(var V: TAffineVector; X, Y, Z: Single); overload; // @addr $4A2170 @identity MakeAffineVector
+procedure SetAffineVector(var V: TAffineVector; X, Y, Z: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2170 @identity MakeAffineVector
 function PointSegmentClosestPoint(const Point, SegmentStart, SegmentStop: TAffineVector): TAffineVector; // @addr $4A5A20 @ida "void __userpurge $name(const float *Point@<eax>, const float *SegmentStart@<edx>, const float *SegmentStop@<ecx>, float *Result@<^0>);"
 procedure SegmentSegmentClosestPoint(const S0Start, S0Stop, S1Start, S1Stop: TAffineVector; var Segment0Closest, Segment1Closest: TAffineVector); overload; // @addr $4A5B0C @identity ClosestSegmentPoints
-function VectorEquals(const A, B: TVector): Boolean; overload; // @addr $4A3830
-function VectorEquals(const A, B: TVector3f): Boolean; overload; // @addr $4A3858 @identity VectorEquals3
-function TriangleArea(const A, B, C: TVector3f): Single; // @addr $4A6D20
-function VectorNegate(const V: TVector3f): TVector3f; overload; // @addr $4A3564 @ida "void __usercall $name(const TVector3f *V@<eax>, TVector3f *Result@<edx>);"
-function VectorDistance(const A, B: TVector): Single; overload; // @addr $4A3930 @identity VectorDistanceXYZ4
+function VectorEquals(const A, B: TVector): Boolean; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3830
+function VectorEquals(const A, B: TVector3f): Boolean; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3858 @identity VectorEquals3
+function TriangleArea(const A, B, C: TVector3f): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6D20
+function VectorNegate(const V: TVector3f): TVector3f; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3564 @ida "void __usercall $name(const TVector3f *V@<eax>, TVector3f *Result@<edx>);"
+function VectorDistance(const A, B: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3930 @identity VectorDistanceXYZ4
 procedure InvertMatrix(var M: TMatrix); overload; // @addr $4A50B8
 function LineSphereIntersect(const Origin, Direction, Center: TVector; Radius: Single; var First, Second: TVector): Boolean; overload; // @addr $4A77F8 @identity RaySphereIntersections
 function Tan(Value: Extended): Extended; overload; // @addr $4A6914 @identity Tangent
 
-function Lerp(A, B, T: Single): Single; // @addr $4A2B6C
-function AngleLerp(A, B, T: Single): Single; // @addr $4A2B88
+function Lerp(A, B, T: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2B6C
+function AngleLerp(A, B, T: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2B88
 function Power(Base, Exponent: Single): Single; overload; // @addr $4A6410 @identity PowerSingle
 function IntPower(Base: Extended; Exponent: Integer): Extended; // @addr $4A63E4
 
 function MatrixLerp(const A, B: TMatrix; T: Single): TMatrix; overload; // @unbound
 procedure MatrixLerp(const A, B: TMatrix; T: Single; var Dest: TMatrix); overload; // @addr $4A2C34 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T@<^0>);"
 
-procedure VectorSubtract(const A, B: TVector; var Difference: TVector); overload; // @addr $4A25C4 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorSubtractAll4
+procedure VectorSubtract(const A, B: TVector; var Difference: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A25C4 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorSubtractAll4
 
-function VectorScale(const A, B: TAffineVector): TAffineVector; overload; // @addr $4A3724 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorMultiply3
-function MaxXYZComponent(const V: TAffineVector): Single; overload; // @addr $4A6D94 @identity MaxXYZComponent3
-function VectorTransform(const V: TVector; const M: TMatrix): TVector; overload; // @addr $4A4814 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);" @identity VectorTransform4
+function VectorScale(const A, B: TAffineVector): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3724 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity VectorMultiply3
+function MaxXYZComponent(const V: TAffineVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6D94 @identity MaxXYZComponent3
+function VectorTransform(const V: TVector; const M: TMatrix): TVector; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A4814 @ida "void __usercall $name(const float *V@<eax>, const float *M@<edx>, float *Result@<ecx>);" @identity VectorTransform4
 
 function VectorAngleLerp(const A, B: TAffineVector; T: Single): TAffineVector; // @addr $4A2E78 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T@<^0>);"
-function RadToDeg(Value: Extended): Extended; overload; // @addr $4A64F4 @identity RadToDegExtended
+function RadToDeg(Value: Extended): Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A64F4 @identity RadToDegExtended
 function PointLineDistance(const Point, LinePoint, LineDirection: TVector3f): Single; // @addr $4A59E8
 function PointLineClosestPoint(const Point, LinePoint, LineDirection: TVector3f): TVector3f; // @addr $4A597C @ida "void __userpurge $name(const float *Point@<eax>, const float *LinePoint@<edx>, const float *LineDirection@<ecx>, float *Result@<^0>);"
-function VectorDistance2XZ(const A, B: TVector): Single; overload; // @addr $4A399C @identity VectorDistanceSquaredXZ4
-function VectorDistance2XZ(const A, B: TVector3f): Single; overload; // @addr $4A3988 @identity VectorDistanceSquaredXZ
+function VectorDistance2XZ(const A, B: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A399C @identity VectorDistanceSquaredXZ4
+function VectorDistance2XZ(const A, B: TVector3f): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3988 @identity VectorDistanceSquaredXZ
 function ExtractFrustumFromModelViewProjection(const Matrix: TMatrix): TFrustum; overload; // @addr $4A7D00 @ida "void __usercall $name(const float *Matrix@<eax>, float *Result@<edx>);" @identity ExtractFrustumPlanes
 function IsPointClipped(const Position: TAffineVector; const Planes: TFrustum): Boolean; overload; // @addr $4A7F04 @identity PointInsideClipPlanes
 function IsAroundPointClipped(const Position: TVector; const Planes: TFrustum; Radius: Single): Boolean; overload; // @addr $4A7FD0 @identity SphereInsidePlanes
@@ -307,24 +309,24 @@ function IsVolumeClipped1(const Min, Max: TAffineVector; const Frustum: TRenderC
 function IsVolumeClipped1(const Position: TVector; Radius: Single; const Frustum: TRenderContextClippingInfo): Boolean; overload; // @addr $4A7E28 @identity SphereVisible
 function UnScaleMatrix(const Matrix: TMatrix; const Scale: TAffineVector): TMatrix; // @addr $4A859C @ida "void __usercall $name(const float *Matrix@<eax>, const float *Scale@<edx>, float *Result@<ecx>);"
 function MatrixMultiply(const A, B: TMatrix): TMatrix; overload; // @addr $4A405C @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity MatrixMultiplyFull
-function VectorLerp(const A, B: TVector; T: Single): TVector; overload; // @addr $4A2DB0 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T);" @identity VectorLerp4
+function VectorLerp(const A, B: TVector; T: Single): TVector; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2DB0 @ida "void __userpurge $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>, float T);" @identity VectorLerp4
 
-procedure AddVector(var Dest: TAffineVector; const V: TVector); overload; // @addr $4A2414 @identity AddVector4To3
-function VectorMake(const V: TAffineVector; W: Single): TVector; overload; // @addr $4A21C8 @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float W@<^0>);" @identity AffineVectorToVector
-procedure VectorSubtract(const A, B: TAffineVector; var Dest: TAffineVector); overload; // @addr $4A2520 @identity VectorSubtractTo3
+procedure AddVector(var Dest: TAffineVector; const V: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2414 @identity AddVector4To3
+function VectorMake(const V: TAffineVector; W: Single): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A21C8 @ida "void __userpurge $name(const float *V@<eax>, float *Result@<edx>, float W@<^0>);" @identity AffineVectorToVector
+procedure VectorSubtract(const A, B: TAffineVector; var Dest: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2520 @identity VectorSubtractTo3
 
 
-function ClampVector(const V, Low, High: TVector4f): TVector4f; // @addr $4A6DF0 @ida "void __userpurge $name(const float *V@<eax>, const float *Low@<edx>, const float *High@<ecx>, float *Result);"
-function VectorScale(const A, B: TVector4f): TVector4f; overload; // @addr $4A3740 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity MultiplyVector4
-procedure CombineVector(var Dest: TVector4f; const Value: TVector4f; var Scale: Single); overload; // @addr $4A280C @identity AddScaledVector4
+function ClampVector(const V, Low, High: TVector4f): TVector4f; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6DF0 @ida "void __userpurge $name(const float *V@<eax>, const float *Low@<edx>, const float *High@<ecx>, float *Result);"
+function VectorScale(const A, B: TVector4f): TVector4f; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3740 @ida "void __usercall $name(const float *A@<eax>, const float *B@<edx>, float *Result@<ecx>);" @identity MultiplyVector4
+procedure CombineVector(var Dest: TVector4f; const Value: TVector4f; var Scale: Single); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A280C @identity AddScaledVector4
 
-function VectorCombine(const Base, Delta: TAffineVector; Scale: Single): TAffineVector; overload; // @addr $4A27A4 @ida "void __userpurge $name(float *Base@<eax>, float *Delta@<edx>, float *Result@<ecx>, float Scale@<^0>);" @identity AddScaledVector
+function VectorCombine(const Base, Delta: TAffineVector; Scale: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A27A4 @ida "void __userpurge $name(float *Base@<eax>, float *Delta@<edx>, float *Result@<ecx>, float Scale@<^0>);" @identity AddScaledVector
 
 function Tan(Value: Single): Single; overload; // @addr $4A6924 @identity TanSingle
 
 function ArcSin(Value: Single): Single; overload; // @addr $4A6810 @identity ArcSinSingle
 
-function VectorLength(X, Y, Z: Single): Single; overload; // @addr $4A31E0 @identity VectorLengthXYZ
+function VectorLength(X, Y, Z: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A31E0 @identity VectorLengthXYZ
 
 function VectorRotateAroundX(const V: TAffineVector; Angle: Single): TAffineVector; overload; // @addr $4A3BE4 @ida "void __userpurge $name(float *V@<eax>, float *Result@<edx>, float Angle@<^0>);" @identity RotateVectorX
 
@@ -380,54 +382,54 @@ const
 var
   vSIMD: Byte = 0; // @addr $8F4C08
 
-function TexPointMake(const s, t: Single): TTexPoint; // @addr $4A2130 @ida "void __userpurge $name(float s@<^4>, float t@<^0>, TTexPoint *Result@<eax>);"
-function AffineVectorMake(const v: TVector): TAffineVector; overload; // @addr $4A215C @ida "void __usercall $name(const TVector *v@<eax>, TAffineVector *Result@<edx>);" @identity AffineVectorMake4
-function PointMake(const v: TAffineVector): TVector; overload; // @addr $4A2244 @ida "void __usercall $name(const TAffineVector *v@<eax>, TVector *Result@<edx>);" @identity PointMake4
-procedure MakePoint(var v: TVector; const x, y, z: Single); overload; // @addr $4A22B4 @identity MakePointXYZ
-procedure MakePoint(var v: TVector; const av: TAffineVector); overload; // @addr $4A22D8 @identity MakePointFromVector
-procedure MakeVector(var v: TVector; const av: TAffineVector); overload; // @addr $4A230C @identity MakeDirectionFromVector
-procedure RstVector(var v: TVector); overload; // @addr $4A2328
-procedure VectorAdd(const v1, v2: TAffineVector; var vr: TAffineVector); overload; // @addr $4A2354 @identity VectorAddTo3
-procedure VectorAdd(const v1, v2: TAffineVector; vr: PAffineVector); overload; // @addr $4A2370 @identity VectorAddToPointer3
-function VectorAdd(const v: TAffineVector; const f: Single): TAffineVector; overload; // @addr $4A23D4 @ida "void __userpurge $name(const TAffineVector *v@<eax>, float f@<^0>, TAffineVector *Result@<edx>);" @identity VectorAddScalar3
-procedure AddVector(var v1: TVector; const v2: TVector); overload; // @addr $4A2430 @identity AddVector4
-procedure AddVector(var v: TAffineVector; const f: Single); overload; // @addr $4A2478 @identity AddScalarToVector3
+function TexPointMake(const s, t: Single): TTexPoint; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2130 @ida "void __userpurge $name(float s@<^4>, float t@<^0>, TTexPoint *Result@<eax>);"
+function AffineVectorMake(const v: TVector): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A215C @ida "void __usercall $name(const TVector *v@<eax>, TAffineVector *Result@<edx>);" @identity AffineVectorMake4
+function PointMake(const v: TAffineVector): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2244 @ida "void __usercall $name(const TAffineVector *v@<eax>, TVector *Result@<edx>);" @identity PointMake4
+procedure MakePoint(var v: TVector; const x, y, z: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A22B4 @identity MakePointXYZ
+procedure MakePoint(var v: TVector; const av: TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A22D8 @identity MakePointFromVector
+procedure MakeVector(var v: TVector; const av: TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A230C @identity MakeDirectionFromVector
+procedure RstVector(var v: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2328
+procedure VectorAdd(const v1, v2: TAffineVector; var vr: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2354 @identity VectorAddTo3
+procedure VectorAdd(const v1, v2: TAffineVector; vr: PAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2370 @identity VectorAddToPointer3
+function VectorAdd(const v: TAffineVector; const f: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A23D4 @ida "void __userpurge $name(const TAffineVector *v@<eax>, float f@<^0>, TAffineVector *Result@<edx>);" @identity VectorAddScalar3
+procedure AddVector(var v1: TVector; const v2: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2430 @identity AddVector4
+procedure AddVector(var v: TAffineVector; const f: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2478 @identity AddScalarToVector3
 procedure VectorArrayAdd(const src: PAffineVectorArray; const delta: TAffineVector; const nb: Integer; dest: PAffineVectorArray); // @addr $4A249C
-procedure VectorSubtract(const v1, v2: TAffineVector; var result: TVector); overload; // @addr $4A253C @identity VectorSubtract3To4
-procedure SubtractVector(var V1: TAffineVector; const V2: TAffineVector); overload; // @addr $4A2630 @identity SubtractVector3
-procedure SubtractVector(var V1: TVector; const V2: TVector); overload; // @addr $4A264C @identity SubtractVector4
-procedure CombineVector(var vr: TAffineVector; const v: TAffineVector; var f: Single); overload; // @addr $4A2694
-procedure CombineVector(var vr: TAffineVector; const v: TAffineVector; pf: PFloat); overload; // @addr $4A2784 @identity CombineVector3Ptr
-procedure CombineVector(var vr: TVector; const v: TAffineVector; var f: Single); overload; // @addr $4A2868 @identity CombineVector4With3
-function VectorCombine(const V1, V2: TVector; const F1, F2: Single): TVector; overload; // @addr $4A2888 @ida "void __userpurge $name(const TVector *V1@<eax>, const TVector *V2@<edx>, float F1@<^4>, float F2@<^0>, TVector *Result@<ecx>);" @identity VectorCombine4
-procedure VectorCombine(const V1, V2: TVector; const F1, F2: Single; var vr: TVector); overload; // @addr $4A28D4 @identity VectorCombineTo4
-procedure VectorCombine(const V1, V2: TVector; const F2: Single; var vr: TVector); overload; // @addr $4A2968 @identity VectorCombineScaledTo4
-function PointProject(const p, origin, direction: TAffineVector): Single; overload; // @addr $4A2A20 @identity PointProject3
-function PointProject(const p, origin, direction: TVector): Single; overload; // @addr $4A2A40 @identity PointProject4
-procedure VectorCrossProduct(const v1, v2: TVector; var vr: TVector); overload; // @addr $4A2ACC @identity CrossProductTo4
-procedure VectorCrossProduct(const v1, v2: TVector; var vr: TAffineVector); overload; // @addr $4A2B04 @identity CrossProduct4To3
-procedure VectorCrossProduct(const v1, v2: TAffineVector; var vr: TAffineVector); overload; // @addr $4A2B38 @identity CrossProductTo3
+procedure VectorSubtract(const v1, v2: TAffineVector; var result: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A253C @identity VectorSubtract3To4
+procedure SubtractVector(var V1: TAffineVector; const V2: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2630 @identity SubtractVector3
+procedure SubtractVector(var V1: TVector; const V2: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A264C @identity SubtractVector4
+procedure CombineVector(var vr: TAffineVector; const v: TAffineVector; var f: Single); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2694
+procedure CombineVector(var vr: TAffineVector; const v: TAffineVector; pf: PFloat); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2784 @identity CombineVector3Ptr
+procedure CombineVector(var vr: TVector; const v: TAffineVector; var f: Single); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2868 @identity CombineVector4With3
+function VectorCombine(const V1, V2: TVector; const F1, F2: Single): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2888 @ida "void __userpurge $name(const TVector *V1@<eax>, const TVector *V2@<edx>, float F1@<^4>, float F2@<^0>, TVector *Result@<ecx>);" @identity VectorCombine4
+procedure VectorCombine(const V1, V2: TVector; const F1, F2: Single; var vr: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A28D4 @identity VectorCombineTo4
+procedure VectorCombine(const V1, V2: TVector; const F2: Single; var vr: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2968 @identity VectorCombineScaledTo4
+function PointProject(const p, origin, direction: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2A20 @identity PointProject3
+function PointProject(const p, origin, direction: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2A40 @identity PointProject4
+procedure VectorCrossProduct(const v1, v2: TVector; var vr: TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2ACC @identity CrossProductTo4
+procedure VectorCrossProduct(const v1, v2: TVector; var vr: TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2B04 @identity CrossProduct4To3
+procedure VectorCrossProduct(const v1, v2: TAffineVector; var vr: TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2B38 @identity CrossProductTo3
 procedure VectorArrayLerp_3DNow(const src1, src2: PVectorArray; t: Single; n: Integer; dest: PVectorArray); overload; stdcall; // @addr $4A2F68 @identity VectorArrayLerp4_3DNow
 procedure VectorArrayLerp(const src1, src2: PVectorArray; t: Single; n: Integer; dest: PVectorArray); overload; // @addr $4A2FDC
 procedure VectorArrayLerp_3DNow(const src1, src2: PAffineVectorArray; t: Single; n: Integer; dest: PAffineVectorArray); overload; stdcall; // @addr $4A3084 @identity VectorArrayLerp3_3DNow
 procedure VectorArrayLerp(const src1, src2: PAffineVectorArray; t: Single; n: Integer; dest: PAffineVectorArray); overload; // @addr $4A3140 @identity VectorArrayLerp3
-function VectorNorm(const v: TVector): Single; overload; // @addr $4A3278 @identity VectorNorm4
+function VectorNorm(const v: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3278 @identity VectorNorm4
 procedure NormalizeVectorArray(list: PAffineVectorArray; n: Integer); // @addr $4A3384
-function VectorNegate(const v: TVector): TVector; overload; // @addr $4A357C @ida "void __usercall $name(const TVector *v@<eax>, TVector *Result@<edx>);" @identity VectorNegate4
-procedure NegateVector(var v: TAffineVector); overload; // @addr $4A359C
-procedure NegateVector(var v: TVector); overload; // @addr $4A35B4 @identity NegateVector4
-procedure ScaleVector(var v: TAffineVector; const factor: TAffineVector); overload; // @addr $4A3648 @identity MultiplyVectorComponents3
-procedure ScaleVector(var v: TVector; const factor: TVector); overload; // @addr $4A3664 @identity MultiplyVectorComponents4
-procedure VectorScale(const v: TAffineVector; factor: Single; var vr: TAffineVector); overload; // @addr $4A36AC @identity VectorScaleTo3
-function AffineVectorEquals(const V1, V2: TVector): Boolean; // @addr $4A389C
-function VectorIsNull(const v: TVector): Boolean; overload; // @addr $4A38BC
-function VectorSpacing(const v1, v2: TAffineVector): Single; overload; // @addr $4A38F4
-function VectorDistance2(const v1, v2: TAffineVector): Single; overload; // @addr $4A3950
-function VectorPerpendicular(const V, N: TAffineVector): TAffineVector; // @addr $4A39D0 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TAffineVector *N@<edx>, TAffineVector *Result@<ecx>);"
-function VectorReflect(const V, N: TAffineVector): TAffineVector; // @addr $4A3A10 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TAffineVector *N@<edx>, TAffineVector *Result@<ecx>);"
+function VectorNegate(const v: TVector): TVector; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A357C @ida "void __usercall $name(const TVector *v@<eax>, TVector *Result@<edx>);" @identity VectorNegate4
+procedure NegateVector(var v: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A359C
+procedure NegateVector(var v: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A35B4 @identity NegateVector4
+procedure ScaleVector(var v: TAffineVector; const factor: TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3648 @identity MultiplyVectorComponents3
+procedure ScaleVector(var v: TVector; const factor: TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3664 @identity MultiplyVectorComponents4
+procedure VectorScale(const v: TAffineVector; factor: Single; var vr: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A36AC @identity VectorScaleTo3
+function AffineVectorEquals(const V1, V2: TVector): Boolean; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A389C
+function VectorIsNull(const v: TVector): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A38BC
+function VectorSpacing(const v1, v2: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A38F4
+function VectorDistance2(const v1, v2: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A3950
+function VectorPerpendicular(const V, N: TAffineVector): TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A39D0 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TAffineVector *N@<edx>, TAffineVector *Result@<ecx>);"
+function VectorReflect(const V, N: TAffineVector): TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3A10 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TAffineVector *N@<edx>, TAffineVector *Result@<ecx>);"
 procedure VectorRotateAroundY(const v: TAffineVector; alpha: Single; var vr: TAffineVector); overload; // @addr $4A3C7C @identity VectorRotateAroundYTo3
-function VectorAbs(const v: TVector): TVector; overload; // @addr $4A3D14 @ida "void __usercall $name(const TVector *v@<eax>, TVector *Result@<edx>);"
-procedure SetMatrix(var dest: TAffineMatrix; const src: TMatrix); overload; // @addr $4A3DB0
+function VectorAbs(const v: TVector): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3D14 @ida "void __usercall $name(const TVector *v@<eax>, TVector *Result@<edx>);"
+procedure SetMatrix(var dest: TAffineMatrix; const src: TMatrix); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A3DB0
 function MakeReflectionMatrix(const Point, Normal: TAffineVector): TMatrix; // @addr $4A84A0 @ida "void __usercall $name(const TVector3f *Point@<eax>, const TVector3f *Normal@<edx>, TMatrix *Result@<ecx>);"
 function CreateScaleMatrix(const V: TAffineVector): TMatrix; overload; // @addr $4A3DE8 @ida "void __usercall $name(const TAffineVector *v@<eax>, TMatrix *Result@<edx>);"
 function CreateScaleMatrix(const V: TVector): TMatrix; overload; // @unbound
@@ -438,12 +440,12 @@ function CreateRotationMatrixY(const sine, cosine: Single): TMatrix; overload; /
 function CreateRotationMatrixZ(const sine, cosine: Single): TMatrix; overload; // @addr $4A3EF0 @ida "void __userpurge $name(float sine@<^4>, float cosine@<^0>, TMatrix *Result@<eax>);"
 function CreateRotationMatrix(const anAxis: TAffineVector; angle: Single): TMatrix; overload; // @addr $4A3F34 @ida "void __userpurge $name(const TAffineVector *anAxis@<eax>, float angle@<^0>, TMatrix *Result@<edx>);" @identity CreateRotationMatrix3
 function CreateRotationMatrix(const anAxis: TVector; angle: Single): TMatrix; overload; // @addr $4A4040 @ida "void __userpurge $name(const TVector *anAxis@<eax>, float angle@<^0>, TMatrix *Result@<edx>);" @identity CreateRotationMatrix4
-function MatrixDeterminant(const M: TAffineMatrix): Single; overload; // @addr $4A4AF4 @identity MatrixDeterminant3
-function MatrixDetInternal(const a1, a2, a3, b1, b2, b3, c1, c2, c3: Single): Single; // @addr $4A4B34
+function MatrixDeterminant(const M: TAffineMatrix): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4AF4 @identity MatrixDeterminant3
+function MatrixDetInternal(const a1, a2, a3, b1, b2, b3, c1, c2, c3: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4B34
 function MatrixDeterminant(const M: TMatrix): Single; overload; // @addr $4A4B7C
 procedure AdjointMatrix(var M: TMatrix); overload; // @addr $4A4C3C
 procedure ScaleMatrix(var M: TMatrix; const factor: Single); overload; // @addr $4A4F8C
-procedure TranslateMatrix(var M: TMatrix; const v: TVector); overload; // @addr $4A4FC8
+procedure TranslateMatrix(var M: TMatrix; const v: TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A4FC8
 procedure NormalizeMatrix(var M: TMatrix); // @addr $4A4FE8
 procedure TransposeMatrix(var M: TMatrix); overload; // @addr $4A5048
 procedure EulerFromMatrix(const M: TMatrix; var Angles: TAffineVector; Order: TEulerOrder); overload; // @addr $4A70FC @identity MatrixToEuler
@@ -452,81 +454,81 @@ function AnglePreservingMatrixInvert(const mat: TMatrix): TMatrix; // @addr $4A5
 function CalcPlaneNormal(const p1, p2, p3: TAffineVector): TAffineVector; overload; // @addr $4A5654 @ida "void __userpurge $name(const TAffineVector *p1@<eax>, const TAffineVector *p2@<edx>, const TAffineVector *p3@<ecx>, TAffineVector *Result@<^0>);"
 procedure CalcPlaneNormal(const p1, p2, p3: TAffineVector; var vr: TAffineVector); overload; // @addr $4A569C @identity CalcPlaneNormalTo3
 procedure CalcPlaneNormal(const P1, P2, P3: TVector; var Normal: TAffineVector); overload; // @addr $4A56E4 @identity CalcPlaneNormal4To3
-function PlaneMake(const point, normal: TAffineVector): THmgPlane; overload; // @addr $4A572C @ida "void __usercall $name(const TAffineVector *point@<eax>, const TAffineVector *normal@<edx>, TVector *Result@<ecx>);"
-function PlaneMake(const point, normal: TVector): THmgPlane; overload; // @addr $4A5758 @ida "void __usercall $name(const TVector *point@<eax>, const TVector *normal@<edx>, TVector *Result@<ecx>);" @identity PlaneMake4
-function PlaneEvaluatePoint(const plane: THmgPlane; const point: TAffineVector): Single; overload; // @addr $4A57F4 @identity PlaneEvaluatePoint3
-function PlaneEvaluatePoint(const plane: THmgPlane; const point: TVector): Single; overload; // @addr $4A5810
-function PointIsInHalfSpace(const point, planePoint, planeNormal: TAffineVector): Boolean; overload; // @addr $4A5904
-function PointPlaneDistance(const point, planePoint, planeNormal: TVector): Single; overload; // @addr $4A592C
-function PointPlaneDistance(const point, planePoint, planeNormal: TAffineVector): Single; overload; // @addr $4A5954 @identity PointPlaneDistance3
+function PlaneMake(const point, normal: TAffineVector): THmgPlane; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A572C @ida "void __usercall $name(const TAffineVector *point@<eax>, const TAffineVector *normal@<edx>, TVector *Result@<ecx>);"
+function PlaneMake(const point, normal: TVector): THmgPlane; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A5758 @ida "void __usercall $name(const TVector *point@<eax>, const TVector *normal@<edx>, TVector *Result@<ecx>);" @identity PlaneMake4
+function PlaneEvaluatePoint(const plane: THmgPlane; const point: TAffineVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A57F4 @identity PlaneEvaluatePoint3
+function PlaneEvaluatePoint(const plane: THmgPlane; const point: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A5810
+function PointIsInHalfSpace(const point, planePoint, planeNormal: TAffineVector): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A5904
+function PointPlaneDistance(const point, planePoint, planeNormal: TVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A592C
+function PointPlaneDistance(const point, planePoint, planeNormal: TAffineVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A5954 @identity PointPlaneDistance3
 function QuaternionMake(Imaginary: array of Single; RealPart: Single): TQuaternion; // @addr $4A5DCC @ida "void __userpurge $name(const float *Imaginary@<eax>, int HighIndex@<edx>, TQuaternion *Result@<ecx>, float RealPart@<^0>);"
-function QuaternionMagnitude(const q: TQuaternion): Single; // @addr $4A5DE8
+function QuaternionMagnitude(const q: TQuaternion): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A5DE8
 procedure NormalizeQuaternion(var q: TQuaternion); // @addr $4A5E10
 function QuaternionMultiply(const qL, qR: TQuaternion): TQuaternion; // @addr $4A5E6C @ida "void __usercall $name(const TQuaternion *qL@<eax>, const TQuaternion *qR@<edx>, TQuaternion *Result@<ecx>);"
 function QuaternionToMatrix(quat: TQuaternion): TMatrix; // @addr $4A5F08 @ida "void __usercall $name(TQuaternion *quat@<eax>, TMatrix *Result@<edx>);"
 function QuaternionFromAngleAxis(const angle: Single; const axis: TAffineVector): TQuaternion; // @addr $4A609C @ida "void __userpurge $name(float angle@<^0>, const TAffineVector *axis@<eax>, TQuaternion *Result@<edx>);"
 function Log2(X: Single): Single; overload; // @addr $4A63D4
 function Power(Base: Single; Exponent: Integer): Single; overload; // @addr $4A648C
-function NormalizeAngle(angle: Single): Single; // @addr $4A6530
-function NormalizeDegAngle(Angle: Single): Single; overload; // @addr $4A65BC @identity NormalizeAngleDegrees
+function NormalizeAngle(angle: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6530
+function NormalizeDegAngle(Angle: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A65BC @identity NormalizeAngleDegrees
 procedure SinCos(const Theta: Single; var Sin, Cos: Single); overload; // @addr $4A6634 @identity SinCosSingle
 procedure SinCos(const theta, radius: Single; var Sin, Cos: Single); overload; // @addr $4A6644 @identity SinCosRadius
 function ArcCos(const x: Extended): Extended; overload; // @addr $4A677C @identity ArcCosExtended
 function ArcSin(const x: Extended): Extended; overload; // @addr $4A67D4 @identity ArcSinExtended
 function ArcTan2(const y, x: Extended): Extended; overload; // @addr $4A6828 @identity ArcTan2Extended
 function ArcTan2(const y, x: Single): Single; overload; // @addr $4A6838 @identity ArcTan2Single
-function FastArcTan2(y, x: Single): Single; // @addr $4A6848
-function RLength(x, y: Single): Single; // @addr $4A6970
-function Int(v: Extended): Extended; overload; // @addr $4A69AC @identity IntExtended
-function Frac(v: Extended): Extended; overload; // @addr $4A69D8 @identity FracExtended
-function MaxFloat(const v1, v2, v3: Single): Single; overload; // @addr $4A6C5C @identity MaxFloat3
-function MaxXYZComponent(const v: TVector): Single; overload; // @addr $4A6D7C @identity MaxXYZComponent4
-procedure MaxVector(var v: TVector; const v1: TVector); overload; // @addr $4A6DAC
-function ClampValue(const aValue, aMin: Single): Single; overload; // @addr $4A6EC8
-procedure DivMod(dividend: Integer; divisor: Word; var result, remainder: Word); // @addr $4A6F88
+function FastArcTan2(y, x: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6848
+function RLength(x, y: Single): Single; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6970
+function Int(v: Extended): Extended; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A69AC @identity IntExtended
+function Frac(v: Extended): Extended; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A69D8 @identity FracExtended
+function MaxFloat(const v1, v2, v3: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6C5C @identity MaxFloat3
+function MaxXYZComponent(const v: TVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6D7C @identity MaxXYZComponent4
+procedure MaxVector(var v: TVector; const v1: TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6DAC
+function ClampValue(const aValue, aMin: Single): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6EC8
+procedure DivMod(dividend: Integer; divisor: Word; var result, remainder: Word); {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A6F88
 function RayCastSphereIntersect(const rayStart, rayVector: TVector; const sphereCenter: TVector; const sphereRadius: Single; var i1, i2: TVector): Integer; // @addr $4A76EC
 function SphereVisibleRadius(distance, radius: Single): Single; // @addr $4A7B80
 function IntersectLinePlane(const point, direction: TVector; const plane: THmgPlane; intersectPoint: PVector): Integer; overload; // @addr $4A7BE0
 
 function QuaternionSlerp(const Source, Dest: TQuaternion; T: Single): TQuaternion; overload; // @addr $4A6FA4 @ida "void __userpurge $name(const TQuaternion *Source@<eax>, const TQuaternion *Dest@<edx>, TQuaternion *Result@<ecx>, float T@<^0>);"
 
-function VectorSubtract(const V: TAffineVector; Delta: Single): TAffineVector; overload; // @addr $4A260C @ida "void __userpurge $name(const TAffineVector *V@<eax>, TAffineVector *Result@<edx>, float Delta@<^0>);" @identity VectorSubtractScalar3
+function VectorSubtract(const V: TAffineVector; Delta: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A260C @ida "void __userpurge $name(const TAffineVector *V@<eax>, TAffineVector *Result@<edx>, float Delta@<^0>);" @identity VectorSubtractScalar3
 
-function NormTransform(const V: TAffineVector; const M: TMatrix): TAffineVector; overload; // @addr $4A49B8 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TMatrix *M@<edx>, TAffineVector *Result@<ecx>);" @identity TransformDirection3
+function NormTransform(const V: TAffineVector; const M: TMatrix): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A49B8 @ida "void __usercall $name(const TAffineVector *V@<eax>, const TMatrix *M@<edx>, TAffineVector *Result@<ecx>);" @identity TransformDirection3
 
 type
   TPackedAffineVector = TVector3f16;
-function Flt16ToFlt32(Value: Word; MinValue, MaxValue: Single): Single; // @addr $4A8694
+function Flt16ToFlt32(Value: Word; MinValue, MaxValue: Single): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A8694
 function Vec3f16ToVec3f(const Value: TPackedAffineVector; MinValue, MaxValue: Single): TAffineVector; overload; // @addr $4A870C @ida "void __userpurge $name(const TPackedAffineVector *Value@<eax>, TAffineVector *Result@<edx>, float MinValue@<^4>, float MaxValue@<^0>);" @identity UnpackAffineVector
 function Vec3fToVec3f16(const Value: TAffineVector; MinValue, MaxValue: Single): TPackedAffineVector; overload; // @addr $4A86C8 @ida "void __userpurge $name(const TAffineVector *Value@<eax>, TPackedAffineVector *Result@<edx>, float MinValue@<^4>, float MaxValue@<^0>);" @identity PackAffineVector
 
-procedure VectorLerp(const A, B: TAffineVector; T: Single; var Dest: TAffineVector); overload; // @addr $4A2D38 @identity VectorLerpTo3
-procedure VectorLerp(const A, B: TVector; T: Single; var Dest: TVector); overload; // @addr $4A2DF4 @identity VectorLerpTo4
+procedure VectorLerp(const A, B: TAffineVector; T: Single; var Dest: TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2D38 @identity VectorLerpTo3
+procedure VectorLerp(const A, B: TVector; T: Single; var Dest: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A2DF4 @identity VectorLerpTo4
 
-procedure CombineVector3fTransformW0(var Dest: TAffineVector; const V: TAffineVector; const Matrix: TMatrix; Weight: Single); // @addr $4A26B4
+procedure CombineVector3fTransformW0(var Dest: TAffineVector; const V: TAffineVector; const Matrix: TMatrix; Weight: Single); {$IFDEF FPC}inline;{$ENDIF} // @addr $4A26B4
 
-procedure CombineVector3fTransformW1(var Dest: TAffineVector; const V: TAffineVector; const Matrix: TMatrix; Weight: Single); // @addr $4A2718
+procedure CombineVector3fTransformW1(var Dest: TAffineVector; const V: TAffineVector; const Matrix: TMatrix; Weight: Single); {$IFDEF FPC}inline;{$ENDIF} // @addr $4A2718
 
 procedure PrepareSinCosCache(var S, C: array of Single; StartAngle, StopAngle: Single); // @addr $4A665C @ida "void __userpurge $name(float *S@<eax>, int HighS@<edx>, float *C@<ecx>, int HighC@<^8>, float StartAngle@<^4>, float StopAngle@<^0>);"
 
-procedure VectorSubtract(const V: TVector; const Offset: TAffineVector; var Dest: TVector); overload; // @addr $4A255C @identity VectorSubtractAffineFrom4
+procedure VectorSubtract(const V: TVector; const Offset: TAffineVector; var Dest: TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A255C @identity VectorSubtractAffineFrom4
 function RayCastTriangleIntersect(const Origin, Direction: TVector; const A, B, C: TAffineVector;
   Hit, Normal: PVector4f): Boolean; overload; // @addr $4A758C @ida "bool __userpurge $name@<al>(const TVector *Origin@<eax>, const TVector *Direction@<edx>, const TAffineVector *A@<ecx>, const TAffineVector *B@<^12>, const TAffineVector *C@<^8>, TVector *Hit@<^4>, TVector *Normal@<^0>);" @identity RayIntersectsTriangle
 
 function MatrixEquals(const A, B: TMatrix): Boolean; // @addr $4A3768
 
-function PlaneEvaluatePoint1(const Plane, Point: TVector4f): Single; overload; // @addr $4A5884
+function PlaneEvaluatePoint1(const Plane, Point: TVector4f): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A5884
 function IsPointClipped(const Position: TVector; const Planes: TFrustum): Boolean; overload; // @addr $4A7E38 @identity PointInsideClipPlanes4
 
-function VectorDistanceXZ(const A, B: TVector): Single; overload; // @addr $4A39B0 @identity VectorDistanceXZ4
+function VectorDistanceXZ(const A, B: TVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A39B0 @identity VectorDistanceXZ4
 
 function MatrixDecompose(const M: TMatrix; var Tran: TTransformations): Boolean; // @addr $4A5218
 function QuaternionFromEuler(const X, Y, Z: Single; EulerOrder: TEulerOrder): TQuaternion; // @addr $4A61C8
-procedure NormalizePlane(var Plane: TVector); // @addr $4A57B4
-function RoundInt(Value: Single): Single; overload; // @addr $4A69CC
-function MinInt64(A, B: Int64): Int64; // @addr $4A6CD0
+procedure NormalizePlane(var Plane: TVector); {$IFDEF FPC}inline;{$ENDIF} // @addr $4A57B4
+function RoundInt(Value: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @addr $4A69CC
+function MinInt64(A, B: Int64): Int64; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A6CD0
 function Cast3PlanesIntersect(A, B, C: TVector; var Point: TVector): Boolean; overload; // @addr $4A7A08 @ida "bool __userpurge $name@<al>(float *A@<eax>, float *B@<edx>, float *C@<ecx>, float *Point@<^0>);"
-function Flt32ToFlt16(Value, MinValue, MaxValue: Single): Word; overload; // @addr $4A862C @identity PackSingle
+function Flt32ToFlt16(Value, MinValue, MaxValue: Single): Word; overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $4A862C @identity PackSingle
 function IsVolumeClipped1(const Position: TAffineVector; Radius: Single; const Frustum: TRenderContextClippingInfo): Boolean; overload; // @addr $4A825C @identity SphereVisible3
 function PointInPolygon(const XCoords, YCoords: array of Single; X, Y: Single): Boolean; // @addr $4A6EF0
 function VectorRotate(const V: TVector; const Axis: TAffineVector; Angle: Single): TVector; overload; // @addr $4A3B00 @ida "void __userpurge $name(float *V@<eax>, float *Axis@<edx>, float *Result@<ecx>, float Angle@<^0>);" @identity VectorRotate4Around3
@@ -540,112 +542,112 @@ function Sinh(X: Single): Single; overload; // @unbound
 function Sinh(X: Double): Double; overload; // @unbound
 function Cosh(X: Single): Single; overload; // @unbound
 function Cosh(X: Double): Double; overload; // @unbound
-function ILength(X, Y: Integer): Integer; overload; // @unbound
-function ILength(X, Y, Z: Integer): Integer; overload; // @unbound
-function Trunc64(X: Extended): Int64; // @unbound
-function CloseEnough(A, B, Epsilon: Single): Boolean; // @unbound
-function MaxInt64(A, B: Int64): Int64; // @unbound
-function MinWord(A, B: Word): Word; overload; // @unbound
-function MinWord(A, B: Cardinal): Cardinal; overload; // @unbound
-function MaxWord(A, B: Word): Word; overload; // @unbound
-function MaxWord(A, B: Cardinal): Cardinal; overload; // @unbound
+function ILength(X, Y: Integer): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function ILength(X, Y, Z: Integer): Integer; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function Trunc64(X: Extended): Int64; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function CloseEnough(A, B, Epsilon: Single): Boolean; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MaxInt64(A, B: Int64): Int64; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MinWord(A, B: Word): Word; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MinWord(A, B: Cardinal): Cardinal; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MaxWord(A, B: Word): Word; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MaxWord(A, B: Cardinal): Cardinal; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 {$IFNDEF WIN64}
 procedure SinCos(Angle: Double; var Sine, Cosine: Double); overload; // @unbound
 {$ENDIF}
-procedure SinCos(Angle, Radius: Double; var Sine, Cosine: Extended); overload; // @unbound
+procedure SinCos(Angle, Radius: Double; var Sine, Cosine: Extended); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 {$IFNDEF WIN64}
 procedure SinCos(Angle, Radius: Double; var Sine, Cosine: Double); overload; // @unbound
 {$ENDIF}
-function RoundInt(Value: Extended): Extended; overload; // @unbound
-function Round64(Value: Single): Int64; overload; // @unbound
-function Round64(Value: Extended): Int64; overload; // @unbound
-function ScaleAndRound(Value: Integer; var Scale: Single): Integer; // @unbound
+function RoundInt(Value: Extended): Extended; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function Round64(Value: Single): Int64; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function Round64(Value: Extended): Int64; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function ScaleAndRound(Value: Integer; var Scale: Single): Integer; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 
-procedure MakePoint(var v : TVector; const av : TVector); overload; // @unbound
-procedure MakeVector(var v : TVector; const x, y, z: Single); overload; // @unbound
-procedure MakeVector(var v : TVector; const av : TVector); overload; // @unbound
-procedure VectorCrossProduct(const v1, v2 : TAffineVector; var vr : TVector); overload; // @unbound
-function VectorAbs(const v : TAffineVector) : TAffineVector; overload; // @unbound
-procedure SetPlane(var dest : TDoubleHmgPlane; const src : THmgPlane); overload; // @unbound @identity SetDoublePlane
-procedure MakeVector2f(var Dest: TVector2f; X, Y: Single); // @unbound
-procedure CombineVector4fTransform(var Dest: TVector; const V: TVector; const M: TMatrix; Factor: Single); // @unbound
-function VectorLengthXZ(const V: TVector): Single; overload; // @unbound
-function VectorNormXZ(const V: TAffineVector): Single; overload; // @unbound @identity AffineVectorNormXZ
-function VectorNormXZ(const V: TVector): Single; overload; // @unbound @identity HmgVectorNormXZ
-function VectorDistanceXZ(const A, B: TAffineVector): Single; overload; // @unbound
-procedure ScaleVector(var V: TAffineVector; const Factor: TVector); overload; // @unbound
-function VectorEquals(const A, B: TAffineVector; Epsilon: Single): Boolean; overload; // @unbound
+procedure MakePoint(var v : TVector; const av : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MakeVector(var v : TVector; const x, y, z: Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MakeVector(var v : TVector; const av : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure VectorCrossProduct(const v1, v2 : TAffineVector; var vr : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorAbs(const v : TAffineVector) : TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetPlane(var dest : TDoubleHmgPlane; const src : THmgPlane); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound @identity SetDoublePlane
+procedure MakeVector2f(var Dest: TVector2f; X, Y: Single); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure CombineVector4fTransform(var Dest: TVector; const V: TVector; const M: TMatrix; Factor: Single); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorLengthXZ(const V: TVector): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function VectorNormXZ(const V: TAffineVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound @identity AffineVectorNormXZ
+function VectorNormXZ(const V: TVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound @identity HmgVectorNormXZ
+function VectorDistanceXZ(const A, B: TAffineVector): Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure ScaleVector(var V: TAffineVector; const Factor: TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorEquals(const A, B: TAffineVector; Epsilon: Single): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function ClosestPointOnLine(const A, B, Point: TAffineVector): TAffineVector; // @unbound
 function VectorOrthogonalize(const Axis, V: TAffineVector): TAffineVector; // @unbound
 function Vec2fToVec2f16(const V: TVector2f; MinValue, MaxValue: Single): TVector2f16; // @unbound
 function Vec2f16ToVec2f(const V: TVector2f16; MinValue, MaxValue: Single): TVector2f; // @unbound
 function Vec4fToVec4f16(const V: TVector4f; MinValue, MaxValue: Single): TVector4f16; // @unbound
 function Vec4f16ToVec4f(const V: TVector4f16; MinValue, MaxValue: Single): TVector4f; // @unbound
-function Frac(V: TVector): TVector; overload; // @unbound
+function Frac(V: TVector): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 
-function Int(Value: Single): Single; overload; // @unbound
+function Int(Value: Single): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 function GeometryOptimizationMode : String; // @unbound
 procedure BeginFPUOnlySection; // @unbound
 procedure EndFPUOnlySection; // @unbound
-procedure SetVector(var v : TAffineDblVector; const vSrc : TAffineVector); overload; // @unbound
-procedure SetVector(var v : TAffineDblVector; const vSrc : TVector); overload; // @unbound
-function PointMake(const v : TVector) : TVector; overload; // @unbound
-procedure RstVector(var v : TAffineVector); overload; // @unbound
-procedure VectorAdd(const v1, v2: TVector; var vr : TVector); overload; // @unbound
-function VectorAdd(const v : TVector; const f : Single) : TVector; overload; // @unbound
-procedure AddVector(var v : TVector; const f : Single); overload; // @unbound
+procedure SetVector(var v : TAffineDblVector; const vSrc : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetVector(var v : TAffineDblVector; const vSrc : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function PointMake(const v : TVector) : TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure RstVector(var v : TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+procedure VectorAdd(const v1, v2: TVector; var vr : TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function VectorAdd(const v : TVector; const f : Single) : TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure AddVector(var v : TVector; const f : Single); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure TexPointArrayAdd(const src : PTexPointArray; const delta : TTexPoint; const nb : Integer; dest : PTexPointArray); // @unbound
 procedure TexPointArrayScaleAndAdd(const src : PTexPointArray; const delta : TTexPoint; const nb : Integer; const scale : TTexPoint; dest : PTexPointArray); // @unbound
-procedure VectorSubtract(const v1, v2 : TVector; var result : TAffineVector); overload; // @unbound
-function VectorSubtract(const v1 : TVector; delta : Single) : TVector; overload; // @unbound
-function TexPointCombine(const t1, t2 : TTexPoint; f1, f2 : Single) : TTexPoint; // @unbound
-function VectorCombine3(const V1, V2, V3: TAffineVector; const F1, F2, F3: Single): TAffineVector; overload; // @unbound
-procedure VectorCombine3(const V1, V2, V3: TAffineVector; const F1, F2, F3: Single; var vr : TAffineVector); overload; // @unbound
-function VectorCombine(const V1 : TVector; const V2: TAffineVector; const F1, F2: Single): TVector; overload; // @unbound
-procedure VectorCombine(const V1 : TVector; const V2: TAffineVector; const F1, F2: Single; var vr : TVector); overload; // @unbound
-function VectorCombine3(const V1, V2, V3 : TVector; const F1, F2, F3 : Single) : TVector; overload; // @unbound
-procedure VectorCombine3(const V1, V2, V3: TVector; const F1, F2, F3: Single; var vr : TVector); overload; // @unbound
+procedure VectorSubtract(const v1, v2 : TVector; var result : TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function VectorSubtract(const v1 : TVector; delta : Single) : TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function TexPointCombine(const t1, t2 : TTexPoint; f1, f2 : Single) : TTexPoint; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorCombine3(const V1, V2, V3: TAffineVector; const F1, F2, F3: Single): TAffineVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure VectorCombine3(const V1, V2, V3: TAffineVector; const F1, F2, F3: Single; var vr : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorCombine(const V1 : TVector; const V2: TAffineVector; const F1, F2: Single): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure VectorCombine(const V1 : TVector; const V2: TAffineVector; const F1, F2: Single; var vr : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorCombine3(const V1, V2, V3 : TVector; const F1, F2, F3 : Single) : TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure VectorCombine3(const V1, V2, V3: TVector; const F1, F2, F3: Single; var vr : TVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 function DistanceBetweenAngles(angle1, angle2 : Single) : Single; // @unbound
-function TexPointLerp(const t1, t2 : TTexPoint; t : Single) : TTexPoint; // @unbound
+function TexPointLerp(const t1, t2 : TTexPoint; t : Single) : TTexPoint; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function VectorLength(const V : array of Single) : Single; overload; // @unbound
 function VectorNorm(var V: array of Single): Single; overload; // @unbound
 procedure NegateVector(var V : array of Single); overload; // @unbound
-procedure VectorScale(const v : TVector; factor : Single; var vr : TAffineVector); overload; // @unbound
-procedure DivideVector(var v : TVector; const divider : TVector); // @unbound
-function VectorIsNull(const v: TAffineVector): Boolean; overload; // @unbound
-function VectorSpacing(const v1, v2 : TTexPoint): Single; overload; // @unbound
-function VectorSpacing(const v1, v2 : TVector) : Single; overload; // @unbound
-procedure AbsVector(var v : TVector); overload; // @unbound
-procedure AbsVector(var v : TAffineVector); overload; // @unbound
-procedure SetMatrix(var dest : TMatrix; const src : TAffineMatrix); overload; // @unbound
-procedure SetMatrixRow(var dest : TMatrix; rowNb : Integer; const aRow : TVector); // @unbound
+procedure VectorScale(const v : TVector; factor : Single; var vr : TAffineVector); overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+procedure DivideVector(var v : TVector; const divider : TVector); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorIsNull(const v: TAffineVector): Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorSpacing(const v1, v2 : TTexPoint): Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function VectorSpacing(const v1, v2 : TVector) : Single; overload; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+procedure AbsVector(var v : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure AbsVector(var v : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetMatrix(var dest : TMatrix; const src : TAffineMatrix); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure SetMatrixRow(var dest : TMatrix; rowNb : Integer; const aRow : TVector); {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function CreateTranslationMatrix(const V: TVector): TMatrix; overload; // @unbound
 function CreateRotationMatrixX(const angle : Single) : TMatrix; overload; // @unbound
 function CreateRotationMatrixY(const angle : Single) : TMatrix; overload; // @unbound
 function CreateRotationMatrixZ(const angle : Single) : TMatrix; overload; // @unbound
 function CreateAffineRotationMatrix(const anAxis: TAffineVector; angle: Single): TAffineMatrix; // @unbound
 function MatrixMultiply(const M1, M2 : TAffineMatrix) : TAffineMatrix; overload; // @unbound
-function VectorTransform(const V: TVector; const M: TAffineMatrix): TVector; overload; // @unbound
+function VectorTransform(const V: TVector; const M: TAffineMatrix): TVector; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure AdjointMatrix(var M : TAffineMatrix); overload; // @unbound
 procedure ScaleMatrix(var M : TAffineMatrix; const factor : Single); overload; // @unbound
-procedure TranslateMatrix(var M : TMatrix; const v : TAffineVector); overload; // @unbound
+procedure TranslateMatrix(var M : TMatrix; const v : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure TransposeMatrix(var M: TAffineMatrix); overload; // @unbound
 procedure InvertMatrix(var M : TAffineMatrix); overload; // @unbound
 function PlaneMake(const p1, p2, p3 : TAffineVector) : THmgPlane; overload; // @addr $4A5784 @identity PlaneMake3Points @ida "void __userpurge $name(const TAffineVector *p1@<eax>, const TAffineVector *p2@<edx>, const TAffineVector *p3@<ecx>, TVector *Result@<^0>);"
 function PlaneMake(const p1, p2, p3 : TVector) : THmgPlane; overload; // @unbound
-function QuaternionConjugate(const Q : TQuaternion) : TQuaternion; // @unbound
+function QuaternionConjugate(const Q : TQuaternion) : TQuaternion; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function QuaternionFromPoints(const V1, V2: TAffineVector): TQuaternion; // @unbound
 function QuaternionFromMatrix(const mat : TMatrix) : TQuaternion; // @unbound
 function QuaternionToAffineMatrix(quat : TQuaternion) : TAffineMatrix; // @unbound
 function QuaternionFromRollPitchYaw(const r, p, y : Single) : TQuaternion; // @unbound
 procedure QuaternionToPoints(const Q: TQuaternion; var ArcFrom, ArcTo: TAffineVector); // @unbound
-function ISqrt(i : Integer) : Integer; // @unbound
+function ISqrt(i : Integer) : Integer; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 procedure RandomPointOnSphere(var p : TAffineVector); // @unbound
-function Ceil64(v : Extended) : Int64; // @unbound
-function Floor64(v : Extended) : Int64; // @unbound
-function IsInRange(const x, a, b : Double) : Boolean; overload; // @unbound
-function IsInCube(const p, d : TAffineVector) : Boolean; overload; // @unbound
-function IsInCube(const p, d : TVector) : Boolean; overload; // @unbound
+function Ceil64(v : Extended) : Int64; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function Floor64(v : Extended) : Int64; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function IsInRange(const x, a, b : Double) : Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function IsInCube(const p, d : TAffineVector) : Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function IsInCube(const p, d : TVector) : Boolean; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function MinFloat(values : PSingleArray; nbItems : Integer) : Single; overload; // @unbound
 function MinFloat(values : PDoubleArray; nbItems : Integer) : Double; overload; // @unbound
 function MinFloat(values : PExtendedArray; nbItems : Integer) : Extended; overload; // @unbound
@@ -653,11 +655,11 @@ function MinFloat(const v : array of Single) : Single; overload; // @unbound
 {$IFNDEF WIN64}
 function MinFloat(const v1, v2 : Double) : Double; overload; // @unbound
 {$ENDIF}
-function MinFloat(const v1, v2, v3 : Single) : Single; overload; // @unbound
+function MinFloat(const v1, v2, v3 : Single) : Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 {$IFNDEF WIN64}
 function MinFloat(const v1, v2, v3 : Double) : Double; overload; // @unbound
 {$ENDIF}
-function MinFloat(const v1, v2, v3 : Extended) : Extended; overload; // @unbound
+function MinFloat(const v1, v2, v3 : Extended) : Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function MaxFloat(values : PSingleArray; nbItems : Integer) : Single; overload; // @unbound
 function MaxFloat(values : PDoubleArray; nbItems : Integer) : Double; overload; // @unbound
 function MaxFloat(values : PExtendedArray; nbItems : Integer) : Extended; overload; // @unbound
@@ -665,33 +667,33 @@ function MaxFloat(const v : array of Single) : Single; overload; // @unbound
 {$IFNDEF WIN64}
 function MaxFloat(const v1, v2, v3 : Double) : Double; overload; // @unbound
 {$ENDIF}
-function MaxFloat(const v1, v2, v3 : Extended) : Extended; overload; // @unbound
-function MinInteger(const v1, v2 : Cardinal) : Cardinal; overload; // @unbound
-function MaxInteger(const v1, v2 : Cardinal) : Cardinal; overload; // @unbound
+function MaxFloat(const v1, v2, v3 : Extended) : Extended; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MinInteger(const v1, v2 : Cardinal) : Cardinal; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MaxInteger(const v1, v2 : Cardinal) : Cardinal; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function PolygonArea(const p : PAffineVectorArray; nSides : Integer) : Single; // @unbound
-function TriangleSignedArea(const p1, p2, p3 : TAffineVector) : Single; // @unbound
+function TriangleSignedArea(const p1, p2, p3 : TAffineVector) : Single; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 function PolygonSignedArea(const p : PAffineVectorArray; nSides : Integer) : Single; // @unbound
 procedure ScaleFloatArray(values : PSingleArray; nb : Integer; var factor : Single); overload; // @unbound
 procedure ScaleFloatArray(var values : TSingleArray; factor : Single); overload; // @unbound
 procedure OffsetFloatArray(values : PSingleArray; nb : Integer; var delta : Single); overload; // @unbound
 procedure OffsetFloatArray(var values : array of Single; delta : Single); overload; // @unbound
 procedure OffsetFloatArray(valuesDest, valuesDelta : PSingleArray; nb : Integer); overload; // @unbound
-function MinXYZComponent(const v : TVector) : Single; overload; // @unbound
-function MinXYZComponent(const v : TAffineVector) : Single; overload; // @unbound
-function MaxAbsXYZComponent(v : TVector) : Single; // @unbound
-function MinAbsXYZComponent(v : TVector) : Single; // @unbound
-procedure MaxVector(var v : TAffineVector; const v1 : TAffineVector); overload; // @unbound
-procedure MinVector(var v : TVector; const v1 : TVector); overload; // @unbound
-procedure MinVector(var v : TAffineVector; const v1 : TAffineVector); overload; // @unbound
+function MinXYZComponent(const v : TVector) : Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MinXYZComponent(const v : TAffineVector) : Single; overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MaxAbsXYZComponent(v : TVector) : Single; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function MinAbsXYZComponent(v : TVector) : Single; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MaxVector(var v : TAffineVector; const v1 : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MinVector(var v : TVector; const v1 : TVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+procedure MinVector(var v : TAffineVector; const v1 : TAffineVector); overload; {$IFDEF FPC}inline;{$ENDIF} // @unbound
 procedure SortArrayAscending(var a : array of Extended); // @unbound
 function MakeAffineDblVector(var V: array of Double): TAffineDblVector; // @unbound
 function MakeDblVector(var v : array of Double) : THomogeneousDblVector; // @unbound
 function ConvertRotation(const Angles: TAffineVector): TVector; // @unbound
 function QuaternionSlerp(const QStart, QEnd: TQuaternion; Spin: Integer; t: Single): TQuaternion; overload; // @unbound
-function VectorDblToFlt(const V: THomogeneousDblVector): THomogeneousVector; // @unbound
-function VectorAffineDblToFlt(const V: TAffineDblVector): TAffineVector; // @unbound
-function VectorAffineFltToDbl(const V: TAffineVector): TAffineDblVector; // @unbound
-function VectorFltToDbl(const V: TVector): THomogeneousDblVector; // @unbound
+function VectorDblToFlt(const V: THomogeneousDblVector): THomogeneousVector; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorAffineDblToFlt(const V: TAffineDblVector): TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+function VectorAffineFltToDbl(const V: TAffineVector): TAffineDblVector; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
+function VectorFltToDbl(const V: TVector): THomogeneousDblVector; {$IFDEF FPC}{$IFDEF CPUX86_64}inline;{$ENDIF}{$ENDIF} // @unbound
 function Turn(const Matrix: TMatrix; Angle: Single): TMatrix; overload; // @unbound
 function Turn(const Matrix: TMatrix; const MasterUp: TAffineVector; Angle: Single): TMatrix; overload; // @unbound
 function Pitch(const Matrix: TMatrix; Angle: Single): TMatrix; overload; // @unbound
@@ -944,7 +946,11 @@ begin
     v[0]:=x;
     v[1]:=y;
     v[2]:=z;
+{$IFDEF CPUX86_64}
+    v[3]:=1.0;
+{$ELSE}
     v[3]:=cOne;
+{$ENDIF}
 end;
 { @end $4A22B4 }
 
@@ -954,7 +960,11 @@ begin
     v[0]:=av[0];
     v[1]:=av[1];
     v[2]:=av[2];
+{$IFDEF CPUX86_64}
+    v[3]:=1.0;
+{$ELSE}
     v[3]:=cOne;
+{$ENDIF}
 end;
 { @end $4A22D8 }
 
@@ -963,7 +973,11 @@ begin
 	v[0]:=av[0];
 	v[1]:=av[1];
 	v[2]:=av[2];
+{$IFDEF CPUX86_64}
+	v[3]:=1.0;
+{$ELSE}
 	v[3]:=cOne;
+{$ENDIF}
 end;
 
 { @routine $4A22F4 MakeVector }
@@ -980,7 +994,11 @@ begin
 	v[0]:=x;
 	v[1]:=y;
 	v[2]:=z;
+{$IFDEF CPUX86_64}
+	v[3]:=0.0;
+{$ELSE}
 	v[3]:=cZero;
+{$ENDIF}
 end;
 
 { @routine $4A230C MakeDirectionFromVector }
@@ -989,7 +1007,11 @@ begin
     v[0]:=av[0];
     v[1]:=av[1];
     v[2]:=av[2];
+{$IFDEF CPUX86_64}
+    v[3]:=0.0;
+{$ELSE}
     v[3]:=cZero;
+{$ENDIF}
 end;
 { @end $4A230C }
 
@@ -998,7 +1020,11 @@ begin
 	v[0]:=av[0];
 	v[1]:=av[1];
 	v[2]:=av[2];
+{$IFDEF CPUX86_64}
+	v[3]:=0.0;
+{$ELSE}
 	v[3]:=cZero;
+{$ENDIF}
 end;
 
 procedure RstVector(var v : TAffineVector);
@@ -1321,10 +1347,19 @@ procedure TexPointArrayAdd(const src : PTexPointArray; const delta : TTexPoint; 
 {$IFDEF CPUX86_64}
 var
   I: Integer;
+  PS, PD: PTexPoint;
+  DS, DT: Single;
 begin
+  if nb <= 0 then Exit;
+  PS := @src^[0];
+  PD := @dest^[0];
+  DS := delta.S;
+  DT := delta.T;
   for I := 0 to nb - 1 do begin
-    dest^[I].S := src^[I].S + delta.S;
-    dest^[I].T := src^[I].T + delta.T;
+    PD^.S := PS^.S + DS;
+    PD^.T := PS^.T + DT;
+    Inc(PS);
+    Inc(PD);
   end;
 end;
 {$ELSE}
@@ -1379,10 +1414,21 @@ procedure TexPointArrayScaleAndAdd(const src : PTexPointArray; const delta : TTe
 {$IFDEF CPUX86_64}
 var
   I: Integer;
+  PS, PD: PTexPoint;
+  DS, DT, SS, ST: Single;
 begin
+  if nb <= 0 then Exit;
+  PS := @src^[0];
+  PD := @dest^[0];
+  DS := delta.S;
+  DT := delta.T;
+  SS := scale.S;
+  ST := scale.T;
   for I := 0 to nb - 1 do begin
-    dest^[I].S := src^[I].S * scale.S + delta.S;
-    dest^[I].T := src^[I].T * scale.T + delta.T;
+    PD^.S := PS^.S * SS + DS;
+    PD^.T := PS^.T * ST + DT;
+    Inc(PS);
+    Inc(PD);
   end;
 end;
 {$ELSE}
@@ -1445,11 +1491,21 @@ procedure VectorArrayAdd(const src: PAffineVectorArray; const delta: TAffineVect
 {$IFDEF CPUX86_64}
 var
   I: Integer;
+  PS, PD: PAffineVector;
+  DX, DY, DZ: Single;
 begin
+  if nb <= 0 then Exit;
+  PS := @src^[0];
+  PD := @dest^[0];
+  DX := delta[0];
+  DY := delta[1];
+  DZ := delta[2];
   for I := 0 to nb - 1 do begin
-    dest^[I][0] := src^[I][0] + delta[0];
-    dest^[I][1] := src^[I][1] + delta[1];
-    dest^[I][2] := src^[I][2] + delta[2];
+    PD^[0] := PS^[0] + DX;
+    PD^[1] := PS^[1] + DY;
+    PD^[2] := PS^[2] + DZ;
+    Inc(PS);
+    Inc(PD);
   end;
 end;
 {$ELSE}
@@ -2346,38 +2402,92 @@ end;
 
 { @routine $4A2ACC CrossProductTo4 }
 procedure VectorCrossProduct(const v1, v2: TVector; var vr: TVector); // @identity CrossProductTo4
+{$IFDEF CPUX86_64}
+var
+  rx, ry, rz: Single;
+begin
+   rx:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
+   ry:=v1[Z]*v2[X]-v1[X]*v2[Z];
+   rz:=v1[X]*v2[Y]-v1[Y]*v2[X];
+   vr[X]:=rx;
+   vr[Y]:=ry;
+   vr[Z]:=rz;
+   vr[W]:=0;
+end;
+{$ELSE}
 begin
    vr[X]:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
    vr[Y]:=v1[Z]*v2[X]-v1[X]*v2[Z];
    vr[Z]:=v1[X]*v2[Y]-v1[Y]*v2[X];
    vr[W]:=0;
 end;
+{$ENDIF}
 { @end $4A2ACC }
 
 procedure VectorCrossProduct(const v1, v2 : TAffineVector; var vr : TVector);
+{$IFDEF CPUX86_64}
+var
+  rx, ry, rz: Single;
+begin
+   rx:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
+   ry:=v1[Z]*v2[X]-v1[X]*v2[Z];
+   rz:=v1[X]*v2[Y]-v1[Y]*v2[X];
+   vr[X]:=rx;
+   vr[Y]:=ry;
+   vr[Z]:=rz;
+   vr[W]:=0;
+end;
+{$ELSE}
 begin
    vr[X]:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
    vr[Y]:=v1[Z]*v2[X]-v1[X]*v2[Z];
    vr[Z]:=v1[X]*v2[Y]-v1[Y]*v2[X];
    vr[W]:=0;
 end;
+{$ENDIF}
 
 { @routine $4A2B04 CrossProduct4To3 }
 procedure VectorCrossProduct(const v1, v2: TVector; var vr: TAffineVector); // @identity CrossProduct4To3
+{$IFDEF CPUX86_64}
+var
+  rx, ry, rz: Single;
+begin
+   rx:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
+   ry:=v1[Z]*v2[X]-v1[X]*v2[Z];
+   rz:=v1[X]*v2[Y]-v1[Y]*v2[X];
+   vr[X]:=rx;
+   vr[Y]:=ry;
+   vr[Z]:=rz;
+end;
+{$ELSE}
 begin
    vr[X]:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
    vr[Y]:=v1[Z]*v2[X]-v1[X]*v2[Z];
    vr[Z]:=v1[X]*v2[Y]-v1[Y]*v2[X];
 end;
+{$ENDIF}
 { @end $4A2B04 }
 
 { @routine $4A2B38 CrossProductTo3 }
 procedure VectorCrossProduct(const v1, v2: TAffineVector; var vr: TAffineVector); // @identity CrossProductTo3
+{$IFDEF CPUX86_64}
+var
+  rx, ry, rz: Single;
+begin
+   rx:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
+   ry:=v1[Z]*v2[X]-v1[X]*v2[Z];
+   rz:=v1[X]*v2[Y]-v1[Y]*v2[X];
+   vr[X]:=rx;
+   vr[Y]:=ry;
+   vr[Z]:=rz;
+end;
+{$ELSE}
 begin
    vr[X]:=v1[Y]*v2[Z]-v1[Z]*v2[Y];
    vr[Y]:=v1[Z]*v2[X]-v1[X]*v2[Z];
    vr[Z]:=v1[X]*v2[Y]-v1[Y]*v2[X];
 end;
+{$ENDIF}
 { @end $4A2B38 }
 
 { @routine $4A2B6C Lerp }
@@ -2467,11 +2577,17 @@ end;
 
 { @routine $4A2D38 VectorLerpTo3 }
 procedure VectorLerp(const A, B: TAffineVector; T: Single; var Dest: TAffineVector); // @identity VectorLerpTo3
+{$IFDEF CPUX86_64}
+begin
+  Dest[0] := A[0] + (B[0] - A[0]) * T;
+  Dest[1] := A[1] + (B[1] - A[1]) * T;
+  Dest[2] := A[2] + (B[2] - A[2]) * T;
+end;
+{$ELSE}
 var
   Factor: PSingle;
 begin
   Factor := @T;
-{$IFNDEF CPUX86_64}
   if vSIMD = 1 then begin
     asm
       movd mm7, [ebx]
@@ -2491,17 +2607,25 @@ begin
       femms
     end;
   end else
-{$ENDIF}
   begin
     Dest[0] := A[0] + (B[0] - A[0]) * Factor^;
     Dest[1] := A[1] + (B[1] - A[1]) * Factor^;
     Dest[2] := A[2] + (B[2] - A[2]) * Factor^;
   end;
 end;
+{$ENDIF}
 { @end $4A2D38 }
 
 { @routine $4A2DB0 VectorLerp4 }
 function VectorLerp(const A, B: TVector; T: Single): TVector; // @identity VectorLerp4
+{$IFDEF CPUX86_64}
+begin
+  Result[0] := A[0] + (B[0] - A[0]) * T;
+  Result[1] := A[1] + (B[1] - A[1]) * T;
+  Result[2] := A[2] + (B[2] - A[2]) * T;
+  Result[3] := A[3] + (B[3] - A[3]) * T;
+end;
+{$ELSE}
 var
   Factor: PSingle;
 begin
@@ -2511,15 +2635,23 @@ begin
   Result[2] := A[2] + (B[2] - A[2]) * Factor^;
   Result[3] := A[3] + (B[3] - A[3]) * Factor^;
 end;
+{$ENDIF}
 { @end $4A2DB0 }
 
 { @routine $4A2DF4 VectorLerpTo4 }
 procedure VectorLerp(const A, B: TVector; T: Single; var Dest: TVector); // @identity VectorLerpTo4
+{$IFDEF CPUX86_64}
+begin
+  Dest[0] := A[0] + (B[0] - A[0]) * T;
+  Dest[1] := A[1] + (B[1] - A[1]) * T;
+  Dest[2] := A[2] + (B[2] - A[2]) * T;
+  Dest[3] := A[3] + (B[3] - A[3]) * T;
+end;
+{$ELSE}
 var
   Factor: PSingle;
 begin
   Factor := @T;
-{$IFNDEF CPUX86_64}
   if vSIMD = 1 then begin
     asm
       movd mm7, [ebx]
@@ -2539,7 +2671,6 @@ begin
       femms
     end;
   end else
-{$ENDIF}
   begin
     Dest[0] := A[0] + (B[0] - A[0]) * Factor^;
     Dest[1] := A[1] + (B[1] - A[1]) * Factor^;
@@ -2547,6 +2678,7 @@ begin
     Dest[3] := A[3] + (B[3] - A[3]) * Factor^;
   end;
 end;
+{$ENDIF}
 { @end $4A2DF4 }
 
 { @routine $4A2E78 VectorAngleLerp }
@@ -2581,12 +2713,20 @@ procedure VectorArrayLerp_3DNow(const src1, src2: PVectorArray; t: Single; n: In
 {$IFDEF CPUX86_64}
 var
   I: Integer;
+  P1, P2, PD: PVector;
 begin
+  if n <= 0 then Exit;
+  P1 := @src1^[0];
+  P2 := @src2^[0];
+  PD := @dest^[0];
   for I := 0 to n - 1 do begin
-    dest^[I][0] := src1^[I][0] + (src2^[I][0] - src1^[I][0]) * t;
-    dest^[I][1] := src1^[I][1] + (src2^[I][1] - src1^[I][1]) * t;
-    dest^[I][2] := src1^[I][2] + (src2^[I][2] - src1^[I][2]) * t;
-    dest^[I][3] := src1^[I][3] + (src2^[I][3] - src1^[I][3]) * t;
+    PD^[0] := P1^[0] + (P2^[0] - P1^[0]) * t;
+    PD^[1] := P1^[1] + (P2^[1] - P1^[1]) * t;
+    PD^[2] := P1^[2] + (P2^[2] - P1^[2]) * t;
+    PD^[3] := P1^[3] + (P2^[3] - P1^[3]) * t;
+    Inc(P1);
+    Inc(P2);
+    Inc(PD);
   end;
 end;
 {$ELSE}
@@ -2646,6 +2786,24 @@ end;
 procedure VectorArrayLerp(const src1, src2: PVectorArray; t: Single; n: Integer; dest: PVectorArray);
 var
    i : Integer;
+{$IFDEF CPUX86_64}
+   P1, P2, PD: PVector;
+begin
+   if n <= 0 then Exit;
+   P1 := @src1^[0];
+   P2 := @src2^[0];
+   PD := @dest^[0];
+   for i:=0 to n-1 do begin
+      PD^[0]:=P1^[0]+(P2^[0]-P1^[0])*t;
+      PD^[1]:=P1^[1]+(P2^[1]-P1^[1])*t;
+      PD^[2]:=P1^[2]+(P2^[2]-P1^[2])*t;
+      PD^[3]:=P1^[3]+(P2^[3]-P1^[3])*t;
+      Inc(P1);
+      Inc(P2);
+      Inc(PD);
+   end;
+end;
+{$ELSE}
 begin
 
    if vSIMD=1 then
@@ -2659,6 +2817,7 @@ begin
       end;
    end;
 end;
+{$ENDIF}
 { @end $4A2FDC }
 
 { @routine $4A3084 VectorArrayLerp3_3DNow }
@@ -2666,11 +2825,19 @@ procedure VectorArrayLerp_3DNow(const src1, src2: PAffineVectorArray; t: Single;
 {$IFDEF CPUX86_64}
 var
   I: Integer;
+  P1, P2, PD: PAffineVector;
 begin
+  if n <= 0 then Exit;
+  P1 := @src1^[0];
+  P2 := @src2^[0];
+  PD := @dest^[0];
   for I := 0 to n - 1 do begin
-    dest^[I][0] := src1^[I][0] + (src2^[I][0] - src1^[I][0]) * t;
-    dest^[I][1] := src1^[I][1] + (src2^[I][1] - src1^[I][1]) * t;
-    dest^[I][2] := src1^[I][2] + (src2^[I][2] - src1^[I][2]) * t;
+    PD^[0] := P1^[0] + (P2^[0] - P1^[0]) * t;
+    PD^[1] := P1^[1] + (P2^[1] - P1^[1]) * t;
+    PD^[2] := P1^[2] + (P2^[2] - P1^[2]) * t;
+    Inc(P1);
+    Inc(P2);
+    Inc(PD);
   end;
 end;
 {$ELSE}
@@ -2730,6 +2897,23 @@ end;
 procedure VectorArrayLerp(const src1, src2: PAffineVectorArray; t: Single; n: Integer; dest: PAffineVectorArray); // @identity VectorArrayLerp3
 var
    i : Integer;
+{$IFDEF CPUX86_64}
+   P1, P2, PD: PAffineVector;
+begin
+   if n <= 0 then Exit;
+   P1 := @src1^[0];
+   P2 := @src2^[0];
+   PD := @dest^[0];
+   for i:=0 to n-1 do begin
+      PD^[0]:=P1^[0]+(P2^[0]-P1^[0])*t;
+      PD^[1]:=P1^[1]+(P2^[1]-P1^[1])*t;
+      PD^[2]:=P1^[2]+(P2^[2]-P1^[2])*t;
+      Inc(P1);
+      Inc(P2);
+      Inc(PD);
+   end;
+end;
+{$ELSE}
 begin
 
    if vSIMD=1 then
@@ -2742,6 +2926,7 @@ begin
       end;
    end;
 end;
+{$ENDIF}
 { @end $4A3140 }
 
 function VectorLength(const V : array of Single) : Single;
@@ -2983,7 +3168,7 @@ procedure NormalizeVector(var V: TVector3f);
 var
   InvLen: Single;
 begin
-  InvLen := RSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+  InvLen := 1.0 / System.Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
   V[0] := V[0] * InvLen;
   V[1] := V[1] * InvLen;
   V[2] := V[2] * InvLen;
@@ -3047,7 +3232,7 @@ function VectorNormalize(const V: TVector3f): TVector3f;
 var
   InvLen: Single;
 begin
-  InvLen := RSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+  InvLen := 1.0 / System.Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
   Result[0] := V[0] * InvLen;
   Result[1] := V[1] * InvLen;
   Result[2] := V[2] * InvLen;
@@ -3110,13 +3295,20 @@ procedure NormalizeVectorArray(list: PAffineVectorArray; n: Integer);
 {$IFDEF CPUX86_64}
 var
   I: Integer;
-  InvLen: Single;
+  P: PAffineVector;
+  VX, VY, VZ, InvLen: Single;
 begin
+  if n <= 0 then Exit;
+  P := @list^[0];
   for I := 0 to n - 1 do begin
-    InvLen := RSqrt(list^[I][0] * list^[I][0] + list^[I][1] * list^[I][1] + list^[I][2] * list^[I][2]);
-    list^[I][0] := list^[I][0] * InvLen;
-    list^[I][1] := list^[I][1] * InvLen;
-    list^[I][2] := list^[I][2] * InvLen;
+    VX := P^[0];
+    VY := P^[1];
+    VZ := P^[2];
+    InvLen := 1.0 / System.Sqrt(VX * VX + VY * VY + VZ * VZ);
+    P^[0] := VX * InvLen;
+    P^[1] := VY * InvLen;
+    P^[2] := VZ * InvLen;
+    Inc(P);
   end;
 end;
 {$ELSE}
@@ -3188,7 +3380,7 @@ procedure NormalizeVector(var V: TVector4f); // @identity NormalizeVector4
 var
   InvLen: Single;
 begin
-  InvLen := RSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+  InvLen := 1.0 / System.Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
   V[0] := V[0] * InvLen;
   V[1] := V[1] * InvLen;
   V[2] := V[2] * InvLen;
@@ -3257,7 +3449,7 @@ function VectorNormalize(const V: TVector4f): TVector4f; // @identity NormalizeV
 var
   InvLen: Single;
 begin
-  InvLen := RSqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+  InvLen := 1.0 / System.Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
   Result[0] := V[0] * InvLen;
   Result[1] := V[1] * InvLen;
   Result[2] := V[2] * InvLen;
@@ -3323,10 +3515,14 @@ end;
 { @routine $4A3528 VectorAngleCosine }
 function VectorAngleCosine(const A, B: TVector3f): Single;
 {$IFDEF CPUX86_64}
+var
+  AX, AY, AZ, BX, BY, BZ: Double;
 begin
-  Result := (A[0] * B[0] + A[1] * B[1] + A[2] * B[2]) /
-    System.Sqrt((A[0] * A[0] + A[1] * A[1] + A[2] * A[2]) *
-                (B[0] * B[0] + B[1] * B[1] + B[2] * B[2]));
+  AX := A[0]; AY := A[1]; AZ := A[2];
+  BX := B[0]; BY := B[1]; BZ := B[2];
+  Result := (AX * BX + AY * BY + AZ * BZ) /
+    System.Sqrt((AX * AX + AY * AY + AZ * AZ) *
+                (BX * BX + BY * BY + BZ * BZ));
 end;
 {$ELSE}
 asm
@@ -4477,9 +4673,25 @@ begin
 end;
 
 function MatrixMultiply(const M1, M2 : TAffineMatrix) : TAffineMatrix;
+{$IFDEF CPUX86_64}
+var
+  a0, a1, a2: Single;
 begin
-
-{$IFNDEF CPUX86_64}
+  a0 := M1[X, X]; a1 := M1[X, Y]; a2 := M1[X, Z];
+  Result[X, X] := a0*M2[X, X] + a1*M2[Y, X] + a2*M2[Z, X];
+  Result[X, Y] := a0*M2[X, Y] + a1*M2[Y, Y] + a2*M2[Z, Y];
+  Result[X, Z] := a0*M2[X, Z] + a1*M2[Y, Z] + a2*M2[Z, Z];
+  a0 := M1[Y, X]; a1 := M1[Y, Y]; a2 := M1[Y, Z];
+  Result[Y, X] := a0*M2[X, X] + a1*M2[Y, X] + a2*M2[Z, X];
+  Result[Y, Y] := a0*M2[X, Y] + a1*M2[Y, Y] + a2*M2[Z, Y];
+  Result[Y, Z] := a0*M2[X, Z] + a1*M2[Y, Z] + a2*M2[Z, Z];
+  a0 := M1[Z, X]; a1 := M1[Z, Y]; a2 := M1[Z, Z];
+  Result[Z, X] := a0*M2[X, X] + a1*M2[Y, X] + a2*M2[Z, X];
+  Result[Z, Y] := a0*M2[X, Y] + a1*M2[Y, Y] + a2*M2[Z, Y];
+  Result[Z, Z] := a0*M2[X, Z] + a1*M2[Y, Z] + a2*M2[Z, Z];
+end;
+{$ELSE}
+begin
    if vSIMD=1 then begin
       asm
          db $0F,$0E               /// femms
@@ -4548,7 +4760,6 @@ begin
          db $0F,$0E               /// femms
       end;
    end else
-{$ENDIF}
   begin
       Result[X, X]:= M1[X, X]*M2[X, X]+M1[X, Y]*M2[Y, X]+M1[X, Z]*M2[Z, X];
       Result[X, Y]:= M1[X, X]*M2[X, Y]+M1[X, Y]*M2[Y, Y]+M1[X, Z]*M2[Z, Y];
@@ -4561,12 +4772,37 @@ begin
       Result[Z, Z]:= M1[Z, X]*M2[X, Z]+M1[Z, Y]*M2[Y, Z]+M1[Z, Z]*M2[Z, Z];
    end;
 end;
+{$ENDIF}
 
 { @routine $4A405C MatrixMultiplyFull }
 function MatrixMultiply(const A, B: TMatrix): TMatrix; // @identity MatrixMultiplyFull
+{$IFDEF CPUX86_64}
+var
+  a0, a1, a2, a3: Single;
 begin
-
-{$IFNDEF CPUX86_64}
+  a0 := A[X, X]; a1 := A[X, Y]; a2 := A[X, Z]; a3 := A[X, W];
+  Result[X, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[X, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[X, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[X, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[Y, X]; a1 := A[Y, Y]; a2 := A[Y, Z]; a3 := A[Y, W];
+  Result[Y, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[Y, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[Y, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[Y, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[Z, X]; a1 := A[Z, Y]; a2 := A[Z, Z]; a3 := A[Z, W];
+  Result[Z, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[Z, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[Z, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[Z, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[W, X]; a1 := A[W, Y]; a2 := A[W, Z]; a3 := A[W, W];
+  Result[W, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[W, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[W, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[W, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+end;
+{$ELSE}
+begin
    if vSIMD=1 then begin
       asm
          xchg eax, ecx
@@ -4688,7 +4924,6 @@ begin
          femms
       end;
    end else
-{$ENDIF}
   begin
       Result[X,X]:=A[X,X]*B[X,X]+A[X,Y]*B[Y,X]+A[X,Z]*B[Z,X]+A[X,W]*B[W,X];
       Result[X,Y]:=A[X,X]*B[X,Y]+A[X,Y]*B[Y,Y]+A[X,Z]*B[Z,Y]+A[X,W]*B[W,Y];
@@ -4708,13 +4943,38 @@ begin
       Result[W,W]:=A[W,X]*B[X,W]+A[W,Y]*B[Y,W]+A[W,Z]*B[Z,W]+A[W,W]*B[W,W];
    end;
 end;
+{$ENDIF}
 { @end $4A405C }
 
 { @routine $4A4438 MatrixMultiply }
 procedure MatrixMultiply(const A, B: TMatrix4f; var Result: TMatrix4f);
+{$IFDEF CPUX86_64}
+var
+  a0, a1, a2, a3: Single;
 begin
-
-{$IFNDEF CPUX86_64}
+  a0 := A[X, X]; a1 := A[X, Y]; a2 := A[X, Z]; a3 := A[X, W];
+  Result[X, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[X, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[X, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[X, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[Y, X]; a1 := A[Y, Y]; a2 := A[Y, Z]; a3 := A[Y, W];
+  Result[Y, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[Y, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[Y, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[Y, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[Z, X]; a1 := A[Z, Y]; a2 := A[Z, Z]; a3 := A[Z, W];
+  Result[Z, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[Z, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[Z, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[Z, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+  a0 := A[W, X]; a1 := A[W, Y]; a2 := A[W, Z]; a3 := A[W, W];
+  Result[W, X] := a0*B[X, X] + a1*B[Y, X] + a2*B[Z, X] + a3*B[W, X];
+  Result[W, Y] := a0*B[X, Y] + a1*B[Y, Y] + a2*B[Z, Y] + a3*B[W, Y];
+  Result[W, Z] := a0*B[X, Z] + a1*B[Y, Z] + a2*B[Z, Z] + a3*B[W, Z];
+  Result[W, W] := a0*B[X, W] + a1*B[Y, W] + a2*B[Z, W] + a3*B[W, W];
+end;
+{$ELSE}
+begin
    if vSIMD=1 then begin
       asm
          xchg eax, ecx
@@ -4836,7 +5096,6 @@ begin
          femms
       end;
    end else
-{$ENDIF}
   begin
       Result[X,X]:=A[X,X]*B[X,X]+A[X,Y]*B[Y,X]+A[X,Z]*B[Z,X]+A[X,W]*B[W,X];
       Result[X,Y]:=A[X,X]*B[X,Y]+A[X,Y]*B[Y,Y]+A[X,Z]*B[Z,Y]+A[X,W]*B[W,Y];
@@ -4856,13 +5115,23 @@ begin
       Result[W,W]:=A[W,X]*B[X,W]+A[W,Y]*B[Y,W]+A[W,Z]*B[Z,W]+A[W,W]*B[W,W];
    end;
 end;
+{$ENDIF}
 { @end $4A4438 }
 
 { @routine $4A4814 VectorTransform4 }
 function VectorTransform(const V: TVector; const M: TMatrix): TVector; // @identity VectorTransform4
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz, vw: Single;
 begin
-
-{$IFNDEF CPUX86_64}
+  vx := V[X]; vy := V[Y]; vz := V[Z]; vw := V[W];
+  Result[X] := vx * M[X, X] + vy * M[Y, X] + vz * M[Z, X] + vw * M[W, X];
+  Result[Y] := vx * M[X, Y] + vy * M[Y, Y] + vz * M[Z, Y] + vw * M[W, Y];
+  Result[Z] := vx * M[X, Z] + vy * M[Y, Z] + vz * M[Z, Z] + vw * M[W, Z];
+  Result[W] := vx * M[X, W] + vy * M[Y, W] + vz * M[Z, W] + vw * M[W, W];
+end;
+{$ELSE}
+begin
    if vSIMD=1 then begin
       asm
         movq        mm0,[eax]
@@ -4897,7 +5166,6 @@ begin
         femms
       end
    end else
-{$ENDIF}
   begin
       Result[X]:=V[X] * M[X, X] + V[Y] * M[Y, X] + V[Z] * M[Z, X] + V[W] * M[W, X];
       Result[Y]:=V[X] * M[X, Y] + V[Y] * M[Y, Y] + V[Z] * M[Z, Y] + V[W] * M[W, Y];
@@ -4905,57 +5173,122 @@ begin
       Result[W]:=V[X] * M[X, W] + V[Y] * M[Y, W] + V[Z] * M[Z, W] + V[W] * M[W, W];
    end;
 end;
+{$ENDIF}
 { @end $4A4814 }
 
 function VectorTransform(const V: TVector; const M: TAffineMatrix): TVector;
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
+begin
+   vx := V[X]; vy := V[Y]; vz := V[Z];
+   Result[X]:=vx * M[X, X] + vy * M[Y, X] + vz * M[Z, X];
+   Result[Y]:=vx * M[X, Y] + vy * M[Y, Y] + vz * M[Z, Y];
+   Result[Z]:=vx * M[X, Z] + vy * M[Y, Z] + vz * M[Z, Z];
+   Result[W]:=V[W];
+end;
+{$ELSE}
 begin
    Result[X]:=V[X] * M[X, X] + V[Y] * M[Y, X] + V[Z] * M[Z, X];
    Result[Y]:=V[X] * M[X, Y] + V[Y] * M[Y, Y] + V[Z] * M[Z, Y];
    Result[Z]:=V[X] * M[X, Z] + V[Y] * M[Y, Z] + V[Z] * M[Z, Z];
    Result[W]:=V[W];
 end;
+{$ENDIF}
 
 { @routine $4A4910 VectorTransform }
 function VectorTransform(const V: TVector3f; const M: TMatrix4f): TVector3f;
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
+begin
+   vx := V[X]; vy := V[Y]; vz := V[Z];
+   Result[X]:=vx * M[X, X] + vy * M[Y, X] + vz * M[Z, X] + M[W, X];
+   Result[Y]:=vx * M[X, Y] + vy * M[Y, Y] + vz * M[Z, Y] + M[W, Y];
+   Result[Z]:=vx * M[X, Z] + vy * M[Y, Z] + vz * M[Z, Z] + M[W, Z];
+end;
+{$ELSE}
 begin
    Result[X]:=V[X] * M[X, X] + V[Y] * M[Y, X] + V[Z] * M[Z, X] + M[W, X];
    Result[Y]:=V[X] * M[X, Y] + V[Y] * M[Y, Y] + V[Z] * M[Z, Y] + M[W, Y];
    Result[Z]:=V[X] * M[X, Z] + V[Y] * M[Y, Z] + V[Z] * M[Z, Z] + M[W, Z];
 end;
+{$ENDIF}
 { @end $4A4910 }
 
 { @routine $4A4964 TransformPoint }
 procedure VectorTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); // @identity TransformPoint
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
+begin
+  vx := V[0]; vy := V[1]; vz := V[2];
+  Dest[0] := vx * M[0, 0] + vy * M[1, 0] + vz * M[2, 0] + M[3, 0];
+  Dest[1] := vx * M[0, 1] + vy * M[1, 1] + vz * M[2, 1] + M[3, 1];
+  Dest[2] := vx * M[0, 2] + vy * M[1, 2] + vz * M[2, 2] + M[3, 2];
+end;
+{$ELSE}
 begin
   Dest[0] := V[0] * M[0, 0] + V[1] * M[1, 0] + V[2] * M[2, 0] + M[3, 0];
   Dest[1] := V[0] * M[0, 1] + V[1] * M[1, 1] + V[2] * M[2, 1] + M[3, 1];
   Dest[2] := V[0] * M[0, 2] + V[1] * M[1, 2] + V[2] * M[2, 2] + M[3, 2];
 end;
+{$ENDIF}
 { @end $4A4964 }
 
 { @routine $4A49B8 TransformDirection3 }
 function NormTransform(const V: TAffineVector; const M: TMatrix): TAffineVector; // @identity TransformDirection3
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
+begin
+  vx := V[0]; vy := V[1]; vz := V[2];
+  Result[0] := vx * M[0, 0] + vy * M[1, 0] + vz * M[2, 0];
+  Result[1] := vx * M[0, 1] + vy * M[1, 1] + vz * M[2, 1];
+  Result[2] := vx * M[0, 2] + vy * M[1, 2] + vz * M[2, 2];
+end;
+{$ELSE}
 begin
   Result[0] := V[0] * M[0, 0] + V[1] * M[1, 0] + V[2] * M[2, 0];
   Result[1] := V[0] * M[0, 1] + V[1] * M[1, 1] + V[2] * M[2, 1];
   Result[2] := V[0] * M[0, 2] + V[1] * M[1, 2] + V[2] * M[2, 2];
 end;
+{$ENDIF}
 { @end $4A49B8 }
 
 { @routine $4A4A04 TransformNormal }
 procedure NormTransform(var Dest: TAffineVector; const V: TAffineVector; const M: TMatrix); // @identity TransformNormal
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
+begin
+  vx := V[0]; vy := V[1]; vz := V[2];
+  Dest[0] := vx * M[0, 0] + vy * M[1, 0] + vz * M[2, 0];
+  Dest[1] := vx * M[0, 1] + vy * M[1, 1] + vz * M[2, 1];
+  Dest[2] := vx * M[0, 2] + vy * M[1, 2] + vz * M[2, 2];
+end;
+{$ELSE}
 begin
   Dest[0] := V[0] * M[0, 0] + V[1] * M[1, 0] + V[2] * M[2, 0];
   Dest[1] := V[0] * M[0, 1] + V[1] * M[1, 1] + V[2] * M[2, 1];
   Dest[2] := V[0] * M[0, 2] + V[1] * M[1, 2] + V[2] * M[2, 2];
 end;
+{$ENDIF}
 { @end $4A4A04 }
 
 { @routine $4A4A50 TransformAffine }
 function VectorTransform(const V: TAffineVector; const M: TAffineMatrix): TAffineVector; // @identity TransformAffine
+{$IFDEF CPUX86_64}
+var
+  vx, vy, vz: Single;
 begin
-
-{$IFNDEF CPUX86_64}
+  vx := V[X]; vy := V[Y]; vz := V[Z];
+  Result[X] := vx * M[X, X] + vy * M[Y, X] + vz * M[Z, X];
+  Result[Y] := vx * M[X, Y] + vy * M[Y, Y] + vz * M[Z, Y];
+  Result[Z] := vx * M[X, Z] + vy * M[Y, Z] + vz * M[Z, Z];
+end;
+{$ELSE}
+begin
    if vSIMD=1 then begin
       asm
         movq        mm0,[eax]
@@ -4982,13 +5315,13 @@ begin
         femms
       end;
    end else
-{$ENDIF}
   begin
       Result[X]:=V[X] * M[X, X] + V[Y] * M[Y, X] + V[Z] * M[Z, X];
       Result[Y]:=V[X] * M[X, Y] + V[Y] * M[Y, Y] + V[Z] * M[Z, Y];
       Result[Z]:=V[X] * M[X, Z] + V[Y] * M[Y, Z] + V[Z] * M[Z, Z];
    end;
 end;
+{$ENDIF}
 { @end $4A4A50 }
 
 { @routine $4A4AF4 MatrixDeterminant3 }
@@ -5461,8 +5794,16 @@ procedure NormalizePlane(var Plane: TVector);
 var
   Scale: Single;
 begin
+{$IFDEF CPUX86_64}
+  Scale := 1.0 / System.Sqrt(Plane[0] * Plane[0] + Plane[1] * Plane[1] + Plane[2] * Plane[2] + Plane[3] * Plane[3]);
+  Plane[0] := Plane[0] * Scale;
+  Plane[1] := Plane[1] * Scale;
+  Plane[2] := Plane[2] * Scale;
+  Plane[3] := Plane[3] * Scale;
+{$ELSE}
   Scale := RSqrt(Plane[0] * Plane[0] + Plane[1] * Plane[1] + Plane[2] * Plane[2] + Plane[3] * Plane[3]);
   ScaleVector(Plane, Scale);
+{$ENDIF}
 end;
 { @end $4A57B4 }
 
@@ -5531,14 +5872,26 @@ end;
 { @routine $4A58DC PointBehindPlane }
 function PointIsInHalfSpace(const Point, PlanePoint, PlaneNormal: TVector4f): Boolean; // @identity PointBehindPlane
 begin
+{$IFDEF CPUX86_64}
+  Result := ((Point[0] - PlanePoint[0]) * PlaneNormal[0] +
+             (Point[1] - PlanePoint[1]) * PlaneNormal[1] +
+             (Point[2] - PlanePoint[2]) * PlaneNormal[2]) > 0;
+{$ELSE}
   Result := PointPlaneDistance(Point, PlanePoint, PlaneNormal) > 0;
+{$ENDIF}
 end;
 { @end $4A58DC }
 
 { @routine $4A5904 PointIsInHalfSpace }
 function PointIsInHalfSpace(const point, planePoint, planeNormal: TAffineVector): Boolean;
 begin
+{$IFDEF CPUX86_64}
+   Result := ((point[0] - planePoint[0]) * planeNormal[0] +
+              (point[1] - planePoint[1]) * planeNormal[1] +
+              (point[2] - planePoint[2]) * planeNormal[2]) > 0;
+{$ELSE}
    Result:=(PointPlaneDistance(point, planePoint, planeNormal)>0);
+{$ENDIF}
 end;
 { @end $4A5904 }
 
@@ -5569,6 +5922,13 @@ begin
   W := VectorSubtract(Point, LinePoint);
   C1 := VectorDotProduct(W, LineDirection);
   C2 := VectorDotProduct(LineDirection, LineDirection);
+{$IFDEF CPUX86_64}
+  if C2 = 0 then
+  begin
+    Result := LinePoint;
+    Exit;
+  end;
+{$ENDIF}
   T := C1 / C2;
   Result := VectorAdd(LinePoint, VectorScale(LineDirection, T));
 end;
@@ -5594,6 +5954,13 @@ begin
   W := VectorSubtract(Point, SegmentStart);
   C1 := VectorDotProduct(W, V);
   C2 := VectorDotProduct(V, V);
+{$IFDEF CPUX86_64}
+  if C2 = 0 then
+  begin
+    Result := SegmentStart;
+    Exit;
+  end;
+{$ENDIF}
   T := C1 / C2;
   if T > 1 then T := 1 else if T < 0 then T := 0;
   Result := VectorAdd(SegmentStart, VectorScale(V, T));
@@ -6299,9 +6666,33 @@ end;
 { @routine $4A6634 SinCosSingle }
 procedure SinCos(const Theta: Single; var Sin, Cos: Single); // @identity SinCosSingle
 {$IFDEF CPUX86_64}
+var
+  D, R, R2, S, C: Double;
+  K: Int64;
 begin
-  Sin := System.Sin(Theta);
-  Cos := System.Cos(Theta);
+  D := Theta;
+  if System.Abs(D) < 1000000.0 then
+  begin
+    K := System.Round(D * 0.636619772367581343075535);
+    R := (D - K * 1.57079632673412561417) - K * 6.07710050650619224932e-11;
+    R2 := R * R;
+    S := R * (1.0 + R2 * (-1.66666666666666324e-1 + R2 * (8.33333333332248946e-3 +
+      R2 * (-1.98412698298579493e-4 + R2 * 2.75573137070700676e-6))));
+    C := 1.0 + R2 * (-0.5 + R2 * (4.16666666666666019e-2 + R2 * (-1.38888888888741096e-3 +
+      R2 * (2.48015872894767294e-5 - R2 * 2.75573143513906633e-7))));
+    case K and 3 of
+      0: begin Sin := S;  Cos := C;  end;
+      1: begin Sin := C;  Cos := -S; end;
+      2: begin Sin := -S; Cos := -C; end;
+    else
+      begin Sin := -C; Cos := S; end;
+    end;
+  end
+  else
+  begin
+    Sin := System.Sin(D);
+    Cos := System.Cos(D);
+  end;
 end;
 {$ELSE}
 asm
@@ -6353,9 +6744,12 @@ end;
 { @routine $4A6644 SinCosRadius }
 procedure SinCos(const theta, radius: Single; var Sin, Cos: Single); // @identity SinCosRadius
 {$IFDEF CPUX86_64}
+var
+  S, C: Single;
 begin
-  Sin := System.Sin(theta) * radius;
-  Cos := System.Cos(theta) * radius;
+  SinCos(theta, S, C);
+  Sin := S * radius;
+  Cos := C * radius;
 end;
 {$ELSE}
 asm
@@ -6410,7 +6804,7 @@ end;
 function ArcCos(Value: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := ArcTan2(System.Sqrt(cOne - Value * Value), Value);
+  Result := ArcTan2(System.Sqrt(1.0 - Value * Value), Value);
 end;
 {$ELSE}
 asm
@@ -6436,7 +6830,7 @@ end;
 function ArcSin(Value: Single): Single; // @identity ArcSinSingle
 {$IFDEF CPUX86_64}
 begin
-  Result := ArcTan2(Value, System.Sqrt(cOne - Value * Value));
+  Result := ArcTan2(Value, System.Sqrt(1.0 - Value * Value));
 end;
 {$ELSE}
 asm
@@ -6484,18 +6878,22 @@ end;
 { @routine $4A6838 ArcTan2Single }
 function ArcTan2(const y, x: Single): Single; // @identity ArcTan2Single
 {$IFDEF CPUX86_64}
+var
+  DX, DY: Double;
 begin
-  if x > 0 then
-    Result := System.ArcTan(y / x)
-  else if x < 0 then begin
-    if y >= 0 then
-      Result := System.ArcTan(y / x) + cPI
+  DX := x;
+  DY := y;
+  if DX > 0 then
+    Result := System.ArcTan(DY / DX)
+  else if DX < 0 then begin
+    if DY >= 0 then
+      Result := System.ArcTan(DY / DX) + Pi
     else
-      Result := System.ArcTan(y / x) - cPI;
+      Result := System.ArcTan(DY / DX) - Pi;
   end else begin
-    if y > 0 then
+    if DY > 0 then
       Result := cPiDiv2
-    else if y < 0 then
+    else if DY < 0 then
       Result := -cPiDiv2
     else
       Result := 0;
@@ -6596,7 +6994,7 @@ procedure RegisterBasedExp; forward;
 function Sinh(X: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := (System.Exp(X) - System.Exp(-X)) * cOneDotFive;
+  Result := (System.Exp(X) - System.Exp(-X)) * 0.5;
 end;
 {$ELSE}
 asm
@@ -6613,7 +7011,7 @@ end;
 function Sinh(X: Double): Double;
 {$IFDEF CPUX86_64}
 begin
-  Result := (System.Exp(X) - System.Exp(-X)) * cOneDotFive;
+  Result := (System.Exp(X) - System.Exp(-X)) * 0.5;
 end;
 {$ELSE}
 asm
@@ -6630,7 +7028,7 @@ end;
 function Cosh(X: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := (System.Exp(X) + System.Exp(-X)) * cOneDotFive;
+  Result := (System.Exp(X) + System.Exp(-X)) * 0.5;
 end;
 {$ELSE}
 asm
@@ -6647,7 +7045,7 @@ end;
 function Cosh(X: Double): Double;
 {$IFDEF CPUX86_64}
 begin
-  Result := (System.Exp(X) + System.Exp(-X)) * cOneDotFive;
+  Result := (System.Exp(X) + System.Exp(-X)) * 0.5;
 end;
 {$ELSE}
 asm
@@ -6665,7 +7063,7 @@ end;
 function RSqrt(Value: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := cOne / System.Sqrt(Value);
+  Result := 1.0 / System.Sqrt(Value);
 end;
 {$ELSE}
 asm
@@ -6728,8 +7126,12 @@ end;
 
 function ILength(X, Y: Integer): Integer;
 {$IFDEF CPUX86_64}
+var
+  DX, DY: Double;
 begin
-  Result := System.Round(System.Sqrt(1.0 * X * X + 1.0 * Y * Y));
+  DX := X;
+  DY := Y;
+  Result := System.Round(System.Sqrt(DX * DX + DY * DY));
 end;
 {$ELSE}
 asm
@@ -6749,8 +7151,13 @@ end;
 
 function ILength(X, Y, Z: Integer): Integer;
 {$IFDEF CPUX86_64}
+var
+  DX, DY, DZ: Double;
 begin
-  Result := System.Round(System.Sqrt(1.0 * X * X + 1.0 * Y * Y + 1.0 * Z * Z));
+  DX := X;
+  DY := Y;
+  DZ := Z;
+  Result := System.Round(System.Sqrt(DX * DX + DY * DY + DZ * DZ));
 end;
 {$ELSE}
 asm
@@ -6777,7 +7184,7 @@ end;
 function RLength(x, y: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := cOne / System.Sqrt(x * x + y * y);
+  Result := 1.0 / System.Sqrt(x * x + y * y);
 end;
 {$ELSE}
 asm
@@ -6882,7 +7289,10 @@ end;
 function Int(Value: Single): Single;
 {$IFDEF CPUX86_64}
 begin
-  Result := System.Int(Value);
+  if System.Abs(Value) < 8388608.0 then
+    Result := System.Trunc(Value)
+  else
+    Result := Value;
 end;
 {$ELSE}
 asm
@@ -6953,7 +7363,10 @@ end;
 function Frac(v: Single): Single; // @identity FracSingle
 {$IFDEF CPUX86_64}
 begin
-  Result := System.Frac(v);
+  if System.Abs(v) < 8388608.0 then
+    Result := v - System.Trunc(v)
+  else
+    Result := System.Frac(v);
 end;
 {$ELSE}
 asm
@@ -7033,9 +7446,15 @@ end;
 
 function Ceil64(v : Extended) : Int64;
 begin
+{$IFDEF CPUX86_64}
+   Result := System.Trunc(v);
+   if v > Result then
+      Inc(Result);
+{$ELSE}
    if Frac(v)>0 then
       Result:=System.Trunc(v)+1
    else Result:=System.Trunc(v);
+{$ENDIF}
 end;
 
 { @routine $4A6A6C CeilSingle }
@@ -7043,7 +7462,7 @@ function Ceil(Value: Single): Integer; // @identity CeilSingle
 {$IFDEF CPUX86_64}
 begin
   Result := System.Trunc(Value);
-  if System.Frac(Value) > 0 then
+  if Value > Result then
     Inc(Result);
 end;
 {$ELSE}
@@ -7071,9 +7490,15 @@ end;
 
 function Floor64(v : Extended) : Int64;
 begin
+{$IFDEF CPUX86_64}
+   Result := System.Trunc(v);
+   if v < Result then
+      Dec(Result);
+{$ELSE}
   if Frac(v)<0 then
       Result:=System.Trunc(v)-1
    else Result:=System.Trunc(v);
+{$ENDIF}
 end;
 
 { @routine $4A6AA0 FloorSingle }
@@ -7081,7 +7506,7 @@ function Floor(Value: Single): Integer; // @identity FloorSingle
 {$IFDEF CPUX86_64}
 begin
   Result := System.Trunc(Value);
-  if System.Frac(Value) < 0 then
+  if Value < Result then
     Dec(Result);
 end;
 {$ELSE}
@@ -8727,6 +9152,16 @@ end;
 
 { @routine $4A7E38 PointInsideClipPlanes4 }
 function IsPointClipped(const Position: TVector; const Planes: TFrustum): Boolean; // @identity PointInsideClipPlanes4
+{$IFDEF CPUX86_64}
+begin
+  Result := (PlaneEvaluatePoint1(Planes.pLeft, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pRight, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pTop, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pBottom, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pNear, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pFar, Position) > 0);
+end;
+{$ELSE}
 var
   Left, Right, Top, Bottom, Far, Near: Single;
 begin
@@ -8738,10 +9173,21 @@ begin
   Far := PlaneEvaluatePoint1(Planes.pFar, Position);
   Result := (Left > 0) and (Right > 0) and (Top > 0) and (Bottom > 0) and (Near > 0) and (Far > 0);
 end;
+{$ENDIF}
 { @end $4A7E38 }
 
 { @routine $4A7F04 PointInsideClipPlanes }
 function IsPointClipped(const Position: TAffineVector; const Planes: TFrustum): Boolean; // @identity PointInsideClipPlanes
+{$IFDEF CPUX86_64}
+begin
+  Result := (PlaneEvaluatePoint1(Planes.pLeft, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pRight, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pTop, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pBottom, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pNear, Position) > 0) and
+    (PlaneEvaluatePoint1(Planes.pFar, Position) > 0);
+end;
+{$ELSE}
 var
   Left, Right, Top, Bottom, Far, Near: Single;
 begin
@@ -8753,6 +9199,7 @@ begin
   Far := PlaneEvaluatePoint1(Planes.pFar, Position);
   Result := (Left > 0) and (Right > 0) and (Top > 0) and (Bottom > 0) and (Near > 0) and (Far > 0);
 end;
+{$ENDIF}
 { @end $4A7F04 }
 
 { @routine $4A7FD0 SphereInsidePlanes }
@@ -8778,9 +9225,23 @@ var
   // @nested $4A8078 DistanceToFrustumAxis
   function DistanceToFrustumAxis(const Point: TAffineVector; const NearCorners, FarCorners: TXQuadrangle): Single; // @addr $4A8078
   var
-    Distance: Single;
+    Distance{$IFDEF CPUX86_64}, D{$ENDIF}: Single;
   begin
     Distance := 3.4e38;
+{$IFDEF CPUX86_64}
+    D := PointSegmentDistance(Point, NearCorners[0], NearCorners[1]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[1], NearCorners[2]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[2], NearCorners[3]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[3], NearCorners[0]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, FarCorners[0], FarCorners[1]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, FarCorners[1], FarCorners[2]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, FarCorners[2], FarCorners[3]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, FarCorners[3], FarCorners[0]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[0], FarCorners[0]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[1], FarCorners[1]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[2], FarCorners[2]); if D < Distance then Distance := D;
+    D := PointSegmentDistance(Point, NearCorners[3], FarCorners[3]); if D < Distance then Distance := D;
+{$ELSE}
     if PointSegmentDistance(Point, NearCorners[0], NearCorners[1]) < Distance then
       Distance := PointSegmentDistance(Point, NearCorners[0], NearCorners[1]);
     if PointSegmentDistance(Point, NearCorners[1], NearCorners[2]) < Distance then
@@ -8805,10 +9266,42 @@ var
       Distance := PointSegmentDistance(Point, NearCorners[2], FarCorners[2]);
     if PointSegmentDistance(Point, NearCorners[3], FarCorners[3]) < Distance then
       Distance := PointSegmentDistance(Point, NearCorners[3], FarCorners[3]);
+{$ENDIF}
     Result := Distance;
   end;
 begin
   NegativeRadius := -Radius;
+{$IFDEF CPUX86_64}
+  Left := PlaneEvaluatePoint1(Frustum.Planes.pLeft, Position);
+  if not (Left > NegativeRadius) then begin Result := False; Exit; end;
+  Right := PlaneEvaluatePoint1(Frustum.Planes.pRight, Position);
+  if not (Right > NegativeRadius) then begin Result := False; Exit; end;
+  Top := PlaneEvaluatePoint1(Frustum.Planes.pTop, Position);
+  if not (Top > NegativeRadius) then begin Result := False; Exit; end;
+  Bottom := PlaneEvaluatePoint1(Frustum.Planes.pBottom, Position);
+  if not (Bottom > NegativeRadius) then begin Result := False; Exit; end;
+  NearPlane := PlaneEvaluatePoint1(Frustum.Planes.pNear, Position);
+  if not (NearPlane > NegativeRadius) then begin Result := False; Exit; end;
+  FarPlane := PlaneEvaluatePoint1(Frustum.Planes.pFar, Position);
+  if not (FarPlane > NegativeRadius) then begin Result := False; Exit; end;
+  Visible := True;
+  DistanceCount := Ord(Left < 0) + Ord(Right < 0) + Ord(Top < 0) +
+    Ord(Bottom < 0) + Ord(NearPlane < 0) + Ord(FarPlane < 0);
+  if DistanceCount > 1 then
+  begin
+    Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pBottom, Frustum.Planes.pLeft, NearCorners[0]);
+    Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pTop, Frustum.Planes.pLeft, NearCorners[1]);
+    Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pTop, Frustum.Planes.pRight, NearCorners[2]);
+    Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pBottom, Frustum.Planes.pRight, NearCorners[3]);
+    Cast3PlanesIntersect(Frustum.Planes.pFar, Frustum.Planes.pBottom, Frustum.Planes.pLeft, FarCorners[0]);
+    Cast3PlanesIntersect(Frustum.Planes.pFar, Frustum.Planes.pTop, Frustum.Planes.pLeft, FarCorners[1]);
+    Cast3PlanesIntersect(Frustum.Planes.pFar, Frustum.Planes.pTop, Frustum.Planes.pRight, FarCorners[2]);
+    Cast3PlanesIntersect(Frustum.Planes.pFar, Frustum.Planes.pBottom, Frustum.Planes.pRight, FarCorners[3]);
+    if DistanceToFrustumAxis(Position, NearCorners, FarCorners) > Radius then
+      Visible := False;
+  end;
+  Result := Visible;
+{$ELSE}
   Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pBottom, Frustum.Planes.pLeft, NearCorners[0]);
   Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pTop, Frustum.Planes.pLeft, NearCorners[1]);
   Cast3PlanesIntersect(Frustum.Planes.pNear, Frustum.Planes.pTop, Frustum.Planes.pRight, NearCorners[2]);
@@ -8837,6 +9330,7 @@ begin
     if DistanceToFrustumAxis(Position, NearCorners, FarCorners) > Radius then
       Visible := False;
   Result := Visible;
+{$ENDIF}
 end;
 { @end $4A825C }
 {$W-}

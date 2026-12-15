@@ -78,7 +78,16 @@ type
   TOSWPak = class(TObject) // @size $40
   {$IFDEF FPC}
   private
+    type
+      TPakNameHashSlot = record
+        Hash: LongWord;
+        EntryIdx: Integer;
+      end;
+  private
     FLock: SyncObjs.TCriticalSection;
+    FNameHashSlots: array of TPakNameHashSlot;
+    FNameHashMask: LongWord;
+    FNameHashValid: Boolean;
     procedure RebuildFileNameIndex;
   {$ENDIF}
   public
@@ -132,16 +141,49 @@ var
 procedure EncryptBuffer(var Buffer; Offset, Count: Int64);
 {$IFDEF FPC}
 var
-  I: Int64;
   P: PByte;
+  Remaining: Int64;
+  Lead: Int64;
+  KeyLo, KeyHi: QWord;
 begin
   if Count <= 0 then Exit;
   P := @Buffer;
-  for I := 0 to Count - 1 do
+  Remaining := Count;
+  { Align Offset to 16-byte PakKey boundary }
+  Lead := Offset and 15;
+  if Lead <> 0 then
+  begin
+    Lead := 16 - Lead;
+    if Lead > Remaining then Lead := Remaining;
+    while Lead > 0 do
+    begin
+      P^ := P^ xor PakKey[Offset and 15];
+      Inc(P);
+      Inc(Offset);
+      Dec(Remaining);
+      Dec(Lead);
+    end;
+  end;
+  { 16-byte / 2x QWord unrolled XOR fast path (x86_64 unaligned access is native) }
+  if Remaining >= 16 then
+  begin
+    KeyLo := PQWord(@PakKey[0])^;
+    KeyHi := PQWord(@PakKey[8])^;
+    while Remaining >= 16 do
+    begin
+      PQWord(P)^ := PQWord(P)^ xor KeyLo;
+      PQWord(P + 8)^ := PQWord(P + 8)^ xor KeyHi;
+      Inc(P, 16);
+      Inc(Offset, 16);
+      Dec(Remaining, 16);
+    end;
+  end;
+  while Remaining > 0 do
   begin
     P^ := P^ xor PakKey[Offset and 15];
     Inc(P);
     Inc(Offset);
+    Dec(Remaining);
   end;
 end;
 {$ELSE}
@@ -158,6 +200,62 @@ begin
 end;
 {$ENDIF}
 { @end $89C208 }
+
+{$IFDEF FPC}
+function PakHashAsciiCI(const S: AnsiString): LongWord; inline;
+var
+  I, Len: Integer;
+  H: LongWord;
+  B: Byte;
+begin
+  H := $811C9DC5;
+  Len := Length(S);
+  for I := 1 to Len do
+  begin
+    B := Ord(S[I]);
+    if (B >= Ord('A')) and (B <= Ord('Z')) then Inc(B, 32);
+    H := (H xor B) * $01000193;
+  end;
+  Result := H;
+end;
+
+function PakSameTextAscii(const A, B: AnsiString): Boolean; inline;
+var
+  Len, I: Integer;
+  PA, PB: PAnsiChar;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if (Len = 0) or (Pointer(A) = Pointer(B)) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  PA := PAnsiChar(A);
+  PB := PAnsiChar(B);
+  for I := 0 to Len - 1 do
+  begin
+    CA := Ord(PA[I]);
+    CB := Ord(PB[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then Inc(CA, 32);
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then Inc(CB, 32);
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+{$ENDIF}
 
 { @routine $89C250 TOSWPak_Create }
 constructor TOSWPak.Create(AOwner: TOSWPakCollection; const FileName: AnsiString);
@@ -198,22 +296,49 @@ end;
 {$IFDEF FPC}
 procedure TOSWPak.RebuildFileNameIndex;
 var
-  I, Cnt: Integer;
+  I, Cnt, Cap: Integer;
+  H, Slot, Mask: LongWord;
+  ExistingIdx: Integer;
 begin
   Cnt := Integer(FHeader.EntryCount);
-  FFileNames.BeginUpdate;
-  try
-    FFileNames.Sorted := False;
-    FFileNames.Clear;
-    if Cnt > 0 then
+  FNameHashValid := True;
+  if Cnt <= 0 then
+  begin
+    FNameHashSlots := nil;
+    FNameHashMask := 0;
+    Exit;
+  end;
+  { Choose power-of-two capacity at <= 50% load factor for ~1.1 average probes }
+  Cap := 16;
+  while Cap < Cnt * 2 do
+    Cap := Cap shl 1;
+  SetLength(FNameHashSlots, Cap);
+  for I := 0 to Cap - 1 do
+  begin
+    FNameHashSlots[I].Hash := 0;
+    FNameHashSlots[I].EntryIdx := -1;
+  end;
+  Mask := LongWord(Cap - 1);
+  FNameHashMask := Mask;
+  { Iterate Cnt - 1 downto 0 so highest index wins on duplicate filenames (matches FLinearSearch) }
+  for I := Cnt - 1 downto 0 do
+  begin
+    H := PakHashAsciiCI(FEntries[I].FileName);
+    Slot := H and Mask;
+    while True do
     begin
-      FFileNames.Capacity := Cnt;
-      for I := Cnt - 1 downto 0 do
-        FFileNames.AddObject(FEntries[I].FileName, TObject(PtrInt(I)));
+      ExistingIdx := FNameHashSlots[Slot].EntryIdx;
+      if ExistingIdx < 0 then
+      begin
+        FNameHashSlots[Slot].Hash := H;
+        FNameHashSlots[Slot].EntryIdx := I;
+        Break;
+      end;
+      if (FNameHashSlots[Slot].Hash = H) and
+         PakSameTextAscii(FEntries[ExistingIdx].FileName, FEntries[I].FileName) then
+        Break; { Keep earlier-inserted higher index }
+      Slot := (Slot + 1) and Mask;
     end;
-    FFileNames.Sorted := True;
-  finally
-    FFileNames.EndUpdate;
   end;
 end;
 {$ENDIF}
@@ -308,10 +433,16 @@ end;
 { @routine $89C3F8 TOSWPak_LoadPackage }
 procedure TOSWPak.LoadPackage;
 var
-  TablePosition: Cardinal;
+  TablePosition: {$IFDEF FPC}Int64{$ELSE}Cardinal{$ENDIF};
   I: Integer;
   Handle: {$IFDEF FPC}THandle{$ELSE}Integer{$ENDIF};
   Header: TOSWPakFileHeader;
+  {$IFDEF FPC}
+  IsEncrypted: Boolean;
+  TableSize, PosInBuf: Int64;
+  TableBuf: array of Byte;
+  EntryCnt: Integer;
+  {$ENDIF}
 begin
   {$IFDEF FPC}
   FLock.Enter;
@@ -335,6 +466,61 @@ begin
     end
     else
     begin
+      {$IFDEF FPC}
+      EntryCnt := Integer(FHeader.EntryCount);
+      IsEncrypted := FHeader.Encrypted > 0;
+      SetLength(FEntries, EntryCnt);
+      TableSize := FStream.Size - FHeader.TableOffset;
+      if (EntryCnt > 0) and (FHeader.TableOffset >= 0) and (TableSize >= Int64(EntryCnt) * SizeOf(Header)) and (TableSize <= $40000000) then
+      begin
+        { Single bulk read + bulk decrypt of entire PAK directory table }
+        SetLength(TableBuf, TableSize);
+        FStream.Seek(FHeader.TableOffset, soBeginning);
+        FStream.ReadBuffer(TableBuf[0], TableSize);
+        if IsEncrypted then
+          EncryptBuffer(TableBuf[0], 0, TableSize);
+        PosInBuf := 0;
+        for I := 0 to EntryCnt - 1 do
+        begin
+          if PosInBuf + SizeOf(Header) > TableSize then Break;
+          Move(TableBuf[PosInBuf], Header, SizeOf(Header));
+          Inc(PosInBuf, SizeOf(Header));
+          FEntries[I].Offset := Header.Offset;
+          FEntries[I].Size := Header.Size;
+          FEntries[I].Stream := FStream;
+          FEntries[I].Flags := Header.Flags;
+          if (Header.NameLength > 0) and (PosInBuf + Header.NameLength <= TableSize) then
+          begin
+            SetLength(FEntries[I].FileName, Header.NameLength);
+            Move(TableBuf[PosInBuf], FEntries[I].FileName[1], Header.NameLength);
+            Inc(PosInBuf, Header.NameLength);
+          end
+          else
+            FEntries[I].FileName := '';
+        end;
+        TableBuf := nil;
+      end
+      else if EntryCnt > 0 then
+      begin
+        TablePosition := 0;
+        FStream.Seek(FHeader.TableOffset, soBeginning);
+        for I := 0 to EntryCnt - 1 do
+        begin
+          FStream.Read(Header, SizeOf(Header));
+          if IsEncrypted then EncryptBuffer(Header, TablePosition, SizeOf(Header));
+          Inc(TablePosition, SizeOf(Header));
+          FEntries[I].Offset := Header.Offset;
+          FEntries[I].Size := Header.Size;
+          FEntries[I].Stream := FStream;
+          FEntries[I].Flags := Header.Flags;
+          SetLength(FEntries[I].FileName, Header.NameLength);
+          if Header.NameLength > 0 then FStream.Read(FEntries[I].FileName[1], Header.NameLength);
+          if IsEncrypted then EncryptBuffer(FEntries[I].FileName[1], TablePosition, Header.NameLength);
+          Inc(TablePosition, Header.NameLength);
+        end;
+      end;
+      RebuildFileNameIndex;
+      {$ELSE}
       TablePosition := 0;
       SetLength(FEntries, FHeader.EntryCount);
       FStream.Seek(FHeader.TableOffset, soBeginning);
@@ -352,8 +538,6 @@ begin
         if GetEncrypted > 0 then EncryptBuffer(FEntries[I].FileName[1], TablePosition, Header.NameLength);
         Inc(TablePosition, Header.NameLength);
       end;
-      {$IFDEF FPC}
-      RebuildFileNameIndex;
       {$ENDIF}
     end;
   end;
@@ -384,6 +568,11 @@ begin
   FStream := nil;
   if FCompressed then FHeader.Signature := 'PACZ' else FHeader.Signature := 'PACK';
   FFileNames.Clear;
+  {$IFDEF FPC}
+  FNameHashSlots := nil;
+  FNameHashMask := 0;
+  FNameHashValid := False;
+  {$ENDIF}
   {$IFDEF FPC}
   finally
     FLock.Leave;
@@ -447,6 +636,65 @@ end;
 
 { @routine $89C724 TOSWPak_NormalizeFilePath }
 function TOSWPak.NormalizeFilePath(const Path: AnsiString): AnsiString;
+{$IFDEF FPC}
+var
+  I, Len, OutLen, DirLen: Integer;
+  Ch: Char;
+  HasDriveSep, StartsWithDotSlash: Boolean;
+begin
+  Len := Length(Path);
+  if Len = 0 then
+  begin
+    Result := '.' + PathDelim;
+    Exit;
+  end;
+  SetLength(Result, Len);
+  OutLen := 0;
+  I := 1;
+  while I <= Len do
+  begin
+    Ch := Path[I];
+    {$IFNDEF LINUX}
+    if Ch = '/' then Ch := '\';
+    {$ELSE}
+    if Ch = '\' then Ch := '/';
+    {$ENDIF}
+    if (Ch = PathDelim) and (I < Len) and ((Path[I + 1] = PathDelim) or (Path[I + 1] = '/')) then
+    begin
+      Inc(OutLen);
+      Result[OutLen] := PathDelim;
+      Inc(I, 2);
+      Continue;
+    end;
+    Inc(OutLen);
+    Result[OutLen] := Ch;
+    Inc(I);
+  end;
+  if OutLen <> Len then
+    SetLength(Result, OutLen);
+  {$IFDEF LINUX}
+  if (OutLen >= 2) and (Result[1] = '.') and (Result[2] = '/') then
+    Delete(Result, 1, 2);
+  {$ENDIF}
+  DirLen := Length(FDirectory);
+  if (DirLen > 0) and (Length(Result) >= DirLen) and CompareMem(@Result[1], @FDirectory[1], DirLen) then
+    Delete(Result, 1, DirLen);
+  OutLen := Length(Result);
+  StartsWithDotSlash := (OutLen >= 2) and (Result[1] = '.') and (Result[2] = PathDelim);
+  if not StartsWithDotSlash then
+  begin
+    HasDriveSep := False;
+    for I := 1 to OutLen - 1 do
+      if (Result[I] = ':') and (Result[I + 1] = PathDelim) then
+      begin
+        HasDriveSep := True;
+        Break;
+      end;
+    if not HasDriveSep then
+      Result := ('.' + PathDelim) + Result;
+  end;
+end;
+{$ELSE}
 var
   Normalized: AnsiString;
 begin
@@ -455,6 +703,7 @@ begin
   if Pos(FDirectory, Result) = 1 then Delete(Result, 1, Length(FDirectory));
   if (Pos(('.' + PathDelim), Result) <> 1) and (Pos((':' + PathDelim), Result) = 0) then Result := ('.' + PathDelim) + Result;
 end;
+{$ENDIF}
 { @end $89C724 }
 
 { @routine $89C820 TOSWPak_IndexOf }
@@ -462,6 +711,10 @@ function TOSWPak.IndexOf(const FileName: AnsiString): Integer;
 var
   I: Integer;
   Name: AnsiString;
+  {$IFDEF FPC}
+  H, Slot, Mask: LongWord;
+  Idx: Integer;
+  {$ENDIF}
 begin
   Result := -1;
   Name := NormalizeFilePath(FileName);
@@ -471,8 +724,8 @@ begin
   {$ENDIF}
   if FLinearSearch then
   begin
-    for I := GetCount - 1 downto 0 do
-      if SameText(FEntries[I].FileName, Name) then
+    for I := {$IFDEF FPC}Integer(FHeader.EntryCount){$ELSE}GetCount{$ENDIF} - 1 downto 0 do
+      if {$IFDEF FPC}PakSameTextAscii{$ELSE}SameText{$ENDIF}(FEntries[I].FileName, Name) then
       begin
         Result := I;
         Break;
@@ -481,8 +734,25 @@ begin
   else
   begin
     {$IFDEF FPC}
-    if (FFileNames.Count = 0) and (FHeader.EntryCount > 0) then
+    if (not FNameHashValid) and (FHeader.EntryCount > 0) then
       RebuildFileNameIndex;
+    if Length(FNameHashSlots) > 0 then
+    begin
+      H := PakHashAsciiCI(Name);
+      Mask := FNameHashMask;
+      Slot := H and Mask;
+      while True do
+      begin
+        Idx := FNameHashSlots[Slot].EntryIdx;
+        if Idx < 0 then Break;
+        if (FNameHashSlots[Slot].Hash = H) and PakSameTextAscii(FEntries[Idx].FileName, Name) then
+        begin
+          Result := Idx;
+          Break;
+        end;
+        Slot := (Slot + 1) and Mask;
+      end;
+    end;
     {$ELSE}
     if FFileNames.Count = 0 then
     begin
@@ -491,9 +761,9 @@ begin
         FFileNames.AddObject(FEntries[I].FileName, TObject(Integer(I)));
       FFileNames.EndUpdate;
     end;
-    {$ENDIF}
     Result := FFileNames.IndexOf(Name);
-    if Result <> -1 then Result := {$IFDEF FPC}PtrInt{$ELSE}Integer{$ENDIF}(FFileNames.Objects[Result]);
+    if Result <> -1 then Result := Integer(FFileNames.Objects[Result]);
+    {$ENDIF}
   end;
   {$IFDEF FPC}
   finally
@@ -592,6 +862,9 @@ begin
   FEntries[FHeader.EntryCount].Flags := 0;
   Inc(FHeader.EntryCount);
   FFileNames.Clear;
+  {$IFDEF FPC}
+  FNameHashValid := False;
+  {$ENDIF}
   Result := True;
   {$IFDEF FPC}
   finally
@@ -635,6 +908,9 @@ begin
   for I := Index to FHeader.EntryCount - 2 do FEntries[I] := FEntries[I + 1];
   Dec(FHeader.EntryCount);
   FFileNames.Clear;
+  {$IFDEF FPC}
+  FNameHashValid := False;
+  {$ENDIF}
   {$IFDEF FPC}
   finally
     FLock.Leave;
@@ -682,9 +958,9 @@ begin
   FLock.Enter;
   try
   {$ENDIF}
-  for I := 0 to GetCount - 1 do
+  for I := 0 to {$IFDEF FPC}Integer(FHeader.EntryCount){$ELSE}GetCount{$ENDIF} - 1 do
   begin
-    Candidate := LowerCase(GetFileNameByIndex(I));
+    Candidate := LowerCase({$IFDEF FPC}FEntries[I].FileName{$ELSE}GetFileNameByIndex(I){$ENDIF});
     if Pos(Path, Candidate) = 1 then
     begin
       CandidateExt := ExtractFileExt(Candidate);
@@ -692,7 +968,7 @@ begin
       if ((Extension = '.*') or (Extension = CandidateExt)) and
          ((BaseName = '*') or (BaseName = CandidateBase)) then
       begin
-        Name := ExtractFileName(GetFileNameByIndex(I));
+        Name := ExtractFileName({$IFDEF FPC}FEntries[I].FileName{$ELSE}GetFileNameByIndex(I){$ENDIF});
         if List.IndexOf(Name) = -1 then List.Add(Name);
       end;
     end;
@@ -850,20 +1126,38 @@ end;
 
 { @routine $89CCA4 TOSWPakFileStream_Seek }
 function TOSWPakFileStream.Seek(const Offset: Int64; Origin: TSeekOrigin): Int64;
+{$IFDEF FPC}
+var
+  NewPos: Int64;
 begin
-  {$IFDEF FPC}
-  if (FOwner <> nil) and (FStream = FEntry.Stream) then
-  begin
-    FOwner.FLock.Enter;
-    try
-      if FOwner.FActiveStream = Self then FOwner.FActiveStream := nil;
-    finally
-      FOwner.FLock.Leave;
-    end;
+  case Origin of
+    soBeginning: NewPos := Offset;
+    soCurrent: NewPos := FPosition + Offset;
+    soEnd: NewPos := FEntry.Size + Offset;
+  else
+    NewPos := FPosition;
   end;
-  {$ELSE}
+  if NewPos < 0 then NewPos := 0
+  else if NewPos > FEntry.Size then NewPos := FEntry.Size;
+  { Avoid acquiring FOwner.FLock and invalidating FActiveStream on no-op seeks (e.g. Position getter Seek(0, soCurrent)) }
+  if NewPos <> FPosition then
+  begin
+    if (FOwner <> nil) and (FStream = FEntry.Stream) then
+    begin
+      FOwner.FLock.Enter;
+      try
+        if FOwner.FActiveStream = Self then FOwner.FActiveStream := nil;
+      finally
+        FOwner.FLock.Leave;
+      end;
+    end;
+    FPosition := NewPos;
+  end;
+  Result := FPosition;
+end;
+{$ELSE}
+begin
   if FOwner.FActiveStream = Self then FOwner.FActiveStream := nil;
-  {$ENDIF}
   case Origin of
     soBeginning: FPosition := Offset;
     soCurrent: FPosition := FPosition + Offset;
@@ -873,6 +1167,7 @@ begin
   else if FPosition > FEntry.Size then FPosition := FEntry.Size;
   Result := FPosition;
 end;
+{$ENDIF}
 { @end $89CCA4 }
 
 { @routine $89CD54 TOSWPakCollection_Create }
@@ -993,9 +1288,9 @@ begin
   FLock.Enter;
   try
   {$ENDIF}
-  for I := GetCount - 1 downto 0 do
+  for I := {$IFDEF FPC}FPaks.Count{$ELSE}GetCount{$ENDIF} - 1 downto 0 do
   begin
-    Result := GetPakByIndex(I);
+    Result := {$IFDEF FPC}TOSWPak(FPaks.Get(I)){$ELSE}GetPakByIndex(I){$ENDIF};
     if SameText(Result.FFileName, FileName) then Exit;
   end;
   Result := nil;
@@ -1061,9 +1356,9 @@ begin
   FLock.Enter;
   try
   {$ENDIF}
-  for I := GetCount - 1 downto 0 do
+  for I := {$IFDEF FPC}FPaks.Count{$ELSE}GetCount{$ENDIF} - 1 downto 0 do
   begin
-    Result := GetPakByIndex(I);
+    Result := {$IFDEF FPC}TOSWPak(FPaks.Get(I)){$ELSE}GetPakByIndex(I){$ENDIF};
     if Result.IndexOf(FileName) >= 0 then Exit;
   end;
   Result := nil;
@@ -1084,8 +1379,8 @@ begin
   FLock.Enter;
   try
   {$ENDIF}
-  for I := GetCount - 1 downto 0 do
-    GetPakByIndex(I).GetDir(Mask, List);
+  for I := {$IFDEF FPC}FPaks.Count{$ELSE}GetCount{$ENDIF} - 1 downto 0 do
+    {$IFDEF FPC}TOSWPak(FPaks.Get(I)){$ELSE}GetPakByIndex(I){$ENDIF}.GetDir(Mask, List);
   {$IFDEF FPC}
   finally
     FLock.Leave;

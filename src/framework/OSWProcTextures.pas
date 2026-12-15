@@ -126,6 +126,7 @@ var
   end;
 
 begin
+  if (FBitmap = nil) or (FBitmap.FWidth <= 0) or (FBitmap.FHeight <= 0) then Exit;
   for Row := 0 to FBitmap.FHeight - 1 do
   begin
     Scanline := FBitmap.ScanLine[Row];
@@ -138,12 +139,21 @@ begin
         False: Value := Noise(Column / 8, Row / 8) / 2 + Noise(Column / 16, Row / 16) +
           Noise(Column / 4, Row / 4) / 4 + Noise(Column / 2, Row / 2) / 8;
       end;
-      Pixel := Round((Value + 1) * 255 / 2);
+      Cut := Round((Value + 1) * 255 / 2);
+      if Cut < 0 then Pixel := 0
+      else if Cut > 255 then Pixel := 255
+      else Pixel := Byte(Cut);
       if FMinCut > 0 then
       begin
         Cut := Integer(Pixel) - FMinCut;
         if Cut < 0 then Pixel := 0
-        else Pixel := 255 - Round(OSWGeometry.IntPower(FSharpness, Cut) * 255);
+        else
+        begin
+          Cut := 255 - Round(OSWGeometry.IntPower(FSharpness, Cut) * 255);
+          if Cut < 0 then Pixel := 0
+          else if Cut > 255 then Pixel := 255
+          else Pixel := Byte(Cut);
+        end;
       end;
       Scanline^[Column].R := Pixel;
       Scanline^[Column].G := Pixel;

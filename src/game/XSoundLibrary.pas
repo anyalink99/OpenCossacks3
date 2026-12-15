@@ -1,4 +1,5 @@
 unit XSoundLibrary;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -110,11 +111,12 @@ begin
   if FileStreamExists(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
-    try
-      LoadFromStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        LoadFromStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 { @end $861970 }
@@ -133,35 +135,44 @@ var
   Name: AnsiString;
 begin
   Clear;
+  if Stream = nil then Exit;
+  Value := '';
+  Scalar := 0;
+  Number := 0;
+  Flag := False;
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  for I := 0 to Parser.GetCount - 1 do
-  begin
-    Node := Parser.GetSection(I);
-    Sample := FSamples.Add;
-    Name := '';
-    if Node.DoAsString(Value, 'Name') then Name := Value;
-    if Node.DoAsString(Value, 'Path') then
+  try
+    Parser.LoadFromStream(Stream);
+    for I := 0 to Parser.GetCount - 1 do
     begin
-      Sample.FPath := Value;
-      if FileStreamExists(Sample.FPath) then Sample.SetFileName(Sample.FPath);
+      Node := Parser.GetSection(I);
+      if Node = nil then Continue;
+      Sample := FSamples.Add;
+      Name := '';
+      if Node.DoAsString(Value, 'Name') then Name := Value;
+      if Node.DoAsString(Value, 'Path') then
+      begin
+        Sample.FPath := Value;
+        if FileStreamExists(Sample.FPath) then Sample.SetFileName(Sample.FPath);
+      end;
+      if Node.DoAsInteger(Number, 'DefSoundGroup') then Sample.FDefSoundGroup := Number;
+      if Node.DoAsInteger(Number, 'DefPriority') then Sample.FDefPriority := Number;
+      if Node.DoAsSingle(Scalar, 'DefVolume') then Sample.FDefVolume := Scalar;
+      if Node.DoAsSingle(Scalar, 'DefMinDistance') then Sample.FDefMinDistance := Scalar;
+      if Node.DoAsSingle(Scalar, 'DefMaxDistance') then Sample.FDefMaxDistance := Scalar;
+      if Node.DoAsSingle(Scalar, 'DefInsideConeAngle') then Sample.FDefInsideConeAngle := Scalar;
+      if Node.DoAsSingle(Scalar, 'DefOutsideConeAngle') then Sample.FDefOutsideConeAngle := Scalar;
+      if Node.DoAsSingle(Scalar, 'DefConeOutsideVolume') then Sample.FDefConeOutsideVolume := Scalar;
+      if Node.DoAsInteger(Number, 'DefNbLoops') then Sample.FDefNbLoops := Number;
+      if Node.DoAsInteger(Number, 'DefFrequency') then Sample.FDefFrequency := Number;
+      if Node.DoAsInteger(Number, 'DefRandomOffset') then Sample.SetDefRandomOffset(Number);
+      if Node.DoAsBoolean(Flag, 'DefKillSndOutOfRad') then Sample.FDefKillSndOutOfRad := Flag;
+      Sample.VolumeGroup := TOSWSoundVolumeGroup(GetEnumByName(cTOSWSoundVolumeGroup, Node.ReadAsString('VolumeGroup', ''), 0));
+      Sample.FName := Name;
     end;
-    if Node.DoAsInteger(Number, 'DefSoundGroup') then Sample.FDefSoundGroup := Number;
-    if Node.DoAsInteger(Number, 'DefPriority') then Sample.FDefPriority := Number;
-    if Node.DoAsSingle(Scalar, 'DefVolume') then Sample.FDefVolume := Scalar;
-    if Node.DoAsSingle(Scalar, 'DefMinDistance') then Sample.FDefMinDistance := Scalar;
-    if Node.DoAsSingle(Scalar, 'DefMaxDistance') then Sample.FDefMaxDistance := Scalar;
-    if Node.DoAsSingle(Scalar, 'DefInsideConeAngle') then Sample.FDefInsideConeAngle := Scalar;
-    if Node.DoAsSingle(Scalar, 'DefOutsideConeAngle') then Sample.FDefOutsideConeAngle := Scalar;
-    if Node.DoAsSingle(Scalar, 'DefConeOutsideVolume') then Sample.FDefConeOutsideVolume := Scalar;
-    if Node.DoAsInteger(Number, 'DefNbLoops') then Sample.FDefNbLoops := Number;
-    if Node.DoAsInteger(Number, 'DefFrequency') then Sample.FDefFrequency := Number;
-    if Node.DoAsInteger(Number, 'DefRandomOffset') then Sample.SetDefRandomOffset(Number);
-    if Node.DoAsBoolean(Flag, 'DefKillSndOutOfRad') then Sample.FDefKillSndOutOfRad := Flag;
-    Sample.VolumeGroup := TOSWSoundVolumeGroup(GetEnumByName(cTOSWSoundVolumeGroup, Node.ReadAsString('VolumeGroup', ''), 0));
-    Sample.FName := Name;
+  finally
+    Parser.Free;
   end;
-  Parser.Destroy;
 end;
 { @end $8619D0 }
 
@@ -172,11 +183,12 @@ begin
   if FileCreateValid(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmCreate, False);
-    try
-      SaveToStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        SaveToStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 
@@ -190,43 +202,47 @@ var
   Node: TOSWParserStruct;
   Sample: TOSWSoundSample;
 begin
+  if Stream = nil then Exit;
   Parser := TOSWParserEx.Create;
-  for I := 0 to Count - 1 do
-  begin
-    Sample := GetSoundSample(I);
-    Node := Parser.AddSection(nil, '', '', '');
-    Value := Sample.FName;
-    Node.DoAsString(Value, 'Name');
-    Value := Sample.FPath;
-    Node.DoAsString(Value, 'Path');
-    Number := Sample.FDefSoundGroup;
-    Node.DoAsInteger(Number, 'DefSoundGroup');
-    Number := Sample.FDefPriority;
-    Node.DoAsInteger(Number, 'DefPriority');
-    Scalar := Sample.FDefVolume;
-    Node.DoAsSingle(Scalar, 'DefVolume');
-    Scalar := Sample.FDefMinDistance;
-    Node.DoAsSingle(Scalar, 'DefMinDistance');
-    Scalar := Sample.FDefMaxDistance;
-    Node.DoAsSingle(Scalar, 'DefMaxDistance');
-    Scalar := Sample.FDefInsideConeAngle;
-    Node.DoAsSingle(Scalar, 'DefInsideConeAngle');
-    Scalar := Sample.FDefOutsideConeAngle;
-    Node.DoAsSingle(Scalar, 'DefOutsideConeAngle');
-    Scalar := Sample.FDefConeOutsideVolume;
-    Node.DoAsSingle(Scalar, 'DefConeOutsideVolume');
-    Number := Sample.FDefNbLoops;
-    Node.DoAsInteger(Number, 'DefNbLoops');
-    Number := Sample.FDefFrequency;
-    Node.DoAsInteger(Number, 'DefFrequency');
-    Number := Sample.FDefRandomOffset;
-    Node.DoAsInteger(Number, 'DefRandomOffset');
-    Flag := Sample.FDefKillSndOutOfRad;
-    Node.DoAsBoolean(Flag, 'DefKillSndOutOfRad');
-    Node.WriteAsString('VolumeGroup', cTOSWSoundVolumeGroup[Sample.VolumeGroup]);
+  try
+    for I := 0 to Count - 1 do
+    begin
+      Sample := GetSoundSample(I);
+      Node := Parser.AddSection(nil, '', '', '');
+      Value := Sample.FName;
+      Node.DoAsString(Value, 'Name');
+      Value := Sample.FPath;
+      Node.DoAsString(Value, 'Path');
+      Number := Sample.FDefSoundGroup;
+      Node.DoAsInteger(Number, 'DefSoundGroup');
+      Number := Sample.FDefPriority;
+      Node.DoAsInteger(Number, 'DefPriority');
+      Scalar := Sample.FDefVolume;
+      Node.DoAsSingle(Scalar, 'DefVolume');
+      Scalar := Sample.FDefMinDistance;
+      Node.DoAsSingle(Scalar, 'DefMinDistance');
+      Scalar := Sample.FDefMaxDistance;
+      Node.DoAsSingle(Scalar, 'DefMaxDistance');
+      Scalar := Sample.FDefInsideConeAngle;
+      Node.DoAsSingle(Scalar, 'DefInsideConeAngle');
+      Scalar := Sample.FDefOutsideConeAngle;
+      Node.DoAsSingle(Scalar, 'DefOutsideConeAngle');
+      Scalar := Sample.FDefConeOutsideVolume;
+      Node.DoAsSingle(Scalar, 'DefConeOutsideVolume');
+      Number := Sample.FDefNbLoops;
+      Node.DoAsInteger(Number, 'DefNbLoops');
+      Number := Sample.FDefFrequency;
+      Node.DoAsInteger(Number, 'DefFrequency');
+      Number := Sample.FDefRandomOffset;
+      Node.DoAsInteger(Number, 'DefRandomOffset');
+      Flag := Sample.FDefKillSndOutOfRad;
+      Node.DoAsBoolean(Flag, 'DefKillSndOutOfRad');
+      Node.WriteAsString('VolumeGroup', cTOSWSoundVolumeGroup[Sample.VolumeGroup]);
+    end;
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
   end;
-  Parser.SaveToStream(Stream);
-  Parser.Free;
 end;
 
 { @routine $861DAC TXSoundLibraryItem_Create }
@@ -240,7 +256,7 @@ end;
 { @routine $861DF4 TXSoundLibraryItem_Destroy }
 destructor TXSoundLibraryItem.Destroy;
 begin
-  FSoundLibrary.Destroy;
+  FreeAndNil(FSoundLibrary);
   inherited Destroy;
 end;
 { @end $861DF4 }
@@ -299,7 +315,10 @@ end;
 { @routine $861F00 TXSoundLibraryCollection_GetItems }
 function TXSoundLibraryCollection.GetItems(Index: Integer): TXSoundLibraryItem;
 begin
-  if (Index >= 0) and (Index < Count) then Result := TXSoundLibraryItem(Items[Index]);
+  if (Index >= 0) and (Index < Count) then
+    Result := TXSoundLibraryItem(Items[Index])
+  else
+    Result := nil;
 end;
 { @end $861F00 }
 
@@ -373,11 +392,12 @@ begin
   if FileStreamExists(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
-    try
-      LoadFromStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        LoadFromStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 { @end $8620C0 }
@@ -392,20 +412,26 @@ var
   Item: TXSoundLibraryItem;
 begin
   Clear;
+  if Stream = nil then Exit;
+  Value := '';
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  for I := 0 to Parser.GetCount - 1 do
-  begin
-    Node := Parser.GetSection(I);
-    Item := Add;
-    if Node.DoAsString(Value, 'NameLibrary') then Item.SetNameLibrary(Value);
-    if Node.DoAsString(Value, 'FileNameLibrary') then
+  try
+    Parser.LoadFromStream(Stream);
+    for I := 0 to Parser.GetCount - 1 do
     begin
-      Item.SetFileNameLibrary(Value);
-      Item.FSoundLibrary.LoadFromFile(Item.GetFileNameLibrary);
+      Node := Parser.GetSection(I);
+      if Node = nil then Continue;
+      Item := Add;
+      if Node.DoAsString(Value, 'NameLibrary') then Item.SetNameLibrary(Value);
+      if Node.DoAsString(Value, 'FileNameLibrary') then
+      begin
+        Item.SetFileNameLibrary(Value);
+        Item.FSoundLibrary.LoadFromFile(Item.GetFileNameLibrary);
+      end;
     end;
+  finally
+    Parser.Free;
   end;
-  Parser.Destroy;
 end;
 { @end $862120 }
 
@@ -416,11 +442,12 @@ begin
   if FileCreateValid(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmCreate, False);
-    try
-      SaveToStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        SaveToStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 
@@ -432,18 +459,22 @@ var
   Node: TOSWParserStruct;
   LibraryItem: TXSoundLibrary;
 begin
+  if Stream = nil then Exit;
   Parser := TOSWParserEx.Create;
-  for I := 0 to Count - 1 do
-  begin
-    LibraryItem := GetItems(I).FSoundLibrary;
-    Node := Parser.AddSection(nil, '', '', '');
-    Value := LibraryItem.FNameLibrary;
-    Node.DoAsString(Value, 'NameLibrary');
-    Value := LibraryItem.FFileNameLibrary;
-    Node.DoAsString(Value, 'FileNameLibrary');
+  try
+    for I := 0 to Count - 1 do
+    begin
+      LibraryItem := GetItems(I).FSoundLibrary;
+      Node := Parser.AddSection(nil, '', '', '');
+      Value := LibraryItem.FNameLibrary;
+      Node.DoAsString(Value, 'NameLibrary');
+      Value := LibraryItem.FFileNameLibrary;
+      Node.DoAsString(Value, 'FileNameLibrary');
+    end;
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
   end;
-  Parser.SaveToStream(Stream);
-  Parser.Free;
 end;
 
 procedure TXSoundLibraryCollection.UnRequest;

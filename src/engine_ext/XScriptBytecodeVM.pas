@@ -30,11 +30,19 @@ unit XScriptBytecodeVM;
   {$MODE DELPHI}
   {$H+}
   {$INLINE ON}
+  {$OPTIMIZATION ON}
+  {$OPTIMIZATION REGVAR}
+  {$OPTIMIZATION PEEPHOLE}
+  {$OPTIMIZATION LOOPUNROLL}
+  {$OPTIMIZATION CSE}
+  {$OPTIMIZATION DFA}
 {$ELSE}
   {$H+}
+  {$O+}
 {$ENDIF}
 {$R-}
 {$Q-}
+{$S-}
 
 interface
 
@@ -156,6 +164,14 @@ type
     opStrClear,       { Release & clear Local[ArgA] string (or pop/clear top if ArgA < 0) }
     opStrLen,         { Pop s -> Push Length(s) }
     opStrSetChar,     { Pop CharVal, Index (1-based), PAnsiString Addr -> _MoveChrToStr }
+    opStrAppendPtr,   { Pop val, Pop PAnsiString Addr -> Addr^ := Addr^ + val (_StringAdd) }
+    opStrClearPtr,    { Pop PAnsiString Addr -> Addr^ := '' (_StringDestroy) }
+    opStrPos,         { Pop SubStr, Pop Haystack -> Push Pos(SubStr, Haystack) (_StringPos) }
+    opStrCharAt,      { Pop Index, Pop Str -> Push Ord(Str[Index]) if 1<=Index<Len else 0 (_StringArray) }
+
+    { Bump-Pointer Scratch Frame Allocation (Zero-FFI Aggregate Frame Buffers) }
+    opAllocFrame,     { Alloc Imm32 zeroed bytes from VM scratch arena -> Local[ArgA] }
+    opFreeFrame,      { Restore VM scratch arena top for current call frame }
 
     { 31-Bit Object Handle Table Integration (XScriptHandleTable) }
     opHandleFromObj,  { Pop Ptr/Obj -> Push 31-bit TScriptHandle (SubOp=1: RegisterObject, 0: GetOrRegisterHandle) }
@@ -256,6 +272,7 @@ type
   TXScriptInstrArray = array of TXScriptInstr;
 
   { Compiled script function metadata }
+  PXScriptFuncDesc = ^TXScriptFuncDesc;
   TXScriptFuncDesc = record
     Name: AnsiString;
     EntryPC: Integer;
@@ -268,12 +285,20 @@ type
   TXScriptFuncDescArray = array of TXScriptFuncDesc;
 
   { Registered native host callback descriptor }
+  PXScriptHostFuncDesc = ^TXScriptHostFuncDesc;
   TXScriptHostFuncDesc = record
     Name: AnsiString;
     Address: Pointer;
     Params: TXScriptHostParamArray;
     ReturnKind: TFFIReturnKind;
     ReturnAsHandle: Boolean; { If True and ReturnKind=frkPtrInt, wraps returned Ptr in 31-bit Handle }
+    { Precomputed hot-path dispatch metadata (set once in RegisterHostFunc) }
+    ParamCount: Byte;
+    FastScalarCall: Byte;    { 1 = direct 0..4 scalar/ptr stdcall without FFI trampoline }
+    BoolArgMask: Byte;       { Bit k = 1 if Params[k] = hpkBoolean }
+    HasStrParams: Boolean;   { True if any param is hpkAnsiString }
+    HasVarParams: Boolean;   { True if any param is hpkVar* }
+    FloatMask: LongWord;     { Win64 XMM0..XMM3 mask (includes +1 shift for frkAnsiString) }
   end;
   TXScriptHostFuncDescArray = array of TXScriptHostFuncDesc;
 
@@ -385,6 +410,8 @@ type
     FActiveFunc: Integer;
     FConstStrings: array of AnsiString;
     FConstStrCount: Integer;
+    FConstStrBuckets: array of Integer; { O(1) string pool hash table: -1 = empty, >=0 = index }
+    FConstStrMask: Integer;
     FHostFuncs: TXScriptHostFuncDescArray;
     FHostFuncCount: Integer;
     FGlobalCount: Integer;
@@ -445,7 +472,7 @@ type
     function EmitAddPtrOffset: Integer;
     function EmitBoundsCheck(LowerBound, UpperBound: Int32): Integer;
     function EmitClearSlot(Slot: SmallInt): Integer;
-    function EmitIncLocal(Slot: SmallInt; Delta: Int32 = 1): Integer;
+    function EmitIncLocal(Slot: SmallInt; Delta: Int32 = 1; WrapInt32: Boolean = False): Integer;
 
     { Integer & Bitwise ALU }
     function EmitAddI: Integer;
@@ -492,6 +519,14 @@ type
     function EmitStrClear(Slot: SmallInt = -1): Integer;
     function EmitStrLen: Integer;
     function EmitStrSetChar: Integer;
+    function EmitStrAppendPtr: Integer;
+    function EmitStrClearPtr: Integer;
+    function EmitStrPos: Integer;
+    function EmitStrCharAt: Integer;
+
+    { Bump-Pointer Scratch Frame Allocation }
+    function EmitAllocFrame(DestSlot: SmallInt; ByteSize: Int32): Integer;
+    function EmitFreeFrame: Integer;
 
     { Object Handle Table }
     function EmitHandleFromObj(IsObject: Boolean = True): Integer;
@@ -509,6 +544,7 @@ type
   end;
 
   { Internal call frame state }
+  PXScriptCallFrame = ^TXScriptCallFrame;
   TXScriptCallFrame = record
     Module: TXScriptModule;
     FuncId: Integer;
@@ -517,6 +553,8 @@ type
     LocalCount: Integer;
     StackBase: Integer;
     DisplayFrame: Integer;
+    ScratchMark: Integer;
+    OverflowMark: Integer;
     HasReturnVal: Boolean;
     HasStrings: Boolean;
   end;
@@ -543,12 +581,51 @@ type
 
     FFrames: array of TXScriptCallFrame;
 
+    { Pre-allocated bump-pointer scratch arena for aggregate local frames }
+    FScratchArena: array of Byte;
+    FOverflowAllocs: array of Pointer;
+    FOverflowCount: Integer;
+
+    { Persistent scratch buffers (avoids per-Execute managed AnsiString init/fini!) }
+    {$IFNDEF CPUX86_64}
+    FFFIArgs: array[0..cScriptFFIMaxArgs - 1] of TFFIArg;
+    FFFIRes: TFFIResult;
+    {$ENDIF}
+    FPinnedStrings: array[0..cScriptFFIMaxArgs - 1] of AnsiString;
+    FVarAddrs: array[0..cScriptFFIMaxArgs - 1] of Pointer;
+    FTmpStrA: AnsiString;
+    FFastRetStr: AnsiString;
+
+    { Exception-unwind state (written before host calls / module switches, zero cost in hot loop!) }
+    FRunActiveModule: TXScriptModule;
+    FRunFrameTop: Integer;
+    FRunErrPC: Integer;
+    FRunActiveHostIdx: Integer;
+    FRunHasPinnedStr: Boolean;
+    FRunPinnedStrCount: Integer;
+
     procedure AllocateArenas;
+    function AllocOverflowBlock(ByteSize: Integer): Pointer;
+    procedure FreeOverflowBlocksTo(Mark: Integer);
     function GetActiveHandleTable: TScriptHandleTable;
     function IsAddressInVMArena(Addr: Pointer): Boolean;
     procedure NormalizeVMVarSlot(Kind: TXScriptHostParamKind; Addr: Pointer);
+    function InvokeHostGeneral(HostDescPtr: PXScriptHostFuncDesc;
+      BaseArgSP: Integer; var SP, PeakSP: Integer; MaxSP, ErrPC: Integer;
+      var HasPinnedStr: Boolean; var PinnedStrCount: Integer): Boolean;
+    function RunLoop(Module: TXScriptModule; FuncId: Integer;
+      InitialBudget: Int64; out OutBudget, OutHostCalls, OutScriptCalls: Int64;
+      out OutSP, OutPeakSP, OutPeakLocalTop, OutPeakFrameTop, OutFrameTop, OutPC: Integer;
+      out ResultVal: TXScriptValue): Boolean;
     procedure SetError(Err: TXScriptVMError; PC: Integer; const Msg: AnsiString);
+    procedure SetErrorFmt(Err: TXScriptVMError; PC: Integer; const Fmt: AnsiString;
+      const Args: array of const);
+    function FormatCallStack(FrameTop: Integer): AnsiString;
+    procedure AppendErrorContext(FrameTop: Integer; LastOp: TXScriptOpCode);
+    procedure HandleHostOrVMException(E: Exception; ActiveModule: TXScriptModule;
+      FrameTop, ErrPC, ActiveHostIdx: Integer; LastOp: TXScriptOpCode);
     procedure ClearAllActiveStrings(MaxSP, MaxLocalIdx: Integer);
+    procedure ClearPinnedStrings(Count: Integer);
     function EnsureGlobalCapacity(Index: Integer): Boolean;
   public
     constructor Create; overload;
@@ -618,28 +695,110 @@ type
   PBooleanVM       = ^Boolean;
   PPointerVM       = ^Pointer;
   PAnsiStringVM    = ^AnsiString;
-  TXScriptInstrBuf = array[0..(MaxInt div SizeOf(TXScriptInstr)) - 1] of TXScriptInstr;
-  PXScriptInstrBuf = ^TXScriptInstrBuf;
-  TInt64Buf        = array[0..(MaxInt div SizeOf(Int64)) - 1] of Int64;
-  PInt64Buf        = ^TInt64Buf;
+  TXScriptInstrBuf     = array[0..(MaxInt div SizeOf(TXScriptInstr)) - 1] of TXScriptInstr;
+  PXScriptInstrBuf     = ^TXScriptInstrBuf;
+  TInt64Buf            = array[0..(MaxInt div SizeOf(Int64)) - 1] of Int64;
+  PInt64Buf            = ^TInt64Buf;
+  TByteBuf             = array[0..MaxInt - 1] of Byte;
+  PByteBuf             = ^TByteBuf;
+  TAnsiStringBuf       = array[0..(MaxInt div SizeOf(AnsiString)) - 1] of AnsiString;
+  PAnsiStringBuf       = ^TAnsiStringBuf;
+  TXScriptCallFrameBuf = array[0..(MaxInt div SizeOf(TXScriptCallFrame)) - 1] of TXScriptCallFrame;
+  PXScriptCallFrameBuf = ^TXScriptCallFrameBuf;
+  TXScriptFuncDescBuf  = array[0..(MaxInt div SizeOf(TXScriptFuncDesc)) - 1] of TXScriptFuncDesc;
+  PXScriptFuncDescBuf  = ^TXScriptFuncDescBuf;
+  TXScriptHostDescBuf  = array[0..(MaxInt div SizeOf(TXScriptHostFuncDesc)) - 1] of TXScriptHostFuncDesc;
+  PXScriptHostDescBuf  = ^TXScriptHostDescBuf;
+
+  { Direct zero-FFI typed stdcall function pointers for 0..4 scalar/ptr host callbacks }
+  {$IFDEF CPUX86_64}
+  THostScalarWord = Int64;
+  {$ELSE}
+  THostScalarWord = LongWord;
+  {$ENDIF}
+  THostFastProc0 = procedure; stdcall;
+  THostFastProc1 = procedure(A0: THostScalarWord); stdcall;
+  THostFastProc2 = procedure(A0, A1: THostScalarWord); stdcall;
+  THostFastProc3 = procedure(A0, A1, A2: THostScalarWord); stdcall;
+  THostFastProc4 = procedure(A0, A1, A2, A3: THostScalarWord); stdcall;
+  THostFastFunc0 = function: THostScalarWord; stdcall;
+  THostFastFunc1 = function(A0: THostScalarWord): THostScalarWord; stdcall;
+  THostFastFunc2 = function(A0, A1: THostScalarWord): THostScalarWord; stdcall;
+  THostFastFunc3 = function(A0, A1, A2: THostScalarWord): THostScalarWord; stdcall;
+  THostFastFunc4 = function(A0, A1, A2, A3: THostScalarWord): THostScalarWord; stdcall;
 
 const
-  cSlotKindRaw    = Byte(0);
-  cSlotKindString = Byte(1);
-  cCRLF           = #13#10;
-  cStackGuard     = 8;
+  cSlotKindRaw          = Byte(0);
+  cSlotKindString       = Byte(1);
+  cCRLF                 = #13#10;
+  cStackGuard           = 8;
+  cDefaultScratchBytes  = 256 * 1024; { 256 KB bump-pointer aggregate frame arena }
+  cIEEE754PosInfBits    = Int64($7F800000);
+  cIEEE754NegInfBits    = Int64($FF800000);
+  cIEEE754NaNBits       = Int64($7FC00000);
 
 {===============================================================================
-  Process-wide Bytecode Entry-Point Registry (for safe O(1) IsBytecodeEntryPoint)
+  Process-wide Bytecode Entry-Point Registry (O(1) Open-Addressed Pointer Hash Set)
 ===============================================================================}
+const
+  cEntryTombstone = Pointer(1);
+
+type
+  TPointerArray = array of Pointer;
+
 var
-  gEntryRegistry: array of PXScriptEntryPoint;
-  gEntryCount: Integer = 0;
+  gEntryBuckets: TPointerArray; { nil = empty, cEntryTombstone = deleted, else PXScriptEntryPoint }
+  gEntryMask: PtrUInt = 0;
+  gEntryCount: Integer = 0;        { Live entries }
+  gEntryUsed: Integer = 0;         { Live + tombstones }
+
+function HashEntryPtr(Ptr: Pointer): PtrUInt; {$IFDEF FPC}inline;{$ENDIF}
+var
+  V: PtrUInt;
+begin
+  V := PtrUInt(Ptr);
+  Result := (V shr 4) xor (V shr 13) xor (V shr 22);
+end;
+
+procedure RehashEntryRegistry(NewCap: Integer);
+var
+  OldBuckets: TPointerArray;
+  NewMask, Slot: PtrUInt;
+  I: Integer;
+  P: Pointer;
+begin
+  if NewCap < 64 then
+    NewCap := 64;
+  OldBuckets := gEntryBuckets;
+  gEntryBuckets := nil;
+  SetLength(gEntryBuckets, NewCap);
+  NewMask := PtrUInt(NewCap - 1);
+  gEntryMask := NewMask;
+  gEntryCount := 0;
+  gEntryUsed := 0;
+
+  for I := 0 to Length(OldBuckets) - 1 do
+  begin
+    P := OldBuckets[I];
+    if (P <> nil) and (P <> cEntryTombstone) then
+    begin
+      Slot := HashEntryPtr(P) and NewMask;
+      while gEntryBuckets[Slot] <> nil do
+        Slot := (Slot + 1) and NewMask;
+      gEntryBuckets[Slot] := P;
+      Inc(gEntryCount);
+      Inc(gEntryUsed);
+    end;
+  end;
+end;
 
 function CreateBytecodeEntryPoint(Module: TXScriptModule; FuncId: Integer;
   NestingLevel: Integer): PXScriptEntryPoint;
 var
-  NewCap: Integer;
+  Cap: Integer;
+  Slot: PtrUInt;
+  FirstTomb: Integer;
+  Cur: Pointer;
 begin
   New(Result);
   Result^.Magic := XSCRIPT_BYTECODE_MAGIC;
@@ -647,31 +806,61 @@ begin
   Result^.FuncId := FuncId;
   Result^.NestingLevel := NestingLevel;
 
-  if gEntryCount >= Length(gEntryRegistry) then
+  Cap := Length(gEntryBuckets);
+  if (Cap = 0) or ((gEntryUsed + 1) * 10 >= Cap * 6) then
   begin
-    NewCap := Length(gEntryRegistry) * 2;
-    if NewCap < 32 then
-      NewCap := 32;
-    SetLength(gEntryRegistry, NewCap);
+    if Cap < 64 then
+      Cap := 64
+    else if (gEntryCount + 1) * 10 >= Cap * 5 then
+      Cap := Cap * 2;
+    RehashEntryRegistry(Cap);
   end;
-  gEntryRegistry[gEntryCount] := Result;
-  Inc(gEntryCount);
+
+  Slot := HashEntryPtr(Result) and gEntryMask;
+  FirstTomb := -1;
+  while True do
+  begin
+    Cur := gEntryBuckets[Slot];
+    if Cur = nil then
+    begin
+      if FirstTomb >= 0 then
+        gEntryBuckets[FirstTomb] := Result
+      else
+      begin
+        gEntryBuckets[Slot] := Result;
+        Inc(gEntryUsed);
+      end;
+      Inc(gEntryCount);
+      Exit;
+    end;
+    if (Cur = cEntryTombstone) and (FirstTomb < 0) then
+      FirstTomb := Integer(Slot);
+    Slot := (Slot + 1) and gEntryMask;
+  end;
 end;
 
 procedure DestroyBytecodeEntryPoint(Entry: PXScriptEntryPoint);
 var
-  I: Integer;
+  Slot: PtrUInt;
+  Cur: Pointer;
 begin
   if Entry = nil then
     Exit;
-  for I := 0 to gEntryCount - 1 do
+  if Length(gEntryBuckets) > 0 then
   begin
-    if gEntryRegistry[I] = Entry then
+    Slot := HashEntryPtr(Entry) and gEntryMask;
+    while True do
     begin
-      gEntryRegistry[I] := gEntryRegistry[gEntryCount - 1];
-      gEntryRegistry[gEntryCount - 1] := nil;
-      Dec(gEntryCount);
-      Break;
+      Cur := gEntryBuckets[Slot];
+      if Cur = nil then
+        Break;
+      if Cur = Pointer(Entry) then
+      begin
+        gEntryBuckets[Slot] := cEntryTombstone;
+        Dec(gEntryCount);
+        Break;
+      end;
+      Slot := (Slot + 1) and gEntryMask;
     end;
   end;
   Entry^.Magic := 0;
@@ -681,19 +870,48 @@ end;
 
 function IsBytecodeEntryPoint(Ptr: Pointer): Boolean;
 var
-  I: Integer;
+  Slot, Mask: PtrUInt;
+  Cur: Pointer;
 begin
   Result := False;
-  if Ptr = nil then
+  if (Ptr = nil) or (gEntryCount = 0) then
     Exit;
-  for I := 0 to gEntryCount - 1 do
+  Mask := gEntryMask;
+  Slot := HashEntryPtr(Ptr) and Mask;
+  while True do
   begin
-    if Pointer(gEntryRegistry[I]) = Ptr then
+    Cur := gEntryBuckets[Slot];
+    if Cur = nil then
+      Exit;
+    if Cur = Ptr then
     begin
       Result := (PXScriptEntryPoint(Ptr)^.Magic = XSCRIPT_BYTECODE_MAGIC);
       Exit;
     end;
+    Slot := (Slot + 1) and Mask;
   end;
+end;
+
+procedure ShutdownEntryRegistry;
+var
+  I: Integer;
+  P: Pointer;
+begin
+  for I := 0 to Length(gEntryBuckets) - 1 do
+  begin
+    P := gEntryBuckets[I];
+    if (P <> nil) and (P <> cEntryTombstone) then
+    begin
+      gEntryBuckets[I] := nil;
+      PXScriptEntryPoint(P)^.Magic := 0;
+      PXScriptEntryPoint(P)^.Module := nil;
+      Dispose(PXScriptEntryPoint(P));
+    end;
+  end;
+  gEntryBuckets := nil;
+  gEntryMask := 0;
+  gEntryCount := 0;
+  gEntryUsed := 0;
 end;
 
 {===============================================================================
@@ -876,6 +1094,12 @@ begin
     opStrClear:      Result := 'STR_CLEAR';
     opStrLen:        Result := 'STR_LEN';
     opStrSetChar:    Result := 'STR_SETCHAR';
+    opStrAppendPtr:  Result := 'STR_APPEND_PTR';
+    opStrClearPtr:   Result := 'STR_CLEAR_PTR';
+    opStrPos:        Result := 'STR_POS';
+    opStrCharAt:     Result := 'STR_CHARAT';
+    opAllocFrame:    Result := 'ALLOC_FRAME';
+    opFreeFrame:     Result := 'FREE_FRAME';
     opHandleFromObj: Result := 'HANDLE_FROM_OBJ';
     opObjFromHandle: Result := 'OBJ_FROM_HANDLE';
     opCallHost:      Result := 'CALL_HOST';
@@ -1027,6 +1251,7 @@ begin
   FCode := nil;
   FFunctions := nil;
   FConstStrings := nil;
+  FConstStrBuckets := nil;
   FHostFuncs := nil;
   FLabelTargets := nil;
   FFixupPCs := nil;
@@ -1044,6 +1269,8 @@ begin
   FActiveFunc := -1;
   FConstStrings := nil;
   FConstStrCount := 0;
+  FConstStrBuckets := nil;
+  FConstStrMask := 0;
   FHostFuncs := nil;
   FHostFuncCount := 0;
   FGlobalCount := 0;
@@ -1160,18 +1387,51 @@ begin
   FLabelTargets[LabelId] := FCodeCount;
 end;
 
-function TXScriptBytecodeBuilder.AddConstString(const S: AnsiString): Integer;
+function HashAnsiStrFNV1a(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
-  I, NewCap: Integer;
+  I, Len: Integer;
+  H: LongWord;
+  P: PAnsiChar;
 begin
-  for I := 0 to FConstStrCount - 1 do
+  H := 2166136261;
+  Len := Length(S);
+  if Len > 0 then
   begin
-    if FConstStrings[I] = S then
+    P := PAnsiChar(Pointer(S));
+    for I := 0 to Len - 1 do
     begin
-      Result := I;
-      Exit;
+      H := H xor Byte(P[I]);
+      H := LongWord(H * 16777619);
     end;
   end;
+  Result := H;
+end;
+
+function TXScriptBytecodeBuilder.AddConstString(const S: AnsiString): Integer;
+var
+  I, NewCap, BucketCap, Slot, Idx: Integer;
+  H: LongWord;
+begin
+  H := HashAnsiStrFNV1a(S);
+
+  { O(1) hash lookup in existing string pool }
+  if Length(FConstStrBuckets) > 0 then
+  begin
+    Slot := Integer(H and LongWord(FConstStrMask));
+    while True do
+    begin
+      Idx := FConstStrBuckets[Slot];
+      if Idx < 0 then
+        Break;
+      if FConstStrings[Idx] = S then
+      begin
+        Result := Idx;
+        Exit;
+      end;
+      Slot := (Slot + 1) and FConstStrMask;
+    end;
+  end;
+
   if FConstStrCount >= Length(FConstStrings) then
   begin
     NewCap := Length(FConstStrings) * 2;
@@ -1182,6 +1442,34 @@ begin
   Result := FConstStrCount;
   FConstStrings[Result] := S;
   Inc(FConstStrCount);
+
+  { Grow & rehash string pool index at 60% load }
+  BucketCap := Length(FConstStrBuckets);
+  if (BucketCap = 0) or (FConstStrCount * 10 >= BucketCap * 6) then
+  begin
+    if BucketCap < 64 then
+      BucketCap := 64
+    else
+      BucketCap := BucketCap * 2;
+    SetLength(FConstStrBuckets, BucketCap);
+    FConstStrMask := BucketCap - 1;
+    for I := 0 to BucketCap - 1 do
+      FConstStrBuckets[I] := -1;
+    for I := 0 to FConstStrCount - 1 do
+    begin
+      Slot := Integer(HashAnsiStrFNV1a(FConstStrings[I]) and LongWord(FConstStrMask));
+      while FConstStrBuckets[Slot] >= 0 do
+        Slot := (Slot + 1) and FConstStrMask;
+      FConstStrBuckets[Slot] := I;
+    end;
+  end
+  else
+  begin
+    Slot := Integer(H and LongWord(FConstStrMask));
+    while FConstStrBuckets[Slot] >= 0 do
+      Slot := (Slot + 1) and FConstStrMask;
+    FConstStrBuckets[Slot] := Result;
+  end;
 end;
 
 function TXScriptBytecodeBuilder.AllocGlobal: Integer;
@@ -1194,13 +1482,19 @@ function TXScriptBytecodeBuilder.RegisterHostFunc(const AName: AnsiString;
   Address: Pointer; const Params: array of TXScriptHostParamKind;
   ReturnKind: TFFIReturnKind; ReturnAsHandle: Boolean): Integer;
 var
-  I, NewCap: Integer;
+  I, NewCap, PCount, SlotOff: Integer;
+  CanFast: Boolean;
+  BoolMask: Byte;
+  HasStr, HasVar: Boolean;
+  FMask: LongWord;
+  PK: TXScriptHostParamKind;
 begin
   if Address = nil then
     raise Exception.CreateFmt('TXScriptBytecodeBuilder.RegisterHostFunc(%s): Address is nil', [AName]);
-  if Length(Params) > cScriptFFIMaxArgs then
+  PCount := Length(Params);
+  if PCount > cScriptFFIMaxArgs then
     raise Exception.CreateFmt('TXScriptBytecodeBuilder.RegisterHostFunc(%s): arg count %d exceeds %d',
-      [AName, Length(Params), cScriptFFIMaxArgs]);
+      [AName, PCount, cScriptFFIMaxArgs]);
 
   if FHostFuncCount >= Length(FHostFuncs) then
   begin
@@ -1212,11 +1506,74 @@ begin
   Result := FHostFuncCount;
   FHostFuncs[Result].Name := AName;
   FHostFuncs[Result].Address := Address;
-  SetLength(FHostFuncs[Result].Params, Length(Params));
-  for I := 0 to Length(Params) - 1 do
-    FHostFuncs[Result].Params[I] := Params[I];
+  SetLength(FHostFuncs[Result].Params, PCount);
+
+  { Precompute hot-path dispatch metadata once at compile/registration time }
+  CanFast := (PCount <= 4) and (ReturnKind in [
+    frkVoid, frkInt8, frkUInt8, frkInt16, frkUInt16,
+    frkInt32, frkUInt32, {$IFDEF CPUX86_64}frkInt64,{$ENDIF} frkPtrInt, frkBoolean
+  ]);
+  BoolMask := 0;
+  HasStr := False;
+  HasVar := False;
+  FMask := 0;
+  if ReturnKind = frkAnsiString then
+    SlotOff := 1
+  else
+    SlotOff := 0;
+
+  for I := 0 to PCount - 1 do
+  begin
+    PK := Params[I];
+    FHostFuncs[Result].Params[I] := PK;
+    case PK of
+      hpkInt32, hpkUInt32, hpkPointer:
+        ;
+      hpkInt64:
+        begin
+          {$IFNDEF CPUX86_64}
+          CanFast := False;
+          {$ENDIF}
+        end;
+      hpkBoolean:
+        if I < 4 then
+          BoolMask := BoolMask or Byte(1 shl I);
+      hpkSingle, hpkDouble:
+        begin
+          CanFast := False;
+          if SlotOff + I < 4 then
+            FMask := FMask or (LongWord(1) shl (SlotOff + I));
+        end;
+      hpkAnsiString:
+        begin
+          CanFast := False;
+          HasStr := True;
+        end;
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean,
+      hpkVarPointer, hpkVarSingle, hpkVarAnsiString:
+        begin
+          CanFast := False;
+          HasVar := True;
+        end;
+      hpkObjHandle:
+        CanFast := False;
+    else
+      CanFast := False;
+    end;
+  end;
+
   FHostFuncs[Result].ReturnKind := ReturnKind;
   FHostFuncs[Result].ReturnAsHandle := ReturnAsHandle;
+  FHostFuncs[Result].ParamCount := Byte(PCount);
+  if CanFast then
+    FHostFuncs[Result].FastScalarCall := 1
+  else
+    FHostFuncs[Result].FastScalarCall := 0;
+  FHostFuncs[Result].BoolArgMask := BoolMask;
+  FHostFuncs[Result].HasStrParams := HasStr;
+  FHostFuncs[Result].HasVarParams := HasVar;
+  FHostFuncs[Result].FloatMask := FMask;
   Inc(FHostFuncCount);
 end;
 
@@ -1351,9 +1708,10 @@ begin
   Result := EmitRaw(opClearSlot, 0, Slot, 0, 0);
 end;
 
-function TXScriptBytecodeBuilder.EmitIncLocal(Slot: SmallInt; Delta: Int32): Integer;
+function TXScriptBytecodeBuilder.EmitIncLocal(Slot: SmallInt; Delta: Int32;
+  WrapInt32: Boolean): Integer;
 begin
-  Result := EmitRaw(opIncLocal, 0, Slot, Delta, 0);
+  Result := EmitRaw(opIncLocal, Byte(Ord(WrapInt32)), Slot, Delta, 0);
 end;
 
 function TXScriptBytecodeBuilder.EmitAddI: Integer;
@@ -1548,6 +1906,36 @@ begin
   Result := EmitRaw(opStrSetChar, 0, 0, 0, 0);
 end;
 
+function TXScriptBytecodeBuilder.EmitStrAppendPtr: Integer;
+begin
+  Result := EmitRaw(opStrAppendPtr, 0, 0, 0, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitStrClearPtr: Integer;
+begin
+  Result := EmitRaw(opStrClearPtr, 0, 0, 0, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitStrPos: Integer;
+begin
+  Result := EmitRaw(opStrPos, 0, 0, 0, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitStrCharAt: Integer;
+begin
+  Result := EmitRaw(opStrCharAt, 0, 0, 0, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitAllocFrame(DestSlot: SmallInt; ByteSize: Int32): Integer;
+begin
+  Result := EmitRaw(opAllocFrame, 0, DestSlot, ByteSize, 0);
+end;
+
+function TXScriptBytecodeBuilder.EmitFreeFrame: Integer;
+begin
+  Result := EmitRaw(opFreeFrame, 0, 0, 0, 0);
+end;
+
 function TXScriptBytecodeBuilder.EmitHandleFromObj(IsObject: Boolean): Integer;
 begin
   Result := EmitRaw(opHandleFromObj, Byte(Ord(IsObject)), 0, 0, 0);
@@ -1642,6 +2030,13 @@ end;
 
 destructor TXScriptVM.Destroy;
 begin
+  FreeOverflowBlocksTo(0);
+  ClearPinnedStrings(cScriptFFIMaxArgs);
+  FTmpStrA := '';
+  FFastRetStr := '';
+  {$IFNDEF CPUX86_64}
+  FFFIRes.AnsiStrValue := '';
+  {$ENDIF}
   FStack := nil;
   FStrStack := nil;
   FStackKinds := nil;
@@ -1652,6 +2047,8 @@ begin
   FGlobalStrings := nil;
   FGlobalKinds := nil;
   FFrames := nil;
+  FScratchArena := nil;
+  FOverflowAllocs := nil;
   inherited Destroy;
 end;
 
@@ -1673,6 +2070,40 @@ begin
   SetLength(FGlobalKinds, FConfig.MaxGlobals);
 
   SetLength(FFrames, FConfig.MaxCallDepth);
+
+  if Length(FScratchArena) < cDefaultScratchBytes then
+    SetLength(FScratchArena, cDefaultScratchBytes);
+end;
+
+function TXScriptVM.AllocOverflowBlock(ByteSize: Integer): Pointer;
+var
+  NewCap: Integer;
+begin
+  Result := AllocMem(ByteSize);
+  if FOverflowCount >= Length(FOverflowAllocs) then
+  begin
+    NewCap := Length(FOverflowAllocs) * 2;
+    if NewCap < 16 then
+      NewCap := 16;
+    SetLength(FOverflowAllocs, NewCap);
+  end;
+  FOverflowAllocs[FOverflowCount] := Result;
+  Inc(FOverflowCount);
+end;
+
+procedure TXScriptVM.FreeOverflowBlocksTo(Mark: Integer);
+begin
+  if Mark < 0 then
+    Mark := 0;
+  while FOverflowCount > Mark do
+  begin
+    Dec(FOverflowCount);
+    if FOverflowAllocs[FOverflowCount] <> nil then
+    begin
+      FreeMem(FOverflowAllocs[FOverflowCount]);
+      FOverflowAllocs[FOverflowCount] := nil;
+    end;
+  end;
 end;
 
 function TXScriptVM.GetActiveHandleTable: TScriptHandleTable;
@@ -1741,11 +2172,386 @@ begin
   end;
 end;
 
+function TXScriptVM.InvokeHostGeneral(HostDescPtr: PXScriptHostFuncDesc;
+  BaseArgSP: Integer; var SP, PeakSP: Integer; MaxSP, ErrPC: Integer;
+  var HasPinnedStr: Boolean; var PinnedStrCount: Integer): Boolean;
+var
+  K, ParamCount: Integer;
+  TmpDbl: Double;
+  FA: Single;
+  Addr, ObjPtr: Pointer;
+  Hdl: TScriptHandle;
+  {$IFDEF CPUX86_64}
+  FFISlots: array[0..cScriptFFIMaxSlots - 1] of TFFISlot;
+  SlotOff, SIdx: Integer;
+  RawInt, RawFloat64: TFFISlot;
+  {$ENDIF}
+  {$IFNDEF CPUX86_64}
+  procedure InvokeHostTyped(Target: Pointer; const CallArgs: array of TFFIArg;
+    RetKind: TFFIReturnKind; out OutRes: TFFIResult);
+  begin
+    InvokeWin64HostCallback(Target, CallArgs, RetKind, OutRes);
+  end;
+  {$ENDIF}
+begin
+  Result := True;
+  ParamCount := HostDescPtr^.ParamCount;
+  HasPinnedStr := HostDescPtr^.HasStrParams;
+  PinnedStrCount := ParamCount;
+
+  {$IFDEF CPUX86_64}
+  if HostDescPtr^.ReturnKind = frkAnsiString then
+  begin
+    if Pointer(FFastRetStr) <> nil then
+      FFastRetStr := '';
+    FFISlots[0] := TFFISlot(PtrUInt(@FFastRetStr));
+    SlotOff := 1;
+  end
+  else
+    SlotOff := 0;
+
+  for K := 0 to ParamCount - 1 do
+  begin
+    SIdx := SlotOff + K;
+    case HostDescPtr^.Params[K] of
+      hpkInt32:
+        FFISlots[SIdx] := TFFISlot(Int64(Int32(FStack[BaseArgSP + K])));
+      hpkUInt32:
+        FFISlots[SIdx] := TFFISlot(LongWord(FStack[BaseArgSP + K] and $FFFFFFFF));
+      hpkInt64:
+        FFISlots[SIdx] := TFFISlot(FStack[BaseArgSP + K]);
+      hpkBoolean:
+        FFISlots[SIdx] := TFFISlot(Ord(FStack[BaseArgSP + K] <> 0));
+      hpkPointer:
+        FFISlots[SIdx] := TFFISlot(PtrUInt(FStack[BaseArgSP + K]));
+      hpkSingle:
+        FFISlots[SIdx] := TFFISlot(LongWord(FStack[BaseArgSP + K] and $FFFFFFFF));
+      hpkDouble:
+        begin
+          TmpDbl := SlotInt64ToSingle(FStack[BaseArgSP + K]);
+          FFISlots[SIdx] := PFFISlot(@TmpDbl)^;
+        end;
+      hpkAnsiString:
+        begin
+          FPinnedStrings[K] := FStrStack[BaseArgSP + K];
+          FFISlots[SIdx] := TFFISlot(PtrUInt(Pointer(FPinnedStrings[K])));
+          FStrStack[BaseArgSP + K] := '';
+          FStackKinds[BaseArgSP + K] := cSlotKindRaw;
+        end;
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean,
+      hpkVarPointer, hpkVarSingle, hpkVarAnsiString:
+        begin
+          Addr := Pointer(PtrUInt(FStack[BaseArgSP + K]));
+          FVarAddrs[K] := Addr;
+          FFISlots[SIdx] := TFFISlot(PtrUInt(Addr));
+        end;
+      hpkObjHandle:
+        begin
+          Hdl := TScriptHandle(FStack[BaseArgSP + K]);
+          ObjPtr := GetActiveHandleTable.ResolveHandle(Hdl);
+          FFISlots[SIdx] := TFFISlot(PtrUInt(ObjPtr));
+        end;
+    else
+      FFISlots[SIdx] := TFFISlot(FStack[BaseArgSP + K]);
+    end;
+  end;
+
+  RawInt := 0;
+  RawFloat64 := 0;
+  if SlotOff + ParamCount > 0 then
+    InvokeWin64HostCallbackRaw(
+      HostDescPtr^.Address, @FFISlots[0], SlotOff + ParamCount,
+      HostDescPtr^.FloatMask, @RawInt, @RawFloat64
+    )
+  else
+    InvokeWin64HostCallbackRaw(
+      HostDescPtr^.Address, nil, 0, 0, @RawInt, @RawFloat64
+    );
+
+  if HasPinnedStr then
+  begin
+    for K := 0 to ParamCount - 1 do
+      if HostDescPtr^.Params[K] = hpkAnsiString then
+        FPinnedStrings[K] := '';
+    HasPinnedStr := False;
+  end;
+
+  if HostDescPtr^.HasVarParams then
+  begin
+    for K := 0 to ParamCount - 1 do
+    begin
+      if HostDescPtr^.Params[K] in [
+        hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+        hpkVarInt32, hpkVarUInt32, hpkVarBoolean, hpkVarPointer, hpkVarSingle
+      ] then
+        NormalizeVMVarSlot(HostDescPtr^.Params[K], FVarAddrs[K]);
+    end;
+  end;
+
+  if HostDescPtr^.ReturnKind <> frkVoid then
+  begin
+    if SP >= MaxSP then
+    begin
+      SetError(vmErrStackOverflow, ErrPC, 'opCallHost: stack overflow on return');
+      Result := False;
+      Exit;
+    end;
+    case HostDescPtr^.ReturnKind of
+      frkInt8:
+        FStack[SP] := Int64(ShortInt(Byte(RawInt and $FF)));
+      frkUInt8:
+        FStack[SP] := Int64(Byte(RawInt and $FF));
+      frkInt16:
+        FStack[SP] := Int64(SmallInt(Word(RawInt and $FFFF)));
+      frkUInt16:
+        FStack[SP] := Int64(Word(RawInt and $FFFF));
+      frkInt32:
+        FStack[SP] := Int64(Int32(LongWord(RawInt and $FFFFFFFF)));
+      frkUInt32:
+        FStack[SP] := Int64(LongWord(RawInt and $FFFFFFFF));
+      frkInt64:
+        FStack[SP] := Int64(RawInt);
+      frkPtrInt:
+        if HostDescPtr^.ReturnAsHandle then
+          FStack[SP] := Int64(GetActiveHandleTable.GetOrRegisterHandle(Pointer(PtrUInt(RawInt))))
+        else
+          FStack[SP] := Int64(PtrUInt(RawInt));
+      frkBoolean:
+        FStack[SP] := Ord(Byte(RawInt and $FF) <> 0);
+      frkSingle:
+        FStack[SP] := Int64(LongWord(RawFloat64 and $FFFFFFFF));
+      frkDouble:
+        begin
+          FA := PDouble(@RawFloat64)^;
+          FStack[SP] := SingleToSlotInt64(FA);
+        end;
+      frkAnsiString:
+        begin
+          FStrStack[SP] := FFastRetStr;
+          FStackKinds[SP] := cSlotKindString;
+          FStack[SP] := 0;
+          FFastRetStr := '';
+        end;
+    else
+      FStack[SP] := 0;
+    end;
+    Inc(SP);
+    if SP > PeakSP then PeakSP := SP;
+  end;
+  {$ELSE}
+  for K := 0 to ParamCount - 1 do
+  begin
+    FVarAddrs[K] := nil;
+    case HostDescPtr^.Params[K] of
+      hpkInt32:
+        FFFIArgs[K] := FFIArgInt32(Integer(FStack[BaseArgSP + K]));
+      hpkUInt32:
+        FFFIArgs[K] := FFIArgUInt32(LongWord(FStack[BaseArgSP + K] and $FFFFFFFF));
+      hpkInt64:
+        FFFIArgs[K] := FFIArgInt64(FStack[BaseArgSP + K]);
+      hpkBoolean:
+        FFFIArgs[K] := FFIArgBool(FStack[BaseArgSP + K] <> 0);
+      hpkPointer:
+        FFFIArgs[K] := FFIArgPtr(Pointer(PtrUInt(FStack[BaseArgSP + K])));
+      hpkSingle:
+        FFFIArgs[K] := FFIArgSingle(SlotInt64ToSingle(FStack[BaseArgSP + K]));
+      hpkDouble:
+        begin
+          TmpDbl := SlotInt64ToSingle(FStack[BaseArgSP + K]);
+          FFFIArgs[K] := FFIArgDouble(TmpDbl);
+        end;
+      hpkAnsiString:
+        begin
+          FPinnedStrings[K] := FStrStack[BaseArgSP + K];
+          FFFIArgs[K] := FFIArgAnsiString(FPinnedStrings[K]);
+          FStrStack[BaseArgSP + K] := '';
+          FStackKinds[BaseArgSP + K] := cSlotKindRaw;
+        end;
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean,
+      hpkVarPointer, hpkVarSingle, hpkVarAnsiString:
+        begin
+          Addr := Pointer(PtrUInt(FStack[BaseArgSP + K]));
+          FVarAddrs[K] := Addr;
+          FFFIArgs[K] := FFIArgVar(Addr);
+        end;
+      hpkObjHandle:
+        begin
+          Hdl := TScriptHandle(FStack[BaseArgSP + K]);
+          ObjPtr := GetActiveHandleTable.ResolveHandle(Hdl);
+          FFFIArgs[K] := FFIArgPtr(ObjPtr);
+        end;
+    else
+      FFFIArgs[K] := FFIArgInt64(FStack[BaseArgSP + K]);
+    end;
+  end;
+
+  if ParamCount = 0 then
+    InvokeHostTyped(HostDescPtr^.Address, [], HostDescPtr^.ReturnKind, FFFIRes)
+  else
+    InvokeHostTyped(HostDescPtr^.Address, Slice(FFFIArgs, ParamCount), HostDescPtr^.ReturnKind, FFFIRes);
+
+  if HasPinnedStr then
+  begin
+    for K := 0 to ParamCount - 1 do
+      if HostDescPtr^.Params[K] = hpkAnsiString then
+        FPinnedStrings[K] := '';
+    HasPinnedStr := False;
+  end;
+
+  if HostDescPtr^.HasVarParams then
+  begin
+    for K := 0 to ParamCount - 1 do
+      if FVarAddrs[K] <> nil then
+        NormalizeVMVarSlot(HostDescPtr^.Params[K], FVarAddrs[K]);
+  end;
+
+  if HostDescPtr^.ReturnKind <> frkVoid then
+  begin
+    if SP >= MaxSP then
+    begin
+      SetError(vmErrStackOverflow, ErrPC, 'opCallHost: stack overflow on return');
+      Result := False;
+      Exit;
+    end;
+    case HostDescPtr^.ReturnKind of
+      frkInt8, frkInt16, frkInt32:
+        FStack[SP] := Int64(FFFIRes.Int32Value);
+      frkUInt8, frkUInt16, frkUInt32:
+        FStack[SP] := Int64(FFFIRes.UInt32Value);
+      frkInt64:
+        FStack[SP] := FFFIRes.Int64Value;
+      frkPtrInt:
+        if HostDescPtr^.ReturnAsHandle then
+          FStack[SP] := Int64(GetActiveHandleTable.GetOrRegisterHandle(FFFIRes.PtrValue))
+        else
+          FStack[SP] := Int64(PtrUInt(FFFIRes.PtrValue));
+      frkBoolean:
+        FStack[SP] := Ord(FFFIRes.BoolValue);
+      frkSingle:
+        FStack[SP] := SingleToSlotInt64(FFFIRes.SingleValue);
+      frkDouble:
+        begin
+          FA := FFFIRes.DoubleValue;
+          FStack[SP] := SingleToSlotInt64(FA);
+        end;
+      frkAnsiString:
+        begin
+          FStrStack[SP] := FFFIRes.AnsiStrValue;
+          FStackKinds[SP] := cSlotKindString;
+          FStack[SP] := 0;
+          FFFIRes.AnsiStrValue := '';
+        end;
+    else
+      FStack[SP] := 0;
+    end;
+    Inc(SP);
+    if SP > PeakSP then PeakSP := SP;
+  end;
+  {$ENDIF}
+end;
+
 procedure TXScriptVM.SetError(Err: TXScriptVMError; PC: Integer; const Msg: AnsiString);
 begin
   FStats.LastError := Err;
   FStats.LastErrorPC := PC;
   FStats.LastErrorMessage := Msg;
+end;
+
+procedure TXScriptVM.SetErrorFmt(Err: TXScriptVMError; PC: Integer;
+  const Fmt: AnsiString; const Args: array of const);
+begin
+  FStats.LastError := Err;
+  FStats.LastErrorPC := PC;
+  FStats.LastErrorMessage := Format(Fmt, Args);
+end;
+
+function TXScriptVM.FormatCallStack(FrameTop: Integer): AnsiString;
+var
+  StartIdx, FIdx, FnId: Integer;
+  ModRef, PrevMod: TXScriptModule;
+  FrameLabel: AnsiString;
+begin
+  Result := '';
+  if FrameTop < 0 then
+    Exit;
+  StartIdx := FrameTop - 15;
+  if StartIdx < 0 then
+    StartIdx := 0;
+  if StartIdx > 0 then
+    Result := '... -> ';
+  PrevMod := nil;
+  for FIdx := StartIdx to FrameTop do
+  begin
+    ModRef := FFrames[FIdx].Module;
+    FnId := FFrames[FIdx].FuncId;
+    if (ModRef <> nil) and (FnId >= 0) and (FnId < Length(ModRef.FFunctions)) then
+    begin
+      if (ModRef <> PrevMod) and (ModRef.Name <> '') then
+        FrameLabel := ModRef.Name + '.' + ModRef.FFunctions[FnId].Name
+      else
+        FrameLabel := ModRef.FFunctions[FnId].Name;
+    end
+    else
+      FrameLabel := '<unknown>';
+    if FIdx > StartIdx then
+      Result := Result + ' -> ';
+    Result := Result + FrameLabel;
+    PrevMod := ModRef;
+  end;
+end;
+
+procedure TXScriptVM.AppendErrorContext(FrameTop: Integer; LastOp: TXScriptOpCode);
+var
+  StackStr: AnsiString;
+begin
+  if FStats.LastError = vmOk then
+    Exit;
+  StackStr := FormatCallStack(FrameTop);
+  if StackStr <> '' then
+    FStats.LastErrorMessage := FStats.LastErrorMessage +
+      ' [op=' + ScriptOpCodeName(LastOp) + ', stack=' + StackStr + ']'
+  else
+    FStats.LastErrorMessage := FStats.LastErrorMessage +
+      ' [op=' + ScriptOpCodeName(LastOp) + ']';
+end;
+
+procedure TXScriptVM.HandleHostOrVMException(E: Exception; ActiveModule: TXScriptModule;
+  FrameTop, ErrPC, ActiveHostIdx: Integer; LastOp: TXScriptOpCode);
+var
+  CurFuncName: AnsiString;
+begin
+  if (ActiveHostIdx >= 0) and (ActiveModule <> nil) and
+     (ActiveHostIdx < Length(ActiveModule.FHostFuncs)) then
+  begin
+    SetError(vmErrHostException, ErrPC,
+      Format('Host callback "%s" raised %s: %s',
+        [ActiveModule.FHostFuncs[ActiveHostIdx].Name, E.ClassName, E.Message]));
+  end
+  else
+  begin
+    if (ActiveModule <> nil) and (FrameTop >= 0) and
+       (FFrames[FrameTop].FuncId >= 0) and
+       (FFrames[FrameTop].FuncId < Length(ActiveModule.FFunctions)) then
+      CurFuncName := ActiveModule.Name + '.' + ActiveModule.FFunctions[FFrames[FrameTop].FuncId].Name
+    else
+      CurFuncName := '<unknown>';
+    SetError(vmErrHostException, ErrPC,
+      Format('VM exception in %s @ %s: %s: %s',
+        [CurFuncName, ScriptOpCodeName(LastOp), E.ClassName, E.Message]));
+  end;
+end;
+
+procedure TXScriptVM.ClearPinnedStrings(Count: Integer);
+var
+  I: Integer;
+begin
+  if Count > cScriptFFIMaxArgs then
+    Count := cScriptFFIMaxArgs;
+  for I := 0 to Count - 1 do
+    if Pointer(FPinnedStrings[I]) <> nil then
+      FPinnedStrings[I] := '';
 end;
 
 procedure TXScriptVM.ClearAllActiveStrings(MaxSP, MaxLocalIdx: Integer);
@@ -1890,8 +2696,23 @@ begin
   Result := Execute(Module, FuncId, Args, ResultVal);
 end;
 
-function TXScriptVM.Execute(Module: TXScriptModule; FuncId: Integer;
-  const Args: array of TXScriptValue; out ResultVal: TXScriptValue): Boolean;
+procedure VMHelperStrConcat(var Dest, Right: AnsiString);
+begin
+  Dest := Dest + Right;
+  Right := '';
+end;
+
+procedure VMHelperStrAppendPtr(Addr: Pointer; var Right: AnsiString);
+begin
+  if Length(Right) > 0 then
+    PAnsiStringVM(Addr)^ := PAnsiStringVM(Addr)^ + Right;
+  Right := '';
+end;
+
+function TXScriptVM.RunLoop(Module: TXScriptModule; FuncId: Integer;
+  InitialBudget: Int64; out OutBudget, OutHostCalls, OutScriptCalls: Int64;
+  out OutSP, OutPeakSP, OutPeakLocalTop, OutPeakFrameTop, OutFrameTop, OutPC: Integer;
+  out ResultVal: TXScriptValue): Boolean;
 var
   CodePtr: PXScriptInstrBuf;
   CodeLen: Integer;
@@ -1899,154 +2720,1909 @@ var
   ExtEntry: PXScriptEntryPoint;
   StackPtr: PInt64Buf;
   LocalsPtr: PInt64Buf;
+  StackKindsPtr: PByteBuf;
+  LocalKindsPtr: PByteBuf;
+  StrStackPtr: PAnsiStringBuf;
+  LocalStrsPtr: PAnsiStringBuf;
+  FramesPtr: PXScriptCallFrameBuf;
+  FuncsPtr: PXScriptFuncDescBuf;
+  FuncsLen: Integer;
+  HostFuncsPtr: PXScriptHostDescBuf;
+  HostFuncsLen: Integer;
+  ConstStrsPtr: PAnsiStringBuf;
+  ConstStrsLen: Integer;
+  ScratchPtr: PByteBuf;
+  ScratchCap, ScratchTop: Integer;
+  LocalsStartAddr, LocalsEndAddr: PtrUInt;
+  GlobalsStartAddr, GlobalsEndAddr: PtrUInt;
   Instr: PXScriptInstr;
-  LastOp: TXScriptOpCode;
-  CurFuncName: AnsiString;
+  FuncDescPtr: PXScriptFuncDesc;
+  HostDescPtr: PXScriptHostFuncDesc;
 
   PC, SP, FrameTop, LocalBase, LocalTop: Integer;
   MaxSP, MaxFrames, MaxLocals: Integer;
   PeakSP, PeakLocalTop, PeakFrameTop: Integer;
+  Budget, HostCalls, ScriptCalls: Int64;
 
-  InitialBudget, Budget: Int64;
-  HostCalls, ScriptCalls: Int64;
-
-  { Hot-loop scratch variables }
   A64, B64: Int64;
   FA, FB: Single;
-  TmpDbl: Double;
   U32A, U32B: LongWord;
   CmpRes: Boolean;
   SlotIdx, TargetFrame, DepthDiff, StepIdx, K, ArgCount, CalleeId: Integer;
   Addr: Pointer;
-  TmpStrA: AnsiString;
+  AddrU: PtrUInt;
   HostIdx, ParamCount, BaseArgSP: Integer;
-  FFIArgs: array[0..cScriptFFIMaxArgs - 1] of TFFIArg;
-  PinnedStrings: array[0..cScriptFFIMaxArgs - 1] of AnsiString;
-  VarAddrs: array[0..cScriptFFIMaxArgs - 1] of Pointer;
-  FFIRes: TFFIResult;
-  HasPinnedStr: Boolean;
   Hdl: TScriptHandle;
   ObjPtr: Pointer;
-  FuncDesc: TXScriptFuncDesc;
-  Running: Boolean;
-  Aborted: Boolean;
+  Running, Aborted: Boolean;
+  NeedBytes: Integer;
+  BMask: Byte;
+  A0, A1, A2, A3, RawRet: THostScalarWord;
+begin
+  MaxSP := FConfig.MaxOperandStack;
+  MaxFrames := FConfig.MaxCallDepth;
+  MaxLocals := FConfig.MaxLocalSlots;
 
-  { Non-overloaded wrapper so Delphi 7 accepts Slice(FFIArgs, ParamCount) cleanly }
-  procedure InvokeHostTyped(Target: Pointer; const CallArgs: array of TFFIArg;
-    RetKind: TFFIReturnKind; out OutRes: TFFIResult);
+  ActiveModule := Module;
+  FRunActiveModule := ActiveModule;
+  CodePtr := @ActiveModule.FCode[0];
+  CodeLen := Length(ActiveModule.FCode);
+  FuncsLen := Length(ActiveModule.FFunctions);
+  FuncsPtr := @ActiveModule.FFunctions[0];
+  HostFuncsLen := Length(ActiveModule.FHostFuncs);
+  if HostFuncsLen > 0 then
+    HostFuncsPtr := @ActiveModule.FHostFuncs[0]
+  else
+    HostFuncsPtr := nil;
+  ConstStrsLen := Length(ActiveModule.FConstStrings);
+  if ConstStrsLen > 0 then
+    ConstStrsPtr := @ActiveModule.FConstStrings[0]
+  else
+    ConstStrsPtr := nil;
+
+  StackPtr := @FStack[0];
+  LocalsPtr := @FLocals[0];
+  StackKindsPtr := @FStackKinds[0];
+  LocalKindsPtr := @FLocalKinds[0];
+  StrStackPtr := @FStrStack[0];
+  LocalStrsPtr := @FLocalStrings[0];
+  FramesPtr := @FFrames[0];
+  ScratchPtr := @FScratchArena[0];
+  ScratchCap := Length(FScratchArena);
+  ScratchTop := 0;
+
+  LocalsStartAddr := PtrUInt(LocalsPtr);
+  LocalsEndAddr := LocalsStartAddr + PtrUInt(Length(FLocals) * SizeOf(Int64));
+  if Length(FGlobals) > 0 then
   begin
-    InvokeWin64HostCallback(Target, CallArgs, RetKind, OutRes);
+    GlobalsStartAddr := PtrUInt(@FGlobals[0]);
+    GlobalsEndAddr := GlobalsStartAddr + PtrUInt(Length(FGlobals) * SizeOf(Int64));
+  end
+  else
+  begin
+    GlobalsStartAddr := 0;
+    GlobalsEndAddr := 0;
   end;
 
-  function ResolveFrameBase(Depth: Integer): Integer;
-  var
-    FIdx, Steps: Integer;
+  FuncDescPtr := @FuncsPtr[FuncId];
+  SP := 0;
+  FrameTop := 0;
+  LocalBase := 0;
+  LocalTop := FuncDescPtr^.LocalCount;
+  PeakSP := 0;
+  PeakLocalTop := LocalTop;
+  PeakFrameTop := 1;
+  HostCalls := 0;
+  ScriptCalls := 1;
+  PC := FuncDescPtr^.EntryPC;
+  Budget := InitialBudget;
+  SlotIdx := 0;
+  Running := True;
+  Aborted := False;
+
+  while Running do
   begin
-    if Depth = 0 then
+    if LongWord(PC) >= LongWord(CodeLen) then
     begin
-      Result := LocalBase;
-      Exit;
+      SetErrorFmt(vmErrInvalidJump, PC, 'PC %d out of bounds (0..%d)', [PC, CodeLen - 1]);
+      Aborted := True;
+      Break;
     end;
-    FIdx := FrameTop;
-    Steps := Depth;
-    while (Steps > 0) and (FIdx >= 0) do
+
+    Dec(Budget);
+    if Budget < 0 then
     begin
-      FIdx := FFrames[FIdx].DisplayFrame;
-      Dec(Steps);
+      SetErrorFmt(vmErrInstructionLimit, PC,
+        'Instruction limit exceeded (%d)', [FConfig.MaxInstructions]);
+      Aborted := True;
+      Break;
     end;
-    if FIdx < 0 then
-      Result := -1
+
+    Instr := @CodePtr[PC];
+    Inc(PC);
+
+    case Instr^.Op of
+      opNop:
+        ;
+
+      opHalt:
+        Running := False;
+
+      opPop:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opPop: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Dec(SP);
+          if StackKindsPtr[SP] <> cSlotKindRaw then
+          begin
+            StrStackPtr[SP] := '';
+            StackKindsPtr[SP] := cSlotKindRaw;
+          end;
+        end;
+
+      opDup:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opDup: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opDup: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP] := StackPtr[SP - 1];
+          if StackKindsPtr[SP - 1] <> cSlotKindRaw then
+          begin
+            StrStackPtr[SP] := StrStackPtr[SP - 1];
+            StackKindsPtr[SP] := cSlotKindString;
+          end;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opSwap:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opSwap: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          A64 := StackPtr[SP - 1];
+          StackPtr[SP - 1] := StackPtr[SP - 2];
+          StackPtr[SP - 2] := A64;
+          if (StackKindsPtr[SP - 1] or StackKindsPtr[SP - 2]) <> cSlotKindRaw then
+          begin
+            FTmpStrA := StrStackPtr[SP - 1];
+            StrStackPtr[SP - 1] := StrStackPtr[SP - 2];
+            StrStackPtr[SP - 2] := FTmpStrA;
+            FTmpStrA := '';
+            K := StackKindsPtr[SP - 1];
+            StackKindsPtr[SP - 1] := StackKindsPtr[SP - 2];
+            StackKindsPtr[SP - 2] := Byte(K);
+          end;
+        end;
+
+      opPushInt32:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opPushInt32: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP] := Int64(Instr^.Imm32);
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opPushInt64:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opPushInt64: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP] := Instr^.Imm64;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opPushFloat:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opPushFloat: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP] := Int64(LongWord(Instr^.Imm32));
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opPushPtr:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opPushPtr: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP] := Instr^.Imm64;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opPushStr:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opPushStr: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          if LongWord(Instr^.Imm32) < LongWord(ConstStrsLen) then
+            StrStackPtr[SP] := ConstStrsPtr[Instr^.Imm32]
+          else
+            StrStackPtr[SP] := '';
+          StackKindsPtr[SP] := cSlotKindString;
+          StackPtr[SP] := 0;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opLoadLocal:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opLoadLocal: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          if Instr^.SubOp = 0 then
+            SlotIdx := LocalBase + Instr^.ArgA
+          else
+          begin
+            TargetFrame := FrameTop;
+            StepIdx := Instr^.SubOp;
+            while (StepIdx > 0) and (TargetFrame >= 0) do
+            begin
+              TargetFrame := FramesPtr[TargetFrame].DisplayFrame;
+              Dec(StepIdx);
+            end;
+            if TargetFrame < 0 then
+            begin
+              SetError(vmErrInvalidLocal, PC - 1, 'opLoadLocal: invalid outer display depth');
+              Aborted := True;
+              Break;
+            end;
+            SlotIdx := FramesPtr[TargetFrame].LocalBase + Instr^.ArgA;
+          end;
+          if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+          begin
+            SetError(vmErrInvalidLocal, PC - 1, 'opLoadLocal: local index out of bounds');
+            Aborted := True;
+            Break;
+          end;
+          if LocalKindsPtr[SlotIdx] = cSlotKindRaw then
+            StackPtr[SP] := LocalsPtr[SlotIdx]
+          else
+          begin
+            StrStackPtr[SP] := LocalStrsPtr[SlotIdx];
+            StackKindsPtr[SP] := cSlotKindString;
+            StackPtr[SP] := 0;
+          end;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opStoreLocal:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStoreLocal: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          if Instr^.SubOp = 0 then
+          begin
+            SlotIdx := LocalBase + Instr^.ArgA;
+            TargetFrame := FrameTop;
+          end
+          else
+          begin
+            TargetFrame := FrameTop;
+            StepIdx := Instr^.SubOp;
+            while (StepIdx > 0) and (TargetFrame >= 0) do
+            begin
+              TargetFrame := FramesPtr[TargetFrame].DisplayFrame;
+              Dec(StepIdx);
+            end;
+            if TargetFrame < 0 then
+            begin
+              SetError(vmErrInvalidLocal, PC - 1, 'opStoreLocal: invalid outer display depth');
+              Aborted := True;
+              Break;
+            end;
+            SlotIdx := FramesPtr[TargetFrame].LocalBase + Instr^.ArgA;
+          end;
+          if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+          begin
+            SetError(vmErrInvalidLocal, PC - 1, 'opStoreLocal: local index out of bounds');
+            Aborted := True;
+            Break;
+          end;
+          Dec(SP);
+          if StackKindsPtr[SP] = cSlotKindRaw then
+          begin
+            if LocalKindsPtr[SlotIdx] <> cSlotKindRaw then
+            begin
+              LocalStrsPtr[SlotIdx] := '';
+              LocalKindsPtr[SlotIdx] := cSlotKindRaw;
+            end;
+            LocalsPtr[SlotIdx] := StackPtr[SP];
+          end
+          else
+          begin
+            LocalStrsPtr[SlotIdx] := StrStackPtr[SP];
+            LocalKindsPtr[SlotIdx] := cSlotKindString;
+            FramesPtr[TargetFrame].HasStrings := True;
+            StrStackPtr[SP] := '';
+            StackKindsPtr[SP] := cSlotKindRaw;
+          end;
+        end;
+
+      opLoadGlobal:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opLoadGlobal: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          if Instr^.ArgA = 1 then
+          begin
+            Addr := Pointer(PtrUInt(Instr^.Imm64));
+            if Addr = nil then
+            begin
+              SetError(vmErrNullPointer, PC - 1, 'opLoadGlobal: external global pointer is nil');
+              Aborted := True;
+              Break;
+            end;
+            case TXScriptIndKind(Instr^.SubOp) of
+              indInt8:       StackPtr[SP] := Int64(PByteVM(Addr)^);
+              indInt16:      StackPtr[SP] := Int64(PSmallIntVM(Addr)^);
+              indUInt16:     StackPtr[SP] := Int64(PWordVM(Addr)^);
+              indInt32:      StackPtr[SP] := Int64(PInt32VM(Addr)^);
+              indUInt32:     StackPtr[SP] := Int64(PUInt32VM(Addr)^);
+              indInt64:      StackPtr[SP] := PInt64VM(Addr)^;
+              indPointer:    StackPtr[SP] := Int64(PtrUInt(PPointerVM(Addr)^));
+              indFloat:      StackPtr[SP] := Int64(PUInt32VM(Addr)^);
+              indBoolean:    StackPtr[SP] := Ord(PByteVM(Addr)^ <> 0);
+              indAnsiString:
+                begin
+                  StrStackPtr[SP] := PAnsiStringVM(Addr)^;
+                  StackKindsPtr[SP] := cSlotKindString;
+                  StackPtr[SP] := 0;
+                end;
+            else
+              StackPtr[SP] := PInt64VM(Addr)^;
+            end;
+          end
+          else
+          begin
+            SlotIdx := Instr^.Imm32;
+            if LongWord(SlotIdx) >= LongWord(Length(FGlobals)) then
+            begin
+              SetErrorFmt(vmErrInvalidGlobal, PC - 1,
+                'opLoadGlobal: invalid global index %d', [SlotIdx]);
+              Aborted := True;
+              Break;
+            end;
+            if FGlobalKinds[SlotIdx] = cSlotKindString then
+            begin
+              StrStackPtr[SP] := FGlobalStrings[SlotIdx];
+              StackKindsPtr[SP] := cSlotKindString;
+              StackPtr[SP] := 0;
+            end
+            else
+              StackPtr[SP] := FGlobals[SlotIdx];
+          end;
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opStoreGlobal:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStoreGlobal: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Dec(SP);
+          if Instr^.ArgA = 1 then
+          begin
+            Addr := Pointer(PtrUInt(Instr^.Imm64));
+            if Addr = nil then
+            begin
+              SetError(vmErrNullPointer, PC - 1, 'opStoreGlobal: external global pointer is nil');
+              Aborted := True;
+              Break;
+            end;
+            case TXScriptIndKind(Instr^.SubOp) of
+              indInt8:       PByteVM(Addr)^ := Byte(StackPtr[SP]);
+              indInt16:      PSmallIntVM(Addr)^ := SmallInt(StackPtr[SP]);
+              indUInt16:     PWordVM(Addr)^ := Word(StackPtr[SP]);
+              indInt32:      PInt32VM(Addr)^ := Int32(StackPtr[SP]);
+              indUInt32:     PUInt32VM(Addr)^ := LongWord(StackPtr[SP]);
+              indInt64:      PInt64VM(Addr)^ := StackPtr[SP];
+              indPointer:    PPointerVM(Addr)^ := Pointer(PtrUInt(StackPtr[SP]));
+              indFloat:      PUInt32VM(Addr)^ := LongWord(StackPtr[SP] and $FFFFFFFF);
+              indBoolean:    PBooleanVM(Addr)^ := (StackPtr[SP] <> 0);
+              indAnsiString:
+                begin
+                  PAnsiStringVM(Addr)^ := StrStackPtr[SP];
+                  StrStackPtr[SP] := '';
+                  StackKindsPtr[SP] := cSlotKindRaw;
+                end;
+            else
+              PInt64VM(Addr)^ := StackPtr[SP];
+            end;
+          end
+          else
+          begin
+            SlotIdx := Instr^.Imm32;
+            if LongWord(SlotIdx) >= LongWord(Length(FGlobals)) then
+            begin
+              SetErrorFmt(vmErrInvalidGlobal, PC - 1,
+                'opStoreGlobal: invalid global index %d', [SlotIdx]);
+              Aborted := True;
+              Break;
+            end;
+            if StackKindsPtr[SP] = cSlotKindString then
+            begin
+              FGlobalStrings[SlotIdx] := StrStackPtr[SP];
+              FGlobalKinds[SlotIdx] := cSlotKindString;
+              StrStackPtr[SP] := '';
+              StackKindsPtr[SP] := cSlotKindRaw;
+            end
+            else
+            begin
+              if FGlobalKinds[SlotIdx] = cSlotKindString then
+              begin
+                FGlobalStrings[SlotIdx] := '';
+                FGlobalKinds[SlotIdx] := cSlotKindRaw;
+              end;
+              FGlobals[SlotIdx] := StackPtr[SP];
+            end;
+          end;
+        end;
+
+      opLoadAddr:
+        begin
+          if SP >= MaxSP then
+          begin
+            SetError(vmErrStackOverflow, PC - 1, 'opLoadAddr: operand stack overflow');
+            Aborted := True;
+            Break;
+          end;
+          if Instr^.ArgA < 0 then
+          begin
+            SlotIdx := Instr^.Imm32;
+            if LongWord(SlotIdx) >= LongWord(Length(FGlobals)) then
+            begin
+              SetError(vmErrInvalidGlobal, PC - 1, 'opLoadAddr: global index out of bounds');
+              Aborted := True;
+              Break;
+            end;
+            if (Instr^.SubOp and 1) <> 0 then
+            begin
+              FGlobalKinds[SlotIdx] := cSlotKindString;
+              Addr := @FGlobalStrings[SlotIdx];
+            end
+            else
+              Addr := @FGlobals[SlotIdx];
+          end
+          else
+          begin
+            DepthDiff := Instr^.SubOp shr 1;
+            if DepthDiff = 0 then
+            begin
+              TargetFrame := FrameTop;
+              SlotIdx := LocalBase + Instr^.ArgA;
+            end
+            else
+            begin
+              TargetFrame := FrameTop;
+              StepIdx := DepthDiff;
+              while (StepIdx > 0) and (TargetFrame >= 0) do
+              begin
+                TargetFrame := FramesPtr[TargetFrame].DisplayFrame;
+                Dec(StepIdx);
+              end;
+              if TargetFrame < 0 then
+              begin
+                SetError(vmErrInvalidLocal, PC - 1, 'opLoadAddr: invalid display depth');
+                Aborted := True;
+                Break;
+              end;
+              SlotIdx := FramesPtr[TargetFrame].LocalBase + Instr^.ArgA;
+            end;
+            if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+            begin
+              SetError(vmErrInvalidLocal, PC - 1, 'opLoadAddr: local index out of bounds');
+              Aborted := True;
+              Break;
+            end;
+            if (Instr^.SubOp and 1) <> 0 then
+            begin
+              LocalKindsPtr[SlotIdx] := cSlotKindString;
+              FramesPtr[TargetFrame].HasStrings := True;
+              Addr := @LocalStrsPtr[SlotIdx];
+            end
+            else
+              Addr := @LocalsPtr[SlotIdx];
+          end;
+          StackPtr[SP] := Int64(PtrUInt(Addr));
+          Inc(SP);
+          if SP > PeakSP then PeakSP := SP;
+        end;
+
+      opLoadInd:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opLoadInd: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Addr := Pointer(PtrUInt(StackPtr[SP - 1]));
+          if Addr = nil then
+          begin
+            SetError(vmErrNullPointer, PC - 1, 'opLoadInd: null pointer dereference');
+            Aborted := True;
+            Break;
+          end;
+          case TXScriptIndKind(Instr^.SubOp) of
+            indInt8:       StackPtr[SP - 1] := Int64(PByteVM(Addr)^);
+            indInt16:      StackPtr[SP - 1] := Int64(PSmallIntVM(Addr)^);
+            indUInt16:     StackPtr[SP - 1] := Int64(PWordVM(Addr)^);
+            indInt32:      StackPtr[SP - 1] := Int64(PInt32VM(Addr)^);
+            indUInt32:     StackPtr[SP - 1] := Int64(PUInt32VM(Addr)^);
+            indInt64:      StackPtr[SP - 1] := PInt64VM(Addr)^;
+            indPointer:    StackPtr[SP - 1] := Int64(PtrUInt(PPointerVM(Addr)^));
+            indFloat:      StackPtr[SP - 1] := Int64(PUInt32VM(Addr)^);
+            indBoolean:    StackPtr[SP - 1] := Ord(PByteVM(Addr)^ <> 0);
+            indAnsiString:
+              begin
+                StrStackPtr[SP - 1] := PAnsiStringVM(Addr)^;
+                StackKindsPtr[SP - 1] := cSlotKindString;
+                StackPtr[SP - 1] := 0;
+              end;
+          else
+            StackPtr[SP - 1] := PInt64VM(Addr)^;
+          end;
+        end;
+
+      opStoreInd:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStoreInd: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          AddrU := PtrUInt(StackPtr[SP - 2]);
+          Addr := Pointer(AddrU);
+          if Addr = nil then
+          begin
+            SetError(vmErrNullPointer, PC - 1, 'opStoreInd: null pointer dereference');
+            Aborted := True;
+            Break;
+          end;
+          A64 := StackPtr[SP - 1];
+          case TXScriptIndKind(Instr^.SubOp) of
+            indInt8:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(Byte(A64))
+              else
+                PByteVM(Addr)^ := Byte(A64);
+            indInt16:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(SmallInt(A64))
+              else
+                PSmallIntVM(Addr)^ := SmallInt(A64);
+            indUInt16:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(Word(A64))
+              else
+                PWordVM(Addr)^ := Word(A64);
+            indInt32:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(Int32(A64))
+              else
+                PInt32VM(Addr)^ := Int32(A64);
+            indUInt32:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(LongWord(A64))
+              else
+                PUInt32VM(Addr)^ := LongWord(A64);
+            indInt64:
+              PInt64VM(Addr)^ := A64;
+            indPointer:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(PtrUInt(A64))
+              else
+                PPointerVM(Addr)^ := Pointer(PtrUInt(A64));
+            indFloat:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Int64(LongWord(A64 and $FFFFFFFF))
+              else
+                PUInt32VM(Addr)^ := LongWord(A64 and $FFFFFFFF);
+            indBoolean:
+              if ((AddrU >= LocalsStartAddr) and (AddrU < LocalsEndAddr)) or
+                 ((AddrU >= GlobalsStartAddr) and (AddrU < GlobalsEndAddr)) then
+                PInt64VM(Addr)^ := Ord(A64 <> 0)
+              else
+                PBooleanVM(Addr)^ := (A64 <> 0);
+            indAnsiString:
+              begin
+                PAnsiStringVM(Addr)^ := StrStackPtr[SP - 1];
+                StrStackPtr[SP - 1] := '';
+                StackKindsPtr[SP - 1] := cSlotKindRaw;
+              end;
+          else
+            PInt64VM(Addr)^ := A64;
+          end;
+          Dec(SP, 2);
+        end;
+
+      opAddPtrOffset:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opAddPtrOffset: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          StackPtr[SP - 2] := Int64(PtrInt(StackPtr[SP - 2]) + PtrInt(StackPtr[SP - 1]));
+          Dec(SP);
+        end;
+
+      opBoundsCheck:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opBoundsCheck: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          A64 := StackPtr[SP - 1];
+          if (A64 < Int64(Instr^.Imm32)) or (A64 > Instr^.Imm64) then
+          begin
+            SetErrorFmt(vmErrBoundsCheck, PC - 1,
+              'Array index %d out of range [%d..%d]',
+              [A64, Instr^.Imm32, Instr^.Imm64]);
+            Aborted := True;
+            Break;
+          end;
+        end;
+
+      opClearSlot:
+        begin
+          SlotIdx := LocalBase + Instr^.ArgA;
+          if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+          begin
+            SetError(vmErrInvalidLocal, PC - 1, 'opClearSlot: local index out of bounds');
+            Aborted := True;
+            Break;
+          end;
+          LocalsPtr[SlotIdx] := 0;
+          if LocalKindsPtr[SlotIdx] <> cSlotKindRaw then
+          begin
+            LocalStrsPtr[SlotIdx] := '';
+            LocalKindsPtr[SlotIdx] := cSlotKindRaw;
+          end;
+        end;
+
+      opIncLocal:
+        begin
+          SlotIdx := LocalBase + Instr^.ArgA;
+          if Instr^.SubOp = 0 then
+            LocalsPtr[SlotIdx] := LocalsPtr[SlotIdx] + Int64(Instr^.Imm32)
+          else
+            LocalsPtr[SlotIdx] := Int64(Int32(LongWord(LocalsPtr[SlotIdx]) + LongWord(Instr^.Imm32)));
+        end;
+
+      opAddI:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] + StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opSubI:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] - StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opMulI:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] * StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opDivI:
+        begin
+          B64 := StackPtr[SP - 1];
+          if B64 = 0 then
+          begin
+            SetError(vmErrDivByZero, PC - 1, 'opDivI: integer division by zero');
+            Aborted := True;
+            Break;
+          end;
+          A64 := StackPtr[SP - 2];
+          if (A64 = Low(Int64)) and (B64 = -1) then
+            StackPtr[SP - 2] := Low(Int64)
+          else
+            StackPtr[SP - 2] := A64 div B64;
+          Dec(SP);
+        end;
+
+      opModI:
+        begin
+          B64 := StackPtr[SP - 1];
+          if B64 = 0 then
+          begin
+            SetError(vmErrDivByZero, PC - 1, 'opModI: integer modulo by zero');
+            Aborted := True;
+            Break;
+          end;
+          A64 := StackPtr[SP - 2];
+          if (A64 = Low(Int64)) and (B64 = -1) then
+            StackPtr[SP - 2] := 0
+          else
+            StackPtr[SP - 2] := A64 mod B64;
+          Dec(SP);
+        end;
+
+      opNegI:
+        StackPtr[SP - 1] := -StackPtr[SP - 1];
+
+      opAnd:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] and StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opOr:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] or StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opXor:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] xor StackPtr[SP - 1];
+          Dec(SP);
+        end;
+
+      opNot:
+        begin
+          if Instr^.SubOp = 0 then
+            StackPtr[SP - 1] := not StackPtr[SP - 1]
+          else
+            StackPtr[SP - 1] := Ord(StackPtr[SP - 1] = 0);
+        end;
+
+      opShl:
+        begin
+          StackPtr[SP - 2] := StackPtr[SP - 2] shl (Integer(StackPtr[SP - 1]) and 63);
+          Dec(SP);
+        end;
+
+      opShr:
+        begin
+          if Instr^.SubOp = 0 then
+            StackPtr[SP - 2] := LogicalShr64(StackPtr[SP - 2], Integer(StackPtr[SP - 1]))
+          else
+            StackPtr[SP - 2] := ArithShr64(StackPtr[SP - 2], Integer(StackPtr[SP - 1]));
+          Dec(SP);
+        end;
+
+      opCastInt:
+        begin
+          A64 := StackPtr[SP - 1];
+          case TXScriptIndKind(Instr^.SubOp) of
+            indInt8:    StackPtr[SP - 1] := Int64(Byte(A64));
+            indInt16:   StackPtr[SP - 1] := Int64(SmallInt(Word(A64)));
+            indUInt16:  StackPtr[SP - 1] := Int64(Word(A64));
+            indInt32:   StackPtr[SP - 1] := Int64(Int32(LongWord(A64 and $FFFFFFFF)));
+            indUInt32:  StackPtr[SP - 1] := Int64(LongWord(A64 and $FFFFFFFF));
+            indBoolean: StackPtr[SP - 1] := Ord(A64 <> 0);
+          else
+            ;
+          end;
+        end;
+
+      opAddF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 2]);
+          FB := SlotInt64ToSingle(StackPtr[SP - 1]);
+          StackPtr[SP - 2] := SingleToSlotInt64(FA + FB);
+          Dec(SP);
+        end;
+
+      opSubF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 2]);
+          FB := SlotInt64ToSingle(StackPtr[SP - 1]);
+          StackPtr[SP - 2] := SingleToSlotInt64(FA - FB);
+          Dec(SP);
+        end;
+
+      opMulF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 2]);
+          FB := SlotInt64ToSingle(StackPtr[SP - 1]);
+          StackPtr[SP - 2] := SingleToSlotInt64(FA * FB);
+          Dec(SP);
+        end;
+
+      opDivF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 2]);
+          FB := SlotInt64ToSingle(StackPtr[SP - 1]);
+          if FB = 0.0 then
+          begin
+            if FA > 0.0 then
+              StackPtr[SP - 2] := cIEEE754PosInfBits
+            else if FA < 0.0 then
+              StackPtr[SP - 2] := cIEEE754NegInfBits
+            else
+              StackPtr[SP - 2] := cIEEE754NaNBits;
+          end
+          else
+            StackPtr[SP - 2] := SingleToSlotInt64(FA / FB);
+          Dec(SP);
+        end;
+
+      opNegF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 1]);
+          StackPtr[SP - 1] := SingleToSlotInt64(-FA);
+        end;
+
+      opIntToFloat:
+        begin
+          FA := StackPtr[SP - 1];
+          StackPtr[SP - 1] := SingleToSlotInt64(FA);
+        end;
+
+      opFloatToInt:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 1]);
+          StackPtr[SP - 1] := Trunc(FA);
+        end;
+
+      opCmpI:
+        begin
+          A64 := StackPtr[SP - 2];
+          B64 := StackPtr[SP - 1];
+          case TXScriptCmpOp(Instr^.SubOp) of
+            cmpEq:  CmpRes := A64 = B64;
+            cmpNe:  CmpRes := A64 <> B64;
+            cmpLt:  CmpRes := A64 < B64;
+            cmpLe:  CmpRes := A64 <= B64;
+            cmpGt:  CmpRes := A64 > B64;
+            cmpGe:  CmpRes := A64 >= B64;
+            cmpULt:
+              begin
+                U32A := LongWord(A64 and $FFFFFFFF);
+                U32B := LongWord(B64 and $FFFFFFFF);
+                CmpRes := U32A < U32B;
+              end;
+            cmpULe:
+              begin
+                U32A := LongWord(A64 and $FFFFFFFF);
+                U32B := LongWord(B64 and $FFFFFFFF);
+                CmpRes := U32A <= U32B;
+              end;
+            cmpUGt:
+              begin
+                U32A := LongWord(A64 and $FFFFFFFF);
+                U32B := LongWord(B64 and $FFFFFFFF);
+                CmpRes := U32A > U32B;
+              end;
+            cmpUGe:
+              begin
+                U32A := LongWord(A64 and $FFFFFFFF);
+                U32B := LongWord(B64 and $FFFFFFFF);
+                CmpRes := U32A >= U32B;
+              end;
+          else
+            CmpRes := False;
+          end;
+          StackPtr[SP - 2] := Ord(CmpRes);
+          Dec(SP);
+        end;
+
+      opCmpF:
+        begin
+          FA := SlotInt64ToSingle(StackPtr[SP - 2]);
+          FB := SlotInt64ToSingle(StackPtr[SP - 1]);
+          case TXScriptCmpOp(Instr^.SubOp) of
+            cmpEq: CmpRes := FA = FB;
+            cmpNe: CmpRes := FA <> FB;
+            cmpLt: CmpRes := FA < FB;
+            cmpLe: CmpRes := FA <= FB;
+            cmpGt: CmpRes := FA > FB;
+            cmpGe: CmpRes := FA >= FB;
+          else
+            CmpRes := False;
+          end;
+          StackPtr[SP - 2] := Ord(CmpRes);
+          Dec(SP);
+        end;
+
+      opJmp:
+        PC := Instr^.Imm32;
+
+      opJz:
+        begin
+          Dec(SP);
+          if StackPtr[SP] = 0 then
+            PC := Instr^.Imm32;
+        end;
+
+      opJnz:
+        begin
+          Dec(SP);
+          if StackPtr[SP] <> 0 then
+            PC := Instr^.Imm32;
+        end;
+
+      opJmpIfCmpI:
+        begin
+          A64 := StackPtr[SP - 2];
+          B64 := StackPtr[SP - 1];
+          Dec(SP, 2);
+          case TXScriptCmpOp(Instr^.SubOp) of
+            cmpEq:  CmpRes := A64 = B64;
+            cmpNe:  CmpRes := A64 <> B64;
+            cmpLt:  CmpRes := A64 < B64;
+            cmpLe:  CmpRes := A64 <= B64;
+            cmpGt:  CmpRes := A64 > B64;
+            cmpGe:  CmpRes := A64 >= B64;
+            cmpULt: CmpRes := LongWord(A64 and $FFFFFFFF) < LongWord(B64 and $FFFFFFFF);
+            cmpULe: CmpRes := LongWord(A64 and $FFFFFFFF) <= LongWord(B64 and $FFFFFFFF);
+            cmpUGt: CmpRes := LongWord(A64 and $FFFFFFFF) > LongWord(B64 and $FFFFFFFF);
+            cmpUGe: CmpRes := LongWord(A64 and $FFFFFFFF) >= LongWord(B64 and $FFFFFFFF);
+          else
+            CmpRes := False;
+          end;
+          if CmpRes then
+            PC := Instr^.Imm32;
+        end;
+
+      opCallScript:
+        begin
+          CalleeId := Instr^.Imm32;
+          if LongWord(CalleeId) >= LongWord(FuncsLen) then
+          begin
+            SetErrorFmt(vmErrInvalidFunction, PC - 1,
+              'opCallScript: invalid callee FuncId %d', [CalleeId]);
+            Aborted := True;
+            Break;
+          end;
+          if FrameTop + 1 >= MaxFrames then
+          begin
+            SetErrorFmt(vmErrCallStackOverflow, PC - 1,
+              'Call stack overflow (MaxCallDepth=%d)', [MaxFrames]);
+            Aborted := True;
+            Break;
+          end;
+
+          ArgCount := Instr^.ArgA;
+          if SP < ArgCount then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opCallScript: insufficient arguments on stack');
+            Aborted := True;
+            Break;
+          end;
+
+          FuncDescPtr := @FuncsPtr[CalleeId];
+          if LocalTop + FuncDescPtr^.LocalCount > MaxLocals then
+          begin
+            SetError(vmErrLocalOverflow, PC - 1, 'opCallScript: local frame arena overflow');
+            Aborted := True;
+            Break;
+          end;
+
+          DepthDiff := Instr^.SubOp shr 1;
+          if DepthDiff = 0 then
+            TargetFrame := FrameTop
+          else
+          begin
+            TargetFrame := FrameTop;
+            StepIdx := DepthDiff - 1;
+            while (StepIdx > 0) and (TargetFrame >= 0) do
+            begin
+              TargetFrame := FramesPtr[TargetFrame].DisplayFrame;
+              Dec(StepIdx);
+            end;
+          end;
+
+          BaseArgSP := SP - ArgCount;
+          Inc(FrameTop);
+          if FrameTop + 1 > PeakFrameTop then
+            PeakFrameTop := FrameTop + 1;
+
+          FramesPtr[FrameTop].Module := ActiveModule;
+          FramesPtr[FrameTop].FuncId := CalleeId;
+          FramesPtr[FrameTop].ReturnPC := PC;
+          FramesPtr[FrameTop].LocalBase := LocalTop;
+          FramesPtr[FrameTop].LocalCount := FuncDescPtr^.LocalCount;
+          FramesPtr[FrameTop].StackBase := BaseArgSP;
+          FramesPtr[FrameTop].DisplayFrame := TargetFrame;
+          FramesPtr[FrameTop].ScratchMark := ScratchTop;
+          FramesPtr[FrameTop].OverflowMark := FOverflowCount;
+          FramesPtr[FrameTop].HasReturnVal := (Instr^.SubOp and 1) <> 0;
+          FramesPtr[FrameTop].HasStrings := False;
+
+          for K := 0 to ArgCount - 1 do
+          begin
+            SlotIdx := LocalTop + K;
+            if StackKindsPtr[BaseArgSP + K] = cSlotKindRaw then
+            begin
+              LocalsPtr[SlotIdx] := StackPtr[BaseArgSP + K];
+              LocalKindsPtr[SlotIdx] := cSlotKindRaw;
+            end
+            else
+            begin
+              LocalStrsPtr[SlotIdx] := StrStackPtr[BaseArgSP + K];
+              LocalKindsPtr[SlotIdx] := cSlotKindString;
+              FramesPtr[FrameTop].HasStrings := True;
+              StrStackPtr[BaseArgSP + K] := '';
+              StackKindsPtr[BaseArgSP + K] := cSlotKindRaw;
+              LocalsPtr[SlotIdx] := 0;
+            end;
+          end;
+
+          K := FuncDescPtr^.LocalCount - ArgCount;
+          if K > 0 then
+          begin
+            FillChar(LocalsPtr[LocalTop + ArgCount], K * SizeOf(Int64), 0);
+            FillChar(LocalKindsPtr[LocalTop + ArgCount], K, 0);
+          end;
+
+          SP := BaseArgSP;
+          LocalBase := LocalTop;
+          LocalTop := LocalTop + FuncDescPtr^.LocalCount;
+          if LocalTop > PeakLocalTop then
+            PeakLocalTop := LocalTop;
+
+          PC := FuncDescPtr^.EntryPC;
+          Inc(ScriptCalls);
+        end;
+
+      opRet:
+        begin
+          if Instr^.SubOp <> 0 then
+          begin
+            if SP < 1 then
+            begin
+              SetError(vmErrStackUnderflow, PC - 1, 'opRet: missing return value on stack');
+              Aborted := True;
+              Break;
+            end;
+            if FrameTop = 0 then
+            begin
+              Dec(SP);
+              if StackKindsPtr[SP] = cSlotKindString then
+              begin
+                ResultVal.Kind := xvkString;
+                ResultVal.IntVal := 0;
+                ResultVal.FloatVal := 0.0;
+                ResultVal.PtrVal := nil;
+                ResultVal.StrVal := StrStackPtr[SP];
+                StrStackPtr[SP] := '';
+                StackKindsPtr[SP] := cSlotKindRaw;
+              end
+              else
+              begin
+                ResultVal.Kind := xvkInt;
+                ResultVal.IntVal := StackPtr[SP];
+                ResultVal.FloatVal := SlotInt64ToSingle(StackPtr[SP]);
+                ResultVal.PtrVal := Pointer(PtrUInt(StackPtr[SP]));
+                if Pointer(ResultVal.StrVal) <> nil then
+                  ResultVal.StrVal := '';
+              end;
+            end
+            else
+            begin
+              K := FramesPtr[FrameTop].StackBase;
+              if SP - 1 <> K then
+              begin
+                StackPtr[K] := StackPtr[SP - 1];
+                if StackKindsPtr[SP - 1] = cSlotKindString then
+                begin
+                  StrStackPtr[K] := StrStackPtr[SP - 1];
+                  StackKindsPtr[K] := cSlotKindString;
+                  StrStackPtr[SP - 1] := '';
+                  StackKindsPtr[SP - 1] := cSlotKindRaw;
+                end
+                else if StackKindsPtr[K] = cSlotKindString then
+                begin
+                  StrStackPtr[K] := '';
+                  StackKindsPtr[K] := cSlotKindRaw;
+                end;
+                for StepIdx := K + 1 to SP - 2 do
+                  if StackKindsPtr[StepIdx] = cSlotKindString then
+                  begin
+                    StrStackPtr[StepIdx] := '';
+                    StackKindsPtr[StepIdx] := cSlotKindRaw;
+                  end;
+                SP := K + 1;
+              end;
+            end;
+          end
+          else if FrameTop > 0 then
+          begin
+            K := FramesPtr[FrameTop].StackBase;
+            for StepIdx := K to SP - 1 do
+              if StackKindsPtr[StepIdx] = cSlotKindString then
+              begin
+                StrStackPtr[StepIdx] := '';
+                StackKindsPtr[StepIdx] := cSlotKindRaw;
+              end;
+            SP := K;
+          end;
+
+          if FramesPtr[FrameTop].HasStrings then
+          begin
+            for K := LocalBase to LocalBase + FramesPtr[FrameTop].LocalCount - 1 do
+            begin
+              if LocalKindsPtr[K] = cSlotKindString then
+              begin
+                LocalStrsPtr[K] := '';
+                LocalKindsPtr[K] := cSlotKindRaw;
+              end;
+            end;
+          end;
+
+          ScratchTop := FramesPtr[FrameTop].ScratchMark;
+          if FOverflowCount > FramesPtr[FrameTop].OverflowMark then
+            FreeOverflowBlocksTo(FramesPtr[FrameTop].OverflowMark);
+
+          LocalTop := LocalBase;
+          if FrameTop = 0 then
+            Running := False
+          else
+          begin
+            PC := FramesPtr[FrameTop].ReturnPC;
+            Dec(FrameTop);
+            LocalBase := FramesPtr[FrameTop].LocalBase;
+            if FramesPtr[FrameTop].Module <> ActiveModule then
+            begin
+              ActiveModule := FramesPtr[FrameTop].Module;
+              FRunActiveModule := ActiveModule;
+              CodePtr := @ActiveModule.FCode[0];
+              CodeLen := Length(ActiveModule.FCode);
+              FuncsLen := Length(ActiveModule.FFunctions);
+              FuncsPtr := @ActiveModule.FFunctions[0];
+              HostFuncsLen := Length(ActiveModule.FHostFuncs);
+              if HostFuncsLen > 0 then
+                HostFuncsPtr := @ActiveModule.FHostFuncs[0]
+              else
+                HostFuncsPtr := nil;
+              ConstStrsLen := Length(ActiveModule.FConstStrings);
+              if ConstStrsLen > 0 then
+                ConstStrsPtr := @ActiveModule.FConstStrings[0]
+              else
+                ConstStrsPtr := nil;
+            end;
+          end;
+        end;
+
+      opStrConcat:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrConcat: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          VMHelperStrConcat(StrStackPtr[SP - 2], StrStackPtr[SP - 1]);
+          StackKindsPtr[SP - 2] := cSlotKindString;
+          StackKindsPtr[SP - 1] := cSlotKindRaw;
+          Dec(SP);
+        end;
+
+      opStrCopy:
+        begin
+          case TXScriptStrCopyMode(Instr^.SubOp) of
+            scmToLocal:
+              begin
+                if SP < 1 then
+                begin
+                  SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToLocal): stack underflow');
+                  Aborted := True;
+                  Break;
+                end;
+                SlotIdx := LocalBase + Instr^.ArgA;
+                if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+                begin
+                  SetError(vmErrInvalidLocal, PC - 1, 'opStrCopy(ToLocal): invalid local');
+                  Aborted := True;
+                  Break;
+                end;
+                Dec(SP);
+                LocalStrsPtr[SlotIdx] := StrStackPtr[SP];
+                LocalKindsPtr[SlotIdx] := cSlotKindString;
+                FramesPtr[FrameTop].HasStrings := True;
+                StrStackPtr[SP] := '';
+                StackKindsPtr[SP] := cSlotKindRaw;
+              end;
+
+            scmDup:
+              begin
+                if SP < 1 then
+                begin
+                  SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(Dup): stack underflow');
+                  Aborted := True;
+                  Break;
+                end;
+                if SP >= MaxSP then
+                begin
+                  SetError(vmErrStackOverflow, PC - 1, 'opStrCopy(Dup): stack overflow');
+                  Aborted := True;
+                  Break;
+                end;
+                StrStackPtr[SP] := StrStackPtr[SP - 1];
+                StackKindsPtr[SP] := cSlotKindString;
+                StackPtr[SP] := 0;
+                Inc(SP);
+                if SP > PeakSP then PeakSP := SP;
+              end;
+
+            scmToPtr:
+              begin
+                if SP < 2 then
+                begin
+                  SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToPtr): stack underflow');
+                  Aborted := True;
+                  Break;
+                end;
+                Addr := Pointer(PtrUInt(StackPtr[SP - 2]));
+                if Addr = nil then
+                begin
+                  SetError(vmErrNullPointer, PC - 1, 'opStrCopy(ToPtr): nil destination');
+                  Aborted := True;
+                  Break;
+                end;
+                PAnsiStringVM(Addr)^ := StrStackPtr[SP - 1];
+                StrStackPtr[SP - 1] := '';
+                StackKindsPtr[SP - 1] := cSlotKindRaw;
+                Dec(SP, 2);
+              end;
+
+            scmToGlobal:
+              begin
+                if SP < 1 then
+                begin
+                  SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToGlobal): stack underflow');
+                  Aborted := True;
+                  Break;
+                end;
+                SlotIdx := Instr^.Imm32;
+                if LongWord(SlotIdx) >= LongWord(Length(FGlobals)) then
+                begin
+                  SetError(vmErrInvalidGlobal, PC - 1, 'opStrCopy(ToGlobal): invalid global');
+                  Aborted := True;
+                  Break;
+                end;
+                Dec(SP);
+                FGlobalStrings[SlotIdx] := StrStackPtr[SP];
+                FGlobalKinds[SlotIdx] := cSlotKindString;
+                StrStackPtr[SP] := '';
+                StackKindsPtr[SP] := cSlotKindRaw;
+              end;
+          else
+            ;
+          end;
+        end;
+
+      opStrCmp:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrCmp: operand stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          case TXScriptCmpOp(Instr^.SubOp) of
+            cmpEq: CmpRes := StrStackPtr[SP - 2] = StrStackPtr[SP - 1];
+            cmpNe: CmpRes := StrStackPtr[SP - 2] <> StrStackPtr[SP - 1];
+            cmpLt: CmpRes := StrStackPtr[SP - 2] < StrStackPtr[SP - 1];
+            cmpLe: CmpRes := StrStackPtr[SP - 2] <= StrStackPtr[SP - 1];
+            cmpGt: CmpRes := StrStackPtr[SP - 2] > StrStackPtr[SP - 1];
+            cmpGe: CmpRes := StrStackPtr[SP - 2] >= StrStackPtr[SP - 1];
+          else
+            CmpRes := False;
+          end;
+          StrStackPtr[SP - 2] := '';
+          StackKindsPtr[SP - 2] := cSlotKindRaw;
+          StrStackPtr[SP - 1] := '';
+          StackKindsPtr[SP - 1] := cSlotKindRaw;
+          StackPtr[SP - 2] := Ord(CmpRes);
+          Dec(SP);
+        end;
+
+      opStrClear:
+        begin
+          if Instr^.ArgA < 0 then
+          begin
+            if SP < 1 then
+            begin
+              SetError(vmErrStackUnderflow, PC - 1, 'opStrClear: stack underflow');
+              Aborted := True;
+              Break;
+            end;
+            StrStackPtr[SP - 1] := '';
+            StackKindsPtr[SP - 1] := cSlotKindRaw;
+            Dec(SP);
+          end
+          else
+          begin
+            SlotIdx := LocalBase + Instr^.ArgA;
+            if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+            begin
+              SetError(vmErrInvalidLocal, PC - 1, 'opStrClear: local index out of bounds');
+              Aborted := True;
+              Break;
+            end;
+            LocalStrsPtr[SlotIdx] := '';
+            LocalKindsPtr[SlotIdx] := cSlotKindRaw;
+          end;
+        end;
+
+      opStrLen:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrLen: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          K := Length(StrStackPtr[SP - 1]);
+          StrStackPtr[SP - 1] := '';
+          StackKindsPtr[SP - 1] := cSlotKindRaw;
+          StackPtr[SP - 1] := K;
+        end;
+
+      opStrSetChar:
+        begin
+          if SP < 3 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrSetChar: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Addr := Pointer(PtrUInt(StackPtr[SP - 3]));
+          K := Integer(StackPtr[SP - 2]);
+          StepIdx := Integer(StackPtr[SP - 1]);
+          Dec(SP, 3);
+          if Addr = nil then
+          begin
+            SetError(vmErrNullPointer, PC - 1, 'opStrSetChar: nil string pointer');
+            Aborted := True;
+            Break;
+          end;
+          if (K >= 1) and (K <= Length(PAnsiStringVM(Addr)^)) then
+            PAnsiStringVM(Addr)^[K] := AnsiChar(Byte(StepIdx));
+        end;
+
+      opStrAppendPtr:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrAppendPtr: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Addr := Pointer(PtrUInt(StackPtr[SP - 2]));
+          if Addr = nil then
+          begin
+            SetError(vmErrNullPointer, PC - 1, 'opStrAppendPtr: nil destination');
+            Aborted := True;
+            Break;
+          end;
+          VMHelperStrAppendPtr(Addr, StrStackPtr[SP - 1]);
+          StackKindsPtr[SP - 1] := cSlotKindRaw;
+          Dec(SP, 2);
+        end;
+
+      opStrClearPtr:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrClearPtr: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Dec(SP);
+          Addr := Pointer(PtrUInt(StackPtr[SP]));
+          if (Addr <> nil) and (Pointer(PAnsiStringVM(Addr)^) <> nil) then
+            PAnsiStringVM(Addr)^ := '';
+        end;
+
+      opStrPos:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrPos: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          K := Pos(StrStackPtr[SP - 1], StrStackPtr[SP - 2]);
+          StrStackPtr[SP - 2] := '';
+          StackKindsPtr[SP - 2] := cSlotKindRaw;
+          StrStackPtr[SP - 1] := '';
+          StackKindsPtr[SP - 1] := cSlotKindRaw;
+          StackPtr[SP - 2] := K;
+          Dec(SP);
+        end;
+
+      opStrCharAt:
+        begin
+          if SP < 2 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opStrCharAt: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          K := Integer(StackPtr[SP - 1]);
+          if (K > 0) and (K < Length(StrStackPtr[SP - 2])) then
+            StepIdx := Ord(StrStackPtr[SP - 2][K])
+          else
+            StepIdx := 0;
+          StrStackPtr[SP - 2] := '';
+          StackKindsPtr[SP - 2] := cSlotKindRaw;
+          StackPtr[SP - 2] := StepIdx;
+          Dec(SP);
+        end;
+
+      opAllocFrame:
+        begin
+          SlotIdx := LocalBase + Instr^.ArgA;
+          if LongWord(SlotIdx) >= LongWord(MaxLocals) then
+          begin
+            SetError(vmErrInvalidLocal, PC - 1, 'opAllocFrame: local index out of bounds');
+            Aborted := True;
+            Break;
+          end;
+          NeedBytes := (Instr^.Imm32 + 7) and not 7;
+          if NeedBytes <= 0 then
+            Addr := nil
+          else if ScratchTop + NeedBytes <= ScratchCap then
+          begin
+            Addr := @ScratchPtr[ScratchTop];
+            FillChar(Addr^, NeedBytes, 0);
+            Inc(ScratchTop, NeedBytes);
+          end
+          else
+            Addr := AllocOverflowBlock(NeedBytes);
+          LocalsPtr[SlotIdx] := Int64(PtrUInt(Addr));
+        end;
+
+      opFreeFrame:
+        begin
+          ScratchTop := FramesPtr[FrameTop].ScratchMark;
+          if FOverflowCount > FramesPtr[FrameTop].OverflowMark then
+            FreeOverflowBlocksTo(FramesPtr[FrameTop].OverflowMark);
+        end;
+
+      opHandleFromObj:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opHandleFromObj: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          ObjPtr := Pointer(PtrUInt(StackPtr[SP - 1]));
+          if Instr^.SubOp <> 0 then
+            Hdl := GetActiveHandleTable.RegisterObject(TObject(ObjPtr))
+          else
+            Hdl := GetActiveHandleTable.GetOrRegisterHandle(ObjPtr);
+          StackPtr[SP - 1] := Int64(Hdl);
+        end;
+
+      opObjFromHandle:
+        begin
+          if SP < 1 then
+          begin
+            SetError(vmErrStackUnderflow, PC - 1, 'opObjFromHandle: stack underflow');
+            Aborted := True;
+            Break;
+          end;
+          Hdl := TScriptHandle(StackPtr[SP - 1]);
+          if Instr^.SubOp <> 0 then
+            ObjPtr := Pointer(GetActiveHandleTable.ResolveObject(Hdl, nil))
+          else
+            ObjPtr := GetActiveHandleTable.ResolveHandle(Hdl);
+          StackPtr[SP - 1] := Int64(PtrUInt(ObjPtr));
+        end;
+
+      opCallHost:
+        begin
+          HostIdx := Instr^.Imm32;
+          if LongWord(HostIdx) >= LongWord(HostFuncsLen) then
+          begin
+            SetErrorFmt(vmErrInvalidHostFunc, PC - 1,
+              'opCallHost: invalid HostFuncId %d', [HostIdx]);
+            Aborted := True;
+            Break;
+          end;
+
+          HostDescPtr := @HostFuncsPtr[HostIdx];
+          ParamCount := HostDescPtr^.ParamCount;
+          if SP < ParamCount then
+          begin
+            SetErrorFmt(vmErrStackUnderflow, PC - 1,
+              'opCallHost(%s): stack underflow (need %d args)',
+              [HostDescPtr^.Name, ParamCount]);
+            Aborted := True;
+            Break;
+          end;
+
+          BaseArgSP := SP - ParamCount;
+          SP := BaseArgSP;
+          FRunErrPC := PC - 1;
+          FRunFrameTop := FrameTop;
+          FRunActiveHostIdx := HostIdx;
+
+          if HostDescPtr^.FastScalarCall <> 0 then
+          begin
+            Addr := HostDescPtr^.Address;
+            BMask := HostDescPtr^.BoolArgMask;
+            RawRet := 0;
+
+            if HostDescPtr^.ReturnKind = frkVoid then
+            begin
+              case ParamCount of
+                0: THostFastProc0(Addr)();
+                1:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    if BMask <> 0 then A0 := Ord(A0 <> 0);
+                    THostFastProc1(Addr)(A0);
+                  end;
+                2:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                    end;
+                    THostFastProc2(Addr)(A0, A1);
+                  end;
+                3:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    A2 := THostScalarWord(StackPtr[BaseArgSP + 2]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                      if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+                    end;
+                    THostFastProc3(Addr)(A0, A1, A2);
+                  end;
+                4:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    A2 := THostScalarWord(StackPtr[BaseArgSP + 2]);
+                    A3 := THostScalarWord(StackPtr[BaseArgSP + 3]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                      if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+                      if (BMask and 8) <> 0 then A3 := Ord(A3 <> 0);
+                    end;
+                    THostFastProc4(Addr)(A0, A1, A2, A3);
+                  end;
+              end;
+              FRunActiveHostIdx := -1;
+              Inc(HostCalls);
+            end
+            else
+            begin
+              case ParamCount of
+                0: RawRet := THostFastFunc0(Addr)();
+                1:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    if BMask <> 0 then A0 := Ord(A0 <> 0);
+                    RawRet := THostFastFunc1(Addr)(A0);
+                  end;
+                2:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                    end;
+                    RawRet := THostFastFunc2(Addr)(A0, A1);
+                  end;
+                3:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    A2 := THostScalarWord(StackPtr[BaseArgSP + 2]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                      if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+                    end;
+                    RawRet := THostFastFunc3(Addr)(A0, A1, A2);
+                  end;
+                4:
+                  begin
+                    A0 := THostScalarWord(StackPtr[BaseArgSP]);
+                    A1 := THostScalarWord(StackPtr[BaseArgSP + 1]);
+                    A2 := THostScalarWord(StackPtr[BaseArgSP + 2]);
+                    A3 := THostScalarWord(StackPtr[BaseArgSP + 3]);
+                    if BMask <> 0 then
+                    begin
+                      if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+                      if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+                      if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+                      if (BMask and 8) <> 0 then A3 := Ord(A3 <> 0);
+                    end;
+                    RawRet := THostFastFunc4(Addr)(A0, A1, A2, A3);
+                  end;
+              end;
+              FRunActiveHostIdx := -1;
+              Inc(HostCalls);
+
+              if SP >= MaxSP then
+              begin
+                SetError(vmErrStackOverflow, PC - 1, 'opCallHost: stack overflow on return');
+                Aborted := True;
+                Break;
+              end;
+              case HostDescPtr^.ReturnKind of
+                frkInt32:
+                  StackPtr[SP] := Int64(Int32(LongWord(RawRet and $FFFFFFFF)));
+                frkUInt32:
+                  StackPtr[SP] := Int64(LongWord(RawRet and $FFFFFFFF));
+                frkBoolean:
+                  StackPtr[SP] := Ord(Byte(RawRet and $FF) <> 0);
+                frkPtrInt:
+                  if HostDescPtr^.ReturnAsHandle then
+                    StackPtr[SP] := Int64(GetActiveHandleTable.GetOrRegisterHandle(Pointer(PtrUInt(RawRet))))
+                  else
+                    StackPtr[SP] := Int64(PtrUInt(RawRet));
+                frkInt8:
+                  StackPtr[SP] := Int64(ShortInt(Byte(RawRet and $FF)));
+                frkUInt8:
+                  StackPtr[SP] := Int64(Byte(RawRet and $FF));
+                frkInt16:
+                  StackPtr[SP] := Int64(SmallInt(Word(RawRet and $FFFF)));
+                frkUInt16:
+                  StackPtr[SP] := Int64(Word(RawRet and $FFFF));
+                frkInt64:
+                  StackPtr[SP] := Int64(RawRet);
+              else
+                StackPtr[SP] := Int64(RawRet);
+              end;
+              Inc(SP);
+              if SP > PeakSP then PeakSP := SP;
+            end;
+          end
+          else
+          begin
+            if not InvokeHostGeneral(HostDescPtr, BaseArgSP, SP, PeakSP, MaxSP,
+              PC - 1, FRunHasPinnedStr, FRunPinnedStrCount) then
+            begin
+              FRunActiveHostIdx := -1;
+              Aborted := True;
+              Break;
+            end;
+            FRunActiveHostIdx := -1;
+            Inc(HostCalls);
+          end;
+        end;
+
+      opCallExternal:
+        begin
+          Addr := Pointer(PtrUInt(Instr^.Imm64));
+          if not IsBytecodeEntryPoint(Addr) then
+          begin
+            SetErrorFmt(vmErrInvalidFunction, PC - 1,
+              'opCallExternal: target 0x%p is not a valid bytecode entry point',
+              [Addr]);
+            Aborted := True;
+            Break;
+          end;
+          ExtEntry := PXScriptEntryPoint(Addr);
+          if (ExtEntry^.Module = nil) or (Length(ExtEntry^.Module.FCode) = 0) or
+             (ExtEntry^.FuncId < 0) or (ExtEntry^.FuncId >= Length(ExtEntry^.Module.FFunctions)) then
+          begin
+            SetErrorFmt(vmErrInvalidFunction, PC - 1,
+              'opCallExternal: invalid module or FuncId %d', [ExtEntry^.FuncId]);
+            Aborted := True;
+            Break;
+          end;
+          if FrameTop + 1 >= MaxFrames then
+          begin
+            SetErrorFmt(vmErrCallStackOverflow, PC - 1,
+              'Call stack overflow in opCallExternal (MaxCallDepth=%d)', [MaxFrames]);
+            Aborted := True;
+            Break;
+          end;
+
+          ArgCount := Instr^.ArgA;
+          if SP < ArgCount then
+          begin
+            SetErrorFmt(vmErrStackUnderflow, PC - 1,
+              'opCallExternal(%s): stack underflow (need %d args)',
+              [ExtEntry^.Module.FFunctions[ExtEntry^.FuncId].Name, ArgCount]);
+            Aborted := True;
+            Break;
+          end;
+
+          FuncDescPtr := @ExtEntry^.Module.FFunctions[ExtEntry^.FuncId];
+          if LocalTop + FuncDescPtr^.LocalCount > MaxLocals then
+          begin
+            SetError(vmErrLocalOverflow, PC - 1, 'opCallExternal: local frame arena overflow');
+            Aborted := True;
+            Break;
+          end;
+
+          if ExtEntry^.Module.FGlobalCount > Length(FGlobals) then
+          begin
+            EnsureGlobalCapacity(ExtEntry^.Module.FGlobalCount - 1);
+            GlobalsStartAddr := PtrUInt(@FGlobals[0]);
+            GlobalsEndAddr := GlobalsStartAddr + PtrUInt(Length(FGlobals) * SizeOf(Int64));
+          end;
+
+          BaseArgSP := SP - ArgCount;
+          Inc(FrameTop);
+          if FrameTop + 1 > PeakFrameTop then
+            PeakFrameTop := FrameTop + 1;
+
+          FramesPtr[FrameTop].Module := ExtEntry^.Module;
+          FramesPtr[FrameTop].FuncId := ExtEntry^.FuncId;
+          FramesPtr[FrameTop].ReturnPC := PC;
+          FramesPtr[FrameTop].LocalBase := LocalTop;
+          FramesPtr[FrameTop].LocalCount := FuncDescPtr^.LocalCount;
+          FramesPtr[FrameTop].StackBase := BaseArgSP;
+          FramesPtr[FrameTop].DisplayFrame := -1;
+          FramesPtr[FrameTop].ScratchMark := ScratchTop;
+          FramesPtr[FrameTop].OverflowMark := FOverflowCount;
+          FramesPtr[FrameTop].HasReturnVal := (Instr^.SubOp and 1) <> 0;
+          FramesPtr[FrameTop].HasStrings := False;
+
+          for K := 0 to ArgCount - 1 do
+          begin
+            SlotIdx := LocalTop + K;
+            if StackKindsPtr[BaseArgSP + K] = cSlotKindRaw then
+            begin
+              LocalsPtr[SlotIdx] := StackPtr[BaseArgSP + K];
+              LocalKindsPtr[SlotIdx] := cSlotKindRaw;
+            end
+            else
+            begin
+              LocalStrsPtr[SlotIdx] := StrStackPtr[BaseArgSP + K];
+              LocalKindsPtr[SlotIdx] := cSlotKindString;
+              FramesPtr[FrameTop].HasStrings := True;
+              StrStackPtr[BaseArgSP + K] := '';
+              StackKindsPtr[BaseArgSP + K] := cSlotKindRaw;
+              LocalsPtr[SlotIdx] := 0;
+            end;
+          end;
+
+          K := FuncDescPtr^.LocalCount - ArgCount;
+          if K > 0 then
+          begin
+            FillChar(LocalsPtr[LocalTop + ArgCount], K * SizeOf(Int64), 0);
+            FillChar(LocalKindsPtr[LocalTop + ArgCount], K, 0);
+          end;
+
+          SP := BaseArgSP;
+          LocalBase := LocalTop;
+          LocalTop := LocalTop + FuncDescPtr^.LocalCount;
+          if LocalTop > PeakLocalTop then
+            PeakLocalTop := LocalTop;
+
+          ActiveModule := ExtEntry^.Module;
+          FRunActiveModule := ActiveModule;
+          CodePtr := @ActiveModule.FCode[0];
+          CodeLen := Length(ActiveModule.FCode);
+          FuncsLen := Length(ActiveModule.FFunctions);
+          FuncsPtr := @ActiveModule.FFunctions[0];
+          HostFuncsLen := Length(ActiveModule.FHostFuncs);
+          if HostFuncsLen > 0 then
+            HostFuncsPtr := @ActiveModule.FHostFuncs[0]
+          else
+            HostFuncsPtr := nil;
+          ConstStrsLen := Length(ActiveModule.FConstStrings);
+          if ConstStrsLen > 0 then
+            ConstStrsPtr := @ActiveModule.FConstStrings[0]
+          else
+            ConstStrsPtr := nil;
+          PC := FuncDescPtr^.EntryPC;
+          Inc(ScriptCalls);
+        end;
+
     else
-      Result := FFrames[FIdx].LocalBase;
-  end;
-
-  function FormatCallStack: AnsiString;
-  var
-    StartIdx, FIdx, FnId: Integer;
-    ModRef, PrevMod: TXScriptModule;
-    FrameLabel: AnsiString;
-  begin
-    Result := '';
-    if FrameTop < 0 then
-      Exit;
-    StartIdx := FrameTop - 15;
-    if StartIdx < 0 then
-      StartIdx := 0;
-    if StartIdx > 0 then
-      Result := '... -> ';
-    PrevMod := nil;
-    for FIdx := StartIdx to FrameTop do
-    begin
-      ModRef := FFrames[FIdx].Module;
-      FnId := FFrames[FIdx].FuncId;
-      if (ModRef <> nil) and (FnId >= 0) and (FnId < Length(ModRef.FFunctions)) then
       begin
-        if (ModRef <> PrevMod) and (ModRef.Name <> '') then
-          FrameLabel := ModRef.Name + '.' + ModRef.FFunctions[FnId].Name
-        else
-          FrameLabel := ModRef.FFunctions[FnId].Name;
-      end
-      else
-        FrameLabel := '<unknown>';
-      if FIdx > StartIdx then
-        Result := Result + ' -> ';
-      Result := Result + FrameLabel;
-      PrevMod := ModRef;
+        SetErrorFmt(vmErrInvalidOpcode, PC - 1,
+          'Invalid opcode %d', [Ord(Instr^.Op)]);
+        Aborted := True;
+        Break;
+      end;
     end;
   end;
 
-  function EvalCmpInt(Left, Right: Int64; Cmp: Byte): Boolean;
-  begin
-    case TXScriptCmpOp(Cmp) of
-      cmpEq:  Result := Left = Right;
-      cmpNe:  Result := Left <> Right;
-      cmpLt:  Result := Left < Right;
-      cmpLe:  Result := Left <= Right;
-      cmpGt:  Result := Left > Right;
-      cmpGe:  Result := Left >= Right;
-      cmpULt: Result := LongWord(Left and $FFFFFFFF) < LongWord(Right and $FFFFFFFF);
-      cmpULe: Result := LongWord(Left and $FFFFFFFF) <= LongWord(Right and $FFFFFFFF);
-      cmpUGt: Result := LongWord(Left and $FFFFFFFF) > LongWord(Right and $FFFFFFFF);
-      cmpUGe: Result := LongWord(Left and $FFFFFFFF) >= LongWord(Right and $FFFFFFFF);
-    else
-      Result := False;
-    end;
-  end;
+  OutBudget := Budget;
+  OutHostCalls := HostCalls;
+  OutScriptCalls := ScriptCalls;
+  OutSP := SP;
+  OutPeakSP := PeakSP;
+  OutPeakLocalTop := PeakLocalTop;
+  OutPeakFrameTop := PeakFrameTop;
+  OutFrameTop := FrameTop;
+  OutPC := PC;
+  Result := not Aborted;
+end;
 
-  function EvalCmpFloat(Left, Right: Single; Cmp: Byte): Boolean;
-  begin
-    case TXScriptCmpOp(Cmp) of
-      cmpEq: Result := Left = Right;
-      cmpNe: Result := Left <> Right;
-      cmpLt: Result := Left < Right;
-      cmpLe: Result := Left <= Right;
-      cmpGt: Result := Left > Right;
-      cmpGe: Result := Left >= Right;
-    else
-      Result := False;
-    end;
-  end;
-
-  function EvalCmpStr(const Left, Right: AnsiString; Cmp: Byte): Boolean;
-  var
-    C: Integer;
-  begin
-    C := AnsiCompareStr(Left, Right);
-    case TXScriptCmpOp(Cmp) of
-      cmpEq: Result := C = 0;
-      cmpNe: Result := C <> 0;
-      cmpLt: Result := C < 0;
-      cmpLe: Result := C <= 0;
-      cmpGt: Result := C > 0;
-      cmpGe: Result := C >= 0;
-    else
-      Result := False;
-    end;
-  end;
-
+function TXScriptVM.Execute(Module: TXScriptModule; FuncId: Integer;
+  const Args: array of TXScriptValue; out ResultVal: TXScriptValue): Boolean;
+var
+  FuncDescPtr: PXScriptFuncDesc;
+  K, ArgCount: Integer;
+  InitialBudget, Budget, HostCalls, ScriptCalls: Int64;
+  SP, PeakSP, PeakLocalTop, PeakFrameTop, FrameTop, PC: Integer;
+  Aborted, ExceptCaught: Boolean;
+  LastOp: TXScriptOpCode;
 begin
   Result := False;
-  ResultVal := XValNone;
+  ResultVal.Kind := xvkNone;
+  ResultVal.IntVal := 0;
+  ResultVal.FloatVal := 0.0;
+  ResultVal.PtrVal := nil;
+  if Pointer(ResultVal.StrVal) <> nil then
+    ResultVal.StrVal := '';
 
   FStats.InstructionsExecuted := 0;
   FStats.PeakOperandStack := 0;
@@ -2055,7 +4631,8 @@ begin
   FStats.ScriptCallsExecuted := 0;
   FStats.LastError := vmOk;
   FStats.LastErrorPC := -1;
-  FStats.LastErrorMessage := '';
+  if Pointer(FStats.LastErrorMessage) <> nil then
+    FStats.LastErrorMessage := '';
 
   if (Module = nil) or (Module.FMagic <> XSCRIPT_BYTECODE_MAGIC) or
      (Length(Module.FCode) = 0) then
@@ -2066,75 +4643,56 @@ begin
 
   if (FuncId < 0) or (FuncId >= Length(Module.FFunctions)) then
   begin
-    SetError(vmErrInvalidFunction, -1, Format('Invalid FuncId %d', [FuncId]));
+    SetErrorFmt(vmErrInvalidFunction, -1, 'Invalid FuncId %d', [FuncId]);
     Exit;
   end;
 
   if Module.FGlobalCount > Length(FGlobals) then
     EnsureGlobalCapacity(Module.FGlobalCount - 1);
 
-  { Ensure arenas match current FConfig }
   if (Length(FStack) < FConfig.MaxOperandStack + cStackGuard) or
      (Length(FLocals) < FConfig.MaxLocalSlots) or
-     (Length(FFrames) < FConfig.MaxCallDepth) then
+     (Length(FFrames) < FConfig.MaxCallDepth) or
+     (Length(FScratchArena) < cDefaultScratchBytes) then
     AllocateArenas;
 
-  FuncDesc := Module.FFunctions[FuncId];
-  MaxSP := FConfig.MaxOperandStack;
-  MaxFrames := FConfig.MaxCallDepth;
-  MaxLocals := FConfig.MaxLocalSlots;
-
-  if FuncDesc.LocalCount > MaxLocals then
+  FuncDescPtr := @Module.FFunctions[FuncId];
+  if FuncDescPtr^.LocalCount > FConfig.MaxLocalSlots then
   begin
-    SetError(vmErrLocalOverflow, FuncDesc.EntryPC, 'Entry function locals exceed MaxLocalSlots');
+    SetError(vmErrLocalOverflow, FuncDescPtr^.EntryPC, 'Entry function locals exceed MaxLocalSlots');
     Exit;
   end;
 
-  ActiveModule := Module;
-  CodePtr := @ActiveModule.FCode[0];
-  CodeLen := Length(ActiveModule.FCode);
-  StackPtr := @FStack[0];
-  LocalsPtr := @FLocals[0];
-
-  SP := 0;
-  FrameTop := 0;
-  LocalBase := 0;
-  LocalTop := FuncDesc.LocalCount;
-  PeakSP := 0;
-  PeakLocalTop := LocalTop;
-  PeakFrameTop := 1;
-  HostCalls := 0;
-  ScriptCalls := 1;
-
-  FFrames[0].Module := ActiveModule;
+  FFrames[0].Module := Module;
   FFrames[0].FuncId := FuncId;
   FFrames[0].ReturnPC := -1;
   FFrames[0].LocalBase := 0;
-  FFrames[0].LocalCount := FuncDesc.LocalCount;
+  FFrames[0].LocalCount := FuncDescPtr^.LocalCount;
   FFrames[0].StackBase := 0;
   FFrames[0].DisplayFrame := -1;
-  FFrames[0].HasReturnVal := FuncDesc.HasReturnVal;
+  FFrames[0].ScratchMark := 0;
+  FFrames[0].OverflowMark := FOverflowCount;
+  FFrames[0].HasReturnVal := FuncDescPtr^.HasReturnVal;
   FFrames[0].HasStrings := False;
 
-  { Zero-initialize entry frame locals and bind incoming Args }
-  for K := 0 to FuncDesc.LocalCount - 1 do
+  if FuncDescPtr^.LocalCount > 0 then
   begin
-    LocalsPtr[K] := 0;
-    FLocalKinds[K] := cSlotKindRaw;
+    FillChar(FLocals[0], FuncDescPtr^.LocalCount * SizeOf(Int64), 0);
+    FillChar(FLocalKinds[0], FuncDescPtr^.LocalCount, 0);
   end;
 
   ArgCount := Length(Args);
-  if ArgCount > FuncDesc.LocalCount then
-    ArgCount := FuncDesc.LocalCount;
+  if ArgCount > FuncDescPtr^.LocalCount then
+    ArgCount := FuncDescPtr^.LocalCount;
   for K := 0 to ArgCount - 1 do
   begin
     case Args[K].Kind of
       xvkInt:
-        LocalsPtr[K] := Args[K].IntVal;
+        FLocals[K] := Args[K].IntVal;
       xvkFloat:
-        LocalsPtr[K] := SingleToSlotInt64(Args[K].FloatVal);
+        FLocals[K] := SingleToSlotInt64(Args[K].FloatVal);
       xvkPtr:
-        LocalsPtr[K] := Int64(PtrUInt(Args[K].PtrVal));
+        FLocals[K] := Int64(PtrUInt(Args[K].PtrVal));
       xvkString:
         begin
           FLocalStrings[K] := Args[K].StrVal;
@@ -2142,1633 +4700,54 @@ begin
           FFrames[0].HasStrings := True;
         end;
     else
-      LocalsPtr[K] := 0;
+      FLocals[K] := 0;
     end;
   end;
 
-  PC := FuncDesc.EntryPC;
   if FConfig.MaxInstructions > 0 then
     InitialBudget := FConfig.MaxInstructions
   else
     InitialBudget := High(Int64);
   Budget := InitialBudget;
+  HostCalls := 0;
+  ScriptCalls := 1;
+  SP := 0;
+  PeakSP := 0;
+  PeakLocalTop := FuncDescPtr^.LocalCount;
+  PeakFrameTop := 1;
+  FrameTop := 0;
+  PC := FuncDescPtr^.EntryPC;
 
-  Running := True;
+  FRunActiveModule := Module;
+  FRunFrameTop := 0;
+  FRunErrPC := PC;
+  FRunActiveHostIdx := -1;
+  FRunHasPinnedStr := False;
+  FRunPinnedStrCount := 0;
   Aborted := False;
-  SlotIdx := 0;
-  LastOp := opNop;
+  ExceptCaught := False;
 
   try
     try
-    while Running do
-    begin
-      if (PC < 0) or (PC >= CodeLen) then
-      begin
-        SetError(vmErrInvalidJump, PC, Format('PC %d out of bounds (0..%d)', [PC, CodeLen - 1]));
-        Aborted := True;
-        Break;
-      end;
-
-      Dec(Budget);
-      if Budget < 0 then
-      begin
-        SetError(vmErrInstructionLimit, PC,
-          Format('Instruction limit exceeded (%d)', [FConfig.MaxInstructions]));
-        Aborted := True;
-        Break;
-      end;
-
-      Instr := @CodePtr[PC];
-      LastOp := Instr^.Op;
-      Inc(PC);
-
-      case Instr^.Op of
-        {-----------------------------------------------------------------------
-          Control & Stack Maintenance
-        -----------------------------------------------------------------------}
-        opNop:
-          ;
-
-        opHalt:
-          Running := False;
-
-        opPop:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opPop: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Dec(SP);
-            if FStackKinds[SP] = cSlotKindString then
-            begin
-              FStrStack[SP] := '';
-              FStackKinds[SP] := cSlotKindRaw;
-            end;
-          end;
-
-        opDup:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opDup: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opDup: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP] := StackPtr[SP - 1];
-            if FStackKinds[SP - 1] = cSlotKindString then
-            begin
-              FStrStack[SP] := FStrStack[SP - 1];
-              FStackKinds[SP] := cSlotKindString;
-            end;
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opSwap:
-          begin
-            if SP < 2 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opSwap: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            A64 := StackPtr[SP - 1];
-            StackPtr[SP - 1] := StackPtr[SP - 2];
-            StackPtr[SP - 2] := A64;
-            if (FStackKinds[SP - 1] <> cSlotKindRaw) or (FStackKinds[SP - 2] <> cSlotKindRaw) then
-            begin
-              TmpStrA := FStrStack[SP - 1];
-              FStrStack[SP - 1] := FStrStack[SP - 2];
-              FStrStack[SP - 2] := TmpStrA;
-              TmpStrA := '';
-              K := FStackKinds[SP - 1];
-              FStackKinds[SP - 1] := FStackKinds[SP - 2];
-              FStackKinds[SP - 2] := Byte(K);
-            end;
-          end;
-
-        {-----------------------------------------------------------------------
-          Constants
-        -----------------------------------------------------------------------}
-        opPushInt32:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opPushInt32: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP] := Int64(Instr^.Imm32);
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opPushInt64:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opPushInt64: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP] := Instr^.Imm64;
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opPushFloat:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opPushFloat: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP] := Int64(LongWord(Instr^.Imm32));
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opPushPtr:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opPushPtr: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP] := Instr^.Imm64;
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opPushStr:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opPushStr: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            if (Instr^.Imm32 >= 0) and (Instr^.Imm32 < Length(ActiveModule.FConstStrings)) then
-              FStrStack[SP] := ActiveModule.FConstStrings[Instr^.Imm32]
-            else
-              FStrStack[SP] := '';
-            FStackKinds[SP] := cSlotKindString;
-            StackPtr[SP] := 0;
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        {-----------------------------------------------------------------------
-          Locals, Globals, Var-Params & Indirect Memory
-        -----------------------------------------------------------------------}
-        opLoadLocal:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opLoadLocal: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            if Instr^.SubOp = 0 then
-              SlotIdx := LocalBase + Instr^.ArgA
-            else
-            begin
-              TargetFrame := ResolveFrameBase(Instr^.SubOp);
-              if TargetFrame < 0 then
-              begin
-                SetError(vmErrInvalidLocal, PC - 1, 'opLoadLocal: invalid outer display depth');
-                Aborted := True;
-                Break;
-              end;
-              SlotIdx := TargetFrame + Instr^.ArgA;
-            end;
-            if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-            begin
-              SetError(vmErrInvalidLocal, PC - 1, 'opLoadLocal: local index out of bounds');
-              Aborted := True;
-              Break;
-            end;
-            if FLocalKinds[SlotIdx] = cSlotKindString then
-            begin
-              FStrStack[SP] := FLocalStrings[SlotIdx];
-              FStackKinds[SP] := cSlotKindString;
-              StackPtr[SP] := 0;
-            end
-            else
-              StackPtr[SP] := LocalsPtr[SlotIdx];
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opStoreLocal:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStoreLocal: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            if Instr^.SubOp = 0 then
-            begin
-              SlotIdx := LocalBase + Instr^.ArgA;
-              TargetFrame := FrameTop;
-            end
-            else
-            begin
-              TargetFrame := FrameTop;
-              StepIdx := Instr^.SubOp;
-              while (StepIdx > 0) and (TargetFrame >= 0) do
-              begin
-                TargetFrame := FFrames[TargetFrame].DisplayFrame;
-                Dec(StepIdx);
-              end;
-              if TargetFrame < 0 then
-              begin
-                SetError(vmErrInvalidLocal, PC - 1, 'opStoreLocal: invalid outer display depth');
-                Aborted := True;
-                Break;
-              end;
-              SlotIdx := FFrames[TargetFrame].LocalBase + Instr^.ArgA;
-            end;
-            if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-            begin
-              SetError(vmErrInvalidLocal, PC - 1, 'opStoreLocal: local index out of bounds');
-              Aborted := True;
-              Break;
-            end;
-            Dec(SP);
-            if FStackKinds[SP] = cSlotKindString then
-            begin
-              FLocalStrings[SlotIdx] := FStrStack[SP];
-              FLocalKinds[SlotIdx] := cSlotKindString;
-              FFrames[TargetFrame].HasStrings := True;
-              FStrStack[SP] := '';
-              FStackKinds[SP] := cSlotKindRaw;
-            end
-            else
-            begin
-              if FLocalKinds[SlotIdx] = cSlotKindString then
-              begin
-                FLocalStrings[SlotIdx] := '';
-                FLocalKinds[SlotIdx] := cSlotKindRaw;
-              end;
-              LocalsPtr[SlotIdx] := StackPtr[SP];
-            end;
-          end;
-
-        opLoadGlobal:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opLoadGlobal: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            if Instr^.ArgA = 1 then
-            begin
-              { Direct external host global pointer read }
-              Addr := Pointer(PtrUInt(Instr^.Imm64));
-              if Addr = nil then
-              begin
-                SetError(vmErrNullPointer, PC - 1, 'opLoadGlobal: external global pointer is nil');
-                Aborted := True;
-                Break;
-              end;
-              case TXScriptIndKind(Instr^.SubOp) of
-                indInt8:       StackPtr[SP] := Int64(PByteVM(Addr)^);
-                indInt16:      StackPtr[SP] := Int64(PSmallIntVM(Addr)^);
-                indUInt16:     StackPtr[SP] := Int64(PWordVM(Addr)^);
-                indInt32:      StackPtr[SP] := Int64(PInt32VM(Addr)^);
-                indUInt32:     StackPtr[SP] := Int64(PUInt32VM(Addr)^);
-                indInt64:      StackPtr[SP] := PInt64VM(Addr)^;
-                indPointer:    StackPtr[SP] := Int64(PtrUInt(PPointerVM(Addr)^));
-                indFloat:      StackPtr[SP] := Int64(PUInt32VM(Addr)^);
-                indBoolean:    StackPtr[SP] := Ord(PByteVM(Addr)^ <> 0);
-                indAnsiString:
-                  begin
-                    FStrStack[SP] := PAnsiStringVM(Addr)^;
-                    FStackKinds[SP] := cSlotKindString;
-                    StackPtr[SP] := 0;
-                  end;
-              else
-                StackPtr[SP] := PInt64VM(Addr)^;
-              end;
-            end
-            else
-            begin
-              SlotIdx := Instr^.Imm32;
-              if (SlotIdx < 0) or (SlotIdx >= Length(FGlobals)) then
-              begin
-                SetError(vmErrInvalidGlobal, PC - 1,
-                  Format('opLoadGlobal: invalid global index %d', [SlotIdx]));
-                Aborted := True;
-                Break;
-              end;
-              if FGlobalKinds[SlotIdx] = cSlotKindString then
-              begin
-                FStrStack[SP] := FGlobalStrings[SlotIdx];
-                FStackKinds[SP] := cSlotKindString;
-                StackPtr[SP] := 0;
-              end
-              else
-                StackPtr[SP] := FGlobals[SlotIdx];
-            end;
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opStoreGlobal:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStoreGlobal: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Dec(SP);
-            if Instr^.ArgA = 1 then
-            begin
-              Addr := Pointer(PtrUInt(Instr^.Imm64));
-              if Addr = nil then
-              begin
-                SetError(vmErrNullPointer, PC - 1, 'opStoreGlobal: external global pointer is nil');
-                Aborted := True;
-                Break;
-              end;
-              case TXScriptIndKind(Instr^.SubOp) of
-                indInt8:       PByteVM(Addr)^ := Byte(StackPtr[SP]);
-                indInt16:      PSmallIntVM(Addr)^ := SmallInt(StackPtr[SP]);
-                indUInt16:     PWordVM(Addr)^ := Word(StackPtr[SP]);
-                indInt32:      PInt32VM(Addr)^ := Int32(StackPtr[SP]);
-                indUInt32:     PUInt32VM(Addr)^ := LongWord(StackPtr[SP]);
-                indInt64:      PInt64VM(Addr)^ := StackPtr[SP];
-                indPointer:    PPointerVM(Addr)^ := Pointer(PtrUInt(StackPtr[SP]));
-                indFloat:      PUInt32VM(Addr)^ := LongWord(StackPtr[SP] and $FFFFFFFF);
-                indBoolean:    PBooleanVM(Addr)^ := (StackPtr[SP] <> 0);
-                indAnsiString:
-                  begin
-                    PAnsiStringVM(Addr)^ := FStrStack[SP];
-                    FStrStack[SP] := '';
-                    FStackKinds[SP] := cSlotKindRaw;
-                  end;
-              else
-                PInt64VM(Addr)^ := StackPtr[SP];
-              end;
-            end
-            else
-            begin
-              SlotIdx := Instr^.Imm32;
-              if (SlotIdx < 0) or (SlotIdx >= Length(FGlobals)) then
-              begin
-                SetError(vmErrInvalidGlobal, PC - 1,
-                  Format('opStoreGlobal: invalid global index %d', [SlotIdx]));
-                Aborted := True;
-                Break;
-              end;
-              if FStackKinds[SP] = cSlotKindString then
-              begin
-                FGlobalStrings[SlotIdx] := FStrStack[SP];
-                FGlobalKinds[SlotIdx] := cSlotKindString;
-                FStrStack[SP] := '';
-                FStackKinds[SP] := cSlotKindRaw;
-              end
-              else
-              begin
-                if FGlobalKinds[SlotIdx] = cSlotKindString then
-                begin
-                  FGlobalStrings[SlotIdx] := '';
-                  FGlobalKinds[SlotIdx] := cSlotKindRaw;
-                end;
-                FGlobals[SlotIdx] := StackPtr[SP];
-              end;
-            end;
-          end;
-
-        opLoadAddr:
-          begin
-            if SP >= MaxSP then
-            begin
-              SetError(vmErrStackOverflow, PC - 1, 'opLoadAddr: operand stack overflow');
-              Aborted := True;
-              Break;
-            end;
-            if Instr^.ArgA < 0 then
-            begin
-              { Address of VM global slot }
-              SlotIdx := Instr^.Imm32;
-              if (SlotIdx < 0) or (SlotIdx >= Length(FGlobals)) then
-              begin
-                SetError(vmErrInvalidGlobal, PC - 1, 'opLoadAddr: global index out of bounds');
-                Aborted := True;
-                Break;
-              end;
-              if (Instr^.SubOp and 1) <> 0 then
-              begin
-                FGlobalKinds[SlotIdx] := cSlotKindString;
-                Addr := @FGlobalStrings[SlotIdx];
-              end
-              else
-                Addr := @FGlobals[SlotIdx];
-            end
-            else
-            begin
-              { Address of local slot (supports outer display frames) }
-              DepthDiff := Instr^.SubOp shr 1;
-              if DepthDiff = 0 then
-              begin
-                TargetFrame := FrameTop;
-                SlotIdx := LocalBase + Instr^.ArgA;
-              end
-              else
-              begin
-                TargetFrame := FrameTop;
-                StepIdx := DepthDiff;
-                while (StepIdx > 0) and (TargetFrame >= 0) do
-                begin
-                  TargetFrame := FFrames[TargetFrame].DisplayFrame;
-                  Dec(StepIdx);
-                end;
-                if TargetFrame < 0 then
-                begin
-                  SetError(vmErrInvalidLocal, PC - 1, 'opLoadAddr: invalid display depth');
-                  Aborted := True;
-                  Break;
-                end;
-                SlotIdx := FFrames[TargetFrame].LocalBase + Instr^.ArgA;
-              end;
-              if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-              begin
-                SetError(vmErrInvalidLocal, PC - 1, 'opLoadAddr: local index out of bounds');
-                Aborted := True;
-                Break;
-              end;
-              if (Instr^.SubOp and 1) <> 0 then
-              begin
-                FLocalKinds[SlotIdx] := cSlotKindString;
-                FFrames[TargetFrame].HasStrings := True;
-                Addr := @FLocalStrings[SlotIdx];
-              end
-              else
-                Addr := @FLocals[SlotIdx];
-            end;
-            StackPtr[SP] := Int64(PtrUInt(Addr));
-            Inc(SP);
-            if SP > PeakSP then PeakSP := SP;
-          end;
-
-        opLoadInd:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opLoadInd: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Addr := Pointer(PtrUInt(StackPtr[SP - 1]));
-            if Addr = nil then
-            begin
-              SetError(vmErrNullPointer, PC - 1, 'opLoadInd: null pointer dereference');
-              Aborted := True;
-              Break;
-            end;
-            case TXScriptIndKind(Instr^.SubOp) of
-              indInt8:       StackPtr[SP - 1] := Int64(PByteVM(Addr)^);
-              indInt16:      StackPtr[SP - 1] := Int64(PSmallIntVM(Addr)^);
-              indUInt16:     StackPtr[SP - 1] := Int64(PWordVM(Addr)^);
-              indInt32:      StackPtr[SP - 1] := Int64(PInt32VM(Addr)^);
-              indUInt32:     StackPtr[SP - 1] := Int64(PUInt32VM(Addr)^);
-              indInt64:      StackPtr[SP - 1] := PInt64VM(Addr)^;
-              indPointer:    StackPtr[SP - 1] := Int64(PtrUInt(PPointerVM(Addr)^));
-              indFloat:      StackPtr[SP - 1] := Int64(PUInt32VM(Addr)^);
-              indBoolean:    StackPtr[SP - 1] := Ord(PByteVM(Addr)^ <> 0);
-              indAnsiString:
-                begin
-                  FStrStack[SP - 1] := PAnsiStringVM(Addr)^;
-                  FStackKinds[SP - 1] := cSlotKindString;
-                  StackPtr[SP - 1] := 0;
-                end;
-            else
-              StackPtr[SP - 1] := PInt64VM(Addr)^;
-            end;
-          end;
-
-        opStoreInd:
-          begin
-            { Stack layout: [..., Addr, Value] -> pops Value then Addr -> Addr^ := Value }
-            if SP < 2 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStoreInd: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Addr := Pointer(PtrUInt(StackPtr[SP - 2]));
-            if Addr = nil then
-            begin
-              SetError(vmErrNullPointer, PC - 1, 'opStoreInd: null pointer dereference');
-              Aborted := True;
-              Break;
-            end;
-            A64 := StackPtr[SP - 1];
-            case TXScriptIndKind(Instr^.SubOp) of
-              indInt8:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(Byte(A64))
-                else
-                  PByteVM(Addr)^ := Byte(A64);
-              indInt16:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(SmallInt(A64))
-                else
-                  PSmallIntVM(Addr)^ := SmallInt(A64);
-              indUInt16:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(Word(A64))
-                else
-                  PWordVM(Addr)^ := Word(A64);
-              indInt32:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(Int32(A64))
-                else
-                  PInt32VM(Addr)^ := Int32(A64);
-              indUInt32:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(LongWord(A64))
-                else
-                  PUInt32VM(Addr)^ := LongWord(A64);
-              indInt64:
-                PInt64VM(Addr)^ := A64;
-              indPointer:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(PtrUInt(A64))
-                else
-                  PPointerVM(Addr)^ := Pointer(PtrUInt(A64));
-              indFloat:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Int64(LongWord(A64 and $FFFFFFFF))
-                else
-                  PUInt32VM(Addr)^ := LongWord(A64 and $FFFFFFFF);
-              indBoolean:
-                if IsAddressInVMArena(Addr) then
-                  PInt64VM(Addr)^ := Ord(A64 <> 0)
-                else
-                  PBooleanVM(Addr)^ := (A64 <> 0);
-              indAnsiString:
-                begin
-                  PAnsiStringVM(Addr)^ := FStrStack[SP - 1];
-                  FStrStack[SP - 1] := '';
-                  FStackKinds[SP - 1] := cSlotKindRaw;
-                end;
-            else
-              PInt64VM(Addr)^ := A64;
-            end;
-            Dec(SP, 2);
-          end;
-
-        opAddPtrOffset:
-          begin
-            if SP < 2 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opAddPtrOffset: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP - 2] := Int64(PtrInt(StackPtr[SP - 2]) + PtrInt(StackPtr[SP - 1]));
-            Dec(SP);
-          end;
-
-        opBoundsCheck:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opBoundsCheck: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            A64 := StackPtr[SP - 1];
-            if (A64 < Int64(Instr^.Imm32)) or (A64 > Instr^.Imm64) then
-            begin
-              SetError(vmErrBoundsCheck, PC - 1,
-                Format('Array index %d out of range [%d..%d]',
-                  [A64, Instr^.Imm32, Instr^.Imm64]));
-              Aborted := True;
-              Break;
-            end;
-          end;
-
-        opClearSlot:
-          begin
-            SlotIdx := LocalBase + Instr^.ArgA;
-            if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-            begin
-              SetError(vmErrInvalidLocal, PC - 1, 'opClearSlot: local index out of bounds');
-              Aborted := True;
-              Break;
-            end;
-            LocalsPtr[SlotIdx] := 0;
-            if FLocalKinds[SlotIdx] = cSlotKindString then
-            begin
-              FLocalStrings[SlotIdx] := '';
-              FLocalKinds[SlotIdx] := cSlotKindRaw;
-            end;
-          end;
-
-        opIncLocal:
-          begin
-            SlotIdx := LocalBase + Instr^.ArgA;
-            LocalsPtr[SlotIdx] := LocalsPtr[SlotIdx] + Int64(Instr^.Imm32);
-          end;
-
-        {-----------------------------------------------------------------------
-          Integer & Bitwise ALU
-        -----------------------------------------------------------------------}
-        opAddI:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] + StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opSubI:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] - StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opMulI:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] * StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opDivI:
-          begin
-            B64 := StackPtr[SP - 1];
-            if B64 = 0 then
-            begin
-              SetError(vmErrDivByZero, PC - 1, 'opDivI: integer division by zero');
-              Aborted := True;
-              Break;
-            end;
-            A64 := StackPtr[SP - 2];
-            if (A64 = Low(Int64)) and (B64 = -1) then
-              StackPtr[SP - 2] := Low(Int64)
-            else
-              StackPtr[SP - 2] := A64 div B64;
-            Dec(SP);
-          end;
-
-        opModI:
-          begin
-            B64 := StackPtr[SP - 1];
-            if B64 = 0 then
-            begin
-              SetError(vmErrDivByZero, PC - 1, 'opModI: integer modulo by zero');
-              Aborted := True;
-              Break;
-            end;
-            A64 := StackPtr[SP - 2];
-            if (A64 = Low(Int64)) and (B64 = -1) then
-              StackPtr[SP - 2] := 0
-            else
-              StackPtr[SP - 2] := A64 mod B64;
-            Dec(SP);
-          end;
-
-        opNegI:
-          StackPtr[SP - 1] := -StackPtr[SP - 1];
-
-        opAnd:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] and StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opOr:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] or StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opXor:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] xor StackPtr[SP - 1];
-            Dec(SP);
-          end;
-
-        opNot:
-          begin
-            if Instr^.SubOp = 0 then
-              StackPtr[SP - 1] := not StackPtr[SP - 1]
-            else
-              StackPtr[SP - 1] := Ord(StackPtr[SP - 1] = 0);
-          end;
-
-        opShl:
-          begin
-            StackPtr[SP - 2] := StackPtr[SP - 2] shl (Integer(StackPtr[SP - 1]) and 63);
-            Dec(SP);
-          end;
-
-        opShr:
-          begin
-            if Instr^.SubOp = 0 then
-              StackPtr[SP - 2] := LogicalShr64(StackPtr[SP - 2], Integer(StackPtr[SP - 1]))
-            else
-              StackPtr[SP - 2] := ArithShr64(StackPtr[SP - 2], Integer(StackPtr[SP - 1]));
-            Dec(SP);
-          end;
-
-        opCastInt:
-          begin
-            A64 := StackPtr[SP - 1];
-            case TXScriptIndKind(Instr^.SubOp) of
-              indInt8:    StackPtr[SP - 1] := Int64(Byte(A64));
-              indInt16:   StackPtr[SP - 1] := Int64(SmallInt(Word(A64)));
-              indUInt16:  StackPtr[SP - 1] := Int64(Word(A64));
-              indInt32:   StackPtr[SP - 1] := Int64(Int32(LongWord(A64 and $FFFFFFFF)));
-              indUInt32:  StackPtr[SP - 1] := Int64(LongWord(A64 and $FFFFFFFF));
-              indBoolean: StackPtr[SP - 1] := Ord(A64 <> 0);
-            else
-              ;
-            end;
-          end;
-
-        {-----------------------------------------------------------------------
-          Floating-Point (Single) ALU & Conversions
-        -----------------------------------------------------------------------}
-        opAddF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 2]);
-            FB := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 2] := SingleToSlotInt64(FA + FB);
-            Dec(SP);
-          end;
-
-        opSubF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 2]);
-            FB := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 2] := SingleToSlotInt64(FA - FB);
-            Dec(SP);
-          end;
-
-        opMulF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 2]);
-            FB := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 2] := SingleToSlotInt64(FA * FB);
-            Dec(SP);
-          end;
-
-        opDivF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 2]);
-            FB := SlotInt64ToSingle(StackPtr[SP - 1]);
-            if FB = 0.0 then
-            begin
-              SetError(vmErrDivByZero, PC - 1, 'opDivF: floating-point division by zero');
-              Aborted := True;
-              Break;
-            end;
-            StackPtr[SP - 2] := SingleToSlotInt64(FA / FB);
-            Dec(SP);
-          end;
-
-        opNegF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 1] := SingleToSlotInt64(-FA);
-          end;
-
-        opIntToFloat:
-          begin
-            FA := StackPtr[SP - 1];
-            StackPtr[SP - 1] := SingleToSlotInt64(FA);
-          end;
-
-        opFloatToInt:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 1] := Trunc(FA);
-          end;
-
-        {-----------------------------------------------------------------------
-          Comparisons & Control Flow
-        -----------------------------------------------------------------------}
-        opCmpI:
-          begin
-            A64 := StackPtr[SP - 2];
-            B64 := StackPtr[SP - 1];
-            case TXScriptCmpOp(Instr^.SubOp) of
-              cmpEq:  CmpRes := A64 = B64;
-              cmpNe:  CmpRes := A64 <> B64;
-              cmpLt:  CmpRes := A64 < B64;
-              cmpLe:  CmpRes := A64 <= B64;
-              cmpGt:  CmpRes := A64 > B64;
-              cmpGe:  CmpRes := A64 >= B64;
-              cmpULt:
-                begin
-                  U32A := LongWord(A64 and $FFFFFFFF);
-                  U32B := LongWord(B64 and $FFFFFFFF);
-                  CmpRes := U32A < U32B;
-                end;
-              cmpULe:
-                begin
-                  U32A := LongWord(A64 and $FFFFFFFF);
-                  U32B := LongWord(B64 and $FFFFFFFF);
-                  CmpRes := U32A <= U32B;
-                end;
-              cmpUGt:
-                begin
-                  U32A := LongWord(A64 and $FFFFFFFF);
-                  U32B := LongWord(B64 and $FFFFFFFF);
-                  CmpRes := U32A > U32B;
-                end;
-              cmpUGe:
-                begin
-                  U32A := LongWord(A64 and $FFFFFFFF);
-                  U32B := LongWord(B64 and $FFFFFFFF);
-                  CmpRes := U32A >= U32B;
-                end;
-            else
-              CmpRes := False;
-            end;
-            StackPtr[SP - 2] := Ord(CmpRes);
-            Dec(SP);
-          end;
-
-        opCmpF:
-          begin
-            FA := SlotInt64ToSingle(StackPtr[SP - 2]);
-            FB := SlotInt64ToSingle(StackPtr[SP - 1]);
-            StackPtr[SP - 2] := Ord(EvalCmpFloat(FA, FB, Instr^.SubOp));
-            Dec(SP);
-          end;
-
-        opJmp:
-          PC := Instr^.Imm32;
-
-        opJz:
-          begin
-            Dec(SP);
-            if StackPtr[SP] = 0 then
-              PC := Instr^.Imm32;
-          end;
-
-        opJnz:
-          begin
-            Dec(SP);
-            if StackPtr[SP] <> 0 then
-              PC := Instr^.Imm32;
-          end;
-
-        opJmpIfCmpI:
-          begin
-            A64 := StackPtr[SP - 2];
-            B64 := StackPtr[SP - 1];
-            Dec(SP, 2);
-            if EvalCmpInt(A64, B64, Instr^.SubOp) then
-              PC := Instr^.Imm32;
-          end;
-
-        opCallScript:
-          begin
-            CalleeId := Instr^.Imm32;
-            if (CalleeId < 0) or (CalleeId >= Length(ActiveModule.FFunctions)) then
-            begin
-              SetError(vmErrInvalidFunction, PC - 1,
-                Format('opCallScript: invalid callee FuncId %d', [CalleeId]));
-              Aborted := True;
-              Break;
-            end;
-            if FrameTop + 1 >= MaxFrames then
-            begin
-              SetError(vmErrCallStackOverflow, PC - 1,
-                Format('Call stack overflow (MaxCallDepth=%d)', [MaxFrames]));
-              Aborted := True;
-              Break;
-            end;
-
-            ArgCount := Instr^.ArgA;
-            if SP < ArgCount then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opCallScript: insufficient arguments on stack');
-              Aborted := True;
-              Break;
-            end;
-
-            FuncDesc := ActiveModule.FFunctions[CalleeId];
-            if LocalTop + FuncDesc.LocalCount > MaxLocals then
-            begin
-              SetError(vmErrLocalOverflow, PC - 1, 'opCallScript: local frame arena overflow');
-              Aborted := True;
-              Break;
-            end;
-
-            { Determine enclosing display frame for nested procedures }
-            DepthDiff := Instr^.SubOp shr 1;
-            if DepthDiff = 0 then
-              TargetFrame := FrameTop
-            else
-            begin
-              TargetFrame := FrameTop;
-              StepIdx := DepthDiff - 1;
-              while (StepIdx > 0) and (TargetFrame >= 0) do
-              begin
-                TargetFrame := FFrames[TargetFrame].DisplayFrame;
-                Dec(StepIdx);
-              end;
-            end;
-
-            BaseArgSP := SP - ArgCount;
-            Inc(FrameTop);
-            if FrameTop + 1 > PeakFrameTop then
-              PeakFrameTop := FrameTop + 1;
-
-            FFrames[FrameTop].Module := ActiveModule;
-            FFrames[FrameTop].FuncId := CalleeId;
-            FFrames[FrameTop].ReturnPC := PC;
-            FFrames[FrameTop].LocalBase := LocalTop;
-            FFrames[FrameTop].LocalCount := FuncDesc.LocalCount;
-            FFrames[FrameTop].StackBase := BaseArgSP;
-            FFrames[FrameTop].DisplayFrame := TargetFrame;
-            FFrames[FrameTop].HasReturnVal := (Instr^.SubOp and 1) <> 0;
-            FFrames[FrameTop].HasStrings := False;
-
-            { Transfer arguments into callee's local slots 0..ArgCount-1 }
-            for K := 0 to ArgCount - 1 do
-            begin
-              SlotIdx := LocalTop + K;
-              if FStackKinds[BaseArgSP + K] = cSlotKindString then
-              begin
-                FLocalStrings[SlotIdx] := FStrStack[BaseArgSP + K];
-                FLocalKinds[SlotIdx] := cSlotKindString;
-                FFrames[FrameTop].HasStrings := True;
-                FStrStack[BaseArgSP + K] := '';
-                FStackKinds[BaseArgSP + K] := cSlotKindRaw;
-                LocalsPtr[SlotIdx] := 0;
-              end
-              else
-              begin
-                LocalsPtr[SlotIdx] := StackPtr[BaseArgSP + K];
-                FLocalKinds[SlotIdx] := cSlotKindRaw;
-              end;
-            end;
-
-            { Zero-initialize remaining non-param locals }
-            for K := ArgCount to FuncDesc.LocalCount - 1 do
-            begin
-              LocalsPtr[LocalTop + K] := 0;
-              FLocalKinds[LocalTop + K] := cSlotKindRaw;
-            end;
-
-            SP := BaseArgSP;
-            LocalBase := LocalTop;
-            LocalTop := LocalTop + FuncDesc.LocalCount;
-            if LocalTop > PeakLocalTop then
-              PeakLocalTop := LocalTop;
-
-            PC := FuncDesc.EntryPC;
-            Inc(ScriptCalls);
-          end;
-
-        opRet:
-          begin
-            { Capture optional return value before tearing down frame }
-            if Instr^.SubOp <> 0 then
-            begin
-              if SP < 1 then
-              begin
-                SetError(vmErrStackUnderflow, PC - 1, 'opRet: missing return value on stack');
-                Aborted := True;
-                Break;
-              end;
-              if FrameTop = 0 then
-              begin
-                { Returning from root entry function }
-                Dec(SP);
-                if FStackKinds[SP] = cSlotKindString then
-                begin
-                  ResultVal := XValStr(FStrStack[SP]);
-                  FStrStack[SP] := '';
-                  FStackKinds[SP] := cSlotKindRaw;
-                end
-                else
-                begin
-                  ResultVal.Kind := xvkInt;
-                  ResultVal.IntVal := StackPtr[SP];
-                  ResultVal.FloatVal := SlotInt64ToSingle(StackPtr[SP]);
-                  ResultVal.PtrVal := Pointer(PtrUInt(StackPtr[SP]));
-                  ResultVal.StrVal := '';
-                end;
-              end
-              else
-              begin
-                { Move return value down to caller's StackBase if frame left extra stack items }
-                K := FFrames[FrameTop].StackBase;
-                if SP - 1 <> K then
-                begin
-                  StackPtr[K] := StackPtr[SP - 1];
-                  if FStackKinds[SP - 1] = cSlotKindString then
-                  begin
-                    FStrStack[K] := FStrStack[SP - 1];
-                    FStackKinds[K] := cSlotKindString;
-                    FStrStack[SP - 1] := '';
-                    FStackKinds[SP - 1] := cSlotKindRaw;
-                  end
-                  else if FStackKinds[K] = cSlotKindString then
-                  begin
-                    FStrStack[K] := '';
-                    FStackKinds[K] := cSlotKindRaw;
-                  end;
-                  { Clear any intermediate abandoned stack strings }
-                  for StepIdx := K + 1 to SP - 2 do
-                    if FStackKinds[StepIdx] = cSlotKindString then
-                    begin
-                      FStrStack[StepIdx] := '';
-                      FStackKinds[StepIdx] := cSlotKindRaw;
-                    end;
-                  SP := K + 1;
-                end;
-              end;
-            end
-            else if FrameTop > 0 then
-            begin
-              { Void return: unwind operand stack back to caller's StackBase }
-              K := FFrames[FrameTop].StackBase;
-              for StepIdx := K to SP - 1 do
-                if FStackKinds[StepIdx] = cSlotKindString then
-                begin
-                  FStrStack[StepIdx] := '';
-                  FStackKinds[StepIdx] := cSlotKindRaw;
-                end;
-              SP := K;
-            end;
-
-            { Release all AnsiString locals in the exiting frame (O(1) skip when HasStrings=False!) }
-            if FFrames[FrameTop].HasStrings then
-            begin
-              for K := LocalBase to LocalBase + FFrames[FrameTop].LocalCount - 1 do
-              begin
-                if FLocalKinds[K] = cSlotKindString then
-                begin
-                  FLocalStrings[K] := '';
-                  FLocalKinds[K] := cSlotKindRaw;
-                end;
-              end;
-            end;
-
-            LocalTop := LocalBase;
-            if FrameTop = 0 then
-              Running := False
-            else
-            begin
-              PC := FFrames[FrameTop].ReturnPC;
-              Dec(FrameTop);
-              LocalBase := FFrames[FrameTop].LocalBase;
-              if FFrames[FrameTop].Module <> ActiveModule then
-              begin
-                ActiveModule := FFrames[FrameTop].Module;
-                CodePtr := @ActiveModule.FCode[0];
-                CodeLen := Length(ActiveModule.FCode);
-              end;
-            end;
-          end;
-
-        {-----------------------------------------------------------------------
-          Strings (Refcounted AnsiString with Zero Leaks)
-        -----------------------------------------------------------------------}
-        opStrConcat:
-          begin
-            if SP < 2 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStrConcat: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            FStrStack[SP - 2] := FStrStack[SP - 2] + FStrStack[SP - 1];
-            FStackKinds[SP - 2] := cSlotKindString;
-            FStrStack[SP - 1] := '';
-            FStackKinds[SP - 1] := cSlotKindRaw;
-            Dec(SP);
-          end;
-
-        opStrCopy:
-          begin
-            case TXScriptStrCopyMode(Instr^.SubOp) of
-              scmToLocal:
-                begin
-                  if SP < 1 then
-                  begin
-                    SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToLocal): stack underflow');
-                    Aborted := True;
-                    Break;
-                  end;
-                  SlotIdx := LocalBase + Instr^.ArgA;
-                  if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-                  begin
-                    SetError(vmErrInvalidLocal, PC - 1, 'opStrCopy(ToLocal): invalid local');
-                    Aborted := True;
-                    Break;
-                  end;
-                  Dec(SP);
-                  FLocalStrings[SlotIdx] := FStrStack[SP];
-                  FLocalKinds[SlotIdx] := cSlotKindString;
-                  FFrames[FrameTop].HasStrings := True;
-                  FStrStack[SP] := '';
-                  FStackKinds[SP] := cSlotKindRaw;
-                end;
-
-              scmDup:
-                begin
-                  if SP < 1 then
-                  begin
-                    SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(Dup): stack underflow');
-                    Aborted := True;
-                    Break;
-                  end;
-                  if SP >= MaxSP then
-                  begin
-                    SetError(vmErrStackOverflow, PC - 1, 'opStrCopy(Dup): stack overflow');
-                    Aborted := True;
-                    Break;
-                  end;
-                  FStrStack[SP] := FStrStack[SP - 1];
-                  FStackKinds[SP] := cSlotKindString;
-                  StackPtr[SP] := 0;
-                  Inc(SP);
-                  if SP > PeakSP then PeakSP := SP;
-                end;
-
-              scmToPtr:
-                begin
-                  if SP < 2 then
-                  begin
-                    SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToPtr): stack underflow');
-                    Aborted := True;
-                    Break;
-                  end;
-                  Addr := Pointer(PtrUInt(StackPtr[SP - 2]));
-                  if Addr = nil then
-                  begin
-                    SetError(vmErrNullPointer, PC - 1, 'opStrCopy(ToPtr): nil destination');
-                    Aborted := True;
-                    Break;
-                  end;
-                  PAnsiStringVM(Addr)^ := FStrStack[SP - 1];
-                  FStrStack[SP - 1] := '';
-                  FStackKinds[SP - 1] := cSlotKindRaw;
-                  Dec(SP, 2);
-                end;
-
-              scmToGlobal:
-                begin
-                  if SP < 1 then
-                  begin
-                    SetError(vmErrStackUnderflow, PC - 1, 'opStrCopy(ToGlobal): stack underflow');
-                    Aborted := True;
-                    Break;
-                  end;
-                  SlotIdx := Instr^.Imm32;
-                  if (SlotIdx < 0) or (SlotIdx >= Length(FGlobals)) then
-                  begin
-                    SetError(vmErrInvalidGlobal, PC - 1, 'opStrCopy(ToGlobal): invalid global');
-                    Aborted := True;
-                    Break;
-                  end;
-                  Dec(SP);
-                  FGlobalStrings[SlotIdx] := FStrStack[SP];
-                  FGlobalKinds[SlotIdx] := cSlotKindString;
-                  FStrStack[SP] := '';
-                  FStackKinds[SP] := cSlotKindRaw;
-                end;
-            else
-              ;
-            end;
-          end;
-
-        opStrCmp:
-          begin
-            if SP < 2 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStrCmp: operand stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            CmpRes := EvalCmpStr(FStrStack[SP - 2], FStrStack[SP - 1], Instr^.SubOp);
-            FStrStack[SP - 2] := '';
-            FStackKinds[SP - 2] := cSlotKindRaw;
-            FStrStack[SP - 1] := '';
-            FStackKinds[SP - 1] := cSlotKindRaw;
-            StackPtr[SP - 2] := Ord(CmpRes);
-            Dec(SP);
-          end;
-
-        opStrClear:
-          begin
-            if Instr^.ArgA < 0 then
-            begin
-              if SP < 1 then
-              begin
-                SetError(vmErrStackUnderflow, PC - 1, 'opStrClear: stack underflow');
-                Aborted := True;
-                Break;
-              end;
-              FStrStack[SP - 1] := '';
-              FStackKinds[SP - 1] := cSlotKindRaw;
-              Dec(SP);
-            end
-            else
-            begin
-              SlotIdx := LocalBase + Instr^.ArgA;
-              if (SlotIdx < 0) or (SlotIdx >= MaxLocals) then
-              begin
-                SetError(vmErrInvalidLocal, PC - 1, 'opStrClear: local index out of bounds');
-                Aborted := True;
-                Break;
-              end;
-              FLocalStrings[SlotIdx] := '';
-              FLocalKinds[SlotIdx] := cSlotKindRaw;
-            end;
-          end;
-
-        opStrLen:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStrLen: stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            K := Length(FStrStack[SP - 1]);
-            FStrStack[SP - 1] := '';
-            FStackKinds[SP - 1] := cSlotKindRaw;
-            StackPtr[SP - 1] := K;
-          end;
-
-        opStrSetChar:
-          begin
-            { Stack: [..., PAnsiString Addr, 1-based Index, CharCode] }
-            if SP < 3 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opStrSetChar: stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Addr := Pointer(PtrUInt(StackPtr[SP - 3]));
-            K := Integer(StackPtr[SP - 2]);
-            StepIdx := Integer(StackPtr[SP - 1]);
-            Dec(SP, 3);
-            if Addr = nil then
-            begin
-              SetError(vmErrNullPointer, PC - 1, 'opStrSetChar: nil string pointer');
-              Aborted := True;
-              Break;
-            end;
-            if (K >= 1) and (K <= Length(PAnsiStringVM(Addr)^)) then
-              PAnsiStringVM(Addr)^[K] := AnsiChar(Byte(StepIdx));
-          end;
-
-        {-----------------------------------------------------------------------
-          Object Handle Table Integration (XScriptHandleTable)
-        -----------------------------------------------------------------------}
-        opHandleFromObj:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opHandleFromObj: stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            ObjPtr := Pointer(PtrUInt(StackPtr[SP - 1]));
-            if Instr^.SubOp <> 0 then
-              Hdl := GetActiveHandleTable.RegisterObject(TObject(ObjPtr))
-            else
-              Hdl := GetActiveHandleTable.GetOrRegisterHandle(ObjPtr);
-            StackPtr[SP - 1] := Int64(Hdl);
-          end;
-
-        opObjFromHandle:
-          begin
-            if SP < 1 then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1, 'opObjFromHandle: stack underflow');
-              Aborted := True;
-              Break;
-            end;
-            Hdl := TScriptHandle(StackPtr[SP - 1]);
-            if Instr^.SubOp <> 0 then
-              ObjPtr := Pointer(GetActiveHandleTable.ResolveObject(Hdl, nil))
-            else
-              ObjPtr := GetActiveHandleTable.ResolveHandle(Hdl);
-            StackPtr[SP - 1] := Int64(PtrUInt(ObjPtr));
-          end;
-
-        {-----------------------------------------------------------------------
-          Native stdcall Host Callback Dispatch (XScriptWin64FFI)
-        -----------------------------------------------------------------------}
-        opCallHost:
-          begin
-            HostIdx := Instr^.Imm32;
-            if (HostIdx < 0) or (HostIdx >= Length(ActiveModule.FHostFuncs)) then
-            begin
-              SetError(vmErrInvalidHostFunc, PC - 1,
-                Format('opCallHost: invalid HostFuncId %d', [HostIdx]));
-              Aborted := True;
-              Break;
-            end;
-
-            ParamCount := Length(ActiveModule.FHostFuncs[HostIdx].Params);
-            if SP < ParamCount then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1,
-                Format('opCallHost(%s): stack underflow (need %d args)',
-                  [ActiveModule.FHostFuncs[HostIdx].Name, ParamCount]));
-              Aborted := True;
-              Break;
-            end;
-
-            BaseArgSP := SP - ParamCount;
-            HasPinnedStr := False;
-
-            { Marshal VM operand stack slots into XScriptWin64FFI TFFIArg array }
-            for K := 0 to ParamCount - 1 do
-            begin
-              VarAddrs[K] := nil;
-              case ActiveModule.FHostFuncs[HostIdx].Params[K] of
-                hpkInt32:
-                  FFIArgs[K] := FFIArgInt32(Integer(StackPtr[BaseArgSP + K]));
-                hpkUInt32:
-                  FFIArgs[K] := FFIArgUInt32(LongWord(StackPtr[BaseArgSP + K] and $FFFFFFFF));
-                hpkInt64:
-                  FFIArgs[K] := FFIArgInt64(StackPtr[BaseArgSP + K]);
-                hpkBoolean:
-                  FFIArgs[K] := FFIArgBool(StackPtr[BaseArgSP + K] <> 0);
-                hpkPointer:
-                  FFIArgs[K] := FFIArgPtr(Pointer(PtrUInt(StackPtr[BaseArgSP + K])));
-                hpkSingle:
-                  FFIArgs[K] := FFIArgSingle(SlotInt64ToSingle(StackPtr[BaseArgSP + K]));
-                hpkDouble:
-                  begin
-                    TmpDbl := SlotInt64ToSingle(StackPtr[BaseArgSP + K]);
-                    FFIArgs[K] := FFIArgDouble(TmpDbl);
-                  end;
-                hpkAnsiString:
-                  begin
-                    PinnedStrings[K] := FStrStack[BaseArgSP + K];
-                    HasPinnedStr := True;
-                    FFIArgs[K] := FFIArgAnsiString(PinnedStrings[K]);
-                    FStrStack[BaseArgSP + K] := '';
-                    FStackKinds[BaseArgSP + K] := cSlotKindRaw;
-                  end;
-                hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
-                hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean,
-                hpkVarPointer, hpkVarSingle, hpkVarAnsiString:
-                  begin
-                    Addr := Pointer(PtrUInt(StackPtr[BaseArgSP + K]));
-                    VarAddrs[K] := Addr;
-                    FFIArgs[K] := FFIArgVar(Addr);
-                  end;
-                hpkObjHandle:
-                  begin
-                    Hdl := TScriptHandle(StackPtr[BaseArgSP + K]);
-                    ObjPtr := GetActiveHandleTable.ResolveHandle(Hdl);
-                    FFIArgs[K] := FFIArgPtr(ObjPtr);
-                  end;
-              else
-                FFIArgs[K] := FFIArgInt64(StackPtr[BaseArgSP + K]);
-              end;
-            end;
-
-            SP := BaseArgSP;
-
-            try
-              try
-                if ParamCount = 0 then
-                  InvokeHostTyped(
-                    ActiveModule.FHostFuncs[HostIdx].Address,
-                    [],
-                    ActiveModule.FHostFuncs[HostIdx].ReturnKind,
-                    FFIRes
-                  )
-                else
-                  InvokeHostTyped(
-                    ActiveModule.FHostFuncs[HostIdx].Address,
-                    Slice(FFIArgs, ParamCount),
-                    ActiveModule.FHostFuncs[HostIdx].ReturnKind,
-                    FFIRes
-                  );
-              except
-                on E: Exception do
-                begin
-                  SetError(vmErrHostException, PC - 1,
-                    Format('Host callback "%s" raised %s: %s',
-                      [ActiveModule.FHostFuncs[HostIdx].Name, E.ClassName, E.Message]));
-                  Aborted := True;
-                end;
-              end;
-            finally
-              { Release pinned temporary AnsiString arguments even if host threw }
-              if HasPinnedStr then
-              begin
-                for K := 0 to ParamCount - 1 do
-                  if ActiveModule.FHostFuncs[HostIdx].Params[K] = hpkAnsiString then
-                    PinnedStrings[K] := '';
-              end;
-            end;
-
-            if Aborted then
-              Break;
-
-            Inc(HostCalls);
-
-            { Sign-/zero-extend any mutated 32-bit/16-bit/1-byte VM var slots }
-            for K := 0 to ParamCount - 1 do
-            begin
-              if VarAddrs[K] <> nil then
-                NormalizeVMVarSlot(ActiveModule.FHostFuncs[HostIdx].Params[K], VarAddrs[K]);
-            end;
-
-            { Push host return value onto operand stack }
-            if ActiveModule.FHostFuncs[HostIdx].ReturnKind <> frkVoid then
-            begin
-              if SP >= MaxSP then
-              begin
-                SetError(vmErrStackOverflow, PC - 1, 'opCallHost: stack overflow on return');
-                Aborted := True;
-                Break;
-              end;
-              case ActiveModule.FHostFuncs[HostIdx].ReturnKind of
-                frkInt8, frkInt16, frkInt32:
-                  StackPtr[SP] := Int64(FFIRes.Int32Value);
-                frkUInt8, frkUInt16, frkUInt32:
-                  StackPtr[SP] := Int64(FFIRes.UInt32Value);
-                frkInt64:
-                  StackPtr[SP] := FFIRes.Int64Value;
-                frkPtrInt:
-                  if ActiveModule.FHostFuncs[HostIdx].ReturnAsHandle then
-                    StackPtr[SP] := Int64(GetActiveHandleTable.GetOrRegisterHandle(FFIRes.PtrValue))
-                  else
-                    StackPtr[SP] := Int64(PtrUInt(FFIRes.PtrValue));
-                frkBoolean:
-                  StackPtr[SP] := Ord(FFIRes.BoolValue);
-                frkSingle:
-                  StackPtr[SP] := SingleToSlotInt64(FFIRes.SingleValue);
-                frkDouble:
-                  begin
-                    FA := FFIRes.DoubleValue;
-                    StackPtr[SP] := SingleToSlotInt64(FA);
-                  end;
-                frkAnsiString:
-                  begin
-                    FStrStack[SP] := FFIRes.AnsiStrValue;
-                    FStackKinds[SP] := cSlotKindString;
-                    StackPtr[SP] := 0;
-                    FFIRes.AnsiStrValue := '';
-                  end;
-              else
-                StackPtr[SP] := 0;
-              end;
-              Inc(SP);
-              if SP > PeakSP then PeakSP := SP;
-            end;
-          end;
-
-        opCallExternal:
-          begin
-            Addr := Pointer(PtrUInt(Instr^.Imm64));
-            if not IsBytecodeEntryPoint(Addr) then
-            begin
-              SetError(vmErrInvalidFunction, PC - 1,
-                Format('opCallExternal: target 0x%s is not a valid bytecode entry point',
-                  [IntToHex(PtrUInt(Addr), 16)]));
-              Aborted := True;
-              Break;
-            end;
-            ExtEntry := PXScriptEntryPoint(Addr);
-            if (ExtEntry^.Module = nil) or (Length(ExtEntry^.Module.FCode) = 0) or
-               (ExtEntry^.FuncId < 0) or (ExtEntry^.FuncId >= Length(ExtEntry^.Module.FFunctions)) then
-            begin
-              SetError(vmErrInvalidFunction, PC - 1,
-                Format('opCallExternal: invalid module or FuncId %d', [ExtEntry^.FuncId]));
-              Aborted := True;
-              Break;
-            end;
-            if FrameTop + 1 >= MaxFrames then
-            begin
-              SetError(vmErrCallStackOverflow, PC - 1,
-                Format('Call stack overflow in opCallExternal (MaxCallDepth=%d)', [MaxFrames]));
-              Aborted := True;
-              Break;
-            end;
-
-            ArgCount := Instr^.ArgA;
-            if SP < ArgCount then
-            begin
-              SetError(vmErrStackUnderflow, PC - 1,
-                Format('opCallExternal(%s): stack underflow (need %d args)',
-                  [ExtEntry^.Module.FFunctions[ExtEntry^.FuncId].Name, ArgCount]));
-              Aborted := True;
-              Break;
-            end;
-
-            FuncDesc := ExtEntry^.Module.FFunctions[ExtEntry^.FuncId];
-            if LocalTop + FuncDesc.LocalCount > MaxLocals then
-            begin
-              SetError(vmErrLocalOverflow, PC - 1, 'opCallExternal: local frame arena overflow');
-              Aborted := True;
-              Break;
-            end;
-
-            if ExtEntry^.Module.FGlobalCount > Length(FGlobals) then
-              EnsureGlobalCapacity(ExtEntry^.Module.FGlobalCount - 1);
-
-            BaseArgSP := SP - ArgCount;
-            Inc(FrameTop);
-            if FrameTop + 1 > PeakFrameTop then
-              PeakFrameTop := FrameTop + 1;
-
-            FFrames[FrameTop].Module := ExtEntry^.Module;
-            FFrames[FrameTop].FuncId := ExtEntry^.FuncId;
-            FFrames[FrameTop].ReturnPC := PC;
-            FFrames[FrameTop].LocalBase := LocalTop;
-            FFrames[FrameTop].LocalCount := FuncDesc.LocalCount;
-            FFrames[FrameTop].StackBase := BaseArgSP;
-            FFrames[FrameTop].DisplayFrame := -1;
-            FFrames[FrameTop].HasReturnVal := (Instr^.SubOp and 1) <> 0;
-            FFrames[FrameTop].HasStrings := False;
-
-            { Transfer arguments directly into callee's local slots 0..ArgCount-1 (unlimited count!) }
-            for K := 0 to ArgCount - 1 do
-            begin
-              SlotIdx := LocalTop + K;
-              if FStackKinds[BaseArgSP + K] = cSlotKindString then
-              begin
-                FLocalStrings[SlotIdx] := FStrStack[BaseArgSP + K];
-                FLocalKinds[SlotIdx] := cSlotKindString;
-                FFrames[FrameTop].HasStrings := True;
-                FStrStack[BaseArgSP + K] := '';
-                FStackKinds[BaseArgSP + K] := cSlotKindRaw;
-                LocalsPtr[SlotIdx] := 0;
-              end
-              else
-              begin
-                LocalsPtr[SlotIdx] := StackPtr[BaseArgSP + K];
-                FLocalKinds[SlotIdx] := cSlotKindRaw;
-              end;
-            end;
-
-            { Zero-initialize remaining non-param locals }
-            for K := ArgCount to FuncDesc.LocalCount - 1 do
-            begin
-              LocalsPtr[LocalTop + K] := 0;
-              FLocalKinds[LocalTop + K] := cSlotKindRaw;
-            end;
-
-            SP := BaseArgSP;
-            LocalBase := LocalTop;
-            LocalTop := LocalTop + FuncDesc.LocalCount;
-            if LocalTop > PeakLocalTop then
-              PeakLocalTop := LocalTop;
-
-            ActiveModule := ExtEntry^.Module;
-            CodePtr := @ActiveModule.FCode[0];
-            CodeLen := Length(ActiveModule.FCode);
-            PC := FuncDesc.EntryPC;
-            Inc(ScriptCalls);
-          end;
-
-      else
-        begin
-          SetError(vmErrInvalidOpcode, PC - 1,
-            Format('Invalid opcode %d', [Ord(Instr^.Op)]));
-          Aborted := True;
-          Break;
-        end;
-      end;
-    end;
+      Aborted := not RunLoop(
+        Module, FuncId, InitialBudget,
+        Budget, HostCalls, ScriptCalls,
+        SP, PeakSP, PeakLocalTop, PeakFrameTop, FrameTop, PC,
+        ResultVal
+      );
     except
       on E: Exception do
       begin
-        if (ActiveModule <> nil) and (FrameTop >= 0) and
-           (FFrames[FrameTop].FuncId >= 0) and
-           (FFrames[FrameTop].FuncId < Length(ActiveModule.FFunctions)) then
-          CurFuncName := ActiveModule.Name + '.' + ActiveModule.FFunctions[FFrames[FrameTop].FuncId].Name
-        else
-          CurFuncName := '<unknown>';
-        SetError(vmErrHostException, PC - 1,
-          Format('VM exception in %s @ %s: %s: %s',
-            [CurFuncName, ScriptOpCodeName(LastOp), E.ClassName, E.Message]));
+        ExceptCaught := True;
         Aborted := True;
+        FrameTop := FRunFrameTop;
+        PC := FRunErrPC + 1;
+        if (FRunActiveModule <> nil) and
+           (LongWord(FRunErrPC) < LongWord(Length(FRunActiveModule.FCode))) then
+          LastOp := FRunActiveModule.FCode[FRunErrPC].Op
+        else
+          LastOp := opNop;
+        HandleHostOrVMException(E, FRunActiveModule, FrameTop, FRunErrPC, FRunActiveHostIdx, LastOp);
       end;
     end;
 
@@ -3779,36 +4758,52 @@ begin
       Dec(SP);
       if FStackKinds[SP] = cSlotKindString then
       begin
-        ResultVal := XValStr(FStrStack[SP]);
+        ResultVal.Kind := xvkString;
+        ResultVal.IntVal := 0;
+        ResultVal.FloatVal := 0.0;
+        ResultVal.PtrVal := nil;
+        ResultVal.StrVal := FStrStack[SP];
         FStrStack[SP] := '';
         FStackKinds[SP] := cSlotKindRaw;
       end
       else
       begin
         ResultVal.Kind := xvkInt;
-        ResultVal.IntVal := StackPtr[SP];
-        ResultVal.FloatVal := SlotInt64ToSingle(StackPtr[SP]);
-        ResultVal.PtrVal := Pointer(PtrUInt(StackPtr[SP]));
-        ResultVal.StrVal := '';
+        ResultVal.IntVal := FStack[SP];
+        ResultVal.FloatVal := SlotInt64ToSingle(FStack[SP]);
+        ResultVal.PtrVal := Pointer(PtrUInt(FStack[SP]));
+        if Pointer(ResultVal.StrVal) <> nil then
+          ResultVal.StrVal := '';
       end;
     end;
 
     if Aborted and (FStats.LastError <> vmOk) then
     begin
-      CurFuncName := FormatCallStack;
-      if CurFuncName <> '' then
-        FStats.LastErrorMessage := FStats.LastErrorMessage +
-          ' [op=' + ScriptOpCodeName(LastOp) + ', stack=' + CurFuncName + ']'
+      if (FRunActiveModule <> nil) and
+         (LongWord(PC - 1) < LongWord(Length(FRunActiveModule.FCode))) then
+        LastOp := FRunActiveModule.FCode[PC - 1].Op
       else
-        FStats.LastErrorMessage := FStats.LastErrorMessage +
-          ' [op=' + ScriptOpCodeName(LastOp) + ']';
+        LastOp := opNop;
+      AppendErrorContext(FrameTop, LastOp);
     end;
 
     Result := not Aborted;
   finally
-    { Guarantee ZERO leaked AnsiStrings on any exit, abort, trap, or exception }
-    TmpStrA := '';
-    ClearAllActiveStrings(PeakSP, PeakLocalTop);
+    if FRunHasPinnedStr then
+    begin
+      ClearPinnedStrings(FRunPinnedStrCount);
+      FRunHasPinnedStr := False;
+    end;
+    if Pointer(FTmpStrA) <> nil then
+      FTmpStrA := '';
+    if Pointer(FFastRetStr) <> nil then
+      FFastRetStr := '';
+    if FOverflowCount > 0 then
+      FreeOverflowBlocksTo(0);
+    if ExceptCaught then
+      ClearAllActiveStrings(FConfig.MaxOperandStack, FConfig.MaxLocalSlots)
+    else
+      ClearAllActiveStrings(PeakSP, PeakLocalTop);
 
     FStats.InstructionsExecuted := InitialBudget - Budget;
     if Budget < 0 then
@@ -3890,6 +4885,14 @@ end;
 procedure HostTest_ThrowException(Code: Integer); stdcall;
 begin
   raise Exception.CreateFmt('IntentionalHostTrap(%d)', [Code]);
+end;
+
+function HostTest_Fast4ArgsNegRet(A, B: Integer; Flag: Boolean; C: Integer): Integer; stdcall;
+begin
+  if Flag then
+    Result := -(A + B + C)
+  else
+    Result := A + B + C;
 end;
 
 function RunScriptBytecodeVMSelfTest(out SummaryReport: AnsiString): Boolean;
@@ -4549,6 +5552,110 @@ var
     end;
   end;
 
+  procedure RunTest8f_FastHostAndNativeStringAndIEEE754;
+  var
+    FnDivF, FnStrOps, FnFrame, FnFastHost, HFast4: Integer;
+    ExecOk: Boolean;
+    PosInfBits, NegInfBits, NanBits: Int64;
+  begin
+    B.Reset('Test8f_Turbo');
+    HFast4 := B.RegisterHostFunc('Fast4ArgsNegRet', @HostTest_Fast4ArgsNegRet,
+      [hpkInt32, hpkInt32, hpkBoolean, hpkInt32], frkInt32);
+
+    { 8f-1: IEEE-754 opDivF by 0.0 returns +Inf / -Inf / NaN without aborting }
+    FnDivF := B.BeginFunction('DivFZero', 1, 1, True);
+    B.EmitLoadLocal(0);
+    B.EmitPushFloat(0.0);
+    B.EmitDivF;
+    B.EmitRet(True);
+    B.EndFunction;
+
+    { 8f-2: Native opStrAppendPtr, opStrPos, opStrCharAt, opStrClearPtr }
+    FnStrOps := B.BeginFunction('StrOps', 0, 2, True);
+    B.EmitPushStr('Cossacks');
+    B.EmitStoreLocal(0);
+    B.EmitLoadLocalAddr(0, True);
+    B.EmitPushStr('_VM64');
+    B.EmitStrAppendPtr; { Local[0] = 'Cossacks_VM64' }
+    B.EmitLoadLocal(0);
+    B.EmitPushStr('VM');
+    B.EmitStrPos; { = 10 }
+    B.EmitLoadLocal(0);
+    B.EmitPushInt32(1);
+    B.EmitStrCharAt; { = Ord('C') = 67 }
+    B.EmitAddI; { = 77 }
+    B.EmitLoadLocalAddr(0, True);
+    B.EmitStrClearPtr; { Local[0] := '' }
+    B.EmitLoadLocal(0);
+    B.EmitStrLen; { = 0 }
+    B.EmitAddI; { = 77 }
+    B.EmitRet(True);
+    B.EndFunction;
+
+    { 8f-3: Bump-pointer opAllocFrame / opFreeFrame }
+    FnFrame := B.BeginFunction('AllocFrameTest', 0, 1, True);
+    B.EmitAllocFrame(0, 64);
+    B.EmitLoadLocal(0);
+    B.EmitPushInt32(123456);
+    B.EmitStoreInd(indInt32);
+    B.EmitLoadLocal(0);
+    B.EmitLoadInd(indInt32);
+    B.EmitFreeFrame;
+    B.EmitRet(True);
+    B.EndFunction;
+
+    { 8f-4: 0..4 arg FastScalarCall with Boolean + negative Int32 return }
+    FnFastHost := B.BeginFunction('FastHost4', 0, 0, True);
+    B.EmitPushInt32(10);
+    B.EmitPushInt32(20);
+    B.EmitPushInt32(1); { True }
+    B.EmitPushInt32(12);
+    B.EmitCallHost(HFast4); { -(10+20+12) = -42 }
+    B.EmitRet(True);
+    B.EndFunction;
+
+    M := B.Build;
+    try
+      VM.Config := DefaultScriptVMConfig;
+      ExecOk := VM.Execute(M, FnDivF, [XValFloat(1.0)], Res);
+      PosInfBits := Res.IntVal;
+      ExecOk := ExecOk and VM.Execute(M, FnDivF, [XValFloat(-1.0)], Res);
+      NegInfBits := Res.IntVal;
+      ExecOk := ExecOk and VM.Execute(M, FnDivF, [XValFloat(0.0)], Res);
+      NanBits := Res.IntVal;
+      Check(
+        ExecOk and (PosInfBits = cIEEE754PosInfBits) and
+        (NegInfBits = cIEEE754NegInfBits) and (NanBits = cIEEE754NaNBits),
+        'Test8f1_IEEE754_DivFByZero',
+        Format('+Inf=$%.8x, -Inf=$%.8x, NaN=$%.8x (no abort)',
+          [LongWord(PosInfBits), LongWord(NegInfBits), LongWord(NanBits)])
+      );
+
+      ExecOk := VM.Execute(M, FnStrOps, [], Res);
+      Check(
+        ExecOk and (Res.IntVal = 77),
+        'Test8f2_NativeStringOpcodes',
+        Format('Pos+CharAt+ClearLen=%d (expected 77)', [Res.IntVal])
+      );
+
+      ExecOk := VM.Execute(M, FnFrame, [], Res);
+      Check(
+        ExecOk and (Res.IntVal = 123456),
+        'Test8f3_BumpPointerAllocFrame',
+        Format('FrameInt=%d (expected 123456)', [Res.IntVal])
+      );
+
+      ExecOk := VM.Execute(M, FnFastHost, [], Res);
+      Check(
+        ExecOk and (Res.IntVal = -42),
+        'Test8f4_FastScalarHostCall4Args',
+        Format('Result=%d (expected -42)', [Res.IntVal])
+      );
+    finally
+      M.Free;
+    end;
+  end;
+
   procedure RunTest9_ThroughputBenchmark;
   var
     FnLoop, FnFib, LblLoop, LblExit, LblBase: Integer;
@@ -4689,6 +5796,7 @@ begin
     RunTest7_NativeHostCallbacksFFI;
     RunTest8_WatchdogsAndTraps;
     RunTest8e_NestedDisplayAndEntryPoint;
+    RunTest8f_FastHostAndNativeStringAndIEEE754;
     RunTest9_ThroughputBenchmark;
   finally
     VM.Free;
@@ -4703,8 +5811,6 @@ end;
 initialization
 
 finalization
-  while gEntryCount > 0 do
-    DestroyBytecodeEntryPoint(gEntryRegistry[gEntryCount - 1]);
-  gEntryRegistry := nil;
+  ShutdownEntryRegistry;
 
 end.

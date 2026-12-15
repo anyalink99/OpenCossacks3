@@ -97,7 +97,8 @@ end;
 { @routine $4F5328 TFaceGroupConnectivity_Destroy }
 destructor TFaceGroupConnectivity.Destroy;
 begin
-  FVertices := nil;
+  if not FOwnsVertices then
+    FVertices := nil;
   inherited;
 end;
 { @end $4F5328 }
@@ -105,11 +106,98 @@ end;
 { @routine $4F5354 TFaceGroupConnectivity_RebuildEdgeList }
 procedure TFaceGroupConnectivity.RebuildEdgeList;
 var
-  iFaceGroup, iFace, iVertex  : integer;
-  FaceGroup : TFGVertexIndexList;
-  List : PListIntegers;
+  iFaceGroup, iFace, iVertex: Integer;
+  TotalFaces, TableSize, TableMask: Integer;
+  FaceGroup: TFGVertexIndexList;
+  List: PListIntegers;
+  EdgeBuckets: array of Integer;
+
+  procedure AddIndexedEdgeFast(V0, V1, FaceID: Integer);
+  var
+    A, B, Slot, EdgeIdx: Integer;
+    EdgeVerts: PListIntegers;
+    Hash: Cardinal;
+  begin
+    if V0 <= V1 then
+    begin
+      A := V0;
+      B := V1;
+    end
+    else
+    begin
+      A := V1;
+      B := V0;
+    end;
+    Hash := (Cardinal(A) * 73856093) xor (Cardinal(B) * 19349663);
+    Slot := Integer(Hash and Cardinal(TableMask));
+    EdgeVerts := FEdgeVertices.Data;
+    while True do
+    begin
+      EdgeIdx := EdgeBuckets[Slot];
+      if EdgeIdx < 0 then
+      begin
+        EdgeIdx := FEdgeVertices.Count shr 1;
+        FEdgeVertices.Add(V0, V1);
+        FEdgeFaces.Add(FaceID, -1);
+        EdgeBuckets[Slot] := EdgeIdx;
+        Exit;
+      end;
+      if ((EdgeVerts^[EdgeIdx * 2] = A) and (EdgeVerts^[EdgeIdx * 2 + 1] = B)) or
+         ((EdgeVerts^[EdgeIdx * 2] = B) and (EdgeVerts^[EdgeIdx * 2 + 1] = A)) then
+      begin
+        FEdgeFaces.Data^[EdgeIdx * 2 + 1] := FaceID;
+        Exit;
+      end;
+      Slot := (Slot + 1) and TableMask;
+    end;
+  end;
+
+  procedure AddIndexedFaceFast(VI0, VI1, VI2: Integer);
+  var
+    FaceID: Integer;
+  begin
+    FFaceVertexIndex.Add(VI0, VI1, VI2);
+    if FPrecomputeFaceNormal then
+      FFaceNormal.Add(CalcPlaneNormal(FVertices.Data^[VI0],
+                                      FVertices.Data^[VI1],
+                                      FVertices.Data^[VI2]));
+    FaceID := FFaceVisible.Add(0);
+    AddIndexedEdgeFast(VI0, VI1, FaceID);
+    AddIndexedEdgeFast(VI1, VI2, FaceID);
+    AddIndexedEdgeFast(VI2, VI0, FaceID);
+  end;
+
 begin
   Clear;
+  TotalFaces := 0;
+  for iFaceGroup := 0 to FMeshObject.FaceGroups.Count - 1 do
+  begin
+    FaceGroup := TFGVertexIndexList(FMeshObject.FaceGroups[iFaceGroup]);
+    case FaceGroup.Mode of
+      fgmmTriangles, fgmmFlatTriangles:
+        Inc(TotalFaces, FaceGroup.TriangleCount);
+      fgmmTriangleStrip, fgmmTriangleFan:
+        if FaceGroup.VertexIndices.Count > 2 then
+          Inc(TotalFaces, FaceGroup.VertexIndices.Count - 2);
+    end;
+  end;
+  if TotalFaces <= 0 then
+    Exit;
+
+  FFaceVertexIndex.SetCapacity(TotalFaces * 3);
+  FFaceVisible.SetCapacity(TotalFaces);
+  if FPrecomputeFaceNormal then
+    FFaceNormal.SetCapacity(TotalFaces);
+  FEdgeVertices.SetCapacity(TotalFaces * 4);
+  FEdgeFaces.SetCapacity(TotalFaces * 4);
+
+  TableSize := 16;
+  while TableSize < TotalFaces * 6 do
+    TableSize := TableSize shl 1;
+  TableMask := TableSize - 1;
+  SetLength(EdgeBuckets, TableSize);
+  FillChar(EdgeBuckets[0], TableSize * SizeOf(Integer), $FF);
+
   for iFaceGroup := 0 to FMeshObject.FaceGroups.Count-1 do
   begin
     FaceGroup := TFGVertexIndexList(FMeshObject.FaceGroups[iFaceGroup]);
@@ -120,7 +208,7 @@ begin
         for iFace := 0 to FaceGroup.TriangleCount - 1 do
         begin
           List := @FaceGroup.VertexIndices.Data^[iFace * 3 + 0];
-          AddIndexedFace(List^[0], List^[1], List^[2]);
+          AddIndexedFaceFast(List^[0], List^[1], List^[2]);
         end;
       end;
       fgmmTriangleStrip :
@@ -129,9 +217,9 @@ begin
         begin
           List := @FaceGroup.VertexIndices.Data^[iFace];
           if (iFace and 1)=0 then
-             AddIndexedFace(List^[0], List^[1], List^[2])
+             AddIndexedFaceFast(List^[0], List^[1], List^[2])
           else
-             AddIndexedFace(List^[2], List^[1], List^[0]);
+             AddIndexedFaceFast(List^[2], List^[1], List^[0]);
         end;
       end;
       fgmmTriangleFan :
@@ -139,7 +227,7 @@ begin
         List := FaceGroup.VertexIndices.Data;
 
         for iVertex:=2 to FaceGroup.VertexIndices.Count-1 do
-          AddIndexedFace(List^[0], List^[iVertex-1], List^[iVertex])
+          AddIndexedFaceFast(List^[0], List^[iVertex-1], List^[iVertex])
       end;
     end;
   end;

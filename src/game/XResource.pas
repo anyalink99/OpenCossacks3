@@ -370,7 +370,21 @@ type
 
 implementation
 
-uses XProject, XMap, XStateMachine, XMisc, OSWSerializer, SysUtils, XDMScript, XDScriptMisc, XWater, XCover, XPHDR, XSound, XWallConstructor, XCastleCollection, XMapGenerator, XMapCover, XGlobalMap, OSWGui, XStateMachineLibrary, OSWSound, XLightShader, XShadowMap, OSWContext, OSWApplicationFileIO;
+uses XProject, XMap, XStateMachine, XMisc, OSWSerializer, SysUtils, XDMScript, XDScriptMisc, XWater, XCover, XPHDR, XSound, XWallConstructor, XCastleCollection, XMapGenerator, XMapCover, XGlobalMap, OSWGui, XStateMachineLibrary, OSWSound, XLightShader, XShadowMap, OSWContext, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+procedure UnregisterResourceParserTree(Node: TOSWParserStruct);
+var
+  I: Integer;
+begin
+  if Node = nil then Exit;
+  for I := Node.GetCount - 1 downto 0 do
+    UnregisterResourceParserTree(Node.GetChildByIndex(I));
+  ScriptUnregisterObj(Node);
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $74D364 TXResource_GetSoundLibraryAmbient }
 function TXResource.GetSoundLibraryAmbient: TXSoundLibrary;
@@ -794,7 +808,7 @@ begin
   if FileStreamExists(FDirPath + Value) then
   begin
     TXDecalSetList(GetDecalSetManager.DecalSetList).LoadFromFile(FDirPath + Value);
-    SetDecalSetListFileName(Value);
+    FDecalSetListFileName := Value;
   end;
 end;
 { @end $74E1EC }
@@ -1633,9 +1647,18 @@ begin
       if Assigned(Node) then
       begin
         FOnLoadScriptFileName := Node.ReadAsString('OnLoadScriptFileName', FOnLoadScriptFileName);
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        gIntRegister0 := ScriptObjToHandle(Node);
+        {$ELSE}
         gIntRegister0 := PtrInt(Node);
+        {$ENDIF}{$ELSE}
+        gIntRegister0 := PtrInt(Node);
+        {$ENDIF}
         DMScript.EvaluateFile(FOnLoadScriptFileName);
         gIntRegister0 := 0;
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        UnregisterResourceParserTree(Node);
+        {$ENDIF}{$ENDIF}
         FName := Node.ReadAsString('Name', FName);
         FProfileName := Node.ReadAsString('ProfileName', FProfileName);
         FDirPath := Node.ReadAsString('DirPath', FDirPath);

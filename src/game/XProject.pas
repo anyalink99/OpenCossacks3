@@ -3045,7 +3045,11 @@ begin
   if Application <> nil then
   begin
     Application.ProcessMessages;
+    {$IFDEF FPC}
+    OSWCrossPlatform.Sleep(0);
+    {$ELSE}
     OSWCrossPlatform.Sleep(1);
+    {$ENDIF}
   end;
 end;
 { @end $718044 }

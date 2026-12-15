@@ -258,7 +258,136 @@ type
 
 implementation
 
-uses XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld;
+uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld;
+
+{$IFDEF FPC}
+type
+  TMapGenBitmapView = record
+    Bitmap: TBitmap;
+    IntfImg: TLazIntfImage;
+    Data: PByte;
+    Width: Integer;
+    Height: Integer;
+    BytesPerLine: PtrUInt;
+    BytesPerPixel: Integer;
+    ROff: Integer;
+    GOff: Integer;
+    BOff: Integer;
+    BottomUp: Boolean;
+    FastDirect: Boolean;
+  end;
+
+procedure MapGenBitmapViewInitRead(var View: TMapGenBitmapView; Bitmap: TBitmap);
+var
+  RI: TRawImage;
+begin
+  FillChar(View, SizeOf(View), 0);
+  View.Bitmap := Bitmap;
+  if Bitmap = nil then Exit;
+  View.Width := Bitmap.Width;
+  View.Height := Bitmap.Height;
+  if (View.Width <= 0) or (View.Height <= 0) then Exit;
+  RI := Bitmap.RawImage;
+  if (RI.Data <> nil) and
+     (RI.Description.BitsPerPixel in [24, 32]) and
+     (RI.Description.ByteOrder = riboLSBFirst) and
+     (RI.Description.RedPrec = 8) and
+     (RI.Description.GreenPrec = 8) and
+     (RI.Description.BluePrec = 8) and
+     ((RI.Description.RedShift and 7) = 0) and
+     ((RI.Description.GreenShift and 7) = 0) and
+     ((RI.Description.BlueShift and 7) = 0) then
+  begin
+    View.Data := RI.Data;
+    View.BytesPerLine := RI.Description.BytesPerLine;
+    View.BytesPerPixel := RI.Description.BitsPerPixel shr 3;
+    View.ROff := RI.Description.RedShift shr 3;
+    View.GOff := RI.Description.GreenShift shr 3;
+    View.BOff := RI.Description.BlueShift shr 3;
+    View.BottomUp := RI.Description.LineOrder = riloBottomToTop;
+    View.FastDirect := True;
+  end
+  else
+    View.IntfImg := Bitmap.CreateIntfImage;
+end;
+
+function MapGenBitmapViewGetPixel(const View: TMapGenBitmapView; X, Y: Integer): Integer; inline;
+var
+  Row: Integer;
+  P: PByte;
+begin
+  if (X < 0) or (X >= View.Width) or (Y < 0) or (Y >= View.Height) then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  if View.FastDirect then
+  begin
+    if View.BottomUp then Row := View.Height - 1 - Y else Row := Y;
+    P := View.Data;
+    Inc(P, PtrUInt(Row) * View.BytesPerLine + PtrUInt(X) * PtrUInt(View.BytesPerPixel));
+    Result := Integer(PByteArray(P)^[View.ROff]) or
+              (Integer(PByteArray(P)^[View.GOff]) shl 8) or
+              (Integer(PByteArray(P)^[View.BOff]) shl 16);
+  end
+  else if View.IntfImg <> nil then
+    Result := View.IntfImg.TColors[X, Y]
+  else
+    Result := -1;
+end;
+
+procedure MapGenBitmapViewDone(var View: TMapGenBitmapView);
+begin
+  if View.IntfImg <> nil then
+  begin
+    View.IntfImg.Free;
+    View.IntfImg := nil;
+  end;
+  View.Data := nil;
+  View.FastDirect := False;
+end;
+
+function MapGenFastGetBitmapPixel(Bitmap: TBitmap; X, Y: Integer): Integer; inline;
+var
+  RI: TRawImage;
+  W, H, Row, BPP: Integer;
+  P: PByte;
+begin
+  if Bitmap = nil then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  W := Bitmap.Width;
+  H := Bitmap.Height;
+  if (X < 0) or (X >= W) or (Y < 0) or (Y >= H) then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  RI := Bitmap.RawImage;
+  if (RI.Data <> nil) and
+     (RI.Description.BitsPerPixel in [24, 32]) and
+     (RI.Description.ByteOrder = riboLSBFirst) and
+     (RI.Description.RedPrec = 8) and
+     (RI.Description.GreenPrec = 8) and
+     (RI.Description.BluePrec = 8) and
+     ((RI.Description.RedShift and 7) = 0) and
+     ((RI.Description.GreenShift and 7) = 0) and
+     ((RI.Description.BlueShift and 7) = 0) then
+  begin
+    if RI.Description.LineOrder = riloBottomToTop then Row := H - 1 - Y else Row := Y;
+    BPP := RI.Description.BitsPerPixel shr 3;
+    P := RI.Data;
+    Inc(P, PtrUInt(Row) * PtrUInt(RI.Description.BytesPerLine) + PtrUInt(X) * PtrUInt(BPP));
+    Result := Integer(PByteArray(P)^[RI.Description.RedShift shr 3]) or
+              (Integer(PByteArray(P)^[RI.Description.GreenShift shr 3]) shl 8) or
+              (Integer(PByteArray(P)^[RI.Description.BlueShift shr 3]) shl 16);
+  end
+  else
+    Result := Bitmap.Canvas.Pixels[X, Y];
+end;
+{$ENDIF}
 
 { @routine $71CD00 TXGlobalParams_Create }
 constructor TXGlobalParams.Create;
@@ -322,36 +451,39 @@ var
   Node: TOSWParserStruct;
 begin
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  for I := 0 to Parser.GetCount - 1 do
-  begin
-    Node := Parser.GetSection(I);
-    if Assigned(Node) then
+  try
+    Parser.LoadFromStream(Stream);
+    for I := 0 to Parser.GetCount - 1 do
     begin
-      Size := Node.ReadAsInteger('Size', 0);
-      Sharpness := Node.ReadAsSingle('Sharpness', 0);
-      TileChangeFactor := Node.ReadAsSingle('TileChangeFactor', 0);
-      FrequencyFactor := Node.ReadAsSingle('FrequencyFactor', 0);
-      CellsResolution := Node.ReadAsInteger('CellsResolution', 0);
-      FailStandCount := Node.ReadAsInteger('FailStandCount', 0);
-      DefaultMapSize := Node.ReadAsInteger('DefaultMapSize', 0);
-      TileSmoothPasses := Node.ReadAsInteger('TileSmoothPasses', 0);
-      TileSmoothListFileName := Node.ReadAsString('TileSmoothListFileName', '');
-      CastlesFileName := Node.ReadAsString('CastlesFileName', '');
-      PatternPlayerName := Node.ReadAsString('PatternPlayerName', '');
-      PatternPlayerRace := Node.ReadAsString('PatternPlayerRace', '');
-      CastlePlayerName := Node.ReadAsString('CastlePlayerName', '');
-      CastlePlayerRace := Node.ReadAsString('CastlePlayerRace', '');
-      CastlePatternsPlayerName := Node.ReadAsString('CastlePatternsPlayerName', '');
-      CastlePatternsPlayerRace := Node.ReadAsString('CastlePatternsPlayerRace', '');
-      AddCastles := Node.ReadAsBoolean('AddCastles', False);
-      CastlePlateauFactor := Node.ReadAsSingle('CastlePlateauFactor', 0);
-      CastleType := Node.ReadAsString('CastleType', '');
-      TXMapGenerator(Parent).TileSmoothing.LoadFromFile(TileSmoothListFileName);
-      TXMapGenerator(Parent).Castles.LoadFromFile(CastlesFileName);
+      Node := Parser.GetSection(I);
+      if Assigned(Node) then
+      begin
+        Size := Node.ReadAsInteger('Size', 0);
+        Sharpness := Node.ReadAsSingle('Sharpness', 0);
+        TileChangeFactor := Node.ReadAsSingle('TileChangeFactor', 0);
+        FrequencyFactor := Node.ReadAsSingle('FrequencyFactor', 0);
+        CellsResolution := Node.ReadAsInteger('CellsResolution', 0);
+        FailStandCount := Node.ReadAsInteger('FailStandCount', 0);
+        DefaultMapSize := Node.ReadAsInteger('DefaultMapSize', 0);
+        TileSmoothPasses := Node.ReadAsInteger('TileSmoothPasses', 0);
+        TileSmoothListFileName := Node.ReadAsString('TileSmoothListFileName', '');
+        CastlesFileName := Node.ReadAsString('CastlesFileName', '');
+        PatternPlayerName := Node.ReadAsString('PatternPlayerName', '');
+        PatternPlayerRace := Node.ReadAsString('PatternPlayerRace', '');
+        CastlePlayerName := Node.ReadAsString('CastlePlayerName', '');
+        CastlePlayerRace := Node.ReadAsString('CastlePlayerRace', '');
+        CastlePatternsPlayerName := Node.ReadAsString('CastlePatternsPlayerName', '');
+        CastlePatternsPlayerRace := Node.ReadAsString('CastlePatternsPlayerRace', '');
+        AddCastles := Node.ReadAsBoolean('AddCastles', False);
+        CastlePlateauFactor := Node.ReadAsSingle('CastlePlateauFactor', 0);
+        CastleType := Node.ReadAsString('CastleType', '');
+        TXMapGenerator(Parent).TileSmoothing.LoadFromFile(TileSmoothListFileName);
+        TXMapGenerator(Parent).Castles.LoadFromFile(CastlesFileName);
+      end;
     end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $71CE94 }
 
@@ -816,7 +948,8 @@ end;
 procedure TXMapGenerator.ChooseHillPoints(MapWidth, MapHeight: Integer);
 var
   CellX, CellY, I, J, Zone, OtherZone, Count: Integer;
-  X, Y, Z, Weight, OriginX, OriginY, Remainder: Single;
+  X, Y, Z, Weight, OriginX, OriginY, Remainder, CritDist: Single;
+  PtI, PtJ: TAffineVector;
 begin
   Points.Clear;
   Remainder := 0;
@@ -843,23 +976,32 @@ begin
     end;
   for I := 0 to TerrainParamsCollection.Count - 1 do ZoneMinHeight[I] := -1;
   for I := Points.Count - 1 downto 0 do
+  begin
+    PtI := Points.Data^[I];
+    GetAllCellsIndices(Math.Floor(PtI[0]), Math.Floor(PtI[1]), CellX, CellY);
+    Zone := TerrainParamsCollection.IndexOf(TerrainCells[CellX, CellY]);
+    if Zone > -1 then
+      CritDist := TerrainParamsCollection.GetTerrainParamsItem(Zone).CriticalPointsDist
+    else
+      CritDist := 0;
     for J := Points.Count - 1 downto I + 1 do
     begin
-      GetAllCellsIndices(Math.Floor(Points.Get(I)[0]), Math.Floor(Points.Get(I)[1]), CellX, CellY);
-      Zone := TerrainParamsCollection.IndexOf(TerrainCells[CellX, CellY]);
-      GetAllCellsIndices(Math.Floor(Points.Get(J)[0]), Math.Floor(Points.Get(J)[1]), CellX, CellY);
+      PtJ := Points.Data^[J];
+      GetAllCellsIndices(Math.Floor(PtJ[0]), Math.Floor(PtJ[1]), CellX, CellY);
       OtherZone := TerrainParamsCollection.IndexOf(TerrainCells[CellX, CellY]);
       if Zone = OtherZone then
-        if VectorDistance(Points.Get(I), Points.Get(J)) < TerrainParamsCollection.GetTerrainParamsItem(Zone).CriticalPointsDist then
+        if VectorDistance(PtI, PtJ) < CritDist then
         begin
-          Points.Put(I, VectorCombine(Points.Get(I), Points.Get(J), 0.5, 0.5));
+          Points.Put(I, VectorCombine(PtI, PtJ, 0.5, 0.5));
           Points.Delete(J);
           Break;
         end;
     end;
+  end;
   for I := 0 to Points.Count - 1 do
   begin
-    GetAllCellsIndices(Math.Floor(Points.Get(I)[0]), Math.Floor(Points.Get(I)[1]), CellX, CellY);
+    PtI := Points.Data^[I];
+    GetAllCellsIndices(Math.Floor(PtI[0]), Math.Floor(PtI[1]), CellX, CellY);
     Zone := TerrainParamsCollection.IndexOf(TerrainCells[CellX, CellY]);
     if ZoneMinHeight[Zone] < 0 then
     begin
@@ -871,7 +1013,7 @@ begin
       Weight := Random;
       Z := Math.Power(Weight, TerrainCells[CellX, CellY].HillsHeightFactor);
     end;
-    Points.Put(I, AffineVectorMake(Points.Get(I)[0], Points.Get(I)[1], Z));
+    Points.Put(I, AffineVectorMake(PtI[0], PtI[1], Z));
   end;
 end;
 { @end $71E438 }
@@ -879,29 +1021,38 @@ end;
 { @routine $71E930 TXMapGenerator_GenerateHills }
 procedure TXMapGenerator.GenerateHills(MapWidth, MapHeight: Integer);
 var
-  X, Y, I: Integer;
-  Distance, Closest, SecondClosest, PointHeight: Single;
+  X, Y, I, PtCount: Integer;
+  Distance, Closest, SecondClosest, PointHeight, FX, FY, DX, DY: Single;
+  PtData: PAffineVectorArray;
 begin
   PointHeight := 0;
+  PtCount := Points.Count;
+  PtData := Points.Data;
   for X := 0 to MapWidth do
+  begin
+    FX := X;
     for Y := 0 to MapHeight do
     begin
+      FY := Y;
       Closest := MaxInt;
       SecondClosest := MaxInt;
-      for I := Points.Count - 1 downto 0 do
+      for I := PtCount - 1 downto 0 do
       begin
-        Distance := Sqr(Points.Get(I)[0] - X) + Sqr(Points.Get(I)[1] - Y);
+        DX := PtData^[I][0] - FX;
+        DY := PtData^[I][1] - FY;
+        Distance := DX * DX + DY * DY;
         if Distance < Closest then
         begin
           SecondClosest := Closest;
           Closest := Distance;
-          PointHeight := Points.Get(I)[2];
+          PointHeight := PtData^[I][2];
         end
         else if Distance < SecondClosest then
           SecondClosest := Distance;
       end;
       HillsHeight[X, Y] := (SecondClosest - Closest) * PointHeight;
     end;
+  end;
 end;
 { @end $71E930 }
 
@@ -1046,8 +1197,11 @@ begin
                   for Y := Math.Floor((CellY - GlobalParams.FirstCell) * ScaleY) to
                     Math.Floor((CellY - GlobalParams.FirstCell + 1) * ScaleY) - 1 do
                     begin
-                      Fraction := (Grid[X, Y] - ZoneMinHeight[Zone]) /
-                        (ZoneMaxHeight[Zone] - ZoneMinHeight[Zone]);
+                      if ZoneMaxHeight[Zone] > ZoneMinHeight[Zone] then
+                        Fraction := (Grid[X, Y] - ZoneMinHeight[Zone]) /
+                          (ZoneMaxHeight[Zone] - ZoneMinHeight[Zone])
+                      else
+                        Fraction := 0;
                       Grid[X, Y] := (HighValue - LowValue) * Fraction + LowValue;
                     end;
             end;
@@ -1144,7 +1298,10 @@ begin
               for X := StartX to EndX do
                 for Y := StartY to EndY do
                   begin
-                    Fraction := (HillsHeight[X, Y] - MinHill) / (MaxHill - MinHill);
+                    if MaxHill > MinHill then
+                      Fraction := (HillsHeight[X, Y] - MinHill) / (MaxHill - MinHill)
+                    else
+                      Fraction := 0;
                     HillsHeight[X, Y] := (HighValue - LowValue) * Fraction + LowValue;
                   end;
             end;
@@ -1157,9 +1314,10 @@ end;
 procedure TXMapGenerator.MakeThermalErosion(Grid: TXHeightMap; MapWidth, MapHeight: Integer);
 var
   X, Y, Pass, PresetIndex, CellX, CellY: Integer;
-  Difference, Total, Largest, CurrentHeight, NeighborHeight, Transfer: Single;
+  Difference, Total, Largest, CurrentHeight, NeighborHeight, Transfer, SmoothLevel, SmoothFactor: Single;
   Preset: TXTerrainLocalParamsItem;
   MaxPasses, DX, DY: Integer;
+  CellXTable, CellYTable: array of Integer;
 begin
   for X := 0 to TerrainParamsCollection.Count - 1 do
     ZoneMaxHeight[X] := TerrainParamsCollection.GetTerrainParamsItem(X).SmoothPasses;
@@ -1168,19 +1326,32 @@ begin
     for Y := GlobalParams.FirstCell to GlobalParams.LastCell do
       if MaxPasses < TerrainCells[X, Y].SmoothPasses then
         MaxPasses := TerrainCells[X, Y].SmoothPasses;
+  if (MaxPasses <= 0) or (MapWidth <= 0) or (MapHeight <= 0) then Exit;
+  SetLength(CellXTable, MapWidth);
+  for X := 0 to MapWidth - 1 do
+    GetAllCellsIndices(X, 0, CellXTable[X], CellY);
+  SetLength(CellYTable, MapHeight);
+  for Y := 0 to MapHeight - 1 do
+    GetAllCellsIndices(0, Y, CellX, CellYTable[Y]);
   Preset := nil;
   PresetIndex := -1;
+  SmoothLevel := 0;
+  SmoothFactor := 0;
   for Pass := MaxPasses - 1 downto 0 do
     for X := 0 to MapWidth - 1 do
+    begin
+      CellX := CellXTable[X];
       for Y := 0 to MapHeight - 1 do
       begin
-        GetAllCellsIndices(X, Y, CellX, CellY);
+        CellY := CellYTable[Y];
         if TerrainCells[CellX, CellY] <> Preset then
         begin
           Preset := TerrainCells[CellX, CellY];
           PresetIndex := TerrainParamsCollection.IndexOf(Preset);
+          SmoothLevel := Preset.SmoothLevel;
+          SmoothFactor := Preset.SmoothFactor;
         end;
-        if Pass < ZoneMaxHeight[PresetIndex] then
+        if (PresetIndex >= 0) and (Pass < ZoneMaxHeight[PresetIndex]) then
         begin
           CurrentHeight := Grid[X, Y];
           Largest := -3.4E38;
@@ -1193,17 +1364,17 @@ begin
               begin
                 NeighborHeight := Grid[X + DX, Y + DY];
                 Difference := CurrentHeight - NeighborHeight;
-                if Difference > TerrainCells[CellX, CellY].SmoothLevel then
+                if Difference > SmoothLevel then
                 begin
                   Total := Total + Difference;
                   if Difference > Largest then Largest := Difference;
                 end;
               end;
-          if Largest <= TerrainCells[CellX, CellY].SmoothLevel then
+          if Largest <= SmoothLevel then
             Transfer := 0
           else
           begin
-            Transfer := (Largest - TerrainCells[CellX, CellY].SmoothLevel) * TerrainCells[CellX, CellY].SmoothFactor;
+            Transfer := (Largest - SmoothLevel) * SmoothFactor;
             for DX := -1 to 1 do
               for DY := -1 to 1 do
                 if ((DX <> 0) or (DY <> 0)) and
@@ -1212,7 +1383,7 @@ begin
                 begin
                   NeighborHeight := Grid[X + DX, Y + DY];
                   Difference := CurrentHeight - NeighborHeight;
-                  if Difference > TerrainCells[CellX, CellY].SmoothLevel then
+                  if Difference > SmoothLevel then
                   begin
                     NeighborHeight := Transfer * Difference / Total + NeighborHeight;
                     Grid[X + DX, Y + DY] := NeighborHeight;
@@ -1222,6 +1393,7 @@ begin
           Grid[X, Y] := Grid[X, Y] - Transfer;
         end;
       end;
+    end;
 end;
 { @end $71F968 }
 
@@ -1625,9 +1797,78 @@ begin
 end;
 
 procedure TXMapGenerator.SaveHeightMapToBitmap(Bitmap: TBitmap);
+{$IFDEF FPC}
+var
+  MaxHeight, MinHeight, InvRange: Single;
+  X, Y, W, H, Row, Gray, BPP, ROff, GOff, BOff: Integer;
+  RI: TRawImage;
+  P: PByte;
+  BottomUp: Boolean;
+begin
+  if Bitmap = nil then Exit;
+  W := Terrain.Width;
+  H := Terrain.Height;
+  MaxHeight := -3.4e38;
+  MinHeight := 3.4e38;
+  for X := 0 to W do
+    for Y := 0 to H do
+    begin
+      if BaseHeight[X, Y] < MinHeight then MinHeight := BaseHeight[X, Y];
+      if BaseHeight[X, Y] > MaxHeight then MaxHeight := BaseHeight[X, Y];
+    end;
+  if MaxHeight > MinHeight then InvRange := 256.0 / (MaxHeight - MinHeight)
+  else InvRange := 0;
+  if (Bitmap.Width <= W) or (Bitmap.Height <= H) then
+  begin
+    Bitmap.PixelFormat := pf24bit;
+    Bitmap.Width := W + 1;
+    Bitmap.Height := H + 1;
+  end;
+  Bitmap.BeginUpdate(False);
+  try
+    RI := Bitmap.RawImage;
+    if (RI.Data <> nil) and
+       (RI.Description.BitsPerPixel in [24, 32]) and
+       (RI.Description.ByteOrder = riboLSBFirst) and
+       (RI.Description.RedPrec = 8) and
+       (RI.Description.GreenPrec = 8) and
+       (RI.Description.BluePrec = 8) and
+       ((RI.Description.RedShift and 7) = 0) and
+       ((RI.Description.GreenShift and 7) = 0) and
+       ((RI.Description.BlueShift and 7) = 0) then
+    begin
+      BPP := RI.Description.BitsPerPixel shr 3;
+      ROff := RI.Description.RedShift shr 3;
+      GOff := RI.Description.GreenShift shr 3;
+      BOff := RI.Description.BlueShift shr 3;
+      BottomUp := RI.Description.LineOrder = riloBottomToTop;
+      for Y := 0 to H do
+      begin
+        if BottomUp then Row := Bitmap.Height - 1 - Y else Row := Y;
+        P := RI.Data;
+        Inc(P, PtrUInt(Row) * PtrUInt(RI.Description.BytesPerLine));
+        for X := 0 to W do
+        begin
+          Gray := Math.Floor((BaseHeight[X, Y] - MinHeight) * InvRange);
+          if Gray < 0 then Gray := 0 else if Gray > 255 then Gray := 255;
+          PByteArray(P)^[ROff] := Byte(Gray);
+          PByteArray(P)^[GOff] := Byte(Gray);
+          PByteArray(P)^[BOff] := Byte(Gray);
+          Inc(P, BPP);
+        end;
+      end;
+    end
+    else
+      SaveHeightMapToCanvas(Bitmap.Canvas);
+  finally
+    Bitmap.EndUpdate(False);
+  end;
+end;
+{$ELSE}
 begin
   SaveHeightMapToCanvas(Bitmap.Canvas);
 end;
+{$ENDIF}
 
 procedure TXMapGenerator.SaveHeightMapToBMPFile(FileName: AnsiString);
 var
@@ -2297,11 +2538,13 @@ end;
 { @routine $722670 TXMapGenerator_CopyTileMapToRoughTileMap }
 procedure TXMapGenerator.CopyTileMapToRoughTileMap;
 var
-  X, Y: Integer;
+  X, RowLen: Integer;
 begin
+  if Length(SurfaceTiles) = 0 then Exit;
+  RowLen := Length(SurfaceTiles[0]);
+  if RowLen = 0 then Exit;
   for X := Low(SurfaceTiles) to High(SurfaceTiles) do
-    for Y := Low(SurfaceTiles) to High(SurfaceTiles) do
-      CliffTiles[X, Y] := SurfaceTiles[X, Y];
+    Move(SurfaceTiles[X, 0], CliffTiles[X, 0], RowLen * SizeOf(SurfaceTiles[0, 0]));
 end;
 { @end $722670 }
 
@@ -2351,20 +2594,25 @@ end;
 { @routine $7227EC TXMapGenerator_CheckPatternIntersect }
 function TXMapGenerator.CheckPatternIntersect(X, Y: Integer; Pattern: TXPattern; Castle: Boolean; Angle: Single): Boolean;
 var
-  I, J, GridX, GridY: Integer;
-  Point: TAffineVector;
+  I, J, GridX, GridY, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
   Result := True;
   if Pattern <> nil then
-    for I := X - Pattern.FWidth div 2 to X + Pattern.FWidth div 2 do
-      for J := Y - Pattern.FHeight div 2 to Y + Pattern.FHeight div 2 do
+  begin
+    OSWGeometry.SinCos(-Angle, SinA, CosA);
+    HalfW := Pattern.FWidth div 2;
+    HalfH := Pattern.FHeight div 2;
+    for I := X - HalfW to X + HalfW do
+    begin
+      DX := I - X;
+      for J := Y - HalfH to Y + HalfH do
       begin
-        SetVector(Point, I - X, 0, J - Y);
-        RotateVectorAroundY(Point, -Angle);
-        GridX := OSWGeometry.Round(X + Point[0]);
-        GridY := OSWGeometry.Round(Y + Point[2]);
+        DZ := J - Y;
+        GridX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+        GridY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
         if OSWGeometry.IsInRange(GridX, 0, Width - 1) and OSWGeometry.IsInRange(GridY, 0, Height - 1) then
-          if not Pattern.GetMaskValue(J - Y + Pattern.FHeight div 2, I - X + Pattern.FWidth div 2) then
+          if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
             if Castle then
             begin
               if CastleMask[GridX, GridY] then
@@ -2379,29 +2627,36 @@ begin
               Exit;
             end;
       end;
+    end;
+  end;
 end;
 { @end $7227EC }
 
 { @routine $7229AC TXMapGenerator_FillPatternMaps }
 procedure TXMapGenerator.FillPatternMaps(X, Y: Integer; Pattern: TXPattern; Castle: Boolean; Angle: Single);
 var
-  I, J, GridX, GridY: Integer;
-  Point: TAffineVector;
+  I, J, GridX, GridY, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
-  for I := X - Pattern.FWidth div 2 to X + Pattern.FWidth div 2 do
-    for J := Y - Pattern.FHeight div 2 to Y + Pattern.FHeight div 2 do
+  OSWGeometry.SinCos(-Angle, SinA, CosA);
+  HalfW := Pattern.FWidth div 2;
+  HalfH := Pattern.FHeight div 2;
+  for I := X - HalfW to X + HalfW do
+  begin
+    DX := I - X;
+    for J := Y - HalfH to Y + HalfH do
     begin
-      SetVector(Point, I - X, 0, J - Y);
-      RotateVectorAroundY(Point, -Angle);
-      GridX := OSWGeometry.Round(X + Point[0]);
-      GridY := OSWGeometry.Round(Y + Point[2]);
+      DZ := J - Y;
+      GridX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+      GridY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
       if OSWGeometry.IsInRange(GridX, 0, Width - 1) and OSWGeometry.IsInRange(GridY, 0, Height - 1) then
-        if not Pattern.GetMaskValue(J - Y + Pattern.FHeight div 2, I - X + Pattern.FWidth div 2) then
+        if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
         begin
           CastleMask[GridX, GridY] := True;
           if Castle then PatternMask[GridX, GridY] := True;
         end;
     end;
+  end;
 end;
 { @end $7229AC }
 
@@ -2621,7 +2876,10 @@ begin
   Player := TXPlayer(TXProject(FProject).FPlayers.GetPlayerByName(GlobalParams.PatternPlayerName));
   while True do
   begin
-    ProgressPercent := Round((RegionIndex + OffsetY) / TargetPatternCount * 75) + 25;
+    if TargetPatternCount > 0 then
+      ProgressPercent := Round((RegionIndex + OffsetY) / TargetPatternCount * 75) + 25
+    else
+      ProgressPercent := 100;
     if Assigned(OnProgressMapGenPositionChange) then OnProgressMapGenPositionChange(Self);
     Index := Random(Covers.Count);
     Found := False;
@@ -2926,7 +3184,7 @@ end;
 { @routine $72479C TXMapGenerator_SetLightPattern }
 procedure TXMapGenerator.SetLightPattern;
 var
-  I: Integer;
+  I, SelectedIdx: Integer;
   Season: TXSeasonType;
   Zone: TXClimaticZoneItem;
   Target, Weight, Total: Single;
@@ -2939,27 +3197,36 @@ begin
     Total := Total + Zone.LightPatterns[Season].GetLightPattern(I).Frequency;
   Target := Random * Total;
   Weight := 0;
+  SelectedIdx := Zone.LightPatterns[Season].Count - 1;
   for I := 0 to Zone.LightPatterns[Season].Count - 1 do
   begin
     Weight := Weight + Zone.LightPatterns[Season].GetLightPattern(I).Frequency;
     if Weight >= Target then
+    begin
+      SelectedIdx := I;
       Break;
+    end;
   end;
-  if (I > -1) and (I < Zone.LightPatterns[Season].Count) then
-    TXLightPatterns(TXProject(FProject).Resources.FLightPatternsLibrary).SetLightPattern(Zone.LightPatterns[Season].GetLightPattern(I).ID);
+  if (SelectedIdx > -1) and (SelectedIdx < Zone.LightPatterns[Season].Count) then
+    TXLightPatterns(TXProject(FProject).Resources.FLightPatternsLibrary).SetLightPattern(Zone.LightPatterns[Season].GetLightPattern(SelectedIdx).ID);
 end;
 { @end $72479C }
 
 { @routine $72489C TXMapGenerator_AddPatternMapValue }
 procedure TXMapGenerator.AddPatternMapValue(X, Y: Single);
 var
-  TerrainWidth, TerrainHeight, Border: Integer;
+  TerrainWidth, TerrainHeight, Border, GX, GY: Integer;
 begin
   TerrainWidth := GetTerrain.Width;
   TerrainHeight := GetTerrain.Height;
   Border := Math.Floor(TXTerrainBorders(GetTerrain.Borders).BorderSize);
-  CastleMask[Border + Math.Floor(X) + TerrainWidth div 2, Border + Math.Floor(Y) + TerrainHeight div 2] := True;
-  PatternMask[Border + Math.Floor(X) + TerrainWidth div 2, Border + Math.Floor(Y) + TerrainHeight div 2] := True;
+  GX := Border + Math.Floor(X) + TerrainWidth div 2;
+  GY := Border + Math.Floor(Y) + TerrainHeight div 2;
+  if (GX >= 0) and (GX <= High(CastleMask)) and (GY >= 0) and (GY <= High(CastleMask[0])) then
+  begin
+    CastleMask[GX, GY] := True;
+    PatternMask[GX, GY] := True;
+  end;
 end;
 { @end $72489C }
 
@@ -3051,10 +3318,12 @@ begin
     for X := CellX - Radius to CellX + Radius do
       for Y := CellY - Radius to CellY + Radius do
         if Sqr(X - CellX) + Sqr(Y - CellY) <= Sqr(Radius) then
-        begin
-          CastleMask[BorderSize + X, BorderSize + Y] := True;
-          PatternMask[BorderSize + X, BorderSize + Y] := True;
-        end;
+          if (BorderSize + X >= 0) and (BorderSize + X <= High(CastleMask)) and
+             (BorderSize + Y >= 0) and (BorderSize + Y <= High(CastleMask[0])) then
+          begin
+            CastleMask[BorderSize + X, BorderSize + Y] := True;
+            PatternMask[BorderSize + X, BorderSize + Y] := True;
+          end;
   end;
 end;
 { @end $7249AC }
@@ -3067,7 +3336,7 @@ begin
   Column := Math.Floor(Bitmap.Width div 2 + X / Castles.SchemeScale);
   Row := Math.Floor(Bitmap.Height div 2 + Z / Castles.SchemeScale);
   if OSWGeometry.IsInRange(Column, 0, Bitmap.Width - 1) and OSWGeometry.IsInRange(Row, 0, Bitmap.Height - 1) then
-    Result := Bitmap.Canvas.Pixels[Column, Row]
+    Result := {$IFDEF FPC}MapGenFastGetBitmapPixel(Bitmap, Column, Row){$ELSE}Bitmap.Canvas.Pixels[Column, Row]{$ENDIF}
   else Result := clWhite;
 end;
 { @end $724E48 }
@@ -3075,7 +3344,7 @@ end;
 { @routine $724F30 TXMapGenerator_GetRandomPattern }
 function TXMapGenerator.GetRandomPattern(Patterns: TXPatternFreqs): TXPattern;
 var
-  I: Integer;
+  I, SelectedIdx: Integer;
   Position, Sum: Single;
 begin
   if Patterns.Count = 0 then
@@ -3092,12 +3361,17 @@ begin
   end;
   Position := Random * Sum;
   Sum := 0;
+  SelectedIdx := Patterns.Count - 1;
   for I := 0 to Patterns.Count - 1 do
   begin
     Sum := Sum + Patterns.GetPatternFreq(I).Frequency;
-    if Sum > Position then Break;
+    if Sum > Position then
+    begin
+      SelectedIdx := I;
+      Break;
+    end;
   end;
-  Result := TXPattern(Patterns.GetPatternFreq(I).ResolvedPattern);
+  Result := TXPattern(Patterns.GetPatternFreq(SelectedIdx).ResolvedPattern);
 end;
 { @end $724F30 }
 
@@ -3257,10 +3531,12 @@ begin
     for X := CenterX - Radius to CenterX + Radius do
       for Z := CenterZ - Radius to CenterZ + Radius do
         if Sqr(X - CenterX) + Sqr(Z - CenterZ) <= Sqr(Radius) then
-        begin
-          CastleMask[X + BorderSize + MapWidth div 2, Z + BorderSize + MapHeight div 2] := True;
-          PatternMask[X + BorderSize + MapWidth div 2, Z + BorderSize + MapHeight div 2] := True;
-        end;
+          if (X + BorderSize + MapWidth div 2 >= 0) and (X + BorderSize + MapWidth div 2 <= High(CastleMask)) and
+             (Z + BorderSize + MapHeight div 2 >= 0) and (Z + BorderSize + MapHeight div 2 <= High(CastleMask[0])) then
+          begin
+            CastleMask[X + BorderSize + MapWidth div 2, Z + BorderSize + MapHeight div 2] := True;
+            PatternMask[X + BorderSize + MapWidth div 2, Z + BorderSize + MapHeight div 2] := True;
+          end;
   end;
 end;
 { @end $725A68 }
@@ -3268,8 +3544,12 @@ end;
 { @routine $725C60 TXMapGenerator_PutCastlePatternPlateau }
 procedure TXMapGenerator.PutCastlePatternPlateau;
 var
-  TowerX, TowerZ, WeightedHeight, TotalWeight, Distance, PlateauBlend, PlateauHeightOffset, TerrainHeight: Single;
-  X, Z, MapWidth, MapHeight, I, Color, Green: Integer;
+  TowerX, TowerZ, WeightedHeight, TotalWeight, Distance, Weight, PlateauBlend, PlateauHeightOffset, TerrainHeight: Single;
+  X, Z, MapWidth, MapHeight, I, Color, Green, Col, Row: Integer;
+  ExactTowerHit: Boolean;
+{$IFDEF FPC}
+  BmpView: TMapGenBitmapView;
+{$ENDIF}
 begin
   with Castles do
   begin
@@ -3277,30 +3557,57 @@ begin
     MapWidth := GetTerrain.Width;
     MapHeight := GetTerrain.Height;
     PlateauHeightOffset := SelectedScheme.PlateauHeight;
+{$IFDEF FPC}
+    MapGenBitmapViewInitRead(BmpView, Bitmap);
+    try
+{$ENDIF}
     for X := -MapWidth div 2 to MapWidth div 2 do
       for Z := -MapHeight div 2 to MapHeight div 2 do
       begin
+{$IFDEF FPC}
+        Col := Math.Floor(BmpView.Width div 2 + X / SchemeScale);
+        Row := Math.Floor(BmpView.Height div 2 + Z / SchemeScale);
+        if OSWGeometry.IsInRange(Col, 0, BmpView.Width - 1) and OSWGeometry.IsInRange(Row, 0, BmpView.Height - 1) then
+          Color := MapGenBitmapViewGetPixel(BmpView, Col, Row)
+        else
+          Color := clWhite;
+{$ELSE}
         Color := GetImageColorByTerrainCoords(Bitmap, X, Z);
+{$ENDIF}
         Green := Color mod 65536 div 256;
+        if Green = 255 then Continue;
         PlateauBlend := (255 - Green) /
           (255 - SelectedScheme.Green);
         TotalWeight := 0;
         WeightedHeight := 0;
+        ExactTowerHit := False;
         for I := 0 to Towers.Count - 1 do
           if Towers.GetSchemeTower(I).Visited then
           begin
             TowerX := CastlePositions[0][0] + SchemeScale * Towers.GetSchemeTower(I).X;
             TowerZ := CastlePositions[0][2] + SchemeScale * Towers.GetSchemeTower(I).Z;
             Distance := Sqrt(Sqr(TowerX - X) + Sqr(TowerZ - Z));
-            TotalWeight := Math.Power(1 / Distance, GlobalParams.CastlePlateauFactor) + TotalWeight;
-            WeightedHeight := Math.Power(1 / Distance, GlobalParams.CastlePlateauFactor) *
+            if Distance <= 1e-6 then
+            begin
+              WeightedHeight := Towers.GetSchemeTower(I).Block.FPosition[1];
+              ExactTowerHit := True;
+              Break;
+            end;
+            Weight := Math.Power(1 / Distance, GlobalParams.CastlePlateauFactor);
+            TotalWeight := Weight + TotalWeight;
+            WeightedHeight := Weight *
               Towers.GetSchemeTower(I).Block.FPosition[1] + WeightedHeight;
           end;
-        if TotalWeight > 0 then WeightedHeight := WeightedHeight / TotalWeight;
+        if not ExactTowerHit and (TotalWeight > 0) then WeightedHeight := WeightedHeight / TotalWeight;
         TerrainHeight := GetTerrain.TerrainData.GetHeightData(X + MapWidth div 2, MapHeight div 2 - Z);
         GetTerrain.TerrainData.SetHeightData(X + MapWidth div 2, MapHeight div 2 - Z,
           (WeightedHeight + PlateauHeightOffset) * PlateauBlend + (1 - PlateauBlend) * TerrainHeight);
       end;
+{$IFDEF FPC}
+    finally
+      MapGenBitmapViewDone(BmpView);
+    end;
+{$ENDIF}
   end;
 end;
 { @end $725C60 }

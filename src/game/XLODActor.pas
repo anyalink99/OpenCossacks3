@@ -1214,7 +1214,7 @@ end;
 
 function TXLODActorCollection.GetBarycenter: TAffineVector;
 begin
-  if Items.Count > 0 then TXLODActorItem(Items.List^[0]).GetBarycenter
+  if Items.Count > 0 then Result := TXLODActorItem(Items.List^[0]).GetBarycenter
   else SetVector(Result, 0, 0, 0);
 end;
 
@@ -1582,23 +1582,31 @@ begin
   begin
     FrameOffset := GetMeshObjects.MorphTargetCount;
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromStream(Stream);
-    Root := Parser.GetSection(0);
-    if Assigned(Root) then
-    begin
-      AnimationFile := '';
-      Root.DoAsString(AnimationFile, 'Animations.LoadFromFile');
-      TransformationFile := '';
-      Root.DoAsString(TransformationFile, 'TransformationFrameList.LoadFromFile');
-      ActorList := Root.GetChild('ActorList.Items');
-      Actor := nil;
-      for I := 0 to ActorList.GetCount - 1 do
+    try
+      Parser.LoadFromStream(Stream);
+      Root := Parser.GetSection(0);
+      if Assigned(Root) then
       begin
-        if ActorList.GetChildByIndex(I).DoAsString(ActorName, 'name') then Actor := GetActor(ActorName);
-        if (Actor = nil) and (I < GetActorCount) then Actor := GetActor(I);
-        if Assigned(Actor) then Actor.AddFromStruct(ActorList.GetChildByIndex(I).GetChild('LODList.items'));
-        Actor.OctreeLOD := ActorList.GetChildByIndex(I).ReadAsInteger('collisionmeshindex', 0);
+        AnimationFile := '';
+        Root.DoAsString(AnimationFile, 'Animations.LoadFromFile');
+        TransformationFile := '';
+        Root.DoAsString(TransformationFile, 'TransformationFrameList.LoadFromFile');
+        ActorList := Root.GetChild('ActorList.Items');
+        Actor := nil;
+        if Assigned(ActorList) then
+          for I := 0 to ActorList.GetCount - 1 do
+          begin
+            if ActorList.GetChildByIndex(I).DoAsString(ActorName, 'name') then Actor := GetActor(ActorName);
+            if (Actor = nil) and (I < GetActorCount) then Actor := GetActor(I);
+            if Assigned(Actor) then
+            begin
+              Actor.AddFromStruct(ActorList.GetChildByIndex(I).GetChild('LODList.items'));
+              Actor.OctreeLOD := ActorList.GetChildByIndex(I).ReadAsInteger('collisionmeshindex', 0);
+            end;
+          end;
       end;
+    finally
+      Parser.Free;
     end;
     if FileStreamExists(AnimationFile) then
     begin
@@ -1910,6 +1918,7 @@ begin
           Actor.ImposterBuilder.SetSamplesAlphaScale(ImposterNode.ReadAsSingle('SamplesAlphaScale', 1));
           Actor.ImposterBuilder.BackColor.Channels := ImposterNode.ReadAsColor('BackColor', clrTransparent, 4);
           Actor.ImposterBuilder.BuildOffset.SetDirectAffine(ImposterNode.ReadAsAffineVector('BuildOffset', NullVector, 3));
+          ImposterOptionsValue := [];
           ImposterNode.ReadAsEnumerate('ImposterOptions', cTImposterOptions, ImposterOptionsValue, SizeOf(ImposterOptionsValue));
           if not (impoRotated in ImposterOptionsValue) then
             ImposterOptionsValue := ImposterOptionsValue + [impoRotated];
@@ -2556,7 +2565,8 @@ begin
   if (SqrDistanceToCamera < DistanceMax2) or (RCI.DrawState = dsPrinting) then
   begin
     if RCI.IgnoreMaterials then LowerCurrentLODActor(1);
-    FrameInterpolation := GetCurrentLODActorItem.FrameInterpolation;
+    if GetCurrentLODActorItem <> nil then
+      FrameInterpolation := GetCurrentLODActorItem.FrameInterpolation;
     DoBaseRender(RCI);
   end;
 end;
@@ -2840,7 +2850,10 @@ begin
           BlendFrame := CurrentFrameBlend div ScaleFrames;
           if BlendFrame > BlendLast then BlendFrame := BlendLast
           else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           TSkinnedMeshObject(Meshes.List^[0]).PoolBuildListBlendExt(BlendFrame, Frame, Weight, Matrix, RCI);
         end
         else
@@ -2860,7 +2873,10 @@ begin
             NextBlend := NextFrameBlendIndex div ScaleFrames;
             if NextBlend > BlendLast then NextBlend := BlendLast
             else if NextBlend < BlendFirst then NextBlend := BlendFirst;
-            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+            if BlendLast <> BlendFirst then
+              Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+            else
+              Weight := 0;
             if Frame = Following then
               TSkinnedMeshObject(Meshes.List^[0]).PoolBuildListBlendExt(BlendFrame, Frame, Weight, Matrix, RCI)
             else
@@ -2889,7 +2905,10 @@ begin
           BlendFrame := CurrentFrameBlend div ScaleFrames;
           if BlendFrame > BlendLast then BlendFrame := BlendLast
           else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           FirstMatrix := @FRootFrame.LocalMatrixList^[Frame];
           SecondMatrix := @FRootFrame.LocalMatrixList^[BlendFrame];
           MatrixLerp(FirstMatrix^, SecondMatrix^, Weight, FrameMatrix);
@@ -2918,7 +2937,10 @@ begin
           NextBlend := NextFrameBlendIndex div ScaleFrames;
           if NextBlend > BlendLast then NextBlend := BlendLast
           else if NextBlend < BlendFirst then NextBlend := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           A := GetTransformationFrameListMatrix(Frame, Following, CurrentFrameDelta);
           B := GetTransformationFrameListMatrix(BlendFrame, NextBlend, CurrentFrameDelta);
           MatrixLerp(A, B, Weight, FrameMatrix);
@@ -3016,8 +3038,13 @@ begin
   if Count > PooledMeshData.PooledPositions.Count then PooledMeshData.PooledPositions.SetCount(Count);
   if Count > PooledMeshData.PooledNormals.Count then PooledMeshData.PooledNormals.SetCount(Count);
   if Count > PooledMeshData.PooledTexCoords.Count then PooledMeshData.PooledTexCoords.SetCount(Count);
-  if GotColors then PooledMeshData.PooledColors.SetCount(Count)
-  else if Assigned(PooledMeshData.PooledColors) then PooledMeshData.PooledColors.SetCount(0);
+  if GotColors then
+  begin
+    if PooledMeshData.PooledColors.Count <> PooledMeshData.PooledPositions.Count then
+      PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledPositions.Count);
+  end
+  else if Assigned(PooledMeshData.PooledColors) and (PooledMeshData.PooledColors.Count <> 0) then
+    PooledMeshData.PooledColors.SetCount(0);
 end;
 { @end $566078 }
 
@@ -3029,12 +3056,12 @@ var
   Group: TFaceGroup;
   { This path always selects mesh and face group zero. The two unused ordinal
     slots before Vertex are consistent with those traversal indices. }
-  MeshIndex, GroupIndex, I, Vertex: Integer;
+  MeshIndex, GroupIndex, I, Vertex, IdxCount, Required, NewCapacity, OutIdx: Integer;
   Frame, Following, NextBlend, BlendFirst, BlendLast, BlendFrame: Integer;
   Weight: Single;
-  Positions, Normals, UV: PAffineVectorArray;
+  Positions, Normals, UV, DstPos, DstNorm, DstUV: PAffineVectorArray;
   Indices: PListIntegers;
-  Colors: PVectorArray;
+  Colors, DstCol: PVectorArray;
   HasNormals: Boolean;
   First, Last: Integer;
   FirstMatrix, SecondMatrix: PMatrix;
@@ -3060,12 +3087,21 @@ begin
   begin
     Mesh := TMeshObject(Meshes.List^[0]);
     Group := Mesh.FaceGroups.GetFaceGroup(0);
-    if TFGVertexIndexList(Group).VertexIndices.Count + PooledMeshData.PooledVertexCount >= PooledMeshData.PooledPositions.Count then
+    IdxCount := TFGVertexIndexList(Group).VertexIndices.Count;
+    Required := IdxCount + PooledMeshData.PooledVertexCount;
+    if Required > PooledMeshData.PooledPositions.Count then
     begin
-      PooledMeshData.PooledPositions.SetCount(PooledMeshData.PooledPositions.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      PooledMeshData.PooledNormals.SetCount(PooledMeshData.PooledNormals.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      PooledMeshData.PooledTexCoords.SetCount(PooledMeshData.PooledTexCoords.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      if GotColors then PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledColors.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
+      NewCapacity := Required + IdxCount * 100;
+      PooledMeshData.PooledPositions.SetCount(NewCapacity);
+      PooledMeshData.PooledNormals.SetCount(NewCapacity);
+      PooledMeshData.PooledTexCoords.SetCount(NewCapacity);
+    end;
+    if GotColors then
+    begin
+      if not Assigned(PooledMeshData.PooledColors) then
+        PooledMeshData.PooledColors := TVectorList.Create;
+      if PooledMeshData.PooledColors.Count < PooledMeshData.PooledPositions.Count then
+        PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledPositions.Count);
     end;
     case GetCurrentLODActorItem.FrameInterpolation of
       afpSkin:
@@ -3076,7 +3112,10 @@ begin
           BlendFrame := CurrentFrameBlend div ScaleFrames;
           if BlendFrame > BlendLast then BlendFrame := BlendLast
           else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           TSkinnedMeshObject(Mesh).PoolBuildListBlendToDAExt(BlendFrame, Frame, Weight, Matrix,
             PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
             PooledMeshData.PooledVertexCount, RCI);
@@ -3100,7 +3139,10 @@ begin
             NextBlend := NextFrameBlendIndex div ScaleFrames;
             if NextBlend > BlendLast then NextBlend := BlendLast
             else if NextBlend < BlendFirst then NextBlend := BlendFirst;
-            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+            if BlendLast <> BlendFirst then
+              Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+            else
+              Weight := 0;
             if Frame = Following then
               TSkinnedMeshObject(Mesh).PoolBuildListBlendToDAExt(BlendFrame, Frame, Weight, Matrix,
                 PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
@@ -3137,7 +3179,10 @@ begin
           BlendFrame := CurrentFrameBlend div ScaleFrames;
           if BlendFrame > BlendLast then BlendFrame := BlendLast
           else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           FirstMatrix := @FRootFrame.LocalMatrixList^[Frame];
           SecondMatrix := @FRootFrame.LocalMatrixList^[BlendFrame];
           MatrixLerp(FirstMatrix^, SecondMatrix^, Weight, FrameMatrix);
@@ -3166,7 +3211,10 @@ begin
           NextBlend := NextFrameBlendIndex div ScaleFrames;
           if NextBlend > BlendLast then NextBlend := BlendLast
           else if NextBlend < BlendFirst then NextBlend := BlendFirst;
-          Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1);
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
           A := GetTransformationFrameListMatrix(Frame, Following, CurrentFrameDelta);
           B := GetTransformationFrameListMatrix(BlendFrame, NextBlend, CurrentFrameDelta);
           MatrixLerp(A, B, Weight, FrameMatrix);
@@ -3201,48 +3249,85 @@ begin
     Group := Mesh.FaceGroups.GetFaceGroup(0);
     UV := TFGIndexTexCoordList(Group).TexCoords.Data;
     Indices := TFGVertexIndexList(Group).VertexIndices.Data;
-    if TFGVertexIndexList(Group).VertexIndices.Count + PooledMeshData.PooledVertexCount >= PooledMeshData.PooledPositions.Count then
+    IdxCount := TFGVertexIndexList(Group).VertexIndices.Count;
+    Required := IdxCount + PooledMeshData.PooledVertexCount;
+    if Required > PooledMeshData.PooledPositions.Count then
     begin
-      PooledMeshData.PooledPositions.SetCount(PooledMeshData.PooledPositions.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      PooledMeshData.PooledNormals.SetCount(PooledMeshData.PooledNormals.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      PooledMeshData.PooledTexCoords.SetCount(PooledMeshData.PooledTexCoords.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
-      if GotColors then PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledColors.Count + TFGVertexIndexList(Group).VertexIndices.Count * 100);
+      NewCapacity := Required + IdxCount * 100;
+      PooledMeshData.PooledPositions.SetCount(NewCapacity);
+      PooledMeshData.PooledNormals.SetCount(NewCapacity);
+      PooledMeshData.PooledTexCoords.SetCount(NewCapacity);
     end;
+    if GotColors then
+    begin
+      if not Assigned(PooledMeshData.PooledColors) then
+        PooledMeshData.PooledColors := TVectorList.Create;
+      if PooledMeshData.PooledColors.Count < PooledMeshData.PooledPositions.Count then
+        PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledPositions.Count);
+    end;
+    DstPos := PooledMeshData.PooledPositions.Data;
+    DstNorm := PooledMeshData.PooledNormals.Data;
+    DstUV := PooledMeshData.PooledTexCoords.Data;
+    if GotColors and Assigned(PooledMeshData.PooledColors) and (Colors <> nil) then
+      DstCol := PooledMeshData.PooledColors.Data
+    else
+      DstCol := nil;
+    OutIdx := PooledMeshData.PooledVertexCount;
     if not RCI.IgnoreMaterials then
     begin
       if HasNormals then
       begin
-        for I := 0 to TFGVertexIndexList(Group).VertexIndices.Count - 1 do
-        begin
-          Vertex := Indices^[I];
-          VectorTransform(PooledMeshData.PooledPositions.Data^[PooledMeshData.PooledVertexCount], Positions^[Vertex], PositionMatrix);
-          NormTransform(PooledMeshData.PooledNormals.Data^[PooledMeshData.PooledVertexCount], Normals^[Vertex], NormalMatrix);
-          PooledMeshData.PooledTexCoords.Data^[PooledMeshData.PooledVertexCount] := UV^[I];
-          if GotColors then PooledMeshData.PooledColors.Data^[PooledMeshData.PooledVertexCount] := Colors^[Vertex];
-          PooledMeshData.PooledVertexCount := PooledMeshData.PooledVertexCount + 1;
-        end;
+        if DstCol <> nil then
+          for I := 0 to IdxCount - 1 do
+          begin
+            Vertex := Indices^[I];
+            VectorTransform(DstPos^[OutIdx], Positions^[Vertex], PositionMatrix);
+            NormTransform(DstNorm^[OutIdx], Normals^[Vertex], NormalMatrix);
+            DstUV^[OutIdx] := UV^[I];
+            DstCol^[OutIdx] := Colors^[Vertex];
+            Inc(OutIdx);
+          end
+        else
+          for I := 0 to IdxCount - 1 do
+          begin
+            Vertex := Indices^[I];
+            VectorTransform(DstPos^[OutIdx], Positions^[Vertex], PositionMatrix);
+            NormTransform(DstNorm^[OutIdx], Normals^[Vertex], NormalMatrix);
+            DstUV^[OutIdx] := UV^[I];
+            Inc(OutIdx);
+          end;
       end
       else
       begin
-        for I := 0 to TFGVertexIndexList(Group).VertexIndices.Count - 1 do
-        begin
-          VectorTransform(PooledMeshData.PooledPositions.Data^[PooledMeshData.PooledVertexCount], Positions^[Indices^[I]], PositionMatrix);
-          PooledMeshData.PooledTexCoords.Data^[PooledMeshData.PooledVertexCount] := UV^[I];
-          { This path reads Vertex without assigning it, as in the native routine. }
-          if GotColors then PooledMeshData.PooledColors.Data^[PooledMeshData.PooledVertexCount] := Colors^[Vertex];
-          PooledMeshData.PooledVertexCount := PooledMeshData.PooledVertexCount + 1;
-        end;
+        if DstCol <> nil then
+          for I := 0 to IdxCount - 1 do
+          begin
+            Vertex := Indices^[I];
+            VectorTransform(DstPos^[OutIdx], Positions^[Vertex], PositionMatrix);
+            DstUV^[OutIdx] := UV^[I];
+            DstCol^[OutIdx] := Colors^[Vertex];
+            Inc(OutIdx);
+          end
+        else
+          for I := 0 to IdxCount - 1 do
+          begin
+            Vertex := Indices^[I];
+            VectorTransform(DstPos^[OutIdx], Positions^[Vertex], PositionMatrix);
+            DstUV^[OutIdx] := UV^[I];
+            Inc(OutIdx);
+          end;
       end;
     end
     else
     begin
-      for I := 0 to TFGVertexIndexList(Group).VertexIndices.Count - 1 do
+      for I := 0 to IdxCount - 1 do
       begin
-        VectorTransform(PooledMeshData.PooledPositions.Data^[PooledMeshData.PooledVertexCount], Positions^[Indices^[I]], PositionMatrix);
-        PooledMeshData.PooledTexCoords.Data^[PooledMeshData.PooledVertexCount] := UV^[I];
-        PooledMeshData.PooledVertexCount := PooledMeshData.PooledVertexCount + 1;
+        VectorTransform(DstPos^[OutIdx], Positions^[Indices^[I]], PositionMatrix);
+        DstUV^[OutIdx] := UV^[I];
+        Inc(OutIdx);
       end;
     end;
+    PooledMeshData.PooledVertexCount := OutIdx;
     vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
   end;
 end;
@@ -3250,27 +3335,31 @@ end;
 
 { @routine $566E78 TXLODActor_EndPoolRenderDrawArrays }
 procedure TXLODActor.EndPoolRenderDrawArrays(var RCI: TRenderContextInfo);
+var
+  UseColors, UseCVA: Boolean;
 begin
+  if (PooledMeshData = nil) or (PooledMeshData.PooledVertexCount <= 0) then Exit;
+  UseCVA := GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT);
   if not RCI.IgnoreMaterials then
   begin
+    UseColors := Assigned(PooledMeshData.PooledColors) and (PooledMeshData.PooledColors.Data <> nil) and
+      (GotColors or (PooledMeshData.PooledColors.Count = PooledMeshData.PooledPositions.Count));
     glEnableClientState($8074);
     glVertexPointer(3, $1406, 0, PooledMeshData.PooledPositions.Data);
     glEnableClientState($8075);
     glNormalPointer($1406, 0, PooledMeshData.PooledNormals.Data);
-    if GotColors or (Assigned(PooledMeshData.PooledColors) and
-       (PooledMeshData.PooledColors.Count = PooledMeshData.PooledPositions.Count)) then
+    if UseColors then
     begin
       glEnableClientState($8076);
       glColorPointer(4, $1406, 0, PooledMeshData.PooledColors.Data);
     end;
     xglEnableClientState($8078);
     xglTexCoordPointer(2, $1406, SizeOf(TAffineVector), PooledMeshData.PooledTexCoords.Data);
-    if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, PooledMeshData.PooledVertexCount);
+    if UseCVA then glLockArraysEXT(0, PooledMeshData.PooledVertexCount);
     glDrawArrays(4, 0, PooledMeshData.PooledVertexCount);
-    if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+    if UseCVA then glUnlockArraysEXT;
     xglDisableClientState($8078);
-    if GotColors or (Assigned(PooledMeshData.PooledColors) and
-       (PooledMeshData.PooledColors.Count = PooledMeshData.PooledPositions.Count)) then
+    if UseColors then
       glDisableClientState($8076);
     glDisableClientState($8075);
     glDisableClientState($8074);
@@ -3281,9 +3370,9 @@ begin
     glVertexPointer(3, $1406, 0, PooledMeshData.PooledPositions.Data);
     xglEnableClientState($8078);
     xglTexCoordPointer(2, $1406, SizeOf(TAffineVector), PooledMeshData.PooledTexCoords.Data);
-    if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, PooledMeshData.PooledVertexCount);
+    if UseCVA then glLockArraysEXT(0, PooledMeshData.PooledVertexCount);
     glDrawArrays(4, 0, PooledMeshData.PooledVertexCount);
-    if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+    if UseCVA then glUnlockArraysEXT;
     xglDisableClientState($8078);
     glDisableClientState($8074);
   end;

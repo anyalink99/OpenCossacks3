@@ -97,6 +97,7 @@ CAPTUREBLT = 0x40000000
 BI_RGB = 0
 DIB_RGB_COLORS = 0
 
+DETACHED_PROCESS = 0x00000008
 CREATE_NEW_PROCESS_GROUP = 0x00000200
 
 PFD_DOUBLEBUFFER = 0x00000001
@@ -2310,10 +2311,13 @@ def run_interactive_launch(
         proc = subprocess.Popen(
             cmd,
             cwd=str(sandbox_abs),
-            creationflags=CREATE_NEW_PROCESS_GROUP,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
             close_fds=True,
         )
-        time.sleep(0.5)
+        time.sleep(0.25)
         rc = proc.poll()
         elapsed = round(time.perf_counter() - t0, 3)
         if rc is None:
@@ -2739,6 +2743,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="In --launch mode, return immediately after starting cossacks.exe instead of waiting for exit.",
     )
     parser.add_argument(
+        "--wait",
+        action="store_true",
+        help="In --launch mode, wait for cossacks.exe to exit (overrides --detach).",
+    )
+    parser.add_argument(
         "--game-arg",
         action="append",
         default=[],
@@ -2862,7 +2871,7 @@ def main(argv: list[str] | None = None) -> int:
                 sandbox_dir=args.sandbox_dir,
                 windowed=args.windowed,
                 extra_game_args=args.game_arg,
-                detach=args.detach,
+                detach=args.detach and not args.wait,
                 save_dir=resolved_save_dir,
             )
             report = {

@@ -83,6 +83,17 @@ type
 implementation
 
 uses {$IFNDEF LINUX}Windows, Messages, {$ENDIF}debug, OSWApplicationFileIO;
+
+{$IFNDEF LINUX}
+const
+  FR_PRIVATE = $10;
+
+function AddFontResourceExA(lpszFilename: PAnsiChar; fl: DWORD; pdv: Pointer): Integer; stdcall;
+  external 'gdi32.dll' name 'AddFontResourceExA';
+function AddFontMemResourceEx(pbFont: Pointer; cbFont: DWORD; pdv: Pointer;
+  pcFonts: PDWORD): THandle; stdcall;
+  external 'gdi32.dll' name 'AddFontMemResourceEx';
+{$ENDIF}
 { @routine $5A4E6C TXWideFontItem_SetAdjust }
 procedure TXWideFontItem.SetAdjust(Value: TOSWTextAdjust);
 begin
@@ -107,12 +118,16 @@ begin
     FTextRenderer.FFont.Name := FFontName;
     FTextRenderer.SetAllowedDeviation(FAllowedDeviation);
     FTextRenderer.SetCharacterRange(FCharacterRange);
-    if FCharacterRangeFirst < 0 then
+    if (FCharacterRangeFirst < 0) and (GetFontCollection <> nil) then
       FTextRenderer.SetCharacterRangeFirst(GetFontCollection.MinCharCode)
+    else if FCharacterRangeFirst < 0 then
+      FTextRenderer.SetCharacterRangeFirst(0)
     else
       FTextRenderer.SetCharacterRangeFirst(FCharacterRangeFirst);
-    if FCharacterRangeLast < 0 then
+    if (FCharacterRangeLast < 0) and (GetFontCollection <> nil) then
       FTextRenderer.SetCharacterRangeLast(GetFontCollection.MaxCharCode)
+    else if FCharacterRangeLast < 0 then
+      FTextRenderer.SetCharacterRangeLast(255)
     else
       FTextRenderer.SetCharacterRangeLast(FCharacterRangeLast);
     FTextRenderer.SetAspectRatio(FAspectRatio);
@@ -152,8 +167,10 @@ begin
       Self.FYOffset := FYOffset;
       Self.FID := FID;
       Self.FFontFile := FFontFile;
-    end;
-  inherited Assign(Source);
+      Self.FChanged := True;
+    end
+  else
+    inherited Assign(Source);
 end;
 { @end $5A4F9C }
 
@@ -187,6 +204,7 @@ end;
 { @routine $5A5124 TXWideFontItem_Destroy }
 destructor TXWideFontItem.Destroy;
 begin
+  FreeAndNil(FTextRenderer);
   FAdjust.Free;
   inherited Destroy;
 end;
@@ -224,6 +242,7 @@ begin
     FAspectRatio := Parser.ReadAsSingle('AspectRatio', 0);
     FOblique := Parser.ReadAsSingle('Oblique', 0);
     FID := Parser.ReadAsString('ID', '');
+    FChanged := True;
   end;
 end;
 { @end $5A5154 }
@@ -334,10 +353,13 @@ begin
   Clear;
   if Stream = nil then Exit;
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  for I := 0 to Parser.GetCount - 1 do
-    AddWideFontItem.LoadFromStruct(Parser.GetSection(I));
-  Parser.Free;
+  try
+    Parser.LoadFromStream(Stream);
+    for I := 0 to Parser.GetCount - 1 do
+      AddWideFontItem.LoadFromStruct(Parser.GetSection(I));
+  finally
+    Parser.Free;
+  end;
 end;
 { @end $5A5720 }
 
@@ -359,10 +381,13 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  for I := 0 to Count - 1 do
-    GetWideFontItem(I).SaveToStuct(Parser.AddSection(nil, '', '', ''));
-  Parser.SaveToStream(Stream);
-  Parser.Free;
+  try
+    for I := 0 to Count - 1 do
+      GetWideFontItem(I).SaveToStuct(Parser.AddSection(nil, '', '', ''));
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
+  end;
 end;
 
 { @routine $5A5784 TXWideFontItem_GetFontCollection }
@@ -374,6 +399,13 @@ end;
 
 { @routine $5A5788 TXWideFontItem_SetFontFile }
 procedure TXWideFontItem.SetFontFile(const Value: AnsiString);
+{$IFNDEF LINUX}
+var
+  Stream: TStream;
+  FontData: array of Byte;
+  FontCount: DWORD;
+  Loaded: Boolean;
+{$ENDIF}
 begin
   if not SameText(FFontFile, Value) then
   begin
@@ -384,9 +416,32 @@ begin
     {$ELSE}
     if FFontFile <> '' then
     begin
-      if AddFontResource(PChar(FFontFile)) = 0 then
-        eLog('Can''t load font file: ' + FFontFile);
-      SendMessage(HWND_BROADCAST, WM_FONTCHANGE, 0, 0);
+      { Prefer process-private font loading so we never hang on synchronous
+        SendMessage(HWND_BROADCAST, WM_FONTCHANGE, ...) or leak global fonts. }
+      Loaded := AddFontResourceExA(PAnsiChar(FFontFile), FR_PRIVATE, nil) > 0;
+      if (not Loaded) and FileStreamExists(FFontFile) then
+      begin
+        Stream := CreateFileStream(FFontFile, fmOpenRead or fmShareDenyWrite, False);
+        if Stream <> nil then
+          try
+            if Stream.Size > 0 then
+            begin
+              SetLength(FontData, Stream.Size);
+              Stream.ReadBuffer(FontData[0], Length(FontData));
+              FontCount := 0;
+              Loaded := AddFontMemResourceEx(@FontData[0], DWORD(Length(FontData)), nil, @FontCount) <> 0;
+            end;
+          finally
+            Stream.Free;
+          end;
+      end;
+      if not Loaded then
+      begin
+        if AddFontResource(PChar(FFontFile)) = 0 then
+          eLog('Can''t load font file: ' + FFontFile)
+        else
+          PostMessage(HWND_BROADCAST, WM_FONTCHANGE, 0, 0);
+      end;
     end;
     {$ENDIF}
   end;

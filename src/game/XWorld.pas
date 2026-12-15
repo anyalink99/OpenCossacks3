@@ -155,7 +155,6 @@ begin
   SetLength(FPriorityLevels, 0);
   FTrackPriorityChanges := True;
   SetSize(NewHeight, NewWidth);
-  PrepareCells;
   PathGridDirty := True;
   FPathPending := False;
 end;
@@ -168,8 +167,8 @@ var
   Mask: TXCollisionMask;
 begin
   PathDataThreadFree;
-  for Y := 0 to Height - 1 do
-    for X := 0 to Width - 1 do Cells[Y, X].Destroy;
+  for Y := 0 to High(Cells) do
+    for X := 0 to High(Cells[Y]) do Cells[Y, X].Free;
   Cells := nil;
   FPathGrid := nil;
   FDirtyGrid := nil;
@@ -334,8 +333,8 @@ begin
       Cells[Row, Col].Clear;
       Cells[Row, Col].Priority := 0;
     end;
-  for Row := Height div BlockSize - 1 downto 0 do
-    for Col := Width div BlockSize - 1 downto 0 do
+  for Row := High(FDirtyGrid) downto 0 do
+    for Col := High(FDirtyGrid[Row]) downto 0 do
       FDirtyGrid[Row, Col] := cNullPathCell;
 end;
 { @end $7D7640 }
@@ -355,14 +354,25 @@ end;
 { @routine $7D7710 TXWorld_CheckCollisionInPathCellChanged }
 function TXWorld.CheckCollisionInPathCellChanged(const BlockY, BlockX: Integer): Boolean;
 var
-  Y, X, StartY, StartX: Integer;
+  Y, X, StartY, StartX, EndY, EndX: Integer;
+  Cell: TXCell;
 begin
   StartY := BlockY * BlockSize;
   StartX := BlockX * BlockSize;
-  for Y := StartY + BlockSize - 1 downto StartY do
-    for X := StartX + BlockSize - 1 downto StartX do
+  if (StartY < 0) or (StartX < 0) or (StartY >= Height) or (StartX >= Width) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  EndY := StartY + BlockSize - 1;
+  if EndY >= Height then EndY := Height - 1;
+  EndX := StartX + BlockSize - 1;
+  if EndX >= Width then EndX := Width - 1;
+  for Y := EndY downto StartY do
+    for X := EndX downto StartX do
     begin
-      if ((Cells[Y, X].Count > 0) and (Cells[Y, X].Priority <> 1)) or (Cells[Y, X].Priority > 1) then
+      Cell := Cells[Y, X];
+      if ((Cell.Count > 0) and (Cell.Priority <> 1)) or (Cell.Priority > 1) then
       begin
         Result := True;
         Exit;
@@ -376,8 +386,8 @@ end;
 procedure TXWorld.UpdatePathCellChanged;
 var Y, X: Integer;
 begin
-  for Y := Height div BlockSize - 1 downto 0 do
-    for X := Width div BlockSize - 1 downto 0 do
+  for Y := High(FDirtyGrid) downto 0 do
+    for X := High(FDirtyGrid[Y]) downto 0 do
       FDirtyGrid[Y, X].HasDetail := CheckCollisionInPathCellChanged(Y, X);
 end;
 { @end $7D7774 }
@@ -386,6 +396,7 @@ end;
 procedure TXWorld.SetCellTag(Y, X, NewPriority: Integer);
 var BlockY, BlockX: Integer;
 begin
+  if (Y < 0) or (Y >= Height) or (X < 0) or (X >= Width) then Exit;
   BlockY := Y div BlockSize;
   BlockX := X div BlockSize;
   if FTrackPriorityChanges then RecalcCellQuadTreesByTag(Y, X, NewPriority);
@@ -393,10 +404,16 @@ begin
   if NewPriority = 1 then
   begin
     FPathGrid[Y, X].Cost := 32767;
-    FDirtyGrid[BlockY, BlockX].HasDetail := CheckCollisionInPathCellChanged(BlockY, BlockX);
+    if (BlockY <= High(FDirtyGrid)) and (BlockX <= High(FDirtyGrid[BlockY])) then
+      FDirtyGrid[BlockY, BlockX].HasDetail := CheckCollisionInPathCellChanged(BlockY, BlockX);
   end
-  else if NewPriority > 1 then FDirtyGrid[BlockY, BlockX].HasDetail := True
-  else if FDirtyGrid[BlockY, BlockX].HasDetail then
+  else if NewPriority > 1 then
+  begin
+    if (BlockY <= High(FDirtyGrid)) and (BlockX <= High(FDirtyGrid[BlockY])) then
+      FDirtyGrid[BlockY, BlockX].HasDetail := True;
+  end
+  else if (BlockY <= High(FDirtyGrid)) and (BlockX <= High(FDirtyGrid[BlockY])) and
+    FDirtyGrid[BlockY, BlockX].HasDetail then
     FDirtyGrid[BlockY, BlockX].HasDetail := CheckCollisionInPathCellChanged(BlockY, BlockX);
 end;
 { @end $7D77BC }
@@ -464,12 +481,20 @@ end;
 
 { @routine $7D7C30 TXWorld_UpdateRectPathCellChanged }
 procedure TXWorld.UpdateRectPathCellChanged(MinY, MaxY, MinX, MaxX: Integer);
-var Y, X, FirstY, LastY, FirstX, LastX: Integer;
+var Y, X, FirstY, LastY, FirstX, LastX, MaxBlockY, MaxBlockX: Integer;
 begin
+  MaxBlockY := High(FDirtyGrid);
+  if MaxBlockY < 0 then Exit;
+  MaxBlockX := High(FDirtyGrid[0]);
+  if MaxBlockX < 0 then Exit;
   FirstY := MinY div BlockSize;
   LastY := MaxY div BlockSize;
   FirstX := MinX div BlockSize;
   LastX := MaxX div BlockSize;
+  if FirstY < 0 then FirstY := 0;
+  if LastY > MaxBlockY then LastY := MaxBlockY;
+  if FirstX < 0 then FirstX := 0;
+  if LastX > MaxBlockX then LastX := MaxBlockX;
   for Y := FirstY to LastY do
     for X := FirstX to LastX do
       FDirtyGrid[Y, X].HasDetail := CheckCollisionInPathCellChanged(Y, X);
@@ -478,8 +503,15 @@ end;
 
 { @routine $7D7CA8 TXWorld_GetCollisionInPathCellChanged }
 function TXWorld.GetCollisionInPathCellChanged(Y, X: Integer): Boolean;
+var BlockY, BlockX: Integer;
 begin
-  Result := FDirtyGrid[Y div BlockSize, X div BlockSize].HasDetail;
+  BlockY := Y div BlockSize;
+  BlockX := X div BlockSize;
+  if (BlockY >= 0) and (BlockY <= High(FDirtyGrid)) and
+     (BlockX >= 0) and (BlockX <= High(FDirtyGrid[BlockY])) then
+    Result := FDirtyGrid[BlockY, BlockX].HasDetail
+  else
+    Result := False;
 end;
 { @end $7D7CA8 }
 
@@ -493,37 +525,51 @@ end;
 function TXWorld.PositionToPathCellChanged(const Position: TAffineVector): TPoint;
 begin
   { The shipped implementation at $08AB5970 returns immediately. }
+  Result.X := 0;
+  Result.Y := 0;
 end;
 
 { @routine $7D7CCC TXWorld_SetSize }
 procedure TXWorld.SetSize(NewHeight, NewWidth: Integer);
 var
   Row, Col, Level, DepthCount, BlockWidth, BlockCount: Integer;
+  PathH, PathW, DirtyRows, DirtyCols: Integer;
 begin
   with FTrackNodes do
-    for Row := 0 to Count - 1 do GetTrackNodeList(Row).Clear;
-  for Row := 0 to Height - 1 do
-    for Col := 0 to Width - 1 do Cells[Row, Col].Destroy;
+    for Row := 0 to Count - 1 do GetTrackNodeList(Row).Clean;
+  for Row := 0 to High(Cells) do
+    for Col := 0 to High(Cells[Row]) do Cells[Row, Col].Free;
   Width := NewWidth;
   Height := NewHeight;
   SetLength(Cells, Height, Width);
-  SetLength(FPathGrid, GetPathCellsHeight + 1, GetPathCellsWidth + 1);
-  SetLength(FDirtyGrid, GetPathCellsHeight div BlockSize, GetPathCellsWidth div BlockSize);
-  for Row := 0 to GetPathCellsHeight div BlockSize - 1 do
-    for Col := 0 to GetPathCellsWidth div BlockSize - 1 do FDirtyGrid[Row, Col] := cBlankPathCell;
-  for Row := 0 to GetPathCellsHeight do
-    for Col := 0 to GetPathCellsWidth do
+  PathH := GetPathCellsHeight;
+  PathW := GetPathCellsWidth;
+  SetLength(FPathGrid, PathH + 1, PathW + 1);
+  if (Height > 0) and (Width > 0) then
+  begin
+    DirtyRows := PathH div BlockSize + 1;
+    DirtyCols := PathW div BlockSize + 1;
+    SetLength(FDirtyGrid, DirtyRows, DirtyCols);
+    for Row := 0 to DirtyRows - 1 do
+      for Col := 0 to DirtyCols - 1 do
+        FDirtyGrid[Row, Col] := cNullPathCell;
+  end
+  else
+    SetLength(FDirtyGrid, 0, 0);
+  for Row := 0 to PathH do
+    for Col := 0 to PathW do
       with FPathGrid[Row, Col] do
       begin
         X := Row;
         Y := Col;
+        Cost := 32767;
+        Flags := 0;
+        Direction := rdNoDirection;
       end;
-  ResetPathCells;
   for Row := 0 to Height - 1 do
     for Col := 0 to Width - 1 do Cells[Row, Col] := TXCell.Create;
-  PrepareCells;
   if FTopology <> nil then FTopology.SetSize(NewWidth, NewHeight);
-  if (NewWidth = 0) or (NewHeight = 0) then
+  if (NewWidth <= 0) or (NewHeight <= 0) then
     for Row := 0 to High(FPriorityLevels) do SetLength(FPriorityLevels[Row].Blocks, 0)
   else
   begin
@@ -590,15 +636,26 @@ procedure TXWorld.SmoothCollisionData(Map: TObject);
 var
   GameMap: TXMap;
   FreeY, FreeX, ScanY, ScanX, FillPriority, Orthogonal, Total: Integer;
-  TerrainWidth, TerrainHeight, Unused, I, StepY, StepX, SideY, SideX, Y, X: Integer;
+  TerrainWidth, TerrainHeight, MaxY, MaxX, I, StepY, StepX, SideY, SideX, Y, X: Integer;
   Found: Boolean;
 begin
   if not (Map is TXMap) then Exit;
   GameMap := TXMap(Map);
+  FreeY := 0;
+  FreeX := 0;
+  FillPriority := 0;
+  StepY := 0;
+  StepX := 0;
+  SideY := 0;
+  SideX := 0;
   TerrainHeight := GameMap.GetTerrain.TerrainData.Height;
   TerrainWidth := GameMap.GetTerrain.TerrainData.Width;
-  for Y := 1 to 2 * TerrainHeight - 2 do
-    for X := 1 to 2 * TerrainWidth - 2 do
+  MaxY := 2 * TerrainHeight - 2;
+  MaxX := 2 * TerrainWidth - 2;
+  if MaxY > Height - 2 then MaxY := Height - 2;
+  if MaxX > Width - 2 then MaxX := Width - 2;
+  for Y := 1 to MaxY do
+    for X := 1 to MaxX do
     begin
       if Cells[Y, X].Priority > 1 then
         if (Cells[Y - 1, X - 1].Priority < 1) and
@@ -676,8 +733,8 @@ begin
           Cells[Y, X].Priority := FillPriority;
           ScanY := Y;
           ScanX := X;
-          while (Orthogonal = 3) and IsInRange(FreeY, 1, 2 * TerrainHeight - 2) and
-            IsInRange(FreeX, 1, 2 * TerrainWidth - 2) and (Cells[ScanY, ScanX].Priority < 1) do
+          while (Orthogonal = 3) and (FreeY >= 1) and (FreeY <= MaxY) and
+            (FreeX >= 1) and (FreeX <= MaxX) and (Cells[ScanY, ScanX].Priority < 1) do
           begin
             ScanY := FreeY;
             ScanX := FreeX;
@@ -688,7 +745,7 @@ begin
           end;
         end;
       end;
-      if IsInRange(Y, 2, 2 * TerrainHeight - 3) and IsInRange(X, 2, 2 * TerrainWidth - 3) then
+      if (Y >= 2) and (Y <= MaxY - 1) and (X >= 2) and (X <= MaxX - 1) then
       begin
         GetNeighboursCollision(Y, X, Orthogonal, Total, FreeY, FreeX);
         if (Orthogonal = 1) and (Total = 1) then
@@ -752,7 +809,7 @@ begin
           begin
             ScanY := Y + StepY;
             ScanX := X + StepX;
-            while IsInRange(ScanY, 2, 2 * TerrainHeight - 3) and IsInRange(ScanX, 2, 2 * TerrainWidth - 3) do
+            while (ScanY >= 2) and (ScanY <= MaxY - 1) and (ScanX >= 2) and (ScanX <= MaxX - 1) do
             begin
               GetNeighboursCollision(ScanY, ScanX, Orthogonal, Total, FreeY, FreeX);
               if (Orthogonal <> 2) or (Total <> 2) or (Cells[ScanY + SideY, ScanX + SideX].Priority >= 1) or
@@ -798,93 +855,183 @@ end;
 { @routine $7D8A14 TXWorld_UpdateMapData }
 procedure TXWorld.UpdateMapData(Map: TObject);
 var
-  Y, X: Integer;
+  Y, X, TerrainH, TerrainW: Integer;
   GameMap: TXMap;
-  TileName: AnsiString;
   AlongZ, AlongX, Normal: TAffineVector;
-  FirstAngle, SecondAngle, HeightA, HeightB, HeightC, HeightD: Single;
-  FirstTag, SecondTag, Unused: Integer;
+  FirstAngle, SecondAngle, CosVal, DZ, DX: Single;
+  HeightTL, HeightTR, HeightBL, HeightBR: Single;
+  FirstTag, SecondTag, MaxTag, FlatAngleTag: Integer;
   TexCoord: THeightFieldTexCoord;
-  GridHeight, GridWidth: Integer;
+  GridHeight, GridWidth, HalfGridW, HalfGridH: Integer;
   Color: TVector4f;
+  RowCur, RowNext, RowSwap: array of Single;
+  AngleTags: TXAngleCollisionTagCollection;
+  TileTags: TXTileCollisionTagCollection;
+  TileBlocks: TXTileBlockLibrary;
+  TileTagCache: array[0..255] of Integer;
+  TileTagValid: array[0..255] of Boolean;
+  TileInf: TXTileInf;
+  CornerIdx: Byte;
+  Cell: TXCell;
 begin
   if Map is TXMap then
   begin
     GameMap := TXMap(Map);
     GridHeight := GameMap.GetTerrain.FHeightField.TerrainData.Height;
     GridWidth := GameMap.GetTerrain.FHeightField.TerrainData.Width;
-    for Y := 0 to GameMap.GetTerrain.TerrainData.Height - 1 do
-      for X := 0 to GameMap.GetTerrain.TerrainData.Width - 1 do
+    HalfGridW := GridWidth div 2;
+    HalfGridH := GridHeight div 2;
+    TerrainH := GameMap.GetTerrain.TerrainData.Height;
+    TerrainW := GameMap.GetTerrain.TerrainData.Width;
+    AngleTags := GameMap.GetResource.FAngleCollisionTagCollection;
+    TileTags := GameMap.GetResource.FTileCollisionTagCollection;
+    TileBlocks := GameMap.GetResource.FTileBlockLibrary;
+    FlatAngleTag := AngleTags.GetTagByAngle(0);
+
+    if (TerrainH > 0) and (TerrainW > 0) then
+    begin
+      SetLength(RowCur, TerrainW + 1);
+      SetLength(RowNext, TerrainW + 1);
+      for X := 0 to TerrainW do
+        GameMap.GetTerrain.FHeightField.OnGetHeight(X - HalfGridW, HalfGridH, RowCur[X], Color, TexCoord);
+
+      for Y := 0 to TerrainH - 1 do
       begin
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X - GridWidth div 2, GridHeight div 2 - Y - 1, HeightA, Color, TexCoord);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X - GridWidth div 2, GridHeight div 2 - Y, HeightB, Color, TexCoord);
-        AlongZ[0] := 0;
-        AlongZ[1] := HeightA - HeightB;
-        AlongZ[2] := 1;
-        NormalizeVector(AlongZ);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X - GridWidth div 2, GridHeight div 2 - Y - 1, HeightC, Color, TexCoord);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X + 1 - GridWidth div 2, GridHeight div 2 - Y - 1, HeightD, Color, TexCoord);
-        AlongX[0] := 1;
-        AlongX[1] := HeightC - HeightD;
-        AlongX[2] := 0;
-        NormalizeVector(AlongX);
-        Normal := VectorCrossProduct(AlongZ, AlongX);
-        NormalizeVector(Normal);
-        FirstAngle := OSWGeometry.RadToDeg(OSWGeometry.ArcCos(Normal[1]));
-        FirstTag := GameMap.GetResource.FAngleCollisionTagCollection.GetTagByAngle(FirstAngle);
-        if GameMap.GetResource.FAngleCollisionTagCollection.TagExists(Cells[2 * Y + 1, 2 * X].Priority) or
-           GameMap.GetResource.FAngleCollisionTagCollection.TagExists(Cells[2 * Y + 1, 2 * X].Priority) or
-           (Cells[2 * Y + 1, 2 * X].Priority = 0) then
-          Cells[2 * Y + 1, 2 * X].Priority := FirstTag;
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X + 1 - GridWidth div 2, GridHeight div 2 - Y, HeightA, Color, TexCoord);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X + 1 - GridWidth div 2, GridHeight div 2 - Y - 1, HeightB, Color, TexCoord);
-        AlongZ[0] := 0;
-        AlongZ[1] := HeightA - HeightB;
-        AlongZ[2] := -1;
-        NormalizeVector(AlongZ);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X + 1 - GridWidth div 2, GridHeight div 2 - Y, HeightC, Color, TexCoord);
-        GameMap.GetTerrain.FHeightField.OnGetHeight(X - GridWidth div 2, GridHeight div 2 - Y, HeightD, Color, TexCoord);
-        AlongX[0] := -1;
-        AlongX[1] := HeightC - HeightD;
-        AlongX[2] := 0;
-        NormalizeVector(AlongX);
-        Normal := VectorCrossProduct(AlongZ, AlongX);
-        NormalizeVector(Normal);
-        SecondAngle := OSWGeometry.RadToDeg(OSWGeometry.ArcCos(Normal[1]));
-        SecondTag := GameMap.GetResource.FAngleCollisionTagCollection.GetTagByAngle(SecondAngle);
-        if GameMap.GetResource.FAngleCollisionTagCollection.TagExists(Cells[2 * Y, 2 * X + 1].Priority) or
-           (Cells[2 * Y, 2 * X + 1].Priority = 0) then
-          Cells[2 * Y, 2 * X + 1].Priority := SecondTag;
-        FirstAngle := OSWGeometry.MaxFloat(FirstAngle, SecondAngle);
-        FirstTag := GameMap.GetResource.FAngleCollisionTagCollection.GetTagByAngle(FirstAngle);
-        if GameMap.GetResource.FAngleCollisionTagCollection.TagExists(Cells[2 * Y, 2 * X].Priority) or
-           (Cells[2 * Y, 2 * X].Priority = 0) then
-          Cells[2 * Y, 2 * X].Priority := FirstTag;
-        FirstTag := GameMap.GetResource.FAngleCollisionTagCollection.GetTagByAngle(FirstAngle);
-        if GameMap.GetResource.FAngleCollisionTagCollection.TagExists(Cells[2 * Y + 1, 2 * X + 1].Priority) or
-           (Cells[2 * Y + 1, 2 * X + 1].Priority = 0) then
-          Cells[2 * Y + 1, 2 * X + 1].Priority := FirstTag;
+        for X := 0 to TerrainW do
+          GameMap.GetTerrain.FHeightField.OnGetHeight(X - HalfGridW, HalfGridH - Y - 1, RowNext[X], Color, TexCoord);
+
+        for X := 0 to TerrainW - 1 do
+        begin
+          HeightTL := RowCur[X];
+          HeightTR := RowCur[X + 1];
+          HeightBL := RowNext[X];
+          HeightBR := RowNext[X + 1];
+
+          DZ := HeightBL - HeightTL;
+          DX := HeightBL - HeightBR;
+          if (DZ = 0) and (DX = 0) then
+          begin
+            FirstAngle := 0;
+            FirstTag := FlatAngleTag;
+          end
+          else
+          begin
+            AlongZ[0] := 0;
+            AlongZ[1] := DZ;
+            AlongZ[2] := 1;
+            NormalizeVector(AlongZ);
+            AlongX[0] := 1;
+            AlongX[1] := DX;
+            AlongX[2] := 0;
+            NormalizeVector(AlongX);
+            Normal := VectorCrossProduct(AlongZ, AlongX);
+            NormalizeVector(Normal);
+            CosVal := Normal[1];
+            if CosVal > 1.0 then CosVal := 1.0
+            else if CosVal < -1.0 then CosVal := -1.0;
+            FirstAngle := OSWGeometry.RadToDeg(OSWGeometry.ArcCos(CosVal));
+            FirstTag := AngleTags.GetTagByAngle(FirstAngle);
+          end;
+          Cell := Cells[2 * Y + 1, 2 * X];
+          if (Cell.Priority = 0) or AngleTags.TagExists(Cell.Priority) then
+            Cell.Priority := FirstTag;
+
+          DZ := HeightTR - HeightBR;
+          DX := HeightTR - HeightTL;
+          if (DZ = 0) and (DX = 0) then
+          begin
+            SecondAngle := 0;
+            SecondTag := FlatAngleTag;
+          end
+          else
+          begin
+            AlongZ[0] := 0;
+            AlongZ[1] := DZ;
+            AlongZ[2] := -1;
+            NormalizeVector(AlongZ);
+            AlongX[0] := -1;
+            AlongX[1] := DX;
+            AlongX[2] := 0;
+            NormalizeVector(AlongX);
+            Normal := VectorCrossProduct(AlongZ, AlongX);
+            NormalizeVector(Normal);
+            CosVal := Normal[1];
+            if CosVal > 1.0 then CosVal := 1.0
+            else if CosVal < -1.0 then CosVal := -1.0;
+            SecondAngle := OSWGeometry.RadToDeg(OSWGeometry.ArcCos(CosVal));
+            SecondTag := AngleTags.GetTagByAngle(SecondAngle);
+          end;
+          Cell := Cells[2 * Y, 2 * X + 1];
+          if (Cell.Priority = 0) or AngleTags.TagExists(Cell.Priority) then
+            Cell.Priority := SecondTag;
+
+          if FirstAngle >= SecondAngle then MaxTag := FirstTag
+          else MaxTag := SecondTag;
+          Cell := Cells[2 * Y, 2 * X];
+          if (Cell.Priority = 0) or AngleTags.TagExists(Cell.Priority) then
+            Cell.Priority := MaxTag;
+          Cell := Cells[2 * Y + 1, 2 * X + 1];
+          if (Cell.Priority = 0) or AngleTags.TagExists(Cell.Priority) then
+            Cell.Priority := MaxTag;
+        end;
+
+        RowSwap := RowCur;
+        RowCur := RowNext;
+        RowNext := RowSwap;
       end;
-    for Y := 0 to GameMap.GetTerrain.TerrainData.Height - 1 do
-      for X := 0 to GameMap.GetTerrain.TerrainData.Width - 1 do
-      begin
-        TileName := GameMap.GetResource.FTileBlockLibrary.GetTileBlock(
-          GameMap.GetTerrain.TerrainData.GetTileInf(X, Y).Corners[0, 0]).FTileBlockName;
-        if Cells[2 * Y, 2 * X].Priority = 0 then
-          Cells[2 * Y, 2 * X].Priority := GameMap.GetResource.FTileCollisionTagCollection.GetTagByTileBlock(TileName);
-        TileName := GameMap.GetResource.FTileBlockLibrary.GetTileBlock(
-          GameMap.GetTerrain.TerrainData.GetTileInf(X, Y).Corners[0, 1]).FTileBlockName;
-        if Cells[2 * Y + 1, 2 * X].Priority = 0 then
-          Cells[2 * Y + 1, 2 * X].Priority := GameMap.GetResource.FTileCollisionTagCollection.GetTagByTileBlock(TileName);
-        TileName := GameMap.GetResource.FTileBlockLibrary.GetTileBlock(
-          GameMap.GetTerrain.TerrainData.GetTileInf(X, Y).Corners[1, 0]).FTileBlockName;
-        if Cells[2 * Y, 2 * X + 1].Priority = 0 then
-          Cells[2 * Y, 2 * X + 1].Priority := GameMap.GetResource.FTileCollisionTagCollection.GetTagByTileBlock(TileName);
-        TileName := GameMap.GetResource.FTileBlockLibrary.GetTileBlock(
-          GameMap.GetTerrain.TerrainData.GetTileInf(X, Y).Corners[1, 1]).FTileBlockName;
-        if Cells[2 * Y + 1, 2 * X + 1].Priority = 0 then
-          Cells[2 * Y + 1, 2 * X + 1].Priority := GameMap.GetResource.FTileCollisionTagCollection.GetTagByTileBlock(TileName);
-      end;
+
+      FillChar(TileTagCache, SizeOf(TileTagCache), 0);
+      FillChar(TileTagValid, SizeOf(TileTagValid), 0);
+      for Y := 0 to TerrainH - 1 do
+        for X := 0 to TerrainW - 1 do
+        begin
+          TileInf := GameMap.GetTerrain.TerrainData.GetTileInf(X, Y);
+          Cell := Cells[2 * Y, 2 * X];
+          if Cell.Priority = 0 then
+          begin
+            CornerIdx := TileInf.Corners[0, 0];
+            if not TileTagValid[CornerIdx] then
+            begin
+              TileTagCache[CornerIdx] := TileTags.GetTagByTileBlock(TileBlocks.GetTileBlock(CornerIdx).FTileBlockName);
+              TileTagValid[CornerIdx] := True;
+            end;
+            Cell.Priority := TileTagCache[CornerIdx];
+          end;
+          Cell := Cells[2 * Y + 1, 2 * X];
+          if Cell.Priority = 0 then
+          begin
+            CornerIdx := TileInf.Corners[0, 1];
+            if not TileTagValid[CornerIdx] then
+            begin
+              TileTagCache[CornerIdx] := TileTags.GetTagByTileBlock(TileBlocks.GetTileBlock(CornerIdx).FTileBlockName);
+              TileTagValid[CornerIdx] := True;
+            end;
+            Cell.Priority := TileTagCache[CornerIdx];
+          end;
+          Cell := Cells[2 * Y, 2 * X + 1];
+          if Cell.Priority = 0 then
+          begin
+            CornerIdx := TileInf.Corners[1, 0];
+            if not TileTagValid[CornerIdx] then
+            begin
+              TileTagCache[CornerIdx] := TileTags.GetTagByTileBlock(TileBlocks.GetTileBlock(CornerIdx).FTileBlockName);
+              TileTagValid[CornerIdx] := True;
+            end;
+            Cell.Priority := TileTagCache[CornerIdx];
+          end;
+          Cell := Cells[2 * Y + 1, 2 * X + 1];
+          if Cell.Priority = 0 then
+          begin
+            CornerIdx := TileInf.Corners[1, 1];
+            if not TileTagValid[CornerIdx] then
+            begin
+              TileTagCache[CornerIdx] := TileTags.GetTagByTileBlock(TileBlocks.GetTileBlock(CornerIdx).FTileBlockName);
+              TileTagValid[CornerIdx] := True;
+            end;
+            Cell.Priority := TileTagCache[CornerIdx];
+          end;
+        end;
+    end;
     SmoothCollisionData(Map);
     UpdatePathCellChanged;
     FPrioritiesDirty := True;
@@ -940,24 +1087,30 @@ end;
 { @routine $7D94A8 TXWorld_ResetPathCells }
 procedure TXWorld.ResetPathCells;
 var
-  Y, X, I, J, OriginY, OriginX, Columns: Integer;
+  Y, X, I, J, OriginY, OriginX, EndI, EndJ, MaxRow, MaxCol: Integer;
 begin
-  Columns := GetPathCellsWidth div BlockSize;
-  for Y := GetPathCellsHeight div BlockSize - 1 downto 0 do
-    for X := Columns - 1 downto 0 do
+  MaxRow := High(FPathGrid);
+  if MaxRow < 0 then Exit;
+  MaxCol := High(FPathGrid[0]);
+  for Y := High(FDirtyGrid) downto 0 do
+    for X := High(FDirtyGrid[Y]) downto 0 do
       if FDirtyGrid[Y, X].Dirty then
       begin
         OriginY := BlockSize * Y;
         OriginX := BlockSize * X;
-        for I := BlockSize - 1 downto 0 do
-          for J := BlockSize - 1 downto 0 do
+        EndI := BlockSize - 1;
+        if OriginY + EndI > MaxRow then EndI := MaxRow - OriginY;
+        EndJ := BlockSize - 1;
+        if OriginX + EndJ > MaxCol then EndJ := MaxCol - OriginX;
+        for I := EndI downto 0 do
+          for J := EndJ downto 0 do
             with FPathGrid[OriginY + I, OriginX + J] do
+            begin
               if Cost <> -2 then
-              begin
                 Cost := 32767;
-                Flags := 0;
-                Direction := rdNoDirection;
-              end;
+              Flags := 0;
+              Direction := rdNoDirection;
+            end;
         FDirtyGrid[Y, X].Dirty := False;
       end;
 end;
@@ -981,11 +1134,14 @@ end;
 procedure TXWorld.UpdatePathCells(MinX, MaxX, MinY, MaxY: Integer);
 var X, Y: Integer;
 begin
+  if MinY < 0 then MinY := 0;
+  if MaxY >= Height then MaxY := Height - 1;
+  if MinX < 0 then MinX := 0;
+  if MaxX >= Width then MaxX := Width - 1;
   for Y := MinY to MaxY do
     for X := MinX to MaxX do
-      if IsInRange(Y, 0, Width - 1) and IsInRange(X, 0, Height - 1) then
-        if Cells[Y, X].Priority > 1 then FPathGrid[Y, X].Cost := -2
-        else FPathGrid[Y, X].Cost := 32767;
+      if Cells[Y, X].Priority > 1 then FPathGrid[Y, X].Cost := -2
+      else FPathGrid[Y, X].Cost := 32767;
 end;
 { @end $7D95B4 }
 
@@ -994,13 +1150,14 @@ procedure TXWorld.RecalcCellQuadTreesByTag(Y, X, NewPriority: Integer);
 var I, SavedPriority, Delta, OldPriority: Integer;
   SavedComparison: TXCollisionTestPriorityOption;
 begin
-  if High(FPriorityLevels) > 0 then
+  if Length(FPriorityLevels) > 0 then
   begin
+    if (Y < 0) or (Y >= Height) or (X < 0) or (X >= Width) then Exit;
     OldPriority := Cells[Y, X].Priority;
     SavedPriority := FPriorityProbe.Priority;
     SavedComparison := FPriorityProbe.PriorityComparison;
     for I := 0 to High(FPriorityLevels) do
-      if (NewPriority - FPriorityLevels[I].Priority) * (OldPriority - FPriorityLevels[I].Priority) <= 0 then
+      if Int64(NewPriority - FPriorityLevels[I].Priority) * Int64(OldPriority - FPriorityLevels[I].Priority) <= 0 then
         with FPriorityProbe do
         begin
           Priority := FPriorityLevels[I].Priority;
@@ -1019,44 +1176,59 @@ end;
 
 { @routine $7D97C8 TXWorld_RecalcCellQuadTreesByColInterface }
 procedure TXWorld.RecalcCellQuadTreesByColInterface(Y, X: Integer; Occupant: TXCollisionInterface; Adding: Boolean);
-var I, SavedPriority, Delta: Integer;
-  SavedComparison: TXCollisionTestPriorityOption;
+var
+  I, SavedPriority, LevelPriority, OccPriority: Integer;
+  SavedComparison, Cmp: TXCollisionTestPriorityOption;
+  OccupantBlocks: Boolean;
 begin
-  if High(FPriorityLevels) > 0 then
+  if (Length(FPriorityLevels) = 0) or (Occupant = nil) then Exit;
+  if (Y < 0) or (Y >= Height) or (X < 0) or (X >= Width) then Exit;
+  if Cells[Y, X].Priority = 1 then Exit;
+
+  OccPriority := Occupant.Priority;
+  SavedPriority := FPriorityProbe.Priority;
+  SavedComparison := FPriorityProbe.PriorityComparison;
+  for I := 0 to High(FPriorityLevels) do
   begin
-    SavedPriority := FPriorityProbe.Priority;
-    SavedComparison := FPriorityProbe.PriorityComparison;
-    for I := 0 to High(FPriorityLevels) do
-      with FPriorityProbe do
+    LevelPriority := FPriorityLevels[I].Priority;
+    Cmp := FPriorityLevels[I].Comparison;
+    case Cmp of
+      ctpoLess: OccupantBlocks := OccPriority <= LevelPriority;
+      ctpoLequal: OccupantBlocks := OccPriority < LevelPriority;
+      ctpoEqual: OccupantBlocks := OccPriority <> LevelPriority;
+      ctpoGequal: OccupantBlocks := OccPriority > LevelPriority;
+      ctpoGreater: OccupantBlocks := OccPriority >= LevelPriority;
+      ctpoNotEqual: OccupantBlocks := OccPriority = LevelPriority;
+    else
+      OccupantBlocks := False;
+    end;
+    if OccupantBlocks then
+    begin
+      FPriorityProbe.Priority := LevelPriority;
+      FPriorityProbe.PriorityComparison := Cmp;
+      // Only changes cell blocked state if cell was passable without Occupant
+      if FPriorityProbe.TestPriorityWithWorld(X, Y) then
       begin
-        Priority := FPriorityLevels[I].Priority;
-        PriorityComparison := FPriorityLevels[I].Comparison;
-        if not TestPriorityWithWorld(X, Y) then
-        begin
-          if Adding then Delta := -1 else Delta := 1;
-        end else Delta := 0;
-        Cells[Y, X].Add(Occupant);
-        if not TestPriorityWithWorld(X, Y) then
-          if Adding then Delta := Delta + 1 else Delta := Delta - 1;
-        Cells[Y, X].Delete(Cells[Y, X].Count - 1);
-        if Delta <> 0 then UpdateCellCollisionCounters(I, X, Y, Delta);
+        if Adding then UpdateCellCollisionCounters(I, X, Y, 1)
+        else UpdateCellCollisionCounters(I, X, Y, -1);
       end;
-    FPriorityProbe.Priority := SavedPriority;
-    FPriorityProbe.PriorityComparison := SavedComparison;
+    end;
   end;
+  FPriorityProbe.Priority := SavedPriority;
+  FPriorityProbe.PriorityComparison := SavedComparison;
 end;
 { @end $7D97C8 }
 
 { @routine $7D98E4 TXWorld_UpdateCellCollisionCounters }
 procedure TXWorld.UpdateCellCollisionCounters(Level, X, Y, Delta: Integer);
-var I, Scale, BlockX, BlockY: Integer;
+var I, BlockX, BlockY: Integer;
 begin
-  Scale := 1;
+  BlockX := X;
+  BlockY := Y;
   for I := 0 to High(FPriorityLevels[Level].Blocks) do
   begin
-    Scale := Scale * 2;
-    BlockX := X div Scale;
-    BlockY := Y div Scale;
+    BlockX := BlockX shr 1;
+    BlockY := BlockY shr 1;
     FPriorityLevels[Level].Blocks[I, BlockY, BlockX] := FPriorityLevels[Level].Blocks[I, BlockY, BlockX] + Delta;
   end;
 end;
@@ -1064,24 +1236,44 @@ end;
 
 { @routine $7D9960 TXWorld_RecalcQuadTree }
 procedure TXWorld.RecalcQuadTree(Level: Integer);
-var I, X, Y, SavedPriority: Integer;
+var
+  D, X, Y, PrevY, PrevX, DstY, SavedPriority, Val: Integer;
   SavedComparison: TXCollisionTestPriorityOption;
 begin
   if (Level >= 0) and (Level <= High(FPriorityLevels)) then
     with FPriorityLevels[Level] do
     begin
-      for X := 0 to High(Blocks) do
-        for Y := 0 to High(Blocks[X]) do
-          for I := 0 to High(Blocks[X, Y]) do Blocks[X,Y,I] := 0;
-      SavedPriority := FPriorityProbe.Priority;
-      SavedComparison := FPriorityProbe.PriorityComparison;
-      FPriorityProbe.Priority := Priority;
-      FPriorityProbe.PriorityComparison := Comparison;
-      for X := 0 to Width - 1 do
+      for D := 0 to High(Blocks) do
+        for Y := 0 to High(Blocks[D]) do
+          if Length(Blocks[D, Y]) > 0 then
+            FillChar(Blocks[D, Y, 0], Length(Blocks[D, Y]) * SizeOf(Integer), 0);
+      if Length(Blocks) > 0 then
+      begin
+        SavedPriority := FPriorityProbe.Priority;
+        SavedComparison := FPriorityProbe.PriorityComparison;
+        FPriorityProbe.Priority := Priority;
+        FPriorityProbe.PriorityComparison := Comparison;
         for Y := 0 to Height - 1 do
-          if not FPriorityProbe.TestPriorityWithWorld(X, Y) then UpdateCellCollisionCounters(Level, X, Y, 1);
-      FPriorityProbe.Priority := SavedPriority;
-      FPriorityProbe.PriorityComparison := SavedComparison;
+        begin
+          DstY := Y shr 1;
+          for X := 0 to Width - 1 do
+            if not FPriorityProbe.TestPriorityWithWorld(X, Y) then
+              Inc(Blocks[0, DstY, X shr 1]);
+        end;
+        FPriorityProbe.Priority := SavedPriority;
+        FPriorityProbe.PriorityComparison := SavedComparison;
+        for D := 1 to High(Blocks) do
+          for PrevY := 0 to High(Blocks[D - 1]) do
+          begin
+            DstY := PrevY shr 1;
+            for PrevX := 0 to High(Blocks[D - 1, PrevY]) do
+            begin
+              Val := Blocks[D - 1, PrevY, PrevX];
+              if Val <> 0 then
+                Inc(Blocks[D, DstY, PrevX shr 1], Val);
+            end;
+          end;
+      end;
     end;
   FPrioritiesDirty := False;
 end;
@@ -1092,6 +1284,11 @@ procedure TXWorld.SetQuadTreeSize(Level, Rows, Columns: Integer);
 var
   Depth, Row, DepthCount, BlockWidth, BlockCount: Integer;
 begin
+  if (Rows <= 0) or (Columns <= 0) then
+  begin
+    SetLength(FPriorityLevels[Level].Blocks, 0);
+    Exit;
+  end;
   DepthCount := Math.Ceil(OSWGeometry.Log2(MaxInteger(Rows, Columns)));
   SetLength(FPriorityLevels[Level].Blocks, DepthCount);
   for Depth := 0 to DepthCount - 1 do

@@ -315,6 +315,22 @@ implementation
 
 uses XProject, XGlobalMap, XMath, OSWApplicationFileIO;
 
+function SafeArcSinRatio(Numerator, Denominator: Single): Single;
+var
+  Ratio: Single;
+begin
+  if Abs(Denominator) <= XMath.Epsilon then
+  begin
+    if Numerator >= 0 then Result := Pi * 0.5
+    else Result := -Pi * 0.5;
+    Exit;
+  end;
+  Ratio := Numerator / Denominator;
+  if Ratio >= 1.0 then Result := Pi * 0.5
+  else if Ratio <= -1.0 then Result := -Pi * 0.5
+  else Result := ArcSin(Ratio);
+end;
+
 { @routine $8062B0 TXDecalInfo_Create }
 constructor TXDecalInfo.Create;
 begin
@@ -530,7 +546,7 @@ begin
       end;
     end;
   end;
-  if Result.Decal = nil then
+  if (Result = nil) or (Result.Decal = nil) then
   begin
     Result := nil;
     for I := 0 to Count - 1 do
@@ -690,12 +706,15 @@ procedure TXDecalSetList.LoadFromFile(const FileName: AnsiString);
 var Stream: TStream;
 begin
   if FileStreamExists(FileName) then
+  begin
+    Stream := nil;
     try
       Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
     end;
+  end;
 end;
 { @end $806DC0 }
 
@@ -718,11 +737,12 @@ begin
   end;
   Clean;
   Node := Node.GetChild('DecalSetList');
-  for I := 0 to Node.GetCount - 1 do
-  begin
-    Item := AddDecalSet;
-    Item.LoadFromStruct(Node.GetChildByIndex(I));
-  end;
+  if Node <> nil then
+    for I := 0 to Node.GetCount - 1 do
+    begin
+      Item := AddDecalSet;
+      Item.LoadFromStruct(Node.GetChildByIndex(I));
+    end;
   Parser.Free;
   AfterLoad;
 end;
@@ -921,7 +941,7 @@ begin
       end;
     end;
   end;
-  if Result.Decal = nil then
+  if (Result = nil) or (Result.Decal = nil) then
   begin
     Result := nil;
     for I := 0 to Count - 1 do
@@ -1294,12 +1314,15 @@ procedure TXRiverDecalSetList.LoadFromFile(const FileName: AnsiString);
 var Stream: TStream;
 begin
   if FileStreamExists(FileName) then
+  begin
+    Stream := nil;
     try
       Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
     end;
+  end;
 end;
 { @end $807980 }
 
@@ -1322,11 +1345,12 @@ begin
   end;
   Clean;
   Node := Node.GetChild('RiverDecalSetList');
-  for I := 0 to Node.GetCount - 1 do
-  begin
-    Item := AddRiverDecalSet;
-    Item.LoadFromStruct(Node.GetChildByIndex(I));
-  end;
+  if Node <> nil then
+    for I := 0 to Node.GetCount - 1 do
+    begin
+      Item := AddRiverDecalSet;
+      Item.LoadFromStruct(Node.GetChildByIndex(I));
+    end;
   Parser.Free;
   AfterLoad;
 end;
@@ -1593,12 +1617,15 @@ procedure TXRiverDecalManager.LoadFromFile(const FileName: AnsiString);
 var Stream: TStream;
 begin
   if FileStreamExists(FileName) then
+  begin
+    Stream := nil;
     try
       Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
     end;
+  end;
 end;
 
 procedure TXRiverDecalManager.LoadFromStream(Stream: TStream);
@@ -1713,6 +1740,7 @@ var
   Pick, Weight: Single;
   Decals: TXDecalInfoList;
 begin
+  Result := nil;
   Decals := DecalSet.DecalInfos;
   Weight := 0;
   for I := 0 to Decals.Count - 1 do
@@ -1732,7 +1760,7 @@ begin
       end;
     end;
   end;
-  if Result.Decal = nil then
+  if (Result = nil) or (Result.Decal = nil) then
   begin
     Result := nil;
     for I := 0 to Decals.Count - 1 do
@@ -1751,6 +1779,7 @@ var
   Pick, Weight: Single;
   Decals: TXDecalInfoList;
 begin
+  Result := nil;
   Decals := DecalSet.DecalInfos;
   Weight := 0;
   for I := 0 to Decals.Count - 1 do
@@ -1770,7 +1799,7 @@ begin
       end;
     end;
   end;
-  if Result.Decal = nil then
+  if (Result = nil) or (Result.Decal = nil) then
   begin
     Result := nil;
     for I := 0 to Decals.Count - 1 do
@@ -1787,6 +1816,7 @@ var
   I: Integer;
   Pick, Weight: Single;
 begin
+  Result := nil;
   if Decals.Count > 0 then
   begin
     Weight := 0;
@@ -1807,7 +1837,7 @@ begin
         end;
       end;
     end;
-    if Result.Decal = nil then
+    if (Result = nil) or (Result.Decal = nil) then
     begin
       Result := nil;
       for I := 0 to Decals.Count - 1 do
@@ -1817,8 +1847,7 @@ begin
           Break;
         end;
     end;
-  end
-  else Result := nil;
+  end;
 end;
 
 { @routine $808370 TXDecalSetManager_BuildBreakLinePoints }
@@ -1936,8 +1965,8 @@ begin
         Edge[0], Edge[2], Edge[0] + Heading[2], Edge[2] - Heading[0], X, Z) then
       begin
         CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-        TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-          (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale / CurveRadius) * 2);
+        TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+          (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale, CurveRadius) * 2);
         if TurnLimit <= Settings.TurnStep then TurnLimit := Settings.TurnStep;
       end
       else TurnLimit := Settings.TurnStep;
@@ -1955,7 +1984,7 @@ begin
         PreviousHeading := Heading;
         if PlaceCap then CurrentInfo := Settings.EndDecalInfo else CurrentInfo := GetRandomDecalInfo(Settings);
         ReverseCurrent := False;
-        if CurrentInfo.Decal <> nil then
+        if (CurrentInfo <> nil) and (CurrentInfo.Decal <> nil) then
         begin
           if not FReverse then
           begin
@@ -1977,10 +2006,10 @@ begin
             Angle := GetAngleBetweenVectors(Heading, TargetHeading) + Deflection;
             MinimumAngle := -CurrentInfo.MaxRandomAngle;
             MaximumAngle := CurrentInfo.MaxRandomAngle;
-            MinimumTargetAngle := Angle - OSWGeometry.RadToDeg(ArcSin(
-              Settings.CriticalDist / VectorDistance2D(Target, Heading)));
-            MaximumTargetAngle := Angle + OSWGeometry.RadToDeg(ArcSin(
-              Settings.CriticalDist / VectorDistance2D(Target, Heading)));
+            MinimumTargetAngle := Angle - OSWGeometry.RadToDeg(SafeArcSinRatio(
+              Settings.CriticalDist, VectorDistance2D(Target, Heading)));
+            MaximumTargetAngle := Angle + OSWGeometry.RadToDeg(SafeArcSinRatio(
+              Settings.CriticalDist, VectorDistance2D(Target, Heading)));
             TargetAngle := Angle;
             if IsInRange(TargetAngle, MinimumAngle, MaximumAngle) then
               Deflection := Deflection - CurrentInfo.MaxRandomAngle + 2 * Random * CurrentInfo.MaxRandomAngle
@@ -1998,6 +2027,7 @@ begin
           end
           else
           begin
+            TargetHeading := VectorSubtract(Target, Previous);
             if CurrentInfo.Switch then
             begin
               if VectorCrossProduct(Heading, TargetHeading)[1] > 0 then
@@ -2016,8 +2046,8 @@ begin
               Edge[0], Edge[2], Edge[0] + Heading[2], Edge[2] - Heading[0], X, Z) then
             begin
               CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-              TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-                (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale / CurveRadius) * 2);
+              TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+                (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale, CurveRadius) * 2);
               if TurnLimit <= Settings.TurnStep then TurnLimit := Settings.TurnStep;
             end
             else TurnLimit := Settings.TurnStep;
@@ -2113,9 +2143,15 @@ var
     Index: Integer;
     Pick, Accumulated, Total: Single;
   begin
+    Result := 0;
     Total := 0;
     for Index := 0 to RiverSubset.Bridges.Count - 1 do
       Total := Total + RiverSubset.Bridges.GetBridgePatternFreq(Index).Frequency;
+    if Total <= 0 then
+    begin
+      if RiverSubset.Bridges.Count > 0 then Result := Random(RiverSubset.Bridges.Count);
+      Exit;
+    end;
     Pick := Random;
     Accumulated := 0;
     for Index := 0 to RiverSubset.Bridges.Count - 1 do
@@ -2230,8 +2266,8 @@ begin
         LineEnd[0], LineEnd[2], LineEnd[0] + Heading[2], LineEnd[2] - Heading[0], X, Z) then
       begin
         CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-        TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-          (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale / CurveRadius) * 2);
+        TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+          (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale, CurveRadius) * 2);
         if TurnLimit <= Settings.TurnStep then TurnLimit := Settings.TurnStep;
       end
       else TurnLimit := Settings.TurnStep;
@@ -2251,11 +2287,11 @@ begin
         else
         begin
           CurveRadius := MinFloat(VectorDistance2D(Points[0], Previous), VectorDistance2D(Target, Previous));
-          if CurveRadius >= StraightRoadDistance then CurrentInfo := GetRandomDecalInfo(Settings)
+          if (CurveRadius >= StraightRoadDistance) or (CurveRadius <= XMath.Epsilon) then CurrentInfo := GetRandomDecalInfo(Settings)
           else CurrentInfo := GetRandomDecalInfo(Settings, StraightRoadDistance / CurveRadius);
         end;
         ReverseCurrent := False;
-        if CurrentInfo.Decal <> nil then
+        if (CurrentInfo <> nil) and (CurrentInfo.Decal <> nil) then
         begin
           if not FReverse then
           begin
@@ -2277,10 +2313,10 @@ begin
             Angle := GetAngleBetweenVectors(Heading, TargetHeading) + Deflection;
             MinimumAngle := -CurrentInfo.MaxRandomAngle;
             MaximumAngle := CurrentInfo.MaxRandomAngle;
-            MinimumTargetAngle := Angle - OSWGeometry.RadToDeg(ArcSin(
-              Settings.CriticalDist / VectorDistance2D(Target, Heading)));
-            MaximumTargetAngle := Angle + OSWGeometry.RadToDeg(ArcSin(
-              Settings.CriticalDist / VectorDistance2D(Target, Heading)));
+            MinimumTargetAngle := Angle - OSWGeometry.RadToDeg(SafeArcSinRatio(
+              Settings.CriticalDist, VectorDistance2D(Target, Heading)));
+            MaximumTargetAngle := Angle + OSWGeometry.RadToDeg(SafeArcSinRatio(
+              Settings.CriticalDist, VectorDistance2D(Target, Heading)));
             TargetAngle := Angle;
             if IsInRange(TargetAngle, MinimumAngle, MaximumAngle) then
               Deflection := Deflection - CurrentInfo.MaxRandomAngle + 2 * Random * CurrentInfo.MaxRandomAngle
@@ -2298,6 +2334,7 @@ begin
           end
           else
           begin
+            TargetHeading := VectorSubtract(Target, Previous);
             if (I = Points.Count - 2) and PlaceCap then ReverseCurrent := True
             else if CurrentInfo.Switch then
             begin
@@ -2316,8 +2353,8 @@ begin
               LineEnd[0], LineEnd[2], LineEnd[0] + Heading[2], LineEnd[2] - Heading[0], X, Z) then
             begin
               CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-              TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-                (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale / CurveRadius) * 2);
+              TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+                (FPreviousDecalInfo.Decal.Height / 2 - FPreviousDecalInfo.StartTurnDepth) * Settings.Scale, CurveRadius) * 2);
               if TurnLimit <= Settings.TurnStep then TurnLimit := Settings.TurnStep;
             end
             else TurnLimit := Settings.TurnStep;
@@ -2692,8 +2729,8 @@ begin
            Edge[0], Edge[2], Edge[0] + Heading[2], Edge[2] - Heading[0], X, Z) then
         begin
           CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-          TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-            (PrevDecalInfo.Decal.Height / 2 - PrevDecalInfo.StartTurnDepth) * Decal.ScaleFactor[0] / CurveRadius) * 2);
+          TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+            (PrevDecalInfo.Decal.Height / 2 - PrevDecalInfo.StartTurnDepth) * Decal.ScaleFactor[0], CurveRadius) * 2);
           if TurnLimit <= Subset.TurnStep then TurnLimit := Subset.TurnStep;
         end
         else TurnLimit := Subset.TurnStep;
@@ -2761,6 +2798,7 @@ begin
             end
             else
             begin
+              TargetHeading := VectorSubtract(Target, Previous);
               if (I = Points.Count - 2) and PlaceCap then
               begin
                 if LastIsStart then ReverseCurrent := True
@@ -2781,8 +2819,8 @@ begin
                  Edge[0], Edge[2], Edge[0] + Heading[2], Edge[2] - Heading[0], X, Z) then
               begin
                 CurveRadius := Sqrt(Sqr(Previous[0] - X) + Sqr(Previous[2] - Z));
-                TurnLimit := OSWGeometry.RadToDeg(ArcSin(
-                  (PrevDecalInfo.Decal.Height / 2 - PrevDecalInfo.StartTurnDepth) * Decal.ScaleFactor[0] / CurveRadius) * 2);
+                TurnLimit := OSWGeometry.RadToDeg(SafeArcSinRatio(
+                  (PrevDecalInfo.Decal.Height / 2 - PrevDecalInfo.StartTurnDepth) * Decal.ScaleFactor[0], CurveRadius) * 2);
                 if TurnLimit <= Subset.TurnStep then TurnLimit := Subset.TurnStep;
               end
               else TurnLimit := Subset.TurnStep;
@@ -2931,7 +2969,7 @@ begin
         if Transition = nil then RiverDecalInfoList.Add(CurrentInfo)
         else
         begin
-          ReverseCurrent := Settings.Transitions.GetTransitionDecalInfo(J).StartRiverColor = EndColor;
+          ReverseCurrent := Transition.StartRiverColor = EndColor;
           TargetHeading := VectorSubtract(Target, Previous);
           Position := VectorAdd(Previous, VectorScale(Heading,
             (PrevDecalInfo.Decal.Height / 2 - PrevDecalInfo.GetSwitchedEndDepth(ReversePrevious)) * Decal.ScaleFactor[0]));

@@ -673,7 +673,7 @@ const
   {$IFDEF MSWINDOWS}
     {$PACKRECORDS C}
   {$ENDIF MSWINDOWS}
-{$ENDIF MSWINDOWS}
+{$ENDIF FPC}
 
 { vorbis/vorbisfile.h }
 
@@ -874,7 +874,7 @@ var
   ov_raw_total: function(var vf: OggVorbis_File; i: int): ogg_int64_t; cdecl;
   ov_pcm_total: function(var vf: OggVorbis_File; i: int): ogg_int64_t; cdecl;
   ov_time_total: function(var vf: OggVorbis_File; i: int): double; cdecl;
-  ov_raw_seek: function(var vf: OggVorbis_File; pos: long): int; cdecl;
+  ov_raw_seek: function(var vf: OggVorbis_File; pos: {$IFDEF CPUX86_64}ogg_int64_t{$ELSE}long{$ENDIF}): int; cdecl;
   ov_pcm_seek: function(var vf: OggVorbis_File; pos: ogg_int64_t): int; cdecl;
   ov_pcm_seek_page: function(var vf: OggVorbis_File; pos: ogg_int64_t): int; cdecl;
   ov_time_seek: function(var vf: OggVorbis_File; pos: double): int; cdecl;
@@ -1240,9 +1240,15 @@ function ops_seek_func (const datasource; offset: ogg_int64_t; whence: int): int
 begin
   try
     case whence of
+      {$IFDEF CPUX86_64}
+      SEEK_CUR: TStream(datasource).Seek(offset, soCurrent);
+      SEEK_END: TStream(datasource).Seek(offset, soEnd);
+      SEEK_SET: TStream(datasource).Seek(offset, soBeginning);
+      {$ELSE}
       SEEK_CUR: TStream(datasource).Seek(offset, soFromCurrent);
       SEEK_END: TStream(datasource).Seek(offset, soFromEnd);
       SEEK_SET: TStream(datasource).Seek(offset, soFromBeginning);
+      {$ENDIF}
     end;
     result := 0;
   except

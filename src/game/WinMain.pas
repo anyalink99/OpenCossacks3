@@ -174,16 +174,35 @@ var
   Raw: AnsiString;
 begin
   Result := Default;
-  if not SysUtils.FileExists('cossacks.ini') then
-    Exit;
-  Ini := TMemIniFile.Create('cossacks.ini');
-  try
-    Raw := Ini.ReadString(Section, Key, '');
-    if Raw <> '' then
-      Result := ParseIniBool(Raw, Default);
-  finally
-    Ini.Free;
+  if SysUtils.FileExists('cossacks.ini') then
+  begin
+    Ini := TMemIniFile.Create('cossacks.ini');
+    try
+      Raw := Ini.ReadString(Section, Key, '');
+      if Raw <> '' then
+      begin
+        Result := ParseIniBool(Raw, Default);
+        Exit;
+      end;
+    finally
+      Ini.Free;
+    end;
   end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if SysUtils.FileExists('cossacks64.ini') then
+  begin
+    Ini := TMemIniFile.Create('cossacks64.ini');
+    try
+      Raw := Ini.ReadString(Section, Key, '');
+      if Raw <> '' then
+        Result := ParseIniBool(Raw, Default);
+    finally
+      Ini.Free;
+    end;
+  end;
+{$ENDIF}
+{$ENDIF}
 end;
 
 {$IFDEF LINUX}
@@ -248,6 +267,11 @@ end;
 procedure TMainForm.InitEngine(DisplayMode: TXDisplayMode);
 var
   Mode: TXViewerMode;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  WideTitle: WideString;
+{$ENDIF}
+{$ENDIF}
 begin
   if DisplayMode = dmWindow then
   begin
@@ -308,6 +332,31 @@ begin
       SetWindowTextW({$IFDEF FPC}Handle{$ELSE}Application.Handle{$ENDIF}, PWideChar(Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE')));
 {$ENDIF}
   end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  WideTitle := Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE');
+  if WideTitle <> '' then
+  begin
+    Caption := UTF8Encode(WideTitle);
+    Application.Title := Caption;
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideTitle));
+  end
+  else if (Application.Title <> '') and (Application.Title <> Application.ExeName) then
+  begin
+    Caption := Application.Title;
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideString(Application.Title)));
+  end
+  else
+  begin
+    Caption := 'Cossacks 3';
+    Application.Title := 'Cossacks 3';
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideString('Cossacks 3')));
+  end;
+{$ENDIF}
+{$ENDIF}
 {$IFNDEF LINUX}
   if VideoPlayList <> nil then
   begin
@@ -472,6 +521,12 @@ var
   MessageID, MessageKey, CaptionID, CaptionKey: AnsiString;
   YesID, YesKey, NoID, NoKey, OKID, OKKey, CancelID, CancelKey: AnsiString;
   VersionLoaded, ShowConfig, SelectProfile, FastBoot: Boolean;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  NeedConfigModal: Boolean;
+  CheckMode: Byte;
+{$ENDIF}
+{$ENDIF}
   Parser: TOSWParserEx;
   ConfigResult: Integer;
   Mode: Byte;
@@ -487,6 +542,7 @@ begin
   FBorderlessFullscreen := False;
   FStartedRunMode := False;
   OnShow := FormShow;
+  Caption := 'Cossacks 3';
 {$ENDIF}
 {$ENDIF}
   Project := nil;
@@ -558,9 +614,52 @@ begin
     ShowMessage('Your video card does not support hardware acceleration. Try to update your video card drivers.');
 {$ENDIF}
   VersionLoaded := Hardware.CompareFromFile(HardwareInfoFile);
-  ShowConfig := GetAppParamCom('showconfig', 1) > 0;
+  ShowConfig := (GetAppParamCom('showconfig', 1) > 0)
+    {$IFDEF FPC}{$IFNDEF LINUX}or (GetAppParamCom('config', 1) > 0){$ENDIF}{$ENDIF};
   SelectProfile := (GetAppParamCom('res', 1) > 0) or
     (GetAppParamCom('eng', 1) > 0) or (GetAppParamCom('var', 1) > 0);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  NeedConfigModal := ShowConfig;
+  if not NeedConfigModal then
+  begin
+    Parser := TOSWParserEx.Create;
+    try
+      if not SaveToGameRoot and FileStreamExists(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile)) then
+        Parser.LoadFromFile(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile))
+      else
+        Parser.LoadFromFile(ResourcesFile);
+      if Parser.GetCount > 0 then
+        CheckMode := GetEnumByName(cTXDisplayMode, Parser.GetSection(0).ReadAsString('DisplayMode', ''), Ord(dmFullScreen))
+      else
+        CheckMode := Ord(dmFullScreen);
+      if (not FBorderlessFullscreen) and (TXDisplayMode(CheckMode) = dmUndef) then
+        NeedConfigModal := True;
+    finally
+      Parser.Free;
+    end;
+  end;
+  if NeedConfigModal or SelectProfile then
+  begin
+    CreateFormConfig;
+    if NeedConfigModal and not SelectProfile then
+      ConfigResult := FormConfig.ShowModal
+    else
+    begin
+      FormConfig.InitConfigPage;
+      FormConfig.SaveChanges;
+      ConfigResult := mrOk;
+    end;
+    ReleaseFormConfig;
+  end
+  else if not VersionLoaded then
+  begin
+    try
+      Hardware.SaveToFile(HardwareInfoFile);
+    except
+    end;
+  end;
+{$ELSE}
   if not VersionLoaded or ShowConfig or SelectProfile then
   begin
     CreateFormConfig;
@@ -572,6 +671,20 @@ begin
       ConfigResult := mrOk;
     end;
   end;
+{$ENDIF}
+{$ELSE}
+  if not VersionLoaded or ShowConfig or SelectProfile then
+  begin
+    CreateFormConfig;
+    if not SelectProfile then ConfigResult := FormConfig.ShowModal
+    else
+    begin
+      FormConfig.InitConfigPage;
+      FormConfig.SaveChanges;
+      ConfigResult := mrOk;
+    end;
+  end;
+{$ENDIF}
   Hardware.Destroy;
   if ConfigResult <> mrOk then
   begin

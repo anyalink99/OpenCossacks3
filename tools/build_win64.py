@@ -334,12 +334,18 @@ def build_command(
     lcl_dirs: list[Path],
     args: argparse.Namespace,
 ) -> list[str]:
+    opt_level = args.opt if args.opt is not None else ("1" if args.debug else "3")
+
     cmd: list[str] = [
         str(ppcx64),
         "-Px86_64",
         "-Twin64",
         "-Mdelphi",
-        f"-O{args.opt}",
+        f"-O{opt_level}",
+        f"-Cp{args.cpu}",
+        f"-Op{args.opt_cpu}",
+        "-CfSSE64",
+        "-Si",
         "-dLCL",
         "-dLCLwin32",
         "-vbq",
@@ -348,11 +354,29 @@ def build_command(
         f"-FU{unit_dir}",
     ]
 
+    if args.debug:
+        # Debug profile: keep DWARF/lineinfo intact (override fpc.cfg's default -Xs).
+        cmd.extend(["-g", "-gl", "-Xs-"])
+    else:
+        # Release profile (default): maximum safe runtime performance with zero
+        # debug/runtime-check overhead; keep broadly compatible baseline x86-64 SSE2.
+        cmd.extend([
+            "-Cr-",
+            "-Co-",
+            "-Ci-",
+            "-Ct-",
+            "-Sa-",
+            "-g-",
+            "-Xs",
+        ])
+        if not args.no_smartlink:
+            cmd.extend(["-CX", "-XX"])
+
+    if not args.no_map:
+        cmd.append("-Xm")
+
     if args.clean:
         cmd.append("-B")
-
-    if args.debug:
-        cmd.extend(["-g", "-gl"])
 
     if args.output:
         cmd.append(f"-o{args.output.resolve()}")
@@ -393,6 +417,8 @@ def print_summary(report: dict[str, Any], show_errors: int) -> None:
         f"[{tc['ppcx64']}]"
     )
     print(f"Target    : {report['target']}")
+    if res.get("profile"):
+        print(f"Profile   : {res['profile']}")
     print(
         f"Timing    : {res['wall_secs']:.2f}s | exit={res['exit_code']} | "
         f"units_touched={counts['units_touched']}"
@@ -404,6 +430,8 @@ def print_summary(report: dict[str, Any], show_errors: int) -> None:
 
     if res["exit_code"] == 0 and res.get("output_exe"):
         print(f"Output    : {res['output_exe']}")
+    if res["exit_code"] == 0 and res.get("output_map"):
+        print(f"Map       : {res['output_map']}")
 
     if diag["first_failing_unit"] or diag["first_failure"]:
         ff = diag["first_failure"]
@@ -469,13 +497,35 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--opt",
         choices=("0", "1", "2", "3"),
-        default="2",
-        help="FPC optimization level -O<N> (default: 2).",
+        default=None,
+        help="FPC optimization level -O<N> (default: 3 in release, 1 with --debug).",
+    )
+    parser.add_argument(
+        "--cpu",
+        choices=("ATHLON64", "COREI", "COREAVX", "COREAVX2"),
+        default="ATHLON64",
+        help="Target x86-64 ISA -Cp<CPU> (default: ATHLON64 for universal x86-64 SSE2 compatibility).",
+    )
+    parser.add_argument(
+        "--opt-cpu",
+        choices=("ATHLON64", "COREI", "COREAVX", "COREAVX2"),
+        default="COREAVX",
+        help="Target CPU scheduling model -Op<CPU> (default: COREAVX; does not require AVX ISA).",
     )
     parser.add_argument(
         "--debug",
         action="store_true",
-        help="Emit DWARF/lineinfo debug info (-g -gl).",
+        help="Build debug binary (-O1 -g -gl -Xs-, disables release check-stripping/smartlinking).",
+    )
+    parser.add_argument(
+        "--no-smartlink",
+        action="store_true",
+        help="Disable smartlinking (-CX -XX) in release builds.",
+    )
+    parser.add_argument(
+        "--no-map",
+        action="store_true",
+        help="Disable linker .map file generation (-Xm).",
     )
     parser.add_argument(
         "--clean",
@@ -598,6 +648,16 @@ def main(argv: list[str] | None = None) -> int:
         if expected_exe and expected_exe.is_file() and proc.returncode == 0
         else None
     )
+    expected_map = expected_exe.with_suffix(".map") if expected_exe else None
+    output_map_str = (
+        relpath_display(str(expected_map))
+        if expected_map and expected_map.is_file() and proc.returncode == 0
+        else None
+    )
+
+    eff_opt = args.opt if args.opt is not None else ("1" if args.debug else "3")
+    profile_mode = "debug" if args.debug else "release"
+    profile_desc = f"{profile_mode} (-O{eff_opt} -Cp{args.cpu} -Op{args.opt_cpu} -CfSSE64)"
 
     report = {
         "toolchain": {
@@ -615,7 +675,9 @@ def main(argv: list[str] | None = None) -> int:
         "result": {
             "exit_code": proc.returncode,
             "wall_secs": round(elapsed, 3),
+            "profile": profile_desc,
             "output_exe": output_exe_str,
+            "output_map": output_map_str,
         },
         "diagnostics": diag,
     }

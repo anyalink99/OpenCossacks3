@@ -626,10 +626,24 @@ end;
 
 { @routine $89DD90 TPersistentObjectList_Add }
 function TPersistentObjectList.Add(const Item: TObject): Integer;
+{$IFDEF FPC}
+var
+  Delta: Integer;
+{$ENDIF}
 begin
   Result := FCount;
   if Result = FCapacity then
+  begin
+    {$IFDEF FPC}
+    Delta := FCapacity shr 1;
+    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
+      SetCapacity(FCapacity + Delta)
+    else
+      SetCapacity(FCapacity + FGrowthDelta);
+    {$ELSE}
     SetCapacity(FCapacity + FGrowthDelta);
+    {$ENDIF}
+  end;
   FList^[Result] := Item;
   Inc(FCount);
 end;
@@ -651,8 +665,11 @@ begin
   if Assigned(List) then
   begin
     Result := FCount;
-    SetCount(List.FCount + Result);
-    System.Move(List.FList^[0], FList^[Result], List.FCount * SizeOf(Pointer));
+    if List.FCount > 0 then
+    begin
+      SetCount(List.FCount + Result);
+      System.Move(List.FList^[0], FList^[Result], List.FCount * SizeOf(Pointer));
+    end;
   end
   else
     Result := 0;
@@ -717,8 +734,23 @@ end;
 
 { @scaffold TPersistentObjectList_Expand }
 function TPersistentObjectList.Expand: TPersistentObjectList;
+{$IFDEF FPC}
+var
+  Delta: Integer;
+{$ENDIF}
 begin
-  if FCount = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if FCount = FCapacity then
+  begin
+    {$IFDEF FPC}
+    Delta := FCapacity shr 1;
+    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
+      SetCapacity(FCapacity + Delta)
+    else
+      SetCapacity(FCapacity + FGrowthDelta);
+    {$ELSE}
+    SetCapacity(FCapacity + FGrowthDelta);
+    {$ENDIF}
+  end;
   Result := Self;
 end;
 { @endscaffold TPersistentObjectList_Expand }
@@ -800,9 +832,23 @@ end;
 
 { @routine $89DF80 TPersistentObjectList_Insert }
 procedure TPersistentObjectList.Insert(Index: Integer; Item: TObject);
+{$IFDEF FPC}
+var
+  Delta: Integer;
+{$ENDIF}
 begin
   if FCount = FCapacity then
+  begin
+    {$IFDEF FPC}
+    Delta := FCapacity shr 1;
+    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
+      SetCapacity(FCapacity + Delta)
+    else
+      SetCapacity(FCapacity + FGrowthDelta);
+    {$ELSE}
     SetCapacity(FCapacity + FGrowthDelta);
+    {$ENDIF}
+  end;
   if Index < FCount then
     System.Move(FList^[Index], FList^[Index + 1], (FCount - Index) * SizeOf(Pointer));
   FList^[Index] := Item;
@@ -908,7 +954,7 @@ begin
   begin
     if Value < FCount then
       FCount := Value;
-    ReallocMem(FList, Value * SizeOf(Pointer));
+    ReallocMem(FList, {$IFDEF CPUX86_64}PtrUInt(Value) * SizeOf(Pointer){$ELSE}Value * SizeOf(Pointer){$ENDIF});
     FCapacity := Value;
   end;
 end;
@@ -1010,7 +1056,8 @@ begin
       Self.FGrowthDelta := FGrowthDelta;
       Self.SetCapacity(FCapacity);
       Self.SetCount(FCount);
-      System.Move(FList^, Self.FList^, Self.FCount * SizeOf(Pointer));
+      if Self.FCount > 0 then
+        System.Move(FList^, Self.FList^, Self.FCount * SizeOf(Pointer));
     end
   else
     inherited;

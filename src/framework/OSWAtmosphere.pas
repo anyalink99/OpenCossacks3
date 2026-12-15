@@ -157,7 +157,7 @@ function GetOrCreateAtmosphereFX(Effects: TOSWObjectEffects; const Name: AnsiStr
 implementation
 // @unit-finalization $8018C0
 
-uses XGameObject, XParticleFX, XProject, OSWOpenGL;
+uses XGameObject, XParticleFX, XProject, OSWOpenGL{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 const
   InverseSampleCounts: array[2..20] of Single = (1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 6,
@@ -884,9 +884,22 @@ end;
 
 { @routine $80050C TOSWBAtmosphereFX_SetIntProperty }
 procedure TOSWBAtmosphereFX.SetIntProperty(const Key: AnsiString; Value: Integer);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Obj: TObject;
+{$ENDIF}{$ENDIF}
 begin
-  if SameText(Key, 'Sun') and (TObject(Value) is TOSWBaseSceneObject) then
-    FAtmosphere.SetSun(TOSWBaseSceneObject(Value))
+  if SameText(Key, 'Sun') then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Obj := ScriptHandleToObj(Value, TOSWBaseSceneObject);
+    if Obj is TOSWBaseSceneObject then
+      FAtmosphere.SetSun(TOSWBaseSceneObject(Obj));
+    {$ELSE}
+    if TObject(Value) is TOSWBaseSceneObject then
+      FAtmosphere.SetSun(TOSWBaseSceneObject(Value));
+    {$ENDIF}{$ENDIF}
+  end
   else if SameText(Key, 'Slices') then
     FAtmosphere.SetSlices(Value);
 end;
@@ -956,7 +969,11 @@ end;
 function TOSWBAtmosphereFX.GetIntProperty(const Key: AnsiString): Integer;
 begin
   if SameText(Key, 'Sun') then
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    Result := ScriptObjToHandle(FAtmosphere.FSun)
+    {$ELSE}
     Result := Integer(FAtmosphere.FSun)
+    {$ENDIF}{$ENDIF}
   else if SameText(Key, 'Slices') then
     Result := FAtmosphere.FSlices
   else

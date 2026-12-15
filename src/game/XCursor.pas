@@ -16,7 +16,7 @@ type
     FHeight: Integer; // @offset $24
     FHotspotX: Integer; // @offset $28
     FHotspotY: Integer; // @offset $2C
-    FIconCursor: Cardinal; // @offset $30
+    FIconCursor: {$IFDEF CPUX86_64}THandle{$ELSE}Cardinal{$ENDIF}; // @offset $30
     procedure Assign(Source: TPersistent); override; // @addr $5A61DC @slot $08
     constructor Create(Collection: TCollection); override; // @addr $5A623C @slot $1C
     destructor Destroy; override; // @addr $5A62B8
@@ -78,7 +78,12 @@ type
 
 implementation
 
-uses OSWScene, SysUtils, {$IFDEF LINUX}LCLIntf, OSWFileStream{$ELSE}Windows{$ENDIF}, Graphics, Forms, OSWGraphicsFormats, OSWApplicationFileIO;
+uses OSWScene, SysUtils, {$IFDEF LINUX}LCLIntf, OSWFileStream{$ELSE}Windows{$IFDEF FPC}, IntfGraphics, FPImage{$ENDIF}{$ENDIF}, Graphics, Forms, OSWGraphicsFormats, OSWApplicationFileIO;
+
+{$IFNDEF FPC}
+type
+  PtrInt = Integer;
+{$ENDIF}
 
 { @routine $5A61DC TXCursorItem_Assign }
 procedure TXCursorItem.Assign(Source: TPersistent);
@@ -119,7 +124,14 @@ destructor TXCursorItem.Destroy;
 begin
   if FIconCursor <> 0 then
   begin
+    {$IFDEF FPC}
+    if (Screen <> nil) and (FCursorIndex > 0) and (Screen.Cursors[FCursorIndex] = FIconCursor) then
+      Screen.Cursors[FCursorIndex] := 0
+    else
+      {$IFDEF LINUX}DestroyIcon(FIconCursor){$ELSE}DestroyCursor(FIconCursor){$ENDIF};
+    {$ELSE}
     {$IFNDEF LINUX}DestroyCursor(FIconCursor);{$ENDIF}
+    {$ENDIF}
     FIconCursor := 0;
   end;
   inherited Destroy;
@@ -145,15 +157,34 @@ var
   Bitmap: TBitmap;
   UnreferencedCursorLocal: array[0..3] of Byte;
 {$IFNDEF LINUX}
+  {$IFDEF FPC}
+  IntfImg: TLazIntfImage;
+  Bmi: TBitmapInfo;
+  ColorBmp, MaskBmp: HBITMAP;
+  ColorBits: Pointer;
+  ColorRow: PByte;
+  MaskBuf: array of Byte;
+  MaskStride, W, H, X, Y: Integer;
+  PxColor: TFPColor;
+  R, G, B, A: Byte;
+  {$ELSE}
   Mask, Color: TBitmap;
   Row: PByteArray;
   X, Y: Integer;
   Red, Green, Blue, GetMaskValue: Byte;
+  {$ENDIF}
 {$ENDIF}
 begin
   if FIconCursor <> 0 then
   begin
+    {$IFDEF FPC}
+    if (Screen <> nil) and (FCursorIndex > 0) and (Screen.Cursors[FCursorIndex] = FIconCursor) then
+      Screen.Cursors[FCursorIndex] := 0
+    else
+      {$IFDEF LINUX}DestroyIcon(FIconCursor){$ELSE}DestroyCursor(FIconCursor){$ENDIF};
+    {$ELSE}
     {$IFDEF LINUX}DestroyIcon(FIconCursor);{$ELSE}DestroyCursor(FIconCursor);{$ENDIF}
+    {$ENDIF}
     FIconCursor := 0;
   end;
   if FileStreamExists(FIconFileName) and (FCursorIndex > 0) then
@@ -162,10 +193,22 @@ begin
       FIconCursor := LoadCursorFromFile({$IFDEF LINUX}OSWDirSeparators(FIconFileName){$ELSE}PChar(FIconFileName){$ENDIF})
     else
     begin
+      Bitmap := nil;
+      {$IFNDEF LINUX}
+        {$IFDEF FPC}
+        IntfImg := nil;
+        ColorBmp := 0;
+        MaskBmp := 0;
+        {$ELSE}
+        Mask := nil;
+        Color := nil;
+        {$ENDIF}
+      {$ENDIF}
       try
         Bitmap := TBitmap.Create;
 {$IFDEF LINUX}
         TOSWGraphicFormats.LoadGraphicsFromFileStream(OSWDirSeparators(FIconFileName), Bitmap, nil);
+        FillChar(Icon, SizeOf(Icon), 0);
         Icon.fIcon := False;
         Icon.xHotspot := FHotspotX;
         Icon.yHotspot := FHotspotY;
@@ -173,6 +216,73 @@ begin
         Icon.hbmColor := Bitmap.Handle;
         FIconCursor := CreateIconIndirect(@Icon);
 {$ELSE}
+  {$IFDEF FPC}
+        { On Lazarus LCL, setting TBitmap.PixelFormat after loading calls FreeImage and
+          wipes the loaded bitmap. Read pixels via TLazIntfImage and build a clean 32-bit
+          BGRA DIB + 1-bpp AND mask directly for Win32/Win64 CreateIconIndirect. }
+        TOSWGraphicFormats.LoadGraphicsFromFileStream(FIconFileName, Bitmap, nil);
+        W := Bitmap.Width;
+        H := Bitmap.Height;
+        if (W > 0) and (H > 0) then
+        begin
+          IntfImg := Bitmap.CreateIntfImage;
+          FillChar(Bmi, SizeOf(Bmi), 0);
+          Bmi.bmiHeader.biSize := SizeOf(TBitmapInfoHeader);
+          Bmi.bmiHeader.biWidth := W;
+          Bmi.bmiHeader.biHeight := -H;
+          Bmi.bmiHeader.biPlanes := 1;
+          Bmi.bmiHeader.biBitCount := 32;
+          Bmi.bmiHeader.biCompression := BI_RGB;
+          ColorBits := nil;
+          ColorBmp := CreateDIBSection(0, Bmi, DIB_RGB_COLORS, ColorBits, 0, 0);
+          if (ColorBmp <> 0) and (ColorBits <> nil) then
+          begin
+            MaskStride := ((W + 15) div 16) * 2;
+            SetLength(MaskBuf, MaskStride * H);
+            FillChar(MaskBuf[0], Length(MaskBuf), 0);
+            for Y := 0 to H - 1 do
+            begin
+              ColorRow := PByte(ColorBits) + PtrInt(Y) * PtrInt(W) * 4;
+              for X := 0 to W - 1 do
+              begin
+                PxColor := IntfImg.Colors[X, Y];
+                R := PxColor.Red shr 8;
+                G := PxColor.Green shr 8;
+                B := PxColor.Blue shr 8;
+                A := PxColor.Alpha shr 8;
+                if A = 0 then
+                begin
+                  ColorRow[0] := 0;
+                  ColorRow[1] := 0;
+                  ColorRow[2] := 0;
+                  ColorRow[3] := 0;
+                  MaskBuf[Y * MaskStride + (X shr 3)] :=
+                    MaskBuf[Y * MaskStride + (X shr 3)] or ($80 shr (X and 7));
+                end
+                else
+                begin
+                  ColorRow[0] := B;
+                  ColorRow[1] := G;
+                  ColorRow[2] := R;
+                  ColorRow[3] := A;
+                end;
+                Inc(ColorRow, 4);
+              end;
+            end;
+            MaskBmp := CreateBitmap(W, H, 1, 1, @MaskBuf[0]);
+            if MaskBmp <> 0 then
+            begin
+              FillChar(Icon, SizeOf(Icon), 0);
+              Icon.fIcon := False;
+              Icon.xHotspot := DWORD(FHotspotX);
+              Icon.yHotspot := DWORD(FHotspotY);
+              Icon.hbmMask := MaskBmp;
+              Icon.hbmColor := ColorBmp;
+              FIconCursor := CreateIconIndirect(Icon);
+            end;
+          end;
+        end;
+  {$ELSE}
         Mask := TBitmap.Create;
         Color := TBitmap.Create;
         TOSWGraphicFormats.LoadGraphicsFromFileStream(FIconFileName, Bitmap, nil);
@@ -196,24 +306,33 @@ begin
             Color.Canvas.Pixels[X, Y] := RGB(Red, Green, Blue);
           end;
         end;
+        FillChar(Icon, SizeOf(Icon), 0);
         Icon.fIcon := False;
         Icon.xHotspot := FHotspotX;
         Icon.yHotspot := FHotspotY;
         Icon.hbmMask := Mask.Handle;
         Icon.hbmColor := Color.Handle;
         FIconCursor := CreateIconIndirect(Icon);
+  {$ENDIF}
 {$ENDIF}
       finally
         Bitmap.Free;
 {$IFNDEF LINUX}
+  {$IFDEF FPC}
+        IntfImg.Free;
+        if MaskBmp <> 0 then DeleteObject(MaskBmp);
+        if ColorBmp <> 0 then DeleteObject(ColorBmp);
+  {$ELSE}
         Mask.Free;
         Color.Free;
+  {$ENDIF}
 {$ENDIF}
       end;
     end;
-    Screen.Cursors[FCursorIndex] := FIconCursor;
+    if (Screen <> nil) and (FIconCursor <> 0) then
+      Screen.Cursors[FCursorIndex] := FIconCursor;
   end;
-  if FileStreamExists(FTextureFileName) then
+  if (FImageMaterial <> nil) and FileStreamExists(FTextureFileName) then
   begin
     FImageMaterial.Material.GetTexture.SetDisabled(False);
     FImageMaterial.Material.GetTexture.Image.LoadFromFile(FTextureFileName);
@@ -256,7 +375,7 @@ function TXCursorsCollection.AddCursorItem: TXCursorItem;
 begin
   Result := TXCursorItem(Add);
   Result.Name := 'DefaultName' + IntToStr(Count - 1);
-  Result.FImageMaterial := FMaterialLibrary.AddTextureMaterial('mat_' + IntToStr(Integer(Result)), '', False);
+  Result.FImageMaterial := FMaterialLibrary.AddTextureMaterial('mat_' + IntToStr(PtrInt(Result)), '', False);
 end;
 { @end $5A672C }
 
@@ -340,6 +459,8 @@ var
   Stream: TStream;
 begin
   if FileStreamExists(FileName) then
+  begin
+    Stream := nil;
     try
       Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
@@ -347,6 +468,7 @@ begin
     finally
       Stream.Free;
     end;
+  end;
 end;
 { @end $5A6994 }
 

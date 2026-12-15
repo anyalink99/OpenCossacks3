@@ -582,7 +582,228 @@ type
 
 implementation
 
-uses XGameObject, OSWGeometryBB, XProject, XMath, XTerrainBorders, XWaterField, debug, SysUtils, OSWApplicationFileIO, XSeasonType, Forms{$IFNDEF LINUX}, JPEG{$ENDIF};
+uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XGameObject, OSWGeometryBB, XProject, XMath, XTerrainBorders, XWaterField, debug, SysUtils, OSWApplicationFileIO, XSeasonType, Forms{$IFNDEF LINUX}, JPEG{$ENDIF};
+
+{$IFDEF FPC}
+type
+  TGlobalFastBitmap = record
+    Bitmap: TBitmap;
+    IntfImg: TLazIntfImage;
+    Data: PByte;
+    Width: Integer;
+    Height: Integer;
+    BytesPerLine: PtrUInt;
+    BytesPerPixel: Integer;
+    ROff: Integer;
+    GOff: Integer;
+    BOff: Integer;
+    BottomUp: Boolean;
+    FastDirect: Boolean;
+    ForWrite: Boolean;
+  end;
+
+function IsFastDirectRawImage(const RI: TRawImage): Boolean; inline;
+begin
+  Result := (RI.Data <> nil) and
+            (RI.Description.BitsPerPixel in [24, 32]) and
+            (RI.Description.ByteOrder = riboLSBFirst) and
+            (RI.Description.RedPrec = 8) and
+            (RI.Description.GreenPrec = 8) and
+            (RI.Description.BluePrec = 8) and
+            ((RI.Description.RedShift and 7) = 0) and
+            ((RI.Description.GreenShift and 7) = 0) and
+            ((RI.Description.BlueShift and 7) = 0);
+end;
+
+procedure EnsureBitmapFastRaw24(Bitmap: TBitmap);
+var
+  RI, NewRI: TRawImage;
+  IntfImg: TLazIntfImage;
+  W, H, X, Y, C: Integer;
+  P: PByte;
+begin
+  if Bitmap = nil then Exit;
+  W := Bitmap.Width;
+  H := Bitmap.Height;
+  if (W <= 0) or (H <= 0) then Exit;
+  RI := Bitmap.RawImage;
+  if IsFastDirectRawImage(RI) then Exit;
+  IntfImg := Bitmap.CreateIntfImage;
+  try
+    NewRI.Init;
+    NewRI.Description.Init_BPP24_B8G8R8_BIO_TTB(W, H);
+    NewRI.CreateData(False);
+    for Y := 0 to H - 1 do
+    begin
+      P := NewRI.Data;
+      Inc(P, PtrUInt(Y) * PtrUInt(NewRI.Description.BytesPerLine));
+      for X := 0 to W - 1 do
+      begin
+        C := IntfImg.TColors[X, Y];
+        PByteArray(P)^[0] := Byte((C shr 16) and $FF);
+        PByteArray(P)^[1] := Byte((C shr 8) and $FF);
+        PByteArray(P)^[2] := Byte(C and $FF);
+        Inc(P, 3);
+      end;
+    end;
+    Bitmap.LoadFromRawImage(NewRI, True);
+  finally
+    IntfImg.Free;
+  end;
+end;
+
+procedure GlobalFastBitmapInit(var View: TGlobalFastBitmap; Bitmap: TBitmap; ForWrite: Boolean);
+var
+  RI: TRawImage;
+begin
+  FillChar(View, SizeOf(View), 0);
+  View.Bitmap := Bitmap;
+  View.ForWrite := ForWrite;
+  if Bitmap = nil then Exit;
+  View.Width := Bitmap.Width;
+  View.Height := Bitmap.Height;
+  if (View.Width <= 0) or (View.Height <= 0) then Exit;
+  if ForWrite then Bitmap.BeginUpdate(False);
+  RI := Bitmap.RawImage;
+  if IsFastDirectRawImage(RI) then
+  begin
+    View.Data := RI.Data;
+    View.BytesPerLine := RI.Description.BytesPerLine;
+    View.BytesPerPixel := RI.Description.BitsPerPixel shr 3;
+    View.ROff := RI.Description.RedShift shr 3;
+    View.GOff := RI.Description.GreenShift shr 3;
+    View.BOff := RI.Description.BlueShift shr 3;
+    View.BottomUp := RI.Description.LineOrder = riloBottomToTop;
+    View.FastDirect := True;
+  end
+  else
+  begin
+    if ForWrite then Bitmap.EndUpdate(False);
+    View.ForWrite := ForWrite;
+    View.IntfImg := Bitmap.CreateIntfImage;
+  end;
+end;
+
+function GlobalFastBitmapGetPixel(const View: TGlobalFastBitmap; X, Y: Integer): Integer; inline;
+var
+  Row: Integer;
+  P: PByte;
+begin
+  if (X < 0) or (X >= View.Width) or (Y < 0) or (Y >= View.Height) then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  if View.FastDirect then
+  begin
+    if View.BottomUp then Row := View.Height - 1 - Y else Row := Y;
+    P := View.Data;
+    Inc(P, PtrUInt(Row) * View.BytesPerLine + PtrUInt(X) * PtrUInt(View.BytesPerPixel));
+    Result := Integer(PByteArray(P)^[View.ROff]) or
+              (Integer(PByteArray(P)^[View.GOff]) shl 8) or
+              (Integer(PByteArray(P)^[View.BOff]) shl 16);
+  end
+  else if View.IntfImg <> nil then
+    Result := View.IntfImg.TColors[X, Y]
+  else
+    Result := -1;
+end;
+
+procedure GlobalFastBitmapSetPixel(const View: TGlobalFastBitmap; X, Y, Color: Integer); inline;
+var
+  Row: Integer;
+  P: PByte;
+begin
+  if (X < 0) or (X >= View.Width) or (Y < 0) or (Y >= View.Height) then Exit;
+  if View.FastDirect then
+  begin
+    if View.BottomUp then Row := View.Height - 1 - Y else Row := Y;
+    P := View.Data;
+    Inc(P, PtrUInt(Row) * View.BytesPerLine + PtrUInt(X) * PtrUInt(View.BytesPerPixel));
+    PByteArray(P)^[View.ROff] := Byte(Color and $FF);
+    PByteArray(P)^[View.GOff] := Byte((Color shr 8) and $FF);
+    PByteArray(P)^[View.BOff] := Byte((Color shr 16) and $FF);
+  end
+  else if View.IntfImg <> nil then
+    View.IntfImg.TColors[X, Y] := Color;
+end;
+
+procedure GlobalFastBitmapDone(var View: TGlobalFastBitmap);
+begin
+  if View.FastDirect then
+  begin
+    if View.ForWrite and (View.Bitmap <> nil) then
+      View.Bitmap.EndUpdate(False);
+  end
+  else if View.IntfImg <> nil then
+  begin
+    if View.ForWrite and (View.Bitmap <> nil) then
+      View.Bitmap.LoadFromIntfImage(View.IntfImg);
+    View.IntfImg.Free;
+    View.IntfImg := nil;
+  end;
+  View.Data := nil;
+  View.FastDirect := False;
+end;
+
+function GlobalFastGetPixel(Bitmap: TBitmap; X, Y: Integer): Integer; inline;
+var
+  RI: TRawImage;
+  W, H, Row, BPP: Integer;
+  P: PByte;
+begin
+  if Bitmap = nil then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  W := Bitmap.Width;
+  H := Bitmap.Height;
+  if (X < 0) or (X >= W) or (Y < 0) or (Y >= H) then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  RI := Bitmap.RawImage;
+  if IsFastDirectRawImage(RI) then
+  begin
+    if RI.Description.LineOrder = riloBottomToTop then Row := H - 1 - Y else Row := Y;
+    BPP := RI.Description.BitsPerPixel shr 3;
+    P := RI.Data;
+    Inc(P, PtrUInt(Row) * PtrUInt(RI.Description.BytesPerLine) + PtrUInt(X) * PtrUInt(BPP));
+    Result := Integer(PByteArray(P)^[RI.Description.RedShift shr 3]) or
+              (Integer(PByteArray(P)^[RI.Description.GreenShift shr 3]) shl 8) or
+              (Integer(PByteArray(P)^[RI.Description.BlueShift shr 3]) shl 16);
+  end
+  else
+    Result := Bitmap.Canvas.Pixels[X, Y];
+end;
+
+procedure GlobalFastSetPixel(Bitmap: TBitmap; X, Y, Color: Integer); inline;
+var
+  RI: TRawImage;
+  W, H, Row, BPP: Integer;
+  P: PByte;
+begin
+  if Bitmap = nil then Exit;
+  W := Bitmap.Width;
+  H := Bitmap.Height;
+  if (X < 0) or (X >= W) or (Y < 0) or (Y >= H) then Exit;
+  RI := Bitmap.RawImage;
+  if IsFastDirectRawImage(RI) then
+  begin
+    if RI.Description.LineOrder = riloBottomToTop then Row := H - 1 - Y else Row := Y;
+    BPP := RI.Description.BitsPerPixel shr 3;
+    P := RI.Data;
+    Inc(P, PtrUInt(Row) * PtrUInt(RI.Description.BytesPerLine) + PtrUInt(X) * PtrUInt(BPP));
+    PByteArray(P)^[RI.Description.RedShift shr 3] := Byte(Color and $FF);
+    PByteArray(P)^[RI.Description.GreenShift shr 3] := Byte((Color shr 8) and $FF);
+    PByteArray(P)^[RI.Description.BlueShift shr 3] := Byte((Color shr 16) and $FF);
+  end
+  else
+    Bitmap.Canvas.Pixels[X, Y] := Color;
+end;
+{$ENDIF}
 
 constructor TXBaseTileItem.Create;
 begin
@@ -921,8 +1142,8 @@ var
 begin
   if FileStreamExists(FileName) then
   begin
+    Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
     try
-      Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
@@ -1053,13 +1274,13 @@ function TXRiverColorList.GetRiverColorByWidth(Width: Integer): TXRiverColor;
 var
   I: Integer;
 begin
+  Result := nil;
   for I := 0 to Count - 1 do
     if (GetRiverColor(I).MinWidth <= Width) and (GetRiverColor(I).MaxWidth >= Width) then
     begin
       Result := GetRiverColor(I);
       Exit;
     end;
-  // The original leaves the result unset if no configured range contains Width.
 end;
 
 { @routine $719FB8 TXRiverColorList_LoadFromStruct }
@@ -1116,8 +1337,13 @@ end;
 function TXPatternLayer.GetRandomPatternFreq: TXPatternFreq;
 var
   Selected, Total: Single;
-  I: Integer;
+  I, SelectedIdx: Integer;
 begin
+  if Patterns.Count = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
   Total := 0;
   for I := 0 to Patterns.Count - 1 do
     Total := Total + Patterns.GetPatternFreq(I).Frequency;
@@ -1128,12 +1354,17 @@ begin
   end;
   Selected := Random * Total;
   Total := 0;
+  SelectedIdx := Patterns.Count - 1;
   for I := 0 to Patterns.Count - 1 do
   begin
     Total := Total + Patterns.GetPatternFreq(I).Frequency;
-    if Total > Selected then Break;
+    if Total > Selected then
+    begin
+      SelectedIdx := I;
+      Break;
+    end;
   end;
-  Result := Patterns.GetPatternFreq(I);
+  Result := Patterns.GetPatternFreq(SelectedIdx);
 end;
 
 destructor TXPatternLayersList.Destroy;
@@ -1257,8 +1488,8 @@ var
 begin
   if FileStreamExists(FileName) then
   begin
+    Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
     try
-      Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
@@ -1414,8 +1645,8 @@ var
 begin
   if FileStreamExists(FileName) then
   begin
+    Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
     try
-      Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
@@ -1719,12 +1950,14 @@ var
   Stream: TStream;
 begin
   if FileStreamExists(FileName) then
+  begin
+    Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
     try
-      Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
       LoadFromStream(Stream);
     finally
       Stream.Free;
     end;
+  end;
 end;
 { @end $71A6CC }
 
@@ -2121,16 +2354,16 @@ begin
     end;
     if (MapWidth <> TXProject(Project).GetTerrain.Width) or (MapHeight <> TXProject(Project).GetTerrain.Height) then
       TXProject(Project).NewGameMap(MapWidth, MapHeight, 0, 0);
-    if High(HeightMap) <> MapWidth then SetLength(HeightMap, MapWidth + 1, MapHeight + 1);
-    if High(SurfaceMap) <> MapWidth then SetLength(SurfaceMap, MapWidth + 1, MapHeight + 1);
-    if High(AngleMap) <> MapWidth then SetLength(AngleMap, MapWidth + 1, MapHeight + 1);
-    if High(WaterMap) <> MapWidth then SetLength(WaterMap, MapWidth + 1, MapHeight + 1);
-    if High(ColorMap) <> MapWidth then SetLength(ColorMap, MapWidth, MapHeight);
-    if High(ForestMap) <> MapWidth then SetLength(ForestMap, MapWidth, MapHeight);
-    if High(RiverMap) <> MapWidth then SetLength(RiverMap, MapWidth, MapHeight);
-    if High(PatternMap) <> MapWidth then SetLength(PatternMap, MapWidth, MapHeight);
-    if High(RiverMask) <> MapWidth then SetLength(RiverMask, MapWidth, MapHeight);
-    if High(OffsetMap) <> MapWidth then SetLength(OffsetMap, MapWidth + 1, MapHeight + 1);
+    if (High(HeightMap) <> MapWidth) or (Length(HeightMap) = 0) or (High(HeightMap[0]) <> MapHeight) then SetLength(HeightMap, MapWidth + 1, MapHeight + 1);
+    if (High(SurfaceMap) <> MapWidth) or (Length(SurfaceMap) = 0) or (High(SurfaceMap[0]) <> MapHeight) then SetLength(SurfaceMap, MapWidth + 1, MapHeight + 1);
+    if (High(AngleMap) <> MapWidth) or (Length(AngleMap) = 0) or (High(AngleMap[0]) <> MapHeight) then SetLength(AngleMap, MapWidth + 1, MapHeight + 1);
+    if (High(WaterMap) <> MapWidth) or (Length(WaterMap) = 0) or (High(WaterMap[0]) <> MapHeight) then SetLength(WaterMap, MapWidth + 1, MapHeight + 1);
+    if (Length(ColorMap) <> MapWidth) or ((MapWidth > 0) and (Length(ColorMap[0]) <> MapHeight)) then SetLength(ColorMap, MapWidth, MapHeight);
+    if (Length(ForestMap) <> MapWidth) or ((MapWidth > 0) and (Length(ForestMap[0]) <> MapHeight)) then SetLength(ForestMap, MapWidth, MapHeight);
+    if (Length(RiverMap) <> MapWidth) or ((MapWidth > 0) and (Length(RiverMap[0]) <> MapHeight)) then SetLength(RiverMap, MapWidth, MapHeight);
+    if (Length(PatternMap) <> MapWidth) or ((MapWidth > 0) and (Length(PatternMap[0]) <> MapHeight)) then SetLength(PatternMap, MapWidth, MapHeight);
+    if (Length(RiverMask) <> MapWidth) or ((MapWidth > 0) and (Length(RiverMask[0]) <> MapHeight)) then SetLength(RiverMask, MapWidth, MapHeight);
+    if (High(OffsetMap) <> MapWidth) or (Length(OffsetMap) = 0) or (High(OffsetMap[0]) <> MapHeight) then SetLength(OffsetMap, MapWidth + 1, MapHeight + 1);
     if IsGenerateTerrain then
     begin
       for X := 0 to High(HeightMap) - 1 do
@@ -2236,11 +2469,19 @@ begin
   X1 := X0 + 1;
   Y0 := OSWGeometry.Floor(Y);
   Y1 := Y0 + 1;
+{$IFDEF FPC}
+  Top := GlobalFastGetPixel(Image, X0, Y0);
+  Bottom := GlobalFastGetPixel(Image, X0, Y1);
+  Left := Top + (Bottom - Top) * (Y - Y0);
+  Top := GlobalFastGetPixel(Image, X1, Y0);
+  Bottom := GlobalFastGetPixel(Image, X1, Y1);
+{$ELSE}
   Top := Image.Canvas.Pixels[X0, Y0];
   Bottom := Image.Canvas.Pixels[X0, Y1];
   Left := Top + (Bottom - Top) * (Y - Y0);
   Top := Image.Canvas.Pixels[X1, Y0];
   Bottom := Image.Canvas.Pixels[X1, Y1];
+{$ENDIF}
   Right := Top + (Bottom - Top) * (Y - Y0);
   Result := Left + (Right - Left) * (X - X0);
 end;
@@ -2248,16 +2489,42 @@ end;
 procedure TXGlobalMapGenerator.LoadHeightMapFromImage;
 var
   Level, X0, Y0, X1, Y1: Single;
-  X, Y, I, J, Count, Peak: Integer;
+  X, Y, I, J, Count, Peak, PixVal: Integer;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+  function FastSample(SX, SY: Single): Single;
+  var
+    LX0, LX1, LY0, LY1: Integer;
+    LTop, LBottom, LLeft, LRight: Single;
+  begin
+    LX0 := OSWGeometry.Floor(SX);
+    LX1 := LX0 + 1;
+    LY0 := OSWGeometry.Floor(SY);
+    LY1 := LY0 + 1;
+    LTop := GlobalFastBitmapGetPixel(View, LX0, LY0);
+    LBottom := GlobalFastBitmapGetPixel(View, LX0, LY1);
+    LLeft := LTop + (LBottom - LTop) * (SY - LY0);
+    LTop := GlobalFastBitmapGetPixel(View, LX1, LY0);
+    LBottom := GlobalFastBitmapGetPixel(View, LX1, LY1);
+    LRight := LTop + (LBottom - LTop) * (SY - LY0);
+    Result := LLeft + (LRight - LLeft) * (SX - LX0);
+  end;
+{$ENDIF}
 begin
   if LoadBMPFromFile(HeightDataFileName) then
   begin
+{$IFDEF FPC}
+    GlobalFastBitmapInit(View, BitMap, False);
+    try
+{$ENDIF}
     Peak := -10000;
     with BitMap do
       for X := 0 to Width - 1 do
         for Y := 0 to Height - 1 do
-          if Canvas.Pixels[X, Y] div $010101 > Peak then
-            Peak := Canvas.Pixels[X, Y] div $010101;
+        begin
+          PixVal := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X, Y){$ELSE}Canvas.Pixels[X, Y]{$ENDIF} div $010101;
+          if PixVal > Peak then Peak := PixVal;
+        end;
     for X := 0 to MapWidth - 1 do
       for Y := 0 to MapHeight - 1 do
       begin
@@ -2270,20 +2537,33 @@ begin
         for I := OSWGeometry.Floor(X0) to OSWGeometry.Floor(X1) - 1 do
           for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
           begin
-            Level := Level + BitMap.Canvas.Pixels[I, J] div $010101;
+            Level := Level + {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I, J){$ELSE}BitMap.Canvas.Pixels[I, J]{$ENDIF} div $010101;
             Count := Count + 1;
           end;
         if Count > 0 then Level := Level / Count
         else
         begin
+{$IFDEF FPC}
+          Level := Level + FastSample(X0, Y0) + FastSample(X0, Y1) +
+                   FastSample(X1, Y0) + FastSample(X1, Y1);
+{$ELSE}
           Level := Level + GetPixelFromBitmap(BitMap, X0, Y0) + GetPixelFromBitmap(BitMap, X0, Y1) +
                    GetPixelFromBitmap(BitMap, X1, Y0) + GetPixelFromBitmap(BitMap, X1, Y1);
+{$ENDIF}
           Level := Level / (4 * $010101);
         end;
-        HeightMap[X, Y] := MinHeight + (MaxHeight - MinHeight) * Level / Peak;
+        if Peak > 0 then
+          HeightMap[X, Y] := MinHeight + (MaxHeight - MinHeight) * Level / Peak
+        else
+          HeightMap[X, Y] := MinHeight;
         // The native x87 comparison discards its flags.
         if Level = 0 then begin end;
       end;
+{$IFDEF FPC}
+    finally
+      GlobalFastBitmapDone(View);
+    end;
+{$ENDIF}
     for X := 0 to MapWidth do HeightMap[X, MapHeight] := HeightMap[X, MapHeight - 1];
     for Y := 0 to MapHeight do HeightMap[MapWidth, Y] := HeightMap[MapWidth - 1, Y];
   end;
@@ -2291,11 +2571,17 @@ end;
 
 procedure TXGlobalMapGenerator.SaveHeightMapToImage(const FileName: AnsiString);
 var
-  X, Y: Integer;
+  X, Y, Gray: Integer;
   Peak: Single;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+{$ENDIF}
 begin
   if ExtractFileExt(FileName) = '.bmp' then
   begin
+{$IFDEF FPC}
+    BitMap.PixelFormat := pf24bit;
+{$ENDIF}
     BitMap.Width := MapWidth;
     BitMap.Height := MapHeight;
     Peak := -3.4e38;
@@ -2303,10 +2589,28 @@ begin
       for Y := 0 to MapHeight do
         if TXProject(Project).GetTerrain.TerrainData.GetHeightData(X, Y) > Peak then
           Peak := TXProject(Project).GetTerrain.TerrainData.GetHeightData(X, Y);
+{$IFDEF FPC}
+    GlobalFastBitmapInit(View, BitMap, True);
+    try
+      for X := 0 to MapWidth - 1 do
+        for Y := 0 to MapHeight - 1 do
+        begin
+          if Peak > 0 then
+            Gray := OSWGeometry.Floor(TXProject(Project).GetTerrain.TerrainData.GetHeightData(X, Y) * 255 / Peak)
+          else
+            Gray := 0;
+          if Gray < 0 then Gray := 0 else if Gray > 255 then Gray := 255;
+          GlobalFastBitmapSetPixel(View, X, MapHeight - 1 - Y, Gray * $010101);
+        end;
+    finally
+      GlobalFastBitmapDone(View);
+    end;
+{$ELSE}
     for X := 0 to MapWidth - 1 do
       for Y := 0 to MapHeight - 1 do
         BitMap.Canvas.Pixels[X, MapHeight - 1 - Y] :=
           OSWGeometry.Floor(TXProject(Project).GetTerrain.TerrainData.GetHeightData(X, Y) * 255 / Peak) * $010101;
+{$ENDIF}
     BitMap.SaveToFile(FileName);
   end;
 end;
@@ -2314,17 +2618,44 @@ end;
 procedure TXGlobalMapGenerator.LoadDepthMapFromImage;
 var
   Level, X0, Y0, X1, Y1: Single;
-  X, Y, I, J, Count, Lowest: Integer;
+  X, Y, I, J, Count, Lowest, PixColor: Integer;
   AllWater: Boolean;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+  function FastSample(SX, SY: Single): Single;
+  var
+    LX0, LX1, LY0, LY1: Integer;
+    LTop, LBottom, LLeft, LRight: Single;
+  begin
+    LX0 := OSWGeometry.Floor(SX);
+    LX1 := LX0 + 1;
+    LY0 := OSWGeometry.Floor(SY);
+    LY1 := LY0 + 1;
+    LTop := GlobalFastBitmapGetPixel(View, LX0, LY0);
+    LBottom := GlobalFastBitmapGetPixel(View, LX0, LY1);
+    LLeft := LTop + (LBottom - LTop) * (SY - LY0);
+    LTop := GlobalFastBitmapGetPixel(View, LX1, LY0);
+    LBottom := GlobalFastBitmapGetPixel(View, LX1, LY1);
+    LRight := LTop + (LBottom - LTop) * (SY - LY0);
+    Result := LLeft + (LRight - LLeft) * (SX - LX0);
+  end;
+{$ENDIF}
 begin
   if LoadBMPFromFile(DepthDataFileName) then
   begin
+{$IFDEF FPC}
+    GlobalFastBitmapInit(View, BitMap, False);
+    try
+{$ENDIF}
     Lowest := 256;
     with BitMap do
       for X := 0 to Width - 1 do
         for Y := 0 to Height - 1 do
-          if (Canvas.Pixels[X, Y] > 0) and (Canvas.Pixels[X, Y] div $010101 < Lowest) then
-            Lowest := Canvas.Pixels[X, Y] div $010101;
+        begin
+          PixColor := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X, Y){$ELSE}Canvas.Pixels[X, Y]{$ENDIF};
+          if (PixColor > 0) and (PixColor div $010101 < Lowest) then
+            Lowest := PixColor div $010101;
+        end;
     for X := 0 to MapWidth - 1 do
       for Y := 0 to MapHeight - 1 do
       begin
@@ -2338,76 +2669,109 @@ begin
         for I := OSWGeometry.Floor(X0) to OSWGeometry.Floor(X1) - 1 do
           for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
           begin
-            Level := Level + BitMap.Canvas.Pixels[I, J] div $010101;
-            if BitMap.Canvas.Pixels[I, J] = 0 then AllWater := False;
+            PixColor := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I, J){$ELSE}BitMap.Canvas.Pixels[I, J]{$ENDIF};
+            Level := Level + PixColor div $010101;
+            if PixColor = 0 then AllWater := False;
             Count := Count + 1;
           end;
         if Count > 0 then Level := Level / Count
         else
         begin
+{$IFDEF FPC}
+          Level := Level + FastSample(X0, Y0) + FastSample(X0, Y1) +
+                   FastSample(X1, Y0) + FastSample(X1, Y1);
+{$ELSE}
           Level := Level + GetPixelFromBitmap(BitMap, X0, Y0) + GetPixelFromBitmap(BitMap, X0, Y1) +
                    GetPixelFromBitmap(BitMap, X1, Y0) + GetPixelFromBitmap(BitMap, X1, Y1);
+{$ENDIF}
           Level := Level / (4 * $010101);
         end;
         if AllWater then
         begin
-          HeightMap[X, Y] := MinHeight + (255 - Level) * (MaxDepth - MinHeight) / (255 - Lowest);
+          if Lowest < 255 then
+            HeightMap[X, Y] := MinHeight + (255 - Level) * (MaxDepth - MinHeight) / (255 - Lowest)
+          else
+            HeightMap[X, Y] := MinHeight;
           if X = MapWidth - 1 then
-            HeightMap[MapWidth, Y] := MinHeight + (255 - Level) * (MaxDepth - MinHeight) / (255 - Lowest);
+            HeightMap[MapWidth, Y] := HeightMap[X, Y];
           if Y = MapHeight - 1 then
-            HeightMap[X, MapHeight] := MinHeight + (255 - Level) * (MaxDepth - MinHeight) / (255 - Lowest);
+            HeightMap[X, MapHeight] := HeightMap[X, Y];
           WaterMap[X, Y] := True;
           PatternMap[X, Y] := True;
         end;
       end;
+{$IFDEF FPC}
+    finally
+      GlobalFastBitmapDone(View);
+    end;
+{$ENDIF}
   end;
 end;
 
 procedure TXGlobalMapGenerator.LoadColorMapFromImage;
 var
-  X, Y: Integer;
+  X, Y, PixColor: Integer;
   PX, PY: Single;
   UnusedPixel: array[0..1] of Integer;
   RGB: TAffineVector;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+{$ENDIF}
 
   function GetPixel(X, Y: Single): TAffineVector;
   var
-    X0, X1, Y0, Y1: Integer;
+    X0, X1, Y0, Y1, C: Integer;
     Left, Right, Top, Bottom: TAffineVector;
   begin
     X0 := OSWGeometry.Floor(X);
     X1 := X0 + 1;
     Y0 := OSWGeometry.Floor(Y);
     Y1 := Y0 + 1;
-    Top[2] := BitMap.Canvas.Pixels[X0, Y0] div 65536;
-    Top[1] := BitMap.Canvas.Pixels[X0, Y0] div 256 mod 256;
-    Top[0] := BitMap.Canvas.Pixels[X0, Y0] mod 256;
-    Bottom[2] := BitMap.Canvas.Pixels[X0, Y1] div 65536;
-    Bottom[1] := BitMap.Canvas.Pixels[X0, Y1] div 256 mod 256;
-    Bottom[0] := BitMap.Canvas.Pixels[X0, Y1] mod 256;
+    C := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X0, Y0){$ELSE}BitMap.Canvas.Pixels[X0, Y0]{$ENDIF};
+    Top[2] := C div 65536;
+    Top[1] := C div 256 mod 256;
+    Top[0] := C mod 256;
+    C := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X0, Y1){$ELSE}BitMap.Canvas.Pixels[X0, Y1]{$ENDIF};
+    Bottom[2] := C div 65536;
+    Bottom[1] := C div 256 mod 256;
+    Bottom[0] := C mod 256;
     Left := VectorAdd(Top, VectorScale(VectorSubtract(Bottom, Top), Y - Y0));
-    Top[2] := BitMap.Canvas.Pixels[X1, Y0] div 65536;
-    Top[1] := BitMap.Canvas.Pixels[X1, Y0] div 256 mod 256;
-    Top[0] := BitMap.Canvas.Pixels[X1, Y0] mod 256;
-    Bottom[2] := BitMap.Canvas.Pixels[X1, Y1] div 65536;
-    Bottom[1] := BitMap.Canvas.Pixels[X1, Y1] div 256 mod 256;
-    Bottom[0] := BitMap.Canvas.Pixels[X1, Y1] mod 256;
+    C := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X1, Y0){$ELSE}BitMap.Canvas.Pixels[X1, Y0]{$ENDIF};
+    Top[2] := C div 65536;
+    Top[1] := C div 256 mod 256;
+    Top[0] := C mod 256;
+    C := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X1, Y1){$ELSE}BitMap.Canvas.Pixels[X1, Y1]{$ENDIF};
+    Bottom[2] := C div 65536;
+    Bottom[1] := C div 256 mod 256;
+    Bottom[0] := C mod 256;
     Right := VectorAdd(Top, VectorScale(VectorSubtract(Bottom, Top), Y - Y0));
     Result := VectorAdd(Left, VectorScale(VectorSubtract(Right, Left), X - X0));
   end;
 
 begin
   if LoadBMPFromFile(SurfaceFileName) then
+  begin
+{$IFDEF FPC}
+    GlobalFastBitmapInit(View, BitMap, False);
+    try
+{$ENDIF}
     for X := 0 to MapWidth - 1 do
       for Y := 0 to MapHeight - 1 do
       begin
         PX := X * BitMap.Width / MapWidth;
         PY := Y * BitMap.Height / MapHeight;
-        RGB[2] := BitMap.Canvas.Pixels[OSWGeometry.Floor(PX), OSWGeometry.Floor(PY)] div 65536;
-        RGB[1] := BitMap.Canvas.Pixels[OSWGeometry.Floor(PX), OSWGeometry.Floor(PY)] div 256 mod 256;
-        RGB[0] := BitMap.Canvas.Pixels[OSWGeometry.Floor(PX), OSWGeometry.Floor(PY)] mod 256;
+        PixColor := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, OSWGeometry.Floor(PX), OSWGeometry.Floor(PY)){$ELSE}BitMap.Canvas.Pixels[OSWGeometry.Floor(PX), OSWGeometry.Floor(PY)]{$ENDIF};
+        RGB[2] := PixColor div 65536;
+        RGB[1] := PixColor div 256 mod 256;
+        RGB[0] := PixColor mod 256;
         ColorMap[X, Y] := RGB;
       end;
+{$IFDEF FPC}
+    finally
+      GlobalFastBitmapDone(View);
+    end;
+{$ENDIF}
+  end;
 end;
 
 procedure TXGlobalMapGenerator.CalcAngleMap;
@@ -2676,10 +3040,17 @@ var
   X, Y, Layer, Layers, I, J, DX, DY, Green: Integer;
   Border: Boolean;
   Settings: TXColorPatternsItem;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+{$ENDIF}
 begin
   TLog('Adding forest...');
   if ForestPatterns.Count <= 0 then Exit;
   BitMap.LoadFromFile(ForestMapFileName);
+{$IFDEF FPC}
+  GlobalFastBitmapInit(View, BitMap, False);
+  try
+{$ENDIF}
   for X := 0 to MapWidth - 1 do
     for Y := 0 to MapHeight - 1 do
     begin
@@ -2693,14 +3064,14 @@ begin
         for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
           if not Border then
           begin
-            Green := BitMap.Canvas.Pixels[I, J] mod 65536 div 256;
+            Green := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I, J){$ELSE}BitMap.Canvas.Pixels[I, J]{$ENDIF} mod 65536 div 256;
             Settings := ForestPatterns.GetColorPatternsItemByColor(Green);
             if Assigned(Settings) and (Settings.BorderPatterns.Count > 0) then
               for DX := -1 to 1 do
                 for DY := -1 to 1 do
                   if ((I <> 0) or (J <> 0)) and not Border then
                   begin
-                    Green := BitMap.Canvas.Pixels[I + DX, J + DY] mod 65536 div 256;
+                    Green := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I + DX, J + DY){$ELSE}BitMap.Canvas.Pixels[I + DX, J + DY]{$ENDIF} mod 65536 div 256;
                     if Green = 0 then Border := True;
                   end;
           end;
@@ -2711,7 +3082,8 @@ begin
       if PatternMap[X, Y] then
         for I := -1 to 1 do
           for J := -1 to 1 do
-            if (I <> 0) or ((J <> 0) and not PatternMap[X + I, Y + J]) then
+            if IsInRange(X + I, 0, MapWidth - 1) and IsInRange(Y + J, 0, MapHeight - 1) and
+               ((I <> 0) or ((J <> 0) and not PatternMap[X + I, Y + J])) then
             begin
               X0 := (X + I) * BitMap.Width / MapWidth;
               Y0 := (Y + J) * BitMap.Height / MapHeight;
@@ -2721,7 +3093,7 @@ begin
               for DX := OSWGeometry.Floor(X0) to OSWGeometry.Floor(X1) - 1 do
                 for DY := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
                 begin
-                  Green := BitMap.Canvas.Pixels[DX, DY] mod 65536 div 256;
+                  Green := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, DX, DY){$ELSE}BitMap.Canvas.Pixels[DX, DY]{$ENDIF} mod 65536 div 256;
                   Settings := ForestPatterns.GetColorPatternsItemByColor(Green);
                   if Assigned(Settings) and (Settings.BorderPatterns.Count > 0) then
                     RiverMask[X + I, Y + J] := True;
@@ -2740,7 +3112,7 @@ begin
           for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
             if not Assigned(Pattern) then
             begin
-              Green := BitMap.Canvas.Pixels[I, J] mod 65536 div 256;
+              Green := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I, J){$ELSE}BitMap.Canvas.Pixels[I, J]{$ENDIF} mod 65536 div 256;
               Settings := ForestPatterns.GetColorPatternsItemByColor(Green);
               if Assigned(Settings) and (Settings.BorderPatterns.Count > 0) then
                 Pattern := TXPattern(Settings.BorderPatterns.GetRandomPatternFreq.ResolvedPattern);
@@ -2765,7 +3137,7 @@ begin
             for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
               if not Assigned(Pattern) then
               begin
-                Green := BitMap.Canvas.Pixels[I, J] mod 65536 div 256;
+                Green := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, I, J){$ELSE}BitMap.Canvas.Pixels[I, J]{$ENDIF} mod 65536 div 256;
                 Settings := ForestPatterns.GetColorPatternsItemByColor(Green);
                 if Assigned(Settings) and (Settings.PatternLayers.Count > Layer) then
                   Pattern := TXPattern(Settings.PatternLayers.GetPatternLayer(Layer).GetRandomPatternFreq.ResolvedPattern);
@@ -2773,6 +3145,11 @@ begin
           if Assigned(Pattern) then
             TryForestPatternStand(ForestPlayer, Pattern, nil, X - MapWidth div 2, Y - MapHeight div 2, Random(4) * (Pi * 0.5), 0);
         end;
+{$IFDEF FPC}
+  finally
+    GlobalFastBitmapDone(View);
+  end;
+{$ENDIF}
 end;
 
 procedure TXGlobalMapGenerator.ChallengeTiles;
@@ -2780,11 +3157,18 @@ var
   X, Y, I, J, Red, OldTile, NewTile: Integer;
   X0, Y0, X1, Y1: Single;
   Field: Boolean;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+{$ENDIF}
 begin
   TLog('Tiles challenging...');
   if TileChallenges.Count > 0 then
   begin
     BitMap.LoadFromFile(ForestMapFileName);
+{$IFDEF FPC}
+    GlobalFastBitmapInit(View, BitMap, False);
+    try
+{$ENDIF}
     for X := 0 to MapWidth - 1 do
       for Y := 0 to MapHeight - 1 do
         if not PatternMap[X, Y] then
@@ -2797,7 +3181,7 @@ begin
           for I := OSWGeometry.Floor(X0) to OSWGeometry.Floor(X1) - 1 do
             for J := OSWGeometry.Floor(Y0) to OSWGeometry.Floor(Y1) - 1 do
             begin
-              Red := BitMap.Canvas.Pixels[X, Y] mod 256;
+              Red := {$IFDEF FPC}GlobalFastBitmapGetPixel(View, X, Y){$ELSE}BitMap.Canvas.Pixels[X, Y]{$ENDIF} mod 256;
               if Red = FieldsRedColor then Field := True;
             end;
           if Field and (Random < TileChallengeFactor) then
@@ -2807,6 +3191,11 @@ begin
             if NewTile > -1 then SurfaceMap[X, Y] := NewTile;
           end;
         end;
+{$IFDEF FPC}
+    finally
+      GlobalFastBitmapDone(View);
+    end;
+{$ENDIF}
   end;
   if ForestChallenges.Count > 0 then
   begin
@@ -2891,55 +3280,69 @@ end;
 
 procedure TXGlobalMapGenerator.FillPatternMap(X, Y: Integer; Pattern: TXPattern; Angle: Single);
 var
-  I, J, RX, RY: Integer;
-  V: TAffineVector;
+  I, J, RX, RY, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
-  for I := X - (Pattern.FWidth - 1) div 2 to X + (Pattern.FWidth - 1) div 2 do
-    for J := Y - (Pattern.FHeight - 1) div 2 to Y + (Pattern.FHeight - 1) div 2 do
+  OSWGeometry.SinCos(2 * Pi - Angle, SinA, CosA);
+  HalfW := (Pattern.FWidth - 1) div 2;
+  HalfH := (Pattern.FHeight - 1) div 2;
+  for I := X - HalfW to X + HalfW do
+  begin
+    DX := I - X;
+    for J := Y - HalfH to Y + HalfH do
     begin
-      SetVector(V, I - X, 0, J - Y);
-      RotateVectorAroundY(V, 2 * Pi - Angle);
-      RX := OSWGeometry.Round(X + V[0]);
-      RY := OSWGeometry.Round(Y + V[2]);
+      DZ := J - Y;
+      RX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+      RY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
       if IsInRange(RX, 0, MapWidth - 1) and IsInRange(RY, 0, MapHeight - 1) then
-        if not Pattern.GetMaskValue(J - Y + (Pattern.FHeight - 1) div 2, I - X + (Pattern.FWidth - 1) div 2) then
+        if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
           PatternMap[RX, RY] := True;
     end;
+  end;
 end;
 
 procedure TXGlobalMapGenerator.FillForestMap(X, Y: Integer; Pattern: TXPattern; Angle: Single);
 var
-  I, J, RX, RY: Integer;
-  V: TAffineVector;
+  I, J, RX, RY, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
-  for I := X - (Pattern.FWidth - 1) div 2 to X + (Pattern.FWidth - 1) div 2 do
-    for J := Y - (Pattern.FHeight - 1) div 2 to Y + (Pattern.FHeight - 1) div 2 do
+  OSWGeometry.SinCos(2 * Pi - Angle, SinA, CosA);
+  HalfW := (Pattern.FWidth - 1) div 2;
+  HalfH := (Pattern.FHeight - 1) div 2;
+  for I := X - HalfW to X + HalfW do
+  begin
+    DX := I - X;
+    for J := Y - HalfH to Y + HalfH do
     begin
-      SetVector(V, I - X, 0, J - Y);
-      RotateVectorAroundY(V, 2 * Pi - Angle);
-      RX := OSWGeometry.Round(X + V[0]);
-      RY := OSWGeometry.Round(Y + V[2]);
+      DZ := J - Y;
+      RX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+      RY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
       if IsInRange(RX, 0, MapWidth - 1) and IsInRange(RY, 0, MapHeight - 1) then
-        if not Pattern.GetMaskValue(J - Y + (Pattern.FHeight - 1) div 2, I - X + (Pattern.FWidth - 1) div 2) then
+        if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
           ForestMap[RX, RY] := True;
     end;
+  end;
 end;
 
 function TXGlobalMapGenerator.CheckNoIntersect(X, Y: Integer; Pattern: TXPattern; Angle: Single): Boolean;
 var
-  RX, RY, I, J: Integer;
-  V: TAffineVector;
+  RX, RY, I, J, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
-  for I := X - (Pattern.FWidth - 1) div 2 to X + (Pattern.FWidth - 1) div 2 do
-    for J := Y - (Pattern.FHeight - 1) div 2 to Y + (Pattern.FHeight - 1) div 2 do
+  OSWGeometry.SinCos(Angle, SinA, CosA);
+  HalfW := (Pattern.FWidth - 1) div 2;
+  HalfH := (Pattern.FHeight - 1) div 2;
+  for I := X - HalfW to X + HalfW do
+  begin
+    DX := I - X;
+    for J := Y - HalfH to Y + HalfH do
     begin
-      SetVector(V, I - X, 0, J - Y);
-      RotateVectorAroundY(V, Angle);
-      RX := OSWGeometry.Round(X + V[0]);
-      RY := OSWGeometry.Round(Y + V[2]);
+      DZ := J - Y;
+      RX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+      RY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
       if IsInRange(RX, 0, MapWidth - 1) and IsInRange(RY, 0, MapHeight - 1) then
       begin
-        if not Pattern.GetMaskValue(RY - Y + (Pattern.FHeight - 1) div 2, RX - X + (Pattern.FWidth - 1) div 2) then
+        if not Pattern.GetMaskValue(RY - Y + HalfH, RX - X + HalfW) then
           if PatternMap[RX, RY] then
           begin
             Result := False;
@@ -2952,31 +3355,38 @@ begin
         Exit;
       end;
     end;
+  end;
   Result := True;
 end;
 
 function TXGlobalMapGenerator.GetIntersectPercent(X, Y: Integer; Pattern: TXPattern; Angle: Single): Single;
 var
-  I, J, RX, RY, Count: Integer;
-  V: TAffineVector;
+  I, J, RX, RY, Count, HalfW, HalfH: Integer;
+  SinA, CosA, DX, DZ: Single;
 begin
   Count := 0;
   Result := 0;
-  for I := X - (Pattern.FWidth - 1) div 2 to X + (Pattern.FWidth - 1) div 2 do
-    for J := Y - (Pattern.FHeight - 1) div 2 to Y + (Pattern.FHeight - 1) div 2 do
+  OSWGeometry.SinCos(2 * Pi - Angle, SinA, CosA);
+  HalfW := (Pattern.FWidth - 1) div 2;
+  HalfH := (Pattern.FHeight - 1) div 2;
+  for I := X - HalfW to X + HalfW do
+  begin
+    DX := I - X;
+    for J := Y - HalfH to Y + HalfH do
     begin
-      SetVector(V, I - X, 0, J - Y);
-      RotateVectorAroundY(V, 2 * Pi - Angle);
-      RX := OSWGeometry.Round(X + V[0]);
-      RY := OSWGeometry.Round(Y + V[2]);
+      DZ := J - Y;
+      RX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
+      RY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
       if IsInRange(RX, 0, MapWidth - 1) and IsInRange(RY, 0, MapHeight - 1) then
-        if not Pattern.GetMaskValue(J - Y + (Pattern.FHeight - 1) div 2, I - X + (Pattern.FWidth - 1) div 2) then
+        if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
         begin
           Inc(Count);
           if PatternMap[RX, RY] then Result := Result + 1;
         end;
     end;
-  Result := Result / Count * 100;
+  end;
+  if Count > 0 then Result := Result / Count * 100
+  else Result := 100;
 end;
 
 function TXGlobalMapGenerator.TryPatternStand(Player: TXPlayer; Pattern: TXPattern; Decal: TXDecal; X, Y, Angle: Single): Boolean;
@@ -3064,6 +3474,7 @@ begin
   begin
     GlobalPattern := Town.TownType.Patterns.GetGlobalPattern(Random(Town.TownType.Patterns.Count));
     Pattern := nil;
+    TemplateDecal := nil;
     if Assigned(GlobalPattern) then
     begin
       Pattern := GlobalPattern.Pattern;
@@ -3506,6 +3917,8 @@ var
 begin
   for I := 0 to BridgeInfoList.Count - 1 do
   begin
+    PatternName := '';
+    Span := 0;
     Position := BridgeInfoList.GetBridgeInfo(I).Position;
     Color := OSWGeometry.Round(Position[1]);
     Position[1] := 0;
@@ -3566,19 +3979,26 @@ begin
   if FileStreamExists(UnpreparedRiversFileName) then
   begin
     Source.LoadFromFile(UnpreparedRiversFileName);
+{$IFDEF FPC}
+    Image.Assign(Source);
+    EnsureBitmapFastRaw24(Image);
+    Image.BeginUpdate(False);
+    try
+{$ELSE}
     Image.Width := Source.Width;
     Image.Height := Source.Height;
     for X := 0 to Source.Width - 1 do
       for Y := 0 to Source.Height - 1 do Image.Canvas.Pixels[X, Y] := Source.Canvas.Pixels[X, Y];
+{$ENDIF}
     Found := True;
     while Found do
     begin
       Found := False;
       for X := 1 to Image.Width - 2 do
         for Y := 1 to Image.Height - 2 do
-          if (Image.Canvas.Pixels[X, Y] = RiverColor) and not Found and IsSinglePixel(X, Y, Image) then
+          if ({$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = RiverColor) and not Found and IsSinglePixel(X, Y, Image) then
           begin
-            Image.Canvas.Pixels[X, Y] := RiverColors.GetRiverColorByWidth(1).Color;
+            {$IFDEF FPC}GlobalFastSetPixel(Image, X, Y, RiverColors.GetRiverColorByWidth(1).Color){$ELSE}Image.Canvas.Pixels[X, Y] := RiverColors.GetRiverColorByWidth(1).Color{$ENDIF};
             Found := True;
             StartX := X;
             StartY := Y;
@@ -3586,7 +4006,8 @@ begin
       if not Found then
       begin
         Found := FindUnrecognizedRivers(Image, StartX, StartY);
-        if Found then Image.Canvas.Pixels[StartX, StartY] := RiverColors.GetRiverColorByWidth(1).Color;
+        if Found then
+          {$IFDEF FPC}GlobalFastSetPixel(Image, StartX, StartY, RiverColors.GetRiverColorByWidth(1).Color){$ELSE}Image.Canvas.Pixels[StartX, StartY] := RiverColors.GetRiverColorByWidth(1).Color{$ENDIF};
       end;
       if Found then
       begin
@@ -3609,17 +4030,17 @@ begin
           if Abs(LastDX) + Abs(LastDY) > 0 then
             for DX := -1 to 1 do
               for DY := -1 to 1 do
-                if (Sqr(DX) + Sqr(DY) > 0) and (Image.Canvas.Pixels[StartX + DX, StartY + DY] = RiverColor) then
+                if (Sqr(DX) + Sqr(DY) > 0) and ({$IFDEF FPC}GlobalFastGetPixel(Image, StartX + DX, StartY + DY){$ELSE}Image.Canvas.Pixels[StartX + DX, StartY + DY]{$ENDIF} = RiverColor) then
                   if not Joined and (Abs(DX - LastDX) + Abs(DY - LastDY) < 2) and
                     (CheckedPointsCount(StartX + DX, StartY + DY, Image) > 1) then
                   begin
-                    Image.Canvas.Pixels[StartX + DX, StartY + DY] := Image.Canvas.Pixels[StartX, StartY];
+                    {$IFDEF FPC}GlobalFastSetPixel(Image, StartX + DX, StartY + DY, GlobalFastGetPixel(Image, StartX, StartY)){$ELSE}Image.Canvas.Pixels[StartX + DX, StartY + DY] := Image.Canvas.Pixels[StartX, StartY]{$ENDIF};
                     Joined := True;
                   end;
           if not Joined then
             for DX := -1 to 1 do
               for DY := -1 to 1 do
-                if (Sqr(DX) + Sqr(DY) > 0) and (Image.Canvas.Pixels[StartX + DX, StartY + DY] = RiverColor) then
+                if (Sqr(DX) + Sqr(DY) > 0) and ({$IFDEF FPC}GlobalFastGetPixel(Image, StartX + DX, StartY + DY){$ELSE}Image.Canvas.Pixels[StartX + DX, StartY + DY]{$ENDIF} = RiverColor) then
                 begin
                   Width := GetPointSize(StartX + DX, StartY + DY, Image, Distance, Branch);
                   EmptyCount := EmptyPointsCount(StartX + DX, StartY + DY, Image);
@@ -3657,7 +4078,7 @@ begin
             Finished := True
           else
           begin
-            Image.Canvas.Pixels[NextX, NextY] := RiverColors.GetRiverColorByWidth(BestWidth).Color;
+            {$IFDEF FPC}GlobalFastSetPixel(Image, NextX, NextY, RiverColors.GetRiverColorByWidth(BestWidth).Color){$ELSE}Image.Canvas.Pixels[NextX, NextY] := RiverColors.GetRiverColorByWidth(BestWidth).Color{$ENDIF};
             StartX := NextX;
             StartY := NextY;
             LastDX := NextDX;
@@ -3667,6 +4088,11 @@ begin
       end
       else Break;
     end;
+{$IFDEF FPC}
+    finally
+      Image.EndUpdate(False);
+    end;
+{$ENDIF}
     Image.SaveToFile(RiverMapFileName);
   end;
   Source.Destroy;
@@ -3676,20 +4102,21 @@ end;
 
 function TXGlobalMapGenerator.IsSinglePixel(X, Y: Integer; Image: TBitmap): Boolean;
 var
-  I, J, Count: Integer;
+  I, J, Count, PixColor: Integer;
   Generator: TXGlobalMapGenerator;
 begin
   Count := 0;
   Result := False;
   Generator := TXGlobalMapGenerator(TXProject(Project).GlobalMapGen);
-  if Image.Canvas.Pixels[X, Y] = Generator.RiverColor then
+  if {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = Generator.RiverColor then
     for I := -1 to 1 do
       for J := -1 to 1 do
         if Sqr(I) + Sqr(J) > 0 then
         begin
-          if Image.Canvas.Pixels[X + I, Y + J] = Generator.RiverColor then Inc(Count);
-          if (Image.Canvas.Pixels[X + I, Y + J] <> Generator.RiverColor) and
-             (Image.Canvas.Pixels[X + I, Y + J] <> Generator.BgColor) then Exit;
+          PixColor := {$IFDEF FPC}GlobalFastGetPixel(Image, X + I, Y + J){$ELSE}Image.Canvas.Pixels[X + I, Y + J]{$ENDIF};
+          if PixColor = Generator.RiverColor then Inc(Count);
+          if (PixColor <> Generator.RiverColor) and
+             (PixColor <> Generator.BgColor) then Exit;
         end;
   Result := Count = 1;
 end;
@@ -3704,7 +4131,7 @@ begin
       for J := -1 to 1 do
         if (I <> 0) or (J <> 0) then
         begin
-          Color := BitMap.Canvas.Pixels[X + I, Y + J];
+          Color := {$IFDEF FPC}GlobalFastGetPixel(BitMap, X + I, Y + J){$ELSE}BitMap.Canvas.Pixels[X + I, Y + J]{$ENDIF};
           for K := 0 to RiverColors.Count - 1 do
             if Color = RiverColors.GetRiverColor(K).Color then
             begin
@@ -3716,13 +4143,13 @@ end;
 
 function TXGlobalMapGenerator.GetPointSize(X, Y: Integer; Image: TBitmap; var Distance: Single; var Branch: Boolean): Integer;
 var
-  DX, DY, Column, Row, MinX, MaxX, MinY, MaxY, Size, Count: Integer;
+  DX, DY, Column, Row, MinX, MaxX, MinY, MaxY, Size, Count, PixColor: Integer;
   Found, Solid: Boolean;
   Best: Single;
 begin
   Result := 0;
   Branch := False;
-  if Image.Canvas.Pixels[X, Y] <> RiverColor then Exit;
+  if {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} <> RiverColor then Exit;
   Found := True;
   Size := 1;
   Best := 0;
@@ -3736,8 +4163,15 @@ begin
       begin
         Solid := True;
         for Column := 0 to Size - 1 do
+        begin
           for Row := 0 to Size - 1 do
-            if Image.Canvas.Pixels[X + DX + Column, Y + DY + Row] <> RiverColor then Solid := False;
+            if {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX + Column, Y + DY + Row){$ELSE}Image.Canvas.Pixels[X + DX + Column, Y + DY + Row]{$ENDIF} <> RiverColor then
+            begin
+              Solid := False;
+              Break;
+            end;
+          if not Solid then Break;
+        end;
         if Solid then
         begin
           if Sqrt(Sqr(DX + (Size - 1) / 2) + Sqr(DY + (Size - 1) / 2)) < Best then
@@ -3755,8 +4189,9 @@ begin
   for DX := -1 to 1 do
     for DY := -1 to 1 do
       if Sqr(DX) + Sqr(DY) > 0 then
-        if (Image.Canvas.Pixels[X + DX, Y + DY] <> RiverColor) and
-           (Image.Canvas.Pixels[X + DX, Y + DY] <> BgColor) then
+      begin
+        PixColor := {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y + DY){$ELSE}Image.Canvas.Pixels[X + DX, Y + DY]{$ENDIF};
+        if (PixColor <> RiverColor) and (PixColor <> BgColor) then
         begin
           if DX > MaxX then MaxX := DX;
           if DY > MaxY then MaxY := DY;
@@ -3764,6 +4199,7 @@ begin
           if DY < MinY then MinY := DY;
           Inc(Count);
         end;
+      end;
   if Count >= 3 then Branch := True;
   if (Abs(MaxX - MinX) = 2) or (Abs(MaxY - MinY) = 2) then Branch := True;
   Result := Size - 1;
@@ -3776,7 +4212,7 @@ begin
   Result := 0;
   for I := -1 to 1 do
     for J := -1 to 1 do
-      if (Sqr(I) + Sqr(J) > 0) and (Image.Canvas.Pixels[X + I, Y + J] = BgColor) then
+      if (Sqr(I) + Sqr(J) > 0) and ({$IFDEF FPC}GlobalFastGetPixel(Image, X + I, Y + J){$ELSE}Image.Canvas.Pixels[X + I, Y + J]{$ENDIF} = BgColor) then
         Inc(Result);
 end;
 
@@ -3789,7 +4225,7 @@ begin
     for J := -1 to 1 do
       if Sqr(I) + Sqr(J) > 0 then
       begin
-        Color := Image.Canvas.Pixels[X + I, Y + J];
+        Color := {$IFDEF FPC}GlobalFastGetPixel(Image, X + I, Y + J){$ELSE}Image.Canvas.Pixels[X + I, Y + J]{$ENDIF};
         if (Color <> BgColor) and (Color <> RiverColor) and (Color <> UnrecognizedColor) then
           Inc(Result);
       end;
@@ -3799,7 +4235,7 @@ function TXGlobalMapGenerator.IsRiverPixel(X, Y: Integer): Boolean;
 var
   I, Color: Integer;
 begin
-  Color := BitMap.Canvas.Pixels[X, Y];
+  Color := {$IFDEF FPC}GlobalFastGetPixel(BitMap, X, Y){$ELSE}BitMap.Canvas.Pixels[X, Y]{$ENDIF};
   if Color = BgColor then
   begin
     Result := False;
@@ -3857,7 +4293,7 @@ var
   Subset: TXRiverDecalSubset;
 begin
   Result := False;
-  Color := BitMap.Canvas.Pixels[X, Y];
+  Color := {$IFDEF FPC}GlobalFastGetPixel(BitMap, X, Y){$ELSE}BitMap.Canvas.Pixels[X, Y]{$ENDIF};
   for I := 0 to RiverColors.Count - 1 do
     if RiverColors.GetRiverColor(I).Color = Color then
     begin
@@ -3866,7 +4302,7 @@ begin
         for DX := -1 to 1 do
           for DY := -1 to 1 do
             if not Result and ((DX <> 0) or (DY <> 0)) and
-               (BitMap.Canvas.Pixels[X + DX, Y + DY] = Subset.StartRiverColor) then Result := True;
+               ({$IFDEF FPC}GlobalFastGetPixel(BitMap, X + DX, Y + DY){$ELSE}BitMap.Canvas.Pixels[X + DX, Y + DY]{$ENDIF} = Subset.StartRiverColor) then Result := True;
       Exit;
     end;
 end;
@@ -3878,7 +4314,7 @@ var
   Subset: TXRiverDecalSubset;
 begin
   Result := False;
-  Color := BitMap.Canvas.Pixels[X, Y];
+  Color := {$IFDEF FPC}GlobalFastGetPixel(BitMap, X, Y){$ELSE}BitMap.Canvas.Pixels[X, Y]{$ENDIF};
   for I := 0 to RiverColors.Count - 1 do
     if RiverColors.GetRiverColor(I).Color = Color then
     begin
@@ -3887,7 +4323,7 @@ begin
         for DX := -1 to 1 do
           for DY := -1 to 1 do
             if not Result and ((DX <> 0) or (DY <> 0)) and
-               (BitMap.Canvas.Pixels[X + DX, Y + DY] = Subset.DeltaRiverColor) then Result := True;
+               ({$IFDEF FPC}GlobalFastGetPixel(BitMap, X + DX, Y + DY){$ELSE}BitMap.Canvas.Pixels[X + DX, Y + DY]{$ENDIF} = Subset.DeltaRiverColor) then Result := True;
       Exit;
     end;
 end;
@@ -3907,72 +4343,91 @@ end;
 
 function TXGlobalMapGenerator.FindUnrecognizedRivers(Image: TBitmap; var StartX, StartY: Integer): Boolean;
 var
-  X, Y, DX, DY, Left, Right, Top, Bottom, Neighbours: Integer;
+  X, Y, DX, DY, Left, Right, Top, Bottom, Neighbours, C: Integer;
   OpenX, OpenY: Boolean;
 begin
   Result := False;
   StartX := -1;
   StartY := -1;
-  with Image.Canvas do
+  for X := 0 to Image.Width - 1 do
+    for Y := 0 to Image.Height - 1 do
+      if {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = RiverColor then
+      begin
+        DX := 0;
+        DY := 0;
+        OpenX := True;
+        OpenY := True;
+        C := {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y){$ELSE}Image.Canvas.Pixels[X + DX, Y]{$ENDIF};
+        while (C = RiverColor) or (C = UnrecognizedColor) do
+        begin
+          Dec(DX);
+          C := {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y){$ELSE}Image.Canvas.Pixels[X + DX, Y]{$ENDIF};
+        end;
+        if C <> BgColor then OpenX := False;
+        Inc(DX);
+        Left := X + DX;
+        C := {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y){$ELSE}Image.Canvas.Pixels[X + DX, Y]{$ENDIF};
+        while (C = RiverColor) or (C = UnrecognizedColor) do
+        begin
+          Inc(DX);
+          C := {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y){$ELSE}Image.Canvas.Pixels[X + DX, Y]{$ENDIF};
+        end;
+        if C <> BgColor then OpenX := False;
+        Right := X + DX - 1;
+        C := {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y + DY){$ELSE}Image.Canvas.Pixels[X, Y + DY]{$ENDIF};
+        while (C = RiverColor) or (C = UnrecognizedColor) do
+        begin
+          Dec(DY);
+          C := {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y + DY){$ELSE}Image.Canvas.Pixels[X, Y + DY]{$ENDIF};
+        end;
+        if C <> BgColor then OpenY := False;
+        Inc(DY);
+        Top := Y + DY;
+        C := {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y + DY){$ELSE}Image.Canvas.Pixels[X, Y + DY]{$ENDIF};
+        while (C = RiverColor) or (C = UnrecognizedColor) do
+        begin
+          Inc(DY);
+          C := {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y + DY){$ELSE}Image.Canvas.Pixels[X, Y + DY]{$ENDIF};
+        end;
+        if C <> BgColor then OpenY := False;
+        Bottom := Y + DY - 1;
+        if (OpenX and (Right - Left <= Bottom - Top)) or (OpenY and (Right - Left >= Bottom - Top)) then
+        begin
+          {$IFDEF FPC}GlobalFastSetPixel(Image, X, Y, UnrecognizedColor){$ELSE}Image.Canvas.Pixels[X, Y] := UnrecognizedColor{$ENDIF};
+          Result := True;
+        end;
+      end;
+  if Result then
+  begin
     for X := 0 to Image.Width - 1 do
       for Y := 0 to Image.Height - 1 do
-        if Pixels[X, Y] = RiverColor then
-        begin
-          DX := 0;
-          DY := 0;
-          OpenX := True;
-          OpenY := True;
-          while (Pixels[X + DX, Y] = RiverColor) or (Pixels[X + DX, Y] = UnrecognizedColor) do Dec(DX);
-          if Pixels[X + DX, Y] <> BgColor then OpenX := False;
-          Inc(DX);
-          Left := X + DX;
-          while (Pixels[X + DX, Y] = RiverColor) or (Pixels[X + DX, Y] = UnrecognizedColor) do Inc(DX);
-          if Pixels[X + DX, Y] <> BgColor then OpenX := False;
-          Right := X + DX - 1;
-          while (Pixels[X, Y + DY] = RiverColor) or (Pixels[X, Y + DY] = UnrecognizedColor) do Dec(DY);
-          if Pixels[X, Y + DY] <> BgColor then OpenY := False;
-          Inc(DY);
-          Top := Y + DY;
-          while (Pixels[X, Y + DY] = RiverColor) or (Pixels[X, Y + DY] = UnrecognizedColor) do Inc(DY);
-          if Pixels[X, Y + DY] <> BgColor then OpenY := False;
-          Bottom := Y + DY - 1;
-          if (OpenX and (Right - Left <= Bottom - Top)) or (OpenY and (Right - Left >= Bottom - Top)) then
+        if (StartX = -1) and (StartY = -1) then
+          if ({$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = UnrecognizedColor) and (EmptyPointsCount(X, Y, Image) = 0) and (CheckedPointsCount(X, Y, Image) > 0) then
           begin
-            Pixels[X, Y] := UnrecognizedColor;
-            Result := True;
+            StartX := X;
+            StartY := Y;
           end;
-        end;
-  if Result then
-    with Image.Canvas do
-    begin
-      for X := 0 to Image.Width - 1 do
-        for Y := 0 to Image.Height - 1 do
-          if (StartX = -1) and (StartY = -1) then
-            if (Pixels[X, Y] = UnrecognizedColor) and (EmptyPointsCount(X, Y, Image) = 0) and (CheckedPointsCount(X, Y, Image) > 0) then
+    for X := 0 to Image.Width - 1 do
+      for Y := 0 to Image.Height - 1 do
+        if (StartX = -1) and (StartY = -1) then
+          if (EmptyPointsCount(X, Y, Image) = 0) and ({$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = UnrecognizedColor) then
+            if (StartX = -1) and (StartY = -1) then
             begin
-              StartX := X;
-              StartY := Y;
-            end;
-      for X := 0 to Image.Width - 1 do
-        for Y := 0 to Image.Height - 1 do
-          if (StartX = -1) and (StartY = -1) then
-            if (EmptyPointsCount(X, Y, Image) = 0) and (Pixels[X, Y] = UnrecognizedColor) then
-              if (StartX = -1) and (StartY = -1) then
+              Neighbours := 0;
+              for DX := -1 to 1 do
+                for DY := -1 to 1 do
+                  if {$IFDEF FPC}GlobalFastGetPixel(Image, X + DX, Y + DY){$ELSE}Image.Canvas.Pixels[X + DX, Y + DY]{$ENDIF} = UnrecognizedColor then Inc(Neighbours);
+              if Neighbours = 2 then
               begin
-                Neighbours := 0;
-                for DX := -1 to 1 do
-                  for DY := -1 to 1 do
-                    if Pixels[X + DX, Y + DY] = UnrecognizedColor then Inc(Neighbours);
-                if Neighbours = 2 then
-                begin
-                  StartX := X;
-                  StartY := Y;
-                end;
+                StartX := X;
+                StartY := Y;
               end;
-      for X := 0 to Image.Width - 1 do
-        for Y := 0 to Image.Height - 1 do
-          if Pixels[X, Y] = UnrecognizedColor then Pixels[X, Y] := RiverColor;
-    end;
+            end;
+    for X := 0 to Image.Width - 1 do
+      for Y := 0 to Image.Height - 1 do
+        if {$IFDEF FPC}GlobalFastGetPixel(Image, X, Y){$ELSE}Image.Canvas.Pixels[X, Y]{$ENDIF} = UnrecognizedColor then
+          {$IFDEF FPC}GlobalFastSetPixel(Image, X, Y, RiverColor){$ELSE}Image.Canvas.Pixels[X, Y] := RiverColor{$ENDIF};
+  end;
   Result := Result and (StartX > -1) and (StartY > -1);
 end;
 
@@ -3995,6 +4450,11 @@ begin
   Radius := 3;
   FirstPoint := RiverKeyPoints.Count;
   BitMap.LoadFromFile(RiverMapFileName);
+{$IFDEF FPC}
+  EnsureBitmapFastRaw24(BitMap);
+  BitMap.BeginUpdate(False);
+  try
+{$ENDIF}
   with TXProject(Project).Resource.DecalSetManager do
     if RiverDecalSetList.Count > 0 then
     begin
@@ -4013,7 +4473,8 @@ begin
             if Found then
             begin
               Point := RiverKeyPoints.AddRiverKeyPoint;
-              Point.SetPosition(AffineVectorMake(Column * MapWidth / BitMap.Width, BitMap.Canvas.Pixels[Column, Row],
+              Point.SetPosition(AffineVectorMake(Column * MapWidth / BitMap.Width,
+                {$IFDEF FPC}GlobalFastGetPixel(BitMap, Column, Row){$ELSE}BitMap.Canvas.Pixels[Column, Row]{$ENDIF},
                 Row * MapHeight / BitMap.Height));
             end;
           end;
@@ -4022,7 +4483,8 @@ begin
           if IsRiverPixel(Column, Row) and (GetRiverPixelCount(Column, Row) = 1) then
           begin
             Point := RiverKeyPoints.AddRiverKeyPoint;
-            Point.SetPosition(AffineVectorMake(Column * MapWidth / BitMap.Width, BitMap.Canvas.Pixels[Column, Row],
+            Point.SetPosition(AffineVectorMake(Column * MapWidth / BitMap.Width,
+              {$IFDEF FPC}GlobalFastGetPixel(BitMap, Column, Row){$ELSE}BitMap.Canvas.Pixels[Column, Row]{$ENDIF},
               Row * MapHeight / BitMap.Height));
           end;
 
@@ -4064,7 +4526,7 @@ begin
                 begin
                   Neighbours := GetRiverPixelCount(K + X, L + Y);
                   if (Neighbours = 1) or ((Neighbours = 2) and IsPixelInCorner(K + X, L + Y)) then
-                    BitMap.Canvas.Pixels[K + X, L + Y] := BgColor;
+                    {$IFDEF FPC}GlobalFastSetPixel(BitMap, K + X, L + Y, BgColor){$ELSE}BitMap.Canvas.Pixels[K + X, L + Y] := BgColor{$ENDIF};
                 end;
           end;
         end;
@@ -4084,7 +4546,7 @@ begin
             if IsRiverDelta(X, Y) then Point.Delta := True;
             PixelX := X;
             PixelY := Y;
-            PixelColor := BitMap.Canvas.Pixels[X, Y];
+            PixelColor := {$IFDEF FPC}GlobalFastGetPixel(BitMap, X, Y){$ELSE}BitMap.Canvas.Pixels[X, Y]{$ENDIF};
             Found := True;
             Break;
           end;
@@ -4116,12 +4578,12 @@ begin
                       PixelY := PixelY + J;
                       Moved := True;
                       Travelled := Travelled + Sqrt(Sqr(I * MapWidth / BitMap.Width) + Sqr(J * MapHeight / BitMap.Height));
-                      if (BitMap.Canvas.Pixels[PixelX, PixelY] <> PixelColor) or (Travelled >= RiverPointsDistance) then
+                      if ({$IFDEF FPC}GlobalFastGetPixel(BitMap, PixelX, PixelY){$ELSE}BitMap.Canvas.Pixels[PixelX, PixelY]{$ENDIF} <> PixelColor) or (Travelled >= RiverPointsDistance) then
                       begin
                         Other := RiverKeyPoints.AddRiverKeyPoint;
                         Other.SetPosition(AffineVectorMake(PixelX * MapWidth / BitMap.Width, PixelColor,
                           PixelY * MapHeight / BitMap.Height));
-                        PixelColor := BitMap.Canvas.Pixels[PixelX, PixelY];
+                        PixelColor := {$IFDEF FPC}GlobalFastGetPixel(BitMap, PixelX, PixelY){$ELSE}BitMap.Canvas.Pixels[PixelX, PixelY]{$ENDIF};
                         Point.LinkNames.Add(Other.Name);
                         Point.Links.Add(Other);
                         Other.LinkNames.Add(Point.Name);
@@ -4129,7 +4591,7 @@ begin
                         Point := Other;
                         Travelled := 0;
                       end;
-                      BitMap.Canvas.Pixels[X, PreviousY] := BgColor;
+                      {$IFDEF FPC}GlobalFastSetPixel(BitMap, X, PreviousY, BgColor){$ELSE}BitMap.Canvas.Pixels[X, PreviousY] := BgColor{$ENDIF};
                     end
                     else if (Neighbours > 3) or (Neighbours = 1) or
                             ((Neighbours = 3) and not IsPixelInCorner(PixelX + I, PixelY + J)) then
@@ -4147,7 +4609,7 @@ begin
                       begin
                         Other := RiverKeyPoints.AddRiverKeyPoint;
                         Other.SetPosition(AffineVectorMake((PixelX + I) * MapWidth / BitMap.Width,
-                          BitMap.Canvas.Pixels[PixelX + I, PixelY + J], (PixelY + J) * MapHeight / BitMap.Height));
+                          {$IFDEF FPC}GlobalFastGetPixel(BitMap, PixelX + I, PixelY + J){$ELSE}BitMap.Canvas.Pixels[PixelX + I, PixelY + J]{$ENDIF}, (PixelY + J) * MapHeight / BitMap.Height));
                         if IsRiverStart(PixelX + I, PixelY + J) then Other.Start := True;
                         if IsRiverDelta(PixelX + I, PixelY + J) then Other.Delta := True;
                       end
@@ -4158,7 +4620,7 @@ begin
                             begin
                               Neighbours := GetRiverPixelCount(PixelX + I + K, PixelY + J + L);
                               if IsDeadlockPixel(PixelX + I + K, PixelY + J + L) then
-                                BitMap.Canvas.Pixels[PixelX + I + K, PixelY + J + L] := BgColor;
+                                {$IFDEF FPC}GlobalFastSetPixel(BitMap, PixelX + I + K, PixelY + J + L, BgColor){$ELSE}BitMap.Canvas.Pixels[PixelX + I + K, PixelY + J + L] := BgColor{$ENDIF};
                             end;
                       Point.LinkNames.Add(Other.Name);
                       Point.Links.Add(Other);
@@ -4177,6 +4639,11 @@ begin
         RiverKeyPoints.GetRiverKeyPoint(X).DeleteNeighbourNode(RiverKeyPoints.GetRiverKeyPoint(X));
       RiverKeyPoints.MergeTrackNodes(1);
     end;
+{$IFDEF FPC}
+  finally
+    BitMap.EndUpdate(False);
+  end;
+{$ENDIF}
 end;
 
 procedure TXGlobalMapGenerator.TipRiverKeyPoints;
@@ -4484,7 +4951,10 @@ begin
     if IsInRange(X, 0, MapWidth) and IsInRange(Y, 0, MapHeight) and WaterMap[X, Y] then Inc(WaterTiles);
     Inc(TotalTiles);
   end;
-  Result := WaterTiles / TotalTiles > RoadWaterFactor;
+  if TotalTiles > 0 then
+    Result := WaterTiles / TotalTiles > RoadWaterFactor
+  else
+    Result := False;
 end;
 
 procedure TXGlobalMapGenerator.PutMainRoads;
@@ -4701,7 +5171,7 @@ end;
 
 procedure TXGlobalMapGenerator.AddVillageRoads;
 var
-  I, J, Start, CurrentTown, NextTown: Integer;
+  I, J, Start, EndIdx, CurrentTown, NextTown: Integer;
   Parent: TXTown;
   Road: TXDecalSet;
   FirstDirection, LastDirection: TAffineVector;
@@ -4749,6 +5219,7 @@ begin
         end;
       end;
       TownPositionsList.Add(AllTowns.GetTown(UnconnectedIndices[Start]).Position);
+      EndIdx := Start + UnconnectedIndices.Count - 1;
       for I := Start to Start + UnconnectedIndices.Count - 2 do
       begin
         CurrentTown := UnconnectedIndices[I mod UnconnectedIndices.Count];
@@ -4757,15 +5228,19 @@ begin
         LastDirection := VectorSubtract(AllTowns.GetTown(NextTown).Position, Parent.Position);
         if Abs(GetAngleBetweenVectors(FirstDirection, LastDirection)) < Road.MaxConnectAngle then
           TownPositionsList.Add(AllTowns.GetTown(NextTown).Position)
-        else Break;
+        else
+        begin
+          EndIdx := I;
+          Break;
+        end;
       end;
-      if I < UnconnectedIndices.Count then
-        for J := I downto Start do UnconnectedIndices.Delete(J)
+      if EndIdx < UnconnectedIndices.Count then
+        for J := EndIdx downto Start do UnconnectedIndices.Delete(J)
       else
       begin
-        I := I mod UnconnectedIndices.Count;
+        EndIdx := EndIdx mod UnconnectedIndices.Count;
         for J := UnconnectedIndices.Count - 1 downto Start do UnconnectedIndices.Delete(J);
-        for J := I downto 0 do UnconnectedIndices.Delete(J);
+        for J := EndIdx downto 0 do UnconnectedIndices.Delete(J);
       end;
       if TownPositionsList.Count > 1 then
       begin
@@ -4791,12 +5266,22 @@ end;
 
 procedure TXGlobalMapGenerator.SaveAngleMapToBMP(FileName: AnsiString);
 var
-  X, Y: Integer;
+  X, Y, Gray: Integer;
   Cosine, Angle: Single;
   U, V: TAffineVector;
+{$IFDEF FPC}
+  View: TGlobalFastBitmap;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  BitMap.PixelFormat := pf24bit;
+{$ENDIF}
   BitMap.Width := Terrain.Width;
   BitMap.Height := Terrain.Height;
+{$IFDEF FPC}
+  GlobalFastBitmapInit(View, BitMap, True);
+  try
+{$ENDIF}
   with Terrain.TerrainData do
     for X := 0 to MapWidth - 2 do
       for Y := 0 to MapHeight - 2 do
@@ -4808,8 +5293,19 @@ begin
         U[1] := Abs(U[1]);
         Cosine := VectorDotProduct(U, YVector);
         Angle := RadToDeg(ArcCos(Cosine));
-        BitMap.Canvas.Pixels[X, MapHeight - Y] := OSWGeometry.Round(Angle * 255 / 90) * $010101;
+        Gray := OSWGeometry.Round(Angle * 255 / 90);
+        if Gray < 0 then Gray := 0 else if Gray > 255 then Gray := 255;
+{$IFDEF FPC}
+        GlobalFastBitmapSetPixel(View, X, MapHeight - Y, Gray * $010101);
+{$ELSE}
+        BitMap.Canvas.Pixels[X, MapHeight - Y] := Gray * $010101;
+{$ENDIF}
       end;
+{$IFDEF FPC}
+  finally
+    GlobalFastBitmapDone(View);
+  end;
+{$ENDIF}
   BitMap.SaveToFile(FileName);
 end;
 

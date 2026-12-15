@@ -221,72 +221,74 @@ begin
          CurrentVertexCount:=NVertices;
          Marker:=AllocMem((NVertices div 8) + 1); // one bit for each vertex
          GetMem(SmoothIndices, NVertices * SizeOf(TSmoothIndexEntry));
-
-         if SmoothArray=nil then begin
-            for face:=0 to NFaces-1 do with FaceArray[Face] do begin
-               with mesh.Vertices do begin
-                  VectorSubtract(Items[V1], Items[V2], vector1);
-                  VectorSubtract(Items[V3], Items[V2], vector2);
-               end;
-               if standardNormalsOrientation then
-                  Normal:=VectorCrossProduct(Vector1, Vector2)
-               else Normal:=VectorCrossProduct(Vector2, Vector1);
-               for Vertex:=0 to 2 do begin
-                  CurrentIndex:=FaceRec[Vertex];
-                  if IsVertexMarked(Marker, CurrentIndex) then begin
-                     DuplicateVertex(CurrentIndex);
-                     FaceRec[Vertex]:=CurrentVertexCount-1;
-                     mesh.Normals.Put(CurrentVertexCount-1, Normal);
-                  end else begin
-                     mesh.Normals.Put(CurrentIndex, Normal);
-                     MarkVertex(Marker, CurrentIndex);
+         try
+            if SmoothArray=nil then begin
+               for face:=0 to NFaces-1 do with FaceArray[Face] do begin
+                  with mesh.Vertices do begin
+                     VectorSubtract(Items[V1], Items[V2], vector1);
+                     VectorSubtract(Items[V3], Items[V2], vector2);
+                  end;
+                  if standardNormalsOrientation then
+                     Normal:=VectorCrossProduct(Vector1, Vector2)
+                  else Normal:=VectorCrossProduct(Vector2, Vector1);
+                  for Vertex:=0 to 2 do begin
+                     CurrentIndex:=FaceRec[Vertex];
+                     if IsVertexMarked(Marker, CurrentIndex) then begin
+                        DuplicateVertex(CurrentIndex);
+                        FaceRec[Vertex]:=CurrentVertexCount-1;
+                        mesh.Normals.Put(CurrentVertexCount-1, Normal);
+                     end else begin
+                        mesh.Normals.Put(CurrentIndex, Normal);
+                        MarkVertex(Marker, CurrentIndex);
+                     end;
                   end;
                end;
-            end;
-         end else begin
-            for Face:=0 to NFaces-1 do with FaceArray[Face] do begin
-               with mesh.Vertices do begin
-                  VectorSubtract(Items[V1], Items[V2], vector1);
-                  VectorSubtract(Items[V3], Items[V2], vector2);
-               end;
-               if standardNormalsOrientation then
-                  Normal:=VectorCrossProduct(Vector1, Vector2)
-               else Normal:=VectorCrossProduct(Vector2, Vector1);
-               SmoothingGroup:=SmoothArray[Face];
-               for Vertex:=0 to 2 do begin
-                  currentIndex:=FaceRec[Vertex];
-                  if IsVertexMarked(Marker, currentIndex) then begin
-                     if SmoothingGroup = 0 then begin
-                        DuplicateVertex(CurrentIndex);
-                        FaceRec[Vertex]:=CurrentVertexCount - 1;
-                        mesh.Normals.Put(CurrentVertexCount - 1, Normal);
-                        MarkVertex(Marker, CurrentVertexCount - 1);
-                     end else begin
-                        TargetVertex:=GetSmoothIndex(CurrentIndex, SmoothingGroup, SmoothIndices);
-                        if TargetVertex < 0 then begin
+            end else begin
+               for Face:=0 to NFaces-1 do with FaceArray[Face] do begin
+                  with mesh.Vertices do begin
+                     VectorSubtract(Items[V1], Items[V2], vector1);
+                     VectorSubtract(Items[V3], Items[V2], vector2);
+                  end;
+                  if standardNormalsOrientation then
+                     Normal:=VectorCrossProduct(Vector1, Vector2)
+                  else Normal:=VectorCrossProduct(Vector2, Vector1);
+                  SmoothingGroup:=SmoothArray[Face];
+                  for Vertex:=0 to 2 do begin
+                     currentIndex:=FaceRec[Vertex];
+                     if IsVertexMarked(Marker, currentIndex) then begin
+                        if SmoothingGroup = 0 then begin
                            DuplicateVertex(CurrentIndex);
                            FaceRec[Vertex]:=CurrentVertexCount - 1;
                            mesh.Normals.Put(CurrentVertexCount - 1, Normal);
-                           StoreSmoothIndex(CurrentIndex, SmoothingGroup, CurrentVertexCount - 1, SmoothIndices);
-                           StoreSmoothIndex(CurrentVertexCount - 1, SmoothingGroup, CurrentVertexCount - 1, SmoothIndices);
                            MarkVertex(Marker, CurrentVertexCount - 1);
                         end else begin
-                           mesh.Normals.Put(TargetVertex, VectorAdd(mesh.Normals[TargetVertex], Normal));
-                           FaceRec[Vertex]:=TargetVertex;
+                           TargetVertex:=GetSmoothIndex(CurrentIndex, SmoothingGroup, SmoothIndices);
+                           if TargetVertex < 0 then begin
+                              DuplicateVertex(CurrentIndex);
+                              FaceRec[Vertex]:=CurrentVertexCount - 1;
+                              mesh.Normals.Put(CurrentVertexCount - 1, Normal);
+                              StoreSmoothIndex(CurrentIndex, SmoothingGroup, CurrentVertexCount - 1, SmoothIndices);
+                              StoreSmoothIndex(CurrentVertexCount - 1, SmoothingGroup, CurrentVertexCount - 1, SmoothIndices);
+                              MarkVertex(Marker, CurrentVertexCount - 1);
+                           end else begin
+                              mesh.Normals.Put(TargetVertex, VectorAdd(mesh.Normals[TargetVertex], Normal));
+                              FaceRec[Vertex]:=TargetVertex;
+                           end;
                         end;
+                     end else begin
+                        mesh.Normals.Put(CurrentIndex, Normal);
+                        FillChar(SmoothIndices[CurrentIndex], SizeOf(TSmoothIndexEntry), $FF);
+                        if SmoothingGroup <> 0 then
+                           StoreSmoothIndex(CurrentIndex, SmoothingGroup, CurrentIndex, SmoothIndices);
+                        MarkVertex(Marker, CurrentIndex);
                      end;
-                  end else begin
-                     mesh.Normals.Put(CurrentIndex, Normal);
-                     FillChar(SmoothIndices[CurrentIndex], SizeOf(TSmoothIndexEntry), $FF);
-                     if SmoothingGroup <> 0 then
-                        StoreSmoothIndex(CurrentIndex, SmoothingGroup, CurrentIndex, SmoothIndices);
-                     MarkVertex(Marker, CurrentIndex);
                   end;
                end;
             end;
+         finally
+            FreeMem(Marker);
+            FreeMem(SmoothIndices);
          end;
-         FreeMem(Marker);
-         FreeMem(SmoothIndices);
 
          mesh.Normals.Normalize;
 

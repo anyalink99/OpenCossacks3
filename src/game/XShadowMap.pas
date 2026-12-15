@@ -216,8 +216,8 @@ begin
   FLightPosition.Free;
   FLightTarget.Free;
   FLightUp.Free;
-  FFrustum.Destroy;
-  LightShader.Destroy;
+  FFrustum.Free;
+  FLightShader.Free;
   inherited Destroy;
 end;
 { @end $81B858 }
@@ -304,11 +304,13 @@ end;
 
 { @routine $81B97C TXShadowMap_DoRender }
 procedure TXShadowMap.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
+var
+  UseLightShader: Boolean;
 begin
-  if (GetShadowed and RenderSelf)
-    and (RenderingShadow or (LightShader.Enabled and LightShader.GetGLSLSupport)) then
+  UseLightShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
+  if (GetShadowed and RenderSelf) and (RenderingShadow or UseLightShader) then
   begin
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if UseLightShader then
     begin
       LightShader.Environment.NewTime := FTime;
       LightShader.Environment.Shadowed := True;
@@ -317,35 +319,41 @@ begin
     end;
     DoRenderDepthTexture(RCI);
     RCI.States.ResetGLMaterialColors;
-    FHorizon.DoRender(RCI, True, True);
+    if FHorizon <> nil then
+      FHorizon.DoRender(RCI, True, True);
     DoApplyDepthTexture(RCI);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if UseLightShader then
     begin
       LightShader.SetShaderTarget(stHF);
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
-    FTerrain.DoRender(RCI, True, True);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FTerrain <> nil then
+      FTerrain.DoRender(RCI, True, True);
+    if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
     glActiveTextureARB(GLTextureUnit3);
     glDisable(GLTexture2DTarget);
     glActiveTextureARB(GLTextureUnit0);
-    FGroupDataViewer.DoRender(RCI, True, False);
-    FHighlightRender.DoRender(RCI, True, False);
+    if FGroupDataViewer <> nil then
+      FGroupDataViewer.DoRender(RCI, True, False);
+    if FHighlightRender <> nil then
+      FHighlightRender.DoRender(RCI, True, False);
     glActiveTextureARB(GLTextureUnit3);
     glEnable(GLTexture2DTarget);
     glActiveTextureARB(GLTextureUnit0);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if UseLightShader then
     begin
       LightShader.SetShaderTarget(stDef);
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
-    FSpacePartition.DoRender(RCI, True, True);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FSpacePartition <> nil then
+      FSpacePartition.DoRender(RCI, True, True);
+    if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
-    if TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
+    if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
+       TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
     begin
-      if LightShader.Enabled and LightShader.GetGLSLSupport then
+      if UseLightShader then
       begin
         if TXTerrain(FTerrain).FHeightField.FCoverPPLEnabled then
           LightShader.SetShaderTarget(stGrass)
@@ -353,14 +361,14 @@ begin
         RCI.States.ApplyShader(LightShader, @RCI, Self);
       end;
       TXTerrain(FTerrain).DoRenderCover(RCI);
-      if LightShader.Enabled and LightShader.GetGLSLSupport then
+      if UseLightShader then
         RCI.States.UnApplyShader(LightShader, @RCI);
     end;
     DoUnApplyDepthTexture(RCI);
   end
   else
   begin
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if UseLightShader then
     begin
       LightShader.Environment.NewTime := FTime;
       LightShader.Environment.Shadowed := False;
@@ -368,28 +376,34 @@ begin
       LightShader.Environment.ShadowColor := FLightDiffuse.Channels;
     end;
     RCI.States.ResetGLMaterialColors;
-    FHorizon.DoRender(RCI, True, True);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FHorizon <> nil then
+      FHorizon.DoRender(RCI, True, True);
+    if UseLightShader then
     begin
       LightShader.SetShaderTarget(stHF);
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
-    FTerrain.DoRender(RCI, True, True);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FTerrain <> nil then
+      FTerrain.DoRender(RCI, True, True);
+    if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
-    FGroupDataViewer.DoRender(RCI, True, False);
-    FHighlightRender.DoRender(RCI, True, False);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FGroupDataViewer <> nil then
+      FGroupDataViewer.DoRender(RCI, True, False);
+    if FHighlightRender <> nil then
+      FHighlightRender.DoRender(RCI, True, False);
+    if UseLightShader then
     begin
       LightShader.SetShaderTarget(stDef);
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
-    FSpacePartition.DoRender(RCI, True, True);
-    if LightShader.Enabled and LightShader.GetGLSLSupport then
+    if FSpacePartition <> nil then
+      FSpacePartition.DoRender(RCI, True, True);
+    if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
-    if TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
+    if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
+       TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
     begin
-      if LightShader.Enabled and LightShader.GetGLSLSupport then
+      if UseLightShader then
       begin
         if TXTerrain(FTerrain).FHeightField.FCoverPPLEnabled then
           LightShader.SetShaderTarget(stGrass)
@@ -397,7 +411,7 @@ begin
         RCI.States.ApplyShader(LightShader, @RCI, Self);
       end;
       TXTerrain(FTerrain).DoRenderCover(RCI);
-      if LightShader.Enabled and LightShader.GetGLSLSupport then
+      if UseLightShader then
         RCI.States.UnApplyShader(LightShader, @RCI);
     end;
   end;
@@ -435,9 +449,13 @@ begin
     FSupported := False;
   if not FShadowCompareSupported then
     FSupported := False;
-  glGetIntegerv(GLMaxTextureUnits, @FTextureUnitCount);
-  if FTextureUnitCount < 2 then
-    FSupported := False;
+  FTextureUnitCount := 0;
+  if FSupported then
+  begin
+    glGetIntegerv(GLMaxTextureUnits, @FTextureUnitCount);
+    if FTextureUnitCount < 2 then
+      FSupported := False;
+  end;
   if FSupported and FFramebufferSupported and (GLVendor = dglATI) then
     FUseColorAttachment := True;
 end;
@@ -552,6 +570,7 @@ begin
       glTexImage2D(GLTexture2DTarget, 0, GLRGBFormat, FViewportWidth, FViewportHeight,
         0, GLRGBFormat, GLUnsignedByteType, nil);
     end;
+    glBindTexture(GLTexture2DTarget, 0);
     glActiveTextureARB(GLTextureUnit0);
     FTexturesDirty := False;
   end;
@@ -589,44 +608,46 @@ end;
 { @routine $81C438 TXShadowMap_SetDepthTextureWidth }
 procedure TXShadowMap.SetDepthTextureWidth(Value: Integer);
 begin
-  if Value <> FViewportWidth then
-    if Frac(Ln(Value) / Ln(2)) = 0 then
-    begin
-      FViewportWidth := Value;
-      FTexturesDirty := True;
-    end;
+  if (Value <> FViewportWidth) and (Value > 0) and ((Value and (Value - 1)) = 0) then
+  begin
+    FViewportWidth := Value;
+    FTexturesDirty := True;
+  end;
 end;
 { @end $81C438 }
 
 { @routine $81C4A8 TXShadowMap_SetDepthTextureHeight }
 procedure TXShadowMap.SetDepthTextureHeight(Value: Integer);
 begin
-  if Value <> FViewportHeight then
-    if Frac(Ln(Value) / Ln(2)) = 0 then
-    begin
-      FViewportHeight := Value;
-      FTexturesDirty := True;
-    end;
+  if (Value <> FViewportHeight) and (Value > 0) and ((Value and (Value - 1)) = 0) then
+  begin
+    FViewportHeight := Value;
+    FTexturesDirty := True;
+  end;
 end;
 { @end $81C4A8 }
 
 { @routine $81C518 TXShadowMap_SetDepthTextureSize }
 procedure TXShadowMap.SetDepthTextureSize(Width, Height: Integer);
 begin
-  if (Width <> FViewportWidth) or (Height <> FViewportHeight) then
-    if (Frac(Ln(Width) / Ln(2)) = 0) and (Frac(Ln(Height) / Ln(2)) = 0) then
-    begin
-      FViewportWidth := Width;
-      FViewportHeight := Height;
-      FTexturesDirty := True;
-    end;
+  if ((Width <> FViewportWidth) or (Height <> FViewportHeight)) and
+     (Width > 0) and ((Width and (Width - 1)) = 0) and
+     (Height > 0) and ((Height and (Height - 1)) = 0) then
+  begin
+    FViewportWidth := Width;
+    FViewportHeight := Height;
+    FTexturesDirty := True;
+  end;
 end;
 { @end $81C518 }
 
 { @routine $81C5D8 TXShadowMap_GetTextureSize }
 function TXShadowMap.GetTextureSize(Value: Integer): Integer;
 begin
-  Result := OSWGeometry.Round(Power(2, OSWGeometry.Trunc(Ln(Value) / Ln(2))));
+  Result := 1;
+  if Value <= 1 then Exit;
+  while Result <= (Value shr 1) do
+    Result := Result shl 1;
 end;
 { @end $81C5D8 }
 
@@ -641,7 +662,8 @@ begin
     SetVector(Points[I], Quad[I], 0);
     Points[I][3] := 1;
     Points[I] := VectorTransform(Points[I], Matrix);
-    ScaleVector(Points[I], 1 / Points[I][3]);
+    if Abs(Points[I][3]) > 1e-12 then
+      ScaleVector(Points[I], 1 / Points[I][3]);
     SetVector(Result[I], Points[I]);
   end;
 end;
@@ -651,8 +673,9 @@ end;
 procedure TXShadowMap.TrapezoidTransformationXY(const CornerA, CornerB, CornerC, CornerD: TVector; var Projection: TMatrix);
 var
   I: Integer;
+  EdgeLen: Single;
   V, W, Intersection, A, B, C, D: TVector;
-  Scale, Project, Recenter, Stretch, UnusedTransform, Translate, Rotate, Center, Shear: TMatrix;
+  Scale, Project, Recenter, Stretch, Translate, Rotate, Center, Shear: TMatrix;
 begin
   V := VectorCombine(CornerC, CornerD, 0.5, 0.5);
   SetVector(Translate[0], 1, 0, 0, 0);
@@ -664,7 +687,9 @@ begin
   C := VectorTransform(CornerC, Translate);
   D := VectorTransform(CornerD, Translate);
   V := VectorSubtract(C, D);
-  ScaleVector(V, 1 / VectorLength(VectorSubtract(C, D)));
+  EdgeLen := VectorLength(V);
+  if EdgeLen <= 1e-12 then Exit;
+  ScaleVector(V, 1 / EdgeLen);
   SetVector(Rotate[0], V[0], V[1], 0, 0);
   SetVector(Rotate[1], V[1], -V[0], 0, 0);
   SetVector(Rotate[2], 0, 0, 1, 0);
@@ -675,6 +700,7 @@ begin
   D := VectorTransform(D, Rotate);
   if InfiniteLineIntersection(A[0], A[1], D[0], D[1], B[0], B[1], C[0], C[1], Intersection[0], Intersection[1]) then
   begin
+    Intersection[2] := 0;
     Intersection[3] := 1;
     V := Intersection;
     SetVector(Center[0], 1, 0, 0, 0);
@@ -687,6 +713,7 @@ begin
     D := VectorTransform(D, Center);
     Intersection := VectorAdd(C, D);
     V := VectorScale(Intersection, 0.5);
+    if Abs(V[1]) <= 1e-12 then Exit;
     SetVector(Shear[0], 1, 0, 0, 0);
     SetVector(Shear[1], -V[0] / V[1], 1, 0, 0);
     SetVector(Shear[2], 0, 0, 1, 0);
@@ -696,6 +723,7 @@ begin
     C := VectorTransform(C, Shear);
     D := VectorTransform(D, Shear);
     V := C;
+    if (Abs(V[0]) <= 1e-12) or (Abs(V[1]) <= 1e-12) then Exit;
     SetVector(Scale[0], 1 / V[0], 0, 0, 0);
     SetVector(Scale[1], 0, 1 / V[1], 0, 0);
     SetVector(Scale[2], 0, 0, 1, 0);
@@ -714,6 +742,7 @@ begin
     D := VectorTransform(D, Project);
     W := C;
     V := A;
+    if (Abs(V[3]) <= 1e-12) or (Abs(W[3]) <= 1e-12) then Exit;
     SetVector(Recenter[0], 1, 0, 0, 0);
     SetVector(Recenter[1], 0, 1, 0, 0);
     SetVector(Recenter[2], 0, 0, 1, 0);
@@ -722,11 +751,14 @@ begin
     B := VectorTransform(B, Recenter);
     C := VectorTransform(C, Recenter);
     D := VectorTransform(D, Recenter);
+    if (Abs(A[3]) <= 1e-12) or (Abs(B[3]) <= 1e-12) or
+       (Abs(C[3]) <= 1e-12) or (Abs(D[3]) <= 1e-12) then Exit;
     for I := 0 to 3 do A[I] := A[I] / A[3];
     for I := 0 to 3 do B[I] := B[I] / B[3];
     for I := 0 to 3 do C[I] := C[I] / C[3];
     for I := 0 to 3 do D[I] := D[I] / D[3];
     V := A;
+    if Abs(V[1]) <= 1e-12 then Exit;
     SetVector(Stretch[0], 1, 0, 0, 0);
     SetVector(Stretch[1], 0, -V[3] / V[1], 0, 0);
     SetVector(Stretch[2], 0, 0, 1, 0);
@@ -755,6 +787,7 @@ begin
     B := VectorTransform(B, Center);
     C := VectorTransform(C, Center);
     D := VectorTransform(D, Center);
+    if (Abs(A[0]) <= 1e-12) or (Abs(A[1]) <= 1e-12) then Exit;
     V[0] := 1 / Abs(A[0]);
     V[1] := 1 / Abs(A[1]);
     SetVector(Shear[0], V[0], 0, 0, 0);
@@ -775,8 +808,9 @@ end;
 procedure TXShadowMap.TrapezoidTransformationXZ(const CornerA, CornerB, CornerC, CornerD: TVector; var Projection: TMatrix);
 var
   I: Integer;
+  EdgeLen: Single;
   V, W, Intersection, A, B, C, D: TVector;
-  Scale, Project, Recenter, Stretch, UnusedTransform, Translate, Rotate, Center, Shear: TMatrix;
+  Scale, Project, Recenter, Stretch, Translate, Rotate, Center, Shear: TMatrix;
 begin
   V := VectorCombine(CornerC, CornerD, 0.5, 0.5);
   SetVector(Translate[0], 1, 0, 0, 0);
@@ -788,7 +822,9 @@ begin
   C := VectorTransform(CornerC, Translate);
   D := VectorTransform(CornerD, Translate);
   V := VectorSubtract(C, D);
-  ScaleVector(V, 1 / VectorLength(VectorSubtract(C, D)));
+  EdgeLen := VectorLength(V);
+  if EdgeLen <= 1e-12 then Exit;
+  ScaleVector(V, 1 / EdgeLen);
   SetVector(Rotate[0], V[0], 0, V[2], 0);
   SetVector(Rotate[1], 0, 1, 0, 0);
   SetVector(Rotate[2], V[2], 0, -V[0], 0);
@@ -797,7 +833,8 @@ begin
   B := VectorTransform(B, Rotate);
   C := VectorTransform(C, Rotate);
   D := VectorTransform(D, Rotate);
-  InfiniteLineIntersection(A[0], A[2], D[0], D[2], B[0], B[2], C[0], C[2], Intersection[0], Intersection[2]);
+  if not InfiniteLineIntersection(A[0], A[2], D[0], D[2], B[0], B[2], C[0], C[2], Intersection[0], Intersection[2]) then Exit;
+  Intersection[1] := 0;
   Intersection[3] := 1;
   V := Intersection;
   SetVector(Center[0], 1, 0, 0, 0);
@@ -810,6 +847,7 @@ begin
   D := VectorTransform(D, Center);
   Intersection := VectorAdd(C, D);
   V := VectorScale(Intersection, 0.5);
+  if Abs(V[2]) <= 1e-12 then Exit;
   SetVector(Shear[0], 1, 0, 0, 0);
   SetVector(Shear[1], -V[0] / V[2], 1, 0, 0);
   SetVector(Shear[2], 0, 0, 1, 0);
@@ -819,6 +857,7 @@ begin
   C := VectorTransform(C, Shear);
   D := VectorTransform(D, Shear);
   V := C;
+  if (Abs(V[0]) <= 1e-12) or (Abs(V[2]) <= 1e-12) then Exit;
   SetVector(Scale[0], 1 / V[0], 0, 0, 0);
   SetVector(Scale[1], 0, 1, 0, 0);
   SetVector(Scale[2], 0, 0, 1 / V[2], 0);
@@ -837,6 +876,7 @@ begin
   D := VectorTransform(D, Project);
   W := C;
   V := A;
+  if (Abs(V[3]) <= 1e-12) or (Abs(W[3]) <= 1e-12) then Exit;
   SetVector(Recenter[0], 1, 0, 0, 0);
   SetVector(Recenter[1], 0, 1, 0, 0);
   SetVector(Recenter[2], 0, 0, 1, 0);
@@ -845,11 +885,14 @@ begin
   B := VectorTransform(B, Recenter);
   C := VectorTransform(C, Recenter);
   D := VectorTransform(D, Recenter);
+  if (Abs(A[3]) <= 1e-12) or (Abs(B[3]) <= 1e-12) or
+     (Abs(C[3]) <= 1e-12) or (Abs(D[3]) <= 1e-12) then Exit;
   for I := 0 to 3 do A[I] := A[I] / A[3];
   for I := 0 to 3 do B[I] := B[I] / B[3];
   for I := 0 to 3 do C[I] := C[I] / C[3];
   for I := 0 to 3 do D[I] := D[I] / D[3];
   V := A;
+  if Abs(V[2]) <= 1e-12 then Exit;
   SetVector(Stretch[0], 1, 0, 0, 0);
   SetVector(Stretch[1], 0, 1, 0, 0);
   SetVector(Stretch[2], 0, 0, -V[3] / V[2], 0);
@@ -870,7 +913,6 @@ end;
 procedure TXShadowMap.DoApplyTSMMatrices(var RCI: TRenderContextInfo);
 var
   LightDirection, Eye, Center, Up: TVector3f;
-  UnusedDirection: TVector3f;
   HalfWidth, HalfHeight, Alignment, Scale, Altitude: Single;
   Hull, ShadowPlane: TXQuadrangle;
   Corners: array[0..3] of TVector;
@@ -1018,6 +1060,12 @@ begin
   begin
     ProjectedGround[I] := NullVector;
     ProjectedHeight[I] := NullVector;
+    ProjectedUpper[I] := NullVector;
+    ProjectedNear[I] := NullVector;
+    Ground[I] := NullVector;
+    Height[I] := NullVector;
+    Upper[I] := NullVector;
+    Near[I] := NullVector;
   end;
   FFrustum.CalculateFrustum(FProjection, FModelView);
   with FFrustum do
@@ -1041,7 +1089,8 @@ begin
   FFrustum.ViewShadowedQuadrangle(Height);
   for I := 0 to 3 do
     if VectorLength(Height[I]) > XMath.Epsilon then Height[I][1] := SliceHeight;
-  if Scene.CurrentCamera.AbsoluteVectorToTarget[1] < 0 then
+  if (Scene <> nil) and (Scene.CurrentCamera <> nil) and
+     (Scene.CurrentCamera.AbsoluteVectorToTarget[1] < 0) then
     NearHeight := NearClip[0][1] - XMath.Epsilon
   else NearHeight := NearClip[1][1] - XMath.Epsilon;
   FFrustum.SliceHeight := NearHeight;
@@ -1079,9 +1128,6 @@ begin
   glOrtho(-HalfWidth, HalfWidth, -HalfHeight, HalfHeight, 0, FLightDepth);
   glGetFloatv($0BA7, @FProjection);
   glMatrixMode($1700);
-  glLoadIdentity();
-  gluLookAt(Eye[0], Eye[1], Eye[2], Center[0], Center[1], Center[2], Up[0], Up[1], Up[2]);
-  glGetFloatv($0BA6, @FModelView);
   Hull := TSMQuadrangle;
   ChangeTrapeziumBases(Hull[0], Hull[1], Hull[2], Hull[3]);
   ChangeQuadrangleYZ(Hull);
@@ -1096,7 +1142,8 @@ begin
   NearWidth := VectorLength(VectorSubtract(Corners[0], Corners[1]));
   FarWidth := VectorLength(VectorSubtract(Corners[2], Corners[3]));
   Span := PointLineDistance(Trapezoid[0], Trapezoid[2], VectorSubtract(Trapezoid[2], Trapezoid[3]));
-  if Span / (NearWidth / FarWidth) < FMinimumSpan then
+  if (FarWidth > XMath.Epsilon) and (NearWidth > XMath.Epsilon) and (Span > XMath.Epsilon) and
+     (Span / (NearWidth / FarWidth) < FMinimumSpan) then
   begin
     CorrectedWidth := FMinimumSpan * NearWidth / Span;
     SetVector(Midpoint, VectorCombine(Corners[2], Corners[3], 0.5, 0.5));
@@ -1155,16 +1202,19 @@ begin
       DoDestroyDepthTextureHandle;
       DoAllocateDepthTextureHandle;
     end;
+    if (FDepthTexture = nil) or (FDepthTexture.Handle = 0) then Exit;
     if FFramebuffer = nil then FFramebuffer := TOSWFBOHandle.Create;
-    if FUseColorAttachment then
+    if FUseColorAttachment and (FColorTexture <> nil) and (FColorTexture.Handle <> 0) then
     begin
       if FFramebuffer.Handle = 0 then
         FFramebuffer.InitializeDepthColor(GLTexture2DTarget, FDepthTexture.Handle,
           FColorTexture.Handle, FViewportWidth, FViewportHeight, FFramebuffer.DepthBuffer);
       RCI.States.BindFBOHandle(FFramebuffer);
-      DrawBuffers[0] := GLColorAttachment0;
-      DrawBuffers[1] := GLDepthAttachment;
-      FFramebuffer.DrawBuffers(2, @DrawBuffers);
+      if Assigned(glDrawBuffersARB) then
+      begin
+        DrawBuffers[0] := GLColorAttachment0;
+        FFramebuffer.DrawBuffers(1, @DrawBuffers);
+      end;
     end
     else
     begin
@@ -1182,6 +1232,7 @@ begin
       DoDestroyDepthTextureHandle;
       DoAllocateDepthTextureHandle;
     end;
+    if (FDepthTexture = nil) or (FDepthTexture.Handle = 0) then Exit;
   end;
   DoApplyPowerTSMMatrices(RCI);
   SavedCullFace := stCullFace in RCI.States.EnabledStates;
@@ -1227,6 +1278,7 @@ end;
 { @routine $81E7EC TXShadowMap_DoApplyDepthTexture }
 procedure TXShadowMap.DoApplyDepthTexture(var RCI: TRenderContextInfo);
 begin
+  if (FDepthTexture = nil) or (FDepthTexture.Handle = 0) then Exit;
   glActiveTextureARB(GLTextureUnit3);
   glEnable(GLTexture2DTarget);
   RCI.States.SetGLCurrentTexture(3, GLTexture2DTarget, FDepthTexture.Handle);

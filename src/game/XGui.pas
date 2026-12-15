@@ -565,7 +565,7 @@ begin
     if not Result then Result := inherited MouseMove(Sender, Shift, X, Y);
   end
   else Result := inherited MouseMove(Sender, Shift, X, Y);
-  if (Shift - [ssShift, ssAlt, ssCtrl]) <> [] then FHintControl := nil;
+  if (Shift * [ssLeft, ssRight, ssMiddle, ssDouble]) <> [] then FHintControl := nil;
   if (X <> FPreviousMouseX) or (FPreviousMouseY <> Y) then FHintTimer := FHintWaitDelay;
   DoOnMouseMove;
 end;
@@ -683,15 +683,18 @@ var
   Index: Integer;
 begin
   if Scene <> nil then Scene.BeginLock;
-  if IsObjectDelayDestroy(FLastPress) then FLastPress := nil;
-  if (FHintControl <> nil) and IsObjectDelayDestroy(FHintControl) then FHintControl := nil;
-  {$IFDEF CPUX86_64}{$IFDEF FPC}
-  for Index := 0 to FRemovedControls.Count - 1 do
-    UnregisterGuiControlTree(TOSWBaseSceneObject(FRemovedControls.List^[Index]));
-  {$ENDIF}{$ENDIF}
-  FRemovedControls.Clean;
-  ProgressDelayTimeFree(Times);
-  if Scene <> nil then Scene.EndLock;
+  try
+    if IsObjectDelayDestroy(FLastPress) then FLastPress := nil;
+    if (FHintControl <> nil) and IsObjectDelayDestroy(FHintControl) then FHintControl := nil;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    for Index := 0 to FRemovedControls.Count - 1 do
+      UnregisterGuiControlTree(TOSWBaseSceneObject(FRemovedControls.List^[Index]));
+    {$ENDIF}{$ENDIF}
+    FRemovedControls.Clean;
+    ProgressDelayTimeFree(Times);
+  finally
+    if Scene <> nil then Scene.EndLock;
+  end;
   EvaluateDelayStates;
   if (FProject = nil) or (TXProject(FProject).FProjectMode <> pmRun) then Exit;
   if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
@@ -841,7 +844,12 @@ begin
     Child := Get(Index);
     if (Child <> FBottomLayer) and (Child <> FInputLayer) and
       (Child <> FTopLayer) and (Child <> FMiniMap) then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      UnregisterGuiControlTree(Child);
+      {$ENDIF}{$ENDIF}
       Child.Free;
+    end;
   end;
 end;
 { @end $76C6B4 }
@@ -871,13 +879,22 @@ begin
     Child := Root.Get(Index);
     if Child is TOSWBaseGuiTextControl then
     begin
-      Font := FFonts.GetItemByName(TOSWBaseGuiTextControl(Child).FFont);
+      if FFonts <> nil then
+        Font := FFonts.GetItemByName(TOSWBaseGuiTextControl(Child).FFont)
+      else
+        Font := nil;
       if Font <> nil then
-        TOSWBaseGuiTextControl(Child).SetBitmapFont(Font.Font)
+      begin
+        TOSWBaseGuiTextControl(Child).SetBitmapFont(Font.Font);
+        TOSWBaseGuiTextControl(Child).SetVectorFont(nil);
+      end
       else
       begin
         TOSWBaseGuiTextControl(Child).SetBitmapFont(nil);
-        WideFont := FWideFonts.GetItemByID(TOSWBaseGuiTextControl(Child).FFont);
+        if FWideFonts <> nil then
+          WideFont := FWideFonts.GetItemByID(TOSWBaseGuiTextControl(Child).FFont)
+        else
+          WideFont := nil;
         if WideFont <> nil then
           TOSWBaseGuiTextControl(Child).SetVectorFont(WideFont.GetFont)
         else TOSWBaseGuiTextControl(Child).SetVectorFont(nil);
@@ -1767,57 +1784,60 @@ begin
   if Assigned(Stream) then
   begin
     Parser := TOSWParserEx.Create;
-    if Parser.LoadFromStream(Stream) then
-    begin
-      Node := Parser.GetSection(0);
-      if Assigned(Node) then
+    try
+      if Parser.LoadFromStream(Stream) then
       begin
-        SetStateMachineFileName(Node.ReadAsString('StateMachineFileName', GetStateMachineFileName));
-        FStateOnCreateGUI := Node.ReadAsString('StateCreateGUI', FStateOnCreateGUI);
-        FStateOnDestroyGUI := Node.ReadAsString('StateDestroyGUI', FStateOnDestroyGUI);
-        FStateOnUpdateGUI := Node.ReadAsString('StateUpdateGUI', FStateOnUpdateGUI);
-        FStateOnPressGUI := Node.ReadAsString('StateOnPressGUI', FStateOnPressGUI);
-        FStateOnUnPressGUI := Node.ReadAsString('StateOnUnPressGUI', FStateOnUnPressGUI);
-        FStateOnClickGUI := Node.ReadAsString('StateOnClickGUI', FStateOnClickGUI);
-        FStateOnMouseEnterGUI := Node.ReadAsString('StateOnMouseEnterGUI', FStateOnMouseEnterGUI);
-        FStateOnMouseLeaveGUI := Node.ReadAsString('StateOnMouseLeaveGUI', FStateOnMouseLeaveGUI);
-        FStateOnMouseMove := Node.ReadAsString('StateOnMouseMove', FStateOnMouseMove);
-        FStateOnMouseDown := Node.ReadAsString('StateOnMouseDown', FStateOnMouseDown);
-        FStateOnMouseUp := Node.ReadAsString('StateOnMouseUp', FStateOnMouseUp);
-        FStateOnClearSelection := Node.ReadAsString('StateOnClearSelection', FStateOnClearSelection);
-        FStateOnProcessSelection := Node.ReadAsString('StateOnProcessSelection', FStateOnProcessSelection);
-        FStateOnBeginSelection := Node.ReadAsString('StateOnBeginSelection', FStateOnBeginSelection);
-        FStateOnEndSelection := Node.ReadAsString('StateOnEndSelection', FStateOnEndSelection);
-        FStateOnCameraRotate := Node.ReadAsString('StateOnCameraRotate', FStateOnCameraRotate);
-        FStateOnCameraDistance := Node.ReadAsString('StateOnCameraDistance', FStateOnCameraDistance);
-        FStateOnCmdExecute := Node.ReadAsString('StateOnCmdExecute', FStateOnCmdExecute);
-        FStateOnBeforeCmdExecute := Node.ReadAsString('StateOnBeforeCmdExecute', FStateOnBeforeCmdExecute);
-        FStateOnBeforeSWallProcess := Node.ReadAsString('StateOnBeforeSWallProcess', FStateOnBeforeSWallProcess);
-        FStateOnProgressGUI := Node.ReadAsString('StateProgressGUI', FStateOnProgressGUI);
-        FStateOnPressMiniMap := Node.ReadAsString('StateOnPressMiniMap', FStateOnPressMiniMap);
-        FStateOnResizeGUI := Node.ReadAsString('StateResizeGUI', FStateOnResizeGUI);
-        FStateOnKeyDown := Node.ReadAsString('StateOnKeyDown', FStateOnKeyDown);
-        FStateOnHintGUI := Node.ReadAsString('StateOnHintGUI', FStateOnHintGUI);
-        FStateOnChange := Node.ReadAsString('StateOnChange', FStateOnChange);
-        FStateOnLanChange := Node.ReadAsString('StateOnLanChange', FStateOnLanChange);
-        FStateOnGUIHookEvent := Node.ReadAsString('StateOnGUIHookEvent', FStateOnGUIHookEvent);
-        FStateOnBeforeLoadMap := Node.ReadAsString('StateOnBeforeLoadMap', FStateOnBeforeLoadMap);
-        FStateOnAfterLoadMap := Node.ReadAsString('StateOnAfterLoadMap', FStateOnAfterLoadMap);
-        FStateOnAfterFullLoadMap := Node.ReadAsString('StateOnAfterFullLoadMap', FStateOnAfterFullLoadMap);
-        FStateOnBeforeSaveMap := Node.ReadAsString('StateOnBeforeSaveMap', FStateOnBeforeSaveMap);
-        FStateOnAfterSaveMap := Node.ReadAsString('StateOnAfterSaveMap', FStateOnAfterSaveMap);
-        FProgressInterval := Node.ReadAsInteger('ProgressInterval', 1000);
-        FProgressDeltaTime := Node.ReadAsInteger('ProgressDeltaTime', 0);
-        FProgressEnabled := Node.ReadAsBoolean('ProgressEnabled', FProgressEnabled);
-        FCursorByIndex := 0;
-        FDefaultCursorIndex := Node.ReadAsInteger('DefaultCursorIndex', 0);
-        FKeyRepeatDelay := Node.ReadAsSingle('KeyRepeatDelay', FKeyRepeatDelay);
-        FKeyDoubleDelay := Node.ReadAsSingle('KeyDoubleDelay', FKeyDoubleDelay);
-        FHintWaitDelay := Node.ReadAsSingle('HintWaitDelay', FHintWaitDelay);
-        FStateOnMouseWheel := Node.ReadAsString('StateOnMouseWheel', FStateOnMouseWheel);
+        Node := Parser.GetSection(0);
+        if Assigned(Node) then
+        begin
+          SetStateMachineFileName(Node.ReadAsString('StateMachineFileName', GetStateMachineFileName));
+          FStateOnCreateGUI := Node.ReadAsString('StateCreateGUI', FStateOnCreateGUI);
+          FStateOnDestroyGUI := Node.ReadAsString('StateDestroyGUI', FStateOnDestroyGUI);
+          FStateOnUpdateGUI := Node.ReadAsString('StateUpdateGUI', FStateOnUpdateGUI);
+          FStateOnPressGUI := Node.ReadAsString('StateOnPressGUI', FStateOnPressGUI);
+          FStateOnUnPressGUI := Node.ReadAsString('StateOnUnPressGUI', FStateOnUnPressGUI);
+          FStateOnClickGUI := Node.ReadAsString('StateOnClickGUI', FStateOnClickGUI);
+          FStateOnMouseEnterGUI := Node.ReadAsString('StateOnMouseEnterGUI', FStateOnMouseEnterGUI);
+          FStateOnMouseLeaveGUI := Node.ReadAsString('StateOnMouseLeaveGUI', FStateOnMouseLeaveGUI);
+          FStateOnMouseMove := Node.ReadAsString('StateOnMouseMove', FStateOnMouseMove);
+          FStateOnMouseDown := Node.ReadAsString('StateOnMouseDown', FStateOnMouseDown);
+          FStateOnMouseUp := Node.ReadAsString('StateOnMouseUp', FStateOnMouseUp);
+          FStateOnClearSelection := Node.ReadAsString('StateOnClearSelection', FStateOnClearSelection);
+          FStateOnProcessSelection := Node.ReadAsString('StateOnProcessSelection', FStateOnProcessSelection);
+          FStateOnBeginSelection := Node.ReadAsString('StateOnBeginSelection', FStateOnBeginSelection);
+          FStateOnEndSelection := Node.ReadAsString('StateOnEndSelection', FStateOnEndSelection);
+          FStateOnCameraRotate := Node.ReadAsString('StateOnCameraRotate', FStateOnCameraRotate);
+          FStateOnCameraDistance := Node.ReadAsString('StateOnCameraDistance', FStateOnCameraDistance);
+          FStateOnCmdExecute := Node.ReadAsString('StateOnCmdExecute', FStateOnCmdExecute);
+          FStateOnBeforeCmdExecute := Node.ReadAsString('StateOnBeforeCmdExecute', FStateOnBeforeCmdExecute);
+          FStateOnBeforeSWallProcess := Node.ReadAsString('StateOnBeforeSWallProcess', FStateOnBeforeSWallProcess);
+          FStateOnProgressGUI := Node.ReadAsString('StateProgressGUI', FStateOnProgressGUI);
+          FStateOnPressMiniMap := Node.ReadAsString('StateOnPressMiniMap', FStateOnPressMiniMap);
+          FStateOnResizeGUI := Node.ReadAsString('StateResizeGUI', FStateOnResizeGUI);
+          FStateOnKeyDown := Node.ReadAsString('StateOnKeyDown', FStateOnKeyDown);
+          FStateOnHintGUI := Node.ReadAsString('StateOnHintGUI', FStateOnHintGUI);
+          FStateOnChange := Node.ReadAsString('StateOnChange', FStateOnChange);
+          FStateOnLanChange := Node.ReadAsString('StateOnLanChange', FStateOnLanChange);
+          FStateOnGUIHookEvent := Node.ReadAsString('StateOnGUIHookEvent', FStateOnGUIHookEvent);
+          FStateOnBeforeLoadMap := Node.ReadAsString('StateOnBeforeLoadMap', FStateOnBeforeLoadMap);
+          FStateOnAfterLoadMap := Node.ReadAsString('StateOnAfterLoadMap', FStateOnAfterLoadMap);
+          FStateOnAfterFullLoadMap := Node.ReadAsString('StateOnAfterFullLoadMap', FStateOnAfterFullLoadMap);
+          FStateOnBeforeSaveMap := Node.ReadAsString('StateOnBeforeSaveMap', FStateOnBeforeSaveMap);
+          FStateOnAfterSaveMap := Node.ReadAsString('StateOnAfterSaveMap', FStateOnAfterSaveMap);
+          FProgressInterval := Node.ReadAsInteger('ProgressInterval', 1000);
+          FProgressDeltaTime := Node.ReadAsInteger('ProgressDeltaTime', 0);
+          FProgressEnabled := Node.ReadAsBoolean('ProgressEnabled', FProgressEnabled);
+          FCursorByIndex := 0;
+          FDefaultCursorIndex := Node.ReadAsInteger('DefaultCursorIndex', 0);
+          FKeyRepeatDelay := Node.ReadAsSingle('KeyRepeatDelay', FKeyRepeatDelay);
+          FKeyDoubleDelay := Node.ReadAsSingle('KeyDoubleDelay', FKeyDoubleDelay);
+          FHintWaitDelay := Node.ReadAsSingle('HintWaitDelay', FHintWaitDelay);
+          FStateOnMouseWheel := Node.ReadAsString('StateOnMouseWheel', FStateOnMouseWheel);
+        end;
       end;
+    finally
+      Parser.Free;
     end;
-    Parser.Free;
   end;
 end;
 { @end $76EC94 }
@@ -1846,51 +1866,54 @@ begin
   if Assigned(Stream) then
   begin
     Parser := TOSWParserEx.Create;
-    Node := Parser.AddSection(nil, '', '', '');
-    Node.WriteAsString('StateMachineFileName', GetStateMachineFileName);
-    Node.WriteAsString('StateCreateGUI', FStateOnCreateGUI);
-    Node.WriteAsString('StateDestroyGUI', FStateOnDestroyGUI);
-    Node.WriteAsString('StateUpdateGUI', FStateOnUpdateGUI);
-    Node.WriteAsString('StateOnPressGUI', FStateOnPressGUI);
-    Node.WriteAsString('StateOnUnPressGUI', FStateOnUnPressGUI);
-    Node.WriteAsString('StateOnClickGUI', FStateOnClickGUI);
-    Node.WriteAsString('StateOnMouseEnterGUI', FStateOnMouseEnterGUI);
-    Node.WriteAsString('StateOnMouseLeaveGUI', FStateOnMouseLeaveGUI);
-    Node.WriteAsString('StateOnMouseMove', FStateOnMouseMove);
-    Node.WriteAsString('StateOnMouseDown', FStateOnMouseDown);
-    Node.WriteAsString('StateOnMouseUp', FStateOnMouseUp);
-    Node.WriteAsString('StateOnClearSelection', FStateOnClearSelection);
-    Node.WriteAsString('StateOnProcessSelection', FStateOnProcessSelection);
-    Node.WriteAsString('StateOnBeginSelection', FStateOnBeginSelection);
-    Node.WriteAsString('StateOnEndSelection', FStateOnEndSelection);
-    Node.WriteAsString('StateOnCameraRotate', FStateOnCameraRotate);
-    Node.WriteAsString('StateOnCameraDistance', FStateOnCameraDistance);
-    Node.WriteAsString('StateOnCmdExecute', FStateOnCmdExecute);
-    Node.WriteAsString('StateOnBeforeCmdExecute', FStateOnBeforeCmdExecute);
-    Node.WriteAsString('StateOnBeforeSWallProcess', FStateOnBeforeSWallProcess);
-    Node.WriteAsString('StateProgressGUI', FStateOnProgressGUI);
-    Node.WriteAsString('StateOnPressMiniMap', FStateOnPressMiniMap);
-    Node.WriteAsString('StateResizeGUI', FStateOnResizeGUI);
-    Node.WriteAsString('StateOnKeyDown', FStateOnKeyDown);
-    Node.WriteAsString('StateOnHintGUI', FStateOnHintGUI);
-    Node.WriteAsString('StateOnChange', FStateOnChange);
-    Node.WriteAsString('StateOnLanChange', FStateOnLanChange);
-    Node.WriteAsString('StateOnGUIHookEvent', FStateOnGUIHookEvent);
-    Node.WriteAsString('StateOnBeforeLoadMap', FStateOnBeforeLoadMap);
-    Node.WriteAsString('StateOnAfterLoadMap', FStateOnAfterLoadMap);
-    Node.WriteAsString('StateOnAfterFullLoadMap', FStateOnAfterFullLoadMap);
-    Node.WriteAsString('StateOnBeforeSaveMap', FStateOnBeforeSaveMap);
-    Node.WriteAsString('StateOnAfterSaveMap', FStateOnAfterSaveMap);
-    Node.WriteAsInteger('ProgressInterval', FProgressInterval);
-    Node.WriteAsDouble('ProgressDeltaTime', FProgressDeltaTime);
-    Node.WriteAsBoolean('ProgressEnabled', FProgressEnabled);
-    Node.WriteAsInteger('DefaultCursorIndex', FDefaultCursorIndex);
-    Node.WriteAsSingle('KeyRepeatDelay', FKeyRepeatDelay);
-    Node.WriteAsSingle('KeyDoubleDelay', FKeyDoubleDelay);
-    Node.WriteAsSingle('HintWaitDelay', FHintWaitDelay);
-    Node.WriteAsString('StateOnMouseWheel', FStateOnMouseWheel);
-    Parser.SaveToStream(Stream);
-    Parser.Free;
+    try
+      Node := Parser.AddSection(nil, '', '', '');
+      Node.WriteAsString('StateMachineFileName', GetStateMachineFileName);
+      Node.WriteAsString('StateCreateGUI', FStateOnCreateGUI);
+      Node.WriteAsString('StateDestroyGUI', FStateOnDestroyGUI);
+      Node.WriteAsString('StateUpdateGUI', FStateOnUpdateGUI);
+      Node.WriteAsString('StateOnPressGUI', FStateOnPressGUI);
+      Node.WriteAsString('StateOnUnPressGUI', FStateOnUnPressGUI);
+      Node.WriteAsString('StateOnClickGUI', FStateOnClickGUI);
+      Node.WriteAsString('StateOnMouseEnterGUI', FStateOnMouseEnterGUI);
+      Node.WriteAsString('StateOnMouseLeaveGUI', FStateOnMouseLeaveGUI);
+      Node.WriteAsString('StateOnMouseMove', FStateOnMouseMove);
+      Node.WriteAsString('StateOnMouseDown', FStateOnMouseDown);
+      Node.WriteAsString('StateOnMouseUp', FStateOnMouseUp);
+      Node.WriteAsString('StateOnClearSelection', FStateOnClearSelection);
+      Node.WriteAsString('StateOnProcessSelection', FStateOnProcessSelection);
+      Node.WriteAsString('StateOnBeginSelection', FStateOnBeginSelection);
+      Node.WriteAsString('StateOnEndSelection', FStateOnEndSelection);
+      Node.WriteAsString('StateOnCameraRotate', FStateOnCameraRotate);
+      Node.WriteAsString('StateOnCameraDistance', FStateOnCameraDistance);
+      Node.WriteAsString('StateOnCmdExecute', FStateOnCmdExecute);
+      Node.WriteAsString('StateOnBeforeCmdExecute', FStateOnBeforeCmdExecute);
+      Node.WriteAsString('StateOnBeforeSWallProcess', FStateOnBeforeSWallProcess);
+      Node.WriteAsString('StateProgressGUI', FStateOnProgressGUI);
+      Node.WriteAsString('StateOnPressMiniMap', FStateOnPressMiniMap);
+      Node.WriteAsString('StateResizeGUI', FStateOnResizeGUI);
+      Node.WriteAsString('StateOnKeyDown', FStateOnKeyDown);
+      Node.WriteAsString('StateOnHintGUI', FStateOnHintGUI);
+      Node.WriteAsString('StateOnChange', FStateOnChange);
+      Node.WriteAsString('StateOnLanChange', FStateOnLanChange);
+      Node.WriteAsString('StateOnGUIHookEvent', FStateOnGUIHookEvent);
+      Node.WriteAsString('StateOnBeforeLoadMap', FStateOnBeforeLoadMap);
+      Node.WriteAsString('StateOnAfterLoadMap', FStateOnAfterLoadMap);
+      Node.WriteAsString('StateOnAfterFullLoadMap', FStateOnAfterFullLoadMap);
+      Node.WriteAsString('StateOnBeforeSaveMap', FStateOnBeforeSaveMap);
+      Node.WriteAsString('StateOnAfterSaveMap', FStateOnAfterSaveMap);
+      Node.WriteAsInteger('ProgressInterval', FProgressInterval);
+      Node.WriteAsDouble('ProgressDeltaTime', FProgressDeltaTime);
+      Node.WriteAsBoolean('ProgressEnabled', FProgressEnabled);
+      Node.WriteAsInteger('DefaultCursorIndex', FDefaultCursorIndex);
+      Node.WriteAsSingle('KeyRepeatDelay', FKeyRepeatDelay);
+      Node.WriteAsSingle('KeyDoubleDelay', FKeyDoubleDelay);
+      Node.WriteAsSingle('HintWaitDelay', FHintWaitDelay);
+      Node.WriteAsString('StateOnMouseWheel', FStateOnMouseWheel);
+      Parser.SaveToStream(Stream);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 
@@ -1993,57 +2016,62 @@ begin
     if ControlClass <> nil then
     begin
       if Scene <> nil then Scene.BeginLock;
-      Result := TOSWBaseGuiControl(Parent.AddNewChild(ControlClass));
-      if Result <> nil then
-      begin
-        if Result is TXButton then
-          with TXButton(Result) do
-          begin
-            FOnRelease := UnPress;
-            FOnPress := OnPress;
-            FOnClick := OnClick;
-          end
-        else if Result is TXGuiLayer then
+      try
+        Result := TOSWBaseGuiControl(Parent.AddNewChild(ControlClass));
+        if Result <> nil then
         begin
-          with TXGuiLayer(Result) do
+          if Result is TXButton then
+            with TXButton(Result) do
+            begin
+              FOnRelease := UnPress;
+              FOnPress := OnPress;
+              FOnClick := OnClick;
+            end
+          else if Result is TXGuiLayer then
           begin
-            SetButtonCollection(Self.FButtons);
-            FFonts := Self.FFonts;
-            FWideFonts := Self.FWideFonts;
+            with TXGuiLayer(Result) do
+            begin
+              SetButtonCollection(Self.FButtons);
+              FFonts := Self.FFonts;
+              FWideFonts := Self.FWideFonts;
+            end;
+            Result.FOnMouseUp := OnElementMouseUp;
+            Result.FOnMouseDown := OnElementMouseDown;
+          end
+          else if Result is TXGuiScroll then
+            TXGuiScroll(Result).FOnChange := OnScroll
+          else if Result is TXGuiListBox then
+            TXGuiListBox(Result).FOnChange := OnSelectItem
+          else if Result is TXGuiComboBox then
+            TXGuiComboBox(Result).FOnChange := OnSelectItem
+          else if Result is TXGuiPageControl then
+            TXGuiPageControl(Result).FOnChange := OnSelectItem
+          else
+          begin
+            Result.FOnMouseUp := OnElementMouseUp;
+            Result.FOnMouseDown := OnElementMouseDown;
           end;
-          Result.FOnMouseUp := OnElementMouseUp;
-          Result.FOnMouseDown := OnElementMouseDown;
-        end
-        else if Result is TXGuiScroll then
-          TXGuiScroll(Result).FOnChange := OnScroll
-        else if Result is TXGuiListBox then
-          TXGuiListBox(Result).FOnChange := OnSelectItem
-        else if Result is TXGuiComboBox then
-          TXGuiComboBox(Result).FOnChange := OnSelectItem
-        else if Result is TXGuiPageControl then
-          TXGuiPageControl(Result).FOnChange := OnSelectItem
-        else
-        begin
-          Result.FOnMouseUp := OnElementMouseUp;
-          Result.FOnMouseDown := OnElementMouseDown;
+          if Result is TOSWImageGuiControl then
+            with TOSWImageGuiControl(Result) do
+            begin
+              if (Self.FButtons <> nil) and (Self.FButtons.MaterialLibraryInterface <> nil) then
+                SetMaterialLibrary(Self.FButtons.MaterialLibraryInterface.MaterialLibrary);
+              FOnFadeIn := OnFadeIn;
+              FOnFadeOut := OnFadeOut;
+              FOnFreeze := OnFadeFreeze;
+            end
+          else if Result is TXGuiBackground then
+            if (FButtons <> nil) and (FButtons.MaterialLibraryInterface <> nil) then
+              TXGuiBackground(Result).SetMaterialLibrary(FButtons.MaterialLibraryInterface.MaterialLibrary);
+          Result.FOnMouseEnter := OnElementMouseEnter;
+          Result.FOnMouseLeave := OnElementMouseLeave;
+          Result.FName := ElementName;
+          if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
+          Result.Tag := Tag;
         end;
-        if Result is TOSWImageGuiControl then
-          with TOSWImageGuiControl(Result) do
-          begin
-            SetMaterialLibrary(Self.FButtons.MaterialLibraryInterface.MaterialLibrary);
-            FOnFadeIn := OnFadeIn;
-            FOnFadeOut := OnFadeOut;
-            FOnFreeze := OnFadeFreeze;
-          end
-        else if Result is TXGuiBackground then
-          TXGuiBackground(Result).SetMaterialLibrary(FButtons.MaterialLibraryInterface.MaterialLibrary);
-        Result.FOnMouseEnter := OnElementMouseEnter;
-        Result.FOnMouseLeave := OnElementMouseLeave;
-        Result.FName := ElementName;
-        if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
-        Result.Tag := Tag;
+      finally
+        if Scene <> nil then Scene.EndLock;
       end;
-      if Scene <> nil then Scene.EndLock;
     end;
   end;
 end;
@@ -2055,10 +2083,13 @@ begin
   if (FButtons <> nil) and (Layer <> nil) then
   begin
     if Scene <> nil then Scene.BeginLock;
-    Result := FButtons.AddNewButton(Layer, ButtonName);
-    if Result <> nil then
-      Layer.OnAddLayer(Result);
-    if Scene <> nil then Scene.EndLock;
+    try
+      Result := FButtons.AddNewButton(Layer, ButtonName);
+      if Result <> nil then
+        Layer.OnAddLayer(Result);
+    finally
+      if Scene <> nil then Scene.EndLock;
+    end;
   end
   else Result := nil;
 end;
@@ -2068,16 +2099,19 @@ end;
 procedure TXBaseControl.ClearElements;
 begin
   if Scene <> nil then Scene.BeginLock;
-  {$IFDEF CPUX86_64}{$IFDEF FPC}
-  UnregisterGuiControlChildren(FBottomLayer);
-  UnregisterGuiControlChildren(FInputLayer);
-  UnregisterGuiControlChildren(FTopLayer);
-  {$ENDIF}{$ENDIF}
-  FBottomLayer.DeleteChildren;
-  FInputLayer.DeleteChildren;
-  FTopLayer.DeleteChildren;
-  DeleteChildren;
-  if Scene <> nil then Scene.EndLock;
+  try
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    UnregisterGuiControlChildren(FBottomLayer);
+    UnregisterGuiControlChildren(FInputLayer);
+    UnregisterGuiControlChildren(FTopLayer);
+    {$ENDIF}{$ENDIF}
+    FBottomLayer.DeleteChildren;
+    FInputLayer.DeleteChildren;
+    FTopLayer.DeleteChildren;
+    DeleteChildren;
+  finally
+    if Scene <> nil then Scene.EndLock;
+  end;
 end;
 { @end $76FD10 }
 
@@ -2453,9 +2487,12 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  SaveToStructChild(Parser.AddSection(nil, '', '', '').AddChild('Setup'), Control);
-  Parser.SaveToFile(FileName);
-  Parser.Free;
+  try
+    SaveToStructChild(Parser.AddSection(nil, '', '', '').AddChild('Setup'), Control);
+    Parser.SaveToFile(FileName);
+  finally
+    Parser.Free;
+  end;
 end;
 { @end $7707D0 }
 
@@ -2465,12 +2502,15 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  if Parser.LoadFromFile(FileName) and (Parser.GetCount > 0) then
-  begin
-    Control.LoadFromStruct(Parser.GetSection(0), False);
-    LoadFromStructChild(Parser.GetSection(0).GetChild('Setup'), Control);
+  try
+    if Parser.LoadFromFile(FileName) and (Parser.GetCount > 0) then
+    begin
+      Control.LoadFromStruct(Parser.GetSection(0), False);
+      LoadFromStructChild(Parser.GetSection(0).GetChild('Setup'), Control);
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $770834 }
 
@@ -2576,9 +2616,12 @@ begin
     if FHintControl = Control then FHintControl := nil;
     FRemovedControls.Push(Control);
     if Scene <> nil then Scene.BeginLock;
-    Control.SetVisible(False);
-    Control.SetParent(nil);
-    if Scene <> nil then Scene.EndLock;
+    try
+      Control.SetVisible(False);
+      Control.SetParent(nil);
+    finally
+      if Scene <> nil then Scene.EndLock;
+    end;
   end;
 end;
 { @end $770BB8 }
@@ -2996,6 +3039,7 @@ end;
 { @routine $771310 TXProgressControl_ProgressGUI }
 procedure TXProgressControl.ProgressGUI;
 begin
+  if FControl = nil then Exit;
   try
     FControl.DoProgressGUI;
     FControl.FProgressDeltaTime := System.Frac(FControl.FProgressDeltaTime);
@@ -3012,6 +3056,7 @@ end;
 { @routine $7713DC TXProgressControl_ProgressKey }
 procedure TXProgressControl.ProgressKey;
 begin
+  if FControl = nil then Exit;
   try
     if TOSWKeyboard.UpdateKeysUpState then FControl.ProgressShortcuts;
   except
@@ -3032,7 +3077,8 @@ begin
        (TXProject(FControl.FProject).FProjectMode = pmRun) then
     begin
       Synchronize(ProgressKey);
-      if FControl.FProgressEnabled and (FControl.FProgressInterval > 0) and
+      if (not Terminated) and (FControl <> nil) and
+         FControl.FProgressEnabled and (FControl.FProgressInterval > 0) and
          FControl.FVisible and (FControl.FProgressDeltaTime > 1) then
         Synchronize(ProgressGUI);
       Sleep(10);

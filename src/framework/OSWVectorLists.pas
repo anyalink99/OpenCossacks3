@@ -46,6 +46,10 @@ type
     function GetResetsMemory: Boolean; // @unbound
     procedure UseMemory(rangeStart : Pointer; rangeCapacity : Integer); // @unbound
     procedure Move(curIndex, newIndex : Integer); // @unbound
+    {$IFDEF FPC}
+    procedure Grow;
+    procedure GrowCapacity(MinRequired: Integer);
+    {$ENDIF}
   end;
 
   TBaseVectorList = class(TBaseList) // @size $24
@@ -409,8 +413,15 @@ procedure FastQuickSortLists(First, Last: Integer; Values: TSingleList;
 var
   I, J, Pivot, Temp: Integer;
   ValueBits, Data: PListIntegers;
+  {$IFDEF CPUX86_64}
+  ObjList: PPointerObjectList;
+  TempObj: TObject;
+  {$ENDIF}
 begin
   ValueBits := PListIntegers(@Values.Data^[0]);
+  {$IFDEF CPUX86_64}
+  ObjList := Objects.List;
+  {$ENDIF}
   if Last > First + 1 then
   begin
     repeat
@@ -426,10 +437,16 @@ begin
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$IFDEF CPUX86_64}
+          TempObj := ObjList^[I];
+          ObjList^[I] := ObjList^[J];
+          ObjList^[J] := TempObj;
+          {$ELSE}
           Data := PListIntegers(Objects.List);
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$ENDIF}
           Inc(I);
           Dec(J);
         end;
@@ -449,10 +466,16 @@ begin
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$IFDEF CPUX86_64}
+      TempObj := ObjList^[I];
+      ObjList^[I] := ObjList^[J];
+      ObjList^[J] := TempObj;
+      {$ELSE}
       Data := PListIntegers(Objects.List);
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$ENDIF}
     end;
   end;
 end;
@@ -464,8 +487,15 @@ procedure FastQuickSortLists(First, Last: Integer; Values: TIntegerList;
 var
   I, J, Pivot, Temp: Integer;
   ValueBits, Data: PListIntegers;
+  {$IFDEF CPUX86_64}
+  ObjList: PPointerObjectList;
+  TempObj: TObject;
+  {$ENDIF}
 begin
   ValueBits := @Values.Data^[0];
+  {$IFDEF CPUX86_64}
+  ObjList := Objects.List;
+  {$ENDIF}
   if Last > First + 1 then
   begin
     repeat
@@ -481,10 +511,16 @@ begin
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$IFDEF CPUX86_64}
+          TempObj := ObjList^[I];
+          ObjList^[I] := ObjList^[J];
+          ObjList^[J] := TempObj;
+          {$ELSE}
           Data := PListIntegers(Objects.List);
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$ENDIF}
           Inc(I);
           Dec(J);
         end;
@@ -504,10 +540,16 @@ begin
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$IFDEF CPUX86_64}
+      TempObj := ObjList^[I];
+      ObjList^[I] := ObjList^[J];
+      ObjList^[J] := TempObj;
+      {$ELSE}
       Data := PListIntegers(Objects.List);
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$ENDIF}
     end;
   end;
 end;
@@ -518,8 +560,15 @@ procedure FastQuickSortLists(First, Last: Integer; Values: TSingleList;
 var
   I, J, Pivot, Temp: Integer;
   ValueBits, Data: PListIntegers;
+  {$IFDEF CPUX86_64}
+  ObjList: PPointerList;
+  TempPtr: Pointer;
+  {$ENDIF}
 begin
   ValueBits := PListIntegers(@Values.Data^[0]);
+  {$IFDEF CPUX86_64}
+  ObjList := Objects.List;
+  {$ENDIF}
   if Last > First + 1 then
   begin
     repeat
@@ -535,10 +584,16 @@ begin
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$IFDEF CPUX86_64}
+          TempPtr := ObjList^[I];
+          ObjList^[I] := ObjList^[J];
+          ObjList^[J] := TempPtr;
+          {$ELSE}
           Data := PListIntegers(Objects.List);
           Temp := Data^[I];
           Data^[I] := Data^[J];
           Data^[J] := Temp;
+          {$ENDIF}
           Inc(I);
           Dec(J);
         end;
@@ -558,10 +613,16 @@ begin
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$IFDEF CPUX86_64}
+      TempPtr := ObjList^[I];
+      ObjList^[I] := ObjList^[J];
+      ObjList^[J] := TempPtr;
+      {$ELSE}
       Data := PListIntegers(Objects.List);
       Temp := Data^[I];
       Data^[I] := Data^[J];
       Data^[J] := Temp;
+      {$ENDIF}
     end;
   end;
 end;
@@ -630,12 +691,49 @@ begin
 end;
 { @end $4A9554 }
 
+{$IFDEF FPC}
+procedure TBaseList.Grow;
+var
+  Step, Half: Integer;
+begin
+  Step := FGrowthDelta;
+  if Step <= 0 then Step := 16;
+  Half := FCapacity shr 1;
+  if (FCapacity >= 64) and (Half > Step) then
+    SetCapacity(FCapacity + Half)
+  else
+    SetCapacity(FCapacity + Step);
+end;
+
+procedure TBaseList.GrowCapacity(MinRequired: Integer);
+var
+  Step, Half, NewCap: Integer;
+begin
+  if MinRequired <= FCapacity then Exit;
+  if FCapacity = 0 then
+  begin
+    SetCapacity(MinRequired);
+    Exit;
+  end;
+  Step := FGrowthDelta;
+  if Step <= 0 then Step := 16;
+  Half := FCapacity shr 1;
+  if (FCapacity >= 64) and (Half > Step) then
+    NewCap := FCapacity + Half
+  else
+    NewCap := FCapacity + Step;
+  if NewCap < MinRequired then
+    NewCap := MinRequired;
+  SetCapacity(NewCap);
+end;
+{$ENDIF}
+
 { @routine $4A95B4 TBaseList_SetCount }
 procedure TBaseList.SetCount(Value: Integer);
 begin
 
    if Value>FCapacity then
-      SetCapacity(Value);
+      {$IFDEF FPC}GrowCapacity(Value){$ELSE}SetCapacity(Value){$ENDIF};
    if (Value>Count) and (bloSetCountResetsMemory in FOptions) then
       FillChar(FBaseList[FItemSize*Count], (Value-Count)*FItemSize, 0);
    Count:=Value;
@@ -650,7 +748,7 @@ begin
          Exclude(FOptions, bloExternalMemory);
          FBaseList:=nil;
       end;
-      ReallocMem(FBaseList, newCapacity*FItemSize);
+      ReallocMem(FBaseList, {$IFDEF CPUX86_64}PtrUInt(newCapacity) * PtrUInt(FItemSize){$ELSE}newCapacity*FItemSize{$ENDIF});
       FCapacity:=newCapacity;
    end;
 end;
@@ -660,7 +758,7 @@ end;
 procedure TBaseList.AddNulls(Amount: Cardinal);
 begin
   if Integer(Amount) + Count > FCapacity then
-    SetCapacity(Integer(Amount) + Count);
+    {$IFDEF FPC}GrowCapacity(Integer(Amount) + Count){$ELSE}SetCapacity(Integer(Amount) + Count){$ENDIF};
   FillChar(FBaseList^[Count * FItemSize], Integer(Amount) * FItemSize, 0);
   Inc(Count, Integer(Amount));
 end;
@@ -676,7 +774,7 @@ begin
    if nbVals>0 then begin
       nc:=Count+Integer(nbVals);
       if nc>FCapacity then
-         SetCapacity(nc);
+         {$IFDEF FPC}GrowCapacity(nc){$ELSE}SetCapacity(nc){$ENDIF};
       if Index<Count then
          System.Move(FBaseList[Index*FItemSize],
                      FBaseList[(Index+Integer(nbVals))*FItemSize],
@@ -690,7 +788,7 @@ end;
 procedure TBaseList.AdjustCapacityToAtLeast(Required: Integer);
 begin
   if Required > FCapacity then
-    SetCapacity(Required);
+    {$IFDEF FPC}GrowCapacity(Required){$ELSE}SetCapacity(Required){$ENDIF};
 end;
 { @end $4A9670 }
 
@@ -790,12 +888,23 @@ procedure TBaseList.Exchange(Index1, Index2: Integer);
 var
    buf : Integer;
    p : PListIntegers;
+   {$IFDEF CPUX86_64}
+   buf64 : QWord;
+   p64 : PQWord;
+   {$ENDIF}
 begin
    if FItemSize=4 then begin
       p:=PListIntegers(FBaseList);
       buf:=p[index1];
       p[index1]:=p[index2];
       p[index2]:=buf;
+   {$IFDEF CPUX86_64}
+   end else if FItemSize=8 then begin
+      p64:=PQWord(FBaseList);
+      buf64:=p64[index1];
+      p64[index1]:=p64[index2];
+      p64[index2]:=buf64;
+   {$ENDIF}
    end else begin
       System.Move(FBaseList[index1*FItemSize], BufferItem[0], FItemSize);
       System.Move(FBaseList[index2*FItemSize], FBaseList[index1*FItemSize], FItemSize);
@@ -1031,7 +1140,7 @@ function TAffineVectorList.Add(const Value: TVector3f): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   Data^[Result] := Value;
   Inc(Count);
 end;
@@ -1046,7 +1155,7 @@ procedure TAffineVectorList.Add(const First, Second: TAffineVector);
 begin
   Inc(Count, 2);
   while Count > FCapacity do
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FList^[Count - 2] := First;
   FList^[Count - 1] := Second;
 end;
@@ -1056,7 +1165,7 @@ procedure TAffineVectorList.Add(const A, B, C: TVector3f); // @identity AddTrian
 begin
   Inc(Count, 3);
   while Count > FCapacity do
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   Data^[Count - 3] := A;
   Data^[Count - 2] := B;
   Data^[Count - 1] := C;
@@ -1082,7 +1191,7 @@ begin
   Result := Count;
   Inc(Count);
   while Count > FCapacity do
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   V := @FList^[Result];
   V^[0] := X;
   V^[1] := Y;
@@ -1097,7 +1206,7 @@ begin
   Result := Count;
   Inc(Count);
   while Count > FCapacity do
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   V := @Data^[Result];
   V^[0] := X;
   V^[1] := Y;
@@ -1110,7 +1219,7 @@ var
   V: PAffineVector;
 begin
   Result := Count;
-  if Result = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Result = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   V := @FList^[Result];
   V^[0] := X;
   V^[1] := Y;
@@ -1137,7 +1246,7 @@ var
   V: PAffineVector;
 begin
   Result := Count;
-  if Result = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Result = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   V := @Data^[Result];
   V^[0] := XY^[0];
   V^[1] := XY^[1];
@@ -1162,7 +1271,7 @@ procedure TAffineVectorList.Add(Vectors: TAffineVectorList); // @identity Append
 begin
   if Assigned(Vectors) and (Vectors.Count > 0) then
   begin
-    if Count + Vectors.Count > FCapacity then SetCapacity(Count + Vectors.Count);
+    if Count + Vectors.Count > FCapacity then {$IFDEF FPC}GrowCapacity(Count + Vectors.Count){$ELSE}SetCapacity(Count + Vectors.Count){$ENDIF};
     System.Move(Vectors.Data^[0], Data^[Count], Vectors.Count * SizeOf(TAffineVector));
     Inc(Count, Vectors.Count);
   end;
@@ -1179,7 +1288,7 @@ end;
 { @routine $4A9DB8 TAffineVectorList_Insert }
 procedure TAffineVectorList.Insert(Index: Integer; const Value: TAffineVector);
 begin
-  if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   if Index < Count then System.Move(Data^[Index], Data^[Index + 1], (Count - Index) * SizeOf(TAffineVector));
   Data^[Index] := Value;
   Inc(Count);
@@ -1389,7 +1498,7 @@ function TVectorList.Add(const Value: TVector): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FData^[Result] := Value;
   Inc(Count);
 end;
@@ -1415,7 +1524,7 @@ end;
 procedure TVectorList.Add(const i1, i2, i3 : TAffineVector; w : Single);
 begin
    Inc(Count, 3);
-   while Count>FCapacity do SetCapacity(FCapacity + FGrowthDelta);
+   while Count>FCapacity do {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    PAffineVector(@FData[Count-3])^:=i1;   FData[Count-3][3]:=w;
    PAffineVector(@FData[Count-2])^:=i2;   FData[Count-2][3]:=w;
    PAffineVector(@FData[Count-1])^:=i3;   FData[Count-1][3]:=w;
@@ -1450,7 +1559,7 @@ begin
 {$IFOPT R+}
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
-   if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    if Index < Count then
       System.Move(FData[Index], FData[Index + 1],
                   (Count - Index) * SizeOf(TVector));
@@ -1559,7 +1668,7 @@ function TMatrixList.Add(const Value: TMatrix): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FData^[Result] := Value;
   Inc(Count);
 end;
@@ -1574,7 +1683,7 @@ end;
 
 procedure TMatrixList.Insert(Index: Integer; const Value: TMatrix);
 begin
-  if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   if Index < Count then
     System.Move(FData^[Index], FData^[Index + 1], (Count - Index) * SizeOf(TMatrix));
   FData^[Index] := Value;
@@ -1632,7 +1741,7 @@ function TIntVectorList.Add(const Value: TVector4i): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FList^[Result] := Value;
   Inc(Count);
 end;
@@ -1649,7 +1758,7 @@ end;
 
 procedure TIntVectorList.Insert(Index: Integer; const Value: TVector4i);
 begin
-  if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   if Index < Count then
     System.Move(FList^[Index], FList^[Index + 1], (Count - Index) * SizeOf(TVector4i));
   FList^[Index] := Value;
@@ -1727,7 +1836,7 @@ end;
 function TTexPointList.Add(const item : TTexPoint): Integer;
 begin
    Result:=Count;
-   if Result=FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Result=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    FList[Result] := Item;
    Inc(Count);
 end;
@@ -1735,7 +1844,7 @@ end;
 function TTexPointList.Add(const item : TVector2f): Integer;
 begin
    Result:=Count;
-   if Result=FCapacity then SetCapacity(FCapacity+FGrowthDelta);
+   if Result=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity+FGrowthDelta){$ENDIF};
    FList[Result]:=PTexPoint(@Item)^;
    Inc(Count);
 end;
@@ -1744,7 +1853,7 @@ end;
 function TTexPointList.Add(CoordS, CoordT: Single): Integer;
 begin
   Result := Count;
-  if Result = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Result = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   with FList^[Result] do
   begin
     S := CoordS;
@@ -1757,7 +1866,7 @@ end;
 function TTexPointList.Add(const texS, texT : Integer): Integer;
 begin
    Result:=Count;
-   if Result=FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Result=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    with FList[Result] do begin
       s:=texS;
       t:=texT;
@@ -1778,7 +1887,7 @@ end;
 function TTexPointList.Add(const texST : PIntegerVector): Integer;
 begin
    Result:=Count;
-   if Result=FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Result=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    with FList[Result] do begin
       s:=texST[0];
       t:=texST[1];
@@ -1808,7 +1917,7 @@ begin
 {$IFOPT R+}
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
-   if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    if Index < Count then
       System.Move(FList[Index], FList[Index + 1],
                   (Count - Index) * SizeOf(TTexPoint));
@@ -1892,7 +2001,7 @@ function TIntegerList.Add(Value: Integer): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   Data^[Result] := Value;
   Inc(Count);
 end;
@@ -1911,7 +2020,7 @@ var
   P: PListIntegers;
 begin
   Inc(Count, 2);
-  while Count > FCapacity do SetCapacity(FCapacity + FGrowthDelta);
+  while Count > FCapacity do {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   P := @Data^[Count - 2];
   P^[0] := A;
   P^[1] := B;
@@ -1924,7 +2033,7 @@ var
   P: PListIntegers;
 begin
   Inc(Count, 3);
-  while Count > FCapacity do SetCapacity(FCapacity + FGrowthDelta);
+  while Count > FCapacity do {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   P := @Data^[Count - 3];
   P^[0] := A;
   P^[1] := B;
@@ -1936,7 +2045,7 @@ procedure TIntegerList.Add(const list : TIntegerList);
 begin
    if Assigned(list) and (list.Count>0) then begin
       if Count+list.Count>FCapacity then
-         SetCapacity(Count+list.Count);
+         {$IFDEF FPC}GrowCapacity(Count+list.Count){$ELSE}SetCapacity(Count+list.Count){$ENDIF};
       System.Move(list.Data[0], Data[Count], list.Count*SizeOf(Integer));
       Inc(Count, list.Count);
    end;
@@ -1955,7 +2064,7 @@ begin
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
    if Count=FCapacity then
-      SetCapacity(FCapacity+FGrowthDelta);
+      {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity+FGrowthDelta){$ENDIF};
    if Index<Count then
       System.Move(Data[Index], Data[Index+1],   (Count-Index)*SizeOf(Integer));
    Data[Index]:=Item;
@@ -2295,7 +2404,7 @@ function TSingleList.Add(Value: Single): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FList^[Result] := Value;
   Inc(Count);
 end;
@@ -2313,7 +2422,7 @@ begin
 {$IFOPT R+}
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
-   if Count=FCapacity then SetCapacity(FCapacity+FGrowthDelta);
+   if Count=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity+FGrowthDelta){$ENDIF};
    if Index<Count then
       System.Move(FList[Index], FList[Index + 1],
                   (Count-Index)*SizeOf(Single));
@@ -2456,7 +2565,7 @@ end;
 function TByteList.Add(Value: Byte): Integer;
 begin
   Result := Count;
-  if Result = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Result = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FList^[Result] := Value;
   Inc(Count);
 end;
@@ -2475,7 +2584,7 @@ begin
 {$IFOPT R+}
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
-   if Count=FCapacity then SetCapacity(FCapacity+FGrowthDelta);
+   if Count=FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity+FGrowthDelta){$ENDIF};
    if Index<Count then
       System.Move(FList[Index], FList[Index+1],
                   (Count-Index)*SizeOf(Byte));
@@ -2526,7 +2635,7 @@ function TQuaternionList.Add(const Value: TQuaternion): Integer;
 begin
   Result := Count;
   if Result = FCapacity then
-    SetCapacity(FCapacity + FGrowthDelta);
+    {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   FList^[Result] := Value;
   Inc(Count);
 end;
@@ -2556,7 +2665,7 @@ begin
 {$IFOPT R+}
    Assert(Cardinal(Index)<Cardinal(Count));
 {$ENDIF}
-   if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+   if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
    if Index < Count then
       System.Move(FList[Index], FList[Index + 1],
                   (Count - Index) * SizeOf(TQuaternion));
@@ -2675,7 +2784,7 @@ end;
 function TPtrList.Add(Value: Pointer): Integer;
 begin
   Result := Count;
-  if Result = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Result = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   Data^[Result] := Value;
   Inc(Count);
 end;
@@ -2691,7 +2800,7 @@ procedure TPtrList.Add(const Values: TPtrList);
 begin
   if Assigned(Values) and (Values.Count > 0) then
   begin
-    if Count + Values.Count > FCapacity then SetCapacity(Count + Values.Count);
+    if Count + Values.Count > FCapacity then {$IFDEF FPC}GrowCapacity(Count + Values.Count){$ELSE}SetCapacity(Count + Values.Count){$ENDIF};
     System.Move(Values.Data^[0], Data^[Count], Values.Count * SizeOf(Pointer));
     Inc(Count, Values.Count);
   end;
@@ -2704,7 +2813,7 @@ end;
 
 procedure TPtrList.Insert(Index: Integer; Value: Pointer);
 begin
-  if Count = FCapacity then SetCapacity(FCapacity + FGrowthDelta);
+  if Count = FCapacity then {$IFDEF FPC}Grow{$ELSE}SetCapacity(FCapacity + FGrowthDelta){$ENDIF};
   if Index < Count then System.Move(Data^[Index], Data^[Index + 1], (Count - Index) * SizeOf(Pointer));
   Data^[Index] := Value;
   Inc(Count);
@@ -2773,9 +2882,23 @@ begin
 end;
 
 function TPtrList.IndexOf(Value: Pointer): Integer;
+{$IFDEF CPUX86_64}
+var
+  I: Integer;
+begin
+  for I := 0 to Count - 1 do
+    if Data^[I] = Value then
+    begin
+      Result := I;
+      Exit;
+    end;
+  Result := -1;
+end;
+{$ELSE}
 begin
   Result := IntegerSearch(Integer(Value), PIntegerVector(Data), Count);
 end;
+{$ENDIF}
 
 // @unit-initialization $4AAC20
 // @unit-finalization $4AABF0

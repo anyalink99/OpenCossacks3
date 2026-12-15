@@ -31,7 +31,7 @@ type
     Scene: TOSWBaseSceneObject; // @offset $08
     WaterProvider: TXWaterManager; // @offset $0C
     constructor Create; // @addr $73B828
-    destructor Destroy; // @addr $73B878
+    destructor Destroy; override; // @addr $73B878
     procedure Reset; // @addr $73B8AC
     function GetWaterFieldCount: Integer; // @addr $73B8DC
     function AddWaterField: TXWaterField; // @addr $73B8E4
@@ -110,178 +110,148 @@ end;
 { @routine $73AC90 TXWaterField_DoRender }
 procedure TXWaterField.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
 var
-  X, Z, H, Scale: Single;
+  XMin, XMax, ZMin, ZMax, H, Scale: Single;
   Vertex: TAffineVector;
   UV: TTexPoint;
   Provider: TXWaterManager;
   CustomCoords: Boolean;
 begin
   Provider := GetWaterManager;
-  if (not RCI.IgnoreMaterials) and Assigned(Provider) then
+  if (not RCI.IgnoreMaterials) and Assigned(Provider) and Assigned(Provider.Shader) then
   begin
     H := AbsoluteY;
-    Scale := Provider.GetCurrentWaterAlpha;
+    XMin := FPosition.FCoords[0] - Width * 0.5;
+    XMax := FPosition.FCoords[0] + Width * 0.5;
+    ZMin := FPosition.FCoords[2] - Depth * 0.5;
+    ZMax := FPosition.FCoords[2] + Depth * 0.5;
+    Vertex[0] := 0;
+    Vertex[1] := H;
+    Vertex[2] := 0;
     if Provider.Shader.GetGLSLEnable then
     begin
       CustomCoords := Provider.Shader.CustomTexCoord;
       Scale := Provider.Shader.CustomTexCoordScale;
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMin, H, ZMin);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMin * Scale, ZMin * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMin, H, ZMax);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMin * Scale, ZMax * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMax, H, ZMin);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMax * Scale, ZMin * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMax, H, ZMin);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMax * Scale, ZMin * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMin, H, ZMax);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMin * Scale, ZMax * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
+      SetVector(Vertex, XMax, H, ZMax);
       if CustomCoords then
       begin
-        UV := TexPointMake(X * Scale, Z * Scale);
+        UV := TexPointMake(XMax * Scale, ZMax * Scale);
         glTexCoord2fv(@UV);
       end;
       glVertex3fv(@Vertex);
     end
-    else if GL_ARB_multitexture then
+    else if GL_ARB_multitexture and Assigned(glMultiTexCoord2fvARB) and Assigned(glMultiTexCoord3fvARB) then
     begin
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMin, H, ZMin);
+      UV := TexPointMake(XMin, ZMin);
       glMultiTexCoord2fvARB($84C0, @UV);
       glMultiTexCoord2fvARB($84C1, @UV);
       glMultiTexCoord3fvARB($84C2, @Vertex);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
-      glMultiTexCoord3fvARB($84C0, @UV);
-      glMultiTexCoord3fvARB($84C1, @UV);
-      glMultiTexCoord3fvARB($84C2, @Vertex);
-      glVertex3fv(@Vertex);
-
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMin, H, ZMax);
+      UV := TexPointMake(XMin, ZMax);
       glMultiTexCoord2fvARB($84C0, @UV);
       glMultiTexCoord2fvARB($84C1, @UV);
       glMultiTexCoord3fvARB($84C2, @Vertex);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMax, H, ZMin);
+      UV := TexPointMake(XMax, ZMin);
       glMultiTexCoord2fvARB($84C0, @UV);
       glMultiTexCoord2fvARB($84C1, @UV);
       glMultiTexCoord3fvARB($84C2, @Vertex);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
-      glMultiTexCoord3fvARB($84C0, @UV);
-      glMultiTexCoord3fvARB($84C1, @UV);
+      SetVector(Vertex, XMax, H, ZMin);
+      UV := TexPointMake(XMax, ZMin);
+      glMultiTexCoord2fvARB($84C0, @UV);
+      glMultiTexCoord2fvARB($84C1, @UV);
       glMultiTexCoord3fvARB($84C2, @Vertex);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
-      glMultiTexCoord3fvARB($84C0, @UV);
-      glMultiTexCoord3fvARB($84C1, @UV);
+      SetVector(Vertex, XMin, H, ZMax);
+      UV := TexPointMake(XMin, ZMax);
+      glMultiTexCoord2fvARB($84C0, @UV);
+      glMultiTexCoord2fvARB($84C1, @UV);
+      glMultiTexCoord3fvARB($84C2, @Vertex);
+      glVertex3fv(@Vertex);
+
+      SetVector(Vertex, XMax, H, ZMax);
+      UV := TexPointMake(XMax, ZMax);
+      glMultiTexCoord2fvARB($84C0, @UV);
+      glMultiTexCoord2fvARB($84C1, @UV);
       glMultiTexCoord3fvARB($84C2, @Vertex);
       glVertex3fv(@Vertex);
     end
     else
     begin
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMin, H, ZMin);
+      UV := TexPointMake(XMin, ZMin);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMin, H, ZMax);
+      UV := TexPointMake(XMin, ZMax);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMax, H, ZMin);
+      UV := TexPointMake(XMax, ZMin);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] - Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMax, H, ZMin);
+      UV := TexPointMake(XMax, ZMin);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] - Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMin, H, ZMax);
+      UV := TexPointMake(XMin, ZMax);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
 
-      X := FPosition.FCoords[0] + Width * 0.5;
-      Z := FPosition.FCoords[2] + Depth * 0.5;
-      SetVector(Vertex, X, H, Z);
-      UV := TexPointMake(X, Z);
+      SetVector(Vertex, XMax, H, ZMax);
+      UV := TexPointMake(XMax, ZMax);
       glTexCoord2fv(@UV);
       glVertex3fv(@Vertex);
     end;
@@ -415,11 +385,17 @@ begin
     if Result <> nil then
     begin
       Result.Owner := Self;
-      TXSpaceChild(Result.FSpatialData).FNearRenderGroup :=
-        TXSpacePartition(Scene).FNearPools.RequestPoolFor(WaterProvider, nil, 0,
-          WaterProvider.GetCurrentMaxDist, TXSpacePartition(Scene).DoRenderWaterPool);
-      TXSpaceChild(Result.FSpatialData).FNearRenderGroup.RenderData := 100;
-      WaterProvider.ReflectionObject := TXSpaceChild(Result.FSpatialData).FNearRenderGroup;
+      if (Result.FSpatialData <> nil) and (WaterProvider <> nil) then
+      begin
+        TXSpaceChild(Result.FSpatialData).FNearRenderGroup :=
+          TXSpacePartition(Scene).FNearPools.RequestPoolFor(WaterProvider, nil, 0,
+            WaterProvider.GetCurrentMaxDist, TXSpacePartition(Scene).DoRenderWaterPool);
+        if TXSpaceChild(Result.FSpatialData).FNearRenderGroup <> nil then
+        begin
+          TXSpaceChild(Result.FSpatialData).FNearRenderGroup.RenderData := 100;
+          WaterProvider.ReflectionObject := TXSpaceChild(Result.FSpatialData).FNearRenderGroup;
+        end;
+      end;
       Items.Add(Result);
     end;
   end;
@@ -490,13 +466,19 @@ end;
 
 { @routine $73BA74 TXWaterFields_LoadFromBinStream }
 procedure TXWaterFields.LoadFromBinStream(Stream: TStream);
-var I, Count: Integer;
+var
+  I, Count: Integer;
+  Field: TXWaterField;
 begin
   if Assigned(Stream) then
   begin
     Reset;
     Stream.Read(Count, 4);
-    for I := 0 to Count - 1 do AddWaterField.LoadFromBinStream(Stream);
+    for I := 0 to Count - 1 do
+    begin
+      Field := AddWaterField;
+      if Field <> nil then Field.LoadFromBinStream(Stream);
+    end;
   end;
 end;
 { @end $73BA74 }

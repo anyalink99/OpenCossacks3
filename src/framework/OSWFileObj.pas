@@ -386,13 +386,19 @@ var
   // @nested $559324 FillBuffer
   procedure FillBuffer; // @addr $559324
   var
+    Remaining: Int64;
     l: Integer;
   begin
-    l := FSourceStream.Size - FSourceStream.Position;
-    if l > BufSize then
-      l := BufSize;
+    Remaining := FSourceStream.Size - FSourceStream.Position;
+    if Remaining > BufSize then
+      l := BufSize
+    else if Remaining > 0 then
+      l := Integer(Remaining)
+    else
+      l := 0;
     SetLength(FBuffer, l);
-    FSourceStream.Read(FBuffer[1], l);
+    if l > 0 then
+      FSourceStream.Read(FBuffer[1], l);
     FBufPos := 1;
   end;
 

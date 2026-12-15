@@ -48,34 +48,58 @@ uses OSWGeometry, OSWMisc, XRenderer, XTerrainData, OSWOpenGL, OSWXOpenGL, XMini
 
 { @routine $7778D4 TXHorizonRender_SetRenderTree }
 procedure TXHorizonRender.SetRenderTree(Value: TOSWBaseSceneObject);
+var
+  SP: TXSpacePartition;
+  HF: TXHeightField;
 begin
   FRenderTree := Value;
-  FObjectProxy.FDirection.Assign(GetSpacePartition.FDirection);
-  FObjectProxy.FUp.Assign(GetSpacePartition.FUp);
-  FObjectProxy.FPosition.Assign(GetSpacePartition.FPosition);
-  FGroundProxy.FDirection.Assign(GetHeightField.FDirection);
-  FGroundProxy.FUp.Assign(GetHeightField.FUp);
-  FGroundProxy.FPosition.Assign(GetHeightField.FPosition);
-  FStretchBrushProxy.FDirection.Assign(TXRenderTree(FRenderTree).FStretchBrush.FDirection);
-  FStretchBrushProxy.FUp.Assign(TXRenderTree(FRenderTree).FStretchBrush.FUp);
-  FStretchBrushProxy.FPosition.Assign(TXRenderTree(FRenderTree).FStretchBrush.FPosition);
-  FGroupOverlayProxy.FDirection.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FDirection);
-  FGroupOverlayProxy.FUp.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FUp);
-  FGroupOverlayProxy.FPosition.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FPosition);
+  if FRenderTree = nil then Exit;
+  SP := GetSpacePartition;
+  if SP <> nil then
+  begin
+    FObjectProxy.FDirection.Assign(SP.FDirection);
+    FObjectProxy.FUp.Assign(SP.FUp);
+    FObjectProxy.FPosition.Assign(SP.FPosition);
+  end;
+  HF := GetHeightField;
+  if HF <> nil then
+  begin
+    FGroundProxy.FDirection.Assign(HF.FDirection);
+    FGroundProxy.FUp.Assign(HF.FUp);
+    FGroundProxy.FPosition.Assign(HF.FPosition);
+  end;
+  if TXRenderTree(FRenderTree).FStretchBrush <> nil then
+  begin
+    FStretchBrushProxy.FDirection.Assign(TXRenderTree(FRenderTree).FStretchBrush.FDirection);
+    FStretchBrushProxy.FUp.Assign(TXRenderTree(FRenderTree).FStretchBrush.FUp);
+    FStretchBrushProxy.FPosition.Assign(TXRenderTree(FRenderTree).FStretchBrush.FPosition);
+  end;
+  if TXRenderTree(FRenderTree).FGroupDataViewer <> nil then
+  begin
+    FGroupOverlayProxy.FDirection.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FDirection);
+    FGroupOverlayProxy.FUp.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FUp);
+    FGroupOverlayProxy.FPosition.Assign(TXRenderTree(FRenderTree).FGroupDataViewer.FPosition);
+  end;
 end;
 { @end $7778D4 }
 
 { @routine $777A20 TXHorizonRender_GetSpacePartition }
 function TXHorizonRender.GetSpacePartition: TXSpacePartition;
 begin
-  Result := TXRenderTree(FRenderTree).FSpacePartition;
+  if FRenderTree <> nil then
+    Result := TXRenderTree(FRenderTree).FSpacePartition
+  else
+    Result := nil;
 end;
 { @end $777A20 }
 
 { @routine $777A30 TXHorizonRender_GetHeightField }
 function TXHorizonRender.GetHeightField: TXHeightField;
 begin
-  Result := TXRenderTree(FRenderTree).FTerrain.FHeightField;
+  if (FRenderTree <> nil) and (TXRenderTree(FRenderTree).FTerrain <> nil) then
+    Result := TXRenderTree(FRenderTree).FTerrain.FHeightField
+  else
+    Result := nil;
 end;
 { @end $777A30 }
 
@@ -113,20 +137,32 @@ var
   ShaderType: TXShaderType;
   Target: TXShaderTarget;
   DrawState: TDrawState;
+  HF: TXHeightField;
 begin
   if (not RCI.IgnoreMaterials) and FEnabled then
   begin
+    HF := GetHeightField;
     glMatrixMode($1701);
     glPushMatrix;
     glLoadIdentity;
     ApplyProjectionMatrix(RCI);
     glMatrixMode($1700);
-    GetHeightField.ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+    if (HF <> nil) and (HF.ShadowMap <> nil) then
+      HF.ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target)
+    else
+    begin
+      ShaderSuspended := False;
+      TextureDisabled := False;
+      ShaderID := 0;
+      ShaderType := stNone;
+      Target := stDef;
+    end;
     DrawState := RCI.DrawState;
     RCI.DrawState := dsCustom;
     inherited DoRender(RCI, RenderSelf, RenderChildren);
     RCI.DrawState := DrawState;
-    GetHeightField.ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+    if (HF <> nil) and (HF.ShadowMap <> nil) then
+      HF.ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
     glMatrixMode($1701);
     glPopMatrix;
     glMatrixMode($1700);
@@ -146,6 +182,7 @@ var
   Planes: TFrustum;
   DrawState: TDrawState;
 begin
+  if (FPlayers = nil) or (FRenderTree = nil) or (TXRenderTree(FRenderTree).FSpacePartition = nil) then Exit;
   DrawState := RCI.DrawState;
   RCI.DrawState := dsPrinting;
   glGetFloatv($BA7, @Projection);
@@ -168,15 +205,16 @@ begin
           begin
             glPushMatrix;
             if ocTransformation in GameObject.FChanges then GameObject.RebuildMatrix;
-            glMultMatrixf(GameObject.FMatrix);
-            with TXSpaceChild(GameObject.FSpatialData) do
-              if TXRenderTree(FRenderTree).FSpacePartition.FRenderStamp <> FRenderStamp then
-              begin
-                if GameObject.FMoveData.GetMovementMode <> mmNone then
-                  GameObject.DoProgress(TOSWCadencer(Scene.Cadencer).GetProgressTimes);
-                GameObject.DoRender(RCI, True, False);
-                FRenderStamp := TXRenderTree(FRenderTree).FSpacePartition.FRenderStamp;
-              end;
+            if GameObject.FMatrix <> nil then glMultMatrixf(GameObject.FMatrix);
+            if GameObject.FSpatialData <> nil then
+              with TXSpaceChild(GameObject.FSpatialData) do
+                if TXRenderTree(FRenderTree).FSpacePartition.FRenderStamp <> FRenderStamp then
+                begin
+                  if (GameObject.FMoveData.GetMovementMode <> mmNone) and (Scene <> nil) and (Scene.Cadencer <> nil) then
+                    GameObject.DoProgress(TOSWCadencer(Scene.Cadencer).GetProgressTimes);
+                  GameObject.DoRender(RCI, True, False);
+                  FRenderStamp := TXRenderTree(FRenderTree).FSpacePartition.FRenderStamp;
+                end;
             glPopMatrix;
           end;
         end;
@@ -191,6 +229,8 @@ procedure TXHorizonRender.ApplyProjectionMatrix(var RCI: TRenderContextInfo);
 var
   Bounds: TRectangle;
 begin
+  if (RCI.ViewportSize.cx <= 0) or (RCI.ViewportSize.cy <= 0) or
+     (RCI.Scene = nil) or (TOSWScene(RCI.Scene).CurrentCamera = nil) then Exit;
   Bounds.Left := 0;
   Bounds.Top := 0;
   Bounds.Right := RCI.ViewportSize.cx;
@@ -203,9 +243,16 @@ end;
 { @routine $777CD0 TXHorizonRender_GetHDepthOfView }
 function TXHorizonRender.GetHDepthOfView: Single;
 var
+  HF: TXHeightField;
   Data: TXTerrainData;
 begin
-  Data := GetHeightField.TerrainData;
+  HF := GetHeightField;
+  if (HF = nil) or (HF.TerrainData = nil) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  Data := HF.TerrainData;
   Result := Sqrt(Sqr(TerrainBorders.BorderSize) * 2) * 2 +
     Sqrt(Sqr(Data.Width) + Sqr(Data.Height));
 end;
@@ -213,8 +260,16 @@ end;
 
 { @routine $777D34 TXHorizonRender_GetHWidth }
 function TXHorizonRender.GetHWidth: Single;
+var
+  HF: TXHeightField;
 begin
-  Result := GetHeightField.TerrainData.Width;
+  HF := GetHeightField;
+  if (HF = nil) or (HF.TerrainData = nil) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  Result := HF.TerrainData.Width;
   if TerrainBorders.Enabled and TerrainBorders.FVisible then
     Result := TerrainBorders.BorderSize * 2 + Result;
 end;
@@ -222,8 +277,16 @@ end;
 
 { @routine $777D80 TXHorizonRender_GetHHeight }
 function TXHorizonRender.GetHHeight: Single;
+var
+  HF: TXHeightField;
 begin
-  Result := GetHeightField.TerrainData.Height;
+  HF := GetHeightField;
+  if (HF = nil) or (HF.TerrainData = nil) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  Result := HF.TerrainData.Height;
   if TerrainBorders.Enabled and TerrainBorders.FVisible then
     Result := TerrainBorders.BorderSize * 2 + Result;
 end;
@@ -231,36 +294,54 @@ end;
 
 { @routine $777DCC TXHorizonRender_HFDirectRender }
 procedure TXHorizonRender.HFDirectRender(Sender: TObject; var RCI: TRenderContextInfo);
+var
+  HF: TXHeightField;
+  LS: TXLightShader;
+  UseShader: Boolean;
 begin
-  if (FRenderTree <> nil) and (not GetHeightField.ChangedFlag) and
-    TXRenderTree(FRenderTree).FTerrain.FHeightField.FieldMaterial.GetTexture.IsHandleAllocated then
+  HF := GetHeightField;
+  if (HF <> nil) and (not HF.ChangedFlag) and
+     (HF.FieldMaterial <> nil) and HF.FieldMaterial.GetTexture.IsHandleAllocated then
   begin
-    if GetHeightField.ShadowMap.LightShader.Enabled and GetHeightField.ShadowMap.LightShader.GetGLSLSupport then
+    LS := nil;
+    if HF.ShadowMap <> nil then LS := HF.ShadowMap.LightShader;
+    UseShader := (LS <> nil) and LS.Enabled and LS.GetGLSLSupport;
+    if UseShader then
     begin
-      GetHeightField.ShadowMap.LightShader.SetShaderTarget(stNon);
-      RCI.States.ApplyShader(GetHeightField.ShadowMap.LightShader, @RCI, Self);
+      LS.SetShaderTarget(stNon);
+      RCI.States.ApplyShader(LS, @RCI, Self);
     end;
-    GetHeightField.CacheMode := True;
-    GetHeightField.BuildListMultTextureDepth(RCI);
-    if GetHeightField.ShadowMap.LightShader.Enabled and GetHeightField.ShadowMap.LightShader.GetGLSLSupport then
-      RCI.States.UnApplyShader(GetHeightField.ShadowMap.LightShader, @RCI);
+    HF.CacheMode := True;
+    HF.BuildListMultTextureDepth(RCI);
+    if UseShader then
+      RCI.States.UnApplyShader(LS, @RCI);
   end;
 end;
 { @end $777DCC }
 
 { @routine $777EFC TXHorizonRender_SPDirectRender }
 procedure TXHorizonRender.SPDirectRender(Sender: TObject; var RCI: TRenderContextInfo);
+var
+  HF: TXHeightField;
+  SP: TXSpacePartition;
+  LS: TXLightShader;
+  UseShader: Boolean;
 begin
-  if FRenderTree <> nil then
+  SP := GetSpacePartition;
+  if SP <> nil then
   begin
-    if GetHeightField.ShadowMap.LightShader.Enabled and GetHeightField.ShadowMap.LightShader.GetGLSLSupport then
+    HF := GetHeightField;
+    LS := nil;
+    if (HF <> nil) and (HF.ShadowMap <> nil) then LS := HF.ShadowMap.LightShader;
+    UseShader := (LS <> nil) and LS.Enabled and LS.GetGLSLSupport;
+    if UseShader then
     begin
-      GetHeightField.ShadowMap.LightShader.SetShaderTarget(stNon);
-      RCI.States.ApplyShader(GetHeightField.ShadowMap.LightShader, @RCI, Self);
+      LS.SetShaderTarget(stNon);
+      RCI.States.ApplyShader(LS, @RCI, Self);
     end;
-    GetSpacePartition.DoHorizonRender(RCI);
-    if GetHeightField.ShadowMap.LightShader.Enabled and GetHeightField.ShadowMap.LightShader.GetGLSLSupport then
-      RCI.States.UnApplyShader(GetHeightField.ShadowMap.LightShader, @RCI);
+    SP.DoHorizonRender(RCI);
+    if UseShader then
+      RCI.States.UnApplyShader(LS, @RCI);
   end;
 end;
 { @end $777EFC }
@@ -294,6 +375,12 @@ end;
 { @routine $77808C TXHorizonRender_IsHorizonTextureRenderNeeded }
 function TXHorizonRender.IsHorizonTextureRenderNeeded: Boolean;
 begin
+  if (FRenderTree = nil) or (TXRenderTree(FRenderTree).FTerrain = nil) or
+     (TXRenderTree(FRenderTree).FTerrain.FHeightField = nil) then
+  begin
+    Result := False;
+    Exit;
+  end;
   with TXRenderTree(FRenderTree) do
     Result := Self.FEnabled and (FTerrain.FHeightField.ChangedFlag or
       (not FTerrain.FHeightField.FieldMaterial.GetTexture.IsHandleAllocated));
@@ -303,6 +390,10 @@ end;
 { @routine $7780D4 TXHorizonRender_RenderToHorizonTexture }
 procedure TXHorizonRender.RenderToHorizonTexture;
 begin
+  if (FRenderTree = nil) or (TXRenderTree(FRenderTree).FTerrain = nil) or
+     (TXRenderTree(FRenderTree).FTerrain.FHeightField = nil) or
+     (TXRenderTree(FRenderTree).FMiniMap = nil) or
+     (Scene = nil) or (Scene.CurrentBuffer = nil) then Exit;
   with TXRenderTree(FRenderTree) do
   begin
     try

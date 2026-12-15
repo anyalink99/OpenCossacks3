@@ -68,7 +68,8 @@ end;
 procedure TXFontItem.SetName(const Value: AnsiString);
 begin
   FName := Value;
-  Font.FFontName := Value;
+  if Font <> nil then
+    Font.FFontName := Value;
 end;
 { @end $5A4140 }
 
@@ -187,6 +188,7 @@ begin
     for I := 0 to Font.MaxChar - 1 do
     begin
       Info := Font.CharInfo[I];
+      if Info = nil then Continue;
       Child := Section.AddChild(IntToStr(I));
       Child.WriteAsInteger('Width', Info.Width);
       Child.WriteAsInteger('OffsX', Info.OffsX);
@@ -306,20 +308,23 @@ begin
   Clear;
   if Stream = nil then Exit;
   Parser := TOSWParserEx.Create;
-  Parser.LoadFromStream(Stream);
-  for I := 0 to Parser.GetCount - 1 do
-    AddFontItem.LoadFromStruct(Parser.GetSection(I));
-  for I := 0 to Count - 1 do
-    for J := 0 to GetFontItem(I).Font.FFamily.Count - 1 do
-      begin
-        Member := GetFontItem(I).Font.FFamily.Get(J);
-        Item := GetItemByName(Member.FFontName);
-        if Item <> nil then
-          Member.FFont := Item.Font
-        else
-          Member.FFont := GetFontItem(I).Font;
-      end;
-  Parser.Free;
+  try
+    Parser.LoadFromStream(Stream);
+    for I := 0 to Parser.GetCount - 1 do
+      AddFontItem.LoadFromStruct(Parser.GetSection(I));
+    for I := 0 to Count - 1 do
+      for J := 0 to GetFontItem(I).Font.FFamily.Count - 1 do
+        begin
+          Member := GetFontItem(I).Font.FFamily.Get(J);
+          Item := GetItemByName(Member.FFontName);
+          if Item <> nil then
+            Member.FFont := Item.Font
+          else
+            Member.FFont := GetFontItem(I).Font;
+        end;
+  finally
+    Parser.Free;
+  end;
 end;
 { @end $5A48D4 }
 
@@ -341,10 +346,13 @@ var
   Parser: TOSWParserEx;
 begin
   Parser := TOSWParserEx.Create;
-  for I := 0 to Count - 1 do
-    GetFontItem(I).SaveToStuct(Parser.AddSection(nil, '', '', ''));
-  Parser.SaveToStream(Stream);
-  Parser.Free;
+  try
+    for I := 0 to Count - 1 do
+      GetFontItem(I).SaveToStuct(Parser.AddSection(nil, '', '', ''));
+    Parser.SaveToStream(Stream);
+  finally
+    Parser.Free;
+  end;
 end;
 
 procedure TXFontCollection.ReloadFonts;

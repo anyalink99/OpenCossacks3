@@ -366,17 +366,18 @@ end;
 { @routine $5DB29C TXRenderTree_GetFOWEnable }
 function TXRenderTree.GetFOWEnable: Boolean;
 begin
-  Result := FOWRender.Visible;
+  Result := (FOWRender <> nil) and FOWRender.Visible;
 end;
 { @end $5DB29C }
 
 { @routine $5DB2A8 TXRenderTree_SetFOWEnable }
 procedure TXRenderTree.SetFOWEnable(Val: Boolean);
 begin
-  if FOWRender.Visible <> Val then
+  if (FOWRender <> nil) and (FOWRender.Visible <> Val) then
   begin
     FOWRender.Visible := Val;
-    FOWRender.Size(Terrain.Width, Terrain.Height);
+    if Terrain <> nil then
+      FOWRender.Size(Terrain.Width, Terrain.Height);
   end;
 end;
 { @end $5DB2A8 }
@@ -544,7 +545,7 @@ begin
       else
         FShadowMap.FEnabled := False;
       FGui.FRenderDisabled := True;
-      if FHDRInitialized then
+      if FHDRInitialized and (PHDR <> nil) then
         case FHDRType of
           htPseudoHDR:
             begin
@@ -569,26 +570,36 @@ begin
               FHDRTypeChanged := False;
             end;
         end;
-      FShadowMap.LightShader.SetPostProcess((FHDRType = htPseudoHDR) and PHDR.GetEnabled,
-        PHDR.GetDOFEnabled, PHDR.ContrastEnabled, PHDR.GammaEnabled,
-        PHDR.GetSSAOEnabled, PHDR.GetFXAAEnabled);
+      if (FShadowMap <> nil) and (FShadowMap.LightShader <> nil) then
+      begin
+        if PHDR <> nil then
+          FShadowMap.LightShader.SetPostProcess((FHDRType = htPseudoHDR) and PHDR.GetEnabled,
+            PHDR.GetDOFEnabled, PHDR.ContrastEnabled, PHDR.GammaEnabled,
+            PHDR.GetSSAOEnabled, PHDR.GetFXAAEnabled)
+        else
+          FShadowMap.LightShader.SetPostProcess(False, False, False, False, False, False);
+      end;
       Self.RenderChildren(0, GetCount - 1, RCI);
-      if (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and PHDR.GetEnabled and PHDR.GetSSAOEnabled then
+      if (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and (PHDR <> nil) and
+         PHDR.GetEnabled and PHDR.GetSSAOEnabled then
         DoRenderQuadSSAO(RCI);
       if FEnvironment.ParticleCubeManager <> nil then
         FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
       FEnvironment.DoRenderSec(RCI);
       if FHDRInitialized then
-        case FHDRType of
-          htPseudoHDR:
-            begin
-              if (PHDR <> nil) and (PHDR.Presets <> nil) and (FCameras <> nil) and (FCameras.FCamera <> nil) then
-                PHDR.Presets.UpdateShaders(FEnvironment.FProgressTime, not FCameras.FCamera.FDynamicDOF);
-              PHDR.DoUnApply(RCI);
-              PHDR.DoHDRImage(RCI);
-              PHDR.DoRenderFinalImageAdditive(RCI);
-            end;
-        end
+      begin
+        if PHDR <> nil then
+          case FHDRType of
+            htPseudoHDR:
+              begin
+                if (PHDR.Presets <> nil) and (FCameras <> nil) and (FCameras.FCamera <> nil) then
+                  PHDR.Presets.UpdateShaders(FEnvironment.FProgressTime, not FCameras.FCamera.FDynamicDOF);
+                PHDR.DoUnApply(RCI);
+                PHDR.DoHDRImage(RCI);
+                PHDR.DoRenderFinalImageAdditive(RCI);
+              end;
+          end;
+      end
       else
         FHDRInitialized := True;
       FOverlayRoot.SetVisible(True);
@@ -720,6 +731,11 @@ var
   end;
 
 begin
+  if (FHorizon = nil) or (FTerrain = nil) or (FTerrain.FHeightField = nil) or
+     (FSpacePartition = nil) or (FViewFrustum = nil) then Exit;
+  MinimumHeight := 0;
+  MaximumHeight := 0;
+  FillChar(VisibleQuad, SizeOf(VisibleQuad), 0);
   glMatrixMode(GLProjection);
   glPushMatrix;
   glLoadIdentity;
@@ -733,7 +749,6 @@ begin
   glPopMatrix;
   glMatrixMode(GLModelView);
   glGetFloatv(GLProjectionMatrix, @Projection);
-  glGetFloatv(GLModelViewMatrix, @ModelView);
   CalcFrustum;
   FHorizon.FVisibleQuad := VisibleQuad;
   FMiniMap.FVisibleQuad := VisibleQuad;
@@ -781,7 +796,7 @@ end;
 procedure TXRenderTree.SetShadowEnable(Enabled: Boolean);
 begin
   FShadowEnabled := Enabled;
-  if not Enabled then
+  if (not Enabled) and (FShadowMap <> nil) then
     FShadowMap.FEnabled := False;
 end;
 { @end $5DC58C }

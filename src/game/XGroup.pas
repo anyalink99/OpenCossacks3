@@ -420,7 +420,7 @@ var
 implementation
 
 uses XScenario, XCastleCollection, OSWVectorTypes, XPlayer, XProject, XMisc, SysUtils, XAIRegion, XMap, XTerrain, XTrackPoint,
-  XPath, XManager, XRecordManager, OSWScene, XVectorListMisc;
+  XPath, XManager, XRecordManager, OSWScene, XVectorListMisc{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 const
   VisibilitySampleSpacing: Single = 1; // @addr $8FA5C4
@@ -442,22 +442,19 @@ end;
 function GetGroupByScriptHandle(Handle: Integer; Players: TObject): TXGroup;
 var
   Player: TXPlayer;
+  PlayerIdx, GroupIdx: SmallInt;
 begin
-  try
-    if ((TGroupHandle(Handle)[ghPlayerIndex] and $8000) = $8000) and
-       ((TGroupHandle(Handle)[ghGroupIndex] and $8000) = $8000) then
-    begin
-      TGroupHandle(Handle)[ghPlayerIndex] := TGroupHandle(Handle)[ghPlayerIndex] and not $8000;
-      TGroupHandle(Handle)[ghGroupIndex] := TGroupHandle(Handle)[ghGroupIndex] and not $8000;
-      Player := TXPlayers(Players).GetPlayer(TGroupHandle(Handle)[ghPlayerIndex]);
-      if (Player <> nil) and (TGroupHandle(Handle)[ghGroupIndex] >= 0) and
-         (TGroupHandle(Handle)[ghGroupIndex] < TXGroups(Player.FGroups).Count) then
-        Result := TXGroups(Player.FGroups).GetItems(TGroupHandle(Handle)[ghGroupIndex])
-      else Result := nil;
-    end
-    else Result := nil;
-  except
-    Result := nil;
+  Result := nil;
+  if Players = nil then Exit;
+  if ((TGroupHandle(Handle)[ghPlayerIndex] and $8000) = $8000) and
+     ((TGroupHandle(Handle)[ghGroupIndex] and $8000) = $8000) then
+  begin
+    PlayerIdx := SmallInt(TGroupHandle(Handle)[ghPlayerIndex] and $7FFF);
+    GroupIdx := SmallInt(TGroupHandle(Handle)[ghGroupIndex] and $7FFF);
+    Player := TXPlayers(Players).GetPlayer(PlayerIdx);
+    if (Player <> nil) and (Player.FGroups <> nil) and (GroupIdx >= 0) and
+       (GroupIdx < TXGroups(Player.FGroups).Count) then
+      Result := TXGroups(Player.FGroups).GetItems(GroupIdx);
   end;
 end;
 { @end $7B03FC }
@@ -535,6 +532,8 @@ begin
     ClearGameObjects;
     FGroupName := LoadStrStream(Stream);
     Stream.Read(Count, SizeOf(Count));
+    Flag := FNoRebuildCmds;
+    FNoRebuildCmds := True;
     if Version > 0 then
     begin
       for Index := 0 to Count - 1 do
@@ -553,6 +552,8 @@ begin
         GameObject := TXPlayer(GetPlayer).GetGameObjectByCustomName(ObjectName);
         AddGameObject(GameObject);
       end;
+    FNoRebuildCmds := Flag;
+    RebuildCmds;
     FStateMachine.LoadFromBinStream(Stream);
     FStateMachine.FTagObjectByStateMachine := PtrInt(Self);
     Stream.Read(FPriority, SizeOf(FPriority));
@@ -920,6 +921,10 @@ destructor TXGroup.Destroy;
 var
   Mask: TXCollisionMask;
 begin
+  {$IFDEF CPUX86_64}
+  ScriptUnregisterObj(FStateMachine);
+  ScriptUnregisterObj(Self);
+  {$ENDIF}
   if (gProject <> nil) and (gProject.FGameManager <> nil) then
   begin
     gProject.FGameManager.FStretchGroupCollection.RemoveGroup(Self);
@@ -951,14 +956,18 @@ end;
 procedure TXGroup.Assign(Source: TPersistent);
 var
   I: Integer;
+  SavedNoRebuild: Boolean;
 begin
   inherited Assign(Source);
   if Source is TXGroup then
   begin
     FGroupName := TXGroup(Source).FGroupName;
+    SavedNoRebuild := FNoRebuildCmds;
+    FNoRebuildCmds := True;
     ClearGameObjects;
     for I := 0 to TXGroup(Source).GetCountGameObjects - 1 do
       AddGameObject(TXGameObject(TXGroup(Source).GetGameObject(I)));
+    FNoRebuildCmds := SavedNoRebuild;
     SetStateMachine(TXGroup(Source).FStateMachine);
     FPriority := TXGroup(Source).FPriority;
     FInterval := TXGroup(Source).FInterval;
@@ -1051,9 +1060,16 @@ end;
 procedure TXGroup.AddGameObjects(Objects: TList);
 var
   I: Integer;
+  SavedNoRebuild: Boolean;
 begin
   if Objects <> nil then
+  begin
+    SavedNoRebuild := FNoRebuildCmds;
+    FNoRebuildCmds := True;
     for I := 0 to Objects.Count - 1 do AddGameObject(TXGameObject(Objects[I]));
+    FNoRebuildCmds := SavedNoRebuild;
+    RebuildCmds;
+  end;
 end;
 
 { @routine $7B1D74 TXGroup_AddGameObject }
@@ -1151,7 +1167,7 @@ end;
 { @routine $7B1F20 TXGroup_ClearGameObjects }
 procedure TXGroup.ClearGameObjects;
 begin
-  while GetCountGameObjects > 0 do DeleteGameObjectNoRebuildCmds(0);
+  while GetCountGameObjects > 0 do DeleteGameObjectNoRebuildCmds(GetCountGameObjects - 1);
   FGameObjectsGrid.Clear;
   RebuildCmds;
 end;
@@ -1305,8 +1321,8 @@ begin
             ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
             FEnemyGroups.Add(Group);
             FEnemyGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
-            FEnemyGroups.Add(Pointer(Ord(Facing)));
-            FEnemyGroups.Add(Pointer(Ord(ReverseFacing)));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(Facing))));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
             if Distance < NearestEnemy then
             begin
               NearestEnemy := Distance;
@@ -1323,8 +1339,8 @@ begin
             ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
             FFriendGroups.Add(Group);
             FFriendGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
-            FFriendGroups.Add(Pointer(Ord(Facing)));
-            FFriendGroups.Add(Pointer(Ord(ReverseFacing)));
+            FFriendGroups.Add(Pointer(PtrInt(Ord(Facing))));
+            FFriendGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
             if Distance < NearestFriend then
             begin
               NearestFriend := Distance;
@@ -1369,8 +1385,8 @@ begin
               ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
               FEnemyGroups.Add(Group);
               FEnemyGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
-              FEnemyGroups.Add(Pointer(Ord(Facing)));
-              FEnemyGroups.Add(Pointer(Ord(ReverseFacing)));
+              FEnemyGroups.Add(Pointer(PtrInt(Ord(Facing))));
+              FEnemyGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
               if Distance < Nearest then
               begin
                 Nearest := Distance;
@@ -1395,7 +1411,7 @@ end;
 { @routine $7B229C TXGroup_GetEnemyGroupHandle }
 function TXGroup.GetEnemyGroupHandle(Index: Integer): TXGroup;
 begin
-  if Index * 4 <= FEnemyGroups.Count - 4 then
+  if (Index >= 0) and (Index * 4 <= FEnemyGroups.Count - 4) then
     Result := TXGroup(FEnemyGroups.List^[Index * 4])
   else
     Result := nil;
@@ -1405,7 +1421,7 @@ end;
 { @routine $7B22C4 TXGroup_GetEnemyGroupDist }
 function TXGroup.GetEnemyGroupDist(Index: Integer): Single;
 begin
-  if Index * 4 + 1 <= FEnemyGroups.Count - 3 then
+  if (Index >= 0) and (Index * 4 + 1 <= FEnemyGroups.Count - 3) then
     Result := PSingle(@FEnemyGroups.List^[Index * 4 + 1])^
   else
     Result := 3.4e38;
@@ -1415,7 +1431,7 @@ end;
 { @routine $7B22FC TXGroup_GetEnemyGroupMyRQ }
 function TXGroup.GetEnemyGroupMyRQ(Index: Integer): TXRelativeQuarter;
 begin
-  if Index * 4 + 2 <= FEnemyGroups.Count - 2 then
+  if (Index >= 0) and (Index * 4 + 2 <= FEnemyGroups.Count - 2) then
     Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[Index * 4 + 2]))
   else
     Result := rqBack;
@@ -1425,7 +1441,7 @@ end;
 { @routine $7B2328 TXGroup_GetEnemyGroupHisRQ }
 function TXGroup.GetEnemyGroupHisRQ(Index: Integer): TXRelativeQuarter;
 begin
-  if Index * 4 + 3 <= FEnemyGroups.Count - 1 then
+  if (Index >= 0) and (Index * 4 + 3 <= FEnemyGroups.Count - 1) then
     Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[Index * 4 + 3]))
   else
     Result := rqBack;
@@ -1457,8 +1473,8 @@ var
           ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
           FFriendGroups.Add(Group);
           FFriendGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
-          FFriendGroups.Add(Pointer(Ord(Facing)));
-          FFriendGroups.Add(Pointer(Ord(ReverseFacing)));
+          FFriendGroups.Add(Pointer(PtrInt(Ord(Facing))));
+          FFriendGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
           if Distance < Nearest then
           begin
             Nearest := Distance;
@@ -1505,7 +1521,7 @@ end;
 { @routine $7B25AC TXGroup_GetFriendGroupDist }
 function TXGroup.GetFriendGroupDist(Index: Integer): Single;
 begin
-  if Index * 4 + 1 <= FFriendGroups.Count - 3 then
+  if (Index >= 0) and (Index * 4 + 1 <= FFriendGroups.Count - 3) then
     Result := PSingle(@FFriendGroups.List^[Index * 4 + 1])^
   else
     Result := 3.4e38;
@@ -1515,7 +1531,7 @@ end;
 { @routine $7B25E4 TXGroup_GetFriendGroupMyRQ }
 function TXGroup.GetFriendGroupMyRQ(Index: Integer): TXRelativeQuarter;
 begin
-  if Index * 4 + 2 <= FFriendGroups.Count - 2 then
+  if (Index >= 0) and (Index * 4 + 2 <= FFriendGroups.Count - 2) then
     Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[Index * 4 + 2]))
   else
     Result := rqBack;
@@ -1525,7 +1541,7 @@ end;
 { @routine $7B2610 TXGroup_GetFriendGroupHisRQ }
 function TXGroup.GetFriendGroupHisRQ(Index: Integer): TXRelativeQuarter;
 begin
-  if Index * 4 + 3 <= FFriendGroups.Count - 1 then
+  if (Index >= 0) and (Index * 4 + 3 <= FFriendGroups.Count - 1) then
     Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[Index * 4 + 3]))
   else
     Result := rqBack;

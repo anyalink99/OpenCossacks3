@@ -1819,11 +1819,11 @@ begin
   begin
     FGroups[I].NearestEmitter := nil;
     NearestDistance := 3.4e38;
-    if FGroups[I].Enabled then
-      for J := FActiveEmitters.Count - 1 downto 1 do
+    if FGroups[I].Enabled and (FListenerHandle <> nil) then
+      for J := FActiveEmitters.Count - 1 downto 0 do
       begin
         Emitter := FActiveEmitters.GetItems(J);
-        if Emitter.FSource.FGroup <> I then Continue;
+        if (Emitter = nil) or (Emitter.FSource = nil) or (Emitter.FSource.FGroup <> I) or (Emitter.OwnerBaseSceneObject = nil) then Continue;
         Distance := VectorDistance2(FListenerHandle.GetAbsolutePosition,
           Emitter.OwnerBaseSceneObject.GetAbsolutePosition);
         if Distance < NearestDistance then

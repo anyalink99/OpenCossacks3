@@ -355,6 +355,7 @@ begin
     else ScaledWidth := Width;
     if ScaleFactor[1] <> 0 then ScaledHeight := Height * ScaleFactor[1]
     else ScaledHeight := Height;
+    if (ScaledWidth <= 0) or (ScaledHeight <= 0) then Exit;
     MinX := OSWGeometry.Floor(FPosition.FCoords[0] - ScaledWidth * 0.5);
     MinZ := OSWGeometry.Floor(FPosition.FCoords[2] - ScaledHeight * 0.5);
     MaxX := OSWGeometry.Floor(ScaledWidth * 0.5 + FPosition.FCoords[0] + 1);
@@ -458,6 +459,7 @@ begin
     Result[0] := Width * ScaleFactor[0] * 0.5;
     Result[1] := Dimensions[1];
     Result[2] := Height * ScaleFactor[1] * 0.5;
+    Result[3] := 0;
   end else Result := inherited AxisAlignedDimensionsUnscaled;
 end;
 { @end $80B074 }
@@ -849,6 +851,7 @@ end;
 
 function TXDecalCollection.GetDecalItem(Index: Integer): TXDecalItem;
 begin
+  Result := nil;
   if (Index >= 0) and (Index < Count) then Result := TXDecalItem(Items[Index]);
 end;
 
@@ -893,7 +896,7 @@ end;
 { @routine $80BFCC TXDecalCollection_AddNewDecal }
 function TXDecalCollection.AddNewDecal(Parent: TOSWBaseSceneObject; Name: AnsiString): TXDecal;
 var
-  I: Byte;
+  I: Integer;
 begin
   Result := nil;
   if Parent <> nil then
@@ -1040,6 +1043,7 @@ begin
     Entry.SetMinDist(0);
     Entry.SetMaxDist(GetShaderLODListMaxDist);
     Result.CalcMinMax;
+    CustomShaderLODs.Add(Result);
   end;
 end;
 { @end $80C1B8 }

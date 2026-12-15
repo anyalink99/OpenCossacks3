@@ -283,7 +283,58 @@ const
 
 implementation
 
-uses SysUtils, Graphics, OSWOpenGL, OSWXOpenGL, OSWPersistentClasses, OSWInstancePool, OSWApplicationFileIO;
+uses SysUtils, Graphics, OSWOpenGL, OSWXOpenGL, OSWPersistentClasses, OSWInstancePool, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  OSW_CP_ACP = 0;
+
+function OSWGuiWideCharToMultiByte(CodePage: Cardinal; dwFlags: Cardinal;
+  lpWideCharStr: PWideChar; cchWideChar: Integer; lpMultiByteStr: PAnsiChar;
+  cchMultiByte: Integer; lpDefaultChar: PAnsiChar; lpUsedDefaultChar: Pointer): Integer; stdcall;
+  external 'kernel32.dll' name 'WideCharToMultiByte';
+
+function OSWGuiMultiByteToWideChar(CodePage: Cardinal; dwFlags: Cardinal;
+  lpMultiByteStr: PAnsiChar; cchMultiByte: Integer; lpWideCharStr: PWideChar;
+  cchWideChar: Integer): Integer; stdcall;
+  external 'kernel32.dll' name 'MultiByteToWideChar';
+
+{ Lazarus LCL enables UTF8_RTL (DefaultSystemCodePage = CP_UTF8).
+  Cossacks 3 bitmap fonts index single-byte Windows ANSI codepage (e.g. CP1251)
+  and game text strings in AnsiString are CP_ACP bytes, so implicit FPC
+  WideString <-> AnsiString casts would corrupt Cyrillic/non-ASCII text. }
+function WideToAnsiACP(const S: WideString): AnsiString;
+var
+  SrcLen, DstLen: Integer;
+begin
+  Result := '';
+  SrcLen := Length(S);
+  if SrcLen = 0 then Exit;
+  DstLen := OSWGuiWideCharToMultiByte(OSW_CP_ACP, 0, PWideChar(S), SrcLen, nil, 0, nil, nil);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    OSWGuiWideCharToMultiByte(OSW_CP_ACP, 0, PWideChar(S), SrcLen, PAnsiChar(Result), DstLen, nil, nil);
+  end;
+end;
+
+function AnsiACPToWide(const S: AnsiString): WideString;
+var
+  SrcLen, DstLen: Integer;
+begin
+  Result := '';
+  SrcLen := Length(S);
+  if SrcLen = 0 then Exit;
+  DstLen := OSWGuiMultiByteToWideChar(OSW_CP_ACP, 0, PAnsiChar(S), SrcLen, nil, 0);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    OSWGuiMultiByteToWideChar(OSW_CP_ACP, 0, PAnsiChar(S), SrcLen, PWideChar(Result), DstLen);
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 const
   GL_MODELVIEW = $1700;
@@ -492,21 +543,27 @@ end;
 function TOSWBaseGui.AlignX: Integer;
 var
   Alignment: TOSWHAlign;
+  BufWidth: Integer;
 begin
+  Result := 0;
   if FHorizontalAlignment > halRightWidth then
   begin
     if FParent is TOSWBaseGui then
       Alignment := FHorizontalAlignment
     else
-      Alignment := TOSWHAlign(Ord(FHorizontalAlignment) - 3);
+      Alignment := TOSWHAlign(Ord(FHorizontalAlignment) - 4);
   end
   else Alignment := FHorizontalAlignment;
+  if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
+    BufWidth := Scene.CurrentBuffer.Width
+  else
+    BufWidth := 0;
   case Alignment of
     halLeft: Result := FPositionX;
-    halMiddle: Result := OSWGeometry.Round(FPositionX + Scene.CurrentBuffer.Width div 2 -
+    halMiddle: Result := OSWGeometry.Round(FPositionX + BufWidth div 2 -
          (FLogicWidth div 2) * FScreenScaleX);
-    halRight: Result := FPositionX + Scene.CurrentBuffer.Width;
-    halRightWidth: Result := OSWGeometry.Round(FPositionX + Scene.CurrentBuffer.Width -
+    halRight: Result := FPositionX + BufWidth;
+    halRightWidth: Result := OSWGeometry.Round(FPositionX + BufWidth -
          FLogicWidth * FScreenScaleX);
     halParentLeft: Result := OSWGeometry.Round(TOSWBaseGui(FParent).ChildHAlign(Alignment, FAllowScroll) +
          FPositionX * TOSWBaseGui(FParent).FScreenScaleX);
@@ -526,21 +583,27 @@ end;
 function TOSWBaseGui.AlignY: Integer;
 var
   Alignment: TOSWVAlign;
+  BufHeight: Integer;
 begin
+  Result := 0;
   if FVerticalAlignment > valBottomHeight then
   begin
     if FParent is TOSWBaseGui then
       Alignment := FVerticalAlignment
     else
-      Alignment := TOSWVAlign(Ord(FVerticalAlignment) - 3);
+      Alignment := TOSWVAlign(Ord(FVerticalAlignment) - 4);
   end
   else Alignment := FVerticalAlignment;
+  if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
+    BufHeight := Scene.CurrentBuffer.Height
+  else
+    BufHeight := 0;
   case Alignment of
     valTop: Result := FPositionY;
-    valMiddle: Result := OSWGeometry.Round(FPositionY + Scene.CurrentBuffer.Height div 2 -
+    valMiddle: Result := OSWGeometry.Round(FPositionY + BufHeight div 2 -
          (FLogicHeight div 2) * FScreenScaleY);
-    valBottom: Result := FPositionY + Scene.CurrentBuffer.Height;
-    valBottomHeight: Result := OSWGeometry.Round(FPositionY + Scene.CurrentBuffer.Height -
+    valBottom: Result := FPositionY + BufHeight;
+    valBottomHeight: Result := OSWGeometry.Round(FPositionY + BufHeight -
          FLogicHeight * FScreenScaleY);
     valParentTop: Result := OSWGeometry.Round(TOSWBaseGui(FParent).ChildVAlign(Alignment, FAllowScroll) +
          FPositionY * TOSWBaseGui(FParent).FScreenScaleY);
@@ -558,13 +621,19 @@ end;
 
 { @routine $868580 TOSWBaseGui_ChildHAlign }
 function TOSWBaseGui.ChildHAlign(Alignment: TOSWHAlign; Scroll: Boolean): Integer;
+var
+  BufWidth: Integer;
 begin
   Result := 0;
+  if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
+    BufWidth := Scene.CurrentBuffer.Width
+  else
+    BufWidth := 0;
   case Alignment of
     halLeft: Result := 0;
-    halMiddle: Result := Scene.CurrentBuffer.Width div 2;
-    halRight: Result := Scene.CurrentBuffer.Width;
-    halRightWidth: Result := Scene.CurrentBuffer.Width;
+    halMiddle: Result := BufWidth div 2;
+    halRight: Result := BufWidth;
+    halRightWidth: Result := BufWidth;
     halParentLeft: Result := OSWGeometry.Round(FPosition.FCoords[0]);
     halParentMiddle: Result := OSWGeometry.Round(FPosition.FCoords[0] + (FLogicWidth div 2) * FScreenScaleX);
     halParentRight: Result := OSWGeometry.Round(FPosition.FCoords[0] + FLogicWidth * FScreenScaleX);
@@ -575,13 +644,19 @@ end;
 
 { @routine $868674 TOSWBaseGui_ChildVAlign }
 function TOSWBaseGui.ChildVAlign(Alignment: TOSWVAlign; Scroll: Boolean): Integer;
+var
+  BufHeight: Integer;
 begin
   Result := 0;
+  if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
+    BufHeight := Scene.CurrentBuffer.Height
+  else
+    BufHeight := 0;
   case Alignment of
     valTop: Result := 0;
-    valMiddle: Result := Scene.CurrentBuffer.Height div 2;
-    valBottom: Result := Scene.CurrentBuffer.Height;
-    valBottomHeight: Result := Scene.CurrentBuffer.Height;
+    valMiddle: Result := BufHeight div 2;
+    valBottom: Result := BufHeight;
+    valBottomHeight: Result := BufHeight;
     valParentTop: Result := OSWGeometry.Round(FPosition.FCoords[1]);
     valParentMiddle: Result := OSWGeometry.Round(FPosition.FCoords[1] + (FLogicHeight div 2) * FScreenScaleY);
     valParentBottom: Result := OSWGeometry.Round(FPosition.FCoords[1] + FLogicHeight * FScreenScaleY);
@@ -914,88 +989,96 @@ var
   ModelView, Projection: TMatrix;
 begin
   if FInstanced then GuiInstancePools.BeginPrepare;
-  DoLastAlphaScale;
-  FPosition.FCoords[0] := AlignX;
-  FPosition.FCoords[1] := AlignY;
-  if RCI.IgnoreMaterials or FRenderDisabled then
-  begin
-    FRenderBounds.Left := 0;
-    FRenderBounds.Top := 0;
-    FRenderBounds.Right := -1;
-    FRenderBounds.Bottom := -1;
-  end
-  else
-  begin
-    FRenderBounds.Left := OSWGeometry.Round(FPosition.FCoords[0]);
-    FRenderBounds.Top := OSWGeometry.Round(FPosition.FCoords[1]);
-    FRenderBounds.Right := OSWGeometry.Round(FLogicWidth * FScreenScaleX + FRenderBounds.Left);
-    FRenderBounds.Bottom := OSWGeometry.Round(FLogicHeight * FScreenScaleY + FRenderBounds.Top);
-    if (GuiClipDepth > 0) and not Types.IntersectRect(FRenderBounds, FRenderBounds, GuiClipBounds) then
+  try
+    DoLastAlphaScale;
+    FPosition.FCoords[0] := AlignX;
+    FPosition.FCoords[1] := AlignY;
+    if RCI.IgnoreMaterials or FRenderDisabled then
     begin
       FRenderBounds.Left := 0;
       FRenderBounds.Top := 0;
       FRenderBounds.Right := -1;
       FRenderBounds.Bottom := -1;
-    end;
-
-    if not (gbmVisible in FBlinkOptions) or not GetIsBlinked or not (gbmBlinkOn in FBlinkOptions) then
+    end
+    else
     begin
-      if RCI.GuiRenderDepth = 0 then
+      FRenderBounds.Left := OSWGeometry.Round(FPosition.FCoords[0]);
+      FRenderBounds.Top := OSWGeometry.Round(FPosition.FCoords[1]);
+      FRenderBounds.Right := OSWGeometry.Round(FLogicWidth * FScreenScaleX + FRenderBounds.Left);
+      FRenderBounds.Bottom := OSWGeometry.Round(FLogicHeight * FScreenScaleY + FRenderBounds.Top);
+      if (GuiClipDepth > 0) and not Types.IntersectRect(FRenderBounds, FRenderBounds, GuiClipBounds) then
       begin
-        TopLevel := True;
-        RCI.GuiRenderDepth := 1;
-        glGetFloatv($0BA7, @Projection);
-        glGetFloatv($0BA6, @ModelView);
-        RCI.States.UnSetGLState(stDepthTest);
-        RCI.States.SetDepthWriteMask(False);
-        RCI.States.UnSetGLState(stFog);
-      end
-      else
-      begin
-        TopLevel := False;
-        RCI.GuiRenderDepth := RCI.GuiRenderDepth + 1;
+        FRenderBounds.Left := 0;
+        FRenderBounds.Top := 0;
+        FRenderBounds.Right := -1;
+        FRenderBounds.Bottom := -1;
       end;
 
-      if RenderSelf then DoSelfInternalRender(RCI);
-      if RenderChildren and (GetCount > 0) then Self.RenderChildren(0, GetCount - 1, RCI);
-      if TopLevel then
+      if not (gbmVisible in FBlinkOptions) or not GetIsBlinked or not (gbmBlinkOn in FBlinkOptions) then
       begin
-        RCI.GuiRenderDepth := 0;
-        RCI.States.SetDepthWriteMask(True);
-        RCI.States.SetGLState(stDepthTest);
-        RCI.States.SetGLState(stFog);
-        glMatrixMode($1701);
-        glLoadIdentity;
-        glMultMatrixf(@Projection);
-        glMatrixMode($1700);
-        glLoadIdentity;
-        glMultMatrixf(@ModelView);
-        RCI.States.ResetGLMaterialColors;
-      end
-      else RCI.GuiRenderDepth := RCI.GuiRenderDepth - 1;
-
-      if FInstanced then
-      begin
-        GuiInstancePools.EndPrepare;
-        for PoolIndex := 0 to GuiInstancePools.Items.Count - 1 do
+        if RCI.GuiRenderDepth = 0 then
         begin
-          Pool := TOSWInstancePoolItem(GuiInstancePools.Items.List^[PoolIndex]);
-          if Pool.Instances.Count > 0 then
+          TopLevel := True;
+          RCI.GuiRenderDepth := 1;
+          glGetFloatv($0BA7, @Projection);
+          glGetFloatv($0BA6, @ModelView);
+          RCI.States.UnSetGLState(stDepthTest);
+          RCI.States.SetDepthWriteMask(False);
+          RCI.States.UnSetGLState(stFog);
+        end
+        else
+        begin
+          TopLevel := False;
+          RCI.GuiRenderDepth := RCI.GuiRenderDepth + 1;
+        end;
+
+        try
+          if RenderSelf then DoSelfInternalRender(RCI);
+          if RenderChildren and (GetCount > 0) then Self.RenderChildren(0, GetCount - 1, RCI);
+        finally
+          if TopLevel then
           begin
-            First := TOSWBaseGui(Pool.Instances.First);
-            Last := TOSWBaseGui(Pool.Instances.Last);
-            if Assigned(First) and Assigned(Last) then
+            RCI.GuiRenderDepth := 0;
+            RCI.States.SetDepthWriteMask(True);
+            RCI.States.SetGLState(stDepthTest);
+            RCI.States.SetGLState(stFog);
+            glMatrixMode($1701);
+            glLoadIdentity;
+            glMultMatrixf(@Projection);
+            glMatrixMode($1700);
+            glLoadIdentity;
+            glMultMatrixf(@ModelView);
+            RCI.States.ResetGLMaterialColors;
+          end
+          else RCI.GuiRenderDepth := RCI.GuiRenderDepth - 1;
+        end;
+
+        if FInstanced then
+        begin
+          GuiInstancePools.EndPrepare;
+          for PoolIndex := 0 to GuiInstancePools.Items.Count - 1 do
+          begin
+            Pool := TOSWInstancePoolItem(GuiInstancePools.Items.List^[PoolIndex]);
+            if Pool.Instances.Count > 0 then
             begin
-              First.BeginInstance(RCI);
-              for InstanceIndex := 0 to Pool.Instances.Count - 1 do
-                TOSWBaseGui(Pool.Instances.List^[InstanceIndex]).DoInstance(RCI);
-              Last.EndInstance(RCI);
-              Pool.Instances.Count := 0;
+              First := TOSWBaseGui(Pool.Instances.First);
+              Last := TOSWBaseGui(Pool.Instances.Last);
+              if Assigned(First) and Assigned(Last) then
+              begin
+                First.BeginInstance(RCI);
+                for InstanceIndex := 0 to Pool.Instances.Count - 1 do
+                  TOSWBaseGui(Pool.Instances.List^[InstanceIndex]).DoInstance(RCI);
+                Last.EndInstance(RCI);
+                Pool.Instances.Count := 0;
+              end;
             end;
           end;
         end;
       end;
     end;
+  finally
+    if FInstanced and (GuiInstancePools.Mode = ipmPrepare) then
+      GuiInstancePools.EndPrepare;
   end;
 end;
 { @end $869330 }
@@ -1165,7 +1248,14 @@ end;
 { @routine $869BEC TOSWBaseGuiControl_Destroy }
 destructor TOSWBaseGuiControl.Destroy;
 begin
-  if GuiControlUnderMouse = Self then GuiControlUnderMouse := nil;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ScriptUnregisterObj(Self);
+  {$ENDIF}{$ENDIF}
+  if GuiControlUnderMouse = Self then
+  begin
+    GuiControlUnderMouse := nil;
+    GuiDragging := False;
+  end;
   if FocusedGuiControl = Self then FocusedGuiControl := nil;
   if MainGuiControl = Self then MainGuiControl := nil;
   inherited Destroy;
@@ -1522,11 +1612,16 @@ end;
 { @routine $86A5B4 TOSWBaseGuiControl_TestHit }
 function TOSWBaseGuiControl.TestHit(X, Y: Integer): Boolean;
 begin
-  if Assigned(FHitMask) then
-    Result := FHitMask.IsHit(X - FRenderBounds.Left, Y - FRenderBounds.Top)
-  else
-    Result := (X >= FRenderBounds.Left) and (X < FRenderBounds.Right) and
-      (Y >= FRenderBounds.Top) and (Y < FRenderBounds.Bottom);
+  Result := (X >= FRenderBounds.Left) and (X < FRenderBounds.Right) and
+    (Y >= FRenderBounds.Top) and (Y < FRenderBounds.Bottom);
+  if Result and Assigned(FHitMask) then
+  begin
+    if (FScreenScaleX > EPSILON) and (FScreenScaleY > EPSILON) then
+      Result := FHitMask.IsHit(OSWGeometry.Round((X - FPosition.FCoords[0]) / FScreenScaleX),
+        OSWGeometry.Round((Y - FPosition.FCoords[1]) / FScreenScaleY))
+    else
+      Result := FHitMask.IsHit(X - FRenderBounds.Left, Y - FRenderBounds.Top);
+  end;
 end;
 { @end $86A5B4 }
 
@@ -1567,7 +1662,7 @@ var
 begin
   Result := FVisible;
   if not Result then Exit;
-  OtherButtons := Shift - [ssShift, ssAlt, ssCtrl, ssDouble];
+  OtherButtons := Shift * [ssLeft, ssRight, ssMiddle];
   case Button of
     mbLeft: OtherButtons := OtherButtons - [ssLeft];
     mbRight: OtherButtons := OtherButtons - [ssRight];
@@ -1626,7 +1721,7 @@ var
 begin
   Result := FVisible;
   if not Result then Exit;
-  Buttons := Shift - [ssShift, ssAlt, ssCtrl, ssDouble];
+  Buttons := Shift * [ssLeft, ssRight, ssMiddle];
   if Assigned(GuiControlUnderMouse) and (Buttons <> []) then
   begin
     if (ceDrag in GuiControlUnderMouse.FInputOptions) and (Byte(GuiDragging) <> 0) then
@@ -1669,7 +1764,7 @@ var
 begin
   Result := FVisible;
   if not Result then Exit;
-  OtherButtons := Shift - [ssShift, ssAlt, ssCtrl, ssDouble];
+  OtherButtons := Shift * [ssLeft, ssRight, ssMiddle];
   case Button of
     mbLeft: OtherButtons := OtherButtons - [ssLeft];
     mbRight: OtherButtons := OtherButtons - [ssRight];
@@ -1727,7 +1822,16 @@ var
 begin
   if Assigned(FWideFont) then
   begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if FWideFont.IsUnicode then
+      FWideFont.WTextMetrics(AnsiACPToWide(Text), WideWidth, WideHeight)
+    else
+      FWideFont.TextMetrics(Text, WideWidth, WideHeight);
+    {$ELSE}
     FWideFont.TextMetrics(Text, WideWidth, WideHeight);
+    {$ENDIF}{$ELSE}
+    FWideFont.TextMetrics(Text, WideWidth, WideHeight);
+    {$ENDIF}
     Width := OSWGeometry.Round(WideWidth);
     Height := OSWGeometry.Round(WideHeight);
   end
@@ -1779,11 +1883,14 @@ begin
       end;
       PreviousClip := EnterScissorMode(Bounds, Scene);
     end;
-    if (gbmText in FBlinkOptions) and (gbmBlinkOn in FBlinkOptions) and GetIsBlinked then Color := FBlinkColor
-    else Color := FColor;
-    if FUseWideText then DoRenderTextW(RCI, 0, 0, Color, FWideText, -1, -1, nil)
-    else DoRenderTextA(RCI, 0, 0, Color, FText, -1, -1, nil);
-    if ClipText then ExitScissorMode(PreviousClip, Scene);
+    try
+      if (gbmText in FBlinkOptions) and (gbmBlinkOn in FBlinkOptions) and GetIsBlinked then Color := FBlinkColor
+      else Color := FColor;
+      if FUseWideText then DoRenderTextW(RCI, 0, 0, Color, FWideText, -1, -1, nil)
+      else DoRenderTextA(RCI, 0, 0, Color, FText, -1, -1, nil);
+    finally
+      if ClipText then ExitScissorMode(PreviousClip, Scene);
+    end;
   end;
 end;
 { @end $86AD60 }
@@ -1797,6 +1904,8 @@ begin
     with TOSWBaseGuiTextControl(Source) do
     begin
       Self.FText := FText;
+      Self.FWideText := FWideText;
+      Self.FUseWideText := FUseWideText;
       Self.FTextVAlign := FTextVAlign;
       Self.FTextHAlign := FTextHAlign;
       Self.FTextOffsetX := FTextOffsetX;
@@ -1871,7 +1980,16 @@ begin
     Position[2] := 0;
     Position[3] := 0;
     FWideFont.FTextColor := Color;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if FWideFont.IsUnicode then
+      FWideFont.WTextRender2D(RCI, AnsiACPToWide(Text), Position)
+    else
+      FWideFont.ATextRender2D(RCI, Text, Position);
+    {$ELSE}
     FWideFont.ATextRender2D(RCI, Text, Position);
+    {$ENDIF}{$ELSE}
+    FWideFont.ATextRender2D(RCI, Text, Position);
+    {$ENDIF}
   end
   else if FBitmapFont <> nil then
   begin
@@ -1910,6 +2028,7 @@ procedure TOSWBaseGuiTextControl.DoRenderTextW(var RCI: TRenderContextInfo; X, Y
 var
   Position: TVector;
   TextWidth, TextHeight: Integer;
+  AnsiText: AnsiString;
 begin
   if Width < 0 then Width := FLogicWidth;
   if Height < 0 then Height := FLogicHeight;
@@ -1953,7 +2072,14 @@ begin
   end
   else if FBitmapFont <> nil then
   begin
-    FBitmapFont.CalcStringRect(Text, TextWidth, TextHeight, FTextFormatted);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    AnsiText := WideToAnsiACP(Text);
+    {$ELSE}
+    AnsiText := Text;
+    {$ENDIF}{$ELSE}
+    AnsiText := Text;
+    {$ENDIF}
+    FBitmapFont.CalcStringRect(AnsiText, TextWidth, TextHeight, FTextFormatted);
     case FTextVAlign of
       valTop: Position[1] := FTextOffsetY + Y;
       valBottom: Position[1] := Y - FTextOffsetY - Height + TextHeight;
@@ -1969,13 +2095,13 @@ begin
     Position[2] := 0;
     Position[3] := 0;
     if FTextHAlign = halMiddle then
-      FBitmapFont.RenderString(RCI, Text, taCenter, OSWCrossPlatform.tlTop, Color, FTextFormatted,
+      FBitmapFont.RenderString(RCI, AnsiText, taCenter, OSWCrossPlatform.tlTop, Color, FTextFormatted,
         FColorAttention, FColorInfo, FColorExtraInfo, FColorWarning, @Position, OnGlyph)
     else if FTextHAlign = halRight then
-      FBitmapFont.RenderString(RCI, Text, taRightJustify, OSWCrossPlatform.tlTop, Color, FTextFormatted,
+      FBitmapFont.RenderString(RCI, AnsiText, taRightJustify, OSWCrossPlatform.tlTop, Color, FTextFormatted,
         FColorAttention, FColorInfo, FColorExtraInfo, FColorWarning, @Position, OnGlyph)
     else
-      FBitmapFont.RenderString(RCI, Text, taLeftJustify, OSWCrossPlatform.tlTop, Color, FTextFormatted,
+      FBitmapFont.RenderString(RCI, AnsiText, taLeftJustify, OSWCrossPlatform.tlTop, Color, FTextFormatted,
         FColorAttention, FColorInfo, FColorExtraInfo, FColorWarning, @Position, OnGlyph);
   end;
 end;
@@ -1990,8 +2116,10 @@ begin
   begin
     inherited LoadFromBinStream(Stream);
     Stream.Read(Count, SizeOf(Count));
+    if Count < 0 then Count := 0;
     SetLength(FText, Count);
-    Stream.Read(FText[1], Count);
+    if Count > 0 then
+      Stream.Read(FText[1], Count);
     Stream.Read(FTextVAlign, SizeOf(FTextVAlign));
     Stream.Read(FTextHAlign, SizeOf(FTextHAlign));
     Stream.Read(FTextOffsetX, SizeOf(FTextOffsetX));
@@ -2051,7 +2179,8 @@ begin
     inherited SaveToBinStream(Stream);
     Count := Length(FText);
     Stream.Write(Count, SizeOf(Count));
-    Stream.Write(FText[1], Count);
+    if Count > 0 then
+      Stream.Write(FText[1], Count);
     Stream.Write(FTextVAlign, SizeOf(FTextVAlign));
     Stream.Write(FTextHAlign, SizeOf(FTextHAlign));
     Stream.Write(FTextOffsetX, SizeOf(FTextOffsetX));
@@ -2678,7 +2807,7 @@ end;
 { @routine $86D544 TOSWGuiHitMask_IsHit }
 function TOSWGuiHitMask.IsHit(X, Y: Integer): Boolean;
 begin
-  if (Cardinal(X) < Width) and (Cardinal(Y) < Height) then Result := Pixels[X][Y]
+  if (X >= 0) and (X < Width) and (Y >= 0) and (Y < Height) then Result := Pixels[X][Y]
   else Result := False;
 end;
 { @end $86D544 }

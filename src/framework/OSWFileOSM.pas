@@ -22,7 +22,15 @@ implementation
 // @unit-initialization $5543BC
 // @unit-finalization $554384
 
-uses FileOSM, OSWGeometry, XBaseActor, SysUtils, TypesOSM, OSWVectorTypes;
+uses FileOSM, OSWGeometry, OSWVectorLists, XBaseActor, SysUtils, TypesOSM, OSWVectorTypes;
+
+type
+  TOSMVertexIndexArray = array[0..$01FFFFFF] of TOSMVertexIndex;
+  POSMVertexIndexArray = ^TOSMVertexIndexArray;
+  TOSMFramePointerArray = array[0..$03FFFFFF] of POSMVertex;
+  POSMFramePointerArray = ^TOSMFramePointerArray;
+  TOSMVertexRawArray = array[0..$03FFFFFF] of TVector3f;
+  POSMVertexRawArray = ^TOSMVertexRawArray;
 
 var
   ModelLoadCache: TFileOSM = nil; // @addr $8F620C
@@ -66,7 +74,7 @@ end;
 { @routine $553A98 TOSWOSMVectorFile_LoadFromStream }
 procedure TOSWOSMVectorFile.LoadFromStream(Stream: TStream);
 var
-  Frame, Vertex: Integer;
+  Frame, StepFrames, OutIdx: Integer;
   Loader: TFileOSM;
   Mesh: TMorphableMeshObject;
   FaceGroup: TFGIndexTexCoordList;
@@ -74,6 +82,10 @@ var
   Animations: TXAnimations;
   Animation: TXAnimation;
   FrameIndex: Integer;
+  TriArray: POSMVertexIndexArray;
+  FrameArray: POSMFramePointerArray;
+  VertIndices: PListIntegers;
+  TexCoords: PAffineVectorArray;
 begin
   if ExtOSMFileEnabled then
   begin
@@ -82,8 +94,8 @@ begin
   end
   else
     Loader := TFileOSM.Create;
-  Loader.LoadFromStream(Stream);
   try
+    Loader.LoadFromStream(Stream);
     Mesh := TMorphableMeshObject.CreateOwned(Owner.GetMeshObjects);
     Mesh.SetColors(Loader.Colors);
     Animations := nil;
@@ -92,25 +104,48 @@ begin
     Mesh.Mode := momFaceGroups;
     FaceGroup := TFGIndexTexCoordList.CreateOwned(Mesh.FaceGroups);
     FaceGroup.MaterialName := '';
-    FaceGroup.VertexIndices.SetCapacity(Loader.TriangleCount * 3);
-    FaceGroup.TexCoords.SetCapacity(Loader.TriangleCount * 3);
+    FaceGroup.VertexIndices.SetCount(Loader.TriangleCount * 3);
+    FaceGroup.TexCoords.SetCount(Loader.TriangleCount * 3);
+    TriArray := POSMVertexIndexArray(Loader.Triangles);
+    VertIndices := FaceGroup.VertexIndices.Data;
+    TexCoords := FaceGroup.TexCoords.Data;
+    OutIdx := 0;
     for Frame := 0 to Loader.TriangleCount - 1 do
-      with OSMIndexList(Loader.Triangles)[Frame] do
+    begin
+      with TriArray^[Frame] do
       begin
-        FaceGroup.Add(A, A_S, -A_T);
-        FaceGroup.Add(B, B_S, -B_T);
-        FaceGroup.Add(C, C_S, -C_T);
+        VertIndices^[OutIdx] := A;
+        TexCoords^[OutIdx][0] := A_S;
+        TexCoords^[OutIdx][1] := -A_T;
+        TexCoords^[OutIdx][2] := 0;
+        Inc(OutIdx);
+        VertIndices^[OutIdx] := B;
+        TexCoords^[OutIdx][0] := B_S;
+        TexCoords^[OutIdx][1] := -B_T;
+        TexCoords^[OutIdx][2] := 0;
+        Inc(OutIdx);
+        VertIndices^[OutIdx] := C;
+        TexCoords^[OutIdx][0] := C_S;
+        TexCoords^[OutIdx][1] := -C_T;
+        TexCoords^[OutIdx][2] := 0;
+        Inc(OutIdx);
       end;
-    for Frame := 0 to Loader.FrameCount - 1 do
-      if Frame mod ScaleFrames = 0 then
-      begin
-        MorphTarget := TMeshMorphTarget.CreateOwned(Mesh.MorphTargets);
-        MorphTarget.Name := IntToStr(Frame);
-        MorphTarget.Vertices.SetCapacity(Loader.VertexCount);
-        for Vertex := 0 to Loader.VertexCount - 1 do
-          MorphTarget.Vertices.Add(OSMVertexList(OSMFrameList(Loader.Frames)[Frame])[Vertex]);
-        MorphTarget.BuildNormals(FaceGroup.VertexIndices, momTriangles, nil);
-      end;
+    end;
+    StepFrames := ScaleFrames;
+    if StepFrames < 1 then
+      StepFrames := 1;
+    FrameArray := POSMFramePointerArray(Loader.Frames);
+    Frame := 0;
+    while Frame < Loader.FrameCount do
+    begin
+      MorphTarget := TMeshMorphTarget.CreateOwned(Mesh.MorphTargets);
+      MorphTarget.Name := IntToStr(Frame);
+      MorphTarget.Vertices.SetCount(Loader.VertexCount);
+      if Loader.VertexCount > 0 then
+        Move(FrameArray^[Frame]^, MorphTarget.Vertices.Data^, Loader.VertexCount * SizeOf(TAffineVector));
+      MorphTarget.BuildNormals(FaceGroup.VertexIndices, momTriangles, nil);
+      Inc(Frame, StepFrames);
+    end;
     if Mesh.MorphTargets.Count > 0 then Mesh.MorphTo(0);
   finally
     if not ExtOSMFileEnabled then Loader.Free;
@@ -122,9 +157,11 @@ end;
 procedure TOSWOSMVectorFile.AddFromStream(Stream: TStream);
 var
   Loader: TFileOSM;
-  GroupIndex, MeshIndex, Frame, Vertex: Integer;
+  GroupIndex, MeshIndex, Frame, StepFrames: Integer;
+  MeshObj: TMorphableMeshObject;
   MorphTarget: TMeshMorphTarget;
   FaceGroup: TFGVertexIndexList;
+  FrameArray: POSMFramePointerArray;
 begin
   if ExtOSMFileEnabled then
   begin
@@ -133,25 +170,35 @@ begin
   end
   else
     Loader := TFileOSM.Create;
-  Loader.LoadFromStream(Stream);
-  for MeshIndex := 0 to Owner.GetMeshObjects.Count - 1 do
-    if Owner.GetMeshObjects.GetMeshObject(MeshIndex) is TMorphableMeshObject then
-      for Frame := 0 to Loader.FrameCount - 1 do
-        if Frame mod ScaleFrames = 0 then
+  try
+    Loader.LoadFromStream(Stream);
+    StepFrames := ScaleFrames;
+    if StepFrames < 1 then
+      StepFrames := 1;
+    FrameArray := POSMFramePointerArray(Loader.Frames);
+    for MeshIndex := 0 to Owner.GetMeshObjects.Count - 1 do
+      if Owner.GetMeshObjects.GetMeshObject(MeshIndex) is TMorphableMeshObject then
+      begin
+        MeshObj := TMorphableMeshObject(Owner.GetMeshObjects.GetMeshObject(MeshIndex));
+        Frame := 0;
+        while Frame < Loader.FrameCount do
         begin
-          MorphTarget := TMeshMorphTarget.CreateOwned(
-            TMorphableMeshObject(Owner.GetMeshObjects.GetMeshObject(MeshIndex)).MorphTargets);
+          MorphTarget := TMeshMorphTarget.CreateOwned(MeshObj.MorphTargets);
           MorphTarget.Name := IntToStr(Owner.GetMeshObjects.MorphTargetCount);
-          MorphTarget.Vertices.SetCapacity(Loader.VertexCount);
-          for Vertex := 0 to Loader.VertexCount - 1 do
-            MorphTarget.Vertices.Add(OSMVertexList(OSMFrameList(Loader.Frames)[Frame])[Vertex]);
-          for GroupIndex := 0 to Owner.GetMeshObjects.GetMeshObject(MeshIndex).FaceGroups.Count - 1 do
+          MorphTarget.Vertices.SetCount(Loader.VertexCount);
+          if Loader.VertexCount > 0 then
+            Move(FrameArray^[Frame]^, MorphTarget.Vertices.Data^, Loader.VertexCount * SizeOf(TAffineVector));
+          for GroupIndex := 0 to MeshObj.FaceGroups.Count - 1 do
           begin
-            FaceGroup := TFGVertexIndexList(Owner.GetMeshObjects.GetMeshObject(MeshIndex).FaceGroups.GetFaceGroup(GroupIndex));
+            FaceGroup := TFGVertexIndexList(MeshObj.FaceGroups.GetFaceGroup(GroupIndex));
             MorphTarget.BuildNormals(FaceGroup.VertexIndices, momTriangles, nil);
           end;
+          Inc(Frame, StepFrames);
         end;
-  if not ExtOSMFileEnabled then Loader.Free;
+      end;
+  finally
+    if not ExtOSMFileEnabled then Loader.Free;
+  end;
 end;
 { @end $553D2C }
 

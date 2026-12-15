@@ -259,7 +259,7 @@ end;
 { @routine $766D24 TXAIRegion_GetSpacePartition }
 function TXAIRegion.GetSpacePartition: TXSpacePartition;
 begin
-  if TXAIRegions(Collection).FOwner <> nil then
+  if (Collection <> nil) and (TXAIRegions(Collection).FOwner <> nil) then
     Result := TXAIRegions(Collection).FOwner.FPartition
   else
     Result := nil;
@@ -269,7 +269,7 @@ end;
 { @routine $766D38 TXAIRegion_GetPlayers }
 function TXAIRegion.GetPlayers: TXPlayers;
 begin
-  if TXAIRegions(Collection).FOwner <> nil then
+  if (Collection <> nil) and (TXAIRegions(Collection).FOwner <> nil) then
     Result := TXAIRegions(Collection).FOwner.FPlayers
   else
     Result := nil;
@@ -302,10 +302,14 @@ end;
 
 { @routine $766D8C TXAIRegion_GetScanPlayer }
 function TXAIRegion.GetScanPlayer: TXPlayer;
+var
+  PlayersObj: TXPlayers;
 begin
   if (FScanPlayer = nil) and (Length(FScanPlayerName) > 0) then
   begin
-    FScanPlayer := TXPlayer(GetPlayers.GetPlayerByName(FScanPlayerName));
+    PlayersObj := GetPlayers;
+    if PlayersObj <> nil then
+      FScanPlayer := TXPlayer(PlayersObj.GetPlayerByName(FScanPlayerName));
     if FScanPlayer = nil then
       FScanPlayerName := '';
   end;
@@ -654,21 +658,41 @@ end;
 procedure TXAIRegion.SetRectangle(MinX, MinY, MaxX, MaxY: Single);
 var
   Column, Row: Integer;
+  SP: TXSpacePartition;
+  Sector: TXSpaceSector;
 begin
-  for Column := FMinColumn to FMaxColumn do
-    for Row := FMinRow to FMaxRow do
-      GetSpacePartition.GetSpaceSectorByIndex(Column, Row).SetNotifyCount(GetSpacePartition.GetSpaceSectorByIndex(Column, Row).FInterestCount - 1);
+  SP := GetSpacePartition;
+  if SP <> nil then
+    for Column := FMinColumn to FMaxColumn do
+      for Row := FMinRow to FMaxRow do
+      begin
+        Sector := SP.GetSpaceSectorByIndex(Column, Row);
+        if Sector <> nil then
+          Sector.SetNotifyCount(Sector.FInterestCount - 1);
+      end;
   FMinX := MinX;
   FMinY := MinY;
   FMaxX := MaxX;
   FMaxY := MaxY;
-  FMinColumn := GetSpacePartition.PositionXToIndexSectorArray(MinX);
-  FMinRow := GetSpacePartition.PositionYToIndexSectorArray(MinY);
-  FMaxColumn := GetSpacePartition.PositionXToIndexSectorArray(MaxX);
-  FMaxRow := GetSpacePartition.PositionYToIndexSectorArray(MaxY);
+  if (SP = nil) or (MinX > MaxX) or (MinY > MaxY) then
+  begin
+    FMinColumn := 1;
+    FMinRow := 1;
+    FMaxColumn := 0;
+    FMaxRow := 0;
+    Exit;
+  end;
+  FMinColumn := SP.PositionXToIndexSectorArray(MinX);
+  FMinRow := SP.PositionYToIndexSectorArray(MinY);
+  FMaxColumn := SP.PositionXToIndexSectorArray(MaxX);
+  FMaxRow := SP.PositionYToIndexSectorArray(MaxY);
   for Column := FMinColumn to FMaxColumn do
     for Row := FMinRow to FMaxRow do
-      GetSpacePartition.GetSpaceSectorByIndex(Column, Row).SetNotifyCount(GetSpacePartition.GetSpaceSectorByIndex(Column, Row).FInterestCount + 1);
+    begin
+      Sector := SP.GetSpaceSectorByIndex(Column, Row);
+      if Sector <> nil then
+        Sector.SetNotifyCount(Sector.FInterestCount + 1);
+    end;
   if not FScanObjects and FEnabled then
     DoScanObjects(False, True);
 end;
@@ -866,7 +890,7 @@ begin
   if FNotifyStateName <> '' then
     if FScanMode = airsmGameObjects then
       GameObject.ExecuteState(FNotifyStateName)
-    else
+    else if GameObject.FGroup <> nil then
       TXGroup(GameObject.FGroup).ExecuteState(FNotifyStateName);
 end;
 { @end $768460 }
@@ -943,21 +967,19 @@ end;
 procedure TXAIRegion.DoOnChange(Child: TXSpaceChild; OldMinX, OldMinY, OldMaxX, OldMaxY: Integer);
 var
   Index: Integer;
-  Accepted, WasInside, Inside: Boolean;
+  WasInside, Inside: Boolean;
 begin
   if FScanObjects or not FEnabled then Exit;
-  Accepted := IsCompatible(Child);
   WasInside := IsPointInRect(OldMinX, OldMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(OldMaxX, OldMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(OldMaxX, OldMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(OldMinX, OldMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow);
-  if not Accepted and not WasInside then Exit;
   Inside := IsPointInRect(Child.FCellMinX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(Child.FCellMaxX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(Child.FCellMaxX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
     IsPointInRect(Child.FCellMinX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow);
-  if not Accepted and Inside then Exit;
-  if not (WasInside xor Inside) then Exit;
+  if WasInside = Inside then Exit;
+  if Inside and not IsCompatible(Child) then Exit;
   Index := FObjects.IndexOf(Child.FSceneObject);
   if Index >= 0 then
   begin
@@ -973,12 +995,14 @@ end;
 procedure TXAIRegion.DoScanObjects(Reset, Notify: Boolean);
 var
   Inside: Boolean;
+  SP: TXSpacePartition;
   Sector: TXSpaceSector;
   Column, Row, Index: Integer;
   GameObject: TXGameObject;
   Child: TXSpaceChild;
 begin
-  if (GetSpacePartition <> nil) and (FMinX <= FMaxX) and (FMinY <= FMaxY) then
+  SP := GetSpacePartition;
+  if (SP <> nil) and (FMinX <= FMaxX) and (FMinY <= FMaxY) then
   begin
     if Reset then
     begin
@@ -992,21 +1016,25 @@ begin
       begin
         GameObject := TXGameObject(FObjects.List^[Index]);
         Child := TXSpaceChild(GameObject.FSpatialData);
-        Inside := IsPointInRect(Child.FCellMinX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
-          IsPointInRect(Child.FCellMaxX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
-          IsPointInRect(Child.FCellMaxX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
-          IsPointInRect(Child.FCellMinX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow);
+        if Child <> nil then
+          Inside := IsPointInRect(Child.FCellMinX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
+            IsPointInRect(Child.FCellMaxX, Child.FCellMinY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
+            IsPointInRect(Child.FCellMaxX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow) or
+            IsPointInRect(Child.FCellMinX, Child.FCellMaxY, FMinColumn, FMinRow, FMaxColumn, FMaxRow)
+        else
+          Inside := False;
         if (not Inside or not IsCompatible(Child)) and DeleteObject(Index) and Notify then
           ExecDeclude(GameObject);
       end;
     for Row := FMinRow to FMaxRow do
       for Column := FMinColumn to FMaxColumn do
       begin
-        Sector := GetSpacePartition.GetSpaceSectorByIndex(Column, Row);
+        Sector := SP.GetSpaceSectorByIndex(Column, Row);
+        if Sector = nil then Continue;
         for Index := 0 to Sector.Count - 1 do
         begin
           Child := TXSpaceChild(Sector.List^[Index]);
-          if (Child.FSceneObject is TXGameObject) and IsCompatible(Child) and
+          if (Child <> nil) and (Child.FSceneObject is TXGameObject) and IsCompatible(Child) and
             AddObject(TXGameObject(Child.FSceneObject), True) and Notify then
             ExecInclude(TXGameObject(Child.FSceneObject));
         end;
@@ -1065,9 +1093,12 @@ end;
 
 { @routine $768AE8 TXAIRegion_GetObjectIndexByName }
 function TXAIRegion.GetObjectIndex(const PlayerName: AnsiString): Integer; // @identity GetObjectIndexByName
+var
+  PlayersObj: TXPlayers;
 begin
-  if FObjects.Count > 0 then
-    Result := GetObjectIndex(GetPlayers.GetPlayerByName(PlayerName))
+  PlayersObj := GetPlayers;
+  if (FObjects.Count > 0) and (PlayersObj <> nil) then
+    Result := GetObjectIndex(PlayersObj.GetPlayerByName(PlayerName))
   else
     Result := -1;
 end;
@@ -1077,12 +1108,14 @@ end;
 function TXAIRegion.GetObjectIndex(const playername, basename: AnsiString): Integer;
 var
   Player: PtrInt;
+  PlayersObj: TXPlayers;
   Index: Integer;
 begin
   Result := -1;
-  if FObjects.Count > 0 then
+  PlayersObj := GetPlayers;
+  if (FObjects.Count > 0) and (PlayersObj <> nil) then
   begin
-    Player := PtrInt(GetPlayers.GetPlayerByName(playername));
+    Player := PtrInt(PlayersObj.GetPlayerByName(playername));
     if Player <> 0 then
       for Index := 0 to FObjects.Count - 1 do
         if (PtrInt(TXGameObject(FObjects.List^[Index]).FOwnerPlayer) = Player) and SameText(TXGameObject(FObjects.List^[Index]).GetBaseName, basename) then
@@ -1153,9 +1186,12 @@ end;
 
 { @routine $768C3C TXAIRegion_GetGroupIndexByName }
 function TXAIRegion.GetGroupIndex(const PlayerName: AnsiString): Integer; // @identity GetGroupIndexByName
+var
+  PlayersObj: TXPlayers;
 begin
-  if FGroups.Count > 0 then
-    Result := GetGroupIndex(GetPlayers.GetPlayerByName(PlayerName))
+  PlayersObj := GetPlayers;
+  if (FGroups.Count > 0) and (PlayersObj <> nil) then
+    Result := GetGroupIndex(PlayersObj.GetPlayerByName(PlayerName))
   else
     Result := -1;
 end;
@@ -1165,12 +1201,14 @@ end;
 function TXAIRegion.GetGroupIndex(const playername, groupname: AnsiString): Integer;
 var
   Player: PtrInt;
+  PlayersObj: TXPlayers;
   Index: Integer;
 begin
   Result := -1;
-  if FGroups.Count > 0 then
+  PlayersObj := GetPlayers;
+  if (FGroups.Count > 0) and (PlayersObj <> nil) then
   begin
-    Player := PtrInt(GetPlayers.GetPlayerByName(playername));
+    Player := PtrInt(PlayersObj.GetPlayerByName(playername));
     if Player <> 0 then
       for Index := 0 to FGroups.Count - 1 do
         if (PtrInt(TXGroup(FGroups.List^[Index]).GetPlayer) = Player) and SameText(TXGroup(FGroups.List^[Index]).StoredGroupName, groupname) then
@@ -1522,11 +1560,15 @@ end;
 procedure TXAIRegionManager.DoGameObjectDelete(GameObject: TXGameObject);
 var
   Index: Integer;
+  Region: TXAIRegion;
 begin
   if GameObject <> nil then
     for Index := FRegions.Count - 1 downto 0 do
-      if FRegions.GetItems(Index).DeleteGroup(TXGroup(GameObject.FGroup)) then
-        FRegions.GetItems(Index).ExecDeclude(GameObject);
+    begin
+      Region := FRegions.GetItems(Index);
+      if Region.DeleteGroup(TXGroup(GameObject.FGroup)) then
+        Region.ExecDeclude(GameObject);
+    end;
 end;
 { @end $76935C }
 

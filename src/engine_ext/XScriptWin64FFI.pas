@@ -2,11 +2,18 @@ unit XScriptWin64FFI;
 
 {$IFDEF FPC}
   {$MODE DELPHI}
+  {$INLINE ON}
+  {$OPTIMIZATION ON}
   {$IFDEF CPUX86_64}
     {$ASMMODE INTEL}
   {$ENDIF}
+{$ELSE}
+  {$O+}
 {$ENDIF}
 {$H+}
+{$R-}
+{$Q-}
+{$S-}
 
 {******************************************************************************
  * XScriptWin64FFI - Microsoft x64 ABI Host Callback FFI Dispatcher
@@ -112,16 +119,16 @@ type
   end;
 
 { Argument constructors }
-function FFIArgInt32(Value: Integer): TFFIArg;
-function FFIArgUInt32(Value: LongWord): TFFIArg;
-function FFIArgInt64(Value: Int64): TFFIArg;
-function FFIArgBool(Value: Boolean): TFFIArg;
-function FFIArgPtr(Value: Pointer): TFFIArg;
-function FFIArgVar(Addr: Pointer): TFFIArg;
-function FFIArgSingle(Value: Single): TFFIArg;
-function FFIArgDouble(Value: Double): TFFIArg;
-function FFIArgAnsiString(const Value: AnsiString): TFFIArg;
-function FFIArgVarAnsiString(var Value: AnsiString): TFFIArg;
+function FFIArgInt32(Value: Integer): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgUInt32(Value: LongWord): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgInt64(Value: Int64): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgBool(Value: Boolean): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgPtr(Value: Pointer): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgVar(Addr: Pointer): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgSingle(Value: Single): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgDouble(Value: Double): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgAnsiString(const Value: AnsiString): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
+function FFIArgVarAnsiString(var Value: AnsiString): TFFIArg; {$IFDEF FPC}inline;{$ENDIF}
 
 { Low-level raw ABI slot trampoline (zero heap allocation, hot-path VM entry).
   On x86_64-win64:

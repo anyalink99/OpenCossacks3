@@ -35,6 +35,10 @@ type
     Version: AnsiString; // @offset $58
     OpenGLAvailable: Boolean; // @offset $5C
     Acceleration: Byte; // @offset $5D
+{$IFDEF CPUX86_64}
+    DedicatedVideoMemory: Int64;
+    function GetVideoMemoryMB: Int64;
+{$ENDIF}
     function GetGLFBOSupport: Boolean; // @addr $8D2758
     function GetGLSLSupport: Boolean; // @addr $8D2760
     function GetGLShadowSupport: Boolean; // @addr $8D2784
@@ -57,7 +61,194 @@ procedure LoadAdapterInformation; // @addr $8D2FCC
 
 implementation
 
-uses {$IFNDEF LINUX}Direct3D9, Windows, {$ENDIF}SysUtils, OSWContext, OSWOpenGL, OSWSerializer, XHardwareUtils, OSWApplicationFileIO;
+uses {$IFNDEF LINUX}Direct3D9, Windows, {$IFDEF CPUX86_64}OSWWin32Context, {$ENDIF}{$ENDIF}SysUtils, OSWContext, OSWOpenGL, OSWSerializer, XHardwareUtils, OSWApplicationFileIO;
+
+{$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+const
+  cMinFallbackRAMBytes  = Int64(4096) * 1024 * 1024;
+  cMinFallbackVRAMBytes = Int64(4096) * 1024 * 1024;
+  GL_GPU_MEMORY_INFO_TOTAL_AVAILABLE_MEMORY_NVX = $9048;
+  GL_TEXTURE_FREE_MEMORY_ATI                    = $87FC;
+  DXGI_ADAPTER_FLAG_SOFTWARE                    = 2;
+  IID_IDXGIFactory1: TGUID = '{770aae78-f26f-4dba-a829-253c83d1b387}';
+
+type
+  TDXGIAdapterDesc1 = record
+    Description: array[0..127] of WideChar;
+    VendorId: Cardinal;
+    DeviceId: Cardinal;
+    SubSysId: Cardinal;
+    Revision: Cardinal;
+    DedicatedVideoMemory: PtrUInt;
+    DedicatedSystemMemory: PtrUInt;
+    SharedSystemMemory: PtrUInt;
+    AdapterLuid: Int64;
+    Flags: Cardinal;
+    Pad: Cardinal;
+  end;
+
+  IDXGIObject = interface(IUnknown)
+    ['{aec22fb8-76f3-4639-9be0-28eb43a67a2e}']
+    function SetPrivateData(const Name: TGUID; DataSize: Cardinal; pData: Pointer): HResult; stdcall;
+    function SetPrivateDataInterface(const Name: TGUID; pUnknown: IUnknown): HResult; stdcall;
+    function GetPrivateData(const Name: TGUID; var pDataSize: Cardinal; pData: Pointer): HResult; stdcall;
+    function GetParent(const riid: TGUID; out ppParent): HResult; stdcall;
+  end;
+
+  IDXGIAdapter = interface(IDXGIObject)
+    ['{2411e7e1-12ac-4ccf-bd14-9798e8534dc0}']
+    function EnumOutputs(Output: Cardinal; out ppOutput: Pointer): HResult; stdcall;
+    function GetDesc(pDesc: Pointer): HResult; stdcall;
+    function CheckInterfaceSupport(const InterfaceName: TGUID; out pUMDVersion: Int64): HResult; stdcall;
+  end;
+
+  IDXGIAdapter1 = interface(IDXGIAdapter)
+    ['{29038f61-3839-4626-91fd-086879011a05}']
+    function GetDesc1(out pDesc: TDXGIAdapterDesc1): HResult; stdcall;
+  end;
+
+  IDXGIFactory = interface(IDXGIObject)
+    ['{7b7166ec-21c7-44ae-b21a-c9ae321ae369}']
+    function EnumAdapters(Adapter: Cardinal; out ppAdapter: IDXGIAdapter): HResult; stdcall;
+    function MakeWindowAssociation(WindowHandle: HWND; Flags: Cardinal): HResult; stdcall;
+    function GetWindowAssociation(out pWindowHandle: HWND): HResult; stdcall;
+    function CreateSwapChain(pDevice: IUnknown; pDesc: Pointer; out ppSwapChain: Pointer): HResult; stdcall;
+    function CreateSoftwareAdapter(Module: HMODULE; out ppAdapter: IDXGIAdapter): HResult; stdcall;
+  end;
+
+  IDXGIFactory1 = interface(IDXGIFactory)
+    ['{770aae78-f26f-4dba-a829-253c83d1b387}']
+    function EnumAdapters1(Adapter: Cardinal; out ppAdapter: IDXGIAdapter1): HResult; stdcall;
+    function IsCurrent: LongBool; stdcall;
+  end;
+
+  TCreateDXGIFactory1Proc = function(const riid: TGUID; out ppFactory: IDXGIFactory1): HResult; stdcall;
+
+var
+  gAdapter_DedicatedVRAMBytes: Int64 = 0;
+
+function QueryDXGIAdapterInfo(var OutVRAMBytes: Int64; FillGlobalIfUnidentified: Boolean): Boolean;
+var
+  DxgiLib: HMODULE;
+  CreateFactory1: TCreateDXGIFactory1Proc;
+  Factory: IDXGIFactory1;
+  Adapter: IDXGIAdapter1;
+  Desc, BestDesc: TDXGIAdapterDesc1;
+  HaveBest, BestIsHardware, IsHardware: Boolean;
+  BestMem, CandidateMem: Int64;
+  Idx: Cardinal;
+  VendorIndex: TVendorIdentifier;
+  DescWide: WideString;
+begin
+  Result := False;
+  OutVRAMBytes := 0;
+  DxgiLib := LoadLibrary('dxgi.dll');
+  if DxgiLib = 0 then
+    Exit;
+  try
+    CreateFactory1 := TCreateDXGIFactory1Proc(GetProcAddress(DxgiLib, 'CreateDXGIFactory1'));
+    if not Assigned(CreateFactory1) then
+      Exit;
+    Factory := nil;
+    if Failed(CreateFactory1(IID_IDXGIFactory1, Factory)) or (Factory = nil) then
+      Exit;
+    HaveBest := False;
+    BestIsHardware := False;
+    BestMem := -1;
+    FillChar(BestDesc, SizeOf(BestDesc), 0);
+    Idx := 0;
+    while Idx < 16 do
+    begin
+      Adapter := nil;
+      if Failed(Factory.EnumAdapters1(Idx, Adapter)) or (Adapter = nil) then
+        Break;
+      try
+        FillChar(Desc, SizeOf(Desc), 0);
+        if Succeeded(Adapter.GetDesc1(Desc)) then
+        begin
+          IsHardware := (Desc.Flags and DXGI_ADAPTER_FLAG_SOFTWARE) = 0;
+          if Desc.DedicatedVideoMemory > 0 then
+            CandidateMem := Int64(Desc.DedicatedVideoMemory)
+          else
+            CandidateMem := Int64(Desc.SharedSystemMemory);
+          if (not HaveBest) or
+             (IsHardware and (not BestIsHardware)) or
+             ((IsHardware = BestIsHardware) and (CandidateMem > BestMem)) then
+          begin
+            BestDesc := Desc;
+            BestIsHardware := IsHardware;
+            BestMem := CandidateMem;
+            HaveBest := True;
+          end;
+        end;
+      finally
+        Adapter := nil;
+      end;
+      Inc(Idx);
+    end;
+    Factory := nil;
+    if HaveBest then
+    begin
+      if BestMem > 0 then
+        OutVRAMBytes := BestMem;
+      if FillGlobalIfUnidentified and (not gAdapter_Identified) then
+      begin
+        for VendorIndex := Low(cTVendorIdentifier) to High(cTVendorIdentifier) do
+          if cTVendorIdentifier[VendorIndex] = BestDesc.VendorId then
+          begin
+            gAdapter_Vendor := VendorIndex;
+            gAdapter_Identified := True;
+            Break;
+          end;
+        if gAdapter_Description = '' then
+        begin
+          DescWide := PWideChar(@BestDesc.Description[0]);
+          gAdapter_Description := Trim(AnsiString(DescWide));
+        end;
+        if gAdapter_VendorID = 0 then
+          gAdapter_VendorID := Word(BestDesc.VendorId);
+        if gAdapter_DeviceID = 0 then
+          gAdapter_DeviceID := Word(BestDesc.DeviceId);
+        if gAdapter_SubSysID = 0 then
+          gAdapter_SubSysID := Word(BestDesc.SubSysId);
+        if gAdapter_Revision = 0 then
+          gAdapter_Revision := Word(BestDesc.Revision);
+      end;
+      Result := True;
+    end;
+  finally
+    FreeLibrary(DxgiLib);
+  end;
+end;
+
+function QueryActiveGLVideoMemoryBytes: Int64;
+var
+  MemKB: Integer;
+  AtiMemKB: array[0..3] of Integer;
+begin
+  Result := 0;
+  try
+    MemKB := 0;
+    glGetError;
+    glGetIntegerv(GL_GPU_MEMORY_INFO_TOTAL_AVAILABLE_MEMORY_NVX, @MemKB);
+    if (glGetError = 0) and (MemKB > 0) then
+    begin
+      Result := Int64(MemKB) * 1024;
+      Exit;
+    end;
+    FillChar(AtiMemKB, SizeOf(AtiMemKB), 0);
+    glGetError;
+    glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI, @AtiMemKB[0]);
+    if (glGetError = 0) and (AtiMemKB[0] > 0) then
+      Result := Int64(AtiMemKB[0]) * 1024;
+    glGetError;
+  except
+    Result := 0;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $8D2540 TXHardwareInfo_Create }
 constructor TXHardwareInfo.Create;
@@ -83,12 +274,56 @@ end;
 
 { @routine $8D25C4 TXHardwareInfo_GetHardwareInfo }
 procedure TXHardwareInfo.GetHardwareInfo;
+{$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+var
+  MemStatusFn: TQueryExtendedMemoryStatus;
+  ExtStatus: _MEMORYSTATUSEX;
+{$ENDIF}
+{$ENDIF}
 begin
   GetHardwareCPUInfo(CPUVendor, MMX, SSE, SSE2, SSE3, SSE4, HTT, AMDMMX,
     AMD_3DNow, AMD_3DNow2, NumLogicalProc, NumCores, MaxMhz, CurrentMhz);
+{$IFDEF CPUX86_64}
+  if NumCores = 0 then NumCores := 1;
+  if NumLogicalProc = 0 then NumLogicalProc := NumCores;
+  if MaxMhz = 0 then MaxMhz := 3000;
+  if CurrentMhz = 0 then CurrentMhz := MaxMhz;
+{$ENDIF}
 {$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+  TotalPhysicalMemory := 0;
+  AvailablePhysicalMemory := 0;
+  TotalVirtualMemory := 0;
+  AvailableVirtualMemory := 0;
+{$ENDIF}
   GetHardwareRAMInfo(TotalPhysicalMemory, AvailablePhysicalMemory,
     TotalVirtualMemory, AvailableVirtualMemory);
+{$IFDEF CPUX86_64}
+  if TotalPhysicalMemory <= 0 then
+  begin
+    MemStatusFn := TQueryExtendedMemoryStatus(
+      GetProcAddress(GetModuleHandle('kernel32.dll'), 'GlobalMemoryStatusEx'));
+    if Assigned(MemStatusFn) then
+    begin
+      FillChar(ExtStatus, SizeOf(ExtStatus), 0);
+      ExtStatus.Length := SizeOf(ExtStatus);
+      if MemStatusFn(ExtStatus) and (ExtStatus.TotalPhys > 0) then
+      begin
+        TotalPhysicalMemory := ExtStatus.TotalPhys;
+        AvailablePhysicalMemory := ExtStatus.AvailPhys;
+        TotalVirtualMemory := ExtStatus.TotalVirtual;
+        AvailableVirtualMemory := ExtStatus.AvailVirtual;
+      end;
+    end;
+  end;
+  if TotalPhysicalMemory <= 0 then
+  begin
+    TotalPhysicalMemory := cMinFallbackRAMBytes;
+    if AvailablePhysicalMemory <= 0 then
+      AvailablePhysicalMemory := cMinFallbackRAMBytes;
+  end;
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $8D25C4 }
@@ -100,32 +335,130 @@ const
   GL_RENDERER = $1F01;
 var
   P: PChar;
+{$IFDEF CPUX86_64}
+{$IFNDEF LINUX}
+  FallbackWnd: HWND;
+  FallbackDC: HDC;
+  FallbackCtx: TOSWContext;
+  GlVRAM: Int64;
+{$ENDIF}
+{$ENDIF}
 begin
   OpenGLAvailable := False;
   Acceleration := 0;
+{$IFDEF CPUX86_64}
+{$IFNDEF LINUX}
+  DedicatedVideoMemory := gAdapter_DedicatedVRAMBytes;
+{$ELSE}
+  DedicatedVideoMemory := 0;
+{$ENDIF}
+{$ENDIF}
   try
-    if not Assigned(Viewer) then Exit;
-    Viewer.InstantiateRenderingContext;
-    if Assigned(Viewer.FBuffer) and Assigned(Viewer.FBuffer.RenderingContext) and Viewer.FBuffer.RenderingContext.IsValid then
+    if Assigned(Viewer) then
     begin
-      Viewer.FBuffer.RenderingContext.Activate;
-      try
-        P := glGetString(GL_VENDOR);
-        if P <> nil then GLVendor := Trim(StrPas(P)) else GLVendor := '';
-        P := glGetString(GL_RENDERER);
-        if P <> nil then GLRenderer := Trim(StrPas(P)) else GLRenderer := '';
-        P := glGetString(GL_VERSION);
-        if P <> nil then GLVersion := Trim(StrPas(P)) else GLVersion := '';
-        Acceleration := Byte(Viewer.FBuffer.RenderingContext.Acceleration);
-        OpenGLAvailable := True;
-      finally
-        Viewer.FBuffer.RenderingContext.Deactivate;
+      Viewer.InstantiateRenderingContext;
+      if Assigned(Viewer.FBuffer) and Assigned(Viewer.FBuffer.RenderingContext) and Viewer.FBuffer.RenderingContext.IsValid then
+      begin
+        Viewer.FBuffer.RenderingContext.Activate;
+        try
+          P := glGetString(GL_VENDOR);
+          if P <> nil then GLVendor := Trim(StrPas(P)) else GLVendor := '';
+          P := glGetString(GL_RENDERER);
+          if P <> nil then GLRenderer := Trim(StrPas(P)) else GLRenderer := '';
+          P := glGetString(GL_VERSION);
+          if P <> nil then GLVersion := Trim(StrPas(P)) else GLVersion := '';
+          Acceleration := Byte(Viewer.FBuffer.RenderingContext.Acceleration);
+          OpenGLAvailable := True;
+{$IFDEF CPUX86_64}
+{$IFNDEF LINUX}
+          if DedicatedVideoMemory <= 0 then
+          begin
+            GlVRAM := QueryActiveGLVideoMemoryBytes;
+            if GlVRAM > 0 then
+              DedicatedVideoMemory := GlVRAM;
+          end;
+{$ENDIF}
+{$ENDIF}
+        finally
+          Viewer.FBuffer.RenderingContext.Deactivate;
+        end;
       end;
     end;
   except
   end;
+{$IFDEF CPUX86_64}
+{$IFNDEF LINUX}
+  { Fallback when WGL_ARB_pbuffer memory viewer fails on modern/hybrid Win64 drivers }
+  if (not OpenGLAvailable) and Assigned(OSWContextManager) then
+  begin
+    FallbackWnd := 0;
+    FallbackDC := 0;
+    FallbackCtx := nil;
+    try
+      FallbackWnd := CreateUtilityWindow;
+      if FallbackWnd <> 0 then
+      begin
+        FallbackDC := GetDC(FallbackWnd);
+        if FallbackDC <> 0 then
+        begin
+          FallbackCtx := OSWContextManager.CreateContext;
+          if Assigned(FallbackCtx) then
+          begin
+            FallbackCtx.SetOptions([rcoDoubleBuffered]);
+            FallbackCtx.SetColorBits(32);
+            FallbackCtx.SetDepthBits(24);
+            FallbackCtx.SetAntiAliasing(aaNone);
+            FallbackCtx.CreateContext(FallbackDC);
+            if FallbackCtx.IsValid then
+            begin
+              FallbackCtx.Activate;
+              try
+                P := glGetString(GL_VENDOR);
+                if P <> nil then GLVendor := Trim(StrPas(P)) else GLVendor := '';
+                P := glGetString(GL_RENDERER);
+                if P <> nil then GLRenderer := Trim(StrPas(P)) else GLRenderer := '';
+                P := glGetString(GL_VERSION);
+                if P <> nil then GLVersion := Trim(StrPas(P)) else GLVersion := '';
+                Acceleration := Byte(FallbackCtx.Acceleration);
+                OpenGLAvailable := True;
+                if DedicatedVideoMemory <= 0 then
+                begin
+                  GlVRAM := QueryActiveGLVideoMemoryBytes;
+                  if GlVRAM > 0 then
+                    DedicatedVideoMemory := GlVRAM;
+                end;
+              finally
+                FallbackCtx.Deactivate;
+              end;
+            end;
+          end;
+        end;
+      end;
+    except
+    end;
+    if Assigned(FallbackCtx) then
+      try FallbackCtx.Free; except end;
+    if (FallbackWnd <> 0) and (FallbackDC <> 0) then
+      ReleaseDC(FallbackWnd, FallbackDC);
+    if FallbackWnd <> 0 then
+      DestroyWindow(FallbackWnd);
+  end;
+  if DedicatedVideoMemory <= 0 then
+    DedicatedVideoMemory := cMinFallbackVRAMBytes;
+{$ENDIF}
+{$ENDIF}
 end;
 { @end $8D2618 }
+
+{$IFDEF CPUX86_64}
+function TXHardwareInfo.GetVideoMemoryMB: Int64;
+begin
+  if DedicatedVideoMemory > 0 then
+    Result := DedicatedVideoMemory div (1024 * 1024)
+  else
+    Result := 4096;
+end;
+{$ENDIF}
 
 { @routine $8D2758 TXHardwareInfo_GetGLFBOSupport }
 function TXHardwareInfo.GetGLFBOSupport: Boolean;
@@ -257,6 +590,9 @@ begin
       Node.WriteAsWord('AdapterSubSysId', gAdapter_SubSysID);
       Node.WriteAsWord('AdapterRevision', gAdapter_Revision);
       Node.WriteAsWord('AdapterWHQLLevel', gAdapter_WHQLLevel);
+      {$IFDEF CPUX86_64}
+      Node.WriteAsLongWord('DedicatedVideoMemoryMB', LongWord(GetVideoMemoryMB));
+      {$ENDIF}
       Parser.SaveToFile(FileName);
     finally
       Parser.Free;
@@ -308,10 +644,12 @@ begin
     FillChar(Adapter, SizeOf(Adapter), 0);
     try
       try
-        D3D := Direct3DCreate9($80000020);
         {$IFDEF CPUX86_64}
+        D3D := Direct3DCreate9(32);
         if D3D = nil then
-          D3D := Direct3DCreate9(32);
+          D3D := Direct3DCreate9($80000020);
+        {$ELSE}
+        D3D := Direct3DCreate9($80000020);
         {$ENDIF}
         if D3D <> nil then
         begin
@@ -367,6 +705,12 @@ begin
       end;
     finally
       D3D := nil;
+      {$IFDEF CPUX86_64}
+      try
+        QueryDXGIAdapterInfo(gAdapter_DedicatedVRAMBytes, True);
+      except
+      end;
+      {$ENDIF}
       gAdapter_Loaded := True;
     end;
   end;

@@ -419,6 +419,7 @@ begin
   Result := True;
   if (FGameMode = rgmEdit) or not FRecordEnabled then Exit;
   State := Machine.GetStates(Index);
+  if State = nil then Exit;
   if FGameMode = rgmReplay then
   begin
     Result := ((FReplayPass = rmFrameEnd) and (scLanServerRecord in State.FFlags)) or
@@ -2062,6 +2063,7 @@ var
   Separator: TXRecordManagerCustAction;
 begin
   Result := False;
+  Machine := nil;
   Packet.ReadBuffer(Tag, SizeOf(Tag));
   if Tag = rmoGroup then
   begin

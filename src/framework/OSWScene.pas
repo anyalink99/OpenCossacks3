@@ -1058,6 +1058,24 @@ var
   PerformanceCounterFrequency: Int64; // @addr $902E8C
   OnSceneObjectNameChange: TNotifyEvent; // @addr $902E94
   OnBehaviourNameChanged: TNotifyEvent; // @addr $902E9C
+  vCachedLimitsContext: TOSWContext = nil;
+  vCachedMaxLights: Integer = 0;
+  vCachedGreenBits: Cardinal = 0;
+
+procedure EnsureCachedContextLimits;
+var
+  Ctx: TOSWContext;
+begin
+  Ctx := CurrentOSWContext;
+  if (Ctx <> vCachedLimitsContext) or (vCachedMaxLights <= 0) then
+  begin
+    vCachedMaxLights := 8;
+    vCachedGreenBits := 8;
+    glGetIntegerv($0D31, @vCachedMaxLights);
+    glGetIntegerv($0D54, @vCachedGreenBits);
+    vCachedLimitsContext := Ctx;
+  end;
+end;
 
 
 type
@@ -3247,10 +3265,8 @@ begin
         end;
       osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
         begin
-          Distances := TSingleList.Create;
-          Objects := TPersistentObjectList.Create;
-          Distances.FGrowthDelta := LastChild + 1;
-          Objects.GrowthDelta := Distances.FGrowthDelta;
+          Distances := nil;
+          Objects := nil;
           case RCI.ObjectsSorting of
             osRenderBlendedLast:
               for I := FirstChild to LastChild do
@@ -3261,32 +3277,51 @@ begin
                     Child.Render(RCI)
                   else
                   begin
+                    if Distances = nil then
+                    begin
+                      Distances := TSingleList.Create;
+                      Objects := TPersistentObjectList.Create;
+                      Distances.FGrowthDelta := LastChild + 1;
+                      Objects.GrowthDelta := Distances.FGrowthDelta;
+                    end;
                     Objects.Add(Child);
                     Distances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
                   end;
               end;
             osRenderFarthestFirst:
-              for I := FirstChild to LastChild do
               begin
-                Child := TOSWBaseSceneObject(FChildren.List^[I]);
-                if Child.FVisible then
+                Distances := TSingleList.Create;
+                Objects := TPersistentObjectList.Create;
+                Distances.FGrowthDelta := LastChild + 1;
+                Objects.GrowthDelta := Distances.FGrowthDelta;
+                for I := FirstChild to LastChild do
                 begin
-                  Objects.Add(Child);
-                  Distances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                  Child := TOSWBaseSceneObject(FChildren.List^[I]);
+                  if Child.FVisible then
+                  begin
+                    Objects.Add(Child);
+                    Distances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                  end;
                 end;
               end;
             osRenderNearestFirst:
-              for I := FirstChild to LastChild do
               begin
-                Child := TOSWBaseSceneObject(FChildren.List^[I]);
-                if Child.FVisible then
+                Distances := TSingleList.Create;
+                Objects := TPersistentObjectList.Create;
+                Distances.FGrowthDelta := LastChild + 1;
+                Objects.GrowthDelta := Distances.FGrowthDelta;
+                for I := FirstChild to LastChild do
                 begin
-                  Objects.Add(Child);
-                  Distances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                  Child := TOSWBaseSceneObject(FChildren.List^[I]);
+                  if Child.FVisible then
+                  begin
+                    Objects.Add(Child);
+                    Distances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                  end;
                 end;
               end;
           end;
-          if Distances.Count > 0 then
+          if (Distances <> nil) and (Distances.Count > 0) then
           begin
             if Distances.Count > 1 then
               FastQuickSortLists(0, Distances.Count - 1, Distances, Objects);
@@ -6286,7 +6321,8 @@ begin
   xglMapTexCoordToMain;
   with Buffer.Camera.Scene do
   begin
-    glGetIntegerv(GL_MAX_LIGHTS, @MaxLights);
+    EnsureCachedContextLimits;
+    MaxLights := vCachedMaxLights;
     SetupLights(MaxLights);
   end;
   if Buffer.FogEnabled then
@@ -6298,7 +6334,9 @@ begin
     RCI.States.UnSetGLState(stFog);
   glClearColor(Background[0], Background[1], Background[2], Background[3]);
   Buffer.ClearBuffers;
+  {$IFDEF DEBUG}
   CheckOpenGLError;
+  {$ENDIF}
   with Buffer.Camera do
   begin
     RCI.CameraPosition := Buffer.CameraPosition;
@@ -6901,6 +6939,11 @@ procedure TOSWSceneBuffer.DestroyRC;
 begin
   if Assigned(RenderingContext) then
   begin
+    if vCachedLimitsContext = RenderingContext then
+    begin
+      vCachedLimitsContext := nil;
+      vCachedMaxLights := 0;
+    end;
     OSWCrossPlatform.FreeAndNil(RenderingContext);
     if Assigned(Camera) and Assigned(Camera.Scene) then
       Camera.Scene.RemoveBuffer(Self);
@@ -6973,7 +7016,8 @@ begin
   PerformEnable(FFaceCulling, stCullFace, $0B44);
   PerformEnable(FLighting, stLighting, $0B50);
   PerformEnable(FogEnabled, stFog, $0B60);
-  glGetIntegerv($0D54, @ColorBits);
+  EnsureCachedContextLimits;
+  ColorBits := vCachedGreenBits;
   PerformEnable(ColorBits < 8, stDither, $0BD0);
   States.SetDepthFunc(cfLess);
   glHint($0C50, $1102);
@@ -7658,7 +7702,9 @@ begin
     try
       RenderingContext.Activate;
       try
+        {$IFDEF DEBUG}
         ClearGLError;
+        {$ENDIF}
         if GL_EXT_framebuffer_object and Assigned(glBindFramebufferEXT) then
           glBindFramebufferEXT($8D40, 0);
         if (Viewport.Right > 0) and (Viewport.Bottom > 0) then
@@ -7885,7 +7931,8 @@ begin
   if Assigned(Camera) and Assigned(Camera.Scene) then
     with Camera.Scene do
     begin
-      glGetIntegerv($0D31, @MaxLights);
+      EnsureCachedContextLimits;
+      MaxLights := vCachedMaxLights;
       SetupLights(MaxLights);
       if FogEnabled then
       begin
@@ -7921,7 +7968,9 @@ begin
         if FFrameCount = 0 then
           OSWCrossPlatform.QueryPerformanceCounter(FFirstPerformanceCounter);
         PixelsPerInch := 96;
+        {$IFDEF DEBUG}
         ClearGLError;
+        {$ENDIF}
         SetupRenderingContext;
         TextureViewport.Left := 0;
         TextureViewport.Top := 0;
@@ -7934,15 +7983,19 @@ begin
         Viewport := SavedViewport;
         with Viewport do
           glViewport(Left, Top, Right, Bottom);
+        {$IFDEF DEBUG}
         CheckOpenGLError;
-        glFinish;
+        {$ENDIF}
+        glFlush;
         Inc(FFrameCount);
         OSWCrossPlatform.QueryPerformanceCounter(Finished);
         FLastFrameSeconds := (Finished - Start) / PerformanceCounterFrequency;
         Dec(Finished, FFirstPerformanceCounter);
         if Finished > 0 then
           FFramesPerSecond := (FFrameCount * PerformanceCounterFrequency) / Finished;
+        {$IFDEF DEBUG}
         CheckOpenGLError;
+        {$ENDIF}
       finally
         RenderingContext.Deactivate;
       end;
@@ -7976,7 +8029,9 @@ begin
         if FFrameCount = 0 then
           OSWCrossPlatform.QueryPerformanceCounter(FFirstPerformanceCounter);
         PixelsPerInch := 96;
+        {$IFDEF DEBUG}
         ClearGLError;
+        {$ENDIF}
         {$IFDEF FPC}
         if GL_EXT_framebuffer_object and Assigned(glBindFramebufferEXT) then
           glBindFramebufferEXT($8D40, 0);
@@ -7986,9 +8041,13 @@ begin
         SetupRenderingContext;
         glClearColor(Background[0], Background[1], Background[2], Background[3]);
         ClearBuffers;
+        {$IFDEF DEBUG}
         CheckOpenGLError;
+        {$ENDIF}
         DoBaseRender(Viewport, PixelsPerInch, FDrawState, BaseObject);
+        {$IFDEF DEBUG}
         CheckOpenGLError;
+        {$ENDIF}
         if not (roNoSwapBuffers in FContextOptions) then
           RenderingContext.SwapBuffers;
         Inc(FFrameCount);
@@ -7997,7 +8056,9 @@ begin
         Dec(Finished, FFirstPerformanceCounter);
         if Finished > 0 then
           FFramesPerSecond := (FFrameCount * PerformanceCounterFrequency) / Finished;
+        {$IFDEF DEBUG}
         CheckOpenGLError;
+        {$ENDIF}
       finally
         RenderingContext.Deactivate;
       end;

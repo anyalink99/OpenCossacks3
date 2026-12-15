@@ -23,6 +23,10 @@ type
     FFloatPixelAttributes: array of Single; // @offset $5C
     FPbufferAttributes: array of Integer; // @offset $60
     FTemporaryContext: Boolean; // @offset $64
+    {$IFDEF FPC}
+    FTrackedWindow: HWND;
+    FExtensionsReady: Boolean;
+    {$ENDIF}
     procedure ClearPixelAttributes; // @addr $578038
     procedure AddPixelAttribute(Attribute, Value: Integer); // @addr $57805C
     procedure SetPixelAttribute(Attribute, Value: Integer); // @addr $5780A8
@@ -130,6 +134,11 @@ var
   WindowHook: HHOOK; // @addr $903860
   CachedPixelFormat: Integer; // @addr $903864
   CachedContextVendor: AnsiString; // @addr $903868
+{$IFDEF FPC}
+threadvar
+  vBoundWGLDC: TOSWDeviceContext;
+  vBoundWGLRC: Windows.HGLRC;
+{$ENDIF}
 
 { @routine $577BAC TrackHookProc }
 function TrackHookProc(Code: Integer; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
@@ -179,6 +188,30 @@ procedure UnTrackWindow(Window: HWND);
 var
   Index, WriteIndex: Integer;
 begin
+  {$IFDEF FPC}
+  if HookCount <> 0 then
+  begin
+    WriteIndex := 0;
+    for Index := 0 to HookCount - 1 do
+      if (HookWindows[Index] <> Window) and IsWindow(HookWindows[Index]) then
+      begin
+        HookWindows[WriteIndex] := HookWindows[Index];
+        HookCallbacks[WriteIndex] := HookCallbacks[Index];
+        Inc(WriteIndex);
+      end;
+    if WriteIndex < HookCount then
+    begin
+      HookCount := WriteIndex;
+      SetLength(HookWindows, HookCount);
+      SetLength(HookCallbacks, HookCount);
+      if (HookCount = 0) and (WindowHook <> 0) then
+      begin
+        UnhookWindowsHookEx(WindowHook);
+        WindowHook := 0;
+      end;
+    end;
+  end;
+  {$ELSE}
   if IsWindow(Window) and (HookCount <> 0) then
   begin
     WriteIndex := 0;
@@ -189,25 +222,12 @@ begin
         HookCallbacks[WriteIndex] := HookCallbacks[Index];
         Inc(WriteIndex);
       end;
-    {$IFDEF FPC}
-    if WriteIndex < HookCount then
-    begin
-      HookCount := WriteIndex;
-      SetLength(HookWindows, HookCount);
-      SetLength(HookCallbacks, HookCount);
-      if HookCount = 0 then
-      begin
-        UnhookWindowsHookEx(WindowHook);
-        WindowHook := 0;
-      end;
-    end;
-    {$ELSE}
     Dec(HookCount);
     SetLength(HookWindows, HookCount);
     SetLength(HookCallbacks, HookCount);
     if HookCount = 0 then UnhookWindowsHookEx(WindowHook);
-    {$ENDIF}
   end;
+  {$ENDIF}
 end;
 { @end $577CD4 }
 
@@ -555,6 +575,10 @@ begin
   FDeviceContext := Device;
   if not wglMakeCurrent(FDeviceContext, FRenderContext) then
     raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
+  {$IFDEF FPC}
+  vBoundWGLDC := FDeviceContext;
+  vBoundWGLRC := FRenderContext;
+  {$ENDIF}
   if not FTemporaryContext then
   begin
     if SharedOnCreate or (Assigned(FShareContext) and (FShareContext.FRenderContext <> 0) and
@@ -571,6 +595,9 @@ begin
         glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
       else
         glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
+    {$IFDEF FPC}
+    FExtensionsReady := True;
+    {$ENDIF}
   end;
 end;
 { @end $57853C }
@@ -607,7 +634,15 @@ var
 begin
   OutputDC := Device;
   if UseWindowDestroyHook and not FTemporaryContext then
+  begin
+    {$IFDEF FPC}
+    FTrackedWindow := WindowFromDC(OutputDC);
+    if FTrackedWindow <> 0 then
+      TrackWindow(FTrackedWindow, WindowDestroyed);
+    {$ELSE}
     TrackWindow(WindowFromDC(OutputDC), WindowDestroyed);
+    {$ENDIF}
+  end;
   if not InitOpenGL then RaiseLastOSError;
   FillChar(Descriptor, SizeOf(Descriptor), 0);
   with Descriptor do
@@ -660,6 +695,7 @@ begin
             ChooseAcceleratedFormats(OutputDC, 32, @Formats[0], FormatCount, 1);
             if Integer(FormatCount) > 0 then
             begin
+              if FormatCount > 32 then FormatCount := 32;
               if WGL_ARB_multisample and (FAntiAliasing in [aaDefault, aaNone])
                 {$IFDEF FPC}and Assigned(wglGetPixelFormatAttribivARB){$ENDIF} then
               begin
@@ -900,8 +936,29 @@ end;
 { @routine $579248 TOSWWin32Context_DoDestroyContext }
 procedure TOSWWin32Context.DoDestroyContext;
 begin
-  if UseWindowDestroyHook {$IFDEF FPC}and not FTemporaryContext and (FDeviceContext <> 0){$ENDIF} then
+  {$IFDEF FPC}
+  if UseWindowDestroyHook and not FTemporaryContext then
+  begin
+    if FTrackedWindow <> 0 then
+    begin
+      UnTrackWindow(FTrackedWindow);
+      FTrackedWindow := 0;
+    end
+    else if FDeviceContext <> 0 then
+      UnTrackWindow(WindowFromDC(FDeviceContext));
+  end;
+  if (FRenderContext <> 0) and
+     ((vBoundWGLRC = FRenderContext) or (Windows.wglGetCurrentContext = FRenderContext)) then
+  begin
+    wglMakeCurrent(0, 0);
+    vBoundWGLDC := 0;
+    vBoundWGLRC := 0;
+  end;
+  FExtensionsReady := False;
+  {$ELSE}
+  if UseWindowDestroyHook then
     UnTrackWindow(WindowFromDC(FDeviceContext));
+  {$ENDIF}
   if FPbuffer <> 0 then
   begin
     wglReleasePbufferDCARB(FPbuffer, OSWOpenGLTokens.HDC(FDeviceContext));
@@ -918,7 +975,36 @@ end;
 
 { @routine $57930C TOSWWin32Context_DoActivate }
 procedure TOSWWin32Context.DoActivate;
+{$IFDEF FPC}
+var
+  NeedMakeCurrent: Boolean;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  NeedMakeCurrent := (vBoundWGLRC <> FRenderContext) or (vBoundWGLDC <> FDeviceContext) or
+    (Windows.wglGetCurrentContext <> FRenderContext) or
+    (TOSWDeviceContext(Windows.wglGetCurrentDC) <> FDeviceContext);
+  if NeedMakeCurrent then
+  begin
+    if not wglMakeCurrent(FDeviceContext, FRenderContext) then
+      raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
+    vBoundWGLDC := FDeviceContext;
+    vBoundWGLRC := FRenderContext;
+  end;
+  if FTemporaryContext or (not FExtensionsReady) then
+  begin
+    ReadContextExtensions(FDeviceContext, 0);
+    if GL_NV_multisample_filter_hint and GL_ARB_multisample then
+      if FAntiAliasing in [aa2xHQ, aa4xHQ] then
+        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_NICEST)
+      else if FAntiAliasing in [aa2x, aa4x] then
+        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
+      else
+        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
+    if not FTemporaryContext then
+      FExtensionsReady := True;
+  end;
+  {$ELSE}
   if not wglMakeCurrent(FDeviceContext, FRenderContext) then
     raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
   ReadContextExtensions(FDeviceContext, 0);
@@ -929,13 +1015,27 @@ begin
       glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
     else
       glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
+  {$ENDIF}
 end;
 { @end $57930C }
 
 { @routine $579430 TOSWWin32Context_DoDeactivate }
 procedure TOSWWin32Context.DoDeactivate;
 begin
+  {$IFDEF FPC}
+  // Keep persistent window contexts bound on the calling thread across frames
+  // to eliminate per-frame wglMakeCurrent(0, 0) flushes and driver rebind
+  // stalls. Temporary and pbuffer contexts still unbind immediately.
+  if FTemporaryContext or (FPbuffer <> 0) then
+  begin
+    if not wglMakeCurrent(0, 0) then
+      raise Exception.Create(sContextDeactivationFailed);
+    vBoundWGLDC := 0;
+    vBoundWGLRC := 0;
+  end;
+  {$ELSE}
   if not wglMakeCurrent(0, 0) then raise Exception.Create(sContextDeactivationFailed);
+  {$ENDIF}
 end;
 { @end $579430 }
 

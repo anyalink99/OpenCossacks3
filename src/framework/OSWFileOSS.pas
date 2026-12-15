@@ -27,7 +27,7 @@ end;
 { @routine $55817C TOSWOSSVectorFile_LoadFromStream }
 procedure TOSWOSSVectorFile.LoadFromStream(Stream: TStream);
 type
-  TFrame = record
+  TFrame = packed record
     Position: TAffineVector;
     Orientation: TQuaternion;
   end;
@@ -35,15 +35,22 @@ type
 var
   Index, SubIndex, Other, InfluenceCount: Integer;
   FrameCount, Reserved, BoneCount, VertexCount, TriangleCount, TexCoordCount: Integer;
+  StepFrames, ScaledFrameCount, DestFrame: Integer;
   Mesh: TSkinnedMeshObject;
   Group: TFGVertexNormalTexIndexList;
   TempWeight: TVertexBoneWeight;
-  WeightLists: array of array of TVertexBoneWeight;
+  InfluenceCounts, InfluenceOffsets: array of Integer;
+  AllWeights: array of TVertexBoneWeight;
+  TotalWeights, WeightCapacity, WeightBase: Integer;
   ReadInfluenceCount: Integer;
   TempTexCoords: TTexPointList;
   MaxInfluences: Integer;
-  TexCoord: TAffineVector;
+  TexCoordList: PAffineVectorArray;
+  TempTexList: PListTexPoints;
   Transforms: array of TFrame;
+  BoneFrame: TSkeletonFrame;
+  PosData: PAffineVectorArray;
+  QuatData: PListQuaternions;
   Orientation: TQuaternion;
   WeightSum, WeightScale: Single;
 begin
@@ -62,26 +69,53 @@ begin
   Group.VertexIndices.SetCount(3 * TriangleCount);
   Group.TexCoordIndices.SetCount(3 * TriangleCount);
   Group.NormalIndices.SetCount(0);
-  Stream.Read(Mesh.Vertices.Data^, Mesh.Vertices.DataSize);
-  Stream.Read(Group.VertexIndices.Data^, Group.VertexIndices.DataSize);
+  if Mesh.Vertices.DataSize > 0 then
+    Stream.Read(Mesh.Vertices.Data^, Mesh.Vertices.DataSize);
+  if Group.VertexIndices.DataSize > 0 then
+    Stream.Read(Group.VertexIndices.Data^, Group.VertexIndices.DataSize);
   TempTexCoords := TTexPointList.Create;
-  TempTexCoords.SetCount(TexCoordCount);
-  Stream.Read(TempTexCoords.FList^, TempTexCoords.DataSize);
-  for Index := 0 to TempTexCoords.Count - 1 do
-  begin
-    SetVector(TexCoord, TempTexCoords.Get(Index).S, -TempTexCoords.Get(Index).T, 0);
-    Mesh.TexCoords.Put(Index, TexCoord);
+  try
+    TempTexCoords.SetCount(TexCoordCount);
+    if TempTexCoords.DataSize > 0 then
+      Stream.Read(TempTexCoords.FList^, TempTexCoords.DataSize);
+    TempTexList := TempTexCoords.FList;
+    TexCoordList := Mesh.TexCoords.Data;
+    for Index := 0 to TexCoordCount - 1 do
+    begin
+      TexCoordList^[Index][0] := TempTexList^[Index].S;
+      TexCoordList^[Index][1] := -TempTexList^[Index].T;
+      TexCoordList^[Index][2] := 0;
+    end;
+  finally
+    TempTexCoords.Free;
   end;
-  TempTexCoords.Free;
-  Stream.Read(Group.TexCoordIndices.Data^, Group.TexCoordIndices.DataSize);
+  if Group.TexCoordIndices.DataSize > 0 then
+    Stream.Read(Group.TexCoordIndices.Data^, Group.TexCoordIndices.DataSize);
   Mesh.BuildNormals(Group.VertexIndices, momTriangles, nil);
-  SetLength(WeightLists, VertexCount);
+  SetLength(InfluenceCounts, VertexCount);
+  SetLength(InfluenceOffsets, VertexCount);
+  WeightCapacity := VertexCount * 4;
+  if WeightCapacity < 16 then
+    WeightCapacity := 16;
+  SetLength(AllWeights, WeightCapacity);
+  TotalWeights := 0;
   MaxInfluences := 0;
   for Index := 0 to VertexCount - 1 do
   begin
     Stream.Read(ReadInfluenceCount, SizeOf(ReadInfluenceCount));
-    SetLength(WeightLists[Index], ReadInfluenceCount);
-    Stream.Read(Pointer(WeightLists[Index])^, SizeOf(TVertexBoneWeight) * ReadInfluenceCount);
+    InfluenceCounts[Index] := ReadInfluenceCount;
+    InfluenceOffsets[Index] := TotalWeights;
+    if ReadInfluenceCount > 0 then
+    begin
+      if TotalWeights + ReadInfluenceCount > WeightCapacity then
+      begin
+        while TotalWeights + ReadInfluenceCount > WeightCapacity do
+          WeightCapacity := WeightCapacity * 2;
+        SetLength(AllWeights, WeightCapacity);
+      end;
+      Stream.Read(AllWeights[TotalWeights], SizeOf(TVertexBoneWeight) * ReadInfluenceCount);
+      Inc(TotalWeights, ReadInfluenceCount);
+    end;
     if MaxInfluences < ReadInfluenceCount then
       MaxInfluences := ReadInfluenceCount;
   end;
@@ -89,50 +123,68 @@ begin
   Mesh.SetVerticeBoneWeightCount(VertexCount);
   for Index := 0 to Mesh.VertexBoneWeightCount - 1 do
   begin
-    InfluenceCount := Length(WeightLists[Index]);
+    InfluenceCount := InfluenceCounts[Index];
+    WeightBase := InfluenceOffsets[Index];
     for SubIndex := 0 to InfluenceCount - 1 do
       for Other := SubIndex + 1 to InfluenceCount - 1 do
-        if WeightLists[Index][SubIndex].Weight < WeightLists[Index][Other].Weight then
+        if AllWeights[WeightBase + SubIndex].Weight < AllWeights[WeightBase + Other].Weight then
         begin
-          TempWeight := WeightLists[Index][SubIndex];
-          WeightLists[Index][SubIndex] := WeightLists[Index][Other];
-          WeightLists[Index][Other] := TempWeight;
+          TempWeight := AllWeights[WeightBase + SubIndex];
+          AllWeights[WeightBase + SubIndex] := AllWeights[WeightBase + Other];
+          AllWeights[WeightBase + Other] := TempWeight;
         end;
     WeightSum := 0;
     for SubIndex := 0 to InfluenceCount - 1 do
-      WeightSum := WeightSum + WeightLists[Index][SubIndex].Weight;
-    WeightScale := 1 / WeightSum;
+      WeightSum := WeightSum + AllWeights[WeightBase + SubIndex].Weight;
+    if WeightSum <> 0 then
+      WeightScale := 1 / WeightSum
+    else
+      WeightScale := 0;
     for SubIndex := 0 to InfluenceCount - 1 do
-      WeightLists[Index][SubIndex].Weight := WeightLists[Index][SubIndex].Weight * WeightScale;
+      AllWeights[WeightBase + SubIndex].Weight := AllWeights[WeightBase + SubIndex].Weight * WeightScale;
     for SubIndex := 0 to Mesh.BonesPerVertex - 1 do
       if SubIndex < InfluenceCount then
-        Mesh.SetWeightedBone(Index, SubIndex, WeightLists[Index][SubIndex].BoneID,
-          WeightLists[Index][SubIndex].Weight)
+        Mesh.SetWeightedBone(Index, SubIndex, AllWeights[WeightBase + SubIndex].BoneID,
+          AllWeights[WeightBase + SubIndex].Weight)
       else
         Mesh.SetWeightedBone(Index, SubIndex, -1, 0);
-    WeightLists[Index] := nil;
   end;
-  WeightLists := nil;
-  SetLength(Transforms, FrameCount div ScaleFrames);
-  Mesh.FrameCount := FrameCount div ScaleFrames;
-  Owner.GetMeshObjects.FCachedMorphTargetCount := FrameCount div ScaleFrames;
+  AllWeights := nil;
+  InfluenceCounts := nil;
+  InfluenceOffsets := nil;
+  StepFrames := ScaleFrames;
+  if StepFrames < 1 then
+    StepFrames := 1;
+  if FrameCount > 0 then
+    ScaledFrameCount := ((FrameCount - 1) div StepFrames) + 1
+  else
+    ScaledFrameCount := 0;
+  SetLength(Transforms, FrameCount);
+  Mesh.FrameCount := ScaledFrameCount;
+  Owner.GetMeshObjects.FCachedMorphTargetCount := ScaledFrameCount;
   for Index := 0 to BoneCount - 1 do
   begin
-    Stream.Read(Pointer(Transforms)^, SizeOf(Transforms[0]) * FrameCount);
-    TSkeletonFrame.CreateOwned(Mesh.BoneFrames);
-    Mesh.BoneFrames[Index].TransformMode := sftQuaternion;
-    Mesh.BoneFrames[Index].Positions.SetCount(FrameCount div ScaleFrames);
-    Mesh.BoneFrames[Index].Quaternions.SetCount(FrameCount div ScaleFrames);
-    for SubIndex := 0 to FrameCount - 1 do
-      if SubIndex mod ScaleFrames = 0 then
-      begin
-        Mesh.BoneFrames[Index].Positions.Put(SubIndex div ScaleFrames, Transforms[SubIndex].Position);
-        Transforms[SubIndex].Orientation.ImagPart[0] := -Transforms[SubIndex].Orientation.ImagPart[0];
-        Transforms[SubIndex].Orientation.ImagPart[1] := -Transforms[SubIndex].Orientation.ImagPart[1];
-        Transforms[SubIndex].Orientation.ImagPart[2] := -Transforms[SubIndex].Orientation.ImagPart[2];
-        Orientation := Transforms[SubIndex].Orientation;
-        Mesh.BoneFrames[Index].Quaternions.Put(SubIndex div ScaleFrames, Orientation);
-      end;
+    if FrameCount > 0 then
+      Stream.Read(Transforms[0], SizeOf(Transforms[0]) * FrameCount);
+    BoneFrame := TSkeletonFrame.CreateOwned(Mesh.BoneFrames);
+    BoneFrame.TransformMode := sftQuaternion;
+    BoneFrame.Positions.SetCount(ScaledFrameCount);
+    BoneFrame.Quaternions.SetCount(ScaledFrameCount);
+    PosData := BoneFrame.Positions.Data;
+    QuatData := BoneFrame.Quaternions.Data;
+    DestFrame := 0;
+    SubIndex := 0;
+    while SubIndex < FrameCount do
+    begin
+      PosData^[DestFrame] := Transforms[SubIndex].Position;
+      Orientation := Transforms[SubIndex].Orientation;
+      Orientation.ImagPart[0] := -Orientation.ImagPart[0];
+      Orientation.ImagPart[1] := -Orientation.ImagPart[1];
+      Orientation.ImagPart[2] := -Orientation.ImagPart[2];
+      QuatData^[DestFrame] := Orientation;
+      Inc(DestFrame);
+      Inc(SubIndex, StepFrames);
+    end;
   end;
   Transforms := nil;
 end;

@@ -382,7 +382,16 @@ type
 
 implementation
 
-uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO;
+uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+
+function GameObjectToScriptReg(Obj: TObject): PtrInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}
+  Result := ScriptObjToHandle(Obj);
+  {$ELSE}
+  Result := PtrInt(Obj);
+  {$ENDIF}
+end;
 
 var
   DefaultGameObject: TXGameObject = nil; // @addr $8FA5D4
@@ -564,12 +573,27 @@ end;
 
 { @routine $7C37B4 TXGameObject_ReDestroy }
 procedure TXGameObject.ReDestroy(RemoveFromParent: Boolean);
+{$IFDEF CPUX86_64}
+var
+  I: Integer;
+{$ENDIF}
 begin
   if Assigned(FCollisionData.World) then TXWorld(FCollisionData.World).PathDataThreadRemove(FCollisionData);
   DeleteGameObjects;
   if Assigned(FObjectData) and GetStateMachineEnabled and GetStateMachineActive and
     (Length(FObjectData.FStateMachine.FDestroyStateName) > 0) then
     ExecuteState(FObjectData.FStateMachine.FDestroyStateName);
+  {$IFDEF CPUX86_64}
+  if GetBehavioursStored then
+    for I := Behaviours.FCount - 1 downto 0 do
+      ScriptUnregisterObj(Behaviours.GetItems(I));
+  if GetEffectsStored then
+    for I := Effects.FCount - 1 downto 0 do
+      ScriptUnregisterObj(Effects.GetItems(I));
+  if Assigned(FDecal) then ScriptUnregisterObj(FDecal);
+  if Assigned(FObjectData) and (GetStateMachine <> nil) then ScriptUnregisterObj(GetStateMachine);
+  ScriptUnregisterObj(Self);
+  {$ENDIF}
   if Assigned(FObjectData) then
   begin
     SetCollidedStateName('');
@@ -1474,6 +1498,7 @@ begin
     Item := Value.GetMeshMaterial(FActor.FLOD);
     if Assigned(Item) then
     begin
+      Materials := nil;
       FActor.SetMaterialName(Item.FDefaultMaterialName);
       if Item.FUseSeasonMaterial and Assigned(gProject.FMap.FSeasonSet) then
         begin
@@ -1484,7 +1509,7 @@ begin
         end
       else
         Materials := Item.GetUseableMaterials;
-      if Item.FRandomMaterialName and (Materials.Count > 0) then
+      if Item.FRandomMaterialName and Assigned(Materials) and (Materials.Count > 0) then
         SetMaterialName(Materials[Random(Materials.Count)])
       else if Item.FUseSeasonMaterial then DoSeasonChanged;
     end;
@@ -2636,6 +2661,7 @@ begin
     Item := FObjectData.FMaterial.GetMeshMaterial(FActor.FLOD);
     if Assigned(Item) then
     begin
+      Materials := nil;
       if Item.FUseSeasonMaterial and Assigned(gProject.FMap.FSeasonSet) then
       begin
         if gProject.FMap.FSeasonSet.DefaultIndex = stSummer then Materials := Item.FUseableSummerMaterials
@@ -2645,7 +2671,7 @@ begin
       end
       else
         Materials := Item.GetUseableMaterials;
-      if Index < Materials.Count then SetMaterialName(Materials[Index]);
+      if Assigned(Materials) and (Index < Materials.Count) then SetMaterialName(Materials[Index]);
     end;
   end;
 end;
@@ -3841,6 +3867,7 @@ begin
       if Index = -1 then Index := Item.FUseableSpringMaterials.IndexOf(GetMaterialName);
       if Index >= 0 then
       begin
+        Materials := nil;
         if gProject.FMap.FSeasonSet.DefaultIndex = stSummer then Materials := Item.FUseableSummerMaterials
         else if gProject.FMap.FSeasonSet.DefaultIndex = stAutumn then Materials := Item.FUseableAutumnMaterials
         else if gProject.FMap.FSeasonSet.DefaultIndex = stWinter then Materials := Item.FUseableWinterMaterials
@@ -3910,8 +3937,8 @@ var
           end;
           if Length(TXGameObject(Parent.Get(J)).GetRayCastNotifyState) > 0 then
           begin
-            gIntRegister0 := PtrInt(TXGameObject(Parent.Get(J)));
-            gIntRegister1 := PtrInt(Self);
+            gIntRegister0 := GameObjectToScriptReg(TXGameObject(Parent.Get(J)));
+            gIntRegister1 := GameObjectToScriptReg(Self);
             Parent.DirectExecuteState(TXGameObject(Parent.Get(J)).GetRayCastNotifyState);
           end;
         end;
@@ -3950,8 +3977,8 @@ begin
           Triangle^ := LocalTriangle;
           if Length(Obj.GetRayCastNotifyState) > 0 then
           begin
-            gIntRegister0 := PtrInt(Obj);
-            gIntRegister1 := PtrInt(Self);
+            gIntRegister0 := GameObjectToScriptReg(Obj);
+            gIntRegister1 := GameObjectToScriptReg(Self);
             Obj.DirectExecuteState(Obj.GetRayCastNotifyState);
           end;
         end;
@@ -4050,8 +4077,8 @@ var
           if Point[1] > Height then Height := Point[1] + GetRayCastOffsetY;
           if Length(TXGameObject(Parent.Get(J)).GetRayCastNotifyState) > 0 then
             begin
-              gIntRegister0 := PtrInt(TXGameObject(Parent.Get(J)));
-              gIntRegister1 := PtrInt(Self);
+              gIntRegister0 := GameObjectToScriptReg(TXGameObject(Parent.Get(J)));
+              gIntRegister1 := GameObjectToScriptReg(Self);
               Parent.DirectExecuteState(TXGameObject(Parent.Get(J)).GetRayCastNotifyState);
             end;
         end;
@@ -4063,8 +4090,8 @@ var
           if Point[1] > Height then Height := Point[1] + GetRayCastOffsetY;
           if Length(TXGameObject(Parent.Get(J)).GetRayCastNotifyState) > 0 then
             begin
-              gIntRegister0 := PtrInt(TXGameObject(Parent.Get(J)));
-              gIntRegister1 := PtrInt(Self);
+              gIntRegister0 := GameObjectToScriptReg(TXGameObject(Parent.Get(J)));
+              gIntRegister1 := GameObjectToScriptReg(Self);
               Parent.DirectExecuteState(TXGameObject(Parent.Get(J)).GetRayCastNotifyState);
             end;
         end;
@@ -4093,8 +4120,8 @@ begin
             Height := GetRayCastOffsetY + Point[1];
             if Length(Obj.GetRayCastNotifyState) > 0 then
             begin
-              gIntRegister0 := PtrInt(Obj);
-              gIntRegister1 := PtrInt(Self);
+              gIntRegister0 := GameObjectToScriptReg(Obj);
+              gIntRegister1 := GameObjectToScriptReg(Self);
               Obj.DirectExecuteState(Obj.GetRayCastNotifyState);
             end;
           end;
@@ -4109,8 +4136,8 @@ begin
             Height := GetRayCastOffsetY + Point[1];
             if Length(Obj.GetRayCastNotifyState) > 0 then
             begin
-              gIntRegister0 := PtrInt(Obj);
-              gIntRegister1 := PtrInt(Self);
+              gIntRegister0 := GameObjectToScriptReg(Obj);
+              gIntRegister1 := GameObjectToScriptReg(Self);
               Obj.DirectExecuteState(Obj.GetRayCastNotifyState);
             end;
           end;
