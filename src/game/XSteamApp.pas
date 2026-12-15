@@ -25,23 +25,65 @@ function SteamAppClearAchievements(Names: AnsiString; Separator, Quote: Char): I
 
 implementation
 
-uses XMisc, SysUtils, {$IFDEF LINUX}DynLibs, FileUtil, {$ENDIF}OSWUtils;
+uses XMisc, SysUtils, {$IFDEF LINUX}DynLibs, FileUtil, {$ENDIF}{$IFNDEF LINUX}{$IFDEF CPUX86_64}{$IFDEF FPC}XSteamStub64, {$ENDIF}{$ENDIF}{$ENDIF}OSWUtils;
 
 var
   SteamAppModule: HINST = 0; // @addr $8FA4E8
   {$IFNDEF LINUX}
   SavedControlWord: Word; // @addr $904950
+  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}
+  SteamAppOfflineFallback: Boolean = False;
+
+function OfflineStub_InitSteam: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function OfflineStub_TriggerAchievements(Count: Integer; Items: Pointer): Integer; stdcall;
+begin
+  if (Count = 0) and (Items = nil) then ;
+  Result := 0;
+end;
+
+function OfflineStub_ClearAchievements(Count: Integer; Items: Pointer): Integer; stdcall;
+begin
+  if (Count = 0) and (Items = nil) then ;
+  Result := 0;
+end;
+  {$ENDIF}
+  {$ENDIF}
   {$ENDIF}
 
 { @routine $6ECC98 GetAddress }
 function GetAddress(Module: HINST; Name: PChar): Pointer;
 begin
+  {$IFNDEF LINUX}
+  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}
+  if Module = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  {$ENDIF}
+  {$ENDIF}
+  {$ENDIF}
   Result := GetProcAddress(Module, Name);
 end;
 { @end $6ECC98 }
 
 { @routine $6ECCA0 SteamAppLoad }
 function SteamAppLoad(Name: PChar): Boolean;
+{$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+var
+  WinErr: DWORD;
+  TargetLib: AnsiString;
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
 begin
   try
     Result := False;
@@ -50,7 +92,41 @@ begin
     {$IFDEF LINUX}
     if FileExistsUTF8(AnsiString(Name)) then SteamAppModule := DynLibs.LoadLibrary(Name);
     {$ELSE}
+    {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    TargetLib := AnsiString(Name);
+    SteamAppModule := SafeLoadNativeLibrary(TargetLib, WinErr);
+    if (SteamAppModule = 0) and
+       (LowerCase(ExtractFileName(TargetLib)) <> DEFAULT_STEAM_APP64_DLL) then
+    begin
+      SteamAppModule := SafeLoadNativeLibrary(DEFAULT_STEAM_APP64_DLL, WinErr);
+      if SteamAppModule <> 0 then
+        TargetLib := DEFAULT_STEAM_APP64_DLL;
+    end;
+    if SteamAppModule = 0 then
+    begin
+      { Clean offline / DRM-free fallback when 32-bit steamapp.dll is skipped or absent }
+      STEAM_APP_DLL := TargetLib;
+      InitSteam := OfflineStub_InitSteam;
+      SteamTriggerAchievements := OfflineStub_TriggerAchievements;
+      SteamClearAchievements := OfflineStub_ClearAchievements;
+      SteamAppOfflineFallback := True;
+      Result := True;
+      Exit;
+    end;
+    STEAM_APP_DLL := TargetLib;
+    @InitSteam := GetAddress(SteamAppModule, 'InitSteam');
+    @SteamTriggerAchievements := GetAddress(SteamAppModule, 'SteamTriggerAchievements');
+    @SteamClearAchievements := GetAddress(SteamAppModule, 'SteamClearAchievements');
+    SteamAppOfflineFallback := False;
+    Result := True;
+    Exit;
+    {$ELSE}
     if FileExists(AnsiString(Name)) then SteamAppModule := Windows.LoadLibrary(Name);
+    {$ENDIF}
+    {$ELSE}
+    if FileExists(AnsiString(Name)) then SteamAppModule := Windows.LoadLibrary(Name);
+    {$ENDIF}
     {$ENDIF}
     if SteamAppModule = 0 then
     begin
@@ -78,6 +154,13 @@ begin
     SteamTriggerAchievements := nil;
     SteamClearAchievements := nil;
     SteamAppModule := 0;
+    {$IFNDEF LINUX}
+    {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    SteamAppOfflineFallback := False;
+    {$ENDIF}
+    {$ENDIF}
+    {$ENDIF}
   end;
 end;
 { @end $6ECE00 }
@@ -85,7 +168,19 @@ end;
 { @routine $6ECE58 IsSteamAppLoaded }
 function IsSteamAppLoaded: Boolean;
 begin
+  {$IFNDEF LINUX}
+  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}
+  Result := (SteamAppModule <> 0) or SteamAppOfflineFallback;
+  {$ELSE}
   Result := SteamAppModule <> 0;
+  {$ENDIF}
+  {$ELSE}
+  Result := SteamAppModule <> 0;
+  {$ENDIF}
+  {$ELSE}
+  Result := SteamAppModule <> 0;
+  {$ENDIF}
 end;
 { @end $6ECE58 }
 

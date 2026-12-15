@@ -15,6 +15,12 @@ type
   TXRecordManagerSynchAction = (rmsaNone, rmsaState, rmsaStackInt, rmsaStackFloat,
     rmsaStackString, rmsaRegisterInt, rmsaRegisterFloat, rmsaRegisterString); // @size $01
 
+  TXRecordManager = class;
+  TXRecordTickNotify = procedure(Sender: TXRecordManager; RecordedTime: Double;
+    PackageIndex: Integer) of object;
+  TXRecordBeforeActionNotify = procedure(Sender: TXRecordManager; Packet: TXPackage;
+    Action: TXRecordManagerAction; var AllowExecute: Boolean) of object;
+
   TXRecordManager = class(TXLanManager) // @size $14C
   public
     procedure DoLanClientConnect(Info: TXLanClientInfoBase); override; // @addr $735E74 @slot $00
@@ -44,6 +50,8 @@ type
     FPackedMinimum: Single; // @offset $140
     FPackedMaximum: Single; // @offset $144
     FScriptChecksum: AnsiString; // @offset $148
+    FOnTickRecorded: TXRecordTickNotify;
+    FOnBeforeActionExecute: TXRecordBeforeActionNotify;
     procedure DoLanClientDisconnect(Info: TXLanClientInfoBase); override; // @addr $735F44 @slot $04
     procedure DoLanError(Info: TXLanClientInfoBase); override; // @addr $7360EC @slot $08
     procedure DoLanTerminated(Tag: Integer); override; // @addr $7361B4 @slot $0C
@@ -116,6 +124,8 @@ type
     procedure DoLanFramePackage(Packet: TXPackageWriter); override; // @addr $735E68 @slot $4C
     function GetRecordPackage(Index: Integer): TXPackageWriter; // @addr $736774
     function ActionRecordBeginCustomPackage(Machine: TXStateMachine; const Index: Integer): Boolean; // @addr $733590
+    property OnTickRecorded: TXRecordTickNotify read FOnTickRecorded write FOnTickRecorded;
+    property OnBeforeActionExecute: TXRecordBeforeActionNotify read FOnBeforeActionExecute write FOnBeforeActionExecute;
   end;
 
 var
@@ -175,6 +185,8 @@ begin
   FPackedMinimum := cDefOptimizedMinFloat;
   FPackedMaximum := cDefOptimizedMaxFloat;
   FScriptChecksum := '';
+  FOnTickRecorded := nil;
+  FOnBeforeActionExecute := nil;
 end;
 { @end $731E9C }
 
@@ -373,6 +385,13 @@ begin
     if (FMode <> lmNone) and TXProject(FProject).SMLCodeChanged then PublicSrvSendChecksum;
   end;
   DoRequestToDestroy;
+  if Assigned(FOnTickRecorded) then
+  begin
+    if FGameMode = rgmReplay then
+      FOnTickRecorded(Self, FRecordedTime, FRecordPackagesCursor - 1)
+    else
+      FOnTickRecorded(Self, FRecordedTime, FRecordPackages.Count - 1);
+  end;
   FReplayPass := rmFrameBegin;
   {$IFDEF LINUX}
   PublicCallAction;
@@ -1217,6 +1236,7 @@ begin
     Action := rmsaStackString;
     FCustomWriter.WriteBuffer(Action, SizeOf(Action));
     FCustomWriter.WriteSmallInt(Index);
+    { 2-byte Word length prefix (matches rmsaRegisterString and existing .rec files) }
     FCustomWriter.WriteString(FCustomMachine.GetValueByInd(Index));
   end;
 end;
@@ -1734,12 +1754,23 @@ end;
 function TXRecordManager.ActionExecutePackage(Packet: TXPackage): Boolean;
 var
   Action: TXRecordManagerAction;
+  AllowExecute: Boolean;
 begin
   Result := True;
   Packet.SetPosition(0);
   try
     while Packet.ReadBuffer(Action, SizeOf(Action)) do
     begin
+      if Assigned(FOnBeforeActionExecute) then
+      begin
+        AllowExecute := True;
+        FOnBeforeActionExecute(Self, Packet, Action, AllowExecute);
+        if not AllowExecute then
+        begin
+          Result := True;
+          Exit;
+        end;
+      end;
       case Action of
         rmaGroupFormation: Result := ActionExecuteGroupFormation(Packet);
         rmaGroupPosition: Result := ActionExecuteGroupPosition(Packet);
@@ -1931,7 +1962,11 @@ begin
     else if Action = rmsaStackString then
     begin
       Index := Packet.ReadSmallInt;
-      Machine.FStack.SetValueByIndex(Index, Packet.ReadShortString);
+      { Fixed wire mismatch (S1): ActionRecordSynchStackString writes 2-byte
+        Word-prefixed strings via WriteString (same as rmsaRegisterString and
+        all existing .rec files), whereas vanilla previously called ReadShortString
+        (1-byte length), misaligning the stream by 1 byte on every stack string. }
+      Machine.FStack.SetValueByIndex(Index, Packet.ReadString);
     end
     else if Action = rmsaState then
     begin

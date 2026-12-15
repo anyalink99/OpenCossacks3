@@ -204,6 +204,8 @@ type
     function RefreshFileList(const path: AnsiString): Integer; overload; // @addr $70ADA0
     function RefreshFileList(const Mask: AnsiString; Files: TStringList): Integer; overload; // @addr $70ADAC @identity RefreshFileListToList
     procedure CleanSerialTypes; // @addr $70AEA0
+    function GetWireTypeSize32(ValueType: TDSTypeBase): Integer;
+    function MatchesSerializedTypeSize(ValueType: TDSTypeBase; SavedTypeSize: Integer): Boolean;
     function GetStreamSizeTypeBase(const typ: TDSTypeBase; const addr: Pointer; const nam: AnsiString; const sm: TXStateMachine; useproc: Boolean): Integer; // @addr $70B220
     procedure SaveStreamTypeBase(const fs: TStream; const typ: TDSTypeBase; const addr: Pointer; const nam: AnsiString; const sm: TXStateMachine; useproc: Boolean); // @addr $70B3B4
     procedure SeekStreamTypeBase(const fs: TStream; const typ: TDSTypeBase; const nam: AnsiString; const sm: TXStateMachine; useproc: Boolean); // @addr $70B52C
@@ -3246,6 +3248,48 @@ begin
 end;
 { @end $70B20C }
 
+function TXDMScript.GetWireTypeSize32(ValueType: TDSTypeBase): Integer;
+var
+  I, AlignBytes: Integer;
+  Field: TDSVariable;
+begin
+  if ValueType = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  case ValueType.TypeKind of
+    dstcString, dstcPointer:
+      Result := 4;
+    dstcArray:
+      Result := (TDSTypeArray(ValueType).UpperBound - TDSTypeArray(ValueType).LowerBound + 1) *
+        GetWireTypeSize32(TDSTypeArray(ValueType).ElementType);
+    dstcClass:
+      begin
+        Result := 0;
+        for I := 0 to TDSTypeCompileBase(ValueType).GetVariablesCount - 1 do
+        begin
+          Field := TDSTypeCompileBase(ValueType).GetVariableByIndex(I);
+          if Field.Indirection > 0 then
+            Result := Result + 4
+          else
+            Result := Result + GetWireTypeSize32(Field.ValueType);
+        end;
+        AlignBytes := DSTypePackedSizeToBytes(TDSTypeClass(ValueType).Alignment);
+        if AlignBytes > 0 then
+          Result := (Result + AlignBytes - 1) and (0 - AlignBytes);
+      end;
+  else
+    Result := ValueType.GetSize;
+  end;
+end;
+
+function TXDMScript.MatchesSerializedTypeSize(ValueType: TDSTypeBase; SavedTypeSize: Integer): Boolean;
+begin
+  Result := (ValueType <> nil) and
+    ((GetWireTypeSize32(ValueType) = SavedTypeSize) or (ValueType.GetSize = SavedTypeSize));
+end;
+
 { @routine $70B220 TXDMScript_GetStreamSizeTypeBase }
 function TXDMScript.GetStreamSizeTypeBase(const typ: TDSTypeBase; const addr: Pointer; const nam: AnsiString; const sm: TXStateMachine; useproc: Boolean): Integer;
 var
@@ -3258,11 +3302,13 @@ var
 begin
   Total := 0;
   case typ.TypeKind of
-    dstcPointer, dstcInteger, dstcFloat, dstcBoolean: Total := typ.GetSize;
-    dstcString: Total := typ.GetSize + Length(PAnsiString(addr)^);
+    dstcPointer: Total := 4;
+    dstcInteger, dstcFloat, dstcBoolean: Total := typ.GetSize;
+    dstcString: Total := SizeOf(Integer) + Length(PAnsiString(addr)^);
     dstcArray:
       case GetItemTypeOfArray(TDSTypeArray(typ)).TypeKind of
-        dstcPointer, dstcInteger, dstcFloat, dstcBoolean: Total := typ.GetSize;
+        dstcPointer: Total := GetWireTypeSize32(typ);
+        dstcInteger, dstcFloat, dstcBoolean: Total := typ.GetSize;
         dstcString, dstcClass:
           for I := 0 to TDSTypeArray(typ).UpperBound - TDSTypeArray(typ).LowerBound do
             Total := Total + GetStreamSizeTypeBase(TDSTypeArray(typ).ElementType, Pointer(PtrUInt(TDSTypeArray(typ).ElementType.GetSize) * PtrUInt(I) + PtrUInt(addr)), nam, sm, True);
@@ -3301,11 +3347,13 @@ var
   Info: TXSerialProcInfo;
 begin
   case typ.TypeKind of
-    dstcPointer, dstcInteger, dstcFloat, dstcBoolean: fs.Write(addr^, typ.GetSize);
+    dstcPointer: FillStreamZeroBytes(fs, 4);
+    dstcInteger, dstcFloat, dstcBoolean: fs.Write(addr^, typ.GetSize);
     dstcString: SaveStrStream(fs, PAnsiString(addr)^);
     dstcArray:
       case GetItemTypeOfArray(TDSTypeArray(typ)).TypeKind of
-        dstcPointer, dstcInteger, dstcFloat, dstcBoolean: fs.Write(addr^, typ.GetSize);
+        dstcPointer: FillStreamZeroBytes(fs, GetWireTypeSize32(typ));
+        dstcInteger, dstcFloat, dstcBoolean: fs.Write(addr^, typ.GetSize);
         dstcString, dstcClass:
           for I := 0 to TDSTypeArray(typ).UpperBound - TDSTypeArray(typ).LowerBound do
             SaveStreamTypeBase(fs, TDSTypeArray(typ).ElementType, Pointer(PtrUInt(TDSTypeArray(typ).ElementType.GetSize) * PtrUInt(I) + PtrUInt(addr)), nam, sm, True);
@@ -3349,7 +3397,8 @@ begin
   if (CurrentType = nil) or (Data = nil) then
   begin
     case StoredType.TypeKind of
-      dstcPointer, dstcInteger, dstcFloat, dstcBoolean: Stream.Seek(Int64(StoredType.GetSize), soCurrent);
+      dstcPointer: Stream.Seek(Int64(4), soCurrent);
+      dstcInteger, dstcFloat, dstcBoolean: Stream.Seek(Int64(StoredType.GetSize), soCurrent);
       dstcString: SeekStrStream(Stream);
       dstcClass:
         begin
@@ -3366,7 +3415,8 @@ begin
         begin
           ItemType := GetItemTypeOfArray(TDSTypeArray(StoredType));
           case ItemType.TypeKind of
-            dstcPointer, dstcInteger, dstcFloat, dstcBoolean: Stream.Seek(Int64(StoredType.GetSize), soCurrent);
+            dstcPointer: Stream.Seek(Int64(GetWireTypeSize32(StoredType)), soCurrent);
+            dstcInteger, dstcFloat, dstcBoolean: Stream.Seek(Int64(StoredType.GetSize), soCurrent);
             dstcString, dstcClass:
               for I := 0 to TDSTypeArray(StoredType).UpperBound - TDSTypeArray(StoredType).LowerBound do
                 LoadStreamTypeBase(Stream, TDSTypeArray(StoredType).ElementType, nil, nil, Name, Machine, True, False);
@@ -3377,7 +3427,7 @@ begin
   else if (StoredType = nil) or IsSameTypes(StoredType, CurrentType, SameType) then
   begin
     case CurrentType.TypeKind of
-      dstcPointer: Stream.Seek(Int64(CurrentType.GetSize), soCurrent);
+      dstcPointer: Stream.Seek(Int64(4), soCurrent);
       dstcInteger, dstcFloat, dstcBoolean: Stream.Read(Data^, CurrentType.GetSize);
       dstcString: PAnsiString(Data)^ := LoadStrStream(Stream);
       dstcClass:
@@ -3397,7 +3447,7 @@ begin
         begin
           ItemType := GetItemTypeOfArray(TDSTypeArray(CurrentType));
           case ItemType.TypeKind of
-            dstcPointer: Stream.Seek(Int64(CurrentType.GetSize), soCurrent);
+            dstcPointer: Stream.Seek(Int64(GetWireTypeSize32(CurrentType)), soCurrent);
             dstcInteger, dstcFloat, dstcBoolean: Stream.Read(Data^, CurrentType.GetSize);
             dstcString, dstcClass:
               for I := 0 to TDSTypeArray(CurrentType).UpperBound - TDSTypeArray(CurrentType).LowerBound do
@@ -3460,12 +3510,12 @@ var
   Info: TXSerialProcInfo;
 begin
   case typ.TypeKind of
-    dstcPointer: fs.Seek(Int64(typ.GetSize), soCurrent);
+    dstcPointer: fs.Seek(Int64(4), soCurrent);
     dstcInteger, dstcFloat, dstcBoolean: fs.Read(addr^, typ.GetSize);
     dstcString: PAnsiString(addr)^ := LoadStrStream(fs);
     dstcArray:
       case GetItemTypeOfArray(TDSTypeArray(typ)).TypeKind of
-        dstcPointer: fs.Seek(Int64(typ.GetSize), soCurrent);
+        dstcPointer: fs.Seek(Int64(GetWireTypeSize32(typ)), soCurrent);
         dstcInteger, dstcFloat, dstcBoolean: fs.Read(addr^, typ.GetSize);
         dstcString, dstcClass:
           for I := 0 to TDSTypeArray(typ).UpperBound - TDSTypeArray(typ).LowerBound do
@@ -3835,7 +3885,7 @@ begin
         StoredType := FTypeBaseByTypeName.GetTypeByName(TypeName)
       else
         StoredType := nil;
-      if (StoredType = nil) or (StoredType.GetSize <> TypeSize) then
+      if not MatchesSerializedTypeSize(StoredType, TypeSize) then
       begin
         Stream.Seek(DataSize, soCurrent);
         {$IFNDEF UTILITY}eLog('LoadSerializedFromBinStream() - serialized type not found: ' + Name + '=' + TypeName){$ENDIF};
@@ -3888,7 +3938,7 @@ begin
       begin
         Index := DataTypeToSerialTypes(Symbol.ValueType);
         if (Index = -1) and IsBuiltinOrignType(Symbol.ValueType) then Index := -2;
-        TypeSize := Symbol.ValueType.GetSize;
+        TypeSize := GetWireTypeSize32(Symbol.ValueType);
         DataSize := GetStreamSizeTypeBase(Symbol.ValueType, Symbol.Address, Symbol.Name, nil, True);
         SaveStrStream(Stream, Symbol.Name);
         SaveStrStream(Stream, Symbol.ValueType.Name);

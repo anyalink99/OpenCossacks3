@@ -93,13 +93,174 @@ procedure ApplicationFileIODisable(Files, Mods: Boolean); // @unbound
 
 implementation
 
-uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug;
+uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug{$IFDEF FPC}{$IFNDEF LINUX}, Windows, SyncObjs, XAssetCache{$ENDIF}{$ENDIF};
 
 var
   ActiveFileIO: TOSWApplicationFileIO = nil; // @addr $8F4D48
   SavedFileIO: TOSWApplicationFileIO = nil;
   SavedFileStreamCreate: TAFIOFileStreamCreate = nil;
   SavedFileStreamExists: TAFIOFileStreamExists = nil;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  cVfsAssetCacheIniName = 'cossacks.ini';
+  cVfsZipCachePrefix    = 'zip:';
+
+var
+  GAssetCacheInitState: LongInt = 0; { 0 = uninit, 1 = initialized, -1 = finalized }
+  GAssetCacheInitLock: SyncObjs.TCriticalSection = nil;
+
+function IsReadOnlyFileMode(Mode: Word): Boolean;
+begin
+  Result := ((Mode and 3) = fmOpenRead) and ((Mode and fmOpenWrite) = 0) and (Mode <> fmCreate);
+end;
+
+function IsVfsCacheBypassed: Boolean;
+begin
+  Result := (SavedFileIO <> nil) or Assigned(SavedFileStreamCreate);
+end;
+
+function ResolveAssetCacheIniPath: AnsiString;
+var
+  ExeIni: AnsiString;
+begin
+  if FileExists(cVfsAssetCacheIniName) then
+  begin
+    Result := cVfsAssetCacheIniName;
+    Exit;
+  end;
+  ExeIni := ExtractFilePath(ParamStr(0)) + cVfsAssetCacheIniName;
+  if FileExists(ExeIni) then
+    Result := ExeIni
+  else
+    Result := '';
+end;
+
+function GetVfsAssetCache: TAssetMemoryCache;
+var
+  State: LongInt;
+  IniPath: AnsiString;
+begin
+  State := GAssetCacheInitState;
+  if State = 1 then
+  begin
+    Result := GlobalAssetCache;
+    Exit;
+  end;
+  if State < 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  if GAssetCacheInitLock <> nil then
+    GAssetCacheInitLock.Enter;
+  try
+    if GAssetCacheInitState = 0 then
+    begin
+      IniPath := ResolveAssetCacheIniPath;
+      Result := InitGlobalAssetCache(IniPath);
+      InterlockedExchange(GAssetCacheInitState, 1);
+    end
+    else if GAssetCacheInitState = 1 then
+      Result := GlobalAssetCache
+    else
+      Result := nil;
+  finally
+    if GAssetCacheInitLock <> nil then
+      GAssetCacheInitLock.Leave;
+  end;
+end;
+
+procedure InvalidateVfsAssetCache(const FileName: AnsiString);
+var
+  Cache: TAssetMemoryCache;
+  NormKey: AnsiString;
+begin
+  if (GAssetCacheInitState <> 1) or (FileName = '') then
+    Exit;
+  Cache := GlobalAssetCache;
+  if Cache <> nil then
+  begin
+    Cache.Invalidate(FileName);
+    NormKey := NormalizeAssetCacheKey(FileName);
+    if NormKey <> '' then
+      Cache.Invalidate(cVfsZipCachePrefix + NormKey);
+  end;
+end;
+
+procedure ClearVfsAssetCache;
+var
+  Cache: TAssetMemoryCache;
+begin
+  if GAssetCacheInitState <> 1 then
+    Exit;
+  Cache := GlobalAssetCache;
+  if Cache <> nil then
+    Cache.Clear(False);
+end;
+
+function TryOpenFromVfsAssetCache(const CacheKey: AnsiString): TStream;
+var
+  Cache: TAssetMemoryCache;
+begin
+  Result := nil;
+  if (CacheKey = '') or IsVfsCacheBypassed then
+    Exit;
+  Cache := GetVfsAssetCache;
+  if (Cache = nil) or (not Cache.Enabled) then
+    Exit;
+  if (not Cache.CachePakReads) and (not Cache.CacheLooseFiles) then
+    Exit;
+  Result := Cache.OpenReadView(CacheKey);
+end;
+
+function TryStoreInVfsAssetCache(const CacheKey: AnsiString; Source: TStream;
+  FromPak: Boolean): TStream;
+var
+  Cache: TAssetMemoryCache;
+  CachedView: TCustomMemoryStream;
+begin
+  Result := Source;
+  if (Source = nil) or (CacheKey = '') or IsVfsCacheBypassed then
+    Exit;
+  Cache := GetVfsAssetCache;
+  if (Cache = nil) or (not Cache.Enabled) then
+    Exit;
+  if FromPak then
+  begin
+    if not Cache.CachePakReads then
+      Exit;
+  end
+  else
+  begin
+    if not Cache.CacheLooseFiles then
+      Exit;
+  end;
+  try
+    if Cache.PutStream(CacheKey, Source) then
+    begin
+      CachedView := Cache.OpenReadView(CacheKey);
+      if CachedView <> nil then
+      begin
+        Source.Free;
+        Result := CachedView;
+        Exit;
+      end;
+    end;
+    if Source.Position <> 0 then
+      Source.Position := 0;
+  except
+    try
+      if Source.Position <> 0 then
+        Source.Position := 0;
+    except
+    end;
+    Result := Source;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $4C3128 OSWExtractFileName }
 function OSWExtractFileName(const FileName: AnsiString): AnsiString;
@@ -121,12 +282,19 @@ end;
 
 function OSWDeleteFile(const FileName: AnsiString): Boolean;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  InvalidateVfsAssetCache(FileName);
+  {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}DeleteFileUTF8{$ELSE}SysUtils.DeleteFile{$ENDIF}(FileName);
 end;
 
 { @routine $4C3180 OSWRenameFile }
 function OSWRenameFile(const OldName, NewName: AnsiString): Boolean;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  InvalidateVfsAssetCache(OldName);
+  InvalidateVfsAssetCache(NewName);
+  {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}RenameFileUTF8{$ELSE}RenameFile{$ENDIF}(OldName, NewName);
 end;
 { @end $4C3180 }
@@ -204,15 +372,38 @@ end;
 
 { @routine $4C32FC CreateFileStream }
 function CreateFileStream(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream;
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  IsReadOnly: Boolean;
+  FromPak: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   Result := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  IsReadOnly := IsReadOnlyFileMode(Mode);
+  FromPak := False;
+  if not IsReadOnly then
+    InvalidateVfsAssetCache(FileName)
+  else
+  begin
+    Result := TryOpenFromVfsAssetCache(FileName);
+    if Result <> nil then
+      Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   try
     if Assigned(vAFIOFileStreamCreate) then
       Result := vAFIOFileStreamCreate(FileName, Mode, InMemory);
     if Result = nil then
     begin
       if ActiveFileIO <> nil then
+      begin
         Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if Result <> nil then
+          FromPak := True;
+        {$ENDIF}{$ENDIF}
+      end;
       if Result = nil then
       begin
         if ((Mode and fmOpenWrite) <> 0){$IFDEF LINUX} or (Mode = fmCreate){$ENDIF} then
@@ -223,6 +414,10 @@ begin
           Result := TFileStream.Create(OSWDirSeparators(FileName), Mode);
       end;
     end;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsReadOnly and (Result <> nil) then
+      Result := TryStoreInVfsAssetCache(FileName, Result, FromPak);
+    {$ENDIF}{$ENDIF}
   except
     Result.Free;
     Result := nil;
@@ -233,15 +428,45 @@ end;
 
 { @routine $4C3460 CreateFileZipStream }
 function CreateFileZipStream(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream;
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  IsReadOnly: Boolean;
+  FromPak: Boolean;
+  NormKey, ZipKey: AnsiString;
+{$ENDIF}{$ENDIF}
 begin
   Result := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  IsReadOnly := IsReadOnlyFileMode(Mode);
+  FromPak := False;
+  ZipKey := '';
+  if not IsReadOnly then
+    InvalidateVfsAssetCache(FileName)
+  else
+  begin
+    NormKey := NormalizeAssetCacheKey(FileName);
+    if NormKey <> '' then
+    begin
+      ZipKey := cVfsZipCachePrefix + NormKey;
+      Result := TryOpenFromVfsAssetCache(ZipKey);
+      if Result <> nil then
+        Exit;
+    end;
+  end;
+  {$ENDIF}{$ENDIF}
   try
     if Assigned(vAFIOFileStreamCreate) then
       Result := vAFIOFileStreamCreate(FileName, Mode, InMemory);
     if Result = nil then
     begin
       if ActiveFileIO <> nil then
+      begin
         Result := ActiveFileIO.GetFileStream(FileName, Mode, InMemory);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if Result <> nil then
+          FromPak := True;
+        {$ENDIF}{$ENDIF}
+      end;
       if Result = nil then
       begin
         if ((Mode and fmOpenWrite) <> 0){$IFDEF LINUX} or (Mode = fmCreate){$ENDIF} then
@@ -257,6 +482,11 @@ begin
     end;
     if ((Mode and fmOpenWrite) = 0){$IFDEF LINUX} and (Mode <> fmCreate){$ENDIF} and TZipFile.IsZipStream(Result) then
       Result := TOSWZipReader.Create(Result, True);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsReadOnly and (Result <> nil) and (ZipKey <> '') and
+       ((not (Result is TOSWZipReader)) or (TOSWZipReader(Result).FData <> nil)) then
+      Result := TryStoreInVfsAssetCache(ZipKey, Result, FromPak);
+    {$ENDIF}{$ENDIF}
   except
     Result.Free;
     Result := nil;
@@ -266,15 +496,38 @@ end;
 { @end $4C3460 }
 
 function CreateFileMemoryStream(const FileName: AnsiString; Mode: Word): TStream;
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  IsReadOnly: Boolean;
+  FromPak: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   Result := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  IsReadOnly := IsReadOnlyFileMode(Mode);
+  FromPak := False;
+  if not IsReadOnly then
+    InvalidateVfsAssetCache(FileName)
+  else
+  begin
+    Result := TryOpenFromVfsAssetCache(FileName);
+    if Result <> nil then
+      Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   try
     if Assigned(vAFIOFileStreamCreate) then
       Result := vAFIOFileStreamCreate(FileName, Mode, True);
     if Result = nil then
     begin
       if ActiveFileIO <> nil then
+      begin
         Result := ActiveFileIO.GetFileStream(FileName, Mode, True);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if Result <> nil then
+          FromPak := True;
+        {$ENDIF}{$ENDIF}
+      end;
       if Result = nil then
       begin
         if ((Mode and fmOpenWrite) <> 0) or (Mode = fmCreate) then
@@ -282,6 +535,10 @@ begin
         Result := TOSWMemoryStream.Create(OSWDirSeparators(FileName), Mode);
       end;
     end;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsReadOnly and (Result <> nil) then
+      Result := TryStoreInVfsAssetCache(FileName, Result, FromPak);
+    {$ENDIF}{$ENDIF}
   except
     Result.Free;
     Result := nil;
@@ -358,6 +615,9 @@ end;
 { @routine $4C390C TOSWApplicationFileIO_Destroy }
 destructor TOSWApplicationFileIO.Destroy;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ClearVfsAssetCache;
+  {$ENDIF}{$ENDIF}
   if ActiveFileIO = Self then ActiveFileIO := nil;
   FPaks.Free;
   FMods.Free;
@@ -373,6 +633,9 @@ begin
   LoadPackegesFromRoot(FPackagePath, False);
   FDlc.Reload;
   FMods.Reload;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ClearVfsAssetCache;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $4C3960 }
 
@@ -523,6 +786,9 @@ begin
     SaveToStream(Stream);
   finally
     Stream.Free;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    InvalidateVfsAssetCache(FileName);
+    {$ENDIF}{$ENDIF}
   end;
 end;
 { @end $4C3E5C }
@@ -598,6 +864,13 @@ end;
 // @unit-initialization $4C4018
 initialization
   DecimalSeparator := ',';
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  GAssetCacheInitLock := SyncObjs.TCriticalSection.Create;
+  {$ENDIF}{$ENDIF}
 // @unit-finalization $4C3FC0
 finalization
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  InterlockedExchange(GAssetCacheInitState, -1);
+  FreeAndNil(GAssetCacheInitLock);
+  {$ENDIF}{$ENDIF}
 end.

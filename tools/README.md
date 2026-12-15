@@ -17,6 +17,9 @@ These are the primary everyday scripts for developing, compiling, verifying, and
 | [`test_engine_suite.py`](test_engine_suite.py) | Zero-dependency Act 2 test & regression runner covering Win64 inline-`asm`/`.RES` hygiene (`--static`), Win32 standalone PE checks (`--win32`), Win64 unit/engine milestones (`--win64`), and dual-compiler `src/engine_ext/*.pas` checks (`--ext`). | `python tools/test_engine_suite.py --all` |
 | [`fetch_win64_runtime_dlls.py`](fetch_win64_runtime_dlls.py) | Pure-Python stager and PE32+ verifier for open-source AMD64 audio runtime DLLs (`OpenAL32.dll`, `ogg.dll`, `vorbis.dll`, `vorbisfile.dll`), including SHA-256 validation, export/import checks, and 32-bit DLL conflict detection. | `python tools/fetch_win64_runtime_dlls.py --out-dir .local/runtime_win64` |
 | [`inspect_mods.py`](inspect_mods.py) | Strictly read-only mod & cross-mod VFS/`OSWPak` conflict matrix CLI supporting modern `mod.ini`, legacy Steam Workshop manifests, and JSON reports. | `python tools/inspect_mods.py --check-conflicts` |
+| [`run_win64_sandbox.py`](run_win64_sandbox.py) | Safe zero-copy NTFS-junction sandbox launcher & smoke tester for running `cossacks64.exe` against owned retail assets without touching Steam or `Documents`. | `python tools/run_win64_sandbox.py --smoke 4` |
+| [`bench_engine.py`](bench_engine.py) | Automated dual-toolchain (`-O3` Win64 vs `-$O+` Win32) performance benchmark suite covering all 22 `src/engine_ext/` modules. | `python tools/bench_engine.py --win64 --quick` |
+| [`configure_engine.py`](configure_engine.py) | Lossless `cossacks.ini` preset configurator CLI (`potato`, `balanced`, `ultra`, `esports`, `replay`, `c3ai`) with `--diff` and `--set`. | `python tools/configure_engine.py --preset balanced` |
 
 ---
 

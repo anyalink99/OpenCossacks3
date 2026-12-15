@@ -22,10 +22,33 @@ program engine;
 uses
   {$IFDEF LINUX}cthreads, Interfaces,{$ELSE}{$IFDEF FPC}Interfaces, {$ENDIF}{$IFNDEF CPUX86_64}FastMM4, FastMove, Fastcode, dsDep, {$ENDIF}Windows,{$ENDIF}
   debug, Forms, OSWGPUExport, OSWApplicationFileIO, SysUtils,
+  {$IFDEF FPC}XLCLFormCompat, {$IFNDEF LINUX}XCrashGuard, XDisplayModern, {$ENDIF}{$ENDIF}
   {$IFNDEF LINUX}ShellAPI, {$IFNDEF CPUX86_64}XRegDep, {$ENDIF}{$ENDIF}OSWProduct, XProject, WinMain;
 
 var
   FileIO: TOSWApplicationFileIO; // @unbound
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  CrashCfg: TCrashGuardConfig;
+{$ENDIF}
+{$ENDIF}
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+function HasCliSwitch(const SwitchName: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if SameText(ParamStr(I), SwitchName) then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $8F0AD4 SetTitle }
 procedure SetTitle(App: TApplication; Title: AnsiString); // @addr $8F0AD4
@@ -42,6 +65,16 @@ exports
 
 { @routine $8F1A08 start }
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if not HasCliSwitch('-nodpi') then
+    EnableModernDpiAwareness;
+  CrashCfg := DefaultCrashGuardConfig;
+  CrashCfg.LogDirectory := 'logs';
+  CrashCfg.WriteMiniDump := True;
+  InstallCrashGuard(CrashCfg);
+  {$ENDIF}
+  {$ENDIF}
   {$IFNDEF LINUX}
   {$IFNDEF CPUX86_64}
   ApplyProcessDEP;
@@ -68,6 +101,9 @@ begin
     FileIO := TOSWApplicationFileIO.Create(nil);
     FileIO.LoadPackegesFromRoot(ExtractFilePath(Application.ExeName), False);
     Application.Initialize;
+    {$IFDEF FPC}
+    InstallLCLFormCompat;
+    {$ENDIF}
     gAppExeName := Application.ExeName;
     SetTitle(Application, 'Cossacks III');
     Application.CreateForm(TMainForm, MainForm);

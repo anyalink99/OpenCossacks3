@@ -159,6 +159,7 @@ type
     BooleanValue: Boolean; // @offset $24
     FloatValue: Single; // @offset $28
     SavedValue: Variant; // @offset $30
+    PtrValue: PtrInt;
     function GetAsAddress: TDSAddress; // @addr $520808
     function GetAsImmidiate: TDSAddress; // @addr $520830
     function GetAsImmFloat: Integer; // @addr $52085C
@@ -166,6 +167,7 @@ type
     procedure SetAsInteger(const Value: Integer); // @unbound
     procedure SetAsBoolean(const Value: Boolean); // @unbound
     procedure SetAsString(const Value: AnsiString); // @unbound
+    procedure SetAsPointer(const Value: PtrInt);
     procedure SetAsValue(const Value: Variant); // @addr $520864
     constructor Create(const AName: AnsiString; AFlags: TDSOptions;
       AParent: TDSBaseObject); override; // @addr $5205B0 @slot $10
@@ -371,7 +373,12 @@ begin
 {$IFDEF LINUX}
   Result := PROT_EXEC or PROT_READ or PROT_WRITE;
 {$ELSE}
+{$IFDEF CPUX86_64}
+  // Win64 code buffers live on dedicated VirtualAlloc pages (RW -> RX, W^X).
+  Result := PAGE_EXECUTE_READ;
+{$ELSE}
   Result := PAGE_EXECUTE_READWRITE;
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $51F140 }
@@ -388,16 +395,17 @@ begin
       SysUtils.Sleep(0);
     end;
 {$ELSE}
-    if FlushInstructionCache(GetCurrentProcess, Buffer, Size) then
+    if VirtualProtect(Buffer, Size, Protection, Result) then
     begin
-      if not VirtualProtect(Buffer, Size, Protection, Result) then
-      begin
+      if not FlushInstructionCache(GetCurrentProcess, Buffer, Size) then
         Inc(gVirtualProtectFails);
-        SysUtils.Sleep(0);
-      end;
     end
     else
+    begin
+      Result := 0;
       Inc(gVirtualProtectFails);
+      SysUtils.Sleep(0);
+    end;
 {$ENDIF}
 end;
 { @end $51F148 }
@@ -408,8 +416,14 @@ begin
 {$IFDEF LINUX}
   LibcFree(Buffer);
 {$ELSE}
-  FlushInstructionCache(GetCurrentProcess, Buffer, Size);
+{$IFDEF CPUX86_64}
+  if Buffer <> nil then
+    VirtualFree(Buffer, 0, MEM_RELEASE);
+{$ELSE}
+  if Buffer <> nil then
+    FlushInstructionCache(GetCurrentProcess, Buffer, Size);
   FreeMem(Buffer);
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $51F1A0 }
@@ -432,6 +446,12 @@ procedure ReallocCode(var Buffer: Pointer; NewSize, OldSize: Cardinal);
 {$IFDEF LINUX}
 var
   NewBuffer: Pointer;
+{$ELSE}
+{$IFDEF CPUX86_64}
+var
+  NewBuffer: Pointer;
+  CopySize: Cardinal;
+{$ENDIF}
 {$ENDIF}
 begin
 {$IFDEF LINUX}
@@ -454,8 +474,32 @@ begin
   end;
   Buffer := NewBuffer;
 {$ELSE}
-  FlushInstructionCache(GetCurrentProcess, Buffer, OldSize);
+{$IFDEF CPUX86_64}
+  if NewSize = 0 then
+  begin
+    FreeCode(Buffer, OldSize);
+    Buffer := nil;
+    Exit;
+  end;
+  NewBuffer := VirtualAlloc(nil, NewSize, MEM_COMMIT or MEM_RESERVE, PAGE_READWRITE);
+  if NewBuffer = nil then
+    OutOfMemoryError;
+  if Buffer <> nil then
+  begin
+    if OldSize < NewSize then
+      CopySize := OldSize
+    else
+      CopySize := NewSize;
+    if CopySize > 0 then
+      Move(Buffer^, NewBuffer^, CopySize);
+    VirtualFree(Buffer, 0, MEM_RELEASE);
+  end;
+  Buffer := NewBuffer;
+{$ELSE}
+  if Buffer <> nil then
+    FlushInstructionCache(GetCurrentProcess, Buffer, OldSize);
   ReallocMem(Buffer, NewSize);
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $51F1C0 }
@@ -916,6 +960,8 @@ var
   Previous: Cardinal;
   Applied: Boolean;
 begin
+  Previous := 0;
+  Applied := False;
   if CodeBuffer <> nil then
     FreeCode(CodeBuffer, CodeSize);
   if (Buffer <> nil) and (Size > 0) then
@@ -1746,6 +1792,7 @@ constructor TDSConstant.Create(const AName: AnsiString; AFlags: TDSOptions;
 begin
   inherited Create(AName, AFlags, AParent);
   TextValue := '';
+  PtrValue := 0;
 end;
 { @end $5205B0 }
 
@@ -1758,22 +1805,34 @@ begin
   IntegerValue := 0;
   FloatValue := 0;
   BooleanValue := False;
+  PtrValue := 0;
   TextValue := Value;
   SavedValue := Value;
-  if ValueType.TypeKind = dstcInteger then
+  if ValueType <> nil then
   begin
-    IntegerValue := Value;
-    FloatValue := IntegerValue;
-    BooleanValue := IntegerValue <> 0;
-  end
-  else if ValueType.TypeKind = dstcFloat then
-  begin
-    FloatValue := Value;
-    IntegerValue := Round(FloatValue);
-    BooleanValue := IntegerValue <> 0;
-  end
-  else if ValueType.TypeKind = dstcBoolean then
-    BooleanValue := Value = True;
+    if ValueType.TypeKind = dstcInteger then
+    begin
+      IntegerValue := Value;
+      PtrValue := IntegerValue;
+      FloatValue := IntegerValue;
+      BooleanValue := IntegerValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcPointer then
+    begin
+      PtrValue := Value;
+      IntegerValue := Integer(PtrValue);
+      FloatValue := IntegerValue;
+      BooleanValue := PtrValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcFloat then
+    begin
+      FloatValue := Value;
+      IntegerValue := Round(FloatValue);
+      BooleanValue := IntegerValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcBoolean then
+      BooleanValue := Value = True;
+  end;
 end;
 { @end $5205FC }
 
@@ -1806,6 +1865,8 @@ function TDSConstant.GetAsAddress: TDSAddress;
 begin
   if ValueType.TypeKind = dstcInteger then
     Result := TDSAddress(@IntegerValue)
+  else if ValueType.TypeKind = dstcPointer then
+    Result := TDSAddress(@PtrValue)
   else if ValueType.TypeKind = dstcFloat then
     Result := TDSAddress(@FloatValue)
   else if ValueType.TypeKind = dstcBoolean then
@@ -1820,6 +1881,8 @@ function TDSConstant.GetAsImmidiate: TDSAddress;
 begin
   if ValueType.TypeKind = dstcInteger then
     Result := IntegerValue
+  else if ValueType.TypeKind = dstcPointer then
+    Result := PtrValue
   else if ValueType.TypeKind = dstcFloat then
     Result := PInteger(@FloatValue)^
   else if ValueType.TypeKind = dstcBoolean then
@@ -1876,28 +1939,48 @@ begin
 end;
 { @endscaffold TDSConstant_SetAsString }
 
+procedure TDSConstant.SetAsPointer(const Value: PtrInt);
+var
+  Converted: Variant;
+begin
+  Converted := Value;
+  SetAsValue(Converted);
+end;
+
 { @routine $520864 TDSConstant_SetAsValue }
 procedure TDSConstant.SetAsValue(const Value: Variant);
 begin
   IntegerValue := 0;
   FloatValue := 0;
   BooleanValue := False;
+  PtrValue := 0;
   TextValue := Value;
   SavedValue := Value;
-  if ValueType.TypeKind = dstcInteger then
+  if ValueType <> nil then
   begin
-    IntegerValue := Value;
-    FloatValue := IntegerValue;
-    BooleanValue := IntegerValue <> 0;
-  end
-  else if ValueType.TypeKind = dstcFloat then
-  begin
-    FloatValue := Value;
-    IntegerValue := Round(FloatValue);
-    BooleanValue := IntegerValue <> 0;
-  end
-  else if ValueType.TypeKind = dstcBoolean then
-    BooleanValue := Value = True;
+    if ValueType.TypeKind = dstcInteger then
+    begin
+      IntegerValue := Value;
+      PtrValue := IntegerValue;
+      FloatValue := IntegerValue;
+      BooleanValue := IntegerValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcPointer then
+    begin
+      PtrValue := Value;
+      IntegerValue := Integer(PtrValue);
+      FloatValue := IntegerValue;
+      BooleanValue := PtrValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcFloat then
+    begin
+      FloatValue := Value;
+      IntegerValue := Round(FloatValue);
+      BooleanValue := IntegerValue <> 0;
+    end
+    else if ValueType.TypeKind = dstcBoolean then
+      BooleanValue := Value = True;
+  end;
 end;
 { @end $520864 }
 
@@ -2158,7 +2241,8 @@ initialization
 {$ENDIF}
   if SystemPageSize <= 0 then
     SystemPageSize := 4096;
-  PointerType := TDSTypeBase.CreateInitialize('pointer', [dsoGlobal], nil, 4, False, dstcPointer, nil);
+  PointerType := TDSTypeBase.CreateInitialize('pointer', [dsoGlobal], nil,
+    {$IFDEF CPUX86_64}SizeOf(Pointer){$ELSE}4{$ENDIF}, False, dstcPointer, nil);
   BooleanType := TDSTypeBase.CreateInitialize('boolean', [dsoGlobal], nil, 1, False, dstcBoolean, nil);
   CharType := TDSTypeBase.CreateInitialize('char', [dsoGlobal], nil, 1, True, dstcInteger, nil);
   ByteType := TDSTypeBase.CreateInitialize('byte', [dsoGlobal], nil, 1, False, dstcInteger, nil);

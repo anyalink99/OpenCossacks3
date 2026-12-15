@@ -2,7 +2,7 @@ unit XLan;
 
 interface
 
-uses Classes, OSWSerializer, {$IFDEF LINUX}lNet, Sockets{$ELSE}ScktComp, WinSock{$ENDIF},
+uses Classes, SyncObjs, OSWSerializer, {$IFDEF LINUX}lNet, Sockets{$ELSE}ScktComp, WinSock{$ENDIF},
   XRecordPackage, XLanPublicServer, OSWPersistentClasses,
   {$IFNDEF LINUX}IdSocketHandle, IdUDPBase, IdUDPClient, IdUDPServer, {$ENDIF}XLanCommands;
 
@@ -196,9 +196,12 @@ type
     function GetPublicSrvMode: Boolean; // @addr $5B72C0
     procedure SetMyNick(const anick: AnsiString); // @addr $5B72C8
     procedure SetNoDelayOption(opt: Boolean); // @addr $5BA098
-    function SetSockOptNoDelay(Option: Boolean): Integer; {$IFDEF LINUX}overload;{$ENDIF} // @addr $5BA0AC
+    function SetSockOptNoDelay(Option: Boolean): Integer; overload; // @addr $5BA0AC
 {$IFDEF LINUX}
     function SetSockOptNoDelay(Option: Boolean; Socket: TLSocket): Integer; overload;
+{$ELSE}
+    function SetSockOptNoDelay(Option: Boolean; Socket: TCustomWinSocket): Integer; overload;
+    function SetSockOptKeepAlive(Option: Boolean; Socket: TCustomWinSocket): Integer;
 {$ENDIF}
     procedure RefreshServersList; // @addr $5BA9D0
     function GetClientsCount: Integer; // @addr $5BAB34
@@ -248,6 +251,7 @@ type
     FPendingSends: TPersistentObjectList; // @offset $40
     FCurrentSend: TSendData; // @offset $44
     FPriorityQueueScale: Integer; // @offset $48
+    FLock: SyncObjs.TCriticalSection;
     procedure SafeClean; // @addr $5BB178
     procedure SafeDelete; // @addr $5BB184
     procedure ChangePriority; // @addr $5BB1F0
@@ -258,6 +262,8 @@ type
     destructor Destroy; override; // @addr $5BB294
     function GetDataListCount: Integer; // @addr $5BB308
     procedure Send(Packet: TXPackage; SenderID, ReceiverID: Integer; Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF}); // @addr $5BB2C4
+    procedure CancelSocket(Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF});
+    procedure CancelAll;
     property PriorityQueueScale: Integer read FPriorityQueueScale write FPriorityQueueScale;
   end;
 
@@ -266,7 +272,44 @@ function IPStrToInt(const Address: AnsiString): Integer; // @addr $5B4CB0
 
 implementation
 
-uses SysUtils, {$IFDEF LINUX}lCommon, lEvents, {$ENDIF}debug;
+uses SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}{$IFDEF LINUX}lCommon, lEvents, {$ENDIF}debug;
+
+{$IFNDEF LINUX}
+const
+  cSIOKeepAliveVals = LongWord($98000004);
+  cTcpKeepAliveIdleMs = LongWord(15000);
+  cTcpKeepAliveIntervalMs = LongWord(3000);
+
+type
+  TTcpKeepAliveVals = record
+    OnOff: LongWord;
+    KeepAliveTime: LongWord;
+    KeepAliveInterval: LongWord;
+  end;
+
+  TWSAIoctlProc = function(s: TSocket; dwIoControlCode: LongWord;
+    lpvInBuffer: Pointer; cbInBuffer: LongWord;
+    lpvOutBuffer: Pointer; cbOutBuffer: LongWord;
+    var lpcbBytesReturned: LongWord;
+    lpOverlapped: Pointer; lpCompletionRoutine: Pointer): Integer; stdcall;
+
+var
+  gWSAIoctlResolved: Boolean = False;
+  gWSAIoctlProc: TWSAIoctlProc = nil;
+
+procedure ResolveWSAIoctlProc;
+var
+  ModHandle: HMODULE;
+begin
+  if not gWSAIoctlResolved then
+  begin
+    gWSAIoctlResolved := True;
+    ModHandle := GetModuleHandle('ws2_32.dll');
+    if ModHandle <> 0 then
+      @gWSAIoctlProc := GetProcAddress(ModHandle, 'WSAIoctl');
+  end;
+end;
+{$ENDIF}
 
 { @routine $5B4CB0 IPStrToInt }
 function IPStrToInt(const Address: AnsiString): Integer;
@@ -754,6 +797,7 @@ begin
     FServerInfo.Reset;
     if not GetPublicSrvMode then
     begin
+      if FUpdateThread <> nil then FUpdateThread.CancelAll;
       FPublicServerSocket.{$IFDEF LINUX}Disconnect{$ELSE}Close{$ENDIF};
       FServerSocket.{$IFDEF LINUX}Disconnect{$ELSE}Close{$ENDIF};
       {$IFNDEF LINUX}
@@ -886,6 +930,7 @@ begin
     {$IFNDEF UTILITY}debug.Assert(FPublicServer <> nil, ''){$ENDIF};
     FPublicServer.Free;
     FPublicServer := nil;
+    if FUpdateThread <> nil then FUpdateThread.CancelAll;
     FPublicServerSocket.{$IFDEF LINUX}Disconnect{$ELSE}Close{$ENDIF};
     {$IFNDEF LINUX}
     with FPublicServerSocket do
@@ -1626,7 +1671,24 @@ begin
   FCustErrCode := ErrorCode;
   FCustErrEvent := Ord(ErrorEvent);
   if not FCustErrHandler then ErrorCode := 0;
-  if not FCustErrHandler then TerminateGame(0);
+  if not FCustErrHandler then
+  begin
+    { On a direct LAN host, isolate a single client socket error instead of
+      tearing down the entire session for all other healthy players. }
+    if (not GetPublicSrvMode) and (FMode in [lmOpenServer, lmCloseServer]) and
+       (Socket <> nil) and
+       ((FServerSocket = nil) or (Socket <> FServerSocket.Socket)) and
+       ((FPublicServerSocket = nil) or (Socket <> FPublicServerSocket.Socket)) then
+    begin
+      if FUpdateThread <> nil then FUpdateThread.CancelSocket(Socket);
+      try
+        Socket.Close;
+      except
+      end;
+    end
+    else
+      TerminateGame(0);
+  end;
   DoLanError(nil);
   if FCustErrHandler then ErrorCode := FCustErrCode;
 end;
@@ -1640,7 +1702,10 @@ var
 begin
   debug.Info('TXLan.OnSocketConnect');
   Socket.{$IFDEF LINUX}UserData{$ELSE}Data{$ENDIF} := TXPackage.Create;
-  {$IFDEF LINUX}if FNoDelayOption then SetSockOptNoDelay(FNoDelayOption, Socket);{$ENDIF}
+  if FNoDelayOption then SetSockOptNoDelay(FNoDelayOption, Socket);
+  {$IFNDEF LINUX}
+  SetSockOptKeepAlive(True, Socket);
+  {$ENDIF}
   Writer := nil;
   if GetPublicSrvMode then
   begin
@@ -1671,8 +1736,12 @@ var
   Writer: TXPackageWriter;
 begin
   debug.Info('TXLan.OnSocketDisconnect');
-  TObject(Socket.{$IFDEF LINUX}UserData{$ELSE}Data{$ENDIF}).Free;
-  Socket.{$IFDEF LINUX}UserData{$ELSE}Data{$ENDIF} := nil;
+  if FUpdateThread <> nil then FUpdateThread.CancelSocket(Socket);
+  if Socket <> nil then
+  begin
+    TObject(Socket.{$IFDEF LINUX}UserData{$ELSE}Data{$ENDIF}).Free;
+    Socket.{$IFDEF LINUX}UserData{$ELSE}Data{$ENDIF} := nil;
+  end;
   Writer := nil;
   if GetPublicSrvMode then ShutDown(0)
   else if FMode in [lmOpenServer, lmCloseServer] then
@@ -2724,19 +2793,65 @@ end;
 {$I xlanlinuxpoll.inc}
 {$ELSE}
 { @routine $5BA0AC TXLan_SetSockOptNoDelay }
-function TXLan.SetSockOptNoDelay(Option: Boolean): Integer;
+function TXLan.SetSockOptNoDelay(Option: Boolean; Socket: TCustomWinSocket): Integer;
 var
   Value: Integer;
 begin
-  if (FPublicServerSocket <> nil) and FPublicServerSocket.Active and
-    (FPublicServerSocket.Socket <> nil) then
+  if (Socket <> nil) and (Socket.SocketHandle <> INVALID_SOCKET) then
   begin
     Value := Ord(Option);
-    Result := setsockopt(FPublicServerSocket.Socket.SocketHandle, IPPROTO_TCP,
+    Result := setsockopt(Socket.SocketHandle, IPPROTO_TCP,
       TCP_NODELAY, PAnsiChar(@Value), SizeOf(Value));
     {$IFNDEF UTILITY}if Result < 0 then eLog(Format('setsockopt TCP_NODELAY error: %d', [Result])){$ENDIF};
   end
-  else Result := -1;
+  else
+    Result := -1;
+end;
+
+function TXLan.SetSockOptNoDelay(Option: Boolean): Integer;
+var
+  I, PeerResult: Integer;
+begin
+  Result := -1;
+  if (FPublicServerSocket <> nil) and FPublicServerSocket.Active and
+    (FPublicServerSocket.Socket <> nil) then
+    Result := SetSockOptNoDelay(Option, FPublicServerSocket.Socket);
+  if (FServerSocket <> nil) and FServerSocket.Active and
+    (FServerSocket.Socket <> nil) then
+    for I := FServerSocket.Socket.ActiveConnections - 1 downto 0 do
+    begin
+      PeerResult := SetSockOptNoDelay(Option, FServerSocket.Socket.Connections[I]);
+      if Result < 0 then Result := PeerResult;
+    end;
+end;
+
+function TXLan.SetSockOptKeepAlive(Option: Boolean; Socket: TCustomWinSocket): Integer;
+var
+  Value: Integer;
+  KeepAliveCfg: TTcpKeepAliveVals;
+  BytesReturned: LongWord;
+begin
+  if (Socket <> nil) and (Socket.SocketHandle <> INVALID_SOCKET) then
+  begin
+    Value := Ord(Option);
+    Result := setsockopt(Socket.SocketHandle, SOL_SOCKET,
+      SO_KEEPALIVE, PAnsiChar(@Value), SizeOf(Value));
+    if (Result = 0) and Option then
+    begin
+      ResolveWSAIoctlProc;
+      if Assigned(gWSAIoctlProc) then
+      begin
+        KeepAliveCfg.OnOff := 1;
+        KeepAliveCfg.KeepAliveTime := cTcpKeepAliveIdleMs;
+        KeepAliveCfg.KeepAliveInterval := cTcpKeepAliveIntervalMs;
+        BytesReturned := 0;
+        gWSAIoctlProc(Socket.SocketHandle, cSIOKeepAliveVals,
+          @KeepAliveCfg, SizeOf(KeepAliveCfg), nil, 0, BytesReturned, nil, nil);
+      end;
+    end;
+  end
+  else
+    Result := -1;
 end;
 { @end $5BA0AC }
 
@@ -3433,41 +3548,83 @@ end;
 { @routine $5BB178 TSendDataThread_SafeClean }
 procedure TSendDataThread.SafeClean;
 begin
-  FPendingSends.Clean;
+  FLock.Acquire;
+  try
+    FPendingSends.Clean;
+  finally
+    FLock.Release;
+  end;
 end;
 { @end $5BB178 }
 
 { @routine $5BB184 TSendDataThread_SafeDelete }
 procedure TSendDataThread.SafeDelete;
 begin
-  FCurrentSend := TSendData(FPendingSends.List^[0]);
-  FPendingSends.Delete(0);
+  FLock.Acquire;
+  try
+    if FPendingSends.Count > 0 then
+    begin
+      FCurrentSend := TSendData(FPendingSends.List^[0]);
+      FPendingSends.Delete(0);
+    end
+    else
+      FCurrentSend := nil;
+  finally
+    FLock.Release;
+  end;
 end;
 { @end $5BB184 }
 
 { @routine $5BB19C TSendDataThread_Execute }
 procedure TSendDataThread.Execute;
+var
+  SendItem: TSendData;
 begin
   while not Terminated do
-    if FPendingSends.Count > 0 then
+  begin
+    SafeDelete;
+    SendItem := FCurrentSend;
+    if SendItem <> nil then
     begin
-      Synchronize(SafeDelete);
-      FCurrentSend.Packet.WriteDataToSocket(FCurrentSend.SenderID,
-        FCurrentSend.ReceiverID, FCurrentSend.Socket);
-      FCurrentSend.Free;
+      try
+        if (SendItem.Packet <> nil) and (SendItem.Socket <> nil) and
+           SendItem.Socket.Connected then
+          SendItem.Packet.WriteDataToSocket(SendItem.SenderID,
+            SendItem.ReceiverID, SendItem.Socket);
+      finally
+        FLock.Acquire;
+        try
+          if FCurrentSend = SendItem then
+            FCurrentSend := nil;
+        finally
+          FLock.Release;
+        end;
+        SendItem.Free;
+      end;
       ChangePriority;
-    end;
-  Synchronize(SafeClean);
+    end
+    else
+      SysUtils.Sleep(1);
+  end;
+  SafeClean;
 end;
 { @end $5BB19C }
 
 { @routine $5BB1F0 TSendDataThread_ChangePriority }
 procedure TSendDataThread.ChangePriority;
 var
-  NewPriority: Integer;
+  NewPriority, PendingCount, Scale: Integer;
 begin
-  NewPriority := FPendingSends.Count div FPriorityQueueScale + Ord(tpNormal);
-  if NewPriority > Ord(tpHighest) then NewPriority := Ord(tpHighest);
+  PendingCount := GetDataListCount;
+  if PendingCount = 0 then
+    NewPriority := Ord(tpLowest)
+  else
+  begin
+    Scale := FPriorityQueueScale;
+    if Scale < 1 then Scale := 1;
+    NewPriority := PendingCount div Scale + Ord(tpNormal);
+    if NewPriority > Ord(tpHighest) then NewPriority := Ord(tpHighest);
+  end;
   if Priority <> TThreadPriority(NewPriority) then Priority := TThreadPriority(NewPriority);
 end;
 { @end $5BB1F0 }
@@ -3476,6 +3633,7 @@ end;
 constructor TSendDataThread.Create;
 begin
   inherited Create(True);
+  FLock := SyncObjs.TCriticalSection.Create;
   FPendingSends := TPersistentObjectList.Create;
   FPendingSends.ReleaseStorageOnClear := False;
   Priority := tpLowest;
@@ -3489,6 +3647,7 @@ end;
 destructor TSendDataThread.Destroy;
 begin
   FPendingSends.CleanFree;
+  FLock.Free;
   inherited Destroy;
 end;
 { @end $5BB294 }
@@ -3498,22 +3657,59 @@ procedure TSendDataThread.Send(Packet: TXPackage; SenderID, ReceiverID: Integer;
 var
   Data: TSendData;
 begin
-  if not Terminated then
+  if (not Terminated) and (Packet <> nil) and (Socket <> nil) then
   begin
     Data := TSendData.Create;
     Data.SenderID := SenderID;
     Data.ReceiverID := ReceiverID;
     Data.Socket := Socket;
     Data.Packet := Packet;
-    FPendingSends.Add(Data);
+    FLock.Acquire;
+    try
+      FPendingSends.Add(Data);
+    finally
+      FLock.Release;
+    end;
   end;
 end;
 { @end $5BB2C4 }
 
+procedure TSendDataThread.CancelSocket(Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF});
+var
+  I: Integer;
+  Item: TSendData;
+begin
+  if Socket = nil then Exit;
+  FLock.Acquire;
+  try
+    for I := FPendingSends.Count - 1 downto 0 do
+    begin
+      Item := TSendData(FPendingSends.List^[I]);
+      if (Item <> nil) and (Item.Socket = Socket) then
+      begin
+        FPendingSends.Delete(I);
+        Item.Free;
+      end;
+    end;
+  finally
+    FLock.Release;
+  end;
+end;
+
+procedure TSendDataThread.CancelAll;
+begin
+  SafeClean;
+end;
+
 { @routine $5BB308 TSendDataThread_GetDataListCount }
 function TSendDataThread.GetDataListCount: Integer;
 begin
-  Result := FPendingSends.Count;
+  FLock.Acquire;
+  try
+    Result := FPendingSends.Count;
+  finally
+    FLock.Release;
+  end;
 end;
 { @end $5BB308 }
 

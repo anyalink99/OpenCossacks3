@@ -97,7 +97,7 @@ type
   public
     function GetDefaultFrequency(Source: TOSWBaseSoundSource): Integer; // @unbound
   published
-    property MaxChannels: Integer read FMaxChannels write SetMaxChannels default 32;
+    property MaxChannels: Integer read FMaxChannels write SetMaxChannels default {$IFDEF CPUX86_64}128{$ELSE}32{$ENDIF};
     property Streaming: Integer read FStreamingThreshold write FStreamingThreshold;
   end;
 
@@ -112,7 +112,7 @@ function IsOpenALExists: Boolean; // @addr $570BE8
 
 implementation
 
-uses Math, OSWFileStream, OSWScene, SysUtils;
+uses Math, OSWFileStream, OSWScene, SysUtils{$IFNDEF LINUX}{$IFDEF CPUX86_64}, Windows{$ENDIF}{$ENDIF};
 
 const
   AL_PITCH = $1003;
@@ -143,13 +143,159 @@ const
   AL_INVERSE_DISTANCE = $D001;
   VorbisBufferSize = $8000;
 
+{$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+const
+  OAL64_PE_MACHINE_AMD64 = $8664;
+  OAL64_DEFAULT_MAX_CHANNELS = 128;
+
+function OpenAL64GetExeDir: AnsiString;
+var
+  Buf: array[0..MAX_PATH] of AnsiChar;
+  Len: DWORD;
+begin
+  Len := GetModuleFileNameA(0, Buf, MAX_PATH);
+  if Len > 0 then
+    Result := ExtractFilePath(AnsiString(Buf))
+  else
+    Result := '';
+end;
+
+function OpenAL64IsNativePe(const FullPath: AnsiString): Boolean;
+var
+  hFile: THandle;
+  DosHeader: array[0..63] of Byte;
+  PeHeader: array[0..7] of Byte;
+  BytesRead: DWORD;
+  PeOffset: LongInt;
+  Machine: Word;
+begin
+  Result := False;
+  if (FullPath = '') or (not FileExists(FullPath)) then
+    Exit;
+  hFile := CreateFileA(
+    PAnsiChar(FullPath),
+    GENERIC_READ,
+    FILE_SHARE_READ or FILE_SHARE_WRITE or FILE_SHARE_DELETE,
+    nil,
+    OPEN_EXISTING,
+    FILE_ATTRIBUTE_NORMAL,
+    0
+  );
+  if hFile = INVALID_HANDLE_VALUE then
+    Exit;
+  try
+    BytesRead := 0;
+    if (not ReadFile(hFile, DosHeader, SizeOf(DosHeader), BytesRead, nil)) or
+       (BytesRead < SizeOf(DosHeader)) then
+      Exit;
+    if (DosHeader[0] <> Ord('M')) or (DosHeader[1] <> Ord('Z')) then
+      Exit;
+    PeOffset := PLongInt(@DosHeader[$3C])^;
+    if (PeOffset < 64) or (PeOffset > $1000000) then
+      Exit;
+    if SetFilePointer(hFile, PeOffset, nil, FILE_BEGIN) = DWORD($FFFFFFFF) then
+      Exit;
+    BytesRead := 0;
+    if (not ReadFile(hFile, PeHeader, SizeOf(PeHeader), BytesRead, nil)) or
+       (BytesRead < 6) then
+      Exit;
+    if (PeHeader[0] <> Ord('P')) or (PeHeader[1] <> Ord('E')) or
+       (PeHeader[2] <> 0) or (PeHeader[3] <> 0) then
+      Exit;
+    Machine := PWord(@PeHeader[4])^;
+    Result := Machine = OAL64_PE_MACHINE_AMD64;
+  finally
+    CloseHandle(hFile);
+  end;
+end;
+
+function OpenAL64ResolveNativeDll(const FileName: AnsiString): AnsiString;
+var
+  ExeDir, Candidate: AnsiString;
+  Buf: array[0..MAX_PATH] of AnsiChar;
+  FilePart: PAnsiChar;
+  FoundLen: DWORD;
+begin
+  Result := '';
+  if FileName = '' then
+    Exit;
+
+  if FileExists(FileName) then
+  begin
+    Candidate := ExpandFileName(FileName);
+    if OpenAL64IsNativePe(Candidate) then
+    begin
+      Result := Candidate;
+      Exit;
+    end;
+  end;
+
+  if ExtractFilePath(FileName) = '' then
+  begin
+    ExeDir := OpenAL64GetExeDir;
+    if ExeDir <> '' then
+    begin
+      Candidate := ExeDir + FileName;
+      if OpenAL64IsNativePe(Candidate) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+
+    FilePart := nil;
+    FoundLen := SearchPathA(nil, PAnsiChar(FileName), nil, MAX_PATH, Buf, FilePart);
+    if (FoundLen > 0) and (FoundLen < MAX_PATH) then
+    begin
+      Candidate := AnsiString(Buf);
+      if OpenAL64IsNativePe(Candidate) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+  end;
+end;
+
+function OpenAL64FindLibrary: AnsiString;
+var
+  SysDirBuf: array[0..MAX_PATH] of AnsiChar;
+  SysLen: UINT;
+  Candidate: AnsiString;
+begin
+  Result := OpenAL64ResolveNativeDll('OpenAL64.dll');
+  if Result <> '' then Exit;
+  Result := OpenAL64ResolveNativeDll('soft_oal.dll');
+  if Result <> '' then Exit;
+  Result := OpenAL64ResolveNativeDll('OpenAL32.dll');
+  if Result <> '' then Exit;
+
+  SysLen := GetSystemDirectoryA(SysDirBuf, MAX_PATH);
+  if (SysLen > 0) and (SysLen < MAX_PATH) then
+  begin
+    Candidate := IncludeTrailingPathDelimiter(AnsiString(SysDirBuf)) + 'OpenAL32.dll';
+    if OpenAL64IsNativePe(Candidate) then
+    begin
+      Result := Candidate;
+      Exit;
+    end;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $570BE8 IsOpenALExists }
 function IsOpenALExists: Boolean;
 begin
   {$IFDEF LINUX}
   Result := True;
   {$ELSE}
+  {$IFDEF CPUX86_64}
+  Result := OpenAL64FindLibrary <> '';
+  {$ELSE}
   Result := FastFileExists('openal32.dll');
+  {$ENDIF}
   {$ENDIF}
 end;
 { @end $570BE8 }
@@ -160,7 +306,13 @@ begin
   {$IFDEF LINUX}
   Result := True;
   {$ELSE}
+  {$IFDEF CPUX86_64}
+  Result := (OpenAL64ResolveNativeDll('ogg.dll') <> '') and
+            (OpenAL64ResolveNativeDll('vorbis.dll') <> '') and
+            (OpenAL64ResolveNativeDll('vorbisfile.dll') <> '');
+  {$ELSE}
   Result := FileExists('ogg.dll') and FileExists('vorbis.dll') and FileExists('vorbisfile.dll');
+  {$ENDIF}
   {$ENDIF}
 end;
 { @end $570C0C }
@@ -170,6 +322,9 @@ procedure CheckOpenALError;
 var
   ErrorCode: Integer;
 begin
+  {$IFDEF CPUX86_64}
+  if not Assigned(alGetError) then Exit;
+  {$ENDIF}
   ErrorCode := alGetError;
   if ErrorCode <> 0 then
     case ErrorCode of
@@ -187,6 +342,13 @@ end;
 { @routine $570F40 ClearOpenALError }
 function ClearOpenALError: Boolean;
 begin
+  {$IFDEF CPUX86_64}
+  if not Assigned(alGetError) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  {$ENDIF}
   Result := alGetError = 0;
 end;
 { @end $570F40 }
@@ -237,7 +399,7 @@ end;
 constructor TOSWSMOpenAL.Create;
 begin
   inherited Create;
-  SetMaxChannels(32);
+  SetMaxChannels({$IFDEF CPUX86_64}128{$ELSE}32{$ENDIF});
   FStreamingThreshold := 5 * 1024 * 1024;
 end;
 { @end $571128 }
@@ -254,19 +416,80 @@ function TOSWSMOpenAL.DoActivate: Boolean;
 var
   UnusedCount: Integer;
   Arguments: array[0..0] of PALbyte;
+  {$IFDEF CPUX86_64}
+  {$IFNDEF LINUX}
+  LibPath: AnsiString;
+  PrevErrMode: UINT;
+  InitOk: Boolean;
+  {$ENDIF}
+  TargetChannels, ProbedSources: Integer;
+  ProbeList: array of TALuint;
+  ProbeSrc: TALuint;
+  {$ENDIF}
 begin
   try
     Result := False;
     FOpenALActive := False;
+    {$IFDEF CPUX86_64}
+    {$IFNDEF LINUX}
+    LibPath := OpenAL64FindLibrary;
+    if LibPath = '' then Exit;
+    PrevErrMode := SetErrorMode(SEM_FAILCRITICALERRORS or SEM_NOOPENFILEERRORBOX);
+    try
+      InitOk := InitOpenAL(LibPath);
+    finally
+      SetErrorMode(PrevErrMode);
+    end;
+    if not InitOk then Exit;
+    {$ELSE}
+    if not InitOpenAL(callibname) then Exit;
+    {$ENDIF}
+    if (not Assigned(alcOpenDevice)) or (not Assigned(alcCreateContext)) or
+       (not Assigned(alcMakeContextCurrent)) or (not Assigned(alcGetCurrentContext)) or
+       (not Assigned(alGenSources)) or (not Assigned(alDeleteSources)) or
+       (not Assigned(alGetError)) or (not Assigned(alDistanceModel)) then
+      Exit;
+    {$ELSE}
     if not InitOpenAL({$IFDEF LINUX}callibname{$ELSE}'openal32.dll'{$ENDIF}) then Exit;
+    {$ENDIF}
     Arguments[0] := nil;
     alutInit(nil, Arguments);
+    {$IFDEF CPUX86_64}
+    if alcGetCurrentContext() = nil then Exit;
+    {$ENDIF}
     CheckOpenALError;
     alDistanceModel(AL_INVERSE_DISTANCE);
     CheckOpenALError;
     ReadOpenALExtensions;
-    FVorbisExtension := alIsExtensionPresent('AL_EXT_vorbis');
-    FEAX := alIsExtensionPresent('EAX2.0');
+    {$IFDEF CPUX86_64}
+    { Probe actual OpenAL driver source limit and clamp MaxChannels safely }
+    TargetChannels := FMaxChannels;
+    if TargetChannels < 1 then TargetChannels := 1;
+    if TargetChannels > 256 then TargetChannels := 256;
+    SetLength(ProbeList, TargetChannels);
+    ProbedSources := 0;
+    ClearOpenALError;
+    while ProbedSources < TargetChannels do
+    begin
+      ProbeSrc := 0;
+      alGenSources(1, @ProbeSrc);
+      if (alGetError <> 0) or (ProbeSrc = 0) then
+        Break;
+      ProbeList[ProbedSources] := ProbeSrc;
+      Inc(ProbedSources);
+    end;
+    if ProbedSources > 0 then
+    begin
+      alDeleteSources(ProbedSources, @ProbeList[0]);
+      ClearOpenALError;
+    end;
+    if ProbedSources < 1 then
+      ProbedSources := 1;
+    if ProbedSources < FMaxChannels then
+      SetMaxChannels(ProbedSources);
+    {$ENDIF}
+    FVorbisExtension := Assigned(alIsExtensionPresent) and alIsExtensionPresent('AL_EXT_vorbis');
+    FEAX := Assigned(alIsExtensionPresent) and alIsExtensionPresent('EAX2.0');
     FOpenALActive := True;
     NotifyMasterVolumeChange;
     Notify3DFactorsChanged;
@@ -289,8 +512,15 @@ procedure TOSWSMOpenAL.DoDeactivate;
 begin
   try
     FOpenALActive := False;
+    {$IFDEF CPUX86_64}
+    if Assigned(alcGetCurrentContext) and (alcGetCurrentContext() <> nil) then
+      alutExit;
+    if IsOggVorbisLoaded then
+      FreeOggVorbis;
+    {$ELSE}
     alutExit;
     FreeOggVorbis;
+    {$ENDIF}
   except
   end;
 end;
@@ -329,6 +559,13 @@ var
   Position, Direction, Up, Velocity: TVector;
   Orientation: array[0..5] of Single;
 begin
+  {$IFDEF CPUX86_64}
+  if not FOpenALActive then
+  begin
+    inherited UpdateSources;
+    Exit;
+  end;
+  {$ENDIF}
   ListenerCoordinates(Position, Velocity, Direction, Up);
   VectorToOpenALVector(Position, Position);
   VectorToOpenALVector(Velocity, Velocity);
@@ -425,14 +662,31 @@ var
   Data: TOSWOpenALSample;
   Source: Integer;
 begin
+  {$IFDEF CPUX86_64}
+  if (not FOpenALActive) or (Emitter = nil) or (Emitter.FSource = nil) then Exit;
+  {$ENDIF}
   Sample := Emitter.FSource.Sample;
   if Assigned(Sample) then
   begin
     if not Assigned(Sample.FDataSample) or not (Sample.FDataSample is TOSWOpenALSample) then Exit;
     ReleaseSource(Emitter);
     Data := TOSWOpenALSample(Sample.FDataSample);
+    {$IFDEF CPUX86_64}
+    Source := 0;
+    ClearOpenALError;
+    alGenSources(1, openal.PALUInt(@Source));
+    if (alGetError <> 0) or (Source = 0) then
+    begin
+      { Hardware/driver source cap reached: clamp MaxChannels safely and skip without crashing }
+      if (FActiveEmitters <> nil) and (FActiveEmitters.Count > 0) and
+         (FActiveEmitters.Count < FMaxChannels) then
+        SetMaxChannels(FActiveEmitters.Count);
+      Exit;
+    end;
+    {$ELSE}
     alGenSources(1, openal.PALUInt(@Source));
     CheckOpenALError;
+    {$ENDIF}
     if Data.IsStreamed then
     begin
       Data.FVorbis.Play(Source);
@@ -453,9 +707,28 @@ end;
 
 { @routine $5715D0 TOSWSMOpenAL_ReleaseSource }
 procedure TOSWSMOpenAL.ReleaseSource(Emitter: TOSWBSoundEmitter);
+{$IFDEF CPUX86_64}
+var
+  SourceId: TALuint;
+{$ENDIF}
 begin
   if Emitter.FChannel <> 0 then
   begin
+    {$IFDEF CPUX86_64}
+    if FOpenALActive then
+    begin
+      if Emitter.IsStreamed then
+        TOSWOpenALSample(Emitter.DataSample).FVorbis.DeleteSource(TALuint(Emitter.FChannel))
+      else
+      begin
+        SourceId := TALuint(Emitter.FChannel);
+        if Assigned(alSourceStop) then
+          alSourceStop(SourceId);
+        if Assigned(alDeleteSources) then
+          alDeleteSources(1, @SourceId);
+      end;
+    end;
+    {$ELSE}
     if Emitter.IsStreamed then
       TOSWOpenALSample(Emitter.DataSample).FVorbis.DeleteSource(Emitter.FChannel)
     else
@@ -463,6 +736,7 @@ begin
       alSourceStop(Emitter.FChannel);
       alDeleteSources(1, @Emitter.FChannel);
     end;
+    {$ENDIF}
     OnReleaseSource(Emitter);
   end;
 end;
@@ -471,6 +745,9 @@ end;
 { @routine $571628 TOSWSMOpenAL_ChangeSource }
 procedure TOSWSMOpenAL.ChangeSource(Emitter: TOSWBSoundEmitter);
 begin
+  {$IFDEF CPUX86_64}
+  if (not FOpenALActive) or (Emitter = nil) or (Emitter.FChannel = 0) then Exit;
+  {$ENDIF}
   if Emitter.IsStreamed then
   begin
     alSourcei(Emitter.FChannel, AL_LOOPING, 0);
@@ -488,6 +765,14 @@ var
   Volume, SourceState: Integer;
   Position, Direction, Difference: TVector;
 begin
+  {$IFDEF CPUX86_64}
+  if (not FOpenALActive) or (Emitter = nil) or (Emitter.FChannel = 0) then
+  begin
+    if Emitter <> nil then DoShutDownSource(Emitter);
+    Exit;
+  end;
+  SourceState := AL_STOPPED;
+  {$ENDIF}
   ClearOpenALError;
   alGetSourcei(Emitter.FChannel, AL_SOURCE_STATE, @SourceState);
   if SourceState = AL_PLAYING then
@@ -618,9 +903,23 @@ end;
 
 { @routine $571AE0 TOSWOpenALSample_FreeSample }
 procedure TOSWOpenALSample.FreeSample;
+{$IFDEF CPUX86_64}
+var
+  BufId: TALuint;
+{$ENDIF}
 begin
   if FBuffer <> 0 then
+  {$IFDEF CPUX86_64}
+  begin
+    if Assigned(alDeleteBuffers) then
+    begin
+      BufId := TALuint(FBuffer);
+      alDeleteBuffers(1, @BufId);
+    end;
+  end;
+  {$ELSE}
     alDeleteBuffers(1, @FBuffer);
+  {$ENDIF}
   FBuffer := 0;
   if Assigned(FVorbis) then
     FreeAndNil(FVorbis);
@@ -661,10 +960,18 @@ begin
           with TOSWOGGVorbisFile(Sound) do
           begin
             ReadPCMFromStream(0);
-            alGenBuffers(1, @FBuffer);
+            alGenBuffers(1, openal.PALUInt(@FBuffer));
             CheckOpenALError;
+            {$IFDEF CPUX86_64}
+            if FBuffer <> 0 then
+            begin
+              alBufferData(FBuffer, FFormat, Sound.PCMData, Sound.LengthInBytes, Self.Sampling.Frequency);
+              CheckOpenALError;
+            end;
+            {$ELSE}
             alBufferData(FBuffer, FFormat, Sound.PCMData, Sound.LengthInBytes, Self.Sampling.Frequency);
             CheckOpenALError;
+            {$ENDIF}
           end;
           Sound.Free;
         end
@@ -680,8 +987,12 @@ begin
       if Sound.WAVDataSize > 0 then
       begin
         Sampling.Assign(Sound.Sampling);
-        alGenBuffers(1, @FBuffer);
+        alGenBuffers(1, openal.PALUInt(@FBuffer));
         CheckOpenALError;
+        {$IFDEF CPUX86_64}
+        if FBuffer <> 0 then
+        begin
+        {$ENDIF}
         if Codec = TOSWOGGFile then
         begin
           if ActiveSoundManager.OggSupported then
@@ -692,6 +1003,9 @@ begin
           alBufferData(FBuffer, GetALFormat(Sound.Sampling), Sound.PCMData, Sound.LengthInBytes,
             Sound.Sampling.Frequency);
         CheckOpenALError;
+        {$IFDEF CPUX86_64}
+        end;
+        {$ENDIF}
       end;
       Result := FBuffer <> 0;
       Sound.Free;
@@ -788,7 +1102,7 @@ end;
 function TOSWOGGVorbisFile.WAVDataSize: Integer;
 begin
   if Assigned(FStream) and (FStream is TCustomMemoryStream) then
-    Result := FStream.Size
+    Result := {$IFDEF CPUX86_64}Integer(FStream.Size){$ELSE}FStream.Size{$ENDIF}
   else
     Result := 0;
 end;
@@ -832,16 +1146,45 @@ end;
 
 { @routine $57208C TOSWOGGVorbisFile_ReadHeadFromStream }
 function TOSWOGGVorbisFile.ReadHeadFromStream(Stream: TStream): Boolean;
+{$IFDEF CPUX86_64}
+var
+  InfoPtr: p_vorbis_info;
+  CommentPtr: p_vorbis_comment;
+{$ENDIF}
 begin
   Release;
+  {$IFDEF CPUX86_64}
+  if (Stream = nil) or (not IsOggVorbisLoaded) or (not Assigned(ov_open_callbacks)) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  {$ENDIF}
   FStream := Stream;
   if ov_open_callbacks(FStream, FVorbisFile, nil, 0, ops_callbacks) = 0 then
   begin
+    {$IFDEF CPUX86_64}
+    InfoPtr := ov_info(FVorbisFile, -1);
+    CommentPtr := ov_comment(FVorbisFile, -1);
+    if InfoPtr = nil then
+    begin
+      Result := False;
+      ov_clear(FVorbisFile);
+      FStream := nil;
+      Exit;
+    end;
+    FInfo := InfoPtr^;
+    if CommentPtr <> nil then
+      FComments := CommentPtr^
+    else
+      FillChar(FComments, SizeOf(FComments), 0);
+    {$ELSE}
     FInfo := ov_info(FVorbisFile, -1)^;
     FComments := ov_comment(FVorbisFile, -1)^;
+    {$ENDIF}
     if FInfo.Channels = 1 then FFormat := AL_FORMAT_MONO16
     else FFormat := AL_FORMAT_STEREO16;
-    FPCMSize := ov_pcm_total(FVorbisFile, -1) * FInfo.Channels * 2;
+    FPCMSize := {$IFDEF CPUX86_64}Integer(ov_pcm_total(FVorbisFile, -1) * FInfo.Channels * 2){$ELSE}ov_pcm_total(FVorbisFile, -1) * FInfo.Channels * 2{$ENDIF};
     Sampling.NbChannels := FInfo.Channels;
     Sampling.Frequency := FInfo.Rate;
     Sampling.BitsPerSample := 16;
@@ -902,7 +1245,7 @@ procedure TOSWOGGVorbisFile.CreateBuffers;
 begin
   if FStreaming then
   begin
-    alGenBuffers(2, @FBuffers);
+    alGenBuffers(2, openal.PALUInt(@FBuffers[0]));
     CheckOpenALError;
   end;
 end;
@@ -913,7 +1256,12 @@ procedure TOSWOGGVorbisFile.DeleteBuffers;
 begin
   if FBuffers[0] <> 0 then
   begin
+    {$IFDEF CPUX86_64}
+    if Assigned(alDeleteBuffers) then
+      alDeleteBuffers(2, openal.PALUInt(@FBuffers[0]));
+    {$ELSE}
     alDeleteBuffers(2, @FBuffers);
+    {$ENDIF}
     FBuffers[0] := 0;
     FBuffers[1] := 0;
     CheckOpenALError;
@@ -928,7 +1276,12 @@ begin
   begin
     Stop(Source);
     EmptySource(Source);
+    {$IFDEF CPUX86_64}
+    if Assigned(alDeleteSources) then
+      alDeleteSources(1, openal.PALUInt(@Source));
+    {$ELSE}
     alDeleteSources(1, @Source);
+    {$ENDIF}
     CheckOpenALError;
   end;
 end;
@@ -941,10 +1294,14 @@ var
 begin
   if Source <> 0 then
   begin
+    {$IFDEF CPUX86_64}
+    Buffer := 0;
+    Count := 0;
+    {$ENDIF}
     alGetSourcei(Source, AL_BUFFERS_QUEUED, @Count);
     for Index := 0 to Count - 1 do
     begin
-      alSourceUnqueueBuffers(Source, 1, @Buffer);
+      alSourceUnqueueBuffers(Source, 1, openal.PALUInt(@Buffer));
       CheckOpenALError;
     end;
   end;
@@ -958,12 +1315,20 @@ var
 begin
   if not FStreaming then Size := FPCMSize
   else Size := VorbisBufferSize;
+  {$IFDEF CPUX86_64}
+  if Size <= 0 then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Bitstream := 0;
+  {$ENDIF}
   if FPCMData = nil then
     GetMem(FPCMData, Size);
   Total := 0;
   while Total < Size do
   begin
-    Count := ov_read(FVorbisFile, (PChar(FPCMData) + Total)^, Size - Total, 0, 2, 1, @Bitstream);
+    Count := ov_read(FVorbisFile, ({$IFDEF CPUX86_64}PAnsiChar(FPCMData) + PtrInt(Total){$ELSE}PChar(FPCMData) + Total{$ENDIF})^, Size - Total, 0, 2, 1, @Bitstream);
     if Count > 0 then
       Inc(Total, Count)
     else if Count < 0 then
@@ -993,21 +1358,25 @@ begin
   if Source <> 0 then
   begin
     Result := False;
+    {$IFDEF CPUX86_64}
+    Buffer := 0;
+    Processed := 0;
+    {$ENDIF}
     alGetSourcei(Source, AL_BUFFERS_PROCESSED, @Processed);
     while Processed > 0 do
     begin
-      alSourceUnqueueBuffers(Source, 1, @Buffer);
+      alSourceUnqueueBuffers(Source, 1, openal.PALUInt(@Buffer));
       CheckOpenALError;
       Result := StreamBuffer(Buffer);
       if Result then
       begin
-        alSourceQueueBuffers(Source, 1, @Buffer);
+        alSourceQueueBuffers(Source, 1, openal.PALUInt(@Buffer));
         CheckOpenALError;
       end
       else
       begin
         ov_raw_seek(FVorbisFile, 0);
-        alSourceQueueBuffers(Source, 1, @Buffer);
+        alSourceQueueBuffers(Source, 1, openal.PALUInt(@Buffer));
         CheckOpenALError;
         if not Looped(Source) then
         begin
@@ -1044,7 +1413,7 @@ begin
     Result := False
   else
   begin
-    alSourceQueueBuffers(Source, 2, @FBuffers);
+    alSourceQueueBuffers(Source, 2, openal.PALUInt(@FBuffers[0]));
     alSourcePlay(Source);
     Result := True;
     FFinished := False;
@@ -1076,6 +1445,9 @@ function TOSWOGGVorbisFile.Playing(Source: Cardinal): Boolean;
 var
   State: Integer;
 begin
+  {$IFDEF CPUX86_64}
+  State := AL_STOPPED;
+  {$ENDIF}
   if Source <> 0 then alGetSourcei(Source, AL_SOURCE_STATE, @State);
   Result := State = AL_PLAYING;
 end;
@@ -1085,6 +1457,9 @@ function TOSWOGGVorbisFile.Stopped(Source: Cardinal): Boolean;
 var
   State: Integer;
 begin
+  {$IFDEF CPUX86_64}
+  State := AL_STOPPED;
+  {$ENDIF}
   if Source <> 0 then
     alGetSourcei(Source, AL_SOURCE_STATE, @State);
   Result := (State = AL_STOPPED) or (State = AL_INITIAL);
@@ -1095,6 +1470,9 @@ function TOSWOGGVorbisFile.Paused(Source: Cardinal): Boolean;
 var
   State: Integer;
 begin
+  {$IFDEF CPUX86_64}
+  State := AL_STOPPED;
+  {$ENDIF}
   if Source <> 0 then alGetSourcei(Source, AL_SOURCE_STATE, @State);
   Result := State = AL_PAUSED;
 end;

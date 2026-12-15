@@ -2,7 +2,8 @@ unit XPath;
 
 interface
 
-uses Types, XPathTypes, OSWPersistentClasses, OSWGeometry, XMath, OSWVectorLists;
+uses Types, XPathTypes, OSWPersistentClasses, OSWGeometry, XMath, OSWVectorLists
+  {$IFDEF FPC}, XPathfindMT{$ENDIF};
 
 type
   TXAStarList = class(TPersistentObjectList) // @size $1C
@@ -57,11 +58,26 @@ type
     function CheckTrackPoints(var InvalidIndex: Integer): Boolean; // @unbound
     function CheckLocalTrackPoints(var InvalidIndex: Integer): Boolean; // @unbound
     procedure GetNearestCellByPriority(Row, Column, Radius, Priority: Integer; var FoundRow, FoundColumn: Integer); // @unbound
+{$IFDEF FPC}
+    procedure ApplyMTPathResult(const Res: TPathResult);
+{$ENDIF}
   end;
+
+{$IFDEF FPC}
+function GetMTPathConfig: TPathConfig;
+function GetMTPathWorkerPool(InitialGridCells: Integer = 0): TPathWorkerPool;
+procedure ShutdownMTPathWorkerPool;
+function BuildMTPathSnapshotFromWorld(WorldObj: TObject; Version: LongWord = 1): TPathGridSnapshot;
+procedure SolveMTPathBatch(Snapshot: TPathGridSnapshot; const Requests: TPathRequestArray;
+  out Results: TPathResultArray);
+procedure SolveMTPathBatchForWorld(WorldObj: TObject; const Requests: TPathRequestArray;
+  out Results: TPathResultArray; SnapshotVersion: LongWord = 1);
+{$ENDIF}
 
 implementation
 
-uses XCollisionMask, XWorld, XGroup, XStretchBrush, XGameObject, XTrackPoint;
+uses XCollisionMask, XWorld, XGroup, XStretchBrush, XGameObject, XTrackPoint
+  {$IFDEF FPC}, SysUtils, SyncObjs{$ENDIF};
 
 function TXAStarList.IsFunctionGLess(const First, Second: TXAStarCell; TargetX, TargetY: Integer): Boolean;
 var
@@ -1528,7 +1544,192 @@ begin
 end;
 { @end $85F800 }
 
+{$IFDEF FPC}
+var
+  gMTPathPoolLock: TCriticalSection = nil;
+  gMTPathPool: TPathWorkerPool = nil;
+  gMTPathConfig: TPathConfig;
+  gMTPathConfigLoaded: Boolean = False;
+
+function ResolveMTPathIniFileName(const IniFileName: string): string;
+var
+  ExeLocalPath: string;
+begin
+  Result := IniFileName;
+  if (Result <> '') and FileExists(Result) then
+    Exit;
+  if (IniFileName <> '') and (ExtractFilePath(IniFileName) = '') then
+  begin
+    ExeLocalPath := ExtractFilePath(ParamStr(0)) + IniFileName;
+    if FileExists(ExeLocalPath) then
+      Result := ExeLocalPath;
+  end;
+end;
+
+function GetMTPathConfig: TPathConfig;
+var
+  IniPath: string;
+begin
+  if gMTPathPoolLock <> nil then
+    gMTPathPoolLock.Enter;
+  try
+    if not gMTPathConfigLoaded then
+    begin
+      IniPath := ResolveMTPathIniFileName('cossacks.ini');
+      gMTPathConfig := LoadPathfindConfigFromIni(IniPath);
+      gMTPathConfigLoaded := True;
+    end;
+    Result := gMTPathConfig;
+  finally
+    if gMTPathPoolLock <> nil then
+      gMTPathPoolLock.Leave;
+  end;
+end;
+
+function GetMTPathWorkerPool(InitialGridCells: Integer): TPathWorkerPool;
+var
+  IniPath: string;
+begin
+  if gMTPathPoolLock <> nil then
+    gMTPathPoolLock.Enter;
+  try
+    if gMTPathPool = nil then
+    begin
+      IniPath := ResolveMTPathIniFileName('cossacks.ini');
+      gMTPathConfig := LoadPathfindConfigFromIni(IniPath);
+      gMTPathConfigLoaded := True;
+      gMTPathPool := TPathWorkerPool.CreateFromIni(IniPath, InitialGridCells);
+    end
+    else if InitialGridCells > 0 then
+      gMTPathPool.PreallocateScratch(InitialGridCells);
+    Result := gMTPathPool;
+  finally
+    if gMTPathPoolLock <> nil then
+      gMTPathPoolLock.Leave;
+  end;
+end;
+
+procedure ShutdownMTPathWorkerPool;
+begin
+  if gMTPathPoolLock <> nil then
+    gMTPathPoolLock.Enter;
+  try
+    FreeAndNil(gMTPathPool);
+    gMTPathConfigLoaded := False;
+  finally
+    if gMTPathPoolLock <> nil then
+      gMTPathPoolLock.Leave;
+  end;
+end;
+
+function BuildMTPathSnapshotFromWorld(WorldObj: TObject; Version: LongWord): TPathGridSnapshot;
+var
+  WObj: TXWorld;
+  W, H, X, Y, Prio: Integer;
+  Mask, PrioByte: Byte;
+begin
+  Result := nil;
+  if (WorldObj = nil) or not (WorldObj is TXWorld) then
+    Exit;
+  WObj := TXWorld(WorldObj);
+  W := WObj.Width;
+  H := WObj.Height;
+  if (W <= 0) or (H <= 0) then
+    Exit;
+
+  Result := TPathGridSnapshot.Create(W, H, WObj.CellSize, WObj.BlockSize);
+  for Y := 0 to H - 1 do
+    for X := 0 to W - 1 do
+    begin
+      if (Y <= High(WObj.Cells)) and (X <= High(WObj.Cells[Y])) and Assigned(WObj.Cells[Y, X]) then
+        Prio := WObj.Cells[Y, X].Priority
+      else
+        Prio := 0;
+
+      if Prio < 0 then
+        PrioByte := 0
+      else if Prio > 255 then
+        PrioByte := 255
+      else
+        PrioByte := Byte(Prio);
+
+      // Mirrors TXWorld.UpdatePathCells threshold (Priority > 1 -> obstacle)
+      if Prio > 1 then
+        Mask := PATH_LAYER_NONE
+      else
+        Mask := PATH_LAYER_TERRAIN;
+
+      Result.SetCell(X, Y, Mask, PrioByte, 0);
+    end;
+  Result.Seal(Version);
+end;
+
+procedure SolveMTPathBatch(Snapshot: TPathGridSnapshot; const Requests: TPathRequestArray;
+  out Results: TPathResultArray);
+var
+  Pool: TPathWorkerPool;
+begin
+  SetLength(Results, 0);
+  if (Snapshot = nil) or (Length(Requests) = 0) then
+    Exit;
+  Pool := GetMTPathWorkerPool(Snapshot.CellCount);
+  Pool.SolveBatch(Snapshot, Requests, Results);
+end;
+
+procedure SolveMTPathBatchForWorld(WorldObj: TObject; const Requests: TPathRequestArray;
+  out Results: TPathResultArray; SnapshotVersion: LongWord);
+var
+  Snapshot: TPathGridSnapshot;
+begin
+  SetLength(Results, 0);
+  if Length(Requests) = 0 then
+    Exit;
+  Snapshot := BuildMTPathSnapshotFromWorld(WorldObj, SnapshotVersion);
+  if Snapshot = nil then
+    Exit;
+  try
+    SolveMTPathBatch(Snapshot, Requests, Results);
+  finally
+    Snapshot.Free;
+  end;
+end;
+
+procedure TXPath.ApplyMTPathResult(const Res: TPathResult);
+var
+  I, CellSize, OffsetX, OffsetY: Integer;
+begin
+  if (not Res.Found) or (Res.PathLength <= 0) then
+  begin
+    FCount := 0;
+    Exit;
+  end;
+
+  CellSize := 1;
+  if (FWorld <> nil) and (FWorld is TXWorld) and (TXWorld(FWorld).CellSize > 0) then
+    CellSize := TXWorld(FWorld).CellSize;
+  OffsetX := FStartPoint.X mod CellSize;
+  OffsetY := FStartPoint.Y mod CellSize;
+
+  SetLength(FPoints, Res.PathLength);
+  SetLength(FWorldPoints, Res.PathLength);
+  for I := 0 to Res.PathLength - 1 do
+  begin
+    FPoints[I].X := Res.Points[I].X;
+    FPoints[I].Y := Res.Points[I].Y;
+    FWorldPoints[I].X := Res.Points[I].X * CellSize + OffsetX;
+    FWorldPoints[I].Y := Res.Points[I].Y * CellSize + OffsetY;
+  end;
+  FCount := Res.PathLength;
+end;
+{$ENDIF}
+
 // @unit-initialization $85F90C
 // @unit-finalization $85F8DC
 initialization
+{$IFDEF FPC}
+  gMTPathPoolLock := TCriticalSection.Create;
+finalization
+  ShutdownMTPathWorkerPool;
+  FreeAndNil(gMTPathPoolLock);
+{$ENDIF}
 end.

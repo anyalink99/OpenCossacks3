@@ -2,7 +2,7 @@ unit XCamera;
 
 interface
 uses OSWVectorTypes, Classes, OSWMisc, OSWScene, OSWGeometry, OSWVectorLists,
-  OSWSerializer, SysUtils, XMath, XTypes, XGameObject;
+  OSWSerializer, SysUtils, XMath, XTypes, XGameObject{$IFDEF FPC}, XCameraModern{$ENDIF};
 type
   TCamString = string[20];
   TXElasticMode = (emMoveAcceleration, emMoveDeceleration, emMovement, emRotation,
@@ -292,6 +292,20 @@ type
     procedure SetElasticTObjCamDistance(Distance: Single); // @addr $7AF1E8
     procedure SetElasticTargetObject(Value: TXGameObject); // @addr $7AEF44
     procedure MoveFreeRotationAroundTarget(Pitch, Turn: Single); // @addr $7AC598
+{$IFDEF FPC}
+  public
+    FModernController: TModernCameraController;
+    FModernConfigGen: LongWord;
+    FModernVanillaFocalLength: Single;
+    FModernFocalLengthApplied: Boolean;
+    procedure SyncModernCameraConfig;
+    function IsModernCameraEnabled: Boolean;
+    function IsCameraTrackPlaying: Boolean;
+    function IsModernCameraInteractive: Boolean;
+    procedure ApplyModernRestrictCeiling;
+    procedure ApplyModernCameraOptics;
+    property ModernController: TModernCameraController read FModernController;
+{$ENDIF}
   end;
 
   TXCameraList = class(TList) // @size $120
@@ -345,13 +359,71 @@ type
 type
   TXMovingStyle = (movConstantSpeed, movConstantTime); // @size $01
 
+{$IFDEF FPC}
+function GetModernCameraConfig: TModernCameraConfig;
+procedure ReloadModernCameraConfig(const IniFileName: string = 'cossacks.ini');
+{$ENDIF}
+
 implementation
 
 uses OSWPersistentClasses, XCliff, XGroup, XLODProxyActor,
-  XPlayer, XProject, XSpacePartition, XTerrain, XViewFrustum, OSWApplicationFileIO, XMisc;
+  XPlayer, XProject, XSpacePartition, XTerrain, XViewFrustum, OSWApplicationFileIO, XMisc
+  {$IFDEF FPC}, IniFiles, XCameraTrack{$ENDIF};
 
 const
   CameraProbeDirection: TVector = (0, -1, 0, 0); // @addr $8FA5A4
+
+{$IFDEF FPC}
+var
+  gModernCameraConfigLoaded: Boolean = False;
+  gModernCameraConfigGen: LongWord = 0;
+  gModernCameraConfig: TModernCameraConfig;
+
+function ResolveModernCameraIniPath(const IniFileName: string): string;
+var
+  ExeLocalPath: string;
+begin
+  Result := IniFileName;
+  if (Result <> '') and FileExists(Result) then
+    Exit;
+  if (IniFileName <> '') and (ExtractFilePath(IniFileName) = '') then
+  begin
+    ExeLocalPath := ExtractFilePath(ParamStr(0)) + IniFileName;
+    if FileExists(ExeLocalPath) then
+      Result := ExeLocalPath;
+  end;
+end;
+
+procedure ReloadModernCameraConfig(const IniFileName: string);
+var
+  ResolvedPath: string;
+  Ini: TMemIniFile;
+begin
+  gModernCameraConfig := DefaultModernCameraConfig;
+  ResolvedPath := ResolveModernCameraIniPath(IniFileName);
+  if (ResolvedPath <> '') and FileExists(ResolvedPath) then
+  begin
+    Ini := TMemIniFile.Create(ResolvedPath);
+    try
+      // Support both 0/1 and true/false/yes/no/on/off in cossacks.ini
+      Ini.SetBoolStringValues(True, ['1', 'true', 'yes', 'on']);
+      Ini.SetBoolStringValues(False, ['0', 'false', 'no', 'off']);
+      LoadModernCameraConfigFromIni(Ini, gModernCameraConfig);
+    finally
+      Ini.Free;
+    end;
+  end;
+  Inc(gModernCameraConfigGen);
+  gModernCameraConfigLoaded := True;
+end;
+
+function GetModernCameraConfig: TModernCameraConfig;
+begin
+  if not gModernCameraConfigLoaded then
+    ReloadModernCameraConfig('cossacks.ini');
+  Result := gModernCameraConfig;
+end;
+{$ENDIF}
 
 { @routine $7A5244 TXCamera_Create }
 constructor TXCamera.Create(AOwner: TComponent);
@@ -455,6 +527,12 @@ begin
   FDynFogDensity := 1;
   FDynFogPower := 0.5;
   FDynFogOffset := 0;
+{$IFDEF FPC}
+  FModernController := TModernCameraController.CreateWithConfig(GetModernCameraConfig);
+  FModernConfigGen := gModernCameraConfigGen;
+  FModernVanillaFocalLength := 50;
+  FModernFocalLengthApplied := False;
+{$ENDIF}
   ResetCamera;
 end;
 { @end $7A5244 }
@@ -470,6 +548,10 @@ begin
   FPosition.SetAsVector(PointMake(0, 12, 6));
   FCameraPosition := AffineVectorMake(0, 12, 6);
   SetFocalLength(50);
+{$IFDEF FPC}
+  FModernVanillaFocalLength := 50;
+  FModernFocalLengthApplied := False;
+{$ENDIF}
   SetDepthOfView(50);
   FMoveScale := 1;
   FRotateScale := 1;
@@ -489,6 +571,9 @@ end;
 { @routine $7A5884 TXCamera_Destroy }
 destructor TXCamera.Destroy;
 begin
+{$IFDEF FPC}
+  FreeAndNil(FModernController);
+{$ENDIF}
   FBoundary.Free;
   inherited Destroy;
 end;
@@ -527,6 +612,9 @@ begin
   FRestrictInfo.MaxX := GetMapW / 2.0 - 0;
   FRestrictInfo.MinZ := -(GetMapH / 2.0 - 0);
   FRestrictInfo.MaxZ := GetMapH / 2.0 - 0;
+{$IFDEF FPC}
+  ApplyModernRestrictCeiling;
+{$ENDIF}
   ResetElasticMode;
 end;
 { @end $7A58B4 }
@@ -876,6 +964,9 @@ begin
       else if FMoveToTarget then DoRayCastOffset(True, True);
     end;
     if FDynamicFocalLength or FDynamicDOF or FTransitionActive or FMoveToTarget then ModifyFocalLength;
+{$IFDEF FPC}
+    ApplyModernCameraOptics;
+{$ENDIF}
     FPosition.SetAsAffineVector(FCameraPosition);
     TargetObject.FPosition.SetAsAffineVector(FTargetPosition);
   end;
@@ -1797,6 +1888,10 @@ begin
   FUp.SetCoordinate(1, State.UpY);
   FUp.SetCoordinate(2, State.UpZ);
   SetFocalLength(State.FocalLength);
+{$IFDEF FPC}
+  FModernVanillaFocalLength := State.FocalLength;
+  FModernFocalLengthApplied := False;
+{$ENDIF}
   SetDepthOfView(State.DepthOfView);
   FMoveScale := State.MoveScale;
   FRotateScale := State.RotateScale;
@@ -1835,7 +1930,14 @@ begin
   State.UpX := FUp.FCoords[0];
   State.UpY := FUp.FCoords[1];
   State.UpZ := FUp.FCoords[2];
+{$IFDEF FPC}
+  if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) then
+    State.FocalLength := FModernVanillaFocalLength
+  else
+    State.FocalLength := FocalLength;
+{$ELSE}
   State.FocalLength := FocalLength;
+{$ENDIF}
   State.DepthOfView := DepthOfView;
   State.MoveScale := FMoveScale;
   State.RotateScale := FRotateScale;
@@ -2586,6 +2688,9 @@ end;
 procedure TXCamera.SetRestrictInfo(const Bounds: TXCameraRestrictInfo);
 begin
   FRestrictInfo := Bounds;
+{$IFDEF FPC}
+  ApplyModernRestrictCeiling;
+{$ENDIF}
   if FElasticDistance < FRestrictInfo.MinSphereLength then FElasticDistance := FRestrictInfo.MinSphereLength
   else if FElasticDistance > FRestrictInfo.SphereLength then FElasticDistance := FRestrictInfo.SphereLength;
   if FHeightTarget < FRestrictInfo.MinTargetHeight then FHeightTarget := FRestrictInfo.MinTargetHeight;
@@ -2690,6 +2795,11 @@ begin
   FDynFogPower := Node.ReadAsSingle('DynFogPower', 0.5);
   FDynFogOffset := Node.ReadAsSingle('DynFogOffset', 0);
   SetFocalLength(ClampValue(FocalLength, FMinFocalLength, FMaxFocalLength));
+{$IFDEF FPC}
+  FModernVanillaFocalLength := FocalLength;
+  FModernFocalLengthApplied := False;
+  ApplyModernRestrictCeiling;
+{$ENDIF}
 end;
 { @end $7AB704 }
 
@@ -4083,6 +4193,161 @@ begin
     Result := Overlay.GetWaterOffset + Overlay.FPosition.FCoords[1];
 end;
 { @end $7AF50C }
+
+{$IFDEF FPC}
+procedure TXCamera.SyncModernCameraConfig;
+var
+  Cfg: TModernCameraConfig;
+begin
+  Cfg := GetModernCameraConfig;
+  if FModernController = nil then
+  begin
+    FModernController := TModernCameraController.CreateWithConfig(Cfg);
+    FModernConfigGen := gModernCameraConfigGen;
+  end
+  else if FModernConfigGen <> gModernCameraConfigGen then
+  begin
+    FModernController.SetConfig(Cfg);
+    FModernConfigGen := gModernCameraConfigGen;
+  end;
+end;
+
+function TXCamera.IsModernCameraEnabled: Boolean;
+begin
+  SyncModernCameraConfig;
+  Result := (FModernController <> nil) and FModernController.Config.Enabled;
+end;
+
+function TXCamera.IsCameraTrackPlaying: Boolean;
+var
+  Proj: TXProject;
+  TrackList: TXCameraTrackList;
+  ActiveTrack: TXCameraTrack;
+begin
+  Result := False;
+  if (FOwner = nil) or not (FOwner.FProject is TXProject) then
+    Exit;
+  Proj := TXProject(FOwner.FProject);
+  if Proj.FMap = nil then
+    Exit;
+  TrackList := Proj.GetCameraTrackList;
+  if (TrackList <> nil) and TrackList.FActive then
+  begin
+    ActiveTrack := TrackList.Get(TrackList.FCurrentIndex);
+    if (ActiveTrack <> nil) and (ActiveTrack.GetMovementMode <> mmNone) then
+      Result := True;
+  end;
+end;
+
+function TXCamera.IsModernCameraInteractive: Boolean;
+begin
+  Result := IsModernCameraEnabled and
+            FAllowElasticMode and
+            (not FMoveToTarget) and
+            (not FTransitionActive) and
+            (not FMoveToMarkObject) and
+            (not FTurnToMarkObject) and
+            (not FTracking) and
+            (not IsCameraTrackPlaying);
+end;
+
+procedure TXCamera.ApplyModernRestrictCeiling;
+var
+  Cfg: TModernCameraConfig;
+begin
+  if not IsModernCameraEnabled then
+    Exit;
+  Cfg := FModernController.Config;
+  if FRestrictInfo.SphereHeight < Cfg.MaxHeight then
+    FRestrictInfo.SphereHeight := Cfg.MaxHeight;
+  if FRestrictInfo.SphereLength < Cfg.MaxHeight then
+    FRestrictInfo.SphereLength := Cfg.MaxHeight;
+  FModernController.SetMapBounds(
+    FRestrictInfo.MinX,
+    FRestrictInfo.MaxX,
+    FRestrictInfo.MinZ,
+    FRestrictInfo.MaxZ,
+    emCameraRestrict in FElasticModes
+  );
+end;
+
+procedure TXCamera.ApplyModernCameraOptics;
+var
+  ViewW, ViewH: Integer;
+  BaseFL, EffFL: Double;
+begin
+  if not IsModernCameraEnabled then
+  begin
+    if FModernFocalLengthApplied and (FModernVanillaFocalLength > 0) then
+      SetFocalLength(FModernVanillaFocalLength);
+    FModernFocalLengthApplied := False;
+    Exit;
+  end;
+
+  // Keep controller synchronized with engine pose even during cutscenes/scripts
+  FModernController.SyncFromEngine(
+    FTargetPosition[0], FTargetPosition[1], FTargetPosition[2],
+    FCameraPosition[0], FCameraPosition[1], FCameraPosition[2]
+  );
+
+  // Yield completely to CameraInfo* transitions, scripted locks, and cutscenes
+  if not IsModernCameraInteractive then
+  begin
+    FModernFocalLengthApplied := False;
+    Exit;
+  end;
+
+  // Refresh viewport dimensions from active viewer
+  ViewW := 0;
+  ViewH := 0;
+  if (FOwner <> nil) and (FOwner.FProject is TXProject) and
+     (TXProject(FOwner.FProject).FViewer <> nil) then
+  begin
+    ViewW := TXProject(FOwner.FProject).FViewer.GetWidth;
+    ViewH := TXProject(FOwner.FProject).FViewer.GetHeight;
+  end
+  else if (gProject <> nil) and (gProject.FViewer <> nil) then
+  begin
+    ViewW := gProject.FViewer.GetWidth;
+    ViewH := gProject.FViewer.GetHeight;
+  end;
+  if (ViewW > 0) and (ViewH > 0) then
+    FModernController.SetViewportSize(ViewW, ViewH);
+
+  // Ultrawide Hor+ FOV & TOSWCamera.FocalLength compensation (non-compounding)
+  if FModernController.Config.UltrawideFOVCompensation then
+  begin
+    if FDynamicFocalLength or (not FModernFocalLengthApplied) then
+      FModernVanillaFocalLength := FocalLength;
+    BaseFL := FModernVanillaFocalLength;
+    if BaseFL <= 0 then
+      BaseFL := FModernController.Config.BaseFocalLength;
+
+    EffFL := ComputeCompensatedFocalLength(
+      BaseFL,
+      FModernController.Config.ReferenceViewportHeight,
+      FModernController.Config.BaseVerticalFOVDeg,
+      FModernController.EffectiveVFOVDeg,
+      FModernController.ViewportHeight
+    );
+    if EffFL > 0 then
+    begin
+      SetFocalLength(EffFL);
+      FModernFocalLengthApplied := True;
+    end;
+  end
+  else if FModernFocalLengthApplied then
+  begin
+    if FModernVanillaFocalLength > 0 then
+      SetFocalLength(FModernVanillaFocalLength);
+    FModernFocalLengthApplied := False;
+  end;
+
+  // Extend far clip / DepthOfView dynamically when zoomed out to unlocked altitudes
+  if DepthOfView < FModernController.EffectiveFarClip then
+    SetDepthOfView(FModernController.EffectiveFarClip);
+end;
+{$ENDIF}
 
 // @unit-initialization $7AF5E0
 // @unit-finalization $7AF5B0

@@ -14,7 +14,7 @@ const
 var
   WrapLib: AnsiString = DefaultSteamLibrary; // @addr $8FA4EC
   System_InitWrapper: function: Boolean; cdecl; // @addr $904954
-  SteamWrapHandle: Cardinal = 0; // @addr $8FA4F0
+  SteamWrapHandle: {$IFDEF CPUX86_64}THandle{$ELSE}Cardinal{$ENDIF} = 0; // @addr $8FA4F0
   System_ShutdownWrapper: procedure; cdecl; // @addr $904958
   System_IsSteamRunning: Pointer; // @addr $90495C
   System_RestartAppIfNecessary: function(ownappid: Integer): Boolean; cdecl; // @addr $904960
@@ -548,28 +548,200 @@ function IsSteamwrapLoaded: Boolean; // @addr $6F415C
 
 implementation
 
-uses {$IFDEF LINUX}DynLibs{$ELSE}Windows{$ENDIF};
+uses {$IFDEF LINUX}DynLibs{$ELSE}Windows{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
 
 {$IFNDEF LINUX}
 var
   SavedSteamControlWord: Word; // @addr $905124
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+  SteamWrapUsingStub64: Boolean = False;
+  SteamWrapOwnsHandle: Boolean = False;
+
+procedure BindSteamWrapStubs;
+begin
+  System_InitWrapper := Stub_System_InitWrapper;
+  System_ShutdownWrapper := Stub_System_ShutdownWrapper;
+  System_IsSteamRunning := @Stub_System_IsSteamRunning;
+  System_RestartAppIfNecessary := Stub_System_RestartAppIfNecessary;
+  System_WriteMiniDump := Stub_System_WriteMiniDump;
+  System_SetMiniDumpComment := Stub_System_SetMiniDumpComment;
+  System_RunCallbacks := Stub_System_RunCallbacks;
+  System_RegisterCallbacks := Stub_System_RegisterCallbacks;
+
+  SteamUtils_GetSecondsSinceAppActive := Stub_SteamUtils_GetSecondsSinceAppActive;
+  SteamUtils_GetSecondsSinceComputerActive := Stub_SteamUtils_GetSecondsSinceComputerActive;
+  SteamUtils_GetConnectedUniverse := Stub_SteamUtils_GetConnectedUniverse;
+  SteamUtils_GetServerRealTime := Stub_SteamUtils_GetServerRealTime;
+  SteamUtils_GetIPCountry := Stub_SteamUtils_GetIPCountry;
+  SteamUtils_GetImageSize := Stub_SteamUtils_GetImageSize;
+  SteamUtils_GetImageRGBA := Stub_SteamUtils_GetImageRGBA;
+  SteamUtils_GetCurrentBatteryPower := Stub_SteamUtils_GetCurrentBatteryPower;
+  SteamUtils_GetAppID := Stub_SteamUtils_GetAppID;
+  SteamUtils_SetOverlayNotificationPosition := Stub_SteamUtils_SetOverlayNotificationPosition;
+  SteamUtils_IsAPICallCompleted := Stub_SteamUtils_IsAPICallCompleted;
+  SteamUtils_GetAPICallFailureReason := Stub_SteamUtils_GetAPICallFailureReason;
+  SteamUtils_GetAPICallResult := Stub_SteamUtils_GetAPICallResult;
+  SteamUtils_GetIPCCallCount := Stub_SteamUtils_GetIPCCallCount;
+  SteamUtils_SetWarningMessageHook := Stub_SteamUtils_SetWarningMessageHook;
+  SteamUtils_IsOverlayEnabled := Stub_SteamUtils_IsOverlayEnabled;
+  SteamUtils_OverlayNeedsPresent := Stub_SteamUtils_OverlayNeedsPresent;
+  SteamUtils_GetSteamUILanguage := Stub_SteamUtils_GetSteamUILanguage;
+  SteamUtils_IsSteamRunningInVR := Stub_SteamUtils_IsSteamRunningInVR;
+
+  SteamUser_GetSteamUser := Stub_SteamUser_GetSteamUser;
+  SteamUser_IsLoggedOn := Stub_SteamUser_IsLoggedOn;
+  SteamUser_GetSteamID := Stub_SteamUser_GetSteamID;
+  SteamUser_GetUserDataFolder := Stub_SteamUser_GetUserDataFolder;
+  SteamUser_UserHasLicenseForApp := Stub_SteamUser_UserHasLicenseForApp;
+  SteamUser_IsBehindNAT := Stub_SteamUser_IsBehindNAT;
+  SteamUser_GetGameBadgeLevel := Stub_SteamUser_GetGameBadgeLevel;
+  SteamUser_GetPlayerSteamLevel := Stub_SteamUser_GetPlayerSteamLevel;
+
+  SteamApps_IsSubscribed := Stub_SteamApps_IsSubscribed;
+  SteamApps_IsLowViolence := Stub_SteamApps_IsLowViolence;
+  SteamApps_IsCybercafe := Stub_SteamApps_IsCybercafe;
+  SteamApps_IsVACBanned := Stub_SteamApps_IsVACBanned;
+  SteamApps_GetCurrentGameLanguage := Stub_SteamApps_GetCurrentGameLanguage;
+  SteamApps_GetAvailableGameLanguages := Stub_SteamApps_GetAvailableGameLanguages;
+  SteamApps_IsSubscribedApp := Stub_SteamApps_IsSubscribedApp;
+  SteamApps_IsDlcInstalled := Stub_SteamApps_IsDlcInstalled;
+  SteamApps_GetEarliestPurchaseUnixTime := Stub_SteamApps_GetEarliestPurchaseUnixTime;
+  SteamApps_IsSubscribedFromFreeWeekend := Stub_SteamApps_IsSubscribedFromFreeWeekend;
+  SteamApps_GetDLCCount := Stub_SteamApps_GetDLCCount;
+  SteamApps_GetDLCDataByIndex := Stub_SteamApps_GetDLCDataByIndex;
+  SteamApps_GetAppInstallDir := Stub_SteamApps_GetAppInstallDir;
+  SteamApps_IsAppInstalled := Stub_SteamApps_IsAppInstalled;
+  SteamApps_GetAppOwner := Stub_SteamApps_GetAppOwner;
+  SteamApps_GetLaunchQueryParam := Stub_SteamApps_GetLaunchQueryParam;
+
+  SteamFriends_GetPersonaName := Stub_SteamFriends_GetPersonaName;
+  SteamFriends_SetPersonaName := Stub_SteamFriends_SetPersonaName;
+  SteamFriends_GetPersonaState := Stub_SteamFriends_GetPersonaState;
+  SteamFriends_GetFriendCount := Stub_SteamFriends_GetFriendCount;
+  SteamFriends_GetFriendByIndex := Stub_SteamFriends_GetFriendByIndex;
+  SteamFriends_GetFriendPersonaName := Stub_SteamFriends_GetFriendPersonaName;
+  SteamFriends_HasFriend := Stub_SteamFriends_HasFriend;
+
+  SteamUserStats_RequestCurrentStats := Stub_SteamUserStats_RequestCurrentStats;
+  SteamUserStats_GetStatInt32 := Stub_SteamUserStats_GetStatInt32;
+  SteamUserStats_GetStatFloat := Stub_SteamUserStats_GetStatFloat;
+  SteamUserStats_SetStatInt32 := Stub_SteamUserStats_SetStatInt32;
+  SteamUserStats_SetStatFloat := Stub_SteamUserStats_SetStatFloat;
+  SteamUserStats_GetAchievement := Stub_SteamUserStats_GetAchievement;
+  SteamUserStats_SetAchievement := Stub_SteamUserStats_SetAchievement;
+  SteamUserStats_ClearAchievement := Stub_SteamUserStats_ClearAchievement;
+  SteamUserStats_StoreStats := Stub_SteamUserStats_StoreStats;
+  SteamUserStats_GetNumAchievements := Stub_SteamUserStats_GetNumAchievements;
+  SteamUserStats_GetAchievementName := Stub_SteamUserStats_GetAchievementName;
+
+  SteamUGC_GetNumSubscribedItems := Stub_SteamUGC_GetNumSubscribedItems;
+  SteamUGC_GetSubscribedItems := Stub_SteamUGC_GetSubscribedItems;
+  SteamUGC_GetItemState := Stub_SteamUGC_GetItemState;
+  SteamUGC_GetItemInstallInfo := Stub_SteamUGC_GetItemInstallInfo;
+end;
+
+function TrySafeLoadSteamWrap64(const Candidate: AnsiString): THandle;
+var
+  WinErr: DWORD;
+  ModHandle: THandle;
+begin
+  Result := 0;
+  if Candidate = '' then Exit;
+  ModHandle := SafeLoadNativeLibrary(Candidate, WinErr);
+  if ModHandle = 0 then Exit;
+  if GetProcAddress(ModHandle, 'System_InitWrapper') = nil then
+  begin
+    FreeLibrary(ModHandle);
+    Exit;
+  end;
+  Result := ModHandle;
+end;
+{$ENDIF}
+{$ENDIF}
 {$ENDIF}
 
 { @routine $6ED1E0 GetSteamWrapAddress }
 function GetSteamWrapAddress(Name: PChar): Pointer;
 begin
+  {$IFNDEF LINUX}
+  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}
+  if SteamWrapHandle = 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  {$ENDIF}
+  {$ENDIF}
+  {$ENDIF}
   Result := GetProcAddress(SteamWrapHandle, Name);
 end;
 { @end $6ED1E0 }
 
 { @routine $6ED1F0 InitSteamWrap }
 function InitSteamWrap(FileName: AnsiString): Boolean;
+{$IFNDEF LINUX}
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+var
+  Status64: TSteamStubStatus;
+{$ENDIF}
+{$ENDIF}
+{$ENDIF}
 begin
   try
     Result := False;
     FreeSteamWrap;
     if Length(FileName) = 0 then
       FileName := DefaultSteamLibrary;
+    {$IFNDEF LINUX}
+    {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    { 1. Check PE architecture safely before loading requested wrapper DLL }
+    SteamWrapHandle := TrySafeLoadSteamWrap64(FileName);
+    if SteamWrapHandle <> 0 then
+    begin
+      SteamWrapOwnsHandle := True;
+      SteamWrapUsingStub64 := False;
+      WrapLib := FileName;
+    end
+    else
+    begin
+      { 2. Try dedicated native 64-bit wrapper (steamwrap64.dll) }
+      if LowerCase(ExtractFileName(FileName)) <> DEFAULT_STEAM_WRAP64_DLL then
+      begin
+        SteamWrapHandle := TrySafeLoadSteamWrap64(DEFAULT_STEAM_WRAP64_DLL);
+        if SteamWrapHandle <> 0 then
+        begin
+          SteamWrapOwnsHandle := True;
+          SteamWrapUsingStub64 := False;
+          WrapLib := DEFAULT_STEAM_WRAP64_DLL;
+        end;
+      end;
+
+      { 3. Fall back via XSteamStub64 (steam_api64.dll -> clean offline DRM-free stubs) }
+      if SteamWrapHandle = 0 then
+      begin
+        if not Steam64Init(FileName) then
+        begin
+          FreeSteamWrap;
+          Exit;
+        end;
+        Status64 := Steam64GetStatus;
+        SteamWrapHandle := Steam64GetModuleHandle;
+        SteamWrapOwnsHandle := False;
+        SteamWrapUsingStub64 := True;
+        if Status64.LoadedDllPath <> '' then
+          WrapLib := Status64.LoadedDllPath
+        else
+          WrapLib := FileName;
+        BindSteamWrapStubs;
+        Result := True;
+        Exit;
+      end;
+    end;
+    {$ELSE}
     SteamWrapHandle := LoadLibrary(PChar(FileName));
     if SteamWrapHandle = 0 then
     begin
@@ -577,6 +749,25 @@ begin
       Exit;
     end;
     WrapLib := FileName;
+    {$ENDIF}
+    {$ELSE}
+    SteamWrapHandle := LoadLibrary(PChar(FileName));
+    if SteamWrapHandle = 0 then
+    begin
+      FreeSteamWrap;
+      Exit;
+    end;
+    WrapLib := FileName;
+    {$ENDIF}
+    {$ELSE}
+    SteamWrapHandle := LoadLibrary(PChar(FileName));
+    if SteamWrapHandle = 0 then
+    begin
+      FreeSteamWrap;
+      Exit;
+    end;
+    WrapLib := FileName;
+    {$ENDIF}
     @System_InitWrapper := GetSteamWrapAddress('System_InitWrapper');
     @System_ShutdownWrapper := GetSteamWrapAddress('System_ShutdownWrapper');
     System_IsSteamRunning := GetSteamWrapAddress('System_IsSteamRunning');
@@ -1087,10 +1278,35 @@ end;
 procedure FreeSteamWrap;
 begin
   try
+    {$IFNDEF LINUX}
+    {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    if SteamWrapOwnsHandle and (SteamWrapHandle <> 0) then
+      FreeLibrary(SteamWrapHandle);
+    if SteamWrapUsingStub64 then
+      Steam64Shutdown;
+    {$ELSE}
     if SteamWrapHandle <> 0 then
       FreeLibrary(SteamWrapHandle);
+    {$ENDIF}
+    {$ELSE}
+    if SteamWrapHandle <> 0 then
+      FreeLibrary(SteamWrapHandle);
+    {$ENDIF}
+    {$ELSE}
+    if SteamWrapHandle <> 0 then
+      FreeLibrary(SteamWrapHandle);
+    {$ENDIF}
   finally
     SteamWrapHandle := 0;
+    {$IFNDEF LINUX}
+    {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    SteamWrapOwnsHandle := False;
+    SteamWrapUsingStub64 := False;
+    {$ENDIF}
+    {$ENDIF}
+    {$ENDIF}
     System_InitWrapper := nil;
     System_ShutdownWrapper := nil;
     System_IsSteamRunning := nil;
@@ -1597,7 +1813,19 @@ end;
 { @routine $6F415C IsSteamwrapLoaded }
 function IsSteamwrapLoaded: Boolean;
 begin
+  {$IFNDEF LINUX}
+  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}
+  Result := (SteamWrapHandle <> 0) or (SteamWrapUsingStub64 and Steam64IsLoaded);
+  {$ELSE}
   Result := SteamWrapHandle <> 0;
+  {$ENDIF}
+  {$ELSE}
+  Result := SteamWrapHandle <> 0;
+  {$ENDIF}
+  {$ELSE}
+  Result := SteamWrapHandle <> 0;
+  {$ENDIF}
 end;
 { @end $6F415C }
 

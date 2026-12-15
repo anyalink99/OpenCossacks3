@@ -99,6 +99,8 @@ type
   PGLhandleARB = ^GLhandleARB;
   TGLintptr = {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
   TGLsizeiptr = {$IFDEF CPUX86_64}PtrInt{$ELSE}Integer{$ENDIF};
+  PGLintptr = ^TGLintptr;
+  PGLsizeiptr = ^TGLsizeiptr;
   TGLsync = {$IFDEF CPUX86_64}Pointer{$ELSE}Integer{$ENDIF};
   GLsync = TGLsync;
   GLintptr = TGLintptr;
@@ -386,9 +388,9 @@ type
   PFNGLDELETEBUFFERSPROC = procedure(n: GLsizei; const buffers: PGLuint); stdcall;
   PFNGLGENBUFFERSPROC = procedure(n: GLsizei; buffers: PGLuint); stdcall;
   PFNGLISBUFFERPROC = function(buffer: GLuint): GLboolean; stdcall;
-  PFNGLBUFFERDATAPROC = procedure(target: GLenum; size: GLsizei; const data: Pointer; usage: GLenum); stdcall;
-  PFNGLBUFFERSUBDATAPROC = procedure(target: GLenum; offset: GLuint; size: GLsizei; const data: Pointer); stdcall;
-  PFNGLGETBUFFERSUBDATAPROC = procedure(target: GLenum; offset: GLuint; size: GLsizei; data: Pointer); stdcall;
+  PFNGLBUFFERDATAPROC = procedure(target: GLenum; size: GLsizeiptr; const data: Pointer; usage: GLenum); stdcall;
+  PFNGLBUFFERSUBDATAPROC = procedure(target: GLenum; offset: GLintptr; size: GLsizeiptr; const data: Pointer); stdcall;
+  PFNGLGETBUFFERSUBDATAPROC = procedure(target: GLenum; offset: GLintptr; size: GLsizeiptr; data: Pointer); stdcall;
   PFNGLMAPBUFFERPROC = function(target: GLenum; access: GLenum): Pointer; stdcall;
   PFNGLUNMAPBUFFERPROC = function(target: GLenum): GLboolean; stdcall;
   PFNGLGETBUFFERPARAMETERIVPROC = procedure(target: GLenum; pname: GLenum; params: PGLint); stdcall;
@@ -706,10 +708,10 @@ type
   PFNWGLBINDTEXIMAGEARBPROC = function(hPbuffer: HPBUFFERARB; iBuffer: Integer): BOOL; stdcall;
   PFNWGLCHOOSEPIXELFORMATARBPROC = function(DC: HDC; const piAttribIList: PGLint; const pfAttribFList: PGLFloat; nMaxFormats: GLuint; piFormats: PGLint; nNumFormats: PGLenum) : BOOL; stdcall;
   PFNWGLCREATEAFFINITYDCNVPROC = function(hGpuList: PHGPUNV): HDC; stdcall;
-  PFNWGLCREATEBUFFERREGIONARBPROC = function(DC: HDC; iLayerPlane: Integer; uType: TGLenum) : Integer; stdcall;
+  PFNWGLCREATEBUFFERREGIONARBPROC = function(DC: HDC; iLayerPlane: Integer; uType: TGLenum) : {$IFDEF CPUX86_64}THandle{$ELSE}Integer{$ENDIF}; stdcall;
   PFNWGLCREATECONTEXTATTRIBSARBPROC = function(DC: HDC; hShareContext: HGLRC; attribList: PGLint):HGLRC; stdcall;
   PFNWGLCREATEPBUFFERARBPROC = function(DC: HDC; iPixelFormat: GLInt; iWidth, iHeight : GLInt; const piAttribList: PGLint) : HPBUFFERARB; stdcall;
-  PFNWGLDELETEBUFFERREGIONARBPROC = procedure(hRegion: Integer); stdcall;
+  PFNWGLDELETEBUFFERREGIONARBPROC = procedure(hRegion: {$IFDEF CPUX86_64}THandle{$ELSE}Integer{$ENDIF}); stdcall;
   PFNWGLDELETEDCNVPROC = function(hdc: HDC): Boolean; stdcall;
   PFNWGLDESTROYPBUFFERARBPROC = function(hPbuffer: HPBUFFERARB): BOOL; stdcall;
   PFNWGLENUMGPUDEVICESNVPROC = function(hGpu: HGPUNV; iDeviceIndex: Cardinal; lpGpuDevice: PGPUDevice): Boolean; stdcall;
@@ -725,8 +727,8 @@ type
   PFNWGLQUERYPBUFFERARBPROC = function(hPbuffer: HPBUFFERARB; iAttribute : Integer; piValue: PGLint) : BOOL; stdcall;
   PFNWGLRELEASEPBUFFERDCARBPROC = function(hPbuffer: HPBUFFERARB; DC: HDC) : Integer; stdcall;
   PFNWGLRELEASETEXIMAGEARBPROC = function(hpBuffer: HPBUFFERARB; iBuffer: Integer): BOOL; stdcall;
-  PFNWGLRESTOREBUFFERREGIONARBPROC = function(hRegion: Integer; x, y, width, height: Integer; xSrc, ySrc: Integer): BOOL; stdcall;
-  PFNWGLSAVEBUFFERREGIONARBPROC = function(hRegion: Integer; x, y, width, height: Integer): BOOL; stdcall;
+  PFNWGLRESTOREBUFFERREGIONARBPROC = function(hRegion: {$IFDEF CPUX86_64}THandle{$ELSE}Integer{$ENDIF}; x, y, width, height: Integer; xSrc, ySrc: Integer): BOOL; stdcall;
+  PFNWGLSAVEBUFFERREGIONARBPROC = function(hRegion: {$IFDEF CPUX86_64}THandle{$ELSE}Integer{$ENDIF}; x, y, width, height: Integer): BOOL; stdcall;
   PFNWGLSETPBUFFERATTRIBARBPROC = function(hpBuffer: HPBUFFERARB; const piAttribList: PGLint): BOOL; stdcall;
   PFNWGLSWAPINTERVALEXTPROC = function(interval : Integer) : BOOL; stdcall;
 {$ENDIF}
@@ -877,9 +879,9 @@ type
   PFNGLDELETEBUFFERSARBPROC = procedure(n: GLsizei; const buffers: PGLuint); stdcall;
   PFNGLGENBUFFERSARBPROC = procedure(n: GLsizei; buffers: PGLuint); stdcall;
   PFNGLISBUFFERARBPROC = function(buffer: GLuint): GLboolean; stdcall;
-  PFNGLBUFFERDATAARBPROC = procedure(target: GLenum; size: GLsizei; const data: Pointer; usage: GLenum); stdcall;
-  PFNGLBUFFERSUBDATAARBPROC = procedure(target: GLenum; offset: GLuint; size: GLsizei; const data: Pointer); stdcall;
-  PFNGLGETBUFFERSUBDATAARBPROC = procedure(target: GLenum; offset: GLuint; size: GLsizei; data: Pointer); stdcall;
+  PFNGLBUFFERDATAARBPROC = procedure(target: GLenum; size: GLsizeiptr; const data: Pointer; usage: GLenum); stdcall;
+  PFNGLBUFFERSUBDATAARBPROC = procedure(target: GLenum; offset: GLintptr; size: GLsizeiptr; const data: Pointer); stdcall;
+  PFNGLGETBUFFERSUBDATAARBPROC = procedure(target: GLenum; offset: GLintptr; size: GLsizeiptr; data: Pointer); stdcall;
   PFNGLMAPBUFFERARBPROC = function(target: GLenum; access: GLenum): Pointer; stdcall;
   PFNGLUNMAPBUFFERARBPROC = function(target: GLenum): GLboolean; stdcall;
   PFNGLGETBUFFERPARAMETERIVARBPROC = procedure(target: GLenum; pname: GLenum; params: PGLint); stdcall;
@@ -963,8 +965,8 @@ type
   PFNGLFRAMEBUFFERTEXTURELAYERARBPROC = procedure ( target:TGLenum; attachment:TGLenum; texture:TGLuint; level:TGLint; layer:TGLint); stdcall;
   PFNGLFRAMEBUFFERTEXTUREFACEARBPROC = procedure ( target:TGLenum; attachment:TGLenum; texture:TGLuint; level:TGLint; face:TGLenum); stdcall;
   PFNGLVERTEXATTRIBDIVISORARBPROC = procedure(index: TGLuint; divisor: TGLuint);stdcall;
-  PFNGLMAPBUFFERRANGEPROC = function(target: TGLenum; offset: TGLint{ptr}; length: TGLsizei{ptr}; access: TGLbitfield ): Pointer;stdcall;
-  PFNGLFLUSHMAPPEDBUFFERRANGEPROC = procedure( target: TGLenum; offset: TGLint{ptr}; length: TGLsizei{ptr} );stdcall;
+  PFNGLMAPBUFFERRANGEPROC = function(target: TGLenum; offset: TGLintptr; length: TGLsizeiptr; access: TGLbitfield): Pointer; stdcall;
+  PFNGLFLUSHMAPPEDBUFFERRANGEPROC = procedure(target: TGLenum; offset: TGLintptr; length: TGLsizeiptr); stdcall;
   PFNGLTEXBUFFERARBPROC = procedure(target: TGLenum; internalformat: TGLEnum; buffer: TGLuint);stdcall;
   PFNGLBINDVERTEXARRAYPROC = procedure(_array: TGLuint);stdcall;
   PFNGLDELETEVERTEXARRAYSPROC = procedure(n: TGLsizei; arrays: PGLuint);stdcall;
@@ -1291,7 +1293,7 @@ type
     params: PGLint); stdcall;
   PFNGLGETMULTITEXPARAMETERIUIVEXTPROC = procedure(texture: Cardinal; target: Cardinal; pname: Cardinal;
     params: PGLuint); stdcall;
-  PFNGLNAMEDBUFFERDATAEXTPROC = procedure(buffer: Cardinal; size: TGLsizei; const data: PGLvoid; usage: Cardinal); stdcall;
+  PFNGLNAMEDBUFFERDATAEXTPROC = procedure(buffer: Cardinal; size: GLsizeiptr; const data: PGLvoid; usage: Cardinal); stdcall;
   PFNGLNAMEDBUFFERSUBDATAEXTPROC = procedure(buffer: Cardinal; offset: GLintptr; size: GLsizeiptr;
     const data: PGLvoid); stdcall;
   PFNGLMAPNAMEDBUFFEREXTPROC = function(buffer: Cardinal; access: Cardinal): PGLvoid; stdcall;
@@ -1561,12 +1563,12 @@ type
     const Data: Pointer); stdcall;
   PFNGLBindBuffersBase = procedure(target: Cardinal; first: Cardinal; count: TGLsizei; const buffers: PGLuint); stdcall;
   PFNGLBindBuffersRange = procedure(target: Cardinal; first: Cardinal; count: TGLsizei; const buffers: PGLuint;
-    const offsets: GLintptr; const sizes: GLsizeiptr); stdcall;
+    const offsets: PGLintptr; const sizes: PGLsizeiptr); stdcall;
   PFNGLBindTextures = procedure(first: Cardinal; count: TGLsizei; const textures: PGLuint); stdcall;
   PFNGLBindSamplers = procedure(first: Cardinal; count: TGLsizei; const samplers: PGLuint); stdcall;
   PFNGLBindImageTextures = procedure(first: Cardinal; count: TGLsizei; const textures: PGLuint); stdcall;
-  PFNGLBindVertexBuffers = procedure(first: Cardinal; count: TGLsizei; const buffers: Cardinal;
-    const offsets: GLintptr; const strides: PGLsizei); stdcall;
+  PFNGLBindVertexBuffers = procedure(first: Cardinal; count: TGLsizei; const buffers: PGLuint;
+    const offsets: PGLintptr; const strides: PGLsizei); stdcall;
   PFNGLTextureView = procedure(texture: Cardinal; target: Cardinal; origtexture: Cardinal; internalformat: Cardinal;
     minlevel: Cardinal; numlevels: Cardinal; minlayer: Cardinal; numlayers: Cardinal); stdcall;
   PFNGLBindVertexBuffer = procedure(bindingindex: Cardinal; buffer: Cardinal; offset: GLintptr; stride: TGLsizei); stdcall;

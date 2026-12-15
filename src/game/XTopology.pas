@@ -176,7 +176,7 @@ type
 
 implementation
 
-uses XWorld, XProject, XGameObject, XGroup, XPlayer, OSWGeometry, Math, XMath, OSWApplicationFileIO;
+uses XWorld, XProject, XGameObject, XGroup, XPlayer, OSWGeometry, Math, XMath, OSWApplicationFileIO, XMisc;
 
 {$IFNDEF FPC}
 type
@@ -3566,7 +3566,7 @@ begin
       Group := TXGroup(FPathGroups[Row]);
       PlayerIndex := TXPlayer(Group.GetPlayer).GetPlayerIndex;
       Stream.Write(PlayerIndex, SizeOf(PlayerIndex));
-      Stream.Write(Group.StoredGroupName, SizeOf(Group.StoredGroupName));
+      SaveStrStream(Stream, Group.StoredGroupName);
     end;
     for Row := 0 to FWidth - 1 do
       for Column := 0 to FHeight - 1 do
@@ -3649,7 +3649,7 @@ begin
     for I := 0 to Count - 1 do
     begin
       Stream.Read(PlayerIndex, SizeOf(PlayerIndex));
-      Stream.Read(GroupName, SizeOf(GroupName));
+      GroupName := LoadStrStream(Stream);
       if (PlayerIndex >= 0) and (PlayerIndex < gProject.FPlayers.Count) then
       begin
         Group := TXGroups(gProject.FPlayers.GetPlayer(PlayerIndex).FGroups).GetGroupByName(GroupName);

@@ -226,12 +226,14 @@ const
   GLTextureWrapS = $2802;
   GLTextureWrapT = $2803;
   GLTextureDepthMode = $884B;
+  GLNearestFilter = $2600;
   GLLinearFilter = $2601;
   GLClampToEdge = $812F;
   GLRGBA8Format = $8058;
   GLDepth24Format = $81A6;
   GLRGBAFormat = $1908;
   GLDepthFormat = $1902;
+  GLUnsignedByteType = $1401;
   GLFloatType = $1406;
   GLLuminanceFormat = $1909;
   GLColorAttachment = $8CE0;
@@ -381,11 +383,15 @@ end;
 { @routine $5D1C08 TXPHDR_IsFSAAAvailable }
 function TXPHDR.IsFSAAAvailable(var RCI: TRenderContextInfo): Boolean;
 begin
+  if not GetFSAASupport then
+  begin
+    Result := False;
+    Exit;
+  end;
   if FMaxSamples = -1 then
     glGetIntegerv($8D57, @FMaxSamples);
-  Result := (FMaxSamples >= 2) and GetFSAASupport and
-    (TOSWSceneBuffer(RCI.Buffer).AntiAliasing > aaNone) and
-    (GLVendor <> dglATI) and (gAdapter_SubVersionBuild <= $20012);
+  Result := (FMaxSamples >= 2) and
+    (TOSWSceneBuffer(RCI.Buffer).AntiAliasing > aaNone);
 end;
 { @end $5D1C08 }
 
@@ -419,8 +425,7 @@ begin
       if not FDepthAttached then
         DOFAttach(RCI);
       Attachments[0] := GLColorAttachment;
-      Attachments[1] := GLDepthAttachment;
-      glDrawBuffersARB(2, @Attachments);
+      glDrawBuffersARB(1, @Attachments);
     end
     else if FDepthAttached then
       DOFUnattach(RCI);
@@ -469,7 +474,7 @@ begin
       glBindFramebufferEXT(GLReadFramebuffer, FMultisampleBuffer.Handle);
       glBindFramebufferEXT(GLDrawFramebuffer, FColorBuffer.Handle);
       glBlitFramebufferEXT(0, 0, FWidth, FHeight, 0, 0, FWidth, FHeight,
-        GLColorBufferBit or GLDepthBufferBit, GLLinearFilter);
+        GLColorBufferBit or GLDepthBufferBit, GLNearestFilter);
       glBindFramebufferEXT(GLReadFramebuffer, 0);
       glBindFramebufferEXT(GLDrawFramebuffer, 0);
       RCI.States.UnbindFBOHandle(FMultisampleBuffer);
@@ -648,13 +653,13 @@ begin
       RCI.States.SetGLCurrentTexture(3, FTextureTarget, FDepthTexture.Handle);
       glEnable(FTextureTarget);
     end;
-    if GammaEnabled and (FToneMap.FGammaTexture <> 0) then
+    if GammaEnabled and Assigned(FToneMap.FGammaTexture) then
     begin
-      if not TOSWLibMaterial(FToneMap.FGammaTexture).Material.GetTexture.IsHandleAllocated then
-        TOSWLibMaterial(FToneMap.FGammaTexture).Material.GetTexture.GetHandle;
+      if not FToneMap.FGammaTexture.Material.GetTexture.IsHandleAllocated then
+        FToneMap.FGammaTexture.Material.GetTexture.GetHandle;
       glActiveTextureARB(GLTextureUnit0 + 4);
       RCI.States.SetGLCurrentTexture(4, FTextureTarget,
-        TOSWLibMaterial(FToneMap.FGammaTexture).Material.GetTexture.TextureHandle.Handle);
+        FToneMap.FGammaTexture.Material.GetTexture.TextureHandle.Handle);
       glEnable(FTextureTarget);
     end;
     RCI.States.ApplyShader(FToneMap, @RCI, Self);
@@ -685,7 +690,7 @@ begin
     glVertex2f(-FWidth * 0.5, -FHeight * 0.5);
     glEnd;
     RCI.States.UnApplyShader(FToneMap, @RCI);
-    if GammaEnabled and (FToneMap.FGammaTexture <> 0) then
+    if GammaEnabled and Assigned(FToneMap.FGammaTexture) then
     begin
       glActiveTextureARB(GLTextureUnit0 + 4);
       RCI.States.SetGLCurrentTexture(4, FTextureTarget, 0);
@@ -938,7 +943,7 @@ begin
     glTexParameteri(FTextureTarget, GLTextureWrapS, GLClampToEdge);
     glTexParameteri(FTextureTarget, GLTextureWrapT, GLClampToEdge);
     glTexImage2D(FTextureTarget, 0, GLRGBA8Format, FWidth, FHeight, 0,
-      GLRGBAFormat, GLFloatType, nil);
+      GLRGBAFormat, GLUnsignedByteType, nil);
     FColorBuffer.DestroyHandle;
     FColorBuffer.Initialize(FTextureTarget, FColorTexture.Handle, FWidth, FHeight,
       FColorBuffer.DepthBuffer, False);
@@ -977,7 +982,7 @@ begin
     glTexParameteri(FTextureTarget, GLTextureWrapS, GLClampToEdge);
     glTexParameteri(FTextureTarget, GLTextureWrapT, GLClampToEdge);
     glTexImage2D(FTextureTarget, 0, GLRGBA8Format, FBlurWidth, FBlurHeight, 0,
-      GLRGBAFormat, GLFloatType, nil);
+      GLRGBAFormat, GLUnsignedByteType, nil);
     FScratchBuffer.DestroyHandle;
     FScratchBuffer.Initialize(FTextureTarget, FScratchTexture.Handle, FBlurWidth, FBlurHeight,
       FScratchBuffer.DepthBuffer, False);
@@ -991,7 +996,7 @@ begin
     glTexParameteri(FTextureTarget, GLTextureWrapS, GLClampToEdge);
     glTexParameteri(FTextureTarget, GLTextureWrapT, GLClampToEdge);
     glTexImage2D(FTextureTarget, 0, GLRGBA8Format, FBlurWidth, FBlurHeight, 0,
-      GLRGBAFormat, GLFloatType, nil);
+      GLRGBAFormat, GLUnsignedByteType, nil);
     FBlurBuffer.DestroyHandle;
     FBlurBuffer.Initialize(FTextureTarget, FBlurTexture.Handle, FBlurWidth, FBlurHeight,
       FBlurBuffer.DepthBuffer, False);
@@ -1005,7 +1010,7 @@ begin
     glTexParameteri(FTextureTarget, GLTextureWrapS, GLClampToEdge);
     glTexParameteri(FTextureTarget, GLTextureWrapT, GLClampToEdge);
     glTexImage2D(FTextureTarget, 0, GLRGBA8Format, FBlurWidth, FBlurHeight, 0,
-      GLRGBAFormat, GLFloatType, nil);
+      GLRGBAFormat, GLUnsignedByteType, nil);
     FHDRBuffer.DestroyHandle;
     FHDRBuffer.Initialize(FTextureTarget, FHDRTexture.Handle, FBlurWidth, FBlurHeight,
       FHDRBuffer.DepthBuffer, False);
@@ -1423,7 +1428,7 @@ begin
       GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
       if not Assigned(GammaMaterial) then GammaTexName := '';
     end;
-    HDR.FToneMap.FGammaTexture := Integer(GammaMaterial);
+    HDR.FToneMap.FGammaTexture := GammaMaterial;
   end;
 end;
 { @end $5D3FB8 }
@@ -1482,7 +1487,7 @@ begin
         GammaMaterial := HDR.MaterialLibrary.LibMaterialByName(GammaTexName);
         if not Assigned(GammaMaterial) then GammaTexName := '';
       end;
-      HDR.FToneMap.FGammaTexture := Integer(GammaMaterial);
+      HDR.FToneMap.FGammaTexture := GammaMaterial;
     end;
   end;
 end;
@@ -1804,12 +1809,12 @@ begin
       if Transition < 0.5 then
       begin
         HDR.FToneMap.FGammaFade := OSWGeometry.Lerp(FromGammaFade, 0, Transition * 2);
-        HDR.FToneMap.FGammaTexture := Integer(FromGammaMaterial);
+        HDR.FToneMap.FGammaTexture := FromGammaMaterial;
       end
       else
       begin
         HDR.FToneMap.FGammaFade := OSWGeometry.Lerp(0, ToGammaFade, (Transition - 0.5) * 2);
-        HDR.FToneMap.FGammaTexture := Integer(ToGammaMaterial);
+        HDR.FToneMap.FGammaTexture := ToGammaMaterial;
       end;
     end;
   end;

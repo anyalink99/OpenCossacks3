@@ -2265,7 +2265,7 @@ var
   Info: TXArgInfo;
   Value: Pointer;
   ArgType: TDSTypeBase;
-  Active, DataSize: Integer;
+  Active, TypeSize, DataSize: Integer;
 begin
   if GetDataCount = 0 then Active := 0 else Active := GetInfoCountEnabled;
   Stream.Write(Active, SizeOf(Active));
@@ -2284,8 +2284,9 @@ begin
           FillStreamZeroBytes(Stream, SizeOf(Integer))
         else
         begin
+          TypeSize := DMScript.GetWireTypeSize32(ArgType);
           DataSize := DMScript.GetStreamSizeTypeBase(ArgType, Value, Info.Key, FOwner, True);
-          Stream.Write(Info.Size, SizeOf(Info.Size));
+          Stream.Write(TypeSize, SizeOf(TypeSize));
           Stream.Write(DataSize, SizeOf(DataSize));
           Stream.Write(Info.SavedIndex, SizeOf(Info.SavedIndex));
           if Info.SavedIndex = -1 then
@@ -2332,7 +2333,7 @@ begin
           TypeName := LoadStrStream(Stream);
           if DMScript <> nil then CurrentType := DMScript.GetTypeBase(TypeName, nil)
           else CurrentType := nil;
-          if (CurrentType = nil) or (CurrentType.GetSize <> TypeSize) then
+          if (CurrentType = nil) or not DMScript.MatchesSerializedTypeSize(CurrentType, TypeSize) then
           begin
             Stream.Seek(DataSize, soCurrent);
             {$IFNDEF UTILITY}eLog('LoadDataFromStream() - serialized type of argument not found: ' + Name + '=' + TypeName){$ENDIF};
@@ -2349,7 +2350,7 @@ begin
           else Info := nil;
           if (DMScript <> nil) and (Info <> nil) then CurrentType := DMScript.GetTypeBase(Info.TypeName, nil)
           else CurrentType := nil;
-          if (CurrentType = nil) or ((Info <> nil) and (Info.Size <> TypeSize)) then
+          if (CurrentType = nil) or (Info = nil) then
           begin
             Stream.Seek(DataSize, soCurrent);
             {$IFNDEF UTILITY}eLog('LoadDataFromStream() - serialized type of argument not found: ' + Name + '=' + TypeName){$ENDIF};
@@ -2364,9 +2365,16 @@ begin
               StoredType := DMScript.FTypeBaseByTypeName.GetTypeByName(Info.TypeName)
             else
               StoredType := nil;
-            if StoredType = nil then
+            if (Info.Size <> TypeSize) and
+              not DMScript.MatchesSerializedTypeSize(CurrentType, TypeSize) and
+              not DMScript.MatchesSerializedTypeSize(StoredType, TypeSize) then
             begin
-              if CurrentType.GetSize <> TypeSize then
+              Stream.Seek(DataSize, soCurrent);
+              {$IFNDEF UTILITY}eLog('LoadDataFromStream() - serialized type of argument not found: ' + Name + '=' + TypeName){$ENDIF};
+            end
+            else if StoredType = nil then
+            begin
+              if not DMScript.MatchesSerializedTypeSize(CurrentType, TypeSize) then
               begin
                 Stream.Seek(DataSize, soCurrent);
                 {$IFNDEF UTILITY}eLog('LoadDataFromStream() - invalid serialized type of argument: ' + Name + '=' + TypeName){$ENDIF};
@@ -2377,7 +2385,7 @@ begin
                 DMScript.LoadStreamTypeBase(Stream, nil, CurrentType, Data, Info.Key, FOwner, True, True);
               end;
             end
-            else if StoredType.GetSize <> TypeSize then
+            else if not DMScript.MatchesSerializedTypeSize(StoredType, TypeSize) then
             begin
               Stream.Seek(DataSize, soCurrent);
               {$IFNDEF UTILITY}eLog('LoadDataFromStream() - invalid serialized type of argument: ' + Name + '=' + TypeName){$ENDIF};
@@ -2409,7 +2417,8 @@ end;
 procedure TXStateMachineArgs.LoadInfoFromStruct(Node: TOSWParserStruct);
 var
   Key, TypeName: AnsiString;
-  I, Size, Index: Integer;
+  I, Size, MemSize, Index: Integer;
+  ArgType: TDSTypeBase;
   Child: TOSWParserStruct;
 begin
   ClearInfoData;
@@ -2419,7 +2428,14 @@ begin
     Key := Child.ReadAsString('k', '');
     Size := Child.ReadAsInteger('s', 0);
     TypeName := Child.ReadAsString('t', '');
-    Index := GetOrAddInfo(Key, TypeName, Size);
+    MemSize := Size;
+    if DMScript <> nil then
+    begin
+      ArgType := DMScript.GetTypeBase(TypeName, nil);
+      if ArgType <> nil then
+        MemSize := ArgType.GetSize;
+    end;
+    Index := GetOrAddInfo(Key, TypeName, MemSize);
     GetInfoByInd(Index).TypeIndex := Child.ReadAsInteger('i', 0);
     GetInfoByInd(Index).SavedIndex := Child.ReadAsInteger('a', 0);
   end;
@@ -2429,7 +2445,8 @@ end;
 procedure TXStateMachineArgs.LoadInfoFromStream(Stream: TStream);
 var
   Key, TypeName: AnsiString;
-  Count, I, TypeIndex, SavedIndex, Size, Index: Integer;
+  Count, I, TypeIndex, SavedIndex, Size, MemSize, Index: Integer;
+  ArgType: TDSTypeBase;
 begin
   ClearInfoData;
   Stream.Read(Count, SizeOf(Count));
@@ -2440,7 +2457,14 @@ begin
     TypeName := LoadStrStream(Stream);
     Stream.Read(TypeIndex, SizeOf(TypeIndex));
     Stream.Read(SavedIndex, SizeOf(SavedIndex));
-    Index := GetOrAddInfo(Key, TypeName, Size);
+    MemSize := Size;
+    if DMScript <> nil then
+    begin
+      ArgType := DMScript.GetTypeBase(TypeName, nil);
+      if ArgType <> nil then
+        MemSize := ArgType.GetSize;
+    end;
+    Index := GetOrAddInfo(Key, TypeName, MemSize);
     GetInfoByInd(Index).TypeIndex := TypeIndex;
     GetInfoByInd(Index).SavedIndex := SavedIndex;
   end;
@@ -2449,8 +2473,9 @@ end;
 { @routine $8669BC TXStateMachineArgs_SaveInfoToStruct }
 procedure TXStateMachineArgs.SaveInfoToStruct(Node: TOSWParserStruct);
 var
-  Index, I: Integer;
+  Index, I, WireSize: Integer;
   Info: TXArgInfo;
+  ArgType: TDSTypeBase;
   Child: TOSWParserStruct;
 begin
   Index := 0;
@@ -2459,9 +2484,17 @@ begin
     Info := GetInfoByInd(I);
     if Info.Active then
     begin
+      if DMScript <> nil then
+        ArgType := DMScript.GetTypeBase(Info.TypeName, nil)
+      else
+        ArgType := nil;
+      if ArgType <> nil then
+        WireSize := DMScript.GetWireTypeSize32(ArgType)
+      else
+        WireSize := Info.Size;
       Child := Node.AddChild('*');
       Child.WriteAsString('k', Info.Key);
-      Child.WriteAsInteger('s', Info.Size);
+      Child.WriteAsInteger('s', WireSize);
       Child.WriteAsString('t', Info.TypeName);
       Child.WriteAsInteger('i', Info.TypeIndex);
       Info.SavedIndex := Index;
@@ -2474,8 +2507,9 @@ end;
 
 procedure TXStateMachineArgs.SaveInfoToStream(Stream: TStream);
 var
-  Index, I: Integer;
+  Index, I, WireSize: Integer;
   Info: TXArgInfo;
+  ArgType: TDSTypeBase;
 begin
   Index := GetInfoCountEnabled;
   Stream.Write(Index, SizeOf(Index));
@@ -2485,8 +2519,16 @@ begin
     Info := GetInfoByInd(I);
     if Info.Active then
     begin
+      if DMScript <> nil then
+        ArgType := DMScript.GetTypeBase(Info.TypeName, nil)
+      else
+        ArgType := nil;
+      if ArgType <> nil then
+        WireSize := DMScript.GetWireTypeSize32(ArgType)
+      else
+        WireSize := Info.Size;
       SaveStrStream(Stream, Info.Key);
-      Stream.Write(Info.Size, SizeOf(Info.Size));
+      Stream.Write(WireSize, SizeOf(WireSize));
       SaveStrStream(Stream, Info.TypeName);
       Stream.Write(Info.TypeIndex, SizeOf(Info.TypeIndex));
       Info.SavedIndex := Index;
@@ -2615,6 +2657,8 @@ end;
 function TXStateMachineArgs.GetOrAddData(Index: Integer): Pointer;
 var
   Info: TXArgInfo;
+  ArgType: TDSTypeBase;
+  AllocSize: Integer;
 begin
   if Index >= GetDataCount then
   begin
@@ -2627,9 +2671,13 @@ begin
     Info := GetInfoByInd(Index);
     if (Info <> nil) and (Info.Size > 0) then
     begin
-      GetMem(Result, Info.Size);
-      FillChar(Result^, Info.Size, 0);
-      DMScript.ConstructorData(DMScript.GetTypeBase(Info.TypeName, nil), Result);
+      ArgType := DMScript.GetTypeBase(Info.TypeName, nil);
+      AllocSize := Info.Size;
+      if (ArgType <> nil) and (ArgType.GetSize > AllocSize) then
+        AllocSize := ArgType.GetSize;
+      GetMem(Result, AllocSize);
+      FillChar(Result^, AllocSize, 0);
+      DMScript.ConstructorData(ArgType, Result);
       FValues.Data^[Index] := Result;
     end;
   end;
@@ -2651,7 +2699,8 @@ procedure TXStateMachineArgs.PrepareData;
 var
   Args: TXStateMachineArgs;
   Info: TXArgInfo;
-  I: Integer;
+  ArgType: TDSTypeBase;
+  I, AllocSize: Integer;
   Data: Pointer;
 begin
   Args := GetOwnerArgs;
@@ -2665,9 +2714,13 @@ begin
         Info := TXArgInfo(Args.FInfo.List^[I]);
         if Assigned(Info) and (Info.Size > 0) then
         begin
-          GetMem(Data, Info.Size);
-          FillChar(Data^, Info.Size, 0);
-          DMScript.ConstructorData(DMScript.GetTypeBase(Info.TypeName, nil), Data);
+          ArgType := DMScript.GetTypeBase(Info.TypeName, nil);
+          AllocSize := Info.Size;
+          if (ArgType <> nil) and (ArgType.GetSize > AllocSize) then
+            AllocSize := ArgType.GetSize;
+          GetMem(Data, AllocSize);
+          FillChar(Data^, AllocSize, 0);
+          DMScript.ConstructorData(ArgType, Data);
           FValues.Data^[I] := Data;
         end;
       end;

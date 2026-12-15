@@ -1,0 +1,1939 @@
+#!/usr/bin/env python3
+"""Isolated 64-bit Win64 Cossacks 3 Game Sandbox Launcher & Smoke Tester.
+
+Zero-dependency Python 3 (stdlib + Win32 ctypes) launcher that lets developers
+and players run `cossacks64.exe` against an owned Cossacks 3 installation with
+100% isolation (zero writes to Steam/GOG install files or `Documents\\cossacks`).
+
+Key safety & isolation features:
+  1. Read-Only Game Discovery: auto-detects Steam / GOG installs or uses `--game-dir`.
+  2. Instant Zero-Copy NTFS Junctions: links read-only `data/` (and `dlcs/`) via
+     `cmd /c mklink /J` so 10+ GB of assets require 0 bytes copied.
+  3. 64-bit Runtime Staging: stages `cossacks64.exe` + verified AMD64 `OpenAL32.dll`,
+     `ogg.dll`, `vorbis.dll`, `vorbisfile.dll` (auto-invoking
+     `tools/fetch_win64_runtime_dlls.py` if missing) and rejects any 32-bit DLLs.
+  4. Full Config & Save Isolation: writes isolated `cossacks.ini` and `cossacks64.ini`
+     (`LogFileEnabled=true`, `LogFileRoot=true`, `HideHelloScreen=true`,
+     `[FastBoot] SkipHelloScreen=true`) plus redirects `GameSaveDirectoryPath` into
+     the sandbox (`log/`, `profiles/`) so `Documents\\cossacks\\` is untouched.
+  5. Junction-Safe Cleanup (`--clean`): unlinks reparse points using ONLY `os.rmdir`
+     / `cmd /c rmdir` (NEVER calling `shutil.rmtree` across junctions!), leaving the
+     owned Steam/GOG game assets 100% untouchable.
+
+Modes:
+  python tools/run_win64_sandbox.py --prepare
+  python tools/run_win64_sandbox.py --smoke 4
+  python tools/run_win64_sandbox.py --launch
+  python tools/run_win64_sandbox.py --clean
+  python tools/run_win64_sandbox.py --status --json
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import ctypes
+import ctypes.wintypes as wintypes
+import datetime
+import io
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SANDBOX_DIR = ROOT / ".local" / "sandbox_win64"
+DEFAULT_EXE_PATH = ROOT / ".local" / "build_win64" / "exe" / "cossacks64.exe"
+DEFAULT_RUNTIME_DIR = ROOT / ".local" / "runtime_win64"
+FETCH_DLLS_SCRIPT = ROOT / "tools" / "fetch_win64_runtime_dlls.py"
+
+REQUIRED_RUNTIME_DLLS: tuple[str, ...] = (
+    "OpenAL32.dll",
+    "ogg.dll",
+    "vorbis.dll",
+    "vorbisfile.dll",
+)
+SANDBOX_MANIFEST_NAME = ".sandbox_win64_manifest.json"
+
+# Win32 constants
+INVALID_FILE_ATTRIBUTES = 0xFFFFFFFF
+FILE_ATTRIBUTE_DIRECTORY = 0x0010
+FILE_ATTRIBUTE_REPARSE_POINT = 0x0400
+
+PROCESS_QUERY_INFORMATION = 0x0400
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+PROCESS_VM_READ = 0x0010
+LIST_MODULES_ALL = 0x03
+
+WM_CLOSE = 0x0010
+CSIDL_PERSONAL = 0x0005
+
+PFD_DOUBLEBUFFER = 0x00000001
+PFD_DRAW_TO_WINDOW = 0x00000004
+PFD_SUPPORT_OPENGL = 0x00000020
+PFD_GENERIC_FORMAT = 0x00000040
+PFD_GENERIC_ACCELERATED = 0x00001000
+
+# PE constants
+IMAGE_DOS_SIGNATURE = b"MZ"
+IMAGE_NT_SIGNATURE = b"PE\x00\x00"
+IMAGE_FILE_MACHINE_I386 = 0x014C
+IMAGE_FILE_MACHINE_AMD64 = 0x8664
+IMAGE_NT_OPTIONAL_HDR64_MAGIC = 0x020B
+
+# Known 64-bit OpenGL ICD & graphics/audio module matchers
+OPENGL_ICD_PATTERNS = (
+    "opengl32.dll",
+    "glu32.dll",
+    "nvoglv64.dll",
+    "nvoglv32.dll",
+    "atio6axx.dll",
+    "atig6pxx.dll",
+    "atig6txx.dll",
+    "amdxc64.dll",
+    "ig7icd64.dll",
+    "ig8icd64.dll",
+    "ig9icd64.dll",
+    "ig10icd64.dll",
+    "ig11icd64.dll",
+    "ig12icd64.dll",
+    "igxelpicd64.dll",
+    "igxeicd64.dll",
+    "opengl32sw.dll",
+    "mesa",
+    "llvmpipe",
+)
+AUDIO_MODULE_NAMES = {
+    "openal32.dll",
+    "soft_oal.dll",
+    "ogg.dll",
+    "vorbis.dll",
+    "vorbisfile.dll",
+    "vorbisenc.dll",
+    "winmm.dll",
+    "dsound.dll",
+    "avrt.dll",
+}
+
+DEFAULT_GAME_CANDIDATES: tuple[Path, ...] = (
+    Path(r"C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3"),
+    Path(r"D:\SteamLibrary\steamapps\common\Cossacks 3"),
+    Path(r"C:\Program Files\Steam\steamapps\common\Cossacks 3"),
+    Path(r"E:\SteamLibrary\steamapps\common\Cossacks 3"),
+    Path(r"F:\SteamLibrary\steamapps\common\Cossacks 3"),
+    Path(r"C:\SteamLibrary\steamapps\common\Cossacks 3"),
+    Path(r"C:\GOG Games\Cossacks 3"),
+    Path(r"D:\GOG Games\Cossacks 3"),
+)
+
+
+# ---------------------------------------------------------------------------
+# Win32 ctypes structures & helpers
+# ---------------------------------------------------------------------------
+
+class RECT(ctypes.Structure):
+    _fields_ = [
+        ("left", wintypes.LONG),
+        ("top", wintypes.LONG),
+        ("right", wintypes.LONG),
+        ("bottom", wintypes.LONG),
+    ]
+
+
+class PIXELFORMATDESCRIPTOR(ctypes.Structure):
+    _fields_ = [
+        ("nSize", wintypes.WORD),
+        ("nVersion", wintypes.WORD),
+        ("dwFlags", wintypes.DWORD),
+        ("iPixelType", wintypes.BYTE),
+        ("cColorBits", wintypes.BYTE),
+        ("cRedBits", wintypes.BYTE),
+        ("cRedShift", wintypes.BYTE),
+        ("cGreenBits", wintypes.BYTE),
+        ("cGreenShift", wintypes.BYTE),
+        ("cBlueBits", wintypes.BYTE),
+        ("cBlueShift", wintypes.BYTE),
+        ("cAlphaBits", wintypes.BYTE),
+        ("cAlphaShift", wintypes.BYTE),
+        ("cAccumBits", wintypes.BYTE),
+        ("cAccumRedBits", wintypes.BYTE),
+        ("cAccumGreenBits", wintypes.BYTE),
+        ("cAccumBlueBits", wintypes.BYTE),
+        ("cAccumAlphaBits", wintypes.BYTE),
+        ("cDepthBits", wintypes.BYTE),
+        ("cStencilBits", wintypes.BYTE),
+        ("cAuxBuffers", wintypes.BYTE),
+        ("iLayerType", wintypes.BYTE),
+        ("bReserved", wintypes.BYTE),
+        ("dwLayerMask", wintypes.DWORD),
+        ("dwVisibleMask", wintypes.DWORD),
+        ("dwDamageMask", wintypes.DWORD),
+    ]
+
+
+class PROCESS_MEMORY_COUNTERS_EX(ctypes.Structure):
+    _fields_ = [
+        ("cb", wintypes.DWORD),
+        ("PageFaultCount", wintypes.DWORD),
+        ("PeakWorkingSetSize", ctypes.c_size_t),
+        ("WorkingSetSize", ctypes.c_size_t),
+        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+        ("PagefileUsage", ctypes.c_size_t),
+        ("PeakPagefileUsage", ctypes.c_size_t),
+        ("PrivateUsage", ctypes.c_size_t),
+    ]
+
+
+def ensure_windows() -> None:
+    if os.name != "nt":
+        raise RuntimeError(
+            "tools/run_win64_sandbox.py requires Windows (NTFS junctions + Win32 API)."
+        )
+
+
+def get_win32_file_attributes(path: Path) -> int:
+    kernel32 = ctypes.windll.kernel32
+    kernel32.GetFileAttributesW.argtypes = [wintypes.LPCWSTR]
+    kernel32.GetFileAttributesW.restype = wintypes.DWORD
+    return int(kernel32.GetFileAttributesW(str(path)))
+
+
+def is_reparse_point(path: Path) -> bool:
+    """True iff `path` is an NTFS junction, directory symlink, or file symlink."""
+    attrs = get_win32_file_attributes(path)
+    if attrs == INVALID_FILE_ATTRIBUTES:
+        return False
+    return bool(attrs & FILE_ATTRIBUTE_REPARSE_POINT)
+
+
+def path_exists_no_follow(path: Path) -> bool:
+    """True iff `path` exists as a file, dir, or reparse point (even broken junction)."""
+    return get_win32_file_attributes(path) != INVALID_FILE_ATTRIBUTES
+
+
+def get_documents_dir_like_engine() -> tuple[str | None, str | None, bool]:
+    """Query CSIDL_PERSONAL using both ANSI (like OSWCrossPlatform.pas) and Wide API.
+
+    Returns `(docs_ansi_decoded, docs_wide, ansi_is_valid_utf8)`.
+    Because FPC/Lazarus LCL `OSWDirectoryExists` interprets `AnsiString` as UTF-8,
+    a non-ASCII MBCS path returned by `SHGetSpecialFolderPathA` (e.g. Cyrillic
+    `Документы`) is NOT valid UTF-8, causing `OSWGetAppSaveDirectoryPath` to fall
+    back to `ExtractFilePath(Application.ExeName)` (the sandbox root itself!).
+    """
+    shell32 = ctypes.windll.shell32
+    buf_w = ctypes.create_unicode_buffer(260)
+    ok_w = bool(shell32.SHGetSpecialFolderPathW(0, buf_w, CSIDL_PERSONAL, False))
+    docs_w = buf_w.value if ok_w and buf_w.value else None
+
+    buf_a = ctypes.create_string_buffer(260)
+    ok_a = bool(shell32.SHGetSpecialFolderPathA(0, buf_a, CSIDL_PERSONAL, False))
+    docs_a: str | None = None
+    ansi_is_utf8 = False
+    if ok_a and buf_a.value:
+        raw_a = buf_a.value
+        try:
+            raw_a.decode("utf-8")
+            ansi_is_utf8 = True
+        except UnicodeDecodeError:
+            ansi_is_utf8 = False
+        try:
+            docs_a = raw_a.decode("mbcs")
+        except UnicodeDecodeError:
+            docs_a = None
+    return docs_a, docs_w, ansi_is_utf8
+
+
+# ---------------------------------------------------------------------------
+# Minimal PE header verification (pure stdlib)
+# ---------------------------------------------------------------------------
+
+def inspect_pe_header(path: Path) -> dict[str, Any]:
+    """Verify PE/COFF architecture (AMD64 0x8664 / PE32+ vs x86 0x014C)."""
+    if not path.is_file():
+        return {"exists": False, "valid": False, "error": "File not found"}
+    try:
+        with path.open("rb") as f:
+            data = f.read(4096)
+    except OSError as exc:
+        return {"exists": True, "valid": False, "error": str(exc)}
+
+    if len(data) < 64 or data[:2] != IMAGE_DOS_SIGNATURE:
+        return {"exists": True, "valid": False, "error": "Missing MZ header"}
+    pe_off = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe_off + 26 > len(data):
+        try:
+            with path.open("rb") as f:
+                f.seek(pe_off)
+                hdr = f.read(32)
+        except OSError as exc:
+            return {"exists": True, "valid": False, "error": str(exc)}
+        if len(hdr) < 26 or hdr[:4] != IMAGE_NT_SIGNATURE:
+            return {"exists": True, "valid": False, "error": "Missing PE signature"}
+        machine = struct.unpack_from("<H", hdr, 4)[0]
+        opt_magic = struct.unpack_from("<H", hdr, 24)[0]
+    else:
+        if data[pe_off : pe_off + 4] != IMAGE_NT_SIGNATURE:
+            return {"exists": True, "valid": False, "error": "Missing PE signature"}
+        machine = struct.unpack_from("<H", data, pe_off + 4)[0]
+        opt_magic = struct.unpack_from("<H", data, pe_off + 24)[0]
+
+    is_amd64 = machine == IMAGE_FILE_MACHINE_AMD64 and opt_magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC
+    return {
+        "exists": True,
+        "valid": True,
+        "size_bytes": path.stat().st_size,
+        "machine_hex": f"0x{machine:04X}",
+        "is_amd64": is_amd64,
+        "is_x86": machine == IMAGE_FILE_MACHINE_I386,
+        "pe_format": "PE32+" if opt_magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC else "PE32",
+    }
+
+
+def scan_stray_32bit_dlls(directory: Path) -> list[dict[str, Any]]:
+    stray: list[dict[str, Any]] = []
+    if not directory.is_dir():
+        return stray
+    for entry in sorted(directory.iterdir(), key=lambda p: p.name.lower()):
+        if not entry.is_file() or entry.suffix.lower() != ".dll":
+            continue
+        pe = inspect_pe_header(entry)
+        if pe.get("valid") and not pe.get("is_amd64"):
+            stray.append({
+                "name": entry.name,
+                "machine_hex": pe.get("machine_hex"),
+                "pe_format": pe.get("pe_format"),
+            })
+    return stray
+
+
+# ---------------------------------------------------------------------------
+# Read-Only Game Discovery & Untouched Verification
+# ---------------------------------------------------------------------------
+
+def _discover_steam_vdf_libraries() -> list[Path]:
+    """Read-only parse of Steam libraryfolders.vdf to locate additional Steam libraries."""
+    libraries: list[Path] = []
+    vdf_candidates = (
+        Path(r"C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf"),
+        Path(r"C:\Program Files\Steam\steamapps\libraryfolders.vdf"),
+    )
+    path_re = re.compile(r'"path"\s+"([^"]+)"', re.IGNORECASE)
+    for vdf in vdf_candidates:
+        if not vdf.is_file():
+            continue
+        try:
+            text = vdf.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for match in path_re.finditer(text):
+            raw_path = match.group(1).replace("\\\\", "\\")
+            candidate = Path(raw_path) / "steamapps" / "common" / "Cossacks 3"
+            if candidate not in libraries:
+                libraries.append(candidate)
+    return libraries
+
+
+def validate_game_dir(game_dir: Path) -> tuple[bool, list[str]]:
+    """Read-only validation that `game_dir` looks like a Cossacks 3 installation."""
+    issues: list[str] = []
+    if not game_dir.is_dir():
+        issues.append(f"Game directory does not exist: {game_dir}")
+        return False, issues
+    data_dir = game_dir / "data"
+    if not data_dir.is_dir():
+        issues.append(f"Missing required 'data' directory inside: {game_dir}")
+        return False, issues
+    return True, issues
+
+
+def discover_game_dir(explicit: Path | None) -> tuple[Path, str, list[str]]:
+    """Auto-detect an owned Cossacks 3 installation without modifying anything."""
+    checked: list[str] = []
+
+    if explicit is not None:
+        resolved = explicit.resolve()
+        checked.append(str(resolved))
+        ok, issues = validate_game_dir(resolved)
+        if not ok:
+            raise FileNotFoundError("; ".join(issues))
+        return resolved, "cli:--game-dir", checked
+
+    env_dir = os.environ.get("COSSACKS3_GAME_DIR", "").strip()
+    if env_dir:
+        candidate = Path(env_dir).resolve()
+        checked.append(str(candidate))
+        ok, _ = validate_game_dir(candidate)
+        if ok:
+            return candidate, "env:COSSACKS3_GAME_DIR", checked
+
+    candidates: list[Path] = list(DEFAULT_GAME_CANDIDATES)
+    for extra in _discover_steam_vdf_libraries():
+        if all(str(extra).lower() != str(c).lower() for c in candidates):
+            candidates.append(extra)
+
+    for cand in candidates:
+        checked.append(str(cand))
+        ok, _ = validate_game_dir(cand)
+        if ok:
+            return cand.resolve(), "auto-detect", checked
+
+    raise FileNotFoundError(
+        "Could not auto-detect an owned Cossacks 3 installation. "
+        f"Searched: {', '.join(checked)}. Pass --game-dir <path> explicitly."
+    )
+
+
+def snapshot_dir_readonly(path: Path) -> dict[str, Any]:
+    """Capture a fast read-only snapshot (entries, sizes, mtimes) for untouched checks."""
+    if not path.is_dir():
+        return {"exists": False, "path": str(path), "entries": {}}
+    entries: dict[str, dict[str, Any]] = {}
+    try:
+        with os.scandir(path) as it:
+            for entry in it:
+                try:
+                    st = entry.stat(follow_symlinks=False)
+                    entries[entry.name] = {
+                        "is_dir": entry.is_dir(follow_symlinks=False),
+                        "size": st.st_size if not entry.is_dir(follow_symlinks=False) else 0,
+                        "mtime_ns": st.st_mtime_ns,
+                    }
+                except OSError:
+                    entries[entry.name] = {"error": "stat-failed"}
+    except OSError as exc:
+        return {"exists": True, "path": str(path), "error": str(exc), "entries": {}}
+    return {"exists": True, "path": str(path), "entry_count": len(entries), "entries": entries}
+
+
+def compare_snapshots(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    if not before.get("exists") and not after.get("exists"):
+        return {"untouched": True, "added": [], "removed": [], "modified": []}
+    b_entries = before.get("entries", {})
+    a_entries = after.get("entries", {})
+    added = sorted(set(a_entries) - set(b_entries))
+    removed = sorted(set(b_entries) - set(a_entries))
+    modified = sorted(
+        k for k in (set(a_entries) & set(b_entries)) if a_entries[k] != b_entries[k]
+    )
+    return {
+        "untouched": not (added or removed or modified),
+        "added": added,
+        "removed": removed,
+        "modified": modified,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Safe NTFS Junction Creation & Removal (NEVER traverse junctions!)
+# ---------------------------------------------------------------------------
+
+def get_junction_target(link_path: Path) -> str | None:
+    if not is_reparse_point(link_path):
+        return None
+    try:
+        resolved = os.path.realpath(str(link_path))
+        if resolved.lower() != str(link_path.resolve()).lower():
+            return resolved
+    except OSError:
+        pass
+    try:
+        raw = os.readlink(str(link_path))
+        if raw.startswith("\\\\?\\"):
+            raw = raw[4:]
+        return raw
+    except OSError:
+        return None
+
+
+def remove_junction_only(link_path: Path) -> dict[str, Any]:
+    """Safely remove an NTFS junction / directory symlink without touching its target.
+
+    CRITICAL SAFETY: Uses ONLY `os.rmdir` (with `cmd /c rmdir` fallback).
+    NEVER calls `shutil.rmtree`!
+    """
+    if not path_exists_no_follow(link_path):
+        return {"path": str(link_path), "action": "already-absent"}
+    if not is_reparse_point(link_path):
+        raise RuntimeError(
+            f"Refusing to remove non-junction path via remove_junction_only: {link_path}"
+        )
+
+    target_before = get_junction_target(link_path)
+    method = "os.rmdir"
+    try:
+        os.rmdir(link_path)
+    except OSError:
+        method = "cmd-rmdir"
+        proc = subprocess.run(
+            ["cmd", "/c", "rmdir", str(link_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or path_exists_no_follow(link_path):
+            raise RuntimeError(
+                f"Failed to unlink junction {link_path}: "
+                f"{(proc.stderr or proc.stdout).strip()}"
+            )
+
+    target_still_exists = Path(target_before).is_dir() if target_before else None
+    return {
+        "path": str(link_path),
+        "action": "unlinked-junction",
+        "method": method,
+        "target": target_before,
+        "target_still_exists": target_still_exists,
+    }
+
+
+def create_ntfs_junction(link_path: Path, target_path: Path) -> dict[str, Any]:
+    """Create (or verify existing) NTFS directory junction via `cmd /c mklink /J`."""
+    target_abs = target_path.resolve()
+    if not target_abs.is_dir():
+        raise FileNotFoundError(f"Junction target directory does not exist: {target_abs}")
+
+    if path_exists_no_follow(link_path):
+        if is_reparse_point(link_path):
+            current = get_junction_target(link_path)
+            if current and os.path.normcase(os.path.normpath(current)) == os.path.normcase(
+                os.path.normpath(str(target_abs))
+            ):
+                return {
+                    "link": str(link_path),
+                    "target": str(target_abs),
+                    "action": "reused-junction",
+                }
+            remove_junction_only(link_path)
+        else:
+            raise RuntimeError(
+                f"Refusing to overwrite non-junction path at {link_path}; "
+                "run --clean or remove it manually first."
+            )
+
+    proc = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(link_path), str(target_abs)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0 or not is_reparse_point(link_path):
+        raise RuntimeError(
+            f"mklink /J failed for {link_path} -> {target_abs}: "
+            f"{(proc.stderr or proc.stdout).strip()}"
+        )
+
+    return {
+        "link": str(link_path),
+        "target": str(target_abs),
+        "action": "created-junction",
+    }
+
+
+def _assert_safe_sandbox_target(sandbox_dir: Path, force: bool = False) -> None:
+    """Guardrail preventing accidental cleanup of drive roots, Steam dirs, or Documents."""
+    resolved = sandbox_dir.resolve()
+    if resolved == resolved.parent:
+        raise RuntimeError(f"Refusing to clean filesystem root: {resolved}")
+    low = str(resolved).lower()
+    if "steamapps" in low or low.endswith("\\cossacks 3") or low.endswith("\\cossacks"):
+        raise RuntimeError(f"Refusing to clean game/Documents directory: {resolved}")
+
+    docs_a, docs_w, _ = get_documents_dir_like_engine()
+    for d in (docs_a, docs_w):
+        if d and os.path.normcase(str(resolved)) == os.path.normcase(d):
+            raise RuntimeError(f"Refusing to clean user Documents directory: {resolved}")
+
+    manifest = resolved / SANDBOX_MANIFEST_NAME
+    is_default = os.path.normcase(str(resolved)) == os.path.normcase(str(DEFAULT_SANDBOX_DIR.resolve()))
+    if not force and not manifest.is_file() and not is_default:
+        raise RuntimeError(
+            f"Refusing to clean {resolved}: missing {SANDBOX_MANIFEST_NAME} marker "
+            "(pass --force if you are sure this is a sandbox directory)."
+        )
+
+
+def safe_clean_sandbox(sandbox_dir: Path, force: bool = False) -> dict[str, Any]:
+    """Safely unlink all NTFS junctions first, then delete remaining sandbox files.
+
+    NEVER calls `shutil.rmtree()` — walks explicitly without following reparse points,
+    unlinks junctions via `os.rmdir`/`cmd /c rmdir`, verifies zero reparse points
+    remain, and removes normal files and empty directories bottom-up.
+    """
+    result: dict[str, Any] = {
+        "sandbox_dir": str(sandbox_dir),
+        "existed": path_exists_no_follow(sandbox_dir),
+        "unlinked_junctions": [],
+        "removed_files": 0,
+        "removed_dirs": 0,
+        "verified_targets": [],
+        "ok": True,
+    }
+    if not result["existed"]:
+        result["action"] = "already-clean"
+        return result
+
+    _assert_safe_sandbox_target(sandbox_dir, force=force)
+
+    # Read manifest (if present) to verify linked Steam directories remain intact afterwards
+    recorded_targets: list[str] = []
+    manifest_path = sandbox_dir / SANDBOX_MANIFEST_NAME
+    if manifest_path.is_file():
+        try:
+            manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for j in manifest_data.get("junctions", []):
+                if j.get("target"):
+                    recorded_targets.append(str(j["target"]))
+            if manifest_data.get("game_dir"):
+                result["recorded_game_dir"] = manifest_data["game_dir"]
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    if is_reparse_point(sandbox_dir):
+        info = remove_junction_only(sandbox_dir)
+        result["unlinked_junctions"].append(info)
+        result["action"] = "unlinked-root-junction"
+        return result
+
+    # Pass 1: Non-following scan to discover & unlink ALL reparse points first
+    def unlink_all_reparse_points(current: Path) -> None:
+        with os.scandir(current) as it:
+            entries = list(it)
+        for entry in entries:
+            p = Path(entry.path)
+            if is_reparse_point(p):
+                if entry.is_dir(follow_symlinks=False):
+                    info = remove_junction_only(p)
+                    result["unlinked_junctions"].append(info)
+                else:
+                    os.unlink(p)
+                    result["removed_files"] += 1
+            elif entry.is_dir(follow_symlinks=False):
+                unlink_all_reparse_points(p)
+
+    unlink_all_reparse_points(sandbox_dir)
+
+    # Pass 2: Verify zero reparse points remain anywhere inside sandbox_dir
+    def verify_no_reparse_points(current: Path) -> None:
+        with os.scandir(current) as it:
+            for entry in it:
+                p = Path(entry.path)
+                if is_reparse_point(p):
+                    raise RuntimeError(f"Safety abort: reparse point still present at {p}")
+                if entry.is_dir(follow_symlinks=False):
+                    verify_no_reparse_points(p)
+
+    verify_no_reparse_points(sandbox_dir)
+
+    # Pass 3: Remove normal files and empty directories bottom-up (NEVER shutil.rmtree)
+    def remove_plain_tree(current: Path) -> None:
+        with os.scandir(current) as it:
+            entries = list(it)
+        for entry in entries:
+            p = Path(entry.path)
+            if is_reparse_point(p):
+                raise RuntimeError(f"Safety abort: unexpected reparse point at {p}")
+            if entry.is_dir(follow_symlinks=False):
+                remove_plain_tree(p)
+                os.rmdir(p)
+                result["removed_dirs"] += 1
+            else:
+                try:
+                    os.unlink(p)
+                except PermissionError:
+                    os.chmod(p, 0o666)
+                    os.unlink(p)
+                result["removed_files"] += 1
+
+    remove_plain_tree(sandbox_dir)
+    os.rmdir(sandbox_dir)
+    result["removed_dirs"] += 1
+    result["action"] = "cleaned"
+
+    # Verify all linked external game asset folders still exist untouched
+    seen_targets: set[str] = set()
+    for t in recorded_targets + [
+        u["target"] for u in result["unlinked_junctions"] if u.get("target")
+    ]:
+        norm = os.path.normcase(t)
+        if norm in seen_targets:
+            continue
+        seen_targets.add(norm)
+        tp = Path(t)
+        exists = tp.is_dir()
+        result["verified_targets"].append({
+            "target": t,
+            "still_exists": exists,
+        })
+        if not exists:
+            result["ok"] = False
+
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Runtime DLL Staging (auto-invokes fetch_win64_runtime_dlls.py if missing)
+# ---------------------------------------------------------------------------
+
+def ensure_runtime_dlls(runtime_dir: Path, auto_fetch: bool = True) -> dict[str, Any]:
+    """Ensure all 4 required AMD64 audio DLLs exist in `runtime_dir`."""
+    def check_present() -> tuple[list[str], list[dict[str, Any]]]:
+        missing: list[str] = []
+        details: list[dict[str, Any]] = []
+        for dll_name in REQUIRED_RUNTIME_DLLS:
+            p = runtime_dir / dll_name
+            pe = inspect_pe_header(p)
+            ok = bool(pe.get("exists") and pe.get("valid") and pe.get("is_amd64"))
+            if not ok:
+                missing.append(dll_name)
+            details.append({
+                "name": dll_name,
+                "path": str(p),
+                "ok": ok,
+                "machine_hex": pe.get("machine_hex"),
+                "size_bytes": pe.get("size_bytes"),
+                "error": pe.get("error"),
+            })
+        return missing, details
+
+    missing, details = check_present()
+    fetched = False
+    fetch_output: str | None = None
+
+    if missing and auto_fetch:
+        if not FETCH_DLLS_SCRIPT.is_file():
+            raise FileNotFoundError(
+                f"Missing runtime DLLs ({', '.join(missing)}) in {runtime_dir} "
+                f"and fetcher script not found at {FETCH_DLLS_SCRIPT}."
+            )
+        proc = subprocess.run(
+            [sys.executable, str(FETCH_DLLS_SCRIPT), "--out-dir", str(runtime_dir)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        fetch_output = (proc.stdout + "\n" + proc.stderr).strip()
+        if proc.returncode != 0:
+            raise RuntimeError(
+                f"fetch_win64_runtime_dlls.py failed (exit {proc.returncode}):\n{fetch_output}"
+            )
+        fetched = True
+        missing, details = check_present()
+
+    if missing:
+        raise RuntimeError(
+            f"Required 64-bit runtime DLLs missing or non-AMD64 in {runtime_dir}: "
+            f"{', '.join(missing)}"
+        )
+
+    return {
+        "runtime_dir": str(runtime_dir),
+        "auto_fetched": fetched,
+        "fetch_output": fetch_output,
+        "dlls": details,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Isolated INI Generation & Sandbox Preparation
+# ---------------------------------------------------------------------------
+
+def compute_isolated_save_dir_setting(sandbox_dir: Path) -> dict[str, Any]:
+    """Compute `GameSaveDirectoryPath` so OSWGetAppSaveDirectoryPath stays inside sandbox.
+
+    `OSWCrossPlatform.pas:OSWGetAppSaveDirectoryPath` does:
+      1. SHGetSpecialFolderPathA(0, Result, CSIDL_PERSONAL, False)
+      2. If not OSWDirectoryExists(Result): Result := ExtractFilePath(ExeName) (without trailing \\)
+      3. Result := Result + '\\' + GameSaveDirectoryPath + '\\'
+
+    In FPC/Lazarus LCL (`cossacks64.exe`), `OSWDirectoryExists` expects UTF-8:
+      - If `SHGetSpecialFolderPathA` returns valid UTF-8 (ASCII) and exists on the same
+        drive as `sandbox_dir`, `os.path.relpath(sandbox_dir, docs_a)` resolves directly
+        to `<sandbox_dir>\\` with ZERO files created anywhere inside `Documents\\`.
+      - If `SHGetSpecialFolderPathA` returns non-UTF-8 MBCS bytes (e.g. localized
+        Documents like Cyrillic `Документы`), `OSWDirectoryExists` returns False and
+        the engine automatically falls back to `<sandbox_dir>`, so setting
+        `GameSaveDirectoryPath = .` resolves directly to `<sandbox_dir>\\`!
+    """
+    docs_a, docs_w, ansi_is_utf8 = get_documents_dir_like_engine()
+    sandbox_abs = sandbox_dir.resolve()
+
+    if docs_a and ansi_is_utf8 and os.path.isdir(docs_a):
+        try:
+            rel = os.path.relpath(str(sandbox_abs), docs_a)
+            return {
+                "value": rel,
+                "strategy": "relpath-from-documents-to-sandbox",
+                "documents_dir": docs_a,
+                "resolved_save_dir": str(sandbox_abs),
+                "touches_documents": False,
+            }
+        except ValueError:
+            # Cross-drive (e.g. Documents on C:\, repo on D:\): cannot use `..` across drives.
+            # Use a dedicated isolated folder name so Documents\cossacks is still untouched.
+            isolated_name = "cossacks_win64_sandbox"
+            return {
+                "value": isolated_name,
+                "strategy": "cross-drive-isolated-documents-subdir",
+                "documents_dir": docs_a,
+                "resolved_save_dir": str(Path(docs_a) / isolated_name),
+                "touches_documents": True,
+                "touches_documents_cossacks": False,
+            }
+
+    # Engine's UTF-8 OSWDirectoryExists returns False for non-UTF-8 MBCS Documents
+    # (or missing Documents), so OSWGetAppSaveDirectoryPath falls back to sandbox_abs.
+    return {
+        "value": ".",
+        "strategy": "engine-exe-root-fallback",
+        "documents_dir": docs_w or docs_a,
+        "resolved_save_dir": str(sandbox_abs),
+        "touches_documents": False,
+    }
+
+
+def render_isolated_ini(save_dir_value: str) -> str:
+    """Render polyglot `cossacks.ini` / `cossacks64.ini` readable by BOTH:
+      - `TOSWParserEx` (`section.begin ... section.end`; ignores `[FastBoot]` lkText inside section)
+      - Standard `TIniFile` (`[FastBoot]` -> `SkipHelloScreen=true`)
+    """
+    return (
+        "section.begin\r\n"
+        f"   GameSaveDirectoryPath = {save_dir_value}\r\n"
+        "   LogFileEnabled = true\r\n"
+        "   LogFileRoot = true\r\n"
+        "   LogFileName = cos\r\n"
+        "   HideHelloScreen = true\r\n"
+        "[FastBoot]\r\n"
+        "   SkipHelloScreen = true\r\n"
+        "section.end\r\n"
+    )
+
+
+def prepare_sandbox(
+    game_dir: Path,
+    sandbox_dir: Path,
+    exe_path: Path,
+    runtime_dir: Path,
+    link_mods: bool = False,
+    auto_fetch_dlls: bool = True,
+    seed_video_info: bool = False,
+) -> dict[str, Any]:
+    """Stage the complete isolated 64-bit sandbox directory."""
+    exe_abs = exe_path.resolve()
+    exe_pe = inspect_pe_header(exe_abs)
+    if not exe_pe.get("exists"):
+        raise FileNotFoundError(
+            f"Compiled Win64 executable not found: {exe_abs}. "
+            "Build it first with: python tools/build_win64.py"
+        )
+    if not exe_pe.get("valid") or not exe_pe.get("is_amd64"):
+        raise RuntimeError(
+            f"Executable is not a valid AMD64 PE32+ image: {exe_abs} "
+            f"(machine={exe_pe.get('machine_hex')}, format={exe_pe.get('pe_format')})"
+        )
+
+    runtime_info = ensure_runtime_dlls(runtime_dir.resolve(), auto_fetch=auto_fetch_dlls)
+
+    sandbox_abs = sandbox_dir.resolve()
+    sandbox_abs.mkdir(parents=True, exist_ok=True)
+    log_dir = sandbox_abs / "log"
+    profiles_dir = sandbox_abs / "profiles"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    profiles_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Create NTFS junctions for read-only asset folders (0 bytes copied!)
+    junctions: list[dict[str, Any]] = []
+    junctions.append(create_ntfs_junction(sandbox_abs / "data", game_dir / "data"))
+
+    dlcs_src = game_dir / "dlcs"
+    if dlcs_src.is_dir():
+        junctions.append(create_ntfs_junction(sandbox_abs / "dlcs", dlcs_src))
+
+    mods_dst = sandbox_abs / "mods"
+    if link_mods and (game_dir / "mods").is_dir():
+        junctions.append(create_ntfs_junction(mods_dst, game_dir / "mods"))
+    else:
+        if is_reparse_point(mods_dst):
+            remove_junction_only(mods_dst)
+        mods_dst.mkdir(parents=True, exist_ok=True)
+
+    # Hardlink any root *.pak files if present in game_dir (read-only package archives)
+    linked_paks: list[str] = []
+    for pak in sorted(game_dir.glob("*.pak")):
+        dst_pak = sandbox_abs / pak.name
+        if not dst_pak.exists():
+            try:
+                os.link(pak, dst_pak)
+            except OSError:
+                shutil.copy2(pak, dst_pak)
+            linked_paks.append(pak.name)
+
+    # 2. Stage cossacks64.exe
+    staged_exe = sandbox_abs / "cossacks64.exe"
+    shutil.copy2(exe_abs, staged_exe)
+
+    # 3. Stage verified 64-bit runtime DLLs
+    staged_dlls: list[dict[str, Any]] = []
+    for dll_name in REQUIRED_RUNTIME_DLLS:
+        src_dll = runtime_dir.resolve() / dll_name
+        dst_dll = sandbox_abs / dll_name
+        shutil.copy2(src_dll, dst_dll)
+        pe = inspect_pe_header(dst_dll)
+        staged_dlls.append({
+            "name": dll_name,
+            "size_bytes": pe.get("size_bytes"),
+            "machine_hex": pe.get("machine_hex"),
+            "is_amd64": pe.get("is_amd64"),
+        })
+
+    # Verify zero 32-bit DLLs lurk inside sandbox root
+    stray_32 = scan_stray_32bit_dlls(sandbox_abs)
+    if stray_32:
+        raise RuntimeError(
+            "Incompatible 32-bit DLL(s) detected in sandbox directory: "
+            + ", ".join(d["name"] for d in stray_32)
+        )
+
+    # 4. Write isolated cossacks.ini AND cossacks64.ini
+    save_isolation = compute_isolated_save_dir_setting(sandbox_abs)
+    ini_content = render_isolated_ini(save_isolation["value"])
+    ini_paths: list[str] = []
+    for ini_name in ("cossacks.ini", "cossacks64.ini"):
+        p = sandbox_abs / ini_name
+        p.write_text(ini_content, encoding="ascii")
+        ini_paths.append(str(p))
+
+    # Optionally seed video.info inside sandbox so smoke tests skip intro video playback
+    video_info_path = Path(save_isolation["resolved_save_dir"]) / "video.info"
+    if seed_video_info and not video_info_path.is_file():
+        video_info_path.parent.mkdir(parents=True, exist_ok=True)
+        video_info_path.write_text(
+            "section.begin\r\n   Run = 1\r\nsection.end\r\n", encoding="ascii"
+        )
+
+    # 5. Record sandbox manifest for `--status` and safe `--clean`
+    manifest = {
+        "schema_version": 1,
+        "prepared_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "sandbox_dir": str(sandbox_abs),
+        "game_dir": str(game_dir),
+        "source_exe": str(exe_abs),
+        "staged_exe": str(staged_exe),
+        "exe_pe": exe_pe,
+        "runtime_dir": str(runtime_dir.resolve()),
+        "runtime_auto_fetched": runtime_info["auto_fetched"],
+        "staged_dlls": staged_dlls,
+        "junctions": junctions,
+        "linked_paks": linked_paks,
+        "ini_files": ini_paths,
+        "save_isolation": save_isolation,
+        "writable_dirs": [str(log_dir), str(profiles_dir)],
+    }
+    (sandbox_abs / SANDBOX_MANIFEST_NAME).write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
+    return manifest
+
+
+# ---------------------------------------------------------------------------
+# Win32 Live Process Telemetry (Windows, OpenGL Context/ICD, RAM, Tasklist)
+# ---------------------------------------------------------------------------
+
+def inspect_window_opengl(hwnd: int) -> dict[str, Any]:
+    """Inspect a Win32 window's device context pixel format for OpenGL support."""
+    user32 = ctypes.windll.user32
+    gdi32 = ctypes.windll.gdi32
+
+    hdc = user32.GetDC(wintypes.HWND(hwnd))
+    if not hdc:
+        return {"has_dc": False, "pixel_format": 0, "opengl_supported": False}
+    try:
+        pf = int(gdi32.GetPixelFormat(wintypes.HDC(hdc)))
+        if pf <= 0:
+            return {"has_dc": True, "pixel_format": 0, "opengl_supported": False}
+        pfd = PIXELFORMATDESCRIPTOR()
+        pfd.nSize = ctypes.sizeof(PIXELFORMATDESCRIPTOR)
+        pfd.nVersion = 1
+        max_pf = int(
+            gdi32.DescribePixelFormat(
+                wintypes.HDC(hdc), pf, ctypes.sizeof(PIXELFORMATDESCRIPTOR), ctypes.byref(pfd)
+            )
+        )
+        flags = int(pfd.dwFlags)
+        is_gl = bool(flags & PFD_SUPPORT_OPENGL)
+        is_generic = bool(flags & PFD_GENERIC_FORMAT)
+        is_accel = (not is_generic) or bool(flags & PFD_GENERIC_ACCELERATED)
+        return {
+            "has_dc": True,
+            "pixel_format": pf,
+            "max_pixel_formats": max_pf,
+            "opengl_supported": is_gl,
+            "double_buffered": bool(flags & PFD_DOUBLEBUFFER),
+            "draw_to_window": bool(flags & PFD_DRAW_TO_WINDOW),
+            "hardware_accelerated": is_gl and is_accel,
+            "color_bits": int(pfd.cColorBits),
+            "depth_bits": int(pfd.cDepthBits),
+            "stencil_bits": int(pfd.cStencilBits),
+            "flags_hex": f"0x{flags:08X}",
+        }
+    finally:
+        user32.ReleaseDC(wintypes.HWND(hwnd), wintypes.HDC(hdc))
+
+
+def _read_dialog_child_texts(hwnd: int) -> list[str]:
+    """Read visible child text controls (e.g. MessageBox static text) for #32770 dialogs."""
+    user32 = ctypes.windll.user32
+    WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    texts: list[str] = []
+
+    def _child_cb(child_hwnd: int, _lparam: int) -> bool:
+        buf = ctypes.create_unicode_buffer(1024)
+        n = user32.GetWindowTextW(child_hwnd, buf, 1024)
+        if n > 0:
+            val = buf.value.strip()
+            if val:
+                texts.append(val)
+        return True
+
+    cb = WNDENUMPROC(_child_cb)
+    user32.EnumChildWindows(wintypes.HWND(hwnd), cb, 0)
+    return texts
+
+
+def enum_process_windows(pid: int) -> list[dict[str, Any]]:
+    """Enumerate all top-level Win32 windows owned by `pid`."""
+    user32 = ctypes.windll.user32
+    WNDENUMPROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    found: list[dict[str, Any]] = []
+
+    def _cb(hwnd: int, _lparam: int) -> bool:
+        proc_id = wintypes.DWORD(0)
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(proc_id))
+        if proc_id.value != pid:
+            return True
+
+        title_buf = ctypes.create_unicode_buffer(512)
+        user32.GetWindowTextW(hwnd, title_buf, 512)
+
+        cls_buf = ctypes.create_unicode_buffer(256)
+        user32.GetClassNameW(hwnd, cls_buf, 256)
+
+        visible = bool(user32.IsWindowVisible(hwnd))
+        minimized = bool(user32.IsIconic(hwnd))
+
+        wrect = RECT()
+        user32.GetWindowRect(hwnd, ctypes.byref(wrect))
+        crect = RECT()
+        user32.GetClientRect(hwnd, ctypes.byref(crect))
+
+        gl_info = inspect_window_opengl(hwnd)
+        entry: dict[str, Any] = {
+            "hwnd": f"0x{hwnd:X}",
+            "hwnd_int": int(hwnd),
+            "title": title_buf.value,
+            "class_name": cls_buf.value,
+            "visible": visible,
+            "minimized": minimized,
+            "width": int(wrect.right - wrect.left),
+            "height": int(wrect.bottom - wrect.top),
+            "client_width": int(crect.right - crect.left),
+            "client_height": int(crect.bottom - crect.top),
+            "opengl": gl_info,
+        }
+        if cls_buf.value == "#32770" and visible:
+            entry["dialog_texts"] = _read_dialog_child_texts(hwnd)
+        found.append(entry)
+        return True
+
+    cb_ref = WNDENUMPROC(_cb)
+    user32.EnumWindows(cb_ref, 0)
+    return found
+
+
+def get_process_memory_win32(pid: int) -> dict[str, Any] | None:
+    """Query process working set and private bytes via Win32 `GetProcessMemoryInfo`."""
+    kernel32 = ctypes.windll.kernel32
+    psapi = ctypes.windll.psapi
+
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+    hproc = kernel32.OpenProcess(
+        PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, False, pid
+    )
+    if not hproc:
+        hproc = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not hproc:
+        return None
+    try:
+        counters = PROCESS_MEMORY_COUNTERS_EX()
+        counters.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS_EX)
+        ok = bool(
+            psapi.GetProcessMemoryInfo(
+                hproc, ctypes.byref(counters), ctypes.sizeof(PROCESS_MEMORY_COUNTERS_EX)
+            )
+        )
+        if not ok:
+            return None
+        return {
+            "working_set_bytes": int(counters.WorkingSetSize),
+            "working_set_mb": round(counters.WorkingSetSize / (1024 * 1024), 2),
+            "peak_working_set_bytes": int(counters.PeakWorkingSetSize),
+            "peak_working_set_mb": round(counters.PeakWorkingSetSize / (1024 * 1024), 2),
+            "private_bytes": int(counters.PrivateUsage),
+            "private_mb": round(counters.PrivateUsage / (1024 * 1024), 2),
+            "pagefile_bytes": int(counters.PagefileUsage),
+            "page_fault_count": int(counters.PageFaultCount),
+        }
+    finally:
+        kernel32.CloseHandle(hproc)
+
+
+def get_process_memory_tasklist(pid: int) -> dict[str, Any] | None:
+    """Cross-check live process status and memory via `tasklist /FI "PID eq <pid>"`."""
+    try:
+        proc = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return None
+
+    for row in csv.reader(io.StringIO(proc.stdout.strip())):
+        if len(row) >= 5 and row[1].strip() == str(pid):
+            mem_raw = row[4].strip()
+            digits = re.sub(r"[^0-9]", "", mem_raw)
+            mem_kb = int(digits) if digits else None
+            return {
+                "image_name": row[0].strip(),
+                "pid": pid,
+                "session_name": row[2].strip(),
+                "mem_usage_raw": mem_raw,
+                "mem_usage_kb": mem_kb,
+                "mem_usage_mb": round(mem_kb / 1024.0, 2) if mem_kb is not None else None,
+            }
+    return None
+
+
+def enum_process_modules(pid: int) -> dict[str, Any]:
+    """Enumerate loaded DLLs in the live 64-bit process to inspect OpenGL ICD & audio DLLs."""
+    kernel32 = ctypes.windll.kernel32
+    psapi = ctypes.windll.psapi
+
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+    psapi.EnumProcessModulesEx.argtypes = [
+        wintypes.HANDLE,
+        ctypes.POINTER(wintypes.HMODULE),
+        wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+        wintypes.DWORD,
+    ]
+    psapi.EnumProcessModulesEx.restype = wintypes.BOOL
+    psapi.GetModuleFileNameExW.argtypes = [
+        wintypes.HANDLE,
+        wintypes.HMODULE,
+        wintypes.LPWSTR,
+        wintypes.DWORD,
+    ]
+    psapi.GetModuleFileNameExW.restype = wintypes.DWORD
+
+    hproc = kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, pid)
+    if not hproc:
+        return {"ok": False, "error": "OpenProcess denied", "total_modules": 0}
+    try:
+        max_mods = 1024
+        arr = (wintypes.HMODULE * max_mods)()
+        cb_needed = wintypes.DWORD(0)
+        ok = bool(
+            psapi.EnumProcessModulesEx(
+                hproc, arr, ctypes.sizeof(arr), ctypes.byref(cb_needed), LIST_MODULES_ALL
+            )
+        )
+        if not ok:
+            return {"ok": False, "error": "EnumProcessModulesEx failed", "total_modules": 0}
+
+        count = min(max_mods, cb_needed.value // ctypes.sizeof(wintypes.HMODULE))
+        opengl_modules: list[dict[str, str]] = []
+        audio_modules: list[dict[str, str]] = []
+        buf = ctypes.create_unicode_buffer(512)
+
+        for i in range(count):
+            n = psapi.GetModuleFileNameExW(hproc, arr[i], buf, 512)
+            if n <= 0:
+                continue
+            full_path = buf.value
+            base = os.path.basename(full_path).lower()
+            if any(pat in base for pat in OPENGL_ICD_PATTERNS):
+                opengl_modules.append({"name": os.path.basename(full_path), "path": full_path})
+            if base in AUDIO_MODULE_NAMES:
+                audio_modules.append({"name": os.path.basename(full_path), "path": full_path})
+
+        return {
+            "ok": True,
+            "total_modules": int(count),
+            "opengl_modules": opengl_modules,
+            "audio_modules": audio_modules,
+        }
+    finally:
+        kernel32.CloseHandle(hproc)
+
+
+def graceful_terminate_process(
+    proc: subprocess.Popen[Any], pid: int, grace_s: float = 3.0
+) -> dict[str, Any]:
+    """Politely ask the game to exit (WM_CLOSE) so logs flush, then terminate if needed."""
+    if proc.poll() is not None:
+        return {"method": "already-exited", "exit_code": proc.returncode}
+
+    user32 = ctypes.windll.user32
+    windows = enum_process_windows(pid)
+    posted_count = 0
+    for w in windows:
+        if user32.PostMessageW(wintypes.HWND(w["hwnd_int"]), WM_CLOSE, 0, 0):
+            posted_count += 1
+
+    if posted_count > 0:
+        try:
+            rc = proc.wait(timeout=grace_s)
+            return {
+                "method": "WM_CLOSE",
+                "windows_notified": posted_count,
+                "exit_code": rc,
+            }
+        except subprocess.TimeoutExpired:
+            pass
+
+    try:
+        proc.terminate()
+        rc = proc.wait(timeout=3.0)
+        return {"method": "terminate", "windows_notified": posted_count, "exit_code": rc}
+    except subprocess.TimeoutExpired:
+        pass
+
+    try:
+        proc.kill()
+        rc = proc.wait(timeout=2.0)
+        return {"method": "kill", "windows_notified": posted_count, "exit_code": rc}
+    except subprocess.TimeoutExpired:
+        subprocess.run(
+            ["taskkill", "/PID", str(pid), "/T", "/F"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        rc = proc.poll()
+        return {"method": "taskkill", "windows_notified": posted_count, "exit_code": rc}
+
+
+# ---------------------------------------------------------------------------
+# Log Inspection
+# ---------------------------------------------------------------------------
+
+def summarize_sandbox_logs(log_dir: Path, since_epoch: float | None = None) -> dict[str, Any]:
+    """Read and summarize generated `log/*.log` files inside the sandbox."""
+    if not log_dir.is_dir():
+        return {"log_dir": str(log_dir), "files": [], "total_lines": 0}
+
+    files_info: list[dict[str, Any]] = []
+    total_lines = 0
+    for log_file in sorted(log_dir.glob("*.log"), key=lambda p: p.stat().st_mtime):
+        st = log_file.stat()
+        if since_epoch is not None and st.st_mtime < since_epoch - 1.0:
+            continue
+        raw = log_file.read_bytes()
+        # Cossacks 3 logs are ANSI (Windows-1251/UTF-8); decode gracefully
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1251", errors="replace")
+        lines = text.splitlines()
+        total_lines += len(lines)
+
+        highlights = [
+            ln
+            for ln in lines
+            if re.search(
+                r"(opengl|openal|vendor|renderer|version|error|exception|fatal|crash|audio|sound|steam|window|display|init)",
+                ln,
+                re.IGNORECASE,
+            )
+        ][:25]
+
+        files_info.append({
+            "name": log_file.name,
+            "path": str(log_file),
+            "size_bytes": st.st_size,
+            "line_count": len(lines),
+            "head": lines[:15],
+            "tail": lines[-15:] if len(lines) > 15 else [],
+            "highlights": highlights,
+        })
+
+    return {
+        "log_dir": str(log_dir),
+        "file_count": len(files_info),
+        "total_lines": total_lines,
+        "files": files_info,
+    }
+
+
+def format_exit_code(code: int | None) -> str:
+    if code is None:
+        return "None"
+    unsigned = code & 0xFFFFFFFF
+    return f"{code} (0x{unsigned:08X})"
+
+
+# ---------------------------------------------------------------------------
+# Mode Drivers: --smoke, --launch, --status
+# ---------------------------------------------------------------------------
+
+def run_smoke_test(
+    sandbox_dir: Path,
+    game_dir: Path,
+    duration_s: float,
+    windowed: bool = True,
+    extra_game_args: list[str] | None = None,
+) -> dict[str, Any]:
+    """Launch `cossacks64.exe` in sandbox, gather Win32/GL/RAM telemetry, exit cleanly."""
+    sandbox_abs = sandbox_dir.resolve()
+    exe_path = sandbox_abs / "cossacks64.exe"
+    if not exe_path.is_file():
+        raise FileNotFoundError(f"Sandbox executable missing: {exe_path}")
+
+    # Capture pre-launch read-only snapshots of Steam install and Documents\cossacks
+    steam_before = snapshot_dir_readonly(game_dir)
+    steam_data_before = snapshot_dir_readonly(game_dir / "data")
+    docs_a, docs_w, _ = get_documents_dir_like_engine()
+    docs_root = docs_a or docs_w
+    docs_cossacks_path = Path(docs_root) / "cossacks" if docs_root else None
+    docs_before = (
+        snapshot_dir_readonly(docs_cossacks_path)
+        if docs_cossacks_path is not None
+        else {"exists": False}
+    )
+
+    cmd = [
+        str(exe_path),
+        "-logfileenabled",
+        "1",
+        "-logfileroot",
+        "1",
+        "-hidehello",
+        "1",
+        "-videorunned",
+        "1",
+    ]
+    if windowed:
+        cmd.extend(["-res", "DisplayMode", "dmWindow"])
+    if extra_game_args:
+        cmd.extend(extra_game_args)
+
+    launch_epoch = time.time()
+    t0 = time.perf_counter()
+    proc = subprocess.Popen(
+        cmd,
+        cwd=str(sandbox_abs),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    pid = proc.pid
+
+    boot_to_first_window_s: float | None = None
+    boot_to_visible_window_s: float | None = None
+    boot_to_opengl_window_s: float | None = None
+    peak_working_set_mb = 0.0
+    last_windows: list[dict[str, Any]] = []
+    last_mem_win32: dict[str, Any] | None = None
+    last_mem_tasklist: dict[str, Any] | None = None
+    last_modules: dict[str, Any] = {}
+    early_exit = False
+    early_exit_code: int | None = None
+    early_exit_elapsed_s: float | None = None
+    tasklist_checked = False
+
+    deadline = t0 + max(0.5, duration_s)
+    while True:
+        now = time.perf_counter()
+        elapsed = now - t0
+
+        rc = proc.poll()
+        if rc is not None:
+            early_exit = True
+            early_exit_code = rc
+            early_exit_elapsed_s = round(elapsed, 3)
+            break
+
+        windows = enum_process_windows(pid)
+        if windows:
+            last_windows = windows
+            if boot_to_first_window_s is None:
+                boot_to_first_window_s = round(elapsed, 3)
+            if boot_to_visible_window_s is None:
+                for w in windows:
+                    if w["visible"] and w["width"] > 0 and w["height"] > 0:
+                        boot_to_visible_window_s = round(elapsed, 3)
+                        break
+            if boot_to_opengl_window_s is None:
+                for w in windows:
+                    if w["opengl"].get("opengl_supported"):
+                        boot_to_opengl_window_s = round(elapsed, 3)
+                        break
+
+        mem = get_process_memory_win32(pid)
+        if mem is not None:
+            last_mem_win32 = mem
+            peak_working_set_mb = max(peak_working_set_mb, mem["peak_working_set_mb"])
+
+        # Take a tasklist cross-check + module snapshot near the end of the smoke window
+        if not tasklist_checked and elapsed >= max(0.5, duration_s * 0.7):
+            last_mem_tasklist = get_process_memory_tasklist(pid)
+            last_modules = enum_process_modules(pid)
+            tasklist_checked = True
+
+        if now >= deadline:
+            break
+        time.sleep(0.05)
+
+    # Final live snapshot right before shutdown if still alive
+    alive_at_end = proc.poll() is None
+    if alive_at_end:
+        last_windows = enum_process_windows(pid)
+        mem = get_process_memory_win32(pid)
+        if mem is not None:
+            last_mem_win32 = mem
+            peak_working_set_mb = max(peak_working_set_mb, mem["peak_working_set_mb"])
+        if last_mem_tasklist is None:
+            last_mem_tasklist = get_process_memory_tasklist(pid)
+        last_modules = enum_process_modules(pid)
+
+    termination = graceful_terminate_process(proc, pid, grace_s=3.0)
+    total_runtime_s = round(time.perf_counter() - t0, 3)
+
+    # Give filesystem a brief moment to settle flushed logs
+    time.sleep(0.1)
+    logs = summarize_sandbox_logs(sandbox_abs / "log", since_epoch=launch_epoch)
+
+    # Post-launch untouched verification
+    steam_after = snapshot_dir_readonly(game_dir)
+    steam_data_after = snapshot_dir_readonly(game_dir / "data")
+    docs_after = (
+        snapshot_dir_readonly(docs_cossacks_path)
+        if docs_cossacks_path is not None
+        else {"exists": False}
+    )
+
+    steam_diff = compare_snapshots(steam_before, steam_after)
+    steam_data_diff = compare_snapshots(steam_data_before, steam_data_after)
+    docs_diff = compare_snapshots(docs_before, docs_after)
+
+    opengl_windows = [w for w in last_windows if w["opengl"].get("opengl_supported")]
+    visible_windows = [w for w in last_windows if w["visible"]]
+    error_dialogs = [
+        {
+            "hwnd": w["hwnd"],
+            "title": w["title"],
+            "texts": w.get("dialog_texts", []),
+        }
+        for w in visible_windows
+        if w["class_name"] == "#32770" and w.get("dialog_texts")
+    ]
+
+    return {
+        "ok": alive_at_end and not early_exit,
+        "alive_at_end": alive_at_end,
+        "early_exit": early_exit,
+        "early_exit_code": early_exit_code,
+        "early_exit_code_formatted": format_exit_code(early_exit_code),
+        "early_exit_elapsed_s": early_exit_elapsed_s,
+        "pid": pid,
+        "command": cmd,
+        "smoke_target_s": duration_s,
+        "total_runtime_s": total_runtime_s,
+        "boot_metrics": {
+            "boot_to_first_window_s": boot_to_first_window_s,
+            "boot_to_visible_window_s": boot_to_visible_window_s,
+            "boot_to_opengl_window_s": boot_to_opengl_window_s,
+        },
+        "windows": {
+            "total": len(last_windows),
+            "visible_count": len(visible_windows),
+            "opengl_count": len(opengl_windows),
+            "error_dialogs": error_dialogs,
+            "details": [
+                {k: v for k, v in w.items() if k != "hwnd_int"} for w in last_windows
+            ],
+        },
+        "opengl_state": {
+            "window_has_opengl_pfd": len(opengl_windows) > 0,
+            "loaded_opengl_modules": last_modules.get("opengl_modules", []),
+            "loaded_audio_modules": last_modules.get("audio_modules", []),
+            "total_loaded_modules": last_modules.get("total_modules", 0),
+        },
+        "memory": {
+            "win32_api": last_mem_win32,
+            "peak_working_set_mb": round(peak_working_set_mb, 2),
+            "tasklist": last_mem_tasklist,
+        },
+        "termination": termination,
+        "logs": logs,
+        "isolation_verification": {
+            "steam_root_untouched": steam_diff["untouched"],
+            "steam_data_untouched": steam_data_diff["untouched"],
+            "documents_cossacks_untouched": docs_diff["untouched"],
+            "documents_cossacks_path": str(docs_cossacks_path) if docs_cossacks_path else None,
+            "steam_root_diff": steam_diff,
+            "steam_data_diff": steam_data_diff,
+            "documents_cossacks_diff": docs_diff,
+        },
+    }
+
+
+def run_interactive_launch(
+    sandbox_dir: Path,
+    windowed: bool = False,
+    extra_game_args: list[str] | None = None,
+) -> dict[str, Any]:
+    """Launch `cossacks64.exe` interactively inside the isolated sandbox and wait for exit."""
+    sandbox_abs = sandbox_dir.resolve()
+    exe_path = sandbox_abs / "cossacks64.exe"
+    if not exe_path.is_file():
+        raise FileNotFoundError(f"Sandbox executable missing: {exe_path}")
+
+    cmd = [str(exe_path), "-logfileenabled", "1", "-logfileroot", "1", "-hidehello", "1"]
+    if windowed:
+        cmd.extend(["-res", "DisplayMode", "dmWindow"])
+    if extra_game_args:
+        cmd.extend(extra_game_args)
+
+    launch_epoch = time.time()
+    t0 = time.perf_counter()
+    proc = subprocess.Popen(cmd, cwd=str(sandbox_abs))
+    rc = proc.wait()
+    elapsed = round(time.perf_counter() - t0, 3)
+    logs = summarize_sandbox_logs(sandbox_abs / "log", since_epoch=launch_epoch)
+
+    return {
+        "ok": rc == 0,
+        "pid": proc.pid,
+        "command": cmd,
+        "exit_code": rc,
+        "exit_code_formatted": format_exit_code(rc),
+        "runtime_s": elapsed,
+        "logs": logs,
+    }
+
+
+def inspect_sandbox_status(sandbox_dir: Path) -> dict[str, Any]:
+    """Read-only inspection of the current sandbox state."""
+    sandbox_abs = sandbox_dir.resolve()
+    exists = path_exists_no_follow(sandbox_abs)
+    if not exists:
+        return {"exists": False, "sandbox_dir": str(sandbox_abs)}
+
+    manifest_path = sandbox_abs / SANDBOX_MANIFEST_NAME
+    manifest = None
+    if manifest_path.is_file():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            manifest = None
+
+    junctions: list[dict[str, Any]] = []
+    with os.scandir(sandbox_abs) as it:
+        for entry in it:
+            p = Path(entry.path)
+            if is_reparse_point(p):
+                junctions.append({
+                    "name": entry.name,
+                    "path": str(p),
+                    "target": get_junction_target(p),
+                })
+
+    exe_pe = inspect_pe_header(sandbox_abs / "cossacks64.exe")
+    dlls = {name: inspect_pe_header(sandbox_abs / name) for name in REQUIRED_RUNTIME_DLLS}
+    stray_32 = scan_stray_32bit_dlls(sandbox_abs)
+    logs = summarize_sandbox_logs(sandbox_abs / "log")
+
+    return {
+        "exists": True,
+        "sandbox_dir": str(sandbox_abs),
+        "manifest": manifest,
+        "junctions": junctions,
+        "exe": exe_pe,
+        "runtime_dlls": dlls,
+        "stray_32bit_dlls": stray_32,
+        "logs": logs,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Human-Readable Printing
+# ---------------------------------------------------------------------------
+
+def print_prepare_summary(manifest: dict[str, Any]) -> None:
+    print("=== Win64 Sandbox Prepared ===")
+    print(f"  Sandbox dir : {manifest['sandbox_dir']}")
+    print(f"  Game install: {manifest['game_dir']} (read-only)")
+    print(
+        f"  Executable  : {manifest['staged_exe']} "
+        f"({manifest['exe_pe']['pe_format']} / {manifest['exe_pe']['machine_hex']}, "
+        f"{manifest['exe_pe']['size_bytes']:,} bytes)"
+    )
+    print(
+        f"  Runtime DLLs: {len(manifest['staged_dlls'])} staged from {manifest['runtime_dir']} "
+        f"(auto_fetched={manifest['runtime_auto_fetched']})"
+    )
+    for d in manifest["staged_dlls"]:
+        print(f"    - {d['name']:15s} {d['machine_hex']}  {d['size_bytes']:,} bytes")
+    print("  NTFS Junctions (0 bytes copied):")
+    for j in manifest["junctions"]:
+        print(f"    - {j['link']} -> {j['target']} [{j['action']}]")
+    iso = manifest["save_isolation"]
+    print(
+        f"  Save isolation: {iso['strategy']} -> {iso['resolved_save_dir']} "
+        f"(touches_documents={iso['touches_documents']})"
+    )
+    print(f"  INI files   : {', '.join(Path(p).name for p in manifest['ini_files'])}")
+
+
+def print_smoke_summary(smoke: dict[str, Any]) -> None:
+    status = "PASS (ALIVE)" if smoke["ok"] else "FAIL (EARLY EXIT)"
+    print(f"\n=== Win64 Live Smoke Test: {status} ===")
+    print(f"  PID           : {smoke['pid']}")
+    print(f"  Duration      : {smoke['total_runtime_s']}s (target {smoke['smoke_target_s']}s)")
+    if smoke["early_exit"]:
+        print(
+            f"  Early Exit    : code={smoke['early_exit_code_formatted']} "
+            f"at {smoke['early_exit_elapsed_s']}s"
+        )
+    bm = smoke["boot_metrics"]
+    def _fmt_sec(v: float | None) -> str:
+        return f"{v}s" if v is not None else "None"
+
+    print(
+        f"  Boot Metrics  : first_window={_fmt_sec(bm['boot_to_first_window_s'])}, "
+        f"visible_window={_fmt_sec(bm['boot_to_visible_window_s'])}, "
+        f"opengl_window={_fmt_sec(bm['boot_to_opengl_window_s'])}"
+    )
+    mem = smoke["memory"]
+    if mem["win32_api"]:
+        w32 = mem["win32_api"]
+        print(
+            f"  Memory (Win32): working_set={w32['working_set_mb']} MB, "
+            f"peak={w32['peak_working_set_mb']} MB, private={w32['private_mb']} MB"
+        )
+    if mem["tasklist"]:
+        tl = mem["tasklist"]
+        print(f"  Memory (CLI)  : tasklist={tl['mem_usage_raw']} ({tl['mem_usage_mb']} MB)")
+
+    win = smoke["windows"]
+    print(
+        f"  Win32 Windows : total={win['total']}, visible={win['visible_count']}, "
+        f"opengl_pfd={win['opengl_count']}"
+    )
+    for w in win["details"]:
+        gl = w["opengl"]
+        gl_str = (
+            f"GL(pf={gl['pixel_format']}, {gl['color_bits']}c/{gl['depth_bits']}d/"
+            f"{gl['stencil_bits']}s, hw={gl['hardware_accelerated']})"
+            if gl.get("opengl_supported")
+            else "no-GL-pfd"
+        )
+        print(
+            f"    - {w['hwnd']} class={w['class_name']!r} title={w['title']!r} "
+            f"vis={w['visible']} {w['width']}x{w['height']} {gl_str}"
+        )
+        if w.get("dialog_texts"):
+            for txt in w["dialog_texts"]:
+                for subline in txt.replace("\r\n", "\n").splitlines():
+                    print(f"        dialog_text: {subline}")
+
+    gl_state = smoke["opengl_state"]
+    gl_names = [m["name"] for m in gl_state["loaded_opengl_modules"]]
+    au_names = [m["name"] for m in gl_state["loaded_audio_modules"]]
+    print(
+        f"  Loaded Modules: total={gl_state['total_loaded_modules']} | "
+        f"OpenGL={gl_names} | Audio={au_names}"
+    )
+    print(
+        f"  Shutdown      : method={smoke['termination']['method']} "
+        f"exit_code={format_exit_code(smoke['termination']['exit_code'])}"
+    )
+
+    iso = smoke["isolation_verification"]
+    print(
+        f"  Isolation     : steam_root_untouched={iso['steam_root_untouched']}, "
+        f"steam_data_untouched={iso['steam_data_untouched']}, "
+        f"documents_cossacks_untouched={iso['documents_cossacks_untouched']}"
+    )
+
+    logs = smoke["logs"]
+    print(f"  Logs Generated: {logs['file_count']} file(s), {logs['total_lines']} line(s)")
+    for lf in logs["files"]:
+        print(f"    - {lf['name']} ({lf['size_bytes']:,} bytes, {lf['line_count']} lines)")
+        for line in lf["head"][:10]:
+            print(f"        | {line}")
+        if lf["line_count"] > 10 and lf["tail"]:
+            print("        | ...")
+            for line in lf["tail"][-5:]:
+                print(f"        | {line}")
+
+
+def print_clean_summary(clean: dict[str, Any]) -> None:
+    print("=== Win64 Sandbox Clean ===")
+    print(f"  Sandbox dir : {clean['sandbox_dir']} ({clean['action']})")
+    print(f"  Junctions   : {len(clean['unlinked_junctions'])} unlinked safely via rmdir")
+    for u in clean["unlinked_junctions"]:
+        print(
+            f"    - {u['path']} -> {u.get('target')} "
+            f"(method={u.get('method')}, target_still_exists={u.get('target_still_exists')})"
+        )
+    print(
+        f"  Removed     : {clean['removed_files']} file(s), {clean['removed_dirs']} dir(s)"
+    )
+    for vt in clean["verified_targets"]:
+        print(f"  Verified    : {vt['target']} still_exists={vt['still_exists']}")
+
+
+# ---------------------------------------------------------------------------
+# CLI Entry Point
+# ---------------------------------------------------------------------------
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Isolated 64-bit Cossacks 3 game sandbox launcher & smoke tester "
+            "(read-only Steam/GOG discovery, zero-copy NTFS junctions, zero Documents writes)."
+        )
+    )
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument(
+        "--prepare",
+        action="store_true",
+        help="Stage the isolated Win64 sandbox without launching the game.",
+    )
+    mode.add_argument(
+        "--smoke",
+        type=float,
+        metavar="SECONDS",
+        help="Prepare sandbox, launch cossacks64.exe for SECONDS, collect Win32/OpenGL/RAM/log telemetry, and exit cleanly.",
+    )
+    mode.add_argument(
+        "--launch",
+        action="store_true",
+        help="Prepare sandbox and launch cossacks64.exe interactively for live play.",
+    )
+    mode.add_argument(
+        "--clean",
+        action="store_true",
+        help="Safely unlink NTFS junctions via rmdir (never traversing targets) and remove the sandbox.",
+    )
+    mode.add_argument(
+        "--status",
+        action="store_true",
+        help="Inspect current sandbox state (read-only).",
+    )
+
+    parser.add_argument(
+        "--game-dir",
+        type=Path,
+        default=None,
+        help="Path to an owned Cossacks 3 installation (default: auto-detect Steam/GOG).",
+    )
+    parser.add_argument(
+        "--sandbox-dir",
+        type=Path,
+        default=DEFAULT_SANDBOX_DIR,
+        help=f"Sandbox directory (default: {DEFAULT_SANDBOX_DIR}).",
+    )
+    parser.add_argument(
+        "--exe",
+        type=Path,
+        default=DEFAULT_EXE_PATH,
+        help=f"Path to compiled cossacks64.exe (default: {DEFAULT_EXE_PATH}).",
+    )
+    parser.add_argument(
+        "--runtime-dir",
+        type=Path,
+        default=DEFAULT_RUNTIME_DIR,
+        help=f"Directory containing 64-bit audio runtime DLLs (default: {DEFAULT_RUNTIME_DIR}).",
+    )
+    parser.add_argument(
+        "--link-mods",
+        action="store_true",
+        help="Also junction the game's mods/ folder (default: off, uses empty local mods/ for isolation).",
+    )
+    parser.add_argument(
+        "--no-auto-fetch",
+        action="store_true",
+        help="Do not auto-invoke fetch_win64_runtime_dlls.py if 64-bit audio DLLs are missing.",
+    )
+    parser.add_argument(
+        "--fullscreen",
+        action="store_true",
+        help="In --smoke mode, do not force `-res DisplayMode dmWindow`.",
+    )
+    parser.add_argument(
+        "--windowed",
+        action="store_true",
+        help="In --launch mode, pass `-res DisplayMode dmWindow`.",
+    )
+    parser.add_argument(
+        "--game-arg",
+        action="append",
+        default=[],
+        help="Extra CLI argument forwarded to cossacks64.exe (repeatable).",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="In --smoke mode, fail (exit 1) if any Win32 #32770 error dialog is visible.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow --clean on a custom sandbox directory lacking a manifest marker.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit structured JSON report to stdout.",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    ensure_windows()
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
+
+    report: dict[str, Any] = {}
+    exit_code = 0
+
+    try:
+        if args.clean:
+            clean_res = safe_clean_sandbox(args.sandbox_dir, force=args.force)
+            report = {"mode": "clean", "ok": clean_res["ok"], "clean": clean_res}
+            exit_code = 0 if clean_res["ok"] else 1
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print_clean_summary(clean_res)
+            return exit_code
+
+        if args.status:
+            status_res = inspect_sandbox_status(args.sandbox_dir)
+            report = {"mode": "status", "ok": True, "status": status_res}
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print(json.dumps(status_res, indent=2))
+            return 0
+
+        # Modes requiring game discovery + sandbox staging (--prepare, --smoke, --launch)
+        game_dir, discovery_source, checked = discover_game_dir(args.game_dir)
+        manifest = prepare_sandbox(
+            game_dir=game_dir,
+            sandbox_dir=args.sandbox_dir,
+            exe_path=args.exe,
+            runtime_dir=args.runtime_dir,
+            link_mods=args.link_mods,
+            auto_fetch_dlls=not args.no_auto_fetch,
+            seed_video_info=args.smoke is not None,
+        )
+        manifest["discovery_source"] = discovery_source
+        manifest["discovery_candidates_checked"] = checked
+
+        if args.prepare:
+            report = {"mode": "prepare", "ok": True, "prepare": manifest}
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print_prepare_summary(manifest)
+            return 0
+
+        if args.smoke is not None:
+            smoke_res = run_smoke_test(
+                sandbox_dir=args.sandbox_dir,
+                game_dir=game_dir,
+                duration_s=args.smoke,
+                windowed=not args.fullscreen,
+                extra_game_args=args.game_arg,
+            )
+            smoke_ok = smoke_res["ok"] and (
+                not args.strict or len(smoke_res["windows"]["error_dialogs"]) == 0
+            )
+            smoke_res["strict_ok"] = smoke_ok
+            report = {
+                "mode": "smoke",
+                "ok": smoke_ok,
+                "prepare": manifest,
+                "smoke": smoke_res,
+            }
+            exit_code = 0 if smoke_ok else 1
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print_prepare_summary(manifest)
+                print_smoke_summary(smoke_res)
+            return exit_code
+
+        if args.launch:
+            if not args.json:
+                print_prepare_summary(manifest)
+                print("\nLaunching cossacks64.exe interactively in isolated sandbox...")
+            launch_res = run_interactive_launch(
+                sandbox_dir=args.sandbox_dir,
+                windowed=args.windowed,
+                extra_game_args=args.game_arg,
+            )
+            report = {
+                "mode": "launch",
+                "ok": launch_res["ok"],
+                "prepare": manifest,
+                "launch": launch_res,
+            }
+            exit_code = 0 if launch_res["ok"] else 1
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print(
+                    f"Exited after {launch_res['runtime_s']}s with code "
+                    f"{launch_res['exit_code_formatted']}."
+                )
+            return exit_code
+
+    except Exception as exc:
+        err_report = {"ok": False, "error": str(exc), "error_type": type(exc).__name__}
+        if args.json:
+            print(json.dumps(err_report, indent=2))
+        else:
+            print(f"[ERROR] {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+
+    return exit_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

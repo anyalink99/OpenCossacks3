@@ -6,6 +6,8 @@ uses SysUtils, OSWGeometry, Classes, {$IFDEF LINUX}lNet{$ELSE}ScktComp, IdUDPCli
 
 const
   PackageHeaderSize = 14;
+  MaxPackageSize = 64 * 1024 * 1024; { 64 MiB cap against malformed/overflow packets }
+  MaxSendBlockedRetries = 500;       { bounded yield ceiling on WSAEWOULDBLOCK stalls }
 
 type
   PPackageHeader = ^TPackageHeader;
@@ -381,7 +383,7 @@ var
   Dest: System.PByte;
 begin
   Result := False;
-  if FReadPosition < 0 then Exit;
+  if (buffsize < 0) or (FReadPosition < 0) then Exit;
   if FReadPosition + buffsize > GetSize then Exit;
   Dest := @buff;
   for I := buffsize - 1 downto 0 do
@@ -666,9 +668,13 @@ end;
 function TXPackage.WriteDataToSocket(Sender, Receiver: Integer; Socket: {$IFDEF LINUX}TLSocket{$ELSE}TCustomWinSocket{$ENDIF}): Boolean;
 var
   OriginalReceiver, Written, Remaining, OriginalSender: Integer;
+  {$IFNDEF LINUX}
+  BlockedRetries: Integer;
+  {$ENDIF}
   Header: PPackageHeader;
 begin
   Result := False;
+  if (Socket = nil) or (not Socket.Connected) then Exit;
   try
     if GetIsPackage then
     begin
@@ -677,24 +683,54 @@ begin
       OriginalReceiver := Header.Receiver;
       Header.Sender := Sender;
       Header.Receiver := Receiver;
-      Remaining := FWritePosition;
-      repeat
-        Written := Socket.{$IFDEF LINUX}Send{$ELSE}SendBuf{$ENDIF}(FData[FWritePosition - Remaining], Remaining);
-        if Written = -1 then
-          Written := 0;
-        Remaining := Remaining - Written;
-      until (Remaining <= 0) or not Socket.Connected{$IFDEF LINUX} or (Written = 0){$ENDIF};
-      {$IFDEF LINUX}
-      if (Remaining > Written) and Socket.Connected then
-      begin
-        FSendRemaining := Remaining;
-        FSendSocket := Socket;
-        CreateSendingPackage(Self);
+      try
+        Remaining := FWritePosition;
+        {$IFNDEF LINUX}
+        BlockedRetries := 0;
+        {$ENDIF}
+        repeat
+          Written := Socket.{$IFDEF LINUX}Send{$ELSE}SendBuf{$ENDIF}(FData[FWritePosition - Remaining], Remaining);
+          if Written > 0 then
+          begin
+            Remaining := Remaining - Written;
+            {$IFNDEF LINUX}
+            BlockedRetries := 0;
+            {$ENDIF}
+          end
+          else
+          begin
+            {$IFNDEF LINUX}
+            if not Socket.Connected then Break;
+            Inc(BlockedRetries);
+            if BlockedRetries >= MaxSendBlockedRetries then
+            begin
+              {$IFNDEF UTILITY}
+              eLog(Format('TXPackage.WriteDataToSocket: stalled peer send aborted after %d retries (%d/%d bytes remaining)',
+                [BlockedRetries, Remaining, FWritePosition]));
+              {$ENDIF}
+              Break;
+            end;
+            SysUtils.Sleep(1);
+            {$ELSE}
+            Written := 0;
+            {$ENDIF}
+          end;
+        until (Remaining <= 0) or not Socket.Connected{$IFDEF LINUX} or (Written = 0){$ENDIF};
+        {$IFDEF LINUX}
+        if (Remaining > Written) and Socket.Connected then
+        begin
+          FSendRemaining := Remaining;
+          FSendSocket := Socket;
+          CreateSendingPackage(Self);
+        end;
+        Result := True;
+        {$ELSE}
+        Result := (Remaining <= 0);
+        {$ENDIF}
+      finally
+        Header.Sender := OriginalSender;
+        Header.Receiver := OriginalReceiver;
       end;
-      {$ENDIF}
-      Header.Sender := OriginalSender;
-      Header.Receiver := OriginalReceiver;
-      Result := True;
     end;
   except
   end;
@@ -769,9 +805,19 @@ end;
 
 { @routine $5B4334 TXPackage_Grow }
 procedure {$IFDEF LINUX}TXPackageWriter{$ELSE}TXPackage{$ENDIF}.Grow(Count: Integer);
+var
+  NewCapacity: Integer;
 begin
+  if (Count < 0) or (Count > MaxPackageSize) then
+    raise EXPackageRead.CreateFmt('TXPackage.Grow: invalid packet size %d (max %d)', [Count, MaxPackageSize]);
   if Count > GetCapacity then
-    SetLength(FData, Count * 2 + PackageHeaderSize);
+  begin
+    if Count > (MaxPackageSize div 2) then
+      NewCapacity := MaxPackageSize
+    else
+      NewCapacity := Count * 2;
+    SetLength(FData, NewCapacity + PackageHeaderSize);
+  end;
 end;
 { @end $5B4334 }
 
@@ -790,7 +836,14 @@ begin
       if FWritePosition = PackageHeaderSize then
       begin
         FReadPosition := 0;
-        if GetSize < 0 then PPackageHeader(FData)^.Size := 0;
+        if (GetSize < 0) or (GetSize > MaxPackageSize) then
+        begin
+          {$IFNDEF UTILITY}
+          eLog(Format('TXPackage.ReadDataFromStream: rejected malformed packet size %d', [GetSize]));
+          {$ENDIF}
+          PrepareToRead;
+          Exit;
+        end;
         Grow(GetSize);
       end;
     end;
@@ -828,7 +881,14 @@ begin
       if FWritePosition = PackageHeaderSize then
       begin
         FReadPosition := 0;
-        if GetSize < 0 then PPackageHeader(FData)^.Size := 0;
+        if (GetSize < 0) or (GetSize > MaxPackageSize) then
+        begin
+          {$IFNDEF UTILITY}
+          eLog(Format('TXPackage.ReadDataFromSocket: rejected malformed packet size %d', [GetSize]));
+          {$ENDIF}
+          PrepareToRead;
+          Exit;
+        end;
         Grow(GetSize);
       end;
     end;
@@ -1117,7 +1177,10 @@ begin
   if High(FData) < Source.FWritePosition then
   begin
     FData := nil;
-    Grow(Source.FWritePosition);
+    if Source.FWritePosition > PackageHeaderSize then
+      Grow(Source.FWritePosition - PackageHeaderSize)
+    else
+      SetLength(FData, PackageHeaderSize);
   end;
   Move(Source.FData[0], FData[0], Source.FWritePosition);
   FWritePosition := Source.FWritePosition;

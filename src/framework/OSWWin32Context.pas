@@ -98,6 +98,12 @@ const
   WGL_CUBE_MAP_FACE_ARB = $207C;
   WGL_TEXTURE_CUBE_MAP_POSITIVE_X_ARB = $207D;
   WGL_FRONT_LEFT_ARB = $2083;
+  WGL_CONTEXT_MAJOR_VERSION_ARB = $2091;
+  WGL_CONTEXT_MINOR_VERSION_ARB = $2092;
+  WGL_CONTEXT_FLAGS_ARB = $2094;
+  WGL_CONTEXT_DEBUG_BIT_ARB = $0001;
+  WGL_CONTEXT_PROFILE_MASK_ARB = $9126;
+  WGL_CONTEXT_COMPATIBILITY_PROFILE_BIT_ARB = $0002;
   WGL_DEPTH_TEXTURE_FORMAT_NV = $20A5;
   WGL_TEXTURE_DEPTH_COMPONENT_NV = $20A6;
   WGL_DEPTH_COMPONENT_NV = $20A7;
@@ -479,16 +485,55 @@ end;
 
 { @routine $57853C TOSWWin32Context_CreateNativeContext }
 procedure TOSWWin32Context.CreateNativeContext(Device: TOSWDeviceContext);
+const
+  CompatVersions: array[0..2, 0..1] of Integer = (
+    (4, 5),
+    (4, 3),
+    (3, 3)
+  );
+var
+  Attribs: array[0..6] of Integer;
+  ShareRC: OSWOpenGLTokens.HGLRC;
+  SharedOnCreate: Boolean;
+  I: Integer;
 begin
-  FRenderContext := wglCreateContext(Device);
+  FRenderContext := 0;
+  SharedOnCreate := False;
+  if (not FTemporaryContext) and WGL_ARB_create_context and WGL_ARB_create_context_profile and
+    Assigned(wglCreateContextAttribsARB) then
+  begin
+    if Assigned(FShareContext) and (FShareContext.FRenderContext <> 0) then
+      ShareRC := OSWOpenGLTokens.HGLRC(FShareContext.FRenderContext)
+    else
+      ShareRC := nil;
+    Attribs[0] := WGL_CONTEXT_MAJOR_VERSION_ARB;
+    Attribs[2] := WGL_CONTEXT_MINOR_VERSION_ARB;
+    Attribs[4] := WGL_CONTEXT_PROFILE_MASK_ARB;
+    Attribs[5] := WGL_CONTEXT_COMPATIBILITY_PROFILE_BIT_ARB;
+    Attribs[6] := 0;
+    for I := Low(CompatVersions) to High(CompatVersions) do
+    begin
+      Attribs[1] := CompatVersions[I, 0];
+      Attribs[3] := CompatVersions[I, 1];
+      FRenderContext := Windows.HGLRC(
+        wglCreateContextAttribsARB(OSWOpenGLTokens.HDC(Device), ShareRC, @Attribs[0]));
+      if FRenderContext <> 0 then
+      begin
+        SharedOnCreate := ShareRC <> nil;
+        Break;
+      end;
+    end;
+  end;
+  if FRenderContext = 0 then
+    FRenderContext := wglCreateContext(Device);
   if FRenderContext = 0 then RaiseLastOSError else CachedPixelFormat := 0;
   FDeviceContext := Device;
   if not wglMakeCurrent(FDeviceContext, FRenderContext) then
     raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
   if not FTemporaryContext then
   begin
-    if Assigned(FShareContext) and (FShareContext.FRenderContext <> 0) and
-      wglShareLists(FShareContext.FRenderContext, FRenderContext) then
+    if SharedOnCreate or (Assigned(FShareContext) and (FShareContext.FRenderContext <> 0) and
+      wglShareLists(FShareContext.FRenderContext, FRenderContext)) then
     begin
       FSharedContexts.Add(FShareContext);
       PropagateSharedContext;
@@ -612,7 +657,7 @@ begin
         FShareContext := ShareContext;
       end;
     finally
-      ReleaseDC(0, UtilityDC);
+      ReleaseDC(UtilityWindow, UtilityDC);
       DestroyWindow(UtilityWindow);
       FDeviceContext := SavedDC;
       FRenderContext := SavedRC;
@@ -771,7 +816,7 @@ begin
       FShareContext := ShareContext;
     end;
   finally
-    ReleaseDC(0, UtilityDC);
+    ReleaseDC(UtilityWindow, UtilityDC);
     DestroyWindow(UtilityWindow);
     FPbuffer := NewPbuffer;
     FDeviceContext := NewDevice;

@@ -1187,6 +1187,125 @@ begin
 end;
 { @end $89E600 }
 
+{$IFDEF FPC}
+{$IFNDEF FPC_HAS_TYPE_EXTENDED}
+type
+  TExtended80Bytes = array[0..9] of Byte;
+
+procedure DoubleToExtended80(Value: Double; out Dest: TExtended80Bytes);
+var
+  Bits, Mant: QWord;
+  Exp: Word;
+  Sign: Boolean;
+begin
+  Move(Value, Bits, SizeOf(Bits));
+  Mant := (Bits and QWord($000FFFFFFFFFFFFF)) shl 12;
+  Exp := Word((Bits shr 52) and $7FF);
+  Sign := (Bits and QWord($8000000000000000)) <> 0;
+  case Exp of
+    0:
+      if Mant <> 0 then
+      begin
+        Exp := 16383 - 1022;
+        while (Mant and QWord($8000000000000000)) = 0 do
+        begin
+          Dec(Exp);
+          Mant := Mant shl 1;
+        end;
+        Dec(Exp);
+      end;
+    2047:
+      begin
+        Exp := $7FFF;
+        if Mant <> 0 then
+          Mant := (Mant shr 1) or QWord($C000000000000000)
+        else
+          Mant := QWord($8000000000000000);
+      end;
+  else
+    begin
+      Inc(Exp, 16383 - 1023);
+      Mant := (Mant shr 1) or QWord($8000000000000000);
+    end;
+  end;
+  if Sign then
+    Exp := Exp or $8000;
+  Move(Mant, Dest[0], 8);
+  Move(Exp, Dest[8], 2);
+end;
+
+function Extended80ToDouble(const Src: TExtended80Bytes): Double;
+var
+  Mant, Bits, RoundedMant, Half, Rem: QWord;
+  ExpWord: Word;
+  Exp, Shift: Integer;
+  Sign: Boolean;
+begin
+  Move(Src[0], Mant, 8);
+  Move(Src[8], ExpWord, 2);
+  Sign := (ExpWord and $8000) <> 0;
+  Exp := ExpWord and $7FFF;
+  if Exp = 0 then
+    Bits := 0
+  else if Exp = $7FFF then
+  begin
+    if (Mant and QWord($7FFFFFFFFFFFFFFF)) = 0 then
+      Bits := QWord($7FF0000000000000)
+    else
+      Bits := QWord($7FF8000000000000) or ((Mant shr 11) and QWord($0007FFFFFFFFFFFF));
+  end
+  else
+  begin
+    Exp := Exp - 16383 + 1023;
+    if Exp >= 2047 then
+      Bits := QWord($7FF0000000000000)
+    else if Exp <= 0 then
+    begin
+      if Exp < -52 then
+        Bits := 0
+      else if Exp = -52 then
+      begin
+        if Mant > QWord($8000000000000000) then
+          Bits := 1
+        else
+          Bits := 0;
+      end
+      else
+      begin
+        Shift := 12 - Exp;
+        Bits := Mant shr Shift;
+        Half := QWord(1) shl (Shift - 1);
+        Rem := Mant and ((Half shl 1) - 1);
+        if (Rem > Half) or ((Rem = Half) and ((Bits and 1) <> 0)) then
+          Inc(Bits);
+      end;
+    end
+    else
+    begin
+      RoundedMant := Mant shr 11;
+      Rem := Mant and $7FF;
+      if (Rem > $400) or ((Rem = $400) and ((RoundedMant and 1) <> 0)) then
+      begin
+        Inc(RoundedMant);
+        if (RoundedMant and (QWord(1) shl 53)) <> 0 then
+        begin
+          RoundedMant := RoundedMant shr 1;
+          Inc(Exp);
+        end;
+      end;
+      if Exp >= 2047 then
+        Bits := QWord($7FF0000000000000)
+      else
+        Bits := (QWord(Exp) shl 52) or (RoundedMant and QWord($000FFFFFFFFFFFFF));
+    end;
+  end;
+  if Sign then
+    Bits := Bits or QWord($8000000000000000);
+  Move(Bits, Result, SizeOf(Result));
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $89E618 TBinaryReader_Read }
 procedure TBinaryReader.Read(var Buffer; Count: Integer);
 begin
@@ -1196,8 +1315,12 @@ end;
 
 { @routine $89E624 TBinaryReader_ReadValue }
 function TBinaryReader.ReadValue: TValueType;
+var
+   Tag : Byte;
 begin
-   FStream.Read(Result, SizeOf(Result));
+   Tag:=0;
+   FStream.Read(Tag, 1);
+   Result:=TValueType(Tag);
 end;
 { @end $89E624 }
 
@@ -1301,10 +1424,25 @@ end;
 
 { @routine $89E8AC TBinaryReader_ReadFloat }
 function TBinaryReader.ReadFloat: Extended;
+{$IFDEF FPC}
+{$IFNDEF FPC_HAS_TYPE_EXTENDED}
+var
+   Raw80 : TExtended80Bytes;
+{$ENDIF}
+{$ENDIF}
 begin
-   if ReadValue=vaExtended then
-      Read(Result, SizeOf(Result))
-   else ReadTypeError;
+   if ReadValue=vaExtended then begin
+      {$IFDEF FPC}
+      {$IFNDEF FPC_HAS_TYPE_EXTENDED}
+      Read(Raw80, SizeOf(Raw80));
+      Result:=Extended80ToDouble(Raw80);
+      {$ELSE}
+      Read(Result, SizeOf(Result));
+      {$ENDIF}
+      {$ELSE}
+      Read(Result, SizeOf(Result));
+      {$ENDIF}
+   end else ReadTypeError;
 end;
 { @end $89E8AC }
 
@@ -1342,7 +1480,7 @@ end;
 procedure TBinaryWriter.WriteInteger(Value: Integer);
 type
    TIntStruct = packed record
-      typ : TValueType;
+      typ : Byte;
       val : Integer;
    end;
 var
@@ -1350,13 +1488,13 @@ var
 begin
    ins.val:=Value;
    if (Value>=Low(ShortInt)) and (Value<=High(ShortInt)) then begin
-      ins.typ:=vaInt8;
+      ins.typ:=Ord(vaInt8);
       Write(ins, 2);
    end else if (Value>=Low(SmallInt)) and (Value<=High(SmallInt)) then begin
-      ins.typ:=vaInt16;
+      ins.typ:=Ord(vaInt16);
       Write(ins, 3);
    end else begin
-      ins.typ:=vaInt32;
+      ins.typ:=Ord(vaInt32);
       Write(ins, 5);
    end;
 end;
@@ -1365,7 +1503,7 @@ end;
 { @routine $89E988 TBinaryWriter_WriteBoolean }
 procedure TBinaryWriter.WriteBoolean(Value: Boolean);
 const
-  BooleanValueTypes: array[Boolean] of TValueType = (vaFalse, vaTrue); // @addr $8FB454
+  BooleanValueTypes: array[Boolean] of Byte = (Ord(vaFalse), Ord(vaTrue)); // @addr $8FB454
 begin
    Write(BooleanValueTypes[Value], 1);
 end;
@@ -1375,7 +1513,7 @@ end;
 procedure TBinaryWriter.WriteString(const Value: AnsiString);
 type
    TStringHeader = packed record
-      typ : TValueType;
+      typ : Byte;
       length : Integer;
    end;
 var
@@ -1383,12 +1521,12 @@ var
 begin
    sh.Length:=Length(Value);
    if sh.Length<=255 then begin
-      sh.typ:=vaString;
+      sh.typ:=Ord(vaString);
       Write(sh, 2);
       if sh.Length>0 then
          Write(Value[1], sh.Length);
    end else begin
-      sh.typ:=vaLString;
+      sh.typ:=Ord(vaLString);
       Write(sh, 5);
       Write(Value[1], sh.Length);
    end;
@@ -1399,14 +1537,30 @@ end;
 procedure TBinaryWriter.WriteFloat(const Value: Extended);
 type
    TExtendedStruct = packed record
-      typ : TValueType;
+      typ : Byte;
+      {$IFDEF FPC}
+      {$IFNDEF FPC_HAS_TYPE_EXTENDED}
+      val : TExtended80Bytes;
+      {$ELSE}
       val : Extended;
+      {$ENDIF}
+      {$ELSE}
+      val : Extended;
+      {$ENDIF}
    end;
 var
    str : TExtendedStruct;
 begin
-   str.typ:=vaExtended;
+   str.typ:=Ord(vaExtended);
+   {$IFDEF FPC}
+   {$IFNDEF FPC_HAS_TYPE_EXTENDED}
+   DoubleToExtended80(Value, str.val);
+   {$ELSE}
    str.val:=Value;
+   {$ENDIF}
+   {$ELSE}
+   str.val:=Value;
+   {$ENDIF}
    Write(str, SizeOf(str));
 end;
 { @end $89EA1C }
@@ -1414,7 +1568,7 @@ end;
 { @routine $89EA50 TBinaryWriter_WriteListBegin }
 procedure TBinaryWriter.WriteListBegin;
 const
-  ListBeginType: TValueType = vaList; // @addr $8FB458
+  ListBeginType: Byte = Ord(vaList); // @addr $8FB458
 begin
    Write(ListBeginType, 1);
 end;
@@ -1423,7 +1577,7 @@ end;
 { @routine $89EA64 TBinaryWriter_WriteListEnd }
 procedure TBinaryWriter.WriteListEnd;
 const
-  ListEndType: TValueType = vaNull; // @addr $8FB45C
+  ListEndType: Byte = Ord(vaNull); // @addr $8FB45C
 begin
    Write(ListEndType, 1);
 end;

@@ -64,21 +64,16 @@ Breaking free from the 32-bit **2 GB virtual address wall** and the **2002 Delph
 | **TntUnicode** | **10 / 10** | `20/20` Unicode units ported to native LCL UTF-8 adapters for 64-bit ABI |
 | **Vendor & Platform Layer** | **64-bit Ready** | `SynEdit` (`17/17`), `DirectX9` (`33/33` x64 ABI checks), `OpenAL Soft` / `OggVorbis`, plus `12` [`src/compat/`](src/compat/) shims (`ScktComp`/WinSock2, Indy UDP, `JPEG`, `AppEvnts`, `PsAPI`, `TlHelp32`, `Consts`, `XLCLFormCompat` `14/14` `.dfm` streaming, `XSteamStub64`) |
 
-#### 3. Modern Engine Upgrades (`src/engine_ext/` — 13/13 Dual-Target Win64 & Win32 PASS)
-Modular, cleanly isolated engine extensions verified under **both** `ppcx64` (Win64) and `DCC32` (Win32) with live unit tests & benchmarks (see [`docs/features/`](docs/features/)):
+#### 3. Modern Engine Upgrades (`src/engine_ext/` — 22/22 Dual-Target Win64 & Win32 PASS)
+Modular, cleanly isolated engine extensions verified under **both** `ppcx64` (Win64) and `DCC32` (Win32) with live unit tests & benchmarks (`python tools/bench_engine.py --win64 --quick`, see [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) and [`docs/features/`](docs/features/)):
 
-- **Unlimited Smooth Camera** ([`XCameraModern.pas`](src/engine_ext/XCameraModern.pas)) — Unlocks camera zoom altitude (up to 8000), frame-rate-independent exponential smoothing, auto-pitch curve, and 21:9/32:9 ultrawide FOV compensation.
-- **Multi-Threaded Deterministic Pathfinding** ([`XPathfindMT.pas`](src/engine_ext/XPathfindMT.pas)) — Parallel worker pool + JPS/Binary-Heap A*: **`19.58x` speedup** on 512×512 (1,000 units: `2,527 ms` -> `129 ms`) with bit-identical 64-bit checksums across 1T/11T and Win32/Win64.
-- **Native Modding & `c3ai` Named-Pipe / C-ABI Bridge** ([`XModBridgeAPI.pas`](src/engine_ext/XModBridgeAPI.pas) + [`c3ai/bridge_client.py`](c3ai/bridge_client.py)) — 60Hz Windows Named-Pipe JSON-RPC (`\\.\pipe\cossacks3_ai_bridge`) + 8-byte aligned C-ABI DLL plugin host with determinism guards.
-- **64-bit Crash & Memory Guard** ([`XCrashGuard.pas`](src/engine_ext/XCrashGuard.pas)) — Vectored Exception Handler, `RtlCaptureStackBackTrace`, on-demand `dbghelp.dll` MiniDumps, and >16 GiB `UInt64` memory telemetry.
-- **Modern Borderless / High-DPI Display** ([`XDisplayModern.pas`](src/engine_ext/XDisplayModern.pas)) — Per-Monitor v2 DPI awareness, instant Alt-Tab borderless fullscreen without OpenGL teardown, ultrawide Hor+ math, and 60/120/144/240 FPS hybrid frame pacer.
-- **64-bit LRU Asset Cache** ([`XAssetCache.pas`](src/engine_ext/XAssetCache.pas)) — Zero-copy thread-safe RAM asset cache up to 64 GiB (`3.64M ops/s`, `1,335 MiB/s`) to eliminate disk stutters.
-- **Multiplayer & Replay Desync Inspector** ([`XDesyncInspector.pas`](src/engine_ext/XDesyncInspector.pas)) — Per-tick FNV-1a 64-bit + CRC32 subsystem checksums pinpointing exact OOS tick & subsystem across Win32/Win64.
-- **Modern Audio Manager** ([`XAudioModern.pas`](src/engine_ext/XAudioModern.pas)) — Expands polyphony from 32 to 128–256 voices with priority stealing, Alt-Tab mute ramping, and dynamic OpenAL Soft HRTF / device-reopen probing.
-- **Modern RTS Input & Hotkeys** ([`XInputModern.pas`](src/engine_ext/XInputModern.pas)) — Remappable Classic & QWER Grid hotkeys, SC2/AoE4 control-group `StealAssign`/`StealAdd` + double-tap center, idle worker cycler, and camera bookmarks.
-- **Live Performance Profiler** ([`XPerfProfiler.pas`](src/engine_ext/XPerfProfiler.pas)) — `62 ns/pair` QPC hierarchical zone timer with 1%/0.1% low FPS stats and `chrome://tracing` / **Perfetto UI** JSON export.
-- **Modern Mod Manager** ([`XModManager.pas`](src/engine_ext/XModManager.pas)) — Legacy Steam Workshop + modern `mod.ini` manifest parser, SemVer constraints, Kahn topological load order, cycle & VFS override conflict detection.
-- **Win64 Script Handle Table & Microsoft x64 FFI Trampoline** ([`XScriptHandleTable.pas`](src/engine_ext/XScriptHandleTable.pas), [`XScriptWin64FFI.pas`](src/engine_ext/XScriptWin64FFI.pas)) — `12 ns/op` generational 31-bit object handle table + live-verified Microsoft x64 ABI dispatcher covering all `4,854` `XDScript*` `stdcall` callbacks (0..24 args, `Single`/`Double` in `XMM0`, zero-leak `AnsiString` returns, `.pdata` SEH unwind).
+- **Bi-Directional Replay Scrubber & Pro Observer HUD** ([`XReplayScrubber.pas`](src/engine_ext/XReplayScrubber.pas), [`XReplayHudController.pas`](src/engine_ext/XReplayHudController.pas)) — Instant `-10s/-30s` rewind & click-to-seek across 30-minute replays (**`0.25–0.32 ms`** avg seek), `5.48×` LZ+RLE compressed keyframes with smart thinning, `0.25×..32×` speeds, single-tick ±1 stepping, and F1–F8 POV / economy / army observer tabs.
+- **Instant Startup (`FastBoot`)** ([`XFastBoot.pas`](src/engine_ext/XFastBoot.pas) + wired `-fastboot`/`-nosplash` in `WinMain.pas`) — Persistent `'C3BC'` binary VFS/PAK index cache (`50,000` entries loaded in **`8.76 ms`**) + 8-thread parallel asset preloader (**`607.9 MiB/s`**, `5.72×` faster Win64 / `14.18×` Win32).
+- **Universal Hardware Auto-Tuner & GPU/CPU Accelerators** ([`XHardwareScaler.pas`](src/engine_ext/XHardwareScaler.pas), [`XBatchRenderer.pas`](src/engine_ext/XBatchRenderer.pas), [`XFastFowTerrain.pas`](src/engine_ext/XFastFowTerrain.pas), [`XSpatialGridFast.pas`](src/engine_ext/XSpatialGridFast.pas)) — Auto-tunes Potato iGPUs to 4K 240Hz RTX with anti-flicker dynamic scaling; frustum-culled LOD GPU batching (**20,000 units in `0.791 ms/frame`**, `201×` draw-call reduction); SWAR `GL_R8` Fog-of-War (**`0.260 ms/frame`**) + `5.3 µs/chunk` terrain cache; O(1) flat spatial grid (**20,000 units rebuilt in `0.121 ms`**, `63.5×` faster targeting).
+- **Unlimited Smooth Camera & Multi-Threaded Pathfinding** ([`XCameraModern.pas`](src/engine_ext/XCameraModern.pas), [`XPathfindMT.pas`](src/engine_ext/XPathfindMT.pas) — wired into `XCamera.pas` & `XPath.pas`) — Unlocked zoom altitude up to `8000`, ultrawide Hor+ FOV, and **`19.58×`** multi-core JPS/A* speedup (`7,747 paths/s`) with bit-identical Win32==Win64 determinism.
+- **64-bit VFS Asset Cache, Crash Guard & Modern Display** ([`XAssetCache.pas`](src/engine_ext/XAssetCache.pas), [`XCrashGuard.pas`](src/engine_ext/XCrashGuard.pas), [`XDisplayModern.pas`](src/engine_ext/XDisplayModern.pas) — wired into `engine.dpr`, `WinMain.pas`, `OSWApplicationFileIO.pas`) — Up to `64 GiB` zero-copy RAM asset cache (`3.64M ops/s`), VEH + on-demand `dbghelp.dll` MiniDumps, Per-Monitor v2 DPI, instant Alt-Tab borderless fullscreen, and hybrid QPC frame pacer.
+- **Native Modding, `c3ai` Bridge, Audio, Input, Profiler & Desync Inspector** ([`XModBridgeAPI.pas`](src/engine_ext/XModBridgeAPI.pas) + [`c3ai/bridge_client.py`](c3ai/bridge_client.py), [`XModManager.pas`](src/engine_ext/XModManager.pas), [`XAudioModern.pas`](src/engine_ext/XAudioModern.pas), [`XInputModern.pas`](src/engine_ext/XInputModern.pas), [`XPerfProfiler.pas`](src/engine_ext/XPerfProfiler.pas), [`XDesyncInspector.pas`](src/engine_ext/XDesyncInspector.pas), [`XEngineExtHub.pas`](src/engine_ext/XEngineExtHub.pas)) — 60Hz Named-Pipe JSON-RPC + C-ABI DLL plugins, 128–256 OpenAL Soft HRTF voices, QWER Grid & SC2 Steal-groups, `62 ns/pair` Perfetto JSON profiler, per-tick FNV64+CRC32 OOS attribution, and unified `EngineExt` hub (`0` bytes leaked under HeapTrc).
+- **Win64 Script Runtime (Bytecode VM + Handle Table + x64 FFI)** ([`XScriptBytecodeVM.pas`](src/engine_ext/XScriptBytecodeVM.pas), [`XScriptHandleTable.pas`](src/engine_ext/XScriptHandleTable.pas), [`XScriptWin64FFI.pas`](src/engine_ext/XScriptWin64FFI.pas)) — **`173.92M` opcodes/sec** 57-opcode portable 64-bit VM, `12 ns/op` generational 31-bit handle table, and live-verified Microsoft x64 ABI trampoline covering all `4,854` `XDScript*` `stdcall` callbacks.
 
 ---
 
@@ -109,14 +104,22 @@ python tools/build_win64.py --clean
 - **Output binary & logs**: `.local/build_win64/exe/` with structured compiler diagnostics in `.local/build_win64/diagnostics.json` and `.local/build_win64/build.log`.
 - Useful flags: `--opt 2` (optimization level `0`–`3`), `--debug` (DWARF + line info), `--json` (JSON diagnostics), `--fpc-root <path>`.
 
-### 3. Automated Test Suite (Win32 + Win64 + 13 Extensions)
-Runs static Win64 hygiene (`357` units), Win32 standalone build (`11/11` PE checks), Win64 full `src/engine.dpr` build (`358` units), and dual-target Win64+Win32 compilation of all `13` `src/engine_ext/` modules:
-
+### 3. Automated Test Suite, Benchmarks, Presets & Safe Sandbox Launch
 ```powershell
+# Full Win32 + Win64 + 22 dual-target engine_ext verification
 python tools/test_engine_suite.py --all --strict-win64-engine
+
+# Live Win64 performance benchmarks across all 22 engine_ext modules
+python tools/bench_engine.py --win64 --quick
+
+# Configure cossacks.ini with 1-click hardware/playstyle preset (potato|balanced|ultra|esports|replay|c3ai)
+python tools/configure_engine.py --preset balanced
+
+# Launch cossacks64.exe safely against owned game assets (NTFS junction, zero Steam/Documents edits)
+python tools/run_win64_sandbox.py --smoke 4
 ```
 
-> For detailed toolchain setup, live game launch instructions, and troubleshooting, see [`docs/BUILDING.md`](docs/BUILDING.md).
+> For detailed toolchain setup, live game launch instructions, and troubleshooting, see [`docs/BUILDING.md`](docs/BUILDING.md) and [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md).
 
 ---
 
@@ -152,9 +155,10 @@ cossacks-deep/
 | **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | **Building & Running (Win32 & Win64)** | [`docs/BUILDING.md`](docs/BUILDING.md) |
 | **Act 1 100.000% Proof Archive** | [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md) |
-| **Act 2 Engine Upgrade Specs** | [`docs/features/`](docs/features/) |
+| **Performance & Features Showcase** | [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) · [`docs/features/`](docs/features/) |
+| **Safe Win64 Sandbox Testing** | [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md) |
 | **Modding & `c3ai` SDK Guide** | [`docs/MODDING_GUIDE.md`](docs/MODDING_GUIDE.md) · [`c3ai/README_BRIDGE.md`](c3ai/README_BRIDGE.md) |
-| **Win64 Deep Audits & Plans** | [`docs/SCRIPT_VM_X64_AUDIT.md`](docs/SCRIPT_VM_X64_AUDIT.md) · [`docs/OPENGL_MODERNIZATION_PLAN.md`](docs/OPENGL_MODERNIZATION_PLAN.md) · [`docs/NETCODE_MODERNIZATION_PLAN.md`](docs/NETCODE_MODERNIZATION_PLAN.md) · [`docs/LCL_DFM_COMPAT.md`](docs/LCL_DFM_COMPAT.md) · [`docs/WIN64_RUNTIME_DLLS.md`](docs/WIN64_RUNTIME_DLLS.md) |
+| **Win64 Deep Audits & Plans** | [`docs/WIN64_SERIALIZATION_AUDIT.md`](docs/WIN64_SERIALIZATION_AUDIT.md) · [`docs/SCRIPT_VM_X64_AUDIT.md`](docs/SCRIPT_VM_X64_AUDIT.md) · [`docs/OPENGL_MODERNIZATION_PLAN.md`](docs/OPENGL_MODERNIZATION_PLAN.md) · [`docs/NETCODE_MODERNIZATION_PLAN.md`](docs/NETCODE_MODERNIZATION_PLAN.md) · [`docs/LCL_DFM_COMPAT.md`](docs/LCL_DFM_COMPAT.md) · [`docs/WIN64_RUNTIME_DLLS.md`](docs/WIN64_RUNTIME_DLLS.md) |
 | **Contributing & Security** | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) |
 | **AI Agent Platform (`c3ai`)** | [`c3ai/README.md`](c3ai/README.md) |
 | **Repository Map & Conventions** | [`PROJECT_LAYOUT.md`](PROJECT_LAYOUT.md) · [`AGENTS.md`](AGENTS.md) |

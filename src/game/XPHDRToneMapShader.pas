@@ -116,7 +116,7 @@ type
     FVignetteOuter: Single; // @offset $224
     FVignetteAdjust: Single; // @offset $228
     FGammaFade: Single; // @offset $22C
-    FGammaTexture: Integer; // @offset $230
+    FGammaTexture: TOSWLibMaterial; // @offset $230
     FSSAODepthMul: Single; // @offset $234
     FSSAODepthTolerance: Single; // @offset $238
     FSSAOCap: Single; // @offset $23C
@@ -2210,7 +2210,7 @@ begin
   FVignetteOuter := 2;
   FVignetteAdjust := 1;
   FGammaFade := 1;
-  FGammaTexture := 0;
+  FGammaTexture := nil;
   FSSAODepthMul := 0.25;
   FSSAODepthTolerance := 0;
   FSSAOCap := 1;

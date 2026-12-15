@@ -85,6 +85,9 @@ type
     VideoPlayList: TXVideoPlayList; // @offset $314
     FVideoRunMarker: Integer; // @offset $318
     FVideoStatusFile: AnsiString; // @offset $31C
+{$IFDEF FPC}
+    FBorderlessFullscreen: Boolean;
+{$ENDIF}
     procedure VideoFinished(Sender: TObject); // @addr $8F0A08
     procedure VideoTimerTick(Sender: TObject); // @addr $8F0A1C
     procedure VideoKeyPress(Sender: TObject; var Key: Char); // @addr $8F0A50
@@ -119,7 +122,7 @@ uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, 
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -135,6 +138,37 @@ type
 
 const
   ProjectFileName = {$IFDEF LINUX}'data/projects/project.main.prj'{$ELSE}'data\projects\project.main.prj'{$ENDIF};
+
+function ParseIniBool(const Value: AnsiString; Default: Boolean): Boolean;
+var
+  S: AnsiString;
+begin
+  S := LowerCase(Trim(Value));
+  if (S = '1') or (S = 'true') or (S = 'yes') or (S = 'on') then
+    Result := True
+  else if (S = '0') or (S = 'false') or (S = 'no') or (S = 'off') then
+    Result := False
+  else
+    Result := Default;
+end;
+
+function ReadCossacksIniBool(const Section, Key: AnsiString; Default: Boolean): Boolean;
+var
+  Ini: TMemIniFile;
+  Raw: AnsiString;
+begin
+  Result := Default;
+  if not SysUtils.FileExists('cossacks.ini') then
+    Exit;
+  Ini := TMemIniFile.Create('cossacks.ini');
+  try
+    Raw := Ini.ReadString(Section, Key, '');
+    if Raw <> '' then
+      Result := ParseIniBool(Raw, Default);
+  finally
+    Ini.Free;
+  end;
+end;
 
 {$IFDEF LINUX}
 resourcestring
@@ -236,8 +270,11 @@ begin
     BorderIcons := [];
   end
 {$ENDIF};
-  if not FHideHelloScreen then FormHelloScreen.Show;
-  Application.ProcessMessages;
+  if not FHideHelloScreen then
+  begin
+    FormHelloScreen.Show;
+    Application.ProcessMessages;
+  end;
   Randomize;
   Project := TXProject.CreateInitialized(MainForm, ProjectFileName,
     Mode, MainForm.Handle, Self);
@@ -272,6 +309,12 @@ begin
   end;
 {$ENDIF}
   Visible := True;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if FBorderlessFullscreen then
+    XDisplayModern.ApplyBorderlessFullscreen(Handle, -1);
+{$ENDIF}
+{$ENDIF}
   SetFocus;
   BringToFront;
 {$IFNDEF LINUX}
@@ -406,7 +449,7 @@ var
   DefaultLocale: TXLocaleTable;
   MessageID, MessageKey, CaptionID, CaptionKey: AnsiString;
   YesID, YesKey, NoID, NoKey, OKID, OKKey, CancelID, CancelKey: AnsiString;
-  VersionLoaded, ShowConfig, SelectProfile: Boolean;
+  VersionLoaded, ShowConfig, SelectProfile, FastBoot: Boolean;
   Parser: TOSWParserEx;
   ConfigResult: Integer;
   Mode: Byte;
@@ -418,9 +461,13 @@ begin
   VideoTimer := nil;
   VideoPlayList := nil;
   Timer := nil;
+{$IFDEF FPC}
+  FBorderlessFullscreen := False;
+{$ENDIF}
 {$ENDIF}
   Project := nil;
   ConfigResult := mrOk;
+  FastBoot := False;
 
   Parser := TOSWParserEx.Create;
   if Parser.LoadFromFile('cossacks.ini') and (Parser.GetCount > 0) then
@@ -429,16 +476,40 @@ begin
     gLogFileRoot := Parser.GetSection(0).ReadAsBoolean('LogFileRoot', gLogFileRoot);
     gLogFileName := Parser.GetSection(0).ReadAsString('LogFileName', gLogFileName);
     FHideHelloScreen := Parser.GetSection(0).ReadAsBoolean('HideHelloScreen', False);
+    FastBoot := Parser.GetSection(0).ReadAsBoolean('FastBoot.SkipHelloScreen',
+      Parser.GetSection(0).ReadAsBoolean('SkipHelloScreen', False));
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    FBorderlessFullscreen := Parser.GetSection(0).ReadAsBoolean('ModernDisplay.BorderlessFullscreen',
+      Parser.GetSection(0).ReadAsBoolean('BorderlessFullscreen', False));
+    {$ENDIF}
+    {$ENDIF}
   end;
   Parser.Free;
+  FastBoot := ReadCossacksIniBool('FastBoot', 'SkipHelloScreen', FastBoot);
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FBorderlessFullscreen := ReadCossacksIniBool('ModernDisplay', 'BorderlessFullscreen', FBorderlessFullscreen);
+  {$ENDIF}
+  {$ENDIF}
   if GetAppParamExist then
   begin
     gLogFileEnabled := GetAppParamDef('logfileenabled', gLogFileEnabled);
     gLogFileRoot := GetAppParamDef('logfileroot', gLogFileRoot);
     gLogFileName := GetAppParamDef('logfilename', gLogFileName);
     FHideHelloScreen := GetAppParamDef('hidehello', FHideHelloScreen);
+    if (GetAppParamCom('fastboot', 1) > 0) or (GetAppParamCom('nosplash', 1) > 0) then
+      FastBoot := True;
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if GetAppParamCom('borderless', 1) > 0 then
+      FBorderlessFullscreen := True;
+    {$ENDIF}
+    {$ENDIF}
   end;
   {$IFDEF LINUX}FHideHelloScreen := False;{$ENDIF}
+  if FastBoot then
+    FHideHelloScreen := True;
 
   Parser := TOSWParserEx.Create;
   Parser.LoadFromFile(ProjectFileName);
@@ -483,7 +554,8 @@ begin
   if SysUtils.FileExists('update.bin') then
   begin
     MoveFileEx('update.bin', 'update.exe', MOVEFILE_REPLACE_EXISTING or MOVEFILE_COPY_ALLOWED);
-    OSWCrossPlatform.Sleep(100);
+    if not FastBoot then
+      OSWCrossPlatform.Sleep(100);
   end;
   if SysUtils.FileExists('update.exe') then
   begin
@@ -559,17 +631,22 @@ begin
     Parser.Free;
   end;
 
-  if SaveToGameRoot then FVideoStatusFile := VideoFileName
-  else FVideoStatusFile := OSWGetAppSaveDirectoryPath + VideoFileName;
-  Parser := TOSWParserEx.Create;
-  if SysUtils.FileExists(FVideoStatusFile) then Parser.LoadFromFile(FVideoStatusFile);
-  if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
-  FVideoRunMarker := Parser.GetSection(0).ReadAsInteger('Run', 0);
-  if GetAppParamExist then
-    FVideoRunMarker := GetAppParamDef('videorunned', FVideoRunMarker);
-  Parser.GetSection(0).WriteAsInteger('Run', 1);
-  Parser.SaveToFile(FVideoStatusFile);
-  Parser.Free;
+  if FastBoot then
+    FVideoRunMarker := 1
+  else
+  begin
+    if SaveToGameRoot then FVideoStatusFile := VideoFileName
+    else FVideoStatusFile := OSWGetAppSaveDirectoryPath + VideoFileName;
+    Parser := TOSWParserEx.Create;
+    if SysUtils.FileExists(FVideoStatusFile) then Parser.LoadFromFile(FVideoStatusFile);
+    if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
+    FVideoRunMarker := Parser.GetSection(0).ReadAsInteger('Run', 0);
+    if GetAppParamExist then
+      FVideoRunMarker := GetAppParamDef('videorunned', FVideoRunMarker);
+    Parser.GetSection(0).WriteAsInteger('Run', 1);
+    Parser.SaveToFile(FVideoStatusFile);
+    Parser.Free;
+  end;
 {$ENDIF}
   Color := clBlack;
 
@@ -609,6 +686,12 @@ begin
     Parser.LoadFromFile(ResourcesFile);
   if Parser.GetCount > 0 then Mode := GetEnumByName(cTXDisplayMode, Parser.GetSection(0).ReadAsString('DisplayMode', ''), 3)
   else Mode := 3;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if FBorderlessFullscreen then
+    Mode := Ord(dmWindowFullScreen);
+{$ENDIF}
+{$ENDIF}
   InitEngine(TXDisplayMode(Mode));
   Parser.Free;
 
@@ -961,8 +1044,11 @@ end;
 constructor TMainForm.Create(AOwner: TComponent);
 begin
 {$IFNDEF LINUX}
-  IsPerMonitorDpiAware(True);
-  IsSystemDpiAware(True);
+  if GetAppParamCom('nodpi', 1) <= 0 then
+  begin
+    IsPerMonitorDpiAware(True);
+    IsSystemDpiAware(True);
+  end;
 {$ENDIF}
   inherited Create(AOwner);
   RegisterHotKeys;

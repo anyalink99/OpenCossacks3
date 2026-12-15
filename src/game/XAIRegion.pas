@@ -5,6 +5,9 @@ interface
 uses Classes, SysUtils, OSWMisc, OSWPersistentClasses, OSWVectorLists, OSWSerializer, XStateMachine, XSpacePartition, XGameObject, XGroup, XPlayer, XDateTimeManager, OSWCadencer;
 
 type
+{$IFNDEF FPC}
+  PtrInt = Integer;
+{$ENDIF}
   TXAIRegionScanMode = (airsmGameObjects, airsmGroups); // @size $01
   TXAIRegionManager = class;
 
@@ -32,8 +35,8 @@ type
     FOnInclude: AnsiString; // @offset $58
     FOnDeclude: AnsiString; // @offset $5C
     FNotifyStateName: AnsiString; // @offset $60
-    FIncludeFunction: Integer; // @offset $64
-    FDecludeFunction: Integer; // @offset $68
+    FIncludeFunction: PtrInt; // @offset $64
+    FDecludeFunction: PtrInt; // @offset $68
     FExecuteAsFunc: Boolean; // @offset $6C
     FScanMode: TXAIRegionScanMode; // @offset $6D
     FUseCollision: Boolean; // @offset $6E
@@ -601,7 +604,7 @@ end;
 procedure TXAIRegion.SetOnInclude(const Oninclude: AnsiString);
 begin
   FOnInclude := Oninclude;
-  if FExecuteAsFunc then FIncludeFunction := Integer(DMScript.GetFunction(FOnInclude))
+  if FExecuteAsFunc then FIncludeFunction := PtrInt(DMScript.GetFunction(FOnInclude))
   else FIncludeFunction := 0;
 end;
 { @end $767DBC }
@@ -610,7 +613,7 @@ end;
 procedure TXAIRegion.SetOnDeclude(const Ondeclude: AnsiString);
 begin
   FOnDeclude := Ondeclude;
-  if FExecuteAsFunc then FDecludeFunction := Integer(DMScript.GetFunction(FOnDeclude))
+  if FExecuteAsFunc then FDecludeFunction := PtrInt(DMScript.GetFunction(FOnDeclude))
   else FDecludeFunction := 0;
 end;
 { @end $767DF0 }
@@ -811,7 +814,7 @@ begin
     if FExecuteAsFunc then
     begin
       if FIncludeFunction = 0 then
-        FIncludeFunction := Integer(DMScript.GetFunction(FOnInclude));
+        FIncludeFunction := PtrInt(DMScript.GetFunction(FOnInclude));
       if FIncludeFunction <> 0 then
       begin
         SetLength(Arguments, 2);
@@ -839,7 +842,7 @@ begin
     if FExecuteAsFunc then
     begin
       if FDecludeFunction = 0 then
-        FDecludeFunction := Integer(DMScript.GetFunction(FOnDeclude));
+        FDecludeFunction := PtrInt(DMScript.GetFunction(FOnDeclude));
       if FDecludeFunction <> 0 then
       begin
         SetLength(Arguments, 2);
