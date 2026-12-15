@@ -22,7 +22,7 @@ program engine;
 uses
   {$IFDEF LINUX}cthreads, Interfaces,{$ELSE}{$IFDEF FPC}Interfaces, {$ENDIF}{$IFNDEF CPUX86_64}FastMM4, FastMove, Fastcode, dsDep, {$ENDIF}Windows,{$ENDIF}
   debug, Forms, OSWGPUExport, OSWApplicationFileIO, SysUtils,
-  {$IFDEF FPC}XLCLFormCompat, {$IFNDEF LINUX}XCrashGuard, XDisplayModern, {$ENDIF}{$ENDIF}
+  {$IFDEF FPC}Math, XLCLFormCompat, {$IFNDEF LINUX}XCrashGuard, XDisplayModern, {$ENDIF}{$ENDIF}
   {$IFNDEF LINUX}ShellAPI, {$IFNDEF CPUX86_64}XRegDep, {$ENDIF}{$ENDIF}OSWProduct, XProject, WinMain;
 
 var
@@ -67,6 +67,7 @@ exports
 begin
   {$IFDEF FPC}
   {$IFNDEF LINUX}
+  SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
   if not HasCliSwitch('-nodpi') then
     EnableModernDpiAwareness;
   CrashCfg := DefaultCrashGuardConfig;
