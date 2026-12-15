@@ -1,4 +1,5 @@
 unit XVideoPlayer;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -50,6 +51,10 @@ type
     FBasicVideo: IBasicVideo; // @offset $58
     FVideoWindow: IVideoWindow; // @offset $5C
     OnEnd: TNotifyEvent; // @offset $60
+{$IFDEF CPUX86_64}
+    FComInitialized: Boolean;
+    procedure ReleaseComResources;
+{$ENDIF}
     destructor Destroy; override; // @addr $8D1D58
     procedure SetOwnerWindow(Value: HWND); // @addr $8D1DE4
     procedure CloseFile; // @addr $8D20BC
@@ -215,17 +220,81 @@ end;
 constructor TXVideoPlayer.CreatePlayer;
 begin
   inherited CreatePlayer;
+{$IFDEF CPUX86_64}
+  FComInitialized := False;
+{$ENDIF}
 end;
 { @end $8D1D20 }
+
+{$IFDEF CPUX86_64}
+procedure TXVideoPlayer.ReleaseComResources;
+begin
+  try
+    if FVideoWindow <> nil then
+    begin
+      try
+        FVideoWindow.put_Visible(False);
+      except
+      end;
+      try
+        FVideoWindow.put_Owner(0);
+      except
+      end;
+      try
+        FVideoWindow.HideCursor(False);
+      except
+      end;
+    end;
+  except
+  end;
+  try
+    FVideoWindow := nil;
+  except
+    Pointer(FVideoWindow) := nil;
+  end;
+  try
+    FBasicVideo := nil;
+  except
+    Pointer(FBasicVideo) := nil;
+  end;
+  try
+    FMediaPosition := nil;
+  except
+    Pointer(FMediaPosition) := nil;
+  end;
+  try
+    FMediaControl := nil;
+  except
+    Pointer(FMediaControl) := nil;
+  end;
+  try
+    FGraph := nil;
+  except
+    Pointer(FGraph) := nil;
+  end;
+  if FComInitialized then
+  begin
+    FComInitialized := False;
+    try
+      CoUninitialize;
+    except
+    end;
+  end;
+end;
+{$ENDIF}
 
 { @routine $8D1D58 TXVideoPlayer_Destroy }
 destructor TXVideoPlayer.Destroy;
 begin
+{$IFDEF CPUX86_64}
+  CloseFile;
+{$ELSE}
   FGraph := nil;
   FMediaControl := nil;
   FMediaPosition := nil;
   FBasicVideo := nil;
   FVideoWindow := nil;
+{$ENDIF}
   inherited Destroy;
 end;
 { @end $8D1D58 }
@@ -244,9 +313,18 @@ begin
   OwnerWindow := Value;
   if (FileName <> '') and (FVideoWindow <> nil) then
   begin
+{$IFDEF CPUX86_64}
+    try
+      FVideoWindow.Put_Owner(OAHWND(OwnerWindow));
+      FVideoWindow.Put_WindowStyle(WS_CHILD or WS_CLIPSIBLINGS);
+      UpdateVideoWindow;
+    except
+    end;
+{$ELSE}
     FVideoWindow.Put_Owner(OwnerWindow);
     FVideoWindow.Put_WindowStyle(WS_CHILD or WS_CLIPSIBLINGS);
     UpdateVideoWindow;
+{$ENDIF}
   end;
 end;
 { @end $8D1DE4 }
@@ -255,10 +333,21 @@ end;
 function TXVideoPlayer.GetPosition: Double;
 begin
   inherited GetPosition;
+  Result := 0;
   if (FileName <> '') and (FMediaPosition <> nil) then
-    FMediaPosition.Get_CurrentPosition(Result)
-  else
-    Result := 0;
+  begin
+{$IFDEF CPUX86_64}
+    try
+      if Failed(FMediaPosition.Get_CurrentPosition(Result)) then
+        Result := 0;
+    except
+      Result := 0;
+    end;
+{$ELSE}
+    if Failed(FMediaPosition.Get_CurrentPosition(Result)) then
+      Result := 0;
+{$ENDIF}
+  end;
 end;
 { @end $8D1E20 }
 
@@ -267,7 +356,16 @@ procedure TXVideoPlayer.SetPosition(Value: Double);
 begin
   inherited SetPosition(Value);
   if (FileName <> '') and (FMediaPosition <> nil) then
+  begin
+{$IFDEF CPUX86_64}
+    try
+      FMediaPosition.Put_CurrentPosition(Value);
+    except
+    end;
+{$ELSE}
     FMediaPosition.Put_CurrentPosition(Value);
+{$ENDIF}
+  end;
 end;
 { @end $8D1E60 }
 
@@ -275,10 +373,21 @@ end;
 function TXVideoPlayer.GetDuration: Double;
 begin
   inherited GetDuration;
+  Result := 0;
   if (FileName <> '') and (FMediaPosition <> nil) then
-    FMediaPosition.Get_Duration(Result)
-  else
-    Result := 0;
+  begin
+{$IFDEF CPUX86_64}
+    try
+      if Failed(FMediaPosition.Get_Duration(Result)) then
+        Result := 0;
+    except
+      Result := 0;
+    end;
+{$ELSE}
+    if Failed(FMediaPosition.Get_Duration(Result)) then
+      Result := 0;
+{$ENDIF}
+  end;
 end;
 { @end $8D1E9C }
 
@@ -300,7 +409,71 @@ end;
 
 { @routine $8D1F24 TXVideoPlayer_OpenFile }
 function TXVideoPlayer.OpenFile(AFileName: WideString): Boolean;
+{$IFDEF CPUX86_64}
+const
+  E_RPC_CHANGED_MODE = HResult($80010106);
+var
+  Hr: HResult;
+  Attrs: DWORD;
+begin
+  Result := False;
+  CloseFile;
+  if AFileName = '' then
+    Exit;
+  Attrs := GetFileAttributesW(PWideChar(AFileName));
+  if (Attrs = DWORD(-1)) or ((Attrs and FILE_ATTRIBUTE_DIRECTORY) <> 0) then
+    Exit;
+  try
+    Hr := CoInitialize(nil);
+    if (Hr = S_OK) or (Hr = S_FALSE) then
+      FComInitialized := True
+    else if Hr <> E_RPC_CHANGED_MODE then
+      Exit;
 
+    if Failed(CoCreateInstance(CLSID_FilterGraph, nil, CLSCTX_INPROC_SERVER, IID_IGraphBuilder, FGraph)) or
+       (FGraph = nil) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+    if Failed(FGraph.QueryInterface(IID_IMediaControl, FMediaControl)) or (FMediaControl = nil) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+    if Failed(FGraph.QueryInterface(IID_IVideoWindow, FVideoWindow)) or (FVideoWindow = nil) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+    if Failed(FGraph.QueryInterface(IID_IMediaPosition, FMediaPosition)) or (FMediaPosition = nil) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+    if Failed(FGraph.QueryInterface(IID_IBasicVideo, FBasicVideo)) or (FBasicVideo = nil) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+    if Failed(FGraph.RenderFile(PWideChar(AFileName), nil)) then
+    begin
+      CloseFile;
+      Exit;
+    end;
+
+    FFileName := AFileName;
+    if OwnerWindow <> 0 then
+      FVideoWindow.Put_Owner(OAHWND(OwnerWindow));
+    FVideoWindow.Put_WindowStyle(WS_CHILD or WS_CLIPSIBLINGS);
+    UpdateVideoWindow;
+    Result := True;
+  except
+    CloseFile;
+    Result := False;
+  end;
+end;
+{$ELSE}
   // @nested $8D1F1C FinishFailedOpen
   procedure FinishFailedOpen; // @addr $8D1F1C
   begin
@@ -362,6 +535,7 @@ begin
     CoUninitialize;
   end;
 end;
+{$ENDIF}
 { @end $8D1F24 }
 
 { @routine $8D20BC TXVideoPlayer_CloseFile }
@@ -376,15 +550,46 @@ end;
 procedure TXVideoPlayer.UpdateVideoWindow;
 var
   VideoWidth, VideoHeight: Longint;
+  ScaledHeight: Integer;
 begin
+  VideoWidth := 0;
+  VideoHeight := 0;
+{$IFDEF CPUX86_64}
+  try
+    if FBasicVideo <> nil then
+    begin
+      if Failed(FBasicVideo.Get_VideoWidth(VideoWidth)) then VideoWidth := 0;
+      if Failed(FBasicVideo.Get_VideoHeight(VideoHeight)) then VideoHeight := 0;
+    end;
+    if FVideoWindow <> nil then
+    begin
+      if (VideoWidth > 0) and (VideoHeight > 0) and (Width > 0) then
+      begin
+        ScaledHeight := System.Trunc((Width * 1.0) * VideoHeight / VideoWidth);
+        FVideoWindow.SetWindowPosition(Left, Top + (Height - ScaledHeight) div 2, Width, ScaledHeight);
+      end
+      else
+        FVideoWindow.SetWindowPosition(Left, Top, Width, Height);
+    end;
+  except
+  end;
+{$ELSE}
   if FBasicVideo <> nil then
   begin
     FBasicVideo.Get_VideoWidth(VideoWidth);
     FBasicVideo.Get_VideoHeight(VideoHeight);
   end;
   if FVideoWindow <> nil then
-    FVideoWindow.SetWindowPosition(Left, Top + (Height - System.Trunc(Width * VideoHeight / VideoWidth)) div 2,
-      Width, System.Trunc(Width * VideoHeight / VideoWidth));
+  begin
+    if (VideoWidth > 0) and (VideoHeight > 0) then
+    begin
+      ScaledHeight := System.Trunc((Width * 1.0) * VideoHeight / VideoWidth);
+      FVideoWindow.SetWindowPosition(Left, Top + (Height - ScaledHeight) div 2, Width, ScaledHeight);
+    end
+    else
+      FVideoWindow.SetWindowPosition(Left, Top, Width, Height);
+  end;
+{$ENDIF}
 end;
 { @end $8D20D0 }
 
@@ -393,9 +598,23 @@ procedure TXVideoPlayer.Play;
 begin
   if (State <> vpsPlay) and (FileName <> '') and (FVideoWindow <> nil) and (FMediaControl <> nil) then
   begin
+{$IFDEF CPUX86_64}
+    try
+      inherited Play;
+      if Failed(FMediaControl.Run) then
+      begin
+        CloseFile;
+        Exit;
+      end;
+      FVideoWindow.HideCursor(True);
+    except
+      CloseFile;
+    end;
+{$ELSE}
     inherited Play;
     FMediaControl.Run;
     FVideoWindow.HideCursor(True);
+{$ENDIF}
   end;
 end;
 { @end $8D2164 }
@@ -405,8 +624,16 @@ procedure TXVideoPlayer.Pause;
 begin
   if (State <> vpsPause) and (FileName <> '') and (FMediaControl <> nil) then
   begin
+{$IFDEF CPUX86_64}
+    try
+      inherited Pause;
+      FMediaControl.Pause;
+    except
+    end;
+{$ELSE}
     inherited Pause;
     FMediaControl.Pause;
+{$ENDIF}
   end;
 end;
 { @end $8D21A8 }
@@ -414,6 +641,24 @@ end;
 { @routine $8D21D8 TXVideoPlayer_Stop }
 procedure TXVideoPlayer.Stop;
 begin
+{$IFDEF CPUX86_64}
+  if State <> vpsStop then
+  begin
+    inherited Stop;
+    try
+      if FMediaPosition <> nil then
+        FMediaPosition.Put_CurrentPosition(0);
+    except
+    end;
+    try
+      if FMediaControl <> nil then
+        FMediaControl.Stop;
+    except
+    end;
+  end;
+  FFileName := '';
+  ReleaseComResources;
+{$ELSE}
   if (State <> vpsStop) and (FileName <> '') and (FMediaPosition <> nil) and (FMediaControl <> nil) then
   begin
     inherited Stop;
@@ -427,6 +672,7 @@ begin
     FBasicVideo := nil;
     FVideoWindow := nil;
   end;
+{$ENDIF}
 end;
 { @end $8D21D8 }
 
@@ -443,25 +689,38 @@ end;
 { @routine $8D22BC TXVideoPlayList_Destroy }
 destructor TXVideoPlayList.Destroy;
 begin
-  Player.Free;
-  List.Free;
+  if Assigned(Player) then
+  begin
+    Player.CloseFile;
+    Player.Free;
+    Player := nil;
+  end;
+  if Assigned(List) then
+  begin
+    List.Free;
+    List := nil;
+  end;
 end;
 { @end $8D22BC }
 
 { @routine $8D22E8 TXVideoPlayList_DoProgress }
 procedure TXVideoPlayList.DoProgress(const Times: TProgressTimes);
 begin
-  Player.DoProgress(Times);
+  if Assigned(Player) then
+    Player.DoProgress(Times);
 end;
 { @end $8D22E8 }
 
 { @routine $8D22F4 TXVideoPlayList_PlayNext }
 procedure TXVideoPlayList.PlayNext;
+var
+  Section: TOSWParserStruct;
 begin
   Inc(Current);
-  if (Current < List.GetCount) and (Current >= 0) then
+  if Assigned(List) and Assigned(Player) and (Current < List.GetCount) and (Current >= 0) then
   begin
-    if Player.OpenFile(List.GetSection(Current).ReadAsString('FileName', '')) then
+    Section := List.GetSection(Current);
+    if (Section <> nil) and Player.OpenFile(WideString(Section.ReadAsString('FileName', ''))) then
       Player.Play
     else if Assigned(OnFinished) then
       OnFinished(Self);
@@ -473,17 +732,22 @@ end;
 
 { @routine $8D23C0 TXVideoPlayList_Skip }
 procedure TXVideoPlayList.Skip;
+var
+  Section: TOSWParserStruct;
 begin
-  if (Current < List.GetCount) and (Current >= 0) then
-    if List.GetSection(Current).ReadAsBoolean('CanSkip', True) then
+  if Assigned(List) and (Current < List.GetCount) and (Current >= 0) then
+  begin
+    Section := List.GetSection(Current);
+    if (Section <> nil) and Section.ReadAsBoolean('CanSkip', True) then
       PlayNext;
+  end;
 end;
 { @end $8D23C0 }
 
 { @routine $8D240C TXVideoPlayList_Play }
 procedure TXVideoPlayList.Play;
 begin
-  if Current = -1 then PlayNext else Player.Play;
+  if Current = -1 then PlayNext else if Assigned(Player) then Player.Play;
 end;
 { @end $8D240C }
 
@@ -497,7 +761,13 @@ end;
 { @routine $8D242C TXVideoPlayList_LoadFromFile }
 procedure TXVideoPlayList.LoadFromFile(FileName: AnsiString);
 begin
-  List.LoadFromFile(FileName);
+  if Assigned(List) then
+  begin
+    if FileName <> '' then
+      List.LoadFromFile(FileName)
+    else
+      List.Clear;
+  end;
 end;
 { @end $8D242C }
 

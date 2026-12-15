@@ -87,6 +87,7 @@ type
   TTntCustomRadioGroup = class(TRadioGroup)
   private
     FItems: TTntStrings;
+    function GetInheritedItems: TStrings;
     function GetCaption: TWideCaption;
     procedure SetCaption(const Value: TWideCaption);
     function GetHint: WideString;
@@ -190,10 +191,15 @@ begin
   TntControl_SetHint(Self, Value);
 end;
 
+function TTntCustomRadioGroup.GetInheritedItems: TStrings;
+begin
+  Result := inherited Items;
+end;
+
 constructor TTntCustomRadioGroup.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FItems := TLCLWideStringsAdapter.Create(inherited Items);
+  FItems := TLCLWideStringsAdapter.CreateDynamic(GetInheritedItems);
 end;
 
 destructor TTntCustomRadioGroup.Destroy;
@@ -236,6 +242,18 @@ procedure TTntSplitter.SetHint(const Value: WideString);
 begin
   TntControl_SetHint(Self, Value);
 end;
+
+initialization
+  RegisterClasses([
+    TTntShape,
+    TTntPaintBox,
+    TTntImage,
+    TTntBevel,
+    TTntCustomPanel, TTntPanel,
+    TTntCustomControlBar, TTntControlBar,
+    TTntCustomRadioGroup, TTntRadioGroup,
+    TTntSplitter
+  ]);
 
 {$ELSE}
 

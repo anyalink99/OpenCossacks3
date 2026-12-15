@@ -22,22 +22,33 @@ uses
   TntClasses, TntControls, TntSysUtils;
 
 type
+  TGetAnsiStringsFunc = function: TStrings of object;
+
   TLCLWideStringsAdapter = class(TTntStrings)
   private
     FAnsiStrings: TStrings;
+    FGetAnsiStrings: TGetAnsiStringsFunc;
+    function GetAnsiStrings: TStrings;
   protected
     function Get(Index: Integer): WideString; override;
+    function GetCapacity: Integer; override;
     function GetCount: Integer; override;
     function GetObject(Index: Integer): TObject; override;
+    function GetTextStr: WideString; override;
     procedure Put(Index: Integer; const S: WideString); override;
     procedure PutObject(Index: Integer; AObject: TObject); override;
+    procedure SetCapacity(NewCapacity: Integer); override;
+    procedure SetTextStr(const Value: WideString); override;
     procedure SetUpdateState(Updating: Boolean); override;
   public
     constructor Create(AAnsiStrings: TStrings);
+    constructor CreateDynamic(AGetAnsiStrings: TGetAnsiStringsFunc);
     procedure Clear; override;
     procedure Delete(Index: Integer); override;
     procedure Insert(Index: Integer; const S: WideString); override;
+    procedure InsertObject(Index: Integer; const S: WideString; AObject: TObject); override;
     function Add(const S: WideString): Integer; override;
+    function AddObject(const S: WideString; AObject: TObject): Integer; override;
     function IndexOf(const S: WideString): Integer; override;
   end;
 
@@ -114,6 +125,7 @@ type
   TTntCustomMemo = class(TCustomMemo)
   private
     FLines: TTntStrings;
+    function GetInheritedLines: TStrings;
     function GetHint: WideString;
     procedure SetHint(const Value: WideString);
     function GetText: TWideCaption;
@@ -194,6 +206,7 @@ type
   TTntCustomComboBox = class(TCustomComboBox, IWideCustomListControl)
   private
     FItems: TTntStrings;
+    function GetInheritedItems: TStrings;
     function GetHint: WideString;
     procedure SetHint(const Value: WideString);
     function GetText: TWideCaption;
@@ -275,6 +288,7 @@ type
   TTntCustomListBox = class(TCustomListBox, IWideCustomListControl)
   private
     FItems: TTntStrings;
+    function GetInheritedItems: TStrings;
     function GetHint: WideString;
     procedure SetHint(const Value: WideString);
     procedure SetItems(const Value: TTntStrings);
@@ -599,64 +613,196 @@ constructor TLCLWideStringsAdapter.Create(AAnsiStrings: TStrings);
 begin
   inherited Create;
   FAnsiStrings := AAnsiStrings;
+  FGetAnsiStrings := nil;
+end;
+
+constructor TLCLWideStringsAdapter.CreateDynamic(AGetAnsiStrings: TGetAnsiStringsFunc);
+begin
+  inherited Create;
+  FAnsiStrings := nil;
+  FGetAnsiStrings := AGetAnsiStrings;
+end;
+
+function TLCLWideStringsAdapter.GetAnsiStrings: TStrings;
+begin
+  if Assigned(FGetAnsiStrings) then
+    Result := FGetAnsiStrings
+  else
+    Result := FAnsiStrings;
 end;
 
 function TLCLWideStringsAdapter.Get(Index: Integer): WideString;
+var
+  S: TStrings;
 begin
-  Result := UTF8Decode(FAnsiStrings[Index]);
+  S := GetAnsiStrings;
+  if S <> nil then
+    Result := UTF8Decode(S[Index])
+  else
+    Result := '';
+end;
+
+function TLCLWideStringsAdapter.GetCapacity: Integer;
+var
+  S: TStrings;
+begin
+  S := GetAnsiStrings;
+  if S <> nil then
+    Result := S.Capacity
+  else
+    Result := 0;
 end;
 
 function TLCLWideStringsAdapter.GetCount: Integer;
+var
+  S: TStrings;
 begin
-  Result := FAnsiStrings.Count;
+  S := GetAnsiStrings;
+  if S <> nil then
+    Result := S.Count
+  else
+    Result := 0;
 end;
 
 function TLCLWideStringsAdapter.GetObject(Index: Integer): TObject;
+var
+  S: TStrings;
 begin
-  Result := FAnsiStrings.Objects[Index];
+  S := GetAnsiStrings;
+  if S <> nil then
+    Result := S.Objects[Index]
+  else
+    Result := nil;
+end;
+
+function TLCLWideStringsAdapter.GetTextStr: WideString;
+var
+  S: TStrings;
+begin
+  S := GetAnsiStrings;
+  if S <> nil then
+    Result := UTF8Decode(S.Text)
+  else
+    Result := '';
 end;
 
 procedure TLCLWideStringsAdapter.Put(Index: Integer; const S: WideString);
+var
+  L: TStrings;
 begin
-  FAnsiStrings[Index] := UTF8Encode(S);
+  L := GetAnsiStrings;
+  if L <> nil then
+    L[Index] := UTF8Encode(S);
 end;
 
 procedure TLCLWideStringsAdapter.PutObject(Index: Integer; AObject: TObject);
+var
+  S: TStrings;
 begin
-  FAnsiStrings.Objects[Index] := AObject;
+  S := GetAnsiStrings;
+  if S <> nil then
+    S.Objects[Index] := AObject;
+end;
+
+procedure TLCLWideStringsAdapter.SetCapacity(NewCapacity: Integer);
+var
+  S: TStrings;
+begin
+  S := GetAnsiStrings;
+  if S <> nil then
+    S.Capacity := NewCapacity;
+end;
+
+procedure TLCLWideStringsAdapter.SetTextStr(const Value: WideString);
+var
+  S: TStrings;
+begin
+  S := GetAnsiStrings;
+  if S <> nil then
+    S.Text := UTF8Encode(Value);
 end;
 
 procedure TLCLWideStringsAdapter.SetUpdateState(Updating: Boolean);
+var
+  S: TStrings;
 begin
-  if Updating then
-    FAnsiStrings.BeginUpdate
-  else
-    FAnsiStrings.EndUpdate;
+  S := GetAnsiStrings;
+  if S <> nil then
+  begin
+    if Updating then
+      S.BeginUpdate
+    else
+      S.EndUpdate;
+  end;
 end;
 
 procedure TLCLWideStringsAdapter.Clear;
+var
+  S: TStrings;
 begin
-  FAnsiStrings.Clear;
+  S := GetAnsiStrings;
+  if S <> nil then
+    S.Clear;
 end;
 
 procedure TLCLWideStringsAdapter.Delete(Index: Integer);
+var
+  S: TStrings;
 begin
-  FAnsiStrings.Delete(Index);
+  S := GetAnsiStrings;
+  if S <> nil then
+    S.Delete(Index);
 end;
 
 procedure TLCLWideStringsAdapter.Insert(Index: Integer; const S: WideString);
+var
+  L: TStrings;
 begin
-  FAnsiStrings.Insert(Index, UTF8Encode(S));
+  L := GetAnsiStrings;
+  if L <> nil then
+    L.Insert(Index, UTF8Encode(S));
+end;
+
+procedure TLCLWideStringsAdapter.InsertObject(Index: Integer; const S: WideString; AObject: TObject);
+var
+  L: TStrings;
+begin
+  L := GetAnsiStrings;
+  if L <> nil then
+    L.InsertObject(Index, UTF8Encode(S), AObject);
 end;
 
 function TLCLWideStringsAdapter.Add(const S: WideString): Integer;
+var
+  L: TStrings;
 begin
-  Result := FAnsiStrings.Add(UTF8Encode(S));
+  L := GetAnsiStrings;
+  if L <> nil then
+    Result := L.Add(UTF8Encode(S))
+  else
+    Result := -1;
+end;
+
+function TLCLWideStringsAdapter.AddObject(const S: WideString; AObject: TObject): Integer;
+var
+  L: TStrings;
+begin
+  L := GetAnsiStrings;
+  if L <> nil then
+    Result := L.AddObject(UTF8Encode(S), AObject)
+  else
+    Result := -1;
 end;
 
 function TLCLWideStringsAdapter.IndexOf(const S: WideString): Integer;
+var
+  L: TStrings;
 begin
-  Result := FAnsiStrings.IndexOf(UTF8Encode(S));
+  L := GetAnsiStrings;
+  if L <> nil then
+    Result := L.IndexOf(UTF8Encode(S))
+  else
+    Result := -1;
 end;
 
 { TTntCustomEdit }
@@ -693,10 +839,15 @@ end;
 
 { TTntCustomMemo }
 
+function TTntCustomMemo.GetInheritedLines: TStrings;
+begin
+  Result := inherited Lines;
+end;
+
 constructor TTntCustomMemo.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FLines := TTntMemoStrings.Create(inherited Lines);
+  FLines := TTntMemoStrings.CreateDynamic(GetInheritedLines);
 end;
 
 destructor TTntCustomMemo.Destroy;
@@ -742,10 +893,15 @@ end;
 
 { TTntCustomComboBox }
 
+function TTntCustomComboBox.GetInheritedItems: TStrings;
+begin
+  Result := inherited Items;
+end;
+
 constructor TTntCustomComboBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FItems := TTntComboBoxStrings.Create(inherited Items);
+  FItems := TTntComboBoxStrings.CreateDynamic(GetInheritedItems);
 end;
 
 destructor TTntCustomComboBox.Destroy;
@@ -796,10 +952,15 @@ end;
 
 { TTntCustomListBox }
 
+function TTntCustomListBox.GetInheritedItems: TStrings;
+begin
+  Result := inherited Items;
+end;
+
 constructor TTntCustomListBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FItems := TTntListBoxStrings.Create(inherited Items);
+  FItems := TTntListBoxStrings.CreateDynamic(GetInheritedItems);
 end;
 
 destructor TTntCustomListBox.Destroy;
@@ -971,6 +1132,21 @@ procedure TTntCustomStaticText.SetHint(const Value: WideString);
 begin
   TntControl_SetHint(Self, Value);
 end;
+
+initialization
+  RegisterClasses([
+    TTntCustomEdit, TTntEdit,
+    TTntCustomMemo, TTntMemo,
+    TTntCustomComboBox, TTntComboBox,
+    TTntCustomListBox, TTntListBox,
+    TTntCustomLabel, TTntLabel,
+    TTntButton,
+    TTntCustomCheckBox, TTntCheckBox,
+    TTntRadioButton,
+    TTntScrollBar,
+    TTntCustomGroupBox, TTntGroupBox,
+    TTntCustomStaticText, TTntStaticText
+  ]);
 
 {$ELSE}
 

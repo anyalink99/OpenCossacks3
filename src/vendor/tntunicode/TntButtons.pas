@@ -144,6 +144,12 @@ begin
   TntControl_SetHint(Self, Value);
 end;
 
+initialization
+  RegisterClasses([
+    TTntSpeedButton,
+    TTntBitBtn
+  ]);
+
 {$ELSE}
 
 interface

@@ -202,8 +202,16 @@ end;
 { @routine $5DAAD0 TXRender_Destroy }
 destructor TXRender.Destroy;
 begin
-  Tree.Destroy;
-  Scene.Destroy;
+  if Tree <> nil then
+  begin
+    Tree.Destroy;
+    Tree := nil;
+  end;
+  if FScene <> nil then
+  begin
+    FScene.Destroy;
+    FScene := nil;
+  end;
   inherited Destroy;
 end;
 { @end $5DAAD0 }
@@ -330,8 +338,13 @@ end;
 { @routine $5DB24C TXRenderTree_DestroyRenderTree }
 procedure TXRenderTree.DestroyRenderTree;
 begin
-  FCameras.Destroy;
-  FMiniMap.SetCameraToBuffer(nil);
+  if FCameras <> nil then
+  begin
+    FCameras.Destroy;
+    FCameras := nil;
+  end;
+  if FMiniMap <> nil then
+    FMiniMap.SetCameraToBuffer(nil);
   DeleteChildren;
 end;
 { @end $5DB24C }
@@ -393,11 +406,21 @@ end;
 { @routine $5DB398 TXRenderTree_Destroy }
 destructor TXRenderTree.Destroy;
 begin
-  PHDR.Destroy;
-  FRender.Scene.BeginLock;
+  if FPHDR <> nil then
+  begin
+    FPHDR.Destroy;
+    FPHDR := nil;
+  end;
+  if (FRender <> nil) and (FRender.Scene <> nil) then
+    FRender.Scene.BeginLock;
   DestroyRenderTree;
-  FViewFrustum.Destroy;
-  FRender.Scene.EndLock;
+  if FViewFrustum <> nil then
+  begin
+    FViewFrustum.Destroy;
+    FViewFrustum := nil;
+  end;
+  if (FRender <> nil) and (FRender.Scene <> nil) then
+    FRender.Scene.EndLock;
   inherited Destroy;
 end;
 { @end $5DB398 }
@@ -409,7 +432,8 @@ var
   ScreenScale: Single;
   DepthTest, DepthWrite: Boolean;
 begin
-  if RCI.IgnoreMaterials then Exit;
+  if RCI.IgnoreMaterials or (RCI.ViewportSize.cx <= 0) or (RCI.ViewportSize.cy <= 0) or
+     (Scene = nil) or (Scene.CurrentBuffer = nil) then Exit;
   DepthTest := stDepthTest in RCI.States.EnabledStates;
   DepthWrite := RCI.States.DepthWriteMask;
   RCI.States.Enable(stDepthTest);
@@ -491,7 +515,10 @@ begin
       FTerrain.FHeightField.CoverManager.TwoSideLightBlend := FEnvironment.FProgressTime;
       if FShadowEnabled then
       begin
-        if FEnvironment.LightSourceManager.GetShadowLight <> nil then
+        if (FEnvironment.LightSourceManager.GetShadowLight <> nil) and
+           (FEnvironment.LightSourceManager.GetMainLight <> nil) and
+           (FCameras <> nil) and (FCameras.FCamera <> nil) and
+           (FCameras.FCamera.TargetObject <> nil) then
         begin
           FShadowMap.FLightDiffuse.SetColorVector(FEnvironment.ColorTableInterface.GetShadowBlendingDiffuse);
           FShadowMap.FLightPosition.FCoords[0] :=
@@ -527,7 +554,8 @@ begin
                 PHDR.SetSSAOEnabled(FSSAOEnable);
               if PHDR.GetFXAAEnabled <> FFXAAEnable then
                 PHDR.SetFXAAEnabled(FFXAAEnable);
-              if FDOFEnable and FCameras.FCamera.FDynamicDOF then
+              if FDOFEnable and (FCameras <> nil) and (FCameras.FCamera <> nil) and
+                 FCameras.FCamera.FDynamicDOF and (PHDR.Presets <> nil) then
                 PHDR.Presets.UpdateDepthOfField(FCameras.FCamera.FLengthDOF, FCameras.FCamera.FNearDOF,
                   FCameras.FCamera.FFarDOF);
               if FHDRTypeChanged then
@@ -554,7 +582,8 @@ begin
         case FHDRType of
           htPseudoHDR:
             begin
-              PHDR.Presets.UpdateShaders(FEnvironment.FProgressTime, not FCameras.FCamera.FDynamicDOF);
+              if (PHDR <> nil) and (PHDR.Presets <> nil) and (FCameras <> nil) and (FCameras.FCamera <> nil) then
+                PHDR.Presets.UpdateShaders(FEnvironment.FProgressTime, not FCameras.FCamera.FDynamicDOF);
               PHDR.DoUnApply(RCI);
               PHDR.DoHDRImage(RCI);
               PHDR.DoRenderFinalImageAdditive(RCI);
@@ -657,6 +686,9 @@ var
         CornerMaximum := FViewFrustum.Corners[I][1];
     end;
     LowerHeight := FViewFrustum.GetTopHeight;
+    UpperHeight := LowerHeight;
+    MinimumHeight := 0;
+    MaximumHeight := 0;
     for I := 0 to 1 do
     begin
       Height := FViewFrustum.Corners[I + 4][1];
@@ -796,9 +828,12 @@ begin
   end;
   if FTerrain <> nil then
   begin
-    FTerrain.TerrainData.TextureDirty := True;
-    FTerrain.FHeightField.ChangedFlag := True;
-    FTerrain.WaterManager.Shader.DoDestroyHandles;
+    if FTerrain.TerrainData <> nil then
+      FTerrain.TerrainData.TextureDirty := True;
+    if FTerrain.FHeightField <> nil then
+      FTerrain.FHeightField.ChangedFlag := True;
+    if (FTerrain.WaterManager <> nil) and (FTerrain.WaterManager.Shader <> nil) then
+      FTerrain.WaterManager.Shader.DoDestroyHandles;
   end;
 end;
 { @end $5DC74C }

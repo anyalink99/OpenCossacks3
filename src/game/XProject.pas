@@ -317,7 +317,7 @@ type
 
 var
   gProject: TXProject = nil; // @addr $8FA508 @indirect $8FC414
-  gAppMutex: Cardinal; // @addr $90513C @indirect $8FBCF0
+  gAppMutex: {$IFDEF CPUX86_64}THandle{$ELSE}Cardinal{$ENDIF}; // @addr $90513C @indirect $8FBCF0
   gAppExeName: AnsiString; // @addr $905140
   gNeedRestart: Boolean = False; // @addr $8FA50C
   gNeedRestartParam: AnsiString = ''; // @addr $8FA510
@@ -801,7 +801,8 @@ begin
   if FCloseQuery then
   begin
     FCloseQuery := False;
-    FViewer.GetForm.Close;
+    if (FViewer <> nil) and (FViewer.GetForm <> nil) then
+      FViewer.GetForm.Close;
   end
   else if FLoadMapNeeded then
     LoadFromFileGameMap(FPendingMapFile, '', False)
@@ -1422,7 +1423,7 @@ begin
   MapGen.GenerateCellsInfo;
   MapGen.GenerateMapWithBorders(LightName, False);
   with MapGen.GlobalParams do
-    if Integer(FPlayers.GetPlayerByName(PatternPlayerName)) <> 0 then
+    if FPlayers.GetPlayerByName(PatternPlayerName) <> nil then
     begin
       TXPlayer(FPlayers.GetPlayerByName(PatternPlayerName)).SetControlMode(cmNone);
       TXPlayer(FPlayers.GetPlayerByName(PatternPlayerName)).SetPlayerRace(Races.GetRaceByName(PatternPlayerRace));
@@ -1887,6 +1888,7 @@ begin
       FGameManager.Player := nil;
       FGameManager.Reset;
       FEditManager.Reset;
+      SourceFormat := 0;
       if not PreserveTerrain then
       begin
         Stream.Read(Count, SizeOf(Count));
@@ -2287,6 +2289,11 @@ function TXProject.PixelRayToWorld(X, Y: Integer): TAffineVector;
 var
   World, Intersection: TVector;
 begin
+  if (FViewer = nil) or (FViewer.GetBuffer = nil) then
+  begin
+    SetVector(Result, 0, 0, 0);
+    Exit;
+  end;
   World := FViewer.GetBuffer.ScreenToWorld(VectorMake(X, FViewer.GetBuffer.Height - Y, 0, 0));
   World[2] := -World[2];
   Intersection := FViewer.GetBuffer.CameraPosition;
@@ -2899,7 +2906,8 @@ begin
       {$ENDIF};
       FViewer.SetHandle(FViewer.GetForm.Handle);
       TForm(FViewer.GetForm).OnResize := Resize;
-      Resize(FViewer.GetForm);
+      if Assigned(Resize) then
+        Resize(FViewer.GetForm);
       if FRenderer <> nil then FRenderer.Tree.PHDR.ReallocationNeeded;
       {$ENDIF}
     end;
@@ -3081,6 +3089,6 @@ end;
 // @unit-finalization $7182BC
 initialization
   gNeedRestart := False;
-  if not OSWGetFileVersion(Application.ExeName, cBuildVersion) then
+  if (Application = nil) or not OSWGetFileVersion(Application.ExeName, cBuildVersion) then
     OSWGetFileVersion('editor.exe', cBuildVersion);
 end.

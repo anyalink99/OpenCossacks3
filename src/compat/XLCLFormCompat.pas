@@ -734,12 +734,24 @@ end;
 procedure TFormReaderCompat.HandleFindComponentClass(Reader: TReader;
   const AClassName: string; var ComponentClass: TComponentClass);
 var
+  RegClass: TPersistentClass;
   Mapped: TComponentClass;
 begin
   if Assigned(FPrevOnFindComponentClass) then
     FPrevOnFindComponentClass(Reader, AClassName, ComponentClass);
   if ComponentClass <> nil then
     Exit;
+
+  { Never remap a class that is genuinely registered (e.g., TTntListBox). }
+  if AClassName <> '' then
+  begin
+    RegClass := Classes.GetClass(AClassName);
+    if (RegClass <> nil) and RegClass.InheritsFrom(TComponent) then
+    begin
+      ComponentClass := TComponentClass(RegClass);
+      Exit;
+    end;
+  end;
 
   Mapped := ResolveCompatComponentClass(AClassName);
   if Mapped <> nil then
@@ -1094,15 +1106,16 @@ var
     CaptionCyr, HintCyr, TextCyr, Item1Cyr, Item2Cyr: UnicodeString;
     CaptionUTF7, HintUTF7, TextUTF7, Item1UTF7, Item2UTF7: AnsiString;
     DFM: string;
-    Lbl: TLabel;
+    Lbl: TCustomLabel;
     Btn: TButton;
-    Edt: TEdit;
-    Lb: TListBox;
+    Edt: TCustomEdit;
+    Lb: TCustomListBox;
     Pnl: TPanel;
     Pm: TPopupMenu;
     Tb: TTrackBar;
     AppEv: TComponent;
     Ok: Boolean;
+    HasRegisteredTntListBox: Boolean;
   begin
     WasInstalled := IsLCLFormCompatInstalled;
     InstallLCLFormCompat(False, True);
@@ -1208,13 +1221,14 @@ var
         Check(Ok, 'DFM.LoadSynthetic', 'LoadDFMTextIntoComponent returned False');
 
         Pnl := Form.FindComponent('PnlMain') as TPanel;
-        Lbl := Form.FindComponent('LblTitle') as TLabel;
+        Lbl := Form.FindComponent('LblTitle') as TCustomLabel;
         Btn := Form.FindComponent('BtnGo') as TButton;
-        Edt := Form.FindComponent('EdtProfile') as TEdit;
-        Lb  := Form.FindComponent('LbItems') as TListBox;
+        Edt := Form.FindComponent('EdtProfile') as TCustomEdit;
+        Lb  := Form.FindComponent('LbItems') as TCustomListBox;
         Tb  := Form.FindComponent('TbSlide') as TTrackBar;
         Pm  := Form.FindComponent('PmMenu') as TPopupMenu;
         AppEv := Form.FindComponent('AppEv');
+        HasRegisteredTntListBox := Classes.GetClass('TTntListBox') <> nil;
 
         Check((Pnl <> nil) and (Lbl <> nil) and (Btn <> nil) and
               (Edt <> nil) and (Lb <> nil) and (Tb <> nil) and
@@ -1237,8 +1251,12 @@ var
             'DFM.Items.Strings_UTF7', Format('Count=%d', [Lb.Items.Count]));
         Check(Compat.Stats.SkippedProperties >= 8,
           'DFM.SkippedCount', Format('Skipped=%d', [Compat.Stats.SkippedProperties]));
-        Check(Compat.Stats.Utf7PropertiesDecoded = 4,
-          'DFM.Utf7DecodedCount', Format('Decoded=%d', [Compat.Stats.Utf7PropertiesDecoded]));
+        if HasRegisteredTntListBox then
+          Check(Compat.Stats.Utf7PropertiesDecoded >= 3,
+            'DFM.Utf7DecodedCount', Format('Decoded=%d', [Compat.Stats.Utf7PropertiesDecoded]))
+        else
+          Check(Compat.Stats.Utf7PropertiesDecoded = 4,
+            'DFM.Utf7DecodedCount', Format('Decoded=%d', [Compat.Stats.Utf7PropertiesDecoded]));
       finally
         Form.Free;
         Compat.Free;

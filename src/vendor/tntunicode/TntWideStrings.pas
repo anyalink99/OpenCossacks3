@@ -599,6 +599,12 @@ procedure TWideStrings.ReadData(Reader: TReader);
 begin
   if Reader.NextValue in [vaString, vaLString] then
     SetTextStr(Reader.ReadString) {JCL compatiblity}
+  {$IFDEF FPC}
+  else if Reader.NextValue = vaUTF8String then
+    SetTextStr(UTF8Decode(Reader.ReadString))
+  else if Reader.NextValue = vaUString then
+    SetTextStr(Reader.ReadUnicodeString)
+  {$ENDIF}
   else if Reader.NextValue = vaWString then
     SetTextStr(Reader.ReadWideString) {JCL compatiblity}
   else begin
@@ -609,6 +615,12 @@ begin
       while not Reader.EndOfList do
         if Reader.NextValue in [vaString, vaLString] then
           Add(Reader.ReadString) {TStrings compatiblity}
+        {$IFDEF FPC}
+        else if Reader.NextValue = vaUTF8String then
+          Add(UTF8Decode(Reader.ReadString))
+        else if Reader.NextValue = vaUString then
+          Add(Reader.ReadUnicodeString)
+        {$ENDIF}
         else
           Add(Reader.ReadWideString);
       Reader.ReadListEnd;

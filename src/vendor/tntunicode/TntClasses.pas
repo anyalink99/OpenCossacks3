@@ -936,6 +936,9 @@ begin
   inherited DefineProperties(Filer); { Handles main 'Strings' property.' }
   Filer.DefineProperty('WideStrings', ReadData, nil, False);
   Filer.DefineProperty('WideStringsW', ReadDataUTF8, nil, False);
+  {$IFDEF FPC}
+  Filer.DefineProperty('Strings_UTF7', ReadDataUTF7, nil, False);
+  {$ENDIF}
   {$IFDEF COMPILER_7_UP}
   Filer.DefineProperty('WideStrings_UTF7', ReadDataUTF7, WriteDataUTF7, False);
   {$ELSE}
@@ -1012,6 +1015,12 @@ procedure TTntStrings.ReadData(Reader: TReader);
 begin
   if Reader.NextValue in [vaString, vaLString] then
     SetTextStr(Reader.ReadString) {JCL compatiblity}
+  {$IFDEF FPC}
+  else if Reader.NextValue = vaUTF8String then
+    SetTextStr(UTF8Decode(Reader.ReadString))
+  else if Reader.NextValue = vaUString then
+    SetTextStr(Reader.ReadUnicodeString)
+  {$ENDIF}
   else if Reader.NextValue = vaWString then
     SetTextStr(Reader.ReadWideString) {JCL compatiblity}
   else begin
@@ -1022,6 +1031,12 @@ begin
       while not Reader.EndOfList do
         if Reader.NextValue in [vaString, vaLString] then
           Add(Reader.ReadString) {TStrings compatiblity}
+        {$IFDEF FPC}
+        else if Reader.NextValue = vaUTF8String then
+          Add(UTF8Decode(Reader.ReadString))
+        else if Reader.NextValue = vaUString then
+          Add(Reader.ReadUnicodeString)
+        {$ENDIF}
         else
           Add(Reader.ReadWideString);
       Reader.ReadListEnd;
@@ -1034,7 +1049,7 @@ end;
 procedure TTntStrings.ReadDataUTF7(Reader: TReader);
 begin
   Reader.ReadListBegin;
-  if ReaderNeedsUtfHelp(Reader) then
+  if {$IFDEF FPC}True{$ELSE}ReaderNeedsUtfHelp(Reader){$ENDIF} then
   begin
     BeginUpdate;
     try

@@ -1,4 +1,5 @@
 unit XSound;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 uses Classes, OSWScene, OSWSerializer, OSWPersistentClasses, OSWSound, SysUtils, OSWMisc, XSoundLibrary, OSWObjects;
@@ -309,13 +310,15 @@ const
 
 implementation
 
-uses OSWState, OSWTexture, debug, OSWSMFMOD, OSWSMOpenAL, OSWGeometry, XCamera, XProject, OSWApplicationFileIO, XMisc;
+uses OSWState, OSWTexture, debug, {$IFNDEF CPUX86_64}OSWSMFMOD, {$ENDIF}OSWSMOpenAL, OSWGeometry, XCamera, XProject, OSWApplicationFileIO, XMisc;
 
 { @routine $833A28 ValidateSoundInterface }
 function ValidateSoundInterface: TXSoundInterface;
 begin
   if IsOpenALExists then Result := smiOpenAL
+{$IFNDEF CPUX86_64}
   else if IsFMODExists then Result := smiFMOD
+{$ENDIF}
   else Result := smiNone;
 end;
 { @end $833A28 }
@@ -1018,11 +1021,12 @@ begin
   if FileCreateValid(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmCreate, False);
-    try
-      SaveToBinStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        SaveToBinStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 
@@ -1034,11 +1038,12 @@ begin
   if FileStreamExists(FileName) then
   begin
     Stream := CreateFileStream(FileName, fmOpenRead or fmShareDenyWrite, False);
-    try
-      LoadFromBinStream(Stream);
-    finally
-      Stream.Free;
-    end;
+    if Stream <> nil then
+      try
+        LoadFromBinStream(Stream);
+      finally
+        Stream.Free;
+      end;
   end;
 end;
 { @end $834A90 }
@@ -1327,18 +1332,37 @@ procedure TXSoundManager.SetSoundInterface(Value: TXSoundInterface);
 var
   Manager: TOSWSoundManager;
 begin
+{$IFDEF CPUX86_64}
+  { Never attempt to load 32-bit fmod.dll on Win64; route to OpenAL Soft x64 or none }
+  if Value = smiFMOD then
+  begin
+    if IsOpenALExists then
+      Value := smiOpenAL
+    else
+      Value := smiNone;
+  end;
+{$ENDIF}
   if Value <> GetSoundInterface then
   begin
     if ActiveSoundManager <> nil then ActiveSoundManager.Free;
+{$IFDEF CPUX86_64}
+    if Value = smiOpenAL then Manager := TOSWSMOpenAL.Create
+    else Manager := nil;
+{$ELSE}
     if Value = smiFMOD then Manager := TOSWSMFMOD.Create
     else if Value = smiOpenAL then Manager := TOSWSMOpenAL.Create
     else if Value = smiBASS then Manager := nil
     else Manager := nil;
+{$ENDIF}
     if Manager <> nil then
     begin
       Manager.SetActive(True);
       if Manager.FActive then FBackend := Value
-      else FBackend := smiNone;
+      else
+      begin
+        {$IFDEF CPUX86_64}Manager.Free;{$ENDIF}
+        FBackend := smiNone;
+      end;
     end
     else FBackend := smiNone;
   end;
@@ -1353,8 +1377,11 @@ begin
     Result := smiNone;
     Exit;
   end;
+{$IFNDEF CPUX86_64}
   if ActiveSoundManager.ClassType = TOSWSMFMOD then Result := smiFMOD
-  else if ActiveSoundManager.ClassType = TOSWSMOpenAL then Result := smiOpenAL
+  else
+{$ENDIF}
+  if ActiveSoundManager.ClassType = TOSWSMOpenAL then Result := smiOpenAL
   else Result := smiNone;
 end;
 { @end $835144 }
@@ -1581,9 +1608,15 @@ end;
 { @routine $835478 TXSoundManager_Create }
 constructor TXSoundManager.Create;
 begin
+  inherited Create;
   SetSoundInterface(ValidateSoundInterface);
   SetMasterVolume(1);
+{$IFDEF CPUX86_64}
+  if (ActiveSoundManager <> nil) and not (ActiveSoundManager is TOSWSMOpenAL) then
+    SetMaxChannels(32);
+{$ELSE}
   SetMaxChannels(32);
+{$ENDIF}
 end;
 { @end $835478 }
 
@@ -1591,7 +1624,7 @@ end;
 destructor TXSoundManager.Destroy;
 begin
   if ActiveSoundManager <> nil then
-    ActiveSoundManager.Destroy;
+    ActiveSoundManager.Free;
   inherited Destroy;
 end;
 { @end $8354CC }
@@ -1621,30 +1654,39 @@ var
   Settings: TOSWSoundGroupInfo;
 begin
   Parser := TOSWParserEx.Create;
-  if Parser.LoadFromFile(FileName) and (Parser.GetCount > 0) then
-  begin
-    Root := Parser.GetSection(0);
-    SetMaxChannels(Root.ReadAsInteger('MaxChannels', GetMaxChannels));
-    SetSoundEnvironment(TOSWSoundEnvironment(GetEnumByName(cTOSWSoundEnvironment,
-      Root.ReadAsString('Environment', cTOSWSoundEnvironment[GetSoundEnvironment]), Ord(GetSoundEnvironment))));
-    SetOutputFrequency(Root.ReadAsInteger('OutputFrequency', GetOutputFrequency));
-    SetUpdateFrequency(Root.ReadAsSingle('UpdateFrequency', GetUpdateFrequency));
-    SetDistanceFactor(Root.ReadAsSingle('DistanceFactor', GetDistanceFactor));
-    SetRollOffFactor(Root.ReadAsSingle('RollOffFactor', GetRollOffFactor));
-    SetDopplerFactor(Root.ReadAsSingle('DopplerFactor', GetDopplerFactor));
-    SetHeightFactor(Root.ReadAsSingle('HeightFactor', GetHeightFactor));
-    SetScaleFactor(Root.ReadAsSingle('ScaleFactor', GetScaleFactor));
-    Groups := Root.GetChild('groups');
-    if Groups <> nil then
-      for Index := 0 to Groups.GetCount - 1 do
+  try
+    if Parser.LoadFromFile(FileName) and (Parser.GetCount > 0) then
+    begin
+      Root := Parser.GetSection(0);
+      if Root <> nil then
       begin
-        Group := Groups.GetChildByIndex(Index);
-        Settings.Enabled := Group.ReadAsBoolean('enabled', False);
-        Settings.Power := Group.ReadAsSingle('power', 0);
-        SetSoundGroupInfo(StrToIntDef(Group.Name, 0), Settings);
+        SetMaxChannels(Root.ReadAsInteger('MaxChannels', GetMaxChannels));
+        SetSoundEnvironment(TOSWSoundEnvironment(GetEnumByName(cTOSWSoundEnvironment,
+          Root.ReadAsString('Environment', cTOSWSoundEnvironment[GetSoundEnvironment]), Ord(GetSoundEnvironment))));
+        SetOutputFrequency(Root.ReadAsInteger('OutputFrequency', GetOutputFrequency));
+        SetUpdateFrequency(Root.ReadAsSingle('UpdateFrequency', GetUpdateFrequency));
+        SetDistanceFactor(Root.ReadAsSingle('DistanceFactor', GetDistanceFactor));
+        SetRollOffFactor(Root.ReadAsSingle('RollOffFactor', GetRollOffFactor));
+        SetDopplerFactor(Root.ReadAsSingle('DopplerFactor', GetDopplerFactor));
+        SetHeightFactor(Root.ReadAsSingle('HeightFactor', GetHeightFactor));
+        SetScaleFactor(Root.ReadAsSingle('ScaleFactor', GetScaleFactor));
+        Groups := Root.GetChild('groups');
+        if Groups <> nil then
+          for Index := 0 to Groups.GetCount - 1 do
+          begin
+            Group := Groups.GetChildByIndex(Index);
+            if Group <> nil then
+            begin
+              Settings.Enabled := Group.ReadAsBoolean('enabled', False);
+              Settings.Power := Group.ReadAsSingle('power', 0);
+              SetSoundGroupInfo(StrToIntDef(Group.Name, 0), Settings);
+            end;
+          end;
       end;
+    end;
+  finally
+    Parser.Free;
   end;
-  Parser.Free;
 end;
 { @end $835544 }
 
@@ -1712,7 +1754,7 @@ begin
     end
     else
     begin
-      if FUseRanges and (FOwner.FProject <> nil) then
+      if FUseRanges and (FOwner <> nil) and (FOwner.FProject <> nil) and (TXProject(FOwner.FProject).Camera <> nil) then
       begin
         RangeValue := TXProject(FOwner.FProject).Camera.GetCurrentTrnHeight;
         if RangeValue <= FLowRange then RangeValue := 0
@@ -1889,7 +1931,8 @@ begin
   begin
     if Item = FActiveSound then
     begin
-      FEmitter.SetPlaying(False, False, 0);
+      if FEmitter <> nil then
+        FEmitter.SetPlaying(False, False, 0);
       if FSounds.Count < 2 then Index := -1
       else
       begin
@@ -1905,7 +1948,8 @@ begin
     if FSounds.Count = 2 then
     begin
       Sound := FActiveSound;
-      if (Sound <> nil) and (Sound.FDelay < 0.005) then FEmitter.FSource.SetNbLoops(2);
+      if (Sound <> nil) and (Sound.FDelay < 0.005) and (FEmitter <> nil) and (FEmitter.FSource <> nil) then
+        FEmitter.FSource.SetNbLoops(2);
     end;
   end;
 end;
@@ -1916,14 +1960,17 @@ procedure TXAmbientThreadItem.UpdateListener;
 begin
   if FEmitter <> nil then
   begin
-    FEmitter.Destroy;
+    FEmitter.Free;
     FEmitter := nil;
   end;
-  if FOwner.GetListener <> nil then
+  if (FOwner <> nil) and (FOwner.GetListener <> nil) then
   begin
     FEmitter := AddNewSoundEmitter(FOwner.GetListener);
-    FEmitter.FSource.SetSoundLibrary(FOwner.FLibrary);
-    UpdateActiveSound;
+    if FEmitter <> nil then
+    begin
+      FEmitter.FSource.SetSoundLibrary(FOwner.FLibrary);
+      UpdateActiveSound;
+    end;
   end;
 end;
 { @end $836008 }
@@ -1931,7 +1978,7 @@ end;
 { @routine $836058 TXAmbientThreadItem_UpdateSoundLibrary }
 procedure TXAmbientThreadItem.UpdateSoundLibrary;
 begin
-  if FEmitter <> nil then FEmitter.FSource.SetSoundLibrary(FOwner.FLibrary);
+  if (FEmitter <> nil) and (FOwner <> nil) then FEmitter.FSource.SetSoundLibrary(FOwner.FLibrary);
 end;
 { @end $836058 }
 
@@ -1949,6 +1996,7 @@ destructor TXAmbientThreadCollection.Destroy;
 begin
   FClearing := True;
   FItems.CleanFree;
+  inherited Destroy;
 end;
 { @end $8360B8 }
 
@@ -2017,8 +2065,10 @@ end;
 { @routine $836314 TXAmbientThreadCollection_GetListener }
 function TXAmbientThreadCollection.GetListener: TOSWBaseSceneObject;
 begin
-  if FProject <> nil then Result := TXProject(FProject).FSoundManager.GetListener
-  else Result := nil;
+  if (FProject <> nil) and (TXProject(FProject).FSoundManager <> nil) then
+    Result := TXProject(FProject).FSoundManager.GetListener
+  else
+    Result := nil;
 end;
 { @end $836314 }
 

@@ -543,7 +543,8 @@ begin
   else HadComboBox := False;
   Result := inherited MouseDown(Sender, Button, Shift, X, Y);
   if HadComboBox and (ActiveDropDownComboBox <> nil) and
-    not GetControlUnderMouse.IsOwner(ActiveDropDownComboBox) then ActiveDropDownComboBox.CloseUp;
+    ((GetControlUnderMouse = nil) or not GetControlUnderMouse.IsOwner(ActiveDropDownComboBox)) then
+    ActiveDropDownComboBox.CloseUp;
 end;
 { @end $76BDFC }
 
@@ -580,6 +581,7 @@ var
   Index: Integer;
 begin
   Result := False;
+  if (Parent = nil) or (Control = nil) then Exit;
   for Index := 0 to Parent.GetCount - 1 do
   begin
     if Parent.Get(Index) = Control then
@@ -598,6 +600,7 @@ var
   Index: Integer;
 begin
   Result := False;
+  if Control = nil then Exit;
   for Index := 0 to FRemovedControls.Count - 1 do
   begin
     if Control = FRemovedControls.List^[Index] then
@@ -630,11 +633,12 @@ var
   Character: Char;
   Index: Integer;
 begin
-  Scene.BeginLock;
+  if Scene <> nil then Scene.BeginLock;
   if IsObjectDelayDestroy(FLastPress) then FLastPress := nil;
+  if (FHintControl <> nil) and IsObjectDelayDestroy(FHintControl) then FHintControl := nil;
   FRemovedControls.Clean;
   ProgressDelayTimeFree(Times);
-  Scene.EndLock;
+  if Scene <> nil then Scene.EndLock;
   EvaluateDelayStates;
   if (FProject = nil) or (TXProject(FProject).FProjectMode <> pmRun) then Exit;
   if (Scene <> nil) and (Scene.CurrentBuffer <> nil) then
@@ -777,6 +781,7 @@ var
   Child: TOSWBaseSceneObject;
 begin
   FLastPress := nil;
+  FHintControl := nil;
   FCameraControl := nil;
   for Index := GetCount - 1 downto 0 do
   begin
@@ -845,14 +850,14 @@ end;
 { @routine $76C95C TXBaseControl_StateMachineEvaluate }
 procedure TXBaseControl.StateMachineEvaluate;
 begin
-  Scene.BeginLock;
+  if Scene <> nil then Scene.BeginLock;
   if Assigned(FStateMachine) then
   begin
     FStateMachine.FTagObjectByStateMachine := PtrInt(Self);
     FStateMachine.Evaluate;
   end;
   FStatePending := False;
-  Scene.EndLock;
+  if Scene <> nil then Scene.EndLock;
 end;
 { @end $76C95C }
 
@@ -1499,6 +1504,7 @@ begin
       FStateMachine.SetValue('tag', IntToStr(Tag));
       FStateMachine.SetValue('Status', 'mouseleave');
       DoOnMouseLeaveGUI;
+      if FHintControl = Sender then FHintControl := nil;
       ClearEvents;
     end;
 end;
@@ -1875,17 +1881,20 @@ begin
   if (FButtons <> nil) and (Parent <> nil) then
   begin
     Result := FButtons.AddNewButton(Parent, ButtonName);
-    Result.FOnRelease := UnPress;
-    Result.FOnPress := OnPress;
-    Result.FOnClick := OnClick;
-    Result.FOnMouseEnter := OnElementMouseEnter;
-    Result.FOnMouseLeave := OnElementMouseLeave;
-    Result.FName := ElementName;
-    Result.FOnFadeIn := OnFadeIn;
-    Result.FOnFadeOut := OnFadeOut;
-    Result.FOnFreeze := OnFadeFreeze;
-    if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
-    Result.Tag := Tag;
+    if Result <> nil then
+    begin
+      Result.FOnRelease := UnPress;
+      Result.FOnPress := OnPress;
+      Result.FOnClick := OnClick;
+      Result.FOnMouseEnter := OnElementMouseEnter;
+      Result.FOnMouseLeave := OnElementMouseLeave;
+      Result.FName := ElementName;
+      Result.FOnFadeIn := OnFadeIn;
+      Result.FOnFadeOut := OnFadeOut;
+      Result.FOnFreeze := OnFadeFreeze;
+      if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
+      Result.Tag := Tag;
+    end;
   end
   else Result := nil;
 end;
@@ -1909,55 +1918,58 @@ begin
     ControlClass := GetRegisterdGuiClass(ClassName);
     if ControlClass <> nil then
     begin
-      Scene.BeginLock;
+      if Scene <> nil then Scene.BeginLock;
       Result := TOSWBaseGuiControl(Parent.AddNewChild(ControlClass));
-      if Result is TXButton then
-        with TXButton(Result) do
-        begin
-          FOnRelease := UnPress;
-          FOnPress := OnPress;
-          FOnClick := OnClick;
-        end
-      else if Result is TXGuiLayer then
+      if Result <> nil then
       begin
-        with TXGuiLayer(Result) do
+        if Result is TXButton then
+          with TXButton(Result) do
+          begin
+            FOnRelease := UnPress;
+            FOnPress := OnPress;
+            FOnClick := OnClick;
+          end
+        else if Result is TXGuiLayer then
         begin
-          SetButtonCollection(Self.FButtons);
-          FFonts := Self.FFonts;
-          FWideFonts := Self.FWideFonts;
+          with TXGuiLayer(Result) do
+          begin
+            SetButtonCollection(Self.FButtons);
+            FFonts := Self.FFonts;
+            FWideFonts := Self.FWideFonts;
+          end;
+          Result.FOnMouseUp := OnElementMouseUp;
+          Result.FOnMouseDown := OnElementMouseDown;
+        end
+        else if Result is TXGuiScroll then
+          TXGuiScroll(Result).FOnChange := OnScroll
+        else if Result is TXGuiListBox then
+          TXGuiListBox(Result).FOnChange := OnSelectItem
+        else if Result is TXGuiComboBox then
+          TXGuiComboBox(Result).FOnChange := OnSelectItem
+        else if Result is TXGuiPageControl then
+          TXGuiPageControl(Result).FOnChange := OnSelectItem
+        else
+        begin
+          Result.FOnMouseUp := OnElementMouseUp;
+          Result.FOnMouseDown := OnElementMouseDown;
         end;
-        Result.FOnMouseUp := OnElementMouseUp;
-        Result.FOnMouseDown := OnElementMouseDown;
-      end
-      else if Result is TXGuiScroll then
-        TXGuiScroll(Result).FOnChange := OnScroll
-      else if Result is TXGuiListBox then
-        TXGuiListBox(Result).FOnChange := OnSelectItem
-      else if Result is TXGuiComboBox then
-        TXGuiComboBox(Result).FOnChange := OnSelectItem
-      else if Result is TXGuiPageControl then
-        TXGuiPageControl(Result).FOnChange := OnSelectItem
-      else
-      begin
-        Result.FOnMouseUp := OnElementMouseUp;
-        Result.FOnMouseDown := OnElementMouseDown;
+        if Result is TOSWImageGuiControl then
+          with TOSWImageGuiControl(Result) do
+          begin
+            SetMaterialLibrary(Self.FButtons.MaterialLibraryInterface.MaterialLibrary);
+            FOnFadeIn := OnFadeIn;
+            FOnFadeOut := OnFadeOut;
+            FOnFreeze := OnFadeFreeze;
+          end
+        else if Result is TXGuiBackground then
+          TXGuiBackground(Result).SetMaterialLibrary(FButtons.MaterialLibraryInterface.MaterialLibrary);
+        Result.FOnMouseEnter := OnElementMouseEnter;
+        Result.FOnMouseLeave := OnElementMouseLeave;
+        Result.FName := ElementName;
+        if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
+        Result.Tag := Tag;
       end;
-      if Result is TOSWImageGuiControl then
-        with TOSWImageGuiControl(Result) do
-        begin
-          SetMaterialLibrary(Self.FButtons.MaterialLibraryInterface.MaterialLibrary);
-          FOnFadeIn := OnFadeIn;
-          FOnFadeOut := OnFadeOut;
-          FOnFreeze := OnFadeFreeze;
-        end
-      else if Result is TXGuiBackground then
-        TXGuiBackground(Result).SetMaterialLibrary(FButtons.MaterialLibraryInterface.MaterialLibrary);
-      Result.FOnMouseEnter := OnElementMouseEnter;
-      Result.FOnMouseLeave := OnElementMouseLeave;
-      Result.FName := ElementName;
-      if Result.FCursorByIndex < 1 then Result.FCursorByIndex := FDefaultCursorIndex;
-      Result.Tag := Tag;
-      Scene.EndLock;
+      if Scene <> nil then Scene.EndLock;
     end;
   end;
 end;
@@ -1968,10 +1980,11 @@ function TXBaseControl.AddNewElementLayer(Layer: TXButton; ButtonName: AnsiStrin
 begin
   if (FButtons <> nil) and (Layer <> nil) then
   begin
-    Scene.BeginLock;
+    if Scene <> nil then Scene.BeginLock;
     Result := FButtons.AddNewButton(Layer, ButtonName);
-    Layer.OnAddLayer(Result);
-    Scene.EndLock;
+    if Result <> nil then
+      Layer.OnAddLayer(Result);
+    if Scene <> nil then Scene.EndLock;
   end
   else Result := nil;
 end;
@@ -1980,12 +1993,12 @@ end;
 { @routine $76FD10 TXBaseControl_ClearElements }
 procedure TXBaseControl.ClearElements;
 begin
-  Scene.BeginLock;
+  if Scene <> nil then Scene.BeginLock;
   FBottomLayer.DeleteChildren;
   FInputLayer.DeleteChildren;
   FTopLayer.DeleteChildren;
   DeleteChildren;
-  Scene.EndLock;
+  if Scene <> nil then Scene.EndLock;
 end;
 { @end $76FD10 }
 
@@ -2196,9 +2209,9 @@ begin
   for Index := 0 to FShortcuts.Count - 1 do
     if SameText(TXShortCutInfo(FShortcuts.Get(Index)).Name, AName) then
     begin
-      FShortcuts.DeleteAndFree(Index);
       if FShortcuts.Get(Index) = FLastPress then
         FLastPress := nil;
+      FShortcuts.DeleteAndFree(Index);
       Break;
     end;
 end;
@@ -2337,7 +2350,10 @@ begin
   if (FStateOnGUIHookEvent <> '') and (FStateMachine <> nil) then
   begin
     FStateMachine.SetValue('ElementHandle', IntToStr(PtrInt(Control)));
-    FStateMachine.SetValue('tag', IntToStr(Control.Tag));
+    if Control <> nil then
+      FStateMachine.SetValue('tag', IntToStr(Control.Tag))
+    else
+      FStateMachine.SetValue('tag', '0');
     FStateMachine.SetValue('Status', cTOSWGUIEvent[EventCode]);
     DoOnGUIHookEvent;
   end;
@@ -2437,6 +2453,7 @@ var
   Material: TOSWLibMaterial;
 begin
   Result := False;
+  if (FButtons = nil) or (FButtons.MaterialLibraryInterface = nil) then Exit;
   Material := FButtons.MaterialLibraryInterface.GetMaterialLib(MaterialName);
   if Material <> nil then
   begin
@@ -2456,6 +2473,7 @@ var
   Material: TOSWLibMaterial;
 begin
   Result := False;
+  if (FButtons = nil) or (FButtons.MaterialLibraryInterface = nil) or (FMiniMap = nil) then Exit;
   Material := FButtons.MaterialLibraryInterface.GetMaterialLib(MaterialName);
   if Material <> nil then
   begin
@@ -2476,11 +2494,12 @@ procedure TXBaseControl.DelayRemoveElement(Control: TOSWBaseGuiControl);
 begin
   if (Control <> nil) and not IsObjectDelayDestroy(Control) then
   begin
+    if FHintControl = Control then FHintControl := nil;
     FRemovedControls.Push(Control);
-    Scene.BeginLock;
+    if Scene <> nil then Scene.BeginLock;
     Control.SetVisible(False);
     Control.SetParent(nil);
-    Scene.EndLock;
+    if Scene <> nil then Scene.EndLock;
   end;
 end;
 { @end $770BB8 }
@@ -2488,6 +2507,7 @@ end;
 { @routine $770C04 TXBaseControl_AddDelayTimeFree }
 function TXBaseControl.AddDelayTimeFree(Control: TOSWBaseGuiControl; Delay: Single): TDelayTimeFree;
 begin
+  Result := nil;
   if (Control <> nil) and not IsObjectDelayDestroy(Control) then
   begin
     Result := TDelayTimeFree.Create;
@@ -2612,7 +2632,8 @@ begin
     begin
       FStateMachine.SwitchToState(FDelayedStates[0]);
       StateMachineEvaluate;
-      FDelayedStates.Delete(0);
+      if FDelayedStates.Count > 0 then
+        FDelayedStates.Delete(0);
     end;
 end;
 { @end $770DF4 }
@@ -2799,12 +2820,14 @@ var
 begin
   for Index := FTimedStates.Count - 1 downto 0 do
   begin
+    if Index >= FTimedStates.Count then Continue;
     Pending := TDelayTimeExec(FTimedStates.List^[Index]);
     Pending.RemainingTime := Pending.RemainingTime - Times.DeltaTime;
     if Pending.RemainingTime <= 0 then
     begin
       EvaluateDelayTimeExec(Index);
-      FTimedStates.DeleteAndFree(Index);
+      if (Index >= 0) and (Index < FTimedStates.Count) and (FTimedStates.List^[Index] = Pending) then
+        FTimedStates.DeleteAndFree(Index);
     end;
   end;
 end;

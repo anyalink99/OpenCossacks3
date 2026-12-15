@@ -146,6 +146,7 @@ type
   TTntCustomTabControl = class(TCustomTabControl)
   private
     FTabs: TTntStrings;
+    function GetInheritedTabs: TStrings;
     function GetHint: WideString;
     procedure SetHint(const Value: WideString);
     procedure SetTabs(const Value: TTntStrings);
@@ -431,10 +432,15 @@ end;
 
 { TTntCustomTabControl }
 
+function TTntCustomTabControl.GetInheritedTabs: TStrings;
+begin
+  Result := inherited Tabs;
+end;
+
 constructor TTntCustomTabControl.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  FTabs := TLCLWideStringsAdapter.Create(inherited Tabs);
+  FTabs := TLCLWideStringsAdapter.CreateDynamic(GetInheritedTabs);
 end;
 
 destructor TTntCustomTabControl.Destroy;
@@ -595,6 +601,22 @@ procedure TTntCustomTreeView.SetHint(const Value: WideString);
 begin
   TntControl_SetHint(Self, Value);
 end;
+
+initialization
+  RegisterClasses([
+    TTntListColumn, TTntListColumns,
+    TTntListItem, TTntListItems,
+    TTntCustomListView, TTntListView,
+    TTntToolButton, TTntToolBar,
+    TTntCustomTabControl, TTntTabControl,
+    TTntTabSheet, TTntPageControl,
+    TTntTrackBar, TTntProgressBar,
+    TTntCustomUpDown, TTntUpDown,
+    TTntStatusPanel, TTntStatusPanels,
+    TTntCustomStatusBar, TTntStatusBar,
+    TTntTreeNode, TTntTreeNodes,
+    TTntCustomTreeView, TTntTreeView
+  ]);
 
 {$ELSE}
 

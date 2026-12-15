@@ -19,7 +19,7 @@ type
     rttfNegativeY, rttfPositiveZ, rttfNegativeZ); // @size $01
   TOSWContextAcceleration = (chaUnknown, chaHardware, chaSoftware); // @size $01
 
-  TOSWDeviceContext = {$IFDEF LINUX}Integer{$ELSE}{$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}{$ENDIF};
+  TOSWDeviceContext = {$IFDEF LINUX}Integer{$ELSE}{$IFDEF CPU64}PtrUInt{$ELSE}Cardinal{$ENDIF}{$ENDIF};
 
   TOSWContext = class(TObject) // @size $44
   protected
@@ -860,25 +860,30 @@ var
 begin
   if Handle <> 0 then
   begin
-    RenderingContext.FHandles.Remove(Self);
-    if (CurrentRenderingContext = RenderingContext) or
-      (Assigned(CurrentRenderingContext) and (CurrentRenderingContext.FSharedContexts.IndexOf(RenderingContext) >= 0)) then
-      DoDestroyHandle
-    else
+    if RenderingContext <> nil then
     begin
-      OldContext := CurrentRenderingContext;
-      if Assigned(OldContext) then
-        OldContext.Deactivate;
-      RenderingContext.Activate;
-      HandleContext := RenderingContext;
-      try
-        DoDestroyHandle;
-      finally
-        HandleContext.Deactivate;
+      RenderingContext.FHandles.Remove(Self);
+      if (CurrentRenderingContext = RenderingContext) or
+        (Assigned(CurrentRenderingContext) and (CurrentRenderingContext.FSharedContexts.IndexOf(RenderingContext) >= 0)) then
+        DoDestroyHandle
+      else
+      begin
+        OldContext := CurrentRenderingContext;
         if Assigned(OldContext) then
-          OldContext.Activate;
+          OldContext.Deactivate;
+        RenderingContext.Activate;
+        HandleContext := RenderingContext;
+        try
+          DoDestroyHandle;
+        finally
+          HandleContext.Deactivate;
+          if Assigned(OldContext) then
+            OldContext.Activate;
+        end;
       end;
-    end;
+    end
+    else
+      DoDestroyHandle;
     Handle := 0;
     RenderingContext := nil;
   end;
@@ -955,6 +960,7 @@ end;
 { @routine $4C0870 TOSWTextureHandle_DoAllocateHandle }
 function TOSWTextureHandle.DoAllocateHandle: Integer;
 begin
+  Result := 0;
   glGenTextures(1, @Result);
 end;
 { @end $4C0870 }
@@ -971,7 +977,9 @@ end;
 { @routine $4C089C TOSWOcclusionQueryHandle_DoAllocateHandle }
 function TOSWOcclusionQueryHandle.DoAllocateHandle: Integer;
 begin
-  glGenQueriesARB(1, @Result);
+  Result := 0;
+  if Assigned(glGenQueriesARB) then
+    glGenQueriesARB(1, @Result);
 end;
 { @end $4C089C }
 
@@ -1026,7 +1034,9 @@ end;
 
 function TOSWVBOHandle.DoAllocateHandle: Integer;
 begin
-  glGenBuffersARB(1, @Result);
+  Result := 0;
+  if Assigned(glGenBuffersARB) then
+    glGenBuffersARB(1, @Result);
 end;
 
 procedure TOSWVBOHandle.DoDestroyHandle;
@@ -1098,6 +1108,7 @@ function TOSWGLSLHandle.InfoLog: AnsiString;
 var
   LogLength: Integer;
 begin
+  Result := '';
   LogLength := 0;
   glGetObjectParameterivARB(Handle, $8B84, @LogLength);
   SetLength(Result, LogLength);
@@ -1519,7 +1530,9 @@ end;
 { @routine $4C112C TOSWRBOHandle_DoAllocateHandle }
 function TOSWRBOHandle.DoAllocateHandle: Integer;
 begin
-  glGenRenderbuffersEXT(1, @Result);
+  Result := 0;
+  if Assigned(glGenRenderbuffersEXT) then
+    glGenRenderbuffersEXT(1, @Result);
 end;
 { @end $4C112C }
 
@@ -1562,14 +1575,16 @@ var
 begin
   if Handle = 0 then
     AllocateHandle;
-  if (Integer(Handle) > 0) and not FStorageAllocated then
+  if (Handle <> 0) and not FStorageAllocated then
   begin
     glBindRenderbufferEXT(GLRenderbufferTarget, Handle);
-    if (FAntiAliasing = aaNone) or not GL_EXT_framebuffer_multisample or
-      not GL_EXT_framebuffer_blit or ((GLVendor = dglNVIDIA) and (gAdapter_SubVersionBuild > $20012)) then
+    if (FAntiAliasing in [aaDefault, aaNone]) or not GL_EXT_framebuffer_multisample or
+      not GL_EXT_framebuffer_blit or not Assigned(glRenderbufferStorageMultisampleEXT) or
+      ((GLVendor = dglNVIDIA) and (gAdapter_SubVersionBuild > $20012)) then
       glRenderbufferStorageEXT(GLRenderbufferTarget, FInternalFormat, FWidth, FHeight)
     else
     begin
+      MaxSamples := 0;
       glGetIntegerv(GLMaxSamples, @MaxSamples);
       case FAntiAliasing of
         aa2x:
@@ -1580,7 +1595,7 @@ begin
         aa2xHQ:
           if MaxSamples >= 2 then
           begin
-            if GL_NV_framebuffer_multisample_coverage then
+            if GL_NV_framebuffer_multisample_coverage and Assigned(glRenderbufferStorageMultisampleCoverageNV) then
               glRenderbufferStorageMultisampleCoverageNV(GLRenderbufferTarget, 2, 2, FInternalFormat, FWidth, FHeight)
             else
               glRenderbufferStorageMultisampleEXT(GLRenderbufferTarget, 2, FInternalFormat, FWidth, FHeight);
@@ -1597,20 +1612,22 @@ begin
         aa4xHQ:
           if MaxSamples >= 4 then
           begin
-            if GL_NV_framebuffer_multisample_coverage then
+            if GL_NV_framebuffer_multisample_coverage and Assigned(glRenderbufferStorageMultisampleCoverageNV) then
               glRenderbufferStorageMultisampleCoverageNV(GLRenderbufferTarget, 4, 4, FInternalFormat, FWidth, FHeight)
             else
               glRenderbufferStorageMultisampleEXT(GLRenderbufferTarget, 4, FInternalFormat, FWidth, FHeight);
           end
           else if MaxSamples >= 2 then
           begin
-            if GL_NV_framebuffer_multisample_coverage then
+            if GL_NV_framebuffer_multisample_coverage and Assigned(glRenderbufferStorageMultisampleCoverageNV) then
               glRenderbufferStorageMultisampleCoverageNV(GLRenderbufferTarget, 2, 2, FInternalFormat, FWidth, FHeight)
             else
               glRenderbufferStorageMultisampleEXT(GLRenderbufferTarget, 2, FInternalFormat, FWidth, FHeight);
           end
           else
             glRenderbufferStorageEXT(GLRenderbufferTarget, FInternalFormat, FWidth, FHeight);
+      else
+        glRenderbufferStorageEXT(GLRenderbufferTarget, FInternalFormat, FWidth, FHeight);
       end;
     end;
     FStorageAllocated := True;
@@ -1621,7 +1638,9 @@ end;
 { @routine $4C1470 TOSWFBOHandle_DoAllocateHandle }
 function TOSWFBOHandle.DoAllocateHandle: Integer;
 begin
-  glGenFramebuffersEXT(1, @Result);
+  Result := 0;
+  if Assigned(glGenFramebuffersEXT) then
+    glGenFramebuffersEXT(1, @Result);
 end;
 { @end $4C1470 }
 

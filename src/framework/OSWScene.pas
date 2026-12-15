@@ -73,7 +73,7 @@ type
     FSpatialData: TObject; // @offset $98
     function GetHierarchicalVisibility: Boolean; virtual; // @addr $4CC3B0 @slot $3C
     procedure DestroyHandle; virtual; // @addr $4C99A8 @slot $40
-    function ToString: AnsiString; virtual; // @addr $4CAB0C @slot $44
+    function ToString: AnsiString; {$IFDEF FPC}override{$ELSE}virtual{$ENDIF}; // @addr $4CAB0C @slot $44
     function Blended: Boolean; virtual; // @addr $4C99EC @slot $48
     function GetHandle(var RCI: TRenderContextInfo): Cardinal; virtual; // @addr $4C9928 @slot $4C
   public
@@ -6768,6 +6768,7 @@ begin
   FRenderTextureMipMap := False;
   FRenderTextureFormat := rtfRGB;
   FRenderTextureTarget := rtt2D;
+  PixelsPerInch := 96;
   ResetPerformanceMonitor;
 end;
 { @end $4D0DE8 }
@@ -6910,7 +6911,7 @@ begin
     Height := 1;
   Viewport.Right := Width;
   Viewport.Bottom := Height;
-  if Assigned(RenderingContext) then
+  if Assigned(RenderingContext) and RenderingContext.IsValid then
   begin
     RenderingContext.Activate;
     try
@@ -7096,7 +7097,7 @@ begin
   Result := TOSWBitmap32.Create;
   Result.SetWidth(Viewport.Right);
   Result.SetHeight(Viewport.Bottom);
-  if Assigned(Camera) and Assigned(Camera.Scene) then
+  if Assigned(Camera) and Assigned(Camera.Scene) and Assigned(RenderingContext) and RenderingContext.IsValid then
   begin
     RenderingContext.Activate;
     RenderingContext.SwapBuffers;
@@ -7292,7 +7293,7 @@ end;
 
 procedure TOSWSceneBuffer.ShowInfo(Modal: Boolean);
 begin
-  if not Assigned(RenderingContext) then Exit;
+  if not Assigned(RenderingContext) or not RenderingContext.IsValid then Exit;
   RenderingContext.Activate;
   try
     InvokeInfoForm(Self, Modal);
@@ -7654,13 +7655,14 @@ var
    subObjIndex : Cardinal;
    backupProjectionMatrix : TMatrix;
 begin
-   if not Assigned(Camera) then Exit;
+   if not Assigned(Camera) or not Assigned(RenderingContext) or not RenderingContext.IsValid then Exit;
    RenderingContext.Activate;
    FRendering:=True;
    try
       buffer:=nil;
       backupProjectionMatrix:=ProjectionMatrix;
       try
+         PixelsPerInch:=96;
          xglMapTexCoordToNull;
          PrepareRenderingMatrices(Viewport, PixelsPerInch, POSWRect(@Rect));
          if objectCountGuess<8 then objectCountGuess:=8;
@@ -7699,7 +7701,7 @@ begin
                   inc(subObjIndex);
                end;
             end;
-            PickList.AddHit(TOSWBaseSceneObject(buffer^[current+3]),
+            PickList.AddHit(TOSWBaseSceneObject({$IFDEF CPU64}PtrUInt{$ENDIF}(buffer^[current+3])),
                             subObj, szmin, szmax);
          end;
       finally
@@ -7862,7 +7864,7 @@ var
   Finished, Start: Int64;
   TextureViewport, SavedViewport: TRectangle;
 begin
-  if GL_EXT_framebuffer_object and not FRendering and Assigned(RenderingContext)
+  if GL_EXT_framebuffer_object and not FRendering and Assigned(RenderingContext) and RenderingContext.IsValid
     and Assigned(Camera) and Assigned(Camera.Scene) then
   begin
     OSWCrossPlatform.QueryPerformanceCounter(Start);
@@ -7913,7 +7915,7 @@ var
   Finished, Start: Int64;
   Background: TVector;
 begin
-  if not FRendering and Assigned(RenderingContext) and not RenderingContext.GetActive
+  if not FRendering and Assigned(RenderingContext) and RenderingContext.IsValid and not RenderingContext.GetActive
     and Assigned(Camera) and Assigned(Camera.Scene) then
   begin
     Background := ConvertWinColor(FBackgroundColor, BackgroundAlpha);
@@ -8425,7 +8427,7 @@ end;
 procedure TOSWMemoryViewer.Render(BaseObject: TOSWBaseSceneObject);
 begin
   InstantiateRenderingContext;
-  if FBuffer.RenderingContext.IsValid then FBuffer.Render(BaseObject);
+  if Assigned(FBuffer.RenderingContext) and FBuffer.RenderingContext.IsValid then FBuffer.Render(BaseObject);
 end;
 { @end $4D2C90 }
 
@@ -8433,7 +8435,7 @@ end;
 procedure TOSWMemoryViewer.RenderToFBO(Texture: TOSWTexture; Framebuffer: TOSWFBOHandle; BaseObject: TOSWBaseSceneObject);
 begin
   InstantiateRenderingContext;
-  if FBuffer.RenderingContext.IsValid then FBuffer.RenderToFBO(Texture, Framebuffer, BaseObject);
+  if Assigned(FBuffer.RenderingContext) and FBuffer.RenderingContext.IsValid then FBuffer.RenderToFBO(Texture, Framebuffer, BaseObject);
 end;
 { @end $4D2CBC }
 

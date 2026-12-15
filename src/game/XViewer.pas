@@ -174,28 +174,37 @@ implementation
 { @routine $57C260 TXViewer_BindFormEvents }
 procedure TXViewer.BindFormEvents;
 begin
-  FFullScreenViewer.SetOnMouseDown(nil);
-  FFullScreenViewer.SetOnMouseUp(nil);
-  FFullScreenViewer.SetOnMouseMove(nil);
-  FFullScreenViewer.SetOnMouseWheel(nil);
+  if FFullScreenViewer <> nil then
+  begin
+    FFullScreenViewer.SetOnMouseDown(nil);
+    FFullScreenViewer.SetOnMouseUp(nil);
+    FFullScreenViewer.SetOnMouseMove(nil);
+    FFullScreenViewer.SetOnMouseWheel(nil);
 {$IFDEF LINUX}
-  FFullScreenViewer.SetOnMouseWheelDown(nil);
-  FFullScreenViewer.SetOnMouseWheelUp(nil);
+    FFullScreenViewer.SetOnMouseWheelDown(nil);
+    FFullScreenViewer.SetOnMouseWheelUp(nil);
 {$ENDIF}
-  FFullScreenViewer.SetOnClick(nil);
-  FFullScreenViewer.SetOnDblClick(nil);
-  FFullScreenViewer.SetOnCloseQuery(nil);
-  FFullScreenViewer.SetOnClose(nil);
-  FFullScreenViewer.SetOnKeyUp(nil);
-  FFullScreenViewer.SetOnKeyDown(nil);
-  FFullScreenViewer.SetOnKeyPress(nil);
-  FWindow.OnMouseLeave := nil;
-  FWindow.OnMouseEnter := nil;
-  FWindow.OnClick := nil;
-  FWindow.OnDblClick := nil;
-  FWindow.OnMouseDown := nil;
-  FWindow.OnMouseMove := nil;
-  FWindow.OnMouseUp := nil;
+    FFullScreenViewer.SetOnClick(nil);
+    FFullScreenViewer.SetOnDblClick(nil);
+    FFullScreenViewer.SetOnCloseQuery(nil);
+    FFullScreenViewer.SetOnClose(nil);
+    FFullScreenViewer.SetOnKeyUp(nil);
+    FFullScreenViewer.SetOnKeyDown(nil);
+    FFullScreenViewer.SetOnKeyPress(nil);
+  end;
+  if FWindow <> nil then
+  begin
+    FWindow.OnMouseLeave := nil;
+    FWindow.OnMouseEnter := nil;
+    FWindow.OnClick := nil;
+    FWindow.OnDblClick := nil;
+    FWindow.OnMouseDown := nil;
+    FWindow.OnMouseMove := nil;
+    FWindow.OnMouseUp := nil;
+{$IFDEF FPC}
+    FWindow.OnMouseWheel := nil;
+{$ENDIF}
+  end;
   if FScreenForm <> nil then
   begin
 {$IFNDEF LINUX}
@@ -210,14 +219,17 @@ begin
 {$ENDIF}
   end;
 {$IFDEF LINUX}
-  FWindow.OnMouseWheel := nil;
-  FWindow.OnMouseWheelDown := nil;
-  FWindow.OnMouseWheelUp := nil;
-  FWindow.OnKeyUp := nil;
-  FWindow.OnKeyDown := nil;
-  FWindow.OnKeyPress := nil;
+  if FWindow <> nil then
+  begin
+    FWindow.OnMouseWheel := nil;
+    FWindow.OnMouseWheelDown := nil;
+    FWindow.OnMouseWheelUp := nil;
+    FWindow.OnKeyUp := nil;
+    FWindow.OnKeyDown := nil;
+    FWindow.OnKeyPress := nil;
+  end;
 {$ENDIF}
-  if FMode = vmFullScreen then
+  if (FMode = vmFullScreen) and (FFullScreenViewer <> nil) then
   begin
     FFullScreenViewer.SetOnMouseDown(FOnMouseDown);
     FFullScreenViewer.SetOnMouseUp(FOnMouseUp);
@@ -235,7 +247,7 @@ begin
     FFullScreenViewer.SetOnKeyDown(FOnKeyDown);
     FFullScreenViewer.SetOnKeyPress(FOnKeyPress);
   end
-  else if FMode = vmWindow then
+  else if (FMode = vmWindow) and (FWindow <> nil) then
   begin
     FWindow.OnMouseLeave := FOnMouseLeave;
     FWindow.OnMouseEnter := FOnMouseEnter;
@@ -244,6 +256,9 @@ begin
     FWindow.OnMouseDown := FOnMouseDown;
     FWindow.OnMouseMove := FOnMouseMove;
     FWindow.OnMouseUp := FOnMouseUp;
+{$IFDEF FPC}
+    FWindow.OnMouseWheel := FOnMouseWheel;
+{$ENDIF}
     if FScreenForm <> nil then
     begin
 {$IFNDEF LINUX}
@@ -280,6 +295,10 @@ end;
 procedure TXViewer.SetForm(Value: TForm);
 begin
   FScreenForm := Value;
+{$IFDEF FPC}
+  if FScreenForm <> nil then
+    FScreenForm.DoubleBuffered := False;
+{$ENDIF}
   BindFormEvents;
 end;
 { @end $57C5A8 }
@@ -287,7 +306,7 @@ end;
 { @routine $57C5B4 TXViewer_GetHandle }
 function TXViewer.GetHandle: HWND;
 begin
-  if FMode = vmFullScreen then Result := FFullScreenViewer.GetHandle
+  if (FMode = vmFullScreen) and (FFullScreenViewer <> nil) then Result := FFullScreenViewer.GetHandle
   else Result := FParentWindow;
 end;
 { @end $57C5B4 }
@@ -296,10 +315,25 @@ end;
 procedure TXViewer.SetHandle(Value: HWND);
 begin
   FParentWindow := Value;
-  if FMode = vmWindow then
+  if (FMode = vmWindow) and (FWindow <> nil) then
   begin
+{$IFDEF FPC}
+    if FParentWindow = 0 then
+    begin
+      FWindow.Visible := False;
+      FWindow.ParentWindow := 0;
+    end
+    else
+    begin
+      FWindow.ParentWindow := FParentWindow;
+      if FWindow.HandleAllocated then
+        FWindow.RecreateWnd;
+      FWindow.Visible := True;
+    end;
+{$ELSE}
     FWindow.ParentWindow := FParentWindow;
     FWindow.RecreateWnd;
+{$ENDIF}
     BindFormEvents;
   end;
 end;
@@ -403,9 +437,24 @@ begin
         if FWindow.FBuffer.AntiAliasing <> FAntiAliasing then
           FWindow.FBuffer.SetDirectAntiAliasing(FAntiAliasing);
         if FWindow.FVSyncMode <> FVSyncMode then FWindow.FVSyncMode := FVSyncMode;
+{$IFDEF FPC}
+        if GetHandle = 0 then
+        begin
+          FWindow.Visible := False;
+          FWindow.ParentWindow := 0;
+        end
+        else
+        begin
+          FWindow.ParentWindow := GetHandle;
+          if FWindow.HandleAllocated then
+            FWindow.RecreateWnd;
+          FWindow.Visible := True;
+        end;
+{$ELSE}
         FWindow.ParentWindow := GetHandle;
         FWindow.RecreateWnd;
         FWindow.Visible := True;
+{$ENDIF}
         FWindow.SetCamera(FCamera);
       end
     else if FMode = vmFullScreen then
@@ -512,7 +561,8 @@ function TXViewer.GetPostRender: TNotifyEvent;
 begin
   if FMode = vmFullScreen then Result := FFullScreenViewer.GetPostRender()
   else if FMode = vmWindow then Result := FWindow.GetPostRender()
-  else if FMode = vmMemory then Result := FMemoryViewer.GetPostRender();
+  else if FMode = vmMemory then Result := FMemoryViewer.GetPostRender()
+  else Result := nil;
 end;
 { @end $57CA7C }
 
@@ -777,7 +827,13 @@ begin
   FWindow.Width := Value;
   FFullScreenViewer.SetWidth(Value);
   FMemoryViewer.SetWidth(Value);
+{$IFDEF FPC}
+  if (FMode = vmWindow) and FWindow.HandleAllocated and
+    ((FWindow.Parent <> nil) or (FWindow.ParentWindow <> 0)) then
+    FWindow.RecreateWnd;
+{$ELSE}
   if FMode = vmWindow then FWindow.RecreateWnd;
+{$ENDIF}
 end;
 { @end $57CDBC }
 
@@ -797,7 +853,13 @@ begin
   FWindow.Height := Value;
   FFullScreenViewer.SetHeight(Value);
   FMemoryViewer.SetHeight(Value);
+{$IFDEF FPC}
+  if (FMode = vmWindow) and FWindow.HandleAllocated and
+    ((FWindow.Parent <> nil) or (FWindow.ParentWindow <> 0)) then
+    FWindow.RecreateWnd;
+{$ELSE}
   if FMode = vmWindow then FWindow.RecreateWnd;
+{$ENDIF}
 end;
 { @end $57CE20 }
 
@@ -851,6 +913,9 @@ begin
   FFullScreenViewer.SetActive(False);
   FWindow := TOSWSceneViewer.Create(Self);
   FWindow.Visible := False;
+{$IFDEF FPC}
+  FWindow.DoubleBuffered := False;
+{$ENDIF}
   FMemoryViewer := TOSWMemoryViewer.Create(Self);
   FMode := vmNone;
   SetVSyncMode(vsmNoSync);
@@ -977,7 +1042,9 @@ begin
   if FMode <> vmNone then Y := GetHeight - Y;
   SetVector(Point, X, Y, 0, 0);
   if GetBuffer <> nil then
-    GetBuffer.ScreenVectorIntersectWithPlaneXZ(Point, 0, Result);
+    GetBuffer.ScreenVectorIntersectWithPlaneXZ(Point, 0, Result)
+  else
+    SetVector(Result, 0, 0, 0, 0);
 end;
 { @end $57D220 }
 
@@ -1012,7 +1079,26 @@ end;
 procedure TXViewer.EndUpdate;
 begin
   if FMode = vmWindow then
-    FWindow.EndUpdate
+  begin
+{$IFDEF FPC}
+    if (FWindow.Parent = nil) and (FWindow.ParentWindow = 0) then
+    begin
+      FWindow.FModeUpdating := False;
+      Exit;
+    end;
+{$IFNDEF LINUX}
+    if FWindow.HandleAllocated and (FWindow.FDeviceContext <> 0) then
+    begin
+      FWindow.FBuffer.DestroyRC;
+      ReleaseDC(FWindow.Handle, FWindow.FDeviceContext);
+      FWindow.FDeviceContext := 0;
+    end;
+{$ENDIF}
+    if not FWindow.HandleAllocated then
+      FWindow.HandleNeeded;
+{$ENDIF}
+    FWindow.EndUpdate;
+  end
   else if FMode = vmFullScreen then
     FFullScreenViewer.EndUpdate
   else if FMode = vmMemory then
@@ -1077,7 +1163,13 @@ begin
   FWindow.Height := Height;
   FFullScreenViewer.SetHeight(Height);
   FMemoryViewer.SetHeight(Height);
+{$IFDEF FPC}
+  if (FMode = vmWindow) and FWindow.HandleAllocated and
+    ((FWindow.Parent <> nil) or (FWindow.ParentWindow <> 0)) then
+    FWindow.RecreateWnd;
+{$ELSE}
   if FMode = vmWindow then FWindow.RecreateWnd;
+{$ENDIF}
 end;
 { @end $57D3E4 }
 

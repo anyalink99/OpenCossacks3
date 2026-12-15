@@ -1,4 +1,5 @@
 unit XHardwareInfo;
+{$IFDEF FPC}{$MODE DELPHI}{$H+}{$ENDIF}
 
 interface
 
@@ -71,7 +72,11 @@ end;
 { @routine $8D2594 TXHardwareInfo_Destroy }
 destructor TXHardwareInfo.Destroy;
 begin
-  Viewer.Destroy;
+  if Assigned(Viewer) then
+  begin
+    Viewer.Free;
+    Viewer := nil;
+  end;
   inherited Destroy;
 end;
 { @end $8D2594 }
@@ -93,20 +98,29 @@ procedure TXHardwareInfo.GetVideoInfo;
 const
   GL_VENDOR = $1F00;
   GL_RENDERER = $1F01;
+var
+  P: PChar;
 begin
   OpenGLAvailable := False;
   Acceleration := 0;
   try
+    if not Assigned(Viewer) then Exit;
     Viewer.InstantiateRenderingContext;
-    if Assigned(Viewer.FBuffer.RenderingContext) and Viewer.FBuffer.RenderingContext.IsValid then
+    if Assigned(Viewer.FBuffer) and Assigned(Viewer.FBuffer.RenderingContext) and Viewer.FBuffer.RenderingContext.IsValid then
     begin
       Viewer.FBuffer.RenderingContext.Activate;
-      GLVendor := Trim(StrPas(glGetString(GL_VENDOR)));
-      GLRenderer := Trim(StrPas(glGetString(GL_RENDERER)));
-      GLVersion := Trim(StrPas(glGetString(GL_VERSION)));
-      Acceleration := Byte(Viewer.FBuffer.RenderingContext.Acceleration);
-      Viewer.FBuffer.RenderingContext.Deactivate;
-      OpenGLAvailable := True;
+      try
+        P := glGetString(GL_VENDOR);
+        if P <> nil then GLVendor := Trim(StrPas(P)) else GLVendor := '';
+        P := glGetString(GL_RENDERER);
+        if P <> nil then GLRenderer := Trim(StrPas(P)) else GLRenderer := '';
+        P := glGetString(GL_VERSION);
+        if P <> nil then GLVersion := Trim(StrPas(P)) else GLVersion := '';
+        Acceleration := Byte(Viewer.FBuffer.RenderingContext.Acceleration);
+        OpenGLAvailable := True;
+      finally
+        Viewer.FBuffer.RenderingContext.Deactivate;
+      end;
     end;
   except
   end;
@@ -176,56 +190,77 @@ const
 var
   Parser: TOSWParserEx;
   Node: TOSWParserStruct;
+{$IFNDEF LINUX}{$IFDEF CPUX86_64}
+  TotalPhys32: LongWord;
+{$ENDIF}{$ENDIF}
 begin
   if FileName <> '' then
   begin
     Parser := TOSWParserEx.Create;
-    Node := Parser.AddSection(nil, '', '', '');
-    Version := '2.0';
-    Node.WriteAsString('Version', Version);
-    Node.WriteAsBoolean('MMX', MMX);
-    Node.WriteAsBoolean('SSE', SSE);
-    Node.WriteAsBoolean('SSE2', SSE2);
-    Node.WriteAsBoolean('SSE3', SSE3);
-    Node.WriteAsBoolean('SSE4', SSE4);
-    Node.WriteAsBoolean('HTT', HTT);
-    Node.WriteAsBoolean('AMDMMX', AMDMMX);
-    Node.WriteAsBoolean('_3DNow', AMD_3DNow);
-    Node.WriteAsBoolean('_3DNow2', AMD_3DNow2);
-    Node.WriteAsLongWord('MaxMhz', MaxMhz);
-    Node.WriteAsLongWord('CurrentMhz', CurrentMhz);
-    Node.WriteAsLongWord('NumLogicalProc', NumLogicalProc);
-    Node.WriteAsLongWord('NumCores', NumCores);
-    {$IFNDEF LINUX}Node.WriteAsLongWord('dwTotalPhys', TotalPhysicalMemory);{$ENDIF}
-    Node.WriteAsString('GLVendor', GLVendor);
-    Node.WriteAsString('GLRenderer', GLRenderer);
-    Node.WriteAsString('GLVersion', GLVersion);
-    Node.WriteAsBoolean('GLFBOSupport', GetGLFBOSupport);
-    Node.WriteAsBoolean('GLSLSupport', GetGLSLSupport);
-    Node.WriteAsBoolean('GLShadowSupport', GetGLShadowSupport);
-    Node.WriteAsBoolean('GLShadowAmbientSupport', GetGLShadowAmbientSupport);
-    Node.WriteAsBoolean('GLPBufferSupport', GetGLPBufferSupport);
-    Node.WriteAsBoolean('GLMultitextureSupport', GetGLMultiTextureSupport);
-    Node.WriteAsBoolean('GLMultisampleSupport', GetGLMultiSampleSupport);
-    Node.WriteAsBoolean('GLTextureCompressionS3TCSupport', GetGLTextureCompressionS3TCSupport);
-    Node.WriteAsString('Acceleration', AccelerationNames[Acceleration]);
-    if (gAdapter_Vendor >= Low(TVendorIdentifier)) and (gAdapter_Vendor <= High(cTVendorIdentifierName)) then
-      Node.WriteAsString('AdapterVendor', cTVendorIdentifierName[gAdapter_Vendor]);
-    Node.WriteAsWord('AdapterProduct', gAdapter_Product);
-    Node.WriteAsWord('AdapterVersion', gAdapter_Version);
-    Node.WriteAsWord('AdapterSubVersion', gAdapter_SubVersion);
-    Node.WriteAsWord('AdapterBuild', gAdapter_Build);
-    Node.WriteAsLongWord('AdapterSubVersionBuild', gAdapter_SubVersionBuild);
-    Node.WriteAsString('AdapterDriver', gAdapter_Driver);
-    Node.WriteAsString('AdapterDescription', gAdapter_Description);
-    Node.WriteAsString('AdapterDeviceName', gAdapter_DeviceName);
-    Node.WriteAsWord('AdapterVendorId', gAdapter_VendorID);
-    Node.WriteAsWord('AdapterDeviceId', gAdapter_DeviceID);
-    Node.WriteAsWord('AdapterSubSysId', gAdapter_SubSysID);
-    Node.WriteAsWord('AdapterRevision', gAdapter_Revision);
-    Node.WriteAsWord('AdapterWHQLLevel', gAdapter_WHQLLevel);
-    Parser.SaveToFile(FileName);
-    Parser.Destroy;
+    try
+      Node := Parser.AddSection(nil, '', '', '');
+      Version := '2.0';
+      Node.WriteAsString('Version', Version);
+      Node.WriteAsBoolean('MMX', MMX);
+      Node.WriteAsBoolean('SSE', SSE);
+      Node.WriteAsBoolean('SSE2', SSE2);
+      Node.WriteAsBoolean('SSE3', SSE3);
+      Node.WriteAsBoolean('SSE4', SSE4);
+      Node.WriteAsBoolean('HTT', HTT);
+      Node.WriteAsBoolean('AMDMMX', AMDMMX);
+      Node.WriteAsBoolean('_3DNow', AMD_3DNow);
+      Node.WriteAsBoolean('_3DNow2', AMD_3DNow2);
+      Node.WriteAsLongWord('MaxMhz', MaxMhz);
+      Node.WriteAsLongWord('CurrentMhz', CurrentMhz);
+      Node.WriteAsLongWord('NumLogicalProc', NumLogicalProc);
+      Node.WriteAsLongWord('NumCores', NumCores);
+      {$IFNDEF LINUX}
+      {$IFDEF CPUX86_64}
+      if TotalPhysicalMemory < 0 then
+        TotalPhys32 := 0
+      else if TotalPhysicalMemory > High(LongWord) then
+        TotalPhys32 := High(LongWord)
+      else
+        TotalPhys32 := LongWord(TotalPhysicalMemory);
+      Node.WriteAsLongWord('dwTotalPhys', TotalPhys32);
+      {$ELSE}
+      Node.WriteAsLongWord('dwTotalPhys', TotalPhysicalMemory);
+      {$ENDIF}
+      {$ENDIF}
+      Node.WriteAsString('GLVendor', GLVendor);
+      Node.WriteAsString('GLRenderer', GLRenderer);
+      Node.WriteAsString('GLVersion', GLVersion);
+      Node.WriteAsBoolean('GLFBOSupport', GetGLFBOSupport);
+      Node.WriteAsBoolean('GLSLSupport', GetGLSLSupport);
+      Node.WriteAsBoolean('GLShadowSupport', GetGLShadowSupport);
+      Node.WriteAsBoolean('GLShadowAmbientSupport', GetGLShadowAmbientSupport);
+      Node.WriteAsBoolean('GLPBufferSupport', GetGLPBufferSupport);
+      Node.WriteAsBoolean('GLMultitextureSupport', GetGLMultiTextureSupport);
+      Node.WriteAsBoolean('GLMultisampleSupport', GetGLMultiSampleSupport);
+      Node.WriteAsBoolean('GLTextureCompressionS3TCSupport', GetGLTextureCompressionS3TCSupport);
+      if Acceleration <= High(AccelerationNames) then
+        Node.WriteAsString('Acceleration', AccelerationNames[Acceleration])
+      else
+        Node.WriteAsString('Acceleration', AccelerationNames[0]);
+      if (gAdapter_Vendor >= Low(TVendorIdentifier)) and (gAdapter_Vendor <= High(cTVendorIdentifierName)) then
+        Node.WriteAsString('AdapterVendor', cTVendorIdentifierName[gAdapter_Vendor]);
+      Node.WriteAsWord('AdapterProduct', gAdapter_Product);
+      Node.WriteAsWord('AdapterVersion', gAdapter_Version);
+      Node.WriteAsWord('AdapterSubVersion', gAdapter_SubVersion);
+      Node.WriteAsWord('AdapterBuild', gAdapter_Build);
+      Node.WriteAsLongWord('AdapterSubVersionBuild', gAdapter_SubVersionBuild);
+      Node.WriteAsString('AdapterDriver', gAdapter_Driver);
+      Node.WriteAsString('AdapterDescription', gAdapter_Description);
+      Node.WriteAsString('AdapterDeviceName', gAdapter_DeviceName);
+      Node.WriteAsWord('AdapterVendorId', gAdapter_VendorID);
+      Node.WriteAsWord('AdapterDeviceId', gAdapter_DeviceID);
+      Node.WriteAsWord('AdapterSubSysId', gAdapter_SubSysID);
+      Node.WriteAsWord('AdapterRevision', gAdapter_Revision);
+      Node.WriteAsWord('AdapterWHQLLevel', gAdapter_WHQLLevel);
+      Parser.SaveToFile(FileName);
+    finally
+      Parser.Free;
+    end;
   end;
 end;
 { @end $8D280C }
@@ -240,14 +275,19 @@ begin
   if FileStreamExists(FileName) then
   begin
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromFile(FileName);
-    Node := Parser.GetSection(0);
-    if Node <> nil then
-    begin
-      Result := True;
-      Version := Node.ReadAsString('Version', '');
+    try
+      if Parser.LoadFromFile(FileName) then
+      begin
+        Node := Parser.GetSection(0);
+        if Node <> nil then
+        begin
+          Result := True;
+          Version := Node.ReadAsString('Version', '');
+        end;
+      end;
+    finally
+      Parser.Free;
     end;
-    Parser.Destroy;
   end;
 end;
 { @end $8D2F14 }
@@ -262,59 +302,74 @@ var
   VendorIndex: TVendorIdentifier;
   Index: Integer;
 begin
-  with Adapter do
-    if not gAdapter_Loaded then
-    begin
+  if not gAdapter_Loaded then
+  begin
+    D3D := nil;
+    FillChar(Adapter, SizeOf(Adapter), 0);
+    try
       try
         D3D := Direct3DCreate9($80000020);
-        Status := D3D.GetAdapterIdentifier(0, 0, Adapter);
-        if not Failed(Status) then
-          for VendorIndex := Low(cTVendorIdentifier) to High(cTVendorIdentifier) do
-            if cTVendorIdentifier[VendorIndex] = VendorId then
+        {$IFDEF CPUX86_64}
+        if D3D = nil then
+          D3D := Direct3DCreate9(32);
+        {$ENDIF}
+        if D3D <> nil then
+        begin
+          Status := D3D.GetAdapterIdentifier(0, 0, Adapter);
+          if not Failed(Status) then
+          with Adapter do
+          begin
+            for VendorIndex := Low(cTVendorIdentifier) to High(cTVendorIdentifier) do
+              if cTVendorIdentifier[VendorIndex] = VendorId then
+              begin
+                gAdapter_Vendor := VendorIndex;
+                gAdapter_Identified := True;
+                Break;
+              end;
+
+            gAdapter_Product := HiWord(Int64Rec(DriverVersion).Hi);
+            gAdapter_Version := Word(Int64Rec(DriverVersion).Hi);
+            gAdapter_SubVersion := HiWord(Int64Rec(DriverVersion).Lo);
+            gAdapter_Build := Word(Int64Rec(DriverVersion).Lo);
+
+            Index := 0;
+            gAdapter_Driver := '';
+            while (Index < SizeOf(Driver)) and (Byte(Driver[Index]) <> 0) do
             begin
-              gAdapter_Vendor := VendorIndex;
-              gAdapter_Identified := True;
-              Break;
+              gAdapter_Driver := gAdapter_Driver + Driver[Index];
+              Inc(Index);
+            end;
+            Index := 0;
+            gAdapter_Description := '';
+            while (Index < SizeOf(Description)) and (Byte(Description[Index]) <> 0) do
+            begin
+              gAdapter_Description := gAdapter_Description + Description[Index];
+              Inc(Index);
+            end;
+            Index := 0;
+            gAdapter_DeviceName := '';
+            while (Index < SizeOf(DeviceName)) and (Byte(DeviceName[Index]) <> 0) do
+            begin
+              gAdapter_DeviceName := gAdapter_DeviceName + DeviceName[Index];
+              Inc(Index);
             end;
 
-        gAdapter_Product := HiWord(Int64Rec(DriverVersion).Hi);
-        gAdapter_Version := Word(Int64Rec(DriverVersion).Hi);
-        gAdapter_SubVersion := HiWord(Int64Rec(DriverVersion).Lo);
-        gAdapter_Build := Word(Int64Rec(DriverVersion).Lo);
-
-        Index := 0;
-        gAdapter_Driver := '';
-        while (Byte(Driver[Index]) <> 0) and (Index < SizeOf(Driver)) do
-        begin
-          gAdapter_Driver := gAdapter_Driver + Driver[Index];
-          Inc(Index);
+            gAdapter_VendorID := Word(VendorId);
+            gAdapter_DeviceID := Word(DeviceId);
+            gAdapter_SubSysID := Word(SubSysId);
+            gAdapter_Revision := Word(Revision);
+            gAdapter_WHQLLevel := Word(WHQLLevel);
+            gAdapter_SubVersionBuild := StrToIntDef(IntToStr(gAdapter_SubVersion) + IntToStr(gAdapter_Build), gAdapter_Build);
+          end;
         end;
-        Index := 0;
-        gAdapter_Description := '';
-        while (Byte(Description[Index]) <> 0) and (Index < SizeOf(Description)) do
-        begin
-          gAdapter_Description := gAdapter_Description + Description[Index];
-          Inc(Index);
-        end;
-        Index := 0;
-        gAdapter_DeviceName := '';
-        while (Byte(DeviceName[Index]) <> 0) and (Index < SizeOf(DeviceName)) do
-        begin
-          gAdapter_DeviceName := gAdapter_DeviceName + DeviceName[Index];
-          Inc(Index);
-        end;
-
-        gAdapter_VendorID := Word(VendorId);
-        gAdapter_DeviceID := Word(DeviceId);
-        gAdapter_SubSysID := Word(SubSysId);
-        gAdapter_Revision := Word(Revision);
-        gAdapter_WHQLLevel := Word(WHQLLevel);
-        gAdapter_SubVersionBuild := StrToIntDef(IntToStr(gAdapter_SubVersion) + IntToStr(gAdapter_Build), gAdapter_Build);
-      finally
-        D3D := nil;
-        gAdapter_Loaded := True;
+      except
+        { Keep startup safe if Direct3D9 is unavailable or fails }
       end;
+    finally
+      D3D := nil;
+      gAdapter_Loaded := True;
     end;
+  end;
 end;
 { @end $8D2FCC }
 {$ENDIF}

@@ -2,7 +2,7 @@ unit dsProgram;
 
 interface
 
-uses Types, dsBase;
+uses Types, dsBase{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM{$ENDIF}{$ENDIF};
 
 type
   TDSProgram = class;
@@ -56,6 +56,12 @@ type
     ResultVariable: TDSVariable; // @offset $74
     VariablesSize: Integer; // @offset $78
     ArgumentsSize: Integer; // @offset $7C
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    FBytecodeEntry: PXScriptEntryPoint;
+    FBytecodeModule: TXScriptModule;
+    procedure AttachBytecodeEntry(AEntry: PXScriptEntryPoint; AOwnedModule: TXScriptModule);
+    procedure ClearBytecodeEntry;
+    {$ENDIF}{$ENDIF}
     constructor Create(const AName: AnsiString; AFlags: TDSOptions;
       AParent: TDSBaseObject); override; // @addr $51D224 @slot $10
     constructor CreateInitialize(const AName: AnsiString; AFlags: TDSOptions;
@@ -85,9 +91,381 @@ type
       Kind: TDSFunctionMode): TDSTypeCompileBase; override; // @addr $51D4BC @slot $44
   end;
 
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+const
+  cScriptCrossModuleMaxArgs = 16;
+
+procedure LogScriptVMDiagnostic(const Msg: AnsiString);
+function IsNativeImageCodeAddress(Addr: Pointer): Boolean;
+function ExecuteBytecodeEntryPointRaw(Entry: Pointer; const RawArgs: array of Pointer;
+  out ResultVal: TXScriptValue; const CallerTag: AnsiString = ''): Boolean;
+function ExecuteBytecodeEntryPoint(Entry: Pointer; const RawArgs: array of Pointer;
+  const CallerTag: AnsiString = ''): Boolean;
+function GetCrossModuleCallTrampoline(ArgCount: Integer): Pointer;
+{$ENDIF}{$ENDIF}
+
 implementation
 
-uses dsTypeArray, dsTypeClass, dsDebugger;
+uses dsTypeArray, dsTypeClass, dsDebugger{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils{$ENDIF}{$ENDIF};
+
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+const
+  cGetModuleHandleExFlagUnchangedRefCount = LongWord($00000002);
+  cGetModuleHandleExFlagFromAddress       = LongWord($00000004);
+  cScriptVMPoolCapacity                   = 16;
+  cScriptVMMaxDiagLogs                    = 256;
+
+procedure Kernel32_OutputDebugStringA(lpOutputString: PAnsiChar); stdcall;
+  external 'kernel32.dll' name 'OutputDebugStringA';
+function Kernel32_GetModuleHandleExA(dwFlags: LongWord; lpModuleName: Pointer;
+  var phModule: PtrUInt): LongBool; stdcall;
+  external 'kernel32.dll' name 'GetModuleHandleExA';
+
+var
+  gScriptVMPoolLock: TRTLCriticalSection;
+  gScriptVMPoolLockReady: Boolean = False;
+  gScriptVMPool: array[0..cScriptVMPoolCapacity - 1] of TXScriptVM;
+  gScriptVMPoolCount: Integer = 0;
+  gScriptVMDiagCount: Integer = 0;
+
+procedure LogScriptVMDiagnostic(const Msg: AnsiString);
+var
+  CountNow: Integer;
+  Line: AnsiString;
+begin
+  if gScriptVMPoolLockReady then
+  begin
+    EnterCriticalSection(gScriptVMPoolLock);
+    try
+      Inc(gScriptVMDiagCount);
+      CountNow := gScriptVMDiagCount;
+    finally
+      LeaveCriticalSection(gScriptVMPoolLock);
+    end;
+  end
+  else
+  begin
+    Inc(gScriptVMDiagCount);
+    CountNow := gScriptVMDiagCount;
+  end;
+
+  if CountNow <= cScriptVMMaxDiagLogs then
+  begin
+    Line := '[XScriptVM64] ' + Msg + #13#10;
+    Kernel32_OutputDebugStringA(PAnsiChar(Line));
+  end
+  else if CountNow = cScriptVMMaxDiagLogs + 1 then
+  begin
+    Line := '[XScriptVM64] Diagnostic log limit reached; suppressing further messages.' + #13#10;
+    Kernel32_OutputDebugStringA(PAnsiChar(Line));
+  end;
+end;
+
+function IsNativeImageCodeAddress(Addr: Pointer): Boolean;
+var
+  ModHandle: PtrUInt;
+begin
+  Result := False;
+  if Addr = nil then
+    Exit;
+  ModHandle := 0;
+  Result := Kernel32_GetModuleHandleExA(
+    cGetModuleHandleExFlagFromAddress or cGetModuleHandleExFlagUnchangedRefCount,
+    Addr,
+    ModHandle
+  ) and (ModHandle <> 0);
+end;
+
+function AcquireScriptVM: TXScriptVM;
+begin
+  Result := nil;
+  if gScriptVMPoolLockReady then
+  begin
+    EnterCriticalSection(gScriptVMPoolLock);
+    try
+      if gScriptVMPoolCount > 0 then
+      begin
+        Dec(gScriptVMPoolCount);
+        Result := gScriptVMPool[gScriptVMPoolCount];
+        gScriptVMPool[gScriptVMPoolCount] := nil;
+      end;
+    finally
+      LeaveCriticalSection(gScriptVMPoolLock);
+    end;
+  end;
+  if Result = nil then
+    Result := TXScriptVM.Create;
+end;
+
+procedure ReleaseScriptVM(VM: TXScriptVM);
+var
+  Stored: Boolean;
+begin
+  if VM = nil then
+    Exit;
+  Stored := False;
+  if gScriptVMPoolLockReady then
+  begin
+    EnterCriticalSection(gScriptVMPoolLock);
+    try
+      if gScriptVMPoolCount < cScriptVMPoolCapacity then
+      begin
+        gScriptVMPool[gScriptVMPoolCount] := VM;
+        Inc(gScriptVMPoolCount);
+        Stored := True;
+      end;
+    finally
+      LeaveCriticalSection(gScriptVMPoolLock);
+    end;
+  end;
+  if not Stored then
+    VM.Free;
+end;
+
+procedure ShutdownScriptVMPool;
+var
+  I: Integer;
+begin
+  if not gScriptVMPoolLockReady then
+    Exit;
+  EnterCriticalSection(gScriptVMPoolLock);
+  try
+    for I := 0 to gScriptVMPoolCount - 1 do
+    begin
+      gScriptVMPool[I].Free;
+      gScriptVMPool[I] := nil;
+    end;
+    gScriptVMPoolCount := 0;
+  finally
+    LeaveCriticalSection(gScriptVMPoolLock);
+  end;
+  gScriptVMPoolLockReady := False;
+  DoneCriticalSection(gScriptVMPoolLock);
+end;
+
+function ExecuteBytecodeEntryPointRaw(Entry: Pointer; const RawArgs: array of Pointer;
+  out ResultVal: TXScriptValue; const CallerTag: AnsiString): Boolean;
+var
+  EP: PXScriptEntryPoint;
+  VM: TXScriptVM;
+  VMArgs: array of TXScriptValue;
+  I: Integer;
+  FuncName: AnsiString;
+begin
+  Result := False;
+  ResultVal := XValNone;
+  if not IsBytecodeEntryPoint(Entry) then
+    Exit;
+
+  EP := PXScriptEntryPoint(Entry);
+  if (EP^.Module = nil) or (EP^.FuncId < 0) or (EP^.FuncId >= EP^.Module.FunctionCount) then
+  begin
+    LogScriptVMDiagnostic(
+      'Invalid bytecode entry descriptor in ' + CallerTag +
+      ' (FuncId=' + IntToStr(EP^.FuncId) + ')'
+    );
+    Exit;
+  end;
+
+  SetLength(VMArgs, Length(RawArgs));
+  for I := 0 to Length(RawArgs) - 1 do
+    VMArgs[I] := XValPtr(RawArgs[I]);
+
+  VM := AcquireScriptVM;
+  try
+    Result := VM.Execute(EP^.Module, EP^.FuncId, VMArgs, ResultVal);
+    if not Result then
+    begin
+      FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
+      LogScriptVMDiagnostic(
+        'VM runtime error in ' + CallerTag + ' -> "' + FuncName +
+        '" [' + ScriptVMErrorName(VM.Stats.LastError) +
+        ' @ PC ' + IntToStr(VM.Stats.LastErrorPC) + ']: ' +
+        VM.Stats.LastErrorMessage
+      );
+    end;
+  finally
+    ReleaseScriptVM(VM);
+  end;
+end;
+
+function ExecuteBytecodeEntryPoint(Entry: Pointer; const RawArgs: array of Pointer;
+  const CallerTag: AnsiString): Boolean;
+var
+  IgnoredResult: TXScriptValue;
+begin
+  Result := ExecuteBytecodeEntryPointRaw(Entry, RawArgs, IgnoredResult, CallerTag);
+end;
+
+function XScriptCrossModuleDispatch(Entry: Pointer; const RawArgs: array of Int64;
+  StrMask: LongWord): Int64;
+var
+  EP: PXScriptEntryPoint;
+  VM: TXScriptVM;
+  VMArgs: array of TXScriptValue;
+  ResVal: TXScriptValue;
+  I: Integer;
+  FuncName: AnsiString;
+begin
+  Result := 0;
+  if not IsBytecodeEntryPoint(Entry) then
+  begin
+    LogScriptVMDiagnostic(
+      'Cross-module call blocked: target 0x' + IntToHex(PtrUInt(Entry), 16) +
+      ' is not a bytecode entry point'
+    );
+    Exit;
+  end;
+
+  EP := PXScriptEntryPoint(Entry);
+  if (EP^.Module = nil) or (EP^.FuncId < 0) or (EP^.FuncId >= EP^.Module.FunctionCount) then
+  begin
+    LogScriptVMDiagnostic('Cross-module call failed: invalid module or FuncId');
+    Exit;
+  end;
+
+  SetLength(VMArgs, Length(RawArgs));
+  for I := 0 to Length(RawArgs) - 1 do
+  begin
+    if (I < 32) and ((StrMask and (LongWord(1) shl I)) <> 0) then
+    begin
+      if RawArgs[I] <> 0 then
+        VMArgs[I] := XValStr(AnsiString(PAnsiChar(PtrUInt(RawArgs[I]))))
+      else
+        VMArgs[I] := XValStr('');
+    end
+    else
+      VMArgs[I] := XValInt(RawArgs[I]);
+  end;
+
+  VM := AcquireScriptVM;
+  try
+    if VM.Execute(EP^.Module, EP^.FuncId, VMArgs, ResVal) then
+      Result := ResVal.IntVal
+    else
+    begin
+      FuncName := EP^.Module.GetFunctionDesc(EP^.FuncId).Name;
+      LogScriptVMDiagnostic(
+        'Cross-module VM error in "' + FuncName + '" [' +
+        ScriptVMErrorName(VM.Stats.LastError) + ' @ PC ' +
+        IntToStr(VM.Stats.LastErrorPC) + ']: ' + VM.Stats.LastErrorMessage
+      );
+    end;
+  finally
+    ReleaseScriptVM(VM);
+  end;
+end;
+
+function XScriptCrossCall0(Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [], StrMask);
+end;
+
+function XScriptCrossCall1(A0: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0], StrMask);
+end;
+
+function XScriptCrossCall2(A0, A1: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1], StrMask);
+end;
+
+function XScriptCrossCall3(A0, A1, A2: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2], StrMask);
+end;
+
+function XScriptCrossCall4(A0, A1, A2, A3: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3], StrMask);
+end;
+
+function XScriptCrossCall5(A0, A1, A2, A3, A4: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4], StrMask);
+end;
+
+function XScriptCrossCall6(A0, A1, A2, A3, A4, A5: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5], StrMask);
+end;
+
+function XScriptCrossCall7(A0, A1, A2, A3, A4, A5, A6: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6], StrMask);
+end;
+
+function XScriptCrossCall8(A0, A1, A2, A3, A4, A5, A6, A7: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7], StrMask);
+end;
+
+function XScriptCrossCall9(A0, A1, A2, A3, A4, A5, A6, A7, A8: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8], StrMask);
+end;
+
+function XScriptCrossCall10(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9], StrMask);
+end;
+
+function XScriptCrossCall11(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10], StrMask);
+end;
+
+function XScriptCrossCall12(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11], StrMask);
+end;
+
+function XScriptCrossCall13(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12], StrMask);
+end;
+
+function XScriptCrossCall14(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13], StrMask);
+end;
+
+function XScriptCrossCall15(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14], StrMask);
+end;
+
+function XScriptCrossCall16(A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15: Int64; Entry: Pointer; StrMask: LongWord): Int64; stdcall;
+begin
+  Result := XScriptCrossModuleDispatch(Entry, [A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13, A14, A15], StrMask);
+end;
+
+function GetCrossModuleCallTrampoline(ArgCount: Integer): Pointer;
+begin
+  case ArgCount of
+    0:  Result := @XScriptCrossCall0;
+    1:  Result := @XScriptCrossCall1;
+    2:  Result := @XScriptCrossCall2;
+    3:  Result := @XScriptCrossCall3;
+    4:  Result := @XScriptCrossCall4;
+    5:  Result := @XScriptCrossCall5;
+    6:  Result := @XScriptCrossCall6;
+    7:  Result := @XScriptCrossCall7;
+    8:  Result := @XScriptCrossCall8;
+    9:  Result := @XScriptCrossCall9;
+    10: Result := @XScriptCrossCall10;
+    11: Result := @XScriptCrossCall11;
+    12: Result := @XScriptCrossCall12;
+    13: Result := @XScriptCrossCall13;
+    14: Result := @XScriptCrossCall14;
+    15: Result := @XScriptCrossCall15;
+    16: Result := @XScriptCrossCall16;
+  else
+    Result := nil;
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 { @routine $51CB88 TDSProgramBlock_Create }
 constructor TDSProgramBlock.Create(const AName: AnsiString; AFlags: TDSOptions;
@@ -412,13 +790,53 @@ end;
 { @routine $51D3BC TDSProgram_Destroy }
 destructor TDSProgram.Destroy;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ClearBytecodeEntry;
+  {$ENDIF}{$ENDIF}
   inherited Destroy;
   if MainBlock <> nil then
     MainBlock.Free;
   CurrentBlock := nil;
   MainBlock := nil;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if FBytecodeModule <> nil then
+    FreeAndNil(FBytecodeModule);
+  {$ENDIF}{$ENDIF}
 end;
 { @end $51D3BC }
+
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+procedure TDSProgram.AttachBytecodeEntry(AEntry: PXScriptEntryPoint; AOwnedModule: TXScriptModule);
+begin
+  ClearBytecodeEntry;
+  if (FBytecodeModule <> nil) and (FBytecodeModule <> AOwnedModule) then
+    FreeAndNil(FBytecodeModule);
+  FBytecodeEntry := AEntry;
+  FBytecodeModule := AOwnedModule;
+  if AEntry <> nil then
+  begin
+    Address := Pointer(AEntry);
+    Flags := Flags + [dsoAddressClose];
+  end;
+end;
+
+procedure TDSProgram.ClearBytecodeEntry;
+var
+  OldEntry: PXScriptEntryPoint;
+begin
+  OldEntry := FBytecodeEntry;
+  if OldEntry <> nil then
+  begin
+    FBytecodeEntry := nil;
+    if Address = Pointer(OldEntry) then
+    begin
+      Address := nil;
+      Exclude(Flags, dsoAddressClose);
+    end;
+    DestroyBytecodeEntryPoint(OldEntry);
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 { @routine $51D3F8 TDSProgram_GetLevel }
 function TDSProgram.GetLevel: Integer;
@@ -453,8 +871,10 @@ end;
 { @routine $51D464 TDSProgram_Evaluate }
 procedure TDSProgram.Evaluate;
 {$IFDEF CPUX86_64}
+{$IFNDEF FPC}
 type
   TEntryProc = procedure;
+{$ENDIF}
 {$ENDIF}
 var
   Entry: Pointer;
@@ -462,7 +882,18 @@ begin
   Entry := Address;
   if Entry <> nil then
   {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    if IsBytecodeEntryPoint(Entry) then
+      ExecuteBytecodeEntryPoint(Entry, [], 'TDSProgram.Evaluate(' + Name + ')')
+    else
+      LogScriptVMDiagnostic(
+        'Blocked non-bytecode TDSProgram.Evaluate("' + Name +
+        '") at 0x' + IntToHex(PtrUInt(Entry), 16) +
+        ' to prevent IA-32 crash on x86_64-win64'
+      );
+    {$ELSE}
     TEntryProc(Entry)();
+    {$ENDIF}
   {$ELSE}
     asm
       call Entry
@@ -602,5 +1033,12 @@ end;
 // @unit-initialization $51D750
 // @unit-finalization $51D720
 initialization
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  InitCriticalSection(gScriptVMPoolLock);
+  gScriptVMPoolLockReady := True;
+  {$ENDIF}{$ENDIF}
 finalization
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ShutdownScriptVMPool;
+  {$ENDIF}{$ENDIF}
 end.

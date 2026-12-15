@@ -363,7 +363,7 @@ uses debug, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGrou
   XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine,
   XDScriptParser, XDScriptEditor, XDScriptDebug, XDScriptSteamAPP, SysUtils, OSWUtils, XMisc,
-  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF};
+  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM{$ENDIF}{$ENDIF};
 
 const
   ExactSerializedType: Integer = 1; // @addr $8FA4F8
@@ -496,6 +496,21 @@ type
 procedure InvokeScriptStdCallWin64(Entry: Pointer; const Args: array of Pointer);
 begin
   if Entry = nil then Exit;
+  {$IFDEF FPC}
+  if IsBytecodeEntryPoint(Entry) then
+  begin
+    ExecuteBytecodeEntryPoint(Entry, Args, 'InvokeScriptStdCallWin64');
+    Exit;
+  end;
+  if not IsNativeImageCodeAddress(Entry) then
+  begin
+    LogScriptVMDiagnostic(
+      'Blocked non-bytecode InvokeScriptStdCallWin64 at 0x' +
+      IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Args)) + ')'
+    );
+    Exit;
+  end;
+  {$ENDIF}
   case Length(Args) of
     0: TScriptCall0(Entry)();
     1: TScriptCall1(Entry)(Args[0]);
@@ -531,8 +546,27 @@ end;
 { @routine $7059A8 CallScriptMethod }
 procedure CallScriptMethod(const Address: PtrInt; const Arguments: array of Pointer);
 {$IFDEF CPUX86_64}
+var
+  Entry: Pointer;
 begin
-  InvokeScriptStdCallWin64(Pointer(Address), Arguments);
+  Entry := Pointer(Address);
+  if Entry = nil then Exit;
+  {$IFDEF FPC}
+  if IsBytecodeEntryPoint(Entry) then
+  begin
+    ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptMethod');
+    Exit;
+  end;
+  if IsNativeImageCodeAddress(Entry) then
+    InvokeScriptStdCallWin64(Entry, Arguments)
+  else
+    LogScriptVMDiagnostic(
+      'Blocked non-bytecode CallScriptMethod at 0x' +
+      IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Arguments)) + ')'
+    );
+  {$ELSE}
+  InvokeScriptStdCallWin64(Entry, Arguments);
+  {$ENDIF}
 end;
 {$ELSE}
 var
@@ -556,8 +590,24 @@ end;
 { @routine $7059D8 CallScriptProcArg }
 procedure CallScriptProcArg(Address: PtrInt; Argument: Pointer);
 {$IFDEF CPUX86_64}
+var
+  Entry: Pointer;
 begin
-  InvokeScriptStdCallWin64(Pointer(Address), [nil, Argument]);
+  Entry := Pointer(Address);
+  if Entry = nil then Exit;
+  {$IFDEF FPC}
+  if IsBytecodeEntryPoint(Entry) then
+  begin
+    ExecuteBytecodeEntryPoint(Entry, [Argument], 'CallScriptProcArg');
+    Exit;
+  end;
+  LogScriptVMDiagnostic(
+    'Blocked non-bytecode CallScriptProcArg at 0x' +
+    IntToHex(PtrUInt(Entry), 16)
+  );
+  {$ELSE}
+  InvokeScriptStdCallWin64(Entry, [nil, Argument]);
+  {$ENDIF}
 end;
 {$ELSE}
 begin
@@ -574,14 +624,31 @@ end;
 procedure CallScriptProc(const Address: PtrInt; const Arguments: array of Pointer);
 {$IFDEF CPUX86_64}
 var
+  Entry: Pointer;
+  {$IFNDEF FPC}
   FullArgs: array of Pointer;
   Index: Integer;
+  {$ENDIF}
 begin
+  Entry := Pointer(Address);
+  if Entry = nil then Exit;
+  {$IFDEF FPC}
+  if IsBytecodeEntryPoint(Entry) then
+  begin
+    ExecuteBytecodeEntryPoint(Entry, Arguments, 'CallScriptProc');
+    Exit;
+  end;
+  LogScriptVMDiagnostic(
+    'Blocked non-bytecode CallScriptProc at 0x' +
+    IntToHex(PtrUInt(Entry), 16) + ' (argc=' + IntToStr(Length(Arguments)) + ')'
+  );
+  {$ELSE}
   SetLength(FullArgs, Length(Arguments) + 1);
   FullArgs[0] := nil;
   for Index := 0 to Length(Arguments) - 1 do
     FullArgs[Index + 1] := Arguments[Index];
-  InvokeScriptStdCallWin64(Pointer(Address), FullArgs);
+  InvokeScriptStdCallWin64(Entry, FullArgs);
+  {$ENDIF}
 end;
 {$ELSE}
 var
@@ -4516,6 +4583,26 @@ begin
   begin
     Entry := Handler.Address;
     {$IFDEF CPUX86_64}
+    {$IFDEF FPC}
+    if IsBytecodeEntryPoint(Entry) then
+    begin
+      case Handler.GetArgsCount of
+        0: ExecuteBytecodeEntryPoint(Entry, [], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        1: ExecuteBytecodeEntryPoint(Entry, [Arg0], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        2: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        3: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        4: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        5: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        6: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+        7: ExecuteBytecodeEntryPoint(Entry, [Arg0, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6], 'TXSerialProcInfo.CallProc(' + Handler.Name + ')');
+      end;
+    end
+    else
+      LogScriptVMDiagnostic(
+        'Blocked non-bytecode TXSerialProcInfo.CallProc("' + Handler.Name +
+        '") at 0x' + IntToHex(PtrUInt(Entry), 16)
+      );
+    {$ELSE}
     case Handler.GetArgsCount of
       0: InvokeScriptStdCallWin64(Entry, [nil]);
       1: InvokeScriptStdCallWin64(Entry, [nil, Arg0]);
@@ -4526,6 +4613,7 @@ begin
       6: InvokeScriptStdCallWin64(Entry, [nil, Arg0, Arg1, Arg2, Arg3, Arg4, Arg5]);
       7: InvokeScriptStdCallWin64(Entry, [nil, Arg0, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6]);
     end;
+    {$ENDIF}
     {$ELSE}
     if Handler.GetArgsCount > 6 then
       asm

@@ -17,6 +17,9 @@ type
     procedure CMMouseEnter(var Message: TMessage); message CM_MOUSEENTER; // @addr $57A220 @dmt $B013
     procedure CMMouseLeave(var Message: TMessage); message CM_MOUSELEAVE; // @addr $57A24C @dmt $B014
   protected
+    {$IFDEF FPC}
+    class procedure WSRegisterClass; override;
+    {$ENDIF}
     procedure Loaded; override; // @addr $57A278 @slot $0C
     procedure CreateParams(var Params: TCreateParams); override; // @addr $579FC8 @slot $98
     procedure CreateWnd; override; // @addr $579FE8 @slot $A0
@@ -105,7 +108,121 @@ type
 
 implementation
 
-uses OSWViewer, OSWWin32Context;
+uses {$IFDEF FPC}LMessages, WSLCLClasses, WSControls, Win32WSControls, Win32Int, Win32Proc, LCLMessageGlue, {$ENDIF}OSWViewer, OSWWin32Context;
+
+{$IFDEF FPC}
+const
+  OSWViewerClsName: array[0..14] of AnsiChar = 'OSWSceneViewer'#0;
+  OSWViewerClsNameW: array[0..14] of WideChar = (
+    'O', 'S', 'W', 'S', 'c', 'e', 'n', 'e', 'V', 'i', 'e', 'w', 'e', 'r', #0);
+
+var
+  OSWViewerClassRegistered: Boolean = False;
+
+type
+  TWSOSWSceneViewer = class(TWSWinControl)
+  published
+    class function CreateHandle(const AWinControl: TWinControl;
+      const AParams: TCreateParams): HWND; override;
+    class function GetDoubleBuffered(const AWinControl: TWinControl): Boolean; override;
+  end;
+
+function OSWViewerWindowProc(Window: HWND; Msg: UINT; WParam: Windows.WPARAM;
+  LParam: Windows.LPARAM): LRESULT; stdcall;
+var
+  PaintMsg: TLMPaint;
+  WinCtrl: TWinControl;
+begin
+  case Msg of
+    WM_ERASEBKGND:
+      begin
+        WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
+        if (WinCtrl is TOSWSceneViewer) and TOSWSceneViewer(WinCtrl).FGLAvailable then
+        begin
+          Result := 1;
+          Exit;
+        end;
+        Result := WindowProc(Window, Msg, WParam, LParam);
+      end;
+    WM_PAINT:
+      begin
+        WinCtrl := GetWin32WindowInfo(Window)^.WinControl;
+        if Assigned(WinCtrl) then
+        begin
+          FillChar(PaintMsg, SizeOf(PaintMsg), 0);
+          PaintMsg.Msg := LM_PAINT;
+          PaintMsg.DC := HDC(WParam);
+          DeliverMessage(WinCtrl, PaintMsg);
+          Result := PaintMsg.Result;
+        end
+        else
+          Result := WindowProc(Window, Msg, WParam, LParam);
+      end;
+  else
+    Result := WindowProc(Window, Msg, WParam, LParam);
+  end;
+end;
+
+procedure EnsureOSWViewerWindowClass;
+var
+  WndCls: WNDCLASSW;
+begin
+  if OSWViewerClassRegistered then
+    Exit;
+  FillChar(WndCls, SizeOf(WndCls), 0);
+  WndCls.style := CS_HREDRAW or CS_VREDRAW or CS_OWNDC or CS_DBLCLKS;
+  WndCls.lpfnWndProc := @WindowProc;
+  WndCls.hInstance := System.HInstance;
+  WndCls.hCursor := Windows.LoadCursor(0, IDC_ARROW);
+  WndCls.hbrBackground := 0;
+  WndCls.lpszClassName := @OSWViewerClsNameW[0];
+  if (Windows.RegisterClassW(@WndCls) <> 0) or
+     (Windows.GetLastError = ERROR_CLASS_ALREADY_EXISTS) then
+    OSWViewerClassRegistered := True;
+end;
+
+class function TWSOSWSceneViewer.CreateHandle(const AWinControl: TWinControl;
+  const AParams: TCreateParams): HWND;
+var
+  Params: TCreateWindowExParams;
+begin
+  EnsureOSWViewerWindowClass;
+  PrepareCreateWindow(AWinControl, AParams, Params);
+  with Params do
+  begin
+    if OSWViewerClassRegistered then
+      pClassName := @OSWViewerClsName[0]
+    else
+      pClassName := @ClsName[0];
+    SubClassWndProc := @OSWViewerWindowProc;
+  end;
+  FinishCreateWindow(AWinControl, Params, False);
+  if Params.WindowInfo <> nil then
+    Params.WindowInfo^.needParentPaint := False;
+  Result := Params.Window;
+end;
+
+class function TWSOSWSceneViewer.GetDoubleBuffered(const AWinControl: TWinControl): Boolean;
+begin
+  Result := False;
+end;
+
+procedure LCLRecreateWnd(AControl: TWinControl);
+begin
+  Controls.RecreateWnd(AControl);
+end;
+
+class procedure TOSWSceneViewer.WSRegisterClass;
+const
+  Registered: Boolean = False;
+begin
+  if Registered then
+    Exit;
+  inherited WSRegisterClass;
+  RegisterWSComponent(TOSWSceneViewer, TWSOSWSceneViewer);
+  Registered := True;
+end;
+{$ENDIF}
 
 { @routine $579D98 TOSWSceneViewer_Create }
 constructor TOSWSceneViewer.Create(AOwner: TComponent);
@@ -114,6 +231,10 @@ begin
   inherited Create(AOwner);
   ControlStyle := [csCaptureMouse, csClickEvents, csOpaque, csDoubleClicks];
   if csDesigning in ComponentState then ControlStyle := ControlStyle + [csFramed];
+  {$IFDEF FPC}
+  ParentDoubleBuffered := False;
+  DoubleBuffered := False;
+  {$ENDIF}
   Width := 100;
   Height := 100;
   FVSyncMode := vsmNoSync;
@@ -148,10 +269,7 @@ procedure TOSWSceneViewer.RecreateWnd;
 begin
   {$IFDEF FPC}
   if HandleAllocated then
-  begin
-    DestroyWnd;
-    CreateWnd;
-  end;
+    LCLRecreateWnd(Self);
   {$ELSE}
   inherited RecreateWnd;
   {$ENDIF}
@@ -234,11 +352,17 @@ end;
 procedure TOSWSceneViewer.CreateWnd;
 begin
   inherited CreateWnd;
-  if FGLAvailable and not FModeUpdating then
+  if FGLAvailable and not FModeUpdating and HandleAllocated then
   begin
+    if FDeviceContext <> 0 then
+    begin
+      ReleaseDC(Handle, FDeviceContext);
+      FDeviceContext := 0;
+    end;
     FBuffer.Resize(Width, Height);
     FDeviceContext := GetDC(Handle);
-    FBuffer.CreateRC(FDeviceContext, False, 1);
+    if FDeviceContext <> 0 then
+      FBuffer.CreateRC(FDeviceContext, False, 1);
   end;
 end;
 { @end $579FE8 }
@@ -250,7 +374,8 @@ begin
     FBuffer.DestroyRC;
   if FDeviceContext <> 0 then
   begin
-    ReleaseDC(Handle, FDeviceContext);
+    if HandleAllocated then
+      ReleaseDC(Handle, FDeviceContext);
     FDeviceContext := 0;
   end;
   inherited DestroyWnd;
@@ -271,7 +396,8 @@ end;
 procedure TOSWSceneViewer.WMSize(var Message: TMessage);
 begin
   inherited;
-  FBuffer.Resize(TWMSize(Message).Width, TWMSize(Message).Height);
+  if FBuffer <> nil then
+    FBuffer.Resize(TWMSize(Message).Width, TWMSize(Message).Height);
 end;
 { @end $57A098 }
 
@@ -281,13 +407,27 @@ var
   Origin: TPoint;
   Paint: TPaintStruct;
 begin
+  if not HandleAllocated then
+  begin
+    Message.Result := 0;
+    Exit;
+  end;
   Origin := ClientToScreen(Point(0, 0));
   if (Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y) then
   begin
-    if FBuffer.RCInstantiated then
-      PostMessage(Handle, WM_SIZE, 0, Width + (Height shl 16));
+    if (FBuffer <> nil) and FBuffer.RCInstantiated then
+      PostMessage(Handle, WM_SIZE, 0, LPARAM(Word(Width)) or (LPARAM(Word(Height)) shl 16));
     FLastClientOrigin := Origin;
   end;
+  {$IFDEF FPC}
+  if TLMPaint(Message).PaintStruct <> nil then
+  begin
+    if GetIsRenderingContextAvailable and (Width > 0) and (Height > 0) then
+      FBuffer.Render(nil);
+    Message.Result := 0;
+    Exit;
+  end;
+  {$ENDIF}
   BeginPaint(Handle, Paint);
   try
     if GetIsRenderingContextAvailable and (Width > 0) and (Height > 0) then
@@ -310,13 +450,12 @@ end;
 procedure TOSWSceneViewer.WMDestroy(var Message: TMessage);
 begin
   if FBuffer <> nil then
-  begin
     FBuffer.DestroyRC;
-    if FDeviceContext <> 0 then
-    begin
+  if FDeviceContext <> 0 then
+  begin
+    if HandleAllocated then
       ReleaseDC(Handle, FDeviceContext);
-      FDeviceContext := 0;
-    end;
+    FDeviceContext := 0;
   end;
   inherited;
 end;
@@ -346,7 +485,12 @@ end;
 procedure TOSWSceneViewer.Loaded;
 begin
   inherited Loaded;
+  {$IFDEF FPC}
+  if (Parent <> nil) or (ParentWindow <> 0) then
+    HandleNeeded;
+  {$ELSE}
   HandleNeeded;
+  {$ENDIF}
 end;
 { @end $57A278 }
 
@@ -424,7 +568,7 @@ end;
 { @routine $57A368 TOSWSceneViewer_GetIsRenderingContextAvailable }
 function TOSWSceneViewer.GetIsRenderingContextAvailable: Boolean;
 begin
-  Result := FBuffer.RCInstantiated and FBuffer.RenderingContext.IsValid;
+  Result := (FBuffer <> nil) and FBuffer.RCInstantiated and FBuffer.RenderingContext.IsValid;
 end;
 { @end $57A368 }
 
@@ -452,11 +596,18 @@ end;
 procedure TOSWSceneViewer.EndUpdate;
 begin
   FModeUpdating := False;
-  if FGLAvailable then
+  if FGLAvailable and (FBuffer <> nil) then
   begin
     FBuffer.Resize(Width, Height);
-    FDeviceContext := GetDC(Handle);
-    FBuffer.CreateRC(FDeviceContext, False, 1);
+    if not HandleAllocated then
+    begin
+      HandleNeeded;
+      Exit;
+    end;
+    if FDeviceContext = 0 then
+      FDeviceContext := GetDC(Handle);
+    if FDeviceContext <> 0 then
+      FBuffer.CreateRC(FDeviceContext, False, 1);
   end;
 end;
 { @end $57A3F0 }
@@ -464,4 +615,12 @@ end;
 // @unit-initialization $57A470
 // @unit-finalization $57A440
 initialization
+{$IFDEF FPC}
+finalization
+  if OSWViewerClassRegistered then
+  begin
+    Windows.UnregisterClassW(@OSWViewerClsNameW[0], System.HInstance);
+    OSWViewerClassRegistered := False;
+  end;
+{$ENDIF}
 end.
