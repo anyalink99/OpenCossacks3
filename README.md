@@ -11,13 +11,13 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 ## Прогресс
 
-Исходники кода и описания данных покрывают **5 619 589 из 5 621 248 байт (99,970%)** основного DRM-free EXE. До полного покрытия остаётся **1 659 байт**. [Инвентаризация от 14 декабря 2026 года](decomp/experiments/run-20261214-publication-20/batch.json) · [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
+Исходники кода и описания данных покрывают **5 621 248 из 5 621 248 байт (100,000%)** основного DRM-free EXE (**0 байт остатка**). [Волна 3–4 (`data-layers`, +1 659 байт)](decomp/recovered/project-manifest/data-layers/) · [Выбор эталона](decomp/experiments/drm-free-reference-20261127/README.md).
 
 [Открыть карту покрытия EXE](decomp/experiments/semantic-coverage-map/index.html).
 
-[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=87dfb22a9b59)](decomp/experiments/semantic-coverage-map/README.md)
+[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg?v=eff8e39d1108)](decomp/experiments/semantic-coverage-map/README.md)
 
-[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=e947c2f4f66e)](docs/recovery-progress-history/README.md)
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg?v=2c5fc1120ce5)](docs/recovery-progress-history/README.md)
 
 ### Этапы к цели
 
