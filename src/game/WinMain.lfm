@@ -1,0 +1,26 @@
+object MainForm: TMainForm
+  Left = 192
+  Height = 129
+  Top = 115
+  Width = 228
+  HorzScrollBar.Visible = False
+  VertScrollBar.Visible = False
+  BorderIcons = []
+  BorderStyle = bsNone
+  Color = clBlack
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnMouseWheel = MouseWheel
+  OnResize = FormResize
+  LCLVersion = '1.6.4.0'
+  WindowState = wsMaximized
+  object ApplicationEvents: TApplicationProperties
+    ShowButtonGlyphs = sbgNever
+    ShowMenuGlyphs = sbgNever
+    left = 192
+    top = 16
+  end
+end

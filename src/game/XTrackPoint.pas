@@ -1,0 +1,2886 @@
+unit XTrackPoint;
+interface
+uses Classes, OSWGeometry, OSWScene, OSWPersistentClasses, OSWVectorLists, XTrackPointPreset, XTypes;
+type
+  TXTrackPointState = (tpsUseTreeCycles, tpsRandomFrame, tpsArrowNotRaycast); // @size $01
+  TXTrackPointStates = set of TXTrackPointState; // @size $01
+  TXTrackPointAction = (tpaSolve, tpaStrafeLeft, tpaStrafeRight, tpaStrafeForward, tpaStrafeBackward,
+    tpaMove, tpaTurnLeft, tpaTurnRight); // @size $01
+  TXTrackPointActionState = (tpasStart, tpasProgress, tpasStop); // @size $01
+  TXTrackPointPointInfo = class(TObject) // @size $18
+  public
+    Position: TAffineVector; // @offset $04
+    GroupStep: Integer; // @offset $10
+    Flag: Byte; // @offset $14
+    procedure Release; // @addr $7D08D0
+    class function New: TXTrackPointPointInfo; // @addr $7D08E0
+  end;
+  TXTrackPoint = class(TObject) // @size $178
+  public
+    FMoveFlag: Boolean; // @offset $04
+    FOwner: TOSWBaseSceneObject; // @offset $08
+    FPoints: TPersistentObjectList; // @offset $0C
+    FOverridePosition: TAffineVector; // @offset $10
+    FUseOverride: Boolean; // @offset $1C
+    FTargetPosition: TAffineVector; // @offset $20
+    FMoveRate: Integer; // @offset $2C
+    FSpeed: Single; // @offset $30
+    FTurnRate: Integer; // @offset $34
+    FTurnSpeed: Single; // @offset $38
+    FArrivalRadius: Single; // @offset $3C
+    FDirectionCosine: Single; // @offset $40
+    FCurrentIndex: Cardinal; // @offset $44
+    FMode: TXMovementMode; // @offset $48
+    FTurnMode: TXTrackPointStates; // @offset $49
+    FMoveAnimation: AnsiString; // @offset $4C
+    FStopAnimation: AnsiString; // @offset $50
+    FStateDistance: Single; // @offset $54
+    FStartScript: AnsiString; // @offset $58
+    FStopState: AnsiString; // @offset $5C
+    FPointScript: AnsiString; // @offset $60
+    FEndScript: AnsiString; // @offset $64
+    FOverrideScript: AnsiString; // @offset $68
+    FStopStateIndex: Integer; // @offset $6C
+    FMoveStateIndex: Integer; // @offset $70
+    FMoveState: AnsiString; // @offset $74
+    FTargetObject: TOSWBaseSceneObject; // @offset $78
+    FFacingMode: TXObservationRotatingMode; // @offset $7C
+    FFacingOrigin: TAffineVector; // @offset $80
+    FFacingDirection: TAffineVector; // @offset $8C
+    FFacingScript: AnsiString; // @offset $98
+    FUseTurnPosition: Boolean; // @offset $9C
+    FTurnOrigin: TAffineVector; // @offset $A0
+    FTurnTarget: TAffineVector; // @offset $AC
+    FTurnDirection: TAffineVector; // @offset $B8
+    FArrowAngle: Single; // @offset $C4
+    FArrowStartSpeed: Single; // @offset $C8
+    FArrowSpeedFactor: Single; // @offset $CC
+    FTurnValueD0: Single; // @offset $D0
+    FArrowTime: Single; // @offset $D4
+    FArrowTargetEpsilonDistance: Single; // @offset $D8
+    FArrowAutoChangeDirection: Boolean; // @offset $DC
+    FTurnScript: AnsiString; // @offset $E0
+    FMovementTimeLeft: Single; // @offset $E4
+    FPathIndex: Integer; // @offset $E8
+    FPreset: TXTrackPointPreset; // @offset $EC
+    FPresetPosition: Single; // @offset $F0
+    FRemainingDistance: Single; // @offset $F4
+    FGroupDistance: Single; // @offset $F8
+    FPresetPhase: TXTrackPointAction; // @offset $FC
+    FPresetTransition: TXTrackPointActionState; // @offset $FD
+    FPreviousPresetPhase: TXTrackPointAction; // @offset $FE
+    FAnimationMode: Boolean; // @offset $FF
+    FPreviousMove: TXTrackPointMoveInfo; // @offset $100
+    FCurrentMove: TXTrackPointMoveInfo; // @offset $104
+    FSelectBySpeed: Boolean; // @offset $108
+    FMoveSpeed: Single; // @offset $10C
+    FRequestedSpeed: Single; // @offset $110
+    FAlignmentToFlagman: Boolean; // @offset $114
+    FUsingFlagmanSpeed: Boolean; // @offset $115
+    FPresetScript: AnsiString; // @offset $118
+    FPendingPreset: TXTrackPointPreset; // @offset $11C
+    FPendingAnimation: AnsiString; // @offset $120
+    FTurnAlignment: Single; // @offset $124
+    // Facing changes save the angle in degrees. Preset turns save its cosine.
+    FTurnAnimationCycles: Integer; // @offset $128
+    FFormationIndex: Integer; // @offset $12C
+    FFormationPoints: TAffineVectorList; // @offset $130
+    FTrackPointFollowAutoMovement: Boolean; // @offset $134
+    FTrackPointFollowMinMoveStep: Single; // @offset $138
+    FTrackPointFollowMaxMoveStep: Single; // @offset $13C
+    FTrackPointFollowMinTurnStep: Single; // @offset $140
+    FTrackPointFollowMaxTurnStep: Single; // @offset $144
+    FTrackPointFollowMoveMaxRange: Single; // @offset $148
+    FTrackPointFollowAnimMove: AnsiString; // @offset $14C
+    FTrackPointFollowAnimStand: AnsiString; // @offset $150
+    FOnStateFollowTargetMoveAway: AnsiString; // @offset $154
+    FFollowTargetMovedAway: Boolean; // @offset $158
+    FActiveWallCell: TObject; // @offset $15C
+    FWantWallCell: TObject; // @offset $160
+    FTargetWallCell: TObject; // @offset $164
+    FUseSpeedScale: Boolean; // @offset $168
+    FSpeedScale: Single; // @offset $16C
+    FSpeedOffset: Single; // @offset $170
+    FSpeedIndex: Integer; // @offset $174
+    procedure ObservationDirectionReached(Sender: TObject); // @addr $7D243C
+    procedure ArrowTargetReached(Sender: TObject); // @addr $7D297C
+    function GetIndexStateEndPointReached: Integer; // @addr $7D20A8
+    function GetIndexStateCollectingPointReached: Integer; // @addr $7D20D0
+    procedure SetCurrentPointIndexAfter(Index: Integer); // @addr $7D1DAC
+    procedure SetCurrentPreset(Value: TXTrackPointPreset); // @addr $7D2144
+    procedure SetNewPreset(Value: TXTrackPointPreset); // @addr $7D20F8
+    procedure SetWantWallCell(Cell: TObject); // @addr $7D6E70
+    function GetObservationTargetVector: TAffineVector; // @addr $7D2404 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function GetCurrentPointDirection: TAffineVector; // @addr $7D4D78 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function GetFollowPoint(Index: Integer): TAffineVector; // @addr $7D5D78 @ida "void __usercall $name(void *Self@<eax>, int Index@<edx>, float *Result@<ecx>);"
+    function ObservationRotatingEndAngle(Mode: TXObservationRotatingMode): Single; // @addr $7D2570
+    function ObservationRotatingEndLeftSide(Mode: TXObservationRotatingMode): Boolean; // @addr $7D2678
+    procedure ForceAnimationFrameUpdate; // @addr $7D4714
+    procedure DoPresetEndFrameReached(var Handled: Boolean); // @addr $7D40E8
+    procedure SwitchToFrameAnimationController(const AnimationName: AnsiString; RandomFrame: Boolean); overload; // @addr $7D1E94
+    procedure RecalcMoveDistance; // @addr $7D2998
+    procedure PresetResolve; // @addr $7D5C00
+    procedure SwitchToFrameAnimation(const AnimationName: AnsiString; RandomFrame: Boolean); overload; // @unbound
+    function GetCurrentAnimation: AnsiString; // @unbound
+    function PrevPointIndex: Integer; // @unbound
+    function CheckSkipCurrentPoint(Position: TAffineVector; MaxAngle: Single): Boolean; // @unbound
+    procedure SwitchToFrameAnimation(Index: Integer; RandomFrame: Boolean); overload; // @addr $7D1E34 @identity SwitchToFrameAnimationByIndex
+    procedure SwitchToFrameAnimationController(Index: Integer; RandomFrame: Boolean); overload; // @addr $7D1F00 @identity SwitchToFrameAnimationControllerByIndex
+    procedure VirtualTurn(Angle: Single); // @addr $7D0910
+    function DoLerpTurn(Sign: Single; Delta: Double): Boolean; overload; // @addr $7D0AD4
+    function DoLerpTurn(Sign: Single; Delta: Double; Direction: TAffineVector): Boolean; overload; // @addr $7D0BE4 @ida "bool __userpurge $name@<al>(void *Self@<eax>, float *Direction@<edx>, double Delta@<^0>, float Sign@<^8>);" @identity DoLerpTurnToDirection
+    procedure SetMovementMode(Mode: TXMovementMode); // @addr $7D1AA0
+    procedure SetCurrentAnimation(const AnimationName: AnsiString); // @addr $7D1F6C
+    procedure SetObservationRotatingMode(Mode: TXObservationRotatingMode); // @addr $7D2788
+    procedure Observation(Delta: Double); // @addr $7D47A8
+    procedure DoMoveNormal(Delta: Double); // @addr $7D31F8
+    procedure DoMovePreset(Delta: Double); // @addr $7D383C
+    procedure DoMoveFollowTheFlagman(Delta: Double); // @addr $7D5DDC
+    procedure Move(Delta: Double); // @addr $7D316C
+    procedure Stop; // @addr $7D31D0
+    procedure BlockedByVolume(StartPos, EndPos, Position, Normal: TAffineVector); // @addr $7D6348 @ida "void __userpurge $name(void *Self@<eax>, float *StartPos@<edx>, float *EndPos@<ecx>, float *Normal@<^0>, float *Position@<^4>);"
+    function GetPointCount: Integer; // @addr $7D1E20
+    function IsEndPointIndex: Boolean; // @addr $7D1824
+    function GetPointsInfo(Index: Integer): TXTrackPointPointInfo; // @addr $7D5A2C
+    function GetStartPointIndex: Integer; // @addr $7D1E28
+    function GetEndPointIndex: Integer; // @addr $7D1E2C
+    function AddPoint(const Position: TAffineVector): TXTrackPointPointInfo; // @addr $7D5A40
+    function InsertPoint(Index: Integer; const Position: TAffineVector): TXTrackPointPointInfo; // @addr $7D5A50
+    procedure DeletePoint(Index: Integer); // @addr $7D5A8C
+    procedure ClearPoints; // @addr $7D5AC0
+    procedure GetCurrentTargetPoint; // @addr $7D223C
+    procedure SetExtPointEnabled(Value: Boolean); // @addr $7D23CC
+    procedure SetExtPoint(Value: TAffineVector); // @addr $7D23D8 @ida "void __usercall $name(TXTrackPoint *Self@<eax>, TAffineVector *Value@<edx>);"
+    procedure SetOnStateEndPointReached(const Name: AnsiString); // @addr $7D2070
+    procedure SetOnStateCollectingPointReached(const Name: AnsiString); // @addr $7D208C
+    procedure SetMoveStep(Value: Single); // @addr $7D5CF4
+    function ToString: AnsiString; virtual; // @addr $7D5D24 @slot $00
+    function GetMoveRelativeQuarter: TXRelativeQuarter; // @addr $7D5D0C
+    procedure AddFollowPoint(Value: TAffineVector); // @addr $7D5D38 @ida "void __usercall $name(TXTrackPoint *Self@<eax>, TAffineVector *Value@<edx>);"
+    procedure ClearFollowPoint; // @addr $7D5DC8
+    function GetMovementMode: TXMovementMode; // @addr $7D1CF8
+    function NextPointIndex: Integer; // @addr $7D3060
+    procedure SetTargetMoveStep(Value: Single); // @addr $7D5B88
+    procedure SetNeedMoveStep(Value: Single); // @addr $7D5AF0
+    procedure SetCurrentTargetPoint(Value: TAffineVector); // @addr $7D2310 @ida "void __usercall $name(TXTrackPoint *Self@<eax>, TAffineVector *Value@<edx>);"
+    constructor Create(Owner: TOSWBaseSceneObject); // @addr $7D2B88
+    destructor Destroy; override; // @addr $7D2DB4
+    procedure Assign(Source: TXTrackPoint); // @addr $7D2E38
+    procedure SaveToBinStream(Stream: TStream); // @addr $7D5494
+    procedure OnPresetEndFrameReached(Sender: TObject; var Handled: Boolean); // @addr $7D4730
+    procedure LoadFromBinStream(Stream: TStream); // @addr $7D4DD4
+    function IsGreenPointIndex: Boolean; // @addr $7D1968
+    function IsStartPointIndex: Boolean; // @addr $7D1A24
+    procedure SetCurrentPointIndex(Currentpointindex: Integer); // @addr $7D1D34
+    function IsObservationRotatingEnd: Boolean; // @addr $7D2458
+    procedure DoMovePresetSwitchPoint; // @addr $7D3D98
+    procedure DoMovePresetSolve; // @addr $7D3F00
+    function GetCollectingIndex(Step: Integer): Integer; // @addr $7D3118
+    procedure DoLerpMove(var Delta: Double); // @addr $7D09E4
+    procedure DoMovementPreset_Turn(var Delta: Double); // @addr $7D14A0
+    procedure DoMovementPreset_Strafe(var Delta: Double); // @addr $7D1618
+    procedure DoMovementPreset_Move(var Delta: Double); // @addr $7D0CE0
+    function GetPointDirection(Index: Integer): TAffineVector; // @addr $7D4C44 @ida "void __usercall $name(void *Self@<eax>, int Index@<edx>, float *Result@<ecx>);"
+    procedure CheckSkipPoints(PriorityIndex: Integer); // @addr $7D6968
+    function BypassCollision(Level: Integer; Start, Finish: TAffineVector; PointIndex: Integer): Boolean; // @addr $7D6460 @ida "bool __userpurge $name@<al>(TXTrackPoint *Self@<eax>, int Level@<edx>, TAffineVector *Start@<ecx>, TAffineVector *Finish@<^4>, int PointIndex@<^0>);"
+    procedure Arrow(Delta: Double); // @addr $7D496C
+  end;
+var
+  gTPAddTraceDist: Single = 0; // @addr $8FA5E8 @indirect $8FCAF8
+
+implementation
+
+uses XCastleCollection, XGameObject, XGroup, XMisc, XProject, XMath, XDateTimeManager, XAnimation, XRecordManager, XMap, XWorld, XTopology, XCollisionMask, XTerrain, OSWMisc, OSWApplicationFileIO;
+
+var
+  TurnGravity: Single = 9.8; // @addr $8FA5EC
+
+var
+  RecycledTrackPoints: TPersistentObjectList; // @addr $9051F4
+
+{ @routine $7D08D0 TXTrackPointPointInfo_Release }
+procedure TXTrackPointPointInfo.Release;
+begin
+  RecycledTrackPoints.Add(Self);
+end;
+{ @end $7D08D0 }
+
+{ @routine $7D08E0 TXTrackPointPointInfo_New }
+class function TXTrackPointPointInfo.New: TXTrackPointPointInfo;
+begin
+  if RecycledTrackPoints.Count > 0 then
+    Result := TXTrackPointPointInfo(RecycledTrackPoints.Pop)
+  else
+    Result := TXTrackPointPointInfo.Create;
+  Result.GroupStep := 0;
+  Result.Flag := 0;
+end;
+{ @end $7D08E0 }
+
+{ @routine $7D0910 TXTrackPoint_VirtualTurn }
+procedure TXTrackPoint.VirtualTurn(Angle: Single);
+var
+  NewRollAngle: Single;
+  RightVector: TVector;
+begin
+  Angle := DegToRad(Angle);
+  with TXGameObject(FOwner) do
+  begin
+    FUp.FCoords := VectorRotate(FUp.FCoords, FDirection.FCoords, Angle);
+    RightVector := Right;
+    NewRollAngle := -RadToDeg(OSWGeometry.ArcTan2(RightVector[1], VectorLength(RightVector[0], RightVector[2])));
+    if RightVector[0] < 0 then
+      if RightVector[1] < 0 then NewRollAngle := 180 - NewRollAngle
+      else NewRollAngle := -180 - NewRollAngle;
+    FRotation.FCoords[2] := NewRollAngle;
+    FDirectionCacheDirty := True;
+  end;
+end;
+{ @end $7D0910 }
+
+{ @routine $7D09E4 TXTrackPoint_DoLerpMove }
+procedure TXTrackPoint.DoLerpMove(var Delta: Double);
+var
+  Distance, Step: Single;
+  Position, Target: TAffineVector;
+begin
+  Step := (Delta * 1000) * ActiveManager.GetCurrentIntervalFactor * FSpeed / FMoveRate;
+  Position := FOwner.FPosition.GetAsAffineVector;
+  Position[1] := 0;
+  Target := FTargetPosition;
+  Target[1] := 0;
+  Distance := VectorDistance2D(Position, Target);
+  if Distance < Step then
+  begin
+    Delta := (1 - Distance / Step) * Delta;
+    FOwner.FPosition.SetDirectAffine(Target);
+  end
+  else
+  begin
+    Delta := 0;
+    with TXGameObject(FOwner) do
+      FPosition.SetDirectAffine(VectorCombine(FPosition.GetDirectAffine, GetVirtualDirectionTransformed, Step));
+  end;
+end;
+{ @end $7D09E4 }
+
+{ @routine $7D0AD4 TXTrackPoint_DoLerpTurn }
+function TXTrackPoint.DoLerpTurn(Sign: Single; Delta: Double): Boolean;
+var
+  Angle, Step: Single;
+  Target, Facing: TAffineVector;
+begin
+  VectorSubtract(FTargetPosition, FOwner.FPosition.AsAffineVector, Target);
+  Target[1] := 0;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  Facing[1] := 0;
+  NormalizeVector(Facing);
+  if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+  Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
+  Step := (Delta * 1000) * ActiveManager.GetCurrentIntervalFactor * FTurnSpeed / FTurnRate;
+  Result := Step < Angle;
+  if Result then VirtualTurn(Step * Sign)
+  else VirtualTurn(Angle * Sign);
+end;
+{ @end $7D0AD4 }
+
+{ @routine $7D0BE4 TXTrackPoint_DoLerpTurnToDirection }
+function TXTrackPoint.DoLerpTurn(Sign: Single; Delta: Double; Direction: TAffineVector): Boolean; // @identity DoLerpTurnToDirection
+var
+  Angle: Single;
+  Facing: TAffineVector;
+  Step: Single;
+begin
+  Direction[1] := 0;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  Facing[1] := 0;
+  NormalizeVector(Facing);
+  if VectorEqualsEpsilon(Direction, NullVector) then Direction := Facing;
+  Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Direction, Facing), -1, 1)));
+  Step := FTurnSpeed * ((Delta * 1000) * ActiveManager.GetCurrentIntervalFactor) / FTurnRate;
+  Result := Step < Angle;
+  if Result then VirtualTurn(Step * Sign)
+  else VirtualTurn(Angle * Sign);
+end;
+{ @end $7D0BE4 }
+
+{ @routine $7D0CE0 TXTrackPoint_DoMovementPreset_Move }
+procedure TXTrackPoint.DoMovementPreset_Move(var Delta: Double);
+var
+  Direction, Facing: TAffineVector;
+  PreviousSpeed, MoveDistance, MoveTime: Single;
+  Elapsed: Double;
+  AccelTime, AccelDistance, StopTime, StopDistance, CruiseTime, CruiseDistance,
+    RequiredTime, AccelStart, AccelStop: Single;
+  TargetOffset: TAffineVector;
+  Distance, PeakSpeed, AnimationTime, RemainingAnimation: Single;
+begin
+  PreviousSpeed := FPresetPosition;
+  AccelStart := FCurrentMove.AccelStart;
+  AccelStop := FCurrentMove.AccelStop;
+  MoveTime := ActiveManager.GetCurrentIntervalFactor * 1000 / FMoveRate * Delta;
+  PeakSpeed := FMoveSpeed;
+  AccelDistance := (PeakSpeed * PeakSpeed - FPresetPosition * FPresetPosition) / (2 * AccelStart);
+  StopDistance := PeakSpeed * PeakSpeed / (2 * AccelStop);
+  if AccelDistance + StopDistance < FRemainingDistance then
+  begin
+    AccelTime := (PeakSpeed - FPresetPosition) / AccelStart;
+    StopTime := PeakSpeed / AccelStop;
+    CruiseDistance := FRemainingDistance - AccelDistance - StopDistance;
+    CruiseTime := CruiseDistance / PeakSpeed;
+    RequiredTime := AccelTime + CruiseTime + StopTime;
+  end
+  else
+  begin
+    PeakSpeed := Sqrt((FRemainingDistance * 2 * AccelStart * AccelStop +
+      AccelStop * FPresetPosition * FPresetPosition) / (AccelStart + AccelStop));
+    AccelTime := (PeakSpeed - FPresetPosition) / AccelStart;
+    AccelDistance := (PeakSpeed * PeakSpeed - FPresetPosition * FPresetPosition) / (2 * AccelStart);
+    StopTime := PeakSpeed / AccelStop;
+    StopDistance := PeakSpeed * PeakSpeed / (2 * AccelStop);
+    CruiseTime := 0;
+    CruiseDistance := 0;
+    RequiredTime := AccelTime + CruiseTime + StopTime;
+  end;
+
+  if StopDistance >= FRemainingDistance then
+  begin
+    FPresetPosition := FPresetPosition - AccelStop * MoveTime;
+    if FPresetPosition < 0 then
+    begin
+      MoveTime := PreviousSpeed / AccelStop;
+      FPresetPosition := 0;
+      FPreviousPresetPhase := tpaSolve;
+    end;
+    MoveDistance := PreviousSpeed * MoveTime - 0.5 * AccelStop * MoveTime * MoveTime;
+  end
+  else if FPresetPosition < FMoveSpeed then
+  begin
+    FPresetPosition := AccelStart * MoveTime + FPresetPosition;
+    if FPresetPosition > FMoveSpeed then
+    begin
+      MoveTime := (FMoveSpeed - PreviousSpeed) / AccelStart;
+      FPresetPosition := FMoveSpeed;
+    end;
+    MoveDistance := PreviousSpeed * MoveTime + 0.5 * AccelStart * MoveTime * MoveTime;
+  end
+  else if FPresetPosition > FMoveSpeed then
+  begin
+    FPresetPosition := FPresetPosition - AccelStart * MoveTime;
+    if FPresetPosition < FMoveSpeed then
+    begin
+      MoveTime := (PreviousSpeed - FMoveSpeed) / AccelStart;
+      FPresetPosition := FMoveSpeed;
+    end;
+    MoveDistance := PreviousSpeed * MoveTime - 0.5 * AccelStart * MoveTime * MoveTime;
+  end
+  else
+  begin
+    FPresetPosition := FMoveSpeed;
+    MoveDistance := FPresetPosition * MoveTime;
+  end;
+
+  Elapsed := MoveTime / (ActiveManager.GetCurrentIntervalFactor * 1000 / FMoveRate);
+  Delta := Delta - Elapsed;
+  TargetOffset := VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector);
+  TargetOffset[1] := 0;
+  Distance := VectorLengthXZ(TargetOffset);
+  Direction := TargetOffset;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  Facing[1] := 0;
+  NormalizeVector(Facing);
+  if VectorEqualsEpsilon(Direction, NullVector) then Direction := Facing;
+
+  if Distance > FCurrentMove.TurnRadius then
+  begin
+    if VectorCrossProduct(Direction, Facing)[1] > 0 then
+      DoLerpTurn(1, (FCurrentMove.TurnRadius / Distance + 1) * Elapsed)
+    else
+      DoLerpTurn(-1, (FCurrentMove.TurnRadius / Distance + 1) * Elapsed);
+  end;
+
+  if Distance <= MoveDistance then FOwner.FPosition.SetDirectAffine(FTargetPosition)
+  else
+  begin
+    if TXGameObject(FOwner).FCollisionParticipation and (ocCollision in FOwner.FChanges) and
+      (TXGameObject(FOwner).FCollisionInertia.FCIIntersectRadius + XMath.Epsilon > Distance) then
+      FOwner.FPosition.SetDirectAffine(VectorCombine(FOwner.FPosition.GetDirectAffine,
+        TargetOffset, MoveDistance / Distance))
+    else if FAnimationMode or (Distance < FCurrentMove.TurnRadius) then
+      FOwner.FPosition.SetDirectAffine(VectorCombine(FOwner.FPosition.GetDirectAffine,
+        TargetOffset, MoveDistance / Distance))
+    else
+      FOwner.FPosition.SetDirectAffine(VectorCombine(FOwner.FPosition.GetDirectAffine,
+        TXGameObject(FOwner).GetVirtualDirectionTransformed, MoveDistance));
+  end;
+
+  if FCurrentMove <> nil then
+  begin
+    AnimationTime := TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetStartFrame;
+    AnimationTime := (AnimationTime * 2) * TXGameObject(FOwner).GetLODActor.FOrignInterval / 1000;
+    if AnimationTime <= RequiredTime then FSelectBySpeed := True;
+    if FSelectBySpeed then
+    begin
+      RemainingAnimation := TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetCurrentFrame;
+      if ((TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetStartFrame) div 2) >= RemainingAnimation then
+        RemainingAnimation := TXGameObject(FOwner).GetEndFrame + RemainingAnimation -
+          TXGameObject(FOwner).GetStartFrame;
+      RemainingAnimation := RemainingAnimation * TXGameObject(FOwner).GetLODActor.FOrignInterval / 1000;
+      AnimationTime := TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetStartFrame;
+      AnimationTime := (1.6 * AnimationTime) * TXGameObject(FOwner).GetLODActor.FOrignInterval / 1000;
+      if (RemainingAnimation <= RequiredTime) and (AnimationTime >= RequiredTime) then
+      begin
+        TXGameObject(FOwner).FActor.FIntervalFactor := RemainingAnimation / RequiredTime;
+        FSelectBySpeed := False;
+      end
+      else
+      begin
+        RemainingAnimation := FPresetPosition / FCurrentMove.MinSpeed;
+        if RemainingAnimation < FCurrentMove.IntervalMin then
+          RemainingAnimation := FCurrentMove.IntervalMin
+        else if RemainingAnimation > FCurrentMove.IntervalMax then
+          RemainingAnimation := FCurrentMove.IntervalMax;
+        TXGameObject(FOwner).FActor.FIntervalFactor := RemainingAnimation;
+      end;
+    end;
+  end;
+end;
+{ @end $7D0CE0 }
+
+{ @routine $7D14A0 TXTrackPoint_DoMovementPreset_Turn }
+procedure TXTrackPoint.DoMovementPreset_Turn(var Delta: Double);
+var
+  Angle: Single;
+  Direction, Facing: TAffineVector;
+  Turning: Boolean;
+begin
+  VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector, Direction);
+  Direction[1] := 0;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  Facing[1] := 0;
+  NormalizeVector(Facing);
+  if VectorEqualsEpsilon(Direction, NullVector) then Direction := Facing;
+  Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Direction, Facing), -1, 1)));
+  if VectorCrossProduct(Direction, Facing)[1] > 0 then
+    Turning := DoLerpTurn(1, Delta, Direction)
+  else
+    Turning := DoLerpTurn(-1, Delta, Direction);
+  FOwner.CoordinateChanged(FOwner.FDirection);
+  Delta := 0;
+  if not Turning then
+  begin
+    FPresetPosition := 0;
+    FPreviousPresetPhase := tpaSolve;
+    FSelectBySpeed := True;
+    TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+    TXGameObject(FOwner).SetCurrentFramePosition(1);
+  end
+  else
+  begin
+    FSelectBySpeed := False;
+    TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+  end;
+end;
+{ @end $7D14A0 }
+
+{ @routine $7D1618 TXTrackPoint_DoMovementPreset_Strafe }
+procedure TXTrackPoint.DoMovementPreset_Strafe(var Delta: Double);
+var
+  Direction: TAffineVector;
+  MoveDistance: Single;
+  StepDelta, ConsumedDelta: Double;
+  AnimationTime: Single;
+  StartTime, StartDistance, StopTime, StopDistance, CruiseTime, Distance, RequiredTime: Single;
+begin
+  StepDelta := ActiveManager.GetCurrentIntervalFactor * 1000 / FMoveRate * Delta;
+  StartDistance := 0;
+  StopDistance := 0;
+  StartTime := 0;
+  StopTime := 0;
+  Distance := FRemainingDistance;
+  CruiseTime := Distance / FPreset.StrafeMoveStep;
+  RequiredTime := StartTime + CruiseTime + StopTime;
+  FPresetPosition := FPreset.StrafeMoveStep;
+  MoveDistance := FPresetPosition * StepDelta;
+  ConsumedDelta := StepDelta / (ActiveManager.GetCurrentIntervalFactor * 1000 / FMoveRate);
+  Delta := Delta - ConsumedDelta;
+
+  Direction := VectorSubtract(FTargetPosition, FOwner.FPosition.GetDirectAffine);
+  Direction[1] := 0;
+  if MoveDistance > FRemainingDistance then MoveDistance := FRemainingDistance;
+  if (VectorLengthXZ(Direction) <= MoveDistance) or VectorEqualsEpsilon(Direction, NullVector) then
+  begin
+    FPreviousPresetPhase := tpaSolve;
+    FOwner.FPosition.SetDirectAffine(FTargetPosition);
+  end
+  else
+  begin
+    Direction := VectorNormalize(Direction);
+    FOwner.FPosition.SetDirectAffine(VectorCombine(FOwner.FPosition.GetDirectAffine, Direction, MoveDistance));
+  end;
+
+  if FSelectBySpeed then
+  begin
+    AnimationTime := TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetStartFrame;
+    AnimationTime := AnimationTime * TXGameObject(FOwner).GetLODActor.FOrignInterval / 1000;
+    TXGameObject(FOwner).FActor.FIntervalFactor :=
+      (OSWGeometry.Trunc(RequiredTime / (AnimationTime * 1.5)) + 1) * (AnimationTime / RequiredTime);
+    FSelectBySpeed := False;
+  end;
+end;
+{ @end $7D1618 }
+
+{ @routine $7D1824 TXTrackPoint_IsEndPointIndex }
+function TXTrackPoint.IsEndPointIndex: Boolean;
+var
+  Margin: Single;
+  Position, Destination: TAffineVector;
+begin
+  if FUseOverride then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if FFormationIndex >= 0 then
+  begin
+    SetVector(Position, FOwner.FPosition.AsAffineVector);
+    Position[1] := 0;
+    Destination := FTargetPosition;
+    Destination[1] := 0;
+    Result := VectorDistance(Destination, Position) < FArrivalRadius;
+  end
+  else if Integer(FCurrentIndex) >= FPoints.Count then Result := True
+  else if (Integer(FCurrentIndex) = GetEndPointIndex) and (Integer(FCurrentIndex) >= 0) then
+  begin
+    SetVector(Position, FOwner.FPosition.AsAffineVector);
+    Position[1] := 0;
+    Destination := TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position;
+    Destination[1] := 0;
+    if (TXGroup(TXGameObject(FOwner).FGroup) <> nil) and
+      TXGroup(TXGameObject(FOwner).FGroup).FRandomOffset then
+      Margin := VectorLength(TXGroup(TXGameObject(FOwner).FGroup).FOffsetX,
+        TXGroup(TXGameObject(FOwner).FGroup).FOffsetY)
+    else Margin := 0;
+    if FArrivalRadius + Margin > VectorDistance(Destination, Position) then Result := True
+    else Result := False;
+  end
+  else Result := False;
+end;
+{ @end $7D1824 }
+
+{ @routine $7D1968 TXTrackPoint_IsGreenPointIndex }
+function TXTrackPoint.IsGreenPointIndex: Boolean;
+var Position, Target: TAffineVector;
+begin
+  if (FFormationIndex >= 0) or FUseOverride then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if (Cardinal(FCurrentIndex - 1) < FPoints.Count) and (TXTrackPointPointInfo(FPoints[FCurrentIndex - 1]).GroupStep > 0) then
+  begin
+    SetVector(Position, FOwner.FPosition.AsAffineVector);
+    Position[1] := 0;
+    Target := TXTrackPointPointInfo(FPoints[FCurrentIndex - 1]).Position;
+    Target[1] := 0;
+    if VectorDistance(Target, Position) < FArrivalRadius then Result := True
+    else Result := False;
+  end
+  else Result := False;
+end;
+{ @end $7D1968 }
+
+{ @routine $7D1A24 TXTrackPoint_IsStartPointIndex }
+function TXTrackPoint.IsStartPointIndex: Boolean;
+var Position, Target: TAffineVector;
+begin
+  if Integer(FCurrentIndex) = GetStartPointIndex then
+  begin
+    SetVector(Position, FOwner.FPosition.AsAffineVector);
+    Position[1] := 0;
+    Target := TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position;
+    Target[1] := 0;
+    if VectorDistance(Target, Position) < FArrivalRadius then Result := True
+    else Result := False;
+  end
+  else Result := False;
+end;
+{ @end $7D1A24 }
+
+{ @routine $7D1AA0 TXTrackPoint_SetMovementMode }
+procedure TXTrackPoint.SetMovementMode(Mode: TXMovementMode);
+var
+  Elapsed: Single;
+  IdleStop: Integer;
+begin
+  if Mode <> FMode then
+  begin
+    FSelectBySpeed := True;
+    TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+    if TXGroup(TXGameObject(FOwner).FGroup) <> nil then
+      TXGroup(TXGameObject(FOwner).FGroup).GameObjectMovementModeChanged(TXGameObject(FOwner), Mode);
+    FMode := Mode;
+    if TXGameObject(FOwner).FGroup <> nil then
+      gProject.FRecordManager.ActionRecordGameObjectTrackPoint(TXGameObject(FOwner));
+    Elapsed := gProject.Time - TXGameObject(FOwner).FLastStateTime;
+    if FMode = mmNone then
+    begin
+      if FWantWallCell <> nil then
+        if VectorDistance2D(TXCastleWallCell(FWantWallCell).Position, FOwner.FPosition.AsAffineVector) < 0.2 then
+        begin
+          FActiveWallCell := FWantWallCell;
+          TXCastleWallCell(FActiveWallCell).SetGameObject(TXGameObject(FOwner));
+        end;
+      TXGameObject(FOwner).FAnimationController.SetOnEndFrameReached(nil);
+      if (FPreset <> nil) and (FPresetTransition = tpasProgress) and (FPreviousPresetPhase = FPresetPhase) and
+        (FPresetPhase in [tpaStrafeLeft..tpaMove]) then IdleStop := FPreset.GetAnimIndexIdleStop(FOwner)
+      else IdleStop := -1;
+      FPresetPosition := 0;
+      FCurrentMove := nil;
+      FPreviousMove := nil;
+      FPreviousPresetPhase := tpaSolve;
+      FPresetPhase := tpaSolve;
+      FPresetTransition := tpasStart;
+      FUsingFlagmanSpeed := False;
+      SetCurrentPreset(FPreset);
+      if FFormationIndex >= 0 then FStopAnimation := FTrackPointFollowAnimStand;
+      if (FStopAnimation <> '') and (FFacingMode = trmNone) then SetCurrentAnimation(FStopAnimation);
+      if IdleStop >= 0 then TXGameObject(FOwner).FAnimationController.SetFBFrameAnimation(IdleStop);
+    end
+    else
+    begin
+      if FActiveWallCell <> nil then
+      begin
+        TXCastleWallCell(FActiveWallCell).SetGameObject(nil);
+        FActiveWallCell := nil;
+      end;
+      GetCurrentTargetPoint;
+      FPresetPosition := 0;
+      FCurrentMove := nil;
+      FPreviousMove := nil;
+      FPreviousPresetPhase := tpaSolve;
+      FPresetPhase := tpaSolve;
+      FPresetTransition := tpasStart;
+      FUsingFlagmanSpeed := False;
+      FMovementTimeLeft := -Elapsed;
+      SetObservationRotatingMode(trmNone);
+      if FFormationIndex >= 0 then FMoveAnimation := FTrackPointFollowAnimMove;
+      if FMoveAnimation <> '' then SetCurrentAnimation(FMoveAnimation);
+      SetCurrentPreset(FPreset);
+      PresetResolve;
+    end;
+  end;
+end;
+{ @end $7D1AA0 }
+
+{ @routine $7D1CF8 TXTrackPoint_GetMovementMode }
+function TXTrackPoint.GetMovementMode: TXMovementMode;
+begin
+  if FUseOverride or (FFormationIndex >= 0) or (FCurrentIndex < FPoints.Count) then
+    Result := FMode
+  else Result := mmNone;
+end;
+{ @end $7D1CF8 }
+
+{ @routine $7D1D34 TXTrackPoint_SetCurrentPointIndex }
+procedure TXTrackPoint.SetCurrentPointIndex(Currentpointindex: Integer);
+begin
+  if CurrentPointIndex <> Integer(FCurrentIndex) then
+  begin
+    if CurrentPointIndex > GetPointCount - 1 then FCurrentIndex := GetPointCount - 1
+    else if CurrentPointIndex < 0 then FCurrentIndex := 0
+    else FCurrentIndex := CurrentPointIndex;
+    if FStartScript <> '' then TXGameObject(FOwner).ExecuteState(FStartScript);
+    if (FPointScript <> '') and (FCurrentIndex = 0) then TXGameObject(FOwner).ExecuteState(FPointScript);
+    if FUseSpeedScale then FSpeedScale := 1;
+    GetCurrentTargetPoint;
+  end;
+end;
+{ @end $7D1D34 }
+
+{ @routine $7D1DAC TXTrackPoint_SetCurrentPointIndexAfter }
+procedure TXTrackPoint.SetCurrentPointIndexAfter(Index: Integer);
+var Previous: Cardinal;
+begin
+  Previous := FCurrentIndex;
+  if Index > GetPointCount - 1 then FCurrentIndex := GetPointCount - 1
+  else if Index < 0 then FCurrentIndex := 0
+  else FCurrentIndex := Index;
+  FCurrentIndex := NextPointIndex;
+  if Previous <> FCurrentIndex then
+  begin
+    if FStartScript <> '' then TXGameObject(FOwner).ExecuteState(FStartScript);
+    if (FPointScript <> '') and (FCurrentIndex = 0) then TXGameObject(FOwner).ExecuteState(FPointScript);
+    GetCurrentTargetPoint;
+  end;
+end;
+{ @end $7D1DAC }
+
+{ @routine $7D1E20 TXTrackPoint_GetPointCount }
+function TXTrackPoint.GetPointCount: Integer;
+begin
+  Result := FPoints.Count;
+end;
+{ @end $7D1E20 }
+
+{ @routine $7D1E28 TXTrackPoint_GetStartPointIndex }
+function TXTrackPoint.GetStartPointIndex: Integer;
+begin
+  Result := 0;
+end;
+{ @end $7D1E28 }
+
+{ @routine $7D1E2C TXTrackPoint_GetEndPointIndex }
+function TXTrackPoint.GetEndPointIndex: Integer;
+begin
+  Result := FPoints.Count - 1;
+end;
+{ @end $7D1E2C }
+
+procedure TXTrackPoint.SwitchToFrameAnimation(const AnimationName: AnsiString; RandomFrame: Boolean);
+var
+  Deferred: Boolean;
+begin
+  if FPreset = nil then TXGameObject(FOwner).SwitchToFrameAnimation(AnimationName, RandomFrame, True)
+  else with TXGameObject(FOwner) do
+  begin
+    Deferred := FActor.FDeferredFrameBlend;
+    FActor.FDeferredFrameBlend := False;
+    FActor.DoBlendAnimationLessEnd;
+    SwitchToFrameAnimation(AnimationName, RandomFrame, False);
+    FActor.FDeferredFrameBlend := Deferred;
+  end;
+end;
+
+{ @routine $7D1E34 TXTrackPoint_SwitchToFrameAnimationByIndex }
+procedure TXTrackPoint.SwitchToFrameAnimation(Index: Integer; RandomFrame: Boolean); // @identity SwitchToFrameAnimationByIndex
+var Deferred: Boolean;
+begin
+  if FPreset = nil then TXGameObject(FOwner).SwitchToFrameAnimation(Index, RandomFrame, True)
+  else with TXGameObject(FOwner) do
+  begin
+    Deferred := FActor.FDeferredFrameBlend;
+    FActor.FDeferredFrameBlend := False;
+    FActor.DoBlendAnimationLessEnd;
+    SwitchToFrameAnimation(Index, RandomFrame, False);
+    FActor.FDeferredFrameBlend := Deferred;
+  end;
+end;
+{ @end $7D1E34 }
+
+{ @routine $7D1E94 TXTrackPoint_SwitchToFrameAnimationController }
+procedure TXTrackPoint.SwitchToFrameAnimationController(const AnimationName: AnsiString; RandomFrame: Boolean);
+var Deferred: Boolean;
+begin
+  if FPreset = nil then TXGameObject(FOwner).FAnimationController.SwitchToFrameAnimation(AnimationName, RandomFrame, True)
+  else with TXGameObject(FOwner) do
+  begin
+    Deferred := FActor.FDeferredFrameBlend;
+    FActor.FDeferredFrameBlend := False;
+    FActor.DoBlendAnimationLessEnd;
+    FAnimationController.SwitchToFrameAnimation(AnimationName, RandomFrame, False);
+    FActor.FDeferredFrameBlend := Deferred;
+  end;
+end;
+{ @end $7D1E94 }
+
+{ @routine $7D1F00 TXTrackPoint_SwitchToFrameAnimationControllerByIndex }
+procedure TXTrackPoint.SwitchToFrameAnimationController(Index: Integer; RandomFrame: Boolean); // @identity SwitchToFrameAnimationControllerByIndex
+var Deferred: Boolean;
+begin
+  if FPreset = nil then TXGameObject(FOwner).FAnimationController.SwitchToFrameAnimation(Index, RandomFrame, True)
+  else with TXGameObject(FOwner) do
+  begin
+    Deferred := FActor.FDeferredFrameBlend;
+    FActor.FDeferredFrameBlend := False;
+    FActor.DoBlendAnimationLessEnd;
+    FAnimationController.SwitchToFrameAnimation(Index, RandomFrame, False);
+    FActor.FDeferredFrameBlend := Deferred;
+  end;
+end;
+{ @end $7D1F00 }
+
+function TXTrackPoint.GetCurrentAnimation: AnsiString;
+begin
+  if (tpsUseTreeCycles in FTurnMode) and (TXGameObject(FOwner).FAnimationController.Current <> nil) then
+    Result := TXGameObject(FOwner).FAnimationController.Current.Name
+  else Result := TXGameObject(FOwner).FActor.GetFrameAnimationName;
+end;
+
+{ @routine $7D1F6C TXTrackPoint_SetCurrentAnimation }
+procedure TXTrackPoint.SetCurrentAnimation(const AnimationName: AnsiString);
+var
+  Deferred: Boolean;
+  Frame, FirstFrame, LastFrame: Integer;
+begin
+  if tpsUseTreeCycles in FTurnMode then
+  begin
+    if FPreset = nil then TXGameObject(FOwner).FAnimationController.SwitchToTreeAnimationCycles(AnimationName, acsaDefault, acsaDefault, acsaDefault, acsaDefault)
+    else
+      with TXGameObject(FOwner) do
+      begin
+        Deferred := FActor.FDeferredFrameBlend;
+        FActor.FDeferredFrameBlend := False;
+        FActor.DoBlendAnimationLessEnd;
+        FActor.GetFrameBlendFields(Frame, FirstFrame, LastFrame);
+        FAnimationController.SwitchToTreeAnimationCycles(AnimationName, acsaDefault, acsaDefault, acsaDefault, acsaDefault);
+        FActor.SetFrameBlendFields(Frame, FirstFrame, LastFrame);
+        FActor.FDeferredFrameBlend := Deferred;
+      end;
+  end
+  else if FPreset = nil then TXGameObject(FOwner).SwitchToFrameAnimation(AnimationName, False, True)
+  else
+    with TXGameObject(FOwner) do
+    begin
+      Deferred := FActor.FDeferredFrameBlend;
+      FActor.FDeferredFrameBlend := False;
+      FActor.DoBlendAnimationLessEnd;
+      SwitchToFrameAnimation(AnimationName, False, False);
+      FActor.FDeferredFrameBlend := Deferred;
+    end;
+end;
+{ @end $7D1F6C }
+
+{ @routine $7D2070 TXTrackPoint_SetOnStateEndPointReached }
+procedure TXTrackPoint.SetOnStateEndPointReached(const Name: AnsiString);
+begin
+  FStopStateIndex := -1;
+  FStopState := Name;
+end;
+{ @end $7D2070 }
+
+{ @routine $7D208C TXTrackPoint_SetOnStateCollectingPointReached }
+procedure TXTrackPoint.SetOnStateCollectingPointReached(const Name: AnsiString);
+begin
+  FMoveStateIndex := -1;
+  FMoveState := Name;
+end;
+{ @end $7D208C }
+
+{ @routine $7D20A8 TXTrackPoint_GetIndexStateEndPointReached }
+function TXTrackPoint.GetIndexStateEndPointReached: Integer;
+begin
+  if FStopStateIndex < 0 then
+    FStopStateIndex := TXGameObject(FOwner).FObjectData.FStateMachine.FStateMachine.IndexOfState(FStopState);
+  Result := FStopStateIndex;
+end;
+{ @end $7D20A8 }
+
+{ @routine $7D20D0 TXTrackPoint_GetIndexStateCollectingPointReached }
+function TXTrackPoint.GetIndexStateCollectingPointReached: Integer;
+begin
+  if FMoveStateIndex < 0 then
+    FMoveStateIndex := TXGameObject(FOwner).FObjectData.FStateMachine.FStateMachine.IndexOfState(FMoveState);
+  Result := FMoveStateIndex;
+end;
+{ @end $7D20D0 }
+
+{ @routine $7D20F8 TXTrackPoint_SetNewPreset }
+procedure TXTrackPoint.SetNewPreset(Value: TXTrackPointPreset);
+begin
+  if (Value <> FPreset) and (FFormationIndex < 0) then
+    if (Value <> nil) and ((FPreset = nil) or (GetMovementMode = mmNone) or (FPresetPhase = tpaSolve)) then SetCurrentPreset(Value)
+    else FPendingPreset := Value;
+end;
+{ @end $7D20F8 }
+
+{ @routine $7D2144 TXTrackPoint_SetCurrentPreset }
+procedure TXTrackPoint.SetCurrentPreset(Value: TXTrackPointPreset);
+begin
+  FPendingPreset := nil;
+  if FFormationIndex >= 0 then Exit;
+  if (FPreset <> Value) and (Value <> nil) and (FPreset <> nil) then
+    if (FCurrentMove <> nil) and (FCurrentMove.Index < Value.GetCount) then
+      FCurrentMove := Value.GetItemByIndex(FCurrentMove.Index)
+    else FCurrentMove := Value.GetItemByIndex(0);
+  FPreset := Value;
+  if FPreset <> nil then
+  begin
+    if FSpeed < FPreset.MinSpeed then FSpeed := FPreset.MinSpeed
+    else if FSpeed > FPreset.MaxSpeed then FSpeed := FPreset.MaxSpeed;
+    if FCurrentMove = nil then SetNeedMoveStep(FMoveSpeed);
+  end;
+  if (FPreset <> nil) and (FMode <> mmNone) then TXGameObject(FOwner).FAnimationController.SetOnEndFrameReached(OnPresetEndFrameReached)
+  else TXGameObject(FOwner).FAnimationController.SetOnEndFrameReached(nil);
+end;
+{ @end $7D2144 }
+
+{ @routine $7D223C TXTrackPoint_GetCurrentTargetPoint }
+procedure TXTrackPoint.GetCurrentTargetPoint;
+var Leader: TXGameObject;
+begin
+  if FUseOverride then FTargetPosition := FOverridePosition
+  else if (FFormationIndex >= 0) and (TXGameObject(FOwner).FGroup <> nil) then
+  begin
+    Leader := TXGroup(TXGameObject(FOwner).FGroup).Flagman;
+    if (Leader <> nil) and (Leader <> FOwner) then
+      FTargetPosition := Leader.FMoveData.GetFollowPoint(FFormationIndex)
+    else FTargetPosition := FOwner.FPosition.AsAffineVector;
+  end
+  else if (Integer(FCurrentIndex) >= 0) and (Integer(FCurrentIndex) < GetPointCount) then
+    FTargetPosition := TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position;
+end;
+{ @end $7D223C }
+
+{ @routine $7D2310 TXTrackPoint_SetCurrentTargetPoint }
+procedure TXTrackPoint.SetCurrentTargetPoint(Value: TAffineVector);
+begin
+  FTargetPosition := Value;
+  if FUseOverride then FOverridePosition := Value
+  else if FCurrentIndex < GetPointCount then
+    TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position := Value
+  else if GetPointCount > 0 then
+    TXTrackPointPointInfo(FPoints[GetPointCount - 1]).Position := Value;
+end;
+{ @end $7D2310 }
+
+{ @routine $7D23CC TXTrackPoint_SetExtPointEnabled }
+procedure TXTrackPoint.SetExtPointEnabled(Value: Boolean);
+begin
+  FUseOverride := Value;
+  GetCurrentTargetPoint;
+end;
+{ @end $7D23CC }
+
+{ @routine $7D23D8 TXTrackPoint_SetExtPoint }
+procedure TXTrackPoint.SetExtPoint(Value: TAffineVector);
+begin
+  FOverridePosition := Value;
+  GetCurrentTargetPoint;
+end;
+{ @end $7D23D8 }
+
+{ @routine $7D2404 TXTrackPoint_GetObservationTargetVector }
+function TXTrackPoint.GetObservationTargetVector: TAffineVector;
+begin
+  if FTargetObject <> nil then Result := FTargetObject.FPosition.AsAffineVector
+  else Result := FFacingOrigin;
+end;
+{ @end $7D2404 }
+
+{ @routine $7D243C TXTrackPoint_ObservationDirectionReached }
+procedure TXTrackPoint.ObservationDirectionReached(Sender: TObject);
+begin
+  if FFacingScript <> '' then TXGameObject(FOwner).ExecuteState(FFacingScript);
+end;
+{ @end $7D243C }
+
+{ @routine $7D2458 TXTrackPoint_IsObservationRotatingEnd }
+function TXTrackPoint.IsObservationRotatingEnd: Boolean;
+var
+  Cosine: Single;
+  Target, Facing: TAffineVector;
+begin
+  Target := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  case FFacingMode of
+    trmToTargetObject: if FTargetObject <> nil then
+       begin
+         VectorSubtract(FTargetObject.FPosition.AsAffineVector, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetCoordinates: begin
+         VectorSubtract(FFacingDirection, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetDirectionVector: begin
+         Target := FFacingOrigin;
+         Target[1] := 0;
+       end;
+  end;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+  Cosine := VectorAngleCosine(Target, Facing);
+  if Cosine < FDirectionCosine then Result := False
+  else Result := True;
+end;
+{ @end $7D2458 }
+
+{ @routine $7D2570 TXTrackPoint_ObservationRotatingEndAngle }
+function TXTrackPoint.ObservationRotatingEndAngle(Mode: TXObservationRotatingMode): Single;
+var
+  Target, Facing: TAffineVector;
+begin
+  Target := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  case Mode of
+    trmToTargetObject: if FTargetObject <> nil then
+       begin
+         VectorSubtract(FTargetObject.FPosition.AsAffineVector, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetCoordinates: begin
+         VectorSubtract(FFacingDirection, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetDirectionVector: begin
+         Target := FFacingOrigin;
+         Target[1] := 0;
+       end;
+  end;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+  Result := VectorAngleCosine(Target, Facing);
+end;
+{ @end $7D2570 }
+
+{ @routine $7D2678 TXTrackPoint_ObservationRotatingEndLeftSide }
+function TXTrackPoint.ObservationRotatingEndLeftSide(Mode: TXObservationRotatingMode): Boolean;
+var
+  Target, Facing: TAffineVector;
+begin
+  Target := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  case Mode of
+    trmToTargetObject: if FTargetObject <> nil then
+       begin
+         VectorSubtract(FTargetObject.FPosition.AsAffineVector, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetCoordinates: begin
+         VectorSubtract(FFacingDirection, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetDirectionVector: begin
+         Target := FFacingOrigin;
+         Target[1] := 0;
+       end;
+  end;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+  Result := VectorCrossProduct(Target, Facing)[1] < 0;
+end;
+{ @end $7D2678 }
+
+{ @routine $7D2788 TXTrackPoint_SetObservationRotatingMode }
+procedure TXTrackPoint.SetObservationRotatingMode(Mode: TXObservationRotatingMode);
+var Target, Facing: TAffineVector;
+begin
+  if Mode = FFacingMode then Exit;
+  FFacingMode := Mode;
+  FSelectBySpeed := True;
+  TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+  if FTurnAnimationCycles < 1 then FTurnAnimationCycles := 1;
+  if FFacingMode = trmNone then
+  begin
+    FTurnAnimationCycles := 1;
+    if (FStopAnimation <> '') and (FMode = mmNone) then
+    begin
+      if FPresetScript = '' then SwitchToFrameAnimation(TXGameObject(FOwner).FActor.CurrentAnimationIndex, False);
+      SetCurrentAnimation(FStopAnimation);
+    end;
+  end
+  else
+  begin
+    SetMovementMode(mmNone);
+    if FMoveAnimation <> '' then SetCurrentAnimation(FMoveAnimation);
+    Target := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    case FFacingMode of
+      trmToTargetObject: if FTargetObject <> nil then
+         begin
+           VectorSubtract(FTargetObject.FPosition.AsAffineVector, FOwner.FPosition.AsAffineVector, Target);
+           Target[1] := 0;
+         end;
+      trmToTargetCoordinates: begin
+           VectorSubtract(FFacingDirection, FOwner.FPosition.AsAffineVector, Target);
+           Target[1] := 0;
+         end;
+      trmToTargetDirectionVector: begin
+           Target := FFacingOrigin;
+           Target[1] := 0;
+         end;
+    end;
+    Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+    FTurnAlignment := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
+    if FMoveAnimation <> '' then
+    begin
+      FSelectBySpeed := False;
+      TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+    end;
+  end;
+end;
+{ @end $7D2788 }
+
+{ @routine $7D297C TXTrackPoint_ArrowTargetReached }
+procedure TXTrackPoint.ArrowTargetReached(Sender: TObject);
+begin
+  if FTurnScript <> '' then TXGameObject(FOwner).ExecuteState(FTurnScript);
+end;
+{ @end $7D297C }
+
+{ @routine $7D2998 TXTrackPoint_RecalcMoveDistance }
+procedure TXTrackPoint.RecalcMoveDistance;
+var
+  Group: TXGroup;
+  I: Integer;
+  Point: TXTrackPointPointInfo;
+  Distance: Single;
+  CountGroupDistance: Boolean;
+begin
+  CountGroupDistance := True;
+  FRemainingDistance := 0;
+  FGroupDistance := 0;
+  Group := TXGroup(TXGameObject(FOwner).FGroup);
+  if (FCurrentIndex >= FPoints.Count) or (FPoints.Count = 0) then
+  begin
+    if FUseOverride then
+    begin
+      Distance := VectorDistance2D(FOverridePosition, FOwner.FPosition.AsAffineVector);
+      FRemainingDistance := FRemainingDistance + Distance;
+      if CountGroupDistance then FGroupDistance := FGroupDistance + Distance;
+    end;
+  end
+  else
+  begin
+    for I := FCurrentIndex to FPoints.Count - 2 do
+    begin
+      Point := TXTrackPointPointInfo(FPoints[I]);
+      if (Point.GroupStep > 0) and (Group <> nil) then
+      begin
+        if Point.GroupStep >= Group.FAlignIndex then CountGroupDistance := False;
+        if Point.GroupStep >= Group.FCollectingIndex then
+        begin
+          if Point.GroupStep > Group.FCollectingIndex then FRemainingDistance := 0;
+          Break;
+        end;
+      end;
+      Distance := VectorDistance2D(TXTrackPointPointInfo(FPoints[I + 1]).Position, Point.Position);
+      FRemainingDistance := FRemainingDistance + Distance;
+      if CountGroupDistance then FGroupDistance := FGroupDistance + Distance;
+    end;
+    if FUseOverride then
+    begin
+      Distance := VectorDistance2D(FTargetPosition, FOwner.FPosition.AsAffineVector) +
+        VectorDistance2D(FOverridePosition, TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position);
+      FRemainingDistance := FRemainingDistance + Distance;
+      FGroupDistance := FGroupDistance + Distance;
+    end
+    else
+    begin
+      Distance := VectorDistance2D(FTargetPosition, FOwner.FPosition.AsAffineVector);
+      FRemainingDistance := FRemainingDistance + Distance;
+      FGroupDistance := FGroupDistance + Distance;
+    end;
+  end;
+end;
+{ @end $7D2998 }
+
+{ @routine $7D2B88 TXTrackPoint_Create }
+constructor TXTrackPoint.Create(Owner: TOSWBaseSceneObject);
+begin
+  FMoveFlag := False;
+  FOwner := Owner;
+  FPoints := TPersistentObjectList.Create;
+  FPoints.ReleaseStorageOnClear := False;
+  FMoveRate := 100;
+  FSpeed := 1;
+  FTurnRate := 100;
+  FTurnSpeed := 10;
+  FArrivalRadius := 1;
+  FDirectionCosine := 0.988;
+  FCurrentIndex := 0;
+  FMode := mmNone;
+  FTurnMode := [tpsRandomFrame];
+  FMoveAnimation := '';
+  FStopAnimation := '';
+  FStateDistance := 0;
+  FStartScript := '';
+  FStopState := '';
+  FPointScript := '';
+  FEndScript := '';
+  FMoveState := '';
+  FOverrideScript := '';
+  FTargetObject := nil;
+  FFacingMode := trmNone;
+  FFacingOrigin := NullVector;
+  FFacingDirection := NullVector;
+  FFacingScript := '';
+  FUseTurnPosition := False;
+  FTurnOrigin := NullVector;
+  FTurnTarget := NullVector;
+  FTurnDirection := XVector;
+  FArrowAngle := 0;
+  FArrowStartSpeed := 0;
+  FArrowSpeedFactor := 0;
+  FTurnValueD0 := 0;
+  FArrowTime := 0;
+  FArrowTargetEpsilonDistance := 0;
+  FArrowAutoChangeDirection := True;
+  FTurnScript := '';
+  FUseOverride := False;
+  FOverridePosition := NullVector;
+  FPathIndex := 0;
+  FStopStateIndex := -1;
+  FMoveStateIndex := -1;
+  FFormationIndex := -1;
+  FUseSpeedScale := False;
+  FSpeedScale := 1;
+  FSpeedOffset := 0;
+  FSpeedIndex := -1;
+end;
+{ @end $7D2B88 }
+
+{ @routine $7D2DB4 TXTrackPoint_Destroy }
+destructor TXTrackPoint.Destroy;
+begin
+  if FActiveWallCell <> nil then
+  begin
+    TXCastleWallCell(FActiveWallCell).SetGameObject(nil);
+    FActiveWallCell := nil;
+  end;
+  if (FMode <> mmNone) and (TXGameObject(FOwner).FGroup <> nil) then
+  begin
+    TXGroup(TXGameObject(FOwner).FGroup).GameObjectMovementModeChanged(TXGameObject(FOwner), mmNone);
+    FMode := mmNone;
+  end;
+  ClearPoints;
+  FPoints.Destroy;
+  FFormationPoints.Free;
+  inherited Destroy;
+end;
+{ @end $7D2DB4 }
+
+{ @routine $7D2E38 TXTrackPoint_Assign }
+procedure TXTrackPoint.Assign(Source: TXTrackPoint);
+begin
+  if Source = nil then Exit;
+  FMoveFlag := Source.FMoveFlag;
+  FPoints.Assign(Source.FPoints);
+  FMoveRate := Source.FMoveRate;
+  FSpeed := Source.FSpeed;
+  FTurnRate := Source.FTurnRate;
+  FTurnSpeed := Source.FTurnSpeed;
+  FArrivalRadius := Source.FArrivalRadius;
+  FDirectionCosine := Source.FDirectionCosine;
+  FCurrentIndex := Source.FCurrentIndex;
+  FMode := Source.FMode;
+  FTurnMode := Source.FTurnMode;
+  FMoveAnimation := Source.FMoveAnimation;
+  FStopAnimation := Source.FStopAnimation;
+  FStateDistance := Source.FStateDistance;
+  FStartScript := Source.FStartScript;
+  FStopState := Source.FStopState;
+  FPointScript := Source.FPointScript;
+  FEndScript := Source.FEndScript;
+  FMoveState := Source.FMoveState;
+  FOverrideScript := Source.FOverrideScript;
+  FTargetObject := Source.FTargetObject;
+  FFacingMode := Source.FFacingMode;
+  FFacingOrigin := Source.FFacingOrigin;
+  FFacingDirection := Source.FFacingDirection;
+  FFacingScript := Source.FFacingScript;
+  FUseOverride := Source.FUseOverride;
+  FOverridePosition := Source.FOverridePosition;
+  FPathIndex := Source.FPathIndex;
+  FUseTurnPosition := Source.FUseTurnPosition;
+  FTurnOrigin := Source.FTurnOrigin;
+  FTurnTarget := Source.FTurnTarget;
+  FTurnDirection := Source.FTurnDirection;
+  FArrowAngle := Source.FArrowAngle;
+  FArrowStartSpeed := Source.FArrowStartSpeed;
+  FArrowSpeedFactor := Source.FArrowSpeedFactor;
+  FTurnValueD0 := Source.FTurnValueD0;
+  FArrowTime := Source.FArrowTime;
+  FArrowTargetEpsilonDistance := Source.FArrowTargetEpsilonDistance;
+  FTurnScript := Source.FTurnScript;
+  FStopStateIndex := Source.FStopStateIndex;
+  FMoveStateIndex := Source.FMoveStateIndex;
+  FFormationIndex := Source.FFormationIndex;
+end;
+{ @end $7D2E38 }
+
+{ @routine $7D3060 TXTrackPoint_NextPointIndex }
+function TXTrackPoint.NextPointIndex: Integer;
+begin
+  case GetMovementMode of
+    mmDoTrackListLoop, mmDoTrackListBounceForward:
+      begin
+        Result := FCurrentIndex + 1;
+        if Result > GetEndPointIndex then
+        begin
+          Result := GetStartPointIndex + (Result - GetEndPointIndex - 1);
+          if Result > GetEndPointIndex then Result := GetEndPointIndex;
+        end;
+      end;
+    mmNone, mmDoTrackOnce:
+      begin
+        Result := FCurrentIndex + 1;
+        if Result > GetEndPointIndex then Result := GetEndPointIndex;
+      end;
+    mmDoTrackListBounceBackward:
+      begin
+        Result := FCurrentIndex - 1;
+        if Result < GetStartPointIndex then
+        begin
+          Result := GetEndPointIndex - (GetStartPointIndex - Result - 1);
+          if Result < GetStartPointIndex then Result := GetStartPointIndex;
+        end;
+      end;
+  else
+    Result := FCurrentIndex;
+  end;
+end;
+{ @end $7D3060 }
+
+function TXTrackPoint.PrevPointIndex: Integer;
+begin
+  case GetMovementMode of
+    mmDoTrackListLoop, mmDoTrackListBounceForward:
+      begin
+        Result := FCurrentIndex - 1;
+        if Result < GetStartPointIndex then
+        begin
+          Result := GetEndPointIndex - (GetStartPointIndex - Result - 1);
+          if Result < GetStartPointIndex then Result := GetStartPointIndex;
+        end;
+      end;
+    mmNone, mmDoTrackOnce:
+      begin
+        Result := FCurrentIndex - 1;
+        if Result < GetStartPointIndex then Result := GetStartPointIndex;
+      end;
+    mmDoTrackListBounceBackward:
+      begin
+        Result := FCurrentIndex + 1;
+        if Result > GetEndPointIndex then
+        begin
+          Result := GetStartPointIndex + (Result - GetEndPointIndex - 1);
+          if Result > GetEndPointIndex then Result := GetEndPointIndex;
+        end;
+      end;
+  else
+    Result := FCurrentIndex;
+  end;
+end;
+
+{ @routine $7D3118 TXTrackPoint_GetCollectingIndex }
+function TXTrackPoint.GetCollectingIndex(Step: Integer): Integer;
+var
+  I: Integer;
+begin
+  for I := 0 to FPoints.Count - 1 do
+    if TXTrackPointPointInfo(FPoints[I]).GroupStep > 0 then
+      if OSWGeometry.Round(TXTrackPointPointInfo(FPoints[I]).GroupStep) = Step then
+      begin
+        Result := I;
+        Exit;
+      end;
+  Result := -1;
+end;
+{ @end $7D3118 }
+
+{ @routine $7D316C TXTrackPoint_Move }
+procedure TXTrackPoint.Move(Delta: Double);
+begin
+  if (FFormationIndex >= 0) and (TXGameObject(FOwner).FGroup <> nil) then DoMoveFollowTheFlagman(Delta)
+  else if (FPreset = nil) or not FPreset.GetIsValid then DoMoveNormal(Delta)
+  else DoMovePreset(Delta);
+end;
+{ @end $7D316C }
+
+{ @routine $7D31D0 TXTrackPoint_Stop }
+procedure TXTrackPoint.Stop;
+begin
+  SetMovementMode(mmNone);
+  if FStopState <> '' then TXGameObject(FOwner).ExecuteStateByIndex(GetIndexStateEndPointReached);
+end;
+{ @end $7D31D0 }
+
+{ @routine $7D31F8 TXTrackPoint_DoMoveNormal }
+procedure TXTrackPoint.DoMoveNormal(Delta: Double);
+var
+  Position, Target: TAffineVector;
+  Distance, BeforeDistance: Single;
+  TimeLeft: Double;
+  Step: Integer;
+  LastPosition: TAffineVector;
+  Moved, ScriptRan: Boolean;
+  Cosine: Single;
+  TargetDirection, Facing, WorldDirection, LeftCenter, RightCenter, TurnOffset: TAffineVector;
+  TurnRadius, LeftDistance, RightDistance: Single;
+begin
+  Moved := False;
+  TimeLeft := Delta + FMovementTimeLeft;
+  FMovementTimeLeft := 0;
+  ScriptRan := False;
+  while (FMode <> mmNone) and (TimeLeft > XMath.Epsilon) and not ScriptRan and
+    ((FCurrentIndex < FPoints.Count) or (FUseOverride = True)) do
+  begin
+    Moved := True;
+    SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+    Position[1] := 0;
+    Target := FTargetPosition;
+    Target[1] := 0;
+    BeforeDistance := VectorDistance2D(Target, Position);
+    TurnRadius := (FSpeed / FMoveRate) / (DegToRad(FTurnSpeed) / FTurnRate);
+    WorldDirection := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    WorldDirection[1] := 0;
+    TurnOffset := VectorRotateAroundY(WorldDirection, Pi / 2);
+    VectorNormalize(TurnOffset);
+    TurnOffset := VectorScale(TurnOffset, TurnRadius);
+    LeftCenter := VectorAdd(FOwner.FPosition.GetAsAffineVector, TurnOffset);
+    LeftCenter[1] := 0;
+    LeftDistance := VectorDistance2D(FTargetPosition, LeftCenter) - FArrivalRadius;
+    RightCenter := VectorSubtract(FOwner.FPosition.GetAsAffineVector, TurnOffset);
+    RightCenter[1] := 0;
+    RightDistance := VectorDistance2D(FTargetPosition, RightCenter) - FArrivalRadius;
+    VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector, TargetDirection);
+    TargetDirection[1] := 0;
+    Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    Facing[1] := 0;
+    NormalizeVector(Facing);
+    if VectorEqualsEpsilon(TargetDirection, NullVector) then TargetDirection := Facing;
+    Cosine := ClampValue(VectorAngleCosine(TargetDirection, Facing), -1, 1);
+    if (LeftDistance < TurnRadius) or (RightDistance < TurnRadius) then
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        VirtualTurn(RadToDeg(ArcCos(Cosine)))
+      else
+        VirtualTurn(-RadToDeg(ArcCos(Cosine)));
+    end
+    else if Cosine < FDirectionCosine then
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        DoLerpTurn(1, TimeLeft)
+      else
+        DoLerpTurn(-1, TimeLeft);
+    end
+    else
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        VirtualTurn(RadToDeg(ArcCos(Cosine)))
+      else
+        VirtualTurn(-RadToDeg(ArcCos(Cosine)));
+    end;
+
+    DoLerpMove(TimeLeft);
+    SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+    Position[1] := 0;
+    Target := FTargetPosition;
+    Target[1] := 0;
+    Distance := VectorDistance2D(Target, Position);
+    if FPoints.Count > 0 then LastPosition := TXTrackPointPointInfo(FPoints[GetEndPointIndex]).Position
+    else LastPosition := FTargetPosition;
+    LastPosition[1] := 0;
+    if (BeforeDistance > FStateDistance) and (Distance <= FStateDistance) then
+      if not FUseOverride and (FEndScript <> '') then
+        if ((FStateDistance > VectorDistance2D(LastPosition, Position)) and (GetEndPointIndex = Integer(FCurrentIndex))) or
+          ((VectorDistance2D(Target, Position) < FStateDistance) and (TXTrackPointPointInfo(FPoints[FCurrentIndex]).GroupStep > 0)) then
+          TXGameObject(FOwner).ExecuteState(FEndScript);
+    Distance := VectorDistance2D(FTargetPosition, Position);
+    if Distance <= FArrivalRadius then
+    begin
+      if FUseOverride then
+      begin
+        SetExtPointEnabled(False);
+        if FOverrideScript <> '' then
+        begin
+          TXGameObject(FOwner).ExecuteState(FOverrideScript);
+          ScriptRan := True;
+        end;
+      end
+      else
+      begin
+        if (BeforeDistance > FArrivalRadius) or (FMode <> mmDoTrackPosition) then
+        begin
+          if (TXTrackPointPointInfo(FPoints[FCurrentIndex]).GroupStep <> 0) and (FMoveState <> '') then
+          begin
+            TXGameObject(FOwner).ExecuteStateByIndex(GetIndexStateCollectingPointReached);
+            ScriptRan := True;
+          end;
+          case FMode of
+            mmDoTrackOnce: if GetEndPointIndex = Integer(FCurrentIndex) then Stop;
+            mmDoTrackListBounceForward: if GetEndPointIndex = Integer(FCurrentIndex) then SetMovementMode(mmDoTrackListBounceBackward);
+            mmDoTrackListBounceBackward: if GetStartPointIndex = Integer(FCurrentIndex) then SetMovementMode(mmDoTrackListBounceForward);
+          end;
+          Step := OSWGeometry.Round(TXTrackPointPointInfo(FPoints[FCurrentIndex]).GroupStep);
+          SetCurrentPointIndex(NextPointIndex);
+          if TXGroup(TXGameObject(FOwner).FGroup) <> nil then
+          begin
+            if Step <> 0 then
+              TXGroup(TXGameObject(FOwner).FGroup).GameObjectCollectingReached(TXGameObject(FOwner), Step);
+            gProject.FRecordManager.ActionRecordGameObjectTrackPoint(TXGameObject(FOwner));
+          end;
+        end
+        else
+        begin
+          TimeLeft := 0;
+          Break;
+        end;
+      end;
+    end;
+    if FUseSpeedScale then CheckSkipPoints(FSpeedIndex);
+  end;
+  if Moved or (ocCollision in FOwner.FChanges) then
+    with TXGameObject(FOwner) do
+    begin
+      if FCollisionParticipation then FCollisionInertia.CollisionChanged;
+      CoordinateChanged(FPosition);
+    end;
+  FMovementTimeLeft := TimeLeft;
+end;
+{ @end $7D31F8 }
+
+{ @routine $7D383C TXTrackPoint_DoMovePreset }
+procedure TXTrackPoint.DoMovePreset(Delta: Double);
+var
+  OwnerObject: TXGameObject;
+  Position, Target: TAffineVector;
+  Distance, ArrivalRadius: Single;
+  TimeLeft: Double;
+  Group: TXGroup;
+  Moved: Boolean;
+begin
+  if FSelectBySpeed then TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+  Moved := False;
+  TimeLeft := Delta + FMovementTimeLeft;
+  FMovementTimeLeft := 0;
+  Group := TXGroup(TXGameObject(FOwner).FGroup);
+  if FMode <> mmNone then
+  begin
+    if (FPreviousPresetPhase = tpaMove) and (FPresetPhase = tpaMove) and (FMoveSpeed <> FSpeed) then
+    begin
+      Distance := TXGameObject(FOwner).GetEndFrame - TXGameObject(FOwner).GetCurrentFrame;
+      Distance := Distance * (TXGameObject(FOwner).GetLODActor.FInterval / 1000);
+      if Distance < TimeLeft then
+      begin
+        FMovementTimeLeft := Distance - TimeLeft;
+        TimeLeft := Distance;
+      end;
+    end;
+
+    while (FMode <> mmNone) and (TimeLeft > XMath.Epsilon) and
+      ((FCurrentIndex < FPoints.Count) or (FUseOverride = True)) do
+    begin
+      Moved := True;
+      SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+      Position[1] := 0;
+      Target := FTargetPosition;
+      Target[1] := 0;
+      if (FPresetTransition = tpasProgress) and (FPreviousPresetPhase = FPresetPhase) then
+      begin
+        case FPresetPhase of
+          tpaStrafeLeft..tpaStrafeBackward: DoMovementPreset_Strafe(TimeLeft);
+          tpaMove: DoMovementPreset_Move(TimeLeft);
+          tpaTurnLeft..tpaTurnRight: DoMovementPreset_Turn(TimeLeft);
+        else
+          TimeLeft := 0;
+        end;
+      end
+      else
+        TimeLeft := 0;
+
+      RecalcMoveDistance;
+      SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+      Position[1] := 0;
+      Target := FTargetPosition;
+      Target[1] := 0;
+      Distance := VectorDistance2D(Target, Position);
+
+      if TXGameObject(FOwner).FCollisionParticipation and (ocCollision in FOwner.FChanges) then
+        ArrivalRadius := TXGameObject(FOwner).FCollisionInertia.FCIIntersectRadius + XMath.Epsilon
+      else if (Group = nil) or (FPoints.Count <= Integer(FCurrentIndex)) or
+        (TXTrackPointPointInfo(FPoints.Get(FCurrentIndex)).GroupStep = Group.FCollectingIndex) or
+        (Cardinal(GetEndPointIndex) = FCurrentIndex) then
+        ArrivalRadius := XMath.Epsilon
+      else
+        ArrivalRadius := FArrivalRadius;
+
+      if (Distance < ArrivalRadius) and
+        (FUseOverride or (Group = nil) or ((FCurrentIndex < FPoints.Count) and
+          (TXTrackPointPointInfo(FPoints.Get(FCurrentIndex)).GroupStep <> Group.FCollectingIndex) and
+          (Cardinal(GetEndPointIndex) <> FCurrentIndex))) then
+      begin
+        if FUseOverride or (Group = nil) then
+          DoMovePresetSwitchPoint
+        else if (FCurrentIndex < FPoints.Count) and
+          (TXTrackPointPointInfo(FPoints.Get(FCurrentIndex)).GroupStep <> Group.FCollectingIndex) then
+          DoMovePresetSwitchPoint;
+      end;
+    end;
+
+    if Moved then
+    begin
+      FMovementTimeLeft := TimeLeft;
+      if FPreset <> nil then
+      begin
+        if (Group <> nil) and (Group.Flagman = FOwner) then
+        begin
+          if (FPreset.SlowSpeedDist > XMath.Epsilon) and
+            (FRemainingDistance <= FPreset.SlowSpeedDist) then
+            SetTargetMoveStep(FPreset.GetItemByIndex(0).MinSpeed)
+          else
+            SetTargetMoveStep(FRequestedSpeed);
+        end
+        else if (Group <> nil) and (Group.Flagman <> nil) then
+        begin
+          if FAlignmentToFlagman or Group.FAlignmentToFlagman then
+          begin
+            if Group.Flagman.FMoveData.GetMovementMode = mmNone then
+            begin
+              if FGroupDistance > FPreset.SlowSpeedDist then
+              begin
+                FUsingFlagmanSpeed := True;
+                SetTargetMoveStep(FPreset.MaxSpeed);
+              end
+              else
+              begin
+                FUsingFlagmanSpeed := False;
+                SetTargetMoveStep(FRequestedSpeed);
+              end;
+            end
+            else if FGroupDistance > Group.MinY then
+            begin
+              if (Group.Flagman.FMoveData.FGroupDistance > Group.MinY) and
+                (Group.Flagman.FMoveData.FMoveSpeed > XMath.Epsilon) then
+              begin
+                FUsingFlagmanSpeed := True;
+                SetTargetMoveStep(FGroupDistance * Group.Flagman.FMoveData.FMoveSpeed /
+                  Group.Flagman.FMoveData.FGroupDistance);
+              end;
+            end;
+          end
+          else if FUsingFlagmanSpeed then
+          begin
+            SetTargetMoveStep(FRequestedSpeed);
+            FUsingFlagmanSpeed := False;
+          end;
+        end;
+      end;
+    end;
+  end;
+
+  if Moved or (ocCollision in FOwner.FChanges) then
+  begin
+    OwnerObject := TXGameObject(FOwner);
+    if OwnerObject.FCollisionParticipation then OwnerObject.FCollisionInertia.CollisionChanged;
+    TOSWBaseSceneObject(OwnerObject).CoordinateChanged(OwnerObject.FPosition);
+  end;
+  if Group <> nil then
+  begin
+    if (Group.FUnitMinAlign = nil) or (Group.FUnitMinAlign.FMoveData.FGroupDistance > FGroupDistance) then
+      Group.FUnitMinAlign := TXGameObject(FOwner);
+    if (Group.FUnitMaxAlign = nil) or (Group.FUnitMaxAlign.FMoveData.FGroupDistance < FGroupDistance) then
+      Group.FUnitMaxAlign := TXGameObject(FOwner);
+  end;
+end;
+{ @end $7D383C }
+
+{ @routine $7D3D98 TXTrackPoint_DoMovePresetSwitchPoint }
+procedure TXTrackPoint.DoMovePresetSwitchPoint;
+var
+  Step: Integer;
+  Group: TXGroup;
+begin
+  if FUseOverride then
+  begin
+    SetExtPointEnabled(False);
+    if FOverrideScript <> '' then TXGameObject(FOwner).ExecuteState(FOverrideScript);
+  end
+  else
+  begin
+    case FMode of
+      mmDoTrackOnce: if (Integer(FCurrentIndex) = GetEndPointIndex) or (FCurrentIndex >= FPoints.Count) then Stop;
+      mmDoTrackListBounceForward: if GetEndPointIndex = Integer(FCurrentIndex) then SetMovementMode(mmDoTrackListBounceBackward);
+      mmDoTrackListBounceBackward: if GetStartPointIndex = Integer(FCurrentIndex) then SetMovementMode(mmDoTrackListBounceForward);
+    end;
+    if FCurrentIndex >= FPoints.Count then Exit;
+    Step := TXTrackPointPointInfo(FPoints[FCurrentIndex]).GroupStep;
+    SetCurrentPointIndex(NextPointIndex);
+    if (Step > 0) and (TXGameObject(FOwner).FGroup <> nil) then
+    begin
+      Group := TXGroup(TXGameObject(FOwner).FGroup);
+      if Step = Group.FAlignIndex then Group.GameObjectAlignReached(TXGameObject(FOwner), Step);
+      SetTargetMoveStep(FRequestedSpeed);
+      RecalcMoveDistance;
+      if Step = Group.FCollectingIndex then
+      begin
+        if FMoveState <> '' then TXGameObject(FOwner).ExecuteStateByIndex(GetIndexStateCollectingPointReached);
+        Group.GameObjectCollectingReached(TXGameObject(FOwner), Step);
+      end;
+      gProject.FRecordManager.ActionRecordGameObjectTrackPoint(TXGameObject(FOwner));
+    end;
+  end;
+end;
+{ @end $7D3D98 }
+
+{ @routine $7D3F00 TXTrackPoint_DoMovePresetSolve }
+procedure TXTrackPoint.DoMovePresetSolve;
+var
+  Cosine: Single;
+  Target, ForwardDirection: TAffineVector;
+begin
+  RecalcMoveDistance;
+  if FRemainingDistance <= FArrivalRadius then
+  begin
+    DoMovePresetSwitchPoint;
+    if GetMovementMode = mmNone then Exit;
+    RecalcMoveDistance;
+  end;
+  if (FPreviousPresetPhase = tpaSolve) and (FPreset.StrafeMoveStep > XMath.Epsilon) and
+    (Cardinal(GetEndPointIndex) = FCurrentIndex) and (FRemainingDistance < FPreset.MaxStrafeDist) then
+    case TXGameObject(FOwner).GetRelativeQuarterExt(FTargetPosition[0], FTargetPosition[1], FTargetPosition[2], 90) of
+      rqLeft: FPreviousPresetPhase := tpaStrafeLeft;
+      rqFront: FPreviousPresetPhase := tpaStrafeForward;
+      rqRight: FPreviousPresetPhase := tpaStrafeRight;
+    else
+      FPreviousPresetPhase := tpaStrafeBackward;
+    end;
+  if (FPreviousPresetPhase = tpaSolve) and (FPreset.MaxTurnAngle > XMath.Epsilon) then
+  begin
+    VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector, Target);
+    Target[1] := 0;
+    ForwardDirection := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    ForwardDirection[1] := 0;
+    NormalizeVector(ForwardDirection);
+    if VectorEqualsEpsilon(Target, NullVector) then Target := ForwardDirection;
+    Cosine := ClampValue(VectorAngleCosine(Target, ForwardDirection), -1, 1);
+    if FPreset.MaxTurnAngle * cPIdiv180 < ArcCos(Cosine) then
+    begin
+      FTurnAlignment := Cosine;
+      if VectorCrossProduct(Target, ForwardDirection)[1] > 0 then FPreviousPresetPhase := tpaTurnLeft
+      else FPreviousPresetPhase := tpaTurnRight;
+    end;
+  end;
+  if FPreviousPresetPhase = tpaSolve then FPreviousPresetPhase := tpaMove;
+end;
+{ @end $7D3F00 }
+
+{ @routine $7D40E8 TXTrackPoint_DoPresetEndFrameReached }
+procedure TXTrackPoint.DoPresetEndFrameReached(var Handled: Boolean);
+var
+  Target, ForwardDirection: TAffineVector;
+  Cosine: Single;
+  AnimationIndex: Integer;
+  NewMove: TXTrackPointMoveInfo;
+begin
+  Handled := False;
+  if FPreset = nil then Exit;
+  if FPresetPhase = tpaMove then
+  begin
+    if FPreviousPresetPhase = tpaMove then
+    begin
+      if FMoveSpeed <> FSpeed then
+      begin
+        if FCurrentMove = nil then SetNeedMoveStep(FSpeed)
+        else if FPresetPosition < FPreset.MinSpeed then
+        begin
+          // Keep the current move below the preset minimum.
+        end
+        else
+        begin
+          if FCurrentMove.MinSpeed > FSpeed then
+          begin
+            NewMove := FCurrentMove.GetPrev;
+            if NewMove = FCurrentMove then FMoveSpeed := FSpeed
+            else FMoveSpeed := FCurrentMove.MinSpeed;
+            FCurrentMove := NewMove;
+          end
+          else if FCurrentMove.MaxSpeed <= FSpeed then
+          begin
+            NewMove := FCurrentMove.GetNext;
+            if NewMove = FCurrentMove then FMoveSpeed := FSpeed
+            else FMoveSpeed := FCurrentMove.MinSpeed;
+            FCurrentMove := NewMove;
+          end
+          else FMoveSpeed := FSpeed;
+        end;
+      end;
+      Handled := True;
+      FPresetTransition := tpasProgress;
+      AnimationIndex := -1;
+      if FRemainingDistance < XMath.Epsilon then
+      begin
+        AnimationIndex := FCurrentMove.GetAnimIndexStop(FOwner);
+        FPresetTransition := tpasStop;
+        FPreviousPresetPhase := tpaSolve;
+      end
+      else if FCurrentMove.MaxTurnAngle > XMath.Epsilon then
+      begin
+        VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector, Target);
+        Target[1] := 0;
+        ForwardDirection := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+        ForwardDirection[1] := 0;
+        NormalizeVector(ForwardDirection);
+        if VectorEqualsEpsilon(Target, NullVector) then Target := ForwardDirection;
+        Cosine := ClampValue(VectorAngleCosine(Target, ForwardDirection), -1, 1);
+        if FCurrentMove.MaxTurnAngle * cPIdiv180 < ArcCos(Cosine) then
+        begin
+          if VectorCrossProduct(Target, ForwardDirection)[1] < 0 then
+            AnimationIndex := FCurrentMove.GetAnimIndexTLeft(FOwner)
+          else AnimationIndex := FCurrentMove.GetAnimIndexTRight(FOwner);
+        end;
+      end;
+      if AnimationIndex < 0 then
+      begin
+        if (FPreviousMove = FCurrentMove) or (FPreviousMove = nil) then
+          AnimationIndex := FCurrentMove.GetAnimIndexCycle(FOwner)
+        else if FPreviousMove.Owner <> FCurrentMove.Owner then
+          AnimationIndex := FCurrentMove.GetAnimIndexCycle(FOwner)
+        else if FPreviousMove.MinSpeed > FCurrentMove.MinSpeed then
+          AnimationIndex := FPreviousMove.GetAnimIndexDec(FOwner)
+        else AnimationIndex := FPreviousMove.GetAnimIndexInc(FOwner);
+      end;
+      FPreviousMove := FCurrentMove;
+      if (AnimationIndex >= 0) and (AnimationIndex <> TXGameObject(FOwner).FActor.CurrentAnimationIndex) then
+        SwitchToFrameAnimationController(AnimationIndex, FAnimationMode);
+      Exit;
+    end;
+    FSelectBySpeed := True;
+    if FPresetTransition = tpasProgress then
+    begin
+      AnimationIndex := FCurrentMove.GetAnimIndexStop(FOwner);
+      if AnimationIndex <> TXGameObject(FOwner).FActor.CurrentAnimationIndex then
+      begin
+        Handled := True;
+        FPresetTransition := tpasStop;
+        FPreviousPresetPhase := tpaSolve;
+        FPreviousMove := FCurrentMove;
+        if AnimationIndex >= 0 then SwitchToFrameAnimationController(AnimationIndex, FAnimationMode);
+        Exit;
+      end;
+    end;
+    FPresetTransition := tpasStart;
+    FPresetPhase := tpaSolve;
+  end
+  else if FPresetPhase in [tpaTurnLeft, tpaTurnRight] then
+  begin
+    if FPreviousPresetPhase in [tpaTurnLeft, tpaTurnRight] then
+    begin
+      Handled := True;
+      FPresetTransition := tpasProgress;
+      FPresetPhase := FPreviousPresetPhase;
+      if FPresetPhase = tpaTurnLeft then AnimationIndex := FPreset.GetAnimIndexIdleTurnLeft(FOwner)
+      else AnimationIndex := FPreset.GetAnimIndexIdleTurnRight(FOwner);
+      FPreviousMove := FCurrentMove;
+      if (AnimationIndex >= 0) and (AnimationIndex <> TXGameObject(FOwner).FActor.CurrentAnimationIndex) then
+        SwitchToFrameAnimationController(AnimationIndex, FAnimationMode);
+      Exit;
+    end;
+    FPresetTransition := tpasStart;
+    FPresetPhase := tpaSolve;
+  end
+  else if FPresetPhase in [tpaStrafeLeft..tpaStrafeBackward] then
+  begin
+    Handled := True;
+    if FPreviousPresetPhase in [tpaStrafeLeft..tpaStrafeBackward] then
+    begin
+      if FMoveSpeed <> FSpeed then SetNeedMoveStep(FSpeed);
+      Handled := True;
+      FPresetPhase := FPreviousPresetPhase;
+      FPresetTransition := tpasProgress;
+      if FRemainingDistance > FArrivalRadius then
+        case FPresetPhase of
+          tpaStrafeLeft: AnimationIndex := FPreset.GetAnimIndexLeft(FOwner);
+          tpaStrafeRight: AnimationIndex := FPreset.GetAnimIndexRight(FOwner);
+          tpaStrafeBackward: AnimationIndex := FPreset.GetAnimIndexBackward(FOwner);
+        else
+          AnimationIndex := FPreset.GetAnimIndexForward(FOwner);
+        end
+      else AnimationIndex := FPreset.GetAnimIndexIdle(FOwner);
+      if (AnimationIndex >= 0) and (AnimationIndex <> TXGameObject(FOwner).FActor.CurrentAnimationIndex) then
+        SwitchToFrameAnimationController(AnimationIndex, FAnimationMode);
+      FPreviousMove := FCurrentMove;
+      Exit;
+    end;
+    FPresetTransition := tpasStart;
+    FPresetPhase := tpaSolve;
+  end;
+  if FPresetPhase = tpaSolve then
+  begin
+    FSelectBySpeed := True;
+    if FPreviousPresetPhase = tpaMove then
+    begin
+      Handled := True;
+      FPresetTransition := tpasStart;
+      FPresetPhase := tpaMove;
+      FUsingFlagmanSpeed := False;
+      if FPreset.ZeroStart then SetNeedMoveStep(FPreset.GetItemByIndex(0).MinSpeed)
+      else SetNeedMoveStep(FSpeed);
+      AnimationIndex := FCurrentMove.GetAnimIndexStart(FOwner);
+      FPreviousMove := FCurrentMove;
+      if (AnimationIndex >= 0) and (AnimationIndex <> TXGameObject(FOwner).FActor.CurrentAnimationIndex) then
+        SwitchToFrameAnimationController(AnimationIndex, FAnimationMode);
+      Exit;
+    end;
+    if FPreviousPresetPhase in [tpaTurnLeft, tpaTurnRight] then
+    begin
+      FPresetTransition := tpasStart;
+      FPresetPhase := FPreviousPresetPhase;
+      DoPresetEndFrameReached(Handled);
+      Exit;
+    end;
+    if FPreviousPresetPhase in [tpaStrafeLeft..tpaStrafeBackward] then
+    begin
+      FPresetTransition := tpasStart;
+      FPresetPhase := FPreviousPresetPhase;
+      DoPresetEndFrameReached(Handled);
+      Exit;
+    end;
+    if FPreviousPresetPhase = tpaSolve then
+    begin
+      DoMovePresetSolve;
+      if FPreviousPresetPhase <> tpaSolve then DoPresetEndFrameReached(Handled);
+    end;
+  end;
+end;
+{ @end $7D40E8 }
+
+{ @routine $7D4714 TXTrackPoint_ForceAnimationFrameUpdate }
+procedure TXTrackPoint.ForceAnimationFrameUpdate;
+var Handled: Boolean;
+begin
+  if FPreset <> nil then OnPresetEndFrameReached(TXGameObject(FOwner).FAnimationController, Handled);
+end;
+{ @end $7D4714 }
+
+{ @routine $7D4730 TXTrackPoint_OnPresetEndFrameReached }
+procedure TXTrackPoint.OnPresetEndFrameReached(Sender: TObject; var Handled: Boolean);
+begin
+  if FPendingPreset <> nil then
+  begin
+    FPendingAnimation := '';
+    if FPresetScript <> '' then TXGameObject(FOwner).ExecuteState(FPresetScript);
+    SetCurrentPreset(FPendingPreset);
+  end;
+  if FPendingAnimation <> '' then
+  begin
+    Handled := True;
+    SwitchToFrameAnimationController(FPendingAnimation, FAnimationMode);
+    FPendingAnimation := '';
+  end
+  else DoPresetEndFrameReached(Handled);
+end;
+{ @end $7D4730 }
+
+{ @routine $7D47A8 TXTrackPoint_Observation }
+procedure TXTrackPoint.Observation(Delta: Double);
+var
+  Target, Facing: TAffineVector;
+  Angle: Single;
+  Turning: Boolean;
+begin
+  if FFacingMode = trmNone then Exit;
+  Target := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  case FFacingMode of
+    trmToTargetObject: if FTargetObject <> nil then
+       begin
+         VectorSubtract(FTargetObject.FPosition.AsAffineVector, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetCoordinates: begin
+         VectorSubtract(FFacingDirection, FOwner.FPosition.AsAffineVector, Target);
+         Target[1] := 0;
+       end;
+    trmToTargetDirectionVector: begin
+         Target := FFacingOrigin;
+         Target[1] := 0;
+       end;
+  end;
+  Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+  if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
+  Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
+  if VectorCrossProduct(Target, Facing)[1] > 0 then Turning := DoLerpTurn(1, Delta, Target)
+  else Turning := DoLerpTurn(-1, Delta, Target);
+  FOwner.CoordinateChanged(FOwner.FDirection);
+  if not Turning or (FTurnSpeed < XMath.Epsilon) then
+  begin
+    SetObservationRotatingMode(trmNone);
+    ObservationDirectionReached(Self);
+  end
+  else if FMoveAnimation <> '' then
+  begin
+    FSelectBySpeed := False;
+    TXGameObject(FOwner).FActor.FIntervalFactor := 1;
+  end;
+end;
+{ @end $7D47A8 }
+
+{ @routine $7D496C TXTrackPoint_Arrow }
+procedure TXTrackPoint.Arrow(Delta: Double);
+begin
+  if FUseTurnPosition then
+  begin
+    FArrowTime := Delta * ActiveManager.GetCurrentIntervalFactor * FArrowSpeedFactor + FArrowTime;
+    if FArrowTime > 0 then
+    begin
+      if VectorDistance2D(FTurnOrigin, FTurnTarget) / (Cos(DegToRad(FArrowAngle)) * FArrowStartSpeed) < FArrowTime then
+      begin
+        FUseTurnPosition := False;
+        FArrowTime := VectorDistance2D(FTurnOrigin, FTurnTarget) / (Cos(DegToRad(FArrowAngle)) * FArrowStartSpeed);
+        FOwner.FPosition.FCoords[0] := FTurnTarget[0];
+        FOwner.FPosition.FCoords[2] := FTurnTarget[2];
+        if tpsArrowNotRaycast in FTurnMode then
+          FOwner.FPosition.FCoords[1] := FTurnTarget[1]
+        else
+          FOwner.FPosition.FCoords[1] := gProject.GetTerrain.RayCastIntersect2(
+            FOwner.FPosition.FCoords[0], -FOwner.FPosition.FCoords[2]);
+        FTurnDirection[1] := FTurnDirection[1] - Random - 0.1;
+        NormalizeVector(FTurnDirection);
+        FOwner.FDirection.SetDirectAffine(FTurnDirection);
+        TXGameObject(FOwner).PositionChanged;
+        FOwner.CoordinateChanged(FOwner.FDirection);
+        ArrowTargetReached(Self);
+      end
+      else
+      begin
+        FOwner.FPosition.FCoords[0] := Cos(DegToRad(FArrowAngle)) *
+          (FArrowStartSpeed * FArrowTime * FTurnDirection[0]) + FTurnOrigin[0];
+        FOwner.FPosition.FCoords[1] := Sin(DegToRad(FArrowAngle)) * (FArrowStartSpeed * FArrowTime) -
+          Sqr(FArrowTime) * TurnGravity / 2 + FTurnOrigin[1];
+        FOwner.FPosition.FCoords[2] := Cos(DegToRad(FArrowAngle)) *
+          (FArrowStartSpeed * FArrowTime * FTurnDirection[2]) + FTurnOrigin[2];
+        if FArrowAutoChangeDirection then
+        begin
+          FTurnDirection[1] := (Sin(DegToRad(FArrowAngle)) * FArrowStartSpeed - FArrowTime * TurnGravity) /
+            (Cos(DegToRad(FArrowAngle)) * FArrowStartSpeed);
+          FOwner.FDirection.FCoords[0] := FTurnDirection[0];
+          FOwner.FDirection.FCoords[1] := FTurnDirection[1];
+          FOwner.FDirection.FCoords[2] := FTurnDirection[2];
+        end;
+        TXGameObject(FOwner).PositionChanged;
+        FOwner.CoordinateChanged(FOwner.FDirection);
+      end;
+    end;
+  end;
+end;
+{ @end $7D496C }
+
+{ @routine $7D4C44 TXTrackPoint_GetPointDirection }
+function TXTrackPoint.GetPointDirection(Index: Integer): TAffineVector;
+var
+  First, Next: Integer;
+begin
+  if (Index >= 0) and (Index < FPoints.Count) then
+  begin
+    First := Index;
+    case GetMovementMode of
+      mmDoTrackListLoop, mmDoTrackListBounceForward:
+        begin
+          Next := Index + 1;
+          if Next > GetEndPointIndex then
+          begin
+            Next := GetStartPointIndex + (Next - GetEndPointIndex - 1);
+            if Next > GetEndPointIndex then Next := GetEndPointIndex;
+          end;
+        end;
+      mmNone, mmDoTrackOnce:
+        begin
+          Next := Index + 1;
+          if Next > GetEndPointIndex then
+          begin
+            Next := GetEndPointIndex;
+            First := GetEndPointIndex - 1;
+            if First < 0 then First := 0;
+          end;
+        end;
+      mmDoTrackListBounceBackward:
+        begin
+          Next := Index - 1;
+          if Next < GetStartPointIndex then
+          begin
+            Next := GetEndPointIndex - (GetStartPointIndex - Next - 1);
+            if Next < GetStartPointIndex then Next := GetStartPointIndex;
+          end;
+        end;
+    else
+      Next := Index;
+    end;
+    if Next <> First then
+    begin
+      Result := VectorSubtract(TXTrackPointPointInfo(FPoints[Next]).Position, TXTrackPointPointInfo(FPoints[First]).Position);
+      Result[1] := 0;
+      NormalizeVector(Result);
+    end
+    else Result := XVector;
+  end
+  else Result := XVector;
+end;
+{ @end $7D4C44 }
+
+{ @routine $7D4D78 TXTrackPoint_GetCurrentPointDirection }
+function TXTrackPoint.GetCurrentPointDirection: TAffineVector;
+begin
+  if Integer(FCurrentIndex) > 0 then
+  begin
+    Result := VectorSubtract(TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position,
+      TXTrackPointPointInfo(FPoints[FCurrentIndex - 1]).Position);
+    Result[1] := 0;
+    NormalizeVector(Result);
+  end
+  else Result := XVector;
+end;
+{ @end $7D4D78 }
+
+{ @routine $7D4DD4 TXTrackPoint_LoadFromBinStream }
+procedure TXTrackPoint.LoadFromBinStream(Stream: TStream);
+var
+  I, N, Version: Integer;
+  X, Y, Z: Single;
+  Name: AnsiString;
+begin
+  if Stream = nil then Exit;
+  ClearPoints;
+  Stream.Read(N, SizeOf(N));
+  for I := 0 to N - 1 do
+  begin
+    Stream.Read(X, SizeOf(X));
+    Stream.Read(Y, SizeOf(Y));
+    Stream.Read(Z, SizeOf(Z));
+    AddPoint(AffineVectorMake(X, Y, Z));
+  end;
+  Stream.Read(FMoveRate, SizeOf(FMoveRate));
+  Stream.Read(FSpeed, SizeOf(FSpeed));
+  Stream.Read(FTurnRate, SizeOf(FTurnRate));
+  Stream.Read(FTurnSpeed, SizeOf(FTurnSpeed));
+  FMoveAnimation := LoadStrStream(Stream);
+  FStopAnimation := LoadStrStream(Stream);
+  Stream.Read(FCurrentIndex, SizeOf(FCurrentIndex));
+  Stream.Read(FMode, SizeOf(FMode));
+  Stream.Read(FArrivalRadius, SizeOf(FArrivalRadius));
+  Stream.Read(FDirectionCosine, SizeOf(FDirectionCosine));
+  Stream.Read(FTurnMode, SizeOf(FTurnMode));
+  FStartScript := LoadStrStream(Stream);
+  FStopState := LoadStrStream(Stream);
+  FPointScript := LoadStrStream(Stream);
+  FMoveState := LoadStrStream(Stream);
+  FEndScript := LoadStrStream(Stream);
+  Stream.Read(N, SizeOf(N));
+  if N <> 0 then
+  begin
+    FOverrideScript := LoadStrStream(Stream);
+    Stream.Read(FUseOverride, SizeOf(FUseOverride));
+    Stream.Read(FOverridePosition, SizeOf(FOverridePosition));
+  end;
+  Stream.Read(FStateDistance, SizeOf(FStateDistance));
+  Stream.Read(FMoveFlag, SizeOf(FMoveFlag));
+  Stream.Read(FFacingMode, SizeOf(FFacingMode));
+  Stream.Read(FFacingOrigin, SizeOf(FFacingOrigin));
+  Stream.Read(FFacingDirection, SizeOf(FFacingDirection));
+  FFacingScript := LoadStrStream(Stream);
+  Stream.Read(FUseTurnPosition, SizeOf(FUseTurnPosition));
+  Stream.Read(FTurnOrigin, SizeOf(FTurnOrigin));
+  Stream.Read(FTurnTarget, SizeOf(FTurnTarget));
+  Stream.Read(FTurnDirection, SizeOf(FTurnDirection));
+  Stream.Read(FArrowAngle, SizeOf(FArrowAngle));
+  Stream.Read(FArrowStartSpeed, SizeOf(FArrowStartSpeed));
+  Stream.Read(FArrowSpeedFactor, SizeOf(FArrowSpeedFactor));
+  Stream.Read(FTurnValueD0, SizeOf(FTurnValueD0));
+  Stream.Read(FArrowTime, SizeOf(FArrowTime));
+  Stream.Read(FArrowTargetEpsilonDistance, SizeOf(FArrowTargetEpsilonDistance));
+  FTurnScript := LoadStrStream(Stream);
+  Stream.Read(I, SizeOf(I));
+  if I = 1 then
+  begin
+    for I := 0 to FPoints.Count - 1 do
+      Stream.Read(TXTrackPointPointInfo(FPoints[I]).GroupStep, SizeOf(Integer));
+    Name := LoadStrStream(Stream);
+    FPreset := gProject.Resources.TrackPointPresets.GetItemByName(Name);
+    Stream.Read(I, SizeOf(I));
+    if (I >= 0) and (FPreset <> nil) then FPreviousMove := FPreset.GetItemByIndex(I)
+    else FPreviousMove := nil;
+    Stream.Read(I, SizeOf(I));
+    if (I >= 0) and (FPreset <> nil) then FCurrentMove := FPreset.GetItemByIndex(I)
+    else FCurrentMove := nil;
+    Name := LoadStrStream(Stream);
+    FPendingPreset := gProject.Resources.TrackPointPresets.GetItemByName(Name);
+    Stream.Read(FPresetPosition, SizeOf(FPresetPosition));
+    Stream.Read(FRemainingDistance, SizeOf(FRemainingDistance));
+    Stream.Read(FGroupDistance, SizeOf(FGroupDistance));
+    Stream.Read(FPresetPhase, SizeOf(FPresetPhase));
+    Stream.Read(FPresetTransition, SizeOf(FPresetTransition));
+    Stream.Read(FPreviousPresetPhase, SizeOf(FPreviousPresetPhase));
+    Stream.Read(FAnimationMode, SizeOf(FAnimationMode));
+    Stream.Read(FSelectBySpeed, SizeOf(FSelectBySpeed));
+    Stream.Read(FMoveSpeed, SizeOf(FMoveSpeed));
+    Stream.Read(FRequestedSpeed, SizeOf(FRequestedSpeed));
+    Stream.Read(FAlignmentToFlagman, SizeOf(FAlignmentToFlagman));
+    Stream.Read(FUsingFlagmanSpeed, SizeOf(FUsingFlagmanSpeed));
+    FPresetScript := LoadStrStream(Stream);
+    FPendingAnimation := LoadStrStream(Stream);
+    Stream.Read(FTurnAlignment, SizeOf(FTurnAlignment));
+    Stream.Read(FTurnAnimationCycles, SizeOf(FTurnAnimationCycles));
+    if (FPreset <> nil) and (FMode <> mmNone) then
+      TXGameObject(FOwner).FAnimationController.SetOnEndFrameReached(OnPresetEndFrameReached)
+    else
+      TXGameObject(FOwner).FAnimationController.SetOnEndFrameReached(nil);
+  end;
+  Stream.Read(FMovementTimeLeft, SizeOf(FMovementTimeLeft));
+  Stream.Read(FPathIndex, SizeOf(FPathIndex));
+  Stream.Read(Version, SizeOf(Version));
+  if Version >= 1 then
+  begin
+    Stream.Read(FUseSpeedScale, SizeOf(FUseSpeedScale));
+    Stream.Read(FSpeedScale, SizeOf(FSpeedScale));
+    Stream.Read(FSpeedOffset, SizeOf(FSpeedOffset));
+    Stream.Read(FSpeedIndex, SizeOf(FSpeedIndex));
+    Stream.Seek(Int64(4), soCurrent);
+  end;
+  if Version >= 2 then
+    for I := 0 to FPoints.Count - 1 do
+      Stream.Read(TXTrackPointPointInfo(FPoints[I]).Flag, SizeOf(Byte));
+  GetCurrentTargetPoint;
+end;
+{ @end $7D4DD4 }
+
+{ @routine $7D5494 TXTrackPoint_SaveToBinStream }
+procedure TXTrackPoint.SaveToBinStream(Stream: TStream);
+var
+  I, N, Version: Integer;
+  X, Y, Z: Single;
+  Point: TXTrackPointPointInfo;
+begin
+  if Stream <> nil then
+  begin
+    N := FPoints.Count;
+    Stream.Write(N, SizeOf(N));
+    for I := 0 to FPoints.Count - 1 do
+    begin
+      Point := TXTrackPointPointInfo(FPoints[I]);
+      X := Point.Position[0];
+      Y := Point.Position[1];
+      Z := Point.Position[2];
+      Stream.Write(X, SizeOf(X));
+      Stream.Write(Y, SizeOf(Y));
+      Stream.Write(Z, SizeOf(Z));
+    end;
+    Stream.Write(FMoveRate, SizeOf(FMoveRate));
+    Stream.Write(FSpeed, SizeOf(FSpeed));
+    Stream.Write(FTurnRate, SizeOf(FTurnRate));
+    Stream.Write(FTurnSpeed, SizeOf(FTurnSpeed));
+    SaveStrStream(Stream, FMoveAnimation);
+    SaveStrStream(Stream, FStopAnimation);
+    Stream.Write(FCurrentIndex, SizeOf(FCurrentIndex));
+    Stream.Write(FMode, SizeOf(FMode));
+    Stream.Write(FArrivalRadius, SizeOf(FArrivalRadius));
+    Stream.Write(FDirectionCosine, SizeOf(FDirectionCosine));
+    Stream.Write(FTurnMode, SizeOf(FTurnMode));
+    SaveStrStream(Stream, FStartScript);
+    SaveStrStream(Stream, FStopState);
+    SaveStrStream(Stream, FPointScript);
+    SaveStrStream(Stream, FMoveState);
+    SaveStrStream(Stream, FEndScript);
+    N := 1;
+    Stream.Write(N, SizeOf(N));
+    SaveStrStream(Stream, FOverrideScript);
+    Stream.Write(FUseOverride, SizeOf(FUseOverride));
+    Stream.Write(FOverridePosition, SizeOf(FOverridePosition));
+    Stream.Write(FStateDistance, SizeOf(FStateDistance));
+    Stream.Write(FMoveFlag, SizeOf(FMoveFlag));
+    Stream.Write(FFacingMode, SizeOf(FFacingMode));
+    Stream.Write(FFacingOrigin, SizeOf(FFacingOrigin));
+    Stream.Write(FFacingDirection, SizeOf(FFacingDirection));
+    SaveStrStream(Stream, FFacingScript);
+    Stream.Write(FUseTurnPosition, SizeOf(FUseTurnPosition));
+    Stream.Write(FTurnOrigin, SizeOf(FTurnOrigin));
+    Stream.Write(FTurnTarget, SizeOf(FTurnTarget));
+    Stream.Write(FTurnDirection, SizeOf(FTurnDirection));
+    Stream.Write(FArrowAngle, SizeOf(FArrowAngle));
+    Stream.Write(FArrowStartSpeed, SizeOf(FArrowStartSpeed));
+    Stream.Write(FArrowSpeedFactor, SizeOf(FArrowSpeedFactor));
+    Stream.Write(FTurnValueD0, SizeOf(FTurnValueD0));
+    Stream.Write(FArrowTime, SizeOf(FArrowTime));
+    Stream.Write(FArrowTargetEpsilonDistance, SizeOf(FArrowTargetEpsilonDistance));
+    SaveStrStream(Stream, FTurnScript);
+    I := 1;
+    Stream.Write(I, SizeOf(I));
+    for I := 0 to FPoints.Count - 1 do
+      Stream.Write(TXTrackPointPointInfo(FPoints[I]).GroupStep, SizeOf(Integer));
+    if (FPreset <> nil) and (FPreset.Name <> '') then
+    begin
+      SaveStrStream(Stream, FPreset.Name);
+      I := FPreset.IndexOf(FPreviousMove);
+      Stream.Write(I, SizeOf(I));
+      I := FPreset.IndexOf(FCurrentMove);
+      Stream.Write(I, SizeOf(I));
+    end
+    else
+    begin
+      SaveStrStream(Stream, '');
+      I := -1;
+      Stream.Write(I, SizeOf(I));
+      Stream.Write(I, SizeOf(I));
+    end;
+    if FPendingPreset <> nil then SaveStrStream(Stream, FPendingPreset.Name)
+    else SaveStrStream(Stream, '');
+    Stream.Write(FPresetPosition, SizeOf(FPresetPosition));
+    Stream.Write(FRemainingDistance, SizeOf(FRemainingDistance));
+    Stream.Write(FGroupDistance, SizeOf(FGroupDistance));
+    Stream.Write(FPresetPhase, SizeOf(FPresetPhase));
+    Stream.Write(FPresetTransition, SizeOf(FPresetTransition));
+    Stream.Write(FPreviousPresetPhase, SizeOf(FPreviousPresetPhase));
+    Stream.Write(FAnimationMode, SizeOf(FAnimationMode));
+    Stream.Write(FSelectBySpeed, SizeOf(FSelectBySpeed));
+    Stream.Write(FMoveSpeed, SizeOf(FMoveSpeed));
+    Stream.Write(FRequestedSpeed, SizeOf(FRequestedSpeed));
+    Stream.Write(FAlignmentToFlagman, SizeOf(FAlignmentToFlagman));
+    Stream.Write(FUsingFlagmanSpeed, SizeOf(FUsingFlagmanSpeed));
+    SaveStrStream(Stream, FPresetScript);
+    SaveStrStream(Stream, FPendingAnimation);
+    Stream.Write(FTurnAlignment, SizeOf(FTurnAlignment));
+    Stream.Write(FTurnAnimationCycles, SizeOf(FTurnAnimationCycles));
+    Stream.Write(FMovementTimeLeft, SizeOf(FMovementTimeLeft));
+    Stream.Write(FPathIndex, SizeOf(FPathIndex));
+    Version := 2;
+    Stream.Write(Version, SizeOf(Version));
+    Stream.Write(FUseSpeedScale, SizeOf(FUseSpeedScale));
+    Stream.Write(FSpeedScale, SizeOf(FSpeedScale));
+    Stream.Write(FSpeedOffset, SizeOf(FSpeedOffset));
+    Stream.Write(FSpeedIndex, SizeOf(FSpeedIndex));
+    FillStreamZeroBytes(Stream, 4);
+    for I := 0 to FPoints.Count - 1 do
+      Stream.Write(TXTrackPointPointInfo(FPoints[I]).Flag, SizeOf(Byte));
+  end;
+end;
+{ @end $7D5494 }
+
+{ @routine $7D5A2C TXTrackPoint_GetPointsInfo }
+function TXTrackPoint.GetPointsInfo(Index: Integer): TXTrackPointPointInfo;
+begin
+  Result := TXTrackPointPointInfo(FPoints[Index]);
+end;
+{ @end $7D5A2C }
+
+{ @routine $7D5A40 TXTrackPoint_AddPoint }
+function TXTrackPoint.AddPoint(const Position: TAffineVector): TXTrackPointPointInfo;
+begin
+  Result := InsertPoint(FPoints.Count, Position);
+end;
+{ @end $7D5A40 }
+
+{ @routine $7D5A50 TXTrackPoint_InsertPoint }
+function TXTrackPoint.InsertPoint(Index: Integer; const Position: TAffineVector): TXTrackPointPointInfo;
+begin
+  Result := TXTrackPointPointInfo.New;
+  FPoints.Insert(Index, Result);
+  Result.Position := Position;
+end;
+{ @end $7D5A50 }
+
+{ @routine $7D5A8C TXTrackPoint_DeletePoint }
+procedure TXTrackPoint.DeletePoint(Index: Integer);
+begin
+  if (Index >= 0) and (Index < GetPointCount) then
+  begin
+    TXTrackPointPointInfo(FPoints[Index]).Release;
+    FPoints.Delete(Index);
+  end;
+end;
+{ @end $7D5A8C }
+
+{ @routine $7D5AC0 TXTrackPoint_ClearPoints }
+procedure TXTrackPoint.ClearPoints;
+var I: Integer;
+begin
+  for I := FPoints.Count - 1 downto 0 do TXTrackPointPointInfo(FPoints[I]).Release;
+  FPoints.Clear;
+end;
+{ @end $7D5AC0 }
+
+{ @routine $7D5AF0 TXTrackPoint_SetNeedMoveStep }
+procedure TXTrackPoint.SetNeedMoveStep(Value: Single);
+var I: Integer;
+begin
+  FMoveSpeed := Value;
+  if FSelectBySpeed or (FCurrentMove = nil) then
+    if (FPreset <> nil) and (FPreset.GetCount > 0) then
+    begin
+      for I := FPreset.GetCount - 1 downto 0 do
+      begin
+        FCurrentMove := FPreset.GetItemByIndex(I);
+        if FCurrentMove.MinSpeed <= FMoveSpeed then Exit;
+      end;
+      FCurrentMove := FPreset.GetItemByIndex(0);
+    end
+    else FCurrentMove := nil;
+end;
+{ @end $7D5AF0 }
+
+{ @routine $7D5B88 TXTrackPoint_SetTargetMoveStep }
+procedure TXTrackPoint.SetTargetMoveStep(Value: Single);
+begin
+  if FPreset <> nil then
+    if Value < FPreset.MinSpeed then Value := FPreset.MinSpeed
+    else if Value > FPreset.MaxSpeed then Value := FPreset.MaxSpeed;
+  FSpeed := Value;
+  if FCurrentMove <> nil then
+    if (FCurrentMove.MinSpeed <= FSpeed) and (FCurrentMove.MaxSpeed > FSpeed) then
+      FMoveSpeed := FSpeed;
+end;
+{ @end $7D5B88 }
+
+{ @routine $7D5C00 TXTrackPoint_PresetResolve }
+procedure TXTrackPoint.PresetResolve;
+begin
+  if (GetMovementMode <> mmNone) and (FPreset <> nil) and (FFormationIndex < 0) then
+  begin
+    RecalcMoveDistance;
+    FSelectBySpeed := True;
+    if FPresetPhase <> tpaMove then
+    begin
+      FUsingFlagmanSpeed := False;
+      if FPreset.ZeroStart then SetNeedMoveStep(FPreset.GetItemByIndex(0).MinSpeed)
+      else SetNeedMoveStep(FSpeed);
+      FPresetPhase := tpaSolve;
+      FPreviousPresetPhase := tpaSolve;
+      FPresetTransition := tpasStart;
+      ForceAnimationFrameUpdate;
+    end
+    else if FPresetTransition = tpasStop then
+    begin
+      FUsingFlagmanSpeed := False;
+      if FPreset.ZeroStart then SetNeedMoveStep(FPreset.GetItemByIndex(0).MinSpeed)
+      else SetNeedMoveStep(FSpeed);
+      FPresetPhase := tpaSolve;
+      FPreviousPresetPhase := tpaSolve;
+      FPresetTransition := tpasStart;
+    end
+    else SetNeedMoveStep(FSpeed);
+  end;
+end;
+{ @end $7D5C00 }
+
+{ @routine $7D5CF4 TXTrackPoint_SetMoveStep }
+procedure TXTrackPoint.SetMoveStep(Value: Single);
+begin
+  FSpeed := Value;
+  FRequestedSpeed := Value;
+end;
+{ @end $7D5CF4 }
+
+{ @routine $7D5D0C TXTrackPoint_GetMoveRelativeQuarter }
+function TXTrackPoint.GetMoveRelativeQuarter: TXRelativeQuarter;
+begin
+  Result := TXGameObject(FOwner).GetRelativeQuarterExt(FTargetPosition[0], FTargetPosition[1], FTargetPosition[2], 90);
+end;
+{ @end $7D5D0C }
+
+{ @routine $7D5D24 TXTrackPoint_ToString }
+function TXTrackPoint.ToString: AnsiString;
+begin
+  Result := FOwner.ToString;
+end;
+{ @end $7D5D24 }
+
+{ @routine $7D5D38 TXTrackPoint_AddFollowPoint }
+procedure TXTrackPoint.AddFollowPoint(Value: TAffineVector);
+begin
+  if FFormationPoints = nil then FFormationPoints := TAffineVectorList.Create;
+  FFormationPoints.Add(Value);
+end;
+{ @end $7D5D38 }
+
+{ @routine $7D5D78 TXTrackPoint_GetFollowPoint }
+function TXTrackPoint.GetFollowPoint(Index: Integer): TAffineVector;
+begin
+  if (FFormationPoints <> nil) and (FFormationPoints.Count > Index) then
+    Result := FOwner.LocalToAbsolute(FFormationPoints[Index])
+  else Result := FOwner.LocalToAbsolute(NullVector);
+end;
+{ @end $7D5D78 }
+
+{ @routine $7D5DC8 TXTrackPoint_ClearFollowPoint }
+procedure TXTrackPoint.ClearFollowPoint;
+begin
+  if FFormationPoints <> nil then FFormationPoints.Clear;
+end;
+{ @end $7D5DC8 }
+
+{ @routine $7D5DDC TXTrackPoint_DoMoveFollowTheFlagman }
+procedure TXTrackPoint.DoMoveFollowTheFlagman(Delta: Double);
+var
+  Position, Target: TAffineVector;
+  Distance, BeforeDistance: Single;
+  TimeLeft: Double;
+  Moved, Arrived: Boolean;
+  LastPosition: TAffineVector;
+  Cosine: Single;
+  TargetDirection, Facing, WorldDirection, LeftCenter, RightCenter, TurnOffset: TAffineVector;
+  TurnRadius, LeftDistance, RightDistance: Single;
+  OwnerObject, Flagman: TXGameObject;
+begin
+  GetCurrentTargetPoint;
+  Moved := False;
+  TimeLeft := Delta;
+  Arrived := False;
+  Flagman := TXGroup(TXGameObject(FOwner).FGroup).Flagman;
+  SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+  Position[1] := 0;
+  Target := FTargetPosition;
+  Target[1] := 0;
+  Distance := VectorDistance2D(Target, Position);
+  if (FMode = mmNone) and FTrackPointFollowAutoMovement and
+    (FArrivalRadius * 2 < Distance) and (FFormationIndex >= 0) and
+    (FOnStateFollowTargetMoveAway <> '') then
+  begin
+    FFollowTargetMovedAway := True;
+    TXGameObject(FOwner).ExecuteState(FOnStateFollowTargetMoveAway);
+  end;
+  while (FMode <> mmNone) and (TimeLeft > XMath.Epsilon) and not Arrived do
+  begin
+    FFollowTargetMovedAway := False;
+    SetMoveStep(ClampValue(Sqr(Distance / FTrackPointFollowMoveMaxRange),
+      FTrackPointFollowMinMoveStep, FTrackPointFollowMaxMoveStep));
+    FTurnSpeed := ClampValue(Sqr(Distance / FTrackPointFollowMoveMaxRange),
+      FTrackPointFollowMinTurnStep, FTrackPointFollowMaxTurnStep);
+    Moved := True;
+
+    SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+    Position[1] := 0;
+    Target := FTargetPosition;
+    Target[1] := 0;
+    BeforeDistance := VectorDistance2D(Target, Position);
+
+    TurnRadius := (FSpeed / FMoveRate) / (DegToRad(FTurnSpeed) / FTurnRate);
+    WorldDirection := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    WorldDirection[1] := 0;
+    TurnOffset := VectorRotateAroundY(WorldDirection, Pi / 2);
+    VectorNormalize(TurnOffset);
+    TurnOffset := VectorScale(TurnOffset, TurnRadius);
+
+    LeftCenter := VectorAdd(FOwner.FPosition.GetAsAffineVector, TurnOffset);
+    LeftCenter[1] := 0;
+    LeftDistance := VectorDistance2D(FTargetPosition, LeftCenter) - FArrivalRadius;
+    RightCenter := VectorSubtract(FOwner.FPosition.GetAsAffineVector, TurnOffset);
+    RightCenter[1] := 0;
+    RightDistance := VectorDistance2D(FTargetPosition, RightCenter) - FArrivalRadius;
+
+    VectorSubtract(FTargetPosition, FOwner.FPosition.GetAsAffineVector, TargetDirection);
+    TargetDirection[1] := 0;
+    Facing := TXGameObject(FOwner).GetVirtualDirectionTransformed;
+    Facing[1] := 0;
+    NormalizeVector(Facing);
+    if VectorEqualsEpsilon(TargetDirection, NullVector) then TargetDirection := Facing;
+    Cosine := ClampValue(VectorAngleCosine(TargetDirection, Facing), -1, 1);
+
+    if (LeftDistance < TurnRadius) or (RightDistance < TurnRadius) then
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        VirtualTurn(RadToDeg(ArcCos(Cosine)))
+      else
+        VirtualTurn(-RadToDeg(ArcCos(Cosine)));
+    end
+    else if Cosine < FDirectionCosine then
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        DoLerpTurn(1, TimeLeft)
+      else
+        DoLerpTurn(-1, TimeLeft);
+    end
+    else
+    begin
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        VirtualTurn(RadToDeg(ArcCos(Cosine)))
+      else
+        VirtualTurn(-RadToDeg(ArcCos(Cosine)));
+    end;
+
+    DoLerpMove(TimeLeft);
+    SetVector(Position, FOwner.FPosition.GetAsAffineVector);
+    Position[1] := 0;
+    Target := FTargetPosition;
+    Target[1] := 0;
+    Distance := VectorDistance2D(Target, Position);
+
+    if Distance <= FArrivalRadius then
+    begin
+      if FUseOverride then
+      begin
+        SetExtPointEnabled(False);
+        if FOverrideScript <> '' then TXGameObject(FOwner).ExecuteState(FOverrideScript);
+      end
+      else
+      begin
+        if (Flagman = nil) or (Flagman.FMoveData.GetMovementMode = mmNone) then
+        begin
+          SetMovementMode(mmNone);
+          if FStopState <> '' then TXGameObject(FOwner).ExecuteState(FStopState);
+        end;
+        Arrived := True;
+      end;
+    end;
+  end;
+
+  if Moved or (ocCollision in FOwner.FChanges) then
+  begin
+    OwnerObject := TXGameObject(FOwner);
+    if OwnerObject.FCollisionParticipation then OwnerObject.FCollisionInertia.CollisionChanged;
+    TOSWBaseSceneObject(OwnerObject).CoordinateChanged(OwnerObject.FPosition);
+  end;
+end;
+{ @end $7D5DDC }
+
+{ @routine $7D6348 TXTrackPoint_BlockedByVolume }
+procedure TXTrackPoint.BlockedByVolume(StartPos, EndPos, Position, Normal: TAffineVector);
+var
+  Travel, Offset: TAffineVector;
+begin
+  if FMode = mmNone then Exit;
+  if Abs(VectorDotProduct(Normal, YVector)) > 0.34 then Exit;
+  Travel := VectorSubtract(EndPos, StartPos);
+  Travel[1] := 0;
+  if VectorNorm(Travel) < XMath.Epsilon then Exit;
+  Offset := VectorSubtract(FTargetPosition, StartPos);
+  Offset[1] := 0;
+  if VectorDotProduct(Offset, Normal) > 0 then Exit;
+  Offset := VectorSubtract(Position, StartPos);
+  Offset[1] := 0;
+  Normal[1] := 0;
+  FTargetPosition := VectorCombine(FTargetPosition, Normal, VectorLength(Travel) - VectorLength(Offset));
+end;
+{ @end $7D6348 }
+
+function TXTrackPoint.CheckSkipCurrentPoint(Position: TAffineVector; MaxAngle: Single): Boolean;
+var
+  Current, Following: TAffineVector;
+  Angle: Single;
+begin
+  if Integer(FCurrentIndex) < FPoints.Count - 1 then
+  begin
+    if FUseOverride then
+    begin
+      Current := FOverridePosition;
+      Following := TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position;
+    end
+    else
+    begin
+      Current := TXTrackPointPointInfo(FPoints[FCurrentIndex]).Position;
+      Following := TXTrackPointPointInfo(FPoints[FCurrentIndex + 1]).Position;
+    end;
+    Angle := GetAngleBetweenVectors(VectorSubtract(Position, Current), VectorSubtract(Following, Current));
+    Result := Angle < MaxAngle;
+  end
+  else Result := False;
+end;
+
+{ @routine $7D6460 TXTrackPoint_BypassCollision }
+function TXTrackPoint.BypassCollision(Level: Integer; Start, Finish: TAffineVector; PointIndex: Integer): Boolean;
+var
+  Previous, Next, SegmentStart, RetryStart, OriginalPoint, LastPassable, SegmentFinish: TAffineVector;
+  Cell, NextCell: TCellPoint;
+  Skipped, I, Zone, NextZone, Region, NextRegion: Integer;
+  Points: TXTopTrackPoints;
+  IsCurrentPoint, Retry: Boolean;
+begin
+  if IsInRangeI(PointIndex, 0, GetPointCount - 1) and (VectorDistance2D(Start, Finish) > 0) then
+    with gProject.FMap.FWorld do
+    begin
+      IsCurrentPoint := Integer(FCurrentIndex) = PointIndex;
+      with FPriorityProbe do
+      begin
+        Result := not TraceLineQuadTree(Level, Start, Finish, True, Previous, Next);
+        if Result then
+        begin
+          OriginalPoint := GetPointsInfo(PointIndex).Position;
+          if VectorDistance2D(Finish, GetPointsInfo(PointIndex).Position) > 0 then
+            TraceLineQuadTree(Level, Start, GetPointsInfo(PointIndex).Position, True, Previous, Next);
+          Retry := True;
+          while Retry do
+          begin
+            if TestPositionWithWorld(Next) then Skipped := 1
+            else
+            begin
+              Skipped := 2;
+              Retry := False;
+              for I := PointIndex to GetPointCount - 2 do
+              begin
+                SegmentStart := GetPointsInfo(I).Position;
+                SegmentFinish := GetPointsInfo(I + 1).Position;
+                TraceLineQuadTree(Level, SegmentStart, SegmentFinish, True, LastPassable, Next);
+                if TestPositionWithWorld(Next) then Break;
+                Skipped := Skipped + 1;
+              end;
+            end;
+            Cell := PositionToWorld(Previous);
+            NextCell := PositionToWorld(Next);
+            if (Abs(Cell.X - NextCell.X) > 1) or (Abs(Cell.Y - NextCell.Y) > 1) then
+            begin
+              if not TestPositionWithWorld(Next) then
+              begin
+                if GetPointCount - 1 > PointIndex then
+                begin
+                  GetPointsInfo(PointIndex).Position := LastPassable;
+                  for I := GetPointCount - 1 downto PointIndex + 1 do DeletePoint(I);
+                end;
+              end
+              else
+              begin
+                SetLength(Points, Skipped + 1);
+                Points[0].X := Start[0];
+                Points[0].Y := Start[2];
+                Points[0].Flags := 1;
+                for I := 0 to Skipped - 1 do
+                begin
+                  Points[I + 1].X := GetPointsInfo(PointIndex + I).Position[0];
+                  Points[I + 1].Y := GetPointsInfo(PointIndex + I).Position[2];
+                  Points[I + 1].Flags := 1;
+                end;
+                if FTopology <> nil then with FTopology do
+                begin
+                  Zone := GetTopZonesMap(Cell.X, Cell.Y);
+                  if Zone >= 0 then Region := FZones[Zone].FRegion else Region := -1;
+                  NextZone := GetTopZonesMap(NextCell.X, NextCell.Y);
+                  if NextZone >= 0 then NextRegion := FZones[NextZone].FRegion else NextRegion := -1;
+                  if not AvoidIrregularCollision(Points, Level) then
+                  begin
+                    if (Region >= 0) and (NextRegion >= 0) and (Region <> NextRegion) then Stop;
+                    Break;
+                  end;
+                end;
+                for I := PointIndex + Skipped - 2 downto PointIndex do DeletePoint(I);
+                for I := 1 to High(Points) - 1 do
+                begin
+                  LastPassable := AffineVectorMake(Points[I].X, 0, Points[I].Y);
+                  InsertPoint(PointIndex + I - 1, LastPassable);
+                end;
+              end;
+              if IsCurrentPoint then FSpeedScale := 1;
+            end
+            else
+            begin
+              if IsCurrentPoint then FSpeedScale := 0;
+              if (Abs(Cell.X - NextCell.X) > 0) or (Abs(Cell.Y - NextCell.Y) > 0) then Result := False;
+            end;
+            if Retry then
+            begin
+              RetryStart := Next;
+              Retry := not TraceLineQuadTree(Level, RetryStart, OriginalPoint, True, Previous, Next) and
+                ((VectorDistance2D(Previous, OriginalPoint) > 0) or (VectorDistance2D(Next, OriginalPoint) > 0));
+            end;
+          end;
+        end
+        else if IsCurrentPoint then FSpeedScale := 1;
+      end;
+    end
+  else Result := False;
+end;
+{ @end $7D6460 }
+
+{ @routine $7D6968 TXTrackPoint_CheckSkipPoints }
+procedure TXTrackPoint.CheckSkipPoints(PriorityIndex: Integer);
+var
+  Position, Next, Current, Direction, A, B: TAffineVector;
+  TargetIndex, OldPriority: Integer;
+  OldComparison: TXCollisionTestPriorityOption;
+  NextCell, CurrentCell: TCellPoint;
+  KeepPoint: Boolean;
+  Distance, Total: Single;
+  I: Integer;
+begin
+  if (FOwner <> nil) and (PriorityIndex >= 0) and (PriorityIndex <= High(gProject.FMap.FWorld.FPriorityLevels)) and
+    (GetPointsInfo(FCurrentIndex).Flag = 0) then
+  begin
+    Position := FOwner.FPosition.GetAsAffineVector;
+    Current := GetPointsInfo(FCurrentIndex).Position;
+    KeepPoint := True;
+    with gProject.FMap.FWorld do
+    begin
+      OldPriority := FPriorityProbe.Priority;
+      OldComparison := FPriorityProbe.PriorityComparison;
+      FPriorityProbe.Priority := FPriorityLevels[PriorityIndex].Priority;
+      FPriorityProbe.PriorityComparison := FPriorityLevels[PriorityIndex].Comparison;
+      if FPriorityProbe.TestPositionWithWorld(Position) then
+      begin
+        if (FSpeedScale = 0) or (FPoints.Count - 1 = Integer(FCurrentIndex)) then
+        begin
+          with FPriorityProbe do Next := Current;
+          if not BypassCollision(PriorityIndex, Position, Next, FCurrentIndex) and (gTPAddTraceDist > 0) then
+          begin
+            Total := 0;
+            for I := FCurrentIndex to GetPointCount - 2 do
+            begin
+              A := GetPointsInfo(I).Position;
+              B := GetPointsInfo(I + 1).Position;
+              Distance := VectorDistance2D(A, B);
+              if Distance + Total < gTPAddTraceDist then
+                BypassCollision(PriorityIndex, A, B, I + 1)
+              else
+              begin
+                Direction := VectorSubtract(B, A);
+                Direction[1] := 0;
+                NormalizeVector(Direction);
+                Distance := gTPAddTraceDist - Total;
+                B := VectorCombine(A, Direction, Distance);
+                BypassCollision(PriorityIndex, A, B, I + 1);
+                Break;
+              end;
+              Total := VectorDistance2D(A, B) + Total;
+            end;
+          end;
+        end
+        else if FSpeedScale < 1 then
+        begin
+          Direction := VectorSubtract(GetPointsInfo(FCurrentIndex + 1).Position, GetPointsInfo(FCurrentIndex).Position);
+          ScaleVector(Direction, FSpeedScale);
+          Total := VectorLengthXZ(Direction);
+          if Total > FSpeedOffset then
+          begin
+            Next := VectorAdd(GetPointsInfo(FCurrentIndex).Position, Direction);
+            if FPriorityProbe.TraceLineQuadTree(PriorityIndex, Position, Next) then
+            begin
+              GetPointsInfo(FCurrentIndex).Position := Next;
+              FSpeedScale := 1;
+            end
+            else FSpeedScale := FSpeedScale / 2;
+          end
+          else FSpeedScale := 0;
+        end
+        else
+        begin
+          KeepPoint := False;
+          TargetIndex := FCurrentIndex;
+          for I := FCurrentIndex + 1 to FPoints.Count - 1 do
+          begin
+            if GetPointsInfo(I).Flag <> 0 then Break;
+            Next := GetPointsInfo(I).Position;
+            NextCell := gProject.FMap.FWorld.PositionToWorld(Next);
+            CurrentCell := gProject.FMap.FWorld.PositionToWorld(Current);
+            if not FPriorityProbe.TraceLineQuadTree(PriorityIndex, Position, Next) then
+            begin
+              if I = Integer(FCurrentIndex + 1) then FSpeedScale := FSpeedScale / 2
+              else SetCurrentPointIndex(TargetIndex);
+              KeepPoint := True;
+              Break;
+            end;
+            TargetIndex := I;
+            Current := Next;
+          end;
+          if not KeepPoint then
+          begin
+            if TargetIndex > Integer(FCurrentIndex) then SetCurrentPointIndex(TargetIndex)
+            else FSpeedScale := 0;
+          end;
+        end;
+        FPriorityProbe.Priority := OldPriority;
+        FPriorityProbe.PriorityComparison := OldComparison;
+      end
+      else if IsInRangeI(FCurrentIndex + 1, 0, FPoints.Count - 1) then
+      begin
+        A := GetPointsInfo(FCurrentIndex + 1).Position;
+        BypassCollision(PriorityIndex, Current, A, FCurrentIndex + 1);
+      end;
+    end;
+    if not KeepPoint and (FSpeedScale < 1) then GetPointsInfo(FCurrentIndex).Position := Current;
+    GetCurrentTargetPoint;
+  end;
+end;
+{ @end $7D6968 }
+
+{ @routine $7D6E70 TXTrackPoint_SetWantWallCell }
+procedure TXTrackPoint.SetWantWallCell(Cell: TObject);
+begin
+  if (TXCastleWallCell(FActiveWallCell) <> nil) and (Cell <> nil) then
+  begin
+    TXCastleWallCell(FActiveWallCell).SetGameObject(nil);
+    FActiveWallCell := nil;
+  end;
+  FWantWallCell := Cell;
+end;
+{ @end $7D6E70 }
+
+// @unit-initialization $7D6ED8
+// @unit-finalization $7D6E9C
+initialization
+  RecycledTrackPoints := TPersistentObjectList.Create;
+  RecycledTrackPoints.ReleaseStorageOnClear := False;
+finalization
+  RecycledTrackPoints.CleanFree;
+end.

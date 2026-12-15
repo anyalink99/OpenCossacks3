@@ -2786,7 +2786,7 @@ Weekly Usage этапа 23 октября перед итоговой прове
 [FPU/SEH и косвенные вызовы](../decomp/experiments/complex-recovery-20261016/README.md),
 [пресеты камеры и проверка изменения в игре](../decomp/experiments/camera-presets-20261016/README.md),
 [движение, точный счётчик и замер квоты](../decomp/experiments/camera-motion-20261016/README.md).
-Состав основной сборки задаёт [manifest](../decomp/recovered/project.json).
+Состав основной сборки задаёт `decomp/recovered/project.json`.
 
 ### Последние этапы
 

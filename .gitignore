@@ -4,7 +4,8 @@
 /decomp/recovered/.local/
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 .idea/
 
 # Local Ghidra tools/projects live under .local/re/ and stay untracked.
@@ -40,3 +41,42 @@ c3ai/training/artifacts/
 # Local C3AI build outputs; the distributable EXE is staged in native_mods/dist/
 c3ai/c3agent/controller/agent_controller.dll
 c3ai/c3agent/server/c3agent.exe
+
+# Act 2 build outputs, local toolchains, and local mods
+build/
+.local/
+mods/
+lib/
+
+# Pascal / Delphi / Free Pascal intermediate & binary build artifacts
+*.ppu
+*.o
+*.or
+*.dcu
+*.drc
+*.rsm
+*.map
+*.exe
+*.dll
+*.bak
+*.lps
+
+# Preserve checked-in Act 1 decomp/ evidence & pinned toolchain files (while .local/, project.json, *.log, __pycache__/ remain ignored)
+!decomp/**/build/
+!decomp/**/lib/
+!decomp/**/*.ppu
+!decomp/**/*.o
+!decomp/**/*.or
+!decomp/**/*.dcu
+!decomp/**/*.drc
+!decomp/**/*.rsm
+!decomp/**/*.map
+!decomp/**/*.exe
+!decomp/**/*.dll
+!decomp/**/*.bak
+!decomp/**/*.lps
+
+# Preserve required compiled Windows resources in src/
+!src/resources/SPIN.RES
+!src/engine.res
+!src/vendor/synedit/SynEdit.res

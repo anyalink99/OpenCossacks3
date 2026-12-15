@@ -1,3 +1,15 @@
+> [!NOTE]
+> **Act 1 Historical Archive — Retired Operational Workflow**
+>
+> **Act 1 is complete (`100.000%` DRM-free `cossacks.exe`, `5,621,248 / 5,621,248` bytes).** The multi-agent `recovery-coordination` protocol, shared `claims.json` reservations, and guarded `main` publication windows documented below are **retired** and preserved strictly as historical record.
+>
+> For current **Act 2** engine development, build instructions, and Act 1 reference verification, see:
+> - [`README.md`](README.md) — project overview & quickstart
+> - [`PROGRESS.md`](PROGRESS.md) — live Act 2 milestones & metrics
+> - [`docs/BUILDING.md`](docs/BUILDING.md) — Win32 (`DCC32.EXE`) & Win64 (`FPC 3.2.2 + LCL`) build and testing guide
+> - [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md) — frozen Act 1 proof archive & `< 1 s` verifiers
+> - [`AGENTS.md`](AGENTS.md) — current Act 2 contributor & agent rules
+
 # Recovery workflow with bounded discovery
 
 Use the recovery skill, current user scope and shared sync/claim/run protocol.

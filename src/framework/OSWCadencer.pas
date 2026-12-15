@@ -1,0 +1,816 @@
+unit OSWCadencer;
+
+interface
+
+uses OSWMisc, OSWScene, Classes, {$IFDEF LINUX}LMessages, SyncObjs{$ELSE}Messages{$ENDIF};
+
+type
+  TOSWCadencerMode = (cmManual, cmASAP, cmApplicationIdle); // @size $01
+  TOSWCadencerTimeReference = (cmRTC, cmPerformanceCounter, cmExternal); // @size $01
+
+  TOSWCadencer = class(TComponent) // @size $D4
+  public
+    FSubscribers: TList; // @offset $30
+    FScene: TOSWScene; // @offset $34
+    FTimeMultiplier: Double; // @offset $38
+    FEnabled: Boolean; // @offset $40
+    FSleepLength: Integer; // @offset $44
+    FMode: TOSWCadencerMode; // @offset $48
+    FTimeReference: TOSWCadencerTimeReference; // @offset $49
+    CurrentTime: Double; // @offset $50
+    FOriginTime: Double; // @offset $58
+    FMaxDeltaTime: Double; // @offset $60
+    FMinDeltaTime: Double; // @offset $68
+    FFixedDeltaTime: Double; // @offset $70
+    FOnProgress: TOSWProgressEvent; // @offset $78
+    FBeforeProgress: TOSWProgressEvent; // @offset $80
+    FAfterProgress: TOSWProgressEvent; // @offset $88
+    FProgressDepth: Integer; // @offset $90
+    FProgressErrors: Integer; // @offset $94
+    FProgressPaused: Boolean; // @offset $98
+    FFrameCount: Int64; // @offset $A0
+    FLastTime: Double; // @offset $A8
+    FDownTime: Double; // @offset $B0
+    FLastMultiplier: Double; // @offset $B8
+    FProgressTime: TProgressTimes; // @offset $C0
+    FFixedFrameRate: Integer; // @offset $D0
+
+    constructor Create(AOwner: TComponent); override; // @addr $50AAE0 @slot $2C
+    destructor Destroy; override; // @addr $50AB70
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override; // @addr $50AC1C @slot $10
+    procedure Loaded; override; // @addr $50AC54 @slot $0C
+    procedure Subscribe(Client: TOSWCadenceAbleComponent); // @addr $50ABAC
+    procedure Unsubscribe(Client: TOSWCadenceAbleComponent); // @addr $50ABEC
+    procedure SetEnabled(Value: Boolean); // @addr $50ACA8
+    procedure SetScene(Value: TOSWScene); // @addr $50AD04
+    procedure SetMode(Value: TOSWCadencerMode); // @addr $50AE20
+    procedure SetTimeReference(Value: TOSWCadencerTimeReference); // @addr $50AE48
+    procedure SetTimeMultiplier(const Value: Double); // @addr $50AD44
+    function StoreTimeMultiplier: Boolean; // @addr $50AE08
+    function GetRawReferenceTime: Double; // @addr $50B644
+    function GetCurrentTime: Double; // @addr $50B6A8
+    function GetProgressTimes: TProgressTimes; // @addr $50B6D4
+    {$IFDEF LINUX}
+    function IsBusy: Boolean;
+    procedure SetCurrentTime(Value: Double);
+    {$ENDIF}
+    procedure Reset; // @addr $50B6F8
+    procedure Restart; // @addr $50B72C
+    procedure ProgressDeltaTime; // @addr $50AE4C
+    procedure Progress; // @addr $50B090
+  private
+    procedure OnIdleEvent(Sender: TObject; var Done: Boolean); // @addr $50AC68
+    procedure RestartASAP; // @addr $50AC78
+  published
+    property Scene: TOSWScene read FScene write SetScene;
+    property Enabled: Boolean read FEnabled write SetEnabled default True;
+    property TimeReference: TOSWCadencerTimeReference read FTimeReference write SetTimeReference default cmPerformanceCounter;
+    property TimeMultiplier: Double read FTimeMultiplier write SetTimeMultiplier stored StoreTimeMultiplier;
+    property MaxDeltaTime: Double read FMaxDeltaTime write FMaxDeltaTime;
+    property MinDeltaTime: Double read FMinDeltaTime write FMinDeltaTime;
+    property FixedDeltaTime: Double read FFixedDeltaTime write FFixedDeltaTime;
+    property Mode: TOSWCadencerMode read FMode write SetMode default cmASAP;
+    property SleepLength: Integer read FSleepLength write FSleepLength default -1;
+    property OnProgress: TOSWProgressEvent read FOnProgress write FOnProgress;
+    property OnProgressBegin: TOSWProgressEvent read FBeforeProgress write FBeforeProgress;
+    property OnProgressEnd: TOSWProgressEvent read FAfterProgress write FAfterProgress;
+    property Paused: Boolean read FProgressPaused write FProgressPaused default False;
+    property FPS: Integer read FFixedFrameRate write FFixedFrameRate;
+    property Frames: Int64 read FFrameCount write FFrameCount;
+  end;
+
+  TOSWCustomCadencedComponent = class(TOSWUpdateAbleComponent) // @size $34
+  public
+    FCadencer: TOSWCadencer; // @offset $30
+    destructor Destroy; override; // @addr $50B748
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override; // @addr $50B778 @slot $10
+    procedure SetCadencer(Value: TOSWCadencer); // @addr $50B7A4
+  end;
+
+  TOSWCadencedComponent = class(TOSWCustomCadencedComponent) // @size $34
+    property Cadencer: TOSWCadencer read FCadencer write SetCadencer;
+  end;
+
+  {$IFDEF LINUX}
+  TASAPHandler = class;
+  TTimerThread = class(TThread)
+  private
+    FHandler: TASAPHandler;
+    FInterval: Word;
+  protected
+    procedure Execute; override;
+  public
+    constructor Create(CreateSuspended: Boolean); virtual;
+  end;
+  {$ENDIF}
+
+  TASAPHandler = class(TObject) // @size $10
+  private
+    {$IFDEF LINUX}
+    FThread: TTimerThread;
+    FCriticalSection: TCriticalSection;
+    procedure TimerProc;
+    procedure Cadence(var Message: TLMessage);
+    {$ELSE}
+    FWindow: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $04
+    FConsecutiveTicks: Integer; // @offset $08
+    FTimer: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $0C
+    procedure WindowProc(var Message: TMessage); // @addr $50A884
+    {$ENDIF}
+  public
+    constructor Create; // @addr $50A7EC
+    destructor Destroy; override; // @addr $50A844
+  end;
+
+function GetASAPCadencerCount: Integer; // @addr $50A70C
+procedure RegisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A724
+procedure UnregisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A7A0
+
+implementation
+
+uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$ENDIF};
+
+var
+  {$IFNDEF LINUX}
+  CadencerTickMessage: Cardinal; // @addr $902EF4
+  {$ENDIF}
+  ActiveCadencers: TList; // @addr $902EF8
+  ASAPHandler: TASAPHandler; // @addr $902EFC
+  CounterFrequency: Int64; // @addr $902F00
+  {$IFNDEF LINUX}
+  HandlingCadencerTick: Boolean; // @addr $902F08
+  {$ENDIF}
+
+{ @routine $50A70C GetASAPCadencerCount }
+function GetASAPCadencerCount: Integer;
+begin
+  if ActiveCadencers <> nil then Result := ActiveCadencers.Count else Result := 0;
+end;
+{ @end $50A70C }
+
+{ @routine $50A724 RegisterASAPCadencer }
+procedure RegisterASAPCadencer(Cadencer: TOSWCadencer);
+begin
+  if Cadencer.FMode = cmASAP then
+  begin
+    if ActiveCadencers = nil then ActiveCadencers := TList.Create;
+    if ActiveCadencers.IndexOf(Cadencer) < 0 then
+    begin
+      ActiveCadencers.Add(Cadencer);
+      if ASAPHandler = nil then ASAPHandler := TASAPHandler.Create;
+    end;
+  end
+  else if Cadencer.FMode = cmApplicationIdle then
+    Application.OnIdle := Cadencer.OnIdleEvent;
+end;
+{ @end $50A724 }
+
+{ @routine $50A7A0 UnregisterASAPCadencer }
+procedure UnregisterASAPCadencer(Cadencer: TOSWCadencer);
+var
+  Index: Integer;
+begin
+  if Cadencer.FMode = cmASAP then
+  begin
+    if ActiveCadencers <> nil then
+    begin
+      Index := ActiveCadencers.IndexOf(Cadencer);
+      if Index >= 0 then ActiveCadencers[Index] := nil;
+    end;
+  end
+  else if Cadencer.FMode = cmApplicationIdle then
+    Application.OnIdle := nil;
+end;
+{ @end $50A7A0 }
+
+{$IFDEF LINUX}
+constructor TTimerThread.Create(CreateSuspended: Boolean);
+begin
+  inherited Create(CreateSuspended);
+end;
+
+procedure TTimerThread.Execute;
+var
+  Current, AfterSync, Frequency, Next: Int64;
+begin
+  OSWCrossPlatform.QueryPerformanceFrequency(Frequency);
+  OSWCrossPlatform.QueryPerformanceCounter(Current);
+  Next := Current + Frequency * FInterval div 1000;
+  while not Terminated do
+  begin
+    FHandler.FCriticalSection.Acquire;
+    FHandler.FCriticalSection.Release;
+    while not Terminated do
+    begin
+      OSWCrossPlatform.QueryPerformanceCounter(Current);
+      if Current >= Next then Break;
+      Sleep(1);
+    end;
+    if not Terminated then
+    begin
+      Synchronize(FHandler.TimerProc);
+      OSWCrossPlatform.QueryPerformanceCounter(AfterSync);
+      Next := Current + Frequency * FInterval div 1000;
+      if Next <= AfterSync then Next := AfterSync + Frequency * FInterval div 1000;
+    end;
+  end;
+end;
+
+{$ENDIF}
+
+{ @routine $50A7EC TASAPHandler_Create }
+constructor TASAPHandler.Create;
+begin
+  inherited Create;
+  {$IFDEF LINUX}
+  FCriticalSection := TCriticalSection.Create;
+  FCriticalSection.Acquire;
+  FThread := TTimerThread.Create(False);
+  with FThread do
+  begin
+    FHandler := Self;
+    FreeOnTerminate := False;
+    Priority := tpTimeCritical;
+    FInterval := 1;
+  end;
+  FCriticalSection.Release;
+  {$ELSE}
+  FWindow := Classes.AllocateHWnd(WindowProc);
+  PostMessage(FWindow, CadencerTickMessage, 0, 0);
+  {$ENDIF}
+end;
+{ @end $50A7EC }
+
+{ @routine $50A844 TASAPHandler_Destroy }
+destructor TASAPHandler.Destroy;
+begin
+  {$IFDEF LINUX}
+  FCriticalSection.Acquire;
+  FThread.Terminate;
+  CheckSynchronize;
+  FThread.WaitFor;
+  FThread.Free;
+  FCriticalSection.Free;
+  {$ELSE}
+  if FTimer <> 0 then KillTimer(FWindow, FTimer);
+  Classes.DeallocateHWnd(FWindow);
+  {$ENDIF}
+  inherited Destroy;
+end;
+{ @end $50A844 }
+
+{$IFDEF LINUX}
+procedure TASAPHandler.TimerProc;
+var
+  Message: TLMessage;
+begin
+  Message.Msg := $1060D;
+  Cadence(Message);
+end;
+
+procedure TASAPHandler.Cadence(var Message: TLMessage);
+{$ELSE}
+{ @routine $50A884 TASAPHandler_WindowProc }
+procedure TASAPHandler.WindowProc(var Message: TMessage);
+{$ENDIF}
+var
+  Index: Integer;
+  Cadencer: TOSWCadencer;
+begin
+  {$IFDEF LINUX}
+  if (ASAPHandler <> nil) and (ActiveCadencers <> nil) and (ActiveCadencers.Count <> 0) then
+  begin
+  {$ELSE}
+  if Message.Msg = WM_TIMER then
+  begin
+    KillTimer(FWindow, FTimer);
+    FTimer := 0;
+  end;
+  if (Message.Msg <> WM_TIMER) and (Cardinal(GetMessageTime) = GetTickCount) then
+  begin
+    Inc(FConsecutiveTicks);
+    if FConsecutiveTicks > 5000 then
+    begin
+      if FTimer = 0 then FTimer := SetTimer(FWindow, 1, 1, nil);
+      FConsecutiveTicks := 0;
+    end;
+  end
+  else
+    FConsecutiveTicks := 0;
+  if FTimer <> 0 then
+  begin
+    Message.Result := 0;
+    Exit;
+  end;
+  if not HandlingCadencerTick then
+  begin
+    HandlingCadencerTick := True;
+    try
+      if (Message.Msg = CadencerTickMessage) or (Message.Msg = WM_TIMER) then
+      begin
+        {$ENDIF}
+        for Index := ActiveCadencers.Count - 1 downto 0 do
+        begin
+          Cadencer := TOSWCadencer(ActiveCadencers[Index]);
+          if Assigned(Cadencer) and (Cadencer.FMode = cmASAP) and Cadencer.Enabled and
+             (Cadencer.FProgressDepth = 0) then
+          begin
+            if Application.Terminated then Cadencer.SetEnabled(False)
+            else
+              try
+                Cadencer.Progress;
+                {$IFNDEF COMPANION}
+                Cadencer.FProgressErrors := 0;
+                {$ENDIF}
+              except
+                {$IFDEF COMPANION}
+                Application.HandleException(Self);
+                Cadencer.SetEnabled(False);
+                {$ELSE}
+                if Cadencer.FProgressErrors > 500 then
+                begin
+                  Application.HandleException(Self);
+                  Cadencer.SetEnabled(False);
+                end
+                else if Cadencer.FScene <> nil then
+                  Cadencer.FScene.UnlockUpdating;
+                Inc(Cadencer.FProgressErrors);
+                {$ENDIF}
+              end;
+          end;
+        end;
+        {$IFNDEF LINUX}
+        ActiveCadencers.Pack;
+        if ActiveCadencers.Count = 0 then
+        begin
+          ActiveCadencers.Free;
+          ActiveCadencers := nil;
+          ASAPHandler.Free;
+          ASAPHandler := nil;
+        end
+        else
+          PostMessage(FWindow, CadencerTickMessage, 0, 0);
+      end;
+    finally
+      HandlingCadencerTick := False;
+    end;
+    {$ENDIF}
+  end;
+  {$IFNDEF LINUX}
+  Message.Result := 0;
+  {$ENDIF}
+end;
+{ @end $50A884 }
+
+{ @routine $50AAE0 TOSWCadencer_Create }
+constructor TOSWCadencer.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FTimeReference := cmPerformanceCounter;
+  FDownTime := GetRawReferenceTime;
+  FOriginTime := FDownTime;
+  FTimeMultiplier := 1;
+  FSleepLength := -1;
+  FProgressErrors := 0;
+  FProgressPaused := False;
+  SetMode(cmASAP);
+  SetEnabled(True);
+end;
+{ @end $50AAE0 }
+
+{ @routine $50AB70 TOSWCadencer_Destroy }
+destructor TOSWCadencer.Destroy;
+begin
+  UnregisterASAPCadencer(Self);
+  FSubscribers.Free;
+  FSubscribers := nil;
+  inherited Destroy;
+end;
+{ @end $50AB70 }
+
+{ @routine $50ABAC TOSWCadencer_Subscribe }
+procedure TOSWCadencer.Subscribe(Client: TOSWCadenceAbleComponent);
+begin
+  if FSubscribers = nil then FSubscribers := TList.Create;
+  if FSubscribers.IndexOf(Client) < 0 then
+  begin
+    FSubscribers.Add(Client);
+    Client.FreeNotification(Self);
+  end;
+end;
+{ @end $50ABAC }
+
+{ @routine $50ABEC TOSWCadencer_Unsubscribe }
+procedure TOSWCadencer.Unsubscribe(Client: TOSWCadenceAbleComponent);
+var
+  Index: Integer;
+begin
+  if FSubscribers <> nil then
+  begin
+    Index := FSubscribers.IndexOf(Client);
+    if Index >= 0 then
+    begin
+      FSubscribers.Delete(Index);
+      Client.RemoveFreeNotification(Self);
+    end;
+  end;
+end;
+{ @end $50ABEC }
+
+{ @routine $50AC1C TOSWCadencer_Notification }
+procedure TOSWCadencer.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  if Operation = opRemove then
+  begin
+    if AComponent = FScene then FScene := nil;
+    if FSubscribers <> nil then FSubscribers.Remove(AComponent);
+  end;
+  inherited Notification(AComponent, Operation);
+end;
+{ @end $50AC1C }
+
+{ @routine $50AC54 TOSWCadencer_Loaded }
+procedure TOSWCadencer.Loaded;
+begin
+  inherited Loaded;
+  RestartASAP;
+end;
+{ @end $50AC54 }
+
+{ @routine $50AC68 TOSWCadencer_OnIdleEvent }
+procedure TOSWCadencer.OnIdleEvent(Sender: TObject; var Done: Boolean);
+begin
+  Progress;
+  Done := False;
+end;
+{ @end $50AC68 }
+
+{ @routine $50AC78 TOSWCadencer_RestartASAP }
+procedure TOSWCadencer.RestartASAP;
+begin
+  if not (csLoading in ComponentState) then
+    if (FMode in [cmASAP, cmApplicationIdle]) and not (csDesigning in ComponentState) and
+       Assigned(FScene) and Enabled then
+      RegisterASAPCadencer(Self)
+    else
+      UnregisterASAPCadencer(Self);
+end;
+{ @end $50AC78 }
+
+{ @routine $50ACA8 TOSWCadencer_SetEnabled }
+procedure TOSWCadencer.SetEnabled(Value: Boolean);
+begin
+  if (Value <> Enabled) and (not Value or (FTimeMultiplier <> 0)) then
+  begin
+    FEnabled := Value;
+    if not (csDesigning in ComponentState) then
+    begin
+      if Enabled then FOriginTime := GetRawReferenceTime + FOriginTime - FDownTime
+      else FDownTime := GetRawReferenceTime;
+      RestartASAP;
+    end;
+  end;
+end;
+{ @end $50ACA8 }
+
+{ @routine $50AD04 TOSWCadencer_SetScene }
+procedure TOSWCadencer.SetScene(Value: TOSWScene);
+begin
+  if Value <> FScene then
+  begin
+    if FScene <> nil then
+    begin
+      FScene.RemoveFreeNotification(Self);
+      FScene.Cadencer := nil;
+    end;
+    FScene := Value;
+    if FScene <> nil then
+    begin
+      FScene.FreeNotification(Self);
+      FScene.Cadencer := Self;
+    end;
+    RestartASAP;
+  end;
+end;
+{ @end $50AD04 }
+
+{ @routine $50AD44 TOSWCadencer_SetTimeMultiplier }
+procedure TOSWCadencer.SetTimeMultiplier(const Value: Double);
+var
+  RawTime: Double;
+begin
+  if Value <> FTimeMultiplier then
+  begin
+    if Value = 0 then
+    begin
+      if FTimeMultiplier <> 0 then FLastMultiplier := FTimeMultiplier;
+      SetEnabled(False);
+    end
+    else
+    begin
+      RawTime := GetRawReferenceTime;
+      if FTimeMultiplier = 0 then
+      begin
+        FTimeMultiplier := Value;
+        SetEnabled(True);
+        FOriginTime := RawTime - (RawTime - FOriginTime) * FLastMultiplier / Value;
+      end
+      else
+        FOriginTime := RawTime - (RawTime - FOriginTime) * FTimeMultiplier / Value;
+    end;
+    FTimeMultiplier := Value;
+  end;
+end;
+{ @end $50AD44 }
+
+{ @routine $50AE08 TOSWCadencer_StoreTimeMultiplier }
+function TOSWCadencer.StoreTimeMultiplier: Boolean;
+begin
+  Result := FTimeMultiplier <> 1;
+end;
+{ @end $50AE08 }
+
+{ @routine $50AE20 TOSWCadencer_SetMode }
+procedure TOSWCadencer.SetMode(Value: TOSWCadencerMode);
+begin
+  if Value <> FMode then
+  begin
+    if FMode <> cmManual then UnregisterASAPCadencer(Self);
+    FMode := Value;
+    RestartASAP;
+  end;
+end;
+{ @end $50AE20 }
+
+{ @routine $50AE48 TOSWCadencer_SetTimeReference }
+procedure TOSWCadencer.SetTimeReference(Value: TOSWCadencerTimeReference);
+begin
+  FTimeReference := Value;
+end;
+{ @end $50AE48 }
+
+{ @routine $50AE4C TOSWCadencer_ProgressDeltaTime }
+procedure TOSWCadencer.ProgressDeltaTime;
+var
+  RemainingTime: Double;
+begin
+  if FProgressPaused then
+  begin
+    if FFixedFrameRate > 0 then
+      FProgressTime.DeltaTime := (1 / FFixedFrameRate) * FTimeMultiplier
+    else
+      FProgressTime.DeltaTime := GetCurrentTime - FProgressTime.NewTime;
+    CurrentTime := FProgressTime.NewTime;
+    FOriginTime := FProgressTime.DeltaTime / FTimeMultiplier + FOriginTime;
+    if FProgressTime.DeltaTime > FProgressTime.NewTime then
+      FProgressTime.DeltaTime := FProgressTime.NewTime;
+    FLastTime := FProgressTime.NewTime - FProgressTime.DeltaTime;
+  end
+  else if FFixedFrameRate > 0 then
+  begin
+    FProgressTime.DeltaTime := (1 / FFixedFrameRate) * FTimeMultiplier;
+    FProgressTime.NewTime := FProgressTime.NewTime + FProgressTime.DeltaTime;
+  end
+  else
+  begin
+    FProgressTime.NewTime := GetCurrentTime;
+    FProgressTime.DeltaTime := FProgressTime.NewTime - FLastTime;
+  end;
+  if (FProgressTime.DeltaTime >= FMinDeltaTime) and (FProgressTime.DeltaTime >= FFixedDeltaTime) then
+  begin
+    if (FMaxDeltaTime > 0) and (FProgressTime.DeltaTime > FMaxDeltaTime) then
+    begin
+      if FProgressPaused then
+      begin
+        FProgressTime.DeltaTime := FMaxDeltaTime;
+        FLastTime := FProgressTime.NewTime - FProgressTime.DeltaTime;
+      end
+      else
+      begin
+        FOriginTime := (FProgressTime.DeltaTime - FMaxDeltaTime) / FTimeMultiplier + FOriginTime;
+        FProgressTime.DeltaTime := FMaxDeltaTime;
+        FProgressTime.NewTime := FLastTime + FProgressTime.DeltaTime;
+      end;
+      CurrentTime := FProgressTime.NewTime;
+    end;
+    RemainingTime := FProgressTime.DeltaTime;
+    if FFixedDeltaTime > 0 then FProgressTime.DeltaTime := FFixedDeltaTime;
+    while RemainingTime >= FProgressTime.DeltaTime do
+    begin
+      FLastTime := FLastTime + FProgressTime.DeltaTime;
+      if FProgressTime.DeltaTime <= 0 then Break;
+      RemainingTime := RemainingTime - FProgressTime.DeltaTime;
+    end;
+  end;
+end;
+{ @end $50AE4C }
+
+{ @routine $50B090 TOSWCadencer_Progress }
+procedure TOSWCadencer.Progress;
+var
+  RemainingTime: Double;
+  ProgressEvents, Index: Integer;
+  Times: TProgressTimes;
+begin
+  if FProgressDepth < 0 then Exit;
+  if not Enabled then Exit;
+  if FSleepLength >= 0 then SysUtils.Sleep(FSleepLength);
+  if FMode = cmASAP then
+  begin
+    Application.ProcessMessages;
+    if (ActiveCadencers = nil) or (ActiveCadencers.IndexOf(Self) < 0) then Exit;
+  end;
+  Inc(FProgressDepth);
+  try
+    FFrameCount := FFrameCount + 1;
+    if FProgressPaused then
+    begin
+      if FFixedFrameRate > 0 then
+        FProgressTime.DeltaTime := (1 / FFixedFrameRate) * FTimeMultiplier
+      else
+        FProgressTime.DeltaTime := GetCurrentTime - FProgressTime.NewTime;
+      CurrentTime := FProgressTime.NewTime;
+      FOriginTime := FProgressTime.DeltaTime / FTimeMultiplier + FOriginTime;
+      if FProgressTime.DeltaTime > FProgressTime.NewTime then
+        FProgressTime.DeltaTime := FProgressTime.NewTime;
+      FLastTime := FProgressTime.NewTime - FProgressTime.DeltaTime;
+    end
+    else if FFixedFrameRate > 0 then
+    begin
+      FProgressTime.DeltaTime := (1 / FFixedFrameRate) * FTimeMultiplier;
+      FProgressTime.NewTime := FProgressTime.NewTime + FProgressTime.DeltaTime;
+    end
+    else
+    begin
+      FProgressTime.NewTime := GetCurrentTime;
+      FProgressTime.DeltaTime := FProgressTime.NewTime - FLastTime;
+    end;
+    if (FProgressTime.DeltaTime >= FMinDeltaTime) and (FProgressTime.DeltaTime >= FFixedDeltaTime) then
+    begin
+      if (FMaxDeltaTime > 0) and (FProgressTime.DeltaTime > FMaxDeltaTime) then
+      begin
+        if FProgressPaused then
+        begin
+          FProgressTime.DeltaTime := FMaxDeltaTime;
+          FLastTime := FProgressTime.NewTime - FProgressTime.DeltaTime;
+        end
+        else
+        begin
+          FOriginTime := (FProgressTime.DeltaTime - FMaxDeltaTime) / FTimeMultiplier + FOriginTime;
+          FProgressTime.DeltaTime := FMaxDeltaTime;
+          FProgressTime.NewTime := FLastTime + FProgressTime.DeltaTime;
+        end;
+        CurrentTime := FProgressTime.NewTime;
+      end;
+      RemainingTime := FProgressTime.DeltaTime;
+      if FFixedDeltaTime > 0 then FProgressTime.DeltaTime := FFixedDeltaTime;
+      ProgressEvents := 0;
+      if (RemainingTime >= FProgressTime.DeltaTime) and Assigned(FBeforeProgress) and
+        not (csDesigning in ComponentState) then
+      begin
+        FBeforeProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
+        ProgressEvents := 1;
+      end;
+      while RemainingTime >= FProgressTime.DeltaTime do
+      begin
+        Inc(ProgressEvents);
+        FLastTime := FLastTime + FProgressTime.DeltaTime;
+        if Assigned(FScene) and (FProgressTime.DeltaTime <> 0) then
+        begin
+          FProgressDepth := -FProgressDepth;
+          try
+            FScene.Progress(FProgressTime.DeltaTime, FLastTime);
+          finally
+            FProgressDepth := -FProgressDepth;
+          end;
+        end;
+        Times.DeltaTime := FProgressTime.DeltaTime;
+        Times.NewTime := FLastTime;
+        if not FProgressPaused and Assigned(FSubscribers) then
+          for Index := 0 to FSubscribers.Count - 1 do
+            if FSubscribers.List^[Index] <> nil then
+              TOSWCadenceAbleComponent(FSubscribers.List^[Index]).DoProgress(Times);
+        if Assigned(FOnProgress) and not (csDesigning in ComponentState) then
+          FOnProgress(Self, FProgressTime.DeltaTime, FLastTime);
+        if FProgressTime.DeltaTime <= 0 then Break;
+        RemainingTime := RemainingTime - FProgressTime.DeltaTime;
+      end;
+      if (ProgressEvents > 0) and Assigned(FAfterProgress) then
+        FAfterProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
+    end;
+  finally
+    Dec(FProgressDepth);
+  end;
+end;
+{ @end $50B090 }
+
+{ @routine $50B644 TOSWCadencer_GetRawReferenceTime }
+function TOSWCadencer.GetRawReferenceTime: Double;
+var
+  Counter: Int64;
+begin
+  case FTimeReference of
+    cmRTC: Result := Now * 86400;
+    cmPerformanceCounter:
+      begin
+        OSWCrossPlatform.QueryPerformanceCounter(Counter);
+        Result := Counter / CounterFrequency;
+      end;
+    cmExternal: Result := CurrentTime;
+  else
+    Result := 0;
+  end;
+end;
+{ @end $50B644 }
+
+{ @routine $50B6A8 TOSWCadencer_GetCurrentTime }
+function TOSWCadencer.GetCurrentTime: Double;
+begin
+  Result := (GetRawReferenceTime - FOriginTime) * FTimeMultiplier;
+  CurrentTime := Result;
+end;
+{ @end $50B6A8 }
+
+{ @routine $50B6D4 TOSWCadencer_GetProgressTimes }
+function TOSWCadencer.GetProgressTimes: TProgressTimes;
+begin
+  Result.DeltaTime := FProgressTime.DeltaTime;
+  Result.NewTime := FProgressTime.NewTime;
+end;
+{ @end $50B6D4 }
+
+{$IFDEF LINUX}
+function TOSWCadencer.IsBusy: Boolean;
+begin
+  Result := FProgressDepth <> 0;
+end;
+
+{$ENDIF}
+
+{ @routine $50B6F8 TOSWCadencer_Reset }
+procedure TOSWCadencer.Reset;
+begin
+  FLastTime := 0;
+  FDownTime := GetRawReferenceTime;
+  FOriginTime := FDownTime;
+end;
+{ @end $50B6F8 }
+
+{ @routine $50B72C TOSWCadencer_Restart }
+procedure TOSWCadencer.Restart;
+begin
+  if Enabled and (FMode in [cmASAP, cmApplicationIdle]) then
+    RegisterASAPCadencer(Self)
+  else
+    UnregisterASAPCadencer(Self);
+end;
+{ @end $50B72C }
+
+{$IFDEF LINUX}
+procedure TOSWCadencer.SetCurrentTime(Value: Double);
+begin
+  FLastTime := Value - (CurrentTime - FLastTime);
+  FOriginTime := FOriginTime + (CurrentTime - Value);
+  CurrentTime := Value;
+end;
+{$ENDIF}
+
+{ @routine $50B748 TOSWCustomCadencedComponent_Destroy }
+destructor TOSWCustomCadencedComponent.Destroy;
+begin
+  SetCadencer(nil);
+  inherited Destroy;
+end;
+{ @end $50B748 }
+
+{ @routine $50B778 TOSWCustomCadencedComponent_Notification }
+procedure TOSWCustomCadencedComponent.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  if (Operation = opRemove) and (AComponent = FCadencer) then SetCadencer(nil);
+  inherited Notification(AComponent, Operation);
+end;
+{ @end $50B778 }
+
+{ @routine $50B7A4 TOSWCustomCadencedComponent_SetCadencer }
+procedure TOSWCustomCadencedComponent.SetCadencer(Value: TOSWCadencer);
+begin
+  if Value <> FCadencer then
+  begin
+    if FCadencer <> nil then FCadencer.Unsubscribe(Self);
+    FCadencer := Value;
+    if FCadencer <> nil then FCadencer.Subscribe(Self);
+  end;
+end;
+{ @end $50B7A4 }
+
+// @unit-initialization $50B828
+initialization
+  {$IFNDEF LINUX}
+  CadencerTickMessage := RegisterWindowMessage('TickOSWCadencer');
+  {$ENDIF}
+  if not OSWCrossPlatform.QueryPerformanceFrequency(CounterFrequency) then CounterFrequency := 0;
+// @unit-finalization $50B7D0
+finalization
+  if Assigned(ActiveCadencers) then FreeAndNil(ActiveCadencers);
+  if Assigned(ASAPHandler) then FreeAndNil(ASAPHandler);
+end.

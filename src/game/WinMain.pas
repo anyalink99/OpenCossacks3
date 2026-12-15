@@ -1,0 +1,1074 @@
+unit WinMain;
+
+interface
+
+uses {$IFNDEF LINUX}AppEvnts,{$ENDIF} Classes, Controls, Dialogs, ExtCtrls, Forms,
+  {$IFNDEF LINUX}Messages,{$ENDIF}{$IFDEF FPC} LCLType, LMessages,{$ENDIF}
+  Types, XLocaleTable, XProject{$IFNDEF LINUX}, XVideoPlayer{$ENDIF}, XTypes;
+
+type
+  TFileNameChar = Char;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  TWMHotKey = record
+    Msg: Cardinal;
+    {$IFDEF CPU64}
+    UnusedMsg: Cardinal;
+    {$ENDIF}
+    HotKey: WPARAM;
+    Unused: LPARAM;
+    Result: LRESULT;
+  end;
+{$ENDIF}
+{$ENDIF}
+
+  TMainForm = class(TForm) // @size $320
+  published
+{$IFDEF LINUX}
+    ApplicationEvents: TApplicationProperties;
+{$ELSE}
+    ApplicationEvents: TApplicationEvents; // @offset $2F8
+{$ENDIF}
+    procedure FormResize(Sender: TObject); // @addr $8EED3C
+    procedure FormDestroy(Sender: TObject); // @addr $8EEE1C
+    procedure FormCreate(Sender: TObject); // @addr $8EEE74
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean); // @addr $8EFFF0
+    procedure MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer); // @addr $8F001C
+    procedure MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer); // @addr $8F0068
+    procedure MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer); // @addr $8F00B0
+    procedure MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean); // @addr $8F00FC
+    procedure MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); // @addr $8F0150
+    procedure MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); // @addr $8F0188
+    procedure KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState); // @addr $8F01C0
+    procedure KeyUp(Sender: TObject; var Key: Word; Shift: TShiftState); // @addr $8F01E0
+    procedure KeyPress(Sender: TObject; var Key: Char); // @addr $8F0200
+    procedure FormPaint(Sender: TObject); // @addr $8F0214
+    procedure ApplicationEventsActivate(Sender: TObject); // @addr $8F0884
+    procedure ApplicationEventsDeactivate(Sender: TObject); // @addr $8F0918
+  protected
+    procedure CreateParams(var Params: TCreateParams); override; // @addr $8EFFD4 @slot $98
+{$IFDEF FPC}
+    procedure WMSysCommand(var Message: TLMSysCommand); message LM_SYSCOMMAND;
+{$IFNDEF LINUX}
+    procedure WMHotKey(var Message: TWMHotKey); message WM_HOTKEY;
+{$ENDIF}
+    procedure CNKeyDown(var Message: TLMKey); message CN_KEYDOWN;
+    procedure CNKeyUp(var Message: TLMKey); message CN_KEYUP;
+    procedure CNChar(var Message: TLMKey); message CN_CHAR;
+    procedure CNSysChar(var Message: TLMKey); message CN_SYSCHAR;
+    procedure CNSysKeyDown(var Message: TLMKey); message CN_SYSKEYDOWN;
+    procedure CNSysKeyUp(var Message: TLMKey); message CN_SYSKEYUP;
+{$ELSE}
+    procedure WMSysCommand(var Message: TWMSysCommand); message WM_SYSCOMMAND; // @addr $8F0548 @dmt $112
+    procedure WMHotKey(var Message: TWMHotKey); message WM_HOTKEY; // @addr $8F05B0 @dmt $312
+    procedure CNKeyDown(var Message: TWMKeyDown); message CN_KEYDOWN; // @addr $8F0658 @dmt $BD00
+    procedure CNKeyUp(var Message: TWMKeyUp); message CN_KEYUP; // @addr $8F069C @dmt $BD01
+    procedure CNChar(var Message: TWMChar); message CN_CHAR; // @addr $8F0630 @dmt $BD02
+    procedure CNSysChar(var Message: TWMSysChar); message CN_SYSCHAR; // @addr $8F06E0 @dmt $BD06
+    procedure CNSysKeyDown(var Message: TWMSysKeyDown); message CN_SYSKEYDOWN; // @addr $8F0708 @dmt $BD04
+    procedure CNSysKeyUp(var Message: TWMSysKeyUp); message CN_BASE + WM_SYSKEYUP; // @addr $8F0758 @dmt $BD05
+{$ENDIF}
+  public
+    constructor Create(AOwner: TComponent); override; // @addr $8F0808 @slot $2C
+  public
+    Project: TXProject; // @offset $2FC
+    FullScreenModeIndex: Integer; // @offset $300
+{$IFDEF LINUX}
+    Timer: TTimer;
+{$ENDIF}
+    ChangingActivation: Boolean; // @offset $304
+    FHideHelloScreen: Boolean; // @offset $305
+{$IFNDEF LINUX}
+    Timer: TTimer; // @offset $308
+    VideoForm: TForm; // @offset $30C
+    VideoTimer: TTimer; // @offset $310
+    VideoPlayList: TXVideoPlayList; // @offset $314
+    FVideoRunMarker: Integer; // @offset $318
+    FVideoStatusFile: AnsiString; // @offset $31C
+    procedure VideoFinished(Sender: TObject); // @addr $8F0A08
+    procedure VideoTimerTick(Sender: TObject); // @addr $8F0A1C
+    procedure VideoKeyPress(Sender: TObject; var Key: Char); // @addr $8F0A50
+    procedure VideoClick(Sender: TObject); // @addr $8F0A64
+{$ENDIF}
+{$IFDEF FPC}
+    function IsShortCut(var Message: TLMKey): Boolean; override;
+{$ELSE}
+    function IsShortCut(var Message: TWMKey): Boolean; override; // @addr $8F07A8 @dmt -85
+{$ENDIF}
+    function Text(const ID, Name: AnsiString; Table: TXLocaleTable; Tables: TXLocaleTableList): AnsiString; // @addr $8EE3A0
+    function EngineMessageDlg(const Msg, Caption, YesText, NoText, OKText, CancelText: AnsiString; Kind: TMsgDlgType; Buttons: TMsgDlgButtons): Integer; // @addr $8EE490
+    procedure InitEngine(DisplayMode: TXDisplayMode); // @addr $8EE5B8
+    procedure OnFrameTimer(Sender: TObject); // @addr $8F0A78
+    procedure RegisterHotKeys; // @addr $8F07B0
+    procedure UnregisterHotKeys; // @addr $8F07E4
+    destructor Destroy; override; // @addr $8F0858
+  end;
+
+{$IFDEF LINUX}
+function DefaultSaveLocation: AnsiString;
+function DefaultOpenLocation: AnsiString;
+{$ENDIF}
+
+var
+  MainForm: TMainForm; // @addr $906068
+
+implementation
+
+uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, StdCtrls, SysUtils,
+  {$IFDEF LINUX}LCLIntf,{$ELSE}Windows, XMonitorApi,{$ENDIF}
+  OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
+  OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
+  Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
+  frmConfig, debug;
+
+{$IFNDEF FPC}
+type
+  PtrInt = Integer;
+  PtrUInt = Cardinal;
+{$ENDIF}
+
+{$IFDEF LINUX}
+{$R *.lfm}
+{$ELSE}
+{$R *.dfm}
+{$ENDIF}
+
+const
+  ProjectFileName = {$IFDEF LINUX}'data/projects/project.main.prj'{$ELSE}'data\projects\project.main.prj'{$ENDIF};
+
+{$IFDEF LINUX}
+resourcestring
+  SDefaultSaveLocation = 'data/maps';
+  SDefaultOpenLocation = 'data/maps';
+
+function DefaultSaveLocation: AnsiString;
+begin
+  Result := ExtractFilePath(Application.ExeName) + SDefaultSaveLocation;
+end;
+
+function DefaultOpenLocation: AnsiString;
+begin
+  Result := ExtractFilePath(Application.ExeName) + SDefaultOpenLocation;
+end;
+{$ENDIF}
+
+{ @routine $8EE3A0 TMainForm_Text }
+function TMainForm.Text(const ID, Name: AnsiString; Table: TXLocaleTable; Tables: TXLocaleTableList): AnsiString;
+begin
+  if ID = '' then
+    Result := Table.GetValueByKey(Name)
+  else
+    Result := Tables.GetValues(ID, Name, Tables.FExpandIncludes);
+  if Result = '' then
+    Result := Name;
+  Result := StringReplace(Result, #13#10, ' ', [rfReplaceAll, rfIgnoreCase]);
+  Result := StringReplace(Result, #10#13, ' ', [rfReplaceAll, rfIgnoreCase]);
+end;
+{ @end $8EE3A0 }
+
+{ @routine $8EE490 TMainForm_EngineMessageDlg }
+function TMainForm.EngineMessageDlg(const Msg, Caption, YesText, NoText, OKText, CancelText: AnsiString; Kind: TMsgDlgType; Buttons: TMsgDlgButtons): Integer;
+var
+  Dialog: TForm;
+  I: Integer;
+begin
+  Dialog := CreateMessageDialog(Msg, Kind, Buttons);
+  Dialog.HelpContext := 0;
+  Dialog.HelpFile := '';
+  Dialog.Position := poScreenCenter;
+  Dialog.Caption := Caption;
+  for I := 0 to Dialog.ComponentCount - 1 do
+    if Dialog.Components[I] is TButton then
+    begin
+      if TButton(Dialog.Components[I]).ModalResult = mrYes then
+        TButton(Dialog.Components[I]).Caption := YesText
+      else if TButton(Dialog.Components[I]).ModalResult = mrNo then
+        TButton(Dialog.Components[I]).Caption := NoText
+      else if TButton(Dialog.Components[I]).ModalResult = mrOk then
+        TButton(Dialog.Components[I]).Caption := OKText
+      else if TButton(Dialog.Components[I]).ModalResult = mrCancel then
+        TButton(Dialog.Components[I]).Caption := CancelText;
+    end;
+  Result := Dialog.ShowModal;
+  Dialog.Free;
+end;
+{ @end $8EE490 }
+
+{ @routine $8EE5B8 TMainForm_InitEngine }
+procedure TMainForm.InitEngine(DisplayMode: TXDisplayMode);
+var
+  Mode: TXViewerMode;
+begin
+  if DisplayMode = dmWindow then
+  begin
+    Mode := vmWindow;
+    Top := 0;
+    Left := 0;
+    Width := ClampValue(1280, 0, Screen.Width);
+    Height := ClampValue(768, 0, Screen.Height);
+    {$IFNDEF LINUX}OnPaint := FormPaint;{$ENDIF}
+    BorderStyle := bsSizeable;
+    BorderIcons := [biSystemMenu, biMinimize, biMaximize];
+    {$IFDEF LINUX}WindowState := wsMaximized;{$ENDIF}
+  end
+  else {$IFNDEF LINUX}if DisplayMode = dmWindowFullScreen then{$ENDIF}
+  begin
+    Mode := vmWindow;
+    Top := 0;
+    Left := 0;
+    Width := Screen.Width;
+    Height := Screen.Height;
+    {$IFNDEF LINUX}OnPaint := FormPaint;{$ENDIF}
+    BorderStyle := bsNone;
+    BorderIcons := [];
+    {$IFDEF LINUX}WindowState := wsFullScreen;{$ENDIF}
+  end
+{$IFNDEF LINUX}
+  else
+  begin
+    Mode := vmNone;
+    Top := 0;
+    Left := 0;
+    Width := ClampValue(Width, 0, Screen.Width);
+    Height := ClampValue(Height, 0, Screen.Height);
+    OnPaint := nil;
+    BorderStyle := bsNone;
+    BorderIcons := [];
+  end
+{$ENDIF};
+  if not FHideHelloScreen then FormHelloScreen.Show;
+  Application.ProcessMessages;
+  Randomize;
+  Project := TXProject.CreateInitialized(MainForm, ProjectFileName,
+    Mode, MainForm.Handle, Self);
+  Project.FCadencer.SetEnabled(False);
+  if DMScript.HasErrors and Assigned(vApplicationFileIO) and (vApplicationFileIO.FMods.FFileCount > 0) then
+    ShowMessage('Warning. Error compiling scripts. Try to disable some mods via Mod Manager or verify steam cache.')
+  else if DMScript.HasErrors then
+    ShowMessage('Warning. Error compiling scripts. Try to verify steam cache.');
+  Application.Title := Project.Resources.FLocaleTable.GetValueByKey('CORE.APP.TITLE');
+  if Application.Title = '' then
+  begin
+    Application.Title := Application.ExeName;
+{$IFNDEF LINUX}
+    if Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE') <> '' then
+      SetWindowTextW({$IFDEF FPC}Handle{$ELSE}Application.Handle{$ENDIF}, PWideChar(Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE')));
+{$ENDIF}
+  end;
+{$IFNDEF LINUX}
+  if VideoPlayList <> nil then
+  begin
+    VideoPlayList.LoadFromFile(Project.Resources.FPreviewVideoLibraryFileName);
+    VideoPlayList.Play;
+    if VideoTimer <> nil then VideoTimer.Enabled := True;
+  end;
+{$ENDIF}
+  ReleaseFormHelloScreen;
+{$IFNDEF LINUX}
+  if VideoForm <> nil then
+  begin
+    VideoForm.Cursor := crNone;
+    VideoForm.ShowModal;
+  end;
+{$ENDIF}
+  Visible := True;
+  SetFocus;
+  BringToFront;
+{$IFNDEF LINUX}
+{$IFNDEF FPC}
+  ShowWindow(Application.Handle, SW_HIDE);
+  {$IFDEF CPUX86_64}
+  SetWindowLongPtr(Application.Handle, GWL_EXSTYLE,
+    (GetWindowLongPtr(Application.Handle, GWL_EXSTYLE) and not WS_EX_APPWINDOW) or WS_EX_TOOLWINDOW);
+  {$ELSE}
+  SetWindowLong(Application.Handle, GWL_EXSTYLE,
+    (GetWindowLong(Application.Handle, GWL_EXSTYLE) and not WS_EX_APPWINDOW) or WS_EX_TOOLWINDOW);
+  {$ENDIF}
+  ShowWindow(Application.Handle, SW_SHOW);
+{$ENDIF}
+{$ENDIF}
+  ChangingActivation := False;
+  ApplicationEvents.OnActivate := ApplicationEventsActivate;
+  ApplicationEvents.OnDeactivate := ApplicationEventsDeactivate;
+  if Mode = vmWindow then
+  begin
+    Project.FViewer.SetViewerMode(vmWindow);
+    FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+  end
+  else
+  begin
+    Project.FViewer.SetViewerMode(vmFullScreen);
+    FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+    Project.FViewer.FFullScreenViewer.SetScreenMode(FullScreenModeIndex);
+  end;
+  Project.FViewer.BeginUpdate;
+  with Project.FViewer do
+  begin
+    {$IFNDEF LINUX}FFullScreenViewer.FOnPaint := FormPaint;{$ENDIF}
+    SetLeft(0);
+  end;
+  Project.FViewer.SetTop(0);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogStart(25);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogEnd(50);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogDistance(fdEyeRadial);
+  Project.FViewer.GetBuffer.SetBackgroundColor(0);
+  Project.FViewer.GetBuffer.AmbientColor.SetColorVector(clrWhite);
+  Project.FViewer.GetBuffer.SetFogEnable(True);
+  Project.FViewer.GetBuffer.SetShadeModel(smSmooth);
+  Project.FViewer.SetRefreshRate(0);
+  if not (roTwoSideLighting in Project.FViewer.GetBuffer.ContextOptions) then
+    Project.FViewer.GetBuffer.SetContextOptions(Project.FViewer.GetBuffer.ContextOptions + [roTwoSideLighting]);
+  if Project.FViewer.GetViewerMode = vmWindow then
+  begin
+    Project.FViewer.SetAlign(alClient);
+    Project.FViewer.SetSize(ClientWidth, ClientHeight);
+  end;
+  Project.FViewer.SetOnMouseUp(MouseUp);
+  Project.FViewer.SetOnMouseDown(MouseDown);
+  Project.FViewer.SetOnMouseMove(MouseMove);
+  Project.FViewer.SetOnMouseWheel(MouseWheel);
+{$IFDEF LINUX}
+  OnKeyUp := nil;
+  OnKeyDown := nil;
+  OnKeyPress := nil;
+  OnMouseUp := nil;
+  OnMouseDown := nil;
+  OnMouseMove := nil;
+  OnMouseWheel := nil;
+  OnMouseWheelUp := nil;
+  OnMouseWheelDown := nil;
+  Project.FViewer.SetOnKeyUp(KeyUp);
+  Project.FViewer.SetOnKeyDown(KeyDown);
+  Project.FViewer.SetOnKeyPress(KeyPress);
+  Project.FViewer.SetOnMouseWheelUp(MouseWheelUp);
+  Project.FViewer.SetOnMouseWheelDown(MouseWheelDown);
+{$ENDIF}
+  Project.FViewer.FFullScreenViewer.SetScreenDepth(sd32bits);
+  Project.FViewer.EndUpdate;
+  Project.FCadencer.SetEnabled(True);
+end;
+{ @end $8EE5B8 }
+
+{ @routine $8EED3C TMainForm_FormResize }
+procedure TMainForm.FormResize(Sender: TObject);
+begin
+  if Assigned(Project) then
+  begin
+    if Assigned(Project.FViewer) and (Project.FViewer.GetViewerMode = vmWindow) then
+    begin
+      Project.FViewer.BeginUpdate;
+      Project.FViewer.SetSize(ClientWidth, ClientHeight);
+      Project.FViewer.EndUpdate;
+      Project.Resize(Sender);
+    end;
+{$IFNDEF LINUX}
+    UnregisterHotKey(Handle, 101);
+    UnregisterHotKey(Handle, 102);
+    UnregisterHotKey(Handle, 103);
+    RegisterHotKey(Handle, 101, 0, VK_SNAPSHOT);
+    RegisterHotKey(Handle, 102, MOD_ALT, VK_SNAPSHOT);
+    RegisterHotKey(Handle, 103, MOD_ALT, VK_F4);
+{$ENDIF}
+  end;
+end;
+{ @end $8EED3C }
+
+{ @routine $8EEE1C TMainForm_FormDestroy }
+procedure TMainForm.FormDestroy(Sender: TObject);
+begin
+  if Assigned(Project) then
+  begin
+    if Assigned(Timer) then
+    begin
+      Timer.Enabled := False;
+      Timer.OnTimer := nil;
+      Timer.Free;
+      Timer := nil;
+    end;
+    Project.Destroy;
+    Project := nil;
+  end;
+end;
+{ @end $8EEE1C }
+
+{ @routine $8EEE74 TMainForm_FormCreate }
+procedure TMainForm.FormCreate(Sender: TObject);
+const
+  HardwareFileName = 'hardware.info';
+  VideoFileName = 'video.info';
+var
+  HardwareInfoFile, AvailableVersion, VersionResponse, ResourcesFile: AnsiString;
+  SaveToGameRoot: Boolean;
+  BuildVersion, SocketDataFile, HttpDataFile: AnsiString;
+  VersionURL, UpdateURL, UpdateSocket, VersionPrefix: AnsiString;
+  HttpTimeout, MaxResponseSize: Integer;
+  CheckUpdatesDisabled: Boolean;
+  DefaultLocale: TXLocaleTable;
+  MessageID, MessageKey, CaptionID, CaptionKey: AnsiString;
+  YesID, YesKey, NoID, NoKey, OKID, OKKey, CancelID, CancelKey: AnsiString;
+  VersionLoaded, ShowConfig, SelectProfile: Boolean;
+  Parser: TOSWParserEx;
+  ConfigResult: Integer;
+  Mode: Byte;
+  Hardware: TXHardwareInfo;
+  Locales: TXLocaleTableList;
+begin
+{$IFNDEF LINUX}
+  VideoForm := nil;
+  VideoTimer := nil;
+  VideoPlayList := nil;
+  Timer := nil;
+{$ENDIF}
+  Project := nil;
+  ConfigResult := mrOk;
+
+  Parser := TOSWParserEx.Create;
+  if Parser.LoadFromFile('cossacks.ini') and (Parser.GetCount > 0) then
+  begin
+    gLogFileEnabled := Parser.GetSection(0).ReadAsBoolean('LogFileEnabled', gLogFileEnabled);
+    gLogFileRoot := Parser.GetSection(0).ReadAsBoolean('LogFileRoot', gLogFileRoot);
+    gLogFileName := Parser.GetSection(0).ReadAsString('LogFileName', gLogFileName);
+    FHideHelloScreen := Parser.GetSection(0).ReadAsBoolean('HideHelloScreen', False);
+  end;
+  Parser.Free;
+  if GetAppParamExist then
+  begin
+    gLogFileEnabled := GetAppParamDef('logfileenabled', gLogFileEnabled);
+    gLogFileRoot := GetAppParamDef('logfileroot', gLogFileRoot);
+    gLogFileName := GetAppParamDef('logfilename', gLogFileName);
+    FHideHelloScreen := GetAppParamDef('hidehello', FHideHelloScreen);
+  end;
+  {$IFDEF LINUX}FHideHelloScreen := False;{$ENDIF}
+
+  Parser := TOSWParserEx.Create;
+  Parser.LoadFromFile(ProjectFileName);
+  if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
+  ResourcesFile := Parser.GetSection(0).ReadAsString('Resource.LoadFromFile', '');
+  SaveToGameRoot := Parser.GetSection(0).ReadAsBoolean('SaveToGameRoot', False);
+  BuildVersion := Trim(Parser.GetSection(0).ReadAsString('BuildVersion', ''));
+  SocketDataFile := Trim(Parser.GetSection(0).ReadAsString('SockDataFile', ''));
+  HttpDataFile := Trim(Parser.GetSection(0).ReadAsString('HttpDataFile', ''));
+  Parser.Free;
+
+  if SaveToGameRoot then HardwareInfoFile := HardwareFileName
+  else HardwareInfoFile := OSWGetAppSaveDirectoryPath + HardwareFileName;
+  Hardware := TXHardwareInfo.Create;
+{$IFNDEF LINUX}
+  if not Hardware.OpenGLAvailable then
+    ShowMessage('Your video card does not support hardware acceleration. Try to update your video card drivers.');
+{$ENDIF}
+  VersionLoaded := Hardware.CompareFromFile(HardwareInfoFile);
+  ShowConfig := GetAppParamCom('showconfig', 1) > 0;
+  SelectProfile := (GetAppParamCom('res', 1) > 0) or
+    (GetAppParamCom('eng', 1) > 0) or (GetAppParamCom('var', 1) > 0);
+  if not VersionLoaded or ShowConfig or SelectProfile then
+  begin
+    CreateFormConfig;
+    if not SelectProfile then ConfigResult := FormConfig.ShowModal
+    else
+    begin
+      FormConfig.InitConfigPage;
+      FormConfig.SaveChanges;
+      ConfigResult := mrOk;
+    end;
+  end;
+  Hardware.Destroy;
+  if ConfigResult <> mrOk then
+  begin
+    ReleaseFormConfig;
+    Exit;
+  end;
+
+{$IFNDEF LINUX}
+  if SysUtils.FileExists('update.bin') then
+  begin
+    MoveFileEx('update.bin', 'update.exe', MOVEFILE_REPLACE_EXISTING or MOVEFILE_COPY_ALLOWED);
+    OSWCrossPlatform.Sleep(100);
+  end;
+  if SysUtils.FileExists('update.exe') then
+  begin
+    Parser := TOSWParserEx.Create;
+    Parser.LoadFromFile(HttpDataFile);
+    if Parser.GetCount > 0 then
+    begin
+      VersionURL := Trim(Parser.GetSection(0).ReadAsString('verh', ''));
+      UpdateURL := Trim(Parser.GetSection(0).ReadAsString('updh', ''));
+      UpdateSocket := Trim(Parser.GetSection(0).ReadAsString('sock', ''));
+      VersionPrefix := Trim(Parser.GetSection(0).ReadAsString('keyh', VersionPrefix));
+      HttpTimeout := Parser.GetSection(0).ReadAsInteger('outh', HttpTimeout);
+      MaxResponseSize := Parser.GetSection(0).ReadAsInteger('maxh', MaxResponseSize);
+      CheckUpdatesDisabled := Parser.GetSection(0).ReadAsBoolean('dish', CheckUpdatesDisabled);
+      if not CheckUpdatesDisabled and (VersionURL <> '') and (BuildVersion <> '') then
+      begin
+        VersionResponse := WinHTTPGet(VersionURL, HttpTimeout, HttpTimeout, HttpTimeout, MaxResponseSize);
+        if (VersionResponse <> '') and ((VersionPrefix = '') or (Pos(VersionPrefix, VersionResponse) = 1)) then
+        begin
+          if VersionPrefix = '' then AvailableVersion := VersionResponse
+          else if Pos(VersionPrefix, VersionResponse) = 1 then
+            AvailableVersion := Copy(VersionResponse, Length(VersionPrefix) + 1, Length(VersionResponse));
+          if AvailableVersion <> BuildVersion then
+          begin
+            MessageID := Parser.GetSection(0).ReadAsString('msgid', '');
+            MessageKey := Parser.GetSection(0).ReadAsString('msgkey', '');
+            CaptionID := Parser.GetSection(0).ReadAsString('capid', '');
+            CaptionKey := Parser.GetSection(0).ReadAsString('capkey', '');
+            YesID := Parser.GetSection(0).ReadAsString('yesid', '');
+            YesKey := Parser.GetSection(0).ReadAsString('yeskey', '');
+            NoID := Parser.GetSection(0).ReadAsString('noid', '');
+            NoKey := Parser.GetSection(0).ReadAsString('nokey', '');
+            OKID := Parser.GetSection(0).ReadAsString('okid', '');
+            OKKey := Parser.GetSection(0).ReadAsString('okkey', '');
+            CancelID := Parser.GetSection(0).ReadAsString('cancelid', '');
+            CancelKey := Parser.GetSection(0).ReadAsString('cancelkey', '');
+            DefaultLocale := TXLocaleTable.Create;
+            Locales := TXLocaleTableList.Create;
+            Locales.FDefaultTable := DefaultLocale;
+            Locales.FExpandIncludes := True;
+            Parser.Clear;
+            if not SaveToGameRoot and FileStreamExists(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile)) then
+              Parser.LoadFromFile(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile))
+            else
+              Parser.LoadFromFile(ResourcesFile);
+            if Parser.GetCount > 0 then
+            begin
+              gIntRegister0 := PtrInt(Parser.GetSection(0));
+              DMScript.EvaluateFile(Parser.GetSection(0).ReadAsString('OnLoadScriptFileName', ''));
+              gIntRegister0 := 0;
+              DefaultLocale.LoadFromFile(Parser.GetSection(0).ReadAsString('LocaleTableFileName', ''));
+              Locales.LoadFromTextFile(Parser.GetSection(0).ReadAsString('LocaleTableListFileName', ''));
+            end;
+            if EngineMessageDlg(Text(MessageID, MessageKey, DefaultLocale, Locales),
+              Text(CaptionID, CaptionKey, DefaultLocale, Locales),
+              Text(YesID, YesKey, DefaultLocale, Locales),
+              Text(NoID, NoKey, DefaultLocale, Locales),
+              Text(OKID, OKKey, DefaultLocale, Locales),
+              Text(CancelID, CancelKey, DefaultLocale, Locales), mtConfirmation, [mbYes, mbNo]) = mrYes then
+            begin
+              Parser.Free;
+              DefaultLocale.Free;
+              Locales.Free;
+              ShellExecute(0, 'open', 'update.exe', nil, nil, SW_SHOWNORMAL);
+              Exit;
+            end;
+            DefaultLocale.Free;
+            Locales.Free;
+          end;
+        end;
+      end;
+    end;
+    Parser.Free;
+  end;
+
+  if SaveToGameRoot then FVideoStatusFile := VideoFileName
+  else FVideoStatusFile := OSWGetAppSaveDirectoryPath + VideoFileName;
+  Parser := TOSWParserEx.Create;
+  if SysUtils.FileExists(FVideoStatusFile) then Parser.LoadFromFile(FVideoStatusFile);
+  if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
+  FVideoRunMarker := Parser.GetSection(0).ReadAsInteger('Run', 0);
+  if GetAppParamExist then
+    FVideoRunMarker := GetAppParamDef('videorunned', FVideoRunMarker);
+  Parser.GetSection(0).WriteAsInteger('Run', 1);
+  Parser.SaveToFile(FVideoStatusFile);
+  Parser.Free;
+{$ENDIF}
+  Color := clBlack;
+
+{$IFNDEF LINUX}
+  if FVideoRunMarker = 0 then
+  begin
+    VideoForm := TForm.Create(Self);
+    VideoForm.Visible := False;
+    VideoForm.BorderStyle := bsNone;
+    VideoForm.FormStyle := fsStayOnTop;
+    VideoForm.Width := Screen.Width;
+    VideoForm.Height := Screen.Height;
+    VideoForm.OnKeyPress := VideoKeyPress;
+    VideoForm.OnClick := VideoClick;
+    VideoForm.Color := clBlack;
+    VideoTimer := TTimer.Create(VideoForm);
+    VideoTimer.Interval := 55;
+    VideoTimer.OnTimer := VideoTimerTick;
+    VideoTimer.Enabled := False;
+    VideoPlayList := TXVideoPlayList.Create;
+    VideoPlayList.Player.SetOwnerWindow(VideoForm.Handle);
+    VideoPlayList.Player.SetSize(VideoForm.ClientWidth, VideoForm.ClientHeight);
+    VideoPlayList.OnFinished := VideoFinished;
+  end
+  else
+  begin
+    VideoForm := nil;
+    VideoTimer := nil;
+    VideoPlayList := nil;
+  end;
+{$ENDIF}
+
+  Parser := TOSWParserEx.Create;
+  if not SaveToGameRoot and FileStreamExists(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile)) then
+    Parser.LoadFromFile(OSWGetAppSaveDirectoryPath + ExtractFileName(ResourcesFile))
+  else
+    Parser.LoadFromFile(ResourcesFile);
+  if Parser.GetCount > 0 then Mode := GetEnumByName(cTXDisplayMode, Parser.GetSection(0).ReadAsString('DisplayMode', ''), 3)
+  else Mode := 3;
+  InitEngine(TXDisplayMode(Mode));
+  Parser.Free;
+
+{$IFDEF LINUX}
+  if Project.FProjectMode <> pmRun then FormPaint(Self);
+{$ELSE}
+  if VideoPlayList <> nil then
+  begin
+    VideoPlayList.Free;
+    VideoPlayList := nil;
+  end;
+  if VideoTimer <> nil then
+  begin
+    VideoTimer.Free;
+    VideoTimer := nil;
+  end;
+  if VideoForm <> nil then
+  begin
+    VideoForm.Free;
+    VideoForm := nil;
+  end;
+  ReleaseFormConfig;
+{$ENDIF}
+end;
+{ @end $8EEE74 }
+
+{ @routine $8EFFD4 TMainForm_CreateParams }
+procedure TMainForm.CreateParams(var Params: TCreateParams);
+begin
+  inherited CreateParams(Params);
+  Params.ExStyle := (Params.ExStyle and not WS_EX_TOOLWINDOW) or WS_EX_APPWINDOW;
+end;
+{ @end $8EFFD4 }
+
+{ @routine $8EFFF0 TMainForm_FormCloseQuery }
+procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  if Assigned(Timer) then
+  begin
+    Timer.Enabled := False;
+    Timer.OnTimer := nil;
+  end;
+  CanClose := True;
+end;
+{ @end $8EFFF0 }
+
+{ @routine $8F001C TMainForm_MouseDown }
+procedure TMainForm.MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if Assigned(Project) and Assigned(Project.GetScene.CurrentBuffer) then
+    Project.MouseDown(Sender, Button, Shift, X, Y);
+end;
+{ @end $8F001C }
+
+{ @routine $8F0068 TMainForm_MouseMove }
+procedure TMainForm.MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
+begin
+  if Assigned(Project) and Assigned(Project.GetScene.CurrentBuffer) then
+    Project.MouseMove(Sender, Shift, X, Y);
+end;
+{ @end $8F0068 }
+
+{ @routine $8F00B0 TMainForm_MouseUp }
+procedure TMainForm.MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if Assigned(Project) and Assigned(Project.GetScene.CurrentBuffer) then
+    Project.MouseUp(Sender, Button, Shift, X, Y);
+end;
+{ @end $8F00B0 }
+
+{ @routine $8F00FC TMainForm_MouseWheel }
+procedure TMainForm.MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
+begin
+  if Assigned(Project) and Assigned(Project.GetScene.CurrentBuffer) then
+    Project.MouseWheel(Sender, Shift, WheelDelta, MousePos, Handled);
+end;
+{ @end $8F00FC }
+
+{ @routine $8F0150 TMainForm_MouseWheelUp }
+procedure TMainForm.MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
+begin
+  if Assigned(Project) then
+    Project.MouseWheelUp(Sender, Shift, MousePos, Handled);
+end;
+{ @end $8F0150 }
+
+{ @routine $8F0188 TMainForm_MouseWheelDown }
+procedure TMainForm.MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
+begin
+  if Assigned(Project) then
+    Project.MouseWheelDown(Sender, Shift, MousePos, Handled);
+end;
+{ @end $8F0188 }
+
+{ @routine $8F01C0 TMainForm_KeyDown }
+procedure TMainForm.KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if Assigned(Project) then
+    Project.KeyDown(Sender, Key, Shift);
+end;
+{ @end $8F01C0 }
+
+{ @routine $8F01E0 TMainForm_KeyUp }
+procedure TMainForm.KeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if Assigned(Project) then
+    Project.KeyUp(Sender, Key, Shift);
+end;
+{ @end $8F01E0 }
+
+{ @routine $8F0200 TMainForm_KeyPress }
+procedure TMainForm.KeyPress(Sender: TObject; var Key: Char);
+begin
+  if Assigned(Project) then
+    Project.KeyPress(Sender, Key);
+end;
+{ @end $8F0200 }
+
+{ @routine $8F0214 TMainForm_FormPaint }
+procedure TMainForm.FormPaint(Sender: TObject);
+const
+  StartScriptOption = 'startscript';
+  StartThreadOption = 'startthread';
+var
+  Settings: TOSWParserEx;
+begin
+  if Assigned(Project) and Assigned(Project.FViewer) and (Project.GetRender <> nil) and
+    (Project.GetScene <> nil) {$IFNDEF LINUX}and (Project.GetScene.CurrentBuffer = nil){$ENDIF} then
+  begin
+    if Project.FViewer.GetViewerMode = vmWindow then OnPaint := nil;
+    Project.FViewer.FFullScreenViewer.FOnPaint := nil;
+    Project.FViewer.FFullScreenViewer.FSuppressRendering := False;
+    Project.FViewer.Render(Project.RenderTree.FProgressBar);
+    Project.SetMode(pmRun);
+    if GetAppParamExist then
+      Project.FStartMapFile := GetAppParamDef('startmapfile', Project.FStartMapFile);
+    if (Project.FStartMapFile <> '') and FileStreamExists(Project.FStartMapFile) then
+      Project.LoadFromFileGameMap(Project.FStartMapFile, '', False)
+    else if Project.FRegenerateMapNeeded then
+      Project.GenerateGameMap(False);
+    if GetAppParamExist then
+    begin
+      if GetAppParamCom(StartScriptOption, 1) > 0 then
+        Project.EvaluateScript(GetAppParamDef(StartScriptOption, ''));
+      if GetAppParamCom(StartThreadOption, 1) > 0 then
+        Project.EvaluateThread(GetAppParamDef(StartThreadOption, ''));
+    end;
+{$IFNDEF LINUX}
+    if FVideoRunMarker = 0 then
+    begin
+      Settings := TOSWParserEx.Create;
+      if FileExists(FVideoStatusFile) then Settings.LoadFromFile(FVideoStatusFile);
+      if Settings.GetCount = 0 then Settings.AddSection(nil, '', '', '');
+      Settings.GetSection(0).WriteAsInteger('Run', 0);
+      Settings.SaveToFile(FVideoStatusFile);
+      Settings.Free;
+    end;
+{$ENDIF}
+    if Timer = nil then
+    begin
+      Timer := TTimer.Create(Self);
+      Timer.Interval := 1000;
+      Timer.OnTimer := OnFrameTimer;
+      Timer.Enabled := True;
+    end;
+    if Project.FViewer.GetViewerMode = vmFullScreen then
+    begin
+      ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_RESTORE);
+      ShowWindow(Project.FViewer.FFullScreenViewer.GetHandle, SW_MAXIMIZE);
+    end;
+  end;
+end;
+{ @end $8F0214 }
+
+{ @routine $8F0548 TMainForm_WMSysCommand }
+{$IFDEF FPC}
+procedure TMainForm.WMSysCommand(var Message: TLMSysCommand);
+{$ELSE}
+procedure TMainForm.WMSysCommand(var Message: TWMSysCommand);
+{$ENDIF}
+begin
+  case Message.CmdType and $FFF0 of
+    SC_SCREENSAVE, SC_MONITORPOWER:
+      Message.Result := 0;
+    SC_MINIMIZE:
+      begin
+        ShowWindow(Handle, SW_MINIMIZE);
+        Message.Result := 0;
+      end;
+    SC_RESTORE:
+      begin
+        ShowWindow(Handle, SW_RESTORE);
+        Message.Result := 0;
+      end;
+  else
+    {$IFDEF FPC}DefaultHandler(Message);{$ELSE}inherited;{$ENDIF}
+  end;
+end;
+{ @end $8F0548 }
+
+{$IFNDEF LINUX}
+{ @routine $8F05B0 TMainForm_WMHotKey }
+procedure TMainForm.WMHotKey(var Message: TWMHotKey);
+var
+  Key: Word;
+begin
+  Message.Result := 0;
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+  begin
+    if (Message.HotKey >= 101) and (Message.HotKey <= 102) then
+    begin
+      Key := VK_SNAPSHOT;
+      Project.KeyDown(Self, Key, KeyboardStateToShiftState);
+    end
+    else if Message.HotKey = 103 then
+    begin
+      Key := VK_F4;
+      Project.KeyDown(Self, Key, KeyboardStateToShiftState);
+    end;
+  end
+  else
+    DefaultHandler(Message);
+end;
+{ @end $8F05B0 }
+{$ENDIF}
+
+{ @routine $8F0630 TMainForm_CNChar }
+{$IFDEF FPC}
+procedure TMainForm.CNChar(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNChar(var Message: TWMChar);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+    Message.Result := 1
+  else
+    inherited;
+end;
+{ @end $8F0630 }
+
+{ @routine $8F0658 TMainForm_CNKeyDown }
+{$IFDEF FPC}
+procedure TMainForm.CNKeyDown(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNKeyDown(var Message: TWMKeyDown);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+    Project.KeyDown(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData))
+  else
+    inherited;
+end;
+{ @end $8F0658 }
+
+{ @routine $8F069C TMainForm_CNKeyUp }
+{$IFDEF FPC}
+procedure TMainForm.CNKeyUp(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNKeyUp(var Message: TWMKeyUp);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+    Project.KeyUp(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData))
+  else
+    inherited;
+end;
+{ @end $8F069C }
+
+{ @routine $8F06E0 TMainForm_CNSysChar }
+{$IFDEF FPC}
+procedure TMainForm.CNSysChar(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNSysChar(var Message: TWMSysChar);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+    Message.Result := 1
+  else
+    {$IFDEF FPC}DefaultHandler(Message);{$ELSE}inherited;{$ENDIF}
+end;
+{ @end $8F06E0 }
+
+{ @routine $8F0708 TMainForm_CNSysKeyDown }
+{$IFDEF FPC}
+procedure TMainForm.CNSysKeyDown(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNSysKeyDown(var Message: TWMSysKeyDown);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+  begin
+    Message.Result := 1;
+    Project.KeyDown(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData));
+    Exit;
+  end;
+  inherited;
+end;
+{ @end $8F0708 }
+
+{ @routine $8F0758 TMainForm_CNSysKeyUp }
+{$IFDEF FPC}
+procedure TMainForm.CNSysKeyUp(var Message: TLMKey);
+{$ELSE}
+procedure TMainForm.CNSysKeyUp(var Message: TWMSysKeyUp);
+{$ENDIF}
+begin
+  if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
+  begin
+    Message.Result := 1;
+    Project.KeyUp(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData));
+    Exit;
+  end;
+  {$IFDEF FPC}inherited;{$ELSE}DefaultHandler(Message);{$ENDIF}
+end;
+{ @end $8F0758 }
+
+{ @routine $8F07A8 TMainForm_IsShortCut }
+{$IFDEF FPC}
+function TMainForm.IsShortCut(var Message: TLMKey): Boolean;
+{$ELSE}
+function TMainForm.IsShortCut(var Message: TWMKey): Boolean;
+{$ENDIF}
+begin
+  Result := inherited IsShortCut(Message);
+end;
+{ @end $8F07A8 }
+
+{ @routine $8F07B0 TMainForm_RegisterHotKeys }
+procedure TMainForm.RegisterHotKeys;
+begin
+  UnregisterHotKeys;
+{$IFNDEF LINUX}
+  RegisterHotKey(Handle, 101, 0, VK_SNAPSHOT);
+  RegisterHotKey(Handle, 102, MOD_ALT, VK_SNAPSHOT);
+{$ENDIF}
+end;
+{ @end $8F07B0 }
+
+{ @routine $8F07E4 TMainForm_UnregisterHotKeys }
+procedure TMainForm.UnregisterHotKeys;
+begin
+{$IFNDEF LINUX}
+  UnregisterHotKey(Handle, 101);
+  UnregisterHotKey(Handle, 102);
+{$ENDIF}
+end;
+{ @end $8F07E4 }
+
+{ @routine $8F0808 TMainForm_Create }
+constructor TMainForm.Create(AOwner: TComponent);
+begin
+{$IFNDEF LINUX}
+  IsPerMonitorDpiAware(True);
+  IsSystemDpiAware(True);
+{$ENDIF}
+  inherited Create(AOwner);
+  RegisterHotKeys;
+end;
+{ @end $8F0808 }
+
+{ @routine $8F0858 TMainForm_Destroy }
+destructor TMainForm.Destroy;
+begin
+  {$IFNDEF LINUX}UnregisterHotKeys;{$ENDIF}
+  inherited Destroy;
+end;
+{ @end $8F0858 }
+
+{ @routine $8F0884 TMainForm_ApplicationEventsActivate }
+procedure TMainForm.ApplicationEventsActivate(Sender: TObject);
+begin
+  if Assigned(Project) and Assigned(Project.FViewer) and (Project.FProjectMode = pmRun)
+    {$IFNDEF LINUX}and (VideoForm = nil){$ENDIF} and not ChangingActivation then
+  begin
+    ChangingActivation := True;
+    if Project.FViewer.GetViewerMode = vmFullScreen then
+      Project.FViewer.FFullScreenViewer.SetScreenMode(FullScreenModeIndex);
+    if Project.FCadencer.Enabled then Project.DoClipCursor(Project.FClipCursor);
+    Project.DoOnActivate;
+    ChangingActivation := False;
+    RegisterHotKeys;
+  end;
+end;
+{ @end $8F0884 }
+
+{ @routine $8F0918 TMainForm_ApplicationEventsDeactivate }
+procedure TMainForm.ApplicationEventsDeactivate(Sender: TObject);
+begin
+  if Assigned(Project) and Assigned(Project.FViewer) and (Project.FProjectMode = pmRun)
+    {$IFNDEF LINUX}and (VideoForm = nil){$ENDIF} and not ChangingActivation then
+  begin
+    ChangingActivation := True;
+    if (Project.FRecordManager.FMode = lmNone) and not Project.FRecordManager.GetPublicSrvMode then
+      Project.DoOnDeactivate
+    else
+      Project.DoClipCursor(False);
+    if Project.FViewer.GetViewerMode = vmFullScreen then
+    begin
+      FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+      if Project.FViewer.FFullScreenViewer.FDisplayModeChanged then
+        Project.FViewer.FFullScreenViewer.RestoreDefaultScreenMode;
+      ShowWindow(Handle, SW_MINIMIZE);
+      Width := 0;
+      Height := 0;
+    end;
+    ChangingActivation := False;
+    {$IFNDEF LINUX}UnregisterHotKeys;{$ENDIF}
+  end;
+end;
+{ @end $8F0918 }
+
+{$IFNDEF LINUX}
+{ @routine $8F0A08 TMainForm_VideoFinished }
+procedure TMainForm.VideoFinished(Sender: TObject);
+begin
+  if Assigned(VideoForm) then VideoForm.Close;
+end;
+{ @end $8F0A08 }
+
+{ @routine $8F0A1C TMainForm_VideoTimerTick }
+procedure TMainForm.VideoTimerTick(Sender: TObject);
+var
+  Times: TProgressTimes;
+begin
+  if Assigned(VideoPlayList) then
+  begin
+    Times.DeltaTime := 55;
+    Times.NewTime := 0;
+    VideoPlayList.DoProgress(Times);
+  end;
+end;
+{ @end $8F0A1C }
+
+{ @routine $8F0A50 TMainForm_VideoKeyPress }
+procedure TMainForm.VideoKeyPress(Sender: TObject; var Key: Char);
+begin
+  if Assigned(VideoPlayList) then VideoPlayList.Skip;
+end;
+{ @end $8F0A50 }
+
+{ @routine $8F0A64 TMainForm_VideoClick }
+procedure TMainForm.VideoClick(Sender: TObject);
+begin
+  if Assigned(VideoPlayList) then VideoPlayList.Skip;
+end;
+{ @end $8F0A64 }
+{$ENDIF}
+
+{ @routine $8F0A78 TMainForm_OnFrameTimer }
+procedure TMainForm.OnFrameTimer(Sender: TObject);
+begin
+  if Assigned(Project) then
+  begin
+    Project.CalcPerformanceLAN;
+    Project.FViewer.ResetPerformanceMonitor;
+  end;
+end;
+{ @end $8F0A78 }
+
+// @unit-initialization $8F0ACC
+// @unit-finalization $8F0A9C
+initialization
+end.

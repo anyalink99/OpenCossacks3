@@ -1,0 +1,5289 @@
+unit XSpacePartition;
+
+// Spatial grid layout and world-to-cell conversions observed in the native unit.
+interface
+
+uses OSWTexture, OSWVectorTypes, OSWScene, OSWGeometry, OSWGeometryBB, OSWPersistentClasses, XMath, Classes, XRenderPool, XShaderLOD, OSWVectorLists, OSWState, OSWMisc, XTypes;
+
+type
+  TXSpacePartitionAxis = (spaX, spaY, spaZ); // @size $01
+  TXSpacePartitionRenderMode = (sprmNoVisibilityCulling, sprmVisibilityCulling,
+    sprmObjectBasedVisibilityCulling); // @size $01
+  TXSpacePartitionProgressMode = (sppmNone, sppmFullList, sppmVisibledList); // @size $01
+  TXSpacePartitionIntersectMode = (spimAABB, spimPoint); // @size $01
+  TXSpacePartition = class;
+  TXSpaceSector = class;
+  TXSpaceChild = class;
+  TPartitionEvent = procedure of object;
+  TXCollidedEvent = procedure(obj1, obj2: TOSWBaseSceneObject) of object;
+  TXUncollidedEvent = procedure(obj1, obj2: TOSWBaseSceneObject) of object;
+  TXSpaceChange = procedure(child: TXSpaceChild; oldMinX, oldMinY, oldMaxX, oldMaxY: Integer) of object;
+
+  TXSpaceChild = class(TObject) // @size $80
+  public
+    function GetSpaceSector(Index: Integer): TXSpaceSector; // @unbound
+    function IndexOfSpaceSector(Sector: TXSpaceSector): Integer; // @unbound
+    procedure SetSpaceSector(Index: Integer; Sector: TXSpaceSector; NotifySector: Boolean); // @unbound
+    procedure IncludeToSpaceSector(Sector: TXSpaceSector; NotifySector: Boolean); // @unbound
+    function CountOfSpaceSectors: Integer; // @unbound
+    procedure IncludeToCollidedObjects(Other: TXSpaceChild); // @unbound
+    function Blended: Boolean; // @unbound
+    function Visible: Boolean; // @unbound
+    function PositionX: Single; // @unbound
+    function PositionY: Single; // @unbound
+    procedure Assign(Source: TXSpaceChild); // @unbound
+    function BoundingBoxTransformed: TBoundingBox; // @addr $81F95C @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function GetCustAABBforSP: Boolean; // @addr $81FFC4
+  public
+    FPartition: TXSpacePartition; // @offset $04
+    FSectors: TPersistentObjectList; // @offset $08
+    FSceneObject: TOSWBaseSceneObject; // @offset $0C
+    FRenderStamp: Integer; // @offset $10
+    FUpdateStamp: Integer; // @offset $14
+    FCellMinX: Integer; // @offset $18
+    FCellMinY: Integer; // @offset $1C
+    FCellMaxX: Integer; // @offset $20
+    FCellMaxY: Integer; // @offset $24
+    FCollisionEnabled: Boolean; // @offset $28
+    FContacts: TPersistentObjectList; // @offset $2C
+    FBoundingMode: TXCollisionBoundingMode; // @offset $30
+    FBoundingData: TXCollisionBoundingData; // @offset $31
+    FBoundingSpace: TXCollisionBoundingSpace; // @offset $32
+    FBounds: TAABB; // @offset $34
+    FRadius: Single; // @offset $4C
+    FCollisionMargin: Single; // @offset $50
+    FNearRenderGroup: TXRenderPoolItem; // @offset $54
+    FFarRenderGroup: TXRenderPoolItem; // @offset $58
+    FRenderCallbacks: TXRenderShaderLODList; // @offset $5C
+    FViewDistance: Single; // @offset $60
+    FOnDestroy: TNotifyEvent; // @offset $68
+    FCollisionObject: Pointer; // @offset $70
+    FCollisionStamp: Integer; // @offset $74
+    FPriority: Integer; // @offset $78
+    FFlags: TXSpaceChildOptions; // @offset $7C
+    function CountOfCollidedObjects: Integer; // @addr $81FBC4
+    function GetCollidedObject(Index: Integer): TXSpaceChild; // @addr $81FBCC
+    function CollisionAxisAlignedBoundingBox: TAABB; // @addr $81F82C
+    function CollisionAxisAlignedBoundingBoxOffsetted: TAABB; // @addr $81F858
+    function CollisionBoundingSphere: TBSphere; // @addr $81F87C
+    function CollisionBoundingSphereRadius: Single; // @addr $81F8A4
+    function CollisionChildRect: TXFloatRect; // @addr $81F8C4 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function AxisAlignedBoundingBox: TAABB; // @addr $81F930
+    function AbsolutePositionX: Single; // @addr $81FA30
+    function AbsolutePositionY: Single; // @addr $81FA54
+    procedure UpdateCollidedObjects; // @addr $820058
+    procedure ExcludeFromSpaceSector(Sector: TXSpaceSector; NotifySector: Boolean); // @addr $81FA78
+    procedure Update; // @addr $8202A0
+    function GetNoSPCull: Boolean; // @addr $820028
+    procedure SetCustTransformed(val: Boolean); // @addr $820030
+    function GetCustTransformed: Boolean; // @addr $820050
+    procedure SetCustAABBforSP(Value: Boolean); // @addr $81FF94
+    function GetCameraCollider: Boolean; // @addr $81FFE0
+    procedure SetCameraCollider(Value: Boolean); // @addr $81FFCC
+    procedure SetNoSPCull(Value: Boolean); // @addr $81FFE8
+    procedure SetCollisionDetection(Value: Boolean); // @addr $81FDCC
+    procedure SetCollisionDetectionNoCollide(Value: Boolean); // @addr $81FE20
+    procedure SaveToBinStream(Stream: TStream); // @addr $81FCD8
+    procedure LoadFromBinStream(Stream: TStream); // @addr $81FBD8
+    procedure ClearFromSpaceSectors(NotifySectors: Boolean); // @addr $81FAA0
+    procedure ExcludeFromCollidedObjects(Other: TXSpaceChild); // @addr $81FB4C
+    procedure ClearCollidedObjects; // @addr $81FB94
+    procedure SetCollisionBoundingMode(Value: TXCollisionBoundingMode); // @addr $81FE6C
+    procedure SetCollisionBoundingData(Value: TXCollisionBoundingData); // @addr $81FE94
+    procedure SetCollisionBoundingSpace(Value: TXCollisionBoundingSpace); // @addr $81FEBC
+    procedure SetCollisionCustomBoundingAABB(const Value: TAABB); // @addr $81FEE4
+    procedure SetCollisionCustomBoundingSphere(Value: Single); // @addr $81FF38
+    procedure SetCustAABBforSPDirect(Value: Boolean); // @addr $81FF74
+    procedure StructureChanged(Sender: TObject); // @addr $81F3DC
+    procedure TransformationChanged(Sender: TObject); // @addr $81F3E4
+    constructor Create(Partition: TXSpacePartition; SceneObject: TOSWBaseSceneObject); // @addr $81F3EC
+    destructor Destroy; override; // @addr $81F54C
+    function BarycenterSqrDistanceTo(const Point: TVector): Single; // @addr $81F818
+    procedure Render(var RCI: TRenderContextInfo); // @addr $81F5EC
+    procedure RenderIM(var RCI: TRenderContextInfo); // @addr $81F680
+    procedure RenderHighLOD(var RCI: TRenderContextInfo); // @addr $81F6F8
+    procedure RenderLowLOD(var RCI: TRenderContextInfo); // @addr $81F774
+    procedure Progress(const Times: TProgressTimes); // @addr $81F7F0
+  end;
+
+  TXSpaceSector = class(TPersistentObjectList) // @size $60
+  public
+    procedure Assign(Source: TXSpaceSector); // @unbound
+    function GetCollisionDetection: Boolean; // @unbound
+    function IndexOfSpaceChild(Child: TXSpaceChild): Integer; // @unbound
+    procedure IncludeSpaceChild(Child: TXSpaceChild; NotifyChild: Boolean); // @unbound
+    procedure SetSpaceChild(Index: Integer; Child: TXSpaceChild; NotifyChild: Boolean); // @unbound
+    procedure AddSpaceGroupToList(Objects: TPersistentObjectList); overload; // @unbound
+  public
+    FPartition: TXSpacePartition; // @offset $1C
+    FCellX: Integer; // @offset $20
+    FCellY: Integer; // @offset $24
+    FInsideFrustum: Boolean; // @offset $28
+    FProgressEnabled: Boolean; // @offset $29
+    FCollisionCount: Integer; // @offset $2C
+    FInterestCount: Integer; // @offset $30
+    FRenderStamp: Integer; // @offset $34
+    FCachedX: Single; // @offset $38
+    FCachedY: Single; // @offset $3C
+    FRect: TXFloatRect; // @offset $40
+    FExtendedRect: TXFloatRect; // @offset $50
+    function GetPositionX: Single; // @addr $8206C0
+    function GetPositionY: Single; // @addr $82075C
+    function GetRectExtents: TXFloatRect; // @addr $8207F8 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function GetRectBorderExtents: TXFloatRect; // @addr $8208A4 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    procedure AddSpaceChildrenToList(List: TPersistentObjectList); overload; // @addr $820C10
+    function GetMinX: Single; // @addr $820B0C
+    function GetMaxX: Single; // @addr $820B2C
+    function GetMinY: Single; // @addr $820B4C
+    function GetMaxY: Single; // @addr $820B6C
+    procedure ExcludeSpaceChild(Child: TXSpaceChild; NotifyChild: Boolean); // @addr $820B94
+    procedure ClearSpaceChildren(NotifyChildren: Boolean); // @addr $820BD4
+    procedure SetNotifyCount(Value: Integer); // @addr $820B8C
+    constructor Create(Partition: TXSpacePartition); // @addr $820600
+    destructor Destroy; override; // @addr $820690
+    procedure DoProgress(const Times: TProgressTimes); // @addr $8214B0
+    function PrepareSpaceChildren(Material: TOSWLibMaterial): TOSWLibMaterial; // @unbound
+    function GetSpaceChild(Index: Integer): TXSpaceChild; // @addr $820BCC
+    procedure AddSpaceChildrenToList(Objects: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); overload; // @addr $820C18 @identity AddFilteredSpaceChildrenToList
+    procedure AddSpaceGroupToList(Objects: TPersistentObjectList; Owner: TObject); overload; // @addr $820CA0 @identity AddSpaceGroupToListByOwner
+    procedure RenderChildrenLowLOD(var RCI: TRenderContextInfo); // @addr $821410
+    procedure RenderWCDHighLOD(var RCI: TRenderContextInfo); // @addr $821460
+    procedure RenderChildrenIM(var RCI: TRenderContextInfo); // @addr $82121C
+    procedure RenderChildren(var RCI: TRenderContextInfo); // @addr $821060
+    procedure RenderChildrenHighLOD(var RCI: TRenderContextInfo); // @addr $821254
+    procedure HBRenderChildren(var RCI: TRenderContextInfo); // @addr $820D38
+    procedure HRenderChildren(var RCI: TRenderContextInfo); // @addr $820E9C
+    procedure HRenderWCD(var RCI: TRenderContextInfo); // @addr $820F74
+  end;
+
+  TXSpacePartition = class(TOSWBaseSceneObject) // @size $1E0
+  public
+    procedure SetWidth(Value: Single); // @unbound
+    procedure SetHeight(Value: Single); // @unbound
+    procedure SetStepX(Value: Single); // @unbound
+    procedure SetStepY(Value: Single); // @unbound
+    procedure SetDirAxis(Value: TXSpacePartitionAxis); // @unbound
+    procedure SetUpAxis(Value: TXSpacePartitionAxis); // @unbound
+    procedure SetProgressMode(Value: TXSpacePartitionProgressMode); // @unbound
+    procedure SetSpaceSectorByIndex(Column, Row: Integer; Value: TXSpaceSector); // @unbound
+    procedure SetSpaceSectorByPosition(X, Y: Single; Value: TXSpaceSector); // @unbound
+    procedure CreateSpaceChildren; // @unbound
+    procedure DestroySpaceChildren; // @unbound
+    function GetSpaceChild(Index: Integer): TXSpaceChild; overload; // @unbound
+    function GetSpaceChild(Obj: TOSWBaseSceneObject): TXSpaceChild; overload; // @unbound @identity GetSpaceChildByObject
+    procedure GetGroupInCircle(X, Y, Radius: Single; Objects: TPersistentObjectList; Owner: TObject); overload; // @unbound @identity GetGroupInCircleByOwner
+    procedure GetGroupInCircle(X, Y, Radius: Single; Objects: TPersistentObjectList); overload; // @unbound
+    procedure GetGroupInPoint(X, Y: Single; Objects: TPersistentObjectList; Owner: TObject); // @unbound
+    procedure RenderDirectChildrenLowLOD(var RCI: TRenderContextInfo); // @unbound
+    procedure AddToSortObjList(Obj: TOSWBaseSceneObject; Distance: Single); // @unbound
+    procedure DeletePlayerChildren; // @unbound
+    function IndexDestroyList(Obj: TObject): Integer; // @unbound
+    function Blended: Boolean; override; // @addr $8283AC @slot $48
+    procedure RenderChildren(FirstChild, LastChild: Integer; var RCI: TRenderContextInfo); override; // @addr $82825C @slot $9C
+    procedure BuildList(var RCI: TRenderContextInfo); override; // @addr $82839C @slot $90
+    procedure BuildListVisibleDebug(var RCI: TRenderContextInfo); // @addr $822480
+    procedure DoHorizonRender(var RCI: TRenderContextInfo); // @addr $825714
+    procedure ResetSpacePartition; // @addr $822BF8
+    function FindUniqueIDByGameObject(Obj: TOSWBaseSceneObject): Integer; // @addr $8284F4
+    function GetGameObjectByUniqueID(ID: Integer): TOSWBaseSceneObject; // @addr $828528
+  public
+    FProject: TObject; // @offset $A0
+    FColumns: Integer; // @offset $A4
+    FRows: Integer; // @offset $A8
+    FWidth: Single; // @offset $AC
+    FHeight: Single; // @offset $B0
+    FCellWidth: Single; // @offset $B4
+    FCellHeight: Single; // @offset $B8
+    FSectors: array of array of TXSpaceSector; // @offset $BC
+    FSpatialChildren: TPersistentObjectList; // @offset $C0
+    FPending: TPersistentObjectList; // @offset $C4
+    FMinColumn: Integer; // @offset $C8
+    FMinRow: Integer; // @offset $CC
+    FMaxColumn: Integer; // @offset $D0
+    FMaxRow: Integer; // @offset $D4
+    FFarMinColumn: Integer; // @offset $D8
+    FFarMinRow: Integer; // @offset $DC
+    FFarMaxColumn: Integer; // @offset $E0
+    FFarMaxRow: Integer; // @offset $E4
+    FVisibleQuad: TQuad; // @offset $E8
+    FFarQuad: TQuad; // @offset $118
+    FProgressMode: TXSpacePartitionProgressMode; // @offset $148
+    FVisibilityCulling: TXSpacePartitionRenderMode; // @offset $149
+    FShowGrid: Boolean; // @offset $14A
+    FHorizontalAxis: TXSpacePartitionAxis; // @offset $14B
+    FVerticalAxis: TXSpacePartitionAxis; // @offset $14C
+    FAxisX: Byte; // @offset $14D
+    FAxisY: Byte; // @offset $14E
+    FRenderStamp: Integer; // @offset $150
+    FUpdateStamp: Integer; // @offset $154
+    FSortedChildren: TPersistentObjectList; // @offset $158
+    FSortDistances: TSingleList; // @offset $15C
+    FSorting: Boolean; // @offset $160
+    FEvent168: TPartitionEvent; // @offset $168
+    FEvent170: TPartitionEvent; // @offset $170
+    FRenderEvent: TDirectRenderEvent; // @offset $178
+    FEvent180: TPartitionEvent; // @offset $180
+    FOnSectorsChanged: TXSpaceChange; // @offset $188
+    FUniqueObjects: TPersistentObjectList; // @offset $190
+    FUniqIdCounter: Integer; // @offset $194
+    FUniqNullIndex: Integer; // @offset $198
+    FUseUniqNullIndex: Boolean; // @offset $19C
+    FNearPools: TXRenderPoolCollection; // @offset $1A0
+    FFarPools: TXRenderPoolCollection; // @offset $1A4
+    FShaderPools: TXRenderShaderLODPoolCollection; // @offset $1A8
+    FExtraPools: TXRenderPoolCollection; // @offset $1AC
+    FExtraShaderPools: TXRenderShaderLODPoolCollection; // @offset $1B0
+    FVisibleChildren: TPersistentObjectList; // @offset $1B4
+    FVisibleIndices: TIntegerList; // @offset $1B8
+    FCollisionStamp: Integer; // @offset $1BC
+    FRenderChildren: TPersistentObjectList; // @offset $1C0
+    FOverlayPool: TXRenderPoolItem; // @offset $1C4
+    FReflectionPool: TXRenderPoolItem; // @offset $1C8
+    FDeferredShaderPool: TXRenderPoolItem; // @offset $1CC
+    FDeferredShader: TXShaderPoolItem; // @offset $1D0
+    FVisibilityHeightMargin: Single; // @offset $1D4
+    FQueryChildren: TPersistentObjectList; // @offset $1D8
+    FDestructionQueue: TPersistentObjectList; // @offset $1DC
+    procedure GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList); overload; // @addr $822F50
+    procedure GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); overload; // @unbound
+    procedure GetChildrenInCircle(X, Y, Radius: Single; List: TPersistentObjectList); overload; // @addr $8231C0
+    procedure GetChildrenInPoint(X, Y: Single; List: TPersistentObjectList); overload; // @addr $8233F4
+    procedure GetChildrenInPoint(X, Y: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); overload; // @unbound
+    function PositionXToIndexSectorArray(X: Single): Integer; // @addr $822048
+    function PositionYToIndexSectorArray(Y: Single): Integer; // @addr $8220C4
+    function IndexToPositionX(Column: Integer): Single; // @addr $822140
+    function IndexToPositionY(Row: Integer): Single; // @addr $8221B0
+    procedure GetMinMaxPosition(var X1, Y1, X2, Y2: Single); // @addr $822220
+    function IsValidIndexXSectorArray(Column: Integer): Boolean; // @addr $822274
+    function IsValidIndexYSectorArray(Row: Integer): Boolean; // @addr $822288
+    function GetSpaceSectorByPosition(X, Y: Single): TXSpaceSector; // @addr $82229C
+    function GetSpaceSectorByIndex(Column, Row: Integer): TXSpaceSector; // @addr $8222C8
+    procedure SetUseUniqNullIndex(const val: Boolean); // @addr $82202C
+    procedure PrepareSpaceChildren; // @addr $828254
+    procedure LogSpaceChildren(const FileName: AnsiString); // @unbound
+    procedure AddToDestroyList(Obj: TObject); // @addr $828728
+    procedure ClearUniqList; // @addr $828630
+    procedure DoUnCollided(First, Second: TOSWBaseSceneObject); // @addr $8284EC
+    procedure ChangeUniqIDIndex(Obj: TOSWBaseSceneObject; ID: Integer); // @addr $828694
+    procedure ResetUniqCounter; // @addr $828450
+    procedure ClearDestroyList; // @addr $828750
+    function AddSpaceChild(Child: TOSWBaseSceneObject): TXSpaceChild; // @addr $822398
+    function InsertSpaceChild(Index: Integer; Child: TOSWBaseSceneObject): TXSpaceChild; // @addr $822408
+    procedure RemoveSpaceChild(Child: TOSWBaseSceneObject; KeepChildren: Boolean); // @addr $82243C
+    procedure DeleteSpaceChildren; // @addr $8223C4
+    procedure DoCollided(First, Second: TOSWBaseSceneObject); // @addr $8284E4
+    function AddGameObjectToUniqList(Obj: TOSWBaseSceneObject): Integer; // @addr $828554
+    function AddNewChild(ChildClass: TOSWSceneObjectClass): TOSWBaseSceneObject; override; // @addr $8283B0 @slot $6C
+    function AddNewChildFirst(ChildClass: TOSWSceneObjectClass): TOSWBaseSceneObject; override; // @addr $8283B8 @slot $70
+    procedure AddChild(Child: TOSWBaseSceneObject); override; // @addr $8283C0 @slot $74
+    procedure DeleteChildren; override; // @addr $828400 @slot $78
+    procedure Insert(Index: Integer; Child: TOSWBaseSceneObject); override; // @addr $828464 @slot $7C
+    procedure Remove(Child: TOSWBaseSceneObject; KeepChildren: Boolean); override; // @addr $828488 @slot $80
+    procedure RecreateSpaceChildren; // @addr $822300
+    procedure UpdateSpaceChildren; // @addr $822338
+    procedure DestroySectorArray; // @addr $8215C8
+    procedure CreateSectorArray; // @addr $8214D8
+    procedure SetSpacePartitionProperties(Width, Height, CellWidth, CellHeight: Single); // @addr $82167C
+    function GetWidth: Single; // @addr $821FE4
+    function GetHeight: Single; // @addr $821FF4
+    function GetStepX: Single; // @addr $822004
+    function GetStepY: Single; // @addr $822014
+    procedure SetRenderMode(Value: TXSpacePartitionRenderMode); // @addr $822024
+    constructor Create(AOwner: TComponent); override; // @addr $822910
+    destructor Destroy; override; // @addr $822CA4
+    procedure Assign(Source: TPersistent); override; // @addr $822E08
+    procedure GetChildrenInCircle(X, Y, Radius: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); overload; // @addr $823A60 @identity GetFilteredChildrenInCircle
+    procedure GetGroupInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList; Owner: TObject); // @addr $823CA4
+    procedure GetGameObjectsInRadius(X, Y, Radius: Single; List: TPersistentObjectList; CollisionOnly, VisibleOnly: Boolean;
+      Owner: TObject; RaceTag: Integer; SourcePlayer: TObject; Enemy, Ally, Neutral, NotEnemy, NotAlly, NotNeutral: Boolean); // @addr $823584
+    procedure GetSpaceChildrenInPoint(X, Y: Single; List: TPersistentObjectList; Margin: Single); // @addr $8238CC
+    procedure GetChildrenInFrustum(X1, Y1, X2, Y2: Integer; List: TPersistentObjectList; Owner: TObject); // @addr $8242A8
+    procedure GetChildrenInQuadrangle(Quad: TQuad; List: TPersistentObjectList; Owner: TObject); // @addr $824778 @ida "void __userpurge $name(void *Self@<eax>, float *Quad@<edx>, void *List@<ecx>, void *Owner@<^0>);"
+    procedure GetGroupsInQuadrangle(Quad: TQuad; List: TPersistentObjectList; Owner: TObject); // @addr $824A18 @ida "void __userpurge $name(void *Self@<eax>, float *Quad@<edx>, void *List@<ecx>, void *Owner@<^0>);"
+    function BBRectIntersect(X1, Y1, X2, Y2: Integer; const Box: TBoundingBox; CheckEdges: Boolean): Boolean; // @addr $823FA0 @ida "bool __userpurge $name@<al>(void *Self@<eax>, int X1@<edx>, int Y1@<ecx>, int X2@<^12>, int Y2@<^8>, float *Box@<^4>, bool CheckEdges@<^0>);"
+    procedure GetPickedObjectsInRayChilds(List: TPersistentObjectList; Start, Finish: TAffineVector); // @addr $821BB8 @ida "void __userpurge $name(void *Self@<eax>, void *List@<edx>, float *Start@<ecx>, float *Finish@<^0>);"
+    procedure SortPickedObjectsByDistance(Objects: TPersistentObjectList; Origin: TAffineVector); // @addr $8216CC @ida "void __usercall $name(void *Self@<eax>, void *Objects@<edx>, float *Origin@<ecx>);"
+    function IsChildInCircle(X, Y, Radius: Single; Owner: TObject; const Name: AnsiString): Boolean; // @addr $824DA0
+    function IsDecalInCircle(X, Y, Radius: Single; const Name: AnsiString): Boolean; // @addr $824FF0
+    procedure RenderDirectChildren(var RCI: TRenderContextInfo); // @addr $825228
+    procedure RenderDirectChildrenHighLOD(var RCI: TRenderContextInfo); // @addr $825524
+    procedure RenderDirectChildrenIM(var RCI: TRenderContextInfo); // @addr $8254E8
+    procedure RenderDirectChildrenH(var RCI: TRenderContextInfo); // @addr $825418
+    procedure GetPickedObjectsInRay(Objects: TPersistentObjectList; Start, Finish: TAffineVector); // @addr $82176C @ida "void __userpurge $name(void *Self@<eax>, void *Objects@<edx>, const TAffineVector *Start@<ecx>, const TAffineVector *Finish@<^0>);"
+
+    procedure CalcMaxSpaceChildHeight; // @addr $82817C
+    procedure DoRenderCliffPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $826740
+    procedure RenderMeshPool(var RCI: TRenderContextInfo; Pool: TXRenderPoolItem); // @addr $826F88
+    procedure DoRenderDecalPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $826DF0
+    procedure DoRenderSortObjList(var RCI: TRenderContextInfo; SuspendShader: Boolean); // @addr $827814
+    procedure RenderMeshPoolChildren(var RCI: TRenderContextInfo); // @addr $827688
+    procedure RenderImpPoolCollection(var RCI: TRenderContextInfo); // @addr $825FE0
+    procedure RenderShaderLODPool(var RCI: TRenderContextInfo; ShaderPool: TXShaderPoolItem; Pool: TXRenderPoolItem; Mode: Boolean); // @addr $826288
+    procedure DoRenderMatPoolChild(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $82720C
+    procedure DoRenderMatPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $82618C
+    procedure DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean); override; // @addr $827908 @slot $98
+    procedure DoProgress(const Times: TProgressTimes); override; // @addr $828264 @slot $30
+    procedure DoRenderMeshPoolChild(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $8275DC
+    procedure DoRenderWaterMirrorTexture(var RCI: TRenderContextInfo); // @addr $826AD8
+    procedure RenderMeshPoolCollection(var RCI: TRenderContextInfo); // @addr $826FA0
+    procedure RenderShaderLODPoolCollection(var RCI: TRenderContextInfo; Mode: Boolean); // @addr $8263A0
+    procedure RenderShaderLODPoolChildren(var RCI: TRenderContextInfo; Mode: Boolean); // @addr $8272E0
+    procedure DoRenderImposterPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $825E34
+    procedure DoRenderMeshPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $826EB8
+    procedure DoRenderWaterReflectionObjects(var RCI: TRenderContextInfo); // @addr $826770
+    procedure DoRenderWaterPool(var RCI: TRenderContextInfo; const Pool: TObject); // @addr $826B30
+  end;
+
+function CheckAABBvsAABBProj(A, B: TXSpaceChild): Boolean; // @addr $81EF34
+function CheckAABBvsSphereProj(A, B: TXSpaceChild): Boolean; // @addr $81EF64
+function CheckSpherevsSphereProj(A, B: TXSpaceChild): Boolean; // @addr $81EFB4
+function CheckSpherevsAABBProj(A, B: TXSpaceChild): Boolean; // @addr $81F038
+function CheckAABBvsAABBAbs(A, B: TXSpaceChild): Boolean; // @addr $81F088
+function CheckAABBvsSphereAbs(A, B: TXSpaceChild): Boolean; // @addr $81F0B8
+function CheckSpherevsSphereAbs(A, B: TXSpaceChild): Boolean; // @addr $81F0EC
+function CheckSpherevsAABBAbs(A, B: TXSpaceChild): Boolean; // @addr $81F138
+function DeltaCheckAABBvsAABBProj(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F16C
+function DeltaCheckAABBvsSphereProj(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F1A4
+function DeltaCheckSpherevsSphereProj(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F1F8
+function DeltaCheckSpherevsAABBProj(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F284
+function DeltaCheckAABBvsAABBAbs(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F2D8
+function DeltaCheckAABBvsSphereAbs(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F310
+function DeltaCheckSpherevsSphereAbs(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F34C
+function DeltaCheckSpherevsAABBAbs(A, B: TXSpaceChild; Margin: Single): Boolean; // @addr $81F3A0
+type
+  TXCollisionChecker = function(obj1, obj2: TXSpaceChild): Boolean; // @size $04
+  PXCollisionChecker = ^TXCollisionChecker;
+  TXCollisionDeltaChecker = function(obj1, obj2: TXSpaceChild; fdelta: Single): Boolean; // @size $04
+  PXCollisionDeltaChecker = ^TXCollisionDeltaChecker;
+
+const
+  cMinHeight: Byte = 0;
+  cMaxHeight: Byte = 0;
+  cCollisionCheckerProj: array[TXCollisionBoundingMode, TXCollisionBoundingMode] of TXCollisionChecker = ((CheckAABBvsAABBProj, CheckAABBvsSphereProj), (CheckSpherevsAABBProj, CheckSpherevsSphereProj)); // @addr $8FA6B4
+  cCollisionCheckerAbs: array[TXCollisionBoundingMode, TXCollisionBoundingMode] of TXCollisionChecker = ((CheckAABBvsAABBAbs, CheckAABBvsSphereAbs), (CheckSpherevsAABBAbs, CheckSpherevsSphereAbs)); // @addr $8FA6C4
+  cCollisionDeltaCheckerProj: array[TXCollisionBoundingMode, TXCollisionBoundingMode] of TXCollisionDeltaChecker = ((DeltaCheckAABBvsAABBProj, DeltaCheckAABBvsSphereProj), (DeltaCheckSpherevsAABBProj, DeltaCheckSpherevsSphereProj)); // @addr $8FA6D4
+  cCollisionDeltaCheckerAbs: array[TXCollisionBoundingMode, TXCollisionBoundingMode] of TXCollisionDeltaChecker = ((DeltaCheckAABBvsAABBAbs, DeltaCheckAABBvsSphereAbs), (DeltaCheckSpherevsAABBAbs, DeltaCheckSpherevsSphereAbs)); // @addr $8FA6E4
+
+var
+  vImposterRenderCount: Integer = 0; // @addr $8FA6F4 @indirect $8FBD9C
+  vImposterUniqCount: Integer = 0; // @addr $8FA6F8 @indirect $8FC93C
+  vMeshPoolCount: Integer = 0; // @addr $8FA6FC @indirect $8FC4DC
+  vMeshPoolTotalCount: Integer = 0; // @addr $8FA700 @indirect $8FBDB4
+  vMeshPoolRenderCount: Integer = 0; // @addr $8FA704 @indirect $8FBC4C
+  vMatPoolCount: Integer = 0; // @addr $8FA708 @indirect $8FBCC8
+  vMatPoolTotalCount: Integer = 0; // @addr $8FA70C @indirect $8FC9CC
+  vMatPoolRenderCount: Integer = 0; // @addr $8FA710 @indirect $8FC84C
+
+implementation
+
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO;
+
+
+{ @routine $81EF34 CheckAABBvsAABBProj }
+function CheckAABBvsAABBProj(A, B: TXSpaceChild): Boolean;
+begin
+  Result := IntersectRects(A.CollisionChildRect, B.CollisionChildRect);
+end;
+{ @end $81EF34 }
+
+{ @routine $81EF64 CheckAABBvsSphereProj }
+function CheckAABBvsSphereProj(A, B: TXSpaceChild): Boolean;
+begin
+  Result := CircleIntersectRect(B.AbsolutePositionX, B.AbsolutePositionY, B.CollisionBoundingSphereRadius, A.CollisionChildRect);
+end;
+{ @end $81EF64 }
+
+{ @routine $81EFB4 CheckSpherevsSphereProj }
+function CheckSpherevsSphereProj(A, B: TXSpaceChild): Boolean;
+var
+  AMatrix, BMatrix: PMatrix;
+  X, Y: Byte;
+begin
+  AMatrix := A.FSceneObject.AbsoluteMatrixAsAddress;
+  BMatrix := B.FSceneObject.AbsoluteMatrixAsAddress;
+  X := A.FPartition.FAxisX;
+  Y := A.FPartition.FAxisY;
+  Result := CircleIntersectCircle(AMatrix^[3, X], AMatrix^[3, Y], A.CollisionBoundingSphereRadius, BMatrix^[3, X], BMatrix^[3, Y], B.CollisionBoundingSphereRadius);
+end;
+{ @end $81EFB4 }
+
+{ @routine $81F038 CheckSpherevsAABBProj }
+function CheckSpherevsAABBProj(A, B: TXSpaceChild): Boolean;
+begin
+  Result := CircleIntersectRect(A.AbsolutePositionX, A.AbsolutePositionY, A.CollisionBoundingSphereRadius, B.CollisionChildRect);
+end;
+{ @end $81F038 }
+
+{ @routine $81F088 CheckAABBvsAABBAbs }
+function CheckAABBvsAABBAbs(A, B: TXSpaceChild): Boolean;
+begin
+  Result := IntersectAABBsAbsolute(A.CollisionAxisAlignedBoundingBoxOffsetted, B.CollisionAxisAlignedBoundingBoxOffsetted);
+end;
+{ @end $81F088 }
+
+{ @routine $81F0B8 CheckAABBvsSphereAbs }
+function CheckAABBvsSphereAbs(A, B: TXSpaceChild): Boolean;
+begin
+  Result := AABBContainsBSphere(A.CollisionAxisAlignedBoundingBoxOffsetted, B.CollisionBoundingSphere) <> scNoOverlap;
+end;
+{ @end $81F0B8 }
+
+{ @routine $81F0EC CheckSpherevsSphereAbs }
+function CheckSpherevsSphereAbs(A, B: TXSpaceChild): Boolean;
+begin
+  Result := A.FSceneObject.SqrDistanceTo(B.FSceneObject.GetAbsolutePosition) <= Sqr(A.CollisionBoundingSphereRadius + B.CollisionBoundingSphereRadius);
+end;
+{ @end $81F0EC }
+
+{ @routine $81F138 CheckSpherevsAABBAbs }
+function CheckSpherevsAABBAbs(A, B: TXSpaceChild): Boolean;
+begin
+  Result := BSphereContainsAABB(A.CollisionBoundingSphere, B.CollisionAxisAlignedBoundingBoxOffsetted) <> scNoOverlap;
+end;
+{ @end $81F138 }
+
+{ @routine $81F16C DeltaCheckAABBvsAABBProj }
+function DeltaCheckAABBvsAABBProj(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := IntersectRects(A.CollisionChildRect, B.CollisionChildRect);
+end;
+{ @end $81F16C }
+
+{ @routine $81F1A4 DeltaCheckAABBvsSphereProj }
+function DeltaCheckAABBvsSphereProj(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := CircleIntersectRect(B.AbsolutePositionX, B.AbsolutePositionY, B.CollisionBoundingSphereRadius + Margin, A.CollisionChildRect);
+end;
+{ @end $81F1A4 }
+
+{ @routine $81F1F8 DeltaCheckSpherevsSphereProj }
+function DeltaCheckSpherevsSphereProj(A, B: TXSpaceChild; Margin: Single): Boolean;
+var
+  AMatrix, BMatrix: PMatrix;
+  X, Y: Byte;
+begin
+  AMatrix := A.FSceneObject.AbsoluteMatrixAsAddress;
+  BMatrix := B.FSceneObject.AbsoluteMatrixAsAddress;
+  X := A.FPartition.FAxisX;
+  Y := A.FPartition.FAxisY;
+  Result := CircleIntersectCircle(AMatrix^[3, X], AMatrix^[3, Y], A.CollisionBoundingSphereRadius + Margin, BMatrix^[3, X], BMatrix^[3, Y], B.CollisionBoundingSphereRadius);
+end;
+{ @end $81F1F8 }
+
+{ @routine $81F284 DeltaCheckSpherevsAABBProj }
+function DeltaCheckSpherevsAABBProj(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := CircleIntersectRect(A.AbsolutePositionX, A.AbsolutePositionY, A.CollisionBoundingSphereRadius + Margin, B.CollisionChildRect);
+end;
+{ @end $81F284 }
+
+{ @routine $81F2D8 DeltaCheckAABBvsAABBAbs }
+function DeltaCheckAABBvsAABBAbs(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := IntersectAABBsAbsolute(A.CollisionAxisAlignedBoundingBoxOffsetted, B.CollisionAxisAlignedBoundingBoxOffsetted);
+end;
+{ @end $81F2D8 }
+
+{ @routine $81F310 DeltaCheckAABBvsSphereAbs }
+function DeltaCheckAABBvsSphereAbs(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := AABBContainsBSphere(A.CollisionAxisAlignedBoundingBoxOffsetted, B.CollisionBoundingSphere) <> scNoOverlap;
+end;
+{ @end $81F310 }
+
+{ @routine $81F34C DeltaCheckSpherevsSphereAbs }
+function DeltaCheckSpherevsSphereAbs(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := A.FSceneObject.SqrDistanceTo(B.FSceneObject.GetAbsolutePosition) <= Sqr(A.CollisionBoundingSphereRadius + B.CollisionBoundingSphereRadius + Margin);
+end;
+{ @end $81F34C }
+
+{ @routine $81F3A0 DeltaCheckSpherevsAABBAbs }
+function DeltaCheckSpherevsAABBAbs(A, B: TXSpaceChild; Margin: Single): Boolean;
+begin
+  Result := BSphereContainsAABB(A.CollisionBoundingSphere, B.CollisionAxisAlignedBoundingBoxOffsetted) <> scNoOverlap;
+end;
+{ @end $81F3A0 }
+
+function TXSpaceChild.GetSpaceSector(Index: Integer): TXSpaceSector;
+begin
+  Result := TXSpaceSector(FSectors.List^[Index]);
+end;
+
+procedure TXSpaceChild.SetSpaceSector(Index: Integer; Sector: TXSpaceSector; NotifySector: Boolean);
+var
+  OldSector: TXSpaceSector;
+begin
+  if (Index >= 0) and (Index < FSectors.Count) then
+  begin
+    OldSector := TXSpaceSector(FSectors.List^[Index]);
+    FSectors.List^[Index] := Sector;
+    if NotifySector then
+    begin
+      Sector.IncludeSpaceChild(Self, False);
+      OldSector.ExcludeSpaceChild(Self, False);
+    end;
+  end;
+end;
+
+function TXSpaceChild.IndexOfSpaceSector(Sector: TXSpaceSector): Integer;
+begin
+  Result := FSectors.IndexOf(Sector);
+end;
+
+{ @routine $81F3DC TXSpaceChild_StructureChanged }
+procedure TXSpaceChild.StructureChanged(Sender: TObject);
+begin
+  Update;
+end;
+{ @end $81F3DC }
+
+{ @routine $81F3E4 TXSpaceChild_TransformationChanged }
+procedure TXSpaceChild.TransformationChanged(Sender: TObject);
+begin
+  Update;
+end;
+{ @end $81F3E4 }
+
+{ @routine $81F3EC TXSpaceChild_Create }
+constructor TXSpaceChild.Create(Partition: TXSpacePartition; SceneObject: TOSWBaseSceneObject);
+begin
+  inherited Create;
+  FPartition := Partition;
+  FSceneObject := SceneObject;
+  FSceneObject.FOnStructureChanged := StructureChanged;
+  FSceneObject.FOnTransformationChanged := TransformationChanged;
+  FSectors := TPersistentObjectList.Create;
+  FSectors.ReleaseStorageOnClear := False;
+  FRenderStamp := 0;
+  FUpdateStamp := 0;
+  FCollisionEnabled := False;
+  FContacts := TPersistentObjectList.Create;
+  FContacts.ReleaseStorageOnClear := False;
+  FSceneObject.FSpatialData := Self;
+  FBoundingMode := cbmAABB;
+  FBoundingData := cbdGeometry;
+  FBoundingSpace := cbsProj;
+  FBounds.Min := AffineVectorMake(-0.5, -0.5, -0.5);
+  FBounds.Max := AffineVectorMake(0.5, 0.5, 0.5);
+  FRadius := 1;
+  FCollisionMargin := 0;
+  FFlags := [];
+  FCellMinX := 0;
+  FCellMinY := 0;
+  FCellMaxX := 0;
+  FCellMaxY := 0;
+  FNearRenderGroup := nil;
+  FFarRenderGroup := nil;
+  FRenderCallbacks := nil;
+  FViewDistance := 0;
+  FCollisionObject := nil;
+  FCollisionStamp := 0;
+  Update;
+end;
+{ @end $81F3EC }
+
+{ @routine $81F54C TXSpaceChild_Destroy }
+destructor TXSpaceChild.Destroy;
+begin
+  if Assigned(FOnDestroy) then FOnDestroy(Self);
+  FSceneObject.FSpatialData := nil;
+  ClearFromSpaceSectors(True);
+  FSectors.Destroy;
+  FSceneObject.FOnTransformationChanged := nil;
+  FSceneObject.FOnStructureChanged := nil;
+  ClearCollidedObjects;
+  FContacts.Destroy;
+  if GetNoSPCull then FPartition.FPending.Remove(Self);
+  inherited;
+end;
+{ @end $81F54C }
+
+procedure TXSpaceChild.Assign(Source: TXSpaceChild);
+begin
+  if Assigned(Source) then
+  begin
+    ClearFromSpaceSectors(True);
+    FPartition := Source.FPartition;
+    FSceneObject.FOnTransformationChanged := nil;
+    FSceneObject.FOnStructureChanged := nil;
+    FSceneObject := Source.FSceneObject;
+    FSceneObject.FOnStructureChanged := StructureChanged;
+    FSceneObject.FOnTransformationChanged := TransformationChanged;
+    FRenderStamp := Source.FRenderStamp;
+    FUpdateStamp := Source.FUpdateStamp;
+    FCollisionEnabled := Source.FCollisionEnabled;
+    FBoundingMode := Source.FBoundingMode;
+    FBoundingData := Source.FBoundingData;
+    FBoundingSpace := Source.FBoundingSpace;
+    FBounds := Source.FBounds;
+    FRadius := Source.FRadius;
+    FCollisionMargin := Source.FCollisionMargin;
+    SetCustAABBforSP(Source.GetCustAABBforSP);
+    SetCameraCollider(Source.GetCameraCollider);
+    SetNoSPCull(Source.GetNoSPCull);
+    SetCustTransformed(Source.GetCustTransformed);
+    FNearRenderGroup := Source.FNearRenderGroup;
+    FRenderCallbacks := Source.FRenderCallbacks;
+    FFarRenderGroup := Source.FFarRenderGroup;
+    FCollisionObject := Source.FCollisionObject;
+    FCollisionStamp := Source.FCollisionStamp;
+    FPriority := Source.FPriority;
+    ClearCollidedObjects;
+    Update;
+  end;
+end;
+
+{ @routine $81F5EC TXSpaceChild_Render }
+procedure TXSpaceChild.Render(var RCI: TRenderContextInfo);
+begin
+  if FPartition.FRenderStamp <> FRenderStamp then
+  begin
+    FViewDistance := VectorDistance2(RCI.CameraPosition, FSceneObject.AbsolutePositionAsAddress^);
+    FRenderStamp := FPartition.FRenderStamp;
+    if (FFarRenderGroup <> nil) and (FViewDistance >= FFarRenderGroup.MinDist2) then
+      FFarRenderGroup.Objects.Add(Self)
+    else if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDist2) then
+    begin
+      if FViewDistance < FNearRenderGroup.MaxDist2 then FNearRenderGroup.Objects.Add(Self);
+    end
+    else if FRenderCallbacks <> nil then FRenderCallbacks.AddNormal(FViewDistance, Self);
+  end;
+end;
+{ @end $81F5EC }
+
+{ @routine $81F680 TXSpaceChild_RenderIM }
+procedure TXSpaceChild.RenderIM(var RCI: TRenderContextInfo);
+begin
+  if FPartition.FRenderStamp <> FRenderStamp then
+  begin
+    FViewDistance := VectorDistance2(RCI.CameraPosition, FSceneObject.AbsolutePositionAsAddress^);
+    FRenderStamp := FPartition.FRenderStamp;
+    if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDistIM2) then
+    begin
+      if FViewDistance < FNearRenderGroup.MaxDistIM2 then FNearRenderGroup.Objects.Add(Self);
+    end
+    else if FRenderCallbacks <> nil then FRenderCallbacks.AddIM(FViewDistance, Self);
+  end;
+end;
+{ @end $81F680 }
+
+{ @routine $81F6F8 TXSpaceChild_RenderHighLOD }
+procedure TXSpaceChild.RenderHighLOD(var RCI: TRenderContextInfo);
+begin
+  if FPartition.FRenderStamp <> FRenderStamp then
+  begin
+    FViewDistance := 0;
+    FRenderStamp := FPartition.FRenderStamp;
+    if (FFarRenderGroup <> nil) and (FViewDistance >= FFarRenderGroup.MinDist2) then
+      FFarRenderGroup.Objects.Add(Self)
+    else if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDist2) then
+    begin
+      if FViewDistance < FNearRenderGroup.MaxDist2 then FNearRenderGroup.Objects.Add(Self);
+    end
+    else if FRenderCallbacks <> nil then FRenderCallbacks.AddNormal(FViewDistance, Self);
+  end;
+end;
+{ @end $81F6F8 }
+
+{ @routine $81F774 TXSpaceChild_RenderLowLOD }
+procedure TXSpaceChild.RenderLowLOD(var RCI: TRenderContextInfo);
+begin
+  if FPartition.FRenderStamp <> FRenderStamp then
+  begin
+    FViewDistance := 65536;
+    FRenderStamp := FPartition.FRenderStamp;
+    if FFarRenderGroup <> nil then
+    begin
+      FViewDistance := FFarRenderGroup.MinDist2;
+      FFarRenderGroup.Objects.Add(Self);
+    end
+    else if FNearRenderGroup <> nil then
+    begin
+      FViewDistance := FNearRenderGroup.MinDist2;
+      FNearRenderGroup.Objects.Add(Self);
+    end
+    else if FRenderCallbacks <> nil then
+    begin
+      FViewDistance := FRenderCallbacks.GetMinDist2LowLOD;
+      FRenderCallbacks.ToPoolLowLOD(Self);
+    end;
+  end;
+end;
+{ @end $81F774 }
+
+{ @routine $81F7F0 TXSpaceChild_Progress }
+procedure TXSpaceChild.Progress(const Times: TProgressTimes);
+begin
+  if FPartition.FUpdateStamp <> FUpdateStamp then
+  begin
+    FSceneObject.DoProgress(Times);
+    FUpdateStamp := FPartition.FUpdateStamp;
+  end;
+end;
+{ @end $81F7F0 }
+
+function TXSpaceChild.Blended: Boolean;
+begin
+  Result := FSceneObject.Blended;
+end;
+
+function TXSpaceChild.Visible: Boolean;
+begin
+  Result := FSceneObject.Visible;
+end;
+
+{ @routine $81F818 TXSpaceChild_BarycenterSqrDistanceTo }
+function TXSpaceChild.BarycenterSqrDistanceTo(const Point: TVector): Single;
+begin
+  Result := FSceneObject.BarycenterSqrDistanceTo(Point);
+end;
+{ @end $81F818 }
+
+{ @routine $81F82C TXSpaceChild_CollisionAxisAlignedBoundingBox }
+function TXSpaceChild.CollisionAxisAlignedBoundingBox: TAABB;
+begin
+  if FBoundingData = cbdGeometry then Result := FSceneObject.AxisAlignedBoundingBox
+  else Result := FBounds;
+end;
+{ @end $81F82C }
+
+{ @routine $81F858 TXSpaceChild_CollisionAxisAlignedBoundingBoxOffsetted }
+function TXSpaceChild.CollisionAxisAlignedBoundingBoxOffsetted: TAABB;
+begin
+  Result := CollisionAxisAlignedBoundingBox;
+  OffsetAABB(Result, FSceneObject.AbsolutePositionAsAddress^);
+end;
+{ @end $81F858 }
+
+{ @routine $81F87C TXSpaceChild_CollisionBoundingSphere }
+function TXSpaceChild.CollisionBoundingSphere: TBSphere;
+begin
+  SetVector(Result.Center, FSceneObject.AbsolutePositionAsAddress^);
+  Result.Radius := CollisionBoundingSphereRadius;
+end;
+{ @end $81F87C }
+
+{ @routine $81F8A4 TXSpaceChild_CollisionBoundingSphereRadius }
+function TXSpaceChild.CollisionBoundingSphereRadius: Single;
+begin
+  if FBoundingData = cbdGeometry then Result := FSceneObject.BoundingSphereRadius
+  else Result := FRadius;
+end;
+{ @end $81F8A4 }
+
+{ @routine $81F8C4 TXSpaceChild_CollisionChildRect }
+function TXSpaceChild.CollisionChildRect: TXFloatRect;
+var Box: TAABB;
+begin
+  Box := CollisionAxisAlignedBoundingBox;
+  OffsetAABB(Box, FSceneObject.AbsolutePositionAsAddress^);
+  Result.Left := Box.Min[FPartition.FAxisX];
+  Result.Top := Box.Min[FPartition.FAxisY];
+  Result.Right := Box.Max[FPartition.FAxisX];
+  Result.Bottom := Box.Max[FPartition.FAxisY];
+end;
+{ @end $81F8C4 }
+
+{ @routine $81F930 TXSpaceChild_AxisAlignedBoundingBox }
+function TXSpaceChild.AxisAlignedBoundingBox: TAABB;
+begin
+  if scoCustAABBforSP in FFlags then Result := FBounds
+  else Result := FSceneObject.AxisAlignedBoundingBox;
+end;
+{ @end $81F930 }
+
+{ @routine $81F95C TXSpaceChild_BoundingBoxTransformed }
+function TXSpaceChild.BoundingBoxTransformed: TBoundingBox;
+var
+  Box: TAABB;
+  Scale: TAffineVector;
+  I: Integer;
+begin
+  if GetCustAABBforSP then
+  begin
+    Box := AxisAlignedBoundingBox;
+    if GetCustTransformed then
+    begin
+      Scale := FSceneObject.FScale.AsAffineVector;
+      for I := 0 to 2 do
+        if Scale[I] <> 0 then
+        begin
+          Box.Min[I] := Box.Min[I] / Scale[I];
+          Box.Max[I] := Box.Max[I] / Scale[I];
+        end;
+      AABBFlipYZAxis(Box);
+      Result := AABBToBB(Box);
+      BBTransform(Result, FSceneObject.AbsoluteMatrixAsAddress^);
+    end
+    else
+    begin
+      OffsetAABB(Box, FSceneObject.AbsolutePositionAsAddress^);
+      Result := AABBToBB(Box);
+    end;
+  end
+  else
+  begin
+    Result := FSceneObject.BoundingBoxUnscaled;
+    BBTransform(Result, FSceneObject.AbsoluteMatrixAsAddress^);
+  end;
+end;
+{ @end $81F95C }
+
+{ @routine $81FA30 TXSpaceChild_AbsolutePositionX }
+function TXSpaceChild.AbsolutePositionX: Single;
+begin
+  Result := FSceneObject.AbsolutePositionAsAddress^[FPartition.FAxisX];
+end;
+{ @end $81FA30 }
+
+{ @routine $81FA54 TXSpaceChild_AbsolutePositionY }
+function TXSpaceChild.AbsolutePositionY: Single;
+begin
+  Result := FSceneObject.AbsolutePositionAsAddress^[FPartition.FAxisY];
+end;
+{ @end $81FA54 }
+
+function TXSpaceChild.PositionX: Single;
+begin
+  Result := FSceneObject.FPosition.GetAsAffineVector[FPartition.FAxisX];
+end;
+
+function TXSpaceChild.PositionY: Single;
+begin
+  Result := FSceneObject.FPosition.GetAsAffineVector[FPartition.FAxisY];
+end;
+
+procedure TXSpaceChild.IncludeToSpaceSector(Sector: TXSpaceSector; NotifySector: Boolean);
+begin
+  if FSectors.IndexOf(Sector) = -1 then
+    FSectors.Add(Sector);
+  if NotifySector then Sector.IncludeSpaceChild(Self, False);
+end;
+
+{ @routine $81FA78 TXSpaceChild_ExcludeFromSpaceSector }
+procedure TXSpaceChild.ExcludeFromSpaceSector(Sector: TXSpaceSector; NotifySector: Boolean);
+begin
+  FSectors.Remove(Sector);
+  if NotifySector then Sector.ExcludeSpaceChild(Self, False);
+end;
+{ @end $81FA78 }
+
+{ @routine $81FAA0 TXSpaceChild_ClearFromSpaceSectors }
+procedure TXSpaceChild.ClearFromSpaceSectors(NotifySectors: Boolean);
+var
+  OldMinX, OldMinY, OldMaxX, OldMaxY, I, Interest: Integer;
+  Sector: TXSpaceSector;
+begin
+  OldMinX := FCellMinX;
+  OldMinY := FCellMinY;
+  OldMaxX := FCellMaxX;
+  OldMaxY := FCellMaxY;
+  FCellMinX := 1;
+  FCellMinY := 1;
+  FCellMaxX := -1;
+  FCellMaxY := -1;
+  Interest := 0;
+  for I := FSectors.Count - 1 downto 0 do
+  begin
+    Sector := TXSpaceSector(FSectors.List^[I]);
+    Interest := Interest + Sector.FInterestCount;
+    ExcludeFromSpaceSector(Sector, NotifySectors);
+  end;
+  if (Interest > 0) and Assigned(FPartition.FOnSectorsChanged) then
+    FPartition.FOnSectorsChanged(Self, OldMinX, OldMinY, OldMaxX, OldMaxY);
+end;
+{ @end $81FAA0 }
+
+function TXSpaceChild.CountOfSpaceSectors: Integer;
+begin
+  Result := FSectors.Count;
+end;
+
+procedure TXSpaceChild.IncludeToCollidedObjects(Other: TXSpaceChild);
+begin
+  if FContacts.IndexOf(Other) = -1 then
+  begin
+    FContacts.Add(Other);
+    if Other.FContacts.IndexOf(Self) = -1 then Other.FContacts.Add(Self);
+    if Other.FPriority > FPriority then
+      FPartition.DoCollided(Other.FSceneObject, FSceneObject)
+    else
+      FPartition.DoCollided(FSceneObject, Other.FSceneObject);
+  end;
+end;
+
+{ @routine $81FB4C TXSpaceChild_ExcludeFromCollidedObjects }
+procedure TXSpaceChild.ExcludeFromCollidedObjects(Other: TXSpaceChild);
+begin
+  if FContacts.Remove(Other) >= 0 then
+  begin
+    Other.FContacts.Remove(Self);
+    if Other.FPriority > FPriority then
+      FPartition.DoUnCollided(Other.FSceneObject, FSceneObject)
+    else
+      FPartition.DoUnCollided(FSceneObject, Other.FSceneObject);
+  end;
+end;
+{ @end $81FB4C }
+
+{ @routine $81FB94 TXSpaceChild_ClearCollidedObjects }
+procedure TXSpaceChild.ClearCollidedObjects;
+var
+  I: Integer;
+begin
+  for I := CountOfCollidedObjects - 1 downto 0 do ExcludeFromCollidedObjects(GetCollidedObject(I));
+end;
+{ @end $81FB94 }
+
+{ @routine $81FBC4 TXSpaceChild_CountOfCollidedObjects }
+function TXSpaceChild.CountOfCollidedObjects: Integer;
+begin
+  Result := FContacts.Count;
+end;
+{ @end $81FBC4 }
+
+{ @routine $81FBCC TXSpaceChild_GetCollidedObject }
+function TXSpaceChild.GetCollidedObject(Index: Integer): TXSpaceChild;
+begin
+  Result := TXSpaceChild(FContacts.List^[Index]);
+end;
+{ @end $81FBCC }
+
+{ @routine $81FBD8 TXSpaceChild_LoadFromBinStream }
+procedure TXSpaceChild.LoadFromBinStream(Stream: TStream);
+var
+  Flag, Enabled: Boolean;
+begin
+  Stream.Read(Enabled, SizeOf(Enabled));
+  Stream.Read(FBoundingMode, SizeOf(FBoundingMode));
+  Stream.Read(FBoundingData, SizeOf(FBoundingData));
+  Stream.Read(FBoundingSpace, SizeOf(FBoundingSpace));
+  Stream.Read(FBounds, SizeOf(FBounds));
+  Stream.Read(FRadius, SizeOf(FRadius));
+  Stream.Read(Flag, SizeOf(Flag));
+  SetCustAABBforSP(Flag);
+  Stream.Read(Flag, SizeOf(Flag));
+  SetCameraCollider(Flag);
+  Stream.Read(FCollisionMargin, SizeOf(FCollisionMargin));
+  Stream.Read(FPriority, SizeOf(FPriority));
+  Stream.Read(Flag, SizeOf(Flag));
+  SetNoSPCull(Flag);
+  Stream.Read(Flag, SizeOf(Flag));
+  SetCustTransformed(Flag);
+  Stream.Seek(Int64(2), soCurrent);
+  SetCollisionDetection(Enabled);
+end;
+{ @end $81FBD8 }
+
+{ @routine $81FCD8 TXSpaceChild_SaveToBinStream }
+procedure TXSpaceChild.SaveToBinStream(Stream: TStream);
+var
+  Flag: Boolean;
+begin
+  Stream.Write(FCollisionEnabled, SizeOf(FCollisionEnabled));
+  Stream.Write(FBoundingMode, SizeOf(FBoundingMode));
+  Stream.Write(FBoundingData, SizeOf(FBoundingData));
+  Stream.Write(FBoundingSpace, SizeOf(FBoundingSpace));
+  Stream.Write(FBounds, SizeOf(FBounds));
+  Stream.Write(FRadius, SizeOf(FRadius));
+  Flag := GetCustAABBforSP;
+  Stream.Write(Flag, SizeOf(Flag));
+  Flag := GetCameraCollider;
+  Stream.Write(Flag, SizeOf(Flag));
+  Stream.Write(FCollisionMargin, SizeOf(FCollisionMargin));
+  Stream.Write(FPriority, SizeOf(FPriority));
+  Flag := GetNoSPCull;
+  Stream.Write(Flag, SizeOf(Flag));
+  Flag := GetCustTransformed;
+  Stream.Write(Flag, SizeOf(Flag));
+  FillStreamZeroBytes(Stream, 2);
+end;
+{ @end $81FCD8 }
+
+{ @routine $81FDCC TXSpaceChild_SetCollisionDetection }
+procedure TXSpaceChild.SetCollisionDetection(Value: Boolean);
+var
+  I: Integer;
+  Sector: TXSpaceSector;
+begin
+  if Value <> FCollisionEnabled then
+  begin
+    ClearCollidedObjects;
+    for I := FSectors.Count - 1 downto 0 do
+    begin
+      Sector := TXSpaceSector(FSectors.List^[I]);
+      if Value then Inc(Sector.FCollisionCount) else
+        if Sector.FCollisionCount > 0 then Dec(Sector.FCollisionCount);
+    end;
+    FCollisionEnabled := Value;
+    if FCollisionEnabled then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FDCC }
+
+{ @routine $81FE20 TXSpaceChild_SetCollisionDetectionNoCollide }
+procedure TXSpaceChild.SetCollisionDetectionNoCollide(Value: Boolean);
+var
+  I: Integer;
+  Sector: TXSpaceSector;
+begin
+  if Value <> FCollisionEnabled then
+  begin
+    if not Value then ClearCollidedObjects;
+    for I := FSectors.Count - 1 downto 0 do
+    begin
+      Sector := TXSpaceSector(FSectors.List^[I]);
+      if Value then Inc(Sector.FCollisionCount) else
+        if Sector.FCollisionCount > 0 then Dec(Sector.FCollisionCount);
+    end;
+    FCollisionEnabled := Value;
+  end;
+end;
+{ @end $81FE20 }
+
+{ @routine $81FE6C TXSpaceChild_SetCollisionBoundingMode }
+procedure TXSpaceChild.SetCollisionBoundingMode(Value: TXCollisionBoundingMode);
+begin
+  if Value <> FBoundingMode then
+  begin
+    ClearCollidedObjects;
+    FBoundingMode := Value;
+    if FCollisionEnabled then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FE6C }
+
+{ @routine $81FE94 TXSpaceChild_SetCollisionBoundingData }
+procedure TXSpaceChild.SetCollisionBoundingData(Value: TXCollisionBoundingData);
+begin
+  if Value <> FBoundingData then
+  begin
+    ClearCollidedObjects;
+    FBoundingData := Value;
+    if FCollisionEnabled then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FE94 }
+
+{ @routine $81FEBC TXSpaceChild_SetCollisionBoundingSpace }
+procedure TXSpaceChild.SetCollisionBoundingSpace(Value: TXCollisionBoundingSpace);
+begin
+  if Value <> FBoundingSpace then
+  begin
+    ClearCollidedObjects;
+    FBoundingSpace := Value;
+    if FCollisionEnabled then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FEBC }
+
+{ @routine $81FEE4 TXSpaceChild_SetCollisionCustomBoundingAABB }
+procedure TXSpaceChild.SetCollisionCustomBoundingAABB(const Value: TAABB);
+begin
+  if not VectorEquals(Value.Min, FBounds.Min) or not VectorEquals(Value.Max, FBounds.Max) then
+  begin
+    ClearCollidedObjects;
+    FBounds := Value;
+    if FCollisionEnabled and (FBoundingData = cbdCustom) and (FBoundingMode = cbmAABB) then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FEE4 }
+
+{ @routine $81FF38 TXSpaceChild_SetCollisionCustomBoundingSphere }
+procedure TXSpaceChild.SetCollisionCustomBoundingSphere(Value: Single);
+begin
+  if Value <> FRadius then
+  begin
+    ClearCollidedObjects;
+    FRadius := Value;
+    if FCollisionEnabled and (FBoundingData = cbdCustom) and (FBoundingMode = cbmSphere) then UpdateCollidedObjects;
+  end;
+end;
+{ @end $81FF38 }
+
+{ @routine $81FF74 TXSpaceChild_SetCustAABBforSPDirect }
+procedure TXSpaceChild.SetCustAABBforSPDirect(Value: Boolean);
+begin
+  if Value <> (scoCustAABBforSP in FFlags) then
+    if Value then Include(FFlags, scoCustAABBforSP) else Exclude(FFlags, scoCustAABBforSP);
+end;
+{ @end $81FF74 }
+
+{ @routine $81FF94 TXSpaceChild_SetCustAABBforSP }
+procedure TXSpaceChild.SetCustAABBforSP(Value: Boolean);
+begin
+  if Value <> (scoCustAABBforSP in FFlags) then
+  begin
+    if Value then Include(FFlags, scoCustAABBforSP) else Exclude(FFlags, scoCustAABBforSP);
+    ClearFromSpaceSectors(True);
+    Update;
+  end;
+end;
+{ @end $81FF94 }
+
+{ @routine $81FFC4 TXSpaceChild_GetCustAABBforSP }
+function TXSpaceChild.GetCustAABBforSP: Boolean;
+begin
+  Result := scoCustAABBforSP in FFlags;
+end;
+{ @end $81FFC4 }
+
+{ @routine $81FFCC TXSpaceChild_SetCameraCollider }
+procedure TXSpaceChild.SetCameraCollider(Value: Boolean);
+begin
+  if Value then Include(FFlags, scoCameraCollider) else Exclude(FFlags, scoCameraCollider);
+end;
+{ @end $81FFCC }
+
+{ @routine $81FFE0 TXSpaceChild_GetCameraCollider }
+function TXSpaceChild.GetCameraCollider: Boolean;
+begin
+  Result := scoCameraCollider in FFlags;
+end;
+{ @end $81FFE0 }
+
+{ @routine $81FFE8 TXSpaceChild_SetNoSPCull }
+procedure TXSpaceChild.SetNoSPCull(Value: Boolean);
+begin
+  if Value <> (scoNoSPCull in FFlags) then
+  begin
+    if Value then
+    begin
+      Include(FFlags, scoNoSPCull);
+      FPartition.FPending.Add(Self);
+    end
+    else
+    begin
+      Exclude(FFlags, scoNoSPCull);
+      FPartition.FPending.Remove(Self);
+    end;
+  end;
+end;
+{ @end $81FFE8 }
+
+{ @routine $820028 TXSpaceChild_GetNoSPCull }
+function TXSpaceChild.GetNoSPCull: Boolean;
+begin
+  Result := scoNoSPCull in FFlags;
+end;
+{ @end $820028 }
+
+{ @routine $820030 TXSpaceChild_SetCustTransformed }
+procedure TXSpaceChild.SetCustTransformed(val: Boolean);
+begin
+  if val <> (scoCustTransformed in FFlags) then
+    if val then Include(FFlags, scoCustTransformed) else Exclude(FFlags, scoCustTransformed);
+end;
+{ @end $820030 }
+
+{ @routine $820050 TXSpaceChild_GetCustTransformed }
+function TXSpaceChild.GetCustTransformed: Boolean;
+begin
+  Result := scoCustTransformed in FFlags;
+end;
+{ @end $820050 }
+
+{ @routine $820058 TXSpaceChild_UpdateCollidedObjects }
+procedure TXSpaceChild.UpdateCollidedObjects;
+var
+  I, J: Integer;
+  Other: TXSpaceChild;
+  Sector: TXSpaceSector;
+  Intersects: Boolean;
+  Collision: TXCollisionInertia;
+begin
+  Inc(FPartition.FCollisionStamp);
+  for I := FContacts.Count - 1 downto 0 do
+  begin
+    Other := TXSpaceChild(FContacts.List^[I]);
+    Other.FCollisionStamp := FPartition.FCollisionStamp;
+    if (FBoundingSpace = cbsAbs) or (Other.FBoundingSpace = cbsAbs) then
+      Intersects := cCollisionDeltaCheckerAbs[FBoundingMode, Other.FBoundingMode](Self, Other,
+        FCollisionMargin + Other.FCollisionMargin)
+    else
+      Intersects := cCollisionDeltaCheckerProj[FBoundingMode, Other.FBoundingMode](Self, Other,
+        FCollisionMargin + Other.FCollisionMargin);
+    if not Intersects then
+    begin
+      FContacts.Delete(I);
+      Other.FContacts.Remove(Self);
+      if Other.FPriority > FPriority then
+        FPartition.DoUnCollided(Other.FSceneObject, FSceneObject)
+      else
+        FPartition.DoUnCollided(FSceneObject, Other.FSceneObject);
+    end
+    else
+    begin
+      Collision := TXCollisionInertia(FCollisionObject);
+      if (Collision <> nil) and (Other.FCollisionObject <> nil) then
+        Collision.DoProcessObject(Other.FSceneObject);
+    end;
+  end;
+  for I := FSectors.Count - 1 downto 0 do
+  begin
+    Sector := TXSpaceSector(FSectors.List^[I]);
+    if Sector.FCollisionCount > 1 then
+      for J := Sector.Count - 1 downto 0 do
+        if TXSpaceChild(Sector.List^[J]).FCollisionEnabled and
+          (TObject(Sector.List^[J]) <> Self) and
+          (TXSpaceChild(Sector.List^[J]).FCollisionStamp <> Sector.FPartition.FCollisionStamp) then
+        begin
+          Other := TXSpaceChild(Sector.List^[J]);
+          Other.FCollisionStamp := Sector.FPartition.FCollisionStamp;
+          if (FBoundingSpace = cbsAbs) or (Other.FBoundingSpace = cbsAbs) then
+            Intersects := cCollisionCheckerAbs[FBoundingMode, Other.FBoundingMode](Self, Other)
+          else
+            Intersects := cCollisionCheckerProj[FBoundingMode, Other.FBoundingMode](Self, Other);
+          if Intersects then
+          begin
+            FContacts.Add(Other);
+            Other.FContacts.Add(Self);
+            if Other.FPriority > FPriority then
+              Sector.FPartition.DoCollided(Other.FSceneObject, FSceneObject)
+            else
+              Sector.FPartition.DoCollided(FSceneObject, Other.FSceneObject);
+            Collision := TXCollisionInertia(FCollisionObject);
+            if (Collision <> nil) and (Other.FCollisionObject <> nil) then
+              Collision.DoProcessObject(Other.FSceneObject);
+          end;
+        end;
+  end;
+  Collision := TXCollisionInertia(FCollisionObject);
+  if (Collision <> nil) and Collision.FProcessing then Collision.DoAfterProcess;
+end;
+{ @end $820058 }
+
+{ @routine $8202A0 TXSpaceChild_Update }
+procedure TXSpaceChild.Update;
+var
+  MinX, MinY, MaxX, MaxY: Integer;
+  OldMinX, OldMinY, OldMaxX, OldMaxY: Integer;
+  InterestCount: Integer;
+  Box: TAABB;
+  HalfWidth, HalfHeight: Single;
+  Sector: TXSpaceSector;
+  I, X, Y: Integer;
+begin
+  Box := AxisAlignedBoundingBox;
+  OffsetAABB(Box, FSceneObject.AbsolutePositionAsAddress^);
+  with FPartition do
+  begin
+    if FSectors = nil then Exit;
+    HalfWidth := (FColumns div 2) * FCellWidth +
+      (FColumns mod 2) * 0.5 * FCellWidth;
+    HalfHeight := (FRows div 2) * FCellHeight +
+      (FRows mod 2) * 0.5 * FCellHeight;
+    MinX := OSWGeometry.Trunc((Box.Min[FAxisX] + HalfWidth) / FCellWidth);
+    MinY := OSWGeometry.Trunc((Box.Min[FAxisY] + HalfHeight) / FCellHeight);
+    MaxX := OSWGeometry.Trunc((Box.Max[FAxisX] + HalfWidth) / FCellWidth);
+    MaxY := OSWGeometry.Trunc((Box.Max[FAxisY] + HalfHeight) / FCellHeight);
+    if MinX < 0 then MinX := 0
+    else if MinX >= FColumns then MinX := FColumns - 1;
+    if MinY < 0 then MinY := 0
+    else if MinY >= FRows then MinY := FRows - 1;
+    if MaxX < 0 then MaxX := 0
+    else if MaxX >= FColumns then MaxX := FColumns - 1;
+    if MaxY < 0 then MaxY := 0
+    else if MaxY >= FRows then MaxY := FRows - 1;
+    if (MinX <> FCellMinX) or (MinY <> FCellMinY) or
+       (MaxX <> FCellMaxX) or (MaxY <> FCellMaxY) or (Self.FSectors.Count = 0) then
+    begin
+      InterestCount := 0;
+      for I := Self.FSectors.Count - 1 downto 0 do
+      begin
+        Sector := TXSpaceSector(Self.FSectors.List^[I]);
+        if (Sector.FCellX < MinX) or (Sector.FCellX > MaxX) or
+           (Sector.FCellY < MinY) or (Sector.FCellY > MaxY) then
+        begin
+          InterestCount := Sector.FInterestCount + InterestCount;
+          Self.FSectors.Delete(I);
+          Sector.ExcludeSpaceChild(Self, False);
+        end;
+      end;
+      OldMinX := FCellMinX;
+      OldMinY := FCellMinY;
+      OldMaxX := FCellMaxX;
+      OldMaxY := FCellMaxY;
+      FCellMinX := MinX;
+      FCellMinY := MinY;
+      FCellMaxX := MaxX;
+      FCellMaxY := MaxY;
+      for Y := MinY to MaxY do
+        for X := MinX to MaxX do
+          if (OldMinX > X) or (OldMaxX < X) or (OldMinY > Y) or (OldMaxY < Y) then
+          begin
+            Sector := FPartition.FSectors[X][Y];
+            InterestCount := Sector.FInterestCount + InterestCount;
+            Self.FSectors.Add(Sector);
+            Sector.Add(Self);
+            if FCollisionEnabled then Sector.FCollisionCount := Sector.FCollisionCount + 1;
+          end;
+      if (InterestCount > 0) and Assigned(FPartition.FOnSectorsChanged) then
+          FPartition.FOnSectorsChanged(Self, OldMinX, OldMinY, OldMaxX, OldMaxY);
+    end;
+    if FCollisionEnabled then UpdateCollidedObjects;
+  end;
+end;
+{ @end $8202A0 }
+
+{ @routine $820600 TXSpaceSector_Create }
+constructor TXSpaceSector.Create(Partition: TXSpacePartition);
+begin
+  inherited Create;
+  FPartition := Partition;
+  FCollisionCount := 0;
+  FRenderStamp := 0;
+  ReleaseStorageOnClear := False;
+  FCachedX := 1048576;
+  FCachedY := 1048576;
+  FRect.Left := 1048576;
+  FRect.Top := 1048576;
+  FRect.Right := 1048576;
+  FRect.Bottom := 1048576;
+  FExtendedRect.Left := 1048576;
+  FExtendedRect.Top := 1048576;
+  FExtendedRect.Right := 1048576;
+  FExtendedRect.Bottom := 1048576;
+end;
+{ @end $820600 }
+
+{ @routine $820690 TXSpaceSector_Destroy }
+destructor TXSpaceSector.Destroy;
+begin
+  ClearSpaceChildren(True);
+  inherited;
+end;
+{ @end $820690 }
+
+procedure TXSpaceSector.Assign(Source: TXSpaceSector);
+begin
+  if not Assigned(Source) then Exit;
+  FPartition := Source.FPartition;
+  FCellX := Source.FCellX;
+  FCellY := Source.FCellY;
+  FCollisionCount := Source.FCollisionCount;
+  FCachedX := 1048576;
+  FCachedY := 1048576;
+  FRect.Left := 1048576;
+  FRect.Top := 1048576;
+  FRect.Right := 1048576;
+  FRect.Bottom := 1048576;
+  FExtendedRect.Left := 1048576;
+  FExtendedRect.Top := 1048576;
+  FExtendedRect.Right := 1048576;
+  FExtendedRect.Bottom := 1048576;
+  ClearSpaceChildren(True);
+end;
+
+function TXSpaceSector.GetCollisionDetection: Boolean;
+begin
+  Result := FCollisionCount > 0;
+end;
+
+{ @routine $8206C0 TXSpaceSector_GetPositionX }
+function TXSpaceSector.GetPositionX: Single;
+begin
+  if FCachedX <> 1048576 then Result := FCachedX
+  else
+  begin
+    FCachedX := FCellX * FPartition.FCellWidth + FPartition.FCellWidth * 0.5 -
+      ((FPartition.FColumns div 2) * FPartition.FCellWidth +
+       (FPartition.FColumns mod 2) * 0.5 * FPartition.FCellWidth);
+    Result := FCachedX;
+  end;
+end;
+{ @end $8206C0 }
+
+{ @routine $82075C TXSpaceSector_GetPositionY }
+function TXSpaceSector.GetPositionY: Single;
+begin
+  if FCachedY <> 1048576 then Result := FCachedY
+  else
+  begin
+    FCachedY := FCellY * FPartition.FCellHeight + FPartition.FCellHeight * 0.5 -
+      ((FPartition.FRows div 2) * FPartition.FCellHeight +
+       (FPartition.FRows mod 2) * 0.5 * FPartition.FCellHeight);
+    Result := FCachedY;
+  end;
+end;
+{ @end $82075C }
+
+{ @routine $8207F8 TXSpaceSector_GetRectExtents }
+function TXSpaceSector.GetRectExtents: TXFloatRect;
+var
+  X, Y: Single;
+begin
+  if FRect.Left <> 1048576 then Result := FRect
+  else
+  begin
+    X := GetPositionX;
+    Y := GetPositionY;
+    FRect.Left := X - FPartition.FCellWidth * 0.5;
+    FRect.Top := Y - FPartition.FCellHeight * 0.5;
+    FRect.Right := X + FPartition.FCellWidth * 0.5;
+    FRect.Bottom := Y + FPartition.FCellHeight * 0.5;
+    Result := FRect;
+  end;
+end;
+{ @end $8207F8 }
+
+{ @routine $8208A4 TXSpaceSector_GetRectBorderExtents }
+function TXSpaceSector.GetRectBorderExtents: TXFloatRect;
+var
+  Horizon: TXHorizonRender;
+  X, Y, BorderSize: Single;
+begin
+  Horizon := TXRenderTree(FPartition.FParent.FParent).FHorizon;
+  if Horizon.FEnabled and Horizon.TerrainBorders.Enabled then
+  begin
+    if FExtendedRect.Left <> 1048576 then Result := FExtendedRect
+    else
+    begin
+      X := GetPositionX;
+      Y := GetPositionY;
+      BorderSize := Horizon.TerrainBorders.BorderSize;
+      if FCellX = 0 then
+      begin
+        FExtendedRect.Left := X - FPartition.FCellWidth * 0.5 - BorderSize;
+        FExtendedRect.Right := FPartition.FCellWidth * 0.5 + X;
+      end
+      else if FCellX = FPartition.FColumns - 1 then
+      begin
+        FExtendedRect.Left := X - FPartition.FCellWidth * 0.5;
+        FExtendedRect.Right := FPartition.FCellWidth * 0.5 + X + BorderSize;
+      end
+      else
+      begin
+        FExtendedRect.Left := X - FPartition.FCellWidth * 0.5;
+        FExtendedRect.Right := FPartition.FCellWidth * 0.5 + X;
+      end;
+      if FCellY = 0 then
+      begin
+        FExtendedRect.Top := Y - FPartition.FCellHeight * 0.5 - BorderSize;
+        FExtendedRect.Bottom := FPartition.FCellHeight * 0.5 + Y;
+      end
+      else if FCellY = FPartition.FRows - 1 then
+      begin
+        FExtendedRect.Top := Y - FPartition.FCellHeight * 0.5;
+        FExtendedRect.Bottom := FPartition.FCellHeight * 0.5 + Y + BorderSize;
+      end
+      else
+      begin
+        FExtendedRect.Top := Y - FPartition.FCellHeight * 0.5;
+        FExtendedRect.Bottom := FPartition.FCellHeight * 0.5 + Y;
+      end;
+      Result := FExtendedRect;
+    end;
+  end
+  else if FRect.Left <> 1048576 then Result := FRect
+  else
+  begin
+    X := GetPositionX;
+    Y := GetPositionY;
+    FRect.Left := X - FPartition.FCellWidth * 0.5;
+    FRect.Top := Y - FPartition.FCellHeight * 0.5;
+    FRect.Right := FPartition.FCellWidth * 0.5 + X;
+    FRect.Bottom := FPartition.FCellHeight * 0.5 + Y;
+    Result := FRect;
+  end;
+end;
+{ @end $8208A4 }
+
+{ @routine $820B0C TXSpaceSector_GetMinX }
+function TXSpaceSector.GetMinX: Single;
+var Rect: TXFloatRect;
+begin
+  Rect := GetRectExtents;
+  Result := Rect.Left;
+end;
+{ @end $820B0C }
+
+{ @routine $820B2C TXSpaceSector_GetMaxX }
+function TXSpaceSector.GetMaxX: Single;
+var Rect: TXFloatRect;
+begin
+  Rect := GetRectExtents;
+  Result := Rect.Right;
+end;
+{ @end $820B2C }
+
+{ @routine $820B4C TXSpaceSector_GetMinY }
+function TXSpaceSector.GetMinY: Single;
+var Rect: TXFloatRect;
+begin
+  Rect := GetRectExtents;
+  Result := Rect.Top;
+end;
+{ @end $820B4C }
+
+{ @routine $820B6C TXSpaceSector_GetMaxY }
+function TXSpaceSector.GetMaxY: Single;
+var Rect: TXFloatRect;
+begin
+  Rect := GetRectExtents;
+  Result := Rect.Bottom;
+end;
+{ @end $820B6C }
+
+{ @routine $820B8C TXSpaceSector_SetNotifyCount }
+procedure TXSpaceSector.SetNotifyCount(Value: Integer);
+begin
+  if Value >= 0 then
+    FInterestCount := Value;
+end;
+{ @end $820B8C }
+
+procedure TXSpaceSector.IncludeSpaceChild(Child: TXSpaceChild; NotifyChild: Boolean);
+begin
+  if IndexOfSpaceChild(Child) = -1 then
+  begin
+    Add(Child);
+    if Child.FCollisionEnabled then Inc(FCollisionCount);
+    if NotifyChild then Child.IncludeToSpaceSector(Self, False);
+  end;
+end;
+
+{ @routine $820B94 TXSpaceSector_ExcludeSpaceChild }
+procedure TXSpaceSector.ExcludeSpaceChild(Child: TXSpaceChild; NotifyChild: Boolean);
+begin
+  if (Remove(Child) >= 0) and Child.FCollisionEnabled and (FCollisionCount > 0) then
+    Dec(FCollisionCount);
+  if NotifyChild then Child.ExcludeFromSpaceSector(Self, False);
+end;
+{ @end $820B94 }
+
+function TXSpaceSector.IndexOfSpaceChild(Child: TXSpaceChild): Integer;
+begin
+  Result := IndexOf(Child);
+end;
+
+{ @routine $820BCC TXSpaceSector_GetSpaceChild }
+function TXSpaceSector.GetSpaceChild(Index: Integer): TXSpaceChild;
+begin
+  Result := TXSpaceChild(List^[Index]);
+end;
+{ @end $820BCC }
+
+procedure TXSpaceSector.SetSpaceChild(Index: Integer; Child: TXSpaceChild; NotifyChild: Boolean);
+var
+  OldChild: TXSpaceChild;
+begin
+  if (Index >= 0) and (Index < Count) and (TXSpaceChild(List^[Index]) <> Child) then
+  begin
+    OldChild := TXSpaceChild(List^[Index]);
+    List^[Index] := Child;
+    if NotifyChild then
+    begin
+      Child.IncludeToSpaceSector(Self, False);
+      OldChild.ExcludeFromSpaceSector(Self, False);
+    end;
+  end;
+end;
+
+{ @routine $820BD4 TXSpaceSector_ClearSpaceChildren }
+procedure TXSpaceSector.ClearSpaceChildren(NotifyChildren: Boolean);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FList^[I]);
+    Delete(I);
+    if NotifyChildren then Child.ExcludeFromSpaceSector(Self, False);
+  end;
+end;
+{ @end $820BD4 }
+
+{ @routine $820C10 TXSpaceSector_AddSpaceChildrenToList }
+procedure TXSpaceSector.AddSpaceChildrenToList(List: TPersistentObjectList);
+begin
+  List.AddObjects(Self);
+end;
+{ @end $820C10 }
+
+{ @routine $820C18 TXSpaceSector_AddFilteredSpaceChildrenToList }
+procedure TXSpaceSector.AddSpaceChildrenToList(Objects: TPersistentObjectList;
+  CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); // @identity AddFilteredSpaceChildrenToList
+var
+  I: Integer;
+begin
+  for I := 0 to FCount - 1 do
+    if not CollisionOnly or TXSpaceChild(FList^[I]).FCollisionEnabled then
+      if not GameObjectsOnly or (TXSpaceChild(FList^[I]).FSceneObject is TXGameObject) then
+        if not GameObjectsOnly or (Owner = nil) or
+          (TXGameObject(TXSpaceChild(FList^[I]).FSceneObject).FOwnerPlayer = Owner) then
+          Objects.Add(FList^[I]);
+end;
+{ @end $820C18 }
+
+{ @routine $820CA0 TXSpaceSector_AddSpaceGroupToListByOwner }
+procedure TXSpaceSector.AddSpaceGroupToList(Objects: TPersistentObjectList; Owner: TObject); // @identity AddSpaceGroupToListByOwner
+var
+  I: Integer;
+  Child: TXSpaceChild;
+  Obj: TXGameObject;
+begin
+  for I := 0 to Count - 1 do
+  begin
+    Child := TXSpaceChild(List^[I]);
+    if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) then
+    begin
+      Obj := TXGameObject(Child.FSceneObject);
+      if (Obj.FGroup <> nil) and ((Owner = nil) or ((Owner <> nil) and (Obj.FOwnerPlayer = Owner))) then
+        if Objects.IndexOf(Obj.FGroup) = -1 then Objects.Add(Obj.FGroup);
+    end;
+  end;
+end;
+{ @end $820CA0 }
+
+procedure TXSpaceSector.AddSpaceGroupToList(Objects: TPersistentObjectList);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+  Obj: TXGameObject;
+begin
+  for I := 0 to Count - 1 do
+  begin
+    Child := TXSpaceChild(List^[I]);
+    if Child.FSceneObject.Visible and (Child.FSceneObject is TXGameObject) then
+    begin
+      Obj := TXGameObject(Child.FSceneObject);
+      if (Obj.FGroup <> nil) and (Objects.IndexOf(Obj.FGroup) = -1) then
+        Objects.Add(Obj.FGroup);
+    end;
+  end;
+end;
+
+{ @routine $820D38 TXSpaceSector_HBRenderChildren }
+procedure TXSpaceSector.HBRenderChildren(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+  X, Z: Single;
+begin
+  if Count <> 0 then
+    for I := Count - 1 downto 0 do
+    begin
+      Child := TXSpaceChild(List^[I]);
+      if (FPartition.FRenderStamp > Child.FRenderStamp) and Child.FSceneObject.FVisible then
+      begin
+        Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+        X := Child.FSceneObject.AbsolutePositionAsAddress^[0];
+        Z := Child.FSceneObject.AbsolutePositionAsAddress^[2];
+        if (X < -Child.FPartition.FWidth * 0.5) or (X > Child.FPartition.FWidth * 0.5) or
+           (Z < -Child.FPartition.FHeight * 0.5) or (Z > Child.FPartition.FHeight * 0.5) then
+          Child.FRenderStamp := Child.FPartition.FRenderStamp + 1
+        else Child.FRenderStamp := Child.FPartition.FRenderStamp;
+        if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+          Child.FFarRenderGroup.Objects.Add(Child)
+        else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+        begin
+          if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+        end
+        else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+      end;
+    end;
+end;
+{ @end $820D38 }
+
+{ @routine $820E9C TXSpaceSector_HRenderChildren }
+procedure TXSpaceSector.HRenderChildren(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  if Count <> 0 then
+    for I := Count - 1 downto 0 do
+    begin
+      Child := TXSpaceChild(List^[I]);
+      if (FPartition.FRenderStamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible then
+      begin
+        Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+        Child.FRenderStamp := Child.FPartition.FRenderStamp;
+        if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+          Child.FFarRenderGroup.Objects.Add(Child)
+        else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+        begin
+          if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+        end
+        else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+      end;
+    end;
+end;
+{ @end $820E9C }
+
+{ @routine $820F74 TXSpaceSector_HRenderWCD }
+procedure TXSpaceSector.HRenderWCD(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  if Count <> 0 then
+    for I := Count - 1 downto 0 do
+    begin
+      Child := TXSpaceChild(List^[I]);
+      if (FPartition.FRenderStamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible and not (Child.FSceneObject is TXGameObject) then
+      begin
+        Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+        Child.FRenderStamp := Child.FPartition.FRenderStamp;
+        if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+          Child.FFarRenderGroup.Objects.Add(Child)
+        else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+        begin
+          if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+        end
+        else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+      end;
+    end;
+end;
+{ @end $820F74 }
+
+{ @routine $821060 TXSpaceSector_RenderChildren }
+procedure TXSpaceSector.RenderChildren(var RCI: TRenderContextInfo);
+var
+  Child: TXSpaceChild;
+  I: Integer;
+begin
+  if FCount = 0 then Exit;
+  case RCI.ObjectsSorting of
+    osNone:
+      for I := FCount - 1 downto 0 do
+        with TXSpaceChild(FList^[I]) do
+          if FSceneObject.FVisible then Render(RCI);
+    osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
+      begin
+        if FCount > FPartition.FSortDistances.FGrowthDelta then
+        begin
+          FPartition.FSortDistances.FGrowthDelta := FCount;
+          FPartition.FSortedChildren.GrowthDelta := FPartition.FSortDistances.FGrowthDelta;
+        end;
+        case RCI.ObjectsSorting of
+          osRenderBlendedLast:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+                if not Child.FSceneObject.Blended then Child.Render(RCI)
+                else
+                begin
+                  FPartition.FSortedChildren.Add(Child.FSceneObject);
+                  FPartition.FSortDistances.Add(Child.BarycenterSqrDistanceTo(RCI.CameraPosition) + 1);
+                end;
+            end;
+          osRenderFarthestFirst:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FPartition.FSortedChildren.Add(Child.FSceneObject);
+                FPartition.FSortDistances.Add(Child.BarycenterSqrDistanceTo(RCI.CameraPosition) + 1);
+              end;
+            end;
+          osRenderNearestFirst:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FPartition.FSortedChildren.Add(Child.FSceneObject);
+                FPartition.FSortDistances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+        end;
+      end;
+  end;
+end;
+{ @end $821060 }
+
+{ @routine $82121C TXSpaceSector_RenderChildrenIM }
+procedure TXSpaceSector.RenderChildrenIM(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+begin
+  if Count = 0 then Exit;
+  for I := Count - 1 downto 0 do
+    with TXSpaceChild(List^[I]) do
+      if FSceneObject.FVisible then RenderIM(RCI);
+end;
+{ @end $82121C }
+
+{ @routine $821254 TXSpaceSector_RenderChildrenHighLOD }
+procedure TXSpaceSector.RenderChildrenHighLOD(var RCI: TRenderContextInfo);
+var
+  Child: TXSpaceChild;
+  I: Integer;
+begin
+  if FCount = 0 then Exit;
+  case RCI.ObjectsSorting of
+    osNone:
+      for I := FCount - 1 downto 0 do
+        begin
+          Child := TXSpaceChild(FList^[I]);
+          if Child.FSceneObject.FVisible then Child.RenderHighLOD(RCI);
+        end;
+    osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
+      begin
+        if FCount > FPartition.FSortDistances.FGrowthDelta then
+        begin
+          FPartition.FSortDistances.FGrowthDelta := FCount;
+          FPartition.FSortedChildren.GrowthDelta := FPartition.FSortDistances.FGrowthDelta;
+        end;
+        case RCI.ObjectsSorting of
+          osRenderBlendedLast:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+                if not Child.FSceneObject.Blended then Child.RenderHighLOD(RCI)
+                else
+                begin
+                  FPartition.FSortedChildren.Add(Child.FSceneObject);
+                  FPartition.FSortDistances.Add(Child.BarycenterSqrDistanceTo(RCI.CameraPosition) + 1);
+                end;
+            end;
+          osRenderFarthestFirst:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FPartition.FSortedChildren.Add(Child.FSceneObject);
+                FPartition.FSortDistances.Add(Child.BarycenterSqrDistanceTo(RCI.CameraPosition) + 1);
+              end;
+            end;
+          osRenderNearestFirst:
+            for I := FCount - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FList^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FPartition.FSortedChildren.Add(Child.FSceneObject);
+                FPartition.FSortDistances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+        end;
+      end;
+  end;
+end;
+{ @end $821254 }
+
+{ @routine $821410 TXSpaceSector_RenderChildrenLowLOD }
+procedure TXSpaceSector.RenderChildrenLowLOD(var RCI: TRenderContextInfo);
+var
+  Child: TXSpaceChild;
+  I: Integer;
+begin
+  if FCount = 0 then Exit;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FList^[I]);
+    if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) then Child.RenderLowLOD(RCI);
+  end;
+end;
+{ @end $821410 }
+
+{ @routine $821460 TXSpaceSector_RenderWCDHighLOD }
+procedure TXSpaceSector.RenderWCDHighLOD(var RCI: TRenderContextInfo);
+var
+  Child: TXSpaceChild;
+  I: Integer;
+begin
+  if FCount = 0 then Exit;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FList^[I]);
+    if Child.FSceneObject.FVisible and not (Child.FSceneObject is TXGameObject) then Child.RenderHighLOD(RCI);
+  end;
+end;
+{ @end $821460 }
+
+{ @routine $8214B0 TXSpaceSector_DoProgress }
+procedure TXSpaceSector.DoProgress(const Times: TProgressTimes);
+var
+  I: Integer;
+begin
+  for I := Count - 1 downto 0 do TXSpaceChild(List^[I]).Progress(Times);
+end;
+{ @end $8214B0 }
+
+function TXSpaceSector.PrepareSpaceChildren(Material: TOSWLibMaterial): TOSWLibMaterial;
+var
+  I, Next: Integer;
+
+  function GetNextGameObject(Last: Integer): Integer;
+  var
+    Index: Integer;
+  begin
+    Result := -1;
+    for Index := Last downto 0 do
+      if TXSpaceChild(List^[Index]).FSceneObject is TXGameObject then
+        if TXGameObject(TXSpaceChild(List^[Index]).FSceneObject).GetLibMaterial <> nil then
+        begin
+          Result := Index;
+          Break;
+        end;
+  end;
+
+  function GetNextGameObjectByMat(Last: Integer; Mat: TOSWLibMaterial): Integer;
+  var
+    Index: Integer;
+  begin
+    Result := -1;
+    for Index := Last downto 0 do
+      if TXSpaceChild(List^[Index]).FSceneObject is TXGameObject then
+        if TXGameObject(TXSpaceChild(List^[Index]).FSceneObject).GetLibMaterial = Mat then
+        begin
+          Result := Index;
+          Break;
+        end;
+  end;
+begin
+  Result := Material;
+  if Count <= 0 then Exit;
+  if Result <> nil then Next := GetNextGameObjectByMat(Count - 1, Result);
+  if (Result = nil) or (Next = -1) then
+  begin
+    Next := GetNextGameObject(Count - 1);
+    if Next > -1 then Result := TXGameObject(TXSpaceChild(List^[Next]).FSceneObject).GetLibMaterial;
+  end;
+  if (Result = nil) or (Next <= -1) then Exit;
+  for I := Count - 1 downto 0 do
+  begin
+    if Next > -1 then Exchange(I, Next)
+    else
+    begin
+      Next := GetNextGameObject(I);
+      if Next <= -1 then Break;
+      Result := TXGameObject(TXSpaceChild(List^[Next]).FSceneObject).GetLibMaterial;
+    end;
+    Next := GetNextGameObjectByMat(Next - 1, Result);
+  end;
+end;
+
+{ @routine $8214D8 TXSpacePartition_CreateSectorArray }
+procedure TXSpacePartition.CreateSectorArray;
+var
+  X, Y: Integer;
+begin
+  DestroySectorArray;
+  FColumns := OSWGeometry.Ceil(FWidth / FCellWidth);
+  FRows := OSWGeometry.Ceil(FHeight / FCellHeight);
+  SetLength(FSectors, FColumns, FRows);
+  for Y := 0 to FRows - 1 do
+    for X := 0 to FColumns - 1 do
+    begin
+      FSectors[X, Y] := TXSpaceSector.Create(Self);
+      FSectors[X, Y].FCellX := X;
+      FSectors[X, Y].FCellY := Y;
+    end;
+  FRenderStamp := 0;
+  FUpdateStamp := 0;
+  FCollisionStamp := 0;
+  FVisibilityHeightMargin := 0;
+  UpdateSpaceChildren;
+end;
+{ @end $8214D8 }
+
+{ @routine $8215C8 TXSpacePartition_DestroySectorArray }
+procedure TXSpacePartition.DestroySectorArray;
+var
+  X, Y: Integer;
+begin
+  if FSectors <> nil then
+  begin
+    for Y := 0 to FRows - 1 do
+      for X := 0 to FColumns - 1 do
+      begin
+        FSectors[X, Y].Destroy;
+        FSectors[X, Y] := nil;
+      end;
+    FSectors := nil;
+  end;
+  FNearPools.Clear;
+  FFarPools.Clear;
+  FShaderPools.Clear;
+  FExtraPools.Clear;
+  FExtraShaderPools.Clear;
+  FRenderChildren.Clear;
+end;
+{ @end $8215C8 }
+
+{ @routine $82167C TXSpacePartition_SetSpacePartitionProperties }
+procedure TXSpacePartition.SetSpacePartitionProperties(Width, Height, CellWidth, CellHeight: Single);
+begin
+  FWidth := Width;
+  FHeight := Height;
+  FCellWidth := CellWidth;
+  FCellHeight := CellHeight;
+  FMinColumn := 0;
+  FMinRow := 0;
+  FMaxColumn := 0;
+  FMaxRow := 0;
+  CreateSectorArray;
+end;
+{ @end $82167C }
+
+{ @routine $8216CC TXSpacePartition_SortPickedObjectsByDistance }
+procedure TXSpacePartition.SortPickedObjectsByDistance(Objects: TPersistentObjectList; Origin: TAffineVector);
+var
+  I, J: Integer;
+begin
+  for I := 0 to Objects.Count - 1 do
+    for J := 0 to I - 1 do
+    begin
+      if VectorDistance(AffineVectorMake(TOSWBaseSceneObject(Objects[I]).AbsolutePositionAsAddress^), Origin) <
+        VectorDistance(AffineVectorMake(TOSWBaseSceneObject(Objects[J]).AbsolutePositionAsAddress^), Origin) then
+        Objects.Exchange(I, J);
+    end;
+end;
+{ @end $8216CC }
+
+{ @routine $82176C TXSpacePartition_GetPickedObjectsInRay }
+procedure TXSpacePartition.GetPickedObjectsInRay(Objects: TPersistentObjectList; Start, Finish: TAffineVector);
+var
+  Cell: TXSpaceSector;
+  NextPosition, Position, Direction, Nearest: TAffineVector;
+  Step, Distance, Radius, DistanceAlongRay: Single;
+  I, J, GroupCount: Integer;
+  Group: Pointer;
+  Bounds: TBoundingBox;
+  Obj: TXGameObject;
+  Intersects: Boolean;
+begin
+  Direction := VectorSubtract(Finish, Start);
+  if VectorLength(Direction) > 0 then NormalizeVector(Direction)
+  else Direction := XVector;
+  Step := 0.1;
+  Position := Start;
+  while VectorDistance(Start, Position) < VectorDistance(Start, Finish) do
+  begin
+    Cell := GetSpaceSectorByPosition(Position[0], Position[2]);
+    if Cell <> nil then
+    begin
+      for I := Cell.Count - 1 downto 0 do
+        if TXSpaceChild(Cell.Get(I)).FSceneObject is TXGameObject then
+        begin
+          Obj := TXGameObject(TXSpaceChild(Cell.Get(I)).FSceneObject);
+          if Obj.FVisible and Obj.GetPlayableObject then
+          begin
+            if Obj.FObjectData.FCollisionMesh.FBoundingMode = cbmSphere then
+            begin
+              Radius := Obj.BoundingSphereRadius;
+              Nearest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Cell.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
+              Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Cell.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Nearest);
+              Intersects := Radius * 1 > Distance;
+            end
+            else
+            begin
+              Bounds := TXSpaceChild(Cell.Get(I)).BoundingBoxTransformed;
+              Intersects := SegmentAABBIntersect(Bounds, Start, Finish);
+            end;
+            if Intersects then
+              if Objects.IndexOf(TXSpaceChild(Cell.Get(I)).FSceneObject) = -1 then
+                Objects.Add(TXSpaceChild(Cell.Get(I)).FSceneObject);
+          end;
+        end;
+      NextPosition := Position;
+      while (PositionXToIndexSectorArray(Position[0]) = PositionXToIndexSectorArray(NextPosition[0])) and
+            (PositionYToIndexSectorArray(Position[2]) = PositionYToIndexSectorArray(NextPosition[2])) do
+      begin
+        AddVector(NextPosition, VectorScale(Direction, Step));
+        if (VectorDistance(Start, Position) > VectorDistance(Start, Finish)) or
+          ((NextPosition[0] * Direction[0] > 0) and (Abs(NextPosition[0]) > GetWidth * 0.5)) or
+          ((NextPosition[2] * Direction[2] > 0) and (Abs(NextPosition[2]) > GetHeight * 0.5)) then Break;
+      end;
+      Position := NextPosition;
+    end
+    else Break;
+  end;
+  for I := Objects.Count - 1 downto 0 do
+  begin
+    Obj := TXGameObject(Objects.Get(I));
+    Radius := Obj.BoundingSphereRadius;
+    Nearest := PointSegmentClosestPoint(AffineVectorMake(Obj.AbsolutePositionAsAddress^), Start, Finish);
+    Distance := VectorDistance(AffineVectorMake(Obj.AbsolutePositionAsAddress^), Nearest);
+    DistanceAlongRay := VectorDistance(Nearest, Start);
+    if DistanceAlongRay < 10 then Radius := Radius * DistanceAlongRay / 10;
+    if Distance > Radius then
+    begin
+      Group := Obj.FGroup;
+      GroupCount := 0;
+      if Group <> nil then
+        for J := 0 to Objects.Count - 1 do
+          if TXGameObject(Objects.Get(J)).FGroup = Group then
+          begin
+            Inc(GroupCount);
+            if GroupCount >= 3 then Break;
+          end;
+      if GroupCount < 3 then Objects.Delete(I);
+    end;
+  end;
+end;
+{ @end $82176C }
+
+{ @routine $821BB8 TXSpacePartition_GetPickedObjectsInRayChilds }
+procedure TXSpacePartition.GetPickedObjectsInRayChilds(List: TPersistentObjectList; Start, Finish: TAffineVector);
+var
+  Next, Sample, Axis, Closest: TAffineVector;
+  Step, Distance, Radius: Single;
+  UnusedDistance: Single;
+  Sector: TXSpaceSector;
+  I: Integer;
+begin
+  Axis := VectorSubtract(Finish, Start);
+  if VectorLength(Axis) > 0 then NormalizeVector(Axis)
+  else Axis := XVector;
+  Step := 0.1;
+  Sample := Start;
+  if SameValue(Start[0], Finish[0], 0.00001) and SameValue(Start[2], Finish[2], 0.00001) then
+  begin
+    Sector := GetSpaceSectorByPosition(Sample[0], Sample[2]);
+    if Sector <> nil then
+      for I := Sector.Count - 1 downto 0 do
+        if TXSpaceChild(Sector.Get(I)).FSceneObject.FVisible and
+          (TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject) then
+        begin
+          Radius := TXSpaceChild(Sector.Get(I)).FSceneObject.BoundingSphereRadiusChilds;
+          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
+          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Closest);
+          if Radius * 1 > Distance then
+            if List.IndexOf(TXSpaceChild(Sector.Get(I)).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.Get(I)).FSceneObject);
+        end;
+  end
+  else
+    while VectorDistance(Start, Sample) < VectorDistance(Start, Finish) do
+    begin
+      Sector := GetSpaceSectorByPosition(Sample[0], Sample[2]);
+      if Sector = nil then Break;
+      for I := Sector.Count - 1 downto 0 do
+        if TXSpaceChild(Sector.Get(I)).FSceneObject.FVisible and
+          (TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject) then
+        begin
+          Radius := TXSpaceChild(Sector.Get(I)).FSceneObject.BoundingSphereRadiusChilds;
+          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
+          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Closest);
+          if Radius * 1 > Distance then
+            if List.IndexOf(TXSpaceChild(Sector.Get(I)).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.Get(I)).FSceneObject);
+        end;
+      Next := Sample;
+      while (PositionXToIndexSectorArray(Sample[0]) = PositionXToIndexSectorArray(Next[0])) and (PositionYToIndexSectorArray(Sample[2]) = PositionYToIndexSectorArray(Next[2])) do
+      begin
+        AddVector(Next, VectorScale(Axis, Step));
+        if VectorDistance(Start, Sample) > VectorDistance(Start, Finish) then Break;
+        if ((Next[0] * Axis[0] > 0) and (Abs(Next[0]) > GetWidth * 0.5)) or
+           ((Next[2] * Axis[2] > 0) and (Abs(Next[2]) > GetHeight * 0.5)) then Break;
+      end;
+      Sample := Next;
+    end;
+end;
+{ @end $821BB8 }
+
+procedure TXSpacePartition.SetWidth(Value: Single);
+begin
+  if (FWidth <> Value) and (Value > 0) then
+  begin
+    FWidth := Value;
+    CreateSectorArray;
+  end;
+end;
+
+{ @routine $821FE4 TXSpacePartition_GetWidth }
+function TXSpacePartition.GetWidth: Single;
+begin
+  Result := FWidth;
+end;
+{ @end $821FE4 }
+
+{ @routine $821FF4 TXSpacePartition_GetHeight }
+function TXSpacePartition.GetHeight: Single;
+begin
+  Result := FHeight;
+end;
+{ @end $821FF4 }
+
+procedure TXSpacePartition.SetHeight(Value: Single);
+begin
+  if (FHeight <> Value) and (Value > 0) then
+  begin
+    FHeight := Value;
+    CreateSectorArray;
+  end;
+end;
+
+{ @routine $822004 TXSpacePartition_GetStepX }
+function TXSpacePartition.GetStepX: Single;
+begin
+  Result := FCellWidth;
+end;
+{ @end $822004 }
+
+procedure TXSpacePartition.SetStepX(Value: Single);
+begin
+  if (FCellWidth <> Value) and (Value > 0) then
+  begin
+    FCellWidth := Value;
+    CreateSectorArray;
+  end;
+end;
+
+{ @routine $822014 TXSpacePartition_GetStepY }
+function TXSpacePartition.GetStepY: Single;
+begin
+  Result := FCellHeight;
+end;
+{ @end $822014 }
+
+procedure TXSpacePartition.SetStepY(Value: Single);
+begin
+  if (FCellHeight <> Value) and (Value > 0) then
+  begin
+    FCellHeight := Value;
+    CreateSectorArray;
+  end;
+end;
+
+procedure TXSpacePartition.SetProgressMode(Value: TXSpacePartitionProgressMode);
+begin
+  FProgressMode := Value;
+end;
+
+{ @routine $822024 TXSpacePartition_SetRenderMode }
+procedure TXSpacePartition.SetRenderMode(Value: TXSpacePartitionRenderMode);
+begin
+  FVisibilityCulling := Value;
+end;
+{ @end $822024 }
+
+procedure TXSpacePartition.SetDirAxis(Value: TXSpacePartitionAxis);
+begin
+  if FHorizontalAxis <> Value then
+  begin
+    FHorizontalAxis := Value;
+    FAxisX := Ord(FHorizontalAxis);
+    UpdateSpaceChildren;
+  end;
+end;
+
+procedure TXSpacePartition.SetUpAxis(Value: TXSpacePartitionAxis);
+begin
+  if FVerticalAxis <> Value then
+  begin
+    FVerticalAxis := Value;
+    FAxisY := Ord(FVerticalAxis);
+    UpdateSpaceChildren;
+  end;
+end;
+
+{ @routine $82202C TXSpacePartition_SetUseUniqNullIndex }
+procedure TXSpacePartition.SetUseUniqNullIndex(const val: Boolean);
+begin
+  if val <> FUseUniqNullIndex then
+  begin
+    if not val then
+      FUniqNullIndex := 0;
+    FUseUniqNullIndex := val;
+  end;
+end;
+{ @end $82202C }
+
+{ @routine $822048 TXSpacePartition_PositionXToIndexSectorArray }
+function TXSpacePartition.PositionXToIndexSectorArray(X: Single): Integer;
+begin
+  Result := OSWGeometry.Trunc((X + (FColumns div 2) * FCellWidth +
+    (FColumns mod 2) * 0.5 * FCellWidth) / FCellWidth);
+  if Result >= FColumns then Result := FColumns - 1
+  else if Result < 0 then Result := 0;
+end;
+{ @end $822048 }
+
+{ @routine $8220C4 TXSpacePartition_PositionYToIndexSectorArray }
+function TXSpacePartition.PositionYToIndexSectorArray(Y: Single): Integer;
+begin
+  Result := OSWGeometry.Trunc((Y + (FRows div 2) * FCellHeight +
+    (FRows mod 2) * 0.5 * FCellHeight) / FCellHeight);
+  if Result >= FRows then Result := FRows - 1
+  else if Result < 0 then Result := 0;
+end;
+{ @end $8220C4 }
+
+{ @routine $822140 TXSpacePartition_IndexToPositionX }
+function TXSpacePartition.IndexToPositionX(Column: Integer): Single;
+begin
+  Result := Column * FCellWidth + FCellWidth * 0.5 -
+    ((FColumns div 2) * FCellWidth + (FColumns mod 2) * 0.5 * FCellWidth);
+end;
+{ @end $822140 }
+
+{ @routine $8221B0 TXSpacePartition_IndexToPositionY }
+function TXSpacePartition.IndexToPositionY(Row: Integer): Single;
+begin
+  Result := Row * FCellHeight + FCellHeight * 0.5 -
+    ((FRows div 2) * FCellHeight + (FRows mod 2) * 0.5 * FCellHeight);
+end;
+{ @end $8221B0 }
+
+{ @routine $822220 TXSpacePartition_GetMinMaxPosition }
+procedure TXSpacePartition.GetMinMaxPosition(var X1, Y1, X2, Y2: Single);
+begin
+  X1 := IndexToPositionX(0);
+  X2 := IndexToPositionX(FColumns);
+  Y1 := IndexToPositionX(0);
+  Y2 := IndexToPositionX(FRows);
+end;
+{ @end $822220 }
+
+{ @routine $822274 TXSpacePartition_IsValidIndexXSectorArray }
+function TXSpacePartition.IsValidIndexXSectorArray(Column: Integer): Boolean;
+begin
+  if (Column >= 0) and (Column < FColumns) then Result := True
+  else Result := False;
+end;
+{ @end $822274 }
+
+{ @routine $822288 TXSpacePartition_IsValidIndexYSectorArray }
+function TXSpacePartition.IsValidIndexYSectorArray(Row: Integer): Boolean;
+begin
+  if (Row >= 0) and (Row < FRows) then Result := True
+  else Result := False;
+end;
+{ @end $822288 }
+
+{ @routine $82229C TXSpacePartition_GetSpaceSectorByPosition }
+function TXSpacePartition.GetSpaceSectorByPosition(X, Y: Single): TXSpaceSector;
+begin
+  Result := GetSpaceSectorByIndex(PositionXToIndexSectorArray(X), PositionYToIndexSectorArray(Y));
+end;
+{ @end $82229C }
+
+procedure TXSpacePartition.SetSpaceSectorByPosition(X, Y: Single; Value: TXSpaceSector);
+begin
+  SetSpaceSectorByIndex(PositionXToIndexSectorArray(X), PositionYToIndexSectorArray(Y), Value);
+end;
+
+{ @routine $8222C8 TXSpacePartition_GetSpaceSectorByIndex }
+function TXSpacePartition.GetSpaceSectorByIndex(Column, Row: Integer): TXSpaceSector;
+begin
+  if IsValidIndexXSectorArray(Column) and IsValidIndexYSectorArray(Row) then Result := FSectors[Column][Row]
+  else Result := nil;
+end;
+{ @end $8222C8 }
+
+procedure TXSpacePartition.SetSpaceSectorByIndex(Column, Row: Integer; Value: TXSpaceSector);
+var
+  Current: TXSpaceSector;
+begin
+  Current := GetSpaceSectorByIndex(Column, Row);
+  if Current <> nil then Current.Assign(Value);
+  UpdateSpaceChildren;
+end;
+
+{ @routine $822300 TXSpacePartition_RecreateSpaceChildren }
+procedure TXSpacePartition.RecreateSpaceChildren;
+var
+  I: Integer;
+begin
+  DeleteSpaceChildren;
+  for I := 0 to GetCount - 1 do AddSpaceChild(Get(I));
+end;
+{ @end $822300 }
+
+{ @routine $822338 TXSpacePartition_UpdateSpaceChildren }
+procedure TXSpacePartition.UpdateSpaceChildren;
+var
+  I: Integer;
+begin
+  if FSpatialChildren.Count = GetCount then
+    for I := 0 to FSpatialChildren.Count - 1 do
+    begin
+      TXSpaceChild(FSpatialChildren.Get(I)).ClearFromSpaceSectors(True);
+      TXSpaceChild(FSpatialChildren.Get(I)).Update;
+    end
+  else RecreateSpaceChildren;
+end;
+{ @end $822338 }
+
+procedure TXSpacePartition.CreateSpaceChildren;
+begin
+  if FSpatialChildren = nil then
+  begin
+    FSpatialChildren := TPersistentObjectList.Create;
+    FSpatialChildren.ReleaseStorageOnClear := False;
+    FPending := TPersistentObjectList.Create;
+    FPending.ReleaseStorageOnClear := False;
+  end;
+end;
+
+procedure TXSpacePartition.DestroySpaceChildren;
+begin
+  if FSpatialChildren <> nil then
+  begin
+    DeleteSpaceChildren;
+    FSpatialChildren.Destroy;
+    FPending.Destroy;
+  end;
+end;
+
+function TXSpacePartition.GetSpaceChild(Obj: TOSWBaseSceneObject): TXSpaceChild; // @identity GetSpaceChildByObject
+begin
+  if Assigned(Obj) then Result := GetSpaceChild(Obj.GetIndex)
+  else Result := nil;
+end;
+
+function TXSpacePartition.GetSpaceChild(Index: Integer): TXSpaceChild;
+begin
+  if (Index >= 0) and (Index < FSpatialChildren.Count) then
+    Result := TXSpaceChild(FSpatialChildren.Get(Index))
+  else
+    Result := nil;
+end;
+
+{ @routine $822398 TXSpacePartition_AddSpaceChild }
+function TXSpacePartition.AddSpaceChild(Child: TOSWBaseSceneObject): TXSpaceChild;
+begin
+  if Child <> nil then
+  begin
+    Result := TXSpaceChild.Create(Self, Child);
+    FSpatialChildren.Add(Result);
+  end;
+end;
+{ @end $822398 }
+
+{ @routine $8223C4 TXSpacePartition_DeleteSpaceChildren }
+procedure TXSpacePartition.DeleteSpaceChildren;
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  for I := FSpatialChildren.Count - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FSpatialChildren.Get(I));
+    FSpatialChildren.Delete(I);
+    Child.Destroy;
+  end;
+end;
+{ @end $8223C4 }
+
+{ @routine $822408 TXSpacePartition_InsertSpaceChild }
+function TXSpacePartition.InsertSpaceChild(Index: Integer; Child: TOSWBaseSceneObject): TXSpaceChild;
+begin
+  if Child <> nil then
+  begin
+    Result := TXSpaceChild.Create(Self, Child);
+    FSpatialChildren.Insert(Index, Result);
+  end;
+end;
+{ @end $822408 }
+
+{ @routine $82243C TXSpacePartition_RemoveSpaceChild }
+procedure TXSpacePartition.RemoveSpaceChild(Child: TOSWBaseSceneObject; KeepChildren: Boolean);
+var
+  SpaceChild: TXSpaceChild;
+begin
+  if Child <> nil then
+  begin
+    SpaceChild := TXSpaceChild(FSpatialChildren.Get(Child.GetIndex));
+    FSpatialChildren.Delete(Child.GetIndex);
+    SpaceChild.Destroy;
+  end;
+end;
+{ @end $82243C }
+
+{ @routine $822480 TXSpacePartition_BuildListVisibleDebug }
+procedure TXSpacePartition.BuildListVisibleDebug(var RCI: TRenderContextInfo);
+var
+  FirstColumn, FirstRow, LastColumn, LastRow: Integer;
+  SavedFace, SavedMaterial: Cardinal;
+  LightingEnabled, DepthTestEnabled, ColorMaterialEnabled: Boolean;
+  First, Last, Minimum, Maximum: TAffineVector;
+  SavedColor: TVector;
+  I: Integer;
+begin
+  GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
+  FirstColumn := PositionXToIndexSectorArray(Minimum[FAxisX]);
+  FirstRow := PositionYToIndexSectorArray(Minimum[FAxisY]);
+  LastColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
+  LastRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
+  LightingEnabled := stLighting in RCI.States.EnabledStates;
+  DepthTestEnabled := stDepthTest in RCI.States.EnabledStates;
+  SavedFace := RCI.States.ColorMaterialFace;
+  SavedMaterial := RCI.States.ColorMaterialMode;
+  ColorMaterialEnabled := stColorMaterial in RCI.States.EnabledStates;
+  glGetFloatv($0B00, @SavedColor);
+  RCI.States.Disable(stLighting);
+  RCI.States.Disable(stDepthTest);
+  RCI.States.ResetGLMaterialColors;
+  RCI.States.SetGLColorMaterial($0404, $1600);
+  RCI.States.Enable(stColorMaterial);
+  glColor4fv(@clrWhite);
+  glBegin(1);
+  for I := FirstColumn to LastColumn do
+  begin
+    SetVector(First, 0, 0, 0);
+    First[FAxisX] := GetSpaceSectorByIndex(I, FirstRow).GetMinX;
+    First[FAxisY] := GetSpaceSectorByIndex(I, FirstRow).GetMinY;
+    SetVector(Last, 0, 0, 0);
+    Last[FAxisX] := GetSpaceSectorByIndex(I, LastRow).GetMinX;
+    Last[FAxisY] := GetSpaceSectorByIndex(I, LastRow).GetMaxY;
+    glVertex3f(First[0], First[1], First[2]);
+    glVertex3f(Last[0], Last[1], Last[2]);
+  end;
+  SetVector(First, 0, 0, 0);
+  First[FAxisX] := GetSpaceSectorByIndex(I - 1, FirstRow).GetMaxX;
+  First[FAxisY] := GetSpaceSectorByIndex(I - 1, FirstRow).GetMinY;
+  SetVector(Last, 0, 0, 0);
+  Last[FAxisX] := GetSpaceSectorByIndex(I - 1, LastRow).GetMaxX;
+  Last[FAxisY] := GetSpaceSectorByIndex(I - 1, LastRow).GetMaxY;
+  glVertex3f(First[0], First[1], First[2]);
+  glVertex3f(Last[0], Last[1], Last[2]);
+  for I := FirstRow to LastRow do
+  begin
+    SetVector(First, 0, 0, 0);
+    First[FAxisX] := GetSpaceSectorByIndex(FirstColumn, I).GetMinX;
+    First[FAxisY] := GetSpaceSectorByIndex(FirstColumn, I).GetMinY;
+    SetVector(Last, 0, 0, 0);
+    Last[FAxisX] := GetSpaceSectorByIndex(LastColumn, I).GetMaxX;
+    Last[FAxisY] := GetSpaceSectorByIndex(LastColumn, I).GetMinY;
+    glVertex3f(First[0], First[1], First[2]);
+    glVertex3f(Last[0], Last[1], Last[2]);
+  end;
+  SetVector(First, 0, 0, 0);
+  First[FAxisX] := GetSpaceSectorByIndex(FirstColumn, I - 1).GetMinX;
+  First[FAxisY] := GetSpaceSectorByIndex(FirstColumn, I - 1).GetMaxY;
+  SetVector(Last, 0, 0, 0);
+  Last[FAxisX] := GetSpaceSectorByIndex(LastColumn, I - 1).GetMaxX;
+  Last[FAxisY] := GetSpaceSectorByIndex(LastColumn, I - 1).GetMaxY;
+  glVertex3f(First[0], First[1], First[2]);
+  glVertex3f(Last[0], Last[1], Last[2]);
+  glEnd;
+  glColor4fv(@SavedColor);
+  RCI.States.SetGLState(stColorMaterial, ColorMaterialEnabled);
+  RCI.States.SetGLColorMaterial(SavedFace, SavedMaterial);
+  RCI.States.SetGLState(stDepthTest, DepthTestEnabled);
+  RCI.States.SetGLState(stLighting, LightingEnabled);
+end;
+{ @end $822480 }
+
+{ @routine $822910 TXSpacePartition_Create }
+constructor TXSpacePartition.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  GetOrCreateChildren;
+  FChildren.ReleaseStorageOnClear := False;
+  FChildren.Capacity := 16384;
+  FChildren.GrowthDelta := 2048;
+  ObjectStyle := [osDirectDraw, osNoVisibilityCulling];
+  FNearPools := TXRenderPoolCollection.Create;
+  FFarPools := TXRenderPoolCollection.Create;
+  FShaderPools := TXRenderShaderLODPoolCollection.Create;
+  FExtraPools := TXRenderPoolCollection.Create;
+  FExtraShaderPools := TXRenderShaderLODPoolCollection.Create;
+  FProject := nil;
+  FWidth := 1;
+  FHeight := 1;
+  FCellWidth := 1;
+  FCellHeight := 1;
+  FSectors := nil;
+  FSpatialChildren := TPersistentObjectList.Create;
+  FSpatialChildren.ReleaseStorageOnClear := False;
+  FPending := TPersistentObjectList.Create;
+  FPending.ReleaseStorageOnClear := False;
+  FUniqueObjects := TPersistentObjectList.Create;
+  FUniqueObjects.ReleaseStorageOnClear := False;
+  FUniqueObjects.Capacity := 32768;
+  FUniqueObjects.GrowthDelta := 4096;
+  FUniqueObjects.Push(nil);
+  FUniqIdCounter := 0;
+  FUniqNullIndex := 0;
+  FUseUniqNullIndex := True;
+  FProgressMode := sppmVisibledList;
+  FVisibilityCulling := sprmVisibilityCulling;
+  FShowGrid := False;
+  FHorizontalAxis := spaX;
+  FVerticalAxis := spaZ;
+  FAxisX := Ord(FHorizontalAxis);
+  FAxisY := Ord(FVerticalAxis);
+  FMinColumn := 0;
+  FMinRow := 0;
+  FMaxColumn := 0;
+  FMaxRow := 0;
+  FRenderStamp := 0;
+  FCollisionStamp := 0;
+  FUpdateStamp := 0;
+  FSorting := False;
+  FSortDistances := TSingleList.Create;
+  FSortDistances.ReleaseOnClear := False;
+  FSortedChildren := TPersistentObjectList.Create;
+  FSortedChildren.ReleaseStorageOnClear := False;
+  FEvent168 := nil;
+  FEvent170 := nil;
+  FRenderEvent := nil;
+  FEvent180 := nil;
+  FVisibleIndices := TIntegerList.Create;
+  FVisibleIndices.ReleaseOnClear := False;
+  FVisibleChildren := TPersistentObjectList.Create;
+  FVisibleChildren.ReleaseStorageOnClear := False;
+  FRenderChildren := TPersistentObjectList.Create;
+  FRenderChildren.ReleaseStorageOnClear := False;
+  CreateSectorArray;
+  FQueryChildren := TPersistentObjectList.Create;
+  FQueryChildren.ReleaseStorageOnClear := False;
+  FDestructionQueue := TPersistentObjectList.Create;
+  FDestructionQueue.ReleaseStorageOnClear := False;
+end;
+{ @end $822910 }
+
+{ @routine $822BF8 TXSpacePartition_ResetSpacePartition }
+procedure TXSpacePartition.ResetSpacePartition;
+begin
+  DeleteChildren;
+  SetSpacePartitionProperties(1, 1, 1, 1);
+  FProgressMode := sppmVisibledList;
+  FVisibilityCulling := sprmVisibilityCulling;
+  FShowGrid := False;
+  FHorizontalAxis := spaX;
+  FVerticalAxis := spaZ;
+  FAxisX := Ord(FHorizontalAxis);
+  FAxisY := Ord(FVerticalAxis);
+  FMinColumn := 0;
+  FMinRow := 0;
+  FMaxColumn := 0;
+  FMaxRow := 0;
+  FRenderStamp := 0;
+  FCollisionStamp := 0;
+  FUpdateStamp := 0;
+  FSorting := False;
+  FVisibilityHeightMargin := 0;
+end;
+{ @end $822BF8 }
+
+{ @routine $822CA4 TXSpacePartition_Destroy }
+destructor TXSpacePartition.Destroy;
+begin
+  try
+    DeleteChildren;
+  except
+  end;
+  DeleteSpaceChildren;
+  DestroySectorArray;
+  FSpatialChildren.Destroy;
+  FSortDistances.Free;
+  FSortedChildren.Free;
+  FVisibleIndices.Free;
+  FVisibleChildren.Free;
+  FUniqueObjects.Free;
+  FUniqueObjects := nil;
+  FNearPools.Free;
+  FFarPools.Free;
+  FShaderPools.Free;
+  FExtraPools.Free;
+  FExtraShaderPools.Free;
+  FRenderChildren.Free;
+  FQueryChildren.Free;
+  FDestructionQueue.Free;
+  try
+    inherited;
+  except
+  end;
+end;
+{ @end $822CA4 }
+
+{ @routine $822E08 TXSpacePartition_Assign }
+procedure TXSpacePartition.Assign(Source: TPersistent);
+begin
+  if Source is TXSpacePartition then
+  begin
+    FWidth := TXSpacePartition(Source).FWidth;
+    FHeight := TXSpacePartition(Source).FHeight;
+    FCellWidth := TXSpacePartition(Source).FCellWidth;
+    FCellHeight := TXSpacePartition(Source).FCellHeight;
+    FProgressMode := TXSpacePartition(Source).FProgressMode;
+    FVisibilityCulling := TXSpacePartition(Source).FVisibilityCulling;
+    FShowGrid := TXSpacePartition(Source).FShowGrid;
+    FHorizontalAxis := TXSpacePartition(Source).FHorizontalAxis;
+    FVerticalAxis := TXSpacePartition(Source).FVerticalAxis;
+    FAxisX := Ord(FHorizontalAxis);
+    FAxisY := Ord(FVerticalAxis);
+    FRenderStamp := TXSpacePartition(Source).FRenderStamp;
+    FCollisionStamp := TXSpacePartition(Source).FCollisionStamp;
+    FUpdateStamp := TXSpacePartition(Source).FUpdateStamp;
+    FSorting := TXSpacePartition(Source).FSorting;
+    FEvent168 := TXSpacePartition(Source).FEvent168;
+    FEvent170 := TXSpacePartition(Source).FEvent170;
+    FRenderEvent := TXSpacePartition(Source).FRenderEvent;
+    FEvent180 := TXSpacePartition(Source).FEvent180;
+    CreateSectorArray;
+  end
+  else inherited Assign(Source);
+end;
+{ @end $822E08 }
+
+{ @routine $822F50 TXSpacePartition_GetChildrenInArea }
+procedure TXSpacePartition.GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList);
+var
+  Swap: Single;
+  MinX, MinY, MaxX, MaxY: Integer;
+  X, Y, I: Integer;
+  Box: TAABB;
+  Rect, SectorRect: TXFloatRect;
+  Position: TVector3f;
+  ObjectRect: TXFloatRect;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Rect.Left := OSWGeometry.MinFloat(X1, X2);
+    Rect.Top := OSWGeometry.MinFloat(Y1, Y2);
+    Rect.Right := OSWGeometry.MaxFloat(X2, X1);
+    Rect.Bottom := OSWGeometry.MaxFloat(Y2, Y1);
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Y := MinY to MaxY do
+      for X := MinX to MaxX do
+      begin
+        if (X = 0) or (X = FColumns - 1) or (Y = 0) or (Y = FRows - 1) then
+          SectorRect := FSectors[X][Y].GetRectBorderExtents
+        else SectorRect := FSectors[X][Y].GetRectExtents;
+        if IntersectRects(Rect, SectorRect) then
+          FSectors[X][Y].AddSpaceChildrenToList(FQueryChildren);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      begin
+        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        Swap := Box.Min[1];
+        Box.Min[1] := Box.Min[2];
+        Box.Min[2] := Swap;
+        Swap := Box.Max[1];
+        Box.Max[1] := Box.Max[2];
+        Box.Max[2] := Swap;
+        OffsetAABB(Box, Position);
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+        if IntersectRects(Rect, ObjectRect) then
+          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      end;
+  end;
+end;
+{ @end $822F50 }
+
+{ @routine $8231C0 TXSpacePartition_GetChildrenInCircle }
+procedure TXSpacePartition.GetChildrenInCircle(X, Y, Radius: Single; List: TPersistentObjectList);
+var
+  Swap: Single;
+  Row: Integer;
+  Box: TAABB;
+  Rect, SectorRect: TXFloatRect;
+  Position: TVector3f;
+  Left, Right, Top, Bottom: Single;
+  MinX, MinY, MaxX, MaxY: Integer;
+  Column, I: Integer;
+  ObjectRect: TXFloatRect;
+begin
+  Left := X - Radius;
+  Right := X + Radius;
+  Top := Y - Radius;
+  Bottom := Y + Radius;
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Rect.Left := Left;
+    Rect.Top := Top;
+    Rect.Right := Right;
+    Rect.Bottom := Bottom;
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Row := MinY to MaxY do
+      for Column := MinX to MaxX do
+      begin
+        SectorRect := FSectors[Column][Row].GetRectExtents;
+        FSectors[Column][Row].AddSpaceChildrenToList(FQueryChildren);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      begin
+        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        Swap := Box.Min[1];
+        Box.Min[1] := Box.Min[2];
+        Box.Min[2] := Swap;
+        Swap := Box.Max[1];
+        Box.Max[1] := Box.Max[2];
+        Box.Max[2] := Swap;
+        OffsetAABB(Box, Position);
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+        if CircleIntersectRect(X, Y, Radius, ObjectRect) then
+          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      end;
+  end;
+end;
+{ @end $8231C0 }
+
+{ @routine $8233F4 TXSpacePartition_GetChildrenInPoint }
+procedure TXSpacePartition.GetChildrenInPoint(X, Y: Single; List: TPersistentObjectList);
+var
+  Swap: Single;
+  I, XAxis, YAxis: Integer;
+  Box: TAABB;
+  ObjectRect: TXFloatRect;
+  Position: TVector3f;
+  Cell: TXSpaceSector;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Cell := GetSpaceSectorByPosition(X, Y);
+    if Cell <> nil then
+    begin
+      Cell.AddSpaceChildrenToList(FQueryChildren);
+      for I := FQueryChildren.Count - 1 downto 0 do
+        if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+        begin
+          SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+          Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+          Swap := Box.Min[1];
+          Box.Min[1] := Box.Min[2];
+          Box.Min[2] := Swap;
+          Swap := Box.Max[1];
+          Box.Max[1] := Box.Max[2];
+          Box.Max[2] := Swap;
+          OffsetAABB(Box, Position);
+          XAxis := FAxisX;
+          ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[XAxis], Box.Max[XAxis]);
+          YAxis := FAxisY;
+          ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[YAxis], Box.Max[YAxis]);
+          XAxis := FAxisX;
+          ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[XAxis], Box.Min[XAxis]);
+          YAxis := FAxisY;
+          ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[YAxis], Box.Min[YAxis]);
+          if PointInRect(X, Y, ObjectRect) then
+            if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+        end;
+    end;
+  end;
+end;
+{ @end $8233F4 }
+
+{ @routine $823584 TXSpacePartition_GetGameObjectsInRadius }
+procedure TXSpacePartition.GetGameObjectsInRadius(X, Y, Radius: Single; List: TPersistentObjectList; CollisionOnly, VisibleOnly: Boolean;
+      Owner: TObject; RaceTag: Integer; SourcePlayer: TObject; Enemy, Ally, Neutral, NotEnemy, NotAlly, NotNeutral: Boolean);
+var
+  Swap: Single;
+  Row, I: Integer;
+  Box: TAABB;
+  Position: TVector3f;
+  Left, Right, Top, Bottom: Single;
+  MinX, MinY, MaxX, MaxY: Integer;
+  Column: Integer;
+  Rect, SectorRect: TXFloatRect;
+  ObjectRect: TXFloatRect;
+  Obj: TXGameObject;
+begin
+  Left := X - Radius;
+  Right := X + Radius;
+  Top := Y - Radius;
+  Bottom := Y + Radius;
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Rect.Left := Left;
+    Rect.Top := Top;
+    Rect.Right := Right;
+    Rect.Bottom := Bottom;
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Row := MinY to MaxY do
+      for Column := MinX to MaxX do
+      begin
+        SectorRect := FSectors[Column][Row].GetRectExtents;
+        FSectors[Column][Row].AddSpaceChildrenToList(FQueryChildren, CollisionOnly, True, Owner);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+    begin
+      Obj := TXGameObject(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      if (not VisibleOnly or Obj.FVisible) and
+         ((RaceTag = -1) or (TXRace(Obj.GetRace).FTag = RaceTag)) and
+        (not ((SourcePlayer <> nil) and Enemy) or TXPlayer(SourcePlayer).IsEnemyPlayer(TXPlayer(Obj.FOwnerPlayer))) and
+        (not ((SourcePlayer <> nil) and Ally) or TXPlayer(SourcePlayer).IsFriendPlayer(TXPlayer(Obj.FOwnerPlayer))) and
+        (not ((SourcePlayer <> nil) and Neutral) or TXPlayer(SourcePlayer).IsNeutralPlayer(TXPlayer(Obj.FOwnerPlayer))) and
+        (not ((SourcePlayer <> nil) and NotEnemy) or not TXPlayer(SourcePlayer).IsEnemyPlayer(TXPlayer(Obj.FOwnerPlayer))) and
+        (not ((SourcePlayer <> nil) and NotAlly) or not TXPlayer(SourcePlayer).IsFriendPlayer(TXPlayer(Obj.FOwnerPlayer))) and
+        (not ((SourcePlayer <> nil) and NotNeutral) or not TXPlayer(SourcePlayer).IsNeutralPlayer(TXPlayer(Obj.FOwnerPlayer))) then
+      begin
+        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        Swap := Box.Min[1];
+        Box.Min[1] := Box.Min[2];
+        Box.Min[2] := Swap;
+        Swap := Box.Max[1];
+        Box.Max[1] := Box.Max[2];
+        Box.Max[2] := Swap;
+        OffsetAABB(Box, Position);
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+        if CircleIntersectRect(X, Y, Radius, ObjectRect) then
+          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      end;
+    end;
+  end;
+end;
+{ @end $823584 }
+
+{ @routine $8238CC TXSpacePartition_GetSpaceChildrenInPoint }
+procedure TXSpacePartition.GetSpaceChildrenInPoint(X, Y: Single; List: TPersistentObjectList; Margin: Single);
+var
+  Swap: Single;
+  Box: TAABB;
+  Position: TVector3f;
+  ObjectRect: TXFloatRect;
+  I: Integer;
+  Cell: TXSpaceSector;
+begin
+  if List <> nil then
+  begin
+    Cell := GetSpaceSectorByPosition(X, Y);
+    if Cell <> nil then
+    begin
+      Cell.AddSpaceChildrenToList(List);
+      for I := List.Count - 1 downto 0 do
+        if TXSpaceChild(List[I]).FSceneObject.FVisible then
+        begin
+          SetVector(Position, TXSpaceChild(List[I]).FSceneObject.AbsolutePositionAsAddress^);
+          Box := TXSpaceChild(List[I]).AxisAlignedBoundingBox;
+          Swap := Box.Min[1];
+          Box.Min[1] := Box.Min[2];
+          Box.Min[2] := Swap;
+          Swap := Box.Max[1];
+          Box.Max[1] := Box.Max[2];
+          Box.Max[2] := Swap;
+          OffsetAABB(Box, Position);
+          if Margin <> 0 then
+          begin
+            AddVector(Box.Min, -Margin);
+            AddVector(Box.Max, Margin);
+          end;
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+          if not PointInRect(X, Y, ObjectRect) then List.Delete(I);
+        end;
+    end;
+  end;
+end;
+{ @end $8238CC }
+
+procedure TXSpacePartition.GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject);
+var
+  Swap: Single;
+  MinX, MinY, MaxX, MaxY: Integer;
+  X, Y, I: Integer;
+  Box: TAABB;
+  Rect, SectorRect, ObjectRect: TXFloatRect;
+  Position: TVector3f;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Rect.Left := OSWGeometry.MinFloat(X1, X2);
+    Rect.Top := OSWGeometry.MinFloat(Y1, Y2);
+    Rect.Right := OSWGeometry.MaxFloat(X2, X1);
+    Rect.Bottom := OSWGeometry.MaxFloat(Y2, Y1);
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Y := MinY to MaxY do
+      for X := MinX to MaxX do
+      begin
+        SectorRect := FSectors[X][Y].GetRectExtents;
+        if IntersectRects(Rect, SectorRect) then
+          FSectors[X][Y].AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      begin
+        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        Swap := Box.Min[1];
+        Box.Min[1] := Box.Min[2];
+        Box.Min[2] := Swap;
+        Swap := Box.Max[1];
+        Box.Max[1] := Box.Max[2];
+        Box.Max[2] := Swap;
+        OffsetAABB(Box, Position);
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+        if IntersectRects(Rect, ObjectRect) then
+          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      end;
+  end;
+end;
+
+{ @routine $823A60 TXSpacePartition_GetFilteredChildrenInCircle }
+procedure TXSpacePartition.GetChildrenInCircle(X, Y, Radius: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); // @identity GetFilteredChildrenInCircle
+var
+  Swap: Single;
+  Row: Integer;
+  Box: TAABB;
+  Rect, SectorRect: TXFloatRect;
+  Position: TVector3f;
+  Left, Right, Top, Bottom: Single;
+  MinX, MinY, MaxX, MaxY: Integer;
+  Column, I: Integer;
+  ObjectRect: TXFloatRect;
+begin
+  Left := X - Radius;
+  Right := X + Radius;
+  Top := Y - Radius;
+  Bottom := Y + Radius;
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Rect.Left := Left;
+    Rect.Top := Top;
+    Rect.Right := Right;
+    Rect.Bottom := Bottom;
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Row := MinY to MaxY do
+      for Column := MinX to MaxX do
+      begin
+        SectorRect := FSectors[Column][Row].GetRectExtents;
+        FSectors[Column][Row].AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      begin
+        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        Swap := Box.Min[1];
+        Box.Min[1] := Box.Min[2];
+        Box.Min[2] := Swap;
+        Swap := Box.Max[1];
+        Box.Max[1] := Box.Max[2];
+        Box.Max[2] := Swap;
+        OffsetAABB(Box, Position);
+        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+        if CircleIntersectRect(X, Y, Radius, ObjectRect) then
+          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      end;
+  end;
+end;
+{ @end $823A60 }
+
+procedure TXSpacePartition.GetChildrenInPoint(X, Y: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject);
+var
+  I: Integer;
+  Box: TAABB;
+  Position: TVector3f;
+  ObjectRect: TXFloatRect;
+  Cell: TXSpaceSector;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    Cell := GetSpaceSectorByPosition(X, Y);
+    if Cell <> nil then
+    begin
+      Cell.AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
+      for I := FQueryChildren.Count - 1 downto 0 do
+        if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+        begin
+          SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
+          Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+          OffsetAABB(Box, Position);
+          ObjectRect.Left := Box.Min[FAxisX];
+          ObjectRect.Top := Box.Min[FAxisY];
+          ObjectRect.Right := Box.Max[FAxisX];
+          ObjectRect.Bottom := Box.Max[FAxisY];
+          if PointInRect(X, Y, ObjectRect) then
+            if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
+              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+        end;
+    end;
+  end;
+end;
+
+{ @routine $823CA4 TXSpacePartition_GetGroupInArea }
+procedure TXSpacePartition.GetGroupInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList; Owner: TObject);
+var
+  X, Y: Integer;
+  MinX, MinY, MaxX, MaxY: Integer;
+  Rect, SectorRect: TXFloatRect;
+begin
+  if List <> nil then
+  begin
+    Rect.Left := OSWGeometry.MinFloat(X1, X2);
+    Rect.Top := OSWGeometry.MinFloat(Y1, Y2);
+    Rect.Right := OSWGeometry.MaxFloat(X2, X1);
+    Rect.Bottom := OSWGeometry.MaxFloat(Y2, Y1);
+    MinX := PositionXToIndexSectorArray(Rect.Left);
+    MinY := PositionYToIndexSectorArray(Rect.Top);
+    MaxX := PositionXToIndexSectorArray(Rect.Right);
+    MaxY := PositionYToIndexSectorArray(Rect.Bottom);
+    for Y := MinY to MaxY do
+      for X := MinX to MaxX do
+      begin
+        SectorRect := FSectors[X][Y].GetRectExtents;
+        if IntersectRects(Rect, SectorRect) then
+          FSectors[X][Y].AddSpaceGroupToList(List, Owner);
+      end;
+  end;
+end;
+{ @end $823CA4 }
+
+procedure TXSpacePartition.GetGroupInCircle(X, Y, Radius: Single; Objects: TPersistentObjectList; Owner: TObject); // @identity GetGroupInCircleByOwner
+var
+  Rect: TXFloatRect;
+  SectorRect: TXFloatRect;
+  Left, Right, Top, Bottom: Single;
+  MinColumn, MinRow, MaxColumn, MaxRow, Column, Row: Integer;
+begin
+  Left := X - Radius;
+  Right := X + Radius;
+  Top := Y - Radius;
+  Bottom := Y + Radius;
+  if Assigned(Objects) then
+  begin
+    Rect.Left := Left;
+    Rect.Top := Top;
+    Rect.Right := Right;
+    Rect.Bottom := Bottom;
+    MinColumn := PositionXToIndexSectorArray(Rect.Left);
+    MinRow := PositionYToIndexSectorArray(Rect.Top);
+    MaxColumn := PositionXToIndexSectorArray(Rect.Right);
+    MaxRow := PositionYToIndexSectorArray(Rect.Bottom);
+    for Row := MinRow to MaxRow do
+      for Column := MinColumn to MaxColumn do
+      begin
+        { GetRectExtents initializes the sector's cached bounds. }
+        SectorRect := FSectors[Column][Row].GetRectExtents;
+        FSectors[Column][Row].AddSpaceGroupToList(Objects, Owner);
+      end;
+  end;
+end;
+
+procedure TXSpacePartition.GetGroupInCircle(X, Y, Radius: Single; Objects: TPersistentObjectList);
+var
+  Rect: TXFloatRect;
+  SectorRect: TXFloatRect;
+  Left, Right, Top, Bottom: Single;
+  MinColumn, MinRow, MaxColumn, MaxRow, Column, Row: Integer;
+begin
+  Left := X - Radius;
+  Right := X + Radius;
+  Top := Y - Radius;
+  Bottom := Y + Radius;
+  if Assigned(Objects) then
+  begin
+    Rect.Left := Left;
+    Rect.Top := Top;
+    Rect.Right := Right;
+    Rect.Bottom := Bottom;
+    MinColumn := PositionXToIndexSectorArray(Rect.Left);
+    MinRow := PositionYToIndexSectorArray(Rect.Top);
+    MaxColumn := PositionXToIndexSectorArray(Rect.Right);
+    MaxRow := PositionYToIndexSectorArray(Rect.Bottom);
+    for Row := MinRow to MaxRow do
+      for Column := MinColumn to MaxColumn do
+      begin
+        { GetRectExtents initializes the sector's cached bounds. }
+        SectorRect := FSectors[Column][Row].GetRectExtents;
+        FSectors[Column][Row].AddSpaceGroupToList(Objects);
+      end;
+  end;
+end;
+
+procedure TXSpacePartition.GetGroupInPoint(X, Y: Single; Objects: TPersistentObjectList; Owner: TObject);
+var
+  Current: TXSpaceSector;
+begin
+  if Assigned(Objects) then
+  begin
+    Current := GetSpaceSectorByPosition(X, Y);
+    if Assigned(Current) then Current.AddSpaceGroupToList(Objects, Owner);
+  end;
+end;
+
+{ @routine $823FA0 TXSpacePartition_BBRectIntersect }
+function TXSpacePartition.BBRectIntersect(X1, Y1, X2, Y2: Integer; const Box: TBoundingBox; CheckEdges: Boolean): Boolean;
+var
+  MinX, MaxX, MinY, MaxY: Single;
+  LeftIndex, RightIndex, BottomIndex, TopIndex, I: Integer;
+  Point: TAffineVector;
+  Quad: TQuad;
+  Projected: array[0..7] of TAffineVector;
+  Inside: Boolean;
+  // @nested $823D98 TestQuadIntersect
+  function TestQuadIntersect(Index: Integer): Boolean; // @addr $823D98 @ida "bool __usercall $name@<al>(int Index@<eax>, void *Frame@<^0>);"
+  var
+    I, Other: Integer;
+  begin
+    Other := -1;
+    for I := 0 to 7 do
+      if (I <> Index) and (Box[I][0] = Box[Index][0]) and (Box[I][2] = Box[Index][2]) then
+      begin
+        Other := I;
+        Break;
+      end;
+    if Other >= 0 then
+    begin
+      if Box[Index][1] = Box[BottomIndex][1] then
+      begin
+        Quad[0] := Projected[BottomIndex];
+        Quad[1] := Projected[Index];
+        Quad[2] := Projected[Other];
+        Quad[3] := Projected[TopIndex];
+      end
+      else
+      begin
+        Quad[0] := Projected[BottomIndex];
+        Quad[1] := Projected[Other];
+        Quad[2] := Projected[Index];
+        Quad[3] := Projected[TopIndex];
+      end;
+      Result := QuadrangleRectIntersect(Quad, X1, X2, Y1, Y2, Inside);
+    end;
+  end;
+
+begin
+  MinX := MaxInt;
+  MaxX := -MaxInt;
+  MinY := MaxInt;
+  MaxY := -MaxInt;
+  LeftIndex := -1;
+  RightIndex := -1;
+  BottomIndex := -1;
+  TopIndex := -1;
+  for I := 0 to 7 do
+  begin
+    Point := Scene.CurrentBuffer.FastWorldToScreen(AffineVectorMake(Box[I]));
+    Point[2] := Scene.CurrentBuffer.Height - Point[1];
+    Projected[I] := Point;
+    if Point[0] < MinX then
+    begin
+      MinX := Point[0];
+      LeftIndex := I;
+    end;
+    if Point[0] > MaxX then
+    begin
+      MaxX := Point[0];
+      RightIndex := I;
+    end;
+    if Point[2] < MinY then
+    begin
+      MinY := Point[2];
+      TopIndex := I;
+    end;
+    if Point[2] > MaxY then
+    begin
+      MaxY := Point[2];
+      BottomIndex := I;
+    end;
+  end;
+  if not CheckEdges then
+  begin
+    Result := not ((X1 > MaxX) or (Y1 > MaxY) or (X2 < MinX) or (Y2 < MinY));
+  end
+  else
+  begin
+    Result := not ((X1 > MaxX) or (Y1 > MaxY) or (X2 < MinX) or (Y2 < MinY));
+    if Result then
+    begin
+      Inside := ((X1 >= MinX) and (X2 <= MaxX) and (Y1 >= MinY) and (Y2 <= MaxY))
+        or ((X1 <= MinX) and (X2 >= MaxX) and (Y1 <= MinY) and (Y2 >= MaxY));
+      if not Inside and (RightIndex <> TopIndex) and (RightIndex <> BottomIndex)
+        and (LeftIndex <> TopIndex) and (LeftIndex <> BottomIndex) then
+        Result := TestQuadIntersect(LeftIndex) or TestQuadIntersect(RightIndex);
+    end;
+  end;
+end;
+{ @end $823FA0 }
+
+{ @routine $8242A8 TXSpacePartition_GetChildrenInFrustum }
+procedure TXSpacePartition.GetChildrenInFrustum(X1, Y1, X2, Y2: Integer; List: TPersistentObjectList; Owner: TObject);
+var
+  MinX, MaxX, Left, Right, Top, Bottom, MinY, MaxY, Row, Col, I: Integer;
+  NearQuad, GroundQuad, Quad: TQuad;
+  SectorRect: TXFloatRect;
+  Minimum, Maximum: TAffineVector;
+  UnreferencedExtents: TVector2f;
+  UnreferencedHeight: Single;
+  Bounds: TAABB;
+  BoundingBox: TBoundingBox;
+  Position: TAffineVector;
+  Distance, Swap, Radius: Single;
+  Inside: Boolean;
+  PlanePoint, PlaneNormal: TAffineVector;
+  ObjectRect: TXFloatRect;
+begin
+  if List = nil then Exit;
+  if Assigned(FSectors) then
+  begin
+    FQueryChildren.Count := 0;
+    Left := MinInteger(X1, X2);
+    Right := MaxInteger(X1, X2);
+    Top := MinInteger(Y1, Y2);
+    Bottom := MaxInteger(Y1, Y2);
+    with Scene.CurrentBuffer do
+    begin
+      NearQuad[0] := ScreenToWorld(Left, Top);
+      NearQuad[1] := ScreenToWorld(Right, Top);
+      NearQuad[2] := ScreenToWorld(Right, Bottom);
+      NearQuad[3] := ScreenToWorld(Left, Bottom);
+    end;
+    with TXProject(FProject) do
+    begin
+      GroundQuad[0] := PixelRayToWorld(Left, Top);
+      GroundQuad[1] := PixelRayToWorld(Right, Top);
+      GroundQuad[2] := PixelRayToWorld(Right, Bottom);
+      GroundQuad[3] := PixelRayToWorld(Left, Bottom);
+    end;
+    for I := 0 to 3 do GroundQuad[I][2] := -GroundQuad[I][2];
+    PlanePoint := GroundQuad[2];
+    PlaneNormal := VectorCrossProduct(VectorSubtract(GroundQuad[3], GroundQuad[2]),
+      VectorSubtract(NearQuad[2], GroundQuad[2]));
+    NormalizeVector(PlaneNormal);
+    Quad := QuadrangleHull(NearQuad, GroundQuad);
+    GetQuadrangleExtents(Quad, Minimum, Maximum);
+    MinX := PositionXToIndexSectorArray(Minimum[FAxisX]);
+    MinY := PositionYToIndexSectorArray(Minimum[FAxisY]);
+    MaxX := PositionXToIndexSectorArray(Maximum[FAxisX]);
+    MaxY := PositionYToIndexSectorArray(Maximum[FAxisY]);
+    for Row := MinY to MaxY do
+      for Col := MinX to MaxX do
+      begin
+        SectorRect := FSectors[Col][Row].GetRectExtents;
+        if QuadrangleRectIntersect(Quad, SectorRect.Left, SectorRect.Right, SectorRect.Top, SectorRect.Bottom, Inside) then
+          FSectors[Col][Row].AddSpaceChildrenToList(FQueryChildren, False, True, Owner);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      TXSpaceChild(FQueryChildren[I]).FSceneObject.FTagFloat := 0;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      with TXSpaceChild(FQueryChildren[I]) do
+      if FSceneObject.FTagFloat = 0 then
+      begin
+        FSceneObject.FTagFloat := 1;
+        if FSceneObject.FVisible then
+        begin
+          SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+          Distance := PointPlaneDistance(Position, PlanePoint, PlaneNormal);
+          Bounds := AxisAlignedBoundingBox;
+          Radius := OSWGeometry.MaxFloat(VectorLength(Bounds.Min), VectorLength(Bounds.Max));
+          if Distance < -Radius then Continue;
+          BoundingBox := BoundingBoxTransformed;
+          if BBRectIntersect(Left, Top, Right, Bottom, BoundingBox, True) then List.Add(FSceneObject);
+        end;
+      end;
+  end;
+end;
+{ @end $8242A8 }
+
+{ @routine $824778 TXSpacePartition_GetChildrenInQuadrangle }
+procedure TXSpacePartition.GetChildrenInQuadrangle(Quad: TQuad; List: TPersistentObjectList; Owner: TObject);
+var
+  Swap: Single;
+  Inside: Boolean;
+  Col, Row, MinX, MinY, MaxX, MaxY, I: Integer;
+  Box: TAABB;
+  Rect: TXFloatRect;
+  Minimum, Maximum, Position: TAffineVector;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    GetQuadrangleExtents(Quad, Minimum, Maximum);
+    MinX := PositionXToIndexSectorArray(Minimum[FAxisX]);
+    MinY := PositionYToIndexSectorArray(Minimum[FAxisY]);
+    MaxX := PositionXToIndexSectorArray(Maximum[FAxisX]);
+    MaxY := PositionYToIndexSectorArray(Maximum[FAxisY]);
+    for Row := MinY to MaxY do
+      for Col := MinX to MaxX do
+      begin
+        Rect := FSectors[Col][Row].GetRectExtents;
+        if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
+          FSectors[Col][Row].AddSpaceChildrenToList(FQueryChildren, False, True, Owner);
+      end;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      TXSpaceChild(FQueryChildren[I]).FSceneObject.FTagFloat := 0;
+    for I := FQueryChildren.Count - 1 downto 0 do
+      with TXSpaceChild(FQueryChildren[I]) do
+      begin
+        if FSceneObject.FTagFloat = 0 then
+        begin
+          FSceneObject.FTagFloat := 1;
+          if FSceneObject.FVisible then
+          begin
+            SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+            Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+            Swap := Box.Min[1];
+            Box.Min[1] := Box.Min[2];
+            Box.Min[2] := Swap;
+            Swap := Box.Max[1];
+            Box.Max[1] := Box.Max[2];
+            Box.Max[2] := Swap;
+            OffsetAABB(Box, Position);
+            Rect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+            Rect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+            Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+            Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+            if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
+              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          end;
+        end;
+      end;
+  end;
+end;
+{ @end $824778 }
+
+{ @routine $824A18 TXSpacePartition_GetGroupsInQuadrangle }
+procedure TXSpacePartition.GetGroupsInQuadrangle(Quad: TQuad; List: TPersistentObjectList; Owner: TObject);
+var
+  Swap: Single;
+  Inside: Boolean;
+  Col, Row, MinX, MinY, MaxX, MaxY, I: Integer;
+  Box: TAABB;
+  Rect: TXFloatRect;
+  Minimum, Maximum, Position: TAffineVector;
+begin
+  if List <> nil then
+  begin
+    FQueryChildren.Count := 0;
+    GetQuadrangleExtents(Quad, Minimum, Maximum);
+    MinX := PositionXToIndexSectorArray(Minimum[FAxisX]);
+    MinY := PositionYToIndexSectorArray(Minimum[FAxisY]);
+    MaxX := PositionXToIndexSectorArray(Maximum[FAxisX]);
+    MaxY := PositionYToIndexSectorArray(Maximum[FAxisY]);
+    for Row := MinY to MaxY do
+      for Col := MinX to MaxX do
+      begin
+        Rect := FSectors[Col][Row].GetRectExtents;
+        if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
+          if Inside then FSectors[Col][Row].AddSpaceGroupToList(List, Owner)
+          else
+            for I := FSectors[Col][Row].Count - 1 downto 0 do
+              if FSectors[Col][Row].GetSpaceChild(I).FSceneObject.FVisible and (FSectors[Col][Row].GetSpaceChild(I).FSceneObject is TXGameObject) and
+                (TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup <> nil) and
+                ((Owner = nil) or ((Owner <> nil) and (TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FOwnerPlayer = Owner))) and
+                (List.IndexOf(TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup) = -1) then
+              begin
+                SetVector(Position, FSectors[Col][Row].GetSpaceChild(I).FSceneObject.AbsolutePositionAsAddress^);
+                Box := FSectors[Col][Row].GetSpaceChild(I).AxisAlignedBoundingBox;
+                Swap := Box.Min[1];
+                Box.Min[1] := Box.Min[2];
+                Box.Min[2] := Swap;
+                Swap := Box.Max[1];
+                Box.Max[1] := Box.Max[2];
+                Box.Max[2] := Swap;
+                OffsetAABB(Box, Position);
+                Rect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+                Rect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+                Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+                Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+                if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
+                  List.Add(TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup);
+              end;
+      end;
+  end;
+end;
+{ @end $824A18 }
+
+{ @routine $824DA0 TXSpacePartition_IsChildInCircle }
+function TXSpacePartition.IsChildInCircle(X, Y, Radius: Single; Owner: TObject; const Name: AnsiString): Boolean;
+var
+  Swap: Single;
+  Col, Row, I: Integer;
+  Sector: TXSpaceSector;
+  MinColumn, MaxColumn, MinRow, MaxRow: Integer;
+  Child: TXSpaceChild;
+  Box: TAABB;
+  SearchRect: TXFloatRect;
+  Rect: TXFloatRect;
+  Position: TAffineVector;
+begin
+  Result := False;
+  SearchRect.Left := X - Radius;
+  SearchRect.Top := Y - Radius;
+  SearchRect.Right := X + Radius;
+  SearchRect.Bottom := Y + Radius;
+  MinColumn := PositionXToIndexSectorArray(SearchRect.Left);
+  MinRow := PositionYToIndexSectorArray(SearchRect.Top);
+  MaxColumn := PositionXToIndexSectorArray(SearchRect.Right);
+  MaxRow := PositionYToIndexSectorArray(SearchRect.Bottom);
+  for Row := MinRow to MaxRow do
+    for Col := MinColumn to MaxColumn do
+    begin
+      Sector := FSectors[Col][Row];
+      for I := 0 to Sector.Count - 1 do
+      begin
+        Child := TXSpaceChild(Sector.List^[I]);
+        if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) and
+          ((Owner = nil) or (TXGameObject(Child.FSceneObject).FOwnerPlayer = Owner)) and
+          ((Name = '') or SameText(TXGameObject(Child.FSceneObject).GetBaseName, Name)) then
+        begin
+          SetVector(Position, Child.FSceneObject.AbsolutePositionAsAddress^);
+          Box := Child.AxisAlignedBoundingBox;
+          Swap := Box.Min[1];
+          Box.Min[1] := Box.Min[2];
+          Box.Min[2] := Swap;
+          Swap := Box.Max[1];
+          Box.Max[1] := Box.Max[2];
+          Box.Max[2] := Swap;
+          OffsetAABB(Box, Position);
+          Rect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+          Rect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+          Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+          Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+          if CircleIntersectRect(X, Y, Radius, Rect) then
+          begin
+            Result := True;
+            Exit;
+          end;
+        end;
+      end;
+    end;
+end;
+{ @end $824DA0 }
+
+{ @routine $824FF0 TXSpacePartition_IsDecalInCircle }
+function TXSpacePartition.IsDecalInCircle(X, Y, Radius: Single; const Name: AnsiString): Boolean;
+var
+  Swap: Single;
+  Col, Row, I: Integer;
+  Sector: TXSpaceSector;
+  MinColumn, MaxColumn, MinRow, MaxRow: Integer;
+  Child: TXSpaceChild;
+  Box: TAABB;
+  SearchRect: TXFloatRect;
+  Rect: TXFloatRect;
+  Position: TAffineVector;
+begin
+  Result := False;
+  SearchRect.Left := X - Radius;
+  SearchRect.Top := Y - Radius;
+  SearchRect.Right := X + Radius;
+  SearchRect.Bottom := Y + Radius;
+  MinColumn := PositionXToIndexSectorArray(SearchRect.Left);
+  MinRow := PositionYToIndexSectorArray(SearchRect.Top);
+  MaxColumn := PositionXToIndexSectorArray(SearchRect.Right);
+  MaxRow := PositionYToIndexSectorArray(SearchRect.Bottom);
+  for Row := MinRow to MaxRow do
+    for Col := MinColumn to MaxColumn do
+    begin
+      Sector := FSectors[Col][Row];
+      for I := 0 to Sector.Count - 1 do
+      begin
+        Child := TXSpaceChild(Sector.List^[I]);
+        if Child.FSceneObject.FVisible and (Child.FSceneObject is TXDecal) and
+          ((Name = '') or SameText(TXDecal(Child.FSceneObject).GetSeasonLibMaterialName, Name)) then
+        begin
+          SetVector(Position, Child.FSceneObject.AbsolutePositionAsAddress^);
+          Box := Child.AxisAlignedBoundingBox;
+          Swap := Box.Min[1];
+          Box.Min[1] := Box.Min[2];
+          Box.Min[2] := Swap;
+          Swap := Box.Max[1];
+          Box.Max[1] := Box.Max[2];
+          Box.Max[2] := Swap;
+          OffsetAABB(Box, Position);
+          Rect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+          Rect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+          Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+          Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+          if CircleIntersectRect(X, Y, Radius, Rect) then
+          begin
+            Result := True;
+            Exit;
+          end;
+        end;
+      end;
+    end;
+end;
+{ @end $824FF0 }
+
+{ @routine $825228 TXSpacePartition_RenderDirectChildren }
+procedure TXSpacePartition.RenderDirectChildren(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  case RCI.ObjectsSorting of
+    osNone:
+      for I := FPending.Count - 1 downto 0 do
+        with TXSpaceChild(FPending.List^[I]) do
+          if FSceneObject.FVisible then Render(RCI);
+    osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
+      begin
+        if FPending.Count + GetCount > FSortDistances.FGrowthDelta then
+        begin
+          FSortDistances.FGrowthDelta := FPending.Count + GetCount;
+          FSortedChildren.GrowthDelta := FSortDistances.FGrowthDelta;
+        end;
+        case RCI.ObjectsSorting of
+          osRenderBlendedLast:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+                if not Child.FSceneObject.Blended then
+                  Child.Render(RCI)
+                else
+                begin
+                  FSortedChildren.Add(Child.FSceneObject);
+                  FSortDistances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                end;
+            end;
+          osRenderFarthestFirst:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FSortedChildren.Add(Child.FSceneObject);
+                FSortDistances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+          osRenderNearestFirst:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FSortedChildren.Add(Child.FSceneObject);
+                FSortDistances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+        end;
+      end;
+  end;
+end;
+{ @end $825228 }
+
+{ @routine $825418 TXSpacePartition_RenderDirectChildrenH }
+procedure TXSpacePartition.RenderDirectChildrenH(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  for I := FPending.Count - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FPending.List^[I]);
+    if (Child.FRenderStamp <> FRenderStamp) and Child.FSceneObject.FVisible then
+    begin
+      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+      Child.FRenderStamp := FRenderStamp;
+      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+        Child.FFarRenderGroup.Objects.Add(Child)
+      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      begin
+        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+      end
+      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+    end;
+  end;
+end;
+{ @end $825418 }
+
+{ @routine $8254E8 TXSpacePartition_RenderDirectChildrenIM }
+procedure TXSpacePartition.RenderDirectChildrenIM(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+begin
+  for I := FPending.Count - 1 downto 0 do
+    with TXSpaceChild(FPending.List^[I]) do
+      if FSceneObject.FVisible then RenderIM(RCI);
+end;
+{ @end $8254E8 }
+
+{ @routine $825524 TXSpacePartition_RenderDirectChildrenHighLOD }
+procedure TXSpacePartition.RenderDirectChildrenHighLOD(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  case RCI.ObjectsSorting of
+    osNone:
+      for I := FPending.Count - 1 downto 0 do
+        begin
+          Child := TXSpaceChild(FPending.List^[I]);
+          if Child.FSceneObject.FVisible then Child.RenderHighLOD(RCI);
+        end;
+    osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
+      begin
+        if FPending.Count + GetCount > FSortDistances.FGrowthDelta then
+        begin
+          FSortDistances.FGrowthDelta := FPending.Count + GetCount;
+          FSortedChildren.GrowthDelta := FSortDistances.FGrowthDelta;
+        end;
+        case RCI.ObjectsSorting of
+          osRenderBlendedLast:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+                if not Child.FSceneObject.Blended then
+                  Child.RenderHighLOD(RCI)
+                else
+                begin
+                  FSortedChildren.Add(Child.FSceneObject);
+                  FSortDistances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+                end;
+            end;
+          osRenderFarthestFirst:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FSortedChildren.Add(Child.FSceneObject);
+                FSortDistances.Add(1 + Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+          osRenderNearestFirst:
+            for I := FPending.Count - 1 downto 0 do
+            begin
+              Child := TXSpaceChild(FPending.List^[I]);
+              if Child.FSceneObject.FVisible then
+              begin
+                FSortedChildren.Add(Child.FSceneObject);
+                FSortDistances.Add(-1 - Child.BarycenterSqrDistanceTo(RCI.CameraPosition));
+              end;
+            end;
+        end;
+      end;
+  end;
+end;
+{ @end $825524 }
+
+procedure TXSpacePartition.RenderDirectChildrenLowLOD(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+begin
+  for I := FPending.Count - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FPending.List^[I]);
+    if Child.FSceneObject.Visible then Child.RenderLowLOD(RCI);
+  end;
+end;
+
+{ @routine $825714 TXSpacePartition_DoHorizonRender }
+procedure TXSpacePartition.DoHorizonRender(var RCI: TRenderContextInfo);
+var
+  SavedRenderStamp: Integer;
+  ObjectsSorting: TOSWObjectsSorting;
+  VisibilityCulling: TOSWVisibilityCulling;
+  DrawState: TDrawState;
+  Minimum, Maximum: TAffineVector;
+  Bounds: TXFloatRect;
+  FarMinimum, FarMaximum, Corner, Center, NearNormal: TAffineVector;
+  SectorRadius: Single;
+  FullyInside, ShaderSuspended, TextureDisabled: Boolean;
+  AtBorder: Boolean;
+  ShaderID: Integer;
+  ShaderType: TXShaderType;
+  Target: TXShaderTarget;
+  Row, Column: Integer;
+  Cell: TXSpaceSector;
+begin
+  if (FSectors <> nil) and (not FSorting) and (not RCI.IgnoreMaterials) then
+  begin
+    FOverlayPool := nil;
+    FReflectionPool := nil;
+    FDeferredShaderPool := nil;
+    FDeferredShader := nil;
+    GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
+    FMinColumn := PositionXToIndexSectorArray(Minimum[FAxisX]);
+    FMinRow := PositionYToIndexSectorArray(Minimum[FAxisY]);
+    FMaxColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
+    FMaxRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
+    VisibilityCulling := RCI.VisibilityCulling;
+    if FVisibilityCulling = sprmNoVisibilityCulling then RCI.VisibilityCulling := vcNone
+    else RCI.VisibilityCulling := vcObjectBased;
+    ObjectsSorting := RCI.ObjectsSorting;
+    RCI.ObjectsSorting := osNone;
+    FRenderStamp := FRenderStamp + 1;
+    DrawState := RCI.DrawState;
+    RCI.DrawState := dsPrinting;
+    GetQuadrangleExtents(FFarQuad, FarMinimum, FarMaximum);
+    FFarMinColumn := PositionXToIndexSectorArray(FarMinimum[FAxisX]);
+    FFarMinRow := PositionYToIndexSectorArray(FarMinimum[FAxisY]);
+    FFarMaxColumn := PositionXToIndexSectorArray(FarMaximum[FAxisX]);
+    FFarMaxRow := PositionYToIndexSectorArray(FarMaximum[FAxisY]);
+    SectorRadius := Sqrt(Sqr(OSWGeometry.MaxFloat(FCellWidth, FCellHeight)) * 0.5);
+    NearNormal := VectorCrossProduct(VectorSubtract(FVisibleQuad[2], FVisibleQuad[1]),
+      VectorSubtract(FVisibleQuad[3], FVisibleQuad[1]));
+    if not FVisible then
+    begin
+      for Row := FFarMinRow to FFarMaxRow do
+        for Column := FFarMinColumn to FFarMaxColumn do
+        begin
+          Cell := FSectors[Column][Row];
+          if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+          begin
+            Cell.FProgressEnabled := False;
+            Cell.FRenderStamp := FRenderStamp;
+            Center[0] := Cell.GetPositionX;
+            Center[1] := 0;
+            Center[2] := Cell.GetPositionY;
+            Corner[0] := Cell.GetRectExtents.Left;
+            Corner[1] := 0;
+            Corner[2] := Cell.GetRectExtents.Top;
+            if (Column < FMinColumn) or (Column > FMaxColumn) or (Row < FMinRow) or (Row > FMaxRow) or
+                (PlaneEvaluatePoint1(RCI.Frustum.Planes.pFar, Center) <= SectorRadius) then
+            begin
+              if (NearNormal[1] * VectorCrossProduct(VectorSubtract(FVisibleQuad[2], Corner),
+                  VectorSubtract(FVisibleQuad[3], Corner))[1] > 0) and
+                IsPointInHull(FFarQuad[0], FFarQuad[1], FFarQuad[2], FFarQuad[3], Center[0], Center[2]) then
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := True;
+                Cell.HRenderWCD(RCI);
+              end;
+            end;
+          end;
+        end;
+    end
+    else
+    begin
+      for Row := FFarMinRow to FFarMaxRow do
+        for Column := FFarMinColumn to FFarMaxColumn do
+        begin
+          Cell := FSectors[Column][Row];
+          if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+          begin
+            Cell.FProgressEnabled := False;
+            Cell.FRenderStamp := FRenderStamp;
+            AtBorder := (Column = 0) or (Column = FColumns - 1) or (Row = 0) or (Row = FRows - 1);
+            if AtBorder then
+            begin
+              Bounds := Cell.GetRectBorderExtents;
+              if QuadrangleRectIntersect(FFarQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := True;
+                Cell.HBRenderChildren(RCI);
+              end;
+            end
+            else
+            begin
+              Center[0] := Cell.GetPositionX;
+              Center[1] := 0;
+              Center[2] := Cell.GetPositionY;
+              Corner[0] := Cell.GetRectExtents.Left;
+              Corner[1] := 0;
+              Corner[2] := Cell.GetRectExtents.Top;
+              if (Column < FMinColumn) or (Column > FMaxColumn) or (Row < FMinRow) or (Row > FMaxRow) or
+                  (PlaneEvaluatePoint1(RCI.Frustum.Planes.pFar, Center) <= SectorRadius) then
+              begin
+                if (NearNormal[1] * VectorCrossProduct(VectorSubtract(FVisibleQuad[2], Corner),
+                    VectorSubtract(FVisibleQuad[3], Corner))[1] > 0) and
+                  IsPointInHull(FFarQuad[0], FFarQuad[1], FFarQuad[2], FFarQuad[3], Center[0], Center[2]) then
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := True;
+                  Cell.HRenderChildren(RCI);
+                end;
+              end;
+            end;
+          end;
+        end;
+      RenderDirectChildrenH(RCI);
+    end;
+    RenderShaderLODPoolCollection(RCI, False);
+    RenderMeshPoolCollection(RCI);
+    RenderShaderLODPoolChildren(RCI, False);
+    RenderMeshPoolChildren(RCI);
+    RenderImpPoolCollection(RCI);
+    if FOverlayPool <> nil then
+    begin
+      SavedRenderStamp := FRenderStamp;
+      FOverlayPool.RenderCallback(RCI, FOverlayPool);
+      FOverlayPool.Objects.SetCount(0);
+    end;
+    if FDeferredShaderPool <> nil then RenderShaderLODPool(RCI, FDeferredShader, FDeferredShaderPool, False);
+    if FReflectionPool <> nil then RenderMeshPool(RCI, FReflectionPool);
+    if vWaterQuadsRenderCount > 0 then
+    begin
+      TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+      DoRenderWaterMirrorTexture(RCI);
+      TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+    end;
+    if FOverlayPool <> nil then FRenderStamp := SavedRenderStamp;
+    RCI.DrawState := DrawState;
+    RCI.ObjectsSorting := ObjectsSorting;
+    RCI.VisibilityCulling := VisibilityCulling;
+  end;
+end;
+{ @end $825714 }
+
+{ @routine $825E34 TXSpacePartition_DoRenderImposterPool }
+procedure TXSpacePartition.DoRenderImposterPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  SavedShader: TXCustomShader;
+  I: Integer;
+  Imposter: TImposter;
+  Obj: TOSWBaseSceneObject;
+  SavedTarget: TXShaderTarget;
+  SavedID: Integer;
+  LocalCamera, Position: TVector;
+begin
+  Inc(vImposterUniqCount);
+  Imposter := TImposter(TXRenderPoolItem(Pool).Mesh);
+  if not Imposter.EqualRenderedLight(RCI, 0.2, 4000) or not Imposter.IsTextureAllocated then
+  begin
+    SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+    SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+    SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+    if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    Imposter.Builder.DoPrepareImposter(RCI, Imposter.ImpostoredObject, Imposter.Material, Imposter);
+    if SavedShader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+      TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+  end;
+  Imposter.BeginRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+  begin
+    Obj := TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject;
+    Position := Obj.AbsolutePositionAsAddress^;
+    LocalCamera := VectorSubtract(RCI.CameraPosition, Position);
+    if impoRotated in Imposter.Builder.ImposterOptions then
+      Imposter.RenderDrawArraysExt(RCI, Obj.AbsoluteMatrixAsAddress, I)
+    else
+      Imposter.RenderDrawArrays(Position, LocalCamera, Obj.FScale.MaxXYZ, I);
+  end;
+  vImposterRenderCount := vImposterRenderCount + TXRenderPoolItem(Pool).Objects.Count;
+  vMeshesTriangleCount := vMeshesTriangleCount + 2 * TXRenderPoolItem(Pool).Objects.Count;
+  Imposter.EndRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
+end;
+{ @end $825E34 }
+
+{ @routine $825FE0 TXSpacePartition_RenderImpPoolCollection }
+procedure TXSpacePartition.RenderImpPoolCollection(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Pool: TXRenderPoolItem;
+  SavedShader, Shader: TXCustomShader;
+  SavedTarget: TXShaderTarget;
+  SavedID: Integer;
+  AlphaTest: Boolean;
+  Ref: Single;
+  Func: TComparisonFunction;
+begin
+  if RCI.IgnoreMaterials then Exit;
+  AlphaTest := stAlphaTest in RCI.States.EnabledStates;
+  Func := RCI.States.AlphaFunction;
+  Ref := RCI.States.AlphaReference;
+  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
+    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  else Shader := nil;
+  if Shader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  for I := FFarPools.Items.Count - 1 downto 0 do
+    if TXRenderPoolItem(FFarPools.Items.List^[I]).Objects.Count > 0 then
+    begin
+      Pool := TXRenderPoolItem(FFarPools.Items.List^[I]);
+      Pool.RenderCallback(RCI, Pool);
+      Pool.Objects.Count := 0;
+    end;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  RCI.States.SetGLState(stAlphaTest, AlphaTest);
+  RCI.States.SetGLAlphaFunction(Func, Ref);
+end;
+{ @end $825FE0 }
+
+{ @routine $82618C TXSpacePartition_DoRenderMatPool }
+procedure TXSpacePartition.DoRenderMatPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+  Child: TXSpaceChild;
+  SavedCulling: TOSWVisibilityCulling;
+  MaterialApplied: Boolean;
+begin
+  RCI.CurrentLibMaterial := TXRenderPoolItem(Pool).Material;
+  if not RCI.IgnoreMaterials then
+  begin
+    MaterialApplied := True;
+    TXRenderPoolItem(Pool).Material.Apply(RCI);
+    if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.Apply(RCI);
+  end
+  else if (TXRenderPoolItem(Pool).Material.Material.BlendingMode = bmAlphaTest50) or (TXRenderPoolItem(Pool).Material.Material.BlendingMode = bmAlphaTest100) then
+  begin
+    MaterialApplied := True;
+    TXRenderPoolItem(Pool).Material.Apply(RCI);
+  end
+  else
+  begin
+    MaterialApplied := False;
+    RCI.States.UnSetGLState(stAlphaTest);
+  end;
+  SavedCulling := RCI.VisibilityCulling;
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]);
+    if TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum then RCI.VisibilityCulling := vcNone
+    else RCI.VisibilityCulling := SavedCulling;
+    Child.FSceneObject.Render(RCI);
+  end;
+  vMatPoolRenderCount := vMatPoolRenderCount + TXRenderPoolItem(Pool).Objects.Count;
+  RCI.VisibilityCulling := SavedCulling;
+  if MaterialApplied then
+  begin
+    if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.UnApply(RCI);
+    TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  end;
+  RCI.CurrentLibMaterial := nil;
+end;
+{ @end $82618C }
+
+{ @routine $826288 TXSpacePartition_RenderShaderLODPool }
+procedure TXSpacePartition.RenderShaderLODPool(var RCI: TRenderContextInfo; ShaderPool: TXShaderPoolItem; Pool: TXRenderPoolItem; Mode: Boolean);
+var
+  Shader: TXCustomShader;
+  SavedSort: TOSWObjectsSorting;
+  SavedShader: TXCustomShader;
+  SavedID: Integer;
+  SavedTarget: TXShaderTarget;
+begin
+  SavedSort := RCI.ObjectsSorting;
+  RCI.ObjectsSorting := osNone;
+  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  Shader := nil;
+  if Mode = True then
+  begin
+    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(ShaderPool.ShaderID);
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(ShaderPool.ShaderID);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+  end;
+  Pool.RenderCallback(RCI, Pool);
+  Pool.Objects.Count := 0;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  RCI.ObjectsSorting := SavedSort;
+end;
+{ @end $826288 }
+
+{ @routine $8263A0 TXSpacePartition_RenderShaderLODPoolCollection }
+procedure TXSpacePartition.RenderShaderLODPoolCollection(var RCI: TRenderContextInfo; Mode: Boolean);
+var
+  I, J: Integer;
+  Pool: TXRenderPoolItem;
+  Group: TXShaderPoolCollection;
+  Item: TXShaderPoolItem;
+  Pools: TXRenderPoolCollection;
+  Started: Boolean;
+  ItemShader: TXCustomShader;
+  SavedSort: TOSWObjectsSorting;
+  SavedShader, Shader: TXCustomShader;
+  SavedID: Integer;
+  SavedTarget: TXShaderTarget;
+begin
+  SavedSort := RCI.ObjectsSorting;
+  RCI.ObjectsSorting := osNone;
+  if RCI.IgnoreMaterials then Group := FShaderPools.IMPools else Group := FShaderPools.NormalPools;
+  if Mode then
+  begin
+    SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+    SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+    SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+    if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    if RCI.IgnoreMaterials then
+      Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+    else Shader := nil;
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+  end
+  else
+  begin
+    SavedShader := nil;
+    Shader := nil;
+  end;
+  for J := 0 to Group.Items.Count - 1 do
+  begin
+    Item := TXShaderPoolItem(Group.Items.List^[J]);
+    Started := False;
+    ItemShader := nil;
+    Pools := Item.Pools;
+    FVisibleIndices.SetCount(0);
+    FVisibleChildren.Count := 0;
+    if Pools.Items.Count > FVisibleIndices.FGrowthDelta then
+    begin
+      FVisibleIndices.FGrowthDelta := Pools.Items.Count;
+      FVisibleChildren.GrowthDelta := FVisibleIndices.FGrowthDelta;
+    end;
+    vMatPoolTotalCount := vMatPoolTotalCount + Pools.Items.Count;
+    for I := Pools.Items.Count - 1 downto 0 do
+      if TXRenderPoolItem(Pools.Items.List^[I]).Objects.Count > 0 then
+      begin
+        if not Started then
+        begin
+          ItemShader := nil;
+          Started := True;
+          if Mode = True then
+          begin
+            ItemShader := TXShadowMap(FParent).LightShader.GetShaderByID(Item.ShaderID);
+            if ItemShader <> nil then
+            begin
+              TXShadowMap(FParent).LightShader.PrepareShaderByID(Item.ShaderID);
+              RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+            end;
+          end;
+        end;
+        vMatPoolCount := vMatPoolCount + 1;
+        Pool := TXRenderPoolItem(Pools.Items.List^[I]);
+        if Pool.RenderData = 0 then
+        begin
+          Pool.RenderCallback(RCI, Pool);
+          Pool.Objects.Count := 0;
+        end
+        else
+        begin
+          FVisibleChildren.Add(Pool);
+          FVisibleIndices.Add(Pool.RenderData);
+        end;
+      end;
+    if FVisibleIndices.Count > 0 then
+    begin
+      if FVisibleIndices.Count > 1 then
+        FastQuickSortLists(0, FVisibleIndices.Count - 1, FVisibleIndices, FVisibleChildren);
+      for I := FVisibleChildren.Count - 1 downto 0 do
+      begin
+        Pool := TXRenderPoolItem(FVisibleChildren.List^[I]);
+        if Pool.RenderData < 100 then
+        begin
+          Pool.RenderCallback(RCI, Pool);
+          Pool.Objects.Count := 0;
+        end
+        else if Pool.RenderData = 300 then
+        begin
+          FDeferredShaderPool := Pool;
+          FDeferredShader := Item;
+        end;
+      end;
+    end;
+    if ItemShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  end;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  RCI.ObjectsSorting := SavedSort;
+end;
+{ @end $8263A0 }
+
+{ @routine $826740 TXSpacePartition_DoRenderCliffPool }
+procedure TXSpacePartition.DoRenderCliffPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+begin
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+    TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject.Render(RCI);
+end;
+{ @end $826740 }
+
+{ @routine $826770 TXSpacePartition_DoRenderWaterReflectionObjects }
+procedure TXSpacePartition.DoRenderWaterReflectionObjects(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Water: TXWaterManager;
+  Sector: TXSpaceSector;
+  Shader: TXCustomShader;
+  SavedSort: TOSWObjectsSorting;
+  SavedCulling: TOSWVisibilityCulling;
+  ShaderSuspended, TextureDisabled: Boolean;
+  ShaderID: Integer;
+  ShaderType: TXShaderType;
+  Target: TXShaderTarget;
+begin
+  Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  if (RCI.States.DrawState <> 1) or RCI.IgnoreMaterials or (Water = nil) or
+    (Water.Quality < wrmHigh) or (RCI.DrawState = dsPrinting) or
+    not Water.Shader.GetGLSLEnable or not Water.Shader.GetGLFBOSupport then Exit;
+  SavedCulling := RCI.VisibilityCulling;
+  RCI.VisibilityCulling := vcObjectBased;
+  SavedSort := RCI.ObjectsSorting;
+  RCI.ObjectsSorting := osNone;
+  FRenderStamp := FRenderStamp + 1;
+  for I := FRenderChildren.Count - 1 downto 0 do
+  begin
+    Sector := TXSpaceSector(FRenderChildren.List^[I]);
+    if (Sector.Count > 1) and (Sector.FRenderStamp <> FRenderStamp) then
+    begin
+      Sector.FRenderStamp := FRenderStamp;
+      Sector.RenderChildrenLowLOD(RCI);
+    end;
+  end;
+  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7) else Shader := nil;
+  TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+  if Water.Quality = wrmUltra then
+  begin
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+    RenderShaderLODPoolCollection(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+    if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    RenderMeshPoolCollection(RCI);
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+    RenderShaderLODPoolChildren(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+    if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    FExtraPools.ClearObjects;
+    RenderImpPoolCollection(RCI);
+  end
+  else
+  begin
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+    RenderShaderLODPoolCollection(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+    FNearPools.ClearObjects;
+    RenderShaderLODPoolChildren(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+    if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    FExtraPools.ClearObjects;
+    RenderImpPoolCollection(RCI);
+  end;
+  if FDeferredShaderPool <> nil then FDeferredShaderPool.Objects.Count := 0;
+  if FReflectionPool <> nil then FReflectionPool.Objects.Count := 0;
+  TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+  DoRenderSortObjList(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+  RCI.ObjectsSorting := SavedSort;
+  RCI.VisibilityCulling := SavedCulling;
+end;
+{ @end $826770 }
+
+{ @routine $826AD8 TXSpacePartition_DoRenderWaterMirrorTexture }
+procedure TXSpacePartition.DoRenderWaterMirrorTexture(var RCI: TRenderContextInfo);
+var
+  Water: TXWaterManager;
+begin
+  Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  if Water.Shader.GetGLSLEnable and Water.Shader.GetGLFBOSupport then
+  begin
+    if TOSWSceneBuffer(RCI.Buffer).FFrameCount <> Water.LastFrame then
+    begin
+      Water.LastFrame := TOSWSceneBuffer(RCI.Buffer).FFrameCount;
+      Water.Shader.DoRenderMirrorTexture(RCI);
+    end
+    else Water.Shader.ReflectionActive := False;
+  end;
+end;
+{ @end $826AD8 }
+
+{ @routine $826B30 TXSpacePartition_DoRenderWaterPool }
+procedure TXSpacePartition.DoRenderWaterPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  Water: TXWaterManager;
+  Child: TXSpaceChild;
+  I, Y, X, J: Integer;
+  Sector: TXSpaceSector;
+begin
+  Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  if not RCI.IgnoreMaterials and (Water <> nil) and (FVisible or (Water.Quality = wrmLow)) then
+  begin
+    glMatrixMode($1700);
+    glPushMatrix;
+    glLoadMatrixf(@TOSWScene(RCI.Scene).CurrentBuffer.ModelViewMatrix);
+    Water.DoWaterShaderApply(Self, RCI);
+    if not Water.Shader.GetGLSLEnable or not Water.Shader.GetGLFBOSupport then glColor4f(1, 1, 1, 1);
+    glBegin(4);
+    if (Water.Quality > wrmMedium) and (RCI.DrawState <> dsPrinting) and Water.Shader.GetGLSLEnable and
+       Water.Shader.GetGLFBOSupport then
+    begin
+      FRenderChildren.Count := 0;
+      FRenderStamp := FRenderStamp + 1;
+      for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+      begin
+        Child := TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]);
+        if Child.FSectors.Count > 0 then
+        begin
+          if Child.FSectors.Count < (FMaxColumn - FMinColumn) * (FMaxRow - FMinRow) then
+          begin
+            for J := 0 to Child.FSectors.Count - 1 do
+            begin
+              Sector := TXSpaceSector(Child.FSectors.List^[J]);
+              if (Sector.Count > 1) and (Sector.FRenderStamp <> FRenderStamp) then
+              begin
+                FRenderChildren.Add(Sector);
+                Sector.FRenderStamp := FRenderStamp;
+              end;
+            end;
+          end
+          else
+            for Y := FMinRow to FMaxRow do
+              for X := FMinColumn to FMaxColumn do
+              begin
+                Sector := FSectors[X, Y];
+                if (Sector.Count > 0) and (Sector.FRenderStamp <> FRenderStamp) then
+                begin
+                  FRenderChildren.Add(Sector);
+                  Sector.FRenderStamp := FRenderStamp;
+                end;
+              end;
+        end;
+        Child.FSceneObject.DoRender(RCI, True, True);
+      end;
+    end
+    else
+      for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+        TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject.DoRender(RCI, True, True);
+    glEnd;
+    Water.DoWaterShaderUnApply(Self, RCI);
+    glMatrixMode($1700);
+    glPopMatrix;
+  end;
+end;
+{ @end $826B30 }
+
+{ @routine $826DF0 TXSpacePartition_DoRenderDecalPool }
+procedure TXSpacePartition.DoRenderDecalPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+  SavedDepthWrite: Boolean;
+begin
+  SavedDepthWrite := RCI.States.DepthWriteMask;
+  RCI.States.SetDepthWriteMask(False);
+  with TXRenderPoolItem(Pool) do
+  begin
+    TOSWLibMaterial(Material).Apply(RCI);
+    if stagMultiTextured in RCI.States.ShaderOptions then TOSWLibMaterial(Material).FShaderTextures.Apply(RCI);
+    glTexParameterf($0DE1, $2802, $2900);
+    glTexParameterf($0DE1, $2803, $2900);
+  end;
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+    TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject.Render(RCI);
+  if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.UnApply(RCI);
+  TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  RCI.States.SetDepthWriteMask(SavedDepthWrite);
+end;
+{ @end $826DF0 }
+
+{ @routine $826EB8 TXSpacePartition_DoRenderMeshPool }
+procedure TXSpacePartition.DoRenderMeshPool(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+  Planes: TFrustum;
+begin
+  TXRenderPoolItem(Pool).Material.Apply(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.ClearEffects;
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).BeginPoolRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
+  Planes := RCI.Frustum.Planes;
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+    with TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]) do
+      if TXSpaceSector(FSectors.List^[0]).FInsideFrustum or
+         (IsPointClipped(FSceneObject.AbsolutePositionAsAddress^, Planes) = True) then
+        TXGameObject(FSceneObject).DoRenderMeshPool(RCI, FViewDistance);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoApplyEffects(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).EndPoolRenderDrawArrays(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoUnApplyEffects(RCI);
+  TXRenderPoolItem(Pool).Material.UnApply(RCI);
+end;
+{ @end $826EB8 }
+
+{ @routine $826F88 TXSpacePartition_RenderMeshPool }
+procedure TXSpacePartition.RenderMeshPool(var RCI: TRenderContextInfo; Pool: TXRenderPoolItem);
+begin
+  Pool.RenderCallback(RCI, Pool);
+  Pool.Objects.Count := 0;
+end;
+{ @end $826F88 }
+
+{ @routine $826FA0 TXSpacePartition_RenderMeshPoolCollection }
+procedure TXSpacePartition.RenderMeshPoolCollection(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Pool: TXRenderPoolItem;
+  SavedShader, Shader: TXCustomShader;
+  SavedTarget: TXShaderTarget;
+  SavedID: Integer;
+begin
+  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
+    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  else Shader := nil;
+  if Shader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  FVisibleIndices.SetCount(0);
+  FVisibleChildren.Count := 0;
+  if FNearPools.Items.Count > FVisibleIndices.FGrowthDelta then
+  begin
+    FVisibleIndices.FGrowthDelta := FNearPools.Items.Count;
+    FVisibleChildren.GrowthDelta := FVisibleIndices.FGrowthDelta;
+  end;
+  vMeshPoolTotalCount := FNearPools.Items.Count;
+  for I := FNearPools.Items.Count - 1 downto 0 do
+    if TXRenderPoolItem(FNearPools.Items.List^[I]).Objects.Count > 0 then
+    begin
+      vMeshPoolCount := vMeshPoolCount + 1;
+      Pool := TXRenderPoolItem(FNearPools.Items.List^[I]);
+      if Pool.RenderData = 0 then
+      begin
+        Pool.RenderCallback(RCI, Pool);
+        Pool.Objects.Count := 0;
+      end
+      else
+      begin
+        FVisibleChildren.Add(Pool);
+        FVisibleIndices.Add(Pool.RenderData);
+      end;
+    end;
+  if FVisibleIndices.Count > 0 then
+  begin
+    if FVisibleIndices.Count > 1 then
+      FastQuickSortLists(0, FVisibleIndices.Count - 1, FVisibleIndices, FVisibleChildren);
+    for I := FVisibleChildren.Count - 1 downto 0 do
+    begin
+      Pool := TXRenderPoolItem(FVisibleChildren.List^[I]);
+      if Pool.RenderData < 100 then
+      begin
+        Pool.RenderCallback(RCI, Pool);
+        Pool.Objects.Count := 0;
+      end
+      else if Pool.RenderData = 100 then FOverlayPool := Pool
+      else if Pool.RenderData = 200 then FReflectionPool := Pool;
+    end;
+  end;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+end;
+{ @end $826FA0 }
+
+{ @routine $82720C TXSpacePartition_DoRenderMatPoolChild }
+procedure TXSpacePartition.DoRenderMatPoolChild(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+  MaterialApplied: Boolean;
+begin
+  RCI.CurrentLibMaterial := TXRenderPoolItem(Pool).Material;
+  if not RCI.IgnoreMaterials then
+  begin
+    MaterialApplied := True;
+    TXRenderPoolItem(Pool).Material.Apply(RCI);
+    if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.Apply(RCI);
+  end
+  else if (TXRenderPoolItem(Pool).Material.Material.BlendingMode = bmAlphaTest50) or (TXRenderPoolItem(Pool).Material.Material.BlendingMode = bmAlphaTest100) then
+  begin
+    MaterialApplied := True;
+    TXRenderPoolItem(Pool).Material.Apply(RCI);
+  end
+  else
+  begin
+    MaterialApplied := False;
+    RCI.States.UnSetGLState(stAlphaTest);
+  end;
+  vMatPoolRenderCount := vMatPoolRenderCount + TXRenderPoolItem(Pool).Objects.Count;
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+    TXGameObject(TXRenderPoolItem(Pool).Objects.List^[I]).DoRenderMatPool(RCI);
+  if MaterialApplied then
+  begin
+    if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.UnApply(RCI);
+    TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  end;
+  RCI.CurrentLibMaterial := nil;
+end;
+{ @end $82720C }
+
+{ @routine $8272E0 TXSpacePartition_RenderShaderLODPoolChildren }
+procedure TXSpacePartition.RenderShaderLODPoolChildren(var RCI: TRenderContextInfo; Mode: Boolean);
+var
+  I, J: Integer;
+  Pool: TXRenderPoolItem;
+  Group: TXShaderPoolCollection;
+  Item: TXShaderPoolItem;
+  Pools: TXRenderPoolCollection;
+  Started: Boolean;
+  ItemShader: TXCustomShader;
+  SavedShader, Shader: TXCustomShader;
+  SavedID: Integer;
+  SavedTarget: TXShaderTarget;
+begin
+  if RCI.IgnoreMaterials then Group := FExtraShaderPools.IMPools else Group := FExtraShaderPools.NormalPools;
+  if Mode then
+  begin
+    SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+    SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+    SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+    if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    if RCI.IgnoreMaterials then
+      Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+    else Shader := nil;
+    if Shader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+  end
+  else
+  begin
+    SavedShader := nil;
+    Shader := nil;
+  end;
+  for J := 0 to Group.Items.Count - 1 do
+  begin
+    Item := TXShaderPoolItem(Group.Items.List^[J]);
+    Started := False;
+    ItemShader := nil;
+    Pools := Item.Pools;
+    vMatPoolTotalCount := vMatPoolTotalCount + Pools.Items.Count;
+    for I := Pools.Items.Count - 1 downto 0 do
+      if TXRenderPoolItem(Pools.Items.List^[I]).Objects.Count > 0 then
+      begin
+        if not Started then
+        begin
+          ItemShader := nil;
+          Started := True;
+          if Mode = True then
+          begin
+            ItemShader := TXShadowMap(FParent).LightShader.GetShaderByID(Item.ShaderID);
+            if ItemShader <> nil then
+            begin
+              TXShadowMap(FParent).LightShader.PrepareShaderByID(Item.ShaderID);
+              RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+            end;
+          end;
+        end;
+        vMatPoolCount := vMatPoolCount + 1;
+        Pool := TXRenderPoolItem(Pools.Items.List^[I]);
+        if Pool.RenderData = 0 then
+        begin
+          Pool.RenderCallback(RCI, Pool);
+          Pool.Objects.Count := 0;
+        end
+        else
+        begin
+          FVisibleChildren.Add(Pool);
+          FVisibleIndices.Add(Pool.RenderData);
+        end;
+      end;
+    if ItemShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  end;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+end;
+{ @end $8272E0 }
+
+{ @routine $8275DC TXSpacePartition_DoRenderMeshPoolChild }
+procedure TXSpacePartition.DoRenderMeshPoolChild(var RCI: TRenderContextInfo; const Pool: TObject);
+var
+  I: Integer;
+  Obj: TXGameObject;
+begin
+  TXRenderPoolItem(Pool).Material.Apply(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.ClearEffects;
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).BeginPoolRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+  begin
+    Obj := TXGameObject(TXRenderPoolItem(Pool).Objects.List^[I]);
+    Obj.DoRenderMeshPool(RCI, VectorDistance2(RCI.CameraPosition, Obj.AbsolutePositionAsAddress^));
+  end;
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoApplyEffects(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).EndPoolRenderDrawArrays(RCI);
+  TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoUnApplyEffects(RCI);
+  TXRenderPoolItem(Pool).Material.UnApply(RCI);
+end;
+{ @end $8275DC }
+
+{ @routine $827688 TXSpacePartition_RenderMeshPoolChildren }
+procedure TXSpacePartition.RenderMeshPoolChildren(var RCI: TRenderContextInfo);
+var
+  I: Integer;
+  Pool: TXRenderPoolItem;
+  SavedShader, Shader: TXCustomShader;
+  SavedTarget: TXShaderTarget;
+  SavedID: Integer;
+begin
+  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
+    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  else Shader := nil;
+  if Shader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+  vMeshPoolTotalCount := vMeshPoolTotalCount + FExtraPools.Items.Count;
+  for I := FExtraPools.Items.Count - 1 downto 0 do
+    if TXRenderPoolItem(FExtraPools.Items.List^[I]).Objects.Count > 0 then
+    begin
+      vMeshPoolCount := vMeshPoolCount + 1;
+      Pool := TXRenderPoolItem(FExtraPools.Items.List^[I]);
+      Pool.RenderCallback(RCI, Pool);
+      Pool.Objects.Count := 0;
+    end;
+  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if SavedShader <> nil then
+  begin
+    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+  end;
+end;
+{ @end $827688 }
+
+procedure TXSpacePartition.AddToSortObjList(Obj: TOSWBaseSceneObject; Distance: Single);
+begin
+  if FSortedChildren.IndexOf(Obj) = -1 then
+  begin
+    FSortedChildren.Add(Obj);
+    FSortDistances.Add(Distance);
+  end;
+end;
+
+{ @routine $827814 TXSpacePartition_DoRenderSortObjList }
+procedure TXSpacePartition.DoRenderSortObjList(var RCI: TRenderContextInfo; SuspendShader: Boolean);
+var
+  I: Integer;
+  SavedShader: TXCustomShader;
+  SavedID: Integer;
+  SavedTarget: TXShaderTarget;
+begin
+  if FSortDistances.Count > 0 then
+  begin
+    if SuspendShader then
+    begin
+      SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
+      SavedID := TXShadowMap(FParent).LightShader.ShaderID;
+      SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
+      if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    end
+    else SavedShader := nil;
+    RCI.RenderingDeferredObjects := True;
+    if FSortDistances.Count > 1 then
+      FastQuickSortLists(0, FSortDistances.Count - 1, FSortDistances, FSortedChildren);
+    for I := FSortedChildren.Count - 1 downto 0 do
+      TOSWBaseSceneObject(FSortedChildren.List^[I]).RenderDeferred(RCI);
+    RCI.RenderingDeferredObjects := False;
+    if SavedShader <> nil then
+    begin
+      TXShadowMap(FParent).LightShader.ShaderID := SavedID;
+      TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
+      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    end;
+  end;
+end;
+{ @end $827814 }
+
+{ @routine $827908 TXSpacePartition_DoRender }
+procedure TXSpacePartition.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
+var
+  FullyInside: Boolean;
+  Column, Row, SavedRenderStamp: Integer;
+  ObjectsSorting: TOSWObjectsSorting;
+  VisibilityCulling: TOSWVisibilityCulling;
+  Minimum, Maximum: TAffineVector;
+  Bounds: TXFloatRect;
+  ShaderSuspended, TextureDisabled: Boolean;
+  ShaderID: Integer;
+  ShaderType: TXShaderType;
+  Target: TXShaderTarget;
+  Cell: TXSpaceSector;
+begin
+  if FSectors <> nil then
+    if (RCI.States.DrawState = 1) and (not FSorting) then
+      DoRenderWaterReflectionObjects(RCI)
+    else if not FSorting then
+    begin
+      Scene.CurrentBuffer.FDeferredObjects := FSortedChildren;
+      Scene.CurrentBuffer.FDeferredDistances := FSortDistances;
+      FOverlayPool := nil;
+      FDeferredShaderPool := nil;
+      FDeferredShader := nil;
+      FReflectionPool := nil;
+      if not RCI.IgnoreMaterials then
+      begin
+        GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
+        FMinColumn := PositionXToIndexSectorArray(Minimum[FAxisX]);
+        FMinRow := PositionYToIndexSectorArray(Minimum[FAxisY]);
+        FMaxColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
+        FMaxRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
+      end;
+      VisibilityCulling := RCI.VisibilityCulling;
+      if FVisibilityCulling = sprmNoVisibilityCulling then RCI.VisibilityCulling := vcNone
+      else RCI.VisibilityCulling := vcObjectBased;
+      ObjectsSorting := RCI.ObjectsSorting;
+      RCI.ObjectsSorting := osNone;
+      FRenderStamp := FRenderStamp + 1;
+      if not FVisible then
+      begin
+        for Row := FMinRow to FMaxRow do
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            Cell := FSectors[Column][Row];
+            if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+            begin
+              Cell.FRenderStamp := FRenderStamp;
+              if FVisibilityCulling = sprmVisibilityCulling then
+              begin
+                Bounds := Cell.GetRectExtents;
+                if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FullyInside;
+                  Cell.RenderWCDHighLOD(RCI);
+                end
+                else
+                  Cell.FProgressEnabled := False;
+              end
+              else
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                Cell.RenderWCDHighLOD(RCI);
+              end;
+            end;
+          end;
+      end
+      else if RCI.DrawState = dsPrinting then
+      begin
+        for Row := FMinRow to FMaxRow do
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            Cell := FSectors[Column][Row];
+            if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+            begin
+              Cell.FRenderStamp := FRenderStamp;
+              if FVisibilityCulling = sprmVisibilityCulling then
+              begin
+                Bounds := Cell.GetRectExtents;
+                if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FullyInside;
+                  Cell.RenderChildrenHighLOD(RCI);
+                end
+                else
+                  Cell.FProgressEnabled := False;
+              end
+              else
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                Cell.RenderChildrenHighLOD(RCI);
+              end;
+            end;
+          end;
+        RenderDirectChildrenHighLOD(RCI);
+      end
+      else if RCI.IgnoreMaterials then
+      begin
+        for Row := FMinRow to FMaxRow do
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            Cell := FSectors[Column][Row];
+            if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+            begin
+              Cell.FRenderStamp := FRenderStamp;
+              if FVisibilityCulling = sprmVisibilityCulling then
+              begin
+                Bounds := Cell.GetRectExtents;
+                if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FullyInside;
+                  Cell.RenderChildrenIM(RCI);
+                end
+                else
+                  Cell.FProgressEnabled := False;
+              end
+              else
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                Cell.RenderChildrenIM(RCI);
+              end;
+            end;
+          end;
+        RenderDirectChildrenIM(RCI);
+      end
+      else
+      begin
+        for Row := FMinRow to FMaxRow do
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            Cell := FSectors[Column][Row];
+            if (Cell.Count > 0) and (Cell.FRenderStamp <> FRenderStamp) then
+            begin
+              Cell.FRenderStamp := FRenderStamp;
+              if FVisibilityCulling = sprmVisibilityCulling then
+              begin
+                Bounds := Cell.GetRectExtents;
+                if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FullyInside;
+                  Cell.RenderChildren(RCI);
+                end
+                else
+                  Cell.FProgressEnabled := False;
+              end
+              else
+              begin
+                Cell.FProgressEnabled := True;
+                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                Cell.RenderChildren(RCI);
+              end;
+            end;
+          end;
+        RenderDirectChildren(RCI);
+      end;
+
+      if not RCI.IgnoreMaterials then
+      begin
+        RenderShaderLODPoolCollection(RCI, TXShadowMap(FParent).LightShader.Enabled and
+          TXShadowMap(FParent).LightShader.GetGLSLSupport);
+        TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        RenderMeshPoolCollection(RCI);
+        TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        RenderShaderLODPoolChildren(RCI, TXShadowMap(FParent).LightShader.Enabled and
+          TXShadowMap(FParent).LightShader.GetGLSLSupport);
+        TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        RenderMeshPoolChildren(RCI);
+        RenderImpPoolCollection(RCI);
+        if FOverlayPool <> nil then
+        begin
+          SavedRenderStamp := FRenderStamp;
+          FOverlayPool.RenderCallback(RCI, FOverlayPool);
+          FOverlayPool.Objects.SetCount(0);
+        end;
+        if FDeferredShaderPool <> nil then
+        begin
+          TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+          RenderShaderLODPool(RCI, FDeferredShader, FDeferredShaderPool,
+            TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+          TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        end;
+        if FReflectionPool <> nil then RenderMeshPool(RCI, FReflectionPool);
+        if vWaterQuadsRenderCount > 0 then DoRenderWaterMirrorTexture(RCI);
+        if FOverlayPool <> nil then FRenderStamp := SavedRenderStamp;
+        TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+      end
+      else
+      begin
+        TXShadowMap(FParent).UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        RenderShaderLODPoolCollection(RCI, TXShadowMap(FParent).LightShader.Enabled and
+          TXShadowMap(FParent).LightShader.GetGLSLSupport);
+        RenderMeshPoolCollection(RCI);
+        RenderShaderLODPoolChildren(RCI, TXShadowMap(FParent).LightShader.Enabled and
+          TXShadowMap(FParent).LightShader.GetGLSLSupport);
+        RenderMeshPoolChildren(RCI);
+        FFarPools.ClearObjects;
+        if FOverlayPool <> nil then FOverlayPool.Objects.SetCount(0);
+        if FDeferredShaderPool <> nil then FDeferredShaderPool.Objects.SetCount(0);
+        if FReflectionPool <> nil then FReflectionPool.Objects.SetCount(0);
+        TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+      end;
+      DoRenderSortObjList(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+      FSortedChildren.SetCount(0);
+      FSortDistances.SetCount(0);
+      Scene.CurrentBuffer.FDeferredObjects := nil;
+      Scene.CurrentBuffer.FDeferredDistances := nil;
+      if Assigned(FRenderEvent) then FRenderEvent(Self, RCI);
+      RCI.ObjectsSorting := ObjectsSorting;
+      RCI.VisibilityCulling := VisibilityCulling;
+    end;
+end;
+{ @end $827908 }
+
+{ @routine $82817C TXSpacePartition_CalcMaxSpaceChildHeight }
+procedure TXSpacePartition.CalcMaxSpaceChildHeight;
+var
+  I: Integer;
+  Dimensions: TVector;
+  MinX, MinY, MaxX, MaxY: Single;
+begin
+  FVisibilityHeightMargin := 0;
+  GetMinMaxPosition(MinX, MinY, MaxX, MaxY);
+  for I := GetCount - 1 downto 0 do
+    if (Get(I).FPosition.FCoords[0] >= MinX) and
+       (Get(I).FPosition.FCoords[0] <= MaxX) and
+       (Get(I).FPosition.FCoords[2] >= MinY) and
+       (Get(I).FPosition.FCoords[2] <= MaxY) then
+    begin
+      Dimensions := Get(I).AxisAlignedDimensions;
+      if Dimensions[1] > FVisibilityHeightMargin then FVisibilityHeightMargin := Dimensions[1];
+    end;
+end;
+{ @end $82817C }
+
+{ @routine $828254 TXSpacePartition_PrepareSpaceChildren }
+procedure TXSpacePartition.PrepareSpaceChildren;
+begin
+  CalcMaxSpaceChildHeight;
+end;
+{ @end $828254 }
+
+procedure TXSpacePartition.LogSpaceChildren(const FileName: AnsiString);
+var
+  Line: AnsiString;
+  Lines: TStringList;
+  X, Y, I: Integer;
+begin
+  Lines := TStringList.Create;
+  for Y := 0 to FRows - 1 do
+    for X := 0 to FColumns - 1 do
+      for I := FSectors[X][Y].Count - 1 downto 0 do
+        if TXSpaceChild(FSectors[X][Y][I]).FSceneObject is TXGameObject then
+          if TXGameObject(TXSpaceChild(FSectors[X][Y][I]).FSceneObject).GetLibMaterial <> nil then
+          begin
+            Line := Format('[%d,%d]=%s', [Y, X,
+              TXGameObject(TXSpaceChild(FSectors[X][Y][I]).FSceneObject).GetLibMaterial.Name]);
+            Lines.Add(Line);
+          end;
+  Lines.SaveToFile(FileName);
+  Lines.Destroy;
+end;
+
+{ @routine $82825C TXSpacePartition_RenderChildren }
+procedure TXSpacePartition.RenderChildren(FirstChild, LastChild: Integer; var RCI: TRenderContextInfo);
+begin
+end;
+{ @end $82825C }
+
+{ @routine $828264 TXSpacePartition_DoProgress }
+procedure TXSpacePartition.DoProgress(const Times: TProgressTimes);
+var
+  X, Y: Integer;
+  Sector: TXSpaceSector;
+begin
+  if FSectors <> nil then
+  begin
+    FSorting := True;
+    if (FProgressMode = sppmFullList) or (FVisibilityCulling <> sprmVisibilityCulling) then
+    begin
+      FUpdateStamp := FUpdateStamp + 1;
+      inherited DoProgress(Times);
+    end
+    else if (FProgressMode = sppmVisibledList) and (FSectors <> nil) then
+    begin
+      FUpdateStamp := FUpdateStamp + 1;
+      for Y := FMinRow to FMaxRow do
+        for X := FMinColumn to FMaxColumn do
+        begin
+          Sector := FSectors[X, Y];
+          if Sector.FProgressEnabled and (Sector.Count > 0) then Sector.DoProgress(Times);
+        end;
+      for X := FPending.Count - 1 downto 0 do TXSpaceChild(FPending.List^[X]).Progress(Times);
+      if Behaviours <> nil then Behaviours.DoProgress(Times);
+      if Assigned(FOnProgress) then FOnProgress(Self, Times.DeltaTime, Times.NewTime);
+    end;
+    FDestructionQueue.Clean;
+    FSorting := False;
+  end;
+end;
+{ @end $828264 }
+
+{ @routine $82839C TXSpacePartition_BuildList }
+procedure TXSpacePartition.BuildList(var RCI: TRenderContextInfo);
+begin
+  if FShowGrid then BuildListVisibleDebug(RCI);
+end;
+{ @end $82839C }
+
+{ @routine $8283AC TXSpacePartition_Blended }
+function TXSpacePartition.Blended: Boolean;
+begin
+  Result := True;
+end;
+{ @end $8283AC }
+
+{ @routine $8283B0 TXSpacePartition_AddNewChild }
+function TXSpacePartition.AddNewChild(ChildClass: TOSWSceneObjectClass): TOSWBaseSceneObject;
+begin
+  Result := inherited AddNewChild(ChildClass);
+end;
+{ @end $8283B0 }
+
+{ @routine $8283B8 TXSpacePartition_AddNewChildFirst }
+function TXSpacePartition.AddNewChildFirst(ChildClass: TOSWSceneObjectClass): TOSWBaseSceneObject;
+begin
+  Result := inherited AddNewChildFirst(ChildClass);
+end;
+{ @end $8283B8 }
+
+{ @routine $8283C0 TXSpacePartition_AddChild }
+procedure TXSpacePartition.AddChild(Child: TOSWBaseSceneObject);
+begin
+  inherited AddChild(Child);
+  Inc(FUniqIdCounter);
+  AddSpaceChild(Child);
+  if GetCount > FUniqIdCounter then FUniqIdCounter := GetCount;
+end;
+{ @end $8283C0 }
+
+{ @routine $828400 TXSpacePartition_DeleteChildren }
+procedure TXSpacePartition.DeleteChildren;
+var
+  Child: TOSWBaseSceneObject;
+begin
+  ClearUniqList;
+  ResetUniqCounter;
+  while GetCount > 0 do
+  begin
+    Child := Get(GetCount - 1);
+    Remove(Child, False);
+    Child.Destroy;
+  end;
+end;
+{ @end $828400 }
+
+{ @routine $828450 TXSpacePartition_ResetUniqCounter }
+procedure TXSpacePartition.ResetUniqCounter;
+begin
+  FUniqIdCounter := 0;
+  FUniqNullIndex := 0;
+end;
+{ @end $828450 }
+
+procedure TXSpacePartition.DeletePlayerChildren;
+var
+  I: Integer;
+  Child: TOSWBaseSceneObject;
+begin
+  ClearUniqList;
+  ResetUniqCounter;
+  for I := GetCount - 1 downto 0 do
+  begin
+    Child := Get(I);
+    if (Child is TXGameObject) and Assigned(TXGameObject(Child).FOwnerPlayer) then
+    begin
+      Remove(Child, False);
+      Child.Destroy;
+    end;
+  end;
+end;
+
+{ @routine $828464 TXSpacePartition_Insert }
+procedure TXSpacePartition.Insert(Index: Integer; Child: TOSWBaseSceneObject);
+begin
+  inherited Insert(Index, Child);
+  InsertSpaceChild(Index, Child);
+end;
+{ @end $828464 }
+
+{ @routine $828488 TXSpacePartition_Remove }
+procedure TXSpacePartition.Remove(Child: TOSWBaseSceneObject; KeepChildren: Boolean);
+begin
+  if (Child is TXGameObject) and (TXGameObject(Child).FUniqueID > 0) then
+  begin
+    FUniqueObjects.Put(TXGameObject(Child).FUniqueID, nil);
+    TXGameObject(Child).FUniqueID := 0;
+  end;
+  RemoveSpaceChild(Child, KeepChildren);
+  inherited Remove(Child, KeepChildren);
+end;
+{ @end $828488 }
+
+{ @routine $8284E4 TXSpacePartition_DoCollided }
+procedure TXSpacePartition.DoCollided(First, Second: TOSWBaseSceneObject);
+begin
+  TXGameObject(First).DoCollidedMesh(First, Second);
+end;
+{ @end $8284E4 }
+
+{ @routine $8284EC TXSpacePartition_DoUnCollided }
+procedure TXSpacePartition.DoUnCollided(First, Second: TOSWBaseSceneObject);
+begin
+  TXGameObject(First).DoUncollidedMesh(First, Second);
+end;
+{ @end $8284EC }
+
+{ @routine $8284F4 TXSpacePartition_FindUniqueIDByGameObject }
+function TXSpacePartition.FindUniqueIDByGameObject(Obj: TOSWBaseSceneObject): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := FUniqueObjects.Count - 1 downto 0 do
+    if FUniqueObjects.List^[I] = Obj then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+{ @end $8284F4 }
+
+{ @routine $828528 TXSpacePartition_GetGameObjectByUniqueID }
+function TXSpacePartition.GetGameObjectByUniqueID(ID: Integer): TOSWBaseSceneObject;
+begin
+  if (ID > 0) and (ID < FUniqueObjects.Count) then
+    Result := TOSWBaseSceneObject(FUniqueObjects.Get(ID))
+  else
+    Result := nil;
+end;
+{ @end $828528 }
+
+{ @routine $828554 TXSpacePartition_AddGameObjectToUniqList }
+function TXSpacePartition.AddGameObjectToUniqList(Obj: TOSWBaseSceneObject): Integer;
+begin
+  if (Obj is TXGameObject) and TXGameObject(Obj).FActive then
+  begin
+    if (TXGameObject(Obj).FUniqueID > 0) and
+       ((TXGameObject(Obj).FUniqueID >= FUniqueObjects.Count) or
+        (Obj <> FUniqueObjects.Get(TXGameObject(Obj).FUniqueID))) then TXGameObject(Obj).FUniqueID := 0;
+    if TXGameObject(Obj).FUniqueID <= 0 then
+    begin
+      if (FUniqNullIndex > 0) and (FUniqNullIndex < FUniqueObjects.Count) and
+         (FUniqueObjects.Get(FUniqNullIndex) = nil) then
+      begin
+        TXGameObject(Obj).FUniqueID := FUniqNullIndex;
+        FUniqueObjects.Put(FUniqNullIndex, Obj);
+        FUniqNullIndex := 0;
+      end
+      else
+      begin
+        TXGameObject(Obj).FUniqueID := FUniqueObjects.Count;
+        FUniqueObjects.Add(Obj);
+      end;
+    end;
+    Result := TXGameObject(Obj).FUniqueID;
+  end
+  else Result := 0;
+end;
+{ @end $828554 }
+
+{ @routine $828630 TXSpacePartition_ClearUniqList }
+procedure TXSpacePartition.ClearUniqList;
+var
+  I: Integer;
+begin
+  for I := GetCount - 1 downto 0 do
+    if Get(I) is TXGameObject then TXGameObject(Get(I)).FUniqueID := 0;
+  if FUniqueObjects <> nil then
+  begin
+    FUniqueObjects.Clear;
+    FUniqueObjects.Push(nil);
+  end;
+end;
+{ @end $828630 }
+
+{ @routine $828694 TXSpacePartition_ChangeUniqIDIndex }
+procedure TXSpacePartition.ChangeUniqIDIndex(Obj: TOSWBaseSceneObject; ID: Integer);
+begin
+  if (TXGameObject(Obj).FUniqueID > 0) and (TXGameObject(Obj).FUniqueID < FUniqueObjects.Count) and
+     (Obj = FUniqueObjects.Get(TXGameObject(Obj).FUniqueID)) then
+    FUniqueObjects.Put(TXGameObject(Obj).FUniqueID, nil);
+  TXGameObject(Obj).FUniqueID := 0;
+  if ID > 0 then
+  begin
+    if ID >= FUniqueObjects.Count then
+    begin
+      if ID >= FUniqueObjects.Capacity then FUniqueObjects.Capacity := ID + 4096;
+      FUniqueObjects.Count := ID + 1;
+    end;
+    TXGameObject(Obj).FUniqueID := ID;
+    FUniqueObjects.Put(ID, Obj);
+  end;
+end;
+{ @end $828694 }
+
+{ @routine $828728 TXSpacePartition_AddToDestroyList }
+procedure TXSpacePartition.AddToDestroyList(Obj: TObject);
+begin
+  if FDestructionQueue.IndexOf(Obj) = -1 then FDestructionQueue.Add(Obj);
+end;
+{ @end $828728 }
+
+function TXSpacePartition.IndexDestroyList(Obj: TObject): Integer;
+begin
+  Result := FDestructionQueue.IndexOf(Obj);
+end;
+
+{ @routine $828750 TXSpacePartition_ClearDestroyList }
+procedure TXSpacePartition.ClearDestroyList;
+begin
+  FDestructionQueue.Clear;
+end;
+{ @end $828750 }
+
+// @unit-initialization $82878C
+// @unit-finalization $82875C
+initialization
+end.

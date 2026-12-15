@@ -1,0 +1,1557 @@
+object AIXEditor: TAIXEditor
+  Left = 200
+  Height = 665
+  Top = 130
+  Width = 903
+  Caption = 'AIX Editor'
+  ClientHeight = 646
+  ClientWidth = 903
+  Color = clBtnFace
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Menu = MainMenu
+  OnActivate = FormActivate
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDeactivate = FormDeactivate
+  LCLVersion = '1.6.4.0'
+  object LabelSpace: TLabel
+    Left = 0
+    Height = 3
+    Top = 30
+    Width = 903
+    Align = alTop
+    AutoSize = False
+    ParentColor = False
+  end
+  object Splitter: TSplitter
+    Left = 153
+    Height = 613
+    Top = 33
+    Width = 4
+  end
+  object ToolBar: TToolBar
+    Left = 0
+    Height = 30
+    Top = 0
+    Width = 903
+    BorderWidth = 1
+    Caption = 'ToolBar'
+    EdgeBorders = [ebLeft, ebTop, ebRight, ebBottom]
+    Images = ImageList
+    TabOrder = 0
+    object ToolButtonNew: TToolButton
+      Left = 3
+      Top = 2
+      Action = ACNew
+    end
+    object ToolButtonSplit1: TToolButton
+      Left = 26
+      Height = 22
+      Top = 2
+      Width = 8
+      Caption = 'ToolButtonSplit1'
+      ImageIndex = 2
+      Style = tbsSeparator
+    end
+    object ToolButtonOpen: TToolButton
+      Left = 34
+      Top = 2
+      Action = ACOpen
+    end
+    object ToolButtonSave: TToolButton
+      Left = 57
+      Top = 2
+      Action = ACSave
+    end
+    object ToolButtonSplit2: TToolButton
+      Left = 80
+      Height = 22
+      Top = 2
+      Width = 8
+      Caption = 'ToolButtonSplit2'
+      ImageIndex = 5
+      Style = tbsSeparator
+    end
+    object ToolButtonAddState: TToolButton
+      Left = 88
+      Top = 2
+      Action = ACAddState
+    end
+    object ToolButtonDelState: TToolButton
+      Left = 111
+      Top = 2
+      Action = ACDelState
+    end
+    object ToolButtonCompile: TToolButton
+      Left = 134
+      Top = 2
+      Action = ACCompileScript
+    end
+    object ToolButtonSplit3: TToolButton
+      Left = 157
+      Height = 22
+      Top = 2
+      Width = 8
+      Caption = 'ToolButtonSplit3'
+      ImageIndex = 8
+      Style = tbsSeparator
+    end
+    object ToolButtonUp: TToolButton
+      Left = 165
+      Top = 2
+      Action = ACUp
+    end
+    object ToolButtonDown: TToolButton
+      Left = 188
+      Top = 2
+      Action = ACDown
+    end
+    object ToolButtonSplit4: TToolButton
+      Left = 211
+      Height = 22
+      Top = 2
+      Width = 8
+      Caption = 'ToolButtonSplit4'
+      ImageIndex = 9
+      Style = tbsSeparator
+    end
+    object ToolButtonVariables: TToolButton
+      Left = 219
+      Hint = 'Variables'
+      Top = 2
+      Caption = 'ToolButtonVariables'
+      ImageIndex = 10
+      OnClick = ToolButtonVariablesClick
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object ToolButtonArguments: TToolButton
+      Left = 242
+      Hint = 'Arguments'
+      Top = 2
+      Caption = 'ToolButtonArguments'
+      ImageIndex = 2
+      OnClick = ToolButtonArgumentsClick
+      ParentShowHint = False
+      ShowHint = True
+    end
+    object ToolButtonSplit5: TToolButton
+      Left = 265
+      Height = 22
+      Top = 2
+      Width = 7
+      ImageIndex = 3
+      Style = tbsSeparator
+    end
+    object SpeedButtonRun: TSpeedButton
+      Left = 272
+      Height = 22
+      Hint = 'Run'
+      Top = 2
+      Width = 23
+      Caption = '>>'
+      OnClick = SpeedButtonRunClick
+      ShowHint = True
+      ParentShowHint = False
+    end
+    object ToolButtonSplit6: TToolButton
+      Left = 295
+      Height = 22
+      Top = 2
+      Width = 8
+      ImageIndex = 3
+      Style = tbsSeparator
+    end
+    object EditFindState: TEdit
+      Left = 303
+      Height = 21
+      Top = 2
+      Width = 121
+      OnChange = EditFindStateChange
+      OnKeyPress = EditFindStateKeyPress
+      TabOrder = 0
+    end
+    object ButtonFindNext: TButton
+      Left = 424
+      Height = 22
+      Top = 2
+      Width = 50
+      Caption = 'Find next'
+      OnClick = ButtonFindNextClick
+      TabOrder = 1
+    end
+    object ButtonFindPrev: TButton
+      Left = 474
+      Height = 22
+      Top = 2
+      Width = 50
+      Caption = 'Find prev'
+      OnClick = ButtonFindPrevClick
+      TabOrder = 2
+    end
+    object LabelChanged: TLabel
+      Left = 524
+      Height = 13
+      Top = 2
+      Width = 58
+      Caption = '   Modified   '
+      Font.Color = clGray
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Visible = False
+    end
+  end
+  object PARight: TPanel
+    Left = 157
+    Height = 613
+    Top = 33
+    Width = 746
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'Select a state to edit...'
+    ClientHeight = 613
+    ClientWidth = 746
+    Constraints.MinWidth = 300
+    TabOrder = 1
+    object PAState: TPanel
+      Left = 0
+      Height = 613
+      Top = 0
+      Width = 746
+      Align = alClient
+      BevelOuter = bvNone
+      ClientHeight = 613
+      ClientWidth = 746
+      TabOrder = 0
+      object Panel1: TPanel
+        Left = 0
+        Height = 613
+        Top = 0
+        Width = 746
+        Align = alClient
+        BevelOuter = bvNone
+        ClientHeight = 613
+        ClientWidth = 746
+        TabOrder = 0
+        object Panel2: TPanel
+          Left = 0
+          Height = 113
+          Top = 0
+          Width = 746
+          Align = alTop
+          BevelOuter = bvNone
+          ClientHeight = 113
+          ClientWidth = 746
+          TabOrder = 0
+          object LabelDescription: TLabel
+            Left = 8
+            Height = 13
+            Top = 25
+            Width = 53
+            Caption = 'Description'
+            ParentColor = False
+          end
+          object LabelCode: TLabel
+            Left = 8
+            Height = 13
+            Top = 99
+            Width = 25
+            Caption = 'Code'
+            ParentColor = False
+          end
+          object LabelHint: TLabel
+            Left = 39
+            Height = 13
+            Top = 99
+            Width = 698
+            Anchors = [akTop, akLeft, akRight]
+            AutoSize = False
+            Caption = 'hint message text'
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            ParentColor = False
+            ParentFont = False
+          end
+          object LabelName: TLabel
+            Left = 8
+            Height = 13
+            Top = 4
+            Width = 28
+            Caption = 'Name'
+            ParentColor = False
+          end
+          object SpeedButtonStayOnTop: TSpeedButton
+            Left = 725
+            Height = 17
+            Hint = 'Stay on top'
+            Top = 2
+            Width = 17
+            AllowAllUp = True
+            Anchors = [akTop, akRight]
+            Caption = '#'
+            GroupIndex = 1
+            OnClick = SpeedButtonStayOnTopClick
+            ShowHint = True
+            ParentShowHint = False
+          end
+          object LabelUsedFileName: TLabel
+            Left = 8
+            Height = 13
+            Top = 76
+            Width = 41
+            Caption = 'UsedFile'
+            ParentColor = False
+          end
+          object LabelCodeChanged: TLabel
+            Left = 624
+            Height = 13
+            Top = 92
+            Width = 41
+            Anchors = [akTop, akRight]
+            AutoSize = False
+            Caption = 'Modified'
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            ParentColor = False
+            ParentFont = False
+          end
+          object MEDescription: TMemo
+            Left = 64
+            Height = 50
+            Top = 24
+            Width = 534
+            Anchors = [akTop, akLeft, akRight]
+            Font.CharSet = RUSSIAN_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            OnChange = MEDescriptionChange
+            ParentFont = False
+            ScrollBars = ssBoth
+            TabOrder = 0
+          end
+          object EDName: TEdit
+            Left = 64
+            Height = 21
+            Top = 1
+            Width = 533
+            Anchors = [akTop, akLeft, akRight]
+            OnChange = EDNameChange
+            TabOrder = 1
+          end
+          object CheckBoxScenarioRecord: TCheckBox
+            Left = 613
+            Height = 17
+            Top = 3
+            Width = 100
+            Anchors = [akTop, akRight]
+            Caption = 'Scenario Record'
+            OnClick = CheckBoxScenarioRecordClick
+            TabOrder = 2
+          end
+          object CheckBoxDebugger: TCheckBox
+            Left = 640
+            Height = 17
+            Top = 77
+            Width = 101
+            Anchors = [akTop, akRight]
+            Caption = 'Enable debugger'
+            OnClick = CheckBoxDebuggerClick
+            TabOrder = 3
+          end
+          object CheckBoxLanServerRecord: TCheckBox
+            Left = 611
+            Height = 17
+            Top = 18
+            Width = 110
+            Anchors = [akTop, akRight]
+            Caption = 'Lan Server Record'
+            OnClick = CheckBoxLanServerRecordClick
+            TabOrder = 4
+          end
+          object CheckBoxLanClientRecord: TCheckBox
+            Left = 636
+            Height = 17
+            Top = 33
+            Width = 105
+            Anchors = [akTop, akRight]
+            Caption = 'Lan Client Record'
+            OnClick = CheckBoxLanClientRecordClick
+            TabOrder = 5
+          end
+          object CheckBoxLanClientExecute: TCheckBox
+            Left = 632
+            Height = 17
+            Top = 48
+            Width = 109
+            Anchors = [akTop, akRight]
+            Caption = 'Lan Client Execute'
+            OnClick = CheckBoxLanClientExecuteClick
+            TabOrder = 6
+          end
+          object EditUsedFileName: TEdit
+            Left = 64
+            Height = 21
+            Top = 76
+            Width = 473
+            Anchors = [akTop, akLeft, akRight]
+            OnChange = EditUsedFileNameChange
+            TabOrder = 7
+          end
+          object CheckBoxUsedFile: TCheckBox
+            Left = 540
+            Height = 17
+            Top = 75
+            Width = 61
+            Anchors = [akTop, akRight]
+            Caption = 'Used file'
+            OnClick = CheckBoxUsedFileClick
+            TabOrder = 8
+          end
+          object CheckBoxRangeChecking: TCheckBox
+            Left = 606
+            Height = 17
+            Top = 62
+            Width = 97
+            Anchors = [akTop, akRight]
+            Caption = 'RangeChecking'
+            OnClick = CheckBoxRangeCheckingClick
+            TabOrder = 9
+          end
+        end
+        object PanelEditor: TPanel
+          Left = 0
+          Height = 500
+          Top = 113
+          Width = 746
+          Align = alClient
+          BevelOuter = bvNone
+          BorderWidth = 7
+          ClientHeight = 500
+          ClientWidth = 746
+          TabOrder = 1
+          object Splitter1: TSplitter
+            Cursor = crVSplit
+            Left = 7
+            Height = 3
+            Top = 440
+            Width = 732
+            Align = alBottom
+            MinSize = 50
+            ResizeAnchor = akBottom
+          end
+          object lbErrors: TListBox
+            Left = 7
+            Height = 50
+            Top = 443
+            Width = 732
+            Align = alBottom
+            BorderStyle = bsNone
+            Constraints.MinHeight = 50
+            ItemHeight = 13
+            OnDblClick = lbErrorsDblClick
+            OnDrawItem = lbErrorsDrawItem
+            Style = lbOwnerDrawFixed
+            TabOrder = 0
+          end
+        end
+      end
+    end
+  end
+  object ListBoxStates: TListBox
+    Left = 0
+    Height = 613
+    Top = 33
+    Width = 153
+    Align = alLeft
+    Constraints.MinWidth = 50
+    ItemHeight = 0
+    MultiSelect = True
+    OnClick = ListBoxStatesClick
+    TabOrder = 2
+  end
+  object MainMenu: TMainMenu
+    Images = ImageList
+    left = 8
+    top = 72
+    object FileMenuItem: TMenuItem
+      Caption = 'File'
+      object NewMenuItem: TMenuItem
+        Action = ACNew
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFFFFFFFFFF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+          00FF000000FF000000FF000000FF000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+          00FFFFFFFFFF000000FF00000000000000000000000000000000000000000000
+          0000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+          00FF000000FF0000000000000000000000000000000000000000000000000000
+          0000000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object N1MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object OpenMenuItem: TMenuItem
+        Action = ACOpen
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF0000000000000000000000000000000000000000000000FF0000
+          00FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+          80FF008080FF000000FF00000000000000000000000000000000000000FF00FF
+          FFFF000000FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+          80FF008080FF008080FF000000FF000000000000000000000000000000FFFFFF
+          FFFF00FFFFFF000000FF008080FF008080FF008080FF008080FF008080FF0080
+          80FF008080FF008080FF008080FF000000FF0000000000000000000000FF00FF
+          FFFFFFFFFFFF00FFFFFF000000FF008080FF008080FF008080FF008080FF0080
+          80FF008080FF008080FF008080FF008080FF000000FF00000000000000FFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF00FF
+          FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFF000000FF0000000000000000000000000000000000000000000000FFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF000000FF0000000000000000000000000000000000000000000000FF00FF
+          FFFFFFFFFFFF00FFFFFF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF0000000000000000000000000000000000000000000000000000
+          00FF000000FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF000000FF000000FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000FF000000FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000FF0000
+          00000000000000000000000000FF00000000000000FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00FF000000FF000000FF00000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object SaveMenuItem: TMenuItem
+        Action = ACSave
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+          00FF008080FF008080FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF0000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF008080FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF0000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF008080FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF0000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF008080FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF008080FF000000FF00000000000000000000
+          00FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+          80FF008080FF008080FF008080FF008080FF000000FF00000000000000000000
+          00FF008080FF008080FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF008080FF008080FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF008080FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF000000FF000000FF00000000000000000000
+          00FF008080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000FF00000000000000FF00000000000000000000
+          00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object SaveAsMenuItem: TMenuItem
+        Action = ACSaveAs
+      end
+      object N4MenuIterm: TMenuItem
+        Caption = '-'
+      end
+      object LibMenuItem: TMenuItem
+        Caption = 'Library...'
+        OnClick = LibMenuItemClick
+      end
+      object N2MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object ExitMenuItem: TMenuItem
+        Action = ACExit
+      end
+    end
+    object EditMainMenuItem: TMenuItem
+      Caption = 'Edit'
+      OnClick = EditMainMenuItemClick
+      object SearchMenuItem: TMenuItem
+        Caption = 'Search'
+        ShortCut = 16454
+        OnClick = SearchMenuItemClick
+      end
+      object SearchAllStatesMenuItem: TMenuItem
+        Caption = 'Search In All States'
+        ShortCut = 24646
+        OnClick = SearchAllStatesMenuItemClick
+      end
+      object FindNextMenuItem: TMenuItem
+        Caption = 'Find Next'
+        ShortCut = 114
+        OnClick = FindNextMenuItemClick
+      end
+      object N8MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object UndoMenuItem: TMenuItem
+        Caption = 'Undo'
+        ShortCut = 16474
+        OnClick = UndoMenuItemClick
+      end
+      object RedoMenuItem: TMenuItem
+        Caption = 'Redo'
+        ShortCut = 24666
+        OnClick = RedoMenuItemClick
+      end
+      object N9MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object CutMenuItem: TMenuItem
+        Caption = 'Cut'
+        ShortCut = 16472
+        OnClick = CutMenuItemClick
+      end
+      object CopyMenuItem: TMenuItem
+        Caption = 'Copy'
+        ShortCut = 16451
+        OnClick = CopyMenuItemClick
+      end
+      object PasteMenuItem: TMenuItem
+        Caption = 'Paste'
+        ShortCut = 16470
+        OnClick = PasteMenuItemClick
+      end
+      object DeleteMenuItem: TMenuItem
+        Caption = 'Delete'
+        ShortCut = 16430
+        OnClick = DeleteMenuItemClick
+      end
+      object SelectAllMenuItem: TMenuItem
+        Caption = 'Select All'
+        ShortCut = 16449
+        OnClick = SelectAllMenuItemClick
+      end
+      object N6MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object ReplaceMenuItem: TMenuItem
+        Caption = 'Replace'
+        ShortCut = 16466
+        OnClick = ReplaceMenuItemClick
+      end
+      object ReplaceAllStatesMenuItem: TMenuItem
+        Caption = 'Replace In All States'
+        ShortCut = 24658
+        OnClick = ReplaceAllStatesMenuItemClick
+      end
+      object N10MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object PrevStateMenuItem: TMenuItem
+        Caption = 'Prev State'
+        ShortCut = 8309
+        OnClick = PrevStateMenuItemClick
+      end
+      object NextStateMenuItem: TMenuItem
+        Caption = 'Next State'
+        ShortCut = 117
+        OnClick = NextStateMenuItemClick
+      end
+      object N7MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object AutoFormatMenuItem: TMenuItem
+        Caption = 'Auto Format'
+        ShortCut = 16507
+        OnClick = ToolButtonAutoFormatClick
+      end
+      object N11MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object NextMessageMenuItem: TMenuItem
+        Caption = 'Next Message'
+        ShortCut = 115
+        OnClick = NextMessageMenuItemClick
+      end
+      object PrevMessageMenuItem: TMenuItem
+        Caption = 'Prev Message'
+        ShortCut = 8307
+        OnClick = PrevMessageMenuItemClick
+      end
+    end
+    object StatesMenuItem: TMenuItem
+      Caption = 'States'
+      object AddStateMenuItem: TMenuItem
+        Action = ACAddState
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+          80FF808080FF808080FF808080FF808080FF808080FF808080FF000000000000
+          00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF808080FF000000000000
+          00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFF000000FF000000FFFFFFFFFF00FFFFFF000000FF808080FF000000000000
+          00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF000000FF00000000000000FFFFFFFFFF000000FF808080FF000000000000
+          00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFF000000FF00FFFFFF00000000000000FF000000FF808080FF000000000000
+          00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF000000FF000000FF000000FF000000FF000000FF808080FFFFFFFFFF0000
+          00FFFFFFFFFF808080FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF00FF
+          FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF808080FF00FF
+          FFFF00FFFFFF808080FFFFFFFFFF00FFFFFF808080FF00FFFFFFFFFFFFFFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF000000008080
+          80FFFFFFFFFF808080FF00FFFFFF808080FF00FFFFFFFFFFFFFF00FFFFFF00FF
+          FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF808080FF8080
+          80FF808080FFFFFFFFFF808080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FFFFFFFFFF00FF
+          FFFF808080FF00FFFFFFFFFFFFFF808080FF808080FF808080FF808080FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF00000000000000008080
+          80FF00FFFFFF808080FF00FFFFFF808080FF00FFFFFF00000000000000000000
+          0000000000000000000000000000000000000000000000000000808080FF00FF
+          FFFF00000000808080FFFFFFFFFF00000000808080FF00FFFFFF000000000000
+          000000000000000000000000000000000000000000000000000000FFFFFF0000
+          000000000000808080FF00FFFFFF0000000000000000808080FF000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000808080FFFFFFFFFF000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object DelStateMenuItem: TMenuItem
+        Action = ACDelState
+        Caption = 'Delete State'
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+          80FF808080FF808080FF808080FF808080FF808080FF808080FF000000000000
+          00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF808080FF000000000000
+          00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFF000000FF000000FFFFFFFFFF00FFFFFF000000FF808080FF808080FF0000
+          00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF000000FF00000000000000FFFFFFFFFF000000FF808080FF000080FF0000
+          00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFF000000FF00FFFFFF00000000000000FF000000FF808080FF000080FF0000
+          80FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF808080FF000080FF00FFFFFFFFFF
+          FFFF000000FF000000FF000000FF000000FF000000FF808080FF808080FF0000
+          80FF808080FF00FFFFFFFFFFFFFF808080FF000080FF808080FFFFFFFFFF00FF
+          FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF000000000000
+          80FF000080FF808080FF00FFFFFF000080FF000080FFFFFFFFFF00FFFFFFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF000000008080
+          80FF000080FF000080FF000080FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FF
+          FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF000000008080
+          80FF000080FF000080FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+          FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF808080FF0000
+          80FF000080FF000080FF000080FF808080FF000000FF000000FF000000FF0000
+          00FF000000FF000000FF000000FF000000FF000000FF00000000000080FF0000
+          80FF808080FF00000000000080FF000080FF808080FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000080FF000080FF808080FF000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000080FF000080FF808080FF0000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object N3MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object CompileScriptMenuItem: TMenuItem
+        Action = ACCompileScript
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000064000000640000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          00FF000000FF000000FF000000FF000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000808080FFC0C0
+          C0FFC0C0C0FF000000FFC0C0C0FF000000FF0000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000808080FF8080
+          80FF000000FF808080FF000000FF000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000FF0000
+          00FF000000FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000000000FFC0C0C0FFC0C0
+          C0FF808080FF808080FF000000FF000000000000000000000000000000000000
+          0000000000FF000000FF00000000000000FF000000FF000000FFC0C0C0FFC0C0
+          C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+          00FF00FFFFFF008080FF000000FFC0C0C0FFC0C0C0FFC0C0C0FF000000FFC0C0
+          C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+          00FF00FFFFFF00FFFFFF000000FF000000FF000000FF000000FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FF000000FF000000000000000000000000000000000000
+          0000000000FF000000FF00000000000000000000000000000000000000FF0000
+          00FF000000FF000000FF00000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000FFC0C0
+          C0FF808080FF000000FF00000000000000000000000000000000000000000000
+          00000000000000000000000000000000000000000000000000FFC0C0C0FFC0C0
+          C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+          000000000000000000000000000000000000808080FFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FF808080FF808080FF000000FF0000000000000000000000000000
+          0000000000000000000000000000808080FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0
+          C0FFC0C0C0FFC0C0C0FF808080FF808080FF000000FF00000000000000000000
+          0000000000000000000000000000808080FF808080FF808080FF808080FF8080
+          80FF808080FF808080FF808080FF808080FF000000FF00000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000
+        }
+      end
+      object CompileScriptAllMenuItem: TMenuItem
+        Caption = 'Compile all scripts'
+        ShortCut = 49219
+        OnClick = CompileScriptAllMenuItemClick
+      end
+      object N4MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object RemoveBPSelectedStateMenuItem: TMenuItem
+        Caption = 'Remove script breakpoints'
+        OnClick = RemoveBPSelectedStateMenuItemClick
+      end
+      object RemoveBPAllStatesMenuItem: TMenuItem
+        Caption = 'Remove all scripts breakpoints'
+        OnClick = RemoveBPAllStatesMenuItemClick
+      end
+      object DisableDebuggingAllStatesMenuItem: TMenuItem
+        Caption = 'Disable debugger for all states'
+        OnClick = DisableDebuggingAllStatesMenuItemClick
+      end
+      object N14MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object VariablesMenuItem: TMenuItem
+        Caption = 'Variables...'
+        OnClick = VariablesMenuItemClick
+      end
+      object ArgumentsMenuItem: TMenuItem
+        Caption = 'Arguments...'
+        OnClick = ArgumentsMenuItemClick
+      end
+      object N13MenuItem: TMenuItem
+        Caption = '-'
+      end
+      object RunMenuItem: TMenuItem
+        Caption = 'Run'
+        ShortCut = 16505
+        OnClick = RunMenuItemClick
+      end
+      object CompileAndRunMenuItem: TMenuItem
+        Caption = 'Compile && Run'
+        ShortCut = 120
+        OnClick = CompileAndRunMenuItemClick
+      end
+    end
+    object HelpMenuItem: TMenuItem
+      Caption = 'Help'
+      object AboutMenuItem: TMenuItem
+        Caption = 'About...'
+        OnClick = AboutMenuItemClick
+      end
+    end
+  end
+  object ActionList: TActionList
+    Images = ImageList
+    left = 48
+    top = 72
+    object ACNew: TAction
+      Category = 'File'
+      Caption = 'New'
+      ImageIndex = 0
+      OnExecute = ACNewExecute
+    end
+    object ACOpen: TAction
+      Category = 'File'
+      Caption = 'Open...'
+      ImageIndex = 3
+      OnExecute = ACOpenExecute
+      ShortCut = 113
+    end
+    object ACSave: TAction
+      Category = 'File'
+      Caption = 'Save...'
+      ImageIndex = 4
+      OnExecute = ACSaveExecute
+      ShortCut = 16467
+    end
+    object ACExit: TAction
+      Category = 'File'
+      Caption = 'Exit'
+      OnExecute = ACExitExecute
+    end
+    object ACSaveAs: TAction
+      Category = 'File'
+      Caption = 'Save as...'
+      OnExecute = ACSaveAsExecute
+    end
+    object ACAddState: TAction
+      Caption = 'Add State'
+      ImageIndex = 6
+      OnExecute = ACAddStateExecute
+    end
+    object ACDelState: TAction
+      Caption = 'Del State'
+      ImageIndex = 5
+      OnExecute = ACDelStateExecute
+    end
+    object ACCompileScript: TAction
+      Caption = 'Compile script'
+      ImageIndex = 7
+      OnExecute = ACCompileScriptExecute
+      ShortCut = 32835
+    end
+    object ACUp: TAction
+      Caption = 'Move up'
+      ImageIndex = 9
+      OnExecute = ACUpExecute
+    end
+    object ACDown: TAction
+      Caption = 'Move down'
+      ImageIndex = 8
+      OnExecute = ACDownExecute
+    end
+  end
+  object ImageList: TImageList
+    left = 8
+    top = 112
+    Bitmap = {
+      4C690B0000001000000010000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      00000000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FF000000FF000000000000
+      00000000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FFFFFFFFFF000000FF0000
+      00000000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FF000000FF000000FF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000
+      00FF0000000000000000000000000000000000000000000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000000000000000000000000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000000000000000000000000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000000000000000000000000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000FF00000000000000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000FF00000000000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000800000FF000000FF800000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000800000FF00000000800000FF800000FF800000FF000000000000
+      0000000000000000000000000000000000000000000000000000000000008000
+      00FF800000FF800000FF00000000800000FF0000000000000000800000FF0000
+      0000000000000000000000000000000000000000000000000000800000FF0000
+      000000000000800000FF00000000800000FF0000000000000000800000FF0000
+      0000000000000000000000000000000000000000000000000000800000FF0000
+      000000000000800000FF00000000800000FF0000000000000000800000FF0000
+      0000000000000000000000000000000000000000000000000000800000FF0000
+      000000000000800000FF0000000000000000800000FF800000FF000000000000
+      0000000000000000000000000000000000000000000000000000000000008000
+      00FF800000FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+      00FF000000FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFF000000FF000000FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFF000000FFFFFFFFFF000000FF000000000000000000000000000000000000
+      0000000000000000000000000000000000FFFFFFFFFF000000FF000000FFFFFF
+      FFFF000000FF800000FF800000FF800000FF800000FF800000FF800000FF0000
+      0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF800000FF8000
+      00FF000000000000000000000000000000FFFFFFFFFF000000FF000000FF0000
+      00FF000000FF800000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF800000FFFFFF
+      FFFF800000FF0000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FFFFFFFFFF000000FF000000FFFFFFFFFF800000FF8000
+      00FF800000FF800000FF00000000000000FFFFFFFFFF000000FF000000FF0000
+      00FF000000FF800000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FF00000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FFFFFFFFFF000000FF000000FF000000FF000000FF0000
+      00FFFFFFFFFF800000FF00000000000000FF000000FF000000FF000000FF0000
+      00FF000000FF800000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FF00000000000000000000000000000000000000000000
+      000000000000800000FFFFFFFFFF000000FF000000FF000000FF000000FF0000
+      00FFFFFFFFFF800000FF00000000000000000000000000000000000000000000
+      000000000000800000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFF800000FF00000000000000000000000000000000000000000000
+      000000000000800000FF800000FF800000FF800000FF800000FF800000FF8000
+      00FF800000FF800000FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FF0000000000000000000000000000
+      00FF00000000000000FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000FF0000000000000000000000FF000000FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF000000FF000000FF00000000000000FF00FFFFFFFFFFFFFF00FFFFFF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000000000
+      0000000000000000000000000000000000FFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF000000000000
+      0000000000000000000000000000000000FF00FFFFFFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF000000000000
+      0000000000000000000000000000000000FFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF00FFFFFFFFFFFFFF00FFFFFF0000
+      00FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+      80FF008080FF000000FF00000000000000FFFFFFFFFF00FFFFFF000000FF0080
+      80FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+      80FF000000FF0000000000000000000000FF00FFFFFF000000FF008080FF0080
+      80FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0000
+      00FF000000000000000000000000000000FF000000FF008080FF008080FF0080
+      80FF008080FF008080FF008080FF008080FF008080FF008080FF000000FF0000
+      0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF00000000000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF000000FF000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF008080FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0080
+      80FF008080FF000000FF0000000000000000000000FF008080FF008080FF0080
+      80FF008080FF008080FF008080FF008080FF008080FF008080FF008080FF0080
+      80FF008080FF000000FF0000000000000000000000FF008080FF008080FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF008080FF000000FF0000000000000000000000FF008080FF008080FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF008080FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      00FF008080FF000000FF0000000000000000000000FF008080FF008080FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      00FF008080FF000000FF000000000000000000000000000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000080FF000080FF808080FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000080FF000080FF808080FF000000000000000000000000000000000000
+      0000000000000000000000000000000080FF000080FF808080FF000000000000
+      80FF000080FF808080FF00000000000000000000000000000000000000000000
+      0000000000000000000000000000808080FF000080FF000080FF000080FF0000
+      80FF808080FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF0000000000000000808080FF000080FF000080FF0000
+      80FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF000000FF808080FF00000000808080FF000080FF000080FF0000
+      80FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFF000000FF808080FF00000000000080FF000080FF808080FF00FF
+      FFFF000080FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF000000FF808080FF808080FF000080FF808080FF00FFFFFFFFFF
+      FFFF808080FF000080FF808080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFF000000FF808080FF000080FF000080FF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF808080FF000080FF00FFFFFFFFFFFFFF000000FF000000FF0000
+      00FF000000FF000000FF808080FF000080FF000000FFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF00FFFFFF0000
+      0000000000FF000000FF808080FF808080FF000000FF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF000000000000
+      00FFFFFFFFFF000000FF808080FF00000000000000FFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF000000FFFFFF
+      FFFF00FFFFFF000000FF808080FF00000000000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF808080FF0000000000000000808080FF808080FF8080
+      80FF808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+      80FF808080FF808080FF808080FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000808080FFFFFF
+      FFFF000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000FFFFFF0000000000000000808080FF00FF
+      FFFF0000000000000000808080FF000000000000000000000000000000000000
+      0000000000000000000000000000808080FF00FFFFFF00000000808080FFFFFF
+      FFFF00000000808080FF00FFFFFF000000000000000000000000000000000000
+      000000000000000000000000000000000000808080FF00FFFFFF808080FF00FF
+      FFFF808080FF00FFFFFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000FFFFFFFF00FFFFFF808080FF00FFFFFFFFFF
+      FFFF808080FF808080FF808080FF808080FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF00000000808080FF808080FF808080FFFFFFFFFF8080
+      80FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF000000FF808080FF00000000808080FFFFFFFFFF808080FF00FF
+      FFFF808080FF00FFFFFFFFFFFFFF00FFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFF000000FF808080FF808080FF00FFFFFF00FFFFFF808080FFFFFF
+      FFFF00FFFFFF808080FF00FFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF000000FF808080FFFFFFFFFF000000FFFFFFFFFF808080FF00FF
+      FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFF000000FF808080FF00000000000000FF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF000000FF0000
+      00FF000000FF000000FF808080FF00000000000000FFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF00FFFFFF0000
+      0000000000FF000000FF808080FF00000000000000FF00FFFFFFFFFFFFFF00FF
+      FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF000000000000
+      00FFFFFFFFFF000000FF808080FF00000000000000FFFFFFFFFF00FFFFFFFFFF
+      FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF000000FFFFFF
+      FFFF00FFFFFF000000FF808080FF00000000000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF808080FF0000000000000000808080FF808080FF8080
+      80FF808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+      80FF808080FF808080FF808080FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+      80FF808080FF000000FF00000000000000000000000000000000000000000000
+      0000808080FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FF8080
+      80FF808080FF000000FF00000000000000000000000000000000000000000000
+      000000000000808080FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FF808080FF8080
+      80FF000000FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000FFC0C0C0FFC0C0C0FFC0C0C0FF808080FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FFC0C0C0FF808080FF000000FF0000
+      00000000000000000000000000000000000000000000000000FF000000FF0000
+      0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+      000000000000000000000000000000000000000000FF00FFFFFF00FFFFFF0000
+      00FF000000FF000000FF000000FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0C0FF0000
+      00FF00000000000000000000000000000000000000FF00FFFFFF008080FF0000
+      00FFC0C0C0FFC0C0C0FFC0C0C0FF000000FFC0C0C0FFC0C0C0FF808080FF0000
+      00FF0000000000000000000000000000000000000000000000FF000000FF0000
+      0000000000FF000000FF000000FFC0C0C0FFC0C0C0FFC0C0C0FF808080FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000FFC0C0C0FFC0C0C0FF808080FF808080FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000808080FF808080FF000000FF808080FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000808080FFC0C0C0FFC0C0C0FF000000FFC0C0
+      C0FF000000FF0000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      00000000000000000000000000000000000000000000000000FF000000FF0000
+      00FF000000FF808000FF808000FF808000FF000000FF000000FF000000FF0000
+      00FF000000000000000000000000000000000000000000000000000000FF8080
+      00FF808000FF808000FF808000FF808000FF808000FF808000FF000000FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF808000FF808000FF808000FF808000FF808000FF000000FF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000FF808000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000FF808000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00FF808000FF808000FF808000FF808000FF808000FF000000FF000000000000
+      0000000000000000000000000000000000000000000000000000000000FF8080
+      00FF808000FF808000FF808000FF808000FF808000FF808000FF000000FF0000
+      00000000000000000000000000000000000000000000000000FF000000FF0000
+      00FF000000FF808000FF808000FF808000FF000000FF000000FF000000FF0000
+      00FF000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF808000FF808000FF808000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000FF000000FF000000FF000000FF000000FF00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000FF0000FFFF0000FF00000000000000000000
+      000000000000000000000000000000000000000000003399CCFF3399CCFF3399
+      CCFF3399CCFF3399CCFFFF0000FFFF0000FFFFFFFFFFFF0000FF3399CCFF3399
+      CCFF3399CCFF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99CCCCFFFF0000FFFF0000FF99CCCCFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF666666FF99CCCCFF99CCCCFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99CCCCFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF99FFFFFF99FF
+      FFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FFFFFF99FF
+      FFFF006699FF000000000000000000000000000000003399CCFF006699FF0066
+      99FF006699FF006699FF006699FF006699FF006699FF006699FF006699FF0066
+      99FF006699FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000
+    }
+  end
+  object SaveDialog: TSaveDialog
+    DefaultExt = '.aix'
+    Filter = 'AIX (*.aix)|*.aix|All Files (*.*)|*.*'
+    Options = [ofHideReadOnly, ofNoChangeDir, ofEnableSizing]
+    left = 48
+    top = 160
+  end
+  object OpenDialog: TOpenDialog
+    DefaultExt = '.aix'
+    Filter = 'AIX (*.aix)|*.aix|All Files (*.*)|*.*'
+    Options = [ofHideReadOnly, ofNoChangeDir, ofEnableSizing]
+    left = 8
+    top = 160
+  end
+  object PopupMenu: TPopupMenu
+    Images = ImageList
+    left = 8
+    top = 200
+    object MoveUpPopupMenu: TMenuItem
+      Action = ACUp
+      Bitmap.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000FF000000FF000000FF000000FF808000FF808000FF808000FF0000
+        00FF000000FF000000FF000000FF000000000000000000000000000000000000
+        000000000000000000FF808000FF808000FF808000FF808000FF808000FF8080
+        00FF808000FF000000FF00000000000000000000000000000000000000000000
+        00000000000000000000000000FF808000FF808000FF808000FF808000FF8080
+        00FF000000FF0000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        000000000000000000000000000000000000000000FF808000FF000000FF0000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000000000000000000000000000000000000000FF000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000
+      }
+    end
+    object MoveDownPopupMenu: TMenuItem
+      Action = ACDown
+      Bitmap.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00000000000000000000000000000000000000000000000000FF000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        000000000000000000000000000000000000000000FF808000FF000000FF0000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        00000000000000000000000000FF808000FF808000FF808000FF808000FF8080
+        00FF000000FF0000000000000000000000000000000000000000000000000000
+        000000000000000000FF808000FF808000FF808000FF808000FF808000FF8080
+        00FF808000FF000000FF00000000000000000000000000000000000000000000
+        0000000000FF000000FF000000FF000000FF808000FF808000FF808000FF0000
+        00FF000000FF000000FF000000FF000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF808000FF808000FF808000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000FF000000FF000000FF000000FF0000
+        00FF000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000
+      }
+    end
+    object N4PopupMenu: TMenuItem
+      Caption = '-'
+    end
+    object AddStatePopupMenu: TMenuItem
+      Action = ACAddState
+      Bitmap.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+        80FF808080FF808080FF808080FF808080FF808080FF808080FF000000000000
+        00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF808080FF000000000000
+        00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFF000000FF000000FFFFFFFFFF00FFFFFF000000FF808080FF000000000000
+        00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF000000FF00000000000000FFFFFFFFFF000000FF808080FF000000000000
+        00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFF000000FF00FFFFFF00000000000000FF000000FF808080FF000000000000
+        00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF000000FF000000FF000000FF000000FF000000FF808080FFFFFFFFFF0000
+        00FFFFFFFFFF808080FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF00FF
+        FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF808080FF00FF
+        FFFF00FFFFFF808080FFFFFFFFFF00FFFFFF808080FF00FFFFFFFFFFFFFFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF000000008080
+        80FFFFFFFFFF808080FF00FFFFFF808080FF00FFFFFFFFFFFFFF00FFFFFF00FF
+        FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF808080FF8080
+        80FF808080FFFFFFFFFF808080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FFFFFFFFFF00FF
+        FFFF808080FF00FFFFFFFFFFFFFF808080FF808080FF808080FF808080FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF00000000000000008080
+        80FF00FFFFFF808080FF00FFFFFF808080FF00FFFFFF00000000000000000000
+        0000000000000000000000000000000000000000000000000000808080FF00FF
+        FFFF00000000808080FFFFFFFFFF00000000808080FF00FFFFFF000000000000
+        000000000000000000000000000000000000000000000000000000FFFFFF0000
+        000000000000808080FF00FFFFFF0000000000000000808080FF000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        000000000000808080FFFFFFFFFF000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000
+      }
+    end
+    object DelStatePopupMenu: TMenuItem
+      Action = ACDelState
+      Caption = 'Delete State'
+      Bitmap.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000808080FF808080FF808080FF808080FF808080FF808080FF808080FF8080
+        80FF808080FF808080FF808080FF808080FF808080FF808080FF000000000000
+        00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF808080FF000000000000
+        00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFF000000FF000000FFFFFFFFFF00FFFFFF000000FF808080FF808080FF0000
+        00FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF000000FF00000000000000FFFFFFFFFF000000FF808080FF000080FF0000
+        00FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFF000000FF00FFFFFF00000000000000FF000000FF808080FF000080FF0000
+        80FF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF808080FF000080FF00FFFFFFFFFF
+        FFFF000000FF000000FF000000FF000000FF000000FF808080FF808080FF0000
+        80FF808080FF00FFFFFFFFFFFFFF808080FF000080FF808080FFFFFFFFFF00FF
+        FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF000000000000
+        80FF000080FF808080FF00FFFFFF000080FF000080FFFFFFFFFF00FFFFFFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF000000008080
+        80FF000080FF000080FF000080FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FF
+        FFFFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFF000000FF808080FF000000008080
+        80FF000080FF000080FF000080FFFFFFFFFF00FFFFFFFFFFFFFF00FFFFFFFFFF
+        FFFF00FFFFFFFFFFFFFF00FFFFFFFFFFFFFF000000FF808080FF808080FF0000
+        80FF000080FF000080FF000080FF808080FF000000FF000000FF000000FF0000
+        00FF000000FF000000FF000000FF000000FF000000FF00000000000080FF0000
+        80FF808080FF00000000000080FF000080FF808080FF00000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000080FF000080FF808080FF000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        000000000000000000000000000000000000000080FF000080FF808080FF0000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000
+      }
+    end
+    object CompileScriptPopupMenu: TMenuItem
+      Action = ACCompileScript
+      Bitmap.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        00FF000000FF000000FF000000FF000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000808080FFC0C0
+        C0FFC0C0C0FF000000FFC0C0C0FF000000FF0000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000808080FF8080
+        80FF000000FF808080FF000000FF000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000FF0000
+        00FF000000FF000000FF00000000000000000000000000000000000000000000
+        00000000000000000000000000000000000000000000000000FFC0C0C0FFC0C0
+        C0FF808080FF808080FF000000FF000000000000000000000000000000000000
+        0000000000FF000000FF00000000000000FF000000FF000000FFC0C0C0FFC0C0
+        C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+        00FF00FFFFFF008080FF000000FFC0C0C0FFC0C0C0FFC0C0C0FF000000FFC0C0
+        C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+        00FF00FFFFFF00FFFFFF000000FF000000FF000000FF000000FFC0C0C0FFC0C0
+        C0FFC0C0C0FFC0C0C0FF000000FF000000000000000000000000000000000000
+        0000000000FF000000FF00000000000000000000000000000000000000FF0000
+        00FF000000FF000000FF00000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000000000FFC0C0
+        C0FF808080FF000000FF00000000000000000000000000000000000000000000
+        00000000000000000000000000000000000000000000000000FFC0C0C0FFC0C0
+        C0FFC0C0C0FF808080FF000000FF000000000000000000000000000000000000
+        000000000000000000000000000000000000808080FFC0C0C0FFC0C0C0FFC0C0
+        C0FFC0C0C0FF808080FF808080FF000000FF0000000000000000000000000000
+        0000000000000000000000000000808080FFC0C0C0FFC0C0C0FFC0C0C0FFC0C0
+        C0FFC0C0C0FFC0C0C0FF808080FF808080FF000000FF00000000000000000000
+        0000000000000000000000000000808080FF808080FF808080FF808080FF8080
+        80FF808080FF808080FF808080FF808080FF000000FF00000000000000000000
+        0000000000000000000000000000000000000000000000000000000000000000
+        0000000000000000000000000000000000000000000000000000
+      }
+    end
+  end
+  object FindDialog: TFindDialog
+    Options = [frDown, frFindNext, frHideUpDown]
+    OnFind = FindDialogFindInAllScripts
+    left = 800
+    top = 8
+  end
+  object ReplaceDialog: TReplaceDialog
+    Options = [frDown, frReplace, frReplaceAll, frHidePromptOnReplace]
+    OnReplace = ReplaceDialogReplace
+    left = 840
+    top = 8
+  end
+end
