@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "name": "cmw-data-layer-wave3-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/cmw-data-layer-wave3-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/cmw-data-layer-wave3-20261215/declarations.json": "46faa3289e99e8ecfb1ec3036c3e8fa450cf73bbfe87ca72e2f39a337e35748f",
+    "decomp/experiments/cmw-data-layer-wave3-20261215/verify.py": "1bfe2bf3be149d8faeb9fe9b5821564e8e78fed95540d98363a92754a48da0b5",
+    "decomp/experiments/cmw-data-layer-wave3-20261215/proof.json": "03822a1228810ab5f12a5a959b1c3a73be5a4f2716a8dd7afe64442058bdc8e5"
+  },
+  "writes": [
+    {
+      "va": 5382128,
+      "file_offset": 1184752,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "x64_Library.TX64_Mnemonic.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5499204,
+      "file_offset": 1301828,
+      "size": 4,
+      "bytes_hex": "00010000",
+      "baseline_sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c",
+      "symbol": "OSWSpaceText.TOSWSpaceText.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5499540,
+      "file_offset": 1302164,
+      "size": 4,
+      "bytes_hex": "00010000",
+      "baseline_sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c",
+      "symbol": "OSWSpaceText.TOSWSpaceText2D.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5606320,
+      "file_offset": 1408944,
+      "size": 4,
+      "bytes_hex": "40000000",
+      "baseline_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "symbol": "OSWFileObj.TOBJFGVertexNormalTexIndexList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5826308,
+      "file_offset": 1628932,
+      "size": 4,
+      "bytes_hex": "5c000000",
+      "baseline_sha256": "b7fc02907b1fe26a09f41a20cbcb2899ecd2b028a973d1997530873bcd349966",
+      "symbol": "XAir.TXAir.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5976728,
+      "file_offset": 1779352,
+      "size": 4,
+      "bytes_hex": "40000000",
+      "baseline_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "symbol": "XLanPublicServer.TXLanPublicServerClient.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7832284,
+      "file_offset": 3634908,
+      "size": 4,
+      "bytes_hex": "60010000",
+      "baseline_sha256": "2bf4af0634c6ec9ba8dfb9df0c8eb2dc285530f5764b28cd12e947728088c62e",
+      "symbol": "XTerrainBorders.TXTerrainBorders.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8015740,
+      "file_offset": 3818364,
+      "size": 4,
+      "bytes_hex": "d4030000",
+      "baseline_sha256": "2cc6e6765a58e15cfeac66def8918dc859bda9c90f33fe0ead375fd632758ae5",
+      "symbol": "XCamera.TXCamera.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8016064,
+      "file_offset": 3818688,
+      "size": 4,
+      "bytes_hex": "20010000",
+      "baseline_sha256": "e5a7014df44e8bbf3e38920ccd5ccf3d820bf6e0b9e4033da4790e41c6702c01",
+      "symbol": "XCamera.TXCameraList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8058380,
+      "file_offset": 3861004,
+      "size": 4,
+      "bytes_hex": "b0010000",
+      "baseline_sha256": "369d86489864a645da9b64a0fe085efeaabbeb26af6a3f06fca0bf2e1278f6d1",
+      "symbol": "XGroup.TXGroup.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8127416,
+      "file_offset": 3930040,
+      "size": 4,
+      "bytes_hex": "64000000",
+      "baseline_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+      "symbol": "XGameObjectsGrid.TXGameObjectsGrid.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8220896,
+      "file_offset": 4023520,
+      "size": 4,
+      "bytes_hex": "6c000000",
+      "baseline_sha256": "6290bf2987e522f6fe8213e6796d06a729d6d7ace7ddb80bf6c54f016ad49856",
+      "symbol": "XWorld.TXWorld.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8306472,
+      "file_offset": 4109096,
+      "size": 4,
+      "bytes_hex": "dc010000",
+      "baseline_sha256": "465f16382c61c9f1c313f1f4419945bfc58f1f483d240df33b506afdb99055ef",
+      "symbol": "OSWAnimatedSprite.TOSWAnimatedSprite.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8499200,
+      "file_offset": 4301824,
+      "size": 4,
+      "bytes_hex": "b0010000",
+      "baseline_sha256": "369d86489864a645da9b64a0fe085efeaabbeb26af6a3f06fca0bf2e1278f6d1",
+      "symbol": "XShadowMap.TXShadowMap.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8514684,
+      "file_offset": 4317308,
+      "size": 4,
+      "bytes_hex": "80000000",
+      "baseline_sha256": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9",
+      "symbol": "XSpacePartition.TXSpaceChild.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8708832,
+      "file_offset": 4511456,
+      "size": 4,
+      "bytes_hex": "0c010000",
+      "baseline_sha256": "70c5276b2c6970e5137c162c30cc8312296dc030a2f92de708d2f5e01da04cd3",
+      "symbol": "XCliff.TXCliffBlock.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8791560,
+      "file_offset": 4594184,
+      "size": 4,
+      "bytes_hex": "30000000",
+      "baseline_sha256": "4f8320d91e97d546dc799848e8d218e18050af7a7964e0414de9e5479006d7e3",
+      "symbol": "XStateMachine.TXDWSState.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

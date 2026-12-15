@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "align-fill-data-layer-20261215",
+  "route": "linker-alignment-fill",
+  "claim_id": "4875b154-4a81-4968-9cbb-547e51587b08",
+  "binary": "decomp/game/cossacks.exe",
+  "binary_size": 5768048,
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "anchor_base_rev": "f164ced4562b40074ae67239047ab55ea6051423",
+  "code_section": {
+    "name": "CODE",
+    "image_base": 4194304,
+    "va": 4198400,
+    "rva": 4096,
+    "virtual_size": 5180840,
+    "raw_offset": 1024,
+    "raw_size": 5180928
+  },
+  "total_gaps": 6,
+  "total_bytes": 11,
+  "va_ranges": [
+    [
+      4720987,
+      4720988
+    ],
+    [
+      5016374,
+      5016376
+    ],
+    [
+      8748142,
+      8748144
+    ],
+    [
+      9072639,
+      9072640
+    ],
+    [
+      9246814,
+      9246816
+    ],
+    [
+      9364345,
+      9364348
+    ]
+  ],
+  "gaps": [
+    {
+      "va_start": 4720987,
+      "va_end": 4720988,
+      "file_offset": 523611,
+      "size": 1,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "nop",
+      "bytes_hex": "90",
+      "prev_byte_va": 4720986,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 4720988,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    },
+    {
+      "va_start": 5016374,
+      "va_end": 5016376,
+      "file_offset": 818998,
+      "size": 2,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "mov eax, eax",
+      "bytes_hex": "8bc0",
+      "prev_byte_va": 5016373,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 5016376,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    },
+    {
+      "va_start": 8748142,
+      "va_end": 8748144,
+      "file_offset": 4550766,
+      "size": 2,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "mov eax, eax",
+      "bytes_hex": "8bc0",
+      "prev_byte_va": 8748141,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 8748144,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    },
+    {
+      "va_start": 9072639,
+      "va_end": 9072640,
+      "file_offset": 4875263,
+      "size": 1,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "nop",
+      "bytes_hex": "90",
+      "prev_byte_va": 9072638,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 9072640,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    },
+    {
+      "va_start": 9246814,
+      "va_end": 9246816,
+      "file_offset": 5049438,
+      "size": 2,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "mov eax, eax",
+      "bytes_hex": "8bc0",
+      "prev_byte_va": 9246813,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 9246816,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    },
+    {
+      "va_start": 9364345,
+      "va_end": 9364348,
+      "file_offset": 5166969,
+      "size": 3,
+      "section": "CODE",
+      "end_mod_4": 0,
+      "fill_kind": "delphi7_code_nop",
+      "mnemonic": "lea eax, [eax+0]",
+      "bytes_hex": "8d4000",
+      "prev_byte_va": 9364344,
+      "prev_availability": "source_owned_data",
+      "prev_origin": "source_data_route",
+      "next_byte_va": 9364348,
+      "next_availability": "source_owned_data",
+      "next_origin": "source_data_route"
+    }
+  ]
+}

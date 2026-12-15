@@ -1,0 +1,1066 @@
+{
+  "schema": 1,
+  "name": "reloc-data-layer-20261215",
+  "route": "relocation-data-layer",
+  "claim_id": "9be6a229-f787-4c9f-9870-8420666f16bc",
+  "binary": "decomp/game/cossacks.exe",
+  "binary_size": 5768048,
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "anchor_base_rev": "f164ced4562b40074ae67239047ab55ea6051423",
+  "reloc_blocks_parsed": 1170,
+  "reloc_directory_size": 248196,
+  "total_writes": 39,
+  "total_bytes": 92,
+  "merged_va_ranges": [
+    [
+      9504828,
+      9504832
+    ],
+    [
+      9505208,
+      9505210
+    ],
+    [
+      9505422,
+      9505424
+    ],
+    [
+      9516548,
+      9516554
+    ],
+    [
+      9587358,
+      9587362
+    ],
+    [
+      9587364,
+      9587366
+    ],
+    [
+      9587368,
+      9587370
+    ],
+    [
+      9664388,
+      9664392
+    ],
+    [
+      9664522,
+      9664524
+    ],
+    [
+      9664526,
+      9664528
+    ],
+    [
+      9664530,
+      9664532
+    ],
+    [
+      9664674,
+      9664676
+    ],
+    [
+      9676508,
+      9676510
+    ],
+    [
+      9709076,
+      9709080
+    ],
+    [
+      9709166,
+      9709170
+    ],
+    [
+      9709174,
+      9709176
+    ],
+    [
+      9725956,
+      9725960
+    ],
+    [
+      9725978,
+      9725992
+    ],
+    [
+      9725994,
+      9725996
+    ],
+    [
+      9740520,
+      9740524
+    ],
+    [
+      9740778,
+      9740780
+    ],
+    [
+      9740966,
+      9740968
+    ],
+    [
+      9743840,
+      9743844
+    ],
+    [
+      9744516,
+      9744518
+    ],
+    [
+      9745002,
+      9745004
+    ],
+    [
+      9745244,
+      9745246
+    ],
+    [
+      9745328,
+      9745330
+    ],
+    [
+      9746100,
+      9746102
+    ],
+    [
+      9746438,
+      9746440
+    ],
+    [
+      9746642,
+      9746644
+    ]
+  ],
+  "role_counts": {
+    "reloc_block_size": 7,
+    "reloc_highlow": 28,
+    "reloc_padding": 4
+  },
+  "role_bytes": {
+    "reloc_block_size": 28,
+    "reloc_highlow": 56,
+    "reloc_padding": 8
+  },
+  "entries": [
+    {
+      "va": 9504828,
+      "file_offset": 5251132,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9504824,
+      "page_va": 4292608,
+      "page_rva": 98304,
+      "n_highlow": 295,
+      "n_pad": 1,
+      "derived_value": 600,
+      "formula": "8 + 2 * (295 + 1)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 295
+      },
+      "bytes_hex": "58020000"
+    },
+    {
+      "va": 9505208,
+      "file_offset": 5251512,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9504824,
+      "page_va": 4292608,
+      "target_va": 4295796,
+      "target_file_offset": 98420,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15476,
+      "formula": "(3 << 12) | (0x00418c74 & 0xfff)",
+      "bytes_hex": "743c"
+    },
+    {
+      "va": 9505422,
+      "file_offset": 5251726,
+      "size": 2,
+      "role": "reloc_padding",
+      "block_va": 9504824,
+      "page_va": 4292608,
+      "n_highlow": 295,
+      "derived_word": 0,
+      "formula": "(0 << 12) | 0",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 295
+      },
+      "bytes_hex": "0000"
+    },
+    {
+      "va": 9516548,
+      "file_offset": 5262852,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9516544,
+      "page_va": 4460544,
+      "page_rva": 266240,
+      "n_highlow": 422,
+      "n_pad": 0,
+      "derived_value": 852,
+      "formula": "8 + 2 * (422 + 0)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 422
+      },
+      "bytes_hex": "54030000"
+    },
+    {
+      "va": 9516552,
+      "file_offset": 5262856,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9516544,
+      "page_va": 4460544,
+      "target_va": 4460544,
+      "target_file_offset": 263168,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12288,
+      "formula": "(3 << 12) | (0x00441000 & 0xfff)",
+      "bytes_hex": "0030"
+    },
+    {
+      "va": 9587358,
+      "file_offset": 5333662,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9587328,
+      "page_va": 5718016,
+      "target_va": 5718667,
+      "target_file_offset": 1521291,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12939,
+      "formula": "(3 << 12) | (0x0057428b & 0xfff)",
+      "bytes_hex": "8b32"
+    },
+    {
+      "va": 9587360,
+      "file_offset": 5333664,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9587328,
+      "page_va": 5718016,
+      "target_va": 5718675,
+      "target_file_offset": 1521299,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12947,
+      "formula": "(3 << 12) | (0x00574293 & 0xfff)",
+      "bytes_hex": "9332"
+    },
+    {
+      "va": 9587364,
+      "file_offset": 5333668,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9587328,
+      "page_va": 5718016,
+      "target_va": 5718715,
+      "target_file_offset": 1521339,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12987,
+      "formula": "(3 << 12) | (0x005742bb & 0xfff)",
+      "bytes_hex": "bb32"
+    },
+    {
+      "va": 9587368,
+      "file_offset": 5333672,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9587328,
+      "page_va": 5718016,
+      "target_va": 5718757,
+      "target_file_offset": 1521381,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 13029,
+      "formula": "(3 << 12) | (0x005742e5 & 0xfff)",
+      "bytes_hex": "e532"
+    },
+    {
+      "va": 9664388,
+      "file_offset": 5410692,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9664384,
+      "page_va": 7581696,
+      "page_rva": 3387392,
+      "n_highlow": 141,
+      "n_pad": 1,
+      "derived_value": 292,
+      "formula": "8 + 2 * (141 + 1)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 141
+      },
+      "bytes_hex": "24010000"
+    },
+    {
+      "va": 9664522,
+      "file_offset": 5410826,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9664384,
+      "page_va": 7581696,
+      "target_va": 7584579,
+      "target_file_offset": 3387203,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15171,
+      "formula": "(3 << 12) | (0x0073bb43 & 0xfff)",
+      "bytes_hex": "433b"
+    },
+    {
+      "va": 9664526,
+      "file_offset": 5410830,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9664384,
+      "page_va": 7581696,
+      "target_va": 7584619,
+      "target_file_offset": 3387243,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15211,
+      "formula": "(3 << 12) | (0x0073bb6b & 0xfff)",
+      "bytes_hex": "6b3b"
+    },
+    {
+      "va": 9664530,
+      "file_offset": 5410834,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9664384,
+      "page_va": 7581696,
+      "target_va": 7584661,
+      "target_file_offset": 3387285,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15253,
+      "formula": "(3 << 12) | (0x0073bb95 & 0xfff)",
+      "bytes_hex": "953b"
+    },
+    {
+      "va": 9664674,
+      "file_offset": 5410978,
+      "size": 2,
+      "role": "reloc_padding",
+      "block_va": 9664384,
+      "page_va": 7581696,
+      "n_highlow": 141,
+      "derived_word": 0,
+      "formula": "(0 << 12) | 0",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 141
+      },
+      "bytes_hex": "0000"
+    },
+    {
+      "va": 9676508,
+      "file_offset": 5422812,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9676340,
+      "page_va": 7933952,
+      "target_va": 7934922,
+      "target_file_offset": 3737546,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 13258,
+      "formula": "(3 << 12) | (0x007913ca & 0xfff)",
+      "bytes_hex": "ca33"
+    },
+    {
+      "va": 9709076,
+      "file_offset": 5455380,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9709072,
+      "page_va": 8876032,
+      "page_rva": 4681728,
+      "n_highlow": 47,
+      "n_pad": 1,
+      "derived_value": 104,
+      "formula": "8 + 2 * (47 + 1)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 47
+      },
+      "bytes_hex": "68000000"
+    },
+    {
+      "va": 9709166,
+      "file_offset": 5455470,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9709072,
+      "page_va": 8876032,
+      "target_va": 8879856,
+      "target_file_offset": 4682480,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 16112,
+      "formula": "(3 << 12) | (0x00877ef0 & 0xfff)",
+      "bytes_hex": "f03e"
+    },
+    {
+      "va": 9709168,
+      "file_offset": 5455472,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9709072,
+      "page_va": 8876032,
+      "target_va": 8879892,
+      "target_file_offset": 4682516,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 16148,
+      "formula": "(3 << 12) | (0x00877f14 & 0xfff)",
+      "bytes_hex": "143f"
+    },
+    {
+      "va": 9709174,
+      "file_offset": 5455478,
+      "size": 2,
+      "role": "reloc_padding",
+      "block_va": 9709072,
+      "page_va": 8876032,
+      "n_highlow": 47,
+      "derived_word": 0,
+      "formula": "(0 << 12) | 0",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 47
+      },
+      "bytes_hex": "0000"
+    },
+    {
+      "va": 9725956,
+      "file_offset": 5472260,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "page_rva": 5021696,
+      "n_highlow": 144,
+      "n_pad": 0,
+      "derived_value": 296,
+      "formula": "8 + 2 * (144 + 0)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "CODE": 144
+      },
+      "bytes_hex": "28010000"
+    },
+    {
+      "va": 9725978,
+      "file_offset": 5472282,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216519,
+      "target_file_offset": 5019143,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12807,
+      "formula": "(3 << 12) | (0x008ca207 & 0xfff)",
+      "bytes_hex": "0732"
+    },
+    {
+      "va": 9725980,
+      "file_offset": 5472284,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216523,
+      "target_file_offset": 5019147,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12811,
+      "formula": "(3 << 12) | (0x008ca20b & 0xfff)",
+      "bytes_hex": "0b32"
+    },
+    {
+      "va": 9725982,
+      "file_offset": 5472286,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216527,
+      "target_file_offset": 5019151,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12815,
+      "formula": "(3 << 12) | (0x008ca20f & 0xfff)",
+      "bytes_hex": "0f32"
+    },
+    {
+      "va": 9725984,
+      "file_offset": 5472288,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216531,
+      "target_file_offset": 5019155,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12819,
+      "formula": "(3 << 12) | (0x008ca213 & 0xfff)",
+      "bytes_hex": "1332"
+    },
+    {
+      "va": 9725986,
+      "file_offset": 5472290,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216535,
+      "target_file_offset": 5019159,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12823,
+      "formula": "(3 << 12) | (0x008ca217 & 0xfff)",
+      "bytes_hex": "1732"
+    },
+    {
+      "va": 9725988,
+      "file_offset": 5472292,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216539,
+      "target_file_offset": 5019163,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12827,
+      "formula": "(3 << 12) | (0x008ca21b & 0xfff)",
+      "bytes_hex": "1b32"
+    },
+    {
+      "va": 9725990,
+      "file_offset": 5472294,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216563,
+      "target_file_offset": 5019187,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12851,
+      "formula": "(3 << 12) | (0x008ca233 & 0xfff)",
+      "bytes_hex": "3332"
+    },
+    {
+      "va": 9725994,
+      "file_offset": 5472298,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9725952,
+      "page_va": 9216000,
+      "target_va": 9216580,
+      "target_file_offset": 5019204,
+      "target_section": "CODE",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12868,
+      "formula": "(3 << 12) | (0x008ca244 & 0xfff)",
+      "bytes_hex": "4432"
+    },
+    {
+      "va": 9740520,
+      "file_offset": 5486824,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9740516,
+      "page_va": 9379840,
+      "page_rva": 5185536,
+      "n_highlow": 221,
+      "n_pad": 1,
+      "derived_value": 452,
+      "formula": "8 + 2 * (221 + 1)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "DATA": 221
+      },
+      "bytes_hex": "c4010000"
+    },
+    {
+      "va": 9740778,
+      "file_offset": 5487082,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9740516,
+      "page_va": 9379840,
+      "target_va": 9383068,
+      "target_file_offset": 5185180,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15516,
+      "formula": "(3 << 12) | (0x008f2c9c & 0xfff)",
+      "bytes_hex": "9c3c"
+    },
+    {
+      "va": 9740966,
+      "file_offset": 5487270,
+      "size": 2,
+      "role": "reloc_padding",
+      "block_va": 9740516,
+      "page_va": 9379840,
+      "n_highlow": 221,
+      "derived_word": 0,
+      "formula": "(0 << 12) | 0",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "DATA": 221
+      },
+      "bytes_hex": "0000"
+    },
+    {
+      "va": 9743840,
+      "file_offset": 5490144,
+      "size": 4,
+      "role": "reloc_block_size",
+      "block_va": 9743836,
+      "page_va": 9416704,
+      "page_rva": 5222400,
+      "n_highlow": 568,
+      "n_pad": 0,
+      "derived_value": 1144,
+      "formula": "8 + 2 * (568 + 0)",
+      "all_block_targets_source_owned": true,
+      "block_target_sections": {
+        "DATA": 568
+      },
+      "bytes_hex": "78040000"
+    },
+    {
+      "va": 9744516,
+      "file_offset": 5490820,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9743836,
+      "page_va": 9416704,
+      "target_va": 9419872,
+      "target_file_offset": 5221984,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15456,
+      "formula": "(3 << 12) | (0x008fbc60 & 0xfff)",
+      "bytes_hex": "603c"
+    },
+    {
+      "va": 9745002,
+      "file_offset": 5491306,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9420828,
+      "target_file_offset": 5222940,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12316,
+      "formula": "(3 << 12) | (0x008fc01c & 0xfff)",
+      "bytes_hex": "1c30"
+    },
+    {
+      "va": 9745244,
+      "file_offset": 5491548,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9421312,
+      "target_file_offset": 5223424,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12800,
+      "formula": "(3 << 12) | (0x008fc200 & 0xfff)",
+      "bytes_hex": "0032"
+    },
+    {
+      "va": 9745328,
+      "file_offset": 5491632,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9421480,
+      "target_file_offset": 5223592,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 12968,
+      "formula": "(3 << 12) | (0x008fc2a8 & 0xfff)",
+      "bytes_hex": "a832"
+    },
+    {
+      "va": 9746100,
+      "file_offset": 5492404,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9423024,
+      "target_file_offset": 5225136,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 14512,
+      "formula": "(3 << 12) | (0x008fc8b0 & 0xfff)",
+      "bytes_hex": "b038"
+    },
+    {
+      "va": 9746438,
+      "file_offset": 5492742,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9423700,
+      "target_file_offset": 5225812,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15188,
+      "formula": "(3 << 12) | (0x008fcb54 & 0xfff)",
+      "bytes_hex": "543b"
+    },
+    {
+      "va": 9746642,
+      "file_offset": 5492946,
+      "size": 2,
+      "role": "reloc_highlow",
+      "block_va": 9744980,
+      "page_va": 9420800,
+      "target_va": 9424108,
+      "target_file_offset": 5226220,
+      "target_section": "DATA",
+      "target_availability": [
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data",
+        "source_owned_data"
+      ],
+      "target_origin": [
+        "source_data_route",
+        "source_data_route",
+        "source_data_route",
+        "source_data_route"
+      ],
+      "derived_word": 15596,
+      "formula": "(3 << 12) | (0x008fccec & 0xfff)",
+      "bytes_hex": "ec3c"
+    }
+  ]
+}

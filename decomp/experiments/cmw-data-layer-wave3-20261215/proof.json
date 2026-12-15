@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "name": "cmw-data-layer-wave3-20261215",
+  "claim_id": "1c7ca641-32b7-40e4-98cc-e8a5408d8205",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "base_declarations": "decomp/experiments/class-metadata-witness-202-20261214/declarations.json",
+  "base_declarations_sha256": "0eb20853b5159f9705a317d60e73a7676837193ef6c7a5d738f91b31af7187af",
+  "dcc32_dll_bytes": 608256,
+  "evidence_items_checked": 1037,
+  "evidence_items_skipped": 370,
+  "evidence_checked_classes": 82,
+  "changed_pas_units": [
+    "OSWAnimatedSprite.pas",
+    "OSWBaseMeshSilhouette.pas",
+    "OSWFileObj.pas",
+    "OSWGui.pas",
+    "OSWScene.pas",
+    "OSWSpaceText.pas",
+    "OSWTrail.pas",
+    "OSWVectorFileObjects.pas",
+    "x64_Library.pas",
+    "XAir.pas",
+    "XCamera.pas",
+    "XCliff.pas",
+    "XGameObjectsGrid.pas",
+    "XGroup.pas",
+    "XGroupGUI.pas",
+    "XLanPublicServer.pas",
+    "XLightShader.pas",
+    "XLODProxyActor.pas",
+    "XMap.pas",
+    "XPathTypes.pas",
+    "XPattern.pas",
+    "XShadowMap.pas",
+    "XSpacePartition.pas",
+    "XStateMachine.pas",
+    "XTerrainBorders.pas",
+    "XTypes.pas",
+    "XWaterShader.pas",
+    "XWorld.pas"
+  ],
+  "witnessed_items_count": 559,
+  "witness_bad_stubs_only": [
+    "OSWAnimatedSprite.TSpriteAnimation",
+    "XLightShader.TXLightShader"
+  ],
+  "witness_fork_count": 0,
+  "total_classes": 17,
+  "total_bytes": 68,
+  "classes": [
+    {
+      "unit": "OSWSpaceText",
+      "cls": "TOSWSpaceText",
+      "vmt": "0x0053e96c",
+      "is_va": "0x0053e944",
+      "file_offset": 1301828,
+      "instance_size": 256,
+      "bytes_hex": "00010000",
+      "compare_rows_ok": 17
+    },
+    {
+      "unit": "OSWSpaceText",
+      "cls": "TOSWSpaceText2D",
+      "vmt": "0x0053eabc",
+      "is_va": "0x0053ea94",
+      "file_offset": 1302164,
+      "instance_size": 256,
+      "bytes_hex": "00010000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "XStateMachine",
+      "cls": "TXDWSState",
+      "vmt": "0x00862630",
+      "is_va": "0x00862608",
+      "file_offset": 4594184,
+      "instance_size": 48,
+      "bytes_hex": "30000000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "OSWFileObj",
+      "cls": "TOBJFGVertexNormalTexIndexList",
+      "vmt": "0x00558bd8",
+      "is_va": "0x00558bb0",
+      "file_offset": 1408944,
+      "instance_size": 64,
+      "bytes_hex": "40000000",
+      "compare_rows_ok": 15
+    },
+    {
+      "unit": "x64_Library",
+      "cls": "TX64_Mnemonic",
+      "vmt": "0x00522018",
+      "is_va": "0x00521ff0",
+      "file_offset": 1184752,
+      "instance_size": 28,
+      "bytes_hex": "1c000000",
+      "compare_rows_ok": 3
+    },
+    {
+      "unit": "XAir",
+      "cls": "TXAir",
+      "vmt": "0x0058e72c",
+      "is_va": "0x0058e704",
+      "file_offset": 1628932,
+      "instance_size": 92,
+      "bytes_hex": "5c000000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "XLanPublicServer",
+      "cls": "TXLanPublicServerClient",
+      "vmt": "0x005b32c0",
+      "is_va": "0x005b3298",
+      "file_offset": 1779352,
+      "instance_size": 64,
+      "bytes_hex": "40000000",
+      "compare_rows_ok": 13
+    },
+    {
+      "unit": "XWorld",
+      "cls": "TXWorld",
+      "vmt": "0x007d7108",
+      "is_va": "0x007d70e0",
+      "file_offset": 4023520,
+      "instance_size": 108,
+      "bytes_hex": "6c000000",
+      "compare_rows_ok": 15
+    },
+    {
+      "unit": "XSpacePartition",
+      "cls": "TXSpaceChild",
+      "vmt": "0x0081eca4",
+      "is_va": "0x0081ec7c",
+      "file_offset": 4317308,
+      "instance_size": 128,
+      "bytes_hex": "80000000",
+      "compare_rows_ok": 3
+    },
+    {
+      "unit": "XTerrainBorders",
+      "cls": "TXTerrainBorders",
+      "vmt": "0x00778304",
+      "is_va": "0x007782dc",
+      "file_offset": 3634908,
+      "instance_size": 352,
+      "bytes_hex": "60010000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "XCliff",
+      "cls": "TXCliffBlock",
+      "vmt": "0x0084e308",
+      "is_va": "0x0084e2e0",
+      "file_offset": 4511456,
+      "instance_size": 268,
+      "bytes_hex": "0c010000",
+      "compare_rows_ok": 19
+    },
+    {
+      "unit": "XCamera",
+      "cls": "TXCameraList",
+      "vmt": "0x007a50e8",
+      "is_va": "0x007a50c0",
+      "file_offset": 3818688,
+      "instance_size": 288,
+      "bytes_hex": "20010000",
+      "compare_rows_ok": 11
+    },
+    {
+      "unit": "XShadowMap",
+      "cls": "TXShadowMap",
+      "vmt": "0x0081b028",
+      "is_va": "0x0081b000",
+      "file_offset": 4301824,
+      "instance_size": 432,
+      "bytes_hex": "b0010000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "OSWAnimatedSprite",
+      "cls": "TOSWAnimatedSprite",
+      "vmt": "0x007ebf50",
+      "is_va": "0x007ebf28",
+      "file_offset": 4109096,
+      "instance_size": 476,
+      "bytes_hex": "dc010000",
+      "compare_rows_ok": 9
+    },
+    {
+      "unit": "XCamera",
+      "cls": "TXCamera",
+      "vmt": "0x007a4fa4",
+      "is_va": "0x007a4f7c",
+      "file_offset": 3818364,
+      "instance_size": 980,
+      "bytes_hex": "d4030000",
+      "compare_rows_ok": 17
+    },
+    {
+      "unit": "XGroup",
+      "cls": "TXGroup",
+      "vmt": "0x007af634",
+      "is_va": "0x007af60c",
+      "file_offset": 3861004,
+      "instance_size": 432,
+      "bytes_hex": "b0010000",
+      "compare_rows_ok": 19
+    },
+    {
+      "unit": "XGameObjectsGrid",
+      "cls": "TXGameObjectsGrid",
+      "vmt": "0x007c03e0",
+      "is_va": "0x007c03b8",
+      "file_offset": 3930040,
+      "instance_size": 100,
+      "bytes_hex": "64000000",
+      "compare_rows_ok": 9
+    }
+  ]
+}

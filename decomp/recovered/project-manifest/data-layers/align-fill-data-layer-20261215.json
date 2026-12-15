@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "align-fill-data-layer-20261215",
+  "route": "linker-alignment-fill",
+  "evidence": "decomp/experiments/align-fill-data-layer-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/align-fill-data-layer-20261215/proof.json": "54ae9c70df577a5d3a87376a06d6ac47f33ecfbe061b4d243846ba933da62784",
+    "decomp/experiments/align-fill-data-layer-20261215/verify.py": "4496768962d35d43527ceff8db8fc3338a763c1aba4847acef9f0ed4738477e2"
+  },
+  "writes": [
+    {
+      "va": 4720987,
+      "file_offset": 523611,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0048095b..0x0048095c (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5016374,
+      "file_offset": 818998,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004c8b36..0x004c8b38 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 8748142,
+      "file_offset": 4550766,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x00857c6e..0x00857c70 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9072639,
+      "file_offset": 4875263,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x008a6fff..0x008a7000 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9246814,
+      "file_offset": 5049438,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x008d185e..0x008d1860 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9364345,
+      "file_offset": 5166969,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x008ee379..0x008ee37c (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    }
+  ]
+}
