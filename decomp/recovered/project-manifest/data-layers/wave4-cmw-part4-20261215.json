@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part4-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/wave4-cmw-part4-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/Wave4Part4Base.pas": "2e0773afea27a16db0caf6fdb5214107b5b0d567b031ec3074dec873d971ada0",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XCliff.pas": "56ca0c32e3ae260747790ee6d485a681fe19a62427447e028cbd69db90baef2c",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XClouds.pas": "dafd2f35869ee86193797b5ffd6a66f49aaae0fe9169c3f48429c92ebc16512d",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XCover.pas": "4e5f69071d0ba3a985ad8dc5aea100c2fb649f55663776c1fe177b57d226ee6a",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XDecal.pas": "6546e1a74f450742a62885460a4b04d9fe52516317df3d09bda4ab0778fb748d",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XHeightField.pas": "14823b806d65405b5a4629cbcec801ca37a63344c25e2f6999d30c974639f2c6",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XHorizonRender.pas": "dcc72443b946cb02cb3624dd30e8cf2c03012bbf82a89a80147812f1757d8a73",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XMapCover.pas": "174f165699227eb6f67766532603f40fa0c22062bbf01af4f8de03cd00e713e5",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XMapGenerator.pas": "e63e2e8cf84a05a110943209a19ec05ad3374927a618802db95c64734125bb73",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XMiniMap.pas": "4d24e0dd72c1d2a2e7e5b3e6e12c2bf72e5e44a2fc103b4122442a53c8748a5c",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XSkyDome.pas": "5838d109a5030c784143c7bf9a534733d24c7f2a9f4f63338d65c4b1f4008a01",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XSpacePartition.pas": "946b9ca275cc93625eb8ea03df1a0b8c002c41e238e43c4d884816f618112b92",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XTerrain.pas": "a20dcf4cc9bcdfcb57a57d5c2b51488583a2e7649fc5984f11aff06546d8d66a",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XTopology.pas": "112174d59bc521f01e5e7b963fb43e3b90a4d0ffe64c20cacb4a4ded5f8c3a9a",
+    "decomp/experiments/wave4-cmw-part4-20261215/declarations/XWorldViewer.pas": "bc0b3a1c1693a32f4ec592bfb2bbf378933940c80176d3edd4e4176daf2d1628",
+    "decomp/experiments/wave4-cmw-part4-20261215/Wave4Part4.dpr": "b9569d54b587bc613b37c05656de085529aad0020090a1a0b4459706b9afc11c",
+    "decomp/experiments/wave4-cmw-part4-20261215/verify.py": "96943c3f8b2e82af0ea90122b5b9c9cef3f540270993b471541d2442757ccb41",
+    "decomp/experiments/wave4-cmw-part4-20261215/proof.json": "45e6cef0cc11fad52364d939d4dc6ff41805f0b328d841df9f164c5f7aaf673e"
+  },
+  "writes": [
+    {
+      "va": 5719056,
+      "file_offset": 1521680,
+      "size": 4,
+      "bytes_hex": "34010000",
+      "baseline_sha256": "8f5ec89b5e5f2c6e327ab329615f76e4621bcd12921b0da187b17495e9efe116",
+      "symbol": "XCover.TXCoverMesh.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5815828,
+      "file_offset": 1618452,
+      "size": 4,
+      "bytes_hex": "ec000000",
+      "baseline_sha256": "3c45ba177bd18b4c875b69c3844cdebf4e7b8d934a1c5b9963955cc31658ee91",
+      "symbol": "XSkyDome.TXSkyDome.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5831488,
+      "file_offset": 1634112,
+      "size": 4,
+      "bytes_hex": "6c070000",
+      "baseline_sha256": "6f42b287a9742df51e820aa2f974ab1393d36e9eada2a7c87b697e05d31452e5",
+      "symbol": "XClouds.TXCloudsBlock.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5831730,
+      "file_offset": 1634354,
+      "size": 4,
+      "bytes_hex": "08fb5800",
+      "baseline_sha256": "f2b4221faefd9df927f628b71392b5421e18bd51f1420e35edf3b035a25b3993",
+      "symbol": "XClouds.TXCloudsBlock.InitTable[2].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 5831432
+    },
+    {
+      "va": 5831734,
+      "file_offset": 1634358,
+      "size": 4,
+      "bytes_hex": "ec000000",
+      "baseline_sha256": "3c45ba177bd18b4c875b69c3844cdebf4e7b8d934a1c5b9963955cc31658ee91",
+      "symbol": "XClouds.TXCloudsBlock.InitTable[2].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456612,
+      "file_offset": 3259236,
+      "size": 4,
+      "bytes_hex": "c4000000",
+      "baseline_sha256": "e2893c3b4596774161caeb4c06812b4c6055b844686f72690f926dd69a9c13e3",
+      "symbol": "XMapGenerator.TXMapGenerator.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7456694,
+      "file_offset": 3259318,
+      "size": 4,
+      "bytes_hex": "d8c57100",
+      "baseline_sha256": "b4a7d0b9a193abde709f80fbf65844ac9b09dd8b26149b670d3909fca3bc68b6",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[4].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456216
+    },
+    {
+      "va": 7456698,
+      "file_offset": 3259322,
+      "size": 4,
+      "bytes_hex": "8c000000",
+      "baseline_sha256": "c40f565ed2d504c2d594598745e2886754111946c68db0b79622eb86621fd505",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[4].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456702,
+      "file_offset": 3259326,
+      "size": 4,
+      "bytes_hex": "00c67100",
+      "baseline_sha256": "5799ffc1359afe7d8d15af1cddbd4ed6e8bed23299dce5586bba0fcb6700d975",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[5].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456256
+    },
+    {
+      "va": 7456706,
+      "file_offset": 3259330,
+      "size": 4,
+      "bytes_hex": "90000000",
+      "baseline_sha256": "0e6c738e4fe755a64a276418309bb5dc7e6bf36772bc0238010718e091a780da",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[5].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456710,
+      "file_offset": 3259334,
+      "size": 4,
+      "bytes_hex": "28c67100",
+      "baseline_sha256": "157d21cdd11c0ca8d92519c8d94c5d4e3e039ff80512bd09ddbcda0554ec9285",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[6].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456296
+    },
+    {
+      "va": 7456714,
+      "file_offset": 3259338,
+      "size": 4,
+      "bytes_hex": "94000000",
+      "baseline_sha256": "ca3f01b2c6041ca6a606a0030c559f468d0e1d68d8eb724a0b60c0ff3b11ce7a",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[6].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456766,
+      "file_offset": 3259390,
+      "size": 4,
+      "bytes_hex": "78c67100",
+      "baseline_sha256": "26212e736e8ecdd36afc96a07d7349b2541d0f511b7b1a1b3876514128cab443",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[13].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456376
+    },
+    {
+      "va": 7456770,
+      "file_offset": 3259394,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[13].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456774,
+      "file_offset": 3259398,
+      "size": 4,
+      "bytes_hex": "c8c67100",
+      "baseline_sha256": "125bf9957c77c3ad97da9597cd2441739c448927f666f6afe1eebd20b39e4df2",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[14].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456456
+    },
+    {
+      "va": 7456778,
+      "file_offset": 3259402,
+      "size": 4,
+      "bytes_hex": "b4000000",
+      "baseline_sha256": "5cdec5d34b5e22aaa37bb0d30be4bea3333f71739f6517e070c46552789f6774",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[14].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7456782,
+      "file_offset": 3259406,
+      "size": 4,
+      "bytes_hex": "18c77100",
+      "baseline_sha256": "910e8437b9b831b3a1643253fba804d8215db28b1f7d31dfd5d803414b86c91e",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[15].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 7456536
+    },
+    {
+      "va": 7456786,
+      "file_offset": 3259410,
+      "size": 4,
+      "bytes_hex": "b8000000",
+      "baseline_sha256": "7a6ce49cbcff8a74e6d85ef9ebb7fe3d0dd5f94a26fd3ab6128d748831dd24ce",
+      "symbol": "XMapGenerator.TXMapGenerator.InitTable[15].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 7532580,
+      "file_offset": 3335204,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "XMapCover.TXClimaticZoneItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7804528,
+      "file_offset": 3607152,
+      "size": 4,
+      "bytes_hex": "50020000",
+      "baseline_sha256": "464442e8c55da35b333dad8538b20dfd5ee78873fc6aa0bd9cdaa696bf2dddb2",
+      "symbol": "XMiniMap.TXMiniMap.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7824760,
+      "file_offset": 3627384,
+      "size": 4,
+      "bytes_hex": "dc000000",
+      "baseline_sha256": "c9ef9bd66be720a334bfda5cb425f28b35f20c5c82cf95c86a41995bdaab34c9",
+      "symbol": "XWorldViewer.TXWorldViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7829168,
+      "file_offset": 3631792,
+      "size": 4,
+      "bytes_hex": "20010000",
+      "baseline_sha256": "e5a7014df44e8bbf3e38920ccd5ccf3d820bf6e0b9e4033da4790e41c6702c01",
+      "symbol": "XHorizonRender.TXHorizonRender.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8232384,
+      "file_offset": 4035008,
+      "size": 4,
+      "bytes_hex": "64000000",
+      "baseline_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+      "symbol": "XTopology.TXTopZone.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8232434,
+      "file_offset": 4035058,
+      "size": 4,
+      "bytes_hex": "549d7d00",
+      "baseline_sha256": "c7d873ff64ed3914b3133d188c51219fd59cd72ae478f4593189f0bde6b8a578",
+      "symbol": "XTopology.TXTopZone.InitTable[0].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8232276
+    },
+    {
+      "va": 8232438,
+      "file_offset": 4035062,
+      "size": 4,
+      "bytes_hex": "54000000",
+      "baseline_sha256": "3fbf037cb6bcb6178ea17e51a1766736cbcb464e4bc6991e76c0961d313c9446",
+      "symbol": "XTopology.TXTopZone.InitTable[0].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8232442,
+      "file_offset": 4035066,
+      "size": 4,
+      "bytes_hex": "789d7d00",
+      "baseline_sha256": "65afdf9c9b8824f4bc40ddeb9715fe7f82eb3f6cdf6be068f098d9ba8a9a082b",
+      "symbol": "XTopology.TXTopZone.InitTable[1].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8232312
+    },
+    {
+      "va": 8232446,
+      "file_offset": 4035070,
+      "size": 4,
+      "bytes_hex": "58000000",
+      "baseline_sha256": "9855cda098dcac49935c7cea75d9960ef8fd001b8fac4d21db934116f50e33c0",
+      "symbol": "XTopology.TXTopZone.InitTable[1].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8427360,
+      "file_offset": 4229984,
+      "size": 4,
+      "bytes_hex": "58010000",
+      "baseline_sha256": "30f2a65fb6f9807c24e188e9470ee93292fa8b970f994324352e5575e12b5071",
+      "symbol": "XDecal.TXDecal.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8428440,
+      "file_offset": 4231064,
+      "size": 4,
+      "bytes_hex": "14000000",
+      "baseline_sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+      "symbol": "XDecal.TXDecalItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8428680,
+      "file_offset": 4231304,
+      "size": 4,
+      "bytes_hex": "28000000",
+      "baseline_sha256": "1a00f51f3029fa4b7e61b9bf7aa9de5a64798857872981f7e056e4f437171955",
+      "symbol": "XDecal.TXDecalCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8440676,
+      "file_offset": 4243300,
+      "size": 4,
+      "bytes_hex": "f0000000",
+      "baseline_sha256": "e6bfd42cb3ef4c11ccd2eb76227f9fa93916250b47c03f644c3171b9be8d9c02",
+      "symbol": "XTerrain.TXTerrain.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8463380,
+      "file_offset": 4266004,
+      "size": 4,
+      "bytes_hex": "cc010000",
+      "baseline_sha256": "c9040aae0ca667c9e86d9abc5d3c5944885cc52a6722d3f6043e743a1350d8f9",
+      "symbol": "XHeightField.TXHeightFieldCacheInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8463430,
+      "file_offset": 4266054,
+      "size": 4,
+      "bytes_hex": "c8238100",
+      "baseline_sha256": "b19c8a9296ffec5bdc3ef5bbe5377950ad8f2dc8217582d9138f298a8d48247f",
+      "symbol": "XHeightField.TXHeightFieldCacheInfo.InitTable[0].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8463304
+    },
+    {
+      "va": 8463434,
+      "file_offset": 4266058,
+      "size": 4,
+      "bytes_hex": "04000000",
+      "baseline_sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+      "symbol": "XHeightField.TXHeightFieldCacheInfo.InitTable[0].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8464004,
+      "file_offset": 4266628,
+      "size": 4,
+      "bytes_hex": "a4010000",
+      "baseline_sha256": "133c2b9ff00b60c1c5f6949b9a2f84e13cd9be66135cfcc2e9bbc248a5de10ff",
+      "symbol": "XHeightField.TXHeightField.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8464230,
+      "file_offset": 4266854,
+      "size": 4,
+      "bytes_hex": "98258100",
+      "baseline_sha256": "09544ec91c072b4836e8bd2f1c78a6e0b39203fef834322cf6c6e8386327b299",
+      "symbol": "XHeightField.TXHeightField.InitTable[0].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8463768
+    },
+    {
+      "va": 8464234,
+      "file_offset": 4266858,
+      "size": 4,
+      "bytes_hex": "30010000",
+      "baseline_sha256": "cbd6abceadd573e94bdf9ec8ce4691b2d0cafdf0f4069d30cef8835631e95bd4",
+      "symbol": "XHeightField.TXHeightField.InitTable[0].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8464238,
+      "file_offset": 4266862,
+      "size": 4,
+      "bytes_hex": "e8258100",
+      "baseline_sha256": "ab7d0d747e89be595a4831b4b809394ec6005364fa98a94c7a7fed72ea4d28e8",
+      "symbol": "XHeightField.TXHeightField.InitTable[1].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8463848
+    },
+    {
+      "va": 8464242,
+      "file_offset": 4266866,
+      "size": 4,
+      "bytes_hex": "40010000",
+      "baseline_sha256": "874d4a57ec4bfe979629f5f5537f9926f71f6102abb4634ee48770d1ceb3384e",
+      "symbol": "XHeightField.TXHeightField.InitTable[1].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8464246,
+      "file_offset": 4266870,
+      "size": 4,
+      "bytes_hex": "38268100",
+      "baseline_sha256": "5111bab1eef9b10e193192eedd1958e7f55fdc08557d0132f5a620c1d526be0c",
+      "symbol": "XHeightField.TXHeightField.InitTable[2].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8463928
+    },
+    {
+      "va": 8464250,
+      "file_offset": 4266874,
+      "size": 4,
+      "bytes_hex": "44010000",
+      "baseline_sha256": "cec7aba2ed1822cf4974c4e09f55d51cbac00d11873c3dba12d74d7b8899f78b",
+      "symbol": "XHeightField.TXHeightField.InitTable[2].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8514776,
+      "file_offset": 4317400,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "XSpacePartition.TXSpaceSector.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8515076,
+      "file_offset": 4317700,
+      "size": 4,
+      "bytes_hex": "e0010000",
+      "baseline_sha256": "961ae28829f0b1cfbd073eff070ac5ea8994618c0e84fab4764367464a14b854",
+      "symbol": "XSpacePartition.TXSpacePartition.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8515302,
+      "file_offset": 4317926,
+      "size": 4,
+      "bytes_hex": "b8ed8100",
+      "baseline_sha256": "a76b2336126c68ba434dbbcb1b90a6ae56082db28c79c31b07b42c9ee6149ea2",
+      "symbol": "XSpacePartition.TXSpacePartition.InitTable[0].TypeInfoPtr",
+      "role": "class_metadata_init_table_typeinfo_ptr",
+      "reloc_target_va": 8515000
+    },
+    {
+      "va": 8515306,
+      "file_offset": 4317930,
+      "size": 4,
+      "bytes_hex": "bc000000",
+      "baseline_sha256": "c954e62382e2b0114ad3e057972f9eecab85e6be781fe8f73ed3f7783601747e",
+      "symbol": "XSpacePartition.TXSpacePartition.InitTable[0].FieldOffset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 8710588,
+      "file_offset": 4513212,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "XCliff.TXCliffProxy.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8710896,
+      "file_offset": 4513520,
+      "size": 4,
+      "bytes_hex": "b8000000",
+      "baseline_sha256": "7a6ce49cbcff8a74e6d85ef9ebb7fe3d0dd5f94a26fd3ab6128d748831dd24ce",
+      "symbol": "XCliff.TXWaterProxy.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

@@ -1,0 +1,868 @@
+{
+  "schema": 1,
+  "name": "wave4-reloc-final-20261215",
+  "route": "pe-base-relocations",
+  "evidence": "decomp/experiments/wave4-reloc-final-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-reloc-final-20261215/proof.json": "d480a9b1ecf49194395bd2e8a200ccb425fcd0a8aa7dadc63501b99bf6d3a18e",
+    "decomp/experiments/wave4-reloc-final-20261215/verify.py": "8159f7b26bddefe63f183c64fe39bb345a37c1a3bc18c067b0976eecb67f7b6e"
+  },
+  "writes": [
+    {
+      "va": 9535864,
+      "file_offset": 5282168,
+      "size": 2,
+      "bytes_hex": "143e",
+      "baseline_sha256": "0d521f2ba3d7a96946cec4dac0a37de5a552582c4b4d323235afbb0682d55fe2",
+      "symbol": "PE .reloc HIGHLOW for 0x0047de14",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9535866,
+      "file_offset": 5282170,
+      "size": 2,
+      "bytes_hex": "183e",
+      "baseline_sha256": "c4712bbb4ee9549d887bd183715a235e576f29d4fe7e5ba4c4cadbf8717ef05c",
+      "symbol": "PE .reloc HIGHLOW for 0x0047de18",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9535946,
+      "file_offset": 5282250,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x0007d000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9554572,
+      "file_offset": 5300876,
+      "size": 4,
+      "bytes_hex": "f4030000",
+      "baseline_sha256": "0e829d5f1d9af0212dc80a3399fbce29a7f602c19f14261e87ad7503a8c6e264",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x000c7000 (502 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9555322,
+      "file_offset": 5301626,
+      "size": 2,
+      "bytes_hex": "a23b",
+      "baseline_sha256": "e373a674bd0437c0def015969c2ec5495bcd2031095ffcbdfb3c0100e70a8233",
+      "symbol": "PE .reloc HIGHLOW for 0x004c7ba2",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9555324,
+      "file_offset": 5301628,
+      "size": 2,
+      "bytes_hex": "aa3b",
+      "baseline_sha256": "9151ae85d403d941acfb6b2c9c109376a6db3c24a9c7a1a8d9d37cf5557acdaf",
+      "symbol": "PE .reloc HIGHLOW for 0x004c7baa",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9555584,
+      "file_offset": 5301888,
+      "size": 4,
+      "bytes_hex": "54020000",
+      "baseline_sha256": "c4cc11027cbc7ea14585555fadd882c9f4f0019e20a70540cb312ac97ce931fc",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x000c8000 (293 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9556074,
+      "file_offset": 5302378,
+      "size": 2,
+      "bytes_hex": "c63b",
+      "baseline_sha256": "376023ab0c0a9351e53f24003577c1287c6a13efddd788735c5ecad16cbf57bf",
+      "symbol": "PE .reloc HIGHLOW for 0x004c8bc6",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9556076,
+      "file_offset": 5302380,
+      "size": 2,
+      "bytes_hex": "ce3b",
+      "baseline_sha256": "bcc92730d3f27227d85527c6214772ffc3d144d99685f25e6c0abb13cdb245e5",
+      "symbol": "PE .reloc HIGHLOW for 0x004c8bce",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9556174,
+      "file_offset": 5302478,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x000c8000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9558652,
+      "file_offset": 5304956,
+      "size": 4,
+      "bytes_hex": "5c030000",
+      "baseline_sha256": "d6078b8e3ce194f44200c9a9a6a70134210c11e00df6ce1f4bd210dd89a7fdb0",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x000e7000 (425 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9559154,
+      "file_offset": 5305458,
+      "size": 2,
+      "bytes_hex": "de36",
+      "baseline_sha256": "e79fa80dedb31c17b8cb6ec1ac434e693a0b7ec8c102707ab4d979dce0dda250",
+      "symbol": "PE .reloc HIGHLOW for 0x004e76de",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9559506,
+      "file_offset": 5305810,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x000e7000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9573316,
+      "file_offset": 5319620,
+      "size": 2,
+      "bytes_hex": "6a31",
+      "baseline_sha256": "08243666f926aa4e5b884b8ef1fc3b93d19e191a793581530616bd2e032c4761",
+      "symbol": "PE .reloc HIGHLOW for 0x0052f16a",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9590252,
+      "file_offset": 5336556,
+      "size": 4,
+      "bytes_hex": "34020000",
+      "baseline_sha256": "9641beffb2907873bd5284181c9130ca8dc4680037c0c709373a4f23aa08e1cf",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x0017f000 (278 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9590448,
+      "file_offset": 5336752,
+      "size": 2,
+      "bytes_hex": "7633",
+      "baseline_sha256": "e0d2747b9ab7abb6eb65e0373fa1b428a28bd6d8a2380106dcc080f58005ee14",
+      "symbol": "PE .reloc HIGHLOW for 0x0057f376",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9590450,
+      "file_offset": 5336754,
+      "size": 2,
+      "bytes_hex": "7e33",
+      "baseline_sha256": "75bfc82cd3f04b15bac55ef56b0f62539f8ea9eef7668f2e29766ce2ed991310",
+      "symbol": "PE .reloc HIGHLOW for 0x0057f37e",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9590452,
+      "file_offset": 5336756,
+      "size": 2,
+      "bytes_hex": "8633",
+      "baseline_sha256": "452e6a03e2e57596967f4c0cedcf2e4de5995dabaae9803c50df1badc9feda49",
+      "symbol": "PE .reloc HIGHLOW for 0x0057f386",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9590454,
+      "file_offset": 5336758,
+      "size": 2,
+      "bytes_hex": "8e33",
+      "baseline_sha256": "ccf76fe2e4193f176c569ac5faa157c1e8936863a34a5b114deedc1d224abbd4",
+      "symbol": "PE .reloc HIGHLOW for 0x0057f38e",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9592716,
+      "file_offset": 5339020,
+      "size": 2,
+      "bytes_hex": "323c",
+      "baseline_sha256": "0c137b3f520c2b1892fdc4e0a410fa21d11dfdafbcedb290f7898a08b36fb338",
+      "symbol": "PE .reloc HIGHLOW for 0x0058fc32",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9642104,
+      "file_offset": 5388408,
+      "size": 2,
+      "bytes_hex": "423a",
+      "baseline_sha256": "4b9fe0d5d78a1a302f4cbf8b3677441c2d25e181cb8ef97759da9bc07bde4a0f",
+      "symbol": "PE .reloc HIGHLOW for 0x006c8a42",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9647116,
+      "file_offset": 5393420,
+      "size": 2,
+      "bytes_hex": "da35",
+      "baseline_sha256": "7e2437985c44f0c8d124780f4d23347da175d8958790ae112eb708d2ab5eb777",
+      "symbol": "PE .reloc HIGHLOW for 0x006eb5da",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9647118,
+      "file_offset": 5393422,
+      "size": 2,
+      "bytes_hex": "0636",
+      "baseline_sha256": "6e7dfd638ffb24bb6bc2585b0032e5cf634d57171e3e1cd5336a792ebfa98e8e",
+      "symbol": "PE .reloc HIGHLOW for 0x006eb606",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9647202,
+      "file_offset": 5393506,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x002eb000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9659334,
+      "file_offset": 5405638,
+      "size": 2,
+      "bytes_hex": "b637",
+      "baseline_sha256": "df8ac91c56a78becc54821349241d15614c9311a4f596942e414eaa7cf8fff4a",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c7b6",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9659336,
+      "file_offset": 5405640,
+      "size": 2,
+      "bytes_hex": "be37",
+      "baseline_sha256": "2a7ad4a7624c912834ea5265e8ecc8c5a56e8fab0a46582f1ef8e76b7481b22e",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c7be",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9659338,
+      "file_offset": 5405642,
+      "size": 2,
+      "bytes_hex": "c637",
+      "baseline_sha256": "c775ed7753ba72c708c0d373be3e3edf2a84bee5297acc4cbab655addd90e54f",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c7c6",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9659352,
+      "file_offset": 5405656,
+      "size": 2,
+      "bytes_hex": "fe37",
+      "baseline_sha256": "191b0dd27558cd3b67a08bda292900081dddccaaca59986df4e920418e9bc11c",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c7fe",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9659354,
+      "file_offset": 5405658,
+      "size": 2,
+      "bytes_hex": "0638",
+      "baseline_sha256": "f06e15ebb9473c729e94f2f809b2b6e9f35758f8f7ff9bd9a9c2393d9987b592",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c806",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9659356,
+      "file_offset": 5405660,
+      "size": 2,
+      "bytes_hex": "0e38",
+      "baseline_sha256": "354a7f34d63ef117a1c032fcadbb973529401958f33c250e648e1a1e31863375",
+      "symbol": "PE .reloc HIGHLOW for 0x0071c80e",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9676396,
+      "file_offset": 5422700,
+      "size": 2,
+      "bytes_hex": "2a32",
+      "baseline_sha256": "999bfc4bc7e0f02c9a94f9e8a09183a214ef8070c3bd3a5a97cc75f51e5e9225",
+      "symbol": "PE .reloc HIGHLOW for 0x0079122a",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9682932,
+      "file_offset": 5429236,
+      "size": 4,
+      "bytes_hex": "a8000000",
+      "baseline_sha256": "0750704287b7ada46d7010af7c2e4c49ea779d5d36274405e850d76b1e8bb597",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x003d9000 (79 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9683018,
+      "file_offset": 5429322,
+      "size": 2,
+      "bytes_hex": "f23d",
+      "baseline_sha256": "da830f4b9791cfcb40cf51ee3744441bdbda85e03f549990e5c355d1d920fe6b",
+      "symbol": "PE .reloc HIGHLOW for 0x007d9df2",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9683020,
+      "file_offset": 5429324,
+      "size": 2,
+      "bytes_hex": "fa3d",
+      "baseline_sha256": "98b7f1887873e2b299acbe66df1319d2460b5631cff50482ebe7a576d642a9d4",
+      "symbol": "PE .reloc HIGHLOW for 0x007d9dfa",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9683094,
+      "file_offset": 5429398,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x003d9000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9692284,
+      "file_offset": 5438588,
+      "size": 4,
+      "bytes_hex": "50010000",
+      "baseline_sha256": "2e61bcea597570e82112505d266b413c3013bf4c8f40c2d096dc2584643eb1ce",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x00412000 (164 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9692354,
+      "file_offset": 5438658,
+      "size": 2,
+      "bytes_hex": "4634",
+      "baseline_sha256": "015b7913470194d2a46ead719afc7768a3c4e8af770766cfe7898d7d834c0362",
+      "symbol": "PE .reloc HIGHLOW for 0x00812446",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9692554,
+      "file_offset": 5438858,
+      "size": 2,
+      "bytes_hex": "6637",
+      "baseline_sha256": "9327ca99aaea2b8f025e61e53b64fcdd38d7e5c0ad893c4ed271d3622ac14548",
+      "symbol": "PE .reloc HIGHLOW for 0x00812766",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9692556,
+      "file_offset": 5438860,
+      "size": 2,
+      "bytes_hex": "6e37",
+      "baseline_sha256": "6f5eba2319bd7584711fc21c2eb5d4bb863327bb7a5aec7ea92effdbf917cd8f",
+      "symbol": "PE .reloc HIGHLOW for 0x0081276e",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9692558,
+      "file_offset": 5438862,
+      "size": 2,
+      "bytes_hex": "7637",
+      "baseline_sha256": "22a706ae67234e9fce89f07dead8e03e2c9d2e3a3eafa30c86fae1508074a672",
+      "symbol": "PE .reloc HIGHLOW for 0x00812776",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9693544,
+      "file_offset": 5439848,
+      "size": 4,
+      "bytes_hex": "1c010000",
+      "baseline_sha256": "871cd8edd0dbd8de891216d6409fba14bb5f0f72b880c5fcc512218b282298fb",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x0041e000 (137 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9693814,
+      "file_offset": 5440118,
+      "size": 2,
+      "bytes_hex": "e63e",
+      "baseline_sha256": "fbb927d1fd2959e9b7850498609ed7b3b77fe3424012d41e6e2c368caf5f5a5e",
+      "symbol": "PE .reloc HIGHLOW for 0x0081eee6",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9693822,
+      "file_offset": 5440126,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x0041e000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9694782,
+      "file_offset": 5441086,
+      "size": 2,
+      "bytes_hex": "423a",
+      "baseline_sha256": "4b9fe0d5d78a1a302f4cbf8b3677441c2d25e181cb8ef97759da9bc07bde4a0f",
+      "symbol": "PE .reloc HIGHLOW for 0x0082da42",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9694784,
+      "file_offset": 5441088,
+      "size": 2,
+      "bytes_hex": "4a3a",
+      "baseline_sha256": "51dbfe12f00727a082c410534d5f60fd969b20c83535accdb6af4207e3b84ce2",
+      "symbol": "PE .reloc HIGHLOW for 0x0082da4a",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9694814,
+      "file_offset": 5441118,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x0042d000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9706488,
+      "file_offset": 5452792,
+      "size": 4,
+      "bytes_hex": "48010000",
+      "baseline_sha256": "a50fc43cc7ee18f1253543d83adab5b9271ac88ba592b7d3de0ef0e95cc4b224",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x0046d000 (159 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9706728,
+      "file_offset": 5453032,
+      "size": 2,
+      "bytes_hex": "2e3d",
+      "baseline_sha256": "ca6738d0ec0ef4e5babd885883149e6fb472a1f0df70e179cd39f7a19b06d2c2",
+      "symbol": "PE .reloc HIGHLOW for 0x0086dd2e",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9706810,
+      "file_offset": 5453114,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x0046d000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9714970,
+      "file_offset": 5461274,
+      "size": 2,
+      "bytes_hex": "f031",
+      "baseline_sha256": "10347f30638c0e299b78054c29d8053511cfdc3f8159ee88d137117b2a9798c9",
+      "symbol": "PE .reloc HIGHLOW for 0x008921f0",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9715234,
+      "file_offset": 5461538,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x00492000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9728020,
+      "file_offset": 5474324,
+      "size": 4,
+      "bytes_hex": "8c010000",
+      "baseline_sha256": "09cbb9b17fc0a0befa0d834db801dcaeb81f0a2f6ca21895ae5d9577cf21b63a",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004d1000 (193 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9728214,
+      "file_offset": 5474518,
+      "size": 2,
+      "bytes_hex": "6038",
+      "baseline_sha256": "ec7ad3852203da03a1def5f98bcd8b1eb56e812a2ebea1f998491793be994c73",
+      "symbol": "PE .reloc HIGHLOW for 0x008d1860",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9728326,
+      "file_offset": 5474630,
+      "size": 2,
+      "bytes_hex": "7c3a",
+      "baseline_sha256": "cf72227938b5ddddba577745413c8b43467f54f8d2607489fcfeacd160387202",
+      "symbol": "PE .reloc HIGHLOW for 0x008d1a7c",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9728390,
+      "file_offset": 5474694,
+      "size": 2,
+      "bytes_hex": "a43b",
+      "baseline_sha256": "0095a312b45f8b40d44ce39be9de889cfd2ca750d6e206e0c4ad88956e7f8cff",
+      "symbol": "PE .reloc HIGHLOW for 0x008d1ba4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9728410,
+      "file_offset": 5474714,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004d1000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9737968,
+      "file_offset": 5484272,
+      "size": 4,
+      "bytes_hex": "80010000",
+      "baseline_sha256": "d6fdf1608d1f8ebee507044ae1898e3fdbda97b1b0debe89e16d390494319968",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004ee000 (187 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9738190,
+      "file_offset": 5484494,
+      "size": 2,
+      "bytes_hex": "7c33",
+      "baseline_sha256": "21234f47b1c46620378ddbbb9f04f6b88fdaeab95e572fd35e1ea439fa548759",
+      "symbol": "PE .reloc HIGHLOW for 0x008ee37c",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9738346,
+      "file_offset": 5484650,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004ee000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9740972,
+      "file_offset": 5487276,
+      "size": 4,
+      "bytes_hex": "9c010000",
+      "baseline_sha256": "d06086706c6f1c4078c614438212206486cf65abedfa49104c46c9b4d9467c10",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004f3000 (201 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9741314,
+      "file_offset": 5487618,
+      "size": 2,
+      "bytes_hex": "143c",
+      "baseline_sha256": "5037a1a488341eba8edd1c03f3be1794762afc6f888e290cbfe9d6348f087cb7",
+      "symbol": "PE .reloc HIGHLOW for 0x008f3c14",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9741378,
+      "file_offset": 5487682,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004f3000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9741384,
+      "file_offset": 5487688,
+      "size": 4,
+      "bytes_hex": "7c000000",
+      "baseline_sha256": "041f8c928efceefce56b2faccc0c0067fe7f247dcb297fb6972c27c932c7c8f1",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004f4000 (57 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9741418,
+      "file_offset": 5487722,
+      "size": 2,
+      "bytes_hex": "603c",
+      "baseline_sha256": "7c72dba65e2079e9b705f3359c9880b44bdd4780cfc749814afb00293a12d935",
+      "symbol": "PE .reloc HIGHLOW for 0x008f4c60",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9741502,
+      "file_offset": 5487806,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004f4000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9743184,
+      "file_offset": 5489488,
+      "size": 4,
+      "bytes_hex": "90020000",
+      "baseline_sha256": "dd4d342296553d1cab069ffdf43481eabe2fc8816dd0964a07fad5d10eb50a24",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004fa000 (323 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9743374,
+      "file_offset": 5489678,
+      "size": 2,
+      "bytes_hex": "b436",
+      "baseline_sha256": "fae0ec28890d43ab484d87a587372c7dbe4bd1c0bcd6945e74a5491c5880dcdf",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6b4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743376,
+      "file_offset": 5489680,
+      "size": 2,
+      "bytes_hex": "b836",
+      "baseline_sha256": "acf83065b06fe6840d30e5fdb4ce5acd3a6ebdcb7b025a34da9a9a0474dff7d0",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6b8",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743378,
+      "file_offset": 5489682,
+      "size": 2,
+      "bytes_hex": "bc36",
+      "baseline_sha256": "5391bfbedbe590b90fb72a51b5c6d949c38afdf7a034643089c2d94708a75d00",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6bc",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743380,
+      "file_offset": 5489684,
+      "size": 2,
+      "bytes_hex": "c036",
+      "baseline_sha256": "3163e58d19d967086ccb6a4ebc06f0c2940e122aa4be4466270b0c4ca6229fe6",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6c0",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743382,
+      "file_offset": 5489686,
+      "size": 2,
+      "bytes_hex": "c436",
+      "baseline_sha256": "d5b3935601cd5569ecf0b4029ddb61b406b51b7cffc95b859d7243e648778284",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6c4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743384,
+      "file_offset": 5489688,
+      "size": 2,
+      "bytes_hex": "c836",
+      "baseline_sha256": "fbb841b5ea7e0a11d88f421e7b9469020b192818409173b79e6ad131c37a8a57",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6c8",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743386,
+      "file_offset": 5489690,
+      "size": 2,
+      "bytes_hex": "cc36",
+      "baseline_sha256": "69dffc0fe82531c0b9b84db1f4bf89fa351fc4790e72b5b44106aeb0197efd18",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6cc",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743388,
+      "file_offset": 5489692,
+      "size": 2,
+      "bytes_hex": "d036",
+      "baseline_sha256": "dee2ebfd061b01d02154cde51d9e2a70805ea6843f7f9aae80544f97c0f24c09",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6d0",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743390,
+      "file_offset": 5489694,
+      "size": 2,
+      "bytes_hex": "d436",
+      "baseline_sha256": "79642068e50edc738354e84b872e9a970c6df27e9e523877d4e269b645005c9a",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6d4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743392,
+      "file_offset": 5489696,
+      "size": 2,
+      "bytes_hex": "d836",
+      "baseline_sha256": "d69d59d7154d11fcb3bbaf0a8ec6ebd527447602ff3718f09303904175e9995b",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6d8",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743394,
+      "file_offset": 5489698,
+      "size": 2,
+      "bytes_hex": "dc36",
+      "baseline_sha256": "579b6cc24588e23a1b4dae7da39b218371b5a43ea3715a52b860db3a9c0c9979",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6dc",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743396,
+      "file_offset": 5489700,
+      "size": 2,
+      "bytes_hex": "e036",
+      "baseline_sha256": "72fb57dcb5ad6fa992adfb286e6bf4ba072a59cd27028d2e624671d22b4fc9f3",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6e0",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743398,
+      "file_offset": 5489702,
+      "size": 2,
+      "bytes_hex": "e436",
+      "baseline_sha256": "5369aeb7a82bb812fc11e9ff5c578849fad9d7072ea1f1ca1977cb7e278a2f75",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6e4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743400,
+      "file_offset": 5489704,
+      "size": 2,
+      "bytes_hex": "e836",
+      "baseline_sha256": "559844953a0906ebf46b59313dd6b578cf820ab8542f2ec2fddc9c111d6af50b",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6e8",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743402,
+      "file_offset": 5489706,
+      "size": 2,
+      "bytes_hex": "ec36",
+      "baseline_sha256": "b61ad7d16557fcef46eeca035b224fbd9f961eec12470bd0c6dda04a0498a9db",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6ec",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743404,
+      "file_offset": 5489708,
+      "size": 2,
+      "bytes_hex": "f036",
+      "baseline_sha256": "96aebaf5c1b380ab5b2700ba4414591f3ab14d757eafd8cab7bcec1bf26f439e",
+      "symbol": "PE .reloc HIGHLOW for 0x008fa6f0",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9743834,
+      "file_offset": 5490138,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004fa000",
+      "role": "reloc_padding"
+    },
+    {
+      "va": 9744864,
+      "file_offset": 5491168,
+      "size": 2,
+      "bytes_hex": "183f",
+      "baseline_sha256": "c297fc0cfd7cd8850ebdd84e5d9022cff400c94016fde1cb6db201c0aaa69d46",
+      "symbol": "PE .reloc HIGHLOW for 0x008fbf18",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9744892,
+      "file_offset": 5491196,
+      "size": 2,
+      "bytes_hex": "503f",
+      "baseline_sha256": "7a400f49d1bffacdb97d5fe54ce0f175f34e9046465093ed0dabd67a74a26e76",
+      "symbol": "PE .reloc HIGHLOW for 0x008fbf50",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9744984,
+      "file_offset": 5491288,
+      "size": 4,
+      "bytes_hex": "1c070000",
+      "baseline_sha256": "85ecabd1eae862d539aa376d898816096836ffbcf7ade7662c2e3e58b1ce47f7",
+      "symbol": "PE .reloc block SizeOfBlock for page 0x004fc000 (905 entries)",
+      "role": "reloc_block_size"
+    },
+    {
+      "va": 9745008,
+      "file_offset": 5491312,
+      "size": 2,
+      "bytes_hex": "2830",
+      "baseline_sha256": "a64d176801c79a6222d3104c013e037f6b13156661ce889517c9c20cd5768963",
+      "symbol": "PE .reloc HIGHLOW for 0x008fc028",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9745144,
+      "file_offset": 5491448,
+      "size": 2,
+      "bytes_hex": "3831",
+      "baseline_sha256": "5316ca1c5ddca8e6ceccfce58f3b8540e540ee22f6180fb89492904051b3d531",
+      "symbol": "PE .reloc HIGHLOW for 0x008fc138",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9745734,
+      "file_offset": 5492038,
+      "size": 2,
+      "bytes_hex": "d435",
+      "baseline_sha256": "4510e3003d1f3592f5971e54543b59ef699fbd3c9ae24c40e604647c70622a38",
+      "symbol": "PE .reloc HIGHLOW for 0x008fc5d4",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9745758,
+      "file_offset": 5492062,
+      "size": 2,
+      "bytes_hex": "0436",
+      "baseline_sha256": "b323533d14fb05c5d0fc4d8288532e1929b3003468f875e8ade5600f2b3c1210",
+      "symbol": "PE .reloc HIGHLOW for 0x008fc604",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9746146,
+      "file_offset": 5492450,
+      "size": 2,
+      "bytes_hex": "0c39",
+      "baseline_sha256": "db4ff772e3e9af0b0aa6445673f21500861519df3308c322c1aa07e70511643d",
+      "symbol": "PE .reloc HIGHLOW for 0x008fc90c",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9746528,
+      "file_offset": 5492832,
+      "size": 2,
+      "bytes_hex": "083c",
+      "baseline_sha256": "793e4acf78b95e4056fe0e8798074b490fae950b1f032403d3b6a64440884eba",
+      "symbol": "PE .reloc HIGHLOW for 0x008fcc08",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9746640,
+      "file_offset": 5492944,
+      "size": 2,
+      "bytes_hex": "e83c",
+      "baseline_sha256": "3926a544c6db3df1161f3b0c87d89e343347869c49dcb9e281b960b99cdadbc8",
+      "symbol": "PE .reloc HIGHLOW for 0x008fcce8",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9746684,
+      "file_offset": 5492988,
+      "size": 2,
+      "bytes_hex": "403d",
+      "baseline_sha256": "3ca2c049d3c203e65665682c4c38e63b65517fb35a45ec1cbe6398231631ec6f",
+      "symbol": "PE .reloc HIGHLOW for 0x008fcd40",
+      "role": "reloc_highlow"
+    },
+    {
+      "va": 9746798,
+      "file_offset": 5493102,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "PE .reloc block 4-byte alignment pad for page 0x004fc000",
+      "role": "reloc_padding"
+    }
+  ]
+}

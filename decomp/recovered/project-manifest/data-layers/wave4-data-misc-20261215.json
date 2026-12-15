@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "wave4-data-misc-20261215",
+  "route": "wave4-data-misc-witness",
+  "evidence": "decomp/experiments/wave4-data-misc-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-data-misc-20261215/Wave4DataMiscWitness.pas": "e2822b35281b5f9e30ce21f45ae04e83ab863c97d6c8cb64431e906e61ee3bec",
+    "decomp/experiments/wave4-data-misc-20261215/Wave4DataMiscWitnessLib.dpr": "3c62fc060d06a6bc7c9d9be884d577efc7eb90f1b7dcbb2ba4865d09cb6960ea",
+    "decomp/experiments/wave4-data-misc-20261215/proof.json": "344d54a0c2e3bc2be148e4d5beb66b209dffec200ba78055bec6f465a63fb80a",
+    "decomp/experiments/wave4-data-misc-20261215/verify.py": "4cbde34399f24709f8481a7702ca8352cc2bb501bc4bda7a4c36a78fc18c8237"
+  },
+  "writes": [
+    {
+      "va": 4709908,
+      "file_offset": 512532,
+      "size": 4,
+      "bytes_hex": "143c8f00",
+      "baseline_sha256": "6a5c2f6b5a59d12c6d9a25d6755df89e247edc197fb24292605db74186b08d95",
+      "symbol": "Forms.InitImports[0].Dest (@Forms.HintWindowClass)",
+      "role": "init_imports_dest",
+      "reloc_target_va": 9387028
+    },
+    {
+      "va": 4709912,
+      "file_offset": 512536,
+      "size": 4,
+      "bytes_hex": "f07e4800",
+      "baseline_sha256": "6181a76e35db2b17d9de051524572e90e99ee9dc6525070b8b1c04fc42021771",
+      "symbol": "Forms.InitImports[0].Src (@Controls.THintWindow.vmtSelfPtr)",
+      "role": "init_imports_src",
+      "reloc_target_va": 4751088
+    },
+    {
+      "va": 5585428,
+      "file_offset": 1388052,
+      "size": 4,
+      "bytes_hex": "4c3f5500",
+      "baseline_sha256": "4eea77fdc371a33e047067c03df3490d46dd700255e5fbc66021f3502185648b",
+      "symbol": "OSWFileOSM.TOSWOSMVectorFile.vmtSlot10 (SaveToStream)",
+      "role": "vmt_method_slot",
+      "reloc_target_va": 5586764
+    },
+    {
+      "va": 8987120,
+      "file_offset": 4789744,
+      "size": 4,
+      "bytes_hex": "7cb28f00",
+      "baseline_sha256": "d3d094799fdb1db9694852131de82d13799aec046c76aff4d96da1927405601e",
+      "symbol": "OSWCrossPlatform.InitResStringImports[0].Dest (@OSWCrossPlatform.OSWAllFilter)",
+      "role": "init_resstring_imports_dest",
+      "reloc_target_va": 9417340
+    },
+    {
+      "va": 9216444,
+      "file_offset": 5019068,
+      "size": 1,
+      "bytes_hex": "cc",
+      "baseline_sha256": "1dd8312636f6a0bf3d21fa2855e63072507453e93a5ced4301b364e91c9d87d6",
+      "symbol": "frmDWSDebugger.TFormDWSDebugger.thunk_lead (1 B int3)",
+      "role": "interface_thunk_lead"
+    },
+    {
+      "va": 9216501,
+      "file_offset": 5019125,
+      "size": 4,
+      "bytes_hex": "ab49b6ff",
+      "baseline_sha256": "47f39ff8dc5a2d6b37d773b832e3cc3a3b278775b069402df1034251c04426a4",
+      "symbol": "frmDWSDebugger.TFormDWSDebugger.thunk_4_target (jmp Classes.TComponent._AddRef)",
+      "role": "interface_thunk_rel32"
+    },
+    {
+      "va": 9216514,
+      "file_offset": 5019138,
+      "size": 4,
+      "bytes_hex": "be49b6ff",
+      "baseline_sha256": "3a970e3bfb6a2b5f84357baaac3290da5a51cc5371f26faf389897d6134abb5c",
+      "symbol": "frmDWSDebugger.TFormDWSDebugger.thunk_5_target (jmp Classes.TComponent._Release)",
+      "role": "interface_thunk_rel32"
+    },
+    {
+      "va": 9328560,
+      "file_offset": 5131184,
+      "size": 4,
+      "bytes_hex": "e0efb1ff",
+      "baseline_sha256": "436826eee4676e7d117ccc540c3c14501cadf38bbf63bece6750e3b2f3e93df1",
+      "symbol": "TntButtons.TTntSpeedButton.thunk_1_dynamic_target (call System.@FindDynaInst)",
+      "role": "interface_thunk_rel32"
+    },
+    {
+      "va": 9379889,
+      "file_offset": 5182001,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "DATA alignment fill 0x008f2031..0x008f2034 after System.JITEnable (3 B lea eax, [eax+0])",
+      "role": "data_alignment_fill"
+    },
+    {
+      "va": 9380040,
+      "file_offset": 5182152,
+      "size": 12,
+      "bytes_hex": "000000000000000000000000",
+      "baseline_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "symbol": "SysInit.Module: TLibModule tail fields (DataInstance, ResInstance, Reserved)",
+      "role": "initialized_global_tail"
+    },
+    {
+      "va": 9386480,
+      "file_offset": 5188592,
+      "size": 8,
+      "bytes_hex": "0304000002040000",
+      "baseline_sha256": "50ec02b67397319bad597f9c9bd7de8f0775b7561b2b6149955b655d310fa86d",
+      "symbol": "ComCtrls.TToolButton.SetDown.DownMessage: array[Boolean] of Integer = (TB_PRESSBUTTON, TB_CHECKBUTTON)",
+      "role": "initialized_typed_const"
+    },
+    {
+      "va": 9387028,
+      "file_offset": 5189140,
+      "size": 4,
+      "bytes_hex": "3c7f4800",
+      "baseline_sha256": "100931d85590c69f35f02592db522238ed3c4182692e163faf6294b15c78324f",
+      "symbol": "Forms.HintWindowClass: THintWindowClass = Controls.THintWindow",
+      "role": "initialized_global_reloc",
+      "reloc_target_va": 4751164
+    },
+    {
+      "va": 9390880,
+      "file_offset": 5192992,
+      "size": 4,
+      "bytes_hex": "0000803f",
+      "baseline_sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+      "symbol": "OSWGeometry.ZHmgPoint[3]: Single = 1.0",
+      "role": "initialized_typed_const_tail"
+    },
+    {
+      "va": 9396756,
+      "file_offset": 5198868,
+      "size": 16,
+      "bytes_hex": "4652414d45203030302e2e2e2e2e2e2e",
+      "baseline_sha256": "91be6d7acfc254cd488ab6153159ca09cf7228850564b07ba2bf7d0ea552f8b6",
+      "symbol": "OSWFileOSM.OSMFrameName: array[0..15] of Char = 'FRAME 000.......'",
+      "role": "initialized_typed_const"
+    },
+    {
+      "va": 9413880,
+      "file_offset": 5215992,
+      "size": 4,
+      "bytes_hex": "01000000",
+      "baseline_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "symbol": "XDMScript.ExactSerializedType: Integer = 1",
+      "role": "initialized_typed_const"
+    },
+    {
+      "va": 9413884,
+      "file_offset": 5215996,
+      "size": 4,
+      "bytes_hex": "00000000",
+      "baseline_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "symbol": "XDMScript.ConvertedSerializedType: Integer = 0",
+      "role": "initialized_typed_const"
+    },
+    {
+      "va": 9414429,
+      "file_offset": 5216541,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "DATA alignment fill 0x008fa71d..0x008fa720 after XTerrainData.CliffApplyToInt (3 B lea eax, [eax+0])",
+      "role": "data_alignment_fill"
+    },
+    {
+      "va": 9414437,
+      "file_offset": 5216549,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "DATA alignment fill 0x008fa725..0x008fa728 after XTerrainData.IntToCliffApply (3 B lea eax, [eax+0])",
+      "role": "data_alignment_fill"
+    },
+    {
+      "va": 9416804,
+      "file_offset": 5218916,
+      "size": 1,
+      "bytes_hex": "00",
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "symbol": "DDS.UseSharedDDSDecodeBuffer: Boolean = False",
+      "role": "initialized_global"
+    },
+    {
+      "va": 9416805,
+      "file_offset": 5218917,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "DATA alignment fill 0x008fb065..0x008fb068 after DDS.UseSharedDDSDecodeBuffer (3 B lea eax, [eax+0])",
+      "role": "data_alignment_fill"
+    },
+    {
+      "va": 9417482,
+      "file_offset": 5219594,
+      "size": 2,
+      "bytes_hex": "0000",
+      "baseline_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "symbol": "OSWUtils.WriteCRLFString.LineEnding: Integer = $0A0D (high word 0x0000)",
+      "role": "initialized_typed_const_tail"
+    },
+    {
+      "va": 9424192,
+      "file_offset": 5226304,
+      "size": 4,
+      "bytes_hex": "08fd8f00",
+      "baseline_sha256": "294c4e53eb670f7f8a7b89a84f052a4fc6896b9287ece335244219e928dd95c3",
+      "symbol": "Forms -> Classes.GlobalNameSpace pointer cell (@Classes.GlobalNameSpace)",
+      "role": "unit_import_var_cell",
+      "reloc_target_va": 9436424
+    }
+  ]
+}

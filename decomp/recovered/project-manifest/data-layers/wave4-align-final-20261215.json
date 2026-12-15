@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "name": "wave4-align-final-20261215",
+  "route": "linker-alignment-fill",
+  "evidence": "decomp/experiments/wave4-align-final-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-align-final-20261215/proof.json": "267523a214cef5f5f880b1ffedfaae7e9ba775b2adf0c21266bea50f440414d7",
+    "decomp/experiments/wave4-align-final-20261215/verify.py": "68bb2e127ac9e570a93ef9b613c1a94e1c130a64fd38fc9577a394dedf4e7047"
+  },
+  "writes": [
+    {
+      "va": 4436843,
+      "file_offset": 239467,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0043b36b..0x0043b36c (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 4657289,
+      "file_offset": 459913,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x00471089..0x0047108c (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 4717838,
+      "file_offset": 520462,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x0047fd0e..0x0047fd10 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5012049,
+      "file_offset": 814673,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x004c7a51..0x004c7a54 (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5012086,
+      "file_offset": 814710,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004c7a76..0x004c7a78 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5012122,
+      "file_offset": 814746,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004c7a9a..0x004c7a9c (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5016410,
+      "file_offset": 819034,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004c8b5a..0x004c8b5c (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5220398,
+      "file_offset": 1023022,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004fa82e..0x004fa830 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5220446,
+      "file_offset": 1023070,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x004fa85e..0x004fa860 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5435774,
+      "file_offset": 1238398,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x0052f17e..0x0052f180 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5718683,
+      "file_offset": 1521307,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0057429b..0x0057429c (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5718723,
+      "file_offset": 1521347,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x005742c3..0x005742c4 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5718765,
+      "file_offset": 1521389,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x005742ed..0x005742f0 (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5733179,
+      "file_offset": 1535803,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x00577b3b..0x00577b3c (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7584587,
+      "file_offset": 3387211,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0073bb4b..0x0073bb4c (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7584627,
+      "file_offset": 3387251,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0073bb73..0x0073bb74 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7584669,
+      "file_offset": 3387293,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x0073bb9d..0x0073bba0 (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7692042,
+      "file_offset": 3494666,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x00755f0a..0x00755f0c (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7692078,
+      "file_offset": 3494702,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x00755f2e..0x00755f30 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7741438,
+      "file_offset": 3544062,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x00761ffe..0x00762000 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7741475,
+      "file_offset": 3544099,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x00762023..0x00762024 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 8879853,
+      "file_offset": 4682477,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "CODE alignment fill 0x00877eed..0x00877ef0 (3 B lea eax, [eax+0])",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9031939,
+      "file_offset": 4834563,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0089d103..0x0089d104 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9216575,
+      "file_offset": 5019199,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x008ca23f..0x008ca240 (1 B nop)",
+      "role": "code_alignment_fill"
+    }
+  ]
+}

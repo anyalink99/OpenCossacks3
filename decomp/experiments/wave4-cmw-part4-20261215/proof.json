@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part4-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+  "dcc32_flags": [
+    "-B",
+    "-GD"
+  ],
+  "dcc32_dll_bytes": 119808,
+  "dcc32_map_bytes": 98486,
+  "disjoint_checked_against_layers": [
+    "align-fill-data-layer-20261215",
+    "cmw-data-layer-wave3-20261215",
+    "reloc-data-layer-20261215",
+    "wave4-align-final-20261215",
+    "wave4-cmw-part1-20261215",
+    "wave4-cmw-part2-20261215",
+    "wave4-cmw-part3-20261215",
+    "wave4-cmw-part5-20261215",
+    "wave4-cmw-part6-20261215",
+    "wave4-data-misc-20261215",
+    "wave4-reloc-final-20261215"
+  ],
+  "base_classes": [
+    {
+      "cls": "TPersistentObject",
+      "instance_size": 8
+    },
+    {
+      "cls": "TPersistentObjectList",
+      "instance_size": 28
+    },
+    {
+      "cls": "TOSWBaseSceneObject",
+      "instance_size": 160
+    },
+    {
+      "cls": "TOSWCustomSceneObject",
+      "instance_size": 168
+    },
+    {
+      "cls": "TOSWImmaterialSceneObject",
+      "instance_size": 168
+    },
+    {
+      "cls": "TOSWCameraInvariantObject",
+      "instance_size": 172
+    },
+    {
+      "cls": "TOSWSceneObject",
+      "instance_size": 168
+    },
+    {
+      "cls": "TOSWBaseMesh",
+      "instance_size": 220
+    },
+    {
+      "cls": "TOSWSprite",
+      "instance_size": 380
+    },
+    {
+      "cls": "TOSWDummyCube",
+      "instance_size": 200
+    },
+    {
+      "cls": "TOSWProxyObject",
+      "instance_size": 172
+    }
+  ],
+  "total_classes": 19,
+  "vmt_instance_size_bytes": 76,
+  "total_init_spans": 7,
+  "init_table_bytes": 112,
+  "total_bytes": 188,
+  "classes": [
+    {
+      "unit": "XCover",
+      "cls": "TXCoverMesh",
+      "vmt": "0x00574438",
+      "is_va": "0x00574410",
+      "file_offset": 1521680,
+      "instance_size": 308,
+      "bytes_hex": "34010000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XSkyDome",
+      "cls": "TXSkyDome",
+      "vmt": "0x0058be3c",
+      "is_va": "0x0058be14",
+      "file_offset": 1618452,
+      "instance_size": 236,
+      "bytes_hex": "ec000000",
+      "init_table_va": "0x0058beec",
+      "init_table_fields": 2
+    },
+    {
+      "unit": "XClouds",
+      "cls": "TXCloudsBlock",
+      "vmt": "0x0058fb68",
+      "is_va": "0x0058fb40",
+      "file_offset": 1634112,
+      "instance_size": 1900,
+      "bytes_hex": "6c070000",
+      "init_table_va": "0x0058fc18",
+      "init_table_fields": 3
+    },
+    {
+      "unit": "XMapGenerator",
+      "cls": "TXMapGenerator",
+      "vmt": "0x0071c78c",
+      "is_va": "0x0071c764",
+      "file_offset": 3259236,
+      "instance_size": 196,
+      "bytes_hex": "c4000000",
+      "init_table_va": "0x0071c78c",
+      "init_table_fields": 16
+    },
+    {
+      "unit": "XMapCover",
+      "cls": "TXClimaticZoneItem",
+      "vmt": "0x0072f04c",
+      "is_va": "0x0072f024",
+      "file_offset": 3335204,
+      "instance_size": 52,
+      "bytes_hex": "34000000",
+      "init_table_va": "0x0072f06c",
+      "init_table_fields": 1
+    },
+    {
+      "unit": "XMiniMap",
+      "cls": "TXMiniMap",
+      "vmt": "0x00771698",
+      "is_va": "0x00771670",
+      "file_offset": 3607152,
+      "instance_size": 592,
+      "bytes_hex": "50020000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XWorldViewer",
+      "cls": "TXWorldViewer",
+      "vmt": "0x007765a0",
+      "is_va": "0x00776578",
+      "file_offset": 3627384,
+      "instance_size": 220,
+      "bytes_hex": "dc000000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XHorizonRender",
+      "cls": "TXHorizonRender",
+      "vmt": "0x007776d8",
+      "is_va": "0x007776b0",
+      "file_offset": 3631792,
+      "instance_size": 288,
+      "bytes_hex": "20010000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XTopology",
+      "cls": "TXTopZone",
+      "vmt": "0x007d9de8",
+      "is_va": "0x007d9dc0",
+      "file_offset": 4035008,
+      "instance_size": 100,
+      "bytes_hex": "64000000",
+      "init_table_va": "0x007d9de8",
+      "init_table_fields": 4
+    },
+    {
+      "unit": "XDecal",
+      "cls": "TXDecal",
+      "vmt": "0x00809788",
+      "is_va": "0x00809760",
+      "file_offset": 4229984,
+      "instance_size": 344,
+      "bytes_hex": "58010000",
+      "init_table_va": "0x00809838",
+      "init_table_fields": 5
+    },
+    {
+      "unit": "XDecal",
+      "cls": "TXDecalItem",
+      "vmt": "0x00809bc0",
+      "is_va": "0x00809b98",
+      "file_offset": 4231064,
+      "instance_size": 20,
+      "bytes_hex": "14000000",
+      "init_table_va": "0x00809be0",
+      "init_table_fields": 1
+    },
+    {
+      "unit": "XDecal",
+      "cls": "TXDecalCollection",
+      "vmt": "0x00809cb0",
+      "is_va": "0x00809c88",
+      "file_offset": 4231304,
+      "instance_size": 40,
+      "bytes_hex": "28000000",
+      "init_table_va": "0x00809cd8",
+      "init_table_fields": 1
+    },
+    {
+      "unit": "XTerrain",
+      "cls": "TXTerrain",
+      "vmt": "0x0080cb8c",
+      "is_va": "0x0080cb64",
+      "file_offset": 4243300,
+      "instance_size": 240,
+      "bytes_hex": "f0000000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XHeightField",
+      "cls": "TXHeightFieldCacheInfo",
+      "vmt": "0x0081243c",
+      "is_va": "0x00812414",
+      "file_offset": 4266004,
+      "instance_size": 460,
+      "bytes_hex": "cc010000",
+      "init_table_va": "0x0081243c",
+      "init_table_fields": 3
+    },
+    {
+      "unit": "XHeightField",
+      "cls": "TXHeightField",
+      "vmt": "0x008126ac",
+      "is_va": "0x00812684",
+      "file_offset": 4266628,
+      "instance_size": 420,
+      "bytes_hex": "a4010000",
+      "init_table_va": "0x0081275c",
+      "init_table_fields": 3
+    },
+    {
+      "unit": "XSpacePartition",
+      "cls": "TXSpaceSector",
+      "vmt": "0x0081ed00",
+      "is_va": "0x0081ecd8",
+      "file_offset": 4317400,
+      "instance_size": 96,
+      "bytes_hex": "60000000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XSpacePartition",
+      "cls": "TXSpacePartition",
+      "vmt": "0x0081ee2c",
+      "is_va": "0x0081ee04",
+      "file_offset": 4317700,
+      "instance_size": 480,
+      "bytes_hex": "e0010000",
+      "init_table_va": "0x0081eedc",
+      "init_table_fields": 1
+    },
+    {
+      "unit": "XCliff",
+      "cls": "TXCliffProxy",
+      "vmt": "0x0084e9e4",
+      "is_va": "0x0084e9bc",
+      "file_offset": 4513212,
+      "instance_size": 176,
+      "bytes_hex": "b0000000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    },
+    {
+      "unit": "XCliff",
+      "cls": "TXWaterProxy",
+      "vmt": "0x0084eb18",
+      "is_va": "0x0084eaf0",
+      "file_offset": 4513520,
+      "instance_size": 184,
+      "bytes_hex": "b8000000",
+      "init_table_va": null,
+      "init_table_fields": 0
+    }
+  ],
+  "init_spans": [
+    {
+      "unit": "XClouds",
+      "cls": "TXCloudsBlock",
+      "span_va": "0x0058fc32",
+      "file_offset": 1634354,
+      "size": 8,
+      "entries": [
+        {
+          "field_index": 2,
+          "entry_va": "0x0058fc32",
+          "file_offset": 1634354,
+          "native_ti_pp": "0x0058fb08",
+          "native_ti_va": "0x0058fb0c",
+          "compiled_field_offset": 236,
+          "type_kind": 13,
+          "native_type_name": ".6",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XMapGenerator",
+      "cls": "TXMapGenerator",
+      "span_va": "0x0071c7b6",
+      "file_offset": 3259318,
+      "size": 24,
+      "entries": [
+        {
+          "field_index": 4,
+          "entry_va": "0x0071c7b6",
+          "file_offset": 3259318,
+          "native_ti_pp": "0x0071c5d8",
+          "native_ti_va": "0x0071c5dc",
+          "compiled_field_offset": 140,
+          "type_kind": 17,
+          "native_type_name": ".5",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 5,
+          "entry_va": "0x0071c7be",
+          "file_offset": 3259326,
+          "native_ti_pp": "0x0071c600",
+          "native_ti_va": "0x0071c604",
+          "compiled_field_offset": 144,
+          "type_kind": 17,
+          "native_type_name": ".6",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 6,
+          "entry_va": "0x0071c7c6",
+          "file_offset": 3259334,
+          "native_ti_pp": "0x0071c628",
+          "native_ti_va": "0x0071c62c",
+          "compiled_field_offset": 148,
+          "type_kind": 17,
+          "native_type_name": ".7",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XMapGenerator",
+      "cls": "TXMapGenerator",
+      "span_va": "0x0071c7fe",
+      "file_offset": 3259390,
+      "size": 24,
+      "entries": [
+        {
+          "field_index": 13,
+          "entry_va": "0x0071c7fe",
+          "file_offset": 3259390,
+          "native_ti_pp": "0x0071c678",
+          "native_ti_va": "0x0071c67c",
+          "compiled_field_offset": 176,
+          "type_kind": 17,
+          "native_type_name": ".9",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 14,
+          "entry_va": "0x0071c806",
+          "file_offset": 3259398,
+          "native_ti_pp": "0x0071c6c8",
+          "native_ti_va": "0x0071c6cc",
+          "compiled_field_offset": 180,
+          "type_kind": 17,
+          "native_type_name": ".11",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 15,
+          "entry_va": "0x0071c80e",
+          "file_offset": 3259406,
+          "native_ti_pp": "0x0071c718",
+          "native_ti_va": "0x0071c71c",
+          "compiled_field_offset": 184,
+          "type_kind": 17,
+          "native_type_name": ".31",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XTopology",
+      "cls": "TXTopZone",
+      "span_va": "0x007d9df2",
+      "file_offset": 4035058,
+      "size": 16,
+      "entries": [
+        {
+          "field_index": 0,
+          "entry_va": "0x007d9df2",
+          "file_offset": 4035058,
+          "native_ti_pp": "0x007d9d54",
+          "native_ti_va": "0x007d9d58",
+          "compiled_field_offset": 84,
+          "type_kind": 17,
+          "native_type_name": ".2",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 1,
+          "entry_va": "0x007d9dfa",
+          "file_offset": 4035066,
+          "native_ti_pp": "0x007d9d78",
+          "native_ti_va": "0x007d9d7c",
+          "compiled_field_offset": 88,
+          "type_kind": 17,
+          "native_type_name": ".3",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XHeightField",
+      "cls": "TXHeightFieldCacheInfo",
+      "span_va": "0x00812446",
+      "file_offset": 4266054,
+      "size": 8,
+      "entries": [
+        {
+          "field_index": 0,
+          "entry_va": "0x00812446",
+          "file_offset": 4266054,
+          "native_ti_pp": "0x008123c8",
+          "native_ti_va": "0x008123cc",
+          "compiled_field_offset": 4,
+          "type_kind": 17,
+          "native_type_name": ".2",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XHeightField",
+      "cls": "TXHeightField",
+      "span_va": "0x00812766",
+      "file_offset": 4266854,
+      "size": 24,
+      "entries": [
+        {
+          "field_index": 0,
+          "entry_va": "0x00812766",
+          "file_offset": 4266854,
+          "native_ti_pp": "0x00812598",
+          "native_ti_va": "0x0081259c",
+          "compiled_field_offset": 304,
+          "type_kind": 17,
+          "native_type_name": ".7",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 1,
+          "entry_va": "0x0081276e",
+          "file_offset": 4266862,
+          "native_ti_pp": "0x008125e8",
+          "native_ti_va": "0x008125ec",
+          "compiled_field_offset": 320,
+          "type_kind": 17,
+          "native_type_name": ".9",
+          "pe_highlow_reloc_verified": true
+        },
+        {
+          "field_index": 2,
+          "entry_va": "0x00812776",
+          "file_offset": 4266870,
+          "native_ti_pp": "0x00812638",
+          "native_ti_va": "0x0081263c",
+          "compiled_field_offset": 324,
+          "type_kind": 17,
+          "native_type_name": ".11",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    },
+    {
+      "unit": "XSpacePartition",
+      "cls": "TXSpacePartition",
+      "span_va": "0x0081eee6",
+      "file_offset": 4317926,
+      "size": 8,
+      "entries": [
+        {
+          "field_index": 0,
+          "entry_va": "0x0081eee6",
+          "file_offset": 4317926,
+          "native_ti_pp": "0x0081edb8",
+          "native_ti_va": "0x0081edbc",
+          "compiled_field_offset": 188,
+          "type_kind": 17,
+          "native_type_name": ".5",
+          "pe_highlow_reloc_verified": true
+        }
+      ]
+    }
+  ]
+}

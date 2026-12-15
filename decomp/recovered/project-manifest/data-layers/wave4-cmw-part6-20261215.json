@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part6-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/wave4-cmw-part6-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/OSWParents.pas": "c48f52a5d09179b1729f6a4c42f9e714e1726517f8d66783d9ce6c0ab3b25352",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XAnimation.pas": "ec63775b2a1e81f5de95858336d5c22536b95130fe15f424a48cbf35c9f23a22",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XBaseActor.pas": "6b6be7871b570ba6e331a06aa31df9eaf04f641b819fdc66f9b010ef57b1bb5d",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XBehaviours.pas": "617168f88bbef158f9666158b1720cb99343b6d7c1e145628f2756bdeb9ea55a",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XButton.pas": "921f60667893ee50d1cc4474157e6ba1bf47176e84c96e7c78a4075e4a4a0dc9",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XCameraTrack.pas": "1bafc6689f7b045c2c4f9d3bcc3412326dabd776afa3e8baab1b78930a346240",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XCliff.pas": "10e29851025ad1db3cd1767a38d8fb273fbadefa5ad87353242ec2a7b09ce07e",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XCollisionInertia.pas": "174a585a0dd58ad6af040e4ae49e24dba86634cf2cf986040ea6fffb57266a66",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XColorTable.pas": "5b4c56b88841c2aaa5c1e12ea72ac6702fd6d4b26a153aed0b6922242f2590d8",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XFont.pas": "8f4a90fedc882ed883fc489b83fe7dce15cc89b752a4632efa7b23f48a9e4acd",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XGui.pas": "a2e90cf6f0cbdb271754c0a9afbfe6ff03a1e5bf26e49ab0589c1db670cf2ace",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XGuiComboBox.pas": "6cfdc3ef006e9e5533c926fa33a56cba33b9e6233986452fcfe0307d932d7d70",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XGuiPageControl.pas": "8ddb624e94b7f0d2517001cd7437d6739f3b6d09c66f3670f066940a8fb83f63",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XLightPatterns.pas": "9edc99a4868a32b5832d2ea8442c724b7015d5e8e0733a242b9c8457e6eda2ce",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XLODActor.pas": "c17f104a4d5a1ea974cd2ac2141227da461ccc159e4d6e7e465934b7b15c0af3",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XLODActorLibrary.pas": "2f2966816d3399be1dbd68f03b4b25eeefbf4fde9f1b27ea9c068f8b8d2ffefa",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XObjectCollection.pas": "3dd58173208dba7305767bb836b3c4addbfa7f70dfdf882959fd543c451c08b9",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XObjectEffect.pas": "b641b3d3f3e014c5fb65b7a7fd349c19faf8f7b3a3263aa26a4ef7ddde8ff140",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XParticleFX.pas": "dbca88d50f142024356c0fb822f53cac5360afb1460bc2a0312962cc95354b31",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XPatternFreqs.pas": "29f88338907dfedb68c77e15328db7cbff2243242dfaf8e2a95354ff8d511cd3",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XPHDRFilterShader.pas": "687d68a240ea3fc699dbd8366c3e99a7881e87d0003e232d07b9b281fc4ccbb0",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XPHDRGaussShader.pas": "e11e2721cfe05c3d29044da4f4221dea446628b9f259284bc3939935e00cb626",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XRenderPool.pas": "f18a152088e7bae2a685eb1a6b6a02547ec21a7af2e7edea312ed6940157c4ab",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XSedimentInterface.pas": "1088482a1820f8287658268e1000fdbe676f98b61c37c2ca8f2d70a39a6e2f2c",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XSound.pas": "4df517204be07b09684444051d501b70ad7366af66c581654cb5dc9acb3cb563",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XStretchBrush.pas": "c254b0c27c00e41697bd686bb5378f636aa0067753a1001f366d17d0c7c18816",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XTerrainData.pas": "ab6332fb08ab93bda5086fc46287480180632e265458afe58a64c1fbc4b11c8f",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XTracerFX.pas": "b87ee2986e0fccaca6b41940d0b0ed12da3a41b28e41cd81abd44f61fea00828",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XTrackPoint.pas": "1e06f232641710b19e058a08926a6c4b90d868b19518a868168943ae7b9d5f04",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XUserProfile.pas": "edb4b8c3473fd288f069c4d3859f42b047ffb37081848234dd22ed4bb2160f7b",
+    "decomp/experiments/wave4-cmw-part6-20261215/declarations/XWideFont.pas": "3de9940b9629306ee29da79ad55efaed48f3811c516a00d713281b540be83563",
+    "decomp/experiments/wave4-cmw-part6-20261215/Wave4Part6.dpr": "78022c41ec852afc17ce10211061a7ca023dff303b3b0d44fbfff6a32644e01e",
+    "decomp/experiments/wave4-cmw-part6-20261215/verify.py": "e61be81ed1a1f60e2b3d94143308b3665d08e34fa9b745c16b4c40ac544f8025",
+    "decomp/experiments/wave4-cmw-part6-20261215/proof.json": "94892084997cd8883b4fa888c20b9f366bc71fe25fa3f3c82891989ef3800cca"
+  },
+  "writes": [
+    {
+      "va": 5528176,
+      "file_offset": 1330800,
+      "size": 4,
+      "bytes_hex": "10000000",
+      "baseline_sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+      "symbol": "XRenderPool.TXShaderPoolItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5573384,
+      "file_offset": 1376008,
+      "size": 4,
+      "bytes_hex": "54010000",
+      "baseline_sha256": "f611fa3c000600901e99a8a4d4e4e81bf3e95b27d1156744cb6516489241511e",
+      "symbol": "XBaseActor.TXBaseActor.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5636028,
+      "file_offset": 1438652,
+      "size": 4,
+      "bytes_hex": "88000000",
+      "baseline_sha256": "895d79e3e0fc9b5679aed8ae35e529676b9a4ef6802c1423dfea6ab30c6faa7f",
+      "symbol": "XLODActor.TXLODActorItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5636740,
+      "file_offset": 1439364,
+      "size": 4,
+      "bytes_hex": "2c000000",
+      "baseline_sha256": "32434dc5b0f72c9b863c24daa5d4e79b9c43bd73b38c469fb65fd13d996b7b32",
+      "symbol": "XLODActor.TXLODActorCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5637104,
+      "file_offset": 1439728,
+      "size": 4,
+      "bytes_hex": "e0010000",
+      "baseline_sha256": "961ae28829f0b1cfbd073eff070ac5ea8994618c0e84fab4764367464a14b854",
+      "symbol": "XLODActor.TXLODActor.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5666464,
+      "file_offset": 1469088,
+      "size": 4,
+      "bytes_hex": "20000000",
+      "baseline_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "symbol": "XLODActorLibrary.TXLODActorLibItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5667120,
+      "file_offset": 1469744,
+      "size": 4,
+      "bytes_hex": "30000000",
+      "baseline_sha256": "4f8320d91e97d546dc799848e8d218e18050af7a7964e0414de9e5479006d7e3",
+      "symbol": "XLODActorLibrary.TXLODActorLibrary.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5715116,
+      "file_offset": 1517740,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "XObjectCollection.TXObjectItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5715848,
+      "file_offset": 1518472,
+      "size": 4,
+      "bytes_hex": "2c000000",
+      "baseline_sha256": "32434dc5b0f72c9b863c24daa5d4e79b9c43bd73b38c469fb65fd13d996b7b32",
+      "symbol": "XObjectCollection.TXObjectCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5731320,
+      "file_offset": 1533944,
+      "size": 4,
+      "bytes_hex": "14000000",
+      "baseline_sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+      "symbol": "XPatternFreqs.TXPatternFreq.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5731660,
+      "file_offset": 1534284,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "XPatternFreqs.TXBridgePatternFreq.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5756916,
+      "file_offset": 1559540,
+      "size": 4,
+      "bytes_hex": "28000000",
+      "baseline_sha256": "1a00f51f3029fa4b7e61b9bf7aa9de5a64798857872981f7e056e4f437171955",
+      "symbol": "XButton.TXButtonCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5785276,
+      "file_offset": 1587900,
+      "size": 4,
+      "bytes_hex": "48000000",
+      "baseline_sha256": "97f3f29734d22b764958054cf0fcce9cb81a679be081fb982af63bf246237d49",
+      "symbol": "XColorTable.TXColorTableInterface.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5851596,
+      "file_offset": 1654220,
+      "size": 4,
+      "bytes_hex": "e8000000",
+      "baseline_sha256": "7c19a1c91059c7ef96effc93a1246b23953aaaad30bfa2bbbd3069c1dc7374e2",
+      "symbol": "XSedimentInterface.TXParticleCube.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5863600,
+      "file_offset": 1666224,
+      "size": 4,
+      "bytes_hex": "48000000",
+      "baseline_sha256": "97f3f29734d22b764958054cf0fcce9cb81a679be081fb982af63bf246237d49",
+      "symbol": "XCameraTrack.TXCameraTrackList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5914420,
+      "file_offset": 1717044,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "XFont.TXFontItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5917228,
+      "file_offset": 1719852,
+      "size": 4,
+      "bytes_hex": "5c000000",
+      "baseline_sha256": "b7fc02907b1fe26a09f41a20cbcb2899ecd2b028a973d1997530873bcd349966",
+      "symbol": "XWideFont.TXWideFontItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5918164,
+      "file_offset": 1720788,
+      "size": 4,
+      "bytes_hex": "20000000",
+      "baseline_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "symbol": "XWideFont.TXWideFontCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6013872,
+      "file_offset": 1816496,
+      "size": 4,
+      "bytes_hex": "54000000",
+      "baseline_sha256": "3fbf037cb6bcb6178ea17e51a1766736cbcb464e4bc6991e76c0961d313c9446",
+      "symbol": "XPHDRGaussShader.TXBaseGaussShader.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6014344,
+      "file_offset": 1816968,
+      "size": 4,
+      "bytes_hex": "64000000",
+      "baseline_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+      "symbol": "XPHDRGaussShader.TXPHDRGaussShader.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6017064,
+      "file_offset": 1819688,
+      "size": 4,
+      "bytes_hex": "80000000",
+      "baseline_sha256": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9",
+      "symbol": "XPHDRFilterShader.TXPHDRFilterShader.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6243956,
+      "file_offset": 2046580,
+      "size": 4,
+      "bytes_hex": "78020000",
+      "baseline_sha256": "f02b7a6acb30c4e3a6308fc68b84037b74dafc095f7d7cfaad1912b5ffd01713",
+      "symbol": "XGuiComboBox.TXGuiComboBox.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6252496,
+      "file_offset": 2055120,
+      "size": 4,
+      "bytes_hex": "78020000",
+      "baseline_sha256": "f02b7a6acb30c4e3a6308fc68b84037b74dafc095f7d7cfaad1912b5ffd01713",
+      "symbol": "XGuiPageControl.TXGuiPageControl.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6366228,
+      "file_offset": 2168852,
+      "size": 4,
+      "bytes_hex": "7c000000",
+      "baseline_sha256": "041f8c928efceefce56b2faccc0c0067fe7f247dcb297fb6972c27c932c7c8f1",
+      "symbol": "XBehaviours.TXMoveRotateWaveBehaviour.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6368620,
+      "file_offset": 2171244,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "XBehaviours.TXTLFAnimationBehaviour.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6369476,
+      "file_offset": 2172100,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "XBehaviours.TXTLFAnimationChildrenBehaviour.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7112232,
+      "file_offset": 2914856,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "XObjectEffect.TXAlphaFadeAnimationEffect.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7113044,
+      "file_offset": 2915668,
+      "size": 4,
+      "bytes_hex": "44010000",
+      "baseline_sha256": "cec7aba2ed1822cf4974c4e09f55d51cbac00d11873c3dba12d74d7b8899f78b",
+      "symbol": "XObjectEffect.TXLifeColorEffect.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7113282,
+      "file_offset": 2915906,
+      "size": 4,
+      "bytes_hex": "08896c00",
+      "baseline_sha256": "1322c0a20c5f265465ee54f231a5fb838fae44891852b30330551e9e2dbde3a6",
+      "reloc_target_va": 7112968,
+      "symbol": "XObjectEffect.TXLifeColorEffect.InitTable[3].TypeInfo",
+      "role": "class_metadata_inittable_typeinfo_ptr"
+    },
+    {
+      "va": 7113286,
+      "file_offset": 2915910,
+      "size": 4,
+      "bytes_hex": "38010000",
+      "baseline_sha256": "36f56132b8ed2c4d923d061c471bcc60449510ddee46f842eaecfef5727b0dd6",
+      "symbol": "XObjectEffect.TXLifeColorEffect.InitTable[3].Offset",
+      "role": "class_metadata_inittable_field_offset"
+    },
+    {
+      "va": 7113396,
+      "file_offset": 2916020,
+      "size": 4,
+      "bytes_hex": "4c010000",
+      "baseline_sha256": "303725fa269a586429937efb1a178f6b5faf619d5450861482eb9fe4a5ef9273",
+      "symbol": "XObjectEffect.TXSecMaterialEffect.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7565764,
+      "file_offset": 3368388,
+      "size": 4,
+      "bytes_hex": "24000000",
+      "baseline_sha256": "de6d696c194fb883fd153e435f68d0283ebcf1a28c46cba524df6a8c0807084a",
+      "symbol": "XUserProfile.TXUserProfile.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7729188,
+      "file_offset": 3531812,
+      "size": 4,
+      "bytes_hex": "3c000000",
+      "baseline_sha256": "621293836cafba765c105b23559d2564fbca2932bc13ebfebe9a63b7f393c3cd",
+      "symbol": "XParticleFX.TXPFXLibSource.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7778668,
+      "file_offset": 3581292,
+      "size": 4,
+      "bytes_hex": "30000000",
+      "baseline_sha256": "4f8320d91e97d546dc799848e8d218e18050af7a7964e0414de9e5479006d7e3",
+      "symbol": "XGui.TXShortCutInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7778742,
+      "file_offset": 3581366,
+      "size": 18,
+      "bytes_hex": "0e545853686f7274437574496e666f8d4000",
+      "baseline_sha256": "dcdf00adb4cbbfb8a73241e6755bbd16086c39f2bc4a849411aa9b1c39ea3327",
+      "symbol": "XGui.TXShortCutInfo.vmtClassName+pad",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 7779248,
+      "file_offset": 3581872,
+      "size": 4,
+      "bytes_hex": "ac030000",
+      "baseline_sha256": "52a4cbb3b09ca284c592fedafc63ad75f26e68af405ed5f2a866207639beadb0",
+      "symbol": "XGui.TXBaseControl.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7935568,
+      "file_offset": 3738192,
+      "size": 4,
+      "bytes_hex": "68000000",
+      "baseline_sha256": "aea75a928024d366bad46f910a92af49893567b615044b87f2387858ed37d149",
+      "symbol": "XStretchBrush.TXStretchLogicLine.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8193968,
+      "file_offset": 3996592,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "XTrackPoint.TXTrackPointPointInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8194008,
+      "file_offset": 3996632,
+      "size": 24,
+      "bytes_hex": "155458547261636b506f696e74506f696e74496e666f8bc0",
+      "baseline_sha256": "224f5159136da465379ba39afc463c8443e64f58343ec37862a26b5451b9c818",
+      "symbol": "XTrackPoint.TXTrackPointPointInfo.vmtClassName+pad",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 8194068,
+      "file_offset": 3996692,
+      "size": 4,
+      "bytes_hex": "78010000",
+      "baseline_sha256": "738ed1819ff513231e1dacde92dca72f54ea2f7f28a2bb0fb0546cccda6b856e",
+      "symbol": "XTrackPoint.TXTrackPoint.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8282664,
+      "file_offset": 4085288,
+      "size": 4,
+      "bytes_hex": "20000000",
+      "baseline_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "symbol": "XLightPatterns.TXLightSourceDataList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8284416,
+      "file_offset": 4087040,
+      "size": 4,
+      "bytes_hex": "44010000",
+      "baseline_sha256": "cec7aba2ed1822cf4974c4e09f55d51cbac00d11873c3dba12d74d7b8899f78b",
+      "symbol": "XLightPatterns.TXLightPatterns.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8567240,
+      "file_offset": 4369864,
+      "size": 4,
+      "bytes_hex": "b4000000",
+      "baseline_sha256": "5cdec5d34b5e22aaa37bb0d30be4bea3333f71739f6517e070c46552789f6774",
+      "symbol": "XCollisionInertia.TXCollisionInertia.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8575554,
+      "file_offset": 4378178,
+      "size": 4,
+      "bytes_hex": "54d98200",
+      "baseline_sha256": "87d2bd98d479554b0249d18074888818e0feeac3fdbf8578eef177fa05491c17",
+      "reloc_target_va": 8575316,
+      "symbol": "XTerrainData.TXTerrainData.InitTable[4].TypeInfo",
+      "role": "class_metadata_inittable_typeinfo_ptr"
+    },
+    {
+      "va": 8575562,
+      "file_offset": 4378186,
+      "size": 4,
+      "bytes_hex": "a4d98200",
+      "baseline_sha256": "b2eec80e88ad051bdd7dd6cb5fc855d81fa461d48555c43ae1fbd790e1e31111",
+      "reloc_target_va": 8575396,
+      "symbol": "XTerrainData.TXTerrainData.InitTable[5].TypeInfo",
+      "role": "class_metadata_inittable_typeinfo_ptr"
+    },
+    {
+      "va": 8596496,
+      "file_offset": 4399120,
+      "size": 4,
+      "bytes_hex": "cc000000",
+      "baseline_sha256": "2d50b7e233eb18a1e9448a423bafb4b746eca935b496086a608d717c4715d83a",
+      "symbol": "XSound.TXSoundVolume.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8838148,
+      "file_offset": 4640772,
+      "size": 4,
+      "bytes_hex": "54000000",
+      "baseline_sha256": "3fbf037cb6bcb6178ea17e51a1766736cbcb464e4bc6991e76c0961d313c9446",
+      "symbol": "XAnimation.TXAnimationCycles.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8838396,
+      "file_offset": 4641020,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "XAnimation.TXAnimationCyclesList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8838446,
+      "file_offset": 4641070,
+      "size": 4,
+      "bytes_hex": "b4dc8600",
+      "baseline_sha256": "233c03a9ee74822eee5157faf3408584d2ebdce9d3b35aed476dea6b9c5b0e00",
+      "reloc_target_va": 8838324,
+      "symbol": "XAnimation.TXAnimationCyclesList.InitTable[0].TypeInfo",
+      "role": "class_metadata_inittable_typeinfo_ptr"
+    },
+    {
+      "va": 8838450,
+      "file_offset": 4641074,
+      "size": 4,
+      "bytes_hex": "04000000",
+      "baseline_sha256": "fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02",
+      "symbol": "XAnimation.TXAnimationCyclesList.InitTable[0].Offset",
+      "role": "class_metadata_inittable_field_offset"
+    },
+    {
+      "va": 8838528,
+      "file_offset": 4641152,
+      "size": 4,
+      "bytes_hex": "14000000",
+      "baseline_sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+      "symbol": "XAnimation.TXAnimationsLibrary.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8918532,
+      "file_offset": 4721156,
+      "size": 4,
+      "bytes_hex": "48000000",
+      "baseline_sha256": "97f3f29734d22b764958054cf0fcce9cb81a679be081fb982af63bf246237d49",
+      "symbol": "XTracerFX.TXTracerParticle.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8918740,
+      "file_offset": 4721364,
+      "size": 4,
+      "bytes_hex": "f4000000",
+      "baseline_sha256": "3e843eb676ebdc8f262642d47c4b0f321affa92f40f3447e137f5f4129416715",
+      "symbol": "XTracerFX.TXTracerFXManager.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

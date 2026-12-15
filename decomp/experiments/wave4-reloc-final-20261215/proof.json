@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "name": "wave4-reloc-final-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "prerequisite_layers": [
+    "reloc-data-layer-20261215.json",
+    "align-fill-data-layer-20261215.json",
+    "cmw-data-layer-wave3-20261215.json",
+    "wave4-data-misc-20261215.json",
+    "wave4-cmw-part1-20261215.json",
+    "wave4-cmw-part2-20261215.json",
+    "wave4-cmw-part3-20261215.json",
+    "wave4-cmw-part4-20261215.json",
+    "wave4-cmw-part5-20261215.json",
+    "wave4-cmw-part6-20261215.json",
+    "wave4-align-final-20261215.json"
+  ],
+  "total_writes": 95,
+  "total_bytes": 218,
+  "role_counts": {
+    "reloc_highlow": 66,
+    "reloc_padding": 15,
+    "reloc_block_size": 14
+  },
+  "role_bytes": {
+    "reloc_highlow": 132,
+    "reloc_padding": 30,
+    "reloc_block_size": 56
+  },
+  "drm_free_owned_bytes_after": 5621248,
+  "drm_free_total_bytes": 5621248,
+  "drm_free_unowned_after": 0
+}

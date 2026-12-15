@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part1-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/wave4-cmw-part1-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWAnimatedSprite.pas": "70fb7c556418bf5cc99bb5fb51df5cc6f655c9889139d985e256143349b0236f",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWApplicationFileIO.pas": "20aee39f85bc56c9176a6d2529807c9c698cfaeb6490f7418b74ac6f55b03734",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWCollection.pas": "97aed3d89eb1d22b79b5bd610ff3dae02628e4e264ef202c1eab6483a47df2bd",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWFileStream.pas": "8dc37f0489e23356e827ca29f3d6c2662d261ab7e4b4551556acfffd06a8ea9e",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWFullScreenViewer.pas": "c0790c0fb67bd8ad9c5142b2dd8e1eba4cb3b1bf40af379aeaf895c903107963",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWGeometry.pas": "505a11a5b4bf32a002e4e65b046bbe32b2d53b8a27ec99bb564cc409dfc46bc9",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWImposter.pas": "9b455757e50c2a3035654433ab5485f1912e5dea8348b22668ba37feeb293628",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWInstancePool.pas": "fb8102cf3527e1bf45386a4ef10f3663a7bab416ab0405f595a72ca4108f7d8f",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWMesh.pas": "8e83140ee4db1825c9cab5640970b51fb852eae2c337ac243d1657c0f04db73b",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWMisc.pas": "4d4fcc5b14869555ef72365a0474de50f188006f79c275415d20c44ec1da0a06",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWOpenGL.pas": "d97cf8f8d1f5f07beabce4879f52a3fb2b9714d3ffbfa2e2044215a91424e002",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWPerlinNoise.pas": "2d071573078e65654b4f78eb36225e73740724f062257b9d97909b5c3079560a",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWPersistentClasses.pas": "ff37a2b592abe3981dde95aa30d5ef2dcef0a5e254360aa2d93f194434fa40fb",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWProcTextures.pas": "41723afbc8d5e1087f9aee6660ca6e60b66771d7b62b81d7f9bb64c57e1cb775",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWScene.pas": "fa69882483ad9ccae02824cfa7c573b5c289514676fa953e2c314e6088f9b0d9",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWTexture.pas": "45addc8e9039efa888bceaf606de1f2e883ea02f7cd9b07b9643215083326ab4",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWVectorFileObjects.pas": "ce7dcfbe8f220e5abcf07a28b5ce7c6fed04ec63d2d980230e07dabd81dc0245",
+    "decomp/experiments/wave4-cmw-part1-20261215/declarations/OSWWin32Viewer.pas": "fbc95ee8c31e548ff6f205ebe87133d90bded262b5f0f9ad3e821014abed220d",
+    "decomp/experiments/wave4-cmw-part1-20261215/Wave4Part1.dpr": "e99300250b70290bb4db58bd51d82730ec54bf4df6ccbf2d463180e1dfd7cf04",
+    "decomp/experiments/wave4-cmw-part1-20261215/verify.py": "327d6a89eaa054bf24fbce166a758320fa631c5148f7d249d60525b3f8c8362f",
+    "decomp/experiments/wave4-cmw-part1-20261215/proof.json": "7410528a6356f1efe7adaa77eba64010a82473c8ceb732ae1d798bdf3ed96ab2"
+  },
+  "writes": [
+    {
+      "va": 4854884,
+      "file_offset": 657508,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "OSWFileStream.TOSWMemoryStream.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 4855164,
+      "file_offset": 657788,
+      "size": 4,
+      "bytes_hex": "24000000",
+      "baseline_sha256": "de6d696c194fb883fd153e435f68d0283ebcf1a28c46cba524df6a8c0807084a",
+      "symbol": "OSWFileStream.TOSWDMemoryStream.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 4855316,
+      "file_offset": 657940,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "OSWFileStream.TOSWZipWriter.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 4855464,
+      "file_offset": 658088,
+      "size": 4,
+      "bytes_hex": "0c000000",
+      "baseline_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "symbol": "OSWFileStream.TOSWZipReader.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 4915120,
+      "file_offset": 717744,
+      "size": 4,
+      "bytes_hex": "0c000000",
+      "baseline_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "symbol": "OSWOpenGL.EOpenGLError.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 4915160,
+      "file_offset": 717784,
+      "size": 13,
+      "bytes_hex": "0c454f70656e474c4572726f72",
+      "baseline_sha256": "8f5e1c28a59747849e8c3e436a3734b0f77847655a00da19ff8c06b159bda690",
+      "symbol": "OSWOpenGL.EOpenGLError.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 4915173,
+      "file_offset": 717797,
+      "size": 3,
+      "bytes_hex": "8d4000",
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "symbol": "OSWOpenGL.EOpenGLError.vmtClassName.pad",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 4992740,
+      "file_offset": 795364,
+      "size": 4,
+      "bytes_hex": "40000000",
+      "baseline_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "symbol": "OSWApplicationFileIO.TOSWApplicationFileIO.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5010708,
+      "file_offset": 813332,
+      "size": 4,
+      "bytes_hex": "a8000000",
+      "baseline_sha256": "0750704287b7ada46d7010af7c2e4c49ea779d5d36274405e850d76b1e8bb597",
+      "symbol": "OSWScene.TOSWSceneObject.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5011664,
+      "file_offset": 814288,
+      "size": 4,
+      "bytes_hex": "bc000000",
+      "baseline_sha256": "c954e62382e2b0114ad3e057972f9eecab85e6be781fe8f73ed3f7783601747e",
+      "symbol": "OSWScene.TOSWDirectOpenGL.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5012160,
+      "file_offset": 814784,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "OSWScene.TOSWRenderPoint.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5012386,
+      "file_offset": 815010,
+      "size": 4,
+      "bytes_hex": "547a4c00",
+      "baseline_sha256": "befa47de90ee2dfe308866a0e417f078c78d700041aec177e2961fb934b20a56",
+      "reloc_target_va": 5012052,
+      "symbol": "OSWScene.TOSWRenderPoint.vmtInitTable.field[0].TypeInfo",
+      "role": "class_metadata_init_table_typeinfo_ptr"
+    },
+    {
+      "va": 5012390,
+      "file_offset": 815014,
+      "size": 4,
+      "bytes_hex": "a8000000",
+      "baseline_sha256": "0750704287b7ada46d7010af7c2e4c49ea779d5d36274405e850d76b1e8bb597",
+      "symbol": "OSWScene.TOSWRenderPoint.vmtInitTable.field[0].Offset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 5012394,
+      "file_offset": 815018,
+      "size": 4,
+      "bytes_hex": "787a4c00",
+      "baseline_sha256": "ac43ba9e46160ec30619addbd62598997e8d2e0b6701abf8469e2fa259c07d7c",
+      "reloc_target_va": 5012088,
+      "symbol": "OSWScene.TOSWRenderPoint.vmtInitTable.field[1].TypeInfo",
+      "role": "class_metadata_init_table_typeinfo_ptr"
+    },
+    {
+      "va": 5012398,
+      "file_offset": 815022,
+      "size": 4,
+      "bytes_hex": "ac000000",
+      "baseline_sha256": "8eeb772b34c1bb487f9670fccb46de75f970a3d037862ef8131e094f5544fc00",
+      "symbol": "OSWScene.TOSWRenderPoint.vmtInitTable.field[1].Offset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 5016448,
+      "file_offset": 819072,
+      "size": 4,
+      "bytes_hex": "ac010000",
+      "baseline_sha256": "567dba80cd19963ec1cdb9811b142429d9474da977bf8ae9cf454f78c3899e3a",
+      "symbol": "OSWScene.TOSWSceneBuffer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5016518,
+      "file_offset": 819142,
+      "size": 4,
+      "bytes_hex": "148b4c00",
+      "baseline_sha256": "530d0843da77e080efaaa481ef809a13fd9968ca4ad867f2ff08ed9cdc68398a",
+      "reloc_target_va": 5016340,
+      "symbol": "OSWScene.TOSWSceneBuffer.vmtInitTable.field[0].TypeInfo",
+      "role": "class_metadata_init_table_typeinfo_ptr"
+    },
+    {
+      "va": 5016522,
+      "file_offset": 819146,
+      "size": 4,
+      "bytes_hex": "a8000000",
+      "baseline_sha256": "0750704287b7ada46d7010af7c2e4c49ea779d5d36274405e850d76b1e8bb597",
+      "symbol": "OSWScene.TOSWSceneBuffer.vmtInitTable.field[0].Offset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 5016526,
+      "file_offset": 819150,
+      "size": 4,
+      "bytes_hex": "388b4c00",
+      "baseline_sha256": "47813ac659bd5233d6536a51a1839df0435f2bfb4e658797a0952222e5bcd8f5",
+      "reloc_target_va": 5016376,
+      "symbol": "OSWScene.TOSWSceneBuffer.vmtInitTable.field[1].TypeInfo",
+      "role": "class_metadata_init_table_typeinfo_ptr"
+    },
+    {
+      "va": 5016530,
+      "file_offset": 819154,
+      "size": 4,
+      "bytes_hex": "ac000000",
+      "baseline_sha256": "8eeb772b34c1bb487f9670fccb46de75f970a3d037862ef8131e094f5544fc00",
+      "symbol": "OSWScene.TOSWSceneBuffer.vmtInitTable.field[1].Offset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 5140796,
+      "file_offset": 943420,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "OSWTexture.TOSWBlankImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5141276,
+      "file_offset": 943900,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "OSWTexture.TOSWPersistentImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5141524,
+      "file_offset": 944148,
+      "size": 4,
+      "bytes_hex": "40000000",
+      "baseline_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "symbol": "OSWTexture.TOSWPicFileImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5142120,
+      "file_offset": 944744,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "OSWTexture.TOSWCubeMapImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5142238,
+      "file_offset": 944862,
+      "size": 4,
+      "bytes_hex": "2c764e00",
+      "baseline_sha256": "912477e89fe3add3eaa1a851ea6eacfcb58a0a650b7162e80be54bb87af86f20",
+      "reloc_target_va": 5142060,
+      "symbol": "OSWTexture.TOSWCubeMapImage.vmtInitTable.field[0].TypeInfo",
+      "role": "class_metadata_init_table_typeinfo_ptr"
+    },
+    {
+      "va": 5142242,
+      "file_offset": 944866,
+      "size": 4,
+      "bytes_hex": "48000000",
+      "baseline_sha256": "97f3f29734d22b764958054cf0fcce9cb81a679be081fb982af63bf246237d49",
+      "symbol": "OSWTexture.TOSWCubeMapImage.vmtInitTable.field[0].Offset",
+      "role": "class_metadata_init_table_field_offset"
+    },
+    {
+      "va": 5142564,
+      "file_offset": 945188,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "OSWTexture.TOSWFloatDataImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5145940,
+      "file_offset": 948564,
+      "size": 4,
+      "bytes_hex": "30000000",
+      "baseline_sha256": "4f8320d91e97d546dc799848e8d218e18050af7a7964e0414de9e5479006d7e3",
+      "symbol": "OSWTexture.TOSWShaderTexExItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5188132,
+      "file_offset": 990756,
+      "size": 4,
+      "bytes_hex": "c0000000",
+      "baseline_sha256": "60f2e332c71bcda81951ea38d3c52d4a9b1a2056b334f99001f41c588afd0892",
+      "symbol": "OSWMesh.TOSWMesh.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5200636,
+      "file_offset": 1003260,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "OSWVectorFileObjects.TSkeletonBoneList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5200884,
+      "file_offset": 1003508,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "OSWVectorFileObjects.TSkeletonRootBoneList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5201140,
+      "file_offset": 1003764,
+      "size": 4,
+      "bytes_hex": "70000000",
+      "baseline_sha256": "d3fe97979d0fbe3bf464e5001637443d72b890242a801cc221b1c8a169a69761",
+      "symbol": "OSWVectorFileObjects.TSkeletonBone.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5203108,
+      "file_offset": 1005732,
+      "size": 4,
+      "bytes_hex": "08010000",
+      "baseline_sha256": "6ac1c8ea5b4632f96943d4c6c393ebc4e2b9c4fa6433fe3cda36a4924115a96b",
+      "symbol": "OSWVectorFileObjects.TSkinnedMeshObject.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5205008,
+      "file_offset": 1007632,
+      "size": 4,
+      "bytes_hex": "dc000000",
+      "baseline_sha256": "c9ef9bd66be720a334bfda5cb425f28b35f20c5c82cf95c86a41995bdaab34c9",
+      "symbol": "OSWVectorFileObjects.TOSWBaseMesh.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5290136,
+      "file_offset": 1092760,
+      "size": 4,
+      "bytes_hex": "04100000",
+      "baseline_sha256": "103a70fb5887e48012b05df92c79cd80a238e060a5f433be3587bbaefc2959b3",
+      "symbol": "OSWPerlinNoise.TOSWPerlin3DNoise.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5510304,
+      "file_offset": 1312928,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "OSWInstancePool.TOSWInstancePoolItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5510408,
+      "file_offset": 1313032,
+      "size": 4,
+      "bytes_hex": "0c000000",
+      "baseline_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "symbol": "OSWInstancePool.TOSWInstancePoolCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5618372,
+      "file_offset": 1420996,
+      "size": 4,
+      "bytes_hex": "30010000",
+      "baseline_sha256": "cbd6abceadd573e94bdf9ec8ce4691b2d0cafdf0f4069d30cef8835631e95bd4",
+      "symbol": "OSWImposter.TImposter.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5619016,
+      "file_offset": 1421640,
+      "size": 4,
+      "bytes_hex": "74000000",
+      "baseline_sha256": "8b72557f3c9722e86e9dba3e4bd7184aabe282c7171a3b5da44a5a943a1423d5",
+      "symbol": "OSWImposter.TOSWImposterBuilder.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5619900,
+      "file_offset": 1422524,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "OSWImposter.TOSWStaticImposterBuilderCorona.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5620444,
+      "file_offset": 1423068,
+      "size": 4,
+      "bytes_hex": "30010000",
+      "baseline_sha256": "cbd6abceadd573e94bdf9ec8ce4691b2d0cafdf0f4069d30cef8835631e95bd4",
+      "symbol": "OSWImposter.TStaticImposter.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5620564,
+      "file_offset": 1423188,
+      "size": 4,
+      "bytes_hex": "a4000000",
+      "baseline_sha256": "bba246edccf55e8d2a63a283c3785e78e82ec5034955e73fb92ba291ed3464df",
+      "symbol": "OSWImposter.TOSWStaticImposterBuilder.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5740164,
+      "file_offset": 1542788,
+      "size": 4,
+      "bytes_hex": "50020000",
+      "baseline_sha256": "464442e8c55da35b333dad8538b20dfd5ee78873fc6aa0bd9cdaa696bf2dddb2",
+      "symbol": "OSWWin32Viewer.TOSWSceneViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5745320,
+      "file_offset": 1547944,
+      "size": 4,
+      "bytes_hex": "00010000",
+      "baseline_sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c",
+      "symbol": "OSWFullScreenViewer.TOSWFullScreenViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5846416,
+      "file_offset": 1649040,
+      "size": 4,
+      "bytes_hex": "440c0000",
+      "baseline_sha256": "8fbb516dc8e48d2e24e8e3a905a15b77d43827edc1a17d92218224eb62d39248",
+      "symbol": "OSWProcTextures.TOSWProcTextureNoise.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8305416,
+      "file_offset": 4108040,
+      "size": 4,
+      "bytes_hex": "48000000",
+      "baseline_sha256": "97f3f29734d22b764958054cf0fcce9cb81a679be081fb982af63bf246237d49",
+      "symbol": "OSWAnimatedSprite.TSpriteAnimation.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part2-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+  "compiler_flags": [
+    "-B",
+    "-GD",
+    "-Q"
+  ],
+  "dcc32_dll_bytes": 116736,
+  "total_classes": 22,
+  "vmt_instance_size_bytes": 88,
+  "dmt_index_items": 4,
+  "dmt_index_bytes": 16,
+  "init_table_bytes": 32,
+  "total_writes": 34,
+  "total_bytes": 136,
+  "classes": [
+    {
+      "unit": "OSWPerlinPFX",
+      "cls": "TOSWPerlinPFXManager",
+      "parent": "TOSWBaseSpritePFXManager",
+      "vmt": "0x0050bbe8",
+      "is_va": "0x0050bbc0",
+      "file_offset": 1093568,
+      "instance_size": 296,
+      "bytes_hex": "28010000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWBitmapFont",
+      "cls": "TOSWFlatText",
+      "parent": "TOSWImmaterialSceneObject",
+      "vmt": "0x0053b0f0",
+      "is_va": "0x0053b0c8",
+      "file_offset": 1287368,
+      "instance_size": 188,
+      "bytes_hex": "bc000000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWGraph",
+      "cls": "TOSWHeightField",
+      "parent": "TOSWSceneObject",
+      "vmt": "0x00541bc4",
+      "is_va": "0x00541b9c",
+      "file_offset": 1314716,
+      "instance_size": 212,
+      "bytes_hex": "d4000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWLensFlare",
+      "cls": "TOSWLensFlare",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x0057f2bc",
+      "is_va": "0x0057f294",
+      "file_offset": 1566356,
+      "instance_size": 296,
+      "bytes_hex": "28010000",
+      "init_table_fields": 4,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWLensFlare",
+      "cls": "TOSWTextureLensFlare",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x0057f79c",
+      "is_va": "0x0057f774",
+      "file_offset": 1567604,
+      "instance_size": 400,
+      "bytes_hex": "90010000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWMovement",
+      "cls": "TOSWMovement",
+      "parent": "TOSWBehaviour",
+      "vmt": "0x00604658",
+      "is_va": "0x00604630",
+      "file_offset": 2112048,
+      "instance_size": 48,
+      "bytes_hex": "30000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWAtmosphere",
+      "cls": "TOSWAtmosphere",
+      "parent": "TOSWCustomAtmosphere",
+      "vmt": "0x007fe71c",
+      "is_va": "0x007fe6f4",
+      "file_offset": 4184820,
+      "instance_size": 216,
+      "bytes_hex": "d8000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWTrail",
+      "cls": "TOSWTrail",
+      "parent": "TOSWMesh",
+      "vmt": "0x008019b4",
+      "is_va": "0x0080198c",
+      "file_offset": 4197772,
+      "instance_size": 56364,
+      "bytes_hex": "2cdc0000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWObjects",
+      "cls": "TOSWDummyCube",
+      "parent": "TOSWCameraInvariantObject",
+      "vmt": "0x008739a4",
+      "is_va": "0x0087397c",
+      "file_offset": 4664700,
+      "instance_size": 200,
+      "bytes_hex": "c8000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWObjects",
+      "cls": "TOSWLineBase",
+      "parent": "TOSWImmaterialSceneObject",
+      "vmt": "0x008745f8",
+      "is_va": "0x008745d0",
+      "file_offset": 4667856,
+      "instance_size": 220,
+      "bytes_hex": "dc000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWObjects",
+      "cls": "TOSWNodedLines",
+      "parent": "TOSWLineBase",
+      "vmt": "0x008747e4",
+      "is_va": "0x008747bc",
+      "file_offset": 4668348,
+      "instance_size": 256,
+      "bytes_hex": "00010000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWObjects",
+      "cls": "TOSWLines",
+      "parent": "TOSWNodedLines",
+      "vmt": "0x00874a14",
+      "is_va": "0x008749ec",
+      "file_offset": 4668908,
+      "instance_size": 276,
+      "bytes_hex": "14010000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWFountainFX",
+      "cls": "TOSWBFountainFX",
+      "parent": "TOSWObjectPostEffect",
+      "vmt": "0x00879640",
+      "is_va": "0x00879618",
+      "file_offset": 4688408,
+      "instance_size": 296,
+      "bytes_hex": "28010000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWThorFX",
+      "cls": "TOSWBThorFX",
+      "parent": "TOSWObjectPostEffect",
+      "vmt": "0x0087df88",
+      "is_va": "0x0087df60",
+      "file_offset": 4707168,
+      "instance_size": 80,
+      "bytes_hex": "50000000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWFireFX",
+      "cls": "TOSWBFireFX",
+      "parent": "TOSWObjectPostEffect",
+      "vmt": "0x00885150",
+      "is_va": "0x00885128",
+      "file_offset": 4736296,
+      "instance_size": 48,
+      "bytes_hex": "30000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWParticleFXManager",
+      "parent": "TOSWCadencedComponent",
+      "vmt": "0x008875dc",
+      "is_va": "0x008875b4",
+      "file_offset": 4745652,
+      "instance_size": 100,
+      "bytes_hex": "64000000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 4
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWParticleFXEffect",
+      "parent": "TOSWObjectPostEffect",
+      "vmt": "0x008877e0",
+      "is_va": "0x008877b8",
+      "file_offset": 4746168,
+      "instance_size": 24,
+      "bytes_hex": "18000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWSourcePFXEffect",
+      "parent": "TOSWParticleFXEffect",
+      "vmt": "0x00887d60",
+      "is_va": "0x00887d38",
+      "file_offset": 4747576,
+      "instance_size": 92,
+      "bytes_hex": "5c000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWDynamicPFXManager",
+      "parent": "TOSWParticleFXManager",
+      "vmt": "0x00888188",
+      "is_va": "0x00888160",
+      "file_offset": 4748640,
+      "instance_size": 132,
+      "bytes_hex": "84000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 2
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWLifeColoredPFXManager",
+      "parent": "TOSWDynamicPFXManager",
+      "vmt": "0x008884dc",
+      "is_va": "0x008884b4",
+      "file_offset": 4749492,
+      "instance_size": 180,
+      "bytes_hex": "b4000000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 6
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWBaseSpritePFXManager",
+      "parent": "TOSWLifeColoredPFXManager",
+      "vmt": "0x008886a4",
+      "is_va": "0x0088867c",
+      "file_offset": 4749948,
+      "instance_size": 260,
+      "bytes_hex": "04010000",
+      "init_table_fields": 1,
+      "dmt_index_bytes": 4
+    },
+    {
+      "unit": "OSWState",
+      "cls": "TOSWStateCache",
+      "parent": "TObject",
+      "vmt": "0x0088ed88",
+      "is_va": "0x0088ed60",
+      "file_offset": 4776288,
+      "instance_size": 404,
+      "bytes_hex": "94010000",
+      "init_table_fields": 0,
+      "dmt_index_bytes": 0
+    }
+  ],
+  "dmt_items": [
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWParticleFXManager",
+      "va": "0x00887644",
+      "file_offset": 4745796,
+      "size": 4,
+      "bytes_hex": "efffeeff"
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWDynamicPFXManager",
+      "va": "0x008881de",
+      "file_offset": 4748766,
+      "size": 2,
+      "bytes_hex": "edff"
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWLifeColoredPFXManager",
+      "va": "0x00888532",
+      "file_offset": 4749618,
+      "size": 6,
+      "bytes_hex": "efffeeffedff"
+    },
+    {
+      "unit": "OSWParticleFX",
+      "cls": "TOSWBaseSpritePFXManager",
+      "va": "0x00888714",
+      "file_offset": 4750100,
+      "size": 4,
+      "bytes_hex": "efffeeff"
+    }
+  ],
+  "lensflare_init_table": [
+    {
+      "index": 0,
+      "field": "FSin20Res",
+      "ptr_va": "0x0057f376",
+      "reloc_target_va": "0x0057f220",
+      "offset_va": "0x0057f37a",
+      "field_offset": "0xcc"
+    },
+    {
+      "index": 1,
+      "field": "FCos20Res",
+      "ptr_va": "0x0057f37e",
+      "reloc_target_va": "0x0057f220",
+      "offset_va": "0x0057f382",
+      "field_offset": "0xd0"
+    },
+    {
+      "index": 2,
+      "field": "FSinRes",
+      "ptr_va": "0x0057f386",
+      "reloc_target_va": "0x0057f248",
+      "offset_va": "0x0057f38a",
+      "field_offset": "0xd4"
+    },
+    {
+      "index": 3,
+      "field": "FCosRes",
+      "ptr_va": "0x0057f38e",
+      "reloc_target_va": "0x0057f248",
+      "offset_va": "0x0057f392",
+      "field_offset": "0xd8"
+    }
+  ]
+}

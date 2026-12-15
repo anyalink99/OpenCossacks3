@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part5-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/wave4-cmw-part5-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/Wave4Base.pas": "5fa6e9a16bb0a1d38a149b8e6deebafbb83cf3406f9c2606a876678740e5e67a",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XAIRegion.pas": "67407cc1709566aa318ef6e8bad19631601991d029647188214767391f2795d5",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XAIRegionViewer.pas": "8e2748f282c070cb74e33c412abd623c16b65ddd5a4af002bc57402bdc707182",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XArmiesViewer.pas": "f789c5a26b8cf64b5364da58a20f6aabfdb1864b226fb0b9e313bc84925a44bf",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XArrowBrush.pas": "01f5545f85049594b63ffef523e31470ca1846ccda359dc19cb8b27672ddc872",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XCursor.pas": "aa6d9183d7eb621738361bb9bdc1aea69b694d2d8728b3341689bdb79af7da5e",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XDScriptDebug.pas": "fc8102fdd41609604a11e771523bc5376d5be721976428cb705865987c88c366",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XEditorBrushes.pas": "dba699e630cb2953229f08590efb1a72b061381e6e9f14ad0d2b34731d65cd7a",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XEnvironment.pas": "bbcc225cb8d30724da01e64fddcfa30d218930ead485a307b21ba37b75d720ed",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XGroup.pas": "81acae54db9fb37fb5ee3d307c498d389a91e2451dbd2b26fca880ca8404d672",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XGroupDataViewer.pas": "136242aae4909fadd5edd5175317d3a6242a464483692a9574844c761efd4ca6",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XPlayer.pas": "0a53008d0ba49325876b94897740a43dd309c6dc8c254862e0538da013bf3532",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XProject.pas": "87d90e7e5bbab63681a829e67a25a8daad64b9d396256db5556b31778a7bf85e",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XRace.pas": "a017229347576b8d453ef0e8805b841a47200dfcf1fae0d816c77dab8e5f0051",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XRenderer.pas": "3c0743df7af0b8300684d1033e40586d937b42cea66deff79059ded0a018b05d",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XRenderPool.pas": "f7e740ad4fc72bac6a1bbf29eed60f32608d88185220f41c4dc41244817cab32",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XScenario.pas": "2bb1eb53ec8b405c1f8c77479135723ab5913f4e2c08e621eb9629e1eba0c03b",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XSelectionBrush.pas": "10bc387bcca52b5083a7f8481ebcc4e62ae3915efb6e88d6971622cf6da82d26",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XStretchBrush.pas": "1a48b889c3eec3ba7cbb1ee6c816d58c1ae3a98a7a563ccbe79351c4195df4c1",
+    "decomp/experiments/wave4-cmw-part5-20261215/declarations/XViewer.pas": "eebb31a0fcbef3a91c7bbb15a42bf221b2398dd973700e178c25966f7019e23e",
+    "decomp/experiments/wave4-cmw-part5-20261215/Wave4Part5.dpr": "1506df39bb0269758f514047ecd52d0a33e6a5c4abe834674b26bd9078a87cd8",
+    "decomp/experiments/wave4-cmw-part5-20261215/verify.py": "26ae419e3d4077020b0ae86faed59495a3aa90732c0c8f229c15df8a1d56f632",
+    "decomp/experiments/wave4-cmw-part5-20261215/proof.json": "e82a04f4d935ec04dde2cfe427d1ad7f660e53db7196c472120aff88be5a9993"
+  },
+  "writes": [
+    {
+      "va": 5312236,
+      "file_offset": 1114860,
+      "size": 4,
+      "bytes_hex": "dc000000",
+      "baseline_sha256": "c9ef9bd66be720a334bfda5cb425f28b35f20c5c82cf95c86a41995bdaab34c9",
+      "symbol": "XSelectionBrush.TXSelectionBrush.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5527972,
+      "file_offset": 1330596,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "XRenderPool.TXRenderPoolItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5711436,
+      "file_offset": 1514060,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "XRace.TXRace.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5712292,
+      "file_offset": 1514916,
+      "size": 4,
+      "bytes_hex": "20000000",
+      "baseline_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "symbol": "XRace.TXRaces.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5749940,
+      "file_offset": 1552564,
+      "size": 4,
+      "bytes_hex": "bc000000",
+      "baseline_sha256": "c954e62382e2b0114ad3e057972f9eecab85e6be781fe8f73ed3f7783601747e",
+      "symbol": "XViewer.TXViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5872720,
+      "file_offset": 1675344,
+      "size": 4,
+      "bytes_hex": "14010000",
+      "baseline_sha256": "35f2613e7ac531ac523a6330d092e9e198206e13bb2150ee777b5937f9abd89e",
+      "symbol": "XArrowBrush.TXArrowBrush.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5884576,
+      "file_offset": 1687200,
+      "size": 4,
+      "bytes_hex": "04010000",
+      "baseline_sha256": "51e9b3c9138c7072ae6830a4167beea467bfd0f6ae5eb878bc0161b3847a9ffb",
+      "symbol": "XEnvironment.TXEnvironment.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5923020,
+      "file_offset": 1725644,
+      "size": 4,
+      "bytes_hex": "98010000",
+      "baseline_sha256": "785faf1e2ee53198c9cfa1de866cd7cebbfd4516c3dc0bb49b520e64b79cf8c3",
+      "symbol": "XCursor.TXCursorLayer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6012288,
+      "file_offset": 1814912,
+      "size": 4,
+      "bytes_hex": "bc000000",
+      "baseline_sha256": "c954e62382e2b0114ad3e057972f9eecab85e6be781fe8f73ed3f7783601747e",
+      "symbol": "XAIRegionViewer.TXAIRegionViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6120364,
+      "file_offset": 1922988,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "XGroupDataViewer.TXGroupDataViewerItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6121188,
+      "file_offset": 1923812,
+      "size": 4,
+      "bytes_hex": "18000000",
+      "baseline_sha256": "17fa9c7f5e9039a2d46e73e17d8e094a796ee4c313199bad42db4ee1dc30d865",
+      "symbol": "XGroupDataViewer.TXGroupZoneItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6121364,
+      "file_offset": 1923988,
+      "size": 4,
+      "bytes_hex": "2c000000",
+      "baseline_sha256": "32434dc5b0f72c9b863c24daa5d4e79b9c43bd73b38c469fb65fd13d996b7b32",
+      "symbol": "XGroupDataViewer.TXGroupSelectionViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6121524,
+      "file_offset": 1924148,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "XGroupDataViewer.TXGroupZonesCollection.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6121724,
+      "file_offset": 1924348,
+      "size": 4,
+      "bytes_hex": "5c010000",
+      "baseline_sha256": "87d9194ef9ccb2da1b87cb70c065b7a26e1e3f7d99e2809e94e0fcf4f72c8148",
+      "symbol": "XGroupDataViewer.TXGroupDataViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6122940,
+      "file_offset": 1925564,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "XGroupDataViewer.TXPlayerZoneItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6135624,
+      "file_offset": 1938248,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "XRenderer.TXRender.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6135868,
+      "file_offset": 1938492,
+      "size": 4,
+      "bytes_hex": "64010000",
+      "baseline_sha256": "e4b4761d7cf2de9b4a34707b1f9d030cc7c89fbb641b8a423bd404f7b89257c4",
+      "symbol": "XRenderer.TXRenderTree.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7255320,
+      "file_offset": 3057944,
+      "size": 4,
+      "bytes_hex": "4c000000",
+      "baseline_sha256": "33149ff2dc4209e1a1ef29589fe8a3e5d59cb05f0d75531c5d4e17cf72eb6882",
+      "symbol": "XDScriptDebug.TXDebugLines.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7255404,
+      "file_offset": 3058028,
+      "size": 4,
+      "bytes_hex": "d8b56e00",
+      "baseline_sha256": "1f05564b648c199fc2ccb15ac2feb84371af847640c886cb63fe1728138795ec",
+      "reloc_target_va": 7255512,
+      "symbol": "XDScriptDebug.TXDebugLinesManager.vmtFieldTable",
+      "role": "class_metadata_vmt_field_table_ptr"
+    },
+    {
+      "va": 7255420,
+      "file_offset": 3058044,
+      "size": 4,
+      "bytes_hex": "fc000000",
+      "baseline_sha256": "ca3c9abacd39bbd9b5116e39cb38c500083f814406268ccd1cd40ffafc3825a6",
+      "symbol": "XDScriptDebug.TXDebugLinesManager.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7255512,
+      "file_offset": 3058136,
+      "size": 24,
+      "bytes_hex": "010004b66e00f800000000000b4644656275674c696e6573",
+      "baseline_sha256": "fced47859ce0ea58db2a8ce35aeedcdddd83077df975cf9625247f38756e0503",
+      "symbol": "XDScriptDebug.TXDebugLinesManager.FieldTable",
+      "role": "class_metadata_field_table"
+    },
+    {
+      "va": 7255556,
+      "file_offset": 3058180,
+      "size": 8,
+      "bytes_hex": "0100f4b46e008bc0",
+      "baseline_sha256": "2d2cc1067f535a512500794767afa94d06b7f266fc3d3fab013eba23691d07a2",
+      "symbol": "XDScriptDebug.TXDebugLinesManager.ClassTable",
+      "role": "class_metadata_class_table"
+    },
+    {
+      "va": 7401372,
+      "file_offset": 3203996,
+      "size": 4,
+      "bytes_hex": "d4010000",
+      "baseline_sha256": "5c8f7ae5d095a35fba6d1f01212d84b3379dd1e5e3163254a2a119f883219615",
+      "symbol": "XProject.TXProject.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7613212,
+      "file_offset": 3415836,
+      "size": 4,
+      "bytes_hex": "38000000",
+      "baseline_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "symbol": "XEditorBrushes.TXBrushSceneObject.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7613252,
+      "file_offset": 3415876,
+      "size": 20,
+      "bytes_hex": "12545842727573685363656e654f626a65637490",
+      "baseline_sha256": "b1c8e1c2028e77dc45c43d117faa4e6a79ecccc7603ba388d47cae5def70a12a",
+      "symbol": "XEditorBrushes.TXBrushSceneObject.vmtClassName",
+      "role": "class_metadata_class_name"
+    },
+    {
+      "va": 7613308,
+      "file_offset": 3415932,
+      "size": 4,
+      "bytes_hex": "1c020000",
+      "baseline_sha256": "dce000bd6e88dda1780751b26e5c44aef51f5ddaf93a687ca5ba9fb5207eb585",
+      "symbol": "XEditorBrushes.TXEditorBrush.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7756820,
+      "file_offset": 3559444,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "XArmiesViewer.TXArmiesViewer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7759044,
+      "file_offset": 3561668,
+      "size": 4,
+      "bytes_hex": "74000000",
+      "baseline_sha256": "8b72557f3c9722e86e9dba3e4bd7184aabe282c7171a3b5da44a5a943a1423d5",
+      "symbol": "XAIRegion.TXAIRegion.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7760348,
+      "file_offset": 3562972,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "XAIRegion.TXAIRegions.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7760560,
+      "file_offset": 3563184,
+      "size": 4,
+      "bytes_hex": "4c000000",
+      "baseline_sha256": "33149ff2dc4209e1a1ef29589fe8a3e5d59cb05f0d75531c5d4e17cf72eb6882",
+      "symbol": "XAIRegion.TXAIRegionManager.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7903160,
+      "file_offset": 3705784,
+      "size": 4,
+      "bytes_hex": "a8000000",
+      "baseline_sha256": "0750704287b7ada46d7010af7c2e4c49ea779d5d36274405e850d76b1e8bb597",
+      "symbol": "XPlayer.TXArmy.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7903476,
+      "file_offset": 3706100,
+      "size": 4,
+      "bytes_hex": "b0000000",
+      "baseline_sha256": "10a4ac7a3bbd1bc41e0d48c9683c7ccdc7bbf2e313f001d85b21aeafcbb48e8c",
+      "symbol": "XPlayer.TXPlayers.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7903652,
+      "file_offset": 3706276,
+      "size": 4,
+      "bytes_hex": "80000000",
+      "baseline_sha256": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9",
+      "symbol": "XPlayer.TXPlayer.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7904016,
+      "file_offset": 3706640,
+      "size": 4,
+      "bytes_hex": "5c000000",
+      "baseline_sha256": "b7fc02907b1fe26a09f41a20cbcb2899ecd2b028a973d1997530873bcd349966",
+      "symbol": "XPlayer.TXProgressPlayers.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7934456,
+      "file_offset": 3737080,
+      "size": 4,
+      "bytes_hex": "70000000",
+      "baseline_sha256": "d3fe97979d0fbe3bf464e5001637443d72b890242a801cc221b1c8a169a69761",
+      "symbol": "XStretchBrush.TXStretchGroupInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7934506,
+      "file_offset": 3737130,
+      "size": 8,
+      "bytes_hex": "ac1179006c000000",
+      "baseline_sha256": "b79111cb49a11af7d205e401fbe06cec240cf72c90a15e4eac2cfe08e0ef035b",
+      "symbol": "XStretchBrush.TXStretchGroupInfo.InitTable.Occupied",
+      "role": "class_metadata_init_table_entry"
+    },
+    {
+      "va": 8005008,
+      "file_offset": 3807632,
+      "size": 4,
+      "bytes_hex": "98000000",
+      "baseline_sha256": "ecab6a43b90f389289083777f42fc1c3f3576b001c385057c5c774fe67e12930",
+      "symbol": "XScenario.TXActionGroup.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8005184,
+      "file_offset": 3807808,
+      "size": 4,
+      "bytes_hex": "28000000",
+      "baseline_sha256": "1a00f51f3029fa4b7e61b9bf7aa9de5a64798857872981f7e056e4f437171955",
+      "symbol": "XScenario.TXScenario.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8005292,
+      "file_offset": 3807916,
+      "size": 4,
+      "bytes_hex": "28000000",
+      "baseline_sha256": "1a00f51f3029fa4b7e61b9bf7aa9de5a64798857872981f7e056e4f437171955",
+      "symbol": "XScenario.TXScenarioList.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8061612,
+      "file_offset": 3864236,
+      "size": 4,
+      "bytes_hex": "1c000000",
+      "baseline_sha256": "b01099398ce27bbcb7ed256854acc338ba75af739e9d73d741dcb13dc4cbfb56",
+      "symbol": "XGroup.TXGroups.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part1-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+  "dcc32_dll_bytes": 379904,
+  "total_classes": 34,
+  "total_metadata_items": 4,
+  "total_writes": 46,
+  "total_bytes": 192,
+  "classes": [
+    {
+      "unit": "OSWFileStream",
+      "cls": "TOSWMemoryStream",
+      "parent": "TMemoryStream",
+      "vmt": "0x004a148c",
+      "is_va": "0x004a1464",
+      "file_offset": 657508,
+      "instance_size": 28,
+      "init_fields": 1,
+      "bytes_hex": "1c000000"
+    },
+    {
+      "unit": "OSWFileStream",
+      "cls": "TOSWDMemoryStream",
+      "parent": "TMemoryStream",
+      "vmt": "0x004a15a4",
+      "is_va": "0x004a157c",
+      "file_offset": 657788,
+      "instance_size": 36,
+      "init_fields": 1,
+      "bytes_hex": "24000000"
+    },
+    {
+      "unit": "OSWFileStream",
+      "cls": "TOSWZipWriter",
+      "parent": "TMemoryStream",
+      "vmt": "0x004a163c",
+      "is_va": "0x004a1614",
+      "file_offset": 657940,
+      "instance_size": 24,
+      "init_fields": 1,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "OSWFileStream",
+      "cls": "TOSWZipReader",
+      "parent": "TStream",
+      "vmt": "0x004a16d0",
+      "is_va": "0x004a16a8",
+      "file_offset": 658088,
+      "instance_size": 12,
+      "init_fields": 0,
+      "bytes_hex": "0c000000"
+    },
+    {
+      "unit": "OSWOpenGL",
+      "cls": "EOpenGLError",
+      "parent": "Exception",
+      "vmt": "0x004affd8",
+      "is_va": "0x004affb0",
+      "file_offset": 717744,
+      "instance_size": 12,
+      "init_fields": 0,
+      "bytes_hex": "0c000000"
+    },
+    {
+      "unit": "OSWApplicationFileIO",
+      "cls": "TOSWApplicationFileIO",
+      "parent": "TComponent",
+      "vmt": "0x004c2f0c",
+      "is_va": "0x004c2ee4",
+      "file_offset": 795364,
+      "instance_size": 64,
+      "init_fields": 1,
+      "bytes_hex": "40000000"
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWSceneObject",
+      "parent": "TOSWImmaterialSceneObject",
+      "vmt": "0x004c753c",
+      "is_va": "0x004c7514",
+      "file_offset": 813332,
+      "instance_size": 168,
+      "init_fields": 0,
+      "bytes_hex": "a8000000"
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWDirectOpenGL",
+      "parent": "TOSWImmaterialSceneObject",
+      "vmt": "0x004c78f8",
+      "is_va": "0x004c78d0",
+      "file_offset": 814288,
+      "instance_size": 188,
+      "init_fields": 0,
+      "bytes_hex": "bc000000"
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWRenderPoint",
+      "parent": "TOSWImmaterialSceneObject",
+      "vmt": "0x004c7ae8",
+      "is_va": "0x004c7ac0",
+      "file_offset": 814784,
+      "instance_size": 176,
+      "init_fields": 2,
+      "bytes_hex": "b0000000"
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWSceneBuffer",
+      "parent": "TOSWUpdateAbleObject",
+      "vmt": "0x004c8ba8",
+      "is_va": "0x004c8b80",
+      "file_offset": 819072,
+      "instance_size": 428,
+      "init_fields": 2,
+      "bytes_hex": "ac010000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWBlankImage",
+      "parent": "TOSWTextureImage",
+      "vmt": "0x004e7164",
+      "is_va": "0x004e713c",
+      "file_offset": 943420,
+      "instance_size": 52,
+      "init_fields": 0,
+      "bytes_hex": "34000000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWPersistentImage",
+      "parent": "TOSWPictureImage",
+      "vmt": "0x004e7344",
+      "is_va": "0x004e731c",
+      "file_offset": 943900,
+      "instance_size": 56,
+      "init_fields": 0,
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWPicFileImage",
+      "parent": "TOSWPictureImage",
+      "vmt": "0x004e743c",
+      "is_va": "0x004e7414",
+      "file_offset": 944148,
+      "instance_size": 64,
+      "init_fields": 1,
+      "bytes_hex": "40000000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWCubeMapImage",
+      "parent": "TOSWTextureImage",
+      "vmt": "0x004e7690",
+      "is_va": "0x004e7668",
+      "file_offset": 944744,
+      "instance_size": 96,
+      "init_fields": 1,
+      "bytes_hex": "60000000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWFloatDataImage",
+      "parent": "TOSWTextureImage",
+      "vmt": "0x004e784c",
+      "is_va": "0x004e7824",
+      "file_offset": 945188,
+      "instance_size": 52,
+      "init_fields": 0,
+      "bytes_hex": "34000000"
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWShaderTexExItem",
+      "parent": "TObject",
+      "vmt": "0x004e857c",
+      "is_va": "0x004e8554",
+      "file_offset": 948564,
+      "instance_size": 48,
+      "init_fields": 1,
+      "bytes_hex": "30000000"
+    },
+    {
+      "unit": "OSWMesh",
+      "cls": "TOSWMesh",
+      "parent": "TOSWSceneObject",
+      "vmt": "0x004f2a4c",
+      "is_va": "0x004f2a24",
+      "file_offset": 990756,
+      "instance_size": 192,
+      "init_fields": 0,
+      "bytes_hex": "c0000000"
+    },
+    {
+      "unit": "OSWVectorFileObjects",
+      "cls": "TSkeletonBoneList",
+      "parent": "TPersistentObjectList",
+      "vmt": "0x004f5b24",
+      "is_va": "0x004f5afc",
+      "file_offset": 1003260,
+      "instance_size": 96,
+      "init_fields": 0,
+      "bytes_hex": "60000000"
+    },
+    {
+      "unit": "OSWVectorFileObjects",
+      "cls": "TSkeletonRootBoneList",
+      "parent": "TSkeletonBoneList",
+      "vmt": "0x004f5c1c",
+      "is_va": "0x004f5bf4",
+      "file_offset": 1003508,
+      "instance_size": 96,
+      "init_fields": 0,
+      "bytes_hex": "60000000"
+    },
+    {
+      "unit": "OSWVectorFileObjects",
+      "cls": "TSkeletonBone",
+      "parent": "TSkeletonBoneList",
+      "vmt": "0x004f5d1c",
+      "is_va": "0x004f5cf4",
+      "file_offset": 1003764,
+      "instance_size": 112,
+      "init_fields": 1,
+      "bytes_hex": "70000000"
+    },
+    {
+      "unit": "OSWVectorFileObjects",
+      "cls": "TSkinnedMeshObject",
+      "parent": "TMeshObject",
+      "vmt": "0x004f64cc",
+      "is_va": "0x004f64a4",
+      "file_offset": 1005732,
+      "instance_size": 264,
+      "init_fields": 1,
+      "bytes_hex": "08010000"
+    },
+    {
+      "unit": "OSWVectorFileObjects",
+      "cls": "TOSWBaseMesh",
+      "parent": "TOSWSceneObject",
+      "vmt": "0x004f6c38",
+      "is_va": "0x004f6c10",
+      "file_offset": 1007632,
+      "instance_size": 220,
+      "init_fields": 0,
+      "bytes_hex": "dc000000"
+    },
+    {
+      "unit": "OSWPerlinNoise",
+      "cls": "TOSWPerlin3DNoise",
+      "parent": "TObject",
+      "vmt": "0x0050b8c0",
+      "is_va": "0x0050b898",
+      "file_offset": 1092760,
+      "instance_size": 4100,
+      "init_fields": 0,
+      "bytes_hex": "04100000"
+    },
+    {
+      "unit": "OSWInstancePool",
+      "cls": "TOSWInstancePoolItem",
+      "parent": "TObject",
+      "vmt": "0x005414c8",
+      "is_va": "0x005414a0",
+      "file_offset": 1312928,
+      "instance_size": 24,
+      "init_fields": 0,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "OSWInstancePool",
+      "cls": "TOSWInstancePoolCollection",
+      "parent": "TObject",
+      "vmt": "0x00541530",
+      "is_va": "0x00541508",
+      "file_offset": 1313032,
+      "instance_size": 12,
+      "init_fields": 0,
+      "bytes_hex": "0c000000"
+    },
+    {
+      "unit": "OSWImposter",
+      "cls": "TImposter",
+      "parent": "TObject",
+      "vmt": "0x0055baec",
+      "is_va": "0x0055bac4",
+      "file_offset": 1420996,
+      "instance_size": 304,
+      "init_fields": 0,
+      "bytes_hex": "30010000"
+    },
+    {
+      "unit": "OSWImposter",
+      "cls": "TOSWImposterBuilder",
+      "parent": "TOSWUpdateAbleComponent",
+      "vmt": "0x0055bd70",
+      "is_va": "0x0055bd48",
+      "file_offset": 1421640,
+      "instance_size": 116,
+      "init_fields": 0,
+      "bytes_hex": "74000000"
+    },
+    {
+      "unit": "OSWImposter",
+      "cls": "TOSWStaticImposterBuilderCorona",
+      "parent": "TCollectionItem",
+      "vmt": "0x0055c0e4",
+      "is_va": "0x0055c0bc",
+      "file_offset": 1422524,
+      "instance_size": 24,
+      "init_fields": 0,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "OSWImposter",
+      "cls": "TStaticImposter",
+      "parent": "TImposter",
+      "vmt": "0x0055c304",
+      "is_va": "0x0055c2dc",
+      "file_offset": 1423068,
+      "instance_size": 304,
+      "init_fields": 0,
+      "bytes_hex": "30010000"
+    },
+    {
+      "unit": "OSWImposter",
+      "cls": "TOSWStaticImposterBuilder",
+      "parent": "TOSWImposterBuilder",
+      "vmt": "0x0055c37c",
+      "is_va": "0x0055c354",
+      "file_offset": 1423188,
+      "instance_size": 164,
+      "init_fields": 0,
+      "bytes_hex": "a4000000"
+    },
+    {
+      "unit": "OSWWin32Viewer",
+      "cls": "TOSWSceneViewer",
+      "parent": "TWinControl",
+      "vmt": "0x005796ac",
+      "is_va": "0x00579684",
+      "file_offset": 1542788,
+      "instance_size": 592,
+      "init_fields": 0,
+      "bytes_hex": "50020000"
+    },
+    {
+      "unit": "OSWFullScreenViewer",
+      "cls": "TOSWFullScreenViewer",
+      "parent": "TOSWNonVisualViewer",
+      "vmt": "0x0057aad0",
+      "is_va": "0x0057aaa8",
+      "file_offset": 1547944,
+      "instance_size": 256,
+      "init_fields": 0,
+      "bytes_hex": "00010000"
+    },
+    {
+      "unit": "OSWProcTextures",
+      "cls": "TOSWProcTextureNoise",
+      "parent": "TOSWTextureImage",
+      "vmt": "0x005935b8",
+      "is_va": "0x00593590",
+      "file_offset": 1649040,
+      "instance_size": 3140,
+      "init_fields": 0,
+      "bytes_hex": "440c0000"
+    },
+    {
+      "unit": "OSWAnimatedSprite",
+      "cls": "TSpriteAnimation",
+      "parent": "TOSWCollectionItem",
+      "vmt": "0x007ebb30",
+      "is_va": "0x007ebb08",
+      "file_offset": 4108040,
+      "instance_size": 72,
+      "init_fields": 1,
+      "bytes_hex": "48000000"
+    }
+  ],
+  "metadata_items": [
+    {
+      "unit": "OSWOpenGL",
+      "cls": "EOpenGLError",
+      "kind": "vmt_class_name_and_pad",
+      "va": "0x004affd8",
+      "file_offset": 717784,
+      "size": 16,
+      "bytes_hex": "0c454f70656e474c4572726f728d4000"
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWRenderPoint",
+      "kind": "vmt_init_table_fields",
+      "va": "0x004c7ba2",
+      "file_offset": 815010,
+      "size": 16,
+      "bytes_hex": "547a4c00a8000000787a4c00ac000000",
+      "fields": [
+        {
+          "index": 0,
+          "entry_va": "0x004c7ba2",
+          "native_typeinfo_pp": "0x004c7a54",
+          "compiled_offset": 168,
+          "type_sig": "('tkDynArray', 8, None, 4294967295)"
+        },
+        {
+          "index": 1,
+          "entry_va": "0x004c7baa",
+          "native_typeinfo_pp": "0x004c7a78",
+          "compiled_offset": 172,
+          "type_sig": "('tkDynArray', 8, None, 4294967295)"
+        }
+      ]
+    },
+    {
+      "unit": "OSWScene",
+      "cls": "TOSWSceneBuffer",
+      "kind": "vmt_init_table_fields",
+      "va": "0x004c8bc6",
+      "file_offset": 819142,
+      "size": 16,
+      "bytes_hex": "148b4c00a8000000388b4c00ac000000",
+      "fields": [
+        {
+          "index": 0,
+          "entry_va": "0x004c8bc6",
+          "native_typeinfo_pp": "0x004c8b14",
+          "compiled_offset": 168,
+          "type_sig": "('tkDynArray', 64, None, 4294967295)"
+        },
+        {
+          "index": 1,
+          "entry_va": "0x004c8bce",
+          "native_typeinfo_pp": "0x004c8b38",
+          "compiled_offset": 172,
+          "type_sig": "('tkDynArray', 64, None, 4294967295)"
+        }
+      ]
+    },
+    {
+      "unit": "OSWTexture",
+      "cls": "TOSWCubeMapImage",
+      "kind": "vmt_init_table_fields",
+      "va": "0x004e76de",
+      "file_offset": 944862,
+      "size": 8,
+      "bytes_hex": "2c764e0048000000",
+      "fields": [
+        {
+          "index": 0,
+          "entry_va": "0x004e76de",
+          "native_typeinfo_pp": "0x004e762c",
+          "compiled_offset": 72,
+          "type_sig": "('tkArray', 24, 6, ('tkLString', 'String'))"
+        }
+      ]
+    }
+  ]
+}

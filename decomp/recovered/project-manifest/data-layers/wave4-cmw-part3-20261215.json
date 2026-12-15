@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part3-20261215",
+  "route": "class-metadata-witness",
+  "evidence": "decomp/experiments/wave4-cmw-part3-20261215/proof.json",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs_sha256": {
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dds.pas": "d0637c987afba3868015f9959033e96a0ece78c0e51460827f882684f75fd1bd",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dsBase.pas": "73886db1d89d1a14579dcdc2d5b1f3a1521edb6a74ad9d5e11e2192cc78b3fc7",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dsCommon.pas": "312b9582958ade2af7324569079c09b47ffad30e22f705618fcb06d1adb5b514",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dsDebugger.pas": "2c6258535655610955c460ff3fad9c3f0a89e3a193a684ef5c130c99f31cbb76",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dsProgram.pas": "c414a460b694cee3344d453b18fd85f3f8408ebf4d647c84f94b7f3979ce94ee",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/dsUnit.pas": "301e4464d27dc022a7f513269135fab038385995e9a6f4423ee8468a9fc7f3a4",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/FileOSM.pas": "e9a294392488ba79bfea215c86a6c72af9e3c1f7234fbd5fd5e27e1968d6c34d",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/frmConfig.pas": "abb7394830cf14a7a4011ba7015a24ae9dbd33108cab9885047a616474be63ee",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/tga.pas": "556652586f3f17e06077ad9e36a095feb0e80dac62a8fc4c842ff8b1d4fb6639",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/x64_Tokenizer.pas": "c132740b0f501ff74c840df8e7b587faade581e7666df8bfa9e102e8fc419943",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XCollisionMask.pas": "3ac6d2cbed41248cd8e8fb337346d5f2fcaae49553e051a4dfaf3fd96ca2a206",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XDMScript.pas": "7ed0d72843ffe048eb2d2e5bc5edd9dded5cacfa3b8d7415f2b271c8743c5d6e",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XFOWRender.pas": "c38caf308764fc61a738d2cd7aa0a2ccc06896c7ad8eb2efeb3d9186d0e91101",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XHardwareInfo.pas": "23df0c3cdb86d0db5c40f57e9a913474d2a95ce320afb4f745bb34ee4510f9b8",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XLan.pas": "2d3a57cb83a78044e3df5df826e20a5016691e1f193f89b59a35b445df6c3bf1",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XLanPublicServer.pas": "e6882bd98e460d2ba781ef1a193f6272906f15df2a3f678655ce7ca8f208d8bb",
+    "decomp/experiments/wave4-cmw-part3-20261215/declarations/XProfiler.pas": "637f04fc65e5185648978dd5ea10a354c2b085286b669fd3a962bbf8c64d442b",
+    "decomp/experiments/wave4-cmw-part3-20261215/Wave4Part3.dpr": "4b39b59b4cb1fc3b280ec7c4d2b888d17d005de582c3d02470bc692cd3d90d0f",
+    "decomp/experiments/wave4-cmw-part3-20261215/verify.py": "f52559cb95f46cd36dc6a3d05f43b5c8a226bbf6c5f0838a03be259dd58ba295",
+    "decomp/experiments/wave4-cmw-part3-20261215/proof.json": "e2437626197e2a27722b29a2fe5588c891cd74235567303ce23e219c2af3d32d"
+  },
+  "writes": [
+    {
+      "va": 5345704,
+      "file_offset": 1148328,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "dsUnit.TDSVariableInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5345770,
+      "file_offset": 1148394,
+      "size": 16,
+      "bytes_hex": "0f5444535661726961626c65496e666f",
+      "baseline_sha256": "789d9e415248ec2d1f42125e0260364157a2106ba64aa2e1c021c46086b7f50f",
+      "symbol": "dsUnit.TDSVariableInfo.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 5345786,
+      "file_offset": 1148410,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x005191fa..0x005191fc (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5355052,
+      "file_offset": 1157676,
+      "size": 4,
+      "bytes_hex": "14000000",
+      "baseline_sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700",
+      "symbol": "dsDebugger.TDSWatcher.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5360340,
+      "file_offset": 1162964,
+      "size": 4,
+      "bytes_hex": "80000000",
+      "baseline_sha256": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9",
+      "symbol": "dsProgram.TDSProgram.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5379124,
+      "file_offset": 1181748,
+      "size": 4,
+      "bytes_hex": "2c000000",
+      "baseline_sha256": "32434dc5b0f72c9b863c24daa5d4e79b9c43bd73b38c469fb65fd13d996b7b32",
+      "symbol": "x64_Tokenizer.TX64_Token.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5379172,
+      "file_offset": 1181796,
+      "size": 11,
+      "bytes_hex": "0a545836345f546f6b656e",
+      "baseline_sha256": "8d5e01ff990078de6b9f7df82c35a60d5c52de16c6c0aa54e2064558d1d7dd42",
+      "symbol": "x64_Tokenizer.TX64_Token.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 5379183,
+      "file_offset": 1181807,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x0052146f..0x00521470 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 5515908,
+      "file_offset": 1318532,
+      "size": 4,
+      "bytes_hex": "40000000",
+      "baseline_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "symbol": "tga.TTGAImage.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5571400,
+      "file_offset": 1374024,
+      "size": 4,
+      "bytes_hex": "24000000",
+      "baseline_sha256": "de6d696c194fb883fd153e435f68d0283ebcf1a28c46cba524df6a8c0807084a",
+      "symbol": "FileOSM.TFileOSM.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5976868,
+      "file_offset": 1779492,
+      "size": 4,
+      "bytes_hex": "24000000",
+      "baseline_sha256": "de6d696c194fb883fd153e435f68d0283ebcf1a28c46cba524df6a8c0807084a",
+      "symbol": "XLanPublicServer.TXLanPublicServerSession.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 5983340,
+      "file_offset": 1785964,
+      "size": 4,
+      "bytes_hex": "4c000000",
+      "baseline_sha256": "33149ff2dc4209e1a1ef29589fe8a3e5d59cb05f0d75531c5d4e17cf72eb6882",
+      "symbol": "XLan.TSendDataThread.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6228432,
+      "file_offset": 2031056,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "XProfiler.TProfilerItem.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 6228490,
+      "file_offset": 2031114,
+      "size": 14,
+      "bytes_hex": "0d5450726f66696c65724974656d",
+      "baseline_sha256": "fe7ee15f62356d87d30bbac0ac59f548ce8de92f28cbf1b5459dc13eddb8e2c6",
+      "symbol": "XProfiler.TProfilerItem.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 6228540,
+      "file_offset": 2031164,
+      "size": 4,
+      "bytes_hex": "20000000",
+      "baseline_sha256": "8d71b3faab8201459ad37ef499beb336ba88bdcfa0f51ee6f0a46ec3192d750a",
+      "symbol": "XProfiler.TProfilerManager.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7362196,
+      "file_offset": 3164820,
+      "size": 4,
+      "bytes_hex": "10000000",
+      "baseline_sha256": "097328e8c957de2428283954f6a1ee8ff7ad7def12e100a600178407f5decf24",
+      "symbol": "XDMScript.TXSerialPostInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7362254,
+      "file_offset": 3164878,
+      "size": 17,
+      "bytes_hex": "10545853657269616c506f7374496e666f",
+      "baseline_sha256": "672d3aae2a25959b2db7d65aeedf9d8af04f3c924a986765104f9453515a4eb6",
+      "symbol": "XDMScript.TXSerialPostInfo.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 7362271,
+      "file_offset": 3164895,
+      "size": 1,
+      "bytes_hex": "90",
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "symbol": "CODE alignment fill 0x007056df..0x007056e0 (1 B nop)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 7362680,
+      "file_offset": 3165304,
+      "size": 4,
+      "bytes_hex": "44000000",
+      "baseline_sha256": "d16a7ad80717a9e74a2a28d29899854f2faa6b889f774043e6a25b6f020ff3a7",
+      "symbol": "XDMScript.TScriptThread.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 7740864,
+      "file_offset": 3543488,
+      "size": 4,
+      "bytes_hex": "64000000",
+      "baseline_sha256": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+      "symbol": "XFOWRender.TLOSData.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8691072,
+      "file_offset": 4493696,
+      "size": 4,
+      "bytes_hex": "34000000",
+      "baseline_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "symbol": "XCollisionMask.TPathData.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8691130,
+      "file_offset": 4493754,
+      "size": 10,
+      "bytes_hex": "09545061746844617461",
+      "baseline_sha256": "e3969302344c9bcaf307943b7a4ee1f3998ceddc074a4f60678d6367e3ba9da3",
+      "symbol": "XCollisionMask.TPathData.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 8968280,
+      "file_offset": 4770904,
+      "size": 4,
+      "bytes_hex": "a0000000",
+      "baseline_sha256": "709eddfc631541f3ecea46e733bbf3043279bddfb51fdfd7be60efbc2714537e",
+      "symbol": "dds.TDDSImage32.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8968368,
+      "file_offset": 4770992,
+      "size": 4,
+      "bytes_hex": "0c000000",
+      "baseline_sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650",
+      "symbol": "dds.EDDSException.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 8968408,
+      "file_offset": 4771032,
+      "size": 14,
+      "bytes_hex": "0d45444453457863657074696f6e",
+      "baseline_sha256": "1f636fc9e5c7897812979c0aa5c7034032b0b7659cccd906504a00faf37aa440",
+      "symbol": "dds.EDDSException.vmtClassName",
+      "role": "class_metadata_vmt_class_name"
+    },
+    {
+      "va": 8968422,
+      "file_offset": 4771046,
+      "size": 2,
+      "bytes_hex": "8bc0",
+      "baseline_sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
+      "symbol": "CODE alignment fill 0x0088d8e6..0x0088d8e8 (2 B mov eax, eax)",
+      "role": "code_alignment_fill"
+    },
+    {
+      "va": 9250004,
+      "file_offset": 5052628,
+      "size": 4,
+      "bytes_hex": "60000000",
+      "baseline_sha256": "2baaed212bebc4ebeeb19752c47ff7c4420adf7806f577722b487a08b605ee13",
+      "symbol": "XHardwareInfo.TXHardwareInfo.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    },
+    {
+      "va": 9344048,
+      "file_offset": 5146672,
+      "size": 4,
+      "bytes_hex": "8c030000",
+      "baseline_sha256": "d18705cfa0f8cf1aff143e76ccbb9ea7e1502f5f69a5b35e0942ede98575902c",
+      "symbol": "frmConfig.TFormConfig.vmtInstanceSize",
+      "role": "class_metadata_vmt_instance_size"
+    }
+  ]
+}

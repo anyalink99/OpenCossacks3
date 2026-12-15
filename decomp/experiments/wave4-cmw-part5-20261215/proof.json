@@ -1,0 +1,532 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part5-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+  "dcc32_flags": [
+    "-B",
+    "-GD"
+  ],
+  "dcc32_dll_bytes": 381440,
+  "total_classes": 35,
+  "class_bytes": 140,
+  "total_metadata_items": 5,
+  "metadata_bytes": 64,
+  "total_writes": 40,
+  "total_bytes": 204,
+  "classes": [
+    {
+      "unit": "XSelectionBrush",
+      "cls": "TXSelectionBrush",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x00510f14",
+      "is_va": "0x00510eec",
+      "file_offset": 1114860,
+      "instance_size": 220,
+      "init_offsets": [],
+      "bytes_hex": "dc000000"
+    },
+    {
+      "unit": "XRenderPool",
+      "cls": "TXRenderPoolItem",
+      "parent": "TObject",
+      "vmt": "0x005459cc",
+      "is_va": "0x005459a4",
+      "file_offset": 1330596,
+      "instance_size": 52,
+      "init_offsets": [],
+      "bytes_hex": "34000000"
+    },
+    {
+      "unit": "XRace",
+      "cls": "TXRace",
+      "parent": "TCollectionItem",
+      "vmt": "0x00572674",
+      "is_va": "0x0057264c",
+      "file_offset": 1514060,
+      "instance_size": 56,
+      "init_offsets": [
+        "0x10",
+        "0x14"
+      ],
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "XRace",
+      "cls": "TXRaces",
+      "parent": "TCollection",
+      "vmt": "0x005729cc",
+      "is_va": "0x005729a4",
+      "file_offset": 1514916,
+      "instance_size": 32,
+      "init_offsets": [],
+      "bytes_hex": "20000000"
+    },
+    {
+      "unit": "XViewer",
+      "cls": "TXViewer",
+      "parent": "TComponent",
+      "vmt": "0x0057bcdc",
+      "is_va": "0x0057bcb4",
+      "file_offset": 1552564,
+      "instance_size": 188,
+      "init_offsets": [],
+      "bytes_hex": "bc000000"
+    },
+    {
+      "unit": "XArrowBrush",
+      "cls": "TXArrowBrush",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x00599c78",
+      "is_va": "0x00599c50",
+      "file_offset": 1675344,
+      "instance_size": 276,
+      "init_offsets": [
+        "0x104"
+      ],
+      "bytes_hex": "14010000"
+    },
+    {
+      "unit": "XEnvironment",
+      "cls": "TXEnvironment",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x0059cac8",
+      "is_va": "0x0059caa0",
+      "file_offset": 1687200,
+      "instance_size": 260,
+      "init_offsets": [
+        "0xf0",
+        "0xf4",
+        "0xf8"
+      ],
+      "bytes_hex": "04010000"
+    },
+    {
+      "unit": "XCursor",
+      "cls": "TXCursorLayer",
+      "parent": "TOSWHUDSprite",
+      "vmt": "0x005a60f4",
+      "is_va": "0x005a60cc",
+      "file_offset": 1725644,
+      "instance_size": 408,
+      "init_offsets": [],
+      "bytes_hex": "98010000"
+    },
+    {
+      "unit": "XAIRegionViewer",
+      "cls": "TXAIRegionViewer",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x005bbda8",
+      "is_va": "0x005bbd80",
+      "file_offset": 1814912,
+      "instance_size": 188,
+      "init_offsets": [],
+      "bytes_hex": "bc000000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXGroupDataViewerItem",
+      "parent": "TCollectionItem",
+      "vmt": "0x005d63d4",
+      "is_va": "0x005d63ac",
+      "file_offset": 1922988,
+      "instance_size": 56,
+      "init_offsets": [],
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXGroupZoneItem",
+      "parent": "TCollectionItem",
+      "vmt": "0x005d670c",
+      "is_va": "0x005d66e4",
+      "file_offset": 1923812,
+      "instance_size": 24,
+      "init_offsets": [],
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXGroupSelectionViewer",
+      "parent": "TObject",
+      "vmt": "0x005d67bc",
+      "is_va": "0x005d6794",
+      "file_offset": 1923988,
+      "instance_size": 44,
+      "init_offsets": [],
+      "bytes_hex": "2c000000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXGroupZonesCollection",
+      "parent": "TCollection",
+      "vmt": "0x005d685c",
+      "is_va": "0x005d6834",
+      "file_offset": 1924148,
+      "instance_size": 96,
+      "init_offsets": [],
+      "bytes_hex": "60000000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXGroupDataViewer",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x005d6924",
+      "is_va": "0x005d68fc",
+      "file_offset": 1924348,
+      "instance_size": 348,
+      "init_offsets": [],
+      "bytes_hex": "5c010000"
+    },
+    {
+      "unit": "XGroupDataViewer",
+      "cls": "TXPlayerZoneItem",
+      "parent": "TCollectionItem",
+      "vmt": "0x005d6de4",
+      "is_va": "0x005d6dbc",
+      "file_offset": 1925564,
+      "instance_size": 56,
+      "init_offsets": [],
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "XRenderer",
+      "cls": "TXRender",
+      "parent": "TComponent",
+      "vmt": "0x005d9f70",
+      "is_va": "0x005d9f48",
+      "file_offset": 1938248,
+      "instance_size": 56,
+      "init_offsets": [],
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "XRenderer",
+      "cls": "TXRenderTree",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x005da064",
+      "is_va": "0x005da03c",
+      "file_offset": 1938492,
+      "instance_size": 356,
+      "init_offsets": [],
+      "bytes_hex": "64010000"
+    },
+    {
+      "unit": "XDScriptDebug",
+      "cls": "TXDebugLines",
+      "parent": "TXTracerParticle",
+      "vmt": "0x006eb540",
+      "is_va": "0x006eb518",
+      "file_offset": 3057944,
+      "instance_size": 76,
+      "init_offsets": [],
+      "bytes_hex": "4c000000"
+    },
+    {
+      "unit": "XDScriptDebug",
+      "cls": "TXDebugLinesManager",
+      "parent": "TXTracerFXManager",
+      "vmt": "0x006eb5a4",
+      "is_va": "0x006eb57c",
+      "file_offset": 3058044,
+      "instance_size": 252,
+      "init_offsets": [],
+      "bytes_hex": "fc000000"
+    },
+    {
+      "unit": "XProject",
+      "cls": "TXProject",
+      "parent": "TComponent",
+      "vmt": "0x0070efc4",
+      "is_va": "0x0070ef9c",
+      "file_offset": 3203996,
+      "instance_size": 468,
+      "init_offsets": [
+        "0x38",
+        "0x3c",
+        "0x40",
+        "0x44",
+        "0x48",
+        "0x78",
+        "0x7c",
+        "0x80",
+        "0xec",
+        "0xf4",
+        "0xf8",
+        "0xfc",
+        "0x124",
+        "0x128",
+        "0x12c",
+        "0x130",
+        "0x134",
+        "0x138",
+        "0x13c",
+        "0x140",
+        "0x144",
+        "0x148",
+        "0x150",
+        "0x19c"
+      ],
+      "bytes_hex": "d4010000"
+    },
+    {
+      "unit": "XEditorBrushes",
+      "cls": "TXBrushSceneObject",
+      "parent": "TObject",
+      "vmt": "0x00742b44",
+      "is_va": "0x00742b1c",
+      "file_offset": 3415836,
+      "instance_size": 56,
+      "init_offsets": [],
+      "bytes_hex": "38000000"
+    },
+    {
+      "unit": "XEditorBrushes",
+      "cls": "TXEditorBrush",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x00742ba4",
+      "is_va": "0x00742b7c",
+      "file_offset": 3415932,
+      "instance_size": 540,
+      "init_offsets": [],
+      "bytes_hex": "1c020000"
+    },
+    {
+      "unit": "XArmiesViewer",
+      "cls": "TXArmiesViewer",
+      "parent": "TOSWBaseSceneObject",
+      "vmt": "0x00765c3c",
+      "is_va": "0x00765c14",
+      "file_offset": 3559444,
+      "instance_size": 176,
+      "init_offsets": [],
+      "bytes_hex": "b0000000"
+    },
+    {
+      "unit": "XAIRegion",
+      "cls": "TXAIRegion",
+      "parent": "TCollectionItem",
+      "vmt": "0x007664ec",
+      "is_va": "0x007664c4",
+      "file_offset": 3561668,
+      "instance_size": 116,
+      "init_offsets": [
+        "0xc",
+        "0x54",
+        "0x58",
+        "0x5c",
+        "0x60"
+      ],
+      "bytes_hex": "74000000"
+    },
+    {
+      "unit": "XAIRegion",
+      "cls": "TXAIRegions",
+      "parent": "TCollection",
+      "vmt": "0x00766a04",
+      "is_va": "0x007669dc",
+      "file_offset": 3562972,
+      "instance_size": 28,
+      "init_offsets": [],
+      "bytes_hex": "1c000000"
+    },
+    {
+      "unit": "XAIRegion",
+      "cls": "TXAIRegionManager",
+      "parent": "TOSWUpdateAbleComponent",
+      "vmt": "0x00766ad8",
+      "is_va": "0x00766ab0",
+      "file_offset": 3563184,
+      "instance_size": 76,
+      "init_offsets": [],
+      "bytes_hex": "4c000000"
+    },
+    {
+      "unit": "XPlayer",
+      "cls": "TXArmy",
+      "parent": "TObject",
+      "vmt": "0x007897e0",
+      "is_va": "0x007897b8",
+      "file_offset": 3705784,
+      "instance_size": 168,
+      "init_offsets": [
+        "0x4",
+        "0xa4"
+      ],
+      "bytes_hex": "a8000000"
+    },
+    {
+      "unit": "XPlayer",
+      "cls": "TXPlayers",
+      "parent": "TOSWCadenceAbleComponent",
+      "vmt": "0x0078991c",
+      "is_va": "0x007898f4",
+      "file_offset": 3706100,
+      "instance_size": 176,
+      "init_offsets": [],
+      "bytes_hex": "b0000000"
+    },
+    {
+      "unit": "XPlayer",
+      "cls": "TXPlayer",
+      "parent": "TObject",
+      "vmt": "0x007899cc",
+      "is_va": "0x007899a4",
+      "file_offset": 3706276,
+      "instance_size": 128,
+      "init_offsets": [
+        "0xc",
+        "0x58",
+        "0x5c",
+        "0x60",
+        "0x64"
+      ],
+      "bytes_hex": "80000000"
+    },
+    {
+      "unit": "XPlayer",
+      "cls": "TXProgressPlayers",
+      "parent": "TThread",
+      "vmt": "0x00789b38",
+      "is_va": "0x00789b10",
+      "file_offset": 3706640,
+      "instance_size": 92,
+      "init_offsets": [],
+      "bytes_hex": "5c000000"
+    },
+    {
+      "unit": "XStretchBrush",
+      "cls": "TXStretchGroupInfo",
+      "parent": "TObject",
+      "vmt": "0x00791220",
+      "is_va": "0x007911f8",
+      "file_offset": 3737080,
+      "instance_size": 112,
+      "init_offsets": [
+        "0x6c"
+      ],
+      "bytes_hex": "70000000"
+    },
+    {
+      "unit": "XScenario",
+      "cls": "TXActionGroup",
+      "parent": "TXAction",
+      "vmt": "0x007a25b8",
+      "is_va": "0x007a2590",
+      "file_offset": 3807632,
+      "instance_size": 152,
+      "init_offsets": [
+        "0x18",
+        "0x1c",
+        "0x20",
+        "0x2c",
+        "0x30",
+        "0x34"
+      ],
+      "bytes_hex": "98000000"
+    },
+    {
+      "unit": "XScenario",
+      "cls": "TXScenario",
+      "parent": "TObject",
+      "vmt": "0x007a2668",
+      "is_va": "0x007a2640",
+      "file_offset": 3807808,
+      "instance_size": 40,
+      "init_offsets": [
+        "0xc"
+      ],
+      "bytes_hex": "28000000"
+    },
+    {
+      "unit": "XScenario",
+      "cls": "TXScenarioList",
+      "parent": "TObject",
+      "vmt": "0x007a26d4",
+      "is_va": "0x007a26ac",
+      "file_offset": 3807916,
+      "instance_size": 40,
+      "init_offsets": [],
+      "bytes_hex": "28000000"
+    },
+    {
+      "unit": "XGroup",
+      "cls": "TXGroups",
+      "parent": "TCollection",
+      "vmt": "0x007b02d4",
+      "is_va": "0x007b02ac",
+      "file_offset": 3864236,
+      "instance_size": 28,
+      "init_offsets": [],
+      "bytes_hex": "1c000000"
+    }
+  ],
+  "metadata_items": [
+    {
+      "symbol": "XDScriptDebug.TXDebugLinesManager.vmtFieldTable",
+      "va": "0x006eb56c",
+      "file_offset": 3058028,
+      "size": 4,
+      "compiled_va": "0x0044f030",
+      "reloc_target_va": "0x006eb5d8",
+      "bytes_hex": "d8b56e00"
+    },
+    {
+      "symbol": "XDScriptDebug.TXDebugLinesManager.FieldTable",
+      "va": "0x006eb5d8",
+      "file_offset": 3058136,
+      "size": 24,
+      "compiled_va": "0x0044f098",
+      "internal_reloc_va": "0x006eb5da",
+      "internal_reloc_target_va": "0x006eb604",
+      "published_field": "FDebugLines",
+      "field_offset": "0xf8",
+      "bytes_hex": "010004b66e00f800000000000b4644656275674c696e6573"
+    },
+    {
+      "symbol": "XDScriptDebug.TXDebugLinesManager.ClassTable",
+      "va": "0x006eb604",
+      "file_offset": 3058180,
+      "size": 8,
+      "compiled_va": "0x0044f0c4",
+      "internal_reloc_va": "0x006eb606",
+      "internal_reloc_target_va": "0x006eb4f4",
+      "align_pad_hex": "8bc0",
+      "bytes_hex": "0100f4b46e008bc0"
+    },
+    {
+      "symbol": "XEditorBrushes.TXBrushSceneObject.vmtClassName",
+      "va": "0x00742b44",
+      "file_offset": 3415876,
+      "size": 20,
+      "compiled_va": "0x0044f330",
+      "align_pad_hex": "90",
+      "bytes_hex": "12545842727573685363656e654f626a65637490"
+    },
+    {
+      "symbol": "XStretchBrush.TXStretchGroupInfo.InitTable.Occupied",
+      "va": "0x0079122a",
+      "file_offset": 3737130,
+      "size": 8,
+      "compiled_va": "0x0044f4de",
+      "internal_reloc_va": "0x0079122a",
+      "internal_reloc_target_va": "0x007911ac",
+      "dynarray_signature": {
+        "kind": 17,
+        "el_size": 4,
+        "var_type": -1,
+        "unit_name": "XStretchBrush",
+        "inner": {
+          "kind": 17,
+          "el_size": 1,
+          "var_type": -1,
+          "unit_name": "XStretchBrush",
+          "inner": null,
+          "anon_name": ".2"
+        },
+        "anon_name": ".3"
+      },
+      "bytes_hex": "ac1179006c000000"
+    }
+  ]
+}

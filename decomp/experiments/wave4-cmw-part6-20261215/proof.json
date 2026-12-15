@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "name": "wave4-cmw-part6-20261215",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "compiler": "decomp/recovered/tools/Delphi7/bin/DCC32.EXE",
+  "compiler_flags": [
+    "-Q",
+    "-B",
+    "-GD"
+  ],
+  "dpr": "decomp/experiments/wave4-cmw-part6-20261215/Wave4Part6.dpr",
+  "dcc32_dll_bytes": 387072,
+  "compiled_vmts_count": 227,
+  "total_classes": 45,
+  "class_vmt_instance_size_bytes": 180,
+  "total_metadata_items": 6,
+  "metadata_bytes": 66,
+  "total_bytes": 246,
+  "classes": [
+    {
+      "unit": "XRenderPool",
+      "cls": "TXShaderPoolItem",
+      "vmt": "0x00545a98",
+      "is_va": "0x00545a70",
+      "file_offset": 1330800,
+      "instance_size": 16,
+      "inittable_fields": 0,
+      "bytes_hex": "10000000"
+    },
+    {
+      "unit": "XBaseActor",
+      "cls": "TXBaseActor",
+      "vmt": "0x00550b30",
+      "is_va": "0x00550b08",
+      "file_offset": 1376008,
+      "instance_size": 340,
+      "inittable_fields": 0,
+      "bytes_hex": "54010000"
+    },
+    {
+      "unit": "XLODActor",
+      "cls": "TXLODActorItem",
+      "vmt": "0x0055ffe4",
+      "is_va": "0x0055ffbc",
+      "file_offset": 1438652,
+      "instance_size": 136,
+      "inittable_fields": 2,
+      "bytes_hex": "88000000"
+    },
+    {
+      "unit": "XLODActor",
+      "cls": "TXLODActorCollection",
+      "vmt": "0x005602ac",
+      "is_va": "0x00560284",
+      "file_offset": 1439364,
+      "instance_size": 44,
+      "inittable_fields": 1,
+      "bytes_hex": "2c000000"
+    },
+    {
+      "unit": "XLODActor",
+      "cls": "TXLODActor",
+      "vmt": "0x00560418",
+      "is_va": "0x005603f0",
+      "file_offset": 1439728,
+      "instance_size": 480,
+      "inittable_fields": 2,
+      "bytes_hex": "e0010000"
+    },
+    {
+      "unit": "XLODActorLibrary",
+      "cls": "TXLODActorLibItem",
+      "vmt": "0x005676c8",
+      "is_va": "0x005676a0",
+      "file_offset": 1469088,
+      "instance_size": 32,
+      "inittable_fields": 2,
+      "bytes_hex": "20000000"
+    },
+    {
+      "unit": "XLODActorLibrary",
+      "cls": "TXLODActorLibrary",
+      "vmt": "0x00567958",
+      "is_va": "0x00567930",
+      "file_offset": 1469744,
+      "instance_size": 48,
+      "inittable_fields": 0,
+      "bytes_hex": "30000000"
+    },
+    {
+      "unit": "XObjectCollection",
+      "cls": "TXObjectItem",
+      "vmt": "0x005734d4",
+      "is_va": "0x005734ac",
+      "file_offset": 1517740,
+      "instance_size": 24,
+      "inittable_fields": 1,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "XObjectCollection",
+      "cls": "TXObjectCollection",
+      "vmt": "0x005737b0",
+      "is_va": "0x00573788",
+      "file_offset": 1518472,
+      "instance_size": 44,
+      "inittable_fields": 1,
+      "bytes_hex": "2c000000"
+    },
+    {
+      "unit": "XPatternFreqs",
+      "cls": "TXPatternFreq",
+      "vmt": "0x00577420",
+      "is_va": "0x005773f8",
+      "file_offset": 1533944,
+      "instance_size": 20,
+      "inittable_fields": 1,
+      "bytes_hex": "14000000"
+    },
+    {
+      "unit": "XPatternFreqs",
+      "cls": "TXBridgePatternFreq",
+      "vmt": "0x00577574",
+      "is_va": "0x0057754c",
+      "file_offset": 1534284,
+      "instance_size": 24,
+      "inittable_fields": 0,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "XButton",
+      "cls": "TXButtonCollection",
+      "vmt": "0x0057d81c",
+      "is_va": "0x0057d7f4",
+      "file_offset": 1559540,
+      "instance_size": 40,
+      "inittable_fields": 1,
+      "bytes_hex": "28000000"
+    },
+    {
+      "unit": "XColorTable",
+      "cls": "TXColorTableInterface",
+      "vmt": "0x005846e4",
+      "is_va": "0x005846bc",
+      "file_offset": 1587900,
+      "instance_size": 72,
+      "inittable_fields": 1,
+      "bytes_hex": "48000000"
+    },
+    {
+      "unit": "XSedimentInterface",
+      "cls": "TXParticleCube",
+      "vmt": "0x005949f4",
+      "is_va": "0x005949cc",
+      "file_offset": 1654220,
+      "instance_size": 232,
+      "inittable_fields": 1,
+      "bytes_hex": "e8000000"
+    },
+    {
+      "unit": "XCameraTrack",
+      "cls": "TXCameraTrackList",
+      "vmt": "0x005978d8",
+      "is_va": "0x005978b0",
+      "file_offset": 1666224,
+      "instance_size": 72,
+      "inittable_fields": 0,
+      "bytes_hex": "48000000"
+    },
+    {
+      "unit": "XFont",
+      "cls": "TXFontItem",
+      "vmt": "0x005a3f5c",
+      "is_va": "0x005a3f34",
+      "file_offset": 1717044,
+      "instance_size": 24,
+      "inittable_fields": 2,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "XWideFont",
+      "cls": "TXWideFontItem",
+      "vmt": "0x005a4a54",
+      "is_va": "0x005a4a2c",
+      "file_offset": 1719852,
+      "instance_size": 92,
+      "inittable_fields": 3,
+      "bytes_hex": "5c000000"
+    },
+    {
+      "unit": "XWideFont",
+      "cls": "TXWideFontCollection",
+      "vmt": "0x005a4dfc",
+      "is_va": "0x005a4dd4",
+      "file_offset": 1720788,
+      "instance_size": 32,
+      "inittable_fields": 0,
+      "bytes_hex": "20000000"
+    },
+    {
+      "unit": "XPHDRGaussShader",
+      "cls": "TXBaseGaussShader",
+      "vmt": "0x005bc3d8",
+      "is_va": "0x005bc3b0",
+      "file_offset": 1816496,
+      "instance_size": 84,
+      "inittable_fields": 0,
+      "bytes_hex": "54000000"
+    },
+    {
+      "unit": "XPHDRGaussShader",
+      "cls": "TXPHDRGaussShader",
+      "vmt": "0x005bc5b0",
+      "is_va": "0x005bc588",
+      "file_offset": 1816968,
+      "instance_size": 100,
+      "inittable_fields": 4,
+      "bytes_hex": "64000000"
+    },
+    {
+      "unit": "XPHDRFilterShader",
+      "cls": "TXPHDRFilterShader",
+      "vmt": "0x005bd050",
+      "is_va": "0x005bd028",
+      "file_offset": 1819688,
+      "instance_size": 128,
+      "inittable_fields": 4,
+      "bytes_hex": "80000000"
+    },
+    {
+      "unit": "XGuiComboBox",
+      "cls": "TXGuiComboBox",
+      "vmt": "0x005f469c",
+      "is_va": "0x005f4674",
+      "file_offset": 2046580,
+      "instance_size": 632,
+      "inittable_fields": 0,
+      "bytes_hex": "78020000"
+    },
+    {
+      "unit": "XGuiPageControl",
+      "cls": "TXGuiPageControl",
+      "vmt": "0x005f67f8",
+      "is_va": "0x005f67d0",
+      "file_offset": 2055120,
+      "instance_size": 632,
+      "inittable_fields": 1,
+      "bytes_hex": "78020000"
+    },
+    {
+      "unit": "XBehaviours",
+      "cls": "TXMoveRotateWaveBehaviour",
+      "vmt": "0x0061243c",
+      "is_va": "0x00612414",
+      "file_offset": 2168852,
+      "instance_size": 124,
+      "inittable_fields": 3,
+      "bytes_hex": "7c000000"
+    },
+    {
+      "unit": "XBehaviours",
+      "cls": "TXTLFAnimationBehaviour",
+      "vmt": "0x00612d94",
+      "is_va": "0x00612d6c",
+      "file_offset": 2171244,
+      "instance_size": 28,
+      "inittable_fields": 0,
+      "bytes_hex": "1c000000"
+    },
+    {
+      "unit": "XBehaviours",
+      "cls": "TXTLFAnimationChildrenBehaviour",
+      "vmt": "0x006130ec",
+      "is_va": "0x006130c4",
+      "file_offset": 2172100,
+      "instance_size": 28,
+      "inittable_fields": 0,
+      "bytes_hex": "1c000000"
+    },
+    {
+      "unit": "XObjectEffect",
+      "cls": "TXAlphaFadeAnimationEffect",
+      "vmt": "0x006c8650",
+      "is_va": "0x006c8628",
+      "file_offset": 2914856,
+      "instance_size": 176,
+      "inittable_fields": 5,
+      "bytes_hex": "b0000000"
+    },
+    {
+      "unit": "XObjectEffect",
+      "cls": "TXLifeColorEffect",
+      "vmt": "0x006c897c",
+      "is_va": "0x006c8954",
+      "file_offset": 2915668,
+      "instance_size": 324,
+      "inittable_fields": 4,
+      "bytes_hex": "44010000"
+    },
+    {
+      "unit": "XObjectEffect",
+      "cls": "TXSecMaterialEffect",
+      "vmt": "0x006c8adc",
+      "is_va": "0x006c8ab4",
+      "file_offset": 2916020,
+      "instance_size": 332,
+      "inittable_fields": 1,
+      "bytes_hex": "4c010000"
+    },
+    {
+      "unit": "XUserProfile",
+      "cls": "TXUserProfile",
+      "vmt": "0x007371ec",
+      "is_va": "0x007371c4",
+      "file_offset": 3368388,
+      "instance_size": 36,
+      "inittable_fields": 1,
+      "bytes_hex": "24000000"
+    },
+    {
+      "unit": "XParticleFX",
+      "cls": "TXPFXLibSource",
+      "vmt": "0x0075f04c",
+      "is_va": "0x0075f024",
+      "file_offset": 3531812,
+      "instance_size": 60,
+      "inittable_fields": 2,
+      "bytes_hex": "3c000000"
+    },
+    {
+      "unit": "XGui",
+      "cls": "TXShortCutInfo",
+      "vmt": "0x0076b194",
+      "is_va": "0x0076b16c",
+      "file_offset": 3581292,
+      "instance_size": 48,
+      "inittable_fields": 3,
+      "bytes_hex": "30000000"
+    },
+    {
+      "unit": "XGui",
+      "cls": "TXBaseControl",
+      "vmt": "0x0076b3d8",
+      "is_va": "0x0076b3b0",
+      "file_offset": 3581872,
+      "instance_size": 940,
+      "inittable_fields": 35,
+      "bytes_hex": "ac030000"
+    },
+    {
+      "unit": "XStretchBrush",
+      "cls": "TXStretchLogicLine",
+      "vmt": "0x00791678",
+      "is_va": "0x00791650",
+      "file_offset": 3738192,
+      "instance_size": 104,
+      "inittable_fields": 0,
+      "bytes_hex": "68000000"
+    },
+    {
+      "unit": "XTrackPoint",
+      "cls": "TXTrackPointPointInfo",
+      "vmt": "0x007d07d8",
+      "is_va": "0x007d07b0",
+      "file_offset": 3996592,
+      "instance_size": 24,
+      "inittable_fields": 0,
+      "bytes_hex": "18000000"
+    },
+    {
+      "unit": "XTrackPoint",
+      "cls": "TXTrackPoint",
+      "vmt": "0x007d083c",
+      "is_va": "0x007d0814",
+      "file_offset": 3996692,
+      "instance_size": 376,
+      "inittable_fields": 15,
+      "bytes_hex": "78010000"
+    },
+    {
+      "unit": "XLightPatterns",
+      "cls": "TXLightSourceDataList",
+      "vmt": "0x007e6250",
+      "is_va": "0x007e6228",
+      "file_offset": 4085288,
+      "instance_size": 32,
+      "inittable_fields": 0,
+      "bytes_hex": "20000000"
+    },
+    {
+      "unit": "XLightPatterns",
+      "cls": "TXLightPatterns",
+      "vmt": "0x007e6928",
+      "is_va": "0x007e6900",
+      "file_offset": 4087040,
+      "instance_size": 324,
+      "inittable_fields": 1,
+      "bytes_hex": "44010000"
+    },
+    {
+      "unit": "XCollisionInertia",
+      "cls": "TXCollisionInertia",
+      "vmt": "0x0082b9f0",
+      "is_va": "0x0082b9c8",
+      "file_offset": 4369864,
+      "instance_size": 180,
+      "inittable_fields": 0,
+      "bytes_hex": "b4000000"
+    },
+    {
+      "unit": "XSound",
+      "cls": "TXSoundVolume",
+      "vmt": "0x00832c38",
+      "is_va": "0x00832c10",
+      "file_offset": 4399120,
+      "instance_size": 204,
+      "inittable_fields": 1,
+      "bytes_hex": "cc000000"
+    },
+    {
+      "unit": "XAnimation",
+      "cls": "TXAnimationCycles",
+      "vmt": "0x0086dc2c",
+      "is_va": "0x0086dc04",
+      "file_offset": 4640772,
+      "instance_size": 84,
+      "inittable_fields": 2,
+      "bytes_hex": "54000000"
+    },
+    {
+      "unit": "XAnimation",
+      "cls": "TXAnimationCyclesList",
+      "vmt": "0x0086dd24",
+      "is_va": "0x0086dcfc",
+      "file_offset": 4641020,
+      "instance_size": 28,
+      "inittable_fields": 3,
+      "bytes_hex": "1c000000"
+    },
+    {
+      "unit": "XAnimation",
+      "cls": "TXAnimationsLibrary",
+      "vmt": "0x0086dda8",
+      "is_va": "0x0086dd80",
+      "file_offset": 4641152,
+      "instance_size": 20,
+      "inittable_fields": 1,
+      "bytes_hex": "14000000"
+    },
+    {
+      "unit": "XTracerFX",
+      "cls": "TXTracerParticle",
+      "vmt": "0x0088162c",
+      "is_va": "0x00881604",
+      "file_offset": 4721156,
+      "instance_size": 72,
+      "inittable_fields": 0,
+      "bytes_hex": "48000000"
+    },
+    {
+      "unit": "XTracerFX",
+      "cls": "TXTracerFXManager",
+      "vmt": "0x008816fc",
+      "is_va": "0x008816d4",
+      "file_offset": 4721364,
+      "instance_size": 244,
+      "inittable_fields": 1,
+      "bytes_hex": "f4000000"
+    }
+  ],
+  "metadata_items": [
+    {
+      "kind": "inittable_entry",
+      "unit": "XObjectEffect",
+      "cls": "TXLifeColorEffect",
+      "entry_index": 3,
+      "va": "0x006c8a42",
+      "file_offset": 2915906,
+      "size": 8,
+      "reloc_target_va": "0x006c8908",
+      "field_offset": "0x138",
+      "bytes_hex": "08896c0038010000"
+    },
+    {
+      "kind": "inittable_typeinfo_ptr",
+      "unit": "XTerrainData",
+      "cls": "TXTerrainData",
+      "entry_index": 4,
+      "va": "0x0082da42",
+      "file_offset": 4378178,
+      "size": 4,
+      "reloc_target_va": "0x0082d954",
+      "field_offset": "0x30",
+      "bytes_hex": "54d98200"
+    },
+    {
+      "kind": "inittable_typeinfo_ptr",
+      "unit": "XTerrainData",
+      "cls": "TXTerrainData",
+      "entry_index": 5,
+      "va": "0x0082da4a",
+      "file_offset": 4378186,
+      "size": 4,
+      "reloc_target_va": "0x0082d9a4",
+      "field_offset": "0x34",
+      "bytes_hex": "a4d98200"
+    },
+    {
+      "kind": "inittable_entry",
+      "unit": "XAnimation",
+      "cls": "TXAnimationCyclesList",
+      "entry_index": 0,
+      "va": "0x0086dd2e",
+      "file_offset": 4641070,
+      "size": 8,
+      "reloc_target_va": "0x0086dcb4",
+      "field_offset": "0x4",
+      "bytes_hex": "b4dc860004000000"
+    },
+    {
+      "kind": "classname_with_pad",
+      "unit": "XGui",
+      "cls": "TXShortCutInfo",
+      "va": "0x0076b1b6",
+      "file_offset": 3581366,
+      "size": 18,
+      "classname_bytes": 15,
+      "pad_bytes": 3,
+      "pad_hex": "8d4000",
+      "bytes_hex": "0e545853686f7274437574496e666f8d4000"
+    },
+    {
+      "kind": "classname_with_pad",
+      "unit": "XTrackPoint",
+      "cls": "TXTrackPointPointInfo",
+      "va": "0x007d07d8",
+      "file_offset": 3996632,
+      "size": 24,
+      "classname_bytes": 22,
+      "pad_bytes": 2,
+      "pad_hex": "8bc0",
+      "bytes_hex": "155458547261636b506f696e74506f696e74496e666f8bc0"
+    }
+  ]
+}
