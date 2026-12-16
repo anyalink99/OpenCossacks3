@@ -206,7 +206,7 @@ function IsPointInRect(Column, Row, MinColumn, MinRow, MaxColumn, MaxRow: Intege
 
 implementation
 
-uses XDMScript, XDScriptMisc, dsBase, OSWApplicationFileIO, XMisc;
+uses XDMScript, XDScriptMisc, dsBase, OSWApplicationFileIO, XMisc{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 { @routine $766C8C AIRegionScanModeToString }
 function AIRegionScanModeToString(Mode: TXAIRegionScanMode): AnsiString;
@@ -815,8 +815,13 @@ procedure TXAIRegion.PrepareState(GameObject: TXGameObject);
 begin
   if FScanMode = airsmGameObjects then
   begin
+    {$IFDEF CPUX86_64}
+    gIntRegister0 := ScriptObjToHandle(GameObject);
+    FStateMachine.SetValue('Handle', IntToStr(gIntRegister0));
+    {$ELSE}
     gIntRegister0 := PtrInt(GameObject);
     FStateMachine.SetValue('Handle', IntToStr(PtrInt(GameObject)));
+    {$ENDIF}
   end
   else
   begin
@@ -842,8 +847,13 @@ begin
       if FIncludeFunction <> 0 then
       begin
         SetLength(Arguments, 2);
+        {$IFDEF CPUX86_64}
+        Arguments[0] := Pointer(PtrInt(ScriptObjToHandle(Self)));
+        Arguments[1] := Pointer(PtrInt(ScriptObjToHandle(GameObject)));
+        {$ELSE}
         Arguments[0] := Self;
         Arguments[1] := GameObject;
+        {$ENDIF}
         CallScriptProc(PtrInt(TDSFunction(FIncludeFunction).Address), Arguments);
       end;
     end
@@ -870,8 +880,13 @@ begin
       if FDecludeFunction <> 0 then
       begin
         SetLength(Arguments, 2);
+        {$IFDEF CPUX86_64}
+        Arguments[0] := Pointer(PtrInt(ScriptObjToHandle(Self)));
+        Arguments[1] := Pointer(PtrInt(ScriptObjToHandle(GameObject)));
+        {$ELSE}
         Arguments[0] := Self;
         Arguments[1] := GameObject;
+        {$ENDIF}
         CallScriptProc(PtrInt(TDSFunction(FDecludeFunction).Address), Arguments);
       end;
     end

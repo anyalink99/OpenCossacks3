@@ -7986,7 +7986,7 @@ begin
         {$IFDEF DEBUG}
         CheckOpenGLError;
         {$ENDIF}
-        glFlush;
+        glFinish;
         Inc(FFrameCount);
         OSWCrossPlatform.QueryPerformanceCounter(Finished);
         FLastFrameSeconds := (Finished - Start) / PerformanceCounterFrequency;

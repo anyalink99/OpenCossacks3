@@ -132,7 +132,7 @@ type
 
 implementation
 
-uses OSWCrossPlatform, XDMScript, XProject, XPlayer, XViewFrustum, OSWOpenGL;
+uses OSWCrossPlatform, XDMScript, XProject, XPlayer, XViewFrustum, OSWOpenGL{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 procedure TLOSThread.Execute;
 begin
@@ -169,9 +169,14 @@ var
 begin
   if (FDovFunction <> nil) and (FDovFunction.Address <> nil) then
   begin
+    Result := 0;
     SetLength(Arguments, 2);
     Arguments[0] := @Result;
+    {$IFDEF CPUX86_64}
+    Arguments[1] := Pointer(PtrInt(ScriptObjToHandle(Obj)));
+    {$ELSE}
     Arguments[1] := Obj;
+    {$ENDIF}
     CallScriptProc(PtrInt(FDovFunction.Address), Arguments);
   end
   else
@@ -411,6 +416,12 @@ begin
   end;
 
   Visited := 0;
+  if (FWidth <= 0) or (FHeight <= 0) or (gProject.GetMapWidth <= 0) or (gProject.GetMapHeight <= 0) then
+  begin
+    FSourcePlayerIndex := 0;
+    FSourceObjectIndex := 0;
+    Exit;
+  end;
   HalfWidth := gProject.GetMapWidth div 2;
   HalfHeight := gProject.GetMapHeight div 2;
   CellWidth := gProject.GetMapWidth / FWidth;
@@ -418,6 +429,7 @@ begin
   for I := FSourcePlayerIndex to FPlayers.Count - 1 do
   begin
     Player := TXPlayer(FPlayers.List^[I]);
+    if Player = nil then Continue;
     for J := FSourceObjectIndex to Player.CountOfGameObject - 1 do
     begin
       Visited := Visited + 1;
@@ -428,6 +440,7 @@ begin
         Exit;
       end;
       Obj := TOSWBaseSceneObject(Player.GetGameObject(J));
+      if Obj = nil then Continue;
       X := OSWGeometry.Floor((HalfWidth + Obj.FPosition.FCoords[0]) / CellWidth);
       Y := OSWGeometry.Floor((HalfHeight + Obj.FPosition.FCoords[2]) / CellHeight);
       if (X >= 0) and (X < FWidth) and (Y >= 0) and (Y < FHeight) then
@@ -455,6 +468,7 @@ begin
       Exit;
     end;
     Obj := TOSWBaseSceneObject(FObjects.List^[I]);
+    if Obj = nil then Continue;
     X := OSWGeometry.Floor((HalfWidth + Obj.FPosition.FCoords[0]) / CellWidth);
     Y := OSWGeometry.Floor((HalfHeight + Obj.FPosition.FCoords[2]) / CellHeight);
     if (X >= 0) and (X < FWidth) and (Y >= 0) and (Y < FHeight) then
@@ -1141,9 +1155,14 @@ begin
   end
   else glDisableClientState($8078);
   glDisableClientState($8075);
-  if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FVertices.Count);
-  glDrawElements(4, FIndices.Count, $1405, FIndices.Data);
-  if GL_EXT_compiled_vertex_array then glUnlockArraysEXT();
+  if (FIndices <> nil) and (FIndices.Count > 0) then
+  begin
+    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+      glLockArraysEXT(0, FVertices.Count);
+    glDrawElements(4, FIndices.Count, $1405, FIndices.Data);
+    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+      glUnlockArraysEXT();
+  end;
   if FFOWTextured then glDisableClientState($8078);
   glDisableClientState($8076);
   glDisableClientState($8074);

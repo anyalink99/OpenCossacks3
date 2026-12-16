@@ -117,7 +117,13 @@ type
     FTimer: {$IFDEF CPUX86_64}PtrUInt{$ELSE}Cardinal{$ENDIF}; // @offset $0C
     {$IFDEF FPC}
     FTickPending: Boolean;
+    FYieldingToIdle: Boolean;
+    FIdleRegistered: Boolean;
+    FLastIdleTick: Cardinal;
+    FPostedTicksSinceIdle: Integer;
     procedure PostTick;
+    function HasActiveCadencer: Boolean;
+    procedure OnAppIdle(Sender: TObject; var Done: Boolean);
     {$ENDIF}
     procedure WindowProc(var Message: TMessage); // @addr $50A884
     {$ENDIF}
@@ -181,18 +187,84 @@ begin
   Result := DefWindowProcW(Wnd, Msg, WParam, LParam);
 end;
 
-procedure PumpPendingMessagesOnce;
-const
-  cMaxMessagesPerFrame = 256;
-  cMaxTimersAfterPaint = 16;
+procedure DrainNonPaintMessages(MaxCount: Integer);
 var
   Msg: TMsg;
   Dispatched: Integer;
-  TimerCount: Integer;
-  Painted: Boolean;
+  IgnoredTicks: Integer;
 begin
   Dispatched := 0;
-  Painted := False;
+  IgnoredTicks := 0;
+  while (Dispatched < MaxCount) and
+        Windows.PeekMessageW(Msg, 0, 0, WM_PAINT - 1, PM_REMOVE) do
+  begin
+    if Msg.message = WM_QUIT then
+    begin
+      Windows.PostQuitMessage(Integer(Msg.wParam));
+      if Assigned(Application) then
+        Application.Terminate;
+      Exit;
+    end;
+    Windows.TranslateMessage(@Msg);
+    Windows.DispatchMessageW(@Msg);
+    Inc(Dispatched);
+    if Assigned(Application) and Application.Terminated then
+      Exit;
+  end;
+  while (Dispatched < MaxCount) and
+        Windows.PeekMessageW(Msg, 0, WM_PAINT + 1, $FFFF, PM_REMOVE) do
+  begin
+    if Msg.message = WM_QUIT then
+    begin
+      Windows.PostQuitMessage(Integer(Msg.wParam));
+      if Assigned(Application) then
+        Application.Terminate;
+      Exit;
+    end;
+    if (CadencerTickMessage <> 0) and (Msg.message = CadencerTickMessage) then
+    begin
+      if Assigned(ASAPHandler) then
+        ASAPHandler.FTickPending := False;
+      Inc(IgnoredTicks);
+      if IgnoredTicks >= 256 then
+        Break;
+      Continue;
+    end;
+    if HandlingCadencerTick and (Msg.message = WM_TIMER) and
+       Assigned(ASAPHandler) and (Msg.hwnd = ASAPHandler.FWindow) then
+    begin
+      Inc(IgnoredTicks);
+      if IgnoredTicks >= 256 then
+        Break;
+      Continue;
+    end;
+    Windows.TranslateMessage(@Msg);
+    Windows.DispatchMessageW(@Msg);
+    Inc(Dispatched);
+    if Assigned(Application) and Application.Terminated then
+      Exit;
+  end;
+end;
+
+procedure PumpPendingMessagesOnce;
+const
+  cMaxMessagesPerFrame = 512;
+  cMaxPaintsPerTick = 2;
+  cMaxPostPaintMessages = 128;
+var
+  Msg: TMsg;
+  Dispatched: Integer;
+  IgnoredTicks: Integer;
+  PaintCount: Integer;
+  LastPaintWnd: HWND;
+  PaintStartTick: DWORD;
+  StopPainting: Boolean;
+begin
+  Dispatched := 0;
+  IgnoredTicks := 0;
+  PaintCount := 0;
+  LastPaintWnd := 0;
+  StopPainting := False;
   while (Dispatched < cMaxMessagesPerFrame) and
         Windows.PeekMessageW(Msg, 0, 0, 0, PM_REMOVE) do
   begin
@@ -207,33 +279,57 @@ begin
     begin
       if Assigned(ASAPHandler) then
         ASAPHandler.FTickPending := False;
+      Inc(IgnoredTicks);
+      if IgnoredTicks >= 256 then
+        Break;
+      Continue;
+    end;
+    if HandlingCadencerTick and (Msg.message = WM_TIMER) and
+       Assigned(ASAPHandler) and (Msg.hwnd = ASAPHandler.FWindow) then
+    begin
+      Inc(IgnoredTicks);
+      if IgnoredTicks >= 256 then
+        Break;
       Continue;
     end;
     if Msg.message = WM_PAINT then
-      Painted := True;
+    begin
+      // Cap back-to-back renders on the same HWND (e.g. 1000 Hz mouse move ->
+      // InvalidateRect), while still allowing both MainForm and TOSWSceneViewer
+      // to paint in the same tick when both are invalidated (Alt-Tab / resize).
+      if (PaintCount > 0) and ((Msg.hwnd = LastPaintWnd) or (PaintCount >= cMaxPaintsPerTick)) then
+      begin
+        // PeekMessageW with PM_REMOVE does not validate a window's update region,
+        // so WM_PAINT remains pending for the next tick.
+        StopPainting := True;
+        Break;
+      end;
+      PaintStartTick := Windows.GetTickCount;
+      Windows.TranslateMessage(@Msg);
+      Windows.DispatchMessageW(@Msg);
+      Inc(Dispatched);
+      Inc(PaintCount);
+      LastPaintWnd := Msg.hwnd;
+      if Assigned(Application) and Application.Terminated then
+        Break;
+      if (PaintCount >= cMaxPaintsPerTick) or (DWORD(Windows.GetTickCount - PaintStartTick) >= 2) then
+      begin
+        StopPainting := True;
+        Break;
+      end;
+      Continue;
+    end;
     Windows.TranslateMessage(@Msg);
     Windows.DispatchMessageW(@Msg);
     Inc(Dispatched);
     if Assigned(Application) and Application.Terminated then
       Break;
-    // Cap to at most one WM_PAINT per cadencer tick so high-frequency input
-    // (e.g. 1000 Hz mouse move -> InvalidateRect) cannot trap the loop in
-    // back-to-back renders and starve simulation.
-    if Painted then
-      Break;
   end;
-  if Painted then
+  if StopPainting and (not (Assigned(Application) and Application.Terminated)) then
   begin
-    // WM_TIMER has lower Win32 priority than WM_PAINT, so drain ready timers
-    // explicitly without permitting another WM_PAINT in the same tick.
-    TimerCount := 0;
-    while (TimerCount < cMaxTimersAfterPaint) and
-          Windows.PeekMessageW(Msg, 0, WM_TIMER, WM_TIMER, PM_REMOVE) do
-    begin
-      Windows.TranslateMessage(@Msg);
-      Windows.DispatchMessageW(@Msg);
-      Inc(TimerCount);
-    end;
+    // Drain any input, window-management, or WM_TIMER messages that arrived
+    // during WMPaint without permitting another WM_PAINT in the same tick.
+    DrainNonPaintMessages(cMaxPostPaintMessages);
   end;
   CheckSynchronize;
 end;
@@ -361,6 +457,10 @@ begin
   {$ELSE}
   {$IFDEF FPC}
   FTickPending := False;
+  FYieldingToIdle := False;
+  FIdleRegistered := False;
+  FLastIdleTick := Windows.GetTickCount;
+  FPostedTicksSinceIdle := 0;
   FWindow := 0;
   if EnsureCadencerWndClass then
   begin
@@ -368,6 +468,11 @@ begin
       0, 0, 0, 0, cHwndMessage, 0, System.HInstance, nil);
     if FWindow <> 0 then
       SetWindowLongPtrW(FWindow, GWLP_USERDATA, PtrInt(Self));
+  end;
+  if Assigned(Application) then
+  begin
+    Application.AddOnIdleHandler(OnAppIdle, False);
+    FIdleRegistered := True;
   end;
   PostTick;
   {$ELSE}
@@ -391,6 +496,11 @@ begin
   {$ELSE}
   if FTimer <> 0 then KillTimer(FWindow, FTimer);
   {$IFDEF FPC}
+  if FIdleRegistered and Assigned(Application) then
+  begin
+    Application.RemoveOnIdleHandler(OnAppIdle);
+    FIdleRegistered := False;
+  end;
   if FWindow <> 0 then
   begin
     SetWindowLongPtrW(FWindow, GWLP_USERDATA, 0);
@@ -398,6 +508,7 @@ begin
     FWindow := 0;
   end;
   FTickPending := False;
+  FYieldingToIdle := False;
   {$ELSE}
   Classes.DeallocateHWnd(FWindow);
   {$ENDIF}
@@ -414,7 +525,49 @@ begin
   begin
     FTickPending := PostMessage(FWindow, CadencerTickMessage, 0, 0);
     if (not FTickPending) and (FTimer = 0) then
-      FTimer := SetTimer(FWindow, 1, 1, nil);
+      FTimer := SetTimer(FWindow, 1, 15, nil);
+  end;
+end;
+
+function TASAPHandler.HasActiveCadencer: Boolean;
+var
+  I: Integer;
+  Cadencer: TOSWCadencer;
+begin
+  Result := False;
+  if not Assigned(ActiveCadencers) then
+    Exit;
+  for I := ActiveCadencers.Count - 1 downto 0 do
+  begin
+    Cadencer := TOSWCadencer(ActiveCadencers[I]);
+    if Assigned(Cadencer) and (Cadencer.FMode = cmASAP) and Cadencer.Enabled and
+       (Cadencer.FProgressDepth = 0) then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
+procedure TASAPHandler.OnAppIdle(Sender: TObject; var Done: Boolean);
+begin
+  // LCL TApplication.Idle runs only after TWin32WidgetSet.AppProcessMessages
+  // has emptied the Win32 message queue and executed ReleaseComponents +
+  // ProcessAsyncCallQueue. Any previously posted tick has already been drained.
+  FTickPending := False;
+  FYieldingToIdle := False;
+  FPostedTicksSinceIdle := 0;
+  FLastIdleTick := Windows.GetTickCount;
+  if FTimer <> 0 then
+  begin
+    KillTimer(FWindow, FTimer);
+    FTimer := 0;
+  end;
+  if (ASAPHandler = Self) and (not HandlingCadencerTick) and
+     Assigned(Application) and (not Application.Terminated) and HasActiveCadencer then
+  begin
+    PostTick;
+    Done := False;
   end;
 end;
 {$ENDIF}
@@ -454,6 +607,9 @@ begin
       KillTimer(FWindow, FTimer);
       FTimer := 0;
     end;
+    {$IFDEF FPC}
+    FYieldingToIdle := False;
+    {$ENDIF}
   end
   {$IFDEF FPC}
   else if Message.Msg = CadencerTickMessage then
@@ -542,9 +698,25 @@ begin
         else
           {$IFDEF FPC}
           if AnyProgressed then
-            PostTick
+          begin
+            Inc(FPostedTicksSinceIdle);
+            if FIdleRegistered and
+               ((FPostedTicksSinceIdle >= 8) or (DWORD(Windows.GetTickCount - FLastIdleTick) >= 100)) then
+            begin
+              // Periodically yield out of TWin32WidgetSet.AppProcessMessages so
+              // LCL TApplication.Idle (ReleaseComponents / ProcessAsyncCallQueue)
+              // runs and any external Application.ProcessMessages call returns.
+              // Arm a 15ms safety timer in case an OS modal loop suppresses Idle.
+              FYieldingToIdle := True;
+              FPostedTicksSinceIdle := 0;
+              if FTimer = 0 then
+                FTimer := SetTimer(FWindow, 1, 15, nil);
+            end
+            else
+              PostTick;
+          end
           else if FTimer = 0 then
-            FTimer := SetTimer(FWindow, 1, 1, nil);
+            FTimer := SetTimer(FWindow, 1, 15, nil);
           {$ELSE}
           PostMessage(FWindow, CadencerTickMessage, 0, 0);
           {$ENDIF}
@@ -556,7 +728,7 @@ begin
       HandlingCadencerTick := False;
       {$IFDEF FPC}
       if (ASAPHandler = Self) and Assigned(ActiveCadencers) and (ActiveCadencers.Count > 0) and
-         (FTimer = 0) and (not FTickPending) then
+         (FTimer = 0) and (not FTickPending) and (not FYieldingToIdle) then
         PostTick;
       {$ENDIF}
     end;
@@ -817,6 +989,11 @@ var
   RemainingTime: Double;
   ProgressEvents, Index: Integer;
   Times: TProgressTimes;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  TickStart: DWORD;
+  {$ENDIF}
+  {$ENDIF}
 begin
   if FProgressDepth < 0 then Exit;
   if not Enabled then Exit;
@@ -890,9 +1067,26 @@ begin
         FBeforeProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
         ProgressEvents := 1;
       end;
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      TickStart := Windows.GetTickCount;
+      {$ENDIF}
+      {$ENDIF}
       while RemainingTime >= FProgressTime.DeltaTime do
       begin
         Inc(ProgressEvents);
+        {$IFDEF FPC}
+        {$IFNDEF LINUX}
+        if (FMode = cmASAP) and (ProgressEvents > 1) and
+           (DWORD(Windows.GetTickCount - TickStart) >= 100) then
+        begin
+          DrainNonPaintMessages(64);
+          TickStart := Windows.GetTickCount;
+          if Assigned(Application) and Application.Terminated then
+            Break;
+        end;
+        {$ENDIF}
+        {$ENDIF}
         FLastTime := FLastTime + FProgressTime.DeltaTime;
         if Assigned(FScene) and (FProgressTime.DeltaTime <> 0) then
         begin
@@ -916,6 +1110,12 @@ begin
       end;
       if (ProgressEvents > 0) and Assigned(FAfterProgress) then
         FAfterProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      if (FMode = cmASAP) and (DWORD(Windows.GetTickCount - TickStart) >= 100) then
+        DrainNonPaintMessages(64);
+      {$ENDIF}
+      {$ENDIF}
     end;
   finally
     Dec(FProgressDepth);

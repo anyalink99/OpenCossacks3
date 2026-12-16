@@ -407,14 +407,23 @@ begin
   DoneCriticalSection(gScriptVMPoolLock);
 end;
 
+var
+  gScriptJITChecked: Boolean = False;
+  gScriptJITEnabled: Boolean = True;
+
 function IsScriptJITEnabled: Boolean;
 var
   Buf: array[0..31] of AnsiChar;
   Len: LongWord;
 begin
-  Buf[0] := #0;
-  Len := Kernel32_GetEnvironmentVariableA('COSSACKS_JIT', @Buf[0], SizeOf(Buf));
-  Result := (Len > 0) and (Buf[0] = '1');
+  if not gScriptJITChecked then
+  begin
+    Buf[0] := #0;
+    Len := Kernel32_GetEnvironmentVariableA('COSSACKS_NO_JIT', @Buf[0], SizeOf(Buf));
+    gScriptJITEnabled := not ((Len > 0) and (Buf[0] = '1'));
+    gScriptJITChecked := True;
+  end;
+  Result := gScriptJITEnabled;
 end;
 
 function ExecuteVMOrJIT(VM: TXScriptVM; Module: TXScriptModule; FuncId: Integer;

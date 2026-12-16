@@ -96,6 +96,10 @@ type
 {$IFDEF FPC}
     FBorderlessFullscreen: Boolean;
     FStartedRunMode: Boolean;
+    FLastResizeWidth: Integer;
+    FLastResizeHeight: Integer;
+    FLastResizeBorderStyle: TFormBorderStyle;
+    FLastResizeViewerHandle: HWND;
     procedure FormShow(Sender: TObject);
 {$ENDIF}
     procedure VideoFinished(Sender: TObject); // @addr $8F0A08
@@ -133,7 +137,7 @@ uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, 
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, {$ENDIF}{$ENDIF}frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -453,6 +457,18 @@ begin
 {$ENDIF}
   Project.FViewer.FFullScreenViewer.SetScreenDepth(sd32bits);
   Project.FViewer.EndUpdate;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if (Project.FViewer.GetViewerMode = vmWindow) and (ClientWidth > 0) and (ClientHeight > 0) and
+     Assigned(Project.FViewer.FWindow) and Project.FViewer.FWindow.HandleAllocated then
+  begin
+    FLastResizeWidth := ClientWidth;
+    FLastResizeHeight := ClientHeight;
+    FLastResizeBorderStyle := BorderStyle;
+    FLastResizeViewerHandle := Project.FViewer.FWindow.Handle;
+  end;
+{$ENDIF}
+{$ENDIF}
   Project.FCadencer.SetEnabled(True);
 end;
 { @end $8EE5B8 }
@@ -462,11 +478,39 @@ procedure TMainForm.FormResize(Sender: TObject);
 begin
   if Assigned(Project) then
   begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    if (HandleAllocated and Windows.IsIconic(Handle)) or (ClientWidth <= 0) or (ClientHeight <= 0) then
+      Exit;
+{$ENDIF}
+{$ENDIF}
     if Assigned(Project.FViewer) and (Project.FViewer.GetViewerMode = vmWindow) then
     begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+      if (ClientWidth = FLastResizeWidth) and (ClientHeight = FLastResizeHeight) and
+         (BorderStyle = FLastResizeBorderStyle) and
+         (Project.FViewer.GetWidth = ClientWidth) and (Project.FViewer.GetHeight = ClientHeight) and
+         Assigned(Project.FViewer.FWindow) and Project.FViewer.FWindow.HandleAllocated and
+         (Project.FViewer.FWindow.Handle = FLastResizeViewerHandle) and
+         Project.FViewer.FWindow.GetIsRenderingContextAvailable then
+        Exit;
+{$ENDIF}
+{$ENDIF}
       Project.FViewer.BeginUpdate;
       Project.FViewer.SetSize(ClientWidth, ClientHeight);
       Project.FViewer.EndUpdate;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+      FLastResizeWidth := ClientWidth;
+      FLastResizeHeight := ClientHeight;
+      FLastResizeBorderStyle := BorderStyle;
+      if Assigned(Project.FViewer.FWindow) and Project.FViewer.FWindow.HandleAllocated then
+        FLastResizeViewerHandle := Project.FViewer.FWindow.Handle
+      else
+        FLastResizeViewerHandle := 0;
+{$ENDIF}
+{$ENDIF}
       Project.Resize(Sender);
     end;
 {$IFNDEF LINUX}
@@ -541,6 +585,10 @@ begin
 {$IFDEF FPC}
   FBorderlessFullscreen := False;
   FStartedRunMode := False;
+  FLastResizeWidth := 0;
+  FLastResizeHeight := 0;
+  FLastResizeBorderStyle := BorderStyle;
+  FLastResizeViewerHandle := 0;
   OnShow := FormShow;
   Caption := 'Cossacks 3';
 {$ENDIF}
@@ -745,7 +793,13 @@ begin
               Parser.LoadFromFile(ResourcesFile);
             if Parser.GetCount > 0 then
             begin
+              {$IFDEF CPUX86_64}{$IFDEF FPC}
+              gIntRegister0 := ScriptObjToHandle(Parser.GetSection(0));
+              {$ELSE}
               gIntRegister0 := PtrInt(Parser.GetSection(0));
+              {$ENDIF}{$ELSE}
+              gIntRegister0 := PtrInt(Parser.GetSection(0));
+              {$ENDIF}
               DMScript.EvaluateFile(Parser.GetSection(0).ReadAsString('OnLoadScriptFileName', ''));
               gIntRegister0 := 0;
               DefaultLocale.LoadFromFile(Parser.GetSection(0).ReadAsString('LocaleTableFileName', ''));
@@ -976,9 +1030,22 @@ begin
     Project.FViewer.FFullScreenViewer.FSuppressRendering := False;
     try
       Project.FViewer.Render(Project.RenderTree.FProgressBar);
+      {$IFDEF FPC}
+      if GetAppParamExist then
+        Project.FStartMapFile := GetAppParamDef('startmapfile', Project.FStartMapFile);
+      // Apply any startup NewMap() queued by init.script while still in pmNone
+      // so Project.SetMode(pmRun) runs DoCreate + InitMap once instead of twice.
+      if Project.FResetMapNeeded and
+         ((Project.FStartMapFile = '') or (not FileStreamExists(Project.FStartMapFile))) and
+         (not Project.FRegenerateMapNeeded) then
+        Project.NewGameMap(Project.FResetMapWidth, Project.FResetMapHeight,
+          Byte(Project.FResetMapSurface), 0);
+      Project.SetMode(pmRun);
+      {$ELSE}
       Project.SetMode(pmRun);
       if GetAppParamExist then
         Project.FStartMapFile := GetAppParamDef('startmapfile', Project.FStartMapFile);
+      {$ENDIF}
       if (Project.FStartMapFile <> '') and FileStreamExists(Project.FStartMapFile) then
         Project.LoadFromFileGameMap(Project.FStartMapFile, '', False)
       else if Project.FRegenerateMapNeeded then
@@ -1028,9 +1095,19 @@ end;
 { @routine $8F0548 TMainForm_WMSysCommand }
 {$IFDEF FPC}
 procedure TMainForm.WMSysCommand(var Message: TLMSysCommand);
+begin
+  case Message.CmdType and $FFF0 of
+    SC_SCREENSAVE, SC_MONITORPOWER:
+      Message.Result := 0;
+  else
+    // Let LCL win32callback.inc + DefWindowProc handle SC_MINIMIZE / SC_RESTORE
+    // once; calling ShowWindow(SW_RESTORE) here in addition to DefWindowProc
+    // double-restored maximized windows down to 1280x768.
+    DefaultHandler(Message);
+  end;
+end;
 {$ELSE}
 procedure TMainForm.WMSysCommand(var Message: TWMSysCommand);
-{$ENDIF}
 begin
   case Message.CmdType and $FFF0 of
     SC_SCREENSAVE, SC_MONITORPOWER:
@@ -1046,9 +1123,10 @@ begin
         Message.Result := 0;
       end;
   else
-    {$IFDEF FPC}DefaultHandler(Message);{$ELSE}inherited;{$ENDIF}
+    inherited;
   end;
 end;
+{$ENDIF}
 { @end $8F0548 }
 
 {$IFNDEF LINUX}

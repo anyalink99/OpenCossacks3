@@ -493,6 +493,11 @@ var
   RIdx, GIdx, BIdx, AIdx, GrayVal: Byte;
 begin
   Result := False;
+  if Bmp.BitmapHandleAllocated then
+  begin
+    { Sync any GDI Canvas drawings back into RawImage before direct reads }
+    if Bmp.RawImage.Data = nil then Exit;
+  end;
   RawImg := TMiscHackBitmap(Bmp).GetRawImagePtr;
   if (RawImg = nil) or (RawImg^.Data = nil) then Exit;
   Desc := @RawImg^.Description;

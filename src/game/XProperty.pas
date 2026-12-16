@@ -921,7 +921,7 @@ var
 
 implementation
 
-uses XMisc, SysUtils, XDMScript, dsBase, XGameObject, OSWApplicationFileIO;
+uses XMisc, SysUtils, XDMScript, dsBase, XGameObject, OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 { @routine $839408 TXBaseProperty_Create }
 constructor TXBaseProperty.Create(Owner: TXProperties);
@@ -2487,7 +2487,11 @@ begin
   begin
     if FEnterState = nil then FEnterState := DMScript.GetFunction(FOnEnter);
     if Assigned(TDSFunction(FEnterState)) then
+      {$IFDEF CPUX86_64}
+      CallScriptProcArg(PtrInt(TDSFunction(FEnterState).Address), Pointer(PtrInt(ScriptObjToHandle(GameObject))));
+      {$ELSE}
       CallScriptProcArg(PtrInt(TDSFunction(FEnterState).Address), GameObject);
+      {$ENDIF}
   end
   else TXGameObject(GameObject).ExecuteStateByIndex(TXGameObject(GameObject).GetCollidedStateIndex);
 end;
@@ -2500,7 +2504,11 @@ begin
   begin
     if FExitState = nil then FExitState := DMScript.GetFunction(FOnExit);
     if Assigned(TDSFunction(FExitState)) then
+      {$IFDEF CPUX86_64}
+      CallScriptProcArg(PtrInt(TDSFunction(FExitState).Address), Pointer(PtrInt(ScriptObjToHandle(GameObject))));
+      {$ELSE}
       CallScriptProcArg(PtrInt(TDSFunction(FExitState).Address), GameObject);
+      {$ENDIF}
   end
   else TXGameObject(GameObject).ExecuteStateByIndex(TXGameObject(GameObject).GetUncollidedStateIndex);
 end;

@@ -114,7 +114,7 @@ procedure ReleaseFormConfig; // @addr $8E9970
 implementation
 
 uses OSWCrossPlatform, XMisc, {$IFNDEF LINUX}Windows, {$ENDIF}XDScriptParser, XDScriptProject,
-  {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWGraphicsFormats, XDScriptMisc, XDMScript,
+  {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWGraphicsFormats, XDScriptMisc, XDMScript{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF},
   OSWUtils, OSWScreen, SysUtils, {$IFNDEF LINUX}StdCtrls, {$ENDIF}OSWMisc,
   frmProgress, {$IFDEF LINUX}LConvEncoding, Process, {$ELSE}ShellAPI, {$ENDIF}Math, {$IFNDEF LINUX}ComCtrls, {$ENDIF}
   OSWGeometry, OSWContext, OSWOpenGL, OSWApplicationFileIO;
@@ -216,7 +216,11 @@ begin
     Parser.GetSection(0).Assign(Config.GetResourceStatic, True);
   end;
   if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  gIntRegister0 := ScriptObjToHandle(Parser.GetSection(0));
+  {$ELSE}
   gIntRegister0 := PtrInt(Parser.GetSection(0));
+  {$ENDIF}{$ENDIF}
   DMScript.EvaluateFile(Parser.GetSection(0).ReadAsString('OnLoadScriptFileName', ''));
   gIntRegister0 := 0;
   EditActiveProfile.Text := Parser.GetSection(0).ReadAsString('ProfileName', EditActiveProfile.Text);
@@ -1207,7 +1211,11 @@ begin
     Modified := True;
   end;
   if GetAppParamExist then InitConfigFromParams('res', Parser.GetSection(0));
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  gIntRegister0 := ScriptObjToHandle(Parser.GetSection(0));
+  {$ELSE}
   gIntRegister0 := PtrInt(Parser.GetSection(0));
+  {$ENDIF}{$ENDIF}
   DMScript.EvaluateFile(Parser.GetSection(0).ReadAsString('OnLoadScriptFileName', ''));
   gIntRegister0 := 0;
   for I := 0 to Config.GetResourceCount - 1 do

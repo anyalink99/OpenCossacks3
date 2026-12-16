@@ -1930,7 +1930,7 @@ begin
       CachedVendor := dglNVIDIA
     else if Pos('intel', Vendor) > 0 then
       CachedVendor := dglINTEL
-    else if (Pos('ati', Vendor) > 0) or (Pos('amd', Vendor) > 0) then
+    else if Pos('ati', Vendor) > 0 then
       CachedVendor := dglATI
     else if Pos('vmware', Vendor) > 0 then
       CachedVendor := dglVMWARE;

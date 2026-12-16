@@ -269,7 +269,7 @@ type
 
 implementation
 
-uses XGameObject, XDScriptMisc, OSWGeometry, OSWObjects, OSWCollection, OSWApplicationFileIO, XMisc;
+uses XGameObject, XDScriptMisc, OSWGeometry, OSWObjects, OSWCollection, OSWApplicationFileIO, XMisc{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
 
 {$IFNDEF FPC}
 type
@@ -1527,7 +1527,11 @@ begin
       SavedSender := gIntRegister0;
       SavedPoint := gIntRegister1;
       SavedLimit := gIntRegister2;
+      {$IFDEF CPUX86_64}
+      gIntRegister0 := ScriptObjToHandle(Sender);
+      {$ELSE}
       gIntRegister0 := PtrInt(Sender);
+      {$ENDIF}
       gIntRegister1 := PointNo;
       gIntRegister2 := TOSWBThorFX(Sender).FManager.FMaxPoints;
       TXGameObject(GameOwner).DirectExecuteState(TOSWBThorFX(Sender).FOnCalcPointState);

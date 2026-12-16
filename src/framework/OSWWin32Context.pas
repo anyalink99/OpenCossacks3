@@ -25,7 +25,6 @@ type
     FTemporaryContext: Boolean; // @offset $64
     {$IFDEF FPC}
     FTrackedWindow: HWND;
-    FExtensionsReady: Boolean;
     {$ENDIF}
     procedure ClearPixelAttributes; // @addr $578038
     procedure AddPixelAttribute(Attribute, Value: Integer); // @addr $57805C
@@ -134,11 +133,6 @@ var
   WindowHook: HHOOK; // @addr $903860
   CachedPixelFormat: Integer; // @addr $903864
   CachedContextVendor: AnsiString; // @addr $903868
-{$IFDEF FPC}
-threadvar
-  vBoundWGLDC: TOSWDeviceContext;
-  vBoundWGLRC: Windows.HGLRC;
-{$ENDIF}
 
 { @routine $577BAC TrackHookProc }
 function TrackHookProc(Code: Integer; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
@@ -575,10 +569,6 @@ begin
   FDeviceContext := Device;
   if not wglMakeCurrent(FDeviceContext, FRenderContext) then
     raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
-  {$IFDEF FPC}
-  vBoundWGLDC := FDeviceContext;
-  vBoundWGLRC := FRenderContext;
-  {$ENDIF}
   if not FTemporaryContext then
   begin
     if SharedOnCreate or (Assigned(FShareContext) and (FShareContext.FRenderContext <> 0) and
@@ -595,9 +585,6 @@ begin
         glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
       else
         glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
-    {$IFDEF FPC}
-    FExtensionsReady := True;
-    {$ENDIF}
   end;
 end;
 { @end $57853C }
@@ -947,14 +934,8 @@ begin
     else if FDeviceContext <> 0 then
       UnTrackWindow(WindowFromDC(FDeviceContext));
   end;
-  if (FRenderContext <> 0) and
-     ((vBoundWGLRC = FRenderContext) or (Windows.wglGetCurrentContext = FRenderContext)) then
-  begin
+  if (FRenderContext <> 0) and (Windows.wglGetCurrentContext = FRenderContext) then
     wglMakeCurrent(0, 0);
-    vBoundWGLDC := 0;
-    vBoundWGLRC := 0;
-  end;
-  FExtensionsReady := False;
   {$ELSE}
   if UseWindowDestroyHook then
     UnTrackWindow(WindowFromDC(FDeviceContext));
@@ -975,36 +956,7 @@ end;
 
 { @routine $57930C TOSWWin32Context_DoActivate }
 procedure TOSWWin32Context.DoActivate;
-{$IFDEF FPC}
-var
-  NeedMakeCurrent: Boolean;
-{$ENDIF}
 begin
-  {$IFDEF FPC}
-  NeedMakeCurrent := (vBoundWGLRC <> FRenderContext) or (vBoundWGLDC <> FDeviceContext) or
-    (Windows.wglGetCurrentContext <> FRenderContext) or
-    (TOSWDeviceContext(Windows.wglGetCurrentDC) <> FDeviceContext);
-  if NeedMakeCurrent then
-  begin
-    if not wglMakeCurrent(FDeviceContext, FRenderContext) then
-      raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
-    vBoundWGLDC := FDeviceContext;
-    vBoundWGLRC := FRenderContext;
-  end;
-  if FTemporaryContext or (not FExtensionsReady) then
-  begin
-    ReadContextExtensions(FDeviceContext, 0);
-    if GL_NV_multisample_filter_hint and GL_ARB_multisample then
-      if FAntiAliasing in [aa2xHQ, aa4xHQ] then
-        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_NICEST)
-      else if FAntiAliasing in [aa2x, aa4x] then
-        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
-      else
-        glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
-    if not FTemporaryContext then
-      FExtensionsReady := True;
-  end;
-  {$ELSE}
   if not wglMakeCurrent(FDeviceContext, FRenderContext) then
     raise EOSWContext.Create(Format(sContextActivationFailed, [GetLastError, SysErrorMessage(GetLastError)]));
   ReadContextExtensions(FDeviceContext, 0);
@@ -1015,27 +967,13 @@ begin
       glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_FASTEST)
     else
       glHint(GL_MULTISAMPLE_FILTER_HINT_NV, GL_DONT_CARE);
-  {$ENDIF}
 end;
 { @end $57930C }
 
 { @routine $579430 TOSWWin32Context_DoDeactivate }
 procedure TOSWWin32Context.DoDeactivate;
 begin
-  {$IFDEF FPC}
-  // Keep persistent window contexts bound on the calling thread across frames
-  // to eliminate per-frame wglMakeCurrent(0, 0) flushes and driver rebind
-  // stalls. Temporary and pbuffer contexts still unbind immediately.
-  if FTemporaryContext or (FPbuffer <> 0) then
-  begin
-    if not wglMakeCurrent(0, 0) then
-      raise Exception.Create(sContextDeactivationFailed);
-    vBoundWGLDC := 0;
-    vBoundWGLRC := 0;
-  end;
-  {$ELSE}
   if not wglMakeCurrent(0, 0) then raise Exception.Create(sContextDeactivationFailed);
-  {$ENDIF}
 end;
 { @end $579430 }
 
