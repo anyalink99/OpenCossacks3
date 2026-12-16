@@ -115,6 +115,7 @@ type
   TScriptHandle = Int32;
 
   { Forward-table slot record (16 bytes on Win64, 12 bytes on Win32) }
+  PScriptHandleSlot = ^TScriptHandleSlot;
   TScriptHandleSlot = record
     Ptr: Pointer;
     NextFree: LongWord; { FIFO free-list link when ALIVE = 0; 0 = end }
@@ -187,13 +188,20 @@ type
 
     FThreadSafe: Boolean;
     FUseSRWLock: Boolean;
+    FOwnerThreadId: DWORD;
+    FMultiThreadSeen: LongInt; { -1 = non-threadsafe, 0 = owner zero-lock fast path, 1 = multi-thread locks }
+    FOwnerInWrite: LongInt;    { Non-zero during unlocked owner bulk write (Clear/Reserve/Grow) }
     FSRWLock: TScriptSRWLock;
     FCritSec: TRTLCriticalSection;
 
-    procedure LockRead; {$IFDEF FPC}inline;{$ENDIF}
-    procedure UnlockRead; {$IFDEF FPC}inline;{$ENDIF}
-    procedure LockWrite; {$IFDEF FPC}inline;{$ENDIF}
-    procedure UnlockWrite; {$IFDEF FPC}inline;{$ENDIF}
+    function LockReadSlow: Boolean;
+    procedure UnlockReadSlow;
+    function LockWriteSlow: Boolean;
+    procedure UnlockWriteSlow;
+    function LockReadFast: Boolean; {$IFDEF FPC}inline;{$ENDIF}
+    procedure UnlockReadFast(WasLocked: Boolean); {$IFDEF FPC}inline;{$ENDIF}
+    function LockWriteFast: Boolean; {$IFDEF FPC}inline;{$ENDIF}
+    procedure UnlockWriteFast(WasLocked: Boolean); {$IFDEF FPC}inline;{$ENDIF}
 
     function InternalFindBucket(Ptr: Pointer): LongInt;
     procedure InternalInsertHash(Ptr: Pointer; SlotIdx: LongWord);
@@ -249,11 +257,14 @@ function ExtractHandleGeneration(Handle: TScriptHandle): Word; {$IFDEF FPC}inlin
 function PackScriptHandle(SlotIdx: LongWord; Generation: Word): TScriptHandle; {$IFDEF FPC}inline;{$ENDIF}
 
 { Process-wide singleton table & convenient wrappers for XDMScript / XDScript* }
-function GlobalScriptHandleTable: TScriptHandleTable;
-function ScriptPtrToHandle(Ptr: Pointer; Tag: Byte = 0): TScriptHandle;
-function ScriptHandleToPtr(Handle: TScriptHandle): Pointer;
-function ScriptObjToHandle(Obj: TObject; Tag: Byte = 0): TScriptHandle;
-function ScriptHandleToObj(Handle: TScriptHandle; ExpectedClass: TClass = nil): TObject;
+var
+  gGlobalScriptHandleTable: TScriptHandleTable = nil;
+
+function GlobalScriptHandleTable: TScriptHandleTable; {$IFDEF FPC}inline;{$ENDIF}
+function ScriptPtrToHandle(Ptr: Pointer; Tag: Byte = 0): TScriptHandle; {$IFDEF FPC}inline;{$ENDIF}
+function ScriptHandleToPtr(Handle: TScriptHandle): Pointer; {$IFDEF FPC}inline;{$ENDIF}
+function ScriptObjToHandle(Obj: TObject; Tag: Byte = 0): TScriptHandle; {$IFDEF FPC}inline;{$ENDIF}
+function ScriptHandleToObj(Handle: TScriptHandle; ExpectedClass: TClass = nil): TObject; {$IFDEF FPC}inline;{$ENDIF}
 function ScriptDetectClass(Handle: TScriptHandle): TClass;
 function ScriptUnregisterPtr(Ptr: Pointer): Boolean;
 function ScriptUnregisterObj(Obj: TObject): Boolean;
@@ -320,7 +331,43 @@ var
   gAcquireSRWShared: TAcquireSRWLockSharedProc = nil;
   gReleaseSRWShared: TReleaseSRWLockSharedProc = nil;
 
-  gGlobalTable: TScriptHandleTable = nil;
+{===============================================================================
+  Fast current thread ID lookup (Win64 TEB gs:[0x48] without kernel32 call)
+===============================================================================}
+
+{$IFDEF CPUX86_64}
+{$IFDEF FPC}
+function FastCurrentThreadId: DWORD; assembler; nostackframe;
+asm
+  movl %gs:72, %eax
+end;
+{$ELSE}
+function FastCurrentThreadId: DWORD;
+begin
+  Result := GetCurrentThreadId;
+end;
+{$ENDIF}
+{$ELSE}
+function FastCurrentThreadId: DWORD;
+begin
+  Result := GetCurrentThreadId;
+end;
+{$ENDIF}
+
+{ Out-of-line exception-safe class check so ResolveObject stays register-allocated }
+function SafeCheckObjectClass(RawPtr: Pointer; ExpectedClass: TClass): TObject;
+begin
+  try
+    if PPointer(RawPtr)^ = Pointer(ExpectedClass) then
+      Result := TObject(RawPtr)
+    else if TObject(RawPtr) is ExpectedClass then
+      Result := TObject(RawPtr)
+    else
+      Result := nil;
+  except
+    Result := nil;
+  end;
+end;
 
 {===============================================================================
   Dynamic kernel32 SRWLOCK resolution (zero load-time import dependency)
@@ -475,6 +522,12 @@ begin
 
   FThreadSafe := AThreadSafe;
   FUseSRWLock := AThreadSafe and gSRWAvailable;
+  FOwnerThreadId := GetCurrentThreadId;
+  if FThreadSafe then
+    FMultiThreadSeen := 0
+  else
+    FMultiThreadSeen := -1;
+  FOwnerInWrite := 0;
   FSRWLock := nil;
   if FThreadSafe then
   begin
@@ -520,44 +573,94 @@ begin
   inherited Destroy;
 end;
 
-procedure TScriptHandleTable.LockRead;
+function TScriptHandleTable.LockReadSlow: Boolean;
 begin
   if not FThreadSafe then
+  begin
+    Result := False;
     Exit;
+  end;
+  if FMultiThreadSeen = 0 then
+  begin
+    if InterlockedCompareExchange(FMultiThreadSeen, 1, 0) = 0 then
+    begin
+      while FOwnerInWrite <> 0 do
+        Sleep(0);
+      Sleep(1);
+    end;
+  end;
   if FUseSRWLock then
     gAcquireSRWShared(FSRWLock)
   else
     EnterCriticalSection(FCritSec);
+  Result := True;
 end;
 
-procedure TScriptHandleTable.UnlockRead;
+procedure TScriptHandleTable.UnlockReadSlow;
 begin
-  if not FThreadSafe then
-    Exit;
   if FUseSRWLock then
     gReleaseSRWShared(FSRWLock)
   else
     LeaveCriticalSection(FCritSec);
 end;
 
-procedure TScriptHandleTable.LockWrite;
+function TScriptHandleTable.LockWriteSlow: Boolean;
 begin
   if not FThreadSafe then
+  begin
+    Result := False;
     Exit;
+  end;
+  if FMultiThreadSeen = 0 then
+  begin
+    if InterlockedCompareExchange(FMultiThreadSeen, 1, 0) = 0 then
+    begin
+      while FOwnerInWrite <> 0 do
+        Sleep(0);
+      Sleep(1);
+    end;
+  end;
   if FUseSRWLock then
     gAcquireSRWExclusive(FSRWLock)
   else
     EnterCriticalSection(FCritSec);
+  Result := True;
 end;
 
-procedure TScriptHandleTable.UnlockWrite;
+procedure TScriptHandleTable.UnlockWriteSlow;
 begin
-  if not FThreadSafe then
-    Exit;
   if FUseSRWLock then
     gReleaseSRWExclusive(FSRWLock)
   else
     LeaveCriticalSection(FCritSec);
+end;
+
+function TScriptHandleTable.LockReadFast: Boolean;
+begin
+  if (FMultiThreadSeen = 0) and (FastCurrentThreadId = FOwnerThreadId) then
+    Result := False
+  else
+    Result := LockReadSlow;
+end;
+
+procedure TScriptHandleTable.UnlockReadFast(WasLocked: Boolean);
+begin
+  if WasLocked then
+    UnlockReadSlow;
+end;
+
+function TScriptHandleTable.LockWriteFast: Boolean;
+begin
+  if (FMultiThreadSeen = 0) and (FastCurrentThreadId = FOwnerThreadId) then
+    Result := False
+  else
+    Result := LockWriteSlow;
+end;
+
+procedure TScriptHandleTable.UnlockWriteFast(WasLocked: Boolean);
+begin
+  if WasLocked then
+    UnlockWriteSlow;
 end;
 
 function TScriptHandleTable.InternalFindBucket(Ptr: Pointer): LongInt;
@@ -802,31 +905,8 @@ end;
 
 function TScriptHandleTable.GetOrRegisterHandle(Ptr: Pointer;
   Tag: Byte): TScriptHandle;
-begin
-  if Ptr = nil then
-  begin
-    Result := SCRIPT_HANDLE_NIL;
-    Exit;
-  end;
-  LockWrite;
-  if ((FLiveCount + 1) * 8 >= FHashCapacity * 5) or
-     ((FFreeHead = 0) and (FHighWater >= FSlotCapacity)) then
-  begin
-    try
-      Result := InternalRegisterLocked(Ptr, 0, Tag);
-    finally
-      UnlockWrite;
-    end;
-  end
-  else
-  begin
-    Result := InternalRegisterLocked(Ptr, 0, Tag);
-    UnlockWrite;
-  end;
-end;
-
-function TScriptHandleTable.FindHandle(Ptr: Pointer): TScriptHandle;
 var
+  WasLocked: Boolean;
   BucketIdx: LongInt;
   SlotIdx: LongWord;
 begin
@@ -835,7 +915,46 @@ begin
     Result := SCRIPT_HANDLE_NIL;
     Exit;
   end;
-  LockRead;
+  { Multi-threaded read-first fast path: avoid exclusive lock when already present }
+  if FMultiThreadSeen > 0 then
+  begin
+    WasLocked := LockReadFast;
+    BucketIdx := InternalFindBucket(Ptr);
+    if BucketIdx >= 0 then
+    begin
+      SlotIdx := FHashBuckets[LongWord(BucketIdx)].SlotIdx;
+      if (Tag = 0) or (FSlots[SlotIdx].Tag <> 0) then
+      begin
+        Result := PackScriptHandle(SlotIdx, FSlots[SlotIdx].Gen);
+        UnlockReadFast(WasLocked);
+        Exit;
+      end;
+    end;
+    UnlockReadFast(WasLocked);
+  end;
+
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
+  Result := InternalRegisterLocked(Ptr, 0, Tag);
+  if not WasLocked then
+    FOwnerInWrite := 0
+  else
+    UnlockWriteSlow;
+end;
+
+function TScriptHandleTable.FindHandle(Ptr: Pointer): TScriptHandle;
+var
+  BucketIdx: LongInt;
+  SlotIdx: LongWord;
+  WasLocked: Boolean;
+begin
+  if Ptr = nil then
+  begin
+    Result := SCRIPT_HANDLE_NIL;
+    Exit;
+  end;
+  WasLocked := LockReadFast;
   BucketIdx := InternalFindBucket(Ptr);
   if BucketIdx >= 0 then
   begin
@@ -844,13 +963,15 @@ begin
   end
   else
     Result := SCRIPT_HANDLE_NIL;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.ResolveHandle(Handle: TScriptHandle): Pointer;
 var
   SlotIdx: LongWord;
   Gen: Word;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   { Fast-path sentinel rejection: 0 (nil), -1..-4 (GUI layers), $8000xxxx (TGroupHandle) }
   if Handle <= 0 then
@@ -860,22 +981,21 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := nil;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
-  { Pure read-only lookup under shared lock (zero writes -> zero cache-line ping-pong) }
-  LockRead;
-  if (SlotIdx < FSlotCapacity) and
-     ((FSlots[SlotIdx].Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and
-     (FSlots[SlotIdx].Gen = Gen) then
-    Result := FSlots[SlotIdx].Ptr
+  { Pure read-only lookup: zero locks on owner thread while single-threaded }
+  WasLocked := LockReadFast;
+  if SlotIdx < FSlotCapacity then
+  begin
+    Slot := @FSlots[SlotIdx];
+    if ((Slot^.Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (Slot^.Gen = Gen) then
+      Result := Slot^.Ptr
+    else
+      Result := nil;
+  end
   else
     Result := nil;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.TryResolveHandle(Handle: TScriptHandle;
@@ -883,6 +1003,8 @@ function TScriptHandleTable.TryResolveHandle(Handle: TScriptHandle;
 var
   SlotIdx: LongWord;
   Gen: Word;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   Ptr := nil;
   if Handle <= 0 then
@@ -892,24 +1014,23 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := False;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
-  LockRead;
-  if (SlotIdx < FSlotCapacity) and
-     ((FSlots[SlotIdx].Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and
-     (FSlots[SlotIdx].Gen = Gen) then
+  WasLocked := LockReadFast;
+  if SlotIdx < FSlotCapacity then
   begin
-    Ptr := FSlots[SlotIdx].Ptr;
-    Result := True;
+    Slot := @FSlots[SlotIdx];
+    if ((Slot^.Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (Slot^.Gen = Gen) then
+    begin
+      Ptr := Slot^.Ptr;
+      Result := True;
+    end
+    else
+      Result := False;
   end
   else
     Result := False;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.TryResolveHandleEx(Handle: TScriptHandle;
@@ -918,6 +1039,8 @@ var
   SlotIdx: LongWord;
   Gen: Word;
   Flags: Byte;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   Ptr := nil;
   Tag := 0;
@@ -929,21 +1052,17 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := False;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
-  LockRead;
-  if (SlotIdx < FSlotCapacity) then
+  WasLocked := LockReadFast;
+  if SlotIdx < FSlotCapacity then
   begin
-    Flags := FSlots[SlotIdx].Flags;
-    if ((Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (FSlots[SlotIdx].Gen = Gen) then
+    Slot := @FSlots[SlotIdx];
+    Flags := Slot^.Flags;
+    if ((Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (Slot^.Gen = Gen) then
     begin
-      Ptr := FSlots[SlotIdx].Ptr;
-      Tag := FSlots[SlotIdx].Tag;
+      Ptr := Slot^.Ptr;
+      Tag := Slot^.Tag;
       IsObject := (Flags and SCRIPT_SLOT_FLAG_OBJECT) <> 0;
       Result := True;
     end
@@ -952,13 +1071,15 @@ begin
   end
   else
     Result := False;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.IsValidHandle(Handle: TScriptHandle): Boolean;
 var
   SlotIdx: LongWord;
   Gen: Word;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   if Handle <= 0 then
   begin
@@ -967,24 +1088,24 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := False;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
-  LockRead;
-  Result := (SlotIdx < FSlotCapacity) and
-            ((FSlots[SlotIdx].Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and
-            (FSlots[SlotIdx].Gen = Gen);
-  UnlockRead;
+  WasLocked := LockReadFast;
+  if SlotIdx < FSlotCapacity then
+  begin
+    Slot := @FSlots[SlotIdx];
+    Result := ((Slot^.Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (Slot^.Gen = Gen);
+  end
+  else
+    Result := False;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.UnregisterPointer(Ptr: Pointer): Boolean;
 var
   BucketIdx: LongInt;
   SlotIdx: LongWord;
+  WasLocked: Boolean;
 begin
   if Ptr = nil then
   begin
@@ -992,7 +1113,9 @@ begin
     Exit;
   end;
 
-  LockWrite;
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
   BucketIdx := InternalFindBucket(Ptr);
   if BucketIdx >= 0 then
   begin
@@ -1003,7 +1126,10 @@ begin
   end
   else
     Result := False;
-  UnlockWrite;
+  if not WasLocked then
+    FOwnerInWrite := 0
+  else
+    UnlockWriteSlow;
 end;
 
 function TScriptHandleTable.UnregisterHandle(Handle: TScriptHandle): Boolean;
@@ -1012,6 +1138,8 @@ var
   Gen: Word;
   Ptr: Pointer;
   BucketIdx: LongInt;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   if Handle <= 0 then
   begin
@@ -1020,54 +1148,76 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := False;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
-  LockWrite;
-  if (SlotIdx < FSlotCapacity) and
-     ((FSlots[SlotIdx].Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and
-     (FSlots[SlotIdx].Gen = Gen) then
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
+  if SlotIdx < FSlotCapacity then
   begin
-    Ptr := FSlots[SlotIdx].Ptr;
-    BucketIdx := InternalFindBucket(Ptr);
-    if BucketIdx >= 0 then
-      InternalDeleteBucket(LongWord(BucketIdx));
-    InternalReleaseSlotLocked(SlotIdx);
-    Result := True;
+    Slot := @FSlots[SlotIdx];
+    if ((Slot^.Flags and SCRIPT_SLOT_FLAG_ALIVE) <> 0) and (Slot^.Gen = Gen) then
+    begin
+      Ptr := Slot^.Ptr;
+      BucketIdx := InternalFindBucket(Ptr);
+      if BucketIdx >= 0 then
+        InternalDeleteBucket(LongWord(BucketIdx));
+      InternalReleaseSlotLocked(SlotIdx);
+      Result := True;
+    end
+    else
+      Result := False;
   end
   else
     { Stale or invalid handle: reject safely without corrupting newer generation }
     Result := False;
-  UnlockWrite;
+  if not WasLocked then
+    FOwnerInWrite := 0
+  else
+    UnlockWriteSlow;
 end;
 
 function TScriptHandleTable.RegisterObject(Obj: TObject;
   Tag: Byte): TScriptHandle;
+var
+  WasLocked: Boolean;
+  BucketIdx: LongInt;
+  SlotIdx: LongWord;
+  Slot: PScriptHandleSlot;
 begin
   if Obj = nil then
   begin
     Result := SCRIPT_HANDLE_NIL;
     Exit;
   end;
-  LockWrite;
-  if ((FLiveCount + 1) * 8 >= FHashCapacity * 5) or
-     ((FFreeHead = 0) and (FHighWater >= FSlotCapacity)) then
+  { Multi-threaded read-first fast path: avoid exclusive lock when already registered as object }
+  if FMultiThreadSeen > 0 then
   begin
-    try
-      Result := InternalRegisterLocked(Pointer(Obj), SCRIPT_SLOT_FLAG_OBJECT, Tag);
-    finally
-      UnlockWrite;
+    WasLocked := LockReadFast;
+    BucketIdx := InternalFindBucket(Pointer(Obj));
+    if BucketIdx >= 0 then
+    begin
+      SlotIdx := FHashBuckets[LongWord(BucketIdx)].SlotIdx;
+      Slot := @FSlots[SlotIdx];
+      if ((Slot^.Flags and SCRIPT_SLOT_FLAG_OBJECT) <> 0) and
+         ((Tag = 0) or (Slot^.Tag <> 0)) then
+      begin
+        Result := PackScriptHandle(SlotIdx, Slot^.Gen);
+        UnlockReadFast(WasLocked);
+        Exit;
+      end;
     end;
-  end
-  else
-  begin
-    Result := InternalRegisterLocked(Pointer(Obj), SCRIPT_SLOT_FLAG_OBJECT, Tag);
-    UnlockWrite;
+    UnlockReadFast(WasLocked);
   end;
+
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
+  Result := InternalRegisterLocked(Pointer(Obj), SCRIPT_SLOT_FLAG_OBJECT, Tag);
+  if not WasLocked then
+    FOwnerInWrite := 0
+  else
+    UnlockWriteSlow;
 end;
 
 function TScriptHandleTable.ResolveObject(Handle: TScriptHandle;
@@ -1076,7 +1226,8 @@ var
   SlotIdx: LongWord;
   Gen: Word;
   RawPtr: Pointer;
-  Flags: Byte;
+  Slot: PScriptHandleSlot;
+  WasLocked: Boolean;
 begin
   if Handle <= 0 then
   begin
@@ -1085,24 +1236,19 @@ begin
   end;
 
   SlotIdx := LongWord(Handle) and SCRIPT_HANDLE_SLOT_MASK;
-  Gen := Word((LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT) and SCRIPT_HANDLE_GEN_MASK);
-  if (SlotIdx = 0) or (Gen = 0) then
-  begin
-    Result := nil;
-    Exit;
-  end;
+  Gen := Word(LongWord(Handle) shr SCRIPT_HANDLE_GEN_SHIFT);
 
   RawPtr := nil;
-  LockRead;
+  WasLocked := LockReadFast;
   if SlotIdx < FSlotCapacity then
   begin
-    Flags := FSlots[SlotIdx].Flags;
-    if ((Flags and (SCRIPT_SLOT_FLAG_ALIVE or SCRIPT_SLOT_FLAG_OBJECT)) =
+    Slot := @FSlots[SlotIdx];
+    if ((Slot^.Flags and (SCRIPT_SLOT_FLAG_ALIVE or SCRIPT_SLOT_FLAG_OBJECT)) =
         (SCRIPT_SLOT_FLAG_ALIVE or SCRIPT_SLOT_FLAG_OBJECT)) and
-       (FSlots[SlotIdx].Gen = Gen) then
-      RawPtr := FSlots[SlotIdx].Ptr;
+       (Slot^.Gen = Gen) then
+      RawPtr := Slot^.Ptr;
   end;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 
   if RawPtr = nil then
   begin
@@ -1116,15 +1262,8 @@ begin
     Exit;
   end;
 
-  { Perform class check outside lock so any exception never leaves lock held }
-  try
-    if TObject(RawPtr) is ExpectedClass then
-      Result := TObject(RawPtr)
-    else
-      Result := nil;
-  except
-    Result := nil;
-  end;
+  { Perform exception-safe class check in out-of-line helper so this fast path stays register-allocated }
+  Result := SafeCheckObjectClass(RawPtr, ExpectedClass);
 end;
 
 function TScriptHandleTable.DetectObjectClass(Handle: TScriptHandle): TClass;
@@ -1152,8 +1291,11 @@ end;
 procedure TScriptHandleTable.Clear;
 var
   SlotIdx: LongWord;
+  WasLocked: Boolean;
 begin
-  LockWrite;
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
   try
     if FHashCapacity > 0 then
       FillChar(FHashBuckets[0], FHashCapacity * SizeOf(TScriptPtrHashBucket), 0);
@@ -1194,7 +1336,10 @@ begin
 
     FLiveCount := 0;
   finally
-    UnlockWrite;
+    if not WasLocked then
+      FOwnerInWrite := 0
+    else
+      UnlockWriteSlow;
   end;
 end;
 
@@ -1202,13 +1347,16 @@ procedure TScriptHandleTable.Reserve(MinCapacity: LongWord);
 var
   NeedSlots: LongWord;
   NeedHash: LongWord;
+  WasLocked: Boolean;
 begin
   if MinCapacity = 0 then
     Exit;
   if MinCapacity > SCRIPT_HANDLE_MAX_SLOTS then
     MinCapacity := SCRIPT_HANDLE_MAX_SLOTS;
 
-  LockWrite;
+  WasLocked := LockWriteFast;
+  if not WasLocked then
+    FOwnerInWrite := 1;
   try
     NeedSlots := MinCapacity + 1;
     if NeedSlots > FSlotCapacity then
@@ -1218,27 +1366,36 @@ begin
     if NeedHash > FHashCapacity then
       InternalGrowHashTable(NeedHash);
   finally
-    UnlockWrite;
+    if not WasLocked then
+      FOwnerInWrite := 0
+    else
+      UnlockWriteSlow;
   end;
 end;
 
 function TScriptHandleTable.GetLiveCount: LongWord;
+var
+  WasLocked: Boolean;
 begin
-  LockRead;
+  WasLocked := LockReadFast;
   Result := FLiveCount;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.GetSlotCapacity: LongWord;
+var
+  WasLocked: Boolean;
 begin
-  LockRead;
+  WasLocked := LockReadFast;
   Result := FSlotCapacity;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 function TScriptHandleTable.GetStats: TScriptHandleTableStats;
+var
+  WasLocked: Boolean;
 begin
-  LockRead;
+  WasLocked := LockReadFast;
   Result.LiveCount            := FLiveCount;
   Result.PeakLiveCount        := FPeakLiveCount;
   Result.SlotCapacity         := FSlotCapacity;
@@ -1250,7 +1407,7 @@ begin
   Result.GenerationWraps      := FGenerationWraps;
   Result.RehashCount          := FRehashCount;
   Result.UsesSRWLock          := FUseSRWLock;
-  UnlockRead;
+  UnlockReadFast(WasLocked);
 end;
 
 {===============================================================================
@@ -1259,29 +1416,29 @@ end;
 
 function GlobalScriptHandleTable: TScriptHandleTable;
 begin
-  Result := gGlobalTable;
+  Result := gGlobalScriptHandleTable;
 end;
 
 function ScriptPtrToHandle(Ptr: Pointer; Tag: Byte): TScriptHandle;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.GetOrRegisterHandle(Ptr, Tag)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.GetOrRegisterHandle(Ptr, Tag)
   else
     Result := SCRIPT_HANDLE_NIL;
 end;
 
 function ScriptHandleToPtr(Handle: TScriptHandle): Pointer;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.ResolveHandle(Handle)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.ResolveHandle(Handle)
   else
     Result := nil;
 end;
 
 function ScriptObjToHandle(Obj: TObject; Tag: Byte): TScriptHandle;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.RegisterObject(Obj, Tag)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.RegisterObject(Obj, Tag)
   else
     Result := SCRIPT_HANDLE_NIL;
 end;
@@ -1289,40 +1446,40 @@ end;
 function ScriptHandleToObj(Handle: TScriptHandle;
   ExpectedClass: TClass): TObject;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.ResolveObject(Handle, ExpectedClass)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.ResolveObject(Handle, ExpectedClass)
   else
     Result := nil;
 end;
 
 function ScriptDetectClass(Handle: TScriptHandle): TClass;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.DetectObjectClass(Handle)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.DetectObjectClass(Handle)
   else
     Result := nil;
 end;
 
 function ScriptUnregisterPtr(Ptr: Pointer): Boolean;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.UnregisterPointer(Ptr)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.UnregisterPointer(Ptr)
   else
     Result := False;
 end;
 
 function ScriptUnregisterObj(Obj: TObject): Boolean;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.UnregisterObject(Obj)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.UnregisterObject(Obj)
   else
     Result := False;
 end;
 
 function ScriptUnregisterHandle(Handle: TScriptHandle): Boolean;
 begin
-  if gGlobalTable <> nil then
-    Result := gGlobalTable.UnregisterHandle(Handle)
+  if gGlobalScriptHandleTable <> nil then
+    Result := gGlobalScriptHandleTable.UnregisterHandle(Handle)
   else
     Result := False;
 end;
@@ -1367,6 +1524,8 @@ var
   LocalPtrs: array of Pointer;
 begin
   Ctx := PStressWorkerCtx(Parameter);
+  if FastCurrentThreadId <> GetCurrentThreadId then
+    Inc(Ctx^.Errors);
   SharedPtrs := PPointerArr(Ctx^.SharedPtrs);
   SharedHandles := PHandleArr(Ctx^.SharedHandles);
   SetLength(LocalHandles, Ctx^.OpsPerThread);
@@ -1525,9 +1684,10 @@ begin
   { 1. ABI & Sentinel Preservation }
   Tbl := TScriptHandleTable.Create(256, True);
   try
-    Check(SizeOf(TScriptHandle) = 4,
+    Check((SizeOf(TScriptHandle) = 4) and (FastCurrentThreadId = GetCurrentThreadId),
       'ABI.HandleSize32Bit', 'SizeOf(TScriptHandle)=' + IntToStr(SizeOf(TScriptHandle)) +
-      ', SizeOf(Pointer)=' + IntToStr(SizeOf(Pointer)));
+      ', SizeOf(Pointer)=' + IntToStr(SizeOf(Pointer)) +
+      ', FastTID=' + IntToStr(FastCurrentThreadId));
 
     SentinelOk :=
       IsNullHandle(SCRIPT_HANDLE_NIL) and
@@ -2017,9 +2177,9 @@ end;
 
 initialization
   ResolveSRWLockAPIs;
-  gGlobalTable := TScriptHandleTable.Create(SCRIPT_HANDLE_DEFAULT_CAPACITY, True);
+  gGlobalScriptHandleTable := TScriptHandleTable.Create(SCRIPT_HANDLE_DEFAULT_CAPACITY, True);
 
 finalization
-  FreeAndNil(gGlobalTable);
+  FreeAndNil(gGlobalScriptHandleTable);
 
 end.

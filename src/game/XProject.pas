@@ -939,6 +939,8 @@ begin
   St := Overlay.GetState;
   if Proj.FRecordManager <> nil then
   begin
+    gSimDecoupleBlocked := (Proj.FRecordManager.FGameMode in [rgmLan, rgmReplay]) or
+      (Proj.FRecordManager.FMode <> lmNone);
     St.ReplayActive := Proj.FRecordManager.IsReplayActive;
     St.IsPaused := Proj.FRecordManager.FReplayPaused;
     St.IsSeeking := Proj.FRecordManager.FReplaySeeking;

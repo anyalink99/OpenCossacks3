@@ -696,6 +696,10 @@ type
     function IsLocking: Boolean; // @addr $4CFEEC
     procedure UnlockUpdating; // @addr $4CFF0C
     procedure Progress(const DeltaTime, NewTime: Double); // @addr $4D06D4
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    procedure ProgressCamerasOnly(const DeltaTime, NewTime: Double);
+    procedure SetCameraProgressOverride(Active: Boolean; const DeltaTime, NewTime: Double);
+    {$ENDIF}{$ENDIF}
     procedure NotifyChange(Sender: TObject); override; // @addr $4D0848 @slot $34
     function RayCastIntersect(const RayStart, RayVector: TVector;
       IntersectPoint: PVector4f = nil; IntersectNormal: PVector4f = nil): TOSWBaseSceneObject; virtual; // @addr $4D0808 @slot $38
@@ -1051,7 +1055,7 @@ implementation
 // @unit-initialization $4D2D80
 // @unit-finalization $4D2D24
 
-uses OSWApplicationFileIO, OSWXOpenGL, OSWOpenGL, OSWStrings;
+uses OSWApplicationFileIO, OSWXOpenGL, OSWOpenGL, OSWStrings{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 var
   vInfoForm: TInvokeInfoForm = nil; // @unbound
@@ -1061,6 +1065,10 @@ var
   vCachedLimitsContext: TOSWContext = nil;
   vCachedMaxLights: Integer = 0;
   vCachedGreenBits: Cardinal = 0;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  gCameraProgressOverrideActive: Boolean = False;
+  gCameraProgressOverrideTimes: TProgressTimes;
+  {$ENDIF}{$ENDIF}
 
 procedure EnsureCachedContextLimits;
 var
@@ -3048,13 +3056,30 @@ end;
 procedure TOSWBaseSceneObject.DoProgress(const Times: TProgressTimes);
 var
   I: Integer;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Child: TOSWBaseSceneObject;
+  {$ENDIF}{$ENDIF}
 begin
   if Assigned(FChildren) then
     for I := FChildren.Count - 1 downto 0 do
 {$IFDEF LINUX}
       if FChildren.Count > 0 then
 {$ENDIF}
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      begin
+        Child := TOSWBaseSceneObject(FChildren.List^[I]);
+        if gCameraProgressOverrideActive and (Child is TOSWCamera) then
+          Child.DoProgress(gCameraProgressOverrideTimes)
+        else
+          Child.DoProgress(Times);
+      end;
+      {$ELSE}
         TOSWBaseSceneObject(FChildren.List^[I]).DoProgress(Times);
+      {$ENDIF}
+      {$ELSE}
+        TOSWBaseSceneObject(FChildren.List^[I]).DoProgress(Times);
+      {$ENDIF}
   if Assigned(FBehaviours){$IFDEF FPC} and (FBehaviours.FCount > 0){$ENDIF} then
     FBehaviours.DoProgress(Times);
   if Assigned(FEffects){$IFDEF FPC} and (FEffects.FCount > 0){$ENDIF} then
@@ -6543,9 +6568,83 @@ begin
   Times.DeltaTime := DeltaTime;
   Times.NewTime := NewTime;
   Objects.DoProgress(Times);
-  Cameras.DoProgress(Times);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if gCameraProgressOverrideActive then
+    Cameras.DoProgress(gCameraProgressOverrideTimes)
+  else
+  {$ENDIF}{$ENDIF}
+    Cameras.DoProgress(Times);
 end;
 { @end $4D06D4 }
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure TOSWScene.ProgressCamerasOnly(const DeltaTime, NewTime: Double);
+var
+  Times: TProgressTimes;
+  I, J: Integer;
+  Buf: TOSWSceneBuffer;
+  Cam: TOSWCamera;
+  UpdatedCams: array[0..7] of TOSWCamera;
+  UpdatedCount: Integer;
+  AlreadyDone: Boolean;
+begin
+  Times.DeltaTime := DeltaTime;
+  Times.NewTime := NewTime;
+  if Assigned(Cameras) then
+    Cameras.DoProgress(Times);
+  UpdatedCount := 0;
+  if Assigned(Buffers) then
+  begin
+    for I := 0 to Buffers.Count - 1 do
+    begin
+      Buf := TOSWSceneBuffer(Buffers.List^[I]);
+      if Assigned(Buf) and Assigned(Buf.Camera) then
+      begin
+        Cam := Buf.Camera;
+        if Cam.FParent = Cameras then
+          Continue;
+        AlreadyDone := False;
+        for J := 0 to UpdatedCount - 1 do
+          if UpdatedCams[J] = Cam then
+          begin
+            AlreadyDone := True;
+            Break;
+          end;
+        if not AlreadyDone then
+        begin
+          if UpdatedCount <= High(UpdatedCams) then
+          begin
+            UpdatedCams[UpdatedCount] := Cam;
+            Inc(UpdatedCount);
+          end;
+          Cam.DoProgress(Times);
+        end;
+      end;
+    end;
+  end;
+  if Assigned(CurrentCamera) and (CurrentCamera.FParent <> Cameras) then
+  begin
+    AlreadyDone := False;
+    for J := 0 to UpdatedCount - 1 do
+      if UpdatedCams[J] = CurrentCamera then
+      begin
+        AlreadyDone := True;
+        Break;
+      end;
+    if not AlreadyDone then
+      CurrentCamera.DoProgress(Times);
+  end;
+end;
+
+procedure TOSWScene.SetCameraProgressOverride(Active: Boolean; const DeltaTime, NewTime: Double);
+begin
+  gCameraProgressOverrideActive := Active;
+  gCameraProgressOverrideTimes.DeltaTime := DeltaTime;
+  gCameraProgressOverrideTimes.NewTime := NewTime;
+end;
+{$ENDIF}
+{$ENDIF}
 
 procedure TOSWScene.SaveToFile(const fileName : AnsiString);
 var
@@ -8159,6 +8258,10 @@ procedure TOSWSceneBuffer.Render(BaseObject: TOSWBaseSceneObject);
 var
   Finished, Start: Int64;
   Background: TVector;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  SwapStart, SwapEnd: Int64;
+  SwapDurMs: Single;
+  {$ENDIF}{$ENDIF}
 begin
   if not FRendering and Assigned(RenderingContext) and RenderingContext.IsValid and not RenderingContext.GetActive
     and Assigned(Camera) and Assigned(Camera.Scene) then
@@ -8197,7 +8300,25 @@ begin
         CheckOpenGLError;
         {$ENDIF}
         if not (roNoSwapBuffers in FContextOptions) then
+        begin
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          OSWCrossPlatform.QueryPerformanceCounter(SwapStart);
+          {$ENDIF}{$ENDIF}
           RenderingContext.SwapBuffers;
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          OSWCrossPlatform.QueryPerformanceCounter(SwapEnd);
+          if PerformanceCounterFrequency > 0 then
+          begin
+            SwapDurMs := ((SwapEnd - SwapStart) * 1000.0) / PerformanceCounterFrequency;
+            if SwapDurMs < 0.0001 then
+              SwapDurMs := 0.0001;
+            if gFrameStageTimings.SwapMs <= 0.0 then
+              gFrameStageTimings.SwapMs := SwapDurMs
+            else
+              gFrameStageTimings.SwapMs := gFrameStageTimings.SwapMs * 0.85 + SwapDurMs * 0.15;
+          end;
+          {$ENDIF}{$ENDIF}
+        end;
         Inc(FFrameCount);
         OSWCrossPlatform.QueryPerformanceCounter(Finished);
         FLastFrameSeconds := (Finished - Start) / PerformanceCounterFrequency;

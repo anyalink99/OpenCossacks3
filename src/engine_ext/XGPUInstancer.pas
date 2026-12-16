@@ -65,9 +65,11 @@ const
   GPU_SKINNED_LOD_COUNT     = 4;
   GPU_BONE_ATLAS_UNIT       = 6;
   GPU_BONE_ATLAS_MAX_BONES  = 64;
-  GPU_BONE_ATLAS_WIDTH      = 256; { 64 bones * 4 RGBA32F texels per mat4 }
+  GPU_BONE_ATLAS_TEXELS_PER_BONE = 3; { 3 RGBA32F rows per 3x4 affine bone matrix }
+  GPU_BONE_ATLAS_WIDTH      = GPU_BONE_ATLAS_MAX_BONES * GPU_BONE_ATLAS_TEXELS_PER_BONE; { 192 }
   GPU_BONE_ATLAS_INIT_ROWS  = 256;
   GPU_BONE_ATLAS_MAX_ROWS   = 4096;
+  GPU_FAST_FRAG_CACHE_SIZE  = 16;
 
 type
 {$IFNDEF FPC}
@@ -181,7 +183,7 @@ type
     BoneCount: Integer;
   end;
 
-  { Per-frame GL_RGBA32F 2D bone pose texture atlas (width = 256 texels = 64 mat4s/row) }
+  { Per-frame GL_RGBA32F 2D bone pose texture atlas (width = 192 texels = 64 3x4 affine bones/row) }
   TGpuBonePoseAtlas = class(TObject)
   private
     FEntries: array of TGpuBonePoseEntry;
@@ -834,6 +836,11 @@ type
     SkinnedInstanceVBOCapBytes: TGLsizeiptr;
     LastCamProjScale: Single;
 
+    { Cached uInstFastFrag uniform locations keyed by InstProgram handle }
+    FastFragCacheProg: array[0..GPU_FAST_FRAG_CACHE_SIZE - 1] of Cardinal;
+    FastFragCacheLoc: array[0..GPU_FAST_FRAG_CACHE_SIZE - 1] of Integer;
+    FastFragCacheCount: Integer;
+
     { 4-slot orphaned GL_STREAM_DRAW ring for pooled DrawArrays }
     StreamRingVBOs: array[0..GPU_STREAM_RING_SLOTS - 1] of Cardinal;
     StreamRingIndex: Integer;
@@ -1117,6 +1124,62 @@ begin
   Result := nil;
 end;
 
+procedure ClearFastFragLocCache;
+var
+  I: Integer;
+begin
+  for I := 0 to GPU_FAST_FRAG_CACHE_SIZE - 1 do
+  begin
+    gGL.FastFragCacheProg[I] := 0;
+    gGL.FastFragCacheLoc[I] := -1;
+  end;
+  gGL.FastFragCacheCount := 0;
+end;
+
+procedure InvalidateFastFragLoc(Prog: Cardinal);
+var
+  I: Integer;
+begin
+  if Prog = 0 then Exit;
+  for I := 0 to gGL.FastFragCacheCount - 1 do
+    if gGL.FastFragCacheProg[I] = Prog then
+    begin
+      gGL.FastFragCacheProg[I] := 0;
+      gGL.FastFragCacheLoc[I] := -1;
+    end;
+end;
+
+function GetCachedFastFragLoc(Prog: Cardinal): Integer;
+var
+  I, FreeSlot: Integer;
+begin
+  Result := -1;
+  if (Prog = 0) or (not Assigned(gGL.glGetUniformLocation)) then Exit;
+  FreeSlot := -1;
+  for I := 0 to gGL.FastFragCacheCount - 1 do
+  begin
+    if gGL.FastFragCacheProg[I] = Prog then
+    begin
+      Result := gGL.FastFragCacheLoc[I];
+      Exit;
+    end;
+    if (gGL.FastFragCacheProg[I] = 0) and (FreeSlot < 0) then
+      FreeSlot := I;
+  end;
+  Result := gGL.glGetUniformLocation(Prog, 'uInstFastFrag');
+  if FreeSlot >= 0 then
+  begin
+    gGL.FastFragCacheProg[FreeSlot] := Prog;
+    gGL.FastFragCacheLoc[FreeSlot] := Result;
+  end
+  else if gGL.FastFragCacheCount < GPU_FAST_FRAG_CACHE_SIZE then
+  begin
+    gGL.FastFragCacheProg[gGL.FastFragCacheCount] := Prog;
+    gGL.FastFragCacheLoc[gGL.FastFragCacheCount] := Result;
+    Inc(gGL.FastFragCacheCount);
+  end;
+end;
+
 procedure DropAllGLHandlesNoGL;
 var
   I: Integer;
@@ -1128,6 +1191,7 @@ begin
   gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
+  ClearFastFragLocCache;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
     gGL.StreamRingVBOs[I] := 0;
   gGL.StreamRingIndex := 0;
@@ -1180,6 +1244,7 @@ begin
   gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
+  ClearFastFragLocCache;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
     gGL.StreamRingVBOs[I] := 0;
   gGL.StreamRingIndex := 0;
@@ -2703,7 +2768,7 @@ begin
 
   SrcTriCount := SrcIdxCount div 3;
   OutTriCount := OutCount div 3;
-  if (OutTriCount < 24) or (OutTriCount * 10 >= SrcTriCount * 9) then
+  if (OutTriCount < 12) or (OutTriCount * 10 >= SrcTriCount * 9) then
   begin
     OutIndices := nil;
     Exit;
@@ -2830,7 +2895,7 @@ function TGpuSkinnedMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
   Lod0Indices: PCardinal; Lod0IdxCount: Integer;
   UploadToGL: Boolean): PGpuSkinnedMeshEntry;
 const
-  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.040, 0.070, 0.115);
+  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.045, 0.088, 0.155);
   cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, False);
 var
   Slot, L: Integer;
@@ -2870,7 +2935,7 @@ begin
   begin
     LodBuilt[L] := False;
     LodIndices[L] := nil;
-    if (PrevTriCount >= 180) or ((L >= 2) and (PrevTriCount >= 90)) then
+    if (PrevTriCount >= 180) or ((L >= 2) and (PrevTriCount >= 60)) then
     begin
       if not GpuInstancerBuildSkinnedLodIndices(
            Vertices, VertCount, Lod0Indices, Lod0IdxCount,
@@ -2878,7 +2943,7 @@ begin
         GpuInstancerBuildSkinnedLodIndices(
           Vertices, VertCount, Lod0Indices, Lod0IdxCount,
           BoundsDiag, cLodCellFactors[L] * 0.78, cLodSameBone[L], LodIndices[L]);
-      if (Length(LodIndices[L]) >= 72) and ((Length(LodIndices[L]) div 3) < PrevTriCount) then
+      if (Length(LodIndices[L]) >= 36) and ((Length(LodIndices[L]) div 3) < PrevTriCount) then
       begin
         LodBuilt[L] := True;
         PrevTriCount := Length(LodIndices[L]) div 3;
@@ -2955,7 +3020,7 @@ begin
 
       for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
       begin
-        if LodBuilt[L] and (Length(LodIndices[L]) >= 72) then
+        if LodBuilt[L] and (Length(LodIndices[L]) >= 36) then
         begin
           Ibo := 0;
           gGL.glGenBuffers(1, @Ibo);
@@ -2988,7 +3053,7 @@ begin
   begin
     for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
     begin
-      if LodBuilt[L] and (Length(LodIndices[L]) >= 72) then
+      if LodBuilt[L] and (Length(LodIndices[L]) >= 36) then
       begin
         Entry^.LodIndexCounts[L] := Length(LodIndices[L]);
         Entry^.LodTriCounts[L] := Length(LodIndices[L]) div 3;
@@ -3192,7 +3257,10 @@ end;
 function TGpuBonePoseAtlas.AddPose(MeshPtr: Pointer;
   Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
 var
-  Slot, Idx, NewCap, RowOff: Integer;
+  Slot, Idx, NewCap, RowOff, B: Integer;
+  SrcArr: PMatrixArray;
+  M: PMatrix;
+  Dst: PVector;
 begin
   Result := -1;
   if (MeshPtr = nil) or (Matrices = nil) or (BoneCount <= 0) or
@@ -3241,8 +3309,23 @@ begin
   FEntries[Idx].RowIndex := Idx;
   FEntries[Idx].BoneCount := BoneCount;
 
+  { Pack each column-major affine bone matrix as 3 RGBA32F row texels:
+      r0 = (M[0,0], M[1,0], M[2,0], M[3,0])
+      r1 = (M[0,1], M[1,1], M[2,1], M[3,1])
+      r2 = (M[0,2], M[1,2], M[2,2], M[3,2]) }
   RowOff := Idx * GPU_BONE_ATLAS_WIDTH;
-  Move(Matrices^, FStagingData[RowOff], BoneCount * SizeOf(TMatrix));
+  SrcArr := PMatrixArray(Matrices);
+  Dst := @FStagingData[RowOff];
+  for B := 0 to BoneCount - 1 do
+  begin
+    M := @SrcArr^[B];
+    Dst^[0] := M^[0, 0]; Dst^[1] := M^[1, 0]; Dst^[2] := M^[2, 0]; Dst^[3] := M^[3, 0];
+    Inc(Dst);
+    Dst^[0] := M^[0, 1]; Dst^[1] := M^[1, 1]; Dst^[2] := M^[2, 1]; Dst^[3] := M^[3, 1];
+    Inc(Dst);
+    Dst^[0] := M^[0, 2]; Dst^[1] := M^[1, 2]; Dst^[2] := M^[2, 2]; Dst^[3] := M^[3, 2];
+    Inc(Dst);
+  end;
 
   FHashSlots[Slot] := Idx;
   FUsedSlots[FUsedSlotCount] := Slot;
@@ -3571,7 +3654,7 @@ var
   PrevVertArr, PrevNormArr, PrevColArr, PrevTex0Arr: ByteBool;
   ViewMat, ProjMat: TMatrix;
   TotalBytes, AllocBytes: TGLsizeiptr;
-  I, CurWeightsUnit, CurBoneIDsUnit: Integer;
+  I, CurWeightsUnit, CurBoneIDsUnit, FastFragLoc, CurFastFragState, WantFastFrag: Integer;
   Batch: PGpuSkinnedBatchDesc;
   BaseOff: PtrUInt;
   CurCustColorValid: Boolean;
@@ -3685,6 +3768,8 @@ begin
     CurCustColorValid := False;
     CurCustColor[0] := 0.0; CurCustColor[1] := 0.0;
     CurCustColor[2] := 0.0; CurCustColor[3] := 0.0;
+    FastFragLoc := GetCachedFastFragLoc(InstProgram);
+    CurFastFragState := -1;
 
     for I := 0 to FBatchCount - 1 do
     begin
@@ -3695,6 +3780,16 @@ begin
       if (Batch^.Key.WeightsTexUnit = 0) or (Batch^.Key.WeightsTexUnit > 7) or
          (Batch^.Key.BoneIDsTexUnit = 0) or (Batch^.Key.BoneIDsTexUnit > 7) then
         Continue;
+
+      if FastFragLoc >= 0 then
+      begin
+        if Batch^.Key.LodLevel >= 2 then WantFastFrag := 1 else WantFastFrag := 0;
+        if CurFastFragState <> WantFastFrag then
+        begin
+          gGL.glUniform1i(FastFragLoc, WantFastFrag);
+          CurFastFragState := WantFastFrag;
+        end;
+      end;
 
       if (CustColorLoc >= 0) and (Batch^.Key.HasCustColor <> 0) then
       begin
@@ -3869,25 +3964,29 @@ begin
 end;
 
 function GpuInstancerGetCameraProjScale(ViewportHeight: Integer): Single;
+const
+  cRefHeight = 1080.0;
 var
   ProjMat: TMatrix;
   P11: Single;
 begin
+  { Normalize LOD projection scale to a 1080p angular reference so 1440p and 4K
+    select the same geometric LOD tier as 1080p for the same angular screen size. }
+  if ViewportHeight < 0 then ;
   Result := gGL.LastCamProjScale;
-  if ViewportHeight <= 0 then ViewportHeight := 1080;
   if EnsureGLContext and Assigned(gGL.glGetFloatv) then
   begin
     gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
     P11 := Abs(ProjMat[1, 1]);
     if P11 > 0.01 then
     begin
-      Result := 0.5 * P11 * ViewportHeight;
+      Result := 0.5 * P11 * cRefHeight;
       gGL.LastCamProjScale := Result;
       Exit;
     end;
   end;
   if Result <= 1.0 then
-    Result := 2800.0;
+    Result := 1480.0;
 end;
 
 function GpuInstancerGetCachedCameraProjScale: Single;
@@ -3895,7 +3994,7 @@ begin
   if gGL.LastCamProjScale > 1.0 then
     Result := gGL.LastCamProjScale
   else
-    Result := 2800.0;
+    Result := 1480.0;
 end;
 
 function GpuInstancerCurrentContextId: PtrUInt;
@@ -3968,6 +4067,7 @@ end;
 procedure GpuInstancerDeleteProgram(Prog: Cardinal);
 begin
   if Prog = 0 then Exit;
+  InvalidateFastFragLoc(Prog);
   if EnsureGLContext and Assigned(gGL.glDeleteProgram) then
     gGL.glDeleteProgram(Prog);
 end;
@@ -5190,7 +5290,10 @@ var
   SkinKey: TGpuSkinnedBatchKey;
   SkinBatch: PGpuSkinnedBatchDesc;
   DummyBones: array[0..3] of TMatrix;
-  PoseRow, GX, GY, V0, V1, V2, V3, OutK: Integer;
+  PoseRow, GX, GY, V0, V1, V2, V3, OutK, TexOff: Integer;
+  R0, R1, R2: TVector;
+  ReconMat: TMatrix;
+  TestPt, ExpPt, GotPt, TestNorm, ExpNorm, GotNorm: TVector;
 begin
   Result := False;
 
@@ -5423,15 +5526,15 @@ begin
     end;
 
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.040, True, Lod1Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.045, True, Lod1Idxs) then Exit;
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.070, True, Lod2Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.088, True, Lod2Idxs) then Exit;
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.115, False, Lod3Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.155, False, Lod3Idxs) then Exit;
   if (Length(Lod1Idxs) >= Length(SkinIdxs)) or
      (Length(Lod2Idxs) >= Length(Lod1Idxs)) or
      (Length(Lod3Idxs) >= Length(Lod2Idxs)) or
-     (Length(Lod3Idxs) < 72) then
+     (Length(Lod3Idxs) < 36) then
     Exit;
 
   SkinCache := TGpuSkinnedMeshCache.Create(64);
@@ -5440,7 +5543,10 @@ begin
     SkinEntry := SkinCache.GetOrUpload(M1, 0, 1, 2, 2.2,
       @SkinVerts[0], Length(SkinVerts), @SkinIdxs[0], Length(SkinIdxs), False);
     if (SkinEntry = nil) or (SkinEntry^.LodTriCounts[0] <> 1152) or
-       (SkinEntry^.LodTriCounts[3] >= SkinEntry^.LodTriCounts[0]) then
+       (SkinEntry^.LodTriCounts[1] >= SkinEntry^.LodTriCounts[0]) or
+       (SkinEntry^.LodTriCounts[2] >= SkinEntry^.LodTriCounts[1]) or
+       (SkinEntry^.LodTriCounts[3] >= SkinEntry^.LodTriCounts[2]) or
+       (SkinEntry^.LodTriCounts[3] < 12) then
       Exit;
     SkinCache.InvalidateMesh(M1, False);
     if SkinCache.Find(M1, 0) <> nil then Exit;
@@ -5450,11 +5556,18 @@ begin
 
   PoseAtlas := TGpuBonePoseAtlas.Create;
   try
+    if GPU_BONE_ATLAS_WIDTH <> 192 then Exit;
     FillChar(DummyBones, SizeOf(DummyBones), 0);
     for I := 0 to 3 do
     begin
-      DummyBones[I][0, 0] := 1.0; DummyBones[I][1, 1] := 1.0;
-      DummyBones[I][2, 2] := 1.0; DummyBones[I][3, 3] := 1.0;
+      { Non-trivial affine rotation/scale + translation per bone }
+      DummyBones[I][0, 0] := 0.8 + I * 0.05;  DummyBones[I][1, 0] := -0.6; DummyBones[I][2, 0] := 0.1 * I;
+      DummyBones[I][0, 1] := 0.6;             DummyBones[I][1, 1] := 0.8;  DummyBones[I][2, 1] := -0.2;
+      DummyBones[I][0, 2] := -0.1 * I;        DummyBones[I][1, 2] := 0.2;  DummyBones[I][2, 2] := 1.0;
+      DummyBones[I][3, 0] := 1.5 + I * 2.0;
+      DummyBones[I][3, 1] := -3.25 + I;
+      DummyBones[I][3, 2] := 4.75 - I * 0.5;
+      DummyBones[I][3, 3] := 1.0;
     end;
     M1 := Pointer(PtrUInt($C0000));
     for I := 0 to 999 do
@@ -5466,6 +5579,31 @@ begin
       if PoseRow <> J then Exit;
     end;
     if PoseAtlas.RowCount <> 20 then Exit;
+
+    { Verify 3x4 affine texel packing roundtrip matches vertex shader reconstruction }
+    TestPt[0] := 0.7; TestPt[1] := -1.2; TestPt[2] := 2.3; TestPt[3] := 1.0;
+    TestNorm[0] := 0.2; TestNorm[1] := 0.9; TestNorm[2] := -0.35; TestNorm[3] := 0.0;
+    for I := 0 to 3 do
+    begin
+      TexOff := 5 * GPU_BONE_ATLAS_WIDTH + I * GPU_BONE_ATLAS_TEXELS_PER_BONE;
+      R0 := PoseAtlas.FStagingData[TexOff];
+      R1 := PoseAtlas.FStagingData[TexOff + 1];
+      R2 := PoseAtlas.FStagingData[TexOff + 2];
+      ReconMat[0, 0] := R0[0]; ReconMat[0, 1] := R1[0]; ReconMat[0, 2] := R2[0]; ReconMat[0, 3] := 0.0;
+      ReconMat[1, 0] := R0[1]; ReconMat[1, 1] := R1[1]; ReconMat[1, 2] := R2[1]; ReconMat[1, 3] := 0.0;
+      ReconMat[2, 0] := R0[2]; ReconMat[2, 1] := R1[2]; ReconMat[2, 2] := R2[2]; ReconMat[2, 3] := 0.0;
+      ReconMat[3, 0] := R0[3]; ReconMat[3, 1] := R1[3]; ReconMat[3, 2] := R2[3]; ReconMat[3, 3] := 1.0;
+      ExpPt := VectorTransform(TestPt, DummyBones[I]);
+      GotPt := VectorTransform(TestPt, ReconMat);
+      ExpNorm := VectorTransform(TestNorm, DummyBones[I]);
+      GotNorm := VectorTransform(TestNorm, ReconMat);
+      for J := 0 to 3 do
+      begin
+        if Abs(ExpPt[J] - GotPt[J]) > 1e-5 then Exit;
+        if Abs(ExpNorm[J] - GotNorm[J]) > 1e-5 then Exit;
+      end;
+    end;
+
     PoseAtlas.ResetFrame;
     if PoseAtlas.RowCount <> 0 then Exit;
     if PoseAtlas.LookupPose(M1, 0, 1, 8) <> -1 then Exit;

@@ -5170,7 +5170,7 @@ begin
       Exit;
   end;
 
-  { Compute resolution- and FOV-independent projected pixel diagonal (squared, zero Sqrt) }
+  { Compute 1080p-normalized projected pixel diagonal (squared, zero Sqrt) }
   if RCI.DrawState = dsPrinting then
     LodLevel := 0
   else
@@ -5181,13 +5181,13 @@ begin
     if Scale2 < 1e-6 then Scale2 := 1.0;
     if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
     ProjPx2 := (BoundsDiag * BoundsDiag * Scale2 * ProjScale * ProjScale) / SafeDist2;
-    if ProjPx2 >= 2704.0 then      { >= 52 px diagonal: full detail LOD0 }
+    if ProjPx2 >= 7225.0 then      { >= 85 px diagonal: full detail LOD0 }
       LodLevel := 0
-    else if ProjPx2 >= 784.0 then  { 28..52 px: medium-far LOD1 }
+    else if ProjPx2 >= 2500.0 then { 50..85 px: medium-far LOD1 }
       LodLevel := 1
-    else if ProjPx2 >= 256.0 then  { 16..28 px: far LOD2 }
+    else if ProjPx2 >= 900.0 then  { 30..50 px: far LOD2 }
       LodLevel := 2
-    else                           { < 16 px: ultra-far LOD3 }
+    else                           { < 30 px: strategic army zoom LOD3 }
       LodLevel := 3;
     if RCI.IgnoreMaterials and (LodLevel < 3) then
       Inc(LodLevel);
@@ -5197,6 +5197,8 @@ begin
   ScaleF := CurItem.FScaleFrames;
   if ScaleF <= 1 then
   begin
+    First := AnimStart;
+    Last := AnimEnd;
     Frame := RawFrame;
     if CurItem.FrameInterpolation = afpLSkin then
       Following := RawNextFrame
@@ -5227,9 +5229,9 @@ begin
 
   if (CurItem.FrameInterpolation = afpLSkin) and (Frame <> Following) then
   begin
-    if RCI.IgnoreMaterials or (LodLevel >= 3) then
+    if RCI.IgnoreMaterials or (LodLevel >= 2) then
     begin
-      { At ultra-far zoom or shadow pass, snap to nearest integer frame to maximize pose sharing }
+      { At far zoom (LOD2/LOD3) or shadow pass, snap to nearest integer frame (zero MatrixLerp) }
       if FrameDelta >= 0.5 then Frame := Following;
       Following := Frame;
       QuantStep := 0;
@@ -5240,8 +5242,6 @@ begin
         QuantStep := 0
       else if FrameDelta >= 1.0 then
         QuantStep := 32
-      else if LodLevel = 2 then
-        QuantStep := Trunc(FrameDelta * 8.0 + 0.5) * 4
       else
         QuantStep := Trunc(FrameDelta * 32.0 + 0.5);
 
@@ -5261,6 +5261,20 @@ begin
   begin
     Following := Frame;
     QuantStep := 0;
+  end;
+
+  if (LodLevel >= 3) and (Frame > First) then
+  begin
+    { At strategic army zoom (LOD3), also snap frame to stride-2 to maximize bone atlas L1/L2 reuse }
+    Frame := First + ((Frame - First) and (not 1));
+    if Frame < First then Frame := First
+    else if (Last >= First) and (Frame > Last) then Frame := Last;
+    if Skinned.FrameCount > 0 then
+    begin
+      if Frame < 0 then Frame := 0
+      else if Frame >= Skinned.FrameCount then Frame := Skinned.FrameCount - 1;
+    end;
+    Following := Frame;
   end;
 
   { Fast-path pose atlas lookup: 99% of soldiers hit an existing row with zero bone math }

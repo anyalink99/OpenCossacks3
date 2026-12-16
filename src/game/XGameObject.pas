@@ -387,7 +387,7 @@ type
 
 implementation
 
-uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XRecordManager, XPortSettings{$ENDIF};
+uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF FPC}, XObjectEffect{$ENDIF}{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XRecordManager, XPortSettings{$ENDIF};
 
 function GameObjectToScriptReg(Obj: TObject): PtrInt; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -416,6 +416,62 @@ begin
   begin
     if Obj.FStateInterval < 1.0 then
       Obj.FStateInterval := 1.0;
+  end;
+end;
+{$ENDIF}
+
+{$IFDEF FPC}
+function FastCurrentIntervalFactor: Single; inline;
+var
+  Mgr: TXDateTimeManager;
+  Spd, Norm: Single;
+begin
+  Mgr := ActiveManager;
+  Spd := Mgr.FSpeedFactor;
+  Norm := Mgr.FNormalSpeedFactor;
+  if Spd = Norm then
+    Result := 1.0
+  else
+  begin
+    if Spd = 0 then Spd := 200.0;
+    if Norm = 0 then Norm := 200.0;
+    Result := Spd / Norm;
+  end;
+end;
+
+{ Fast inline behaviours/effects progress: avoids virtual calls when empty and skips
+  TXHighlightEffect which has an empty DoProgress body. }
+procedure DoFastProgressBehavioursEffects(Obj: TXGameObject; const Times: TProgressTimes); inline;
+var
+  I, Cnt: Integer;
+  Eff: TOSWObjectEffect;
+begin
+  if Obj.FBehaviours <> nil then
+  begin
+    Cnt := Obj.FBehaviours.FCount;
+    if Cnt = 1 then
+      TOSWBehaviour(Obj.FBehaviours.Items.List^[0]).DoProgress(Times)
+    else if Cnt > 1 then
+      Obj.FBehaviours.DoProgress(Times);
+  end;
+  if Obj.FEffects <> nil then
+  begin
+    Cnt := Obj.FEffects.FCount;
+    if Cnt = 1 then
+    begin
+      Eff := TOSWObjectEffect(Obj.FEffects.Items.List^[0]);
+      if Eff.ClassType <> TXHighlightEffect then
+        Eff.DoProgress(Times);
+    end
+    else if Cnt > 1 then
+    begin
+      for I := Cnt - 1 downto 0 do
+      begin
+        Eff := TOSWObjectEffect(Obj.FEffects.Items.List^[I]);
+        if Eff.ClassType <> TXHighlightEffect then
+          Eff.DoProgress(Times);
+      end;
+    end;
   end;
 end;
 {$ENDIF}
@@ -913,7 +969,11 @@ begin
         Times := TOSWCadencer(Scene.Cadencer).GetProgressTimes;
         if Times.NewTime > FLastStateTime then
         begin
+          {$IFDEF FPC}
+          DoFastProgressBehavioursEffects(Self, Times);
+          {$ELSE}
           DoProgressBehavioursEffects(Times);
+          {$ENDIF}
           FLastStateTime := Times.NewTime;
         end;
         DoSyncAnimation;
@@ -1081,7 +1141,11 @@ begin
     Times := TOSWCadencer(Scene.Cadencer).GetProgressTimes;
     if Times.NewTime > FLastStateTime then
     begin
+      {$IFDEF FPC}
+      DoFastProgressBehavioursEffects(Self, Times);
+      {$ELSE}
       DoProgressBehavioursEffects(Times);
+      {$ENDIF}
       FLastStateTime := Times.NewTime;
     end;
     DoSyncAnimation;
@@ -1197,9 +1261,39 @@ end;
 procedure TXGameObject.DoProgress(const Times: TProgressTimes);
 var
   Fraction: Single;
+  {$IFDEF FPC}
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+  {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
   begin
+    {$IFDEF FPC}
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        Machine.FTagObjectByStateMachine := PtrInt(Self);
+        if Machine.FCurrentState <> nil then
+          Machine.Evaluate;
+        FStateInterval := Fraction;
+      end;
+    end;
+    FHeightUpdated := False;
+    DoMovementProgress(Times, False);
+    DoFastProgressBehavioursEffects(Self, Times);
+    FLastStateTime := Times.NewTime;
+    {$ELSE}
     with FObjectData.FStateMachine do
       if FActive and (FProgressOption <> smpoNever) then
       begin
@@ -1216,6 +1310,7 @@ begin
     DoMovementProgress(Times, False);
     DoProgressBehavioursEffects(Times);
     FLastStateTime := Times.NewTime;
+    {$ENDIF}
   end;
   FActor.DoProgress(Times);
 end;
@@ -1225,9 +1320,40 @@ end;
 procedure TXGameObject.DoPlayerProgress(const Times: TProgressTimes);
 var
   Fraction: Single;
+  {$IFDEF FPC}
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+  {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
   begin
+    {$IFDEF FPC}
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        Machine.FTagObjectByStateMachine := PtrInt(Self);
+        if Machine.FCurrentState <> nil then
+          Machine.Evaluate;
+        FStateInterval := Fraction;
+      end;
+    end;
+    FHeightUpdated := False;
+    DoMovementProgress(Times, True);
+    FActor.DoProgressFrameAnimation(Times);
+    DoFastProgressBehavioursEffects(Self, Times);
+    FLastStateTime := Times.NewTime;
+    {$ELSE}
     if FObjectData.FStateMachine.FActive then
     begin
       FStateInterval := ActiveManager.GetCurrentIntervalFactor * (Times.DeltaTime * 1000) / GetStateMachineInterval + FStateInterval;
@@ -1243,6 +1369,7 @@ begin
     DoFastFrameAnimationProgress(Times);
     DoProgressBehavioursEffects(Times);
     FLastStateTime := Times.NewTime;
+    {$ENDIF}
   end;
 end;
 { @end $7C4CC8 }
@@ -1251,9 +1378,39 @@ end;
 procedure TXGameObject.DoChildProgress(const Times: TProgressTimes);
 var
   Fraction: Single;
+  {$IFDEF FPC}
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+  {$ENDIF}
 begin
   if Times.NewTime > FLastStateTime then
   begin
+    {$IFDEF FPC}
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        Machine.FTagObjectByStateMachine := PtrInt(Self);
+        if Machine.FCurrentState <> nil then
+          Machine.Evaluate;
+        FStateInterval := Fraction;
+      end;
+    end;
+    FHeightUpdated := False;
+    DoMovementProgress(Times, True);
+    DoFastProgressBehavioursEffects(Self, Times);
+    FLastStateTime := Times.NewTime;
+    {$ELSE}
     if FObjectData.FStateMachine.FActive and (FObjectData.FStateMachine.FProgressOption <> smpoNever) then
     begin
       FStateInterval := ActiveManager.GetCurrentIntervalFactor * (Times.DeltaTime * 1000) / GetStateMachineInterval + FStateInterval;
@@ -1268,6 +1425,7 @@ begin
     DoMovementProgress(Times, True);
     DoProgressBehavioursEffects(Times);
     FLastStateTime := Times.NewTime;
+    {$ENDIF}
   end;
   FActor.DoProgress(Times);
 end;
@@ -1300,7 +1458,54 @@ end;
 procedure TXGameObject.DoMovementProgress(const Times: TProgressTimes; AnimationMode: Boolean);
 var
   Delta: Double;
+  {$IFDEF FPC}
+  MoveData: TXTrackPoint;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  MoveData := FMoveData;
+  if MoveData <> DefaultTrackPoint then
+  begin
+    MoveData.FAnimationMode := AnimationMode;
+    { Idle fast-path: skip Move/Observation/Arrow when stationary with no collision,
+      flagman follow, facing rotation, or arrow flight active. }
+    if (MoveData.FMode = mmNone) and (not (ocCollision in FChanges)) and
+       ((FGroup = nil) or (MoveData.FFormationIndex < 0)) then
+    begin
+      if MoveData.FPreset <> nil then
+      begin
+        if MoveData.FSelectBySpeed then
+          FActor.FIntervalFactor := 1;
+        MoveData.FMovementTimeLeft := 0;
+        if (FGroup <> nil) and MoveData.FPreset.GetIsValid then
+        begin
+          if (TXGroup(FGroup).FUnitMinAlign = nil) or
+             (TXGroup(FGroup).FUnitMinAlign.FMoveData.FGroupDistance > MoveData.FGroupDistance) then
+            TXGroup(FGroup).FUnitMinAlign := Self;
+          if (TXGroup(FGroup).FUnitMaxAlign = nil) or
+             (TXGroup(FGroup).FUnitMaxAlign.FMoveData.FGroupDistance < MoveData.FGroupDistance) then
+            TXGroup(FGroup).FUnitMaxAlign := Self;
+        end;
+      end
+      else
+        MoveData.FMovementTimeLeft := 0;
+      if (MoveData.FFacingMode = trmNone) and (not MoveData.FUseTurnPosition) then
+        Exit;
+      Delta := Times.NewTime - FLastStateTime;
+      if MoveData.FFacingMode <> trmNone then
+        MoveData.Observation(Delta);
+      if MoveData.FUseTurnPosition then
+        MoveData.Arrow(Delta);
+      Exit;
+    end;
+    Delta := Times.NewTime - FLastStateTime;
+    MoveData.Move(Delta);
+    if MoveData.FFacingMode <> trmNone then
+      MoveData.Observation(Delta);
+    if MoveData.FUseTurnPosition then
+      MoveData.Arrow(Delta);
+  end;
+  {$ELSE}
   if FMoveData <> DefaultTrackPoint then
   begin
     FMoveData.FAnimationMode := AnimationMode;
@@ -1309,14 +1514,31 @@ begin
     FMoveData.Observation(Delta);
     FMoveData.Arrow(Delta);
   end;
+  {$ENDIF}
 end;
 { @end $7C4EEC }
 
 { @routine $7C4F50 TXGameObject_DoStateMachineProgress }
 procedure TXGameObject.DoStateMachineProgress(const Times: TProgressTimes);
+{$IFDEF FPC}
+var
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  SMProp := FObjectData.FStateMachine;
+  if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+  begin
+    Machine := SMProp.FStateMachine;
+    Machine.FTagObjectByStateMachine := PtrInt(Self);
+    if Machine.FCurrentState <> nil then
+      Machine.Evaluate;
+  end;
+  {$ELSE}
   if FObjectData.FStateMachine.FActive and (FObjectData.FStateMachine.FProgressOption <> smpoNever) then
     StateMachineEvaluate;
+  {$ENDIF}
 end;
 { @end $7C4F50 }
 

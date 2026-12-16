@@ -3425,7 +3425,10 @@ begin
   FDisplayFowMs     := gFrameStageTimings.FowMs;
   FDisplayUiMs      := gFrameStageTimings.UiMs;
   FDisplayHudMs     := gFrameStageTimings.HudMs;
-  FDisplaySimMs     := gFrameStageTimings.SimMs;
+  if gFrameStageTimings.SceneSimMs > gFrameStageTimings.SimMs then
+    FDisplaySimMs   := gFrameStageTimings.SceneSimMs
+  else
+    FDisplaySimMs   := gFrameStageTimings.SimMs;
   FDisplayGuiMs     := gFrameStageTimings.GuiMs;
   FDisplayDrawCalls := gFrameStageTimings.DrawCalls;
   FDisplayTriangles := gFrameStageTimings.Triangles;
@@ -3440,7 +3443,10 @@ begin
   if FDisplayHudMs < 0.0 then FDisplayHudMs := 0.0;
   if FDisplaySimMs < 0.0 then FDisplaySimMs := 0.0;
   if FDisplayGuiMs < 0.0 then FDisplayGuiMs := 0.0;
-  FDisplayPresMs := FDisplayFrameMs - gFrameStageTimings.TotalMs - FDisplaySimMs;
+  if gFrameStageTimings.SwapMs > 0.0 then
+    FDisplayPresMs := gFrameStageTimings.SwapMs
+  else
+    FDisplayPresMs := FDisplayFrameMs - gFrameStageTimings.TotalMs - FDisplaySimMs;
   if FDisplayPresMs < 0.0 then FDisplayPresMs := 0.0;
 end;
 

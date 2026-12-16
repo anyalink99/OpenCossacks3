@@ -385,7 +385,7 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer{$ENDIF}{$ENDIF};
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer, XDateTimeManager{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 type
@@ -5206,12 +5206,16 @@ function TrySubmitSkinnedProxyForInstancing(
   Dist2: Single;
   HasCustColor: Boolean;
   const CustColor: TVector;
-  ProjScale: Single): TInstSubmitResult;
+  ProjScale: Single;
+  TimeFactor: Single): TInstSubmitResult;
 var
   Master: TXLODActor;
   Col: TXLODActorCollection;
   LODList: PPointerObjectList;
   LODIdx, K, IntervalVal, RawNextFrame: Integer;
+  FrameCnt, Steps, Span: Integer;
+  NewDelta, Remainder: Single;
+  UseFastAnim: Boolean;
   CurItem: TXLODActorItem;
   Meshes: TMeshObjectList;
 begin
@@ -5292,43 +5296,88 @@ begin
         IntervalVal := 0;
       if IntervalVal > 0 then
       begin
-        Master.FSpatialData := Proxy;
-        Master.FActorIndex := Proxy.FLOD;
-        Master.FLODIndex := LODIdx;
-        Master.FCurrentItem := CurItem;
-        Master.FScaleFrames := CurItem.FScaleFrames;
-        Master.FStartFrame := Proxy.AnimationStartFrame;
-        Master.FEndFrame := Proxy.AnimationEndFrame;
-        Master.FCurrentFrame := Proxy.FCurrentFrame;
-        Master.FCurrentFrameDelta := Proxy.FFrameDelta;
-        Master.FAnimationMode := Proxy.FAnimationMode;
-        Master.FCurrentFrameBlend := Proxy.FTransitionFrame;
-        Master.FStartFrameBlend := Proxy.FStartFrame;
-        Master.FEndFrameBlend := Proxy.FEndFrame;
-        Master.FInterval := IntervalVal;
-        Master.FOnFrameChanged := Proxy.FOnFrameChanged;
-        Master.FOnEndFrameReached := Proxy.FOnEndFrameReached;
-        Master.FOnStartFrameReached := Proxy.FOnStartFrameReached;
-        Master.DoProgressFrameAnimation(Proxy.FProgressTimes);
-        Master.FSpatialData := nil;
-        Master.FOnFrameChanged := nil;
-        Master.FOnEndFrameReached := nil;
-        Master.FOnStartFrameReached := nil;
-        Master.FInterval := Master.FOrignInterval;
-        if Proxy.FMasterObject <> Master then
-          Exit;
-        Proxy.FLOD := Master.FActorIndex;
-        Proxy.FPreviousLOD := Master.FLODIndex;
-        Proxy.FCurrentFrame := Master.FCurrentFrame;
-        Proxy.FFrameDelta := Master.FCurrentFrameDelta;
-        Proxy.FTransitionFrame := Master.FCurrentFrameBlend;
-        if Master.FAnimationMode = aamNone then
+        UseFastAnim := False;
+        if (Proxy.FAnimationMode = aamLoop) and
+           (Proxy.FTransitionFrame = -1) and (Proxy.FLastFrame = -1) and
+           (not Assigned(Proxy.FOnFrameChanged)) and
+           (not Assigned(Proxy.FOnEndFrameReached)) and
+           (not Assigned(Proxy.FOnStartFrameReached)) and
+           (Proxy.AnimationStartFrame >= 0) and
+           (Proxy.AnimationStartFrame < Proxy.AnimationEndFrame) then
         begin
-          Proxy.FTransitionFrame := -1;
-          Proxy.FAnimationMode := aamNone;
+          { Fast inline animation step matching TXBaseActor.DoProgressFrameAnimation }
+          case Master.FActorType of
+            aarMorph:
+              begin
+                if Meshes.FCachedMorphTargetCount >= 0 then
+                  FrameCnt := Meshes.FCachedMorphTargetCount * CurItem.FScaleFrames
+                else
+                  FrameCnt := Meshes.MorphTargetCount * CurItem.FScaleFrames;
+              end;
+            aarTransform:
+              FrameCnt := Master.FRootFrame.SkeletonCount;
+          else
+            FrameCnt := 0;
+          end;
+          if FrameCnt <= 1 then
+            UseFastAnim := True
+          else if Proxy.AnimationEndFrame < FrameCnt then
+          begin
+            UseFastAnim := True;
+            NewDelta := Proxy.FFrameDelta + Proxy.FProgressTimes.DeltaTime * TimeFactor * 1000 / IntervalVal;
+            if NewDelta > 1 then
+            begin
+              Remainder := OSWGeometry.Frac(NewDelta);
+              Steps := OSWGeometry.Trunc(NewDelta);
+              Span := Proxy.AnimationEndFrame - Proxy.AnimationStartFrame + 1;
+              Proxy.FCurrentFrame := Proxy.AnimationStartFrame +
+                ((Proxy.FCurrentFrame - Proxy.AnimationStartFrame + Steps) mod Span);
+              Proxy.FFrameDelta := Remainder;
+            end
+            else
+              Proxy.FFrameDelta := NewDelta;
+          end;
         end;
-        if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
-          Exit;
+        if not UseFastAnim then
+        begin
+          Master.FSpatialData := Proxy;
+          Master.FActorIndex := Proxy.FLOD;
+          Master.FLODIndex := LODIdx;
+          Master.FCurrentItem := CurItem;
+          Master.FScaleFrames := CurItem.FScaleFrames;
+          Master.FStartFrame := Proxy.AnimationStartFrame;
+          Master.FEndFrame := Proxy.AnimationEndFrame;
+          Master.FCurrentFrame := Proxy.FCurrentFrame;
+          Master.FCurrentFrameDelta := Proxy.FFrameDelta;
+          Master.FAnimationMode := Proxy.FAnimationMode;
+          Master.FCurrentFrameBlend := Proxy.FTransitionFrame;
+          Master.FStartFrameBlend := Proxy.FStartFrame;
+          Master.FEndFrameBlend := Proxy.FEndFrame;
+          Master.FInterval := IntervalVal;
+          Master.FOnFrameChanged := Proxy.FOnFrameChanged;
+          Master.FOnEndFrameReached := Proxy.FOnEndFrameReached;
+          Master.FOnStartFrameReached := Proxy.FOnStartFrameReached;
+          Master.DoProgressFrameAnimation(Proxy.FProgressTimes);
+          Master.FSpatialData := nil;
+          Master.FOnFrameChanged := nil;
+          Master.FOnEndFrameReached := nil;
+          Master.FOnStartFrameReached := nil;
+          Master.FInterval := Master.FOrignInterval;
+          if Proxy.FMasterObject <> Master then
+            Exit;
+          Proxy.FLOD := Master.FActorIndex;
+          Proxy.FPreviousLOD := Master.FLODIndex;
+          Proxy.FCurrentFrame := Master.FCurrentFrame;
+          Proxy.FFrameDelta := Master.FCurrentFrameDelta;
+          Proxy.FTransitionFrame := Master.FCurrentFrameBlend;
+          if Master.FAnimationMode = aamNone then
+          begin
+            Proxy.FTransitionFrame := -1;
+            Proxy.FAnimationMode := aamNone;
+          end;
+          if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
+            Exit;
+        end;
       end;
     end;
   end;
@@ -5347,12 +5396,12 @@ var
   Effs: TOSWObjectEffects;
   I: Integer;
 begin
-  if not Obj.GetEffectsStored then
+  Effs := Obj.FEffects;
+  if (Effs = nil) or (Effs.FCount = 0) then
   begin
     Result := True;
     Exit;
   end;
-  Effs := Obj.FEffects;
   if Effs.FDeferredCount > 0 then
   begin
     Result := False;
@@ -5367,15 +5416,15 @@ begin
   Result := True;
 end;
 
-procedure DispatchInstancedHighlightEffects(Obj: TXGameObject; var RCI: TRenderContextInfo); inline;
+procedure DispatchInstancedHighlightEffects(Obj: TXGameObject); inline;
 var
   Effs: TOSWObjectEffects;
   I: Integer;
   HE: TXHighlightEffect;
 begin
-  if (not Obj.GetEffectsStored) or RCI.IgnoreMaterials or (RCI.DrawState = dsPrinting) then
-    Exit;
   Effs := Obj.FEffects;
+  if (Effs = nil) or (Effs.FCount = 0) then
+    Exit;
   for I := Effs.FCount - 1 downto 0 do
   begin
     HE := TXHighlightEffect(Effs.GetEffect(I));
@@ -5388,14 +5437,18 @@ function TrySubmitSpaceChildSkinnedInstanced(
   var RCI: TRenderContextInfo;
   Child: TXSpaceChild;
   SavedCulling: TOSWVisibilityCulling;
-  ActiveCustomShader: TXCustomShader;
+  HasDynUniforms: Boolean;
   InstCustColIdx: Integer;
-  ProjScale: Single): TInstSubmitResult;
+  HasDefaultCustColor: Boolean;
+  const DefaultCustColor: TVector;
+  ProjScale: Single;
+  TimeFactor: Single;
+  DispatchHighlights: Boolean): TInstSubmitResult;
 var
   Obj: TXGameObject;
   Proxy: TXLODProxyActor;
+  DynItems: TPersistentObjectListAccess;
   DynU: TXDynamicUniform;
-  ShaderU: TXShaderUniform;
   HasCustColor, RenderSelf: Boolean;
   CustColor: TVector;
 begin
@@ -5418,7 +5471,7 @@ begin
 
     if not RenderSelf then
     begin
-      if Obj.GetCount <= 1 then
+      if (Obj.FChildren = nil) or (Obj.FChildren.Count <= 1) then
       begin
         Result := isrSkipped;
         Exit;
@@ -5426,52 +5479,70 @@ begin
       Exit;
     end;
 
-    HasCustColor := False;
-    CustColor := XYZWHmgVector;
-    if stagDynamicUniforms in RCI.States.ShaderOptions then
+    if HasDynUniforms then
     begin
-      if ActiveCustomShader = nil then Exit;
-      if (Obj.DynamicUniforms <> nil) and (Obj.DynamicUniforms.Count > 0) then
+      if Obj.DynamicUniforms <> nil then
       begin
-        if (Obj.DynamicUniforms.Count <> 1) or (InstCustColIdx < 0) then Exit;
-        DynU := Obj.DynamicUniforms.Get(0);
-        if DynU.UniformIndex <> InstCustColIdx then Exit;
-        HasCustColor := True;
-        CustColor := DynU.Components[0];
-      end
-      else if InstCustColIdx >= 0 then
-      begin
-        ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
-        if ShaderU <> nil then
+        DynItems := TPersistentObjectListAccess(Obj.DynamicUniforms.FItems);
+        if DynItems.FCount > 0 then
         begin
+          if (DynItems.FCount <> 1) or (InstCustColIdx < 0) then Exit;
+          DynU := TXDynamicUniform(DynItems.FList^[0]);
+          if DynU.UniformIndex <> InstCustColIdx then Exit;
           HasCustColor := True;
-          CustColor := ShaderU.Value[0];
+          CustColor := DynU.Components[0];
+        end
+        else
+        begin
+          HasCustColor := HasDefaultCustColor;
+          CustColor := DefaultCustColor;
         end;
+      end
+      else
+      begin
+        HasCustColor := HasDefaultCustColor;
+        CustColor := DefaultCustColor;
       end;
+    end
+    else
+    begin
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
     end;
 
+    if ocTransformation in Obj.FChanges then
+      Obj.RebuildMatrix;
     Result := TrySubmitSkinnedProxyForInstancing(
-      RCI, Obj.FActor, Obj.MatrixAsAddress^, Child.FViewDistance,
-      HasCustColor, CustColor, ProjScale);
+      RCI, Obj.FActor, Obj.FMatrix^, Child.FViewDistance,
+      HasCustColor, CustColor, ProjScale, TimeFactor);
 
-    if Result = isrSubmitted then
-      DispatchInstancedHighlightEffects(Obj, RCI);
+    if (Result = isrSubmitted) and DispatchHighlights then
+      DispatchInstancedHighlightEffects(Obj);
 
-    if (Result <> isrFallback) and (Obj.GetCount > 1) and
+    if (Result <> isrFallback) and (Obj.FChildren <> nil) and (Obj.FChildren.Count > 1) and
        not ((Child.FRenderCallbacks <> nil) and
             ((Child.FViewDistance >= Child.FRenderCallbacks.ShaderLODs.ChildPoolMax2) or
              (Child.FRenderCallbacks.ShaderLODs.ChildPooled = poNone))) then
+    begin
+      if SavedCulling <> vcNone then
+      begin
+        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+        else RCI.VisibilityCulling := SavedCulling;
+      end;
       Obj.RequestRenderChildren(RCI);
+    end;
   end
   else if Child.FSceneObject.ClassType = TXLODProxyActor then
   begin
-    if stagDynamicUniforms in RCI.States.ShaderOptions then Exit;
+    if HasDynUniforms then Exit;
     Proxy := TXLODProxyActor(Child.FSceneObject);
     if (Proxy.FChildren <> nil) and (Proxy.FChildren.Count > 0) then Exit;
     if (SavedCulling <> vcNone) and (not Child.FCachedInsideFrustum) then Exit;
+    if ocTransformation in Proxy.FChanges then
+      Proxy.RebuildMatrix;
     Result := TrySubmitSkinnedProxyForInstancing(
-      RCI, Proxy, Proxy.MatrixAsAddress^, Child.FViewDistance,
-      False, XYZWHmgVector, ProjScale);
+      RCI, Proxy, Proxy.FMatrix^, Child.FViewDistance,
+      False, XYZWHmgVector, ProjScale, TimeFactor);
   end;
 end;
 
@@ -5480,16 +5551,20 @@ function TrySubmitSpaceChildInstanced(
   Child: TXSpaceChild;
   SavedCulling: TOSWVisibilityCulling;
   UseCustomShader: Boolean;
+  HasDynUniforms: Boolean;
   ActiveCustomShader: TXCustomShader;
   InstCustColIdx: Integer;
+  HasDefaultCustColor: Boolean;
+  const DefaultCustColor: TVector;
   TexId: Cardinal;
   AlphaTest: Single;
-  TwoSided: Boolean): TInstSubmitResult;
+  TwoSided: Boolean;
+  DispatchHighlights: Boolean): TInstSubmitResult;
 var
   Obj: TXGameObject;
   Proxy: TXLODProxyActor;
+  DynItems: TPersistentObjectListAccess;
   DynU: TXDynamicUniform;
-  ShaderU: TXShaderUniform;
   HasCustColor, RenderSelf: Boolean;
   CustColor: TVector;
 begin
@@ -5513,7 +5588,7 @@ begin
 
     if not RenderSelf then
     begin
-      if Obj.GetCount <= 1 then
+      if (Obj.FChildren = nil) or (Obj.FChildren.Count <= 1) then
       begin
         Result := isrSkipped;
         Exit;
@@ -5522,52 +5597,71 @@ begin
     end;
 
     { Handle dynamic uniforms (e.g. nation team color custColor on buildings) }
-    HasCustColor := False;
-    CustColor := XYZWHmgVector;
-    if stagDynamicUniforms in RCI.States.ShaderOptions then
+    if HasDynUniforms then
     begin
       if (not UseCustomShader) or (ActiveCustomShader = nil) then Exit;
-      if (Obj.DynamicUniforms <> nil) and (Obj.DynamicUniforms.Count > 0) then
+      if Obj.DynamicUniforms <> nil then
       begin
-        if (Obj.DynamicUniforms.Count <> 1) or (InstCustColIdx < 0) then Exit;
-        DynU := Obj.DynamicUniforms.Get(0);
-        if DynU.UniformIndex <> InstCustColIdx then Exit;
-        HasCustColor := True;
-        CustColor := DynU.Components[0];
-      end
-      else if InstCustColIdx >= 0 then
-      begin
-        ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
-        if ShaderU <> nil then
+        DynItems := TPersistentObjectListAccess(Obj.DynamicUniforms.FItems);
+        if DynItems.FCount > 0 then
         begin
+          if (DynItems.FCount <> 1) or (InstCustColIdx < 0) then Exit;
+          DynU := TXDynamicUniform(DynItems.FList^[0]);
+          if DynU.UniformIndex <> InstCustColIdx then Exit;
           HasCustColor := True;
-          CustColor := ShaderU.Value[0];
+          CustColor := DynU.Components[0];
+        end
+        else
+        begin
+          HasCustColor := HasDefaultCustColor;
+          CustColor := DefaultCustColor;
         end;
+      end
+      else
+      begin
+        HasCustColor := HasDefaultCustColor;
+        CustColor := DefaultCustColor;
       end;
+    end
+    else
+    begin
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
     end;
 
+    if ocTransformation in Obj.FChanges then
+      Obj.RebuildMatrix;
     Result := TrySubmitProxyForInstancing(
-      RCI, Obj.FActor, Obj.MatrixAsAddress^, Child.FViewDistance,
+      RCI, Obj.FActor, Obj.FMatrix^, Child.FViewDistance,
       UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
 
-    if Result = isrSubmitted then
-      DispatchInstancedHighlightEffects(Obj, RCI);
+    if (Result = isrSubmitted) and DispatchHighlights then
+      DispatchInstancedHighlightEffects(Obj);
 
     { Queue child sub-objects (flags, smoke, turrets) identically to TXGameObject.DoRender }
-    if (Result <> isrFallback) and (Obj.GetCount > 1) and
+    if (Result <> isrFallback) and (Obj.FChildren <> nil) and (Obj.FChildren.Count > 1) and
        not ((Child.FRenderCallbacks <> nil) and
             ((Child.FViewDistance >= Child.FRenderCallbacks.ShaderLODs.ChildPoolMax2) or
              (Child.FRenderCallbacks.ShaderLODs.ChildPooled = poNone))) then
+    begin
+      if SavedCulling <> vcNone then
+      begin
+        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+        else RCI.VisibilityCulling := SavedCulling;
+      end;
       Obj.RequestRenderChildren(RCI);
+    end;
   end
   else if Child.FSceneObject.ClassType = TXLODProxyActor then
   begin
-    if stagDynamicUniforms in RCI.States.ShaderOptions then Exit;
+    if HasDynUniforms then Exit;
     Proxy := TXLODProxyActor(Child.FSceneObject);
     if (Proxy.FChildren <> nil) and (Proxy.FChildren.Count > 0) then Exit;
     if (SavedCulling <> vcNone) and (not Child.FCachedInsideFrustum) then Exit;
+    if ocTransformation in Proxy.FChanges then
+      Proxy.RebuildMatrix;
     Result := TrySubmitProxyForInstancing(
-      RCI, Proxy, Proxy.MatrixAsAddress^, Child.FViewDistance,
+      RCI, Proxy, Proxy.FMatrix^, Child.FViewDistance,
       UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector);
   end;
 end;
@@ -5587,12 +5681,15 @@ var
   ObjCount: Integer;
   {$IFNDEF LINUX}
   CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, BindUV: Boolean;
+  HasDynUniforms, HasDefaultCustColor, DispatchHighlights: Boolean;
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
-  AlphaTest, CamProjScale: Single;
+  AlphaTest, CamProjScale, TimeFactor: Single;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
   InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches: Integer;
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
+  DefaultShaderU: TXShaderUniform;
+  DefaultCustColor: TVector;
   SubmitRes: TInstSubmitResult;
   {$ENDIF}
   {$ENDIF}
@@ -5700,45 +5797,81 @@ begin
       AlphaTest := 0.995;
     TwoSided := (Mat.Material.FaceCulling = fcNoCull);
   end;
-  {$ENDIF}
-  if SavedCulling = vcNone then
+  { Hoist per-pool shader flags, default custom color, and animation time factor }
+  HasDynUniforms := stagDynamicUniforms in RCI.States.ShaderOptions;
+  HasDefaultCustColor := False;
+  DefaultCustColor := XYZWHmgVector;
+  if HasDynUniforms and (ActiveCustomShader <> nil) and (InstCustColIdx >= 0) then
+  begin
+    DefaultShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
+    if DefaultShaderU <> nil then
+    begin
+      HasDefaultCustColor := True;
+      DefaultCustColor := DefaultShaderU.Value[0];
+    end;
+  end;
+  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+  if UseSkinnedInstancing then
+  begin
+    if ActiveManager <> nil then
+      TimeFactor := ActiveManager.GetCurrentIntervalFactor
+    else
+      TimeFactor := 1.0;
+    for I := ObjCount - 1 downto 0 do
+    begin
+      Child := TXSpaceChild(ObjList^[I]);
+      SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
+        RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
+        HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+      if SubmitRes = isrSubmitted then
+      begin
+        AnySkinnedInstanced := True;
+        Continue;
+      end
+      else if SubmitRes = isrSkipped then
+        Continue;
+      AnyFallback := True;
+      GpuInstancerRecordFallback;
+      if SavedCulling <> vcNone then
+      begin
+        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+        else RCI.VisibilityCulling := SavedCulling;
+      end;
+      Child.FSceneObject.Render(RCI);
+    end;
+  end
+  else if CanInstance then
   begin
     for I := ObjCount - 1 downto 0 do
     begin
       Child := TXSpaceChild(ObjList^[I]);
-      {$IFNDEF LINUX}
-      if UseSkinnedInstancing then
+      SubmitRes := TrySubmitSpaceChildInstanced(
+        RCI, Child, SavedCulling, UseCustomShader, HasDynUniforms, ActiveCustomShader,
+        InstCustColIdx, HasDefaultCustColor, DefaultCustColor,
+        TexId, AlphaTest, TwoSided, DispatchHighlights);
+      if SubmitRes = isrSubmitted then
       begin
-        SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
-          RCI, Child, SavedCulling, ActiveCustomShader, InstCustColIdx, CamProjScale);
-        if SubmitRes = isrSubmitted then
-        begin
-          AnySkinnedInstanced := True;
-          Continue;
-        end
-        else if SubmitRes = isrSkipped then
-          Continue;
-        AnyFallback := True;
-        GpuInstancerRecordFallback;
+        AnyInstanced := True;
+        Continue;
       end
-      else if CanInstance then
+      else if SubmitRes = isrSkipped then
+        Continue;
+      AnyFallback := True;
+      GpuInstancerRecordFallback;
+      if SavedCulling <> vcNone then
       begin
-        SubmitRes := TrySubmitSpaceChildInstanced(
-          RCI, Child, SavedCulling, UseCustomShader, ActiveCustomShader,
-          InstCustColIdx, TexId, AlphaTest, TwoSided);
-        if SubmitRes = isrSubmitted then
-        begin
-          AnyInstanced := True;
-          Continue;
-        end
-        else if SubmitRes = isrSkipped then
-          Continue;
-        AnyFallback := True;
-        GpuInstancerRecordFallback;
+        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+        else RCI.VisibilityCulling := SavedCulling;
       end;
-      {$ENDIF}
       Child.FSceneObject.Render(RCI);
     end;
+  end
+  else
+  {$ENDIF}
+  if SavedCulling = vcNone then
+  begin
+    for I := ObjCount - 1 downto 0 do
+      TXSpaceChild(ObjList^[I]).FSceneObject.Render(RCI);
   end
   else
   begin
@@ -5747,37 +5880,6 @@ begin
       Child := TXSpaceChild(ObjList^[I]);
       if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
       else RCI.VisibilityCulling := SavedCulling;
-      {$IFNDEF LINUX}
-      if UseSkinnedInstancing then
-      begin
-        SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
-          RCI, Child, SavedCulling, ActiveCustomShader, InstCustColIdx, CamProjScale);
-        if SubmitRes = isrSubmitted then
-        begin
-          AnySkinnedInstanced := True;
-          Continue;
-        end
-        else if SubmitRes = isrSkipped then
-          Continue;
-        AnyFallback := True;
-        GpuInstancerRecordFallback;
-      end
-      else if CanInstance then
-      begin
-        SubmitRes := TrySubmitSpaceChildInstanced(
-          RCI, Child, SavedCulling, UseCustomShader, ActiveCustomShader,
-          InstCustColIdx, TexId, AlphaTest, TwoSided);
-        if SubmitRes = isrSubmitted then
-        begin
-          AnyInstanced := True;
-          Continue;
-        end
-        else if SubmitRes = isrSkipped then
-          Continue;
-        AnyFallback := True;
-        GpuInstancerRecordFallback;
-      end;
-      {$ENDIF}
       Child.FSceneObject.Render(RCI);
     end;
   end;
@@ -6449,7 +6551,8 @@ begin
             UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
           if SubmitRes = isrSubmitted then
           begin
-            DispatchInstancedHighlightEffects(Obj, RCI);
+            if (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
+              DispatchInstancedHighlightEffects(Obj);
             AnyInstanced := True;
             Inc(vMeshPoolRenderCount);
             Continue;
@@ -6625,15 +6728,17 @@ var
   MatPtr: PMatrix;
   PosPtr: PVector4f;
   CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, HasCustColor, BindUV: Boolean;
+  HasDynUniforms, HasDefaultCustColor, DispatchHighlights: Boolean;
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
-  AlphaTest, CamProjScale, Dist2, DX, DY, DZ: Single;
+  AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ: Single;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
   InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches: Integer;
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
+  DynItems: TPersistentObjectListAccess;
   DynU: TXDynamicUniform;
   ShaderU: TXShaderUniform;
-  CustColor: TVector;
+  CustColor, DefaultCustColor: TVector;
   SubmitRes: TInstSubmitResult;
   {$ENDIF}
   {$ENDIF}
@@ -6741,6 +6846,23 @@ begin
       AlphaTest := 0.995;
     TwoSided := (Mat.Material.FaceCulling = fcNoCull);
   end;
+  HasDynUniforms := stagDynamicUniforms in RCI.States.ShaderOptions;
+  HasDefaultCustColor := False;
+  DefaultCustColor := XYZWHmgVector;
+  if HasDynUniforms and (ActiveCustomShader <> nil) and (InstCustColIdx >= 0) then
+  begin
+    ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
+    if ShaderU <> nil then
+    begin
+      HasDefaultCustColor := True;
+      DefaultCustColor := ShaderU.Value[0];
+    end;
+  end;
+  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+  if UseSkinnedInstancing and (ActiveManager <> nil) then
+    TimeFactor := ActiveManager.GetCurrentIntervalFactor
+  else
+    TimeFactor := 1.0;
   for I := ObjCount - 1 downto 0 do
   begin
     Obj := TXGameObject(ObjList^[I]);
@@ -6749,7 +6871,7 @@ begin
       HasCustColor := False;
       CustColor := XYZWHmgVector;
       SubmitRes := isrFallback;
-      if not (stagDynamicUniforms in RCI.States.ShaderOptions) then
+      if not HasDynUniforms then
       begin
         if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
           MatPtr := Obj.FAbsoluteMatrix
@@ -6762,7 +6884,7 @@ begin
         Dist2 := DX * DX + DY * DY + DZ * DZ;
         if UseSkinnedInstancing then
           SubmitRes := TrySubmitSkinnedProxyForInstancing(
-            RCI, Obj.FActor, MatPtr^, Dist2, False, CustColor, CamProjScale)
+            RCI, Obj.FActor, MatPtr^, Dist2, False, CustColor, CamProjScale, TimeFactor)
         else
           SubmitRes := TrySubmitProxyForInstancing(
             RCI, Obj.FActor, MatPtr^, Dist2,
@@ -6770,11 +6892,15 @@ begin
       end
       else if (UseSkinnedInstancing or UseCustomShader) and (ActiveCustomShader <> nil) then
       begin
-        if (Obj.DynamicUniforms <> nil) and (Obj.DynamicUniforms.Count > 0) then
+        if Obj.DynamicUniforms <> nil then
+          DynItems := TPersistentObjectListAccess(Obj.DynamicUniforms.FItems)
+        else
+          DynItems := nil;
+        if (DynItems <> nil) and (DynItems.FCount > 0) then
         begin
-          if (Obj.DynamicUniforms.Count = 1) and (InstCustColIdx >= 0) then
+          if (DynItems.FCount = 1) and (InstCustColIdx >= 0) then
           begin
-            DynU := Obj.DynamicUniforms.Get(0);
+            DynU := TXDynamicUniform(DynItems.FList^[0]);
             if DynU.UniformIndex = InstCustColIdx then
             begin
               HasCustColor := True;
@@ -6790,7 +6916,7 @@ begin
               Dist2 := DX * DX + DY * DY + DZ * DZ;
               if UseSkinnedInstancing then
                 SubmitRes := TrySubmitSkinnedProxyForInstancing(
-                  RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale)
+                  RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor)
               else
                 SubmitRes := TrySubmitProxyForInstancing(
                   RCI, Obj.FActor, MatPtr^, Dist2,
@@ -6800,12 +6926,8 @@ begin
         end
         else if InstCustColIdx >= 0 then
         begin
-          ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
-          if ShaderU <> nil then
-          begin
-            HasCustColor := True;
-            CustColor := ShaderU.Value[0];
-          end;
+          HasCustColor := HasDefaultCustColor;
+          CustColor := DefaultCustColor;
           if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
             MatPtr := Obj.FAbsoluteMatrix
           else
@@ -6817,7 +6939,7 @@ begin
           Dist2 := DX * DX + DY * DY + DZ * DZ;
           if UseSkinnedInstancing then
             SubmitRes := TrySubmitSkinnedProxyForInstancing(
-              RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale)
+              RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor)
           else
             SubmitRes := TrySubmitProxyForInstancing(
               RCI, Obj.FActor, MatPtr^, Dist2,
@@ -6826,7 +6948,8 @@ begin
       end;
       if SubmitRes = isrSubmitted then
       begin
-        DispatchInstancedHighlightEffects(Obj, RCI);
+        if DispatchHighlights then
+          DispatchInstancedHighlightEffects(Obj);
         if UseSkinnedInstancing then AnySkinnedInstanced := True
         else AnyInstanced := True;
         Continue;

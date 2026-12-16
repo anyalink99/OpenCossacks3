@@ -34,6 +34,15 @@ type
     FLastMultiplier: Double; // @offset $B8
     FProgressTime: TProgressTimes; // @offset $C0
     FFixedFrameRate: Integer; // @offset $D0
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FDecoupleInit: Boolean;
+    FHadRenderOnlySinceLastSim: Boolean;
+    FLastRenderTime: Double;
+    FLastSimStartQpc: Int64;
+    FLastSimEndQpc: Int64;
+    FSmoothedFullSimMs: Single;
+    FLastPostSimMs: Single;
+    {$ENDIF}{$ENDIF}
 
     constructor Create(AOwner: TComponent); override; // @addr $50AAE0 @slot $2C
     destructor Destroy; override; // @addr $50AB70
@@ -153,7 +162,7 @@ procedure UnregisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
 
 implementation
 
-uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$ENDIF};
+uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$IFDEF FPC}, XPortSettings{$ENDIF}{$ENDIF};
 
 var
   {$IFNDEF LINUX}
@@ -843,6 +852,15 @@ begin
   FSleepLength := -1;
   FProgressErrors := 0;
   FProgressPaused := False;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FDecoupleInit := False;
+  FHadRenderOnlySinceLastSim := False;
+  FLastRenderTime := 0;
+  FLastSimStartQpc := 0;
+  FLastSimEndQpc := 0;
+  FSmoothedFullSimMs := 0;
+  FLastPostSimMs := 0;
+  {$ENDIF}{$ENDIF}
   SetMode(cmASAP);
   SetEnabled(True);
 end;
@@ -1084,6 +1102,12 @@ var
   {$IFDEF FPC}
   {$IFNDEF LINUX}
   TickStart: DWORD;
+  CanDecouple, RunFullSim, UseCamOverride: Boolean;
+  MinSimIntervalSec, MinRenderWindowSec: Double;
+  ElapsedSinceSimStart, ElapsedSinceSimEnd: Double;
+  RenderDeltaTime, NowTime: Double;
+  NowQpc, SimStartQpc, SimPreEndQpc, PostStartQpc, SimEndQpc: Int64;
+  ThisSimMs, FullTickMs: Single;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -1133,6 +1157,106 @@ begin
         FProgressTime.DeltaTime := 0;
       end;
     end;
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    CanDecouple := (FMode = cmASAP) and
+                   (FFixedFrameRate = 0) and
+                   (FFixedDeltaTime = 0) and
+                   (not FProgressPaused) and
+                   (not gSimDecoupleBlocked) and
+                   (not (csDesigning in ComponentState)) and
+                   (FTimeMultiplier > 0.0) and
+                   (FTimeMultiplier <= 1.05);
+    NowTime := FProgressTime.NewTime;
+    if not FDecoupleInit then
+    begin
+      FLastRenderTime := NowTime;
+      RenderDeltaTime := FProgressTime.DeltaTime;
+    end
+    else
+    begin
+      RenderDeltaTime := NowTime - FLastRenderTime;
+      if RenderDeltaTime < 0.0 then
+        RenderDeltaTime := 0.0
+      else if RenderDeltaTime > 0.1 then
+        RenderDeltaTime := 0.1;
+    end;
+    FLastRenderTime := NowTime;
+
+    RunFullSim := True;
+    if CanDecouple and FDecoupleInit and (CounterFrequency > 0) and
+       (FLastSimStartQpc > 0) and (FSmoothedFullSimMs > 2.5) then
+    begin
+      if FSmoothedFullSimMs <= 8.0 then
+      begin
+        MinSimIntervalSec := 0.016667;   { 60 Hz sim, unlocked render }
+        MinRenderWindowSec := 0.0;
+      end
+      else
+      begin
+        MinSimIntervalSec := 0.033333;   { 30 Hz sim (native C3 tick rate), unlocked render }
+        if FSmoothedFullSimMs > 16.0 then
+          MinRenderWindowSec := 0.016667 { guarantee smooth render window in mega-battles }
+        else
+          MinRenderWindowSec := 0.0;
+      end;
+      OSWCrossPlatform.QueryPerformanceCounter(NowQpc);
+      ElapsedSinceSimStart := (NowQpc - FLastSimStartQpc) / CounterFrequency;
+      ElapsedSinceSimEnd := (NowQpc - FLastSimEndQpc) / CounterFrequency;
+      if (ElapsedSinceSimStart >= 0.0) and (ElapsedSinceSimEnd >= 0.0) and
+         (ElapsedSinceSimStart < 0.25) and
+         ((ElapsedSinceSimStart < MinSimIntervalSec) or
+          (ElapsedSinceSimEnd < MinRenderWindowSec)) then
+        RunFullSim := False;
+    end;
+
+    if not RunFullSim then
+    begin
+      { Decoupled render-only frame: keep FLastTime intact so the next full
+        simulation tick receives the exact accumulated simulation DeltaTime,
+        while camera movement, UI/cursor input, and OpenGL rendering run unlocked. }
+      FProgressTime.DeltaTime := RenderDeltaTime;
+      FProgressTime.NewTime := NowTime;
+      SimStartQpc := 0;
+      SimPreEndQpc := 0;
+      PostStartQpc := 0;
+      if CounterFrequency > 0 then
+        OSWCrossPlatform.QueryPerformanceCounter(SimStartQpc);
+      if Assigned(FScene) and (RenderDeltaTime > 0.0) then
+      begin
+        FProgressDepth := -FProgressDepth;
+        try
+          FScene.ProgressCamerasOnly(RenderDeltaTime, NowTime);
+        finally
+          FProgressDepth := -FProgressDepth;
+        end;
+      end;
+      if (CounterFrequency > 0) and (SimStartQpc > 0) then
+      begin
+        OSWCrossPlatform.QueryPerformanceCounter(SimPreEndQpc);
+        PostStartQpc := SimPreEndQpc;
+        ThisSimMs := ((SimPreEndQpc - SimStartQpc) * 1000.0) / CounterFrequency + FLastPostSimMs;
+        if ThisSimMs < 0.0 then ThisSimMs := 0.0;
+        if gFrameStageTimings.SceneSimMs <= 0.0 then
+          gFrameStageTimings.SceneSimMs := ThisSimMs
+        else
+          gFrameStageTimings.SceneSimMs := gFrameStageTimings.SceneSimMs * 0.85 + ThisSimMs * 0.15;
+      end;
+      if Assigned(FOnProgress) and not (csDesigning in ComponentState) then
+        FOnProgress(Self, RenderDeltaTime, NowTime);
+      if (CounterFrequency > 0) and (PostStartQpc > 0) then
+      begin
+        OSWCrossPlatform.QueryPerformanceCounter(SimEndQpc);
+        FLastPostSimMs := ((SimEndQpc - PostStartQpc) * 1000.0) / CounterFrequency;
+        if FLastPostSimMs < 0.0 then FLastPostSimMs := 0.0;
+      end;
+      FHadRenderOnlySinceLastSim := True;
+      if Assigned(FScene) then
+        FScene.NotifyChange(Self);
+      Exit;
+    end;
+    {$ENDIF}
+    {$ENDIF}
     if (FProgressTime.DeltaTime >= FMinDeltaTime) and (FProgressTime.DeltaTime >= FFixedDeltaTime) then
     begin
       if (FMaxDeltaTime > 0) and (FProgressTime.DeltaTime > FMaxDeltaTime) then
@@ -1153,6 +1277,15 @@ begin
       RemainingTime := FProgressTime.DeltaTime;
       if FFixedDeltaTime > 0 then FProgressTime.DeltaTime := FFixedDeltaTime;
       ProgressEvents := 0;
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      SimStartQpc := 0;
+      SimPreEndQpc := 0;
+      PostStartQpc := 0;
+      if CounterFrequency > 0 then
+        OSWCrossPlatform.QueryPerformanceCounter(SimStartQpc);
+      {$ENDIF}
+      {$ENDIF}
       if (RemainingTime >= FProgressTime.DeltaTime) and Assigned(FBeforeProgress) and
         not (csDesigning in ComponentState) then
       begin
@@ -1183,9 +1316,25 @@ begin
         if Assigned(FScene) and (FProgressTime.DeltaTime <> 0) then
         begin
           FProgressDepth := -FProgressDepth;
+          {$IFDEF FPC}
+          {$IFNDEF LINUX}
+          UseCamOverride := FHadRenderOnlySinceLastSim;
+          if UseCamOverride then
+          begin
+            FHadRenderOnlySinceLastSim := False;
+            FScene.SetCameraProgressOverride(True, RenderDeltaTime, FLastTime);
+          end;
+          {$ENDIF}
+          {$ENDIF}
           try
             FScene.Progress(FProgressTime.DeltaTime, FLastTime);
           finally
+            {$IFDEF FPC}
+            {$IFNDEF LINUX}
+            if UseCamOverride then
+              FScene.SetCameraProgressOverride(False, 0.0, 0.0);
+            {$ENDIF}
+            {$ENDIF}
             FProgressDepth := -FProgressDepth;
           end;
         end;
@@ -1195,6 +1344,21 @@ begin
           for Index := 0 to FSubscribers.Count - 1 do
             if FSubscribers.List^[Index] <> nil then
               TOSWCadenceAbleComponent(FSubscribers.List^[Index]).DoProgress(Times);
+        {$IFDEF FPC}
+        {$IFNDEF LINUX}
+        if (CounterFrequency > 0) and (SimStartQpc > 0) then
+        begin
+          OSWCrossPlatform.QueryPerformanceCounter(SimPreEndQpc);
+          PostStartQpc := SimPreEndQpc;
+          ThisSimMs := ((SimPreEndQpc - SimStartQpc) * 1000.0) / CounterFrequency + FLastPostSimMs;
+          if ThisSimMs < 0.0 then ThisSimMs := 0.0;
+          if gFrameStageTimings.SceneSimMs <= 0.0 then
+            gFrameStageTimings.SceneSimMs := ThisSimMs
+          else
+            gFrameStageTimings.SceneSimMs := gFrameStageTimings.SceneSimMs * 0.85 + ThisSimMs * 0.15;
+        end;
+        {$ENDIF}
+        {$ENDIF}
         if Assigned(FOnProgress) and not (csDesigning in ComponentState) then
           FOnProgress(Self, FProgressTime.DeltaTime, FLastTime);
         if FProgressTime.DeltaTime <= 0 then Break;
@@ -1204,6 +1368,45 @@ begin
         FAfterProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
       {$IFDEF FPC}
       {$IFNDEF LINUX}
+      if (CounterFrequency > 0) and (SimStartQpc > 0) then
+      begin
+        OSWCrossPlatform.QueryPerformanceCounter(SimEndQpc);
+        if PostStartQpc > 0 then
+        begin
+          FLastPostSimMs := ((SimEndQpc - PostStartQpc) * 1000.0) / CounterFrequency;
+          if FLastPostSimMs < 0.0 then FLastPostSimMs := 0.0;
+        end
+        else
+          FLastPostSimMs := 0.0;
+        FullTickMs := ((SimEndQpc - SimStartQpc) * 1000.0) / CounterFrequency;
+        if FullTickMs < 0.0 then FullTickMs := 0.0;
+        if SimPreEndQpc = 0 then
+        begin
+          if gFrameStageTimings.SceneSimMs <= 0.0 then
+            gFrameStageTimings.SceneSimMs := FullTickMs
+          else
+            gFrameStageTimings.SceneSimMs := gFrameStageTimings.SceneSimMs * 0.85 + FullTickMs * 0.15;
+        end;
+        if CanDecouple then
+        begin
+          if FSmoothedFullSimMs <= 0.0 then
+            FSmoothedFullSimMs := FullTickMs
+          else
+            FSmoothedFullSimMs := FSmoothedFullSimMs * 0.80 + FullTickMs * 0.20;
+          FLastSimStartQpc := SimStartQpc;
+          FLastSimEndQpc := SimEndQpc;
+          FDecoupleInit := True;
+        end
+        else
+        begin
+          FDecoupleInit := False;
+          FHadRenderOnlySinceLastSim := False;
+          FLastSimStartQpc := 0;
+          FLastSimEndQpc := 0;
+          if FProgressPaused then
+            FSmoothedFullSimMs := 0.0;
+        end;
+      end;
       if (FMode = cmASAP) and (DWORD(Windows.GetTickCount - TickStart) >= 100) then
         DrainNonPaintMessages(64);
       {$ENDIF}
@@ -1272,6 +1475,15 @@ begin
   FLastTime := 0;
   FDownTime := GetRawReferenceTime;
   FOriginTime := FDownTime;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FDecoupleInit := False;
+  FHadRenderOnlySinceLastSim := False;
+  FLastRenderTime := 0;
+  FLastSimStartQpc := 0;
+  FLastSimEndQpc := 0;
+  FSmoothedFullSimMs := 0;
+  FLastPostSimMs := 0;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $50B6F8 }
 

@@ -137,12 +137,16 @@ type
     {$IFDEF XSCRIPT_JIT64_NATIVE}
     FSlabs: array of TJITCodeSlab;
     FSlabCount: Integer;
+    FRFTables: array of Pointer;
+    FRFTableCount: Integer;
     FModules: array of TJITModuleCache;
     FModuleCount: Integer;
     FLastModule: TXScriptModule;
     FLastModIdx: Integer;
     FExtCache: array[0..255] of TJITExtCacheEntry;
-    function AllocExecMem(ByteCount: Integer): PByte;
+    function AllocExecMemEx(ByteCount: Integer; out SlabBase: PByte): PByte;
+    procedure RegisterSEHFuncTable(SlabBase, FuncStart: PByte; FastEntryOff, TotalLen: Integer;
+      RFTable: Pointer);
     function FindOrAddModuleCache(Module: TXScriptModule): Integer;
     procedure AnalyzeModuleOnce(ModCacheIdx: Integer);
     function CompileFunctionInternal(ModCacheIdx, FuncIdx: Integer): Boolean;
@@ -358,15 +362,28 @@ type
     ScriptCalls: Int64;
 
     RootRetVal: Int64;
-    RootRetStr: AnsiString;
+    RootRetStrPtr: PAnsiString;
     HasRootRet: Byte;
     RootRetIsStr: Byte;
     Halted: Byte;
     ReservedPad: Byte;
     ErrCode: Int32;
     ErrPC: Int32;
-    ErrMsg: AnsiString;
+    ActiveHostPC: Int32;
+    ActiveHostIdx: Int32;
   end;
+
+  { Win64 SEH RUNTIME_FUNCTION for zero-overhead exception unwind through JIT frames }
+  TWin64RuntimeFunction = packed record
+    BeginAddress: LongWord;
+    EndAddress: LongWord;
+    UnwindData: LongWord;
+  end;
+  PWin64RuntimeFunction = ^TWin64RuntimeFunction;
+
+  TRtlAddFunctionTableProc = function(FunctionTable: PWin64RuntimeFunction;
+    EntryCount: LongWord; BaseAddress: QWord): ByteBool; stdcall;
+  TRtlDeleteFunctionTableProc = function(FunctionTable: PWin64RuntimeFunction): ByteBool; stdcall;
 
   TJITEntryFunc = function(Ctx: PJITContext): Int64; stdcall;
 
@@ -427,16 +444,70 @@ type
     PeakSP: Int32;
     PeakLocalTop: Int32;
     PeakFrameTop: Int32;
+    HostCalls: Int32;
     ScriptCalls: Int32;
     RootRetVal: Int32;
     HasRootRet: Int32;
     Halted: Int32;
     ErrCode: Int32;
     ErrPC: Int32;
+    ActiveHostPC: Int32;
+    ActiveHostIdx: Int32;
   end;
 
 var
   gCtxOff: TJITCtxOffsets;
+  gSEHResolved: Boolean = False;
+  gSEHAvailable: Boolean = False;
+  gRtlAddFunctionTable: TRtlAddFunctionTableProc = nil;
+  gRtlDeleteFunctionTable: TRtlDeleteFunctionTableProc = nil;
+
+procedure ResolveWin64SEHAPIs;
+var
+  HMod: HMODULE;
+begin
+  if gSEHResolved then
+    Exit;
+  gSEHResolved := True;
+  gSEHAvailable := False;
+  HMod := GetModuleHandleA('kernel32.dll');
+  if HMod = 0 then
+    Exit;
+  @gRtlAddFunctionTable := GetProcAddress(HMod, 'RtlAddFunctionTable');
+  @gRtlDeleteFunctionTable := GetProcAddress(HMod, 'RtlDeleteFunctionTable');
+  gSEHAvailable := Assigned(gRtlAddFunctionTable) and Assigned(gRtlDeleteFunctionTable);
+end;
+
+{ Write static UNWIND_INFO templates into the first 64 bytes of a new JIT RWX slab:
+    Offset  0 (24 bytes): CEntry prologue (8 pushes + sub rsp, 40 = 16 bytes)
+    Offset 32 (12 bytes): FastEntry prologue (push rbp; mov rbp, rsp; sub rsp, 80 = 8 bytes) }
+procedure WriteSlabUnwindInfo(SlabBase: PByte);
+const
+  cCEntryUnwind: array[0..23] of Byte = (
+    $01, $10, $09, $00, { Version=1, Flags=0, PrologSize=16, CodeCount=9, FrameReg=0 }
+    $10, $42,           { off 16: UWOP_ALLOC_SMALL 40 bytes ((4+1)*8) }
+    $0C, $F0,           { off 12: UWOP_PUSH_NONVOL R15 }
+    $0A, $E0,           { off 10: UWOP_PUSH_NONVOL R14 }
+    $08, $D0,           { off  8: UWOP_PUSH_NONVOL R13 }
+    $06, $C0,           { off  6: UWOP_PUSH_NONVOL R12 }
+    $04, $60,           { off  4: UWOP_PUSH_NONVOL RSI }
+    $03, $70,           { off  3: UWOP_PUSH_NONVOL RDI }
+    $02, $30,           { off  2: UWOP_PUSH_NONVOL RBX }
+    $01, $50,           { off  1: UWOP_PUSH_NONVOL RBP }
+    $00, $00            { 4-byte alignment padding }
+  );
+  cFastEntryUnwind: array[0..11] of Byte = (
+    $01, $08, $03, $05, { Version=1, Flags=0, PrologSize=8, CodeCount=3, FrameReg=RBP(5) }
+    $08, $92,           { off  8: UWOP_ALLOC_SMALL 80 bytes ((9+1)*8) }
+    $04, $03,           { off  4: UWOP_SET_FPREG (RBP) }
+    $01, $50,           { off  1: UWOP_PUSH_NONVOL RBP }
+    $00, $00            { 4-byte alignment padding }
+  );
+begin
+  FillChar(SlabBase^, 64, 0);
+  Move(cCEntryUnwind[0], SlabBase^, SizeOf(cCEntryUnwind));
+  Move(cFastEntryUnwind[0], (SlabBase + 32)^, SizeOf(cFastEntryUnwind));
+end;
 
 procedure InitCtxOffsets;
 var
@@ -470,12 +541,15 @@ begin
   gCtxOff.PeakSP            := Int32(PtrUInt(@C.PeakSP) - Base);
   gCtxOff.PeakLocalTop      := Int32(PtrUInt(@C.PeakLocalTop) - Base);
   gCtxOff.PeakFrameTop      := Int32(PtrUInt(@C.PeakFrameTop) - Base);
+  gCtxOff.HostCalls         := Int32(PtrUInt(@C.HostCalls) - Base);
   gCtxOff.ScriptCalls       := Int32(PtrUInt(@C.ScriptCalls) - Base);
   gCtxOff.RootRetVal        := Int32(PtrUInt(@C.RootRetVal) - Base);
   gCtxOff.HasRootRet        := Int32(PtrUInt(@C.HasRootRet) - Base);
   gCtxOff.Halted            := Int32(PtrUInt(@C.Halted) - Base);
   gCtxOff.ErrCode           := Int32(PtrUInt(@C.ErrCode) - Base);
   gCtxOff.ErrPC             := Int32(PtrUInt(@C.ErrPC) - Base);
+  gCtxOff.ActiveHostPC      := Int32(PtrUInt(@C.ActiveHostPC) - Base);
+  gCtxOff.ActiveHostIdx     := Int32(PtrUInt(@C.ActiveHostIdx) - Base);
   gCtxOff.Initialized       := True;
 end;
 
@@ -560,7 +634,7 @@ function HelperSetErr(Ctx: PJITContext; Err: TXScriptVMError; PC: Int32;
 begin
   Ctx^.ErrCode := Ord(Err);
   Ctx^.ErrPC := PC;
-  Ctx^.ErrMsg := Msg;
+  TXScriptVMMirror(Pointer(Ctx^.VM)).FStats.LastErrorMessage := Msg;
   Result := Ord(Err);
 end;
 
@@ -1564,7 +1638,8 @@ begin
       Ctx^.HasRootRet := 1;
       if V.FStackKinds[SP] = cSlotKindString then
       begin
-        Ctx^.RootRetStr := V.FStrStack[SP];
+        if Ctx^.RootRetStrPtr <> nil then
+          Ctx^.RootRetStrPtr^ := V.FStrStack[SP];
         Ctx^.RootRetIsStr := 1;
         Ctx^.RootRetVal := 0;
         V.FStrStack[SP] := '';
@@ -3292,7 +3367,16 @@ begin
   EmitModRM_Disp(E, Dst, Base, Disp);
 end;
 
-{ movzx dst32, reg8 (for low regs AL/CL/DL/BL) }
+{ movsx dst64, reg8 }
+procedure X64_MovSX_R8(var E: TX64Emitter; Dst, Src: Integer); inline;
+begin
+  EmitREX(E, True, Dst, 0, Src);
+  EmitB(E, $0F);
+  EmitB(E, $BE);
+  EmitModRM_RR(E, Dst, Src);
+end;
+
+{ movzx dst32, reg8 (for low regs AL/CL/DL/BL and R8B..R15B) }
 procedure X64_MovZX_R8(var E: TX64Emitter; Dst, Src: Integer); inline;
 begin
   EmitREX(E, False, Dst, 0, Src, (Src >= 4));
@@ -3479,6 +3563,13 @@ procedure X64_TestRR32(var E: TX64Emitter; A, B: Integer); inline;
 begin
   EmitREX(E, False, B, 0, A);
   EmitB(E, $85);
+  EmitModRM_RR(E, B, A);
+end;
+
+procedure X64_TestRR8(var E: TX64Emitter; A, B: Integer); inline;
+begin
+  EmitREX(E, False, B, 0, A, (A >= 4) or (B >= 4));
+  EmitB(E, $84);
   EmitModRM_RR(E, B, A);
 end;
 
@@ -4082,6 +4173,139 @@ begin
   end;
 end;
 
+{ Direct native x86-64 stdcall host call emission (zero Pascal helper, zero FFI).
+  Handles ALL 0..4-arg scalar/pointer/boolean/single host callbacks returning
+  void, integer (8/16/32/64 signed/unsigned), boolean, non-handle pointer, or single.
+  Relies on Win64 SEH unwind tables registered via RtlAddFunctionTable so any
+  Pascal exception raised inside the host callback unwinds cleanly to ExecuteJIT. }
+function EmitTryDirectNativeHostCall(var E: TX64Emitter; M: TXScriptModuleMirror;
+  HostIdx, OrigPC: Int32): Boolean;
+const
+  cIntArgRegs: array[0..3] of Integer = (REG_RCX, REG_RDX, REG_R8, REG_R9);
+var
+  D: PXScriptHostFuncDesc;
+  K, ParamCnt, ArgDisp: Integer;
+  HasRet: Boolean;
+  LblTrap: Integer;
+begin
+  Result := False;
+  if not gSEHAvailable then
+    Exit;
+  if LongWord(HostIdx) >= LongWord(Length(M.FHostFuncs)) then
+    Exit;
+  D := @M.FHostFuncs[HostIdx];
+  if (D^.Address = nil) or D^.HasStrParams or D^.HasVarParams or (D^.ParamCount > 4) then
+    Exit;
+
+  { Validate return kind }
+  case D^.ReturnKind of
+    frkVoid,
+    frkInt8, frkUInt8, frkInt16, frkUInt16,
+    frkInt32, frkUInt32, frkInt64,
+    frkBoolean, frkSingle:
+      ;
+    frkPtrInt:
+      if D^.ReturnAsHandle then
+        Exit;
+  else
+    Exit;
+  end;
+
+  { Validate all parameter kinds (0..4 Microsoft x64 register args: RCX/RDX/R8/R9 or XMM0..XMM3) }
+  ParamCnt := D^.ParamCount;
+  for K := 0 to ParamCnt - 1 do
+  begin
+    if not (D^.Params[K] in [hpkInt32, hpkUInt32, hpkInt64, hpkBoolean, hpkPointer, hpkSingle]) then
+      Exit;
+  end;
+
+  HasRet := (D^.ReturnKind <> frkVoid);
+
+  { 1. Operand stack underflow / overflow checks }
+  if ParamCnt > 0 then
+  begin
+    LblTrap := EmitAllocTrap(E, vmErrStackUnderflow, OrigPC);
+    X64_LeaRM64(E, REG_RAX, REG_RDI, ParamCnt * 8);
+    X64_AluRR64(E, $39, REG_R14, REG_RAX); { cmp r14, rax }
+    X64_JccLabel(E, CC_B, LblTrap);
+  end
+  else if HasRet then
+  begin
+    LblTrap := EmitAllocTrap(E, vmErrStackOverflow, OrigPC);
+    X64_AluRM64(E, $3B, REG_R14, REG_R12, gCtxOff.StackLimitPtr); { cmp r14, [r12+StackLimitPtr] }
+    X64_JccLabel(E, CC_AE, LblTrap);
+  end;
+
+  { 2. Load 0..4 positional Win64 ABI arguments directly from eval stack [R14 - ...] }
+  for K := 0 to ParamCnt - 1 do
+  begin
+    ArgDisp := -(ParamCnt - K) * 8;
+    case D^.Params[K] of
+      hpkSingle:
+        X64_MovSS_XmmM(E, K, REG_R14, ArgDisp);
+      hpkBoolean:
+        begin
+          X64_CmpMI64(E, REG_R14, ArgDisp, 0);
+          X64_SetCC_R8(E, CC_NE, cIntArgRegs[K]);
+          X64_MovZX_R8(E, cIntArgRegs[K], cIntArgRegs[K]);
+        end;
+    else
+      X64_MovRM64(E, cIntArgRegs[K], REG_R14, ArgDisp);
+    end;
+  end;
+
+  { 3. Adjust EvalSP (R14) before call so stack state is clean even on host exception }
+  if HasRet then
+  begin
+    if ParamCnt > 1 then
+      X64_SubRI64(E, REG_R14, (ParamCnt - 1) * 8);
+    { ParamCnt = 1: in-place overwrite at [R14 - 8] (zero R14 adjustment!) }
+    { ParamCnt = 0: push at [R14] and add R14, 8 after call }
+  end
+  else if ParamCnt > 0 then
+    X64_SubRI64(E, REG_R14, ParamCnt * 8);
+
+  { 4. Record active host PC/Idx in L1-hot Ctx for exact exception reporting, then call directly }
+  X64_MovMI32_32(E, REG_R12, gCtxOff.ActiveHostPC, OrigPC);
+  X64_MovMI32_32(E, REG_R12, gCtxOff.ActiveHostIdx, HostIdx);
+  X64_MovRI64(E, REG_RAX, Int64(PtrUInt(D^.Address)));
+  X64_CallReg(E, REG_RAX);
+  X64_IncM64(E, REG_R12, gCtxOff.HostCalls);
+
+  { 5. Normalize return value per Win64 ABI and write to eval stack }
+  if HasRet then
+  begin
+    case D^.ReturnKind of
+      frkInt8:   X64_MovSX_R8(E, REG_RAX, REG_RAX);
+      frkUInt8:  X64_MovZX_R8(E, REG_RAX, REG_RAX);
+      frkInt16:  X64_MovSX_R16(E, REG_RAX, REG_RAX);
+      frkUInt16: X64_MovZX_R16(E, REG_RAX, REG_RAX);
+      frkInt32:  X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      frkUInt32: X64_MovRR32(E, REG_RAX, REG_RAX);
+      frkBoolean:
+        begin
+          X64_TestRR8(E, REG_RAX, REG_RAX);
+          X64_SetCC_R8(E, CC_NE, REG_RAX);
+          X64_MovZX_R8(E, REG_RAX, REG_RAX);
+        end;
+      frkSingle:
+        X64_MovD_Eax_Xmm0(E);
+    else
+      ; { frkInt64, frkPtrInt: full 64-bit value already in RAX }
+    end;
+
+    if ParamCnt = 0 then
+    begin
+      X64_MovMR64(E, REG_R14, 0, REG_RAX);
+      X64_AddRI64(E, REG_R14, 8);
+    end
+    else
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+  end;
+
+  Result := True;
+end;
+
 {===============================================================================
   Helper Call & Codegen Utilities
 ===============================================================================}
@@ -4273,9 +4497,11 @@ constructor TXScriptJIT64.Create;
 begin
   inherited Create;
   InitCtxOffsets;
+  ResolveWin64SEHAPIs;
   FEnabled := True;
   FillChar(FStats, SizeOf(FStats), 0);
   FSlabCount := 0;
+  FRFTableCount := 0;
   FModuleCount := 0;
   FLastModule := nil;
   FLastModIdx := -1;
@@ -4297,6 +4523,17 @@ procedure TXScriptJIT64.FreeAll;
 var
   I: Integer;
 begin
+  if gSEHAvailable then
+  begin
+    for I := 0 to FRFTableCount - 1 do
+    begin
+      if FRFTables[I] <> nil then
+        gRtlDeleteFunctionTable(PWin64RuntimeFunction(FRFTables[I]));
+    end;
+  end;
+  FRFTables := nil;
+  FRFTableCount := 0;
+
   for I := 0 to FSlabCount - 1 do
   begin
     if FSlabs[I].Base <> nil then
@@ -4314,12 +4551,13 @@ begin
   FStats.MemoryPageCount := 0;
 end;
 
-function TXScriptJIT64.AllocExecMem(ByteCount: Integer): PByte;
+function TXScriptJIT64.AllocExecMemEx(ByteCount: Integer; out SlabBase: PByte): PByte;
 var
   Aligned, SlabSize, I, NewCap: Integer;
   BasePtr: PByte;
 begin
   Result := nil;
+  SlabBase := nil;
   if ByteCount <= 0 then
     Exit;
   Aligned := (ByteCount + 15) and not 15;
@@ -4329,20 +4567,23 @@ begin
   begin
     if FSlabs[I].Used + Aligned <= FSlabs[I].Capacity then
     begin
-      Result := FSlabs[I].Base + FSlabs[I].Used;
+      SlabBase := FSlabs[I].Base;
+      Result := SlabBase + FSlabs[I].Used;
       Inc(FSlabs[I].Used, Aligned);
       Exit;
     end;
   end;
 
-  { Allocate a new RWX slab }
+  { Allocate a new RWX slab (reserve first 64 bytes for shared CEntry + FastEntry UNWIND_INFO) }
   SlabSize := cJITSlabDefaultSize;
-  if Aligned > SlabSize then
-    SlabSize := (Aligned + 65535) and not 65535;
+  if Aligned + 64 > SlabSize then
+    SlabSize := (Aligned + 64 + 65535) and not 65535;
 
   BasePtr := PByte(VirtualAlloc(nil, SlabSize, MEM_COMMIT or MEM_RESERVE, PAGE_EXECUTE_READWRITE));
   if BasePtr = nil then
     Exit;
+
+  WriteSlabUnwindInfo(BasePtr);
 
   if FSlabCount >= Length(FSlabs) then
   begin
@@ -4352,12 +4593,47 @@ begin
   end;
   FSlabs[FSlabCount].Base := BasePtr;
   FSlabs[FSlabCount].Capacity := SlabSize;
-  FSlabs[FSlabCount].Used := Aligned;
+  FSlabs[FSlabCount].Used := 64 + Aligned;
   Inc(FSlabCount);
 
   Inc(FStats.MemoryAllocatedBytes, SlabSize);
   Inc(FStats.MemoryPageCount);
-  Result := BasePtr;
+  SlabBase := BasePtr;
+  Result := BasePtr + 64;
+end;
+
+procedure TXScriptJIT64.RegisterSEHFuncTable(SlabBase, FuncStart: PByte;
+  FastEntryOff, TotalLen: Integer; RFTable: Pointer);
+var
+  RF: PWin64RuntimeFunction;
+  StartRVA: LongWord;
+  NewCap: Integer;
+begin
+  if (not gSEHAvailable) or (SlabBase = nil) or (RFTable = nil) then
+    Exit;
+  StartRVA := LongWord(PtrUInt(FuncStart) - PtrUInt(SlabBase));
+  RF := PWin64RuntimeFunction(RFTable);
+  { Entry 0: CEntry [StartRVA .. StartRVA + FastEntryOff) -> UNWIND_INFO at slab offset 0 }
+  RF^.BeginAddress := StartRVA;
+  RF^.EndAddress := StartRVA + LongWord(FastEntryOff);
+  RF^.UnwindData := 0;
+  { Entry 1: FastEntry [StartRVA + FastEntryOff .. StartRVA + TotalLen) -> UNWIND_INFO at slab offset 32 }
+  Inc(RF);
+  RF^.BeginAddress := StartRVA + LongWord(FastEntryOff);
+  RF^.EndAddress := StartRVA + LongWord(TotalLen);
+  RF^.UnwindData := 32;
+
+  if gRtlAddFunctionTable(PWin64RuntimeFunction(RFTable), 2, QWord(PtrUInt(SlabBase))) then
+  begin
+    if FRFTableCount >= Length(FRFTables) then
+    begin
+      NewCap := Length(FRFTables) * 2;
+      if NewCap < 64 then NewCap := 64;
+      SetLength(FRFTables, NewCap);
+    end;
+    FRFTables[FRFTableCount] := RFTable;
+    Inc(FRFTableCount);
+  end;
 end;
 
 function TXScriptJIT64.FindOrAddModuleCache(Module: TXScriptModule): Integer;
@@ -4817,7 +5093,8 @@ var
   Instr, PrevInstr, Next1, Next2, Next3, Next4, Next5: PXScriptInstr;
   CC, SSEOp1, SSEOp2: Byte;
   IsU32, CanFuse1, CanFuse2, CanFuse3, CanFuse4, CanFuse5: Boolean;
-  ExecBuf: PByte;
+  ExecBuf, SlabBase: PByte;
+  AlignedCodeLen: Integer;
   CalleeId, ArgCount, CalleeLocalCount, RemLocals: Integer;
 
   function FloatOpToSSE(Op: TXScriptOpCode): Byte; inline;
@@ -6546,7 +6823,8 @@ begin
           if not EmitTryInlineMathHost(E, M, Instr^.Imm32) then
           begin
             EmitFlushBudget(E, BlockOps, OrigPC);
-            EmitCallHelper(E, @JITHelper_CallHost, 3, OrigPC, Instr^.Imm32);
+            if not EmitTryDirectNativeHostCall(E, M, Instr^.Imm32, OrigPC) then
+              EmitCallHelper(E, @JITHelper_CallHost, 3, OrigPC, Instr^.Imm32);
           end;
         end;
 
@@ -6613,8 +6891,9 @@ begin
     Exit;
   end;
 
-  { Copy into VirtualAlloc RWX slab & flush CPU instruction cache }
-  ExecBuf := AllocExecMem(E.Len);
+  { Copy into VirtualAlloc RWX slab (+ 2 Win64 RUNTIME_FUNCTION entries) & flush icache }
+  AlignedCodeLen := (E.Len + 15) and not 15;
+  ExecBuf := AllocExecMemEx(AlignedCodeLen + 2 * SizeOf(TWin64RuntimeFunction), SlabBase);
   if ExecBuf = nil then
   begin
     Inc(FStats.CompileFailures);
@@ -6622,6 +6901,7 @@ begin
   end;
 
   Move(E.Buf[0], ExecBuf^, E.Len);
+  RegisterSEHFuncTable(SlabBase, ExecBuf, FastEntryOff, E.Len, ExecBuf + AlignedCodeLen);
   FlushInstructionCache(GetCurrentProcess, ExecBuf, E.Len);
 
   FModules[ModCacheIdx].CEntries[FuncIdx] := ExecBuf;
@@ -6633,24 +6913,91 @@ begin
   Result := True;
 end;
 
+{ Out-of-line SEH wrapper so ExecuteJIT itself has ZERO try..except/try..finally
+  and stays 100% register-allocated with zero managed locals. }
+function InvokeJITEntrySafe(EntryPtr: Pointer; Ctx: PJITContext;
+  V: TXScriptVMMirror): Int64;
+var
+  ActiveM: TXScriptModuleMirror;
+begin
+  try
+    Result := TJITEntryFunc(EntryPtr)(Ctx);
+  except
+    on E: Exception do
+    begin
+      Ctx^.ErrPC := Ctx^.ActiveHostPC;
+      ActiveM := TXScriptModuleMirror(Pointer(Ctx^.ActiveModule));
+      if (ActiveM <> nil) and (Ctx^.ActiveHostIdx >= 0) and
+         (Ctx^.ActiveHostIdx < Length(ActiveM.FHostFuncs)) then
+        V.FStats.LastErrorMessage := Format('Host callback "%s" raised %s: %s',
+          [ActiveM.FHostFuncs[Ctx^.ActiveHostIdx].Name, E.ClassName, E.Message])
+      else
+        V.FStats.LastErrorMessage := Format('Host callback raised %s: %s',
+          [E.ClassName, E.Message]);
+      Result := Ord(vmErrHostException);
+    end;
+  end;
+end;
+
+procedure CleanupJITStringsSlow(V: TXScriptVMMirror; Ctx: PJITContext; SP: Integer);
+var
+  K, PeakLoc: Integer;
+begin
+  if SP > Length(V.FStackKinds) then SP := Length(V.FStackKinds);
+  for K := 0 to SP - 1 do
+  begin
+    if V.FStackKinds[K] = cSlotKindString then
+    begin
+      V.FStrStack[K] := '';
+      V.FStackKinds[K] := cSlotKindRaw;
+    end;
+  end;
+
+  PeakLoc := Ctx^.PeakLocalTop;
+  if Ctx^.LocalTop > PeakLoc then PeakLoc := Ctx^.LocalTop;
+  if PeakLoc > Length(V.FLocalKinds) then PeakLoc := Length(V.FLocalKinds);
+  for K := 0 to PeakLoc - 1 do
+  begin
+    if V.FLocalKinds[K] = cSlotKindString then
+    begin
+      V.FLocalStrings[K] := '';
+      V.FLocalKinds[K] := cSlotKindRaw;
+    end;
+  end;
+end;
+
+procedure SetJITTrapErrorSlow(V: TXScriptVMMirror; Ctx: PJITContext; RetCode: Int64);
+var
+  Err: TXScriptVMError;
+begin
+  Err := TXScriptVMError(RetCode);
+  V.FStats.LastError := Err;
+  V.FStats.LastErrorPC := Ctx^.ErrPC;
+  if Pointer(V.FStats.LastErrorMessage) = nil then
+    V.FStats.LastErrorMessage := Format('JIT runtime trap: %s at PC %d',
+      [ScriptVMErrorName(Err), Ctx^.ErrPC]);
+end;
+
 function TXScriptJIT64.ExecuteJIT(VM: TXScriptVM; Module: TXScriptModule; FuncIdx: Integer;
   const Args: array of TXScriptValue; out ResultVal: TXScriptValue): Boolean;
 var
   EntryPtr: Pointer;
-  ModIdx, K, ArgCount, SP, FinalSP, PeakLoc: Integer;
+  ModIdx, K, ArgCount, SP, FinalSP: Integer;
   V: TXScriptVMMirror;
   M: TXScriptModuleMirror;
   FD: PXScriptFuncDesc;
   Ctx: TXScriptJITContext;
-  CallFn: TJITEntryFunc;
   RetCode: Int64;
-  Err: TXScriptVMError;
-  HasStrArg: Boolean;
+  HasStrArg, FuncMayUseStrings: Boolean;
 begin
-  ResultVal := XValNone;
+  ResultVal.Kind := xvkNone;
+  ResultVal.IntVal := 0;
+  ResultVal.FloatVal := 0.0;
+  ResultVal.PtrVal := nil;
+  if Pointer(ResultVal.StrVal) <> nil then
+    ResultVal.StrVal := '';
 
-  if (not FEnabled) or (VM = nil) or (not VerifyVMMirror(VM)) or
-     (not CanJITFunction(Module, FuncIdx)) then
+  if (not FEnabled) or (VM = nil) or (Module = nil) then
   begin
     Inc(FStats.ExecutionsFallback);
     if VM <> nil then
@@ -6660,36 +7007,53 @@ begin
     Exit;
   end;
 
-  { Pre-compile entry function (and module if small, so intra-module calls are immediately fast) }
-  ModIdx := FindOrAddModuleCache(Module);
-  if not FModules[ModIdx].Analyzed then
-    AnalyzeModuleOnce(ModIdx);
-
-  EntryPtr := FModules[ModIdx].CEntries[FuncIdx];
-  if EntryPtr = nil then
+  { O(1) MRU hot path: skip VerifyModuleMirror/CanJITFunction when Module+FuncIdx already compiled }
+  EntryPtr := nil;
+  ModIdx := -1;
+  if (Module = FLastModule) and (FLastModIdx >= 0) and (FLastModIdx < FModuleCount) and
+     (FModules[FLastModIdx].Module = Module) and
+     (LongWord(FuncIdx) < LongWord(FModules[FLastModIdx].FuncCount)) then
   begin
-    if FModules[ModIdx].FuncCount <= 64 then
-      CompileModule(Module);
-    EntryPtr := CompileFunctionByModIdx(ModIdx, FuncIdx);
+    ModIdx := FLastModIdx;
+    EntryPtr := FModules[ModIdx].CEntries[FuncIdx];
   end;
 
   if EntryPtr = nil then
   begin
-    Inc(FStats.ExecutionsFallback);
-    Result := VM.Execute(Module, FuncIdx, Args, ResultVal);
-    Exit;
+    if (not VerifyVMMirror(VM)) or (not CanJITFunction(Module, FuncIdx)) then
+    begin
+      Inc(FStats.ExecutionsFallback);
+      Result := VM.Execute(Module, FuncIdx, Args, ResultVal);
+      Exit;
+    end;
+
+    { Pre-compile entry function (and module if small, so intra-module calls are immediately fast) }
+    ModIdx := FindOrAddModuleCache(Module);
+    if not FModules[ModIdx].Analyzed then
+      AnalyzeModuleOnce(ModIdx);
+
+    EntryPtr := FModules[ModIdx].CEntries[FuncIdx];
+    if EntryPtr = nil then
+    begin
+      if FModules[ModIdx].FuncCount <= 64 then
+        CompileModule(Module);
+      EntryPtr := CompileFunctionByModIdx(ModIdx, FuncIdx);
+    end;
+
+    if EntryPtr = nil then
+    begin
+      Inc(FStats.ExecutionsFallback);
+      Result := VM.Execute(Module, FuncIdx, Args, ResultVal);
+      Exit;
+    end;
   end;
 
   V := TXScriptVMMirror(Pointer(VM));
   M := TXScriptModuleMirror(Pointer(Module));
   FD := @M.FFunctions[FuncIdx];
+  FuncMayUseStrings := FModules[ModIdx].MayUseStrings[FuncIdx];
 
   { Reset VM stats }
-  V.FStats.InstructionsExecuted := 0;
-  V.FStats.PeakOperandStack := 0;
-  V.FStats.PeakCallDepth := 0;
-  V.FStats.HostCallsExecuted := 0;
-  V.FStats.ScriptCallsExecuted := 0;
   V.FStats.LastError := vmOk;
   V.FStats.LastErrorPC := -1;
   if Pointer(V.FStats.LastErrorMessage) <> nil then
@@ -6729,35 +7093,48 @@ begin
   { Zero-initialize entry frame locals and bind Args }
   if FD^.LocalCount > 0 then
   begin
-    FillChar(V.FLocals[0], FD^.LocalCount * SizeOf(Int64), 0);
-    FillChar(V.FLocalKinds[0], FD^.LocalCount, 0);
+    if FD^.LocalCount <= 8 then
+    begin
+      for K := 0 to FD^.LocalCount - 1 do
+        V.FLocals[K] := 0;
+    end
+    else
+      FillChar(V.FLocals[0], FD^.LocalCount * SizeOf(Int64), 0);
+    if FuncMayUseStrings then
+      FillChar(V.FLocalKinds[0], FD^.LocalCount, 0);
   end;
 
   ArgCount := Length(Args);
-  if ArgCount > FD^.LocalCount then
-    ArgCount := FD^.LocalCount;
   HasStrArg := False;
-  for K := 0 to ArgCount - 1 do
+  if ArgCount > 0 then
   begin
-    case Args[K].Kind of
-      xvkInt:   V.FLocals[K] := Args[K].IntVal;
-      xvkFloat: V.FLocals[K] := SingleToSlotI64(Args[K].FloatVal);
-      xvkPtr:   V.FLocals[K] := Int64(PtrUInt(Args[K].PtrVal));
-      xvkString:
-        begin
-          V.FLocalStrings[K] := Args[K].StrVal;
-          V.FLocalKinds[K] := cSlotKindString;
-          V.FFrames[0].HasStrings := True;
-          HasStrArg := True;
-        end;
-    else
-      V.FLocals[K] := 0;
+    if ArgCount > FD^.LocalCount then
+      ArgCount := FD^.LocalCount;
+    for K := 0 to ArgCount - 1 do
+    begin
+      case Args[K].Kind of
+        xvkInt:   V.FLocals[K] := Args[K].IntVal;
+        xvkFloat: V.FLocals[K] := SingleToSlotI64(Args[K].FloatVal);
+        xvkPtr:   V.FLocals[K] := Int64(PtrUInt(Args[K].PtrVal));
+        xvkString:
+          begin
+            if (not FuncMayUseStrings) and (not HasStrArg) and (FD^.LocalCount > 0) then
+              FillChar(V.FLocalKinds[0], FD^.LocalCount, 0);
+            V.FLocalStrings[K] := Args[K].StrVal;
+            V.FLocalKinds[K] := cSlotKindString;
+            V.FFrames[0].HasStrings := True;
+            HasStrArg := True;
+          end;
+      else
+        V.FLocals[K] := 0;
+      end;
     end;
   end;
 
   { Runtime safety guard: if root entry receives a string arg but had MayUseStrings=False }
-  if HasStrArg and (not FModules[ModIdx].MayUseStrings[FuncIdx]) then
+  if HasStrArg and (not FuncMayUseStrings) then
   begin
+    FuncMayUseStrings := True;
     EntryPtr := UpgradeFuncToStrings(ModIdx, FuncIdx);
     if EntryPtr = nil then
     begin
@@ -6767,8 +7144,7 @@ begin
     end;
   end;
 
-  { Populate JIT execution context }
-  FillChar(Ctx, SizeOf(Ctx), 0);
+  { Populate pure-POD JIT execution context (ZERO managed fields, ZERO fpc_initialize/finalize!) }
   Ctx.JIT := Self;
   Ctx.VM := VM;
   Ctx.ActiveModule := Module;
@@ -6807,6 +7183,7 @@ begin
   Ctx.LocalBase := 0;
   Ctx.LocalTop := FD^.LocalCount;
   Ctx.MaxLocals := V.FConfig.MaxLocalSlots;
+  Ctx.ScratchTop := 0;
   Ctx.CurStackBasePtr := @V.FStack[0];
 
   if V.FConfig.MaxInstructions > 0 then
@@ -6819,109 +7196,81 @@ begin
   Ctx.PeakFrameTop := 1;
   Ctx.HostCalls := 0;
   Ctx.ScriptCalls := 1;
+  Ctx.RootRetVal := 0;
+  Ctx.RootRetStrPtr := @ResultVal.StrVal;
+  Ctx.HasRootRet := 0;
+  Ctx.RootRetIsStr := 0;
+  Ctx.Halted := 0;
+  Ctx.ReservedPad := 0;
   Ctx.ErrCode := Ord(vmOk);
   Ctx.ErrPC := -1;
+  Ctx.ActiveHostPC := -1;
+  Ctx.ActiveHostIdx := -1;
 
   Inc(FStats.ExecutionsJIT);
-  CallFn := TJITEntryFunc(EntryPtr);
+  RetCode := InvokeJITEntrySafe(EntryPtr, @Ctx, V);
 
-  try
-    RetCode := CallFn(@Ctx);
-
-    if RetCode = 0 then
+  if RetCode = 0 then
+  begin
+    if Ctx.HasRootRet <> 0 then
     begin
-      if Ctx.HasRootRet <> 0 then
-      begin
-        if Ctx.RootRetIsStr <> 0 then
-          ResultVal := XValStr(Ctx.RootRetStr)
-        else
-        begin
-          ResultVal.Kind := xvkInt;
-          ResultVal.IntVal := Ctx.RootRetVal;
-          ResultVal.FloatVal := SlotI64ToSingle(Ctx.RootRetVal);
-          ResultVal.PtrVal := Pointer(PtrUInt(Ctx.RootRetVal));
-          ResultVal.StrVal := '';
-        end;
-      end
+      if Ctx.RootRetIsStr <> 0 then
+        ResultVal.Kind := xvkString
       else
       begin
-        { opHalt without opRet: capture top-of-stack if HasReturnVal }
-        FinalSP := HelperGetSP(@Ctx);
-        if (FinalSP > 0) and FD^.HasReturnVal then
-        begin
-          Dec(FinalSP);
-          if V.FStackKinds[FinalSP] = cSlotKindString then
-          begin
-            ResultVal := XValStr(V.FStrStack[FinalSP]);
-            V.FStrStack[FinalSP] := '';
-            V.FStackKinds[FinalSP] := cSlotKindRaw;
-          end
-          else
-          begin
-            ResultVal.Kind := xvkInt;
-            ResultVal.IntVal := V.FStack[FinalSP];
-            ResultVal.FloatVal := SlotI64ToSingle(V.FStack[FinalSP]);
-            ResultVal.PtrVal := Pointer(PtrUInt(V.FStack[FinalSP]));
-            ResultVal.StrVal := '';
-          end;
-        end;
+        ResultVal.Kind := xvkInt;
+        ResultVal.IntVal := Ctx.RootRetVal;
+        ResultVal.FloatVal := SlotI64ToSingle(Ctx.RootRetVal);
+        ResultVal.PtrVal := Pointer(PtrUInt(Ctx.RootRetVal));
       end;
-      Result := True;
     end
     else
     begin
-      Err := TXScriptVMError(RetCode);
-      V.FStats.LastError := Err;
-      V.FStats.LastErrorPC := Ctx.ErrPC;
-      if Ctx.ErrMsg <> '' then
-        V.FStats.LastErrorMessage := Ctx.ErrMsg
-      else
-        V.FStats.LastErrorMessage := Format('JIT runtime trap: %s at PC %d',
-          [ScriptVMErrorName(Err), Ctx.ErrPC]);
-      Result := False;
-    end;
-  finally
-    { Guarantee ZERO leaked AnsiStrings on normal exit or trap }
-    SP := Ctx.PeakSP;
-    FinalSP := HelperGetSP(@Ctx);
-    if FinalSP > SP then SP := FinalSP;
-    if SP > Length(V.FStackKinds) then SP := Length(V.FStackKinds);
-    for K := 0 to SP - 1 do
-    begin
-      if V.FStackKinds[K] = cSlotKindString then
+      { opHalt without opRet: capture top-of-stack if HasReturnVal }
+      FinalSP := HelperGetSP(@Ctx);
+      if (FinalSP > 0) and FD^.HasReturnVal then
       begin
-        V.FStrStack[K] := '';
-        V.FStackKinds[K] := cSlotKindRaw;
+        Dec(FinalSP);
+        if FuncMayUseStrings and (V.FStackKinds[FinalSP] = cSlotKindString) then
+        begin
+          ResultVal := XValStr(V.FStrStack[FinalSP]);
+          V.FStrStack[FinalSP] := '';
+          V.FStackKinds[FinalSP] := cSlotKindRaw;
+        end
+        else
+        begin
+          ResultVal.Kind := xvkInt;
+          ResultVal.IntVal := V.FStack[FinalSP];
+          ResultVal.FloatVal := SlotI64ToSingle(V.FStack[FinalSP]);
+          ResultVal.PtrVal := Pointer(PtrUInt(V.FStack[FinalSP]));
+        end;
       end;
     end;
-
-    PeakLoc := Ctx.PeakLocalTop;
-    if Ctx.LocalTop > PeakLoc then PeakLoc := Ctx.LocalTop;
-    if PeakLoc > Length(V.FLocalKinds) then PeakLoc := Length(V.FLocalKinds);
-    for K := 0 to PeakLoc - 1 do
-    begin
-      if V.FLocalKinds[K] = cSlotKindString then
-      begin
-        V.FLocalStrings[K] := '';
-        V.FLocalKinds[K] := cSlotKindRaw;
-      end;
-    end;
-
-    if V.FOverflowCount > V.FFrames[0].OverflowMark then
-      HelperFreeOverflowTo(V, V.FFrames[0].OverflowMark);
-
-    Ctx.RootRetStr := '';
-    Ctx.ErrMsg := '';
-
-    if Ctx.Budget < 0 then
-      V.FStats.InstructionsExecuted := Ctx.InitialBudget
-    else
-      V.FStats.InstructionsExecuted := Ctx.InitialBudget - Ctx.Budget;
-    V.FStats.PeakOperandStack := SP;
-    V.FStats.PeakCallDepth := Ctx.PeakFrameTop;
-    V.FStats.HostCallsExecuted := Ctx.HostCalls;
-    V.FStats.ScriptCallsExecuted := Ctx.ScriptCalls;
+    Result := True;
+  end
+  else
+  begin
+    SetJITTrapErrorSlow(V, @Ctx, RetCode);
+    Result := False;
   end;
+
+  SP := Ctx.PeakSP;
+  FinalSP := HelperGetSP(@Ctx);
+  if FinalSP > SP then SP := FinalSP;
+  if FuncMayUseStrings then
+    CleanupJITStringsSlow(V, @Ctx, SP);
+
+  if V.FOverflowCount > V.FFrames[0].OverflowMark then
+    HelperFreeOverflowTo(V, V.FFrames[0].OverflowMark);
+
+  if Ctx.Budget < 0 then
+    V.FStats.InstructionsExecuted := Ctx.InitialBudget
+  else
+    V.FStats.InstructionsExecuted := Ctx.InitialBudget - Ctx.Budget;
+  V.FStats.PeakOperandStack := SP;
+  V.FStats.PeakCallDepth := Ctx.PeakFrameTop;
+  V.FStats.HostCallsExecuted := Ctx.HostCalls;
+  V.FStats.ScriptCallsExecuted := Ctx.ScriptCalls;
 end;
 
 function TXScriptJIT64.ExecuteJITByName(VM: TXScriptVM; Module: TXScriptModule;
@@ -7059,6 +7408,63 @@ end;
 procedure JITTestHost_RaiseErr(Code: Integer); stdcall;
 begin
   raise Exception.CreateFmt('JITHostTrap(%d)', [Code]);
+end;
+
+var
+  gJITTestHostAcc: Integer = 0;
+
+function JITTestHost_GetZero: Integer; stdcall;
+begin
+  Result := 12345;
+end;
+
+function JITTestHost_GetBool: Boolean; stdcall;
+begin
+  Result := True;
+end;
+
+function JITTestHost_GetFloat: Single; stdcall;
+begin
+  Result := 2.5;
+end;
+
+function JITTestHost_Inc1(A: Integer): Integer; stdcall;
+begin
+  Result := A + 7;
+end;
+
+function JITTestHost_Bool1(Flag: Boolean): Integer; stdcall;
+begin
+  if Flag then
+    Result := 111
+  else
+    Result := -222;
+end;
+
+function JITTestHost_Add2(A, B: Integer): Integer; stdcall;
+begin
+  Result := A * 3 - B;
+end;
+
+function JITTestHost_Mix3(X, Y: Single; Flag: Boolean): Integer; stdcall;
+begin
+  if Flag then
+    Result := Round(X * 10.0 + Y)
+  else
+    Result := Round(X - Y);
+end;
+
+function JITTestHost_Mix4F(A: Integer; X: Single; Flag: Boolean; Y: Single): Single; stdcall;
+begin
+  if Flag then
+    Result := A + X * Y
+  else
+    Result := A - X - Y;
+end;
+
+procedure JITTestHost_VoidAcc(Delta: Integer); stdcall;
+begin
+  Inc(gJITTestHostAcc, Delta);
 end;
 
 function RunScriptJIT64SelfTest: Boolean;
@@ -8577,6 +8983,143 @@ var
     end;
   end;
 
+  procedure RunTest27_DirectNativeHostCalls;
+  var
+    M: TXScriptModule;
+    HZero, HBool, HFloat, HInc1, HBool1, HAdd2, HMix3, HMix4F, HVoid, HRaise: Integer;
+    FnMix, FnRec, FnBench, LblLoop, LblDone, LblBase: Integer;
+    VRes, JRes: TXScriptValue;
+    VOk, JOk, Par, RecTrapOk, ZeroHelperOk: Boolean;
+    VE, JE: TXScriptVMError;
+    VPC, JPC: Integer;
+    HelpersBefore, HelpersAfter: Int64;
+    T0, T1: Int64;
+    VMMs, JITMs, Speedup: Double;
+    I: Integer;
+  begin
+    B.Reset('T27_DirectHost');
+    HZero  := B.RegisterHostFunc('GetZero',  @JITTestHost_GetZero,  [], frkInt32);
+    HBool  := B.RegisterHostFunc('GetBool',  @JITTestHost_GetBool,  [], frkBoolean);
+    HFloat := B.RegisterHostFunc('GetFloat', @JITTestHost_GetFloat, [], frkSingle);
+    HInc1  := B.RegisterHostFunc('Inc1',     @JITTestHost_Inc1,     [hpkInt32], frkInt32);
+    HBool1 := B.RegisterHostFunc('Bool1',    @JITTestHost_Bool1,    [hpkBoolean], frkInt32);
+    HAdd2  := B.RegisterHostFunc('Add2',     @JITTestHost_Add2,     [hpkInt32, hpkInt32], frkInt32);
+    HMix3  := B.RegisterHostFunc('Mix3',     @JITTestHost_Mix3,     [hpkSingle, hpkSingle, hpkBoolean], frkInt32);
+    HMix4F := B.RegisterHostFunc('Mix4F',    @JITTestHost_Mix4F,    [hpkInt32, hpkSingle, hpkBoolean, hpkSingle], frkSingle);
+    HVoid  := B.RegisterHostFunc('VoidAcc',  @JITTestHost_VoidAcc,  [hpkInt32], frkVoid);
+    HRaise := B.RegisterHostFunc('RaiseErr', @JITTestHost_RaiseErr, [hpkInt32], frkVoid);
+
+    { Func 0: Exercise 0..4 arg int/bool/float/void direct native host calls }
+    FnMix := B.BeginFunction('DirectMix', 0, 2, True);
+    B.EmitCallHost(HZero);           { 12345 }
+    B.EmitCallHost(HInc1);           { 12352 }
+    B.EmitCallHost(HBool);           { 1 }
+    B.EmitCallHost(HAdd2);           { 12352*3 - 1 = 37055 }
+    B.EmitPushInt32(42);             { non-0/1 truthy boolean }
+    B.EmitCallHost(HBool1);          { 111 }
+    B.EmitAddI;                      { 37166 }
+    B.EmitCallHost(HFloat);          { 2.5 }
+    B.EmitPushFloat(3.0);            { 3.0 }
+    B.EmitPushInt32(9);              { True }
+    B.EmitCallHost(HMix3);           { Round(2.5*10 + 3) = 28 }
+    B.EmitAddI;                      { 37194 }
+    B.EmitPushInt32(10);             { A=10 }
+    B.EmitPushFloat(2.0);            { X=2.0 }
+    B.EmitPushInt32(7);              { Flag=True }
+    B.EmitPushFloat(4.5);            { Y=4.5 }
+    B.EmitCallHost(HMix4F);          { 10 + 9.0 = 19.0 }
+    B.EmitFloatToInt;                { 19 }
+    B.EmitAddI;                      { 37213 }
+    B.EmitPushInt32(5);
+    B.EmitCallHost(HVoid);           { gJITTestHostAcc += 5 }
+    B.EmitRet(True);
+    B.EndFunction;
+
+    { Func 1: Recursive JIT-to-JIT (depth 4) calling direct host exception to prove SEH unwind }
+    FnRec := B.BeginFunction('RecTrap', 1, 1, False);
+    LblBase := B.AllocLabel;
+    B.EmitLoadLocal(0);
+    B.EmitPushInt32(0);
+    B.EmitJmpIfCmpI(cmpLe, LblBase);
+    B.EmitLoadLocal(0);
+    B.EmitPushInt32(1);
+    B.EmitSubI;
+    B.EmitCallScript(FnRec, 1, False, 0);
+    B.EmitRet(False);
+    B.MarkLabel(LblBase);
+    B.EmitPushInt32(500);
+    B.EmitCallHost(HRaise);
+    B.EmitRet(False);
+    B.EndFunction;
+
+    { Func 2: Simulated nothing.inc hot body (7 direct scalar/bool host calls per unit tick) }
+    FnBench := B.BeginFunction('NothingTick', 0, 2, True);
+    LblLoop := B.AllocLabel;
+    LblDone := B.AllocLabel;
+    B.EmitPushInt32(0); B.EmitStoreLocal(0);
+    B.EmitPushInt32(0); B.EmitStoreLocal(1);
+    B.MarkLabel(LblLoop);
+    B.EmitLoadLocal(0); B.EmitPushInt32(1); B.EmitJmpIfCmpI(cmpGe, LblDone);
+    B.EmitCallHost(HZero);
+    B.EmitCallHost(HInc1);
+    B.EmitCallHost(HBool);
+    B.EmitCallHost(HAdd2);
+    B.EmitCallHost(HBool1);
+    B.EmitLoadLocal(1); B.EmitAddI; B.EmitStoreLocal(1);
+    B.EmitLoadLocal(0); B.EmitPushInt32(1); B.EmitAddI; B.EmitStoreLocal(0);
+    B.EmitJmp(LblLoop);
+    B.MarkLabel(LblDone);
+    B.EmitLoadLocal(1);
+    B.EmitRet(True);
+    B.EndFunction;
+
+    M := B.Build;
+    try
+      gJITTestHostAcc := 0;
+      HelpersBefore := JIT.GetStats.HelperCalls;
+      Par := RunParity(M, 'DirectMix', [], VRes, JRes, VOk, JOk, VE, JE, VPC, JPC);
+      HelpersAfter := JIT.GetStats.HelperCalls;
+      {$IFDEF XSCRIPT_JIT64_NATIVE}
+      ZeroHelperOk := (HelpersAfter = HelpersBefore);
+      {$ELSE}
+      ZeroHelperOk := True;
+      {$ENDIF}
+      Check(Par and JOk and (JRes.IntVal = 37213) and (gJITTestHostAcc = 10) and ZeroHelperOk,
+        'Test27a_DirectNativeHostCalls',
+        Format('VM=%d JIT=%d Acc=%d HelpersDelta=%d',
+          [VRes.IntVal, JRes.IntVal, gJITTestHostAcc, HelpersAfter - HelpersBefore]));
+
+      RecTrapOk := RunParity(M, 'RecTrap', [XValInt(4)], VRes, JRes, VOk, JOk, VE, JE, VPC, JPC) and
+                   (not JOk) and (JE = vmErrHostException);
+      Check(RecTrapOk, 'Test27b_RecursiveSEHHostUnwind',
+        Format('Depth=4 FastEntry->Host SEH unwind caught vmErrHostException at PC=%d', [JPC]));
+
+      { Benchmark 9,327-unit tick (5 direct host calls x 9,327 = 46,635 calls) }
+      JIT.CompileModule(M);
+      QueryPerformanceCounter(T0);
+      for I := 1 to 9327 do
+        VM.Execute(M, FnBench, [], VRes);
+      QueryPerformanceCounter(T1);
+      VMMs := ((T1 - T0) * 1000.0) / QFreq;
+
+      HelpersBefore := JIT.GetStats.HelperCalls;
+      QueryPerformanceCounter(T0);
+      for I := 1 to 9327 do
+        JIT.ExecuteJIT(VM, M, FnBench, [], JRes);
+      QueryPerformanceCounter(T1);
+      JITMs := ((T1 - T0) * 1000.0) / QFreq;
+      HelpersAfter := JIT.GetStats.HelperCalls;
+      if JITMs > 0.0001 then Speedup := VMMs / JITMs else Speedup := 0.0;
+      Check((JRes.IntVal = VRes.IntVal) and (HelpersAfter = HelpersBefore),
+        'Bench05_DirectHost9327Units',
+        Format('VM=%.2f ms, JIT=%.2f ms, Speedup=%.1fx, HelpersDelta=%d',
+          [VMMs, JITMs, Speedup, HelpersAfter - HelpersBefore]));
+    finally
+      JIT.InvalidateModule(M);
+      M.Free;
+    end;
+  end;
+
 var
   St: TXScriptJIT64Stats;
 begin
@@ -8617,6 +9160,7 @@ begin
     RunTest24_NewStringAndFrameOpcodes;
     RunTest25_StringForwardingAnd40Args;
     RunTest26_ExternalThenNestedDisplay;
+    RunTest27_DirectNativeHostCalls;
     RunBenchmarks;
 
     St := JIT.GetStats;

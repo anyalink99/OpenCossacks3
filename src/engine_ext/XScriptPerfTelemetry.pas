@@ -1382,7 +1382,7 @@ procedure ScriptPerfOnFrameEnd(FrameMs: Single;
   ImposterRenders: Integer = 0;
   WaterQuadsRenders: Integer = 0);
 var
-  Dt, InstFps, PresMs, ElapsedSec: Double;
+  Dt, InstFps, SimMs, PresMs, ElapsedSec: Double;
   NowQpc: Int64;
   WsMB: Integer;
 begin
@@ -1417,10 +1417,17 @@ begin
   if gFrameStageTimings.UiMs > 0.0 then gSumUiMs := gSumUiMs + gFrameStageTimings.UiMs;
   if gFrameStageTimings.HudMs > 0.0 then gSumHudMs := gSumHudMs + gFrameStageTimings.HudMs;
   if gFrameStageTimings.GuiMs > 0.0 then gSumGuiMs := gSumGuiMs + gFrameStageTimings.GuiMs;
-  if gFrameStageTimings.SimMs > 0.0 then gSumSimMs := gSumSimMs + gFrameStageTimings.SimMs;
+  if gFrameStageTimings.SceneSimMs > gFrameStageTimings.SimMs then
+    SimMs := gFrameStageTimings.SceneSimMs
+  else
+    SimMs := gFrameStageTimings.SimMs;
+  if SimMs > 0.0 then gSumSimMs := gSumSimMs + SimMs;
   if gFrameStageTimings.TotalMs > 0.0 then gSumRenderTotalMs := gSumRenderTotalMs + gFrameStageTimings.TotalMs;
 
-  PresMs := Dt - gFrameStageTimings.TotalMs - gFrameStageTimings.SimMs;
+  if gFrameStageTimings.SwapMs > 0.0 then
+    PresMs := gFrameStageTimings.SwapMs
+  else
+    PresMs := Dt - gFrameStageTimings.TotalMs - SimMs;
   if PresMs < 0.0 then
     PresMs := 0.0;
   gSumPresMs := gSumPresMs + PresMs;

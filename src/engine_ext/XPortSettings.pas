@@ -100,6 +100,8 @@ type
     UiMs: Single;
     HudMs: Single;
     SimMs: Single;
+    SceneSimMs: Single;
+    SwapMs: Single;
     TotalMs: Single;
     DrawCalls: Integer;
     Triangles: Integer;
@@ -109,6 +111,7 @@ type
 var
   gPortSettings: TPortSettings;
   gFrameStageTimings: TFrameStageTimings;
+  gSimDecoupleBlocked: Boolean = False;
 
 function DefaultPortSettings: TPortSettings;
 procedure NormalizePortSettings(var S: TPortSettings);

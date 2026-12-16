@@ -249,6 +249,9 @@ type
     FProgram: TObject; // @offset $24
     FBreakpoints: TXBreakpoints; // @offset $28
     FArgumentIndices: TIntegerList; // @offset $2C
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FUnitControlRole: Byte;
+    {$ENDIF}{$ENDIF}
     procedure Assign(Source: TXBaseState); override; // @addr $86489C @slot $04
     constructor Create; override; // @addr $864914 @slot $00
     destructor Destroy; override; // @addr $86498C
@@ -279,6 +282,14 @@ type
     function Instr: Pointer; override; // @addr $865234 @slot $2C
     function InstrSize: Integer; override; // @addr $865244 @slot $30
     function CodeSize: Integer; override; // @addr $865254 @slot $34
+    {$IFDEF FPC}
+    procedure EvaluateFast;
+    {$IFNDEF LINUX}
+    procedure UpdateUnitControlRole;
+    procedure EvaluateShowUnitControl;
+    procedure EvaluateProfiled;
+    {$ENDIF}
+    {$ENDIF}
   end;
 
 const
@@ -290,7 +301,7 @@ const
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -348,6 +359,99 @@ begin
   end;
   Result := True;
 end;
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+const
+  cUCRoleNormal              = 0;
+  cUCRoleShowUnitControl     = 1;
+  cUCRoleInvalidates         = 2;
+  cShowUnitControlMinCostMs  = 2.0;
+  cShowUnitControlIntervalMs = 80;
+
+var
+  gShowUnitControlQpcFreq: Int64 = 0;
+  gShowUnitControlIntervalTicks: Int64 = 0;
+  gShowUnitControlMsPerTick: Double = 0.0;
+  gLastShowUnitControlQpc: Int64 = 0;
+  gLastShowUnitControlCostMs: Double = 0.0;
+  gShowUnitControlForceNext: Boolean = True;
+  gInShowUnitControl: Boolean = False;
+
+procedure EnsureShowUnitControlQpcFreq;
+begin
+  if gShowUnitControlQpcFreq <= 0 then
+  begin
+    if (not Windows.QueryPerformanceFrequency(gShowUnitControlQpcFreq)) or (gShowUnitControlQpcFreq <= 0) then
+      gShowUnitControlQpcFreq := 10000000;
+    gShowUnitControlMsPerTick := 1000.0 / Double(gShowUnitControlQpcFreq);
+    gShowUnitControlIntervalTicks := (gShowUnitControlQpcFreq * cShowUnitControlIntervalMs) div 1000;
+  end;
+end;
+
+function FastStartsWithTextASCII(const S, Prefix: AnsiString): Boolean; inline;
+var
+  I, PLen: Integer;
+  CA, CB: Byte;
+begin
+  PLen := Length(Prefix);
+  if Length(S) < PLen then
+  begin
+    Result := False;
+    Exit;
+  end;
+  for I := 1 to PLen do
+  begin
+    CA := Byte(S[I]);
+    CB := Byte(Prefix[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then CA := CA or $20;
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then CB := CB or $20;
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+{$ENDIF}{$ENDIF}
+
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+procedure LogBytecodeExecError(const StateName: AnsiString);
+begin
+  {$IFNDEF UTILITY}
+  eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [StateName]);
+  {$ENDIF}
+end;
+
+procedure LogBlockedEntryError(const StateName: AnsiString; EntryPoint: Pointer);
+begin
+  {$IFNDEF UTILITY}
+  eLog('TXDWSState.Evaluate(%s): blocked non-bytecode entry 0x%x', [StateName, PtrUInt(EntryPoint)]);
+  {$ENDIF}
+end;
+
+{ Isolated helper for >16 arguments so EvaluateFast has zero managed locals (no implicit SEH frame). }
+procedure EvaluateManyArgs(State: TXDWSState; EntryPoint: Pointer;
+  Args: TXStateMachineArgs; ArgCount: Integer);
+var
+  I: Integer;
+  ArgVals: array of Pointer;
+begin
+  SetLength(ArgVals, ArgCount);
+  for I := 0 to ArgCount - 1 do
+    ArgVals[I] := Args.GetOrAddData(State.FArgumentIndices.Data^[I]);
+  if IsBytecodeEntryPoint(EntryPoint) then
+  begin
+    if not ExecuteBytecodeEntryPoint(EntryPoint, ArgVals, State.FName) then
+      LogBytecodeExecError(State.FName);
+  end
+  else
+    CallScriptMethod(PtrInt(EntryPoint), ArgVals);
+end;
+{$ENDIF}{$ENDIF}
 
 function FastTryParseInt32(const S: AnsiString; out Value: Integer): Boolean; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -1565,6 +1669,9 @@ begin
   FOwner := nil;
   FBreakpoints := nil;
   FArgumentIndices := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FUnitControlRole := cUCRoleNormal;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $864914 }
 
@@ -1648,6 +1755,9 @@ begin
   Flush;
   FProgram := Value;
   FCompiled := True;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UpdateUnitControlRole;
+  {$ENDIF}{$ENDIF}
   if FProgram <> nil then
   begin
     TDSProgram(FProgram).DebugOwner := Self;
@@ -1656,158 +1766,308 @@ begin
 end;
 { @end $864AC4 }
 
-{ @routine $864AEC TXDWSState_Evaluate }
-procedure TXDWSState.Evaluate;
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure TXDWSState.UpdateUnitControlRole;
+begin
+  if FastSameTextASCII(FName, 'ShowUnitControl') then
+    FUnitControlRole := cUCRoleShowUnitControl
+  else if (Length(FName) >= 5) and (
+    (FastStartsWithTextASCII(FName, 'Event') and
+      (not FastSameTextASCII(FName, 'EventMouseMove')) and
+      (not FastSameTextASCII(FName, 'EventProgress')) and
+      (not FastSameTextASCII(FName, 'EventIdle')) and
+      (not FastSameTextASCII(FName, 'EventTick')) and
+      (not FastSameTextASCII(FName, 'EventFrame')) and
+      (not FastSameTextASCII(FName, 'EventTimer'))) or
+    (FastStartsWithTextASCII(FName, 'OnMouse') and
+      (not FastSameTextASCII(FName, 'OnMouseMove'))) or
+    FastStartsWithTextASCII(FName, 'OnKey') or
+    FastStartsWithTextASCII(FName, 'OnShortcut') or
+    FastStartsWithTextASCII(FName, 'OnClick') or
+    FastStartsWithTextASCII(FName, 'Select')) then
+    FUnitControlRole := cUCRoleInvalidates
+  else
+    FUnitControlRole := cUCRoleNormal;
+end;
+
+procedure TXDWSState.EvaluateShowUnitControl;
 var
-  I, ArgCount: Integer;
-  {$IFDEF CPUX86_64}
-  StackArgs: array[0..15] of Pointer;
-  ArgVals: array of Pointer;
-  {$ELSE}
-  Argument: Pointer;
-  {$ENDIF}
+  NowQpc, EndQpc, ElapsedTicks: Int64;
+begin
+  if gInShowUnitControl then
+  begin
+    if ScriptPerfIsCapturing then
+      EvaluateProfiled
+    else
+      EvaluateFast;
+    Exit;
+  end;
+  if gShowUnitControlQpcFreq <= 0 then
+    EnsureShowUnitControlQpcFreq;
+  NowQpc := ScriptPerfNowTicks;
+  if (gLastShowUnitControlCostMs >= cShowUnitControlMinCostMs) and
+     (not gShowUnitControlForceNext) and
+     (gLastShowUnitControlQpc <> 0) then
+  begin
+    ElapsedTicks := NowQpc - gLastShowUnitControlQpc;
+    if (ElapsedTicks >= 0) and (ElapsedTicks < gShowUnitControlIntervalTicks) then
+      Exit;
+  end;
+  gShowUnitControlForceNext := False;
+  gInShowUnitControl := True;
+  try
+    if ScriptPerfIsCapturing then
+      EvaluateProfiled
+    else
+      EvaluateFast;
+  finally
+    gInShowUnitControl := False;
+    EndQpc := ScriptPerfNowTicks;
+    gLastShowUnitControlQpc := EndQpc;
+    if EndQpc >= NowQpc then
+      gLastShowUnitControlCostMs := Double(EndQpc - NowQpc) * gShowUnitControlMsPerTick
+    else
+      gLastShowUnitControlCostMs := 0.0;
+  end;
+end;
+
+procedure TXDWSState.EvaluateProfiled;
+var
   EntryPoint: Pointer;
-  Args: TXStateMachineArgs;
-  {$IFDEF FPC}{$IFNDEF LINUX}
-  PerfActive: Boolean;
   PerfT0, PerfT1: Int64;
   {$IFDEF CPUX86_64}
   PerfJitBefore, PerfFbBefore: Int64;
   {$ENDIF}
   PerfUsedJit: Boolean;
-  {$ENDIF}{$ENDIF}
 begin
-  if not FCompiled then Compile;
-  if FProgram <> nil then
+  EntryPoint := TDSProgram(FProgram).Address;
+  PerfT0 := ScriptPerfNowTicks;
+  {$IFDEF CPUX86_64}
+  PerfJitBefore := 0;
+  PerfFbBefore := 0;
+  if GlobalScriptJIT64 <> nil then
   begin
-    EntryPoint := nil;
-    {$IFDEF FPC}{$IFNDEF LINUX}
-    PerfActive := ScriptPerfIsCapturing;
-    PerfT0 := 0;
+    PerfJitBefore := GlobalScriptJIT64.GetStats.ExecutionsJIT;
+    PerfFbBefore := GlobalScriptJIT64.GetStats.ExecutionsFallback;
+  end;
+  {$ENDIF}
+  try
+    EvaluateFast;
+    PerfT1 := ScriptPerfNowTicks;
     {$IFDEF CPUX86_64}
-    PerfJitBefore := 0;
-    PerfFbBefore := 0;
+    PerfUsedJit := (GlobalScriptJIT64 <> nil) and
+                   (GlobalScriptJIT64.GetStats.ExecutionsJIT > PerfJitBefore);
+    if PerfUsedJit and
+       (GlobalScriptJIT64.GetStats.ExecutionsFallback > PerfFbBefore) and
+       (EntryPoint <> nil) and IsBytecodeEntryPoint(EntryPoint) then
+      PerfUsedJit := GlobalScriptJIT64.CanJITFunction(
+        PXScriptEntryPoint(EntryPoint)^.Module,
+        PXScriptEntryPoint(EntryPoint)^.FuncId);
+    {$ELSE}
+    PerfUsedJit := False;
     {$ENDIF}
-    if PerfActive then
+    if FUsedFileName <> '' then
+      ScriptPerfRecordState(Self, FName, FUsedFileName, PerfT1 - PerfT0, PerfUsedJit)
+    else if FOwner <> nil then
+      ScriptPerfRecordState(Self, FName, FOwner.FFileScript, PerfT1 - PerfT0, PerfUsedJit)
+    else
+      ScriptPerfRecordState(Self, FName, '', PerfT1 - PerfT0, PerfUsedJit);
+  except
+    on E: Exception do
     begin
-      PerfT0 := ScriptPerfNowTicks;
-      {$IFDEF CPUX86_64}
-      if GlobalScriptJIT64 <> nil then
-      begin
-        PerfJitBefore := GlobalScriptJIT64.GetStats.ExecutionsJIT;
-        PerfFbBefore := GlobalScriptJIT64.GetStats.ExecutionsFallback;
-      end;
-      {$ENDIF}
+      {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
+      raise;
     end;
-    {$ENDIF}{$ENDIF}
-    try
-      if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
-      begin
-        {$IFDEF CPUX86_64}{$IFDEF FPC}
-        EntryPoint := TDSProgram(FProgram).Address;
-        if EntryPoint <> nil then
-        begin
-          if IsBytecodeEntryPoint(EntryPoint) then
-          begin
-            if not ExecuteBytecodeEntryPoint(EntryPoint, [], FName) then
-              {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
-          end
-          else
-            {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): blocked non-bytecode entry 0x%x', [FName, PtrUInt(EntryPoint)]){$ENDIF};
-        end;
-        {$ELSE}
-        TDSProgram(FProgram).Evaluate;
-        {$ENDIF}{$ELSE}
-        TDSProgram(FProgram).Evaluate;
-        {$ENDIF}
-      end
+  end;
+end;
+{$ENDIF}{$ENDIF}
+
+{$IFDEF FPC}
+procedure TXDWSState.EvaluateFast;
+var
+  I, Idx, ArgCount, ArgValCount: Integer;
+  {$IFDEF CPUX86_64}
+  StackArgs: array[0..15] of Pointer;
+  Arg0: Pointer;
+  ArgValues: TPtrList;
+  ArgValData: PPointerList;
+  {$ELSE}
+  Argument: Pointer;
+  {$ENDIF}
+  EntryPoint: Pointer;
+  Args: TXStateMachineArgs;
+begin
+  {$IFDEF CPUX86_64}
+  EntryPoint := TDSProgram(FProgram).Address;
+  if EntryPoint = nil then
+    Exit;
+  if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
+  begin
+    if IsBytecodeEntryPoint(EntryPoint) then
+    begin
+      if not ExecuteBytecodeEntryPoint(EntryPoint, [], FName) then
+        LogBytecodeExecError(FName);
+    end
+    else
+      LogBlockedEntryError(FName, EntryPoint);
+    Exit;
+  end;
+  ArgCount := FArgumentIndices.Count;
+  Args := DMScript.FCurrentStateMachine.FArgs;
+  if Args = nil then
+    Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
+  if ArgCount = 1 then
+  begin
+    Idx := FArgumentIndices.Data^[0];
+    ArgValues := Args.FValues;
+    if (ArgValues <> nil) and (Idx >= 0) and (Idx < ArgValues.Count) then
+      Arg0 := ArgValues.Data^[Idx]
+    else
+      Arg0 := nil;
+    if Arg0 = nil then
+      Arg0 := Args.GetOrAddData(Idx);
+    if IsBytecodeEntryPoint(EntryPoint) then
+    begin
+      if not ExecuteBytecodeEntryPoint(EntryPoint, [Arg0], FName) then
+        LogBytecodeExecError(FName);
+    end
+    else
+      CallScriptMethod(PtrInt(EntryPoint), [Arg0]);
+    Exit;
+  end;
+  if ArgCount <= 16 then
+  begin
+    ArgValues := Args.FValues;
+    if ArgValues <> nil then
+    begin
+      ArgValCount := ArgValues.Count;
+      ArgValData := ArgValues.Data;
+    end
+    else
+    begin
+      ArgValCount := 0;
+      ArgValData := nil;
+    end;
+    for I := 0 to ArgCount - 1 do
+    begin
+      Idx := FArgumentIndices.Data^[I];
+      if (Idx >= 0) and (Idx < ArgValCount) then
+        Arg0 := ArgValData^[Idx]
       else
+        Arg0 := nil;
+      if Arg0 = nil then
       begin
-        EntryPoint := TDSProgram(FProgram).Address;
-        if EntryPoint <> nil then
+        Arg0 := Args.GetOrAddData(Idx);
+        ArgValues := Args.FValues;
+        if ArgValues <> nil then
         begin
-          Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
-          ArgCount := FArgumentIndices.Count;
-          {$IFDEF CPUX86_64}
-          if ArgCount <= 16 then
-          begin
-            for I := 0 to ArgCount - 1 do
-              StackArgs[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-            {$IFDEF FPC}
-            if IsBytecodeEntryPoint(EntryPoint) then
-            begin
-              if not ExecuteBytecodeEntryPoint(EntryPoint, Slice(StackArgs, ArgCount), FName) then
-                {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
-            end
-            else
-              CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
-            {$ELSE}
-            CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
-            {$ENDIF}
-          end
-          else
-          begin
-            SetLength(ArgVals, ArgCount);
-            for I := 0 to ArgCount - 1 do
-              ArgVals[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-            {$IFDEF FPC}
-            if IsBytecodeEntryPoint(EntryPoint) then
-            begin
-              if not ExecuteBytecodeEntryPoint(EntryPoint, ArgVals, FName) then
-                {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
-            end
-            else
-              CallScriptMethod(PtrInt(EntryPoint), ArgVals);
-            {$ELSE}
-            CallScriptMethod(PtrInt(EntryPoint), ArgVals);
-            {$ENDIF}
-          end;
-          {$ELSE}
-          for I := ArgCount - 1 downto 0 do
-          begin
-            Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-            asm
-              push Argument
-            end;
-          end;
-          asm
-            call EntryPoint
-          end;
-          {$ENDIF}
+          ArgValCount := ArgValues.Count;
+          ArgValData := ArgValues.Data;
         end;
       end;
-      {$IFDEF FPC}{$IFNDEF LINUX}
-      if PerfActive then
+      StackArgs[I] := Arg0;
+    end;
+    if IsBytecodeEntryPoint(EntryPoint) then
+    begin
+      if not ExecuteBytecodeEntryPoint(EntryPoint, Slice(StackArgs, ArgCount), FName) then
+        LogBytecodeExecError(FName);
+    end
+    else
+      CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
+    Exit;
+  end;
+  EvaluateManyArgs(Self, EntryPoint, Args, ArgCount);
+  {$ELSE}
+  if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
+    TDSProgram(FProgram).Evaluate
+  else
+  begin
+    EntryPoint := TDSProgram(FProgram).Address;
+    if EntryPoint <> nil then
+    begin
+      Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
+      ArgCount := FArgumentIndices.Count;
+      for I := ArgCount - 1 downto 0 do
       begin
-        PerfT1 := ScriptPerfNowTicks;
-        {$IFDEF CPUX86_64}
-        PerfUsedJit := (GlobalScriptJIT64 <> nil) and
-                       (GlobalScriptJIT64.GetStats.ExecutionsJIT > PerfJitBefore);
-        if PerfUsedJit and
-           (GlobalScriptJIT64.GetStats.ExecutionsFallback > PerfFbBefore) and
-           (EntryPoint <> nil) and IsBytecodeEntryPoint(EntryPoint) then
-          PerfUsedJit := GlobalScriptJIT64.CanJITFunction(
-            PXScriptEntryPoint(EntryPoint)^.Module,
-            PXScriptEntryPoint(EntryPoint)^.FuncId);
-        {$ELSE}
-        PerfUsedJit := False;
-        {$ENDIF}
-        if FUsedFileName <> '' then
-          ScriptPerfRecordState(Self, FName, FUsedFileName, PerfT1 - PerfT0, PerfUsedJit)
-        else if FOwner <> nil then
-          ScriptPerfRecordState(Self, FName, FOwner.FFileScript, PerfT1 - PerfT0, PerfUsedJit)
-        else
-          ScriptPerfRecordState(Self, FName, '', PerfT1 - PerfT0, PerfUsedJit);
+        Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+        asm
+          push Argument
+        end;
       end;
-      {$ENDIF}{$ENDIF}
-    except
-      on E: Exception do
-      begin
-        {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
-        raise;
+      asm
+        call EntryPoint
       end;
     end;
   end;
+  {$ENDIF}
+end;
+{$ENDIF}
+
+{ @routine $864AEC TXDWSState_Evaluate }
+procedure TXDWSState.Evaluate;
+{$IFNDEF FPC}
+var
+  I, ArgCount: Integer;
+  Argument: Pointer;
+  EntryPoint: Pointer;
+  Args: TXStateMachineArgs;
+{$ENDIF}
+begin
+  if not FCompiled then Compile;
+  if FProgram = nil then Exit;
+  {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if FUnitControlRole <> cUCRoleNormal then
+    begin
+      if FUnitControlRole = cUCRoleInvalidates then
+      begin
+        if not gInShowUnitControl then
+          gShowUnitControlForceNext := True;
+      end
+      else
+      begin
+        EvaluateShowUnitControl;
+        Exit;
+      end;
+    end;
+    if ScriptPerfIsCapturing then
+    begin
+      EvaluateProfiled;
+      Exit;
+    end;
+    {$ENDIF}
+    EvaluateFast;
+  {$ELSE}
+  try
+    if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
+      TDSProgram(FProgram).Evaluate
+    else
+    begin
+      EntryPoint := TDSProgram(FProgram).Address;
+      if EntryPoint <> nil then
+      begin
+        Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
+        ArgCount := FArgumentIndices.Count;
+        for I := ArgCount - 1 downto 0 do
+        begin
+          Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+          asm
+            push Argument
+          end;
+        end;
+        asm
+          call EntryPoint
+        end;
+      end;
+    end;
+  except
+    on E: Exception do
+    begin
+      {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
+      raise;
+    end;
+  end;
+  {$ENDIF}
 end;
 { @end $864AEC }
 
@@ -1933,6 +2193,9 @@ begin
     {$ENDIF}
   end;
   FCompiled := True;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UpdateUnitControlRole;
+  {$ENDIF}{$ENDIF}
   if FProgram <> nil then
   begin
     TDSProgram(FProgram).DebugOwner := Self;

@@ -1410,10 +1410,17 @@ CANONICAL_STAGES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 CANONICAL_COUNTERS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("DrawCalls", ("drawcalls", "dc", "totaldrawcalls")),
-    ("Triangles", ("triangles", "tris", "tricount", "totaltriangles")),
-    ("InstancedBatches", ("instancedbatches", "batches", "gpubatches", "instancebatches")),
-    ("SkinnedUnits", ("skinnedunits", "skinnedcount", "unitsskinned", "skinned")),
+    ("DrawCalls", ("avgdrawcalls", "drawcalls", "dc", "totaldrawcalls")),
+    ("MaxDrawCalls", ("maxdrawcalls",)),
+    ("Triangles", ("avgtriangles", "triangles", "tris", "tricount", "totaltriangles")),
+    ("MaxTriangles", ("maxtriangles",)),
+    ("TexBinds", ("avgtexbinds", "texbinds")),
+    ("InstancedBatches", ("avginstancedbatches", "instancedbatches", "batches", "gpubatches", "instancebatches")),
+    ("InstancedObjects", ("avginstancedobjects", "instancedobjects")),
+    ("SkinnedBatches", ("avgskinnedbatches", "skinnedbatches")),
+    ("SkinnedUnits", ("avgskinnedunits", "skinnedunits", "skinnedcount", "unitsskinned", "skinned")),
+    ("UniquePoses", ("avguniqueposes", "uniqueposes")),
+    ("FallbackCalls", ("avgfallbackcalls", "fallbackcalls")),
 )
 
 
@@ -1481,10 +1488,16 @@ class PerfReportData:
     frame_p95_ms: float | None = None
     frame_p99_ms: float | None = None
     bottleneck: str | None = None
+    bottleneck_summary: str | None = None
+    working_set_mb: int | None = None
+    peak_working_set_mb: int | None = None
     stages: dict[str, float] = field(default_factory=dict)
     extra_stages: dict[str, float] = field(default_factory=dict)
     counts: dict[str, float] = field(default_factory=dict)
+    gpu_instancer: dict[str, float] = field(default_factory=dict)
+    scripts_summary: dict[str, Any] = field(default_factory=dict)
     script_states: list[dict[str, Any]] = field(default_factory=list)
+    active_mods: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _derive_bottleneck(rep: PerfReportData) -> str:
@@ -1543,7 +1556,7 @@ def parse_perf_json(path: Path) -> PerfReportData:
         rep.schema_errors.append("Root JSON value must be a non-empty object")
         return rep
 
-    # Metadata extraction (optional fields)
+    # Metadata extraction (optional fields, top-level + capture section)
     for meta_key in (
         "timestamp",
         "generated_at",
@@ -1562,6 +1575,13 @@ def parse_perf_json(path: Path) -> PerfReportData:
         found, val = _lookup_key(data, (meta_key,))
         if found and not isinstance(val, (dict, list)):
             rep.metadata[meta_key] = val
+
+    found_cap, cap_sec = _lookup_key(data, ("capture",))
+    if found_cap and isinstance(cap_sec, dict):
+        for cap_key in ("duration_sec", "frames", "jit64_enabled", "qpc_freq_hz"):
+            fc, fv = _lookup_key(cap_sec, (cap_key,))
+            if fc and not isinstance(fv, (dict, list)):
+                rep.metadata.setdefault(cap_key, fv)
 
     # 1. FPS / Frame timing section
     fps_sources: list[dict[str, Any]] = [data]
@@ -1595,9 +1615,25 @@ def parse_perf_json(path: Path) -> PerfReportData:
     rep.frame_max_ms = _find_num(("max_frame_ms", "maxframems", "frame_max_ms", "max_ms"))
     rep.frame_p95_ms = _find_num(("p95_ms", "p95_frame_ms", "frame_p95_ms"))
     rep.frame_p99_ms = _find_num(("p99_ms", "p99_frame_ms", "frame_p99_ms"))
+    ws_val = _find_num(("working_set_mb", "workingsetmb"))
+    if ws_val is not None:
+        rep.working_set_mb = int(round(ws_val))
+    peak_ws_val = _find_num(("peak_working_set_mb", "peakworkingsetmb"))
+    if peak_ws_val is not None:
+        rep.peak_working_set_mb = int(round(peak_ws_val))
+
     rep.bottleneck = _find_str(
         ("primary_bottleneck", "bottleneck", "bottleneck_verdict", "verdict", "primary_bottleneck_verdict")
     )
+    if rep.bottleneck is None:
+        found_bn, bn_obj = _lookup_key(data, ("bottleneck",))
+        if found_bn and isinstance(bn_obj, dict):
+            _, bn_primary = _lookup_key(bn_obj, ("primary", "label", "verdict"))
+            _, bn_summary = _lookup_key(bn_obj, ("summary", "note", "diagnosis"))
+            if isinstance(bn_primary, str) and bn_primary.strip():
+                rep.bottleneck = bn_primary.strip()
+            if isinstance(bn_summary, str) and bn_summary.strip():
+                rep.bottleneck_summary = bn_summary.strip()
 
     if rep.fps_avg is None and rep.frame_avg_ms is not None and rep.frame_avg_ms > 0.0:
         rep.fps_avg = 1000.0 / rep.frame_avg_ms
@@ -1610,6 +1646,7 @@ def parse_perf_json(path: Path) -> PerfReportData:
     # 2. Render stages section
     stage_container: Any = None
     for sec_name in (
+        "stage_timings_ms",
         "render_stages",
         "stages",
         "frame_stages",
@@ -1656,7 +1693,7 @@ def parse_perf_json(path: Path) -> PerfReportData:
                 break
 
     for rk, rv in stage_raw_map.items():
-        if rk not in matched_raw_keys and _norm_key(rk) not in ("total", "totalms", "frame", "framems"):
+        if rk not in matched_raw_keys and _norm_key(rk) not in ("total", "totalms", "rendertotal", "frame", "framems"):
             rep.extra_stages[rk] = rv
 
     if not rep.stages and not rep.extra_stages:
@@ -1665,15 +1702,30 @@ def parse_perf_json(path: Path) -> PerfReportData:
         missing = [name for name, _ in CANONICAL_STAGES if name not in rep.stages]
         rep.schema_warnings.append(f"Partial render stages (missing: {', '.join(missing)})")
 
-    # 3. Render counts section
+    # 3. Render counts & GPU instancer section
     counts_container: dict[str, Any] | None = None
-    for sec_name in ("render_counts", "counts", "counters", "render_stats", "draw_stats", "stats"):
+    for sec_name in ("render_counters", "render_counts", "counts", "counters", "render_stats", "draw_stats", "stats"):
         found, sub = _lookup_key(data, (sec_name,))
         if found and isinstance(sub, dict):
             counts_container = sub
             break
 
-    count_source = counts_container if counts_container is not None else data
+    found_gi, gi_sec = _lookup_key(data, ("gpu_instancer", "gpuinstancer"))
+    if found_gi and isinstance(gi_sec, dict):
+        for gk, gv in gi_sec.items():
+            num = _as_float(gv)
+            if num is not None:
+                rep.gpu_instancer[gk] = num
+
+    combined_count_source: dict[str, Any] = {}
+    if counts_container is not None:
+        combined_count_source.update(counts_container)
+    if found_gi and isinstance(gi_sec, dict):
+        for gk, gv in gi_sec.items():
+            if _norm_key(gk) != "samples":
+                combined_count_source.setdefault(gk, gv)
+
+    count_source = combined_count_source if combined_count_source else data
     matched_count_keys: set[str] = set()
     for canon_name, aliases in CANONICAL_COUNTERS:
         for ck, cv in count_source.items():
@@ -1684,8 +1736,8 @@ def parse_perf_json(path: Path) -> PerfReportData:
                     matched_count_keys.add(ck)
                 break
 
-    if counts_container is not None:
-        for ck, cv in counts_container.items():
+    if combined_count_source:
+        for ck, cv in combined_count_source.items():
             if ck not in matched_count_keys:
                 num = _as_float(cv)
                 if num is not None:
@@ -1693,6 +1745,15 @@ def parse_perf_json(path: Path) -> PerfReportData:
 
     if not rep.counts:
         rep.schema_errors.append("Missing render counts (expected DrawCalls, Triangles, InstancedBatches, SkinnedUnits)")
+
+    # Optional scripts_summary and active_mods sections
+    found_ss, ss_sec = _lookup_key(data, ("scripts_summary", "scriptsummary"))
+    if found_ss and isinstance(ss_sec, dict):
+        rep.scripts_summary = dict(ss_sec)
+
+    found_mods, mods_sec = _lookup_key(data, ("active_mods", "activemods", "mods"))
+    if found_mods and isinstance(mods_sec, list):
+        rep.active_mods = [m for m in mods_sec if isinstance(m, dict)]
 
     # 4. DWS Script States section
     script_section: Any = None
@@ -1988,7 +2049,13 @@ def print_perf_report(rep: PerfReportData) -> None:
             f"p99 {_fmt_opt(rep.frame_p99_ms, '.2f')}"
         )
     print(frame_line)
+    if rep.working_set_mb is not None or rep.peak_working_set_mb is not None:
+        ws_str = f"{rep.working_set_mb} MB avg" if rep.working_set_mb is not None else "n/a"
+        pk_str = f"{rep.peak_working_set_mb} MB peak" if rep.peak_working_set_mb is not None else "n/a"
+        print(f"  RAM     : {ws_str} | {pk_str}")
     print(f"  Verdict : {_derive_bottleneck(rep)}")
+    if rep.bottleneck_summary:
+        print(f"  Detail  : {rep.bottleneck_summary}")
 
     # 2. Render Stages
     print("-" * 78)
@@ -2042,6 +2109,18 @@ def print_perf_report(rep: PerfReportData) -> None:
     # 4. Top 15 Slowest DWS Script States
     print("-" * 78)
     print("4. TOP 15 SLOWEST DWS SCRIPT STATES")
+    if rep.scripts_summary:
+        ss = rep.scripts_summary
+        tot_calls = _as_int(ss.get("total_calls"))
+        avg_ms_f = _as_float(ss.get("avg_ms_per_frame"))
+        jit_pct = _as_float(ss.get("jit_pct"))
+        dist_st = _as_int(ss.get("distinct_states"))
+        print(
+            f"  Summary : {dist_st if dist_st is not None else 'n/a'} states | "
+            f"{tot_calls if tot_calls is not None else 'n/a'} calls | "
+            f"{_fmt_opt(avg_ms_f, '.2f', ' ms/frame')} | "
+            f"JIT {_fmt_opt(jit_pct, '.1f', '%')}"
+        )
     if rep.script_states:
         top15 = rep.script_states[:15]
         print(f"  {'#':>2}  {'Name':<30} {'Calls':>8} {'TotalMs':>9} {'AvgUs':>9} {'MaxMs':>8} {'JIT%':>6}")
@@ -2060,6 +2139,17 @@ def print_perf_report(rep: PerfReportData) -> None:
             print(f"  ... ({len(rep.script_states) - 15} additional states omitted)")
     else:
         print("  (0 DWS script states recorded)")
+
+    if rep.active_mods:
+        print("-" * 78)
+        print(f"5. ACTIVE MODS ({len(rep.active_mods)})")
+        for mod in rep.active_mods:
+            title = _safe_text(str(mod.get("title", "<unknown>")))
+            wid = mod.get("workshop_id")
+            fcount = mod.get("file_count")
+            tag = f"Workshop #{wid}" if mod.get("is_workshop") and wid else "Local"
+            fc_str = f" ({fcount} files)" if fcount else ""
+            print(f"  - {title} [{tag}]{fc_str}")
 
     print("=" * 78)
 
