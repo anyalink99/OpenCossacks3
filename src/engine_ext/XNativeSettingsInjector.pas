@@ -3,35 +3,28 @@ unit XNativeSettingsInjector;
 {******************************************************************************
   XNativeSettingsInjector - Native Cossacks 3 Settings Tabs (Engine & Mods)
   =============================================================================
-  Integrates directly into Cossacks 3's native Settings window ('Settings') as
-  two authentic native-styled tab pages inside the Settings parchment frame:
-    1. 'Engine': Win64 port settings (Borderless, VSync, FPS Limit, JIT64,
-       Resident Assets, Fast Shadows, FPS Counter/Corner, Frame-Time HUD,
-       Fast Unit Response, Replay Bar & Auto Snapshots).
-    2. 'Mods': Two structured sections inside the same parchment frame:
-       - Built-in Engine Mods (from XBuiltinMods, with MP Safe / SP Only badges)
-       - Game & Steam Workshop Mods (scrollable list from XLiveModSwitcher,
-         with checkboxes, Workshop / Local badges, and Apply & Reload Mods).
-
-  When Settings is open:
-    - Places 'Engine' and 'Mods' buttons directly below 'bhotkeys' inside
-      'col1' with the exact width, height, X alignment, and vertical spacing
-      of the native tab buttons (shifting 'bsetdefault' cleanly below if
-      needed so there is never an overlap).
-    - Renders NO side panel outside 'Settings.main'.
-    - While a native tab is active (nstNone), native 'col2' and 'col3' remain
-      100% visible and untouched.
-    - Clicking 'Engine' or 'Mods' hides 'col2' and 'col3' (preserving prior
-      visibility), unchecks native tab buttons, and renders the active page
-      inside the union rect of 'col2' + 'col3'.
-    - Clicking any native tab button or closing Settings restores 'col2' and
-      'col3' immediately and cleanly.
-
-  Also supports F10 standalone centered modal anywhere when Settings is closed,
-  with Engine | Mods tabs at the top.
+  Integrates directly into Cossacks 3's native Settings window ('Settings')
+  using REAL native Cossacks 3 GUI controls and dark smoked-leather visuals:
+    1. Left column ('col1'): Injects TWO REAL native 'btn.medium' TXButton
+       widgets ('bwin64engine' and 'bwin64mods') directly into 'col1',
+       re-laying out all 8 buttons ('bprofile', 'bvideo', 'bsound', 'bcontrol',
+       'bhotkeys', 'bwin64engine', 'bwin64mods', 'bsetdefault') with compact
+       non-overlapping vertical spacing safely inside 'col1'.
+    2. Right panel ('win64panel'): Builds a REAL native Cossacks 3 dark
+       smoked-leather skin window ('skin.background' + 'skin.header' +
+       'metalframe.*' forged-steel borders + native serif header text) and
+       real native footer TXButtons ('bwin64save', 'bwin64defaults',
+       'bwin64modsave', 'bwin64applymods'), keeping native 'col2'/'col3'
+       100% untouched whenever a native tab is active.
+    3. Page controls (Engine & Mods): Drawn transparently onto the real native
+       dark smoked-leather surface using Cossacks 3's exact dark-leather
+       color palette (warm gold-cream text, subtle bronze hairlines, dark
+       iron-bordered checkboxes, smoked-wood selectors, muted mod tags).
+    4. Standalone F10 modal: Uses the exact same dark smoked-leather aesthetic
+       anywhere in-match or in menus when Settings is closed.
 
   Compatibility:
-    - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi): Full OpenGL 2D UI & input.
+    - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi): Full native GUI + GL 2D UI.
     - Delphi 7.1 / Linux: Clean lightweight no-op stub.
 ******************************************************************************}
 
@@ -104,24 +97,36 @@ implementation
 
 {$IFDEF NATIVE_SETTINGS_WIN64}
 uses
-  Windows, OSWScene, XButton, XPortSettings, XBuiltinMods, XLiveModSwitcher;
+  Windows, OSWScene, OSWTexture, OSWVectorTypes, OSWGeometry,
+  XButton, XGui, XPortSettings, XBuiltinMods, XLiveModSwitcher;
 
 const
   MAX_NATIVE_TABS      = 6;
   MAX_BUILTIN_MODS     = 8;
   MAX_VISIBLE_MOD_ROWS = 12;
 
+  BTN_NAME_ENGINE      = 'bwin64engine';
+  BTN_NAME_MODS        = 'bwin64mods';
+  PANEL_NAME_ROOT      = 'win64panel';
+  PANEL_NAME_BACK      = 'backwin64';
+  PANEL_NAME_HEAD      = 'sh_0_shl';
+  PANEL_NAME_HEAD_TXT  = 'thead';
+  BTN_NAME_SAVE        = 'bwin64save';
+  BTN_NAME_DEFAULTS    = 'bwin64defaults';
+  BTN_NAME_MOD_SAVE    = 'bwin64modsave';
+  BTN_NAME_APPLY_MODS  = 'bwin64applymods';
+
   MODAL_WIDTH          = 748.0;
-  MODAL_HEIGHT         = 516.0;
+  MODAL_HEIGHT         = 504.0;
   HEADER_HEIGHT        = 34.0;
   SUBHEADER_HEIGHT     = 22.0;
-  TOGGLE_WIDTH         = 84.0;
-  SELECTOR_WIDTH       = 138.0;
-  ARROW_HIT_WIDTH      = 20.0;
+  TOGGLE_WIDTH         = 82.0;
+  SELECTOR_WIDTH       = 140.0;
+  ARROW_HIT_WIDTH      = 22.0;
   CTRL_HEIGHT          = 24.0;
-  CHECKBOX_SIZE        = 18.0;
-  SCROLLBAR_WIDTH      = 22.0;
-  MOD_ROW_HEIGHT       = 28.0;
+  CHECKBOX_SIZE        = 16.0;
+  SCROLLBAR_WIDTH      = 20.0;
+  MOD_ROW_HEIGHT       = 27.0;
 
   { Left column: Display & Performance (6 rows); Right column: HUD & Gameplay (7 rows) }
   cLeftColRows: array[0..5] of Integer = (
@@ -142,14 +147,17 @@ const
     NSI_ROW_SNAPSHOT_INTERVAL
   );
 
-  { Warm sepia & antique gold palette }
-  INK_R     = 0.145; INK_G     = 0.086; INK_B     = 0.039;
-  MUTED_R   = 0.360; MUTED_G   = 0.255; MUTED_B   = 0.155;
-  GOLD_R    = 1.000; GOLD_G    = 0.898; GOLD_B    = 0.588;
-  SUBGOLD_R = 0.784; SUBGOLD_G = 0.643; SUBGOLD_B = 0.369;
-  BRONZE_R  = 0.494; BRONZE_G  = 0.400; BRONZE_B  = 0.259;
-  STEEL_R   = 0.420; STEEL_G   = 0.467; STEEL_B   = 0.510;
-  STEEL_D_R = 0.106; STEEL_D_G = 0.125; STEEL_D_B = 0.149;
+  { Cossacks 3 Dark Smoked-Leather Settings Palette (matching native Sound Settings) }
+  TXT_CREAM_R   = 0.898; TXT_CREAM_G   = 0.808; TXT_CREAM_B   = 0.620; { #E5CE9E }
+  TXT_BRIGHT_R  = 0.949; TXT_BRIGHT_G  = 0.878; TXT_BRIGHT_B  = 0.714; { #F2E0B6 }
+  TXT_MUTED_R   = 0.678; TXT_MUTED_G   = 0.588; TXT_MUTED_B   = 0.451; { #AD9673 }
+  GOLD_R        = 0.902; GOLD_G        = 0.769; GOLD_B        = 0.478; { #E6C47A }
+  SUBGOLD_R     = 0.722; SUBGOLD_G     = 0.580; SUBGOLD_B     = 0.365; { #B8945D }
+  BRONZE_R      = 0.431; BRONZE_G      = 0.337; BRONZE_B      = 0.231; { #6E563B }
+  DIVIDER_R     = 0.588; DIVIDER_G     = 0.463; DIVIDER_B     = 0.298; { #96764C }
+  IRON_DARK_R   = 0.078; IRON_DARK_G   = 0.063; IRON_DARK_B   = 0.047; { #14100C }
+  WOOD_TOP_R    = 0.145; WOOD_TOP_G    = 0.102; WOOD_TOP_B    = 0.071; { #251A12 }
+  WOOD_BOT_R    = 0.090; WOOD_BOT_G    = 0.063; WOOD_BOT_B    = 0.043; { #17100B }
 
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu) }
   cTabEngine: array[TPortUILang] of AnsiString = (
@@ -377,17 +385,17 @@ const
   );
 
   cFlashReloading: array[TPortUILang] of AnsiString = (
-    'Reloading mods...',        { en }
-    'Перезагрузка модов...',    { ru }
-    'Перезавантаження модів...', { uk }
+    'Reloading mods...',          { en }
+    'Перезагрузка модов...',      { ru }
+    'Перезавантаження модів...',  { uk }
     'Mods werden neu geladen...', { de }
-    'Rechargement des mods...', { fr }
-    'Przeładowywanie modów...', { pl }
-    'Recargando mods...',       { es }
-    'Ricaricamento mod...',     { it }
-    'Načítání módů...',         { cs }
-    'A recarregar mods...',     { po }
-    'Modlar yenileniyor...'     { tu }
+    'Rechargement des mods...',   { fr }
+    'Przeładowywanie modów...',   { pl }
+    'Recargando mods...',         { es }
+    'Ricaricamento mod...',       { it }
+    'Načítání módů...',           { cs }
+    'A recarregar mods...',       { po }
+    'Modlar yenileniyor...'       { tu }
   );
 
   cBuiltinModLabels: array[TBuiltinModId, TPortUILang] of AnsiString = (
@@ -790,6 +798,15 @@ type
     RowIndex: Integer;
   end;
 
+  TCol1LayoutPlan = record
+    TopY: Integer;
+    GapProfile: Integer;
+    GapNormal: Integer;
+    GapDefault: Integer;
+    TotalHeight: Integer;
+    YPositions: array[0..7] of Integer;
+  end;
+
   TNativeSettingsState = record
     NativeOpen: Boolean;
     ManualOpen: Boolean;
@@ -800,23 +817,44 @@ type
     Col3Bounds: TRect;
     HotkeysBounds: TRect;
     AcceptBounds: TRect;
+    Win64BackBounds: TRect;
+    EngineBtnBounds: TRect;
+    ModsBtnBounds: TRect;
     HasCol1: Boolean;
     HasCol2: Boolean;
     HasCol3: Boolean;
     HasHotkeys: Boolean;
     HasAccept: Boolean;
+    HasWin64Back: Boolean;
+    HasEngineBtnBounds: Boolean;
+    HasModsBtnBounds: Boolean;
     TabSpacingY: Integer;
     NativeTabCount: Integer;
     NativeTabRects: array[0..MAX_NATIVE_TABS - 1] of TOverlayRect;
+    { Real native injected widgets (live only while Settings is open) }
+    NativeTabBtnsInjected: Boolean;
+    NativePanelBuilt: Boolean;
+    NativeFooterBtnsInjected: Boolean;
+    EngineBtnCtrl: TXButton;
+    ModsBtnCtrl: TXButton;
+    Win64PanelCtrl: TOSWBaseGuiControl;
+    Win64BackCtrl: TOSWBaseGuiControl;
+    Win64HeadTxtCtrl: TOSWBaseGuiTextControl;
+    SaveBtnCtrl: TXButton;
+    DefaultsBtnCtrl: TXButton;
+    ModsSaveBtnCtrl: TXButton;
+    ApplyModsBtnCtrl: TXButton;
+    LastCaptionLang: TPortUILang;
+    LastCaptionValid: Boolean;
+    LastHeaderTab: TNativeSettingsTab;
+    LastFlashSaveShown: Boolean;
+    LastFlashReloadShown: Boolean;
     { Native col2/col3 visibility preservation }
     ColsHiddenByUs: Boolean;
     SavedCol2Visible: Boolean;
     SavedCol3Visible: Boolean;
     PendingHideCols: Boolean;
     PendingRestoreCols: Boolean;
-    { Native bsetdefault vertical shift tracking }
-    ShiftedDefCtrl: Pointer;
-    ShiftedDefOrigY: Integer;
     LastGuiRoot: TOSWBaseGuiControl;
     { Computed UI layout rects }
     ViewportW: Integer;
@@ -862,6 +900,93 @@ type
 
 var
   GState: TNativeSettingsState;
+
+{ ============================================================================
+  UTF-8 <-> Cossacks 3 Native Single-Byte / Wide GUI Text Helpers
+  ============================================================================ }
+
+function GetLangAnsiCodePage(Lang: TPortUILang): Cardinal;
+begin
+  case Lang of
+    ulRu, ulUk: Result := 1251; { Cyrillic }
+    ulPl, ulCs: Result := 1250; { Central European }
+    ulTu:       Result := 1254; { Turkish }
+  else
+    Result := 1252;             { Western European }
+  end;
+end;
+
+function StripCheckmarkPrefix(const Utf8: AnsiString): AnsiString;
+begin
+  { Native bitmap fonts do not have U+2713 checkmark glyph -> strip cleanly }
+  if (Length(Utf8) >= 4) and (Utf8[1] = #$E2) and (Utf8[2] = #$9C) and
+     (Utf8[3] = #$93) and (Utf8[4] = ' ') then
+    Result := Copy(Utf8, 5, Length(Utf8) - 4)
+  else if (Length(Utf8) >= 3) and (Utf8[1] = #$E2) and (Utf8[2] = #$9C) and
+          (Utf8[3] = #$93) then
+    Result := Copy(Utf8, 4, Length(Utf8) - 3)
+  else
+    Result := Utf8;
+end;
+
+function Utf8ToWideStr(const Utf8: AnsiString): WideString;
+var
+  SrcLen, DstLen: Integer;
+begin
+  Result := '';
+  SrcLen := Length(Utf8);
+  if SrcLen = 0 then
+    Exit;
+  DstLen := MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8), SrcLen, nil, 0);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8), SrcLen, PWideChar(Result), DstLen);
+  end;
+end;
+
+function Utf8ToNativeGuiAnsi(const Utf8: AnsiString; Lang: TPortUILang): AnsiString;
+var
+  Clean: AnsiString;
+  WStr: WideString;
+  DstLen: Integer;
+  CP: Cardinal;
+begin
+  Result := '';
+  Clean := StripCheckmarkPrefix(Utf8);
+  if Clean = '' then
+    Exit;
+  WStr := Utf8ToWideStr(Clean);
+  if Length(WStr) = 0 then
+  begin
+    Result := Clean;
+    Exit;
+  end;
+  CP := GetLangAnsiCodePage(Lang);
+  DstLen := WideCharToMultiByte(CP, 0, PWideChar(WStr), Length(WStr), nil, 0, nil, nil);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    WideCharToMultiByte(CP, 0, PWideChar(WStr), Length(WStr), PAnsiChar(Result), DstLen, nil, nil);
+  end
+  else
+    Result := Clean;
+end;
+
+procedure SetNativeTextControlCaptionUtf8(TxtCtrl: TOSWBaseGuiTextControl;
+  const Utf8: AnsiString; Lang: TPortUILang);
+begin
+  if TxtCtrl = nil then
+    Exit;
+  if TxtCtrl.FWideFont <> nil then
+    TxtCtrl.SetWideCaption(Utf8ToWideStr(StripCheckmarkPrefix(Utf8)))
+  else
+    TxtCtrl.SetCaption(Utf8ToNativeGuiAnsi(Utf8, Lang));
+end;
+
+{ ============================================================================
+  Utility & GUI Tree Lookup Helpers
+  ============================================================================ }
 
 function GetNowMs: Int64;
 begin
@@ -914,6 +1039,23 @@ begin
   Result := Parent.ChildElementByName(Name);
   if Result = nil then
     Result := FindGuiControlByNameRecursive(Parent, Name);
+end;
+
+function FindGuiBaseControl(StartCtrl: TOSWBaseSceneObject): TXBaseControl;
+var
+  Cur: TOSWBaseSceneObject;
+begin
+  Result := nil;
+  Cur := StartCtrl;
+  while Cur <> nil do
+  begin
+    if Cur is TXBaseControl then
+    begin
+      Result := TXBaseControl(Cur);
+      Exit;
+    end;
+    Cur := Cur.FParent;
+  end;
 end;
 
 function IsControlChainVisible(Ctrl: TOSWBaseSceneObject; StopAt: TOSWBaseSceneObject): Boolean;
@@ -1001,6 +1143,983 @@ begin
   Result := True;
 end;
 
+{ ============================================================================
+  Deterministic Compact 8-Button Layout Planner for 'col1' (ZERO Overlap!)
+  ============================================================================ }
+
+function PlanCol1ButtonLayout(Col1Height, BtnHeight: Integer;
+  HasProfile, HasDefault: Boolean; CategoryCount: Integer): TCol1LayoutPlan;
+var
+  TotalBtns, NormalGaps, BottomMargin, MaxBottom, Extra, ShiftY, CurY, I, Idx: Integer;
+begin
+  FillChar(Result, SizeOf(Result), 0);
+  if BtnHeight <= 0 then BtnHeight := 44;
+  if Col1Height <= 0 then Col1Height := 499;
+  if CategoryCount < 1 then CategoryCount := 1;
+
+  TotalBtns := CategoryCount;
+  if HasProfile then Inc(TotalBtns);
+  if HasDefault then Inc(TotalBtns);
+  NormalGaps := CategoryCount - 1;
+  if NormalGaps < 0 then NormalGaps := 0;
+
+  if HasProfile then
+    Result.TopY := 24
+  else
+    Result.TopY := 32;
+  Result.GapProfile := 14;
+  Result.GapNormal := 7;
+  Result.GapDefault := 16;
+  BottomMargin := 12;
+  MaxBottom := Col1Height - BottomMargin;
+
+  { Compute total height and gently tighten margins/gaps if buttons are taller }
+  Result.TotalHeight := Result.TopY + TotalBtns * BtnHeight + NormalGaps * Result.GapNormal;
+  if HasProfile then Inc(Result.TotalHeight, Result.GapProfile);
+  if HasDefault then Inc(Result.TotalHeight, Result.GapDefault);
+
+  while (Result.TotalHeight > MaxBottom) and (Result.TopY > 8) do
+  begin
+    Dec(Result.TopY);
+    Dec(Result.TotalHeight);
+  end;
+  while (Result.TotalHeight > MaxBottom) and (Result.GapDefault > 10) do
+  begin
+    Dec(Result.GapDefault);
+    Dec(Result.TotalHeight);
+  end;
+  while (Result.TotalHeight > MaxBottom) and HasProfile and (Result.GapProfile > 8) do
+  begin
+    Dec(Result.GapProfile);
+    Dec(Result.TotalHeight);
+  end;
+  while (Result.TotalHeight > MaxBottom) and (NormalGaps > 0) and (Result.GapNormal > 3) do
+  begin
+    Dec(Result.GapNormal);
+    Dec(Result.TotalHeight, NormalGaps);
+  end;
+  while (Result.TotalHeight > Col1Height - 4) and (Result.TopY > 2) do
+  begin
+    Dec(Result.TopY);
+    Dec(Result.TotalHeight);
+  end;
+
+  { Center slightly vertically if there is generous spare space }
+  Extra := MaxBottom - Result.TotalHeight;
+  if Extra > 24 then
+  begin
+    ShiftY := Extra div 3;
+    if Result.TopY + ShiftY > 36 then
+      ShiftY := 36 - Result.TopY;
+    if ShiftY > 0 then
+    begin
+      Inc(Result.TopY, ShiftY);
+      Inc(Result.TotalHeight, ShiftY);
+    end;
+  end;
+
+  { Populate sequential Y positions }
+  CurY := Result.TopY;
+  Idx := 0;
+  if HasProfile then
+  begin
+    Result.YPositions[Idx] := CurY;
+    Inc(Idx);
+    Inc(CurY, BtnHeight + Result.GapProfile);
+  end;
+  for I := 0 to CategoryCount - 1 do
+  begin
+    if Idx <= High(Result.YPositions) then
+      Result.YPositions[Idx] := CurY;
+    Inc(Idx);
+    if I < CategoryCount - 1 then
+      Inc(CurY, BtnHeight + Result.GapNormal)
+    else
+      Inc(CurY, BtnHeight);
+  end;
+  if HasDefault then
+  begin
+    Inc(CurY, Result.GapDefault);
+    if Idx <= High(Result.YPositions) then
+      Result.YPositions[Idx] := CurY;
+  end;
+end;
+
+{ ============================================================================
+  Real Native Cossacks 3 TXButton & Dark Smoked-Leather Skin Window Injection
+  ============================================================================ }
+
+function GetGuiMaterialDims(MatLib: TOSWMaterialLibrary; const MatName: AnsiString;
+  out W, H: Integer): Boolean;
+var
+  LM: TOSWLibMaterial;
+  Tex: TOSWTexture;
+begin
+  Result := False;
+  W := 0;
+  H := 0;
+  if (MatLib = nil) or (MatName = '') then
+    Exit;
+  LM := MatLib.LibMaterialByName(MatName);
+  if (LM = nil) or (LM.Material = nil) then
+    Exit;
+  Tex := LM.Material.GetTexture;
+  if Tex = nil then
+    Exit;
+  W := OSWGeometry.Round(Tex.FTextureWidth * LM.TextureScale.FCoords[0]);
+  H := OSWGeometry.Round(Tex.FTextureHeight * LM.TextureScale.FCoords[1]);
+  Result := (W > 0) and (H > 0);
+end;
+
+function AddBlankGuiContainer(Parent: TOSWBaseGuiControl; MatLib: TOSWMaterialLibrary;
+  const ElemName: AnsiString; HAlign: TOSWHAlign; VAlign: TOSWVAlign;
+  PosX, PosY, W, H: Integer): TOSWImageGuiControl;
+begin
+  Result := TOSWImageGuiControl(Parent.AddNewChild(TOSWImageGuiControl));
+  if Result = nil then
+    Exit;
+  Result.FName := ElemName;
+  Result.FInputOptions := [];
+  if MatLib <> nil then
+  begin
+    Result.SetMaterialLibrary(MatLib);
+    if MatLib.LibMaterialByName('blank') <> nil then
+      Result.SetMaterialName('blank');
+  end;
+  Result.FHorizontalAlignment := HAlign;
+  Result.FVerticalAlignment := VAlign;
+  Result.FPositionX := PosX;
+  Result.FPositionY := PosY;
+  Result.FWidth := W;
+  Result.FHeight := H;
+  Result.FLogicWidth := W;
+  Result.FLogicHeight := H;
+  Result.SetVisible(True);
+end;
+
+function AddTileScaleImage(Parent: TOSWBaseGuiControl; MatLib: TOSWMaterialLibrary;
+  const ElemName, MatName: AnsiString; HAlign: TOSWHAlign; VAlign: TOSWVAlign;
+  PosX, PosY, ReqW, ReqH: Integer): TOSWImageGuiControl;
+var
+  MatW, MatH, FinalW, FinalH: Integer;
+  ScaleX, ScaleY: Single;
+begin
+  Result := nil;
+  if (Parent = nil) or (MatLib = nil) or (MatName = '') then
+    Exit;
+  if not GetGuiMaterialDims(MatLib, MatName, MatW, MatH) then
+    Exit;
+
+  FinalW := ReqW;
+  FinalH := ReqH;
+  ScaleX := 1.0;
+  ScaleY := 1.0;
+
+  if FinalW <> 0 then
+    ScaleX := FinalW / MatW
+  else
+    FinalW := MatW;
+  if FinalH <> 0 then
+    ScaleY := FinalH / MatH
+  else
+    FinalH := MatH;
+
+  if ScaleX > 1.0 then ScaleX := 1.0;
+  if ScaleY > 1.0 then ScaleY := 1.0;
+  if FinalW < 0 then ScaleX := -ScaleX;
+  if FinalH < 0 then ScaleY := -ScaleY;
+
+  Result := TOSWImageGuiControl(Parent.AddNewChild(TOSWImageGuiControl));
+  if Result = nil then
+    Exit;
+  Result.FName := ElemName;
+  Result.FInputOptions := [];
+  Result.SetMaterialLibrary(MatLib);
+  Result.SetMaterialName(MatName);
+  Result.FHorizontalAlignment := HAlign;
+  Result.FVerticalAlignment := VAlign;
+  Result.FTileScaleX := ScaleX;
+  Result.FTileScaleY := ScaleY;
+  Result.FPositionX := PosX;
+  Result.FPositionY := PosY;
+  Result.FWidth := FinalW;
+  Result.FHeight := FinalH;
+  Result.FLogicWidth := FinalW;
+  Result.FLogicHeight := FinalH;
+  Result.SetVisible(True);
+end;
+
+procedure AddNativeMetalLine(Parent: TOSWBaseGuiControl; MatLib: TOSWMaterialLibrary;
+  const Prefix: AnsiString; HAlign: TOSWHAlign; VAlign: TOSWVAlign;
+  PosX, PosY, ReqW, ReqH: Integer; LeftTop: Boolean);
+var
+  TwTop, ThTop, TwLeft, ThLeft, TileCount, I, SegSize: Integer;
+begin
+  if (Parent = nil) or (MatLib = nil) then
+    Exit;
+  if not GetGuiMaterialDims(MatLib, 'metalframe.top', TwTop, ThTop) then
+    Exit;
+  if not GetGuiMaterialDims(MatLib, 'metalframe.left', TwLeft, ThLeft) then
+    Exit;
+
+  if ReqW > 0 then
+  begin
+    TileCount := ReqW div TwTop;
+    if (ReqW mod TwTop) > 0 then Inc(TileCount);
+    for I := 0 to TileCount - 1 do
+    begin
+      SegSize := ReqW - I * TwTop;
+      if SegSize > TwTop then SegSize := TwTop;
+      if LeftTop then
+        AddTileScaleImage(Parent, MatLib, Prefix + 't_' + IntToStr(I), 'metalframe.top',
+          HAlign, VAlign, PosX + I * TwTop, PosY, SegSize, 0)
+      else
+        AddTileScaleImage(Parent, MatLib, Prefix + 'b_' + IntToStr(I), 'metalframe.bottom',
+          HAlign, VAlign, PosX + I * TwTop, PosY, SegSize, 0);
+    end;
+  end
+  else if ReqH > 0 then
+  begin
+    TileCount := ReqH div ThLeft;
+    if (ReqH mod ThLeft) > 0 then Inc(TileCount);
+    for I := 0 to TileCount - 1 do
+    begin
+      SegSize := ReqH - I * ThLeft;
+      if SegSize > ThLeft then SegSize := ThLeft;
+      if LeftTop then
+        AddTileScaleImage(Parent, MatLib, Prefix + 'l_' + IntToStr(I), 'metalframe.left',
+          HAlign, VAlign, PosX, PosY + I * ThLeft, 0, SegSize)
+      else
+        AddTileScaleImage(Parent, MatLib, Prefix + 'r_' + IntToStr(I), 'metalframe.right',
+          HAlign, VAlign, PosX, PosY + I * ThLeft, 0, SegSize);
+    end;
+  end;
+end;
+
+procedure ConfigureNativeButtonFromRef(Btn, RefBtn: TXButton;
+  const ElemName, FallbackMatBase: AnsiString; WidthOverride, HeightOverride: Integer);
+var
+  MatLib: TOSWMaterialLibrary;
+begin
+  if Btn = nil then
+    Exit;
+
+  MatLib := Btn.GetMaterialLibrary;
+  if (MatLib = nil) and (RefBtn <> nil) then
+    MatLib := RefBtn.GetMaterialLibrary;
+  if MatLib <> nil then
+    Btn.SetMaterialLibrary(MatLib);
+
+  if RefBtn <> nil then
+    Btn.Assign(RefBtn);
+
+  { Fallback material setup if template button had no textures assigned }
+  if (Btn.FUp <> nil) and (Btn.FUp.FTextureName = '') and (FallbackMatBase <> '') and
+     (MatLib <> nil) and (MatLib.LibMaterialByName(FallbackMatBase + '.normal') <> nil) then
+  begin
+    Btn.FUp.SetTextureName(FallbackMatBase + '.normal');
+    if Btn.FHover <> nil then Btn.FHover.SetTextureName(FallbackMatBase + '.hover');
+    if Btn.FDown <> nil then Btn.FDown.SetTextureName(FallbackMatBase + '.pressed');
+    if Btn.FDisabled <> nil then Btn.FDisabled.SetTextureName(FallbackMatBase + '.disabled');
+    if Btn.FCheckOn <> nil then Btn.FCheckOn.SetTextureName(FallbackMatBase + '.checked');
+    Btn.FHoverEnabled := True;
+  end;
+
+  { Strip script hooks & tags so Cossacks 3's script engine never chokes on our widgets }
+  Btn.FName := ElemName;
+  Btn.Tag := 0;
+  Btn.FScriptStateIndex := -1;
+  Btn.FStringTag := '';
+  Btn.FHint := '';
+  Btn.FOnPress := nil;
+  Btn.FOnRelease := nil;
+  Btn.FOnClick := nil;
+  Btn.FOnMouseDown := nil;
+  Btn.FOnMouseUp := nil;
+  Btn.FOnMouseEnter := nil;
+  Btn.FOnMouseLeave := nil;
+  Btn.FOnFadeIn := nil;
+  Btn.FOnFadeOut := nil;
+  Btn.FOnFreeze := nil;
+  Btn.FInputOptions := [ceMouse];
+  Btn.FChecked := False;
+  Btn.SetEnable(True);
+  Btn.SetVisible(True);
+
+  if WidthOverride > 0 then
+  begin
+    Btn.FWidth := WidthOverride;
+    Btn.FLogicWidth := WidthOverride;
+    Btn.FHitMask := nil;
+  end;
+  if HeightOverride > 0 then
+  begin
+    Btn.FHeight := HeightOverride;
+    Btn.FLogicHeight := HeightOverride;
+    Btn.FHitMask := nil;
+  end;
+
+  if Btn.FUp <> nil then
+    Btn.SetCurrentProperty(Btn.FUp);
+end;
+
+procedure EnsureNativeButtonCaption(Btn: TXButton; RefTxt: TOSWBaseGuiTextControl;
+  const CaptionUtf8: AnsiString; Lang: TPortUILang);
+var
+  ChildCtrl: TOSWBaseGuiControl;
+  TxtCtrl: TOSWBaseGuiTextControl;
+  Locked: Boolean;
+  TxtW: Integer;
+begin
+  if Btn = nil then
+    Exit;
+  ChildCtrl := Btn.ChildElementByName('txtbtn');
+  if (ChildCtrl <> nil) and (ChildCtrl is TOSWBaseGuiTextControl) then
+    TxtCtrl := TOSWBaseGuiTextControl(ChildCtrl)
+  else
+  begin
+    Locked := (Btn.Scene <> nil);
+    if Locked then Btn.Scene.BeginLock;
+    try
+      TxtCtrl := TOSWBaseGuiTextControl(Btn.AddNewChild(TOSWBaseGuiTextControl));
+      if TxtCtrl <> nil then
+      begin
+        if RefTxt <> nil then
+          TxtCtrl.Assign(RefTxt)
+        else
+        begin
+          TxtCtrl.FColor[0] := 1.0 * 0.9;
+          TxtCtrl.FColor[1] := (220.0 / 255.0) * 0.9;
+          TxtCtrl.FColor[2] := (170.0 / 255.0) * 0.9;
+          TxtCtrl.FColor[3] := 1.0;
+        end;
+        TxtCtrl.FName := 'txtbtn';
+        TxtCtrl.FInputOptions := [];
+        TxtCtrl.FHorizontalAlignment := halParentMiddle;
+        TxtCtrl.FVerticalAlignment := valParentMiddle;
+        TxtCtrl.FPositionX := 0;
+        TxtCtrl.FPositionY := 0;
+        TxtCtrl.FTextHAlign := halMiddle;
+        TxtCtrl.FTextVAlign := valMiddle;
+        TxtCtrl.FTextFormatted := False;
+        TxtCtrl.SetVisible(True);
+      end;
+    finally
+      if Locked then Btn.Scene.EndLock;
+    end;
+  end;
+
+  if TxtCtrl <> nil then
+  begin
+    TxtW := Btn.FWidth - 14;
+    if TxtW < 32 then TxtW := Btn.FWidth;
+    TxtCtrl.FWidth := TxtW;
+    TxtCtrl.FLogicWidth := TxtW;
+    TxtCtrl.FHeight := Btn.FHeight;
+    TxtCtrl.FLogicHeight := Btn.FHeight;
+    SetNativeTextControlCaptionUtf8(TxtCtrl, CaptionUtf8, Lang);
+  end;
+end;
+
+function CreateOrGetInjectedButton(BaseCtrl: TXBaseControl; Parent: TOSWBaseGuiControl;
+  RefBtn: TXButton; RefTxt: TOSWBaseGuiTextControl;
+  const ElemName, FallbackMatBase, CaptionUtf8: AnsiString; Lang: TPortUILang;
+  WidthOverride, HeightOverride: Integer): TXButton;
+var
+  Existing: TOSWBaseGuiControl;
+  Locked: Boolean;
+begin
+  Result := nil;
+  if (Parent = nil) or (RefBtn = nil) then
+    Exit;
+
+  Existing := Parent.ChildElementByName(ElemName);
+  if (Existing <> nil) and (Existing is TXButton) then
+  begin
+    Result := TXButton(Existing);
+    if (not GState.LastCaptionValid) or (GState.LastCaptionLang <> Lang) then
+      EnsureNativeButtonCaption(Result, RefTxt, CaptionUtf8, Lang);
+    Exit;
+  end;
+
+  Locked := (Parent.Scene <> nil);
+  if Locked then Parent.Scene.BeginLock;
+  try
+    if (BaseCtrl <> nil) and (BaseCtrl.FButtons <> nil) then
+      Result := BaseCtrl.AddNewElementParent('btn.dummy', ElemName, 0, Parent)
+    else
+      Result := TXButton(Parent.AddNewChild(TXButton));
+
+    if Result <> nil then
+      ConfigureNativeButtonFromRef(Result, RefBtn, ElemName, FallbackMatBase,
+        WidthOverride, HeightOverride);
+  finally
+    if Locked then Parent.Scene.EndLock;
+  end;
+
+  if Result <> nil then
+    EnsureNativeButtonCaption(Result, RefTxt, CaptionUtf8, Lang);
+end;
+
+procedure EnsureAndLayoutCol1Buttons(SettingsCtrl, Col1Ctrl: TOSWBaseGuiControl;
+  BaseCtrl: TXBaseControl);
+var
+  RefCtrl, RefTxtCtrl: TOSWBaseGuiControl;
+  RefBtn, EngineBtn, ModsBtn: TXButton;
+  RefTxt: TOSWBaseGuiTextControl;
+  ProfileCtrl, VideoCtrl, SoundCtrl, ControlCtrl, HotkeysCtrl, DefCtrl: TOSWBaseGuiControl;
+  Ordered: array[0..7] of TOSWBaseGuiControl;
+  HasProfile, HasDefault: Boolean;
+  CatCount, TotalCount, I, BtnH, Col1H, TargetY: Integer;
+  Plan: TCol1LayoutPlan;
+  Lang: TPortUILang;
+  MovedAny: Boolean;
+begin
+  GState.EngineBtnCtrl := nil;
+  GState.ModsBtnCtrl := nil;
+  GState.NativeTabBtnsInjected := False;
+  if (SettingsCtrl = nil) or (Col1Ctrl = nil) then
+    Exit;
+
+  ProfileCtrl := FindChildCtrl(Col1Ctrl, 'bprofile');
+  VideoCtrl   := FindChildCtrl(Col1Ctrl, 'bvideo');
+  SoundCtrl   := FindChildCtrl(Col1Ctrl, 'bsound');
+  ControlCtrl := FindChildCtrl(Col1Ctrl, 'bcontrol');
+  HotkeysCtrl := FindChildCtrl(Col1Ctrl, 'bhotkeys');
+  DefCtrl     := FindChildCtrl(Col1Ctrl, 'bsetdefault');
+
+  RefCtrl := HotkeysCtrl;
+  if RefCtrl = nil then RefCtrl := ControlCtrl;
+  if RefCtrl = nil then RefCtrl := SoundCtrl;
+  if RefCtrl = nil then RefCtrl := VideoCtrl;
+  if (RefCtrl = nil) or (not (RefCtrl is TXButton)) then
+    Exit;
+  RefBtn := TXButton(RefCtrl);
+
+  RefTxtCtrl := FindChildCtrl(RefBtn, 'txtbtn');
+  if (RefTxtCtrl <> nil) and (RefTxtCtrl is TOSWBaseGuiTextControl) then
+    RefTxt := TOSWBaseGuiTextControl(RefTxtCtrl)
+  else
+    RefTxt := nil;
+
+  Lang := GetPortUILang;
+  EngineBtn := CreateOrGetInjectedButton(BaseCtrl, Col1Ctrl, RefBtn, RefTxt,
+    BTN_NAME_ENGINE, 'btn.medium', cTabEngine[Lang], Lang, 0, 0);
+  ModsBtn := CreateOrGetInjectedButton(BaseCtrl, Col1Ctrl, RefBtn, RefTxt,
+    BTN_NAME_MODS, 'btn.medium', cTabMods[Lang], Lang, 0, 0);
+
+  if (EngineBtn = nil) or (ModsBtn = nil) then
+    Exit;
+
+  GState.EngineBtnCtrl := EngineBtn;
+  GState.ModsBtnCtrl := ModsBtn;
+  GState.NativeTabBtnsInjected := True;
+
+  { Sync checked visual state on our two real native col1 TXButtons }
+  EngineBtn.FChecked := (GState.ActiveTab = nstEngine);
+  ModsBtn.FChecked   := (GState.ActiveTab = nstMods);
+  if (GState.ActiveTab <> nstEngine) and (EngineBtn.FUp <> nil) then
+    EngineBtn.SetCurrentProperty(EngineBtn.FUp);
+  if (GState.ActiveTab <> nstMods) and (ModsBtn.FUp <> nil) then
+    ModsBtn.SetCurrentProperty(ModsBtn.FUp);
+
+  { Build ordered list of visible col1 buttons for clean zero-overlap vertical layout }
+  TotalCount := 0;
+  HasProfile := (ProfileCtrl <> nil) and ProfileCtrl.FVisible;
+  if HasProfile then
+  begin
+    Ordered[TotalCount] := ProfileCtrl;
+    Inc(TotalCount);
+  end;
+
+  CatCount := 0;
+  if (VideoCtrl <> nil) and VideoCtrl.FVisible then
+  begin
+    Ordered[TotalCount] := VideoCtrl; Inc(TotalCount); Inc(CatCount);
+  end;
+  if (SoundCtrl <> nil) and SoundCtrl.FVisible then
+  begin
+    Ordered[TotalCount] := SoundCtrl; Inc(TotalCount); Inc(CatCount);
+  end;
+  if (ControlCtrl <> nil) and ControlCtrl.FVisible then
+  begin
+    Ordered[TotalCount] := ControlCtrl; Inc(TotalCount); Inc(CatCount);
+  end;
+  if (HotkeysCtrl <> nil) and HotkeysCtrl.FVisible then
+  begin
+    Ordered[TotalCount] := HotkeysCtrl; Inc(TotalCount); Inc(CatCount);
+  end;
+  Ordered[TotalCount] := EngineBtn; Inc(TotalCount); Inc(CatCount);
+  Ordered[TotalCount] := ModsBtn;   Inc(TotalCount); Inc(CatCount);
+
+  HasDefault := (DefCtrl <> nil) and DefCtrl.FVisible;
+  if HasDefault then
+  begin
+    Ordered[TotalCount] := DefCtrl;
+    Inc(TotalCount);
+  end;
+
+  BtnH := RefBtn.FHeight;
+  if BtnH <= 0 then BtnH := RefBtn.FLogicHeight;
+  if BtnH <= 0 then BtnH := 44;
+
+  Col1H := Col1Ctrl.FHeight;
+  if Col1H <= 0 then Col1H := Col1Ctrl.FLogicHeight;
+  if Col1H <= 0 then Col1H := 499;
+
+  Plan := PlanCol1ButtonLayout(Col1H, BtnH, HasProfile, HasDefault, CatCount);
+
+  MovedAny := False;
+  for I := 0 to TotalCount - 1 do
+  begin
+    TargetY := Plan.YPositions[I];
+    if (Ordered[I].FHorizontalAlignment <> RefBtn.FHorizontalAlignment) or
+       (Ordered[I].FVerticalAlignment <> valParentTop) or
+       (Ordered[I].FPositionX <> RefBtn.FPositionX) or
+       (Ordered[I].FPositionY <> TargetY) then
+    begin
+      Ordered[I].FHorizontalAlignment := RefBtn.FHorizontalAlignment;
+      Ordered[I].FVerticalAlignment := valParentTop;
+      Ordered[I].FPositionX := RefBtn.FPositionX;
+      Ordered[I].FPositionY := TargetY;
+      Ordered[I].InvalidateParentPositions;
+      MovedAny := True;
+    end;
+  end;
+  if MovedAny then
+    Col1Ctrl.InvalidateChildrenPositions;
+end;
+
+procedure EnsureNativeWin64Panel(SettingsCtrl, Col2Ctrl, Col3Ctrl: TOSWBaseGuiControl;
+  BaseCtrl: TXBaseControl);
+var
+  Existing: TOSWBaseGuiControl;
+  PanelCtrl, BackCtrl, BgCont, LCont, RCont, TCont, BCont, CornersCont, HeadShl: TOSWImageGuiControl;
+  HeadTxtCtrl: TOSWBaseGuiTextControl;
+  RefMediumCtrl, RefSmallCtrl, RefBtnTxtCtrl, RefHeadTxtCtrl: TOSWBaseGuiControl;
+  RefMediumBtn, RefSmallBtn: TXButton;
+  RefBtnTxt, RefHeadTxt: TOSWBaseGuiTextControl;
+  MatLib: TOSWMaterialLibrary;
+  TwBg, ThBg, TwL, ThL, TwR, ThR, TwT, ThT, TwB, ThB: Integer;
+  TwCLT, ThCLT, TwCRT, ThCRT, TwCLB, ThCLB, TwCRB, ThCRB: Integer;
+  TwHeadL, ThHeadL, TwHeadR, ThHeadR, SkinHeadOffset: Integer;
+  PanelCenterX, PanelY, PanelW, PanelH, BackW, BackH, PadTop: Integer;
+  SpanLeft, SpanRight, Back2W, BackSetW: Integer;
+  TileW, TileH, TmpW, TmpH, I, J, SegW, SegH: Integer;
+  TileImg: TOSWImageGuiControl;
+  ScaleX, ScaleY: Single;
+  Locked: Boolean;
+  Lang: TPortUILang;
+begin
+  GState.Win64PanelCtrl := nil;
+  GState.Win64BackCtrl := nil;
+  GState.Win64HeadTxtCtrl := nil;
+  GState.SaveBtnCtrl := nil;
+  GState.DefaultsBtnCtrl := nil;
+  GState.ModsSaveBtnCtrl := nil;
+  GState.ApplyModsBtnCtrl := nil;
+  GState.NativePanelBuilt := False;
+  GState.NativeFooterBtnsInjected := False;
+
+  if (SettingsCtrl = nil) or (Col2Ctrl = nil) then
+    Exit;
+
+  Lang := GetPortUILang;
+
+  { Locate reference native buttons & text controls for exact style/font cloning }
+  RefMediumCtrl := FindChildCtrl(SettingsCtrl, 'bhotkeys');
+  if RefMediumCtrl = nil then RefMediumCtrl := FindChildCtrl(SettingsCtrl, 'bvideo');
+  if (RefMediumCtrl <> nil) and (RefMediumCtrl is TXButton) then
+    RefMediumBtn := TXButton(RefMediumCtrl)
+  else
+    RefMediumBtn := nil;
+
+  RefSmallCtrl := FindChildCtrl(SettingsCtrl, 'baccept');
+  if (RefSmallCtrl <> nil) and (RefSmallCtrl is TXButton) then
+    RefSmallBtn := TXButton(RefSmallCtrl)
+  else
+    RefSmallBtn := RefMediumBtn;
+
+  if RefMediumBtn = nil then
+    Exit;
+
+  MatLib := RefMediumBtn.GetMaterialLibrary;
+  if MatLib = nil then
+    Exit;
+
+  RefBtnTxtCtrl := FindChildCtrl(RefMediumBtn, 'txtbtn');
+  if (RefBtnTxtCtrl <> nil) and (RefBtnTxtCtrl is TOSWBaseGuiTextControl) then
+    RefBtnTxt := TOSWBaseGuiTextControl(RefBtnTxtCtrl)
+  else
+    RefBtnTxt := nil;
+
+  RefHeadTxtCtrl := FindChildCtrl(Col2Ctrl, 'thead');
+  if (RefHeadTxtCtrl <> nil) and (RefHeadTxtCtrl is TOSWBaseGuiTextControl) then
+    RefHeadTxt := TOSWBaseGuiTextControl(RefHeadTxtCtrl)
+  else
+    RefHeadTxt := RefBtnTxt;
+
+  { Reuse already-injected native dark smoked-leather panel if still attached }
+  Existing := SettingsCtrl.ChildElementByName(PANEL_NAME_ROOT);
+  if Existing <> nil then
+  begin
+    GState.Win64PanelCtrl := Existing;
+    GState.Win64BackCtrl := FindChildCtrl(Existing, PANEL_NAME_BACK);
+    if GState.Win64BackCtrl <> nil then
+    begin
+      RefHeadTxtCtrl := FindChildCtrl(GState.Win64BackCtrl, PANEL_NAME_HEAD_TXT);
+      if (RefHeadTxtCtrl <> nil) and (RefHeadTxtCtrl is TOSWBaseGuiTextControl) then
+        GState.Win64HeadTxtCtrl := TOSWBaseGuiTextControl(RefHeadTxtCtrl);
+      GState.SaveBtnCtrl := TXButton(FindChildCtrl(GState.Win64BackCtrl, BTN_NAME_SAVE));
+      GState.DefaultsBtnCtrl := TXButton(FindChildCtrl(GState.Win64BackCtrl, BTN_NAME_DEFAULTS));
+      GState.ModsSaveBtnCtrl := TXButton(FindChildCtrl(GState.Win64BackCtrl, BTN_NAME_MOD_SAVE));
+      GState.ApplyModsBtnCtrl := TXButton(FindChildCtrl(GState.Win64BackCtrl, BTN_NAME_APPLY_MODS));
+      GState.NativePanelBuilt := True;
+      GState.NativeFooterBtnsInjected :=
+        (GState.SaveBtnCtrl <> nil) and (GState.DefaultsBtnCtrl <> nil) and
+        (GState.ModsSaveBtnCtrl <> nil) and (GState.ApplyModsBtnCtrl <> nil);
+    end;
+    Exit;
+  end;
+
+  { Verify native skin & header materials exist before building native skin window }
+  if (not GetGuiMaterialDims(MatLib, 'skin.background', TwBg, ThBg)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.left', TwL, ThL)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.right', TwR, ThR)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.top', TwT, ThT)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.bottom', TwB, ThB)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.corner_lt', TwCLT, ThCLT)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.corner_rt', TwCRT, ThCRT)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.corner_lb', TwCLB, ThCLB)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.corner_rb', TwCRB, ThCRB)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.header.l', TwHeadL, ThHeadL)) or
+     (not GetGuiMaterialDims(MatLib, 'skin.header.r', TwHeadR, ThHeadR)) then
+    Exit;
+
+  { Compute exact wide span matching col2.backsettings .. col3.back2 (713px centered at +102) }
+  PanelW := 713;
+  PanelCenterX := 102;
+  if (Col3Ctrl <> nil) and Col3Ctrl.FVisible and (Col2Ctrl.FWidth > 200) and (Col3Ctrl.FWidth > 200) then
+  begin
+    BackSetW := Col2Ctrl.FWidth - 22;
+    Back2W := BackSetW;
+    SpanLeft := Col2Ctrl.FPositionX - (BackSetW div 2);
+    SpanRight := Col3Ctrl.FPositionX + (Back2W div 2);
+    if (SpanRight - SpanLeft >= 500) and (SpanRight - SpanLeft <= 820) then
+    begin
+      PanelW := SpanRight - SpanLeft;
+      PanelCenterX := (SpanLeft + SpanRight) div 2;
+    end;
+  end
+  else if (Col2Ctrl.FWidth >= 560) and (Col2Ctrl.FWidth <= 820) then
+  begin
+    { Hotkeys tab wide col2 already spans both columns }
+    PanelW := 713;
+    PanelCenterX := 102;
+  end;
+
+  PanelY := Col2Ctrl.FPositionY;
+  PanelH := Col2Ctrl.FHeight;
+  if PanelH < 360 then PanelH := 499;
+
+  SkinHeadOffset := ThHeadL + 5;
+  PadTop := 27;
+  BackW := PanelW;
+  BackH := PanelH - SkinHeadOffset - (PadTop * 2);
+  if BackH < 280 then BackH := 280;
+
+  Locked := (SettingsCtrl.Scene <> nil);
+  if Locked then SettingsCtrl.Scene.BeginLock;
+  try
+    { 1. Outer invisible alignment container matching col2/col3 }
+    PanelCtrl := AddBlankGuiContainer(SettingsCtrl, MatLib, PANEL_NAME_ROOT,
+      halParentMiddle, valParentMiddle, PanelCenterX, PanelY, PanelW, PanelH);
+    if PanelCtrl = nil then
+      Exit;
+    { Start hidden until Engine/Mods tab is actually activated }
+    PanelCtrl.SetVisible(GState.ActiveTab <> nstNone);
+
+    { 2. Real native 'skin' dark smoked-leather window container }
+    BackCtrl := AddBlankGuiContainer(PanelCtrl, MatLib, PANEL_NAME_BACK,
+      halParentMiddle, valParentTop, 0, SkinHeadOffset + PadTop, BackW, BackH);
+    if BackCtrl = nil then
+      Exit;
+
+    BgCont      := AddBlankGuiContainer(BackCtrl, MatLib, 'bg', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+    LCont       := AddBlankGuiContainer(BackCtrl, MatLib, 'l', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+    RCont       := AddBlankGuiContainer(BackCtrl, MatLib, 'r', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+    TCont       := AddBlankGuiContainer(BackCtrl, MatLib, 't', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+    BCont       := AddBlankGuiContainer(BackCtrl, MatLib, 'b', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+    CornersCont := AddBlankGuiContainer(BackCtrl, MatLib, 'background', halParentLeft, valParentTop, 0, 0, BackW, BackH);
+
+    { Tile native dark brown smoked-leather 'skin.background' across BackW x BackH }
+    TileW := BackW div TwBg;
+    if (BackW mod TwBg) > 0 then Inc(TileW);
+    TileH := BackH div ThBg;
+    if (BackH mod ThBg) > 0 then Inc(TileH);
+    for I := 0 to TileW - 1 do
+    begin
+      SegW := BackW - I * TwBg;
+      if SegW > TwBg then SegW := TwBg;
+      ScaleX := SegW / TwBg;
+      if ScaleX > 1.0 then ScaleX := 1.0;
+      for J := 0 to TileH - 1 do
+      begin
+        SegH := BackH - J * ThBg;
+        if SegH > ThBg then SegH := ThBg;
+        ScaleY := SegH / ThBg;
+        if ScaleY > 1.0 then ScaleY := 1.0;
+        TileImg := AddTileScaleImage(BgCont, MatLib, 'bg_' + IntToStr(I) + '_' + IntToStr(J),
+          'skin.background', halParentLeft, valParentTop, I * TwBg, J * ThBg, SegW, SegH);
+        if TileImg <> nil then
+        begin
+          TileImg.FTileScaleX := ScaleX;
+          TileImg.FTileScaleY := ScaleY;
+        end;
+      end;
+    end;
+
+    { Tile native skin border edges & corners }
+    TmpW := BackW - TwCLT - TwCRT;
+    TmpH := BackH - ThCLT - ThCRB;
+    if TmpH > 0 then
+    begin
+      TileH := TmpH div ThL;
+      if (TmpH mod ThL) > 0 then Inc(TileH);
+      for I := 0 to TileH - 1 do
+      begin
+        SegH := TmpH - I * ThL;
+        if SegH > ThL then SegH := ThL;
+        AddTileScaleImage(LCont, MatLib, 'l_' + IntToStr(I), 'skin.left',
+          halParentLeft, valParentTop, 0, ThCLT + I * ThL, 0, SegH);
+        AddTileScaleImage(RCont, MatLib, 'r_' + IntToStr(I), 'skin.right',
+          halParentRightWidth, valParentTop, 0, ThCRT + I * ThR, 0, SegH);
+      end;
+    end;
+    if TmpW > 0 then
+    begin
+      TileW := TmpW div TwT;
+      if (TmpW mod TwT) > 0 then Inc(TileW);
+      for I := 0 to TileW - 1 do
+      begin
+        SegW := TmpW - I * TwT;
+        if SegW > TwT then SegW := TwT;
+        AddTileScaleImage(TCont, MatLib, 't_' + IntToStr(I), 'skin.top',
+          halParentLeft, valParentTop, TwCLT + I * TwT, 0, SegW, 0);
+        AddTileScaleImage(BCont, MatLib, 'b_' + IntToStr(I), 'skin.bottom',
+          halParentLeft, valParentBottomHeight, TwCLB + I * TwT, 0, SegW, 0);
+      end;
+    end;
+
+    AddTileScaleImage(CornersCont, MatLib, 'clt', 'skin.corner_lt',
+      halParentLeft, valParentTop, 0, 0, TwCLT, 0);
+    AddTileScaleImage(CornersCont, MatLib, 'clb', 'skin.corner_lb',
+      halParentLeft, valParentBottomHeight, 0, 0, TwCLB, 0);
+    AddTileScaleImage(CornersCont, MatLib, 'crt', 'skin.corner_rt',
+      halParentRightWidth, valParentTop, 0, 0, TwCRT, 0);
+    AddTileScaleImage(CornersCont, MatLib, 'crb', 'skin.corner_rb',
+      halParentRightWidth, valParentBottomHeight, 0, 0, TwCRB, 0);
+
+    { 3. Real native dark framed header bar ('skin.header.l' + 'skin.header.r' + 'thead') }
+    HeadShl := AddTileScaleImage(BackCtrl, MatLib, PANEL_NAME_HEAD, 'skin.header.l',
+      halParentLeft, valParentTop, 0, -SkinHeadOffset, BackW, 0);
+    if HeadShl <> nil then
+    begin
+      AddTileScaleImage(HeadShl, MatLib, 'sh_0_shr', 'skin.header.r',
+        halParentRight, valParentTop, -TwHeadR, 0, 0, 0);
+
+      HeadTxtCtrl := TOSWBaseGuiTextControl(HeadShl.AddNewChild(TOSWBaseGuiTextControl));
+      if HeadTxtCtrl <> nil then
+      begin
+        if RefHeadTxt <> nil then
+          HeadTxtCtrl.Assign(RefHeadTxt)
+        else
+        begin
+          HeadTxtCtrl.FColor[0] := 1.0 * 0.92;
+          HeadTxtCtrl.FColor[1] := (220.0 / 255.0) * 0.92;
+          HeadTxtCtrl.FColor[2] := (170.0 / 255.0) * 0.92;
+          HeadTxtCtrl.FColor[3] := 1.0;
+        end;
+        HeadTxtCtrl.FName := PANEL_NAME_HEAD_TXT;
+        HeadTxtCtrl.FInputOptions := [];
+        HeadTxtCtrl.FHorizontalAlignment := halParentLeft;
+        HeadTxtCtrl.FVerticalAlignment := valParentMiddle;
+        HeadTxtCtrl.FPositionX := 0;
+        HeadTxtCtrl.FPositionY := 1;
+        HeadTxtCtrl.FWidth := BackW;
+        HeadTxtCtrl.FLogicWidth := BackW;
+        HeadTxtCtrl.FHeight := ThHeadL;
+        HeadTxtCtrl.FLogicHeight := ThHeadL;
+        HeadTxtCtrl.FTextHAlign := halMiddle;
+        HeadTxtCtrl.FTextVAlign := valMiddle;
+        HeadTxtCtrl.FTextFormatted := False;
+        HeadTxtCtrl.SetVisible(True);
+        SetNativeTextControlCaptionUtf8(HeadTxtCtrl, cEngineHeader[Lang], Lang);
+        GState.Win64HeadTxtCtrl := HeadTxtCtrl;
+      end;
+    end;
+
+    { 4. Real native forged-steel metal frame lines (matching showsettings.inc lines 725-730) }
+    AddNativeMetalLine(BackCtrl, MatLib, 'mft_0', halParentLeft, valParentTop, -4, -4, BackW + 8, 0, True);
+    AddNativeMetalLine(BackCtrl, MatLib, 'mft_1', halParentLeft, valParentTop, -4, -SkinHeadOffset - 3, BackW + 8, 0, True);
+    AddNativeMetalLine(BackCtrl, MatLib, 'mfb_0', halParentLeft, valParentBottom, -4, 1, BackW + 8, 0, True);
+    AddNativeMetalLine(BackCtrl, MatLib, 'mfl_0', halParentLeft, valParentTop, -4, -SkinHeadOffset - 2, 0, BackH + SkinHeadOffset + 3, True);
+    AddNativeMetalLine(BackCtrl, MatLib, 'mfr_1', halParentRight, valParentTop, 0, -3, 0, BackH + 4, False);
+    AddNativeMetalLine(BackCtrl, MatLib, 'mfr_2', halParentRight, valParentTop, 3, -SkinHeadOffset - 3, 0, BackH + SkinHeadOffset + 4, True);
+
+    GState.Win64PanelCtrl := PanelCtrl;
+    GState.Win64BackCtrl := BackCtrl;
+    GState.NativePanelBuilt := True;
+  finally
+    if Locked then SettingsCtrl.Scene.EndLock;
+  end;
+
+  { 5. Inject REAL native forged-steel footer TXButtons inside BackCtrl }
+  if GState.Win64BackCtrl <> nil then
+  begin
+    { Engine tab: Save & Defaults (generous native btn.medium) }
+    GState.SaveBtnCtrl := CreateOrGetInjectedButton(BaseCtrl, GState.Win64BackCtrl,
+      RefMediumBtn, RefBtnTxt, BTN_NAME_SAVE, 'btn.medium', C3UILocalizeSave, Lang, 208, 36);
+    if GState.SaveBtnCtrl <> nil then
+    begin
+      GState.SaveBtnCtrl.FHorizontalAlignment := halParentMiddle;
+      GState.SaveBtnCtrl.FVerticalAlignment := valParentBottomHeight;
+      GState.SaveBtnCtrl.FPositionX := -116;
+      GState.SaveBtnCtrl.FPositionY := -10;
+      GState.SaveBtnCtrl.InvalidateParentPositions;
+    end;
+
+    GState.DefaultsBtnCtrl := CreateOrGetInjectedButton(BaseCtrl, GState.Win64BackCtrl,
+      RefMediumBtn, RefBtnTxt, BTN_NAME_DEFAULTS, 'btn.medium', cBtnDefaults[Lang], Lang, 208, 36);
+    if GState.DefaultsBtnCtrl <> nil then
+    begin
+      GState.DefaultsBtnCtrl.FHorizontalAlignment := halParentMiddle;
+      GState.DefaultsBtnCtrl.FVerticalAlignment := valParentBottomHeight;
+      GState.DefaultsBtnCtrl.FPositionX := 116;
+      GState.DefaultsBtnCtrl.FPositionY := -10;
+      GState.DefaultsBtnCtrl.InvalidateParentPositions;
+    end;
+
+    { Mods tab: Save (btn.small) + wide Apply & Reload Mods (btn.medium, 276px so Russian never cramps!) }
+    GState.ApplyModsBtnCtrl := CreateOrGetInjectedButton(BaseCtrl, GState.Win64BackCtrl,
+      RefMediumBtn, RefBtnTxt, BTN_NAME_APPLY_MODS, 'btn.medium', cBtnApplyReload[Lang], Lang, 276, 36);
+    if GState.ApplyModsBtnCtrl <> nil then
+    begin
+      GState.ApplyModsBtnCtrl.FHorizontalAlignment := halParentRightWidth;
+      GState.ApplyModsBtnCtrl.FVerticalAlignment := valParentBottomHeight;
+      GState.ApplyModsBtnCtrl.FPositionX := -14;
+      GState.ApplyModsBtnCtrl.FPositionY := -10;
+      GState.ApplyModsBtnCtrl.InvalidateParentPositions;
+    end;
+
+    GState.ModsSaveBtnCtrl := CreateOrGetInjectedButton(BaseCtrl, GState.Win64BackCtrl,
+      RefSmallBtn, RefBtnTxt, BTN_NAME_MOD_SAVE, 'btn.small', C3UILocalizeSave, Lang, 138, 36);
+    if GState.ModsSaveBtnCtrl <> nil then
+    begin
+      GState.ModsSaveBtnCtrl.FHorizontalAlignment := halParentRightWidth;
+      GState.ModsSaveBtnCtrl.FVerticalAlignment := valParentBottomHeight;
+      GState.ModsSaveBtnCtrl.FPositionX := -300;
+      GState.ModsSaveBtnCtrl.FPositionY := -10;
+      GState.ModsSaveBtnCtrl.InvalidateParentPositions;
+    end;
+
+    GState.NativeFooterBtnsInjected :=
+      (GState.SaveBtnCtrl <> nil) and (GState.DefaultsBtnCtrl <> nil) and
+      (GState.ModsSaveBtnCtrl <> nil) and (GState.ApplyModsBtnCtrl <> nil);
+  end;
+end;
+
+function HasActiveFlash: Boolean; forward;
+
+procedure SyncNativePanelStateAndCaptions;
+var
+  Lang: TPortUILang;
+  FlashOn, ShowSaveFlash, ShowReloadFlash, HasPending, LangChanged: Boolean;
+  SaveTxt, ApplyTxt: AnsiString;
+begin
+  Lang := GetPortUILang;
+  LangChanged := (not GState.LastCaptionValid) or (GState.LastCaptionLang <> Lang);
+  FlashOn := HasActiveFlash;
+  ShowSaveFlash := FlashOn and (GState.FlashKind = nfkSaved);
+  ShowReloadFlash := FlashOn and (GState.FlashKind = nfkReload);
+
+  if GState.NativePanelBuilt and (GState.Win64PanelCtrl <> nil) then
+  begin
+    if GState.ActiveTab = nstNone then
+    begin
+      if GState.Win64PanelCtrl.FVisible then
+        GState.Win64PanelCtrl.SetVisible(False);
+    end
+    else
+    begin
+      if not GState.Win64PanelCtrl.FVisible then
+        GState.Win64PanelCtrl.SetVisible(True);
+
+      { Update native header bar title text }
+      if (GState.Win64HeadTxtCtrl <> nil) and (LangChanged or (GState.LastHeaderTab <> GState.ActiveTab)) then
+      begin
+        if GState.ActiveTab = nstMods then
+          SetNativeTextControlCaptionUtf8(GState.Win64HeadTxtCtrl, cModsHeader[Lang], Lang)
+        else
+          SetNativeTextControlCaptionUtf8(GState.Win64HeadTxtCtrl, cEngineHeader[Lang], Lang);
+        GState.LastHeaderTab := GState.ActiveTab;
+      end;
+
+      { Toggle Engine vs Mods native footer buttons & update captions/enabled states }
+      if GState.NativeFooterBtnsInjected then
+      begin
+        if GState.SaveBtnCtrl.FVisible <> (GState.ActiveTab = nstEngine) then
+          GState.SaveBtnCtrl.SetVisible(GState.ActiveTab = nstEngine);
+        if GState.DefaultsBtnCtrl.FVisible <> (GState.ActiveTab = nstEngine) then
+          GState.DefaultsBtnCtrl.SetVisible(GState.ActiveTab = nstEngine);
+        if GState.ModsSaveBtnCtrl.FVisible <> (GState.ActiveTab = nstMods) then
+          GState.ModsSaveBtnCtrl.SetVisible(GState.ActiveTab = nstMods);
+        if GState.ApplyModsBtnCtrl.FVisible <> (GState.ActiveTab = nstMods) then
+          GState.ApplyModsBtnCtrl.SetVisible(GState.ActiveTab = nstMods);
+
+        if LangChanged or (GState.LastFlashSaveShown <> ShowSaveFlash) then
+        begin
+          if ShowSaveFlash then SaveTxt := GState.FlashText else SaveTxt := C3UILocalizeSave;
+          EnsureNativeButtonCaption(GState.SaveBtnCtrl, nil, SaveTxt, Lang);
+          EnsureNativeButtonCaption(GState.ModsSaveBtnCtrl, nil, SaveTxt, Lang);
+          GState.LastFlashSaveShown := ShowSaveFlash;
+        end;
+        if LangChanged then
+          EnsureNativeButtonCaption(GState.DefaultsBtnCtrl, nil, cBtnDefaults[Lang], Lang);
+
+        if GState.ActiveTab = nstMods then
+        begin
+          HasPending := LiveModHasPendingChanges;
+          GState.ApplyModsBtnCtrl.SetEnable(HasPending or ShowReloadFlash);
+          if GState.ApplyModsBtnCtrl.ChildElementByName('txtbtn') <> nil then
+          begin
+            if HasPending or ShowReloadFlash then
+              GState.ApplyModsBtnCtrl.ChildElementByName('txtbtn').SetUserBlend(1.0)
+            else
+              GState.ApplyModsBtnCtrl.ChildElementByName('txtbtn').SetUserBlend(0.48);
+          end;
+          if LangChanged or (GState.LastFlashReloadShown <> ShowReloadFlash) then
+          begin
+            if ShowReloadFlash then ApplyTxt := GState.FlashText else ApplyTxt := cBtnApplyReload[Lang];
+            EnsureNativeButtonCaption(GState.ApplyModsBtnCtrl, nil, ApplyTxt, Lang);
+            GState.LastFlashReloadShown := ShowReloadFlash;
+          end;
+        end;
+      end;
+    end;
+  end;
+
+  if LangChanged then
+  begin
+    GState.LastCaptionLang := Lang;
+    GState.LastCaptionValid := True;
+  end;
+end;
+
+{ ============================================================================
+  Native Tab Switching & Column Visibility Management
+  ============================================================================ }
+
 procedure UncheckNativeTabButtons(Col1OrSettings: TOSWBaseGuiControl);
 const
   cNames: array[0..5] of AnsiString = (
@@ -1079,6 +2198,13 @@ begin
   else
     UncheckNativeTabButtons(SettingsCtrl);
 
+  if GState.EngineBtnCtrl <> nil then
+    GState.EngineBtnCtrl.FChecked := (GState.ActiveTab = nstEngine);
+  if GState.ModsBtnCtrl <> nil then
+    GState.ModsBtnCtrl.FChecked := (GState.ActiveTab = nstMods);
+
+  SyncNativePanelStateAndCaptions;
+
   GState.PendingHideCols := False;
   GState.PendingRestoreCols := False;
 end;
@@ -1087,6 +2213,21 @@ procedure RestoreNativeColumnsNow(SettingsCtrl: TOSWBaseGuiControl);
 var
   Col2Ctrl, Col3Ctrl: TOSWBaseGuiControl;
 begin
+  if GState.EngineBtnCtrl <> nil then
+  begin
+    GState.EngineBtnCtrl.FChecked := False;
+    if GState.EngineBtnCtrl.FUp <> nil then
+      GState.EngineBtnCtrl.SetCurrentProperty(GState.EngineBtnCtrl.FUp);
+  end;
+  if GState.ModsBtnCtrl <> nil then
+  begin
+    GState.ModsBtnCtrl.FChecked := False;
+    if GState.ModsBtnCtrl.FUp <> nil then
+      GState.ModsBtnCtrl.SetCurrentProperty(GState.ModsBtnCtrl.FUp);
+  end;
+  if (GState.Win64PanelCtrl <> nil) and GState.Win64PanelCtrl.FVisible then
+    GState.Win64PanelCtrl.SetVisible(False);
+
   if (SettingsCtrl <> nil) and GState.ColsHiddenByUs then
   begin
     Col2Ctrl := FindChildCtrl(SettingsCtrl, 'col2');
@@ -1101,76 +2242,6 @@ begin
   GState.PendingRestoreCols := False;
 end;
 
-procedure RestoreShiftedDefaultButton(SettingsCtrl: TOSWBaseGuiControl);
-var
-  Col1Ctrl, DefCtrl: TOSWBaseGuiControl;
-begin
-  if GState.ShiftedDefCtrl = nil then
-    Exit;
-  if SettingsCtrl <> nil then
-  begin
-    Col1Ctrl := FindChildCtrl(SettingsCtrl, 'col1');
-    if Col1Ctrl <> nil then
-      DefCtrl := FindChildCtrl(Col1Ctrl, 'bsetdefault')
-    else
-      DefCtrl := FindChildCtrl(SettingsCtrl, 'bsetdefault');
-    if (DefCtrl <> nil) and (Pointer(DefCtrl) = GState.ShiftedDefCtrl) then
-    begin
-      DefCtrl.FPositionY := GState.ShiftedDefOrigY;
-      DefCtrl.InvalidateParentPositions;
-    end;
-  end;
-  GState.ShiftedDefCtrl := nil;
-  GState.ShiftedDefOrigY := 0;
-end;
-
-procedure AdjustSetDefaultButtonBelowOurTabs(Col1Ctrl: TOSWBaseGuiControl;
-  const AnchorRect: TRect; TabGap: Integer);
-var
-  DefCtrl: TOSWBaseGuiControl;
-  DefBounds: TRect;
-  BtnH, DesiredTop, DeltaScreenY, MaxPosY, NewPosY: Integer;
-  ScaleY: Single;
-begin
-  if Col1Ctrl = nil then
-    Exit;
-  DefCtrl := FindChildCtrl(Col1Ctrl, 'bsetdefault');
-  if (DefCtrl = nil) or (not DefCtrl.FVisible) then
-    Exit;
-
-  BtnH := AnchorRect.Bottom - AnchorRect.Top;
-  if BtnH <= 0 then
-    Exit;
-  DesiredTop := AnchorRect.Bottom + TabGap + BtnH + TabGap + BtnH + TabGap;
-  DefBounds := ComputeControlScreenBounds(DefCtrl);
-  if not IsValidBounds(DefBounds, 16, 12) then
-    Exit;
-
-  if DefBounds.Top < DesiredTop then
-  begin
-    if Pointer(DefCtrl) <> GState.ShiftedDefCtrl then
-    begin
-      GState.ShiftedDefCtrl := Pointer(DefCtrl);
-      GState.ShiftedDefOrigY := DefCtrl.FPositionY;
-    end;
-    ScaleY := Col1Ctrl.FScreenScaleY;
-    if ScaleY <= 0.01 then ScaleY := 1.0;
-    DeltaScreenY := DesiredTop - DefBounds.Top;
-    NewPosY := DefCtrl.FPositionY + System.Round(DeltaScreenY / ScaleY);
-    if Col1Ctrl.FLogicHeight > 0 then
-    begin
-      MaxPosY := Col1Ctrl.FLogicHeight - DefCtrl.FLogicHeight - 4;
-      if (MaxPosY > GState.ShiftedDefOrigY) and (NewPosY > MaxPosY) then
-        NewPosY := MaxPosY;
-    end;
-    if NewPosY <> DefCtrl.FPositionY then
-    begin
-      DefCtrl.FPositionY := NewPosY;
-      DefCtrl.InvalidateParentPositions;
-    end;
-  end;
-end;
-
 procedure ActivateNativeTab(Tab: TNativeSettingsTab);
 var
   SettingsCtrl: TOSWBaseGuiControl;
@@ -1179,7 +2250,7 @@ begin
   begin
     GState.ActiveTab := nstNone;
     GState.LayoutValid := False;
-    if GState.ColsHiddenByUs then
+    if GState.ColsHiddenByUs or (GState.Win64PanelCtrl <> nil) then
     begin
       SettingsCtrl := FindSettingsRoot(GState.LastGuiRoot, False);
       if SettingsCtrl <> nil then
@@ -1207,6 +2278,10 @@ begin
       GState.PendingHideCols := True;
   end;
 end;
+
+{ ============================================================================
+  Settings Row Logic & Actions
+  ============================================================================ }
 
 function IsRowToggle(RowIdx: Integer): Boolean;
 begin
@@ -1430,6 +2505,7 @@ begin
   else if Assigned(GState.OnChanged) then
     GState.OnChanged();
   TriggerFlash(nfkSaved, cFlashSaved[GetPortUILang], 2200);
+  SyncNativePanelStateAndCaptions;
 end;
 
 procedure TriggerResetDefaults;
@@ -1459,6 +2535,7 @@ begin
   else if Assigned(GState.OnChanged) then
     GState.OnChanged();
   TriggerFlash(nfkReload, cFlashReloading[GetPortUILang], 2600);
+  SyncNativePanelStateAndCaptions;
 end;
 
 procedure ClampModScrollOffset;
@@ -1478,6 +2555,10 @@ begin
     GState.ModScrollOffset := 0;
 end;
 
+{ ============================================================================
+  Screen-Space Layout Computation (Aligned to Real Native Widgets)
+  ============================================================================ }
+
 procedure EnsurePanelLayout(ViewportW, ViewportH: Integer);
 var
   PX, PY, PW, PH: Single;
@@ -1487,19 +2568,68 @@ var
   ModCellW, ModCellH, ModCellGapX, ModCellGapY, ModGridY: Single;
   BuiltRows, I, RIdx, ColIdx, RowInCol, ListVis: Integer;
   UnionL, UnionT, UnionR, UnionB: Integer;
-  HasUnion: Boolean;
+  HasUnion, UsingNativeBack: Boolean;
+  BtnB: TRect;
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
     Exit;
 
   GState.ViewportW := ViewportW;
   GState.ViewportH := ViewportH;
+  UsingNativeBack := False;
 
   if IsNativeSettingsDocked then
   begin
-    { 1. Position our two native-styled tab buttons ('Engine' & 'Mods') directly
-         below 'bhotkeys' inside 'col1' with exact width, height, X, and spacing }
-    if GState.HasHotkeys and IsValidBounds(GState.HotkeysBounds, 40, 16) then
+    { Refresh live engine FRenderBounds immediately so even frame 1 has zero flash }
+    if GState.NativeTabBtnsInjected then
+    begin
+      if GState.EngineBtnCtrl <> nil then
+      begin
+        BtnB := ComputeControlScreenBounds(GState.EngineBtnCtrl);
+        if IsValidBounds(BtnB, 40, 16) then
+        begin
+          GState.EngineBtnBounds := BtnB;
+          GState.HasEngineBtnBounds := True;
+        end;
+      end;
+      if GState.ModsBtnCtrl <> nil then
+      begin
+        BtnB := ComputeControlScreenBounds(GState.ModsBtnCtrl);
+        if IsValidBounds(BtnB, 40, 16) then
+        begin
+          GState.ModsBtnBounds := BtnB;
+          GState.HasModsBtnBounds := True;
+        end;
+      end;
+    end;
+    if GState.NativePanelBuilt and (GState.Win64BackCtrl <> nil) and
+       (GState.Win64PanelCtrl <> nil) and GState.Win64PanelCtrl.FVisible then
+    begin
+      BtnB := ComputeControlScreenBounds(GState.Win64BackCtrl);
+      if IsValidBounds(BtnB, 240, 180) then
+      begin
+        GState.Win64BackBounds := BtnB;
+        GState.HasWin64Back := True;
+      end;
+    end;
+
+    { 1. Exact screen hit rects for our real native col1 TXButtons ('bwin64engine' & 'bwin64mods') }
+    if GState.NativeTabBtnsInjected and GState.HasEngineBtnBounds and GState.HasModsBtnBounds and
+       IsValidBounds(GState.EngineBtnBounds, 40, 16) and
+       IsValidBounds(GState.ModsBtnBounds, 40, 16) then
+    begin
+      GState.EngineTabRect := MakeOverlayRect(
+        GState.EngineBtnBounds.Left,
+        GState.EngineBtnBounds.Top,
+        GState.EngineBtnBounds.Right - GState.EngineBtnBounds.Left,
+        GState.EngineBtnBounds.Bottom - GState.EngineBtnBounds.Top);
+      GState.ModsTabRect := MakeOverlayRect(
+        GState.ModsBtnBounds.Left,
+        GState.ModsBtnBounds.Top,
+        GState.ModsBtnBounds.Right - GState.ModsBtnBounds.Left,
+        GState.ModsBtnBounds.Bottom - GState.ModsBtnBounds.Top);
+    end
+    else if GState.HasHotkeys and IsValidBounds(GState.HotkeysBounds, 40, 16) then
     begin
       TabX := GState.HotkeysBounds.Left;
       TabW := GState.HotkeysBounds.Right - GState.HotkeysBounds.Left;
@@ -1507,117 +2637,132 @@ begin
       if GState.TabSpacingY > 0 then
         TabGap := GState.TabSpacingY
       else
-        TabGap := 10.0;
+        TabGap := 7.0;
       TabY := GState.HotkeysBounds.Bottom + TabGap;
+      GState.EngineTabRect := MakeOverlayRect(TabX, TabY, TabW, TabH);
+      GState.ModsTabRect   := MakeOverlayRect(TabX, TabY + TabH + TabGap, TabW, TabH);
     end
     else if GState.HasCol1 and IsValidBounds(GState.Col1Bounds, 80, 120) then
     begin
       TabW := (GState.Col1Bounds.Right - GState.Col1Bounds.Left) - 48.0;
       if TabW < 120.0 then TabW := 120.0;
-      TabH := 34.0;
-      TabGap := 10.0;
+      TabH := 38.0;
+      TabGap := 7.0;
       TabX := GState.Col1Bounds.Left + ((GState.Col1Bounds.Right - GState.Col1Bounds.Left) - TabW) * 0.5;
-      TabY := GState.Col1Bounds.Top + (GState.Col1Bounds.Bottom - GState.Col1Bounds.Top) * 0.60;
+      TabY := GState.Col1Bounds.Top + (GState.Col1Bounds.Bottom - GState.Col1Bounds.Top) * 0.56;
+      GState.EngineTabRect := MakeOverlayRect(TabX, TabY, TabW, TabH);
+      GState.ModsTabRect   := MakeOverlayRect(TabX, TabY + TabH + TabGap, TabW, TabH);
     end
     else
     begin
-      TabW := 160.0;
-      TabH := 34.0;
-      TabGap := 10.0;
+      TabW := 180.0;
+      TabH := 38.0;
+      TabGap := 7.0;
       TabX := GState.MainBounds.Left + 40.0;
       TabY := GState.MainBounds.Top + 280.0;
+      GState.EngineTabRect := MakeOverlayRect(TabX, TabY, TabW, TabH);
+      GState.ModsTabRect   := MakeOverlayRect(TabX, TabY + TabH + TabGap, TabW, TabH);
     end;
 
-    GState.EngineTabRect := MakeOverlayRect(TabX, TabY, TabW, TabH);
-    GState.ModsTabRect   := MakeOverlayRect(TabX, TabY + TabH + TabGap, TabW, TabH);
-
-    { 2. Compute content page rectangle strictly INSIDE the union of col2 + col3
-         inside native Settings.main (NEVER a side panel outside Settings.main!) }
-    HasUnion := False;
-    UnionL := 0; UnionT := 0; UnionR := 0; UnionB := 0;
-    if GState.HasCol2 and IsValidBounds(GState.Col2Bounds, 80, 120) then
+    { 2. Content page rect: align directly onto our real native dark smoked-leather 'backwin64'! }
+    if GState.NativePanelBuilt and GState.HasWin64Back and
+       IsValidBounds(GState.Win64BackBounds, 240, 180) then
     begin
-      UnionL := GState.Col2Bounds.Left;
-      UnionT := GState.Col2Bounds.Top;
-      UnionR := GState.Col2Bounds.Right;
-      UnionB := GState.Col2Bounds.Bottom;
-      HasUnion := True;
-    end;
-    if GState.HasCol3 and IsValidBounds(GState.Col3Bounds, 80, 120) then
+      PX := GState.Win64BackBounds.Left;
+      PY := GState.Win64BackBounds.Top;
+      PW := GState.Win64BackBounds.Right - GState.Win64BackBounds.Left;
+      PH := GState.Win64BackBounds.Bottom - GState.Win64BackBounds.Top;
+      UsingNativeBack := True;
+      GState.PanelRect  := MakeOverlayRect(PX, PY, PW, PH);
+      { Real native 'sh_0' header sits above backwin64 -> no duplicate GL header bar! }
+      GState.HeaderRect := MakeOverlayRect(PX, PY, PW, 0.0);
+      GState.CloseRect  := MakeOverlayRect(0, 0, 0, 0);
+    end
+    else
     begin
-      if not HasUnion then
+      { Fallback when native panel bounds are not yet computed (e.g. headless self-test) }
+      HasUnion := False;
+      UnionL := 0; UnionT := 0; UnionR := 0; UnionB := 0;
+      if GState.HasCol2 and IsValidBounds(GState.Col2Bounds, 80, 120) then
       begin
-        UnionL := GState.Col3Bounds.Left;
-        UnionT := GState.Col3Bounds.Top;
-        UnionR := GState.Col3Bounds.Right;
-        UnionB := GState.Col3Bounds.Bottom;
+        UnionL := GState.Col2Bounds.Left;
+        UnionT := GState.Col2Bounds.Top;
+        UnionR := GState.Col2Bounds.Right;
+        UnionB := GState.Col2Bounds.Bottom;
         HasUnion := True;
+      end;
+      if GState.HasCol3 and IsValidBounds(GState.Col3Bounds, 80, 120) then
+      begin
+        if not HasUnion then
+        begin
+          UnionL := GState.Col3Bounds.Left;
+          UnionT := GState.Col3Bounds.Top;
+          UnionR := GState.Col3Bounds.Right;
+          UnionB := GState.Col3Bounds.Bottom;
+          HasUnion := True;
+        end
+        else
+        begin
+          if GState.Col3Bounds.Left < UnionL then UnionL := GState.Col3Bounds.Left;
+          if GState.Col3Bounds.Top < UnionT then UnionT := GState.Col3Bounds.Top;
+          if GState.Col3Bounds.Right > UnionR then UnionR := GState.Col3Bounds.Right;
+          if GState.Col3Bounds.Bottom > UnionB then UnionB := GState.Col3Bounds.Bottom;
+        end;
+      end;
+
+      if HasUnion then
+      begin
+        PX := UnionL + 6.0;
+        PY := UnionT + 8.0;
+        PW := (UnionR - UnionL) - 12.0;
+        PH := (UnionB - UnionT) - 14.0;
+      end
+      else if IsValidBounds(GState.MainBounds, 320, 240) then
+      begin
+        if GState.HasCol1 and (GState.Col1Bounds.Right > GState.MainBounds.Left) then
+          PX := GState.Col1Bounds.Right + 10.0
+        else
+          PX := GState.MainBounds.Left + (GState.MainBounds.Right - GState.MainBounds.Left) * 0.34;
+        PY := GState.MainBounds.Top + 18.0;
+        PW := GState.MainBounds.Right - PX - 16.0;
+        PH := (GState.MainBounds.Bottom - GState.MainBounds.Top) - 78.0;
       end
       else
       begin
-        if GState.Col3Bounds.Left < UnionL then UnionL := GState.Col3Bounds.Left;
-        if GState.Col3Bounds.Top < UnionT then UnionT := GState.Col3Bounds.Top;
-        if GState.Col3Bounds.Right > UnionR then UnionR := GState.Col3Bounds.Right;
-        if GState.Col3Bounds.Bottom > UnionB then UnionB := GState.Col3Bounds.Bottom;
+        PW := MODAL_WIDTH;
+        PH := MODAL_HEIGHT;
+        PX := Int((ViewportW - PW) * 0.5);
+        PY := Int((ViewportH - PH) * 0.5);
       end;
-    end;
 
-    if HasUnion then
-    begin
-      PX := UnionL + 6.0;
-      PY := UnionT + 8.0;
-      PW := (UnionR - UnionL) - 12.0;
-      PH := (UnionB - UnionT) - 14.0;
-    end
-    else if IsValidBounds(GState.MainBounds, 320, 240) then
-    begin
-      { Fallback: right 2/3 of MainBounds }
-      if GState.HasCol1 and (GState.Col1Bounds.Right > GState.MainBounds.Left) then
-        PX := GState.Col1Bounds.Right + 10.0
-      else
-        PX := GState.MainBounds.Left + (GState.MainBounds.Right - GState.MainBounds.Left) * 0.34;
-      PY := GState.MainBounds.Top + 18.0;
-      PW := GState.MainBounds.Right - PX - 16.0;
-      PH := (GState.MainBounds.Bottom - GState.MainBounds.Top) - 78.0;
-    end
-    else
-    begin
-      PW := MODAL_WIDTH;
-      PH := MODAL_HEIGHT;
-      PX := Int((ViewportW - PW) * 0.5);
-      PY := Int((ViewportH - PH) * 0.5);
-    end;
-
-    { Clamp strictly inside Settings.main (never stick outside the native dialog!) }
-    if IsValidBounds(GState.MainBounds, 320, 240) then
-    begin
-      if GState.HasCol1 and (PX < GState.Col1Bounds.Right + 4.0) then
+      if IsValidBounds(GState.MainBounds, 320, 240) then
       begin
-        PW := (PX + PW) - (GState.Col1Bounds.Right + 4.0);
-        PX := GState.Col1Bounds.Right + 4.0;
+        if GState.HasCol1 and (PX < GState.Col1Bounds.Right + 4.0) then
+        begin
+          PW := (PX + PW) - (GState.Col1Bounds.Right + 4.0);
+          PX := GState.Col1Bounds.Right + 4.0;
+        end;
+        if PX < GState.MainBounds.Left + 8.0 then PX := GState.MainBounds.Left + 8.0;
+        if PY < GState.MainBounds.Top + 8.0 then PY := GState.MainBounds.Top + 8.0;
+        if PX + PW > GState.MainBounds.Right - 8.0 then
+          PW := (GState.MainBounds.Right - 8.0) - PX;
+        if GState.HasAccept and (GState.AcceptBounds.Top > PY + 180.0) and
+           (PY + PH > GState.AcceptBounds.Top - 8.0) then
+          PH := (GState.AcceptBounds.Top - 8.0) - PY
+        else if PY + PH > GState.MainBounds.Bottom - 8.0 then
+          PH := (GState.MainBounds.Bottom - 8.0) - PY;
       end;
-      if PX < GState.MainBounds.Left + 8.0 then
-        PX := GState.MainBounds.Left + 8.0;
-      if PY < GState.MainBounds.Top + 8.0 then
-        PY := GState.MainBounds.Top + 8.0;
-      if PX + PW > GState.MainBounds.Right - 8.0 then
-        PW := (GState.MainBounds.Right - 8.0) - PX;
-      if GState.HasAccept and (GState.AcceptBounds.Top > PY + 180.0) and
-         (PY + PH > GState.AcceptBounds.Top - 8.0) then
-        PH := (GState.AcceptBounds.Top - 8.0) - PY
-      else if PY + PH > GState.MainBounds.Bottom - 8.0 then
-        PH := (GState.MainBounds.Bottom - 8.0) - PY;
-    end;
 
-    if PW < 280.0 then PW := 280.0;
-    if PH < 260.0 then PH := 260.0;
-    GState.PanelRect  := MakeOverlayRect(PX, PY, PW, PH);
-    GState.HeaderRect := MakeOverlayRect(PX + 4.0, PY + 4.0, PW - 8.0, HEADER_HEIGHT);
-    GState.CloseRect  := MakeOverlayRect(0, 0, 0, 0);
+      if PW < 280.0 then PW := 280.0;
+      if PH < 260.0 then PH := 260.0;
+      GState.PanelRect  := MakeOverlayRect(PX, PY, PW, PH);
+      GState.HeaderRect := MakeOverlayRect(PX + 4.0, PY + 4.0, PW - 8.0, HEADER_HEIGHT);
+      GState.CloseRect  := MakeOverlayRect(0, 0, 0, 0);
+    end;
   end
   else
   begin
-    { Standalone F10 modal: neatly centered with Engine | Mods tabs in top bar }
+    { Standalone F10 modal: centered dark smoked-leather window with Engine | Mods tabs }
     PW := MODAL_WIDTH;
     if ViewportW - 24.0 < PW then PW := ViewportW - 24.0;
     PH := MODAL_HEIGHT;
@@ -1637,22 +2782,30 @@ begin
     GState.ModsTabRect   := MakeOverlayRect(PX + 14.0 + TabW + 8.0, PY + 10.0, TabW, TabH);
   end;
 
-  { 3. Engine Tab Layout (2 clean columns matching Cossacks 3 native Settings) }
-  BodyTop := GState.HeaderRect.Y + GState.HeaderRect.H + 8.0;
-  FooterTop := PY + PH - 44.0;
-  GState.UseTwoCols := (PW >= 520.0);
+  { 3. Engine Tab Layout (2 clean columns directly on dark smoked-leather surface) }
+  if UsingNativeBack then
+  begin
+    BodyTop := PY + 14.0;
+    FooterTop := PY + PH - 56.0;
+  end
+  else
+  begin
+    BodyTop := GState.HeaderRect.Y + GState.HeaderRect.H + 10.0;
+    FooterTop := PY + PH - 50.0;
+  end;
+  GState.UseTwoCols := (PW >= 500.0);
 
   if GState.UseTwoCols then
   begin
-    ColGap := 16.0;
-    ColW := Int((PW - 28.0 - ColGap) * 0.5);
-    LeftX := PX + 14.0;
+    ColGap := 20.0;
+    ColW := Int((PW - 32.0 - ColGap) * 0.5);
+    LeftX := PX + 16.0;
     RightX := LeftX + ColW + ColGap;
 
     GState.LeftSubHdrRect  := MakeOverlayRect(LeftX, BodyTop, ColW, SUBHEADER_HEIGHT);
     GState.RightSubHdrRect := MakeOverlayRect(RightX, BodyTop, ColW, SUBHEADER_HEIGHT);
 
-    RowStride := Int((FooterTop - 16.0 - (BodyTop + SUBHEADER_HEIGHT + 6.0)) / 7.0);
+    RowStride := Int((FooterTop - 12.0 - (BodyTop + SUBHEADER_HEIGHT + 6.0)) / 7.0);
     if RowStride > 40.0 then RowStride := 40.0;
     if RowStride < 26.0 then RowStride := 26.0;
     RowH := RowStride - 2.0;
@@ -1685,34 +2838,49 @@ begin
   end
   else
   begin
-    { Narrow single-column fallback }
     GState.LeftSubHdrRect  := MakeOverlayRect(0, 0, 0, 0);
     GState.RightSubHdrRect := MakeOverlayRect(0, 0, 0, 0);
-    RowStride := Int((FooterTop - 12.0 - BodyTop) / NSI_ROW_COUNT);
+    RowStride := Int((FooterTop - 10.0 - BodyTop) / NSI_ROW_COUNT);
     if RowStride < 22.0 then RowStride := 22.0;
     RowH := RowStride - 1.0;
     for I := 0 to NSI_ROW_COUNT - 1 do
     begin
       RowY := BodyTop + I * RowStride;
-      GState.RowRects[I] := MakeOverlayRect(PX + 10.0, RowY, PW - 20.0, RowH);
+      GState.RowRects[I] := MakeOverlayRect(PX + 12.0, RowY, PW - 24.0, RowH);
       if IsRowToggle(I) then CtrlW := TOGGLE_WIDTH else CtrlW := SELECTOR_WIDTH;
       GState.CtrlRects[I] := MakeOverlayRect(
-        PX + PW - 14.0 - CtrlW,
+        PX + PW - 16.0 - CtrlW,
         RowY + (RowH - 20.0) * 0.5,
         CtrlW, 20.0);
     end;
   end;
 
-  { Engine bottom buttons: Save & Defaults }
-  BtnW := 172.0;
-  if (PW - 44.0) * 0.5 < BtnW then
-    BtnW := Int((PW - 44.0) * 0.5);
-  BtnY := FooterTop + 4.0;
-  GState.SaveBtnRect     := MakeOverlayRect(PX + Int(PW * 0.5) - BtnW - 8.0, BtnY, BtnW, 30.0);
-  GState.DefaultsBtnRect := MakeOverlayRect(PX + Int(PW * 0.5) + 8.0, BtnY, BtnW, 30.0);
+  { Engine bottom buttons: use exact real native TXButton bounds when docked, else centered fallback }
+  BtnW := 196.0;
+  if (PW - 48.0) * 0.5 < BtnW then
+    BtnW := Int((PW - 48.0) * 0.5);
+  BtnY := FooterTop + 6.0;
+  GState.SaveBtnRect     := MakeOverlayRect(PX + Int(PW * 0.5) - BtnW - 10.0, BtnY, BtnW, 34.0);
+  GState.DefaultsBtnRect := MakeOverlayRect(PX + Int(PW * 0.5) + 10.0, BtnY, BtnW, 34.0);
+
+  if IsNativeSettingsDocked and GState.NativeFooterBtnsInjected then
+  begin
+    if GState.SaveBtnCtrl <> nil then
+    begin
+      BtnB := ComputeControlScreenBounds(GState.SaveBtnCtrl);
+      if IsValidBounds(BtnB, 40, 16) then
+        GState.SaveBtnRect := MakeOverlayRect(BtnB.Left, BtnB.Top, BtnB.Right - BtnB.Left, BtnB.Bottom - BtnB.Top);
+    end;
+    if GState.DefaultsBtnCtrl <> nil then
+    begin
+      BtnB := ComputeControlScreenBounds(GState.DefaultsBtnCtrl);
+      if IsValidBounds(BtnB, 40, 16) then
+        GState.DefaultsBtnRect := MakeOverlayRect(BtnB.Left, BtnB.Top, BtnB.Right - BtnB.Left, BtnB.Bottom - BtnB.Top);
+    end;
+  end;
 
   { 4. Mods Tab Layout (Section 1: Built-in Engine Mods, Section 2: Game & Workshop Mods) }
-  GState.BuiltinHdrRect := MakeOverlayRect(PX + 14.0, BodyTop, PW - 28.0, SUBHEADER_HEIGHT);
+  GState.BuiltinHdrRect := MakeOverlayRect(PX + 16.0, BodyTop, PW - 32.0, SUBHEADER_HEIGHT);
   GState.BuiltinCount := BuiltinModCount;
   if GState.BuiltinCount > MAX_BUILTIN_MODS then
     GState.BuiltinCount := MAX_BUILTIN_MODS;
@@ -1720,19 +2888,19 @@ begin
     GState.BuiltinCount := 0;
 
   ModGridY := BodyTop + SUBHEADER_HEIGHT + 5.0;
-  ModCellH := 28.0;
-  ModCellGapX := 12.0;
-  ModCellGapY := 4.0;
+  ModCellH := 27.0;
+  ModCellGapX := 16.0;
+  ModCellGapY := 3.0;
   if PW >= 500.0 then
   begin
     BuiltRows := (GState.BuiltinCount + 1) div 2;
-    ModCellW := Int((PW - 28.0 - ModCellGapX) * 0.5);
+    ModCellW := Int((PW - 32.0 - ModCellGapX) * 0.5);
     for I := 0 to GState.BuiltinCount - 1 do
     begin
       ColIdx := I mod 2;
       RowInCol := I div 2;
       GState.BuiltinRects[I] := MakeOverlayRect(
-        PX + 14.0 + ColIdx * (ModCellW + ModCellGapX),
+        PX + 16.0 + ColIdx * (ModCellW + ModCellGapX),
         ModGridY + RowInCol * (ModCellH + ModCellGapY),
         ModCellW, ModCellH);
     end;
@@ -1740,23 +2908,23 @@ begin
   else
   begin
     BuiltRows := GState.BuiltinCount;
-    ModCellW := PW - 28.0;
+    ModCellW := PW - 32.0;
     for I := 0 to GState.BuiltinCount - 1 do
       GState.BuiltinRects[I] := MakeOverlayRect(
-        PX + 14.0, ModGridY + I * (ModCellH + 2.0), ModCellW, ModCellH);
+        PX + 16.0, ModGridY + I * (ModCellH + 2.0), ModCellW, ModCellH);
   end;
 
   { Section 2: Game & Steam Workshop Mods }
   GState.WorkshopHdrRect := MakeOverlayRect(
-    PX + 14.0,
+    PX + 16.0,
     ModGridY + BuiltRows * (ModCellH + ModCellGapY) + 10.0,
-    PW - 28.0, SUBHEADER_HEIGHT);
+    PW - 32.0, SUBHEADER_HEIGHT);
 
   GState.WorkshopListRect := MakeOverlayRect(
-    PX + 14.0,
+    PX + 16.0,
     GState.WorkshopHdrRect.Y + GState.WorkshopHdrRect.H + 5.0,
-    PW - 28.0,
-    (FooterTop - 12.0) - (GState.WorkshopHdrRect.Y + GState.WorkshopHdrRect.H + 5.0));
+    PW - 32.0,
+    (FooterTop - 10.0) - (GState.WorkshopHdrRect.Y + GState.WorkshopHdrRect.H + 5.0));
   if GState.WorkshopListRect.H < 64.0 then
     GState.WorkshopListRect.H := 64.0;
 
@@ -1764,11 +2932,11 @@ begin
   GState.ScrollUpRect := MakeOverlayRect(
     GState.WorkshopListRect.X + GState.WorkshopListRect.W - SCROLLBAR_WIDTH - 2.0,
     GState.WorkshopListRect.Y + 2.0,
-    SCROLLBAR_WIDTH, 22.0);
+    SCROLLBAR_WIDTH, 20.0);
   GState.ScrollDownRect := MakeOverlayRect(
     GState.ScrollUpRect.X,
-    GState.WorkshopListRect.Y + GState.WorkshopListRect.H - 24.0,
-    SCROLLBAR_WIDTH, 22.0);
+    GState.WorkshopListRect.Y + GState.WorkshopListRect.H - 22.0,
+    SCROLLBAR_WIDTH, 20.0);
   GState.ScrollTrackRect := MakeOverlayRect(
     GState.ScrollUpRect.X,
     GState.ScrollUpRect.Y + GState.ScrollUpRect.H + 2.0,
@@ -1788,20 +2956,45 @@ begin
 
   ClampModScrollOffset;
 
-  { Mods tab footer: live status on left, Save + Apply & Reload Mods on right }
-  ApplyW := 214.0;
-  SaveW := 104.0;
-  if ApplyW + SaveW + 36.0 > PW then
+  { Mods tab footer: live status on left, Save + generous Apply & Reload Mods on right }
+  ApplyW := 268.0;
+  SaveW := 130.0;
+  if ApplyW + SaveW + 40.0 > PW then
   begin
-    ApplyW := Int(PW * 0.48);
+    ApplyW := Int(PW * 0.52);
     SaveW := Int(PW * 0.24);
   end;
-  GState.ApplyReloadBtnRect := MakeOverlayRect(PX + PW - 14.0 - ApplyW, BtnY, ApplyW, 30.0);
-  GState.ModsSaveBtnRect    := MakeOverlayRect(GState.ApplyReloadBtnRect.X - 8.0 - SaveW, BtnY, SaveW, 30.0);
-  GState.StatusLineRect     := MakeOverlayRect(PX + 14.0, BtnY, GState.ModsSaveBtnRect.X - (PX + 22.0), 30.0);
+  GState.ApplyReloadBtnRect := MakeOverlayRect(PX + PW - 16.0 - ApplyW, BtnY, ApplyW, 34.0);
+  GState.ModsSaveBtnRect    := MakeOverlayRect(GState.ApplyReloadBtnRect.X - 10.0 - SaveW, BtnY, SaveW, 34.0);
+
+  if IsNativeSettingsDocked and GState.NativeFooterBtnsInjected then
+  begin
+    if GState.ApplyModsBtnCtrl <> nil then
+    begin
+      BtnB := ComputeControlScreenBounds(GState.ApplyModsBtnCtrl);
+      if IsValidBounds(BtnB, 40, 16) then
+        GState.ApplyReloadBtnRect := MakeOverlayRect(BtnB.Left, BtnB.Top, BtnB.Right - BtnB.Left, BtnB.Bottom - BtnB.Top);
+    end;
+    if GState.ModsSaveBtnCtrl <> nil then
+    begin
+      BtnB := ComputeControlScreenBounds(GState.ModsSaveBtnCtrl);
+      if IsValidBounds(BtnB, 40, 16) then
+        GState.ModsSaveBtnRect := MakeOverlayRect(BtnB.Left, BtnB.Top, BtnB.Right - BtnB.Left, BtnB.Bottom - BtnB.Top);
+    end;
+  end;
+
+  GState.StatusLineRect := MakeOverlayRect(
+    PX + 16.0, GState.ModsSaveBtnRect.Y,
+    GState.ModsSaveBtnRect.X - (PX + 24.0), GState.ModsSaveBtnRect.H);
+  if GState.StatusLineRect.W < 40.0 then
+    GState.StatusLineRect.W := 40.0;
 
   GState.LayoutValid := True;
 end;
+
+{ ============================================================================
+  Hit Testing
+  ============================================================================ }
 
 function HitTestNativeTabButtons(X, Y: Integer): Boolean;
 var
@@ -1841,7 +3034,7 @@ begin
     Exit;
   end;
 
-  { 2. When docked and a native tab is active (nstNone), do NOT capture any other area! }
+  { 2. When docked and a native tab is active (nstNone), do NOT capture any other area }
   if IsNativeSettingsDocked and (GState.ActiveTab = nstNone) then
     Exit;
 
@@ -1947,6 +3140,33 @@ begin
   Result.Zone := nhPanelBody;
 end;
 
+{ ============================================================================
+  Per-Frame Native Settings Tracking & Widget Synchronization
+  ============================================================================ }
+
+procedure ClearInjectedControlRefs;
+begin
+  GState.NativeTabBtnsInjected := False;
+  GState.NativePanelBuilt := False;
+  GState.NativeFooterBtnsInjected := False;
+  GState.EngineBtnCtrl := nil;
+  GState.ModsBtnCtrl := nil;
+  GState.Win64PanelCtrl := nil;
+  GState.Win64BackCtrl := nil;
+  GState.Win64HeadTxtCtrl := nil;
+  GState.SaveBtnCtrl := nil;
+  GState.DefaultsBtnCtrl := nil;
+  GState.ModsSaveBtnCtrl := nil;
+  GState.ApplyModsBtnCtrl := nil;
+  GState.HasWin64Back := False;
+  GState.HasEngineBtnBounds := False;
+  GState.HasModsBtnBounds := False;
+  GState.LastCaptionValid := False;
+  GState.LastHeaderTab := nstNone;
+  GState.LastFlashSaveShown := False;
+  GState.LastFlashReloadShown := False;
+end;
+
 procedure UpdateNativeSettingsInjector(GuiRoot: TOSWBaseGuiControl);
 const
   cTabNames: array[0..5] of AnsiString = (
@@ -1955,7 +3175,8 @@ const
 var
   SettingsCtrl, MainCtrl, Col1Ctrl, Col2Ctrl, Col3Ctrl, AcceptCtrl: TOSWBaseGuiControl;
   HotkeysCtrl, ControlCtrl, SoundCtrl, VideoCtrl, TabCtrl: TOSWBaseGuiControl;
-  MainB, Col1B, Col2B, Col3B, HotB, CtrlB, SndB, VidB, AccB, TabB: TRect;
+  BaseCtrl: TXBaseControl;
+  MainB, Col1B, Col2B, Col3B, HotB, CtrlB, SndB, VidB, AccB, TabB, BackB, EngB, ModB: TRect;
   NowOpen, Changed: Boolean;
   I, Gap: Integer;
 begin
@@ -1967,10 +3188,9 @@ begin
   begin
     if GState.NativeOpen then
     begin
-      { Settings just closed: cleanly restore native col2/col3 & bsetdefault if still attached }
       SettingsCtrl := FindSettingsRoot(GuiRoot, False);
       RestoreNativeColumnsNow(SettingsCtrl);
-      RestoreShiftedDefaultButton(SettingsCtrl);
+      ClearInjectedControlRefs;
       GState.NativeOpen := False;
       GState.NativeTabCount := 0;
       if not GState.ManualOpen then
@@ -1983,15 +3203,18 @@ begin
   Changed := not GState.NativeOpen;
   if not GState.NativeOpen then
   begin
-    { Settings just opened: default to native tab (nstNone) }
     GState.NativeOpen := True;
     GState.ManualOpen := False;
     GState.ActiveTab := nstNone;
     GState.ColsHiddenByUs := False;
     GState.PendingHideCols := False;
     GState.PendingRestoreCols := False;
-    GState.ShiftedDefCtrl := nil;
+    ClearInjectedControlRefs;
   end;
+
+  BaseCtrl := FindGuiBaseControl(SettingsCtrl);
+  if (BaseCtrl = nil) and (GuiRoot is TXBaseControl) then
+    BaseCtrl := TXBaseControl(GuiRoot);
 
   MainCtrl := FindChildCtrl(SettingsCtrl, 'main');
   if MainCtrl <> nil then
@@ -2009,6 +3232,12 @@ begin
   Col3Ctrl := FindChildCtrl(SettingsCtrl, 'col3');
   AcceptCtrl := FindChildCtrl(SettingsCtrl, 'baccept');
 
+  { 1. Inject real native 'bwin64engine' & 'bwin64mods' TXButtons into col1 and lay out all 8 buttons }
+  EnsureAndLayoutCol1Buttons(SettingsCtrl, Col1Ctrl, BaseCtrl);
+
+  { 2. Inject real native dark smoked-leather 'win64panel' + footer TXButtons into Settings }
+  EnsureNativeWin64Panel(SettingsCtrl, Col2Ctrl, Col3Ctrl, BaseCtrl);
+
   if Col1Ctrl <> nil then
   begin
     Col1B := ComputeControlScreenBounds(Col1Ctrl);
@@ -2023,8 +3252,6 @@ begin
     end;
   end;
 
-  { Capture col2 / col3 bounds while visible (or on first open) so hiding them
-    never collapses our page rect }
   if (Col2Ctrl <> nil) and (Col2Ctrl.FVisible or (not GState.HasCol2)) then
   begin
     Col2B := ComputeControlScreenBounds(Col2Ctrl);
@@ -2067,6 +3294,49 @@ begin
     end;
   end;
 
+  { Track exact render bounds of our injected native col1 TXButtons & smoked-leather backwin64 }
+  if GState.EngineBtnCtrl <> nil then
+  begin
+    EngB := ComputeControlScreenBounds(GState.EngineBtnCtrl);
+    if IsValidBounds(EngB, 40, 16) then
+    begin
+      if (not GState.HasEngineBtnBounds) or (not RectsEqual(EngB, GState.EngineBtnBounds)) then
+      begin
+        GState.EngineBtnBounds := EngB;
+        GState.HasEngineBtnBounds := True;
+        Changed := True;
+      end;
+    end;
+  end;
+
+  if GState.ModsBtnCtrl <> nil then
+  begin
+    ModB := ComputeControlScreenBounds(GState.ModsBtnCtrl);
+    if IsValidBounds(ModB, 40, 16) then
+    begin
+      if (not GState.HasModsBtnBounds) or (not RectsEqual(ModB, GState.ModsBtnBounds)) then
+      begin
+        GState.ModsBtnBounds := ModB;
+        GState.HasModsBtnBounds := True;
+        Changed := True;
+      end;
+    end;
+  end;
+
+  if (GState.Win64BackCtrl <> nil) and (GState.Win64PanelCtrl <> nil) and GState.Win64PanelCtrl.FVisible then
+  begin
+    BackB := ComputeControlScreenBounds(GState.Win64BackCtrl);
+    if IsValidBounds(BackB, 240, 180) then
+    begin
+      if (not GState.HasWin64Back) or (not RectsEqual(BackB, GState.Win64BackBounds)) then
+      begin
+        GState.Win64BackBounds := BackB;
+        GState.HasWin64Back := True;
+        Changed := True;
+      end;
+    end;
+  end;
+
   { Collect native tab button screen rects inside col1 (for instant click-back switching) }
   GState.NativeTabCount := 0;
   for I := 0 to High(cTabNames) do
@@ -2087,7 +3357,7 @@ begin
     end;
   end;
 
-  { Locate bhotkeys (and bcontrol/bsound/bvideo for exact vertical spacing) }
+  { Track bhotkeys bounds as fallback anchor }
   if Col1Ctrl <> nil then
   begin
     HotkeysCtrl := FindChildCtrl(Col1Ctrl, 'bhotkeys');
@@ -2140,24 +3410,20 @@ begin
           Gap := SndB.Top - VidB.Bottom;
       end;
       if Gap <= 0 then
-        Gap := 10;
+        Gap := 7;
       if Gap <> GState.TabSpacingY then
       begin
         GState.TabSpacingY := Gap;
         Changed := True;
       end;
-
-      { Keep native 'bsetdefault' neatly below our two tab buttons with zero overlap }
-      AdjustSetDefaultButtonBelowOurTabs(Col1Ctrl, HotB, Gap);
     end;
   end;
 
-  { Sync native col2/col3 visibility with ActiveTab }
+  { Sync native col2/col3 & win64panel visibility with ActiveTab }
   if GState.PendingRestoreCols then
     RestoreNativeColumnsNow(SettingsCtrl)
   else if GState.ActiveTab <> nstNone then
   begin
-    { If native script re-checked any native tab button, yield back to native tab }
     if (not GState.PendingHideCols) and
        (((Col1Ctrl <> nil) and AnyNativeTabButtonChecked(Col1Ctrl)) or
         ((Col1Ctrl = nil) and AnyNativeTabButtonChecked(SettingsCtrl))) then
@@ -2169,12 +3435,21 @@ begin
     else
       HideNativeColumnsNow(SettingsCtrl);
   end
-  else if GState.ColsHiddenByUs then
-    RestoreNativeColumnsNow(SettingsCtrl);
+  else
+  begin
+    if GState.ColsHiddenByUs then
+      RestoreNativeColumnsNow(SettingsCtrl)
+    else
+      SyncNativePanelStateAndCaptions;
+  end;
 
   if Changed then
     GState.LayoutValid := False;
 end;
+
+{ ============================================================================
+  Public Visibility & Input Handlers
+  ============================================================================ }
 
 procedure ToggleNativeSettingsPanel;
 begin
@@ -2237,6 +3512,38 @@ begin
      (GState.HoverHit.RowIndex < NSI_ROW_COUNT) then
     GState.FocusRow := GState.HoverHit.RowIndex;
 
+  { Let Cossacks 3's native TXBaseControl.MouseMove drive hover highlight & cursor
+    on our real native col1 TXButtons ('bwin64engine' & 'bwin64mods')! }
+  if IsNativeSettingsDocked and GState.NativeTabBtnsInjected and
+     (GState.HoverHit.Zone in [nhTabEngine, nhTabMods]) then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  { Drive native hover glow on our real native footer TXButtons inside backwin64 }
+  if IsNativeSettingsDocked and GState.NativeFooterBtnsInjected and (GState.ActiveTab <> nstNone) then
+  begin
+    case GState.HoverHit.Zone of
+      nhSaveBtn:
+        if GState.ActiveTab = nstMods then
+          SetControlUnderMouse(GState.ModsSaveBtnCtrl)
+        else
+          SetControlUnderMouse(GState.SaveBtnCtrl);
+      nhDefaultsBtn:
+        SetControlUnderMouse(GState.DefaultsBtnCtrl);
+      nhApplyReloadBtn:
+        SetControlUnderMouse(GState.ApplyModsBtnCtrl);
+    else
+      if (GState.HoverHit.Zone <> nhNone) and
+         ((GetControlUnderMouse = GState.SaveBtnCtrl) or
+          (GetControlUnderMouse = GState.DefaultsBtnCtrl) or
+          (GetControlUnderMouse = GState.ModsSaveBtnCtrl) or
+          (GetControlUnderMouse = GState.ApplyModsBtnCtrl)) then
+        SetControlUnderMouse(nil);
+    end;
+  end;
+
   if GState.HoverHit.Zone <> nhNone then
     Result := True;
 end;
@@ -2259,8 +3566,6 @@ begin
   begin
     if IsNativeSettingsDocked then
     begin
-      { Clicking any native tab button while our Engine/Mods page is open immediately
-        restores col2/col3 and lets the click pass straight through to the native button! }
       if (GState.ActiveTab <> nstNone) and (Button = OVERLAY_MOUSE_LEFT) and
          HitTestNativeTabButtons(X, Y) then
         ActivateNativeTab(nstNone);
@@ -2268,7 +3573,6 @@ begin
     end
     else
     begin
-      { Standalone F10 modal: clicking outside closes it }
       if Button = OVERLAY_MOUSE_LEFT then
         GState.ManualOpen := False;
       Result := True;
@@ -2276,7 +3580,6 @@ begin
     end;
   end;
 
-  { Click landed on our tab buttons or inside our active page -> consume }
   Result := True;
   if Button <> OVERLAY_MOUSE_LEFT then
     Exit;
@@ -2325,7 +3628,10 @@ begin
 
     nhWorkshopMod:
       if (Hit.RowIndex >= 0) and (Hit.RowIndex < LiveModCount) then
+      begin
         LiveModTogglePending(Hit.RowIndex);
+        SyncNativePanelStateAndCaptions;
+      end;
 
     nhRowToggle:
       begin
@@ -2400,7 +3706,6 @@ begin
     Exit;
   end;
 
-  { Keyboard navigation only when standalone F10 modal is active (never hijack native Settings keys) }
   if not GState.ManualOpen then
     Exit;
 
@@ -2438,7 +3743,8 @@ begin
 end;
 
 { ============================================================================
-  Authentic Cossacks 3 2D Drawing Helpers
+  Dark Smoked-Leather Cossacks 3 2D Drawing Helpers
+  (Drawn transparently over real native 'backwin64', or standalone F10 modal)
   ============================================================================ }
 
 function FitTextToWidth(FontId: Integer; const Text: AnsiString; MaxWidth: Single): AnsiString;
@@ -2455,7 +3761,6 @@ begin
   Len := Length(Text);
   while (Len > 1) and (C3UIMeasureText(FontId, Copy(Text, 1, Len)) + EllipW > MaxWidth) do
   begin
-    { Step back cleanly over UTF-8 continuation bytes ($80..$BF) }
     Dec(Len);
     while (Len > 1) and ((Ord(Text[Len + 1]) and $C0) = $80) do
       Dec(Len);
@@ -2463,97 +3768,248 @@ begin
   Result := Copy(Text, 1, Len) + '...';
 end;
 
-procedure DrawC3Checkbox(const Rect: TOverlayRect; Checked, IsHover, HighlightPending: Boolean);
+procedure DrawDarkLeatherPanel(const Rect: TOverlayRect; Alpha: Single);
 var
-  BgTopR, BgTopG, BgTopB, BgBotR, BgBotG, BgBotB: Single;
+  X, Y, W, H: Single;
 begin
-  if Checked then
+  { Authentic dark smoked-leather panel matching Cossacks 3's 'skin.background' + metal frame }
+  X := Rect.X; Y := Rect.Y; W := Rect.W; H := Rect.H;
+  C3UIDrawFilledRect(X + 3.0, Y + 4.0, W, H, 0.0, 0.0, 0.0, 0.45 * Alpha);
+  C3UIDrawGradientRectV(X, Y, W, H,
+    0.145, 0.102, 0.071, 0.96 * Alpha,
+    0.082, 0.055, 0.037, 0.97 * Alpha);
+  { Subtle inner dark leather vignette edges }
+  C3UIDrawGradientRectV(X + 2.0, Y + 2.0, W - 4.0, 18.0,
+    0.02, 0.015, 0.01, 0.30 * Alpha,
+    0.02, 0.015, 0.01, 0.0);
+  C3UIDrawGradientRectV(X + 2.0, Y + H - 20.0, W - 4.0, 18.0,
+    0.02, 0.015, 0.01, 0.0,
+    0.02, 0.015, 0.01, 0.34 * Alpha);
+  { Forged-iron outer border + warm antique bronze hairline }
+  C3UIDrawRectBorder(X, Y, W, H, 0.05, 0.04, 0.03, 0.98 * Alpha);
+  C3UIDrawRectBorder(X + 1.0, Y + 1.0, W - 2.0, H - 2.0, 0.28, 0.24, 0.20, 0.85 * Alpha);
+  C3UIDrawRectBorder(X + 2.0, Y + 2.0, W - 4.0, H - 4.0, BRONZE_R, BRONZE_G, BRONZE_B, 0.72 * Alpha);
+  C3UIDrawHLine(X + 3.0, X + W - 3.0, Y + 3.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.30 * Alpha);
+end;
+
+procedure DrawDarkLeatherButton(const Rect: TOverlayRect; const Caption: AnsiString;
+  FontId: Integer; IsHover, IsActive, IsEnabled: Boolean);
+var
+  TopR, TopG, TopB, BotR, BotG, BotB, BrdR, BrdG, BrdB, TxtR, TxtG, TxtB, A: Single;
+  FitCap: AnsiString;
+begin
+  if not IsEnabled then
   begin
-    BgTopR := 0.215; BgTopG := 0.355; BgTopB := 0.165;
-    BgBotR := 0.125; BgBotG := 0.220; BgBotB := 0.095;
+    TopR := 0.115; TopG := 0.088; TopB := 0.066;
+    BotR := 0.075; BotG := 0.056; BotB := 0.042;
+    BrdR := 0.280; BrdG := 0.230; BrdB := 0.175;
+    TxtR := 0.500; TxtG := 0.440; TxtB := 0.350;
+    A := 0.88;
+  end
+  else if IsActive then
+  begin
+    TopR := 0.245; TopG := 0.168; TopB := 0.102;
+    BotR := 0.145; BotG := 0.096; BotB := 0.058;
+    BrdR := GOLD_R; BrdG := GOLD_G; BrdB := GOLD_B;
+    TxtR := TXT_BRIGHT_R; TxtG := TXT_BRIGHT_G; TxtB := TXT_BRIGHT_B;
+    A := 0.98;
   end
   else if IsHover then
   begin
-    BgTopR := 0.235; BgTopG := 0.170; BgTopB := 0.105;
-    BgBotR := 0.140; BgBotG := 0.098; BgBotB := 0.060;
+    TopR := 0.225; TopG := 0.156; TopB := 0.098;
+    BotR := 0.130; BotG := 0.088; BotB := 0.055;
+    BrdR := SUBGOLD_R; BrdG := SUBGOLD_G; BrdB := SUBGOLD_B;
+    TxtR := TXT_BRIGHT_R; TxtG := TXT_BRIGHT_G; TxtB := TXT_BRIGHT_B;
+    A := 0.98;
   end
   else
   begin
-    BgTopR := 0.155; BgTopG := 0.112; BgTopB := 0.070;
-    BgBotR := 0.095; BgBotG := 0.066; BgBotB := 0.040;
+    TopR := 0.175; TopG := 0.122; TopB := 0.078;
+    BotR := 0.102; BotG := 0.070; BotB := 0.044;
+    BrdR := BRONZE_R; BrdG := BRONZE_G; BrdB := BRONZE_B;
+    TxtR := TXT_CREAM_R; TxtG := TXT_CREAM_G; TxtB := TXT_CREAM_B;
+    A := 0.96;
   end;
 
   C3UIDrawGradientRectV(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
-    BgTopR, BgTopG, BgTopB, 0.98, BgBotR, BgBotG, BgBotB, 0.98);
-  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, STEEL_D_R, STEEL_D_G, STEEL_D_B, 0.95);
-  if HighlightPending then
-    C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
-      GOLD_R, GOLD_G, GOLD_B, 0.95)
-  else if IsHover or Checked then
-    C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
-      SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.85)
+    TopR, TopG, TopB, A, BotR, BotG, BotB, A);
+  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, 0.04, 0.03, 0.02, 0.96);
+  C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0, BrdR, BrdG, BrdB, 0.86);
+  C3UIDrawHLine(Rect.X + 2.0, Rect.X + Rect.W - 2.0, Rect.Y + 2.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.28);
+
+  { Subtle forged-steel corner rivets matching Cossacks 3 btn.medium }
+  C3UIDrawFilledRect(Rect.X + 3.0, Rect.Y + 3.0, 2.0, 2.0, BrdR, BrdG, BrdB, 0.72);
+  C3UIDrawFilledRect(Rect.X + Rect.W - 5.0, Rect.Y + 3.0, 2.0, 2.0, BrdR, BrdG, BrdB, 0.72);
+  C3UIDrawFilledRect(Rect.X + 3.0, Rect.Y + Rect.H - 5.0, 2.0, 2.0, BrdR, BrdG, BrdB, 0.72);
+  C3UIDrawFilledRect(Rect.X + Rect.W - 5.0, Rect.Y + Rect.H - 5.0, 2.0, 2.0, BrdR, BrdG, BrdB, 0.72);
+
+  if Caption <> '' then
+  begin
+    FitCap := FitTextToWidth(FontId, Caption, Rect.W - 14.0);
+    C3UIDrawTextCentered(FontId, Rect, FitCap, TxtR, TxtG, TxtB, 1.0, True);
+  end;
+end;
+
+procedure DrawDarkSectionHeader(const Rect: TOverlayRect; const Caption: AnsiString);
+var
+  TextY: Single;
+begin
+  if Rect.W <= 4.0 then
+    Exit;
+  TextY := Rect.Y + (Rect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 2.0;
+  C3UIDrawText(C3UI_FONT_SMALL, Rect.X + 2.0, TextY, Caption,
+    TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 0.96, True);
+  { Subtle bronze/iron hairline underneath (never a heavy black bar) }
+  C3UIDrawHLine(Rect.X, Rect.X + Rect.W, Rect.Y + Rect.H - 1.0,
+    DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.36);
+  C3UIDrawHLine(Rect.X, Rect.X + 24.0, Rect.Y + Rect.H - 1.0,
+    GOLD_R, GOLD_G, GOLD_B, 0.42);
+end;
+
+procedure DrawDarkLeatherCheckbox(const Rect: TOverlayRect; Checked, IsHover, HighlightPending: Boolean);
+var
+  FillR, FillG, FillB, BrdR, BrdG, BrdB: Single;
+begin
+  { Matches Cossacks 3's native Sound Settings checkbox: dark charcoal square + bronze rim + gold check }
+  if IsHover then
+  begin
+    FillR := 0.135; FillG := 0.098; FillB := 0.068;
+  end
   else
-    C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
-      BRONZE_R, BRONZE_G, BRONZE_B, 0.72);
+  begin
+    FillR := IRON_DARK_R; FillG := IRON_DARK_G; FillB := IRON_DARK_B;
+  end;
+
+  C3UIDrawFilledRect(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    FillR, FillG, FillB, 0.94);
+  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, 0.03, 0.02, 0.015, 0.95);
+
+  if HighlightPending then
+  begin
+    BrdR := GOLD_R; BrdG := GOLD_G; BrdB := GOLD_B;
+  end
+  else if IsHover then
+  begin
+    BrdR := SUBGOLD_R; BrdG := SUBGOLD_G; BrdB := SUBGOLD_B;
+  end
+  else
+  begin
+    BrdR := BRONZE_R; BrdG := BRONZE_G; BrdB := BRONZE_B;
+  end;
+  C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0, BrdR, BrdG, BrdB, 0.90);
 
   if Checked then
     C3UIDrawTextCentered(C3UI_FONT_SMALL, Rect, '✓', GOLD_R, GOLD_G, GOLD_B, 1.0, True);
 end;
 
-procedure DrawBadgePill(const Rect: TOverlayRect; const Caption: AnsiString;
-  FillR, FillG, FillB, BorderR, BorderG, BorderB, TxtR, TxtG, TxtB: Single);
+procedure DrawDarkLeatherToggle(const Rect: TOverlayRect; Checked, IsHover: Boolean);
+var
+  CbR: TOverlayRect;
+  StateTxt: AnsiString;
+  TxtY: Single;
 begin
-  C3UIDrawFilledRect(Rect.X, Rect.Y, Rect.W, Rect.H, FillR, FillG, FillB, 0.92);
-  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, BorderR, BorderG, BorderB, 0.85);
-  C3UIDrawTextCentered(C3UI_FONT_SMALL, Rect, Caption, TxtR, TxtG, TxtB, 1.0, True);
+  { Clean native-style dark checkbox + muted On/Off label on right (zero loud neon pills) }
+  CbR := MakeOverlayRect(Rect.X + 2.0, Rect.Y + (Rect.H - CHECKBOX_SIZE) * 0.5,
+    CHECKBOX_SIZE, CHECKBOX_SIZE);
+  DrawDarkLeatherCheckbox(CbR, Checked, IsHover, False);
+
+  StateTxt := C3UILocalizeOnOff(Checked);
+  TxtY := Rect.Y + (Rect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
+  if Checked then
+    C3UIDrawText(C3UI_FONT_SMALL, CbR.X + CbR.W + 7.0, TxtY, StateTxt,
+      TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 0.96, True)
+  else
+    C3UIDrawText(C3UI_FONT_SMALL, CbR.X + CbR.W + 7.0, TxtY, StateTxt,
+      TXT_MUTED_R, TXT_MUTED_G, TXT_MUTED_B, 0.86, True);
 end;
 
-procedure DrawSectionSubHeader(const Rect: TOverlayRect; const Caption: AnsiString);
+procedure DrawDarkLeatherSelector(const Rect: TOverlayRect; const ValueText: AnsiString;
+  IsHoverL, IsHoverR, IsHoverBody: Boolean);
+var
+  BrdR, BrdG, BrdB, ArrLR, ArrLG, ArrLB, ArrRR, ArrRG, ArrRB: Single;
+  InnerR: TOverlayRect;
+  FitVal: AnsiString;
 begin
-  if Rect.W <= 4.0 then
-    Exit;
-  C3UIDrawGradientRectV(Rect.X, Rect.Y, Rect.W, Rect.H,
-    0.205, 0.145, 0.088, 0.96,
-    0.125, 0.086, 0.050, 0.96);
-  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.88);
-  C3UIDrawHLine(Rect.X + 1.0, Rect.X + Rect.W - 1.0, Rect.Y + 1.0,
-    SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.45);
-  C3UIDrawTextCentered(C3UI_FONT_SMALL, Rect, Caption, GOLD_R, GOLD_G, GOLD_B, 1.0, True);
-end;
+  { Dark smoked-wood inset selector matching native Cossacks 3 dropdowns }
+  C3UIDrawGradientRectV(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    WOOD_TOP_R, WOOD_TOP_G, WOOD_TOP_B, 0.92,
+    WOOD_BOT_R, WOOD_BOT_G, WOOD_BOT_B, 0.95);
+  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, 0.04, 0.03, 0.02, 0.92);
 
-procedure DrawNativeCol1TabButton(const Rect: TOverlayRect; const Caption: AnsiString;
-  IsHover, IsActive: Boolean);
-begin
-  { Forged-steel & warm wood button matching Cossacks 3's col1 btn.medium tabs }
-  C3UIDrawButton(Rect, Caption, C3UI_FONT_BODY, IsHover, IsActive, IsActive, 1.0);
-  if IsActive then
+  if IsHoverL or IsHoverR or IsHoverBody then
   begin
-    { Subtle forged-gold active side accent bar }
-    C3UIDrawFilledRect(Rect.X + 3.0, Rect.Y + 4.0, 3.0, Rect.H - 8.0,
-      GOLD_R, GOLD_G, GOLD_B, 0.95);
-    C3UIDrawFilledRect(Rect.X + Rect.W - 6.0, Rect.Y + 4.0, 3.0, Rect.H - 8.0,
-      GOLD_R, GOLD_G, GOLD_B, 0.95);
+    BrdR := SUBGOLD_R; BrdG := SUBGOLD_G; BrdB := SUBGOLD_B;
+  end
+  else
+  begin
+    BrdR := BRONZE_R; BrdG := BRONZE_G; BrdB := BRONZE_B;
   end;
+  C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0, BrdR, BrdG, BrdB, 0.85);
+
+  if IsHoverL then
+  begin
+    C3UIDrawFilledRect(Rect.X + 2.0, Rect.Y + 2.0, ARROW_HIT_WIDTH - 2.0, Rect.H - 4.0,
+      SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.18);
+    ArrLR := TXT_BRIGHT_R; ArrLG := TXT_BRIGHT_G; ArrLB := TXT_BRIGHT_B;
+  end
+  else
+  begin
+    ArrLR := SUBGOLD_R; ArrLG := SUBGOLD_G; ArrLB := SUBGOLD_B;
+  end;
+
+  if IsHoverR then
+  begin
+    C3UIDrawFilledRect(Rect.X + Rect.W - ARROW_HIT_WIDTH, Rect.Y + 2.0,
+      ARROW_HIT_WIDTH - 2.0, Rect.H - 4.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.18);
+    ArrRR := TXT_BRIGHT_R; ArrRG := TXT_BRIGHT_G; ArrRB := TXT_BRIGHT_B;
+  end
+  else
+  begin
+    ArrRR := SUBGOLD_R; ArrRG := SUBGOLD_G; ArrRB := SUBGOLD_B;
+  end;
+
+  C3UIDrawArrowTriangle(Rect.X + ARROW_HIT_WIDTH * 0.5, Rect.Y + Rect.H * 0.5,
+    5.5, C3UI_ARROW_LEFT, ArrLR, ArrLG, ArrLB, 0.92);
+  C3UIDrawArrowTriangle(Rect.X + Rect.W - ARROW_HIT_WIDTH * 0.5, Rect.Y + Rect.H * 0.5,
+    5.5, C3UI_ARROW_RIGHT, ArrRR, ArrRG, ArrRB, 0.92);
+
+  InnerR := MakeOverlayRect(Rect.X + ARROW_HIT_WIDTH, Rect.Y, Rect.W - ARROW_HIT_WIDTH * 2.0, Rect.H);
+  FitVal := FitTextToWidth(C3UI_FONT_SMALL, ValueText, InnerR.W - 4.0);
+  C3UIDrawTextCentered(C3UI_FONT_SMALL, InnerR, FitVal,
+    TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 0.98, True);
 end;
+
+procedure DrawMutedModTag(const Rect: TOverlayRect; const Caption: AnsiString;
+  TxtR, TxtG, TxtB, BrdR, BrdG, BrdB: Single);
+begin
+  { Subtle low-contrast muted tag on dark smoked-leather backing (NO bright neon boxes) }
+  C3UIDrawFilledRect(Rect.X, Rect.Y, Rect.W, Rect.H, 0.063, 0.047, 0.035, 0.54);
+  C3UIDrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, BrdR, BrdG, BrdB, 0.42);
+  C3UIDrawTextCentered(C3UI_FONT_SMALL, Rect, Caption, TxtR, TxtG, TxtB, 0.92, True);
+end;
+
+{ ============================================================================
+  Engine & Mods Page Renderers (Transparent on Real Dark Smoked-Leather)
+  ============================================================================ }
 
 procedure RenderEnginePage(const S: TPortSettings; Docked: Boolean);
 var
   L: TPortUILang;
   I: Integer;
   RowR, CtrlR: TOverlayRect;
-  IsRowHover, IsHoverL, IsHoverR, IsHoverBody, SavedFlash: Boolean;
-  LabelY, DivX, MaxLblW: Single;
+  IsRowHover, IsHoverL, IsHoverR, IsHoverBody, SavedFlash, UseNativeBtns: Boolean;
+  LabelY, DivX, MaxLblW, DivY: Single;
   SaveCaption, LblText: AnsiString;
 begin
   L := GetPortUILang;
 
   if GState.UseTwoCols then
   begin
-    DrawSectionSubHeader(GState.LeftSubHdrRect, cSubDisplayPerf[L]);
-    DrawSectionSubHeader(GState.RightSubHdrRect, cSubHudReplay[L]);
+    DrawDarkSectionHeader(GState.LeftSubHdrRect, cSubDisplayPerf[L]);
+    DrawDarkSectionHeader(GState.RightSubHdrRect, cSubHudReplay[L]);
     DivX := (GState.LeftSubHdrRect.X + GState.LeftSubHdrRect.W + GState.RightSubHdrRect.X) * 0.5;
-    C3UIDrawVLine(DivX, GState.LeftSubHdrRect.Y + 4.0, GState.SaveBtnRect.Y - 18.0,
-      BRONZE_R, BRONZE_G, BRONZE_B, 0.48);
+    C3UIDrawVLine(DivX, GState.LeftSubHdrRect.Y + 4.0, GState.SaveBtnRect.Y - 14.0,
+      DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.28);
   end;
 
   for I := 0 to NSI_ROW_COUNT - 1 do
@@ -2565,71 +4021,75 @@ begin
 
     if IsRowHover then
     begin
-      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.28, 0.18, 0.08, 0.16);
-      C3UIDrawHLine(RowR.X + 4.0, RowR.X + RowR.W - 4.0, RowR.Y + RowR.H - 1.0,
-        SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.65);
+      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.72, 0.56, 0.34, 0.11);
+      C3UIDrawHLine(RowR.X + 2.0, RowR.X + RowR.W - 2.0, RowR.Y + RowR.H - 1.0,
+        DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.36);
     end
     else if (not Docked) and (GState.FocusRow = I) then
-      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.25, 0.16, 0.07, 0.10)
-    else if (I and 1) = 1 then
-      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.22, 0.14, 0.06, 0.05);
+      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.70, 0.55, 0.34, 0.08);
 
     LabelY := RowR.Y + (RowR.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
     MaxLblW := (CtrlR.X - RowR.X) - 10.0;
     LblText := FitTextToWidth(C3UI_FONT_SMALL, GetRowLabel(I), MaxLblW);
-    C3UIDrawTextOnParchment(C3UI_FONT_SMALL, RowR.X + 5.0, LabelY,
-      LblText, INK_R, INK_G, INK_B, 1.0);
+    if IsRowHover then
+      C3UIDrawText(C3UI_FONT_SMALL, RowR.X + 4.0, LabelY, LblText,
+        TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 1.0, True)
+    else
+      C3UIDrawText(C3UI_FONT_SMALL, RowR.X + 4.0, LabelY, LblText,
+        TXT_CREAM_R, TXT_CREAM_G, TXT_CREAM_B, 0.96, True);
 
     if IsRowToggle(I) then
-      C3UIDrawToggleSwitch(CtrlR, GetRowToggleValue(I, S),
-        IsRowHover and (GState.HoverHit.Zone = nhRowToggle), 1.0)
+      DrawDarkLeatherToggle(CtrlR, GetRowToggleValue(I, S),
+        IsRowHover and (GState.HoverHit.Zone = nhRowToggle))
     else
     begin
       IsHoverL := IsRowHover and (GState.HoverHit.Zone = nhRowLeftArrow);
       IsHoverR := IsRowHover and (GState.HoverHit.Zone = nhRowRightArrow);
       IsHoverBody := IsRowHover and (GState.HoverHit.Zone = nhRowSelectorBody);
-      C3UIDrawSelectorBox(CtrlR, GetRowSelectorText(I, S),
-        IsHoverL, IsHoverR, IsHoverBody, 1.0);
+      DrawDarkLeatherSelector(CtrlR, GetRowSelectorText(I, S),
+        IsHoverL, IsHoverR, IsHoverBody);
     end;
   end;
 
-  C3UIDrawOrnamentalDivider(
-    GState.PanelRect.X + 16.0,
-    GState.PanelRect.X + GState.PanelRect.W - 16.0,
-    GState.SaveBtnRect.Y - 10.0, 1.0);
+  DivY := GState.SaveBtnRect.Y - 9.0;
+  C3UIDrawHLine(GState.PanelRect.X + 16.0, GState.PanelRect.X + GState.PanelRect.W - 16.0,
+    DivY, DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.35);
 
-  SavedFlash := HasActiveFlash;
-  if SavedFlash and (GState.FlashKind = nfkSaved) then
-    SaveCaption := GState.FlashText
-  else
-    SaveCaption := C3UILocalizeSave;
+  { Draw fallback dark-wood buttons ONLY when not rendered by real native TXButtons }
+  UseNativeBtns := Docked and GState.NativeFooterBtnsInjected;
+  if not UseNativeBtns then
+  begin
+    SavedFlash := HasActiveFlash;
+    if SavedFlash and (GState.FlashKind = nfkSaved) then
+      SaveCaption := GState.FlashText
+    else
+      SaveCaption := C3UILocalizeSave;
 
-  C3UIDrawButton(GState.SaveBtnRect, SaveCaption, C3UI_FONT_BODY,
-    GState.HoverHit.Zone = nhSaveBtn,
-    SavedFlash and (GState.FlashKind = nfkSaved),
-    True, 1.0);
+    DrawDarkLeatherButton(GState.SaveBtnRect, SaveCaption, C3UI_FONT_BODY,
+      GState.HoverHit.Zone = nhSaveBtn,
+      SavedFlash and (GState.FlashKind = nfkSaved), True);
 
-  C3UIDrawButton(GState.DefaultsBtnRect, cBtnDefaults[L], C3UI_FONT_BODY,
-    GState.HoverHit.Zone = nhDefaultsBtn,
-    SavedFlash and (GState.FlashKind = nfkReset),
-    False, 1.0);
+    DrawDarkLeatherButton(GState.DefaultsBtnRect, cBtnDefaults[L], C3UI_FONT_BODY,
+      GState.HoverHit.Zone = nhDefaultsBtn,
+      SavedFlash and (GState.FlashKind = nfkReset), True);
+  end;
 end;
 
-procedure RenderModsPage;
+procedure RenderModsPage(Docked: Boolean);
 var
   L: TPortUILang;
   I, TotalMods, ActiveCount, ModIdx: Integer;
   Info: TBuiltinModInfo;
   Entry: TLiveModEntry;
   RowR, CbR, BadgeR, ThumbR: TOverlayRect;
-  IsHover, HasPending, FlashOn, RowChanged: Boolean;
-  BadgeW, TextX, TextY, MaxNameW, ThumbH, ThumbY, Ratio: Single;
+  IsHover, HasPending, FlashOn, RowChanged, UseNativeBtns: Boolean;
+  BadgeW, TextX, TextY, MaxNameW, ThumbH, ThumbY, Ratio, DivY: Single;
   BadgeText, NameText, HdrText, StatusText, SaveCaption, ApplyCaption: AnsiString;
 begin
   L := GetPortUILang;
 
   { Section 1: Built-in Engine Mods }
-  DrawSectionSubHeader(GState.BuiltinHdrRect, cSubBuiltinMods[L]);
+  DrawDarkSectionHeader(GState.BuiltinHdrRect, cSubBuiltinMods[L]);
 
   for I := 0 to GState.BuiltinCount - 1 do
   begin
@@ -2639,18 +4099,18 @@ begin
 
     if IsHover then
     begin
-      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.28, 0.18, 0.08, 0.17);
-      C3UIDrawRectBorder(RowR.X, RowR.Y, RowR.W, RowR.H, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.60);
+      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.72, 0.56, 0.34, 0.12);
+      C3UIDrawRectBorder(RowR.X, RowR.Y, RowR.W, RowR.H, DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.42);
     end
     else
     begin
-      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.22, 0.14, 0.06, 0.06);
-      C3UIDrawRectBorder(RowR.X, RowR.Y, RowR.W, RowR.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.30);
+      C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.04, 0.03, 0.02, 0.16);
+      C3UIDrawRectBorder(RowR.X, RowR.Y, RowR.W, RowR.H, DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.18);
     end;
 
-    CbR := MakeOverlayRect(RowR.X + 5.0, RowR.Y + (RowR.H - CHECKBOX_SIZE) * 0.5,
+    CbR := MakeOverlayRect(RowR.X + 6.0, RowR.Y + (RowR.H - CHECKBOX_SIZE) * 0.5,
       CHECKBOX_SIZE, CHECKBOX_SIZE);
-    DrawC3Checkbox(CbR, Info.Enabled, IsHover, False);
+    DrawDarkLeatherCheckbox(CbR, Info.Enabled, IsHover, False);
 
     if Info.MpSafe then
       BadgeText := cBadgeMpSafe[L]
@@ -2660,36 +4120,43 @@ begin
     if BadgeW < 62.0 then BadgeW := 62.0;
     BadgeR := MakeOverlayRect(RowR.X + RowR.W - BadgeW - 5.0, RowR.Y + 4.0, BadgeW, RowR.H - 8.0);
     if Info.MpSafe then
-      DrawBadgePill(BadgeR, BadgeText, 0.13, 0.27, 0.13, 0.35, 0.62, 0.32, 0.78, 0.96, 0.72)
+      { Soft sage #9CC08A }
+      DrawMutedModTag(BadgeR, BadgeText, 0.612, 0.753, 0.541, 0.486, 0.620, 0.424)
     else
-      DrawBadgePill(BadgeR, BadgeText, 0.34, 0.16, 0.09, 0.74, 0.45, 0.22, 1.00, 0.85, 0.60);
+      { Muted amber #D4A16A }
+      DrawMutedModTag(BadgeR, BadgeText, 0.831, 0.631, 0.416, 0.690, 0.518, 0.322);
 
-    TextX := CbR.X + CbR.W + 7.0;
+    TextX := CbR.X + CbR.W + 8.0;
     MaxNameW := (BadgeR.X - TextX) - 6.0;
     NameText := FitTextToWidth(C3UI_FONT_SMALL, cBuiltinModLabels[Info.Id, L], MaxNameW);
     TextY := RowR.Y + (RowR.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
-    C3UIDrawTextOnParchment(C3UI_FONT_SMALL, TextX, TextY, NameText, INK_R, INK_G, INK_B, 1.0);
+    if IsHover then
+      C3UIDrawText(C3UI_FONT_SMALL, TextX, TextY, NameText,
+        TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 1.0, True)
+    else
+      C3UIDrawText(C3UI_FONT_SMALL, TextX, TextY, NameText,
+        TXT_CREAM_R, TXT_CREAM_G, TXT_CREAM_B, 0.96, True);
   end;
 
   { Section 2: Game & Steam Workshop Mods }
   TotalMods := LiveModCount;
   HdrText := cSubWorkshopMods[L] + ' (' + AnsiString(IntToStr(TotalMods)) + ')';
-  DrawSectionSubHeader(GState.WorkshopHdrRect, HdrText);
+  DrawDarkSectionHeader(GState.WorkshopHdrRect, HdrText);
 
-  { Recessed parchment-and-bronze list container }
+  { Subtle recessed dark-leather list well }
   C3UIDrawFilledRect(
     GState.WorkshopListRect.X, GState.WorkshopListRect.Y,
     GState.WorkshopListRect.W, GState.WorkshopListRect.H,
-    0.16, 0.10, 0.05, 0.12);
+    0.040, 0.028, 0.020, 0.38);
   C3UIDrawRectBorder(
     GState.WorkshopListRect.X, GState.WorkshopListRect.Y,
     GState.WorkshopListRect.W, GState.WorkshopListRect.H,
-    BRONZE_R, BRONZE_G, BRONZE_B, 0.82);
+    DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.42);
 
   if TotalMods <= 0 then
   begin
     C3UIDrawTextCentered(C3UI_FONT_SMALL, GState.WorkshopListRect, cNoModsFound[L],
-      MUTED_R, MUTED_G, MUTED_B, 1.0, False);
+      TXT_MUTED_R, TXT_MUTED_G, TXT_MUTED_B, 0.92, True);
   end
   else
   begin
@@ -2707,18 +4174,18 @@ begin
 
       if IsHover then
       begin
-        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.28, 0.18, 0.08, 0.18);
-        C3UIDrawHLine(RowR.X + 3.0, RowR.X + RowR.W - 3.0, RowR.Y + RowR.H - 1.0,
-          SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.65);
+        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.72, 0.56, 0.34, 0.14);
+        C3UIDrawHLine(RowR.X + 2.0, RowR.X + RowR.W - 2.0, RowR.Y + RowR.H - 1.0,
+          DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.40);
       end
       else if RowChanged then
-        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.42, 0.30, 0.08, 0.14)
+        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.76, 0.58, 0.28, 0.12)
       else if (I and 1) = 1 then
-        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.20, 0.13, 0.05, 0.06);
+        C3UIDrawFilledRect(RowR.X, RowR.Y, RowR.W, RowR.H, 0.0, 0.0, 0.0, 0.10);
 
-      CbR := MakeOverlayRect(RowR.X + 5.0, RowR.Y + (RowR.H - CHECKBOX_SIZE) * 0.5,
+      CbR := MakeOverlayRect(RowR.X + 6.0, RowR.Y + (RowR.H - CHECKBOX_SIZE) * 0.5,
         CHECKBOX_SIZE, CHECKBOX_SIZE);
-      DrawC3Checkbox(CbR, Entry.PendingEnabled, IsHover, RowChanged);
+      DrawDarkLeatherCheckbox(CbR, Entry.PendingEnabled, IsHover, RowChanged);
 
       if Entry.IsWorkshop then
         BadgeText := cBadgeWorkshop[L]
@@ -2728,9 +4195,11 @@ begin
       if BadgeW < 64.0 then BadgeW := 64.0;
       BadgeR := MakeOverlayRect(RowR.X + RowR.W - BadgeW - 5.0, RowR.Y + 3.0, BadgeW, RowR.H - 6.0);
       if Entry.IsWorkshop then
-        DrawBadgePill(BadgeR, BadgeText, 0.14, 0.22, 0.34, 0.38, 0.54, 0.76, 0.84, 0.93, 1.00)
+        { Muted steel-blue #8FAFD4 }
+        DrawMutedModTag(BadgeR, BadgeText, 0.561, 0.686, 0.831, 0.455, 0.573, 0.714)
       else
-        DrawBadgePill(BadgeR, BadgeText, 0.28, 0.20, 0.12, 0.62, 0.48, 0.28, 0.96, 0.88, 0.72);
+        { Muted bronze #B89F7D }
+        DrawMutedModTag(BadgeR, BadgeText, 0.722, 0.624, 0.490, 0.612, 0.510, 0.376);
 
       TextX := CbR.X + CbR.W + 8.0;
       MaxNameW := (BadgeR.X - TextX) - 8.0;
@@ -2739,35 +4208,40 @@ begin
         NameText := ExtractFileName(ExcludeTrailingPathDelimiter(Entry.DirPath));
       NameText := FitTextToWidth(C3UI_FONT_SMALL, NameText, MaxNameW);
       TextY := RowR.Y + (RowR.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
-      C3UIDrawTextOnParchment(C3UI_FONT_SMALL, TextX, TextY, NameText, INK_R, INK_G, INK_B, 1.0);
+      if IsHover then
+        C3UIDrawText(C3UI_FONT_SMALL, TextX, TextY, NameText,
+          TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 1.0, True)
+      else
+        C3UIDrawText(C3UI_FONT_SMALL, TextX, TextY, NameText,
+          TXT_CREAM_R, TXT_CREAM_G, TXT_CREAM_B, 0.96, True);
     end;
   end;
 
-  { Right-side Scrollbar }
-  C3UIDrawButton(GState.ScrollUpRect, '', C3UI_FONT_SMALL,
-    GState.HoverHit.Zone = nhModScrollUp, False, False, 1.0);
+  { Right-side dark smoked-wood scrollbar }
+  DrawDarkLeatherButton(GState.ScrollUpRect, '', C3UI_FONT_SMALL,
+    GState.HoverHit.Zone = nhModScrollUp, False, True);
   C3UIDrawArrowTriangle(
     GState.ScrollUpRect.X + GState.ScrollUpRect.W * 0.5,
     GState.ScrollUpRect.Y + GState.ScrollUpRect.H * 0.5,
-    7.0, C3UI_ARROW_UP, GOLD_R, GOLD_G, GOLD_B, 0.95);
+    6.0, C3UI_ARROW_UP, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.92);
 
-  C3UIDrawButton(GState.ScrollDownRect, '', C3UI_FONT_SMALL,
-    GState.HoverHit.Zone = nhModScrollDown, False, False, 1.0);
+  DrawDarkLeatherButton(GState.ScrollDownRect, '', C3UI_FONT_SMALL,
+    GState.HoverHit.Zone = nhModScrollDown, False, True);
   C3UIDrawArrowTriangle(
     GState.ScrollDownRect.X + GState.ScrollDownRect.W * 0.5,
     GState.ScrollDownRect.Y + GState.ScrollDownRect.H * 0.5,
-    7.0, C3UI_ARROW_DOWN, GOLD_R, GOLD_G, GOLD_B, 0.95);
+    6.0, C3UI_ARROW_DOWN, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.92);
 
   if GState.ScrollTrackRect.H > 8.0 then
   begin
     C3UIDrawFilledRect(
       GState.ScrollTrackRect.X + 2.0, GState.ScrollTrackRect.Y,
       GState.ScrollTrackRect.W - 4.0, GState.ScrollTrackRect.H,
-      0.11, 0.08, 0.05, 0.85);
+      0.055, 0.039, 0.027, 0.78);
     C3UIDrawRectBorder(
       GState.ScrollTrackRect.X + 2.0, GState.ScrollTrackRect.Y,
       GState.ScrollTrackRect.W - 4.0, GState.ScrollTrackRect.H,
-      BRONZE_R, BRONZE_G, BRONZE_B, 0.65);
+      BRONZE_R, BRONZE_G, BRONZE_B, 0.52);
 
     if (TotalMods > GState.WorkshopRowCount) and (GState.WorkshopRowCount > 0) then
     begin
@@ -2781,18 +4255,17 @@ begin
       ThumbR := MakeOverlayRect(GState.ScrollTrackRect.X + 4.0, ThumbY,
         GState.ScrollTrackRect.W - 8.0, ThumbH);
       C3UIDrawGradientRectV(ThumbR.X, ThumbR.Y, ThumbR.W, ThumbR.H,
-        SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.92,
-        BRONZE_R, BRONZE_G, BRONZE_B, 0.92);
+        SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.78,
+        BRONZE_R, BRONZE_G, BRONZE_B, 0.85);
       C3UIDrawRectBorder(ThumbR.X, ThumbR.Y, ThumbR.W, ThumbR.H,
-        GOLD_R, GOLD_G, GOLD_B, 0.70);
+        GOLD_R, GOLD_G, GOLD_B, 0.55);
     end;
   end;
 
-  { Ornamental divider above Mods footer }
-  C3UIDrawOrnamentalDivider(
-    GState.PanelRect.X + 16.0,
-    GState.PanelRect.X + GState.PanelRect.W - 16.0,
-    GState.ApplyReloadBtnRect.Y - 10.0, 1.0);
+  { Subtle bronze hairline above Mods footer }
+  DivY := GState.ApplyReloadBtnRect.Y - 9.0;
+  C3UIDrawHLine(GState.PanelRect.X + 16.0, GState.PanelRect.X + GState.PanelRect.W - 16.0,
+    DivY, DIVIDER_R, DIVIDER_G, DIVIDER_B, 0.35);
 
   { Live status text on left }
   HasPending := LiveModHasPendingChanges;
@@ -2814,32 +4287,34 @@ begin
   end;
   StatusText := FitTextToWidth(C3UI_FONT_SMALL, StatusText, GState.StatusLineRect.W);
   TextY := GState.StatusLineRect.Y + (GState.StatusLineRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
-  C3UIDrawTextOnParchment(C3UI_FONT_SMALL, GState.StatusLineRect.X, TextY,
-    StatusText, INK_R, INK_G, INK_B, 1.0);
-
-  { Save button (saves Built-in Engine Mod choices) }
-  if FlashOn and (GState.FlashKind = nfkSaved) then
-    SaveCaption := GState.FlashText
+  if HasPending then
+    C3UIDrawText(C3UI_FONT_SMALL, GState.StatusLineRect.X, TextY, StatusText,
+      GOLD_R, GOLD_G, GOLD_B, 0.96, True)
   else
-    SaveCaption := C3UILocalizeSave;
-  C3UIDrawButton(GState.ModsSaveBtnRect, SaveCaption, C3UI_FONT_SMALL,
-    GState.HoverHit.Zone = nhSaveBtn,
-    FlashOn and (GState.FlashKind = nfkSaved),
-    False, 1.0);
+    C3UIDrawText(C3UI_FONT_SMALL, GState.StatusLineRect.X, TextY, StatusText,
+      TXT_MUTED_R, TXT_MUTED_G, TXT_MUTED_B, 0.92, True);
 
-  { Prominent Apply & Reload Mods button }
-  if FlashOn and (GState.FlashKind = nfkReload) then
-    ApplyCaption := GState.FlashText
-  else
-    ApplyCaption := cBtnApplyReload[L];
-  if HasPending or (FlashOn and (GState.FlashKind = nfkReload)) then
-    C3UIDrawButton(GState.ApplyReloadBtnRect, ApplyCaption, C3UI_FONT_SMALL,
+  { Draw fallback dark-wood buttons ONLY when not rendered by real native TXButtons }
+  UseNativeBtns := Docked and GState.NativeFooterBtnsInjected;
+  if not UseNativeBtns then
+  begin
+    if FlashOn and (GState.FlashKind = nfkSaved) then
+      SaveCaption := GState.FlashText
+    else
+      SaveCaption := C3UILocalizeSave;
+    DrawDarkLeatherButton(GState.ModsSaveBtnRect, SaveCaption, C3UI_FONT_SMALL,
+      GState.HoverHit.Zone = nhSaveBtn,
+      FlashOn and (GState.FlashKind = nfkSaved), True);
+
+    if FlashOn and (GState.FlashKind = nfkReload) then
+      ApplyCaption := GState.FlashText
+    else
+      ApplyCaption := cBtnApplyReload[L];
+    DrawDarkLeatherButton(GState.ApplyReloadBtnRect, ApplyCaption, C3UI_FONT_SMALL,
       GState.HoverHit.Zone = nhApplyReloadBtn,
       FlashOn and (GState.FlashKind = nfkReload),
-      True, 1.0)
-  else
-    C3UIDrawButton(GState.ApplyReloadBtnRect, ApplyCaption, C3UI_FONT_SMALL,
-      False, False, False, 0.55);
+      HasPending or (FlashOn and (GState.FlashKind = nfkReload)));
+  end;
 end;
 
 procedure RenderNativeSettingsPanel(ViewportW, ViewportH: Integer);
@@ -2862,66 +4337,76 @@ begin
   Docked := IsNativeSettingsDocked;
   L := GetPortUILang;
 
+  { When docked and a native tab is active (nstNone), real native TXButtons in col1
+    are already rendered by Cossacks 3 itself -> ZERO OpenGL overlay work needed! }
+  if Docked and GState.NativeTabBtnsInjected and (GState.ActiveTab = nstNone) then
+    Exit;
+
   if not C3UIBegin2D(ViewportW, ViewportH) then
     Exit;
   try
     if Docked then
     begin
-      { Always draw our two native-styled tab buttons ('Engine' & 'Mods') inside col1 }
-      DrawNativeCol1TabButton(GState.EngineTabRect, cTabEngine[L],
-        GState.HoverHit.Zone = nhTabEngine, GState.ActiveTab = nstEngine);
-      DrawNativeCol1TabButton(GState.ModsTabRect, cTabMods[L],
-        GState.HoverHit.Zone = nhTabMods, GState.ActiveTab = nstMods);
+      { Fallback col1 tab buttons ONLY if real native TXButton injection failed }
+      if not GState.NativeTabBtnsInjected then
+      begin
+        DrawDarkLeatherButton(GState.EngineTabRect, cTabEngine[L], C3UI_FONT_BODY,
+          GState.HoverHit.Zone = nhTabEngine, GState.ActiveTab = nstEngine, True);
+        DrawDarkLeatherButton(GState.ModsTabRect, cTabMods[L], C3UI_FONT_BODY,
+          GState.HoverHit.Zone = nhTabMods, GState.ActiveTab = nstMods, True);
+      end;
 
-      { When a native tab is active (nstNone), render NOTHING else! }
       if GState.ActiveTab = nstNone then
         Exit;
 
-      { Render our active tab page strictly INSIDE the col2 + col3 parchment area }
-      C3UIDrawParchmentPanel(GState.PanelRect, 1.0);
-      C3UIDrawGradientRectV(
-        GState.HeaderRect.X, GState.HeaderRect.Y,
-        GState.HeaderRect.W, GState.HeaderRect.H,
-        0.165, 0.118, 0.075, 0.98,
-        0.095, 0.065, 0.038, 0.98);
-      C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
-        GState.HeaderRect.Y + GState.HeaderRect.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.95);
-      C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
-        GState.HeaderRect.Y + GState.HeaderRect.H + 1.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.55);
-
-      if GState.ActiveTab = nstMods then
-        HeaderTitle := cModsHeader[L]
-      else
-        HeaderTitle := cEngineHeader[L];
-      C3UIDrawTextCentered(C3UI_FONT_TITLE, GState.HeaderRect, HeaderTitle,
-        GOLD_R, GOLD_G, GOLD_B, 1.0, True);
+      { If real native dark smoked-leather 'backwin64' + 'sh_0' is visible underneath,
+        draw ZERO opaque background so the real Cossacks 3 leather texture shows through!
+        Otherwise draw our pixel-matched dark smoked-leather fallback (NEVER bright beige!). }
+      if not (GState.NativePanelBuilt and GState.HasWin64Back) then
+      begin
+        DrawDarkLeatherPanel(GState.PanelRect, 1.0);
+        if GState.HeaderRect.H > 4.0 then
+        begin
+          C3UIDrawGradientRectV(
+            GState.HeaderRect.X, GState.HeaderRect.Y,
+            GState.HeaderRect.W, GState.HeaderRect.H,
+            0.130, 0.092, 0.062, 0.98,
+            0.078, 0.054, 0.036, 0.98);
+          C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
+            GState.HeaderRect.Y + GState.HeaderRect.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.85);
+          if GState.ActiveTab = nstMods then
+            HeaderTitle := cModsHeader[L]
+          else
+            HeaderTitle := cEngineHeader[L];
+          C3UIDrawTextCentered(C3UI_FONT_TITLE, GState.HeaderRect, HeaderTitle,
+            TXT_BRIGHT_R, TXT_BRIGHT_G, TXT_BRIGHT_B, 1.0, True);
+        end;
+      end;
     end
     else
     begin
-      { Standalone F10 modal: soft vignette + centered parchment panel with Engine | Mods tabs }
-      C3UIDrawFilledRect(0.0, 0.0, ViewportW, ViewportH, 0.04, 0.03, 0.02, 0.44);
-      C3UIDrawParchmentPanel(GState.PanelRect, 1.0);
+      { Standalone F10 modal: dark smoked-leather theme matching native Settings }
+      C3UIDrawFilledRect(0.0, 0.0, ViewportW, ViewportH, 0.03, 0.02, 0.015, 0.50);
+      DrawDarkLeatherPanel(GState.PanelRect, 1.0);
 
       C3UIDrawGradientRectV(
         GState.HeaderRect.X, GState.HeaderRect.Y,
         GState.HeaderRect.W, GState.HeaderRect.H,
-        0.165, 0.118, 0.075, 0.98,
-        0.095, 0.065, 0.038, 0.98);
+        0.130, 0.092, 0.062, 0.98,
+        0.078, 0.054, 0.036, 0.98);
       C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
-        GState.HeaderRect.Y + GState.HeaderRect.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.95);
-      C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
-        GState.HeaderRect.Y + GState.HeaderRect.H + 1.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.55);
+        GState.HeaderRect.Y + GState.HeaderRect.H, BRONZE_R, BRONZE_G, BRONZE_B, 0.85);
 
-      C3UIDrawButton(GState.EngineTabRect, cTabEngine[L], C3UI_FONT_BODY,
-        GState.HoverHit.Zone = nhTabEngine, GState.ActiveTab <> nstMods, GState.ActiveTab <> nstMods, 1.0);
-      C3UIDrawButton(GState.ModsTabRect, cTabMods[L], C3UI_FONT_BODY,
-        GState.HoverHit.Zone = nhTabMods, GState.ActiveTab = nstMods, GState.ActiveTab = nstMods, 1.0);
-      C3UIDrawButton(GState.CloseRect, '×', C3UI_FONT_BODY,
-        GState.HoverHit.Zone = nhCloseBtn, False, False, 1.0);
+      DrawDarkLeatherButton(GState.EngineTabRect, cTabEngine[L], C3UI_FONT_BODY,
+        GState.HoverHit.Zone = nhTabEngine, GState.ActiveTab <> nstMods, True);
+      DrawDarkLeatherButton(GState.ModsTabRect, cTabMods[L], C3UI_FONT_BODY,
+        GState.HoverHit.Zone = nhTabMods, GState.ActiveTab = nstMods, True);
+      DrawDarkLeatherButton(GState.CloseRect, '×', C3UI_FONT_BODY,
+        GState.HoverHit.Zone = nhCloseBtn, False, True);
     end;
 
     if GState.ActiveTab = nstMods then
-      RenderModsPage
+      RenderModsPage(Docked)
     else
       RenderEnginePage(S^, Docked);
   finally
@@ -2945,11 +4430,13 @@ var
   S: PPortSettings;
   Bounds: TRect;
   CtrlR, TabR, ModR: TOverlayRect;
-  RowIdx: Integer;
+  RowIdx, BtnH, K: Integer;
+  Plan: TCol1LayoutPlan;
   BM: TBuiltinModId;
   SavedBuiltin: array[TBuiltinModId] of Boolean;
   PrevVal: Boolean;
   SavedOnChanged, SavedOnSaved: TNativeSettingsNotifyProc;
+  RuAnsi: AnsiString;
 begin
   Result := False;
   SavedLang := GetPortUILang;
@@ -2996,6 +4483,33 @@ begin
       if GetRowSelectorText(NSI_ROW_SNAPSHOT_INTERVAL, S^) = '' then Exit;
       if GetRowSelectorText(NSI_ROW_FPS_LIMIT, S^) = '' then Exit;
     end;
+
+    { 0b. Verify UTF-8 -> Native GUI CP1251 conversion & checkmark stripping }
+    RuAnsi := Utf8ToNativeGuiAnsi(cTabEngine[ulRu], ulRu);
+    if RuAnsi <> #$C4#$E2#$E8#$E6#$EE#$EA then Exit; { 'Движок' in CP1251 }
+    RuAnsi := Utf8ToNativeGuiAnsi(cTabMods[ulRu], ulRu);
+    if RuAnsi <> #$CC#$EE#$E4#$FB then Exit;         { 'Моды' in CP1251 }
+    RuAnsi := Utf8ToNativeGuiAnsi(cFlashSaved[ulRu], ulRu);
+    if (RuAnsi = '') or (Pos('?', RuAnsi) > 0) then Exit;
+
+    { 0c. Verify 8-button col1 layout has ZERO overlap & stays inside col1 for H=44, 48, 52 }
+    for K := 0 to 2 do
+    begin
+      case K of
+        0: BtnH := 44;
+        1: BtnH := 48;
+      else
+        BtnH := 52;
+      end;
+      Plan := PlanCol1ButtonLayout(499, BtnH, True, True, 6);
+      if Plan.YPositions[0] < 2 then Exit;
+      for RowIdx := 0 to 6 do
+        if Plan.YPositions[RowIdx + 1] < Plan.YPositions[RowIdx] + BtnH + 3 then
+          Exit;
+      if Plan.YPositions[7] + BtnH > 499 then
+        Exit;
+    end;
+
     SetPortUILang(ulEn);
     if GetRowLabel(NSI_ROW_BORDERLESS) <> 'Borderless Fullscreen' then Exit;
     if GetRowLabel(NSI_ROW_RESIDENT_ASSETS) <> 'Keep Assets in RAM' then Exit;
@@ -3023,29 +4537,29 @@ begin
     GState.HasCol3 := True;
     GState.HasHotkeys := True;
     GState.HasAccept := True;
-    GState.TabSpacingY := 10;
+    GState.TabSpacingY := 7;
     GState.NativeTabCount := 1;
-    GState.NativeTabRects[0] := MakeOverlayRect(486, 372, 176, 36); { simulated bvideo }
+    GState.NativeTabRects[0] := MakeOverlayRect(486, 372, 176, 36);
     EnsurePanelLayout(1920, 1080);
 
     if not IsNativeSettingsVisible then Exit;
     if not IsNativeSettingsDocked then Exit;
 
-    { Verify Engine & Mods tab buttons sit directly below bhotkeys with exact geometry }
+    { Verify Engine & Mods tab buttons sit cleanly below bhotkeys }
     if Abs(GState.EngineTabRect.X - 486.0) > 0.5 then Exit;
-    if Abs(GState.EngineTabRect.Y - (546.0 + 10.0)) > 0.5 then Exit;
+    if Abs(GState.EngineTabRect.Y - (546.0 + 7.0)) > 0.5 then Exit;
     if Abs(GState.EngineTabRect.W - 176.0) > 0.5 then Exit;
     if Abs(GState.EngineTabRect.H - 36.0) > 0.5 then Exit;
     if Abs(GState.ModsTabRect.X - 486.0) > 0.5 then Exit;
-    if Abs(GState.ModsTabRect.Y - (546.0 + 10.0 + 36.0 + 10.0)) > 0.5 then Exit;
+    if Abs(GState.ModsTabRect.Y - (546.0 + 7.0 + 36.0 + 7.0)) > 0.5 then Exit;
 
-    { Verify PanelRect is strictly INSIDE Settings.main (union of col2 + col3), NOT outside! }
+    { Verify PanelRect is strictly INSIDE Settings.main }
     if GState.PanelRect.X < GState.MainBounds.Left then Exit;
     if GState.PanelRect.X + GState.PanelRect.W > GState.MainBounds.Right then Exit;
     if GState.PanelRect.Y < GState.MainBounds.Top then Exit;
     if GState.PanelRect.Y + GState.PanelRect.H > GState.MainBounds.Bottom then Exit;
 
-    { 3. When ActiveTab = nstNone (native tab active), clicking col2/col3 MUST pass through False! }
+    { 3. When ActiveTab = nstNone (native tab active), clicking col2/col3 MUST pass through False }
     if HandleNativeSettingsMouseDown(900, 400, OVERLAY_MOUSE_LEFT) then Exit;
 
     { 4. Click 'Engine' tab button -> activates nstEngine and consumes click }
@@ -3100,7 +4614,7 @@ begin
     { Mouse wheel consumed on Mods tab }
     if not HandleNativeSettingsMouseWheel(-120) then Exit;
 
-    { 7. Clicking native bvideo tab button returns to nstNone and passes click through False! }
+    { 7. Clicking native bvideo tab button returns to nstNone and passes click through False }
     if HandleNativeSettingsMouseDown(520, 385, OVERLAY_MOUSE_LEFT) then Exit;
     if GState.ActiveTab <> nstNone then Exit;
 

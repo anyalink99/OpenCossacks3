@@ -363,7 +363,7 @@ uses debug, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGrou
   XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine,
   XDScriptParser, XDScriptEditor, XDScriptDebug, XDScriptSteamAPP, SysUtils, OSWUtils, XMisc,
-  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM, XScriptHandleTable{$ENDIF}{$ENDIF};
+  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XLiveModSwitcher{$ENDIF}{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 const
   ExactSerializedType: Integer = 1; // @addr $8FA4F8
@@ -2147,6 +2147,10 @@ begin
             Parser := TOSWParserEx.Create;
             Parser.LoadFromStream(Stream);
             LoadGlobal(Parser, False, LoadConstants, LoadClasses, LoadVariables, False);
+            {$IFDEF FPC}{$IFNDEF LINUX}
+            if IsLiveModReloadInProgress then
+              PumpReloadMessages(FProject, 2, 12);
+            {$ENDIF}{$ENDIF}
           finally
             Parser.Free;
             Stream.Free;
@@ -2312,10 +2316,18 @@ begin
     FGlobalDefinitionsFileName := FileName;
     LoadGlobal(Parser, Clean, True, True, False, False);
     LoadGlobalFromMods(True, True, False);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 15);
+    {$ENDIF}{$ENDIF}
     for Index := 0 to FGlobalTypes.Count - 1 do
       TDSTypeBase(FGlobalTypes.List^[Index]).EditClose;
     LoadGlobal(Parser, False, False, False, True, False);
     LoadGlobalFromMods(False, False, True);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 22);
+    {$ENDIF}{$ENDIF}
     FrameworkParser := nil;
     Node := Parser.GetSection(2);
     if Node <> nil then
@@ -2549,6 +2561,10 @@ begin
               FreeAndNil(Parser);
             if FrameworkParser <> nil then
               FreeAndNil(FrameworkParser);
+            {$IFDEF FPC}{$IFNDEF LINUX}
+            if IsLiveModReloadInProgress then
+              PumpReloadMessages(FProject, 2, 25);
+            {$ENDIF}{$ENDIF}
           end;
     end;
 end;
@@ -2573,6 +2589,10 @@ begin
         FGlobalSource := FGlobalSource + #13#10 + '//#include<' +
           Section.GetChildByIndex(Index).Value + '>' + #13#10 +
           LoadStringFromFile(Section.GetChildByIndex(Index).Value);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if IsLiveModReloadInProgress and (Section.GetCount > 0) then
+          PumpReloadMessages(FProject, 2, 25 + ((Index + 1) * 30) div Section.GetCount);
+        {$ENDIF}{$ENDIF}
       end;
     Section := Node.GetChild('protected');
     if Section <> nil then
@@ -2650,12 +2670,24 @@ begin
   CleanFrameworkProgram(Rebuild);
   if Length(Trim(FGlobalSource)) > 0 then
   begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 60, True);
+    {$ENDIF}{$ENDIF}
     if not Rebuild then
       AllowTypeRedefinition := True;
     FFramework := CompileCode(FGlobalSource, CompileOptions(Debug, RangeChecking));
     AllowTypeRedefinition := False;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 82, True);
+    {$ENDIF}{$ENDIF}
     if Execute and Rebuild then
       TDSProgram(FFramework).Evaluate;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 92, True);
+    {$ENDIF}{$ENDIF}
   end;
   if FFramework <> nil then
   begin
@@ -2720,6 +2752,10 @@ begin
       if SteamProgressFunction <> '' then
         SetSteamCallbacksManagerProgFunc(SteamProgressFunction);
     end;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+      PumpReloadMessages(FProject, 2, 98);
+    {$ENDIF}{$ENDIF}
   end;
 end;
 { @end $709000 }

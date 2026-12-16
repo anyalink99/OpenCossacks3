@@ -407,7 +407,7 @@ var
   S: PPortSettings;
 begin
   Result := False;
-  if LiveModIsReloadRequested then Exit;
+  if LiveModIsReloadRequested or IsLiveModReloadInProgress then Exit;
   S := GetPortSettings;
   if S = nil then Exit;
   Result := S^.KeepAssetsResidentWin64 and BuiltinModIsEnabled(bmResidentAssets);
@@ -1520,6 +1520,8 @@ var
   CameraRotation: Boolean;
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    Exit;
   EnsureLiveOverlayInitialized(Self);
   if LiveModIsReloadRequested then
   begin
@@ -1576,6 +1578,9 @@ end;
 { @routine $71108C TXProject_DoProgressBegin }
 procedure TXProject.DoProgressBegin(Sender: TObject; const DeltaTime, NewTime: Double);
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then Exit;
+  {$ENDIF}{$ENDIF}
   FDeltaTime := DeltaTime;
   Time := NewTime;
   FRecordManager.BeginFrame;
@@ -1585,6 +1590,9 @@ end;
 { @routine $7110C0 TXProject_DoProgressEnd }
 procedure TXProject.DoProgressEnd(Sender: TObject; const DeltaTime, NewTime: Double);
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then Exit;
+  {$ENDIF}{$ENDIF}
   FRecordManager.EndFrame;
 end;
 { @end $7110C0 }
@@ -3441,6 +3449,7 @@ procedure TXProject.MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then Exit;
     if HandleNativeSettingsMouseMove(X, Y) or GetReplayLiveOverlay.HandleMouseMove(X, Y) then
     begin
       FMouseX := X;
@@ -3481,6 +3490,7 @@ var
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then Exit;
     case Button of
       mbRight: OverlayBtn := OVERLAY_MOUSE_RIGHT;
       mbMiddle: OverlayBtn := OVERLAY_MOUSE_MIDDLE;
@@ -3522,6 +3532,7 @@ var
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then Exit;
     case Button of
       mbRight: OverlayBtn := OVERLAY_MOUSE_RIGHT;
       mbMiddle: OverlayBtn := OVERLAY_MOUSE_MIDDLE;
@@ -3557,6 +3568,11 @@ procedure TXProject.MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: 
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+    begin
+      Handled := True;
+      Exit;
+    end;
     if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(120) then
     begin
       Handled := True;
@@ -3585,6 +3601,11 @@ procedure TXProject.MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+    begin
+      Handled := True;
+      Exit;
+    end;
     if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(-120) then
     begin
       Handled := True;
@@ -3613,6 +3634,11 @@ procedure TXProject.MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: 
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+    begin
+      Handled := True;
+      Exit;
+    end;
     if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(WheelDelta) then
     begin
       Handled := True;
@@ -3646,6 +3672,11 @@ var
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+    begin
+      Key := 0;
+      Exit;
+    end;
     Overlay := GetReplayLiveOverlay;
     HasCtrl := ssCtrl in Shift;
     HasShift := ssShift in Shift;
@@ -3757,6 +3788,13 @@ end;
 procedure TXProject.KeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then
+    begin
+      Key := 0;
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     if FProjectMode = pmEdit then
       FEditManager.KeyUp(Sender, Key, Shift)
     else if FProjectMode = pmRun then
@@ -3774,6 +3812,13 @@ end;
 { @routine $717378 TXProject_KeyPress }
 procedure TXProject.KeyPress(Sender: TObject; var Key: Char);
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+  begin
+    Key := #0;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   vLastKeyPress := Key;
 end;
 { @end $717378 }
@@ -3782,6 +3827,9 @@ end;
 procedure TXProject.Resize(Sender: TObject);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsLiveModReloadInProgress then Exit;
+    {$ENDIF}{$ENDIF}
     if (FProjectMode = pmRun) and Assigned(FGameManager) and (FGameManager.GetGuiBaseControl <> nil) then
     begin
       FGameManager.GetGuiBaseControl.DoResizeGUI;
