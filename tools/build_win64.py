@@ -380,6 +380,8 @@ def build_command(
 
     if args.output:
         cmd.append(f"-o{args.output.resolve()}")
+    elif target.name.lower() == "engine.dpr":
+        cmd.append(f"-o{(exe_dir / 'cossacks64.exe').resolve()}")
 
     for sym in args.define:
         cmd.append(f"-d{sym}")
@@ -640,6 +642,8 @@ def main(argv: list[str] | None = None) -> int:
     expected_exe: Path | None = None
     if args.output:
         expected_exe = args.output.resolve()
+    elif target.name.lower() == "engine.dpr":
+        expected_exe = exe_dir / "cossacks64.exe"
     elif target.suffix.lower() in (".dpr", ".lpr", ".pp"):
         expected_exe = exe_dir / f"{target.stem}.exe"
 
