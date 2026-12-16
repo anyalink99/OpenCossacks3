@@ -1,6 +1,6 @@
 <div align="center">
 
-# cossacks-deep
+# OpenCossacks3
 
 **Standalone Open-Source Win32 & Native 64-bit Windows Pascal Engine for *Cossacks 3***
 
@@ -16,7 +16,7 @@
 
 ---
 
-`cossacks-deep` provides a standalone, open-source Object Pascal engine for ***Cossacks 3*** in [`src/`](src/) that compiles natively to both **64-bit Windows (`x86_64-win64`, Free Pascal 3.2.2 + Lazarus LCL)** and **32-bit Windows (`i386-win32`, Delphi 7)**.
+**OpenCossacks3** provides a standalone, open-source Object Pascal engine for ***Cossacks 3*** in [`src/`](src/) that compiles natively to both **64-bit Windows (`x86_64-win64`, Free Pascal 3.2.2 + Lazarus LCL)** and **32-bit Windows (`i386-win32`, Delphi 7)**.
 
 Eliminating the legacy 32-bit **2 GB virtual-memory ceiling** and 2002 compiler lock-in, the native Win64 engine (`cossacks64.exe`) brings modern rendering, JIT-compiled scripting, fast deterministic map generation, multithreaded pathfinding, instant RAM replay scrubbing, 360+ Hz display support, an 11-language in-game settings panel, and reversible side-by-side Steam + Workshop integration—while preserving full compatibility with original *Cossacks 3* assets, savegames, replays, and multiplayer lockstep.
 
@@ -161,7 +161,7 @@ This engine stands on a completed, cryptographically verified **Act 1** reverse-
 
 ## Contributors
 
-`cossacks-deep` is built by open-source reverse-engineering and Pascal engine contributors—including **anyalink99**, **FG**, **Niotid**, and the broader Delphi / Free Pascal preservation, Ghidra, and *Cossacks 3* modding communities.
+**OpenCossacks3** is built by open-source reverse-engineering and Pascal engine contributors—including **anyalink99**, **FG**, **Niotid**, and the broader Delphi / Free Pascal preservation, Ghidra, and *Cossacks 3* modding communities.
 
 ---
 

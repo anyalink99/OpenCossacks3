@@ -109,7 +109,7 @@ BUILTIN_WIN64_SYSTEM_DLLS = {
     "wsock32.dll",
 }
 
-USER_AGENT = "cossacks-deep-win64-runtime-fetcher/1.0"
+USER_AGENT = "OpenCossacks3-win64-runtime-fetcher/1.0"
 
 ALSOFT_INI_NAME = "alsoft.ini"
 ALSOFT_INI_CONTENT = (

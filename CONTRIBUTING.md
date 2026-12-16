@@ -1,4 +1,4 @@
-# Contributing to `cossacks-deep` (Act 2)
+# Contributing to OpenCossacks3 (Act 2)
 
 Welcome! We are glad you want to help modernize the open-source *Cossacks 3* engine.
 

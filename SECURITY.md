@@ -1,6 +1,6 @@
 # Security Policy
 
-The `cossacks-deep` project takes security seriously—especially across multiplayer networking, untrusted map/mod/script handling, the 64-bit script JIT/VM runtime, and engine extension boundaries.
+The **OpenCossacks3** project takes security seriously—especially across multiplayer networking, untrusted map/mod/script handling, the 64-bit script JIT/VM runtime, and engine extension boundaries.
 
 ---
 
