@@ -133,6 +133,11 @@ type
     FStencilClearValue: Cardinal; // @offset $17C
     FColorClearValue: TVector; // @offset $180
     FDepthClearValue: Single; // @offset $190
+    {$IFDEF FPC}
+    FMaterialSynced: Boolean;
+    FPolygonModeSynced: Boolean;
+    FFrontFaceSynced: Boolean;
+    {$ENDIF}
 
     constructor Create; virtual; // @addr $88ED9C @slot $00
     destructor Destroy; override; // @addr $88EF58
@@ -146,10 +151,10 @@ type
     procedure SetGLState(State: TOSWState; Enabled: Boolean); overload; // @addr $88F0E0 @identity SetGLStateEnabled
     procedure SetGLState(State: TOSWState); overload; // @addr $88F0F0
     procedure UnSetGLState(State: TOSWState); // @addr $88F148
-    function AppliedShader: TOSWUpdateAbleComponent; // @addr $88F1A0
+    function AppliedShader: TOSWUpdateAbleComponent; {$IFDEF FPC}inline;{$ENDIF} // @addr $88F1A0
     procedure ApplyShader(Shader: TOSWUpdateAbleComponent; RCI: Pointer; Sender: TObject); // @addr $88F1B8
     function UnApplyShader(Shader: TOSWUpdateAbleComponent; RCI: Pointer): Boolean; // @addr $88F244
-    function BindedFBOHandle: TOSWFBOHandle; // @addr $88F2B8
+    function BindedFBOHandle: TOSWFBOHandle; {$IFDEF FPC}inline;{$ENDIF} // @addr $88F2B8
     procedure BindFBOHandle(Buffer: TOSWFBOHandle); // @addr $88F2D0
     procedure UnbindFBOHandle(Buffer: TOSWFBOHandle); // @addr $88F318
     procedure SetGLPolygonMode(Face, Mode: Cardinal); // @addr $88F35C
@@ -166,8 +171,8 @@ type
     function GetGLMaterialAmbientColor(Face: Cardinal): TVector; // @addr $88F764 @ida "void __usercall $name(TOSWStateCache *Self@<eax>, unsigned int Face@<edx>, TVector *Result@<ecx>);"
     function GetGLMaterialDiffuseColor(Face: Cardinal): TVector; // @addr $88F778 @ida "void __usercall $name(TOSWStateCache *Self@<eax>, unsigned int Face@<edx>, TVector *Result@<ecx>);"
     function GetGLMaterialSpecularColor(Face: Cardinal): TVector; // @addr $88F78C @ida "void __usercall $name(TOSWStateCache *Self@<eax>, unsigned int Face@<edx>, TVector *Result@<ecx>);"
-    function GetGLMaterialAlphaChannel(Face: Cardinal): Single; // @addr $88F7A0
-    function GetGLMaterialShininess(Face: Cardinal): Integer; // @addr $88F7B4
+    function GetGLMaterialAlphaChannel(Face: Cardinal): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $88F7A0
+    function GetGLMaterialShininess(Face: Cardinal): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $88F7B4
     procedure ResetGLMaterialColors; // @addr $88F7BC
     procedure SetGLCurrentTexture(UnitIndex, Target, Texture: Integer); // @addr $88F8A8
     procedure ResetGLCurrentTexture; // @addr $88F8DC
@@ -177,12 +182,15 @@ type
     procedure ResetGLFrontFace; // @addr $88F99C
     procedure SetGLFrontFaceCW; // @addr $88F9B4
     procedure SetGLFrontFaceCCW; // @addr $88F9D4
-    function GetGLFrontFaceCCW: Boolean; // @addr $88F9F4
+    function GetGLFrontFaceCCW: Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $88F9F4
     procedure ResetAll; // @addr $88F9FC
+    {$IFDEF FPC}
+    procedure ResetAllTracked;
+    {$ENDIF}
     procedure ResetStates; // @addr $88FA20
-    procedure SetSpecialTag(Option: TOSWSpecialTag); // @addr $88FA48
-    procedure UnsetSpecialTag(Option: TOSWSpecialTag); // @addr $88FA74
-    procedure SetTexUnit(Level: TOSWTexUnit); // @addr $88FAA0
+    procedure SetSpecialTag(Option: TOSWSpecialTag); {$IFDEF FPC}inline;{$ENDIF} // @addr $88FA48
+    procedure UnsetSpecialTag(Option: TOSWSpecialTag); {$IFDEF FPC}inline;{$ENDIF} // @addr $88FA74
+    procedure SetTexUnit(Level: TOSWTexUnit); {$IFDEF FPC}inline;{$ENDIF} // @addr $88FAA0
     procedure SetTextureMappingMode(const Value: Integer); // @addr $88FACC
     procedure SetDepthWriteMask(Value: Boolean); // @addr $88FAF8
     procedure SetDepthRange(ZNear, ZFar: Double); // @unbound
@@ -203,8 +211,8 @@ type
     procedure Assign(Source: TOSWStateCache); // @unbound
     procedure RestoreGLPolygonMode(Face: Cardinal); // @unbound
     procedure GetGLMaterialColors(Face: Cardinal; var Emission, Ambient, Diffuse, Specular: TVector; var Shininess: Integer); // @unbound
-    function GetGLCurrentTexture(UnitIndex: Integer): Integer; // @unbound
-    procedure UnsetTexUnit(Level: TOSWTexUnit); // @unbound
+    function GetGLCurrentTexture(UnitIndex: Integer): Integer; {$IFDEF FPC}inline;{$ENDIF} // @unbound
+    procedure UnsetTexUnit(Level: TOSWTexUnit); {$IFDEF FPC}inline;{$ENDIF} // @unbound
     function GetDepthRangeNear: Double; // @unbound
     procedure SetDepthRangeNear(Value: Double); // @unbound
     function GetDepthRangeFar: Double; // @unbound
@@ -268,6 +276,13 @@ implementation
 
 uses OSWOpenGL, OSWXOpenGL, OSWTexture;
 
+{$IFDEF FPC}
+function Vec4Equal(const A, B: TVector): Boolean; inline;
+begin
+  Result := (A[0] = B[0]) and (A[1] = B[1]) and (A[2] = B[2]) and (A[3] = B[3]);
+end;
+{$ENDIF}
+
 { @routine $88ED9C TOSWStateCache_Create }
 constructor TOSWStateCache.Create;
 var
@@ -320,6 +335,11 @@ begin
   FStencilClearValue := 0;
   FColorClearValue := NullHmgVector;
   FDepthClearValue := 1;
+  {$IFDEF FPC}
+  FMaterialSynced := False;
+  FPolygonModeSynced := False;
+  FFrontFaceSynced := False;
+  {$ENDIF}
 end;
 { @end $88ED9C }
 
@@ -382,6 +402,11 @@ begin
   FStencilClearValue := Source.FStencilClearValue;
   FColorClearValue := Source.FColorClearValue;
   FDepthClearValue := Source.FDepthClearValue;
+  {$IFDEF FPC}
+  FMaterialSynced := Source.FMaterialSynced;
+  FPolygonModeSynced := Source.FPolygonModeSynced;
+  FFrontFaceSynced := Source.FFrontFaceSynced;
+  {$ENDIF}
 end;
 
 { @routine $88EF80 TOSWStateCache_PushAttrib }
@@ -560,23 +585,26 @@ procedure TOSWStateCache.SetGLPolygonMode(Face, Mode: Cardinal);
 begin
   case Face of
     $0404:
-      if Mode <> FrontPolygonMode then
+      if {$IFDEF FPC}(not FPolygonModeSynced) or {$ENDIF}(Mode <> FrontPolygonMode) then
       begin
         FrontPolygonMode := Mode;
         glPolygonMode(Face, Mode);
       end;
     $0405:
-      if Mode <> BackPolygonMode then
+      if {$IFDEF FPC}(not FPolygonModeSynced) or {$ENDIF}(Mode <> BackPolygonMode) then
       begin
         BackPolygonMode := Mode;
         glPolygonMode(Face, Mode);
       end;
     $0408:
-      if (Mode <> FrontPolygonMode) or (Mode <> BackPolygonMode) then
+      if {$IFDEF FPC}(not FPolygonModeSynced) or {$ENDIF}(Mode <> FrontPolygonMode) or (Mode <> BackPolygonMode) then
       begin
         FrontPolygonMode := Mode;
         BackPolygonMode := Mode;
         glPolygonMode(Face, Mode);
+        {$IFDEF FPC}
+        FPolygonModeSynced := True;
+        {$ENDIF}
       end;
   end;
 end;
@@ -591,6 +619,9 @@ begin
       begin
         BackPolygonMode := FrontPolygonMode;
         glPolygonMode(Face, FrontPolygonMode);
+        {$IFDEF FPC}
+        FPolygonModeSynced := True;
+        {$ENDIF}
       end;
   end;
 end;
@@ -598,9 +629,19 @@ end;
 { @routine $88F3C4 TOSWStateCache_ResetGLPolygonMode }
 procedure TOSWStateCache.ResetGLPolygonMode;
 begin
+  {$IFDEF FPC}
+  if (not FPolygonModeSynced) or (FrontPolygonMode <> $1B02) or (BackPolygonMode <> $1B02) then
+  begin
+    FrontPolygonMode := $1B02;
+    BackPolygonMode := $1B02;
+    glPolygonMode($0408, $1B02);
+    FPolygonModeSynced := True;
+  end;
+  {$ELSE}
   FrontPolygonMode := $1B02;
   BackPolygonMode := FrontPolygonMode;
   glPolygonMode($0408, FrontPolygonMode);
+  {$ENDIF}
 end;
 { @end $88F3C4 }
 
@@ -610,6 +651,33 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
+  {$IFDEF FPC}
+  if (not FMaterialSynced) or (Shininess <> FMaterialShininess[Side]) then
+  begin
+    glMateriali(Face, $1601, Shininess);
+    FMaterialShininess[Side] := Shininess;
+  end;
+  if (not FMaterialSynced) or (not AffineVectorEquals(FMaterialColors[Side].Emission, Emission)) then
+  begin
+    glMaterialfv(Face, $1600, @Emission);
+    FMaterialColors[Side].Emission := Emission;
+  end;
+  if (not FMaterialSynced) or (not AffineVectorEquals(FMaterialColors[Side].Ambient, Ambient)) then
+  begin
+    glMaterialfv(Face, $1200, @Ambient);
+    FMaterialColors[Side].Ambient := Ambient;
+  end;
+  if (not FMaterialSynced) or (not Vec4Equal(FMaterialColors[Side].Diffuse, Diffuse)) then
+  begin
+    glMaterialfv(Face, $1201, @Diffuse);
+    FMaterialColors[Side].Diffuse := Diffuse;
+  end;
+  if (not FMaterialSynced) or (not AffineVectorEquals(FMaterialColors[Side].Specular, Specular)) then
+  begin
+    glMaterialfv(Face, $1202, @Specular);
+    FMaterialColors[Side].Specular := Specular;
+  end;
+  {$ELSE}
   if Shininess <> FMaterialShininess[Side] then
   begin
     glMateriali(Face, $1601, Shininess);
@@ -635,12 +703,50 @@ begin
     glMaterialfv(Face, $1202, @Specular);
     SetVector(FMaterialColors[Side].Specular, Specular);
   end;
+  {$ENDIF}
 end;
 { @end $88F3E8 }
 
 { @routine $88F4EC TOSWStateCache_SetBothMaterialColors }
 procedure TOSWStateCache.SetGLMaterialColors(const Emission, Ambient, Diffuse, Specular: TVector; Shininess: Integer); // @identity SetBothMaterialColors
 begin
+  {$IFDEF FPC}
+  if (not FMaterialSynced) or (Shininess <> FMaterialShininess[0]) or (Shininess <> FMaterialShininess[1]) then
+  begin
+    glMateriali($0408, $1601, Shininess);
+    FMaterialShininess[0] := Shininess;
+    FMaterialShininess[1] := Shininess;
+  end;
+  if (not FMaterialSynced) or (not Vec4Equal(FMaterialColors[0].Emission, Emission)) or
+     (not Vec4Equal(FMaterialColors[1].Emission, Emission)) then
+  begin
+    glMaterialfv($0408, $1600, @Emission);
+    FMaterialColors[0].Emission := Emission;
+    FMaterialColors[1].Emission := Emission;
+  end;
+  if (not FMaterialSynced) or (not Vec4Equal(FMaterialColors[0].Ambient, Ambient)) or
+     (not Vec4Equal(FMaterialColors[1].Ambient, Ambient)) then
+  begin
+    glMaterialfv($0408, $1200, @Ambient);
+    FMaterialColors[0].Ambient := Ambient;
+    FMaterialColors[1].Ambient := Ambient;
+  end;
+  if (not FMaterialSynced) or (not Vec4Equal(FMaterialColors[0].Diffuse, Diffuse)) or
+     (not Vec4Equal(FMaterialColors[1].Diffuse, Diffuse)) then
+  begin
+    glMaterialfv($0408, $1201, @Diffuse);
+    FMaterialColors[0].Diffuse := Diffuse;
+    FMaterialColors[1].Diffuse := Diffuse;
+  end;
+  if (not FMaterialSynced) or (not Vec4Equal(FMaterialColors[0].Specular, Specular)) or
+     (not Vec4Equal(FMaterialColors[1].Specular, Specular)) then
+  begin
+    glMaterialfv($0408, $1202, @Specular);
+    FMaterialColors[0].Specular := Specular;
+    FMaterialColors[1].Specular := Specular;
+  end;
+  FMaterialSynced := True;
+  {$ELSE}
   glMateriali($0408, $1601, Shininess);
   FMaterialShininess[0] := Shininess;
   FMaterialShininess[1] := Shininess;
@@ -656,6 +762,7 @@ begin
   glMaterialfv($0408, $1202, @Specular);
   SetVector(FMaterialColors[0].Specular, Specular);
   SetVector(FMaterialColors[1].Specular, Specular);
+  {$ENDIF}
 end;
 { @end $88F4EC }
 
@@ -665,10 +772,14 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if not AffineVectorEquals(FMaterialColors[Side].Emission, Color) then
+  if {$IFDEF FPC}(not FMaterialSynced) or {$ENDIF}(not AffineVectorEquals(FMaterialColors[Side].Emission, Color)) then
   begin
     glMaterialfv(Face, $1600, @Color);
+    {$IFDEF FPC}
+    FMaterialColors[Side].Emission := Color;
+    {$ELSE}
     SetVector(FMaterialColors[Side].Emission, Color);
+    {$ENDIF}
   end;
 end;
 { @end $88F5C0 }
@@ -679,10 +790,14 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if not AffineVectorEquals(FMaterialColors[Side].Ambient, Color) then
+  if {$IFDEF FPC}(not FMaterialSynced) or {$ENDIF}(not AffineVectorEquals(FMaterialColors[Side].Ambient, Color)) then
   begin
     glMaterialfv(Face, $1200, @Color);
+    {$IFDEF FPC}
+    FMaterialColors[Side].Ambient := Color;
+    {$ELSE}
     SetVector(FMaterialColors[Side].Ambient, Color);
+    {$ENDIF}
   end;
 end;
 { @end $88F608 }
@@ -693,10 +808,14 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if not VectorEquals(FMaterialColors[Side].Diffuse, Color) then
+  if {$IFDEF FPC}(not FMaterialSynced) or (not Vec4Equal(FMaterialColors[Side].Diffuse, Color)){$ELSE}not VectorEquals(FMaterialColors[Side].Diffuse, Color){$ENDIF} then
   begin
     glMaterialfv(Face, $1201, @Color);
+    {$IFDEF FPC}
+    FMaterialColors[Side].Diffuse := Color;
+    {$ELSE}
     SetVector(FMaterialColors[Side].Diffuse, Color);
+    {$ENDIF}
   end;
 end;
 { @end $88F650 }
@@ -707,10 +826,14 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if not AffineVectorEquals(FMaterialColors[Side].Specular, Color) then
+  if {$IFDEF FPC}(not FMaterialSynced) or {$ENDIF}(not AffineVectorEquals(FMaterialColors[Side].Specular, Color)) then
   begin
     glMaterialfv(Face, $1202, @Color);
+    {$IFDEF FPC}
+    FMaterialColors[Side].Specular := Color;
+    {$ELSE}
     SetVector(FMaterialColors[Side].Specular, Color);
+    {$ENDIF}
   end;
 end;
 { @end $88F698 }
@@ -721,7 +844,7 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if FMaterialColors[Side].Diffuse[3] <> Alpha then
+  if {$IFDEF FPC}(not FMaterialSynced) or {$ENDIF}(FMaterialColors[Side].Diffuse[3] <> Alpha) then
   begin
     FMaterialColors[Side].Diffuse[3] := Alpha;
     glMaterialfv(Face, $1201, @FMaterialColors[Side].Diffuse);
@@ -735,7 +858,7 @@ var
   Side: Integer;
 begin
   Side := Face - $0404;
-  if Shininess <> FMaterialShininess[Side] then
+  if {$IFDEF FPC}(not FMaterialSynced) or {$ENDIF}(Shininess <> FMaterialShininess[Side]) then
   begin
     glMateriali(Face, $1601, Shininess);
     FMaterialShininess[Side] := Shininess;
@@ -804,6 +927,65 @@ const
   clrGray20: TVector = (0.2, 0.2, 0.2, 1); // @addr $8FB204
   clrGray80: TVector = (0.8, 0.8, 0.8, 1); // @addr $8FB214
 begin
+  {$IFDEF FPC}
+  if not FMaterialSynced then
+  begin
+    glMaterialfv($0408, $1200, @clrGray20);
+    glMaterialfv($0408, $1201, @clrGray80);
+    glMaterialfv($0408, $1202, @clrBlack);
+    glMaterialfv($0408, $1600, @clrBlack);
+    glMateriali($0408, $1601, 0);
+    FMaterialColors[0].Emission := clrBlack;
+    FMaterialColors[1].Emission := clrBlack;
+    FMaterialColors[0].Ambient := clrGray20;
+    FMaterialColors[1].Ambient := clrGray20;
+    FMaterialColors[0].Diffuse := clrGray80;
+    FMaterialColors[1].Diffuse := clrGray80;
+    FMaterialColors[0].Specular := clrBlack;
+    FMaterialColors[1].Specular := clrBlack;
+    FMaterialShininess[0] := 0;
+    FMaterialShininess[1] := 0;
+    FMaterialSynced := True;
+  end
+  else
+  begin
+    if (not Vec4Equal(FMaterialColors[0].Ambient, clrGray20)) or
+       (not Vec4Equal(FMaterialColors[1].Ambient, clrGray20)) then
+    begin
+      glMaterialfv($0408, $1200, @clrGray20);
+      FMaterialColors[0].Ambient := clrGray20;
+      FMaterialColors[1].Ambient := clrGray20;
+    end;
+    if (not Vec4Equal(FMaterialColors[0].Diffuse, clrGray80)) or
+       (not Vec4Equal(FMaterialColors[1].Diffuse, clrGray80)) then
+    begin
+      glMaterialfv($0408, $1201, @clrGray80);
+      FMaterialColors[0].Diffuse := clrGray80;
+      FMaterialColors[1].Diffuse := clrGray80;
+    end;
+    if (not Vec4Equal(FMaterialColors[0].Specular, clrBlack)) or
+       (not Vec4Equal(FMaterialColors[1].Specular, clrBlack)) then
+    begin
+      glMaterialfv($0408, $1202, @clrBlack);
+      FMaterialColors[0].Specular := clrBlack;
+      FMaterialColors[1].Specular := clrBlack;
+    end;
+    if (not Vec4Equal(FMaterialColors[0].Emission, clrBlack)) or
+       (not Vec4Equal(FMaterialColors[1].Emission, clrBlack)) then
+    begin
+      glMaterialfv($0408, $1600, @clrBlack);
+      FMaterialColors[0].Emission := clrBlack;
+      FMaterialColors[1].Emission := clrBlack;
+    end;
+    if (FMaterialShininess[0] <> 0) or (FMaterialShininess[1] <> 0) then
+    begin
+      glMateriali($0408, $1601, 0);
+      FMaterialShininess[0] := 0;
+      FMaterialShininess[1] := 0;
+    end;
+  end;
+  glColor4fv(@clrWhite);
+  {$ELSE}
   glMaterialfv($0408, $1200, @clrGray20);
   glMaterialfv($0408, $1201, @clrGray80);
   glMaterialfv($0408, $1202, @clrBlack);
@@ -820,6 +1002,7 @@ begin
   SetVector(FMaterialColors[1].Specular, clrBlack);
   FMaterialShininess[0] := 0;
   FMaterialShininess[1] := 0;
+  {$ENDIF}
 end;
 { @end $88F7BC }
 
@@ -889,24 +1072,39 @@ begin
   FrontFaceCCW := not FrontFaceCCW;
   if FrontFaceCCW then glFrontFace($0901)
   else glFrontFace($0900);
+  {$IFDEF FPC}
+  FFrontFaceSynced := True;
+  {$ENDIF}
 end;
 { @end $88F970 }
 
 { @routine $88F99C TOSWStateCache_ResetGLFrontFace }
 procedure TOSWStateCache.ResetGLFrontFace;
 begin
+  {$IFDEF FPC}
+  if (not FFrontFaceSynced) or (not FrontFaceCCW) then
+  begin
+    glFrontFace($901);
+    FrontFaceCCW := True;
+    FFrontFaceSynced := True;
+  end;
+  {$ELSE}
   glFrontFace($901);
   FrontFaceCCW := True;
+  {$ENDIF}
 end;
 { @end $88F99C }
 
 { @routine $88F9B4 TOSWStateCache_SetGLFrontFaceCW }
 procedure TOSWStateCache.SetGLFrontFaceCW;
 begin
-  if FrontFaceCCW then
+  if {$IFDEF FPC}(not FFrontFaceSynced) or {$ENDIF}FrontFaceCCW then
   begin
     glFrontFace($900);
     FrontFaceCCW := False;
+    {$IFDEF FPC}
+    FFrontFaceSynced := True;
+    {$ENDIF}
   end;
 end;
 { @end $88F9B4 }
@@ -914,16 +1112,19 @@ end;
 { @routine $88F9D4 TOSWStateCache_SetGLFrontFaceCCW }
 procedure TOSWStateCache.SetGLFrontFaceCCW;
 begin
-  if not FrontFaceCCW then
+  if {$IFDEF FPC}(not FFrontFaceSynced) or {$ENDIF}(not FrontFaceCCW) then
   begin
     glFrontFace($901);
     FrontFaceCCW := True;
+    {$IFDEF FPC}
+    FFrontFaceSynced := True;
+    {$ENDIF}
   end;
 end;
 { @end $88F9D4 }
 
 { @routine $88F9F4 TOSWStateCache_GetGLFrontFaceCCW }
-function TOSWStateCache.GetGLFrontFaceCCW;
+function TOSWStateCache.GetGLFrontFaceCCW: Boolean;
 begin
   Result := FrontFaceCCW;
 end;
@@ -932,6 +1133,10 @@ end;
 { @routine $88F9FC TOSWStateCache_ResetAll }
 procedure TOSWStateCache.ResetAll;
 begin
+  {$IFDEF FPC}
+  FPolygonModeSynced := False;
+  FMaterialSynced := False;
+  {$ENDIF}
   ResetGLPolygonMode;
   ResetGLMaterialColors;
   ResetGLCurrentTexture;
@@ -939,9 +1144,24 @@ begin
 end;
 { @end $88F9FC }
 
+{$IFDEF FPC}
+procedure TOSWStateCache.ResetAllTracked;
+begin
+  ResetGLPolygonMode;
+  ResetGLMaterialColors;
+  ResetGLCurrentTexture;
+  ResetGLFrontFace;
+end;
+{$ENDIF}
+
 { @routine $88FA20 TOSWStateCache_ResetStates }
 procedure TOSWStateCache.ResetStates;
 begin
+  {$IFDEF FPC}
+  FPolygonModeSynced := False;
+  FMaterialSynced := False;
+  FFrontFaceSynced := False;
+  {$ENDIF}
   ResetGLPolygonMode;
   ResetGLMaterialColors;
   ResetGLCurrentTexture;

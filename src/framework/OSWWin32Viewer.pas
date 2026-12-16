@@ -10,11 +10,12 @@ type
   TOSWSceneViewer = class(TWinControl) // @size $250
   private
     {$IFDEF FPC}
+    FCachedHandle: HWND;
     FPaintPending: Boolean;
-    FPaintPendingTick: DWORD;
     FVSyncApplied: Boolean;
     FAppliedVSyncMode: TVSyncMode;
     FAppliedVSyncContext: TOSWContext;
+    procedure FlushPendingPaint;
     {$ENDIF}
     procedure WMEraseBkgnd(var Message: TMessage); message WM_ERASEBKGND; // @addr $57A080 @dmt $14
     procedure WMPaint(var Message: TMessage); message WM_PAINT; // @addr $57A0C0 @dmt $F
@@ -115,7 +116,7 @@ type
 
 implementation
 
-uses {$IFDEF FPC}LMessages, WSLCLClasses, WSControls, Win32WSControls, Win32Int, Win32Proc, LCLMessageGlue, {$ENDIF}OSWViewer, OSWWin32Context;
+uses {$IFDEF FPC}LMessages, WSLCLClasses, WSControls, Win32WSControls, Win32Int, Win32Proc, LCLMessageGlue, OSWCadencer, {$ENDIF}OSWViewer, OSWWin32Context;
 
 {$IFDEF FPC}
 const
@@ -245,7 +246,12 @@ end;
 
 class procedure TWSOSWSceneViewer.Invalidate(const AWinControl: TWinControl);
 begin
-  if AWinControl.HandleAllocated then
+  if AWinControl is TOSWSceneViewer then
+  begin
+    if TOSWSceneViewer(AWinControl).FCachedHandle <> 0 then
+      Windows.InvalidateRect(TOSWSceneViewer(AWinControl).FCachedHandle, nil, False);
+  end
+  else if AWinControl.HandleAllocated then
     Windows.InvalidateRect(AWinControl.Handle, nil, False);
 end;
 
@@ -281,11 +287,12 @@ begin
   Height := 100;
   FVSyncMode := vsmNoSync;
   {$IFDEF FPC}
+  FCachedHandle := 0;
   FPaintPending := False;
-  FPaintPendingTick := 0;
   FVSyncApplied := False;
   FAppliedVSyncMode := vsmNoSync;
   FAppliedVSyncContext := nil;
+  RegisterPendingPaintFlusher(FlushPendingPaint);
   {$ENDIF}
   FBuffer := TOSWSceneBuffer.Create(Self);
   FBuffer.FOnViewerBeforeRender := DoBeforeRender;
@@ -298,6 +305,11 @@ end;
 { @routine $579E78 TOSWSceneViewer_Destroy }
 destructor TOSWSceneViewer.Destroy;
 begin
+  {$IFDEF FPC}
+  UnregisterPendingPaintFlusher(FlushPendingPaint);
+  FCachedHandle := 0;
+  FPaintPending := False;
+  {$ENDIF}
   FBuffer.Free;
   FBuffer := nil;
   inherited Destroy;
@@ -407,11 +419,33 @@ var
 begin
   inherited CreateWnd;
   {$IFDEF FPC}
+  if HandleAllocated then
+    FCachedHandle := Handle
+  else
+    FCachedHandle := 0;
   FPaintPending := False;
-  FPaintPendingTick := 0;
   FVSyncApplied := False;
   FAppliedVSyncContext := nil;
-  {$ENDIF}
+  if FGLAvailable and (not FModeUpdating) and (FCachedHandle <> 0) then
+  begin
+    if FDeviceContext <> 0 then
+    begin
+      ReleaseDC(FCachedHandle, FDeviceContext);
+      FDeviceContext := 0;
+    end;
+    ViewW := Width;
+    ViewH := Height;
+    if Windows.GetClientRect(FCachedHandle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+    begin
+      ViewW := ClientRect.Right;
+      ViewH := ClientRect.Bottom;
+    end;
+    FBuffer.Resize(ViewW, ViewH);
+    FDeviceContext := GetDC(FCachedHandle);
+    if FDeviceContext <> 0 then
+      FBuffer.CreateRC(FDeviceContext, False, 1);
+  end;
+  {$ELSE}
   if FGLAvailable and not FModeUpdating and HandleAllocated then
   begin
     if FDeviceContext <> 0 then
@@ -419,31 +453,26 @@ begin
       ReleaseDC(Handle, FDeviceContext);
       FDeviceContext := 0;
     end;
-    {$IFDEF FPC}
-    ViewW := Width;
-    ViewH := Height;
-    if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
-    begin
-      ViewW := ClientRect.Right;
-      ViewH := ClientRect.Bottom;
-    end;
-    FBuffer.Resize(ViewW, ViewH);
-    {$ELSE}
     FBuffer.Resize(Width, Height);
-    {$ENDIF}
     FDeviceContext := GetDC(Handle);
     if FDeviceContext <> 0 then
       FBuffer.CreateRC(FDeviceContext, False, 1);
   end;
+  {$ENDIF}
 end;
 { @end $579FE8 }
 
 { @routine $57A040 TOSWSceneViewer_DestroyWnd }
 procedure TOSWSceneViewer.DestroyWnd;
+{$IFDEF FPC}
+var
+  Wnd: HWND;
+{$ENDIF}
 begin
   {$IFDEF FPC}
+  Wnd := FCachedHandle;
+  FCachedHandle := 0;
   FPaintPending := False;
-  FPaintPendingTick := 0;
   FVSyncApplied := False;
   FAppliedVSyncContext := nil;
   {$ENDIF}
@@ -451,8 +480,15 @@ begin
     FBuffer.DestroyRC;
   if FDeviceContext <> 0 then
   begin
+    {$IFDEF FPC}
+    if Wnd <> 0 then
+      ReleaseDC(Wnd, FDeviceContext)
+    else if HandleAllocated then
+      ReleaseDC(Handle, FDeviceContext);
+    {$ELSE}
     if HandleAllocated then
       ReleaseDC(Handle, FDeviceContext);
+    {$ENDIF}
     FDeviceContext := 0;
   end;
   inherited DestroyWnd;
@@ -473,6 +509,7 @@ end;
 procedure TOSWSceneViewer.WMSize(var Message: TMessage);
 {$IFDEF FPC}
 var
+  Wnd: HWND;
   ClientRect: TRect;
   ViewW, ViewH: Integer;
 {$ENDIF}
@@ -482,10 +519,15 @@ begin
   begin
     {$IFDEF FPC}
     FPaintPending := False;
-    FPaintPendingTick := 0;
     ViewW := TWMSize(Message).Width;
     ViewH := TWMSize(Message).Height;
-    if HandleAllocated and Windows.GetClientRect(Handle, ClientRect) and
+    Wnd := FCachedHandle;
+    if (Wnd = 0) and HandleAllocated then
+    begin
+      Wnd := Handle;
+      FCachedHandle := Wnd;
+    end;
+    if (Wnd <> 0) and Windows.GetClientRect(Wnd, ClientRect) and
       (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
     begin
       ViewW := ClientRect.Right;
@@ -507,25 +549,30 @@ var
   Origin: TPoint;
   Paint: TPaintStruct;
   {$IFDEF FPC}
+  Wnd: HWND;
   ClientRect: TRect;
   ViewW, ViewH: Integer;
   {$ENDIF}
 begin
   {$IFDEF FPC}
   FPaintPending := False;
-  {$ENDIF}
-  if not HandleAllocated then
+  Wnd := FCachedHandle;
+  if Wnd = 0 then
   begin
-    Message.Result := 0;
-    Exit;
+    if not HandleAllocated then
+    begin
+      Message.Result := 0;
+      Exit;
+    end;
+    Wnd := Handle;
+    FCachedHandle := Wnd;
   end;
-  {$IFDEF FPC}
   Origin.X := 0;
   Origin.Y := 0;
-  Windows.ClientToScreen(Handle, Origin);
+  Windows.ClientToScreen(Wnd, Origin);
   ViewW := Width;
   ViewH := Height;
-  if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+  if Windows.GetClientRect(Wnd, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
   begin
     ViewW := ClientRect.Right;
     ViewH := ClientRect.Bottom;
@@ -534,7 +581,7 @@ begin
      ((Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y)) then
   begin
     if (FBuffer <> nil) and FBuffer.RCInstantiated then
-      PostMessage(Handle, WM_SIZE, 0, LPARAM(Word(ViewW)) or (LPARAM(Word(ViewH)) shl 16));
+      PostMessage(Wnd, WM_SIZE, 0, LPARAM(Word(ViewW)) or (LPARAM(Word(ViewH)) shl 16));
     FLastClientOrigin := Origin;
   end;
   if (FBuffer <> nil) and (ViewW > 0) and (ViewH > 0) and
@@ -553,7 +600,7 @@ begin
     Message.Result := 0;
     Exit;
   end;
-  BeginPaint(Handle, Paint);
+  BeginPaint(Wnd, Paint);
   FPaintPending := False;
   try
     if GetIsRenderingContextAvailable and (ViewW > 0) and (ViewH > 0) then
@@ -566,10 +613,15 @@ begin
     else if Paint.hdc <> 0 then
       Windows.FillRect(Paint.hdc, Paint.rcPaint, Windows.GetStockObject(BLACK_BRUSH));
   finally
-    EndPaint(Handle, Paint);
+    EndPaint(Wnd, Paint);
     Message.Result := 0;
   end;
   {$ELSE}
+  if not HandleAllocated then
+  begin
+    Message.Result := 0;
+    Exit;
+  end;
   Origin := ClientToScreen(Point(0, 0));
   if (Origin.X <> FLastClientOrigin.X) or (Origin.Y <> FLastClientOrigin.Y) then
   begin
@@ -598,10 +650,15 @@ end;
 
 { @routine $57A1D8 TOSWSceneViewer_WMDestroy }
 procedure TOSWSceneViewer.WMDestroy(var Message: TMessage);
+{$IFDEF FPC}
+var
+  Wnd: HWND;
+{$ENDIF}
 begin
   {$IFDEF FPC}
+  Wnd := FCachedHandle;
+  FCachedHandle := 0;
   FPaintPending := False;
-  FPaintPendingTick := 0;
   FVSyncApplied := False;
   FAppliedVSyncContext := nil;
   {$ENDIF}
@@ -609,8 +666,15 @@ begin
     FBuffer.DestroyRC;
   if FDeviceContext <> 0 then
   begin
+    {$IFDEF FPC}
+    if Wnd <> 0 then
+      ReleaseDC(Wnd, FDeviceContext)
+    else if HandleAllocated then
+      ReleaseDC(Handle, FDeviceContext);
+    {$ELSE}
     if HandleAllocated then
       ReleaseDC(Handle, FDeviceContext);
+    {$ENDIF}
     FDeviceContext := 0;
   end;
   inherited;
@@ -694,38 +758,61 @@ end;
 procedure TOSWSceneViewer.DoBufferChange(Sender: TObject);
 {$IFDEF FPC}
 var
-  NowTick: DWORD;
+  Wnd: HWND;
 {$ENDIF}
 begin
   if not FBuffer.FRendering then
   begin
     {$IFDEF FPC}
-    if not HandleAllocated then
-    begin
-      FPaintPending := False;
-      Invalidate;
+    // Coalesce repeated NotifyChange calls within a single simulation tick
+    // before touching LCL Handle or Win32 APIs.
+    if FPaintPending then
       Exit;
-    end;
-    if not Windows.IsWindowVisible(Handle) then
+    Wnd := FCachedHandle;
+    if Wnd = 0 then
     begin
-      FPaintPending := False;
-      Exit;
+      if not HandleAllocated then
+      begin
+        Invalidate;
+        Exit;
+      end;
+      Wnd := Handle;
+      FCachedHandle := Wnd;
     end;
-    NowTick := Windows.GetTickCount;
-    // Coalesce repeated scene notifications within the same frame without
-    // allowing FPaintPending to stay stuck if WM_PAINT is ever skipped/validated.
-    if (not FPaintPending) or (DWORD(NowTick - FPaintPendingTick) >= 16) then
-    begin
-      FPaintPending := True;
-      FPaintPendingTick := NowTick;
-      Windows.InvalidateRect(Handle, nil, False);
-    end;
+    FPaintPending := True;
+    Windows.InvalidateRect(Wnd, nil, False);
     {$ELSE}
     Invalidate;
     {$ENDIF}
   end;
 end;
 { @end $57A298 }
+
+{$IFDEF FPC}
+procedure TOSWSceneViewer.FlushPendingPaint;
+var
+  Wnd: HWND;
+  ClientRect: TRect;
+begin
+  if (not FPaintPending) or (FBuffer = nil) or FBuffer.FRendering then
+    Exit;
+  Wnd := FCachedHandle;
+  if Wnd = 0 then
+  begin
+    FPaintPending := False;
+    Exit;
+  end;
+  if (not Windows.IsWindowVisible(Wnd)) or
+     (not Windows.GetClientRect(Wnd, ClientRect)) or
+     (ClientRect.Right <= 0) or (ClientRect.Bottom <= 0) then
+  begin
+    FPaintPending := False;
+    Exit;
+  end;
+  Windows.UpdateWindow(Wnd);
+  FPaintPending := False;
+end;
+{$ENDIF}
 
 { @routine $57A2AC TOSWSceneViewer_DoBufferStructuralChange }
 procedure TOSWSceneViewer.DoBufferStructuralChange(Sender: TObject);
@@ -815,6 +902,7 @@ end;
 procedure TOSWSceneViewer.EndUpdate;
 {$IFDEF FPC}
 var
+  Wnd: HWND;
   ClientRect: TRect;
   ViewW, ViewH: Integer;
 {$ENDIF}
@@ -822,7 +910,6 @@ begin
   FModeUpdating := False;
   {$IFDEF FPC}
   FPaintPending := False;
-  FPaintPendingTick := 0;
   FVSyncApplied := False;
   FAppliedVSyncContext := nil;
   {$ENDIF}
@@ -835,26 +922,31 @@ begin
       Exit;
     end;
     {$IFDEF FPC}
+    Wnd := Handle;
+    FCachedHandle := Wnd;
     ViewW := Width;
     ViewH := Height;
-    if Windows.GetClientRect(Handle, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
+    if Windows.GetClientRect(Wnd, ClientRect) and (ClientRect.Right > 0) and (ClientRect.Bottom > 0) then
     begin
       ViewW := ClientRect.Right;
       ViewH := ClientRect.Bottom;
     end;
     FBuffer.Resize(ViewW, ViewH);
-    {$ELSE}
-    FBuffer.Resize(Width, Height);
-    {$ENDIF}
     if FDeviceContext = 0 then
-      FDeviceContext := GetDC(Handle);
+      FDeviceContext := GetDC(Wnd);
     if FDeviceContext <> 0 then
     begin
       FBuffer.CreateRC(FDeviceContext, False, 1);
-      {$IFDEF FPC}
-      Windows.InvalidateRect(Handle, nil, False);
-      {$ENDIF}
+      FPaintPending := True;
+      Windows.InvalidateRect(Wnd, nil, False);
     end;
+    {$ELSE}
+    FBuffer.Resize(Width, Height);
+    if FDeviceContext = 0 then
+      FDeviceContext := GetDC(Handle);
+    if FDeviceContext <> 0 then
+      FBuffer.CreateRC(FDeviceContext, False, 1);
+    {$ENDIF}
   end;
 end;
 { @end $57A3F0 }

@@ -90,10 +90,10 @@ type
     procedure AddChild(Child: TOSWBaseSceneObject); virtual; // @addr $4C9E8C @slot $74
     function BoundingSphereRadius: Single; // @addr $4CA7DC
     function BarycenterSqrDistanceTo(const Point: TVector): Single; // @addr $4CA638
-    function MatrixAsAddress: PMatrix; // @addr $4CC288
+    function MatrixAsAddress: PMatrix; {$IFDEF FPC}inline;{$ENDIF} // @addr $4CC288
     function GetAbsolutePosition: TVector; // @addr $4CA428 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
     function AbsoluteMatrixAsAddress: PMatrix; // @addr $4CA154
-    function AbsolutePositionAsAddress: PVector4f; // @addr $4CA480
+    function AbsolutePositionAsAddress: PVector4f; {$IFDEF FPC}inline;{$ENDIF} // @addr $4CA480
     procedure PointTo(const Target, Up: TVector); overload; // @addr $4CB614
     function AbsoluteToLocal(const V: TVector): TVector; overload; // @addr $4CA4D8 @ida "void __usercall $name(void *Self@<eax>, const float *V@<edx>, float *Result@<ecx>);"
     function GetMatrix: TMatrix; // @addr $4CC268 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
@@ -105,7 +105,7 @@ type
     function AbsoluteRight: TVector; // @addr $4CA410 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
     procedure SetMatrix(const Value: TMatrix); // @addr $4CC298
     procedure SetUseIdentityMatrix(Value: Boolean); // @addr $4C9DF0
-    function Get(Index: Integer): TOSWBaseSceneObject; // @addr $4C9D70
+    function Get(Index: Integer): TOSWBaseSceneObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $4C9D70
     procedure SetPitchAngle(Angle: Single); // @addr $4CB1B4
     procedure SetRollAngle(Angle: Single); // @addr $4CB374
     procedure SetTurnAngle(Angle: Single); // @addr $4CB524
@@ -114,7 +114,7 @@ type
     procedure Remove(Child: TOSWBaseSceneObject; KeepChildren: Boolean); virtual; // @addr $4CBC20 @slot $80
     function FindChild(const AName: AnsiString; OwnChildrenOnly: Boolean): TOSWBaseSceneObject; // @addr $4CBC90
     function GetOrCreateChildren: TPersistentObjectList; // @addr $4C9E6C
-    function GetCount: Integer; // @addr $4C9D90
+    function GetCount: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $4C9D90
     function GetIndex: Integer; // @addr $4CB730
     procedure SetIndex(i: Integer); // @addr $4CB748
     procedure SetScene(const Value: TOSWScene); // @addr $4CC470
@@ -125,7 +125,7 @@ type
     function GetParentComponent: TComponent; override; // @addr $4CACA0 @dmt -14
     function HasParent: Boolean; override; // @addr $4CACA4 @dmt -15
     procedure SetParent(NewParent: TOSWBaseSceneObject); // @addr $4CB720
-    function IsUpdating: Boolean; // @addr $4CAC98
+    function IsUpdating: Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $4CAC98
     procedure MoveTo(NewParent: TOSWBaseSceneObject); virtual; // @addr $4CB90C @slot $84
     procedure DestroyAbsoluteMatrix; // @addr $4C96D4
     procedure RecAbsoluteMatrixChanged; // @addr $4C9DA0
@@ -187,7 +187,7 @@ type
     function GetEffectsStored: Boolean; // @addr $4CC458
     procedure WriteBehaviours(Stream: TStream); // @addr $4C9B7C
     procedure WriteEffects(Stream: TStream); // @addr $4C9C34
-    function GetUseIdentityMatrix: Boolean; // @addr $4C9DE8
+    function GetUseIdentityMatrix: Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $4C9DE8
     function GetUseNoChildrenRecTransformationChanged: Boolean; // @addr $4C9E30
     procedure SetUseNoChildrenRecTransformationChanged(const Val: Boolean); // @addr $4C9E38
     procedure SetShowAxes(Value: Boolean); // @addr $4CB6C4
@@ -292,7 +292,7 @@ type
     function GetNamePath: AnsiString; override; // @addr $4CC804 @dmt -2
     constructor Create(AOwner: TPersistent); override; // @addr $4CC7CC @slot $10
     procedure DoProgress(const Times: TProgressTimes); // @addr $4CC900
-    function GetBehaviour(Index: Integer): TOSWBehaviour; // @addr $4CC8BC
+    function GetBehaviour(Index: Integer): TOSWBehaviour; {$IFDEF FPC}inline;{$ENDIF} // @addr $4CC8BC
     class function ItemsClass: TOSWCollectionItemClass; override; // @addr $4CC8B4 @slot $14
     function CanAdd(ItemClass: TOSWCollectionItemClass): Boolean; override; // @addr $4CC8D0 @slot $18
   end;
@@ -355,7 +355,7 @@ type
     function CanAdd(ItemClass: TOSWCollectionItemClass): Boolean; override; // @addr $4CCCD0 @slot $18
     constructor Create(AOwner: TPersistent); override; // @addr $4CCBA4 @slot $10
     procedure DoProgress(const Times: TProgressTimes); // @addr $4CCD00
-    function GetEffect(Index: Integer): TOSWObjectEffect; // @addr $4CCCA0
+    function GetEffect(Index: Integer): TOSWObjectEffect; {$IFDEF FPC}inline;{$ENDIF} // @addr $4CCCA0
     class function ItemsClass: TOSWCollectionItemClass; override; // @addr $4CCC98 @slot $14
     function RenderPreEffects(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo): Boolean; // @addr $4CCE50
     procedure RenderPostEffects(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo); // @addr $4CCEF0
@@ -1300,7 +1300,7 @@ begin
   begin
     if osIdentityMatrix in ObjectStyle then
     begin
-      if (FParent = nil) or FParent.IsSceneRootObject then
+      if (FParent = nil) or {$IFDEF FPC}(FParent.ClassType = TOSWSceneRootObject){$ELSE}FParent.IsSceneRootObject{$ENDIF} then
       begin
         Exclude(ObjectStyle, osIdentityMatrix);
         GetMem(FAbsoluteMatrix, 2 * SizeOf(TMatrix));
@@ -1617,7 +1617,11 @@ end;
 function TOSWBaseSceneObject.Get(Index: Integer): TOSWBaseSceneObject;
 begin
   if Assigned(FChildren) then
+    {$IFDEF FPC}
+    Result := TOSWBaseSceneObject(FChildren.List^[Index])
+    {$ELSE}
     Result := TOSWBaseSceneObject(FChildren[Index])
+    {$ENDIF}
   else
     Result := nil;
 end;
@@ -1818,7 +1822,7 @@ end;
 { @routine $4CA08C TOSWBaseSceneObject_BuildAbsoluteMatrix }
 function TOSWBaseSceneObject.BuildAbsoluteMatrix(Unscale, Unrotate, Unposition: Boolean): TMatrix;
 begin
-  if Assigned(FParent) and not FParent.IsSceneRootObject then
+  if Assigned(FParent) and {$IFDEF FPC}(FParent.ClassType <> TOSWSceneRootObject){$ELSE}not FParent.IsSceneRootObject{$ENDIF} then
     MatrixMultiply(BuildMatrix(Unscale, Unrotate, Unposition),
       FParent.BuildAbsoluteMatrix(Unscale, Unrotate, Unposition), Result)
   else
@@ -1873,7 +1877,7 @@ begin
         GetMem(FAbsoluteMatrix, SizeOf(TMatrix) * 2);
         FInverseAbsoluteMatrix := PMatrix(PAnsiChar(FAbsoluteMatrix) + SizeOf(TMatrix));
       end;
-      if Assigned(FParent) and not FParent.IsSceneRootObject then
+      if Assigned(FParent) and {$IFDEF FPC}(FParent.ClassType <> TOSWSceneRootObject){$ELSE}not FParent.IsSceneRootObject{$ENDIF} then
         MatrixMultiply(FMatrix^, FParent.AbsoluteMatrixAsAddress^, FAbsoluteMatrix^)
       else
         FAbsoluteMatrix^ := FMatrix^;
@@ -1900,11 +1904,28 @@ end;
 
 { @routine $4CA218 TOSWBaseSceneObject_GetAbsoluteScale }
 function TOSWBaseSceneObject.GetAbsoluteScale: TVector;
+{$IFDEF FPC}
+var
+  P: TOSWBaseSceneObject;
+begin
+  Result := FScale.FCoords;
+  P := FParent;
+  while (P <> nil) and (P.ClassType <> TOSWSceneRootObject) do
+  begin
+    Result[0] := Result[0] * P.FScale.FCoords[0];
+    Result[1] := Result[1] * P.FScale.FCoords[1];
+    Result[2] := Result[2] * P.FScale.FCoords[2];
+    Result[3] := Result[3] * P.FScale.FCoords[3];
+    P := P.FParent;
+  end;
+end;
+{$ELSE}
 begin
   SetVector(Result, FScale.FCoords);
   if Assigned(FParent) and not FParent.IsSceneRootObject then
     ScaleVector(Result, FParent.GetAbsoluteScale);
 end;
+{$ENDIF}
 { @end $4CA218 }
 
 { @routine $4CA25C TOSWBaseSceneObject_InvAbsoluteMatrix }
@@ -2007,7 +2028,14 @@ end;
 { @routine $4CA480 TOSWBaseSceneObject_AbsolutePositionAsAddress }
 function TOSWBaseSceneObject.AbsolutePositionAsAddress: PVector4f;
 begin
+  {$IFDEF FPC}
+  if not (ocAbsoluteMatrix in FChanges) then
+    Result := @FAbsoluteMatrix^[3]
+  else
+    Result := @AbsoluteMatrixAsAddress^[3];
+  {$ELSE}
   Result := @AbsoluteMatrixAsAddress^[3];
+  {$ENDIF}
 end;
 { @end $4CA480 }
 
@@ -2193,9 +2221,34 @@ end;
 
 { @routine $4CA7DC TOSWBaseSceneObject_BoundingSphereRadius }
 function TOSWBaseSceneObject.BoundingSphereRadius: Single;
+{$IFDEF FPC}
+var
+  D: TVector;
+  SX, SY, SZ: Single;
+  P: TOSWBaseSceneObject;
+begin
+  D := AxisAlignedDimensionsUnscaled;
+  SX := FScale.FCoords[0];
+  SY := FScale.FCoords[1];
+  SZ := FScale.FCoords[2];
+  P := FParent;
+  while (P <> nil) and (P.ClassType <> TOSWSceneRootObject) do
+  begin
+    SX := SX * P.FScale.FCoords[0];
+    SY := SY * P.FScale.FCoords[1];
+    SZ := SZ * P.FScale.FCoords[2];
+    P := P.FParent;
+  end;
+  D[0] := D[0] * SX;
+  D[1] := D[1] * SY;
+  D[2] := D[2] * SZ;
+  Result := System.Sqrt(D[0] * D[0] + D[1] * D[1] + D[2] * D[2]);
+end;
+{$ELSE}
 begin
   Result := VectorLength(AxisAlignedDimensions);
 end;
+{$ENDIF}
 { @end $4CA7DC }
 
 { @routine $4CA804 TOSWBaseSceneObject_BoundingSphereRadiusChilds }
@@ -3002,9 +3055,9 @@ begin
       if FChildren.Count > 0 then
 {$ENDIF}
         TOSWBaseSceneObject(FChildren.List^[I]).DoProgress(Times);
-  if Assigned(FBehaviours) then
+  if Assigned(FBehaviours){$IFDEF FPC} and (FBehaviours.FCount > 0){$ENDIF} then
     FBehaviours.DoProgress(Times);
-  if Assigned(FEffects) then
+  if Assigned(FEffects){$IFDEF FPC} and (FEffects.FCount > 0){$ENDIF} then
     FEffects.DoProgress(Times);
   if Assigned(FOnProgress) then
     FOnProgress(Self, Times.DeltaTime, Times.NewTime);
@@ -3013,20 +3066,20 @@ end;
 
 procedure TOSWBaseSceneObject.DoProgressBehaviours(const Times: TProgressTimes);
 begin
-  if Assigned(FBehaviours) then FBehaviours.DoProgress(Times);
+  if Assigned(FBehaviours){$IFDEF FPC} and (FBehaviours.FCount > 0){$ENDIF} then FBehaviours.DoProgress(Times);
 end;
 
 procedure TOSWBaseSceneObject.DoProgressEffects(const Times: TProgressTimes);
 begin
-  if Assigned(FEffects) then FEffects.DoProgress(Times);
+  if Assigned(FEffects){$IFDEF FPC} and (FEffects.FCount > 0){$ENDIF} then FEffects.DoProgress(Times);
 end;
 
 { @routine $4CBB74 TOSWBaseSceneObject_DoProgressBehavioursEffects }
 procedure TOSWBaseSceneObject.DoProgressBehavioursEffects(const Times: TProgressTimes);
 begin
-  if Assigned(FBehaviours) then
+  if Assigned(FBehaviours){$IFDEF FPC} and (FBehaviours.FCount > 0){$ENDIF} then
     FBehaviours.DoProgress(Times);
-  if Assigned(FEffects) then
+  if Assigned(FEffects){$IFDEF FPC} and (FEffects.FCount > 0){$ENDIF} then
     FEffects.DoProgress(Times);
 end;
 { @end $4CBB74 }
@@ -3090,14 +3143,14 @@ begin
   if not Assigned(FChildren) then
     Exit;
   for I := 0 to FChildren.Count - 1 do
-    if CompareText(TOSWBaseSceneObject(FChildren[I]).Name, AName) = 0 then
+    if CompareText(TOSWBaseSceneObject(FChildren.List^[I]).Name, AName) = 0 then
     begin
-      DirectChild := TOSWBaseSceneObject(FChildren[I]);
+      DirectChild := TOSWBaseSceneObject(FChildren.List^[I]);
       Break;
     end;
   if not OwnChildrenOnly then
     for I := 0 to FChildren.Count - 1 do
-      with TOSWBaseSceneObject(FChildren[I]) do
+      with TOSWBaseSceneObject(FChildren.List^[I]) do
       begin
         Result := FindChild(AName, OwnChildrenOnly);
         if Assigned(Result) then
@@ -3141,14 +3194,14 @@ begin
     begin
       RenderSelf := (osNoVisibilityCulling in ObjectStyle) or
         IsVolumeClipped1(AbsolutePositionAsAddress^, BoundingSphereRadius, RCI.Frustum);
-      RenderChildren := Assigned(FChildren);
+      RenderChildren := Assigned(FChildren){$IFDEF FPC} and (FChildren.Count > 0){$ENDIF};
     end
     else
     begin
       Box := AxisAlignedBoundingBox;
       RenderSelf := (osNoVisibilityCulling in ObjectStyle) or
         IsVolumeClipped1(Box.Min, Box.Max, RCI.Frustum);
-      RenderChildren := RenderSelf and Assigned(FChildren);
+      RenderChildren := RenderSelf and Assigned(FChildren){$IFDEF FPC} and (FChildren.Count > 0){$ENDIF};
     end;
     if not (RenderSelf or RenderChildren) then
       Exit;
@@ -3156,7 +3209,7 @@ begin
   else
   begin
     RenderSelf := True;
-    RenderChildren := Assigned(FChildren);
+    RenderChildren := Assigned(FChildren){$IFDEF FPC} and (FChildren.Count > 0){$ENDIF};
   end;
   glPushMatrix;
   if ocTransformation in FChanges then
@@ -3179,7 +3232,14 @@ begin
         else
           DoRender(RCI, True, RenderChildren);
         if osDoesTemperWithColorsOrFaceWinding in ObjectStyle then
+          {$IFDEF FPC}
+          if osDirectDraw in ObjectStyle then
+            RCI.States.ResetAllTracked
+          else
+            RCI.States.ResetAll;
+          {$ELSE}
           RCI.States.ResetAll;
+          {$ENDIF}
         FEffects.RenderPostEffects(Scene.CurrentBuffer, RCI);
       end;
     end
@@ -3194,7 +3254,14 @@ begin
       else
         DoRender(RCI, True, RenderChildren);
       if osDoesTemperWithColorsOrFaceWinding in ObjectStyle then
+        {$IFDEF FPC}
+        if osDirectDraw in ObjectStyle then
+          RCI.States.ResetAllTracked
+        else
+          RCI.States.ResetAll;
+        {$ELSE}
         RCI.States.ResetAll;
+        {$ENDIF}
     end;
   end
   else if (osIgnoreDepthBuffer in ObjectStyle) and Scene.CurrentBuffer.DepthTest then
@@ -3358,7 +3425,12 @@ end;
 { @routine $4CC288 TOSWBaseSceneObject_MatrixAsAddress }
 function TOSWBaseSceneObject.MatrixAsAddress: PMatrix;
 begin
+  {$IFDEF FPC}
+  if ocTransformation in FChanges then
+    RebuildMatrix;
+  {$ELSE}
   RebuildMatrix;
+  {$ENDIF}
   Result := FMatrix;
 end;
 { @end $4CC288 }
@@ -3748,7 +3820,11 @@ end;
 { @routine $4CC8BC TOSWBehaviours_GetBehaviour }
 function TOSWBehaviours.GetBehaviour(Index: Integer): TOSWBehaviour;
 begin
+  {$IFDEF FPC}
+  Result := TOSWBehaviour(Items.List^[Index]);
+  {$ELSE}
   Result := TOSWBehaviour(GetItems(Index));
+  {$ENDIF}
 end;
 { @end $4CC8BC }
 
@@ -3765,7 +3841,11 @@ var
   I: Integer;
 begin
   for I := FCount - 1 downto 0 do
+    {$IFDEF FPC}
+    TOSWBehaviour(Items.List^[I]).DoProgress(Times);
+    {$ELSE}
     TOSWBehaviour(GetItems(I)).DoProgress(Times);
+    {$ENDIF}
 end;
 { @end $4CC900 }
 
@@ -4014,7 +4094,11 @@ end;
 { @routine $4CCCA0 TOSWObjectEffects_GetEffect }
 function TOSWObjectEffects.GetEffect(Index: Integer): TOSWObjectEffect;
 begin
+  {$IFDEF FPC}
+  Result := TOSWObjectEffect(Items.List^[Index]);
+  {$ELSE}
   Result := TOSWObjectEffect(GetItems(Index));
+  {$ENDIF}
 end;
 { @end $4CCCA0 }
 
@@ -4039,7 +4123,11 @@ var
   I: Integer;
 begin
   for I := FCount - 1 downto 0 do
+    {$IFDEF FPC}
+    TOSWObjectEffect(Items.List^[I]).DoProgress(Times);
+    {$ELSE}
     TOSWObjectEffect(GetItems(I)).DoProgress(Times);
+    {$ENDIF}
 end;
 { @end $4CCD00 }
 
@@ -4047,11 +4135,22 @@ end;
 procedure TOSWObjectEffects.RenderPreEffectsImmediate(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Effect: TOSWObjectEffect;
+  {$ENDIF}
 begin
   for I := 0 to FCount - 1 do
+    {$IFDEF FPC}
+    begin
+      Effect := TOSWObjectEffect(Items.List^[I]);
+      if Effect.IsPreEffect then
+        Effect.PreRender(Buffer, RCI);
+    end;
+    {$ELSE}
     with TOSWObjectEffect(GetItems(I)) do
       if IsPreEffect then
         PreRender(Buffer, RCI);
+    {$ENDIF}
 end;
 { @end $4CCD2C }
 
@@ -4059,13 +4158,26 @@ end;
 procedure TOSWObjectEffects.RenderPostEffectsImmediate(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Effect: TOSWObjectEffect;
+  {$ENDIF}
 begin
   for I := 0 to FCount - 1 do
+    {$IFDEF FPC}
+    begin
+      Effect := TOSWObjectEffect(Items.List^[I]);
+      if Effect.IsPostEffect then
+        Effect.PostRender(Buffer, RCI)
+      else if Effect.IsAfterEffect and Assigned(Buffer) then
+        Buffer.FAfterRenderEffects.Add(Effect);
+    end;
+    {$ELSE}
     with TOSWObjectEffect(GetItems(I)) do
       if IsPostEffect then
         PostRender(Buffer, RCI)
       else if IsAfterEffect and Assigned(Buffer) then
         Buffer.FAfterRenderEffects.Add(GetItems(I));
+    {$ENDIF}
 end;
 { @end $4CCD80 }
 
@@ -4087,6 +4199,9 @@ end;
 function TOSWObjectEffects.RenderPreEffects(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo): Boolean;
 var
   I: Integer;
+  {$IFDEF FPC}
+  Effect: TOSWObjectEffect;
+  {$ENDIF}
 begin
   if (FDeferredCount > 0) and not RCI.RenderingDeferredObjects then
   begin
@@ -4097,9 +4212,17 @@ begin
   else
   begin
     for I := 0 to FCount - 1 do
+      {$IFDEF FPC}
+      begin
+        Effect := TOSWObjectEffect(Items.List^[I]);
+        if Effect.IsPreEffect then
+          Effect.PreRender(Buffer, RCI);
+      end;
+      {$ELSE}
       with TOSWObjectEffect(GetItems(I)) do
         if IsPreEffect then
           PreRender(Buffer, RCI);
+      {$ENDIF}
     Result := True;
   end;
 end;
@@ -4109,13 +4232,26 @@ end;
 procedure TOSWObjectEffects.RenderPostEffects(Buffer: TOSWSceneBuffer; var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Effect: TOSWObjectEffect;
+  {$ENDIF}
 begin
   for I := 0 to FCount - 1 do
+    {$IFDEF FPC}
+    begin
+      Effect := TOSWObjectEffect(Items.List^[I]);
+      if Effect.IsPostEffect then
+        Effect.PostRender(Buffer, RCI)
+      else if Effect.IsAfterEffect and Assigned(Buffer) then
+        Buffer.FAfterRenderEffects.Add(Effect);
+    end;
+    {$ELSE}
     with TOSWObjectEffect(GetItems(I)) do
       if IsPostEffect then
         PostRender(Buffer, RCI)
       else if IsAfterEffect and Assigned(Buffer) then
         Buffer.FAfterRenderEffects.Add(GetItems(I));
+    {$ENDIF}
 end;
 { @end $4CCEF0 }
 
@@ -4127,7 +4263,7 @@ var
 begin
   for I := 0 to FCount - 1 do
   begin
-    Effect := TOSWObjectEffect(GetItems(I));
+    Effect := TOSWObjectEffect({$IFDEF FPC}Items.List^[I]{$ELSE}GetItems(I){$ENDIF});
     if Effect.IsDrawArrays and Effect.IsPreEffect then
       Effect.PreRenderDrawArrays(RCI);
   end;
@@ -4142,7 +4278,7 @@ var
 begin
   for I := 0 to FCount - 1 do
   begin
-    Effect := TOSWObjectEffect(GetItems(I));
+    Effect := TOSWObjectEffect({$IFDEF FPC}Items.List^[I]{$ELSE}GetItems(I){$ENDIF});
     if Effect.IsDrawArrays and Effect.IsPostEffect then
       Effect.PostRenderDrawArrays(RCI);
   end;
@@ -4690,14 +4826,14 @@ begin
   if UseExistingContext then
   begin
     for Index := 0 to Objects.Count - 1 do
-      if TOSWBaseSceneObject(Objects[Index]).FVisible then
-      begin
-        glPushMatrix;
-        glMultMatrixf(TOSWBaseSceneObject(Objects[Index]).AbsoluteMatrixAsAddress);
-        TOSWBaseSceneObject(Objects[Index]).DoRender(ExistingContext, True,
-          TOSWBaseSceneObject(Objects[Index]).GetCount > 0);
-        glPopMatrix;
-      end;
+      with TOSWBaseSceneObject(Objects.List^[Index]) do
+        if FVisible then
+        begin
+          glPushMatrix;
+          glMultMatrixf(AbsoluteMatrixAsAddress);
+          DoRender(ExistingContext, True, GetCount > 0);
+          glPopMatrix;
+        end;
   end
   else
   begin
@@ -4729,14 +4865,14 @@ begin
     RCI.IgnoreMaterials := (roNoColorBuffer in Scene.CurrentBuffer.ContextOptions) or (RCI.DrawState = dsPicking);
 
     for Index := 0 to Objects.Count - 1 do
-      if TOSWBaseSceneObject(Objects[Index]).FVisible then
-      begin
-        glPushMatrix;
-        glMultMatrixf(TOSWBaseSceneObject(Objects[Index]).AbsoluteMatrixAsAddress);
-        TOSWBaseSceneObject(Objects[Index]).DoRender(RCI, True,
-          TOSWBaseSceneObject(Objects[Index]).GetCount > 0);
-        glPopMatrix;
-      end;
+      with TOSWBaseSceneObject(Objects.List^[Index]) do
+        if FVisible then
+        begin
+          glPushMatrix;
+          glMultMatrixf(AbsoluteMatrixAsAddress);
+          DoRender(RCI, True, GetCount > 0);
+          glPopMatrix;
+        end;
   end;
 
   Scene.CurrentBuffer.PopModelViewMatrix;
@@ -4814,14 +4950,14 @@ begin
   RCI.IgnoreMaterials := (roNoColorBuffer in Scene.CurrentBuffer.ContextOptions) or (RCI.DrawState = dsPicking);
 
   for Index := 0 to Objects.Count - 1 do
-    if TOSWBaseSceneObject(Objects[Index]).FVisible then
-    begin
-      glPushMatrix;
-      glMultMatrixf(TOSWBaseSceneObject(Objects[Index]).AbsoluteMatrixAsAddress);
-      TOSWBaseSceneObject(Objects[Index]).DoRender(RCI, True,
-        TOSWBaseSceneObject(Objects[Index]).GetCount > 0);
-      glPopMatrix;
-    end;
+    with TOSWBaseSceneObject(Objects.List^[Index]) do
+      if FVisible then
+      begin
+        glPushMatrix;
+        glMultMatrixf(AbsoluteMatrixAsAddress);
+        DoRender(RCI, True, GetCount > 0);
+        glPopMatrix;
+      end;
 
   Scene.CurrentBuffer.PopModelViewMatrix;
   Scene.CurrentBuffer.PopProjectionMatrix;
@@ -6002,10 +6138,16 @@ procedure TOSWScene.AddLights(Obj: TOSWBaseSceneObject);
 var
   I: Integer;
 begin
-  if Obj is TOSWLightSource then
+  if {$IFDEF FPC}(Obj <> nil) and (Obj.ClassType = TOSWLightSource){$ELSE}Obj is TOSWLightSource{$ENDIF} then
     AddLight(TOSWLightSource(Obj));
+  {$IFDEF FPC}
+  if Assigned(Obj.FChildren) then
+    for I := 0 to Obj.FChildren.Count - 1 do
+      AddLights(TOSWBaseSceneObject(Obj.FChildren.List^[I]));
+  {$ELSE}
   for I := 0 to Obj.GetCount - 1 do
     AddLights(Obj.Get(I));
+  {$ENDIF}
 end;
 { @end $4CFD2C }
 
@@ -6014,10 +6156,16 @@ procedure TOSWScene.RemoveLights(Obj: TOSWBaseSceneObject);
 var
   I: Integer;
 begin
-  if Obj is TOSWLightSource then
+  if {$IFDEF FPC}(Obj <> nil) and (Obj.ClassType = TOSWLightSource){$ELSE}Obj is TOSWLightSource{$ENDIF} then
     RemoveLight(TOSWLightSource(Obj));
+  {$IFDEF FPC}
+  if Assigned(Obj.FChildren) then
+    for I := 0 to Obj.FChildren.Count - 1 do
+      RemoveLights(TOSWBaseSceneObject(Obj.FChildren.List^[I]));
+  {$ELSE}
   for I := 0 to Obj.GetCount - 1 do
     RemoveLights(Obj.Get(I));
+  {$ENDIF}
 end;
 { @end $4CFD7C }
 
@@ -6248,7 +6396,7 @@ begin
   with Buffer.FAfterRenderEffects do
     if Count > 0 then
       for I := 0 to Count - 1 do
-        TOSWObjectEffect(Items[I]).Render(Buffer, RCI);
+        TOSWObjectEffect(List^[I]).Render(Buffer, RCI);
   if Assigned(Buffer.FOnAfterDraw) then
     Buffer.FOnAfterDraw(Buffer, RCI);
   with RCI.States do
@@ -6596,7 +6744,7 @@ begin
   glPushMatrix;
   for I := 0 to LightCount - 1 do
   begin
-    Light := TOSWLightSource(Lights[I]);
+    Light := TOSWLightSource(Lights.List^[I]);
     if Assigned(Light) then
       with Light do
         if Shining then

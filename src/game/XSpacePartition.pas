@@ -61,6 +61,10 @@ type
     FCollisionStamp: Integer; // @offset $74
     FPriority: Integer; // @offset $78
     FFlags: TXSpaceChildOptions; // @offset $7C
+    {$IFDEF FPC}
+    FIsGameObject: Boolean;
+    FIsDecal: Boolean;
+    {$ENDIF}
     function CountOfCollidedObjects: Integer; // @addr $81FBC4
     function GetCollidedObject(Index: Integer): TXSpaceChild; // @addr $81FBCC
     function CollisionAxisAlignedBoundingBox: TAABB; // @addr $81F82C
@@ -244,6 +248,10 @@ type
     FVisibilityHeightMargin: Single; // @offset $1D4
     FQueryChildren: TPersistentObjectList; // @offset $1D8
     FDestructionQueue: TPersistentObjectList; // @offset $1DC
+    {$IFDEF FPC}
+    FHalfWidth: Single;
+    FHalfHeight: Single;
+    {$ENDIF}
     procedure GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList); overload; // @addr $822F50
     procedure GetChildrenInArea(X1, Y1, X2, Y2: Single; List: TPersistentObjectList; CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); overload; // @unbound
     procedure GetChildrenInCircle(X, Y, Radius: Single; List: TPersistentObjectList); overload; // @addr $8231C0
@@ -551,6 +559,10 @@ begin
   inherited Create;
   FPartition := Partition;
   FSceneObject := SceneObject;
+  {$IFDEF FPC}
+  FIsGameObject := (SceneObject <> nil) and (SceneObject is TXGameObject);
+  FIsDecal := (SceneObject <> nil) and (SceneObject is TXDecal);
+  {$ENDIF}
   FSceneObject.FOnStructureChanged := StructureChanged;
   FSceneObject.FOnTransformationChanged := TransformationChanged;
   FSectors := TPersistentObjectList.Create;
@@ -608,6 +620,10 @@ begin
     FSceneObject.FOnTransformationChanged := nil;
     FSceneObject.FOnStructureChanged := nil;
     FSceneObject := Source.FSceneObject;
+    {$IFDEF FPC}
+    FIsGameObject := Source.FIsGameObject;
+    FIsDecal := Source.FIsDecal;
+    {$ENDIF}
     FSceneObject.FOnStructureChanged := StructureChanged;
     FSceneObject.FOnTransformationChanged := TransformationChanged;
     FRenderStamp := Source.FRenderStamp;
@@ -1270,10 +1286,15 @@ begin
   with FPartition do
   begin
     if FSectors = nil then Exit;
+    {$IFDEF FPC}
+    HalfWidth := FHalfWidth;
+    HalfHeight := FHalfHeight;
+    {$ELSE}
     HalfWidth := (FColumns div 2) * FCellWidth +
       (FColumns mod 2) * 0.5 * FCellWidth;
     HalfHeight := (FRows div 2) * FCellHeight +
       (FRows mod 2) * 0.5 * FCellHeight;
+    {$ENDIF}
     MinX := OSWGeometry.Trunc((Box.Min[FAxisX] + HalfWidth) / FCellWidth);
     MinY := OSWGeometry.Trunc((Box.Min[FAxisY] + HalfHeight) / FCellHeight);
     MaxX := OSWGeometry.Trunc((Box.Max[FAxisX] + HalfWidth) / FCellWidth);
@@ -1608,13 +1629,30 @@ procedure TXSpaceSector.AddSpaceChildrenToList(Objects: TPersistentObjectList;
   CollisionOnly, GameObjectsOnly: Boolean; Owner: TObject); // @identity AddFilteredSpaceChildrenToList
 var
   I: Integer;
+  {$IFDEF FPC}
+  Child: TXSpaceChild;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount <= 0 then Exit;
+  ItemsPtr := FList;
+  for I := 0 to FCount - 1 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (not CollisionOnly or Child.FCollisionEnabled) and
+       (not GameObjectsOnly or (Child.FIsGameObject and
+         ((Owner = nil) or (TXGameObject(Child.FSceneObject).FOwnerPlayer = Owner)))) then
+      Objects.Add(Child);
+  end;
+  {$ELSE}
   for I := 0 to FCount - 1 do
     if not CollisionOnly or TXSpaceChild(FList^[I]).FCollisionEnabled then
       if not GameObjectsOnly or (TXSpaceChild(FList^[I]).FSceneObject is TXGameObject) then
         if not GameObjectsOnly or (Owner = nil) or
           (TXGameObject(TXSpaceChild(FList^[I]).FSceneObject).FOwnerPlayer = Owner) then
           Objects.Add(FList^[I]);
+  {$ENDIF}
 end;
 { @end $820C18 }
 
@@ -1628,7 +1666,7 @@ begin
   for I := 0 to Count - 1 do
   begin
     Child := TXSpaceChild(List^[I]);
-    if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) then
+    if Child.FSceneObject.FVisible and {$IFDEF FPC}Child.FIsGameObject{$ELSE}(Child.FSceneObject is TXGameObject){$ENDIF} then
     begin
       Obj := TXGameObject(Child.FSceneObject);
       if (Obj.FGroup <> nil) and ((Owner = nil) or ((Owner <> nil) and (Obj.FOwnerPlayer = Owner))) then
@@ -1647,7 +1685,7 @@ begin
   for I := 0 to Count - 1 do
   begin
     Child := TXSpaceChild(List^[I]);
-    if Child.FSceneObject.Visible and (Child.FSceneObject is TXGameObject) then
+    if Child.FSceneObject.Visible and {$IFDEF FPC}Child.FIsGameObject{$ELSE}(Child.FSceneObject is TXGameObject){$ENDIF} then
     begin
       Obj := TXGameObject(Child.FSceneObject);
       if (Obj.FGroup <> nil) and (Objects.IndexOf(Obj.FGroup) = -1) then
@@ -1662,7 +1700,42 @@ var
   I: Integer;
   Child: TXSpaceChild;
   X, Z: Single;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  HalfW, HalfH: Single;
+  Pos: PVector4f;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount = 0 then Exit;
+  Stamp := FPartition.FRenderStamp;
+  HalfW := FPartition.FWidth * 0.5;
+  HalfH := FPartition.FHeight * 0.5;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Stamp > Child.FRenderStamp) and Child.FSceneObject.FVisible then
+    begin
+      Pos := Child.FSceneObject.AbsolutePositionAsAddress;
+      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Pos^);
+      X := Pos^[0];
+      Z := Pos^[2];
+      if (X < -HalfW) or (X > HalfW) or (Z < -HalfH) or (Z > HalfH) then
+        Child.FRenderStamp := Stamp + 1
+      else
+        Child.FRenderStamp := Stamp;
+      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+        Child.FFarRenderGroup.Objects.Add(Child)
+      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      begin
+        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+      end
+      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+    end;
+  end;
+  {$ELSE}
   if Count <> 0 then
     for I := Count - 1 downto 0 do
     begin
@@ -1685,6 +1758,7 @@ begin
         else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
       end;
     end;
+  {$ENDIF}
 end;
 { @end $820D38 }
 
@@ -1693,7 +1767,32 @@ procedure TXSpaceSector.HRenderChildren(var RCI: TRenderContextInfo);
 var
   I: Integer;
   Child: TXSpaceChild;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount = 0 then Exit;
+  Stamp := FPartition.FRenderStamp;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Stamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible then
+    begin
+      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+      Child.FRenderStamp := Stamp;
+      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+        Child.FFarRenderGroup.Objects.Add(Child)
+      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      begin
+        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+      end
+      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+    end;
+  end;
+  {$ELSE}
   if Count <> 0 then
     for I := Count - 1 downto 0 do
     begin
@@ -1711,6 +1810,7 @@ begin
         else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
       end;
     end;
+  {$ENDIF}
 end;
 { @end $820E9C }
 
@@ -1719,7 +1819,32 @@ procedure TXSpaceSector.HRenderWCD(var RCI: TRenderContextInfo);
 var
   I: Integer;
   Child: TXSpaceChild;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount = 0 then Exit;
+  Stamp := FPartition.FRenderStamp;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Stamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible and (not Child.FIsGameObject) then
+    begin
+      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+      Child.FRenderStamp := Stamp;
+      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+        Child.FFarRenderGroup.Objects.Add(Child)
+      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      begin
+        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+      end
+      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+    end;
+  end;
+  {$ELSE}
   if Count <> 0 then
     for I := Count - 1 downto 0 do
     begin
@@ -1737,6 +1862,7 @@ begin
         else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
       end;
     end;
+  {$ENDIF}
 end;
 { @end $820F74 }
 
@@ -1745,13 +1871,40 @@ procedure TXSpaceSector.RenderChildren(var RCI: TRenderContextInfo);
 var
   Child: TXSpaceChild;
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
   if FCount = 0 then Exit;
   case RCI.ObjectsSorting of
     osNone:
+      {$IFDEF FPC}
+      begin
+        Stamp := FPartition.FRenderStamp;
+        ItemsPtr := FList;
+        for I := FCount - 1 downto 0 do
+        begin
+          Child := TXSpaceChild(ItemsPtr^[I]);
+          if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible then
+          begin
+            Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+            Child.FRenderStamp := Stamp;
+            if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
+              Child.FFarRenderGroup.Objects.Add(Child)
+            else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+            begin
+              if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
+            end
+            else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+          end;
+        end;
+      end;
+      {$ELSE}
       for I := FCount - 1 downto 0 do
         with TXSpaceChild(FList^[I]) do
           if FSceneObject.FVisible then Render(RCI);
+      {$ENDIF}
     osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
       begin
         if FCount > FPartition.FSortDistances.FGrowthDelta then
@@ -1802,11 +1955,36 @@ end;
 procedure TXSpaceSector.RenderChildrenIM(var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  Child: TXSpaceChild;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount = 0 then Exit;
+  Stamp := FPartition.FRenderStamp;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible then
+    begin
+      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
+      Child.FRenderStamp := Stamp;
+      if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDistIM2) then
+      begin
+        if Child.FViewDistance < Child.FNearRenderGroup.MaxDistIM2 then Child.FNearRenderGroup.Objects.Add(Child);
+      end
+      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddIM(Child.FViewDistance, Child);
+    end;
+  end;
+  {$ELSE}
   if Count = 0 then Exit;
   for I := Count - 1 downto 0 do
     with TXSpaceChild(List^[I]) do
       if FSceneObject.FVisible then RenderIM(RCI);
+  {$ENDIF}
 end;
 { @end $82121C }
 
@@ -1815,15 +1993,31 @@ procedure TXSpaceSector.RenderChildrenHighLOD(var RCI: TRenderContextInfo);
 var
   Child: TXSpaceChild;
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
   if FCount = 0 then Exit;
   case RCI.ObjectsSorting of
     osNone:
+      {$IFDEF FPC}
+      begin
+        Stamp := FPartition.FRenderStamp;
+        ItemsPtr := FList;
+        for I := FCount - 1 downto 0 do
+        begin
+          Child := TXSpaceChild(ItemsPtr^[I]);
+          if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible then Child.RenderHighLOD(RCI);
+        end;
+      end;
+      {$ELSE}
       for I := FCount - 1 downto 0 do
         begin
           Child := TXSpaceChild(FList^[I]);
           if Child.FSceneObject.FVisible then Child.RenderHighLOD(RCI);
         end;
+      {$ENDIF}
     osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst:
       begin
         if FCount > FPartition.FSortDistances.FGrowthDelta then
@@ -1875,13 +2069,27 @@ procedure TXSpaceSector.RenderChildrenLowLOD(var RCI: TRenderContextInfo);
 var
   Child: TXSpaceChild;
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
   if FCount = 0 then Exit;
+  {$IFDEF FPC}
+  Stamp := FPartition.FRenderStamp;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible and Child.FIsGameObject then Child.RenderLowLOD(RCI);
+  end;
+  {$ELSE}
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(FList^[I]);
     if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) then Child.RenderLowLOD(RCI);
   end;
+  {$ENDIF}
 end;
 { @end $821410 }
 
@@ -1890,13 +2098,27 @@ procedure TXSpaceSector.RenderWCDHighLOD(var RCI: TRenderContextInfo);
 var
   Child: TXSpaceChild;
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  ItemsPtr: PPointerObjectList;
+  {$ENDIF}
 begin
   if FCount = 0 then Exit;
+  {$IFDEF FPC}
+  Stamp := FPartition.FRenderStamp;
+  ItemsPtr := FList;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ItemsPtr^[I]);
+    if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible and (not Child.FIsGameObject) then Child.RenderHighLOD(RCI);
+  end;
+  {$ELSE}
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(FList^[I]);
     if Child.FSceneObject.FVisible and not (Child.FSceneObject is TXGameObject) then Child.RenderHighLOD(RCI);
   end;
+  {$ENDIF}
 end;
 { @end $821460 }
 
@@ -1904,8 +2126,26 @@ end;
 procedure TXSpaceSector.DoProgress(const Times: TProgressTimes);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  Child: TXSpaceChild;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if FCount <= 0 then Exit;
+  Stamp := FPartition.FUpdateStamp;
+  for I := FCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(FList^[I]);
+    if Child.FUpdateStamp <> Stamp then
+    begin
+      Child.FUpdateStamp := Stamp;
+      Child.FSceneObject.DoProgress(Times);
+    end;
+  end;
+  {$ELSE}
   for I := Count - 1 downto 0 do TXSpaceChild(List^[I]).Progress(Times);
+  {$ENDIF}
 end;
 { @end $8214B0 }
 
@@ -1919,7 +2159,7 @@ var
   begin
     Result := -1;
     for Index := Last downto 0 do
-      if TXSpaceChild(List^[Index]).FSceneObject is TXGameObject then
+      if {$IFDEF FPC}TXSpaceChild(List^[Index]).FIsGameObject{$ELSE}TXSpaceChild(List^[Index]).FSceneObject is TXGameObject{$ENDIF} then
         if TXGameObject(TXSpaceChild(List^[Index]).FSceneObject).GetLibMaterial <> nil then
         begin
           Result := Index;
@@ -1933,7 +2173,7 @@ var
   begin
     Result := -1;
     for Index := Last downto 0 do
-      if TXSpaceChild(List^[Index]).FSceneObject is TXGameObject then
+      if {$IFDEF FPC}TXSpaceChild(List^[Index]).FIsGameObject{$ELSE}TXSpaceChild(List^[Index]).FSceneObject is TXGameObject{$ENDIF} then
         if TXGameObject(TXSpaceChild(List^[Index]).FSceneObject).GetLibMaterial = Mat then
         begin
           Result := Index;
@@ -1971,6 +2211,10 @@ begin
   DestroySectorArray;
   FColumns := OSWGeometry.Ceil(FWidth / FCellWidth);
   FRows := OSWGeometry.Ceil(FHeight / FCellHeight);
+  {$IFDEF FPC}
+  FHalfWidth := (FColumns div 2) * FCellWidth + (FColumns mod 2) * 0.5 * FCellWidth;
+  FHalfHeight := (FRows div 2) * FCellHeight + (FRows mod 2) * 0.5 * FCellHeight;
+  {$ENDIF}
   SetLength(FSectors, FColumns, FRows);
   for Y := 0 to FRows - 1 do
     for X := 0 to FColumns - 1 do
@@ -2064,26 +2308,26 @@ begin
     if Cell <> nil then
     begin
       for I := Cell.Count - 1 downto 0 do
-        if TXSpaceChild(Cell.Get(I)).FSceneObject is TXGameObject then
+        if {$IFDEF FPC}TXSpaceChild(Cell.List^[I]).FIsGameObject{$ELSE}TXSpaceChild(Cell.Get(I)).FSceneObject is TXGameObject{$ENDIF} then
         begin
-          Obj := TXGameObject(TXSpaceChild(Cell.Get(I)).FSceneObject);
+          Obj := TXGameObject(TXSpaceChild(Cell.List^[I]).FSceneObject);
           if Obj.FVisible and Obj.GetPlayableObject then
           begin
             if Obj.FObjectData.FCollisionMesh.FBoundingMode = cbmSphere then
             begin
               Radius := Obj.BoundingSphereRadius;
-              Nearest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Cell.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
-              Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Cell.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Nearest);
+              Nearest := PointSegmentClosestPoint(AffineVectorMake(Obj.AbsolutePositionAsAddress^), Start, Finish);
+              Distance := VectorDistance(AffineVectorMake(Obj.AbsolutePositionAsAddress^), Nearest);
               Intersects := Radius * 1 > Distance;
             end
             else
             begin
-              Bounds := TXSpaceChild(Cell.Get(I)).BoundingBoxTransformed;
+              Bounds := TXSpaceChild(Cell.List^[I]).BoundingBoxTransformed;
               Intersects := SegmentAABBIntersect(Bounds, Start, Finish);
             end;
             if Intersects then
-              if Objects.IndexOf(TXSpaceChild(Cell.Get(I)).FSceneObject) = -1 then
-                Objects.Add(TXSpaceChild(Cell.Get(I)).FSceneObject);
+              if Objects.IndexOf(Obj) = -1 then
+                Objects.Add(Obj);
           end;
         end;
       NextPosition := Position;
@@ -2143,14 +2387,14 @@ begin
     Sector := GetSpaceSectorByPosition(Sample[0], Sample[2]);
     if Sector <> nil then
       for I := Sector.Count - 1 downto 0 do
-        if TXSpaceChild(Sector.Get(I)).FSceneObject.FVisible and
-          (TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject) then
+        if TXSpaceChild(Sector.List^[I]).FSceneObject.FVisible and
+          {$IFDEF FPC}TXSpaceChild(Sector.List^[I]).FIsGameObject{$ELSE}(TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject){$ENDIF} then
         begin
-          Radius := TXSpaceChild(Sector.Get(I)).FSceneObject.BoundingSphereRadiusChilds;
-          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
-          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Closest);
+          Radius := TXSpaceChild(Sector.List^[I]).FSceneObject.BoundingSphereRadiusChilds;
+          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.List^[I]).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
+          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.List^[I]).FSceneObject.AbsolutePositionAsAddress^), Closest);
           if Radius * 1 > Distance then
-            if List.IndexOf(TXSpaceChild(Sector.Get(I)).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.Get(I)).FSceneObject);
+            if List.IndexOf(TXSpaceChild(Sector.List^[I]).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.List^[I]).FSceneObject);
         end;
   end
   else
@@ -2159,14 +2403,14 @@ begin
       Sector := GetSpaceSectorByPosition(Sample[0], Sample[2]);
       if Sector = nil then Break;
       for I := Sector.Count - 1 downto 0 do
-        if TXSpaceChild(Sector.Get(I)).FSceneObject.FVisible and
-          (TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject) then
+        if TXSpaceChild(Sector.List^[I]).FSceneObject.FVisible and
+          {$IFDEF FPC}TXSpaceChild(Sector.List^[I]).FIsGameObject{$ELSE}(TXSpaceChild(Sector.Get(I)).FSceneObject is TXGameObject){$ENDIF} then
         begin
-          Radius := TXSpaceChild(Sector.Get(I)).FSceneObject.BoundingSphereRadiusChilds;
-          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
-          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.Get(I)).FSceneObject.AbsolutePositionAsAddress^), Closest);
+          Radius := TXSpaceChild(Sector.List^[I]).FSceneObject.BoundingSphereRadiusChilds;
+          Closest := PointSegmentClosestPoint(AffineVectorMake(TXSpaceChild(Sector.List^[I]).FSceneObject.AbsolutePositionAsAddress^), Start, Finish);
+          Distance := VectorDistance(AffineVectorMake(TXSpaceChild(Sector.List^[I]).FSceneObject.AbsolutePositionAsAddress^), Closest);
           if Radius * 1 > Distance then
-            if List.IndexOf(TXSpaceChild(Sector.Get(I)).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.Get(I)).FSceneObject);
+            if List.IndexOf(TXSpaceChild(Sector.List^[I]).FSceneObject) = -1 then List.Add(TXSpaceChild(Sector.List^[I]).FSceneObject);
         end;
       Next := Sample;
       while (PositionXToIndexSectorArray(Sample[0]) = PositionXToIndexSectorArray(Next[0])) and (PositionYToIndexSectorArray(Sample[2]) = PositionYToIndexSectorArray(Next[2])) do
@@ -2292,8 +2536,12 @@ end;
 { @routine $822048 TXSpacePartition_PositionXToIndexSectorArray }
 function TXSpacePartition.PositionXToIndexSectorArray(X: Single): Integer;
 begin
+  {$IFDEF FPC}
+  Result := OSWGeometry.Trunc((X + FHalfWidth) / FCellWidth);
+  {$ELSE}
   Result := OSWGeometry.Trunc((X + (FColumns div 2) * FCellWidth +
     (FColumns mod 2) * 0.5 * FCellWidth) / FCellWidth);
+  {$ENDIF}
   if Result >= FColumns then Result := FColumns - 1
   else if Result < 0 then Result := 0;
 end;
@@ -2302,8 +2550,12 @@ end;
 { @routine $8220C4 TXSpacePartition_PositionYToIndexSectorArray }
 function TXSpacePartition.PositionYToIndexSectorArray(Y: Single): Integer;
 begin
+  {$IFDEF FPC}
+  Result := OSWGeometry.Trunc((Y + FHalfHeight) / FCellHeight);
+  {$ELSE}
   Result := OSWGeometry.Trunc((Y + (FRows div 2) * FCellHeight +
     (FRows mod 2) * 0.5 * FCellHeight) / FCellHeight);
+  {$ENDIF}
   if Result >= FRows then Result := FRows - 1
   else if Result < 0 then Result := 0;
 end;
@@ -2312,16 +2564,24 @@ end;
 { @routine $822140 TXSpacePartition_IndexToPositionX }
 function TXSpacePartition.IndexToPositionX(Column: Integer): Single;
 begin
+  {$IFDEF FPC}
+  Result := Column * FCellWidth + FCellWidth * 0.5 - FHalfWidth;
+  {$ELSE}
   Result := Column * FCellWidth + FCellWidth * 0.5 -
     ((FColumns div 2) * FCellWidth + (FColumns mod 2) * 0.5 * FCellWidth);
+  {$ENDIF}
 end;
 { @end $822140 }
 
 { @routine $8221B0 TXSpacePartition_IndexToPositionY }
 function TXSpacePartition.IndexToPositionY(Row: Integer): Single;
 begin
+  {$IFDEF FPC}
+  Result := Row * FCellHeight + FCellHeight * 0.5 - FHalfHeight;
+  {$ELSE}
   Result := Row * FCellHeight + FCellHeight * 0.5 -
     ((FRows div 2) * FCellHeight + (FRows mod 2) * 0.5 * FCellHeight);
+  {$ENDIF}
 end;
 { @end $8221B0 }
 
@@ -2752,10 +3012,11 @@ begin
           FSectors[X][Y].AddSpaceChildrenToList(FQueryChildren);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      with TXSpaceChild(FQueryChildren.List^[I]) do
+      if FSceneObject.FVisible then
       begin
-        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+        Box := AxisAlignedBoundingBox;
         Swap := Box.Min[1];
         Box.Min[1] := Box.Min[2];
         Box.Min[2] := Swap;
@@ -2768,8 +3029,8 @@ begin
         ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
         ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
         if IntersectRects(Rect, ObjectRect) then
-          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          if List.IndexOf(FSceneObject) = -1 then
+            List.Add(FSceneObject);
       end;
   end;
 end;
@@ -2810,10 +3071,11 @@ begin
         FSectors[Column][Row].AddSpaceChildrenToList(FQueryChildren);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      with TXSpaceChild(FQueryChildren.List^[I]) do
+      if FSceneObject.FVisible then
       begin
-        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+        Box := AxisAlignedBoundingBox;
         Swap := Box.Min[1];
         Box.Min[1] := Box.Min[2];
         Box.Min[2] := Swap;
@@ -2826,8 +3088,8 @@ begin
         ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
         ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
         if CircleIntersectRect(X, Y, Radius, ObjectRect) then
-          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          if List.IndexOf(FSceneObject) = -1 then
+            List.Add(FSceneObject);
       end;
   end;
 end;
@@ -2851,10 +3113,11 @@ begin
     begin
       Cell.AddSpaceChildrenToList(FQueryChildren);
       for I := FQueryChildren.Count - 1 downto 0 do
-        if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+        with TXSpaceChild(FQueryChildren.List^[I]) do
+        if FSceneObject.FVisible then
         begin
-          SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-          Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+          SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+          Box := AxisAlignedBoundingBox;
           Swap := Box.Min[1];
           Box.Min[1] := Box.Min[2];
           Box.Min[2] := Swap;
@@ -2871,8 +3134,8 @@ begin
           YAxis := FAxisY;
           ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[YAxis], Box.Min[YAxis]);
           if PointInRect(X, Y, ObjectRect) then
-            if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+            if List.IndexOf(FSceneObject) = -1 then
+              List.Add(FSceneObject);
         end;
     end;
   end;
@@ -2917,7 +3180,7 @@ begin
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
     begin
-      Obj := TXGameObject(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+      Obj := TXGameObject(TXSpaceChild(FQueryChildren.List^[I]).FSceneObject);
       if (not VisibleOnly or Obj.FVisible) and
          ((RaceTag = -1) or (TXRace(Obj.GetRace).FTag = RaceTag)) and
         (not ((SourcePlayer <> nil) and Enemy) or TXPlayer(SourcePlayer).IsEnemyPlayer(TXPlayer(Obj.FOwnerPlayer))) and
@@ -2927,8 +3190,8 @@ begin
         (not ((SourcePlayer <> nil) and NotAlly) or not TXPlayer(SourcePlayer).IsFriendPlayer(TXPlayer(Obj.FOwnerPlayer))) and
         (not ((SourcePlayer <> nil) and NotNeutral) or not TXPlayer(SourcePlayer).IsNeutralPlayer(TXPlayer(Obj.FOwnerPlayer))) then
       begin
-        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        SetVector(Position, Obj.AbsolutePositionAsAddress^);
+        Box := TXSpaceChild(FQueryChildren.List^[I]).AxisAlignedBoundingBox;
         Swap := Box.Min[1];
         Box.Min[1] := Box.Min[2];
         Box.Min[2] := Swap;
@@ -2941,8 +3204,8 @@ begin
         ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
         ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
         if CircleIntersectRect(X, Y, Radius, ObjectRect) then
-          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          if List.IndexOf(Obj) = -1 then
+            List.Add(Obj);
       end;
     end;
   end;
@@ -2966,10 +3229,11 @@ begin
     begin
       Cell.AddSpaceChildrenToList(List);
       for I := List.Count - 1 downto 0 do
-        if TXSpaceChild(List[I]).FSceneObject.FVisible then
+        with TXSpaceChild(List.List^[I]) do
+        if FSceneObject.FVisible then
         begin
-          SetVector(Position, TXSpaceChild(List[I]).FSceneObject.AbsolutePositionAsAddress^);
-          Box := TXSpaceChild(List[I]).AxisAlignedBoundingBox;
+          SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+          Box := AxisAlignedBoundingBox;
           Swap := Box.Min[1];
           Box.Min[1] := Box.Min[2];
           Box.Min[2] := Swap;
@@ -2982,10 +3246,10 @@ begin
             AddVector(Box.Min, -Margin);
             AddVector(Box.Max, Margin);
           end;
-        ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
-        ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
-        ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
-        ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
+          ObjectRect.Left := OSWGeometry.MinFloat(Box.Min[FAxisX], Box.Max[FAxisX]);
+          ObjectRect.Top := OSWGeometry.MinFloat(Box.Min[FAxisY], Box.Max[FAxisY]);
+          ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
+          ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
           if not PointInRect(X, Y, ObjectRect) then List.Delete(I);
         end;
     end;
@@ -3021,10 +3285,11 @@ begin
           FSectors[X][Y].AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      with TXSpaceChild(FQueryChildren.List^[I]) do
+      if FSceneObject.FVisible then
       begin
-        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+        Box := AxisAlignedBoundingBox;
         Swap := Box.Min[1];
         Box.Min[1] := Box.Min[2];
         Box.Min[2] := Swap;
@@ -3037,8 +3302,8 @@ begin
         ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
         ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
         if IntersectRects(Rect, ObjectRect) then
-          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          if List.IndexOf(FSceneObject) = -1 then
+            List.Add(FSceneObject);
       end;
   end;
 end;
@@ -3078,10 +3343,11 @@ begin
         FSectors[Column][Row].AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+      with TXSpaceChild(FQueryChildren.List^[I]) do
+      if FSceneObject.FVisible then
       begin
-        SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-        Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+        SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+        Box := AxisAlignedBoundingBox;
         Swap := Box.Min[1];
         Box.Min[1] := Box.Min[2];
         Box.Min[2] := Swap;
@@ -3094,8 +3360,8 @@ begin
         ObjectRect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
         ObjectRect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
         if CircleIntersectRect(X, Y, Radius, ObjectRect) then
-          if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-            List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+          if List.IndexOf(FSceneObject) = -1 then
+            List.Add(FSceneObject);
       end;
   end;
 end;
@@ -3117,18 +3383,19 @@ begin
     begin
       Cell.AddSpaceChildrenToList(FQueryChildren, CollisionOnly, GameObjectsOnly, Owner);
       for I := FQueryChildren.Count - 1 downto 0 do
-        if TXSpaceChild(FQueryChildren[I]).FSceneObject.FVisible then
+        with TXSpaceChild(FQueryChildren.List^[I]) do
+        if FSceneObject.FVisible then
         begin
-          SetVector(Position, TXSpaceChild(FQueryChildren[I]).FSceneObject.AbsolutePositionAsAddress^);
-          Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+          SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+          Box := AxisAlignedBoundingBox;
           OffsetAABB(Box, Position);
           ObjectRect.Left := Box.Min[FAxisX];
           ObjectRect.Top := Box.Min[FAxisY];
           ObjectRect.Right := Box.Max[FAxisX];
           ObjectRect.Bottom := Box.Max[FAxisY];
           if PointInRect(X, Y, ObjectRect) then
-            if List.IndexOf(TXSpaceChild(FQueryChildren[I]).FSceneObject) = -1 then
-              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+            if List.IndexOf(FSceneObject) = -1 then
+              List.Add(FSceneObject);
         end;
     end;
   end;
@@ -3388,9 +3655,9 @@ begin
           FSectors[Col][Row].AddSpaceChildrenToList(FQueryChildren, False, True, Owner);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      TXSpaceChild(FQueryChildren[I]).FSceneObject.FTagFloat := 0;
+      TXSpaceChild(FQueryChildren.List^[I]).FSceneObject.FTagFloat := 0;
     for I := FQueryChildren.Count - 1 downto 0 do
-      with TXSpaceChild(FQueryChildren[I]) do
+      with TXSpaceChild(FQueryChildren.List^[I]) do
       if FSceneObject.FTagFloat = 0 then
       begin
         FSceneObject.FTagFloat := 1;
@@ -3435,9 +3702,9 @@ begin
           FSectors[Col][Row].AddSpaceChildrenToList(FQueryChildren, False, True, Owner);
       end;
     for I := FQueryChildren.Count - 1 downto 0 do
-      TXSpaceChild(FQueryChildren[I]).FSceneObject.FTagFloat := 0;
+      TXSpaceChild(FQueryChildren.List^[I]).FSceneObject.FTagFloat := 0;
     for I := FQueryChildren.Count - 1 downto 0 do
-      with TXSpaceChild(FQueryChildren[I]) do
+      with TXSpaceChild(FQueryChildren.List^[I]) do
       begin
         if FSceneObject.FTagFloat = 0 then
         begin
@@ -3445,7 +3712,7 @@ begin
           if FSceneObject.FVisible then
           begin
             SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
-            Box := TXSpaceChild(FQueryChildren[I]).AxisAlignedBoundingBox;
+            Box := AxisAlignedBoundingBox;
             Swap := Box.Min[1];
             Box.Min[1] := Box.Min[2];
             Box.Min[2] := Swap;
@@ -3458,7 +3725,7 @@ begin
             Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
             Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
             if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
-              List.Add(TXSpaceChild(FQueryChildren[I]).FSceneObject);
+              List.Add(FSceneObject);
           end;
         end;
       end;
@@ -3492,13 +3759,14 @@ begin
           if Inside then FSectors[Col][Row].AddSpaceGroupToList(List, Owner)
           else
             for I := FSectors[Col][Row].Count - 1 downto 0 do
-              if FSectors[Col][Row].GetSpaceChild(I).FSceneObject.FVisible and (FSectors[Col][Row].GetSpaceChild(I).FSceneObject is TXGameObject) and
-                (TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup <> nil) and
-                ((Owner = nil) or ((Owner <> nil) and (TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FOwnerPlayer = Owner))) and
-                (List.IndexOf(TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup) = -1) then
+              with TXSpaceChild(FSectors[Col][Row].List^[I]) do
+              if FSceneObject.FVisible and {$IFDEF FPC}FIsGameObject{$ELSE}(FSceneObject is TXGameObject){$ENDIF} and
+                (TXGameObject(FSceneObject).FGroup <> nil) and
+                ((Owner = nil) or ((Owner <> nil) and (TXGameObject(FSceneObject).FOwnerPlayer = Owner))) and
+                (List.IndexOf(TXGameObject(FSceneObject).FGroup) = -1) then
               begin
-                SetVector(Position, FSectors[Col][Row].GetSpaceChild(I).FSceneObject.AbsolutePositionAsAddress^);
-                Box := FSectors[Col][Row].GetSpaceChild(I).AxisAlignedBoundingBox;
+                SetVector(Position, FSceneObject.AbsolutePositionAsAddress^);
+                Box := AxisAlignedBoundingBox;
                 Swap := Box.Min[1];
                 Box.Min[1] := Box.Min[2];
                 Box.Min[2] := Swap;
@@ -3511,7 +3779,7 @@ begin
                 Rect.Right := OSWGeometry.MaxFloat(Box.Max[FAxisX], Box.Min[FAxisX]);
                 Rect.Bottom := OSWGeometry.MaxFloat(Box.Max[FAxisY], Box.Min[FAxisY]);
                 if QuadrangleRectIntersect(Quad, Rect.Left, Rect.Right, Rect.Top, Rect.Bottom, Inside) then
-                  List.Add(TXGameObject(FSectors[Col][Row].GetSpaceChild(I).FSceneObject).FGroup);
+                  List.Add(TXGameObject(FSceneObject).FGroup);
               end;
       end;
   end;
@@ -3547,7 +3815,7 @@ begin
       for I := 0 to Sector.Count - 1 do
       begin
         Child := TXSpaceChild(Sector.List^[I]);
-        if Child.FSceneObject.FVisible and (Child.FSceneObject is TXGameObject) and
+        if Child.FSceneObject.FVisible and {$IFDEF FPC}Child.FIsGameObject{$ELSE}(Child.FSceneObject is TXGameObject){$ENDIF} and
           ((Owner = nil) or (TXGameObject(Child.FSceneObject).FOwnerPlayer = Owner)) and
           ((Name = '') or SameText(TXGameObject(Child.FSceneObject).GetBaseName, Name)) then
         begin
@@ -3604,7 +3872,7 @@ begin
       for I := 0 to Sector.Count - 1 do
       begin
         Child := TXSpaceChild(Sector.List^[I]);
-        if Child.FSceneObject.FVisible and (Child.FSceneObject is TXDecal) and
+        if Child.FSceneObject.FVisible and {$IFDEF FPC}Child.FIsDecal{$ELSE}(Child.FSceneObject is TXDecal){$ENDIF} and
           ((Name = '') or SameText(TXDecal(Child.FSceneObject).GetSeasonLibMaterialName, Name)) then
         begin
           SetVector(Position, Child.FSceneObject.AbsolutePositionAsAddress^);
@@ -3957,9 +4225,20 @@ var
   SavedTarget: TXShaderTarget;
   SavedID: Integer;
   LocalCamera, Position: TVector;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  ObjList: PPointerObjectList;
+  ObjCount: Integer;
+  IsRotated: Boolean;
+  {$ENDIF}
 begin
   Inc(vImposterUniqCount);
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  Imposter := TImposter(PoolItem.Mesh);
+  {$ELSE}
   Imposter := TImposter(TXRenderPoolItem(Pool).Mesh);
+  {$ENDIF}
   if not Imposter.EqualRenderedLight(RCI, 0.2, 4000) or not Imposter.IsTextureAllocated then
   begin
     SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
@@ -3974,6 +4253,33 @@ begin
       RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
     end;
   end;
+  {$IFDEF FPC}
+  ObjCount := PoolItem.Objects.Count;
+  ObjList := PoolItem.Objects.List;
+  IsRotated := impoRotated in Imposter.Builder.ImposterOptions;
+  Imposter.BeginRenderDrawArrays(RCI, ObjCount);
+  if IsRotated then
+  begin
+    for I := ObjCount - 1 downto 0 do
+    begin
+      Obj := TXSpaceChild(ObjList^[I]).FSceneObject;
+      Imposter.RenderDrawArraysExt(RCI, Obj.AbsoluteMatrixAsAddress, I);
+    end;
+  end
+  else
+  begin
+    for I := ObjCount - 1 downto 0 do
+    begin
+      Obj := TXSpaceChild(ObjList^[I]).FSceneObject;
+      Position := Obj.AbsolutePositionAsAddress^;
+      LocalCamera := VectorSubtract(RCI.CameraPosition, Position);
+      Imposter.RenderDrawArrays(Position, LocalCamera, Obj.FScale.MaxXYZ, I);
+    end;
+  end;
+  vImposterRenderCount := vImposterRenderCount + ObjCount;
+  vMeshesTriangleCount := vMeshesTriangleCount + 2 * ObjCount;
+  Imposter.EndRenderDrawArrays(RCI, ObjCount);
+  {$ELSE}
   Imposter.BeginRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
   for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
   begin
@@ -3988,6 +4294,7 @@ begin
   vImposterRenderCount := vImposterRenderCount + TXRenderPoolItem(Pool).Objects.Count;
   vMeshesTriangleCount := vMeshesTriangleCount + 2 * TXRenderPoolItem(Pool).Objects.Count;
   Imposter.EndRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
+  {$ENDIF}
 end;
 { @end $825E34 }
 
@@ -4045,7 +4352,60 @@ var
   Child: TXSpaceChild;
   SavedCulling: TOSWVisibilityCulling;
   MaterialApplied: Boolean;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  Mat: TOSWLibMaterial;
+  ObjList: PPointerObjectList;
+  ObjCount: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  Mat := PoolItem.Material;
+  RCI.CurrentLibMaterial := Mat;
+  if not RCI.IgnoreMaterials then
+  begin
+    MaterialApplied := True;
+    Mat.Apply(RCI);
+    if stagMultiTextured in RCI.States.ShaderOptions then Mat.FShaderTextures.Apply(RCI);
+  end
+  else if (Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100) then
+  begin
+    MaterialApplied := True;
+    Mat.Apply(RCI);
+  end
+  else
+  begin
+    MaterialApplied := False;
+    RCI.States.UnSetGLState(stAlphaTest);
+  end;
+  SavedCulling := RCI.VisibilityCulling;
+  ObjCount := PoolItem.Objects.Count;
+  ObjList := PoolItem.Objects.List;
+  if SavedCulling = vcNone then
+  begin
+    for I := ObjCount - 1 downto 0 do
+      TXSpaceChild(ObjList^[I]).FSceneObject.Render(RCI);
+  end
+  else
+  begin
+    for I := ObjCount - 1 downto 0 do
+    begin
+      Child := TXSpaceChild(ObjList^[I]);
+      if TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum then RCI.VisibilityCulling := vcNone
+      else RCI.VisibilityCulling := SavedCulling;
+      Child.FSceneObject.Render(RCI);
+    end;
+  end;
+  vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
+  RCI.VisibilityCulling := SavedCulling;
+  if MaterialApplied then
+  begin
+    if stagMultiTextured in RCI.States.ShaderOptions then Mat.FShaderTextures.UnApply(RCI);
+    Mat.UnApply(RCI);
+  end;
+  RCI.CurrentLibMaterial := nil;
+  {$ELSE}
   RCI.CurrentLibMaterial := TXRenderPoolItem(Pool).Material;
   if not RCI.IgnoreMaterials then
   begin
@@ -4079,6 +4439,7 @@ begin
     TXRenderPoolItem(Pool).Material.UnApply(RCI);
   end;
   RCI.CurrentLibMaterial := nil;
+  {$ENDIF}
 end;
 { @end $82618C }
 
@@ -4238,9 +4599,18 @@ end;
 procedure TXSpacePartition.DoRenderCliffPool(var RCI: TRenderContextInfo; const Pool: TObject);
 var
   I: Integer;
+  {$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  ObjList := TXRenderPoolItem(Pool).Objects.List;
+  for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
+    TXSpaceChild(ObjList^[I]).FSceneObject.Render(RCI);
+  {$ELSE}
   for I := TXRenderPoolItem(Pool).Objects.Count - 1 downto 0 do
     TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject.Render(RCI);
+  {$ENDIF}
 end;
 { @end $826740 }
 
@@ -4409,9 +4779,25 @@ procedure TXSpacePartition.DoRenderDecalPool(var RCI: TRenderContextInfo; const 
 var
   I: Integer;
   SavedDepthWrite: Boolean;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  ObjList: PPointerObjectList;
+  {$ENDIF}
 begin
   SavedDepthWrite := RCI.States.DepthWriteMask;
   RCI.States.SetDepthWriteMask(False);
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  PoolItem.Material.Apply(RCI);
+  if stagMultiTextured in RCI.States.ShaderOptions then PoolItem.Material.FShaderTextures.Apply(RCI);
+  glTexParameterf($0DE1, $2802, $2900);
+  glTexParameterf($0DE1, $2803, $2900);
+  ObjList := PoolItem.Objects.List;
+  for I := PoolItem.Objects.Count - 1 downto 0 do
+    TXSpaceChild(ObjList^[I]).FSceneObject.Render(RCI);
+  if stagMultiTextured in RCI.States.ShaderOptions then PoolItem.Material.FShaderTextures.UnApply(RCI);
+  PoolItem.Material.UnApply(RCI);
+  {$ELSE}
   with TXRenderPoolItem(Pool) do
   begin
     TOSWLibMaterial(Material).Apply(RCI);
@@ -4423,6 +4809,7 @@ begin
     TXSpaceChild(TXRenderPoolItem(Pool).Objects.List^[I]).FSceneObject.Render(RCI);
   if stagMultiTextured in RCI.States.ShaderOptions then TXRenderPoolItem(Pool).Material.FShaderTextures.UnApply(RCI);
   TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  {$ENDIF}
   RCI.States.SetDepthWriteMask(SavedDepthWrite);
 end;
 { @end $826DF0 }
@@ -4432,7 +4819,33 @@ procedure TXSpacePartition.DoRenderMeshPool(var RCI: TRenderContextInfo; const P
 var
   I: Integer;
   Planes: TFrustum;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  Actor: TXLODActor;
+  ObjList: PPointerObjectList;
+  Child: TXSpaceChild;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  Actor := TXLODActor(PoolItem.Mesh);
+  PoolItem.Material.Apply(RCI);
+  Actor.MeshObjectsLibrary.ClearEffects;
+  Actor.BeginPoolRenderDrawArrays(RCI, PoolItem.Objects.Count);
+  Planes := RCI.Frustum.Planes;
+  ObjList := PoolItem.Objects.List;
+  for I := PoolItem.Objects.Count - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ObjList^[I]);
+    if TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum or
+       IsPointClipped(Child.FSceneObject.AbsolutePositionAsAddress^, Planes) then
+      TXGameObject(Child.FSceneObject).DoRenderMeshPool(RCI, Child.FViewDistance);
+  end;
+  Actor.MeshObjectsLibrary.DoApplyEffects(RCI);
+  Actor.EndPoolRenderDrawArrays(RCI);
+  Actor.MeshObjectsLibrary.DoUnApplyEffects(RCI);
+  PoolItem.Material.UnApply(RCI);
+  {$ELSE}
   TXRenderPoolItem(Pool).Material.Apply(RCI);
   TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.ClearEffects;
   TXLODActor(TXRenderPoolItem(Pool).Mesh).BeginPoolRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
@@ -4446,6 +4859,7 @@ begin
   TXLODActor(TXRenderPoolItem(Pool).Mesh).EndPoolRenderDrawArrays(RCI);
   TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoUnApplyEffects(RCI);
   TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  {$ENDIF}
 end;
 { @end $826EB8 }
 
@@ -4533,7 +4947,45 @@ procedure TXSpacePartition.DoRenderMatPoolChild(var RCI: TRenderContextInfo; con
 var
   I: Integer;
   MaterialApplied: Boolean;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  Mat: TOSWLibMaterial;
+  ObjList: PPointerObjectList;
+  ObjCount: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  Mat := PoolItem.Material;
+  RCI.CurrentLibMaterial := Mat;
+  if not RCI.IgnoreMaterials then
+  begin
+    MaterialApplied := True;
+    Mat.Apply(RCI);
+    if stagMultiTextured in RCI.States.ShaderOptions then Mat.FShaderTextures.Apply(RCI);
+  end
+  else if (Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100) then
+  begin
+    MaterialApplied := True;
+    Mat.Apply(RCI);
+  end
+  else
+  begin
+    MaterialApplied := False;
+    RCI.States.UnSetGLState(stAlphaTest);
+  end;
+  ObjCount := PoolItem.Objects.Count;
+  ObjList := PoolItem.Objects.List;
+  vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
+  for I := ObjCount - 1 downto 0 do
+    TXGameObject(ObjList^[I]).DoRenderMatPool(RCI);
+  if MaterialApplied then
+  begin
+    if stagMultiTextured in RCI.States.ShaderOptions then Mat.FShaderTextures.UnApply(RCI);
+    Mat.UnApply(RCI);
+  end;
+  RCI.CurrentLibMaterial := nil;
+  {$ELSE}
   RCI.CurrentLibMaterial := TXRenderPoolItem(Pool).Material;
   if not RCI.IgnoreMaterials then
   begin
@@ -4560,6 +5012,7 @@ begin
     TXRenderPoolItem(Pool).Material.UnApply(RCI);
   end;
   RCI.CurrentLibMaterial := nil;
+  {$ENDIF}
 end;
 { @end $82720C }
 
@@ -4652,7 +5105,29 @@ procedure TXSpacePartition.DoRenderMeshPoolChild(var RCI: TRenderContextInfo; co
 var
   I: Integer;
   Obj: TXGameObject;
+  {$IFDEF FPC}
+  PoolItem: TXRenderPoolItem;
+  Actor: TXLODActor;
+  ObjList: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  PoolItem := TXRenderPoolItem(Pool);
+  Actor := TXLODActor(PoolItem.Mesh);
+  PoolItem.Material.Apply(RCI);
+  Actor.MeshObjectsLibrary.ClearEffects;
+  Actor.BeginPoolRenderDrawArrays(RCI, PoolItem.Objects.Count);
+  ObjList := PoolItem.Objects.List;
+  for I := PoolItem.Objects.Count - 1 downto 0 do
+  begin
+    Obj := TXGameObject(ObjList^[I]);
+    Obj.DoRenderMeshPool(RCI, VectorDistance2(RCI.CameraPosition, Obj.AbsolutePositionAsAddress^));
+  end;
+  Actor.MeshObjectsLibrary.DoApplyEffects(RCI);
+  Actor.EndPoolRenderDrawArrays(RCI);
+  Actor.MeshObjectsLibrary.DoUnApplyEffects(RCI);
+  PoolItem.Material.UnApply(RCI);
+  {$ELSE}
   TXRenderPoolItem(Pool).Material.Apply(RCI);
   TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.ClearEffects;
   TXLODActor(TXRenderPoolItem(Pool).Mesh).BeginPoolRenderDrawArrays(RCI, TXRenderPoolItem(Pool).Objects.Count);
@@ -4665,6 +5140,7 @@ begin
   TXLODActor(TXRenderPoolItem(Pool).Mesh).EndPoolRenderDrawArrays(RCI);
   TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.DoUnApplyEffects(RCI);
   TXRenderPoolItem(Pool).Material.UnApply(RCI);
+  {$ENDIF}
 end;
 { @end $8275DC }
 
@@ -5051,7 +5527,7 @@ begin
           if Sector.FProgressEnabled and (Sector.Count > 0) then Sector.DoProgress(Times);
         end;
       for X := FPending.Count - 1 downto 0 do TXSpaceChild(FPending.List^[X]).Progress(Times);
-      if Behaviours <> nil then Behaviours.DoProgress(Times);
+      if {$IFDEF FPC}Assigned(FBehaviours) and (FBehaviours.FCount > 0){$ELSE}Behaviours <> nil{$ENDIF} then FBehaviours.DoProgress(Times);
       if Assigned(FOnProgress) then FOnProgress(Self, Times.DeltaTime, Times.NewTime);
     end;
     FDestructionQueue.Clean;
@@ -5151,7 +5627,7 @@ end;
 { @routine $828488 TXSpacePartition_Remove }
 procedure TXSpacePartition.Remove(Child: TOSWBaseSceneObject; KeepChildren: Boolean);
 begin
-  if (Child is TXGameObject) and (TXGameObject(Child).FUniqueID > 0) then
+  if {$IFDEF FPC}(Child <> nil) and (Child.ClassType = TXGameObject){$ELSE}(Child is TXGameObject){$ENDIF} and (TXGameObject(Child).FUniqueID > 0) then
   begin
     FUniqueObjects.Put(TXGameObject(Child).FUniqueID, nil);
     TXGameObject(Child).FUniqueID := 0;
@@ -5194,7 +5670,7 @@ end;
 function TXSpacePartition.GetGameObjectByUniqueID(ID: Integer): TOSWBaseSceneObject;
 begin
   if (ID > 0) and (ID < FUniqueObjects.Count) then
-    Result := TOSWBaseSceneObject(FUniqueObjects.Get(ID))
+    Result := TOSWBaseSceneObject({$IFDEF FPC}FUniqueObjects.List^[ID]{$ELSE}FUniqueObjects.Get(ID){$ENDIF})
   else
     Result := nil;
 end;
@@ -5203,15 +5679,15 @@ end;
 { @routine $828554 TXSpacePartition_AddGameObjectToUniqList }
 function TXSpacePartition.AddGameObjectToUniqList(Obj: TOSWBaseSceneObject): Integer;
 begin
-  if (Obj is TXGameObject) and TXGameObject(Obj).FActive then
+  if {$IFDEF FPC}(Obj <> nil) and (Obj.ClassType = TXGameObject){$ELSE}(Obj is TXGameObject){$ENDIF} and TXGameObject(Obj).FActive then
   begin
     if (TXGameObject(Obj).FUniqueID > 0) and
        ((TXGameObject(Obj).FUniqueID >= FUniqueObjects.Count) or
-        (Obj <> FUniqueObjects.Get(TXGameObject(Obj).FUniqueID))) then TXGameObject(Obj).FUniqueID := 0;
+        (Obj <> {$IFDEF FPC}FUniqueObjects.List^[TXGameObject(Obj).FUniqueID]{$ELSE}FUniqueObjects.Get(TXGameObject(Obj).FUniqueID){$ENDIF})) then TXGameObject(Obj).FUniqueID := 0;
     if TXGameObject(Obj).FUniqueID <= 0 then
     begin
       if (FUniqNullIndex > 0) and (FUniqNullIndex < FUniqueObjects.Count) and
-         (FUniqueObjects.Get(FUniqNullIndex) = nil) then
+         ({$IFDEF FPC}FUniqueObjects.List^[FUniqNullIndex]{$ELSE}FUniqueObjects.Get(FUniqNullIndex){$ENDIF} = nil) then
       begin
         TXGameObject(Obj).FUniqueID := FUniqNullIndex;
         FUniqueObjects.Put(FUniqNullIndex, Obj);
@@ -5235,7 +5711,7 @@ var
   I: Integer;
 begin
   for I := GetCount - 1 downto 0 do
-    if Get(I) is TXGameObject then TXGameObject(Get(I)).FUniqueID := 0;
+    if {$IFDEF FPC}(Get(I) <> nil) and (Get(I).ClassType = TXGameObject){$ELSE}Get(I) is TXGameObject{$ENDIF} then TXGameObject(Get(I)).FUniqueID := 0;
   if FUniqueObjects <> nil then
   begin
     FUniqueObjects.Clear;

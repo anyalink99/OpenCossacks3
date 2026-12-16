@@ -58,6 +58,13 @@ var
   KeyNames: array[0..255] of AnsiString; // @addr $9039CC
   PressedModifiers: TShiftState; // @addr $903DCC
   I: Integer;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  CachedKeyState: TKeyboardState;
+  CachedKeyStateTick: DWORD;
+  CachedKeyStateValid: Boolean = False;
+  {$ENDIF}
+  {$ENDIF}
 
 { @routine $5A21E4 TOSWKeyboard_Create }
 constructor TOSWKeyboard.Create;
@@ -180,6 +187,11 @@ end;
 { @routine $5A23B4 TOSWKeyboard_UpdateKeys }
 class procedure TOSWKeyboard.UpdateKeys;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  CachedKeyStateValid := False;
+  {$ENDIF}
+  {$ENDIF}
   GetKeyboardState(PressedKeys);
   UpdateShiftStates;
 end;
@@ -213,6 +225,11 @@ class procedure TOSWKeyboard.ClearKeys;
 var
   Key: Integer;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  CachedKeyStateValid := False;
+  {$ENDIF}
+  {$ENDIF}
   for Key := High(PressedKeys) downto Low(PressedKeys) do PressedKeys[Key] := 0;
   PressedKeys[VK_CAPITAL] := GetKeyState(VK_CAPITAL) and 1;
   UpdateShiftStates;
@@ -222,6 +239,12 @@ end;
 { @routine $5A2464 TOSWKeyboard_KeyDown }
 class procedure TOSWKeyboard.KeyDown(Key: Word);
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if Key <> 0 then
+    CachedKeyStateValid := False;
+  {$ENDIF}
+  {$ENDIF}
   if Key = VK_CAPITAL then
   begin
     if not IsKeyDown(VK_CAPITAL) then
@@ -236,6 +259,12 @@ end;
 { @routine $5A24B4 TOSWKeyboard_KeyUp }
 class procedure TOSWKeyboard.KeyUp(Key: Word);
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if Key <> 0 then
+    CachedKeyStateValid := False;
+  {$ENDIF}
+  {$ENDIF}
   if Key = VK_CAPITAL then PressedKeys[VK_CAPITAL] := PressedKeys[VK_CAPITAL] and 1
   else PressedKeys[Key and $FF] := 0;
   UpdateShiftStates;
@@ -479,15 +508,40 @@ end;
 
 { @routine $5A27D0 GetKeyboardState }
 function GetKeyboardState(var State: TKeyboardState): Boolean;
-{$IFDEF FPC}
+{$IFDEF LINUX}
 var
   Key: Word;
 begin
   { The Linux routine leaves its Boolean result unassigned. }
   for Key := Low(State) to High(State) do State[Key] := Byte(GetKeyState(Key));
 {$ELSE}
+{$IFDEF FPC}
+var
+  NowTick: DWORD;
+begin
+  // Cache the 256-byte Windows.GetKeyboardState snapshot for up to 4 ms
+  // (invalidated immediately on real KeyDown/KeyUp/ClearKeys/UpdateKeys),
+  // replacing the old 256-iteration GetKeyState loop that hammered win32u.dll.
+  NowTick := Windows.GetTickCount;
+  if CachedKeyStateValid and (DWORD(NowTick - CachedKeyStateTick) < 4) then
+  begin
+    State := CachedKeyState;
+    Result := True;
+    Exit;
+  end;
+  Result := Windows.GetKeyboardState(CachedKeyState);
+  if Result then
+  begin
+    CachedKeyStateTick := NowTick;
+    CachedKeyStateValid := True;
+    State := CachedKeyState;
+  end
+  else
+    FillChar(State, SizeOf(State), 0);
+{$ELSE}
 begin
   Result := Windows.GetKeyboardState(State);
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $5A27D0 }

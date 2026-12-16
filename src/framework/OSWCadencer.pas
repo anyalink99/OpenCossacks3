@@ -141,6 +141,15 @@ var
 function GetASAPCadencerCount: Integer; // @addr $50A70C
 procedure RegisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A724
 procedure UnregisterASAPCadencer(Cadencer: TOSWCadencer); // @addr $50A7A0
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+type
+  TOSWPendingPaintFlushProc = procedure of object;
+
+procedure RegisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
+procedure UnregisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
+{$ENDIF}
+{$ENDIF}
 
 implementation
 
@@ -157,11 +166,78 @@ var
   HandlingCadencerTick: Boolean; // @addr $902F08
   {$IFDEF FPC}
   CadencerWndClassRegistered: Boolean = False;
+  PendingPaintFlushers: array of TOSWPendingPaintFlushProc;
+  FlushingViewerPaints: Boolean = False;
   {$ENDIF}
   {$ENDIF}
 
 {$IFDEF FPC}
 {$IFNDEF LINUX}
+procedure RegisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
+var
+  I, N: Integer;
+begin
+  for I := 0 to High(PendingPaintFlushers) do
+    if (TMethod(PendingPaintFlushers[I]).Code = TMethod(Proc).Code) and
+       (TMethod(PendingPaintFlushers[I]).Data = TMethod(Proc).Data) then
+      Exit;
+  N := Length(PendingPaintFlushers);
+  SetLength(PendingPaintFlushers, N + 1);
+  PendingPaintFlushers[N] := Proc;
+end;
+
+procedure UnregisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
+var
+  I, J, N: Integer;
+begin
+  N := Length(PendingPaintFlushers);
+  for I := 0 to N - 1 do
+    if (TMethod(PendingPaintFlushers[I]).Code = TMethod(Proc).Code) and
+       (TMethod(PendingPaintFlushers[I]).Data = TMethod(Proc).Data) then
+    begin
+      for J := I to N - 2 do
+        PendingPaintFlushers[J] := PendingPaintFlushers[J + 1];
+      SetLength(PendingPaintFlushers, N - 1);
+      Exit;
+    end;
+end;
+
+procedure FlushPendingViewerPaints;
+var
+  I, Count: Integer;
+  LocalBuf: array[0..7] of TOSWPendingPaintFlushProc;
+  Proc: TOSWPendingPaintFlushProc;
+begin
+  Count := Length(PendingPaintFlushers);
+  if FlushingViewerPaints or (Count = 0) then
+    Exit;
+  FlushingViewerPaints := True;
+  try
+    if Count = 1 then
+    begin
+      Proc := PendingPaintFlushers[0];
+      if Assigned(Proc) then
+        Proc();
+    end
+    else
+    begin
+      if Count > Length(LocalBuf) then
+        Count := Length(LocalBuf);
+      for I := 0 to Count - 1 do
+        LocalBuf[I] := PendingPaintFlushers[I];
+      for I := 0 to Count - 1 do
+      begin
+        if Assigned(Application) and Application.Terminated then
+          Break;
+        if Assigned(LocalBuf[I]) then
+          LocalBuf[I]();
+      end;
+    end;
+  finally
+    FlushingViewerPaints := False;
+  end;
+end;
+
 const
   cHwndMessage = HWND(-3);
   cCadencerWndClassNameW: array[0..17] of WideChar = (
@@ -471,7 +547,7 @@ begin
   end;
   if Assigned(Application) then
   begin
-    Application.AddOnIdleHandler(OnAppIdle, False);
+    Application.AddOnIdleHandler(OnAppIdle, True);
     FIdleRegistered := True;
   end;
   PostTick;
@@ -525,7 +601,7 @@ begin
   begin
     FTickPending := PostMessage(FWindow, CadencerTickMessage, 0, 0);
     if (not FTickPending) and (FTimer = 0) then
-      FTimer := SetTimer(FWindow, 1, 15, nil);
+      FTimer := SetTimer(FWindow, 1, 1, nil);
   end;
 end;
 
@@ -609,6 +685,7 @@ begin
     end;
     {$IFDEF FPC}
     FYieldingToIdle := False;
+    FLastIdleTick := Windows.GetTickCount;
     {$ENDIF}
   end
   {$IFDEF FPC}
@@ -686,31 +763,46 @@ begin
               end;
           end;
         end;
+        {$IFDEF FPC}
         {$IFNDEF LINUX}
-        ActiveCadencers.Pack;
-        if ActiveCadencers.Count = 0 then
+        if AnyProgressed and (not (Assigned(Application) and Application.Terminated)) then
+          FlushPendingViewerPaints;
+        {$ENDIF}
+        {$ENDIF}
+        {$IFNDEF LINUX}
+        if Assigned(ActiveCadencers) then
+          ActiveCadencers.Pack;
+        if (ActiveCadencers = nil) or (ActiveCadencers.Count = 0) then
         begin
-          ActiveCadencers.Free;
-          ActiveCadencers := nil;
-          ASAPHandler.Free;
-          ASAPHandler := nil;
+          if ActiveCadencers <> nil then
+          begin
+            ActiveCadencers.Free;
+            ActiveCadencers := nil;
+          end;
+          if ASAPHandler <> nil then
+          begin
+            ASAPHandler.Free;
+            ASAPHandler := nil;
+          end;
         end
         else
           {$IFDEF FPC}
           if AnyProgressed then
           begin
-            Inc(FPostedTicksSinceIdle);
-            if FIdleRegistered and
-               ((FPostedTicksSinceIdle >= 8) or (DWORD(Windows.GetTickCount - FLastIdleTick) >= 100)) then
+            // Simulation and rendering are already strictly 1:1 via
+            // FlushPendingViewerPaints above. Keep the loop hot with PostTick
+            // (0ms wait, zero SetTimer/AppWaitMessage overhead) and only yield
+            // to LCL TApplication.Idle once per 100 ms so ReleaseComponents,
+            // ProcessAsyncCallQueue, and external Application.ProcessMessages
+            // run cleanly. OnAppIdle (registered AsFirst=True) forces
+            // Done := False and immediately calls PostTick so AppWaitMessage
+            // never sleeps while an ASAP cadencer is active.
+            if FIdleRegistered and (DWORD(Windows.GetTickCount - FLastIdleTick) >= 100) then
             begin
-              // Periodically yield out of TWin32WidgetSet.AppProcessMessages so
-              // LCL TApplication.Idle (ReleaseComponents / ProcessAsyncCallQueue)
-              // runs and any external Application.ProcessMessages call returns.
-              // Arm a 15ms safety timer in case an OS modal loop suppresses Idle.
               FYieldingToIdle := True;
               FPostedTicksSinceIdle := 0;
               if FTimer = 0 then
-                FTimer := SetTimer(FWindow, 1, 15, nil);
+                FTimer := SetTimer(FWindow, 1, 1, nil);
             end
             else
               PostTick;
@@ -1242,6 +1334,7 @@ finalization
   if Assigned(ASAPHandler) then FreeAndNil(ASAPHandler);
   {$IFDEF FPC}
   {$IFNDEF LINUX}
+  SetLength(PendingPaintFlushers, 0);
   if CadencerWndClassRegistered then
   begin
     Windows.UnregisterClassW(@cCadencerWndClassNameW[0], System.HInstance);

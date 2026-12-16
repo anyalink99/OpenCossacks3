@@ -9,6 +9,17 @@ uses Types, {$IFDEF LINUX}LCLType, LCLIntf, LMessages{$ELSE}Windows, Messages{$E
 type
   TOSWScreenDepth = (sd8bits, sd16bits, sd24bits, sd32bits); // @size $01
   TOSWFullScreenViewer = class(TOSWNonVisualViewer) // @size $100
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  private
+    FCachedHandle: HWND;
+    FPaintPending: Boolean;
+    FVSyncApplied: Boolean;
+    FAppliedVSyncMode: TVSyncMode;
+    FAppliedVSyncContext: TOSWContext;
+    procedure FlushPendingPaint;
+  {$ENDIF}
+  {$ENDIF}
   public
     FOwnsWindow: Boolean; // @offset $58
     FWindow: TForm; // @offset $5C
@@ -123,7 +134,7 @@ type
 
 implementation
 
-uses OSWCrossPlatform, SysUtils, OSWScreen, OSWViewer{$IFDEF LINUX}, Gtk2Proc{$ENDIF};
+uses OSWCrossPlatform, SysUtils, OSWScreen, OSWViewer{$IFDEF LINUX}, Gtk2Proc{$ELSE}{$IFDEF FPC}, OSWCadencer{$ENDIF}{$ENDIF};
 
 const
   BitDepth: array[0..3] of Integer = (8, 16, 24, 32); // @addr $8F7070
@@ -145,12 +156,29 @@ begin
   FVSyncMode := vsmSync;
   FCursor := 0;
   FBuffer.FOnViewerBeforeRender := DoBeforeRender;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FCachedHandle := 0;
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncMode := vsmSync;
+  FAppliedVSyncContext := nil;
+  RegisterPendingPaintFlusher(FlushPendingPaint);
+  {$ENDIF}
+  {$ENDIF}
 end;
 { @end $57AF04 }
 
 { @routine $57AFA8 TOSWFullScreenViewer_Destroy }
 destructor TOSWFullScreenViewer.Destroy;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  UnregisterPendingPaintFlusher(FlushPendingPaint);
+  FCachedHandle := 0;
+  FPaintPending := False;
+  {$ENDIF}
+  {$ENDIF}
   FSuppressRendering := True;
   SetActive(False);
   SetForm(nil);
@@ -160,8 +188,47 @@ end;
 
 { @routine $57AFE8 TOSWFullScreenViewer_DoBeforeRender }
 procedure TOSWFullScreenViewer.DoBeforeRender(Sender: TObject);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+var
+  CurCtx: TOSWContext;
+  TargetInterval: Integer;
+{$ENDIF}
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FPaintPending := False;
+  if FBuffer <> nil then
+    CurCtx := FBuffer.RenderingContext
+  else
+    CurCtx := nil;
+  if (not FVSyncApplied) or (FAppliedVSyncMode <> FVSyncMode) or (FAppliedVSyncContext <> CurCtx) then
+  begin
+    if WGL_EXT_swap_control and Assigned(wglSwapIntervalEXT) then
+    begin
+      if FVSyncMode = vsmSync then
+        TargetInterval := 1
+      else
+        TargetInterval := 0;
+      if Assigned(wglGetSwapIntervalEXT) then
+      begin
+        if wglGetSwapIntervalEXT() <> TargetInterval then
+          wglSwapIntervalEXT(TargetInterval);
+      end
+      else
+        wglSwapIntervalEXT(TargetInterval);
+    end;
+    FVSyncApplied := True;
+    FAppliedVSyncMode := FVSyncMode;
+    FAppliedVSyncContext := CurCtx;
+  end;
+  {$ELSE}
   SetupVSync(FVSyncMode);
+  {$ENDIF}
+  {$ELSE}
+  SetupVSync(FVSyncMode);
+  {$ENDIF}
 end;
 { @end $57AFE8 }
 
@@ -174,10 +241,80 @@ end;
 
 { @routine $57AFFC TOSWFullScreenViewer_Invalidate }
 procedure TOSWFullScreenViewer.Invalidate;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+var
+  Wnd: HWND;
+{$ENDIF}
+{$ENDIF}
 begin
-  if (FWindow <> nil) and not FBuffer.FRendering then FWindow.Invalidate;
+  if (FWindow <> nil) and not FBuffer.FRendering then
+  begin
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if FPaintPending then
+      Exit;
+    Wnd := FCachedHandle;
+    if (Wnd = 0) and FWindow.HandleAllocated then
+    begin
+      Wnd := FWindow.Handle;
+      FCachedHandle := Wnd;
+    end;
+    if Wnd <> 0 then
+    begin
+      FPaintPending := True;
+      Windows.InvalidateRect(Wnd, nil, False);
+    end
+    else
+      FWindow.Invalidate;
+    {$ELSE}
+    FWindow.Invalidate;
+    {$ENDIF}
+    {$ELSE}
+    FWindow.Invalidate;
+    {$ENDIF}
+  end;
 end;
 { @end $57AFFC }
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure TOSWFullScreenViewer.FlushPendingPaint;
+var
+  Wnd: HWND;
+  ClientRect: TRect;
+begin
+  if (not FPaintPending) or (FBuffer = nil) or FBuffer.FRendering then
+    Exit;
+  if (not FActive) or FManualRendering or (FWindow = nil) or
+     (FSuppressRendering and (not Assigned(FOnPaint))) then
+  begin
+    FPaintPending := False;
+    Exit;
+  end;
+  Wnd := FCachedHandle;
+  if (Wnd <> 0) and (not Windows.IsWindow(Wnd)) then
+  begin
+    Wnd := 0;
+    FCachedHandle := 0;
+  end;
+  if (Wnd = 0) and FWindow.HandleAllocated then
+  begin
+    Wnd := FWindow.Handle;
+    FCachedHandle := Wnd;
+  end;
+  if (Wnd = 0) or (not Windows.IsWindowVisible(Wnd)) or
+     (not Windows.GetClientRect(Wnd, ClientRect)) or
+     (ClientRect.Right <= 0) or (ClientRect.Bottom <= 0) then
+  begin
+    FPaintPending := False;
+    Exit;
+  end;
+  Windows.UpdateWindow(Wnd);
+  FPaintPending := False;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $57B014 TOSWFullScreenViewer_DoBufferStructuralChange }
 procedure TOSWFullScreenViewer.DoBufferStructuralChange(Sender: TObject);
@@ -279,6 +416,12 @@ begin
     end
     else if AComponent = FWindow then
     begin
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      FCachedHandle := 0;
+      FPaintPending := False;
+      {$ENDIF}
+      {$ENDIF}
       FWindow := nil;
       FOwnsWindow := False;
     end;
@@ -552,7 +695,19 @@ begin
       Show;
     end;
     FBuffer.Resize(FWidth, FHeight);
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    FCachedHandle := FWindow.Handle;
+    FPaintPending := False;
+    FVSyncApplied := False;
+    FAppliedVSyncContext := nil;
+    FDeviceContext := GetDC(FCachedHandle);
+    {$ELSE}
     FDeviceContext := GetDC(FWindow.Handle);
+    {$ENDIF}
+    {$ELSE}
+    FDeviceContext := GetDC(FWindow.Handle);
+    {$ENDIF}
     FBuffer.CreateRC(FDeviceContext, False, 1);
     {$IFDEF LINUX}GrabMouseToForm(FWindow);{$ENDIF}
     FActive := True;
@@ -563,6 +718,14 @@ end;
 { @routine $57B550 TOSWFullScreenViewer_Shutdown }
 procedure TOSWFullScreenViewer.Shutdown;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FCachedHandle := 0;
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
+  {$ENDIF}
   if FActive then
     try
       FBuffer.DestroyRC;
@@ -621,6 +784,11 @@ end;
 { @routine $57B75C TOSWFullScreenViewer_DoPaint }
 procedure TOSWFullScreenViewer.DoPaint(Sender: TObject);
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FPaintPending := False;
+  {$ENDIF}
+  {$ENDIF}
   if Assigned(FOnPaint) then FOnPaint(Self);
   if FActive and not FManualRendering then Render(nil);
 end;
@@ -641,7 +809,14 @@ end;
 procedure TOSWFullScreenViewer.DoActivate(Sender: TObject);
 begin
   if (FWindow <> nil) and FKeepOnTop then
+  begin
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    FCachedHandle := 0;
+    {$ENDIF}
+    {$ENDIF}
     FWindow.FormStyle := fsStayOnTop;
+  end;
 end;
 { @end $57B7BC }
 
@@ -649,13 +824,28 @@ end;
 procedure TOSWFullScreenViewer.DoDeactivate(Sender: TObject);
 begin
   if (FWindow <> nil) and FKeepOnTop then
+  begin
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    FCachedHandle := 0;
+    {$ENDIF}
+    {$ENDIF}
     FWindow.FormStyle := fsNormal;
+  end;
 end;
 { @end $57B7D8 }
 
 { @routine $57B7F4 TOSWFullScreenViewer_DoFormDestroy }
 procedure TOSWFullScreenViewer.DoFormDestroy(Sender: TObject);
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FCachedHandle := 0;
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
+  {$ENDIF}
   SetActive(False);
 end;
 { @end $57B7F4 }
@@ -674,6 +864,14 @@ end;
 { @routine $57B814 TOSWFullScreenViewer_SetForm }
 procedure TOSWFullScreenViewer.SetForm(Value: TForm);
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  FCachedHandle := 0;
+  FPaintPending := False;
+  FVSyncApplied := False;
+  FAppliedVSyncContext := nil;
+  {$ENDIF}
+  {$ENDIF}
   if FWindow <> nil then
   begin
     FWindow.WindowProc := FWindowProc;
@@ -847,6 +1045,15 @@ end;
 { @routine $57BBD4 TOSWFullScreenViewer_GetHandle }
 function TOSWFullScreenViewer.GetHandle: HWND;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if (FCachedHandle <> 0) and (FWindow <> nil) and FWindow.HandleAllocated and Windows.IsWindow(FCachedHandle) then
+  begin
+    Result := FCachedHandle;
+    Exit;
+  end;
+  {$ENDIF}
+  {$ENDIF}
   if FWindow <> nil then Result := FWindow.Handle else Result := 0;
 end;
 { @end $57BBD4 }

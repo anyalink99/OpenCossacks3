@@ -233,9 +233,22 @@ begin
 end;
 
 function StateMachinePtrToScriptAddr(Ptr: Pointer): Integer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  RawSigned: PtrInt;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  Result := ScriptPtrToHandle(Ptr);
+  if Ptr = nil then
+    Result := 0
+  else
+  begin
+    RawSigned := PtrInt(Ptr);
+    if (RawSigned >= -$10000) and (RawSigned < $10000) then
+      Result := Integer(RawSigned)
+    else
+      Result := ScriptPtrToHandle(Ptr);
+  end;
   {$ELSE}
   Result := Integer(PtrInt(Ptr));
   {$ENDIF}{$ELSE}
@@ -246,7 +259,14 @@ end;
 function StateMachineAddrToScriptPtr(Addr: Integer): Pointer; {$IFDEF FPC}inline;{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  Result := ScriptHandleToPtr(TScriptHandle(Addr));
+  if Addr = 0 then
+    Result := nil
+  else
+  begin
+    Result := ScriptHandleToPtr(TScriptHandle(Addr));
+    if (Result = nil) and (Addr >= -$10000) and (Addr < $10000) then
+      Result := Pointer(PtrInt(Addr));
+  end;
   {$ELSE}
   Result := Pointer(PtrInt(Addr));
   {$ENDIF}{$ELSE}
@@ -2646,6 +2666,7 @@ end;
 { @routine $6C547C DScriptCreateTypeBase }
 function DScriptCreateTypeBase(const typ: Pointer): Pointer; stdcall;
 begin
+  Result := nil;
   DMScript.CreateData(TDSTypeBase(typ), Result, True, True);
 end;
 { @end $6C547C }
@@ -2695,6 +2716,11 @@ end;
 function DScriptGetStreamSizeTypeBase(const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean): Integer; stdcall;
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if typ = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
   Result := DMScript.GetStreamSizeTypeBase(TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
   {$ELSE}
   Result := DMScript.GetStreamSizeTypeBase(TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
@@ -2706,9 +2732,15 @@ end;
 
 { @routine $6C5578 DScriptSaveStreamTypeBase }
 procedure DScriptSaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Stream: TStream;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  DMScript.SaveStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  Stream := TStream(ScriptHandleToObj(TScriptHandle(fs), TStream));
+  if (Stream = nil) or (typ = nil) then Exit;
+  DMScript.SaveStreamTypeBase(Stream, TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
   {$ELSE}
   DMScript.SaveStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
   {$ENDIF}{$ELSE}
@@ -2719,9 +2751,15 @@ end;
 
 { @routine $6C55A0 DScriptLoadStreamTypeBase }
 procedure DScriptLoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Stream: TStream;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  DMScript.LoadStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  Stream := TStream(ScriptHandleToObj(TScriptHandle(fs), TStream));
+  if (Stream = nil) or (typ = nil) then Exit;
+  DMScript.LoadStreamTypeBase(Stream, TDSTypeBase(typ), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc);
   {$ELSE}
   DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), addr, nam, TXStateMachine(PtrInt(sm)), useproc);
   {$ENDIF}{$ELSE}
@@ -2732,9 +2770,15 @@ end;
 
 { @routine $6C55C8 DScriptMergeStreamTypeBase }
 procedure DScriptMergeStreamTypeBase(const fs: Integer; const typdst: Pointer; const addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean; const typsrc: Pointer; const compared: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Stream: TStream;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  DMScript.LoadStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc, compared);
+  Stream := TStream(ScriptHandleToObj(TScriptHandle(fs), TStream));
+  if (Stream = nil) or ((typsrc = nil) and (typdst = nil)) then Exit;
+  DMScript.LoadStreamTypeBase(Stream, TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, DMScript.GetStateMachineByHandle(sm), useproc, compared);
   {$ELSE}
   DMScript.LoadStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, TXStateMachine(PtrInt(sm)), useproc, compared);
   {$ENDIF}{$ELSE}
@@ -2745,9 +2789,15 @@ end;
 
 { @routine $6C55F8 DScriptSeekStreamTypeBase }
 procedure DScriptSeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  Stream: TStream;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  DMScript.SeekStreamTypeBase(TStream(ScriptHandleToObj(TScriptHandle(fs), TStream)), TDSTypeBase(typ), nam, DMScript.GetStateMachineByHandle(sm), useproc);
+  Stream := TStream(ScriptHandleToObj(TScriptHandle(fs), TStream));
+  if (Stream = nil) or (typ = nil) then Exit;
+  DMScript.SeekStreamTypeBase(Stream, TDSTypeBase(typ), nam, DMScript.GetStateMachineByHandle(sm), useproc);
   {$ELSE}
   DMScript.SeekStreamTypeBase(TStream(PtrInt(fs)), TDSTypeBase(typ), nam, TXStateMachine(PtrInt(sm)), useproc);
   {$ENDIF}{$ELSE}
@@ -2872,8 +2922,9 @@ var
   Index: Integer;
 begin
   Result := 0;
-  for Index := 0 to DMScript.FTypeBaseByTypeName.GetTypeCount - 1 do
-    Result := (Result + DMScript.GetSerialTypesByIndex(Index).GetSize);
+  if DMScript.FTypeBaseByTypeName <> nil then
+    for Index := 0 to DMScript.FTypeBaseByTypeName.GetTypeCount - 1 do
+      Result := (Result + DMScript.GetSerialTypesByIndex(Index).GetSize);
 end;
 { @end $6C5790 }
 

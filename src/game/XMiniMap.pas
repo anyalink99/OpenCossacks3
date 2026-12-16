@@ -156,6 +156,58 @@ implementation
 uses OSWCrossPlatform, SysUtils, OSWOpenGL, OSWSerializer, XRenderer, OSWXOpenGL, Graphics, XHorizonRender, XFOWRender, DDS, XEnvironment, XColorTable, XTerrain, XTerrainData, XTypes, XHeightField,
   XStretchBrush, XGroupDataViewer, XShadowMap, XSpacePartition, XLightShader, XWater, XWaterShader, XProject, XPlayer, XGameObject, XDecal, XMisc, OSWApplicationFileIO;
 
+const
+  cFOWUpdateIntervalSec = 0.05; // 20 Hz minimap FoW geometry rebuild throttle
+
+type
+  TMMPrimVertex = packed record
+    X, Y: Single;
+    U, V: Single;
+  end;
+  TMMPrimVertexArray = array[0..$00FFFFFF] of TMMPrimVertex;
+  PMMPrimVertexArray = ^TMMPrimVertexArray;
+
+  TMMPrimItemCache = record
+    Valid: Boolean;
+    Left: Single;
+    Right: Single;
+    VBottom: Single;
+    VTop: Single;
+    HalfW: Single;
+    HalfH: Single;
+  end;
+  TMMPrimItemCacheArray = array[0..$000FFFFF] of TMMPrimItemCache;
+  PMMPrimItemCacheArray = ^TMMPrimItemCacheArray;
+
+  TFOWCacheState = record
+    Valid: Boolean;
+    Owner: TXMiniMap;
+    LOSCells: Pointer;
+    LOSCount: Integer;
+    LOSWidth: Integer;
+    LOSHeight: Integer;
+    MapWidth: Integer;
+    MapHeight: Integer;
+    MiniWidth: Single;
+    MiniHeight: Single;
+    LastFogTime: Double;
+    LastUpdateTick: Int64;
+  end;
+
+var
+  gFOWCache: TFOWCacheState;
+  gPrimVerts: array of TMMPrimVertex;
+  gPrimItemCache: array of TMMPrimItemCache;
+
+procedure InvalidateMiniMapFOWCache(Owner: TXMiniMap);
+begin
+  if gFOWCache.Owner = Owner then
+  begin
+    gFOWCache.Valid := False;
+    gFOWCache.Owner := nil;
+  end;
+end;
+
 { @routine $771B14 TXMiniMap_FBOPrepareImage }
 procedure TXMiniMap.FBOPrepareImage(Sender: TObject; Target: Cardinal);
 var
@@ -231,6 +283,7 @@ begin
     SetHeight(FTextureHeight);
   end;
   FUpdate := True;
+  InvalidateMiniMapFOWCache(Self);
 end;
 { @end $771C84 }
 
@@ -776,6 +829,7 @@ begin
       end;
       FUpdate := True;
     end;
+  InvalidateMiniMapFOWCache(Self);
 end;
 { @end $773848 }
 
@@ -911,6 +965,7 @@ begin
   FExcludedPlayers.Free;
   FIncludedPlayers.Free;
   FOverlayVertices.Free;
+  InvalidateMiniMapFOWCache(Self);
   inherited Destroy;
 end;
 { @end $774388 }
@@ -1049,11 +1104,12 @@ end;
 { @routine $774798 TXMiniMap_DoRender }
 procedure TXMiniMap.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
 var
-  CenterX, CenterY: Single;
+  CenterX, CenterY, InvHalfZoom: Single;
   DrawMaterial: TOSWMaterial;
   Left, Top, Right, Bottom, DPIScale: Single;
   DepthTest, DepthWrite: Boolean;
   MapSize: Integer;
+  CamPos: TVector;
 begin
   if FUseCustomMaterial then DrawMaterial := FCustomMaterial
   else DrawMaterial := Material;
@@ -1084,27 +1140,29 @@ begin
     Top := FHeight * 0.5 * DPIScale;
     Bottom := Top - FHeight * DPIScale;
     MapSize := MaxInteger(FMapWidth, FMapHeight);
-    CenterX := (Scene.CurrentCamera.GetAbsolutePosition[0] + FMapWidth div 2) / FMapWidth;
-    CenterY := 1 - (Scene.CurrentCamera.GetAbsolutePosition[2] + FMapHeight div 2) / FMapHeight;
+    InvHalfZoom := 0.5 / FMiniMapZoom;
+    CamPos := Scene.CurrentCamera.GetAbsolutePosition;
+    CenterX := (CamPos[0] + FMapWidth div 2) / FMapWidth;
+    CenterY := 1 - (CamPos[2] + FMapHeight div 2) / FMapHeight;
     if FMapWidth / MapSize * FMiniMapZoom > 1 then
-      CenterX := OSWGeometry.MaxFloat(OSWGeometry.MinFloat(CenterX, FMapWidth * 0.5 / MapSize + 0.5 - 0.5 / FMiniMapZoom),
-        0.5 - FMapWidth * 0.5 / MapSize + 0.5 / FMiniMapZoom)
+      CenterX := OSWGeometry.MaxFloat(OSWGeometry.MinFloat(CenterX, FMapWidth * 0.5 / MapSize + 0.5 - InvHalfZoom),
+        0.5 - FMapWidth * 0.5 / MapSize + InvHalfZoom)
     else CenterX := 0.5;
     if FMapHeight / MapSize * FMiniMapZoom > 1 then
-      CenterY := OSWGeometry.MaxFloat(OSWGeometry.MinFloat(CenterY, FMapHeight * 0.5 / MapSize + 0.5 - 0.5 / FMiniMapZoom),
-        0.5 - FMapHeight * 0.5 / MapSize + 0.5 / FMiniMapZoom)
+      CenterY := OSWGeometry.MaxFloat(OSWGeometry.MinFloat(CenterY, FMapHeight * 0.5 / MapSize + 0.5 - InvHalfZoom),
+        0.5 - FMapHeight * 0.5 / MapSize + InvHalfZoom)
     else CenterY := 0.5;
     FMapCenterX := CenterX;
     FMapCenterY := CenterY;
     glBegin(7);
     glNormal3fv(@YVector);
-    xglTexCoord2f(CenterX - 0.5 / FMiniMapZoom, CenterY - 0.5 / FMiniMapZoom);
+    xglTexCoord2f(CenterX - InvHalfZoom, CenterY - InvHalfZoom);
     glVertex2f(Left, Bottom);
-    xglTexCoord2f(0.5 / FMiniMapZoom + CenterX, CenterY - 0.5 / FMiniMapZoom);
+    xglTexCoord2f(InvHalfZoom + CenterX, CenterY - InvHalfZoom);
     glVertex2f(Right, Bottom);
-    xglTexCoord2f(0.5 / FMiniMapZoom + CenterX, 0.5 / FMiniMapZoom + CenterY);
+    xglTexCoord2f(InvHalfZoom + CenterX, InvHalfZoom + CenterY);
     glVertex2f(Right, Top);
-    xglTexCoord2f(CenterX - 0.5 / FMiniMapZoom, 0.5 / FMiniMapZoom + CenterY);
+    xglTexCoord2f(CenterX - InvHalfZoom, InvHalfZoom + CenterY);
     glVertex2f(Left, Top);
     glEnd;
     glPopMatrix;
@@ -1146,60 +1204,234 @@ end;
 { @routine $774DE8 TXMiniMap_DoFOWRender }
 procedure TXMiniMap.DoFOWRender(var RCI: TRenderContextInfo);
 var
-  FirstPoint, LastPoint, DirectionVector, WidthVector, HeightVector: TTexPoint;
-  OppositeWidth, OppositeHeight, Corner1, Corner2, Corner3, Corner4: TTexPoint;
-  StartColumn, StartRow, EndColumn, EndRow, CellScreenWidth, CellScreenHeight: Single;
-  MapLeft, MapTop, CellWidth, CellHeight, Scale, OffsetX, OffsetY, HalfZoom: Single;
+  MapLeft, MapTop, CellWidth, CellHeight, Scale: Single;
+  BaseCellScreenW, BaseCellScreenH, StepX, StepY: Single;
+  BaseXLeft, BaseXRight, BaseYTop, BaseYBottom: Single;
+  X0, X1, Y0Top, Y0Bottom, Y1Top, Y1Bottom: Single;
   ColorMaterialFace, ColorMaterialMode: Cardinal;
   TextureEnabled, LightingEnabled, BlendingEnabled, ColorMaterialEnabled: Boolean;
+  NeedRebuild, NeedTransform, CanMergeVert: Boolean;
   CurrentColor: TVector;
   LineOfSight: TLOSData;
-  CellIndex: Integer;
+  Cells: PLOSInfoArray;
+  Cell: TLOSInfo;
+  OutPtr: PListTexPoints;
   Fog: TOSWFOWRender;
-  EndCell: Integer;
+  CellIndex, EndCell, LOSCount, LOSW, LOSH: Integer;
+  Row, Col, RowStart, RowEnd, RowLimit: Integer;
+  StartCol, StartRowIdx, EndCol, EndRowIdx: Integer;
+  OutCount, OutCap, PrevRow, PrevStartCol, PrevEndCol: Integer;
 begin
   if (TXRenderTree(FRenderTree) = nil) or not TXRenderTree(FRenderTree).GetFOWEnable or
     (TXRenderTree(FRenderTree).FFogOfWar.FLineOfSight.FCount = 0) or
     not TXRenderTree(FRenderTree).FFogOfWar.FBuildReady or
-    (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
+    (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then
+  begin
+    InvalidateMiniMapFOWCache(Self);
+    Exit;
+  end;
   Fog := TXRenderTree(FRenderTree).FFogOfWar;
   LineOfSight := Fog.FLineOfSight;
-  if (LineOfSight.FWidth <= 0) or (LineOfSight.FHeight <= 0) then Exit;
+  LOSW := LineOfSight.FWidth;
+  LOSH := LineOfSight.FHeight;
+  LOSCount := LineOfSight.FCount;
+  Cells := LineOfSight.FCells;
+  if (LOSW <= 0) or (LOSH <= 0) or (Cells = nil) then
+  begin
+    InvalidateMiniMapFOWCache(Self);
+    Exit;
+  end;
+
   if FOverlayVertices = nil then
   begin
     FOverlayVertices := TTexPointList.Create;
     FOverlayVertices.ReleaseOnClear := False;
     FOverlayVertices.SetResetsMemory(False);
+    InvalidateMiniMapFOWCache(Self);
   end;
-  FOverlayVertices.Clear;
-  Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
-  HalfZoom := FMiniMapZoom * 0.5;
-  OffsetX := (FMapCenterX - 0.5) * FWidth * FMiniMapZoom / Scale;
-  OffsetY := (0.5 - FMapCenterY) * FHeight * FMiniMapZoom / Scale;
-  MapLeft := -FMapWidth * 0.5;
-  MapTop := -FMapHeight * 0.5;
-  CellWidth := FMapWidth / LineOfSight.FWidth;
-  CellHeight := FMapHeight / LineOfSight.FHeight;
-  CellScreenWidth := FWidth / LineOfSight.FWidth * HalfZoom;
-  CellScreenHeight := FHeight / LineOfSight.FHeight * HalfZoom;
-  DirectionVector.S := 1;
-  DirectionVector.T := 0;
-  WidthVector.S := DirectionVector.T * CellScreenWidth;
-  WidthVector.T := DirectionVector.S * CellScreenWidth;
-  HeightVector.S := -DirectionVector.S * CellScreenHeight;
-  HeightVector.T := DirectionVector.T * CellScreenHeight;
-  OppositeWidth.S := -WidthVector.S;
-  OppositeWidth.T := -WidthVector.T;
-  OppositeHeight.S := -HeightVector.S;
-  OppositeHeight.T := -HeightVector.T;
-  Corner1.S := WidthVector.S + HeightVector.S;
-  Corner1.T := WidthVector.T + HeightVector.T;
-  Corner2.S := HeightVector.S + OppositeWidth.S;
-  Corner2.T := HeightVector.T + OppositeWidth.T;
-  Corner3.S := OppositeWidth.S + OppositeHeight.S;
-  Corner3.T := OppositeWidth.T + OppositeHeight.T;
-  Corner4.S := WidthVector.S + OppositeHeight.S;
-  Corner4.T := WidthVector.T + OppositeHeight.T;
+
+  NeedRebuild :=
+    (not gFOWCache.Valid) or
+    (gFOWCache.Owner <> Self) or
+    (gFOWCache.LOSCells <> Pointer(Cells)) or
+    (gFOWCache.LOSCount <> LOSCount) or
+    (gFOWCache.LOSWidth <> LOSW) or
+    (gFOWCache.LOSHeight <> LOSH) or
+    (gFOWCache.MapWidth <> FMapWidth) or
+    (gFOWCache.MapHeight <> FMapHeight) or
+    (gFOWCache.MiniWidth <> FWidth) or
+    (gFOWCache.MiniHeight <> FHeight) or
+    (Fog.FCurrentTime < gFOWCache.LastFogTime);
+
+  if not NeedRebuild then
+  begin
+    if StopPrecisionTimer(gFOWCache.LastUpdateTick) >= cFOWUpdateIntervalSec then
+      NeedRebuild := True;
+  end;
+
+  if NeedRebuild then
+  begin
+    Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
+    MapLeft := -FMapWidth * 0.5;
+    MapTop := -FMapHeight * 0.5;
+    CellWidth := FMapWidth / LOSW;
+    CellHeight := FMapHeight / LOSH;
+    BaseCellScreenW := FWidth / LOSW * 0.5;
+    BaseCellScreenH := FHeight / LOSH * 0.5;
+
+    StepX := CellWidth * Scale;
+    StepY := -CellHeight * Scale;
+    BaseXLeft := (0.5 * CellWidth + MapLeft) * Scale - BaseCellScreenH;
+    BaseXRight := (0.5 * CellWidth + MapLeft) * Scale + BaseCellScreenH;
+    BaseYTop := -(0.5 * CellHeight + MapTop) * Scale + BaseCellScreenW;
+    BaseYBottom := -(0.5 * CellHeight + MapTop) * Scale - BaseCellScreenW;
+    CanMergeVert := Abs(CellHeight * Scale - 2.0 * BaseCellScreenW) < 1e-3;
+
+    OutCount := 0;
+    OutCap := FOverlayVertices.FCapacity;
+    if OutCap < 256 then
+    begin
+      OutCap := 256;
+      FOverlayVertices.SetCapacity(OutCap);
+    end;
+    OutPtr := FOverlayVertices.FList;
+
+    PrevRow := -2;
+    PrevStartCol := -1;
+    PrevEndCol := -1;
+
+    Row := 0;
+    Col := 0;
+    RowStart := 0;
+    RowEnd := LOSW;
+    CellIndex := 0;
+    while CellIndex < LOSCount do
+    begin
+      Cell := Cells^[CellIndex];
+      EndCell := Cell.FEndIndex;
+      if EndCell < CellIndex then
+        EndCell := CellIndex
+      else if EndCell >= LOSCount then
+        EndCell := LOSCount - 1;
+
+      if Cell.FVisibility = 0 then
+      begin
+        if RowEnd > LOSCount then
+          RowLimit := LOSCount
+        else
+          RowLimit := RowEnd;
+
+        // Coalesce contiguous fogged cells on the same row when FEndIndex is unmerged (e.g. after Prepare)
+        if (EndCell = CellIndex) and (EndCell + 1 < RowLimit) then
+        begin
+          while (EndCell + 1 < RowLimit) and (Cells^[EndCell + 1].FVisibility = 0) do
+            Inc(EndCell);
+        end;
+
+        StartCol := Col;
+        StartRowIdx := Row;
+        if EndCell < RowEnd then
+        begin
+          EndCol := EndCell - RowStart;
+          EndRowIdx := Row;
+        end
+        else
+        begin
+          EndRowIdx := EndCell div LOSW;
+          EndCol := EndCell - EndRowIdx * LOSW;
+        end;
+
+        if CanMergeVert and (StartRowIdx = EndRowIdx) and
+           (PrevRow = StartRowIdx - 1) and
+           (PrevStartCol = StartCol) and (PrevEndCol = EndCol) and
+           (OutCount >= 4) then
+        begin
+          Y0Bottom := StartRowIdx * StepY + BaseYBottom;
+          OutPtr^[OutCount - 3].T := Y0Bottom;
+          OutPtr^[OutCount - 2].T := Y0Bottom;
+          PrevRow := StartRowIdx;
+        end
+        else
+        begin
+          if OutCount + 4 > OutCap then
+          begin
+            FOverlayVertices.Count := OutCount;
+            OutCap := OutCap * 2;
+            FOverlayVertices.SetCapacity(OutCap);
+            OutPtr := FOverlayVertices.FList;
+          end;
+          X0 := StartCol * StepX + BaseXLeft;
+          X1 := EndCol * StepX + BaseXRight;
+          Y0Top := StartRowIdx * StepY + BaseYTop;
+          Y0Bottom := StartRowIdx * StepY + BaseYBottom;
+          if EndRowIdx = StartRowIdx then
+          begin
+            Y1Top := Y0Top;
+            Y1Bottom := Y0Bottom;
+          end
+          else
+          begin
+            Y1Top := EndRowIdx * StepY + BaseYTop;
+            Y1Bottom := EndRowIdx * StepY + BaseYBottom;
+          end;
+          OutPtr^[OutCount].S := X0;
+          OutPtr^[OutCount].T := Y0Top;
+          OutPtr^[OutCount + 1].S := X0;
+          OutPtr^[OutCount + 1].T := Y0Bottom;
+          OutPtr^[OutCount + 2].S := X1;
+          OutPtr^[OutCount + 2].T := Y1Bottom;
+          OutPtr^[OutCount + 3].S := X1;
+          OutPtr^[OutCount + 3].T := Y1Top;
+          Inc(OutCount, 4);
+
+          if StartRowIdx = EndRowIdx then
+          begin
+            PrevRow := StartRowIdx;
+            PrevStartCol := StartCol;
+            PrevEndCol := EndCol;
+          end
+          else
+            PrevRow := -2;
+        end;
+      end;
+
+      CellIndex := EndCell + 1;
+      if CellIndex < RowEnd then
+        Col := CellIndex - RowStart
+      else if CellIndex = RowEnd then
+      begin
+        Inc(Row);
+        RowStart := RowEnd;
+        Inc(RowEnd, LOSW);
+        Col := 0;
+      end
+      else
+      begin
+        Row := CellIndex div LOSW;
+        RowStart := Row * LOSW;
+        RowEnd := RowStart + LOSW;
+        Col := CellIndex - RowStart;
+      end;
+    end;
+
+    FOverlayVertices.Count := OutCount;
+
+    gFOWCache.Valid := True;
+    gFOWCache.Owner := Self;
+    gFOWCache.LOSCells := Pointer(Cells);
+    gFOWCache.LOSCount := LOSCount;
+    gFOWCache.LOSWidth := LOSW;
+    gFOWCache.LOSHeight := LOSH;
+    gFOWCache.MapWidth := FMapWidth;
+    gFOWCache.MapHeight := FMapHeight;
+    gFOWCache.MiniWidth := FWidth;
+    gFOWCache.MiniHeight := FHeight;
+    gFOWCache.LastFogTime := Fog.FCurrentTime;
+    gFOWCache.LastUpdateTick := StartPrecisionTimer;
+  end;
+
+  if FOverlayVertices.Count = 0 then Exit;
+
   glGetFloatv($B00, @CurrentColor);
   TextureEnabled := stTexture2D in RCI.States.EnabledStates;
   LightingEnabled := stLighting in RCI.States.EnabledStates;
@@ -1213,39 +1445,27 @@ begin
   RCI.States.Disable(stBlend);
   RCI.States.SetGLColorMaterial($408, $1602);
   RCI.States.Enable(stColorMaterial);
-  CellIndex := 0;
-  while CellIndex < LineOfSight.FCount do
+
+  NeedTransform := (FMiniMapZoom <> 1.0) or (FMapCenterX <> 0.5) or (FMapCenterY <> 0.5);
+  if NeedTransform then
   begin
-    EndCell := LineOfSight.FCells^[CellIndex].FEndIndex;
-    if LineOfSight.FCells^[CellIndex].FVisibility = 0 then
-    begin
-      StartColumn := (CellIndex mod LineOfSight.FWidth + 0.5) * CellWidth + MapLeft;
-      StartRow := (CellIndex div LineOfSight.FWidth + 0.5) * CellHeight + MapTop;
-      EndColumn := (EndCell mod LineOfSight.FWidth + 0.5) * CellWidth + MapLeft;
-      EndRow := (EndCell div LineOfSight.FWidth + 0.5) * CellHeight + MapTop;
-      FirstPoint.S := (StartColumn * FMiniMapZoom - OffsetX) * Scale;
-      FirstPoint.T := (-StartRow * FMiniMapZoom + OffsetY) * Scale;
-      LastPoint.S := (EndColumn * FMiniMapZoom - OffsetX) * Scale;
-      LastPoint.T := (-EndRow * FMiniMapZoom + OffsetY) * Scale;
-      FOverlayVertices.Add(FirstPoint.S + Corner1.S, FirstPoint.T + Corner1.T);
-      FOverlayVertices.Add(FirstPoint.S + Corner2.S, FirstPoint.T + Corner2.T);
-      FOverlayVertices.Add(LastPoint.S + Corner3.S, LastPoint.T + Corner3.T);
-      FOverlayVertices.Add(LastPoint.S + Corner4.S, LastPoint.T + Corner4.T);
-    end;
-    if EndCell < CellIndex then Inc(CellIndex)
-    else CellIndex := EndCell + 1;
+    glMatrixMode($1700);
+    glPushMatrix;
+    glScalef(FMiniMapZoom, FMiniMapZoom, 1);
+    glTranslatef(-(FMapCenterX - 0.5) * FWidth, (0.5 - FMapCenterY) * FHeight, 0);
   end;
-  if FOverlayVertices.Count > 0 then
+
+  glEnableClientState($8074);
+  glVertexPointer(2, $1406, 0, FOverlayVertices.FList);
+  glDrawArrays(7, 0, FOverlayVertices.Count);
+  glDisableClientState($8074);
+
+  if NeedTransform then
   begin
-    glEnableClientState($8074);
-    glVertexPointer(2, $1406, 0, FOverlayVertices.FList);
-    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
-      glLockArraysEXT(0, FOverlayVertices.Count);
-    glDrawArrays(7, 0, FOverlayVertices.Count);
-    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
-      glUnlockArraysEXT;
-    glDisableClientState($8074);
+    glPopMatrix;
+    glMatrixMode($1701);
   end;
+
   RCI.States.SetGLState(stColorMaterial, ColorMaterialEnabled);
   RCI.States.SetGLColorMaterial(ColorMaterialFace, ColorMaterialMode);
   RCI.States.SetGLState(stBlend, BlendingEnabled);
@@ -1258,67 +1478,152 @@ end;
 { @routine $775428 TXMiniMap_DoPrmRender }
 procedure TXMiniMap.DoPrmRender(var RCI: TRenderContextInfo);
 var
-  I, LastIndex: Integer;
+  I, LastIndex, PrimCount, ItemCount, PrimIdx, VertCount, VertCap: Integer;
   Primitive: TXPrimitive;
   Item: TXMMPrimitiveItem;
-  CenterPoint, WidthVector, HeightVector, OppositeWidth, OppositeHeight: TTexPoint;
-  UnreferencedPoints: array[0..1] of TTexPoint;
-  Scale, UnreferencedScale, HalfWidth, HalfHeight, OffsetX, OffsetY, HalfZoom: Single;
-  UnreferencedPoint: TTexPoint;
+  PrimList: PPointerObjectList;
+  ItemCachePtr: PMMPrimItemCacheArray;
+  VertPtr: PMMPrimVertexArray;
+  Scale, HalfZoom, ZoomScale, ShiftX, ShiftY, DeltaTime: Single;
+  CX, CY, WX, WY, HX, HY: Single;
+  Left, Right, VBottom, VTop, HalfW, HalfH: Single;
 begin
-  if (FPrimitives.Count = 0) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
+  PrimCount := FPrimitives.Count;
+  if (PrimCount = 0) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
+
   Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
   HalfZoom := FMiniMapZoom * 0.5;
-  OffsetX := (FMapCenterX - 0.5) * FWidth * FMiniMapZoom / Scale;
-  OffsetY := (0.5 - FMapCenterY) * FHeight * FMiniMapZoom / Scale;
-  FPrimitiveCollection.Material.Apply(RCI);
-  glBegin(7);
-  glNormal3fv(@YVector);
-  LastIndex := FPrimitives.Count - 1;
-  for I := FPrimitives.Count - 1 downto 0 do
+  ZoomScale := FMiniMapZoom * Scale;
+  ShiftX := -(FMapCenterX - 0.5) * FWidth * FMiniMapZoom;
+  ShiftY := (0.5 - FMapCenterY) * FHeight * FMiniMapZoom;
+  DeltaTime := FPrimitiveDeltaTime;
+
+  ItemCount := FPrimitiveCollection.Count;
+  if ItemCount > 0 then
   begin
-    Primitive := TXPrimitive(FPrimitives.List^[I]);
+    if ItemCount > Length(gPrimItemCache) then
+      SetLength(gPrimItemCache, ItemCount);
+    ItemCachePtr := PMMPrimItemCacheArray(@gPrimItemCache[0]);
+    for I := 0 to ItemCount - 1 do
+    begin
+      Item := FPrimitiveCollection.GetItem(I);
+      if Item <> nil then
+      begin
+        ItemCachePtr^[I].Valid := True;
+        ItemCachePtr^[I].Left := Item.Left;
+        ItemCachePtr^[I].Right := Item.Right;
+        ItemCachePtr^[I].VBottom := 1.0 - Item.Bottom;
+        ItemCachePtr^[I].VTop := 1.0 - Item.Top;
+        if Item.NoZoom then
+        begin
+          ItemCachePtr^[I].HalfW := Item.Width * 0.5;
+          ItemCachePtr^[I].HalfH := Item.Height * 0.5;
+        end
+        else
+        begin
+          ItemCachePtr^[I].HalfW := Item.Width * HalfZoom;
+          ItemCachePtr^[I].HalfH := Item.Height * HalfZoom;
+        end;
+      end
+      else
+        ItemCachePtr^[I].Valid := False;
+    end;
+  end
+  else
+    ItemCachePtr := nil;
+
+  VertCount := 0;
+  VertCap := Length(gPrimVerts);
+  if VertCap < 256 then
+  begin
+    VertCap := 256;
+    SetLength(gPrimVerts, VertCap);
+  end;
+  VertPtr := PMMPrimVertexArray(@gPrimVerts[0]);
+
+  PrimList := FPrimitives.List;
+  LastIndex := PrimCount - 1;
+  for I := PrimCount - 1 downto 0 do
+  begin
+    Primitive := TXPrimitive(PrimList^[I]);
     if Primitive = nil then
     begin
       if FAvailablePrimitiveIndices.Count = 0 then PushNullPrimIndex(I);
-      if (LastIndex = I) and (LastIndex > 0) then LastIndex := LastIndex - 1;
+      if (LastIndex = I) and (LastIndex > 0) then Dec(LastIndex);
       Continue;
     end;
-    if not Primitive.Visible or (Primitive.IsBlinkMode and (Primitive.BlinkCount mod 2 <> 0)) then Continue;
-    Primitive.DoProgress(FPrimitiveDeltaTime);
-    Item := FPrimitiveCollection.GetItem(Primitive.PrimitiveIndex);
-    if not Assigned(Item) then Continue;
-    if Item.NoZoom then
+    if not Primitive.Visible then Continue;
+    if (Primitive.BlinkCount > 0) and (Primitive.BlinkInterval > 0) then
     begin
-      HalfWidth := Item.Width * 0.5;
-      HalfHeight := Item.Height * 0.5;
-    end
-    else
-    begin
-      HalfWidth := Item.Width * HalfZoom;
-      HalfHeight := Item.Height * HalfZoom;
+      if (Primitive.BlinkCount and 1) <> 0 then Continue;
+      Primitive.BlinkElapsed := Primitive.BlinkElapsed + DeltaTime;
+      if Primitive.BlinkElapsed > Primitive.BlinkInterval then
+      begin
+        Primitive.BlinkElapsed := 0;
+        Dec(Primitive.BlinkCount);
+      end;
     end;
-    CenterPoint.S := (Primitive.X * FMiniMapZoom - OffsetX) * Scale;
-    CenterPoint.T := (-Primitive.Y * FMiniMapZoom + OffsetY) * Scale;
-    WidthVector.S := Primitive.DirectionY * HalfWidth;
-    WidthVector.T := Primitive.DirectionX * HalfWidth;
-    HeightVector.S := -Primitive.DirectionX * HalfHeight;
-    HeightVector.T := Primitive.DirectionY * HalfHeight;
-    OppositeWidth.S := -WidthVector.S;
-    OppositeWidth.T := -WidthVector.T;
-    OppositeHeight.S := -HeightVector.S;
-    OppositeHeight.T := -HeightVector.T;
-    xglTexCoord2f(Item.Left, 1 - Item.Bottom);
-    glVertex2f(WidthVector.S + HeightVector.S + CenterPoint.S, WidthVector.T + HeightVector.T + CenterPoint.T);
-    xglTexCoord2f(Item.Right, 1 - Item.Bottom);
-    glVertex2f(HeightVector.S + OppositeWidth.S + CenterPoint.S, HeightVector.T + OppositeWidth.T + CenterPoint.T);
-    xglTexCoord2f(Item.Right, 1 - Item.Top);
-    glVertex2f(OppositeWidth.S + OppositeHeight.S + CenterPoint.S, OppositeWidth.T + OppositeHeight.T + CenterPoint.T);
-    xglTexCoord2f(Item.Left, 1 - Item.Top);
-    glVertex2f(WidthVector.S + OppositeHeight.S + CenterPoint.S, WidthVector.T + OppositeHeight.T + CenterPoint.T);
+    PrimIdx := Primitive.PrimitiveIndex;
+    if (PrimIdx < 0) or (PrimIdx >= ItemCount) or not ItemCachePtr^[PrimIdx].Valid then Continue;
+
+    if VertCount + 4 > VertCap then
+    begin
+      VertCap := VertCap * 2;
+      SetLength(gPrimVerts, VertCap);
+      VertPtr := PMMPrimVertexArray(@gPrimVerts[0]);
+    end;
+
+    HalfW := ItemCachePtr^[PrimIdx].HalfW;
+    HalfH := ItemCachePtr^[PrimIdx].HalfH;
+    Left := ItemCachePtr^[PrimIdx].Left;
+    Right := ItemCachePtr^[PrimIdx].Right;
+    VBottom := ItemCachePtr^[PrimIdx].VBottom;
+    VTop := ItemCachePtr^[PrimIdx].VTop;
+
+    CX := Primitive.X * ZoomScale + ShiftX;
+    CY := -Primitive.Y * ZoomScale + ShiftY;
+    WX := Primitive.DirectionY * HalfW;
+    WY := Primitive.DirectionX * HalfW;
+    HX := -Primitive.DirectionX * HalfH;
+    HY := Primitive.DirectionY * HalfH;
+
+    VertPtr^[VertCount].X := WX + HX + CX;
+    VertPtr^[VertCount].Y := WY + HY + CY;
+    VertPtr^[VertCount].U := Left;
+    VertPtr^[VertCount].V := VBottom;
+
+    VertPtr^[VertCount + 1].X := HX - WX + CX;
+    VertPtr^[VertCount + 1].Y := HY - WY + CY;
+    VertPtr^[VertCount + 1].U := Right;
+    VertPtr^[VertCount + 1].V := VBottom;
+
+    VertPtr^[VertCount + 2].X := -WX - HX + CX;
+    VertPtr^[VertCount + 2].Y := -WY - HY + CY;
+    VertPtr^[VertCount + 2].U := Right;
+    VertPtr^[VertCount + 2].V := VTop;
+
+    VertPtr^[VertCount + 3].X := WX - HX + CX;
+    VertPtr^[VertCount + 3].Y := WY - HY + CY;
+    VertPtr^[VertCount + 3].U := Left;
+    VertPtr^[VertCount + 3].V := VTop;
+
+    Inc(VertCount, 4);
   end;
-  glEnd;
-  FPrimitiveCollection.Material.UnApply(RCI);
+
+  if VertCount > 0 then
+  begin
+    FPrimitiveCollection.Material.Apply(RCI);
+    glNormal3fv(@YVector);
+    glEnableClientState($8074);
+    glVertexPointer(2, $1406, SizeOf(TMMPrimVertex), @gPrimVerts[0].X);
+    xglEnableClientState($8078);
+    xglTexCoordPointer(2, $1406, SizeOf(TMMPrimVertex), @gPrimVerts[0].U);
+    glDrawArrays(7, 0, VertCount);
+    xglDisableClientState($8078);
+    glDisableClientState($8074);
+    FPrimitiveCollection.Material.UnApply(RCI);
+  end;
+
   if (FPrimitives.Count > 0) and (FPrimitives.Count - 1 > LastIndex) then
     if LastIndex = 0 then
     begin
@@ -1333,23 +1638,19 @@ end;
 procedure TXMiniMap.DoFrmRender(var RCI: TRenderContextInfo);
 var
   Quad: TQuad;
-  OffsetX, OffsetY, Scale: Single;
+  OffsetX, OffsetY, Scale, ZoomScale: Single;
   I: Integer;
 begin
   if (not FFrustumVisible) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
   Quad := FVisibleQuad;
-  OffsetX := FMapCenterX - 0.5;
-  OffsetY := 0.5 - FMapCenterY;
-  OffsetX := OffsetX * FWidth * FMiniMapZoom;
-  OffsetY := OffsetY * FHeight * FMiniMapZoom;
+  OffsetX := (FMapCenterX - 0.5) * FWidth * FMiniMapZoom;
+  OffsetY := (0.5 - FMapCenterY) * FHeight * FMiniMapZoom;
   Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
+  ZoomScale := FMiniMapZoom * Scale;
   for I := 0 to 3 do
   begin
-    ScaleVector(Quad[I], FMiniMapZoom);
-    Quad[I][0] := Quad[I][0] - OffsetX / Scale;
-    Quad[I][2] := -Quad[I][2] + OffsetY / Scale;
-    Quad[I][0] := Quad[I][0] * Scale;
-    Quad[I][2] := Quad[I][2] * Scale;
+    Quad[I][0] := Quad[I][0] * ZoomScale - OffsetX;
+    Quad[I][2] := -Quad[I][2] * ZoomScale + OffsetY;
   end;
   FFrustumLine.SetupLineStyle(RCI);
   glBegin(1);
@@ -1357,7 +1658,7 @@ begin
   for I := 0 to 3 do
   begin
     glVertex2f(Quad[I][0], Quad[I][2]);
-    glVertex2f(Quad[(I + 1) mod 4][0], Quad[(I + 1) mod 4][2]);
+    glVertex2f(Quad[(I + 1) and 3][0], Quad[(I + 1) and 3][2]);
   end;
   glEnd;
   FFrustumLine.RestoreLineStyle(RCI);
@@ -1651,6 +1952,7 @@ begin
     FRenderTree := Value
   else
     FRenderTree := nil;
+  InvalidateMiniMapFOWCache(Self);
 end;
 { @end $7761F0 }
 

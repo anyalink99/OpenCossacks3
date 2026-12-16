@@ -2363,6 +2363,9 @@ begin
   for Index := 0 to FGlobalTypes.Count - 1 do
   begin
     ValueType := TDSTypeBase(FGlobalTypes.List^[Index]);
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    ScriptUnregisterObj(ValueType);
+    {$ENDIF}{$ENDIF}
     RemoveType(ValueType);
     ValueType.Destroy;
   end;
@@ -3565,9 +3568,22 @@ end;
 
 { @routine $70AEA0 TXDMScript_CleanSerialTypes }
 procedure TXDMScript.CleanSerialTypes;
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  I: Integer;
+  SerialType: TDSTypeBase;
+{$ENDIF}{$ENDIF}
 begin
   if FTypeBaseByTypeName <> nil then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    for I := FTypeBaseByTypeName.GetTypeCount - 1 downto 0 do
+    begin
+      SerialType := FTypeBaseByTypeName.GetTypeByIndex(I);
+      if (SerialType <> nil) and (SerialType.Parent = FTypeBaseByTypeName) then
+        ScriptUnregisterObj(SerialType);
+    end;
+    {$ENDIF}{$ENDIF}
     FTypeBaseByTypeName.CleanConstants;
     FTypeBaseByTypeName.CleanTypes;
     FTypeBaseByTypeName.CleanFunctions;
@@ -3784,11 +3800,20 @@ var
   Info: TXSerialProcInfo;
   Replaces: Boolean;
 begin
+  if typ = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
   Total := 0;
   case typ.TypeKind of
     dstcPointer: Total := 4;
     dstcInteger, dstcFloat, dstcBoolean: Total := typ.GetSize;
-    dstcString: Total := SizeOf(Integer) + Length(PAnsiString(addr)^);
+    dstcString:
+      if addr <> nil then
+        Total := SizeOf(Integer) + Length(PAnsiString(addr)^)
+      else
+        Total := SizeOf(Integer);
     dstcArray:
       case GetItemTypeOfArray(TDSTypeArray(typ)).TypeKind of
         dstcPointer: Total := GetWireTypeSize32(typ);
@@ -3830,6 +3855,7 @@ var
   Replaces: Boolean;
   Info: TXSerialProcInfo;
 begin
+  if (fs = nil) or (typ = nil) then Exit;
   case typ.TypeKind of
     dstcPointer: FillStreamZeroBytes(fs, 4);
     dstcInteger, dstcFloat, dstcBoolean: fs.Write(addr^, typ.GetSize);
@@ -3862,6 +3888,7 @@ end;
 procedure TXDMScript.SeekStreamTypeBase(const fs: TStream; const typ: TDSTypeBase;
   const nam: AnsiString; const sm: TXStateMachine; useproc: Boolean);
 begin
+  if (fs = nil) or (typ = nil) then Exit;
   LoadStreamTypeBase(fs, typ, nil, nil, nam, sm, useproc, False);
 end;
 { @end $70B52C }
@@ -3877,7 +3904,7 @@ var
   Handler: TXSerialProcInfo;
   ItemType: TDSTypeBase;
 begin
-  if (StoredType = nil) and (CurrentType = nil) then Exit;
+  if (Stream = nil) or ((StoredType = nil) and (CurrentType = nil)) then Exit;
   if (CurrentType = nil) or (Data = nil) then
   begin
     case StoredType.TypeKind of
@@ -3993,6 +4020,7 @@ var
   Replaces: Boolean;
   Info: TXSerialProcInfo;
 begin
+  if (fs = nil) or (typ = nil) then Exit;
   case typ.TypeKind of
     dstcPointer: fs.Seek(Int64(4), soCurrent);
     dstcInteger, dstcFloat, dstcBoolean: fs.Read(addr^, typ.GetSize);
@@ -4435,8 +4463,60 @@ begin
 end;
 { @end $70CC0C }
 
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+procedure CallSerialStreamProcWin64(Handler: TDSFunction; Stream: TStream);
+var
+  Arguments: array of Pointer;
+  StreamWasRegistered: Boolean;
+  StreamHandle: TScriptHandle;
+begin
+  if (Handler = nil) or (Handler.Address = nil) then Exit;
+  StreamWasRegistered := (Stream = nil) or
+    (GlobalScriptHandleTable.FindHandle(Pointer(Stream)) <> SCRIPT_HANDLE_NIL);
+  if Stream <> nil then
+    StreamHandle := ScriptObjToHandle(Stream)
+  else
+    StreamHandle := SCRIPT_HANDLE_NIL;
+  try
+    SetLength(Arguments, 1);
+    Arguments[0] := Pointer(PtrInt(StreamHandle));
+    CallScriptProc(PtrInt(Handler.Address), Arguments);
+  finally
+    if not StreamWasRegistered then
+      ScriptUnregisterObj(Stream);
+  end;
+end;
+
+function SerialArgToScriptSlotWin64(Handler: TDSFunction; ArgIndex: Integer; Obj: TObject): Pointer;
+var
+  Arg: TDSVariable;
+begin
+  if Obj = nil then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  if (Handler <> nil) and (ArgIndex >= 0) and (ArgIndex < Handler.GetArgsCount) then
+  begin
+    Arg := Handler.GetArgByIndex(ArgIndex);
+    if (Arg <> nil) and (Arg.ValueType <> nil) and
+       (Arg.ValueType.TypeKind = dstcInteger) and (not (dsoReference in Arg.Flags)) then
+    begin
+      Result := Pointer(PtrInt(ScriptObjToHandle(Obj)));
+      Exit;
+    end;
+  end;
+  Result := Pointer(Obj);
+end;
+{$ENDIF}{$ENDIF}
+
 { @routine $70CDF0 TXDMScript_CallProcBeforeSerial }
 procedure TXDMScript.CallProcBeforeSerial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  CallSerialStreamProcWin64(FBeforeSerialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4447,10 +4527,27 @@ begin
     CallScriptProc(PtrInt(FBeforeSerialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if (FBeforeSerialize <> nil) and (FBeforeSerialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FBeforeSerialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70CDF0 }
 
 { @routine $70CEA0 TXDMScript_CallProcAfterSerial }
 procedure TXDMScript.CallProcAfterSerial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  CallSerialStreamProcWin64(FAfterSerialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4461,10 +4558,27 @@ begin
     CallScriptProc(PtrInt(FAfterSerialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if (FAfterSerialize <> nil) and (FAfterSerialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FAfterSerialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70CEA0 }
 
 { @routine $70CF50 TXDMScript_CallProcFinalSerial }
 procedure TXDMScript.CallProcFinalSerial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  CallSerialStreamProcWin64(FFinalSerialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4475,10 +4589,27 @@ begin
     CallScriptProc(PtrInt(FFinalSerialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if (FFinalSerialize <> nil) and (FFinalSerialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FFinalSerialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70CF50 }
 
 { @routine $70D000 TXDMScript_CallProcBeforeUnserial }
 procedure TXDMScript.CallProcBeforeUnserial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  CallSerialStreamProcWin64(FBeforeUnserialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4489,10 +4620,27 @@ begin
     CallScriptProc(PtrInt(FBeforeUnserialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if (FBeforeUnserialize <> nil) and (FBeforeUnserialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FBeforeUnserialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70D000 }
 
 { @routine $70D0B0 TXDMScript_CallProcAfterUnserial }
 procedure TXDMScript.CallProcAfterUnserial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  CallSerialStreamProcWin64(FAfterUnserialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4503,10 +4651,29 @@ begin
     CallScriptProc(PtrInt(FAfterUnserialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if (FAfterUnserialize <> nil) and (FAfterUnserialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FAfterUnserialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70D0B0 }
 
 { @routine $70D160 TXDMScript_CallProcFinalUnserial }
 procedure TXDMScript.CallProcFinalUnserial(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+begin
+  if FSerialProcList <> nil then
+    FSerialProcList.DoPostList;
+  CallSerialStreamProcWin64(FFinalUnserialize, Stream);
+end;
+{$ELSE}
 var
   Arguments: array of Pointer;
 begin
@@ -4519,14 +4686,39 @@ begin
     CallScriptProc(PtrInt(FFinalUnserialize.Address), Arguments);
   end;
 end;
+{$ENDIF}{$ELSE}
+var
+  Arguments: array of Pointer;
+begin
+  if FSerialProcList <> nil then
+    FSerialProcList.DoPostList;
+  if (FFinalUnserialize <> nil) and (FFinalUnserialize.Address <> nil) then
+  begin
+    SetLength(Arguments, 1);
+    Arguments[0] := Stream;
+    CallScriptProc(PtrInt(FFinalUnserialize.Address), Arguments);
+  end;
+end;
+{$ENDIF}
 { @end $70D160 }
 
 { @routine $70D1F8 TXDMScript_LoadFromBinStream }
 procedure TXDMScript.LoadFromBinStream(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  StreamWasRegistered: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   if FTypeBaseByTypeName = nil then
     GetOrCreateSerialTypes;
   CleanSerialTypes;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  StreamWasRegistered := (Stream = nil) or
+    (GlobalScriptHandleTable.FindHandle(Pointer(Stream)) <> SCRIPT_HANDLE_NIL);
+  if Stream <> nil then
+    ScriptObjToHandle(Stream);
+  try
+  {$ENDIF}{$ENDIF}
   Stream.Read(FSerialTypeCount, SizeOf(FSerialTypeCount));
   Stream.Read(FSerialMachineObjectCount, SizeOf(FSerialMachineObjectCount));
   Stream.Read(FSerialVariableCount, SizeOf(FSerialVariableCount));
@@ -4538,15 +4730,32 @@ begin
   if FSerialVariableCount > 0 then
     LoadSerializedFromBinStream(Stream);
   CallProcAfterUnserial(Stream);
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  finally
+    if not StreamWasRegistered then
+      ScriptUnregisterObj(Stream);
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $70D1F8 }
 
 { @routine $70D2A4 TXDMScript_SaveToBinStream }
 procedure TXDMScript.SaveToBinStream(Stream: TStream);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  StreamWasRegistered: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   if FTypeBaseByTypeName = nil then
     GetOrCreateSerialTypes;
   CleanSerialTypes;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  StreamWasRegistered := (Stream = nil) or
+    (GlobalScriptHandleTable.FindHandle(Pointer(Stream)) <> SCRIPT_HANDLE_NIL);
+  if Stream <> nil then
+    ScriptObjToHandle(Stream);
+  try
+  {$ENDIF}{$ENDIF}
   SerializedToSerialTypes(False);
   FSerialMachineObjectCount := MachineLibraryToSerialTypes(False);
   FSerialTypeCount := FTypeBaseByTypeName.GetTypeCount;
@@ -4562,6 +4771,12 @@ begin
   if FSerialVariableCount > 0 then
     SaveSerializedToBinStream(Stream);
   CallProcAfterSerial(Stream);
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  finally
+    if not StreamWasRegistered then
+      ScriptUnregisterObj(Stream);
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $70D2A4 }
 
@@ -5098,17 +5313,64 @@ end;
 
 { @routine $70EB44 TXSerialProcInfo_DoSerialize }
 procedure TXSerialProcInfo.DoSerialize(Stream, Data, Name, Machine, ValueType: Pointer);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  StreamWasRegistered: Boolean;
+  StreamArg, MachineArg, TypeArg: Pointer;
+{$ENDIF}{$ENDIF}
 begin
   if (Serialize <> nil) and (Serialize.Address <> nil) and (Serialize.GetArgsCount < 6) then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    StreamWasRegistered := (Stream = nil) or
+      (GlobalScriptHandleTable.FindHandle(Stream) <> SCRIPT_HANDLE_NIL);
+    StreamArg := SerialArgToScriptSlotWin64(Serialize, 0, TStream(Stream));
+    MachineArg := SerialArgToScriptSlotWin64(Serialize, 3, TXStateMachine(Machine));
+    TypeArg := SerialArgToScriptSlotWin64(Serialize, 4, TDSTypeBase(ValueType));
+    try
+      CallProc(Serialize, StreamArg, Data, Name, MachineArg, TypeArg, nil, nil);
+    finally
+      if not StreamWasRegistered then
+        ScriptUnregisterObj(TStream(Stream));
+    end;
+    {$ELSE}
     CallProc(Serialize, Stream, Data, Name, Machine, ValueType, nil, nil);
+    {$ENDIF}{$ELSE}
+    CallProc(Serialize, Stream, Data, Name, Machine, ValueType, nil, nil);
+    {$ENDIF}
+  end;
 end;
 { @end $70EB44 }
 
 { @routine $70EB94 TXSerialProcInfo_DoUnserialize }
 procedure TXSerialProcInfo.DoUnserialize(Stream, Data, Name, Machine, ValueType, SavedType, ExactType: Pointer);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  StreamWasRegistered: Boolean;
+  StreamArg, MachineArg, TypeArg, SavedTypeArg: Pointer;
+{$ENDIF}{$ENDIF}
 begin
   if (Unserialize <> nil) and (Unserialize.Address <> nil) and (Unserialize.GetArgsCount < 8) then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    StreamWasRegistered := (Stream = nil) or
+      (GlobalScriptHandleTable.FindHandle(Stream) <> SCRIPT_HANDLE_NIL);
+    StreamArg := SerialArgToScriptSlotWin64(Unserialize, 0, TStream(Stream));
+    MachineArg := SerialArgToScriptSlotWin64(Unserialize, 3, TXStateMachine(Machine));
+    TypeArg := SerialArgToScriptSlotWin64(Unserialize, 4, TDSTypeBase(ValueType));
+    SavedTypeArg := SerialArgToScriptSlotWin64(Unserialize, 5, TDSTypeBase(SavedType));
+    try
+      CallProc(Unserialize, StreamArg, Data, Name, MachineArg, TypeArg, SavedTypeArg, ExactType);
+    finally
+      if not StreamWasRegistered then
+        ScriptUnregisterObj(TStream(Stream));
+    end;
+    {$ELSE}
     CallProc(Unserialize, Stream, Data, Name, Machine, ValueType, SavedType, ExactType);
+    {$ENDIF}{$ELSE}
+    CallProc(Unserialize, Stream, Data, Name, Machine, ValueType, SavedType, ExactType);
+    {$ENDIF}
+  end;
   if (UnserializePost <> nil) and (UnserializePost.Address <> nil) and (UnserializePost.GetArgsCount < 4) then
     AddPost(Data, PAnsiString(Name)^, TXStateMachine(Machine));
 end;
@@ -5118,10 +5380,22 @@ end;
 function TXSerialProcInfo.GetSerializeSize(Data, Name, Machine, ValueType: Pointer): Integer;
 var
   DataSize: Integer;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  MachineArg, TypeArg: Pointer;
+  {$ENDIF}{$ENDIF}
 begin
   if (SerializeSize <> nil) and (SerializeSize.Address <> nil) and (SerializeSize.GetArgsCount < 6) then
   begin
+    DataSize := 0;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    MachineArg := SerialArgToScriptSlotWin64(SerializeSize, 3, TXStateMachine(Machine));
+    TypeArg := SerialArgToScriptSlotWin64(SerializeSize, 4, TDSTypeBase(ValueType));
+    CallProc(SerializeSize, @DataSize, Data, Name, MachineArg, TypeArg, nil, nil);
+    {$ELSE}
     CallProc(SerializeSize, @DataSize, Data, Name, Machine, ValueType, nil, nil);
+    {$ENDIF}{$ELSE}
+    CallProc(SerializeSize, @DataSize, Data, Name, Machine, ValueType, nil, nil);
+    {$ENDIF}
     Result := DataSize;
   end
   else Result := 0;
@@ -5130,9 +5404,32 @@ end;
 
 { @routine $70EC68 TXSerialProcInfo_DoSeek }
 procedure TXSerialProcInfo.DoSeek(Stream, Name, Machine, ValueType: Pointer);
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  StreamWasRegistered: Boolean;
+  StreamArg, MachineArg, TypeArg: Pointer;
+{$ENDIF}{$ENDIF}
 begin
   if (UnserializeSeek <> nil) and (UnserializeSeek.Address <> nil) and (UnserializeSeek.GetArgsCount < 5) then
+  begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    StreamWasRegistered := (Stream = nil) or
+      (GlobalScriptHandleTable.FindHandle(Stream) <> SCRIPT_HANDLE_NIL);
+    StreamArg := SerialArgToScriptSlotWin64(UnserializeSeek, 0, TStream(Stream));
+    MachineArg := SerialArgToScriptSlotWin64(UnserializeSeek, 2, TXStateMachine(Machine));
+    TypeArg := SerialArgToScriptSlotWin64(UnserializeSeek, 3, TDSTypeBase(ValueType));
+    try
+      CallProc(UnserializeSeek, StreamArg, Name, MachineArg, TypeArg, nil, nil, nil);
+    finally
+      if not StreamWasRegistered then
+        ScriptUnregisterObj(TStream(Stream));
+    end;
+    {$ELSE}
     CallProc(UnserializeSeek, Stream, Name, Machine, ValueType, nil, nil, nil);
+    {$ENDIF}{$ELSE}
+    CallProc(UnserializeSeek, Stream, Name, Machine, ValueType, nil, nil, nil);
+    {$ENDIF}
+  end;
 end;
 { @end $70EC68 }
 
@@ -5142,6 +5439,9 @@ var
   Data, Name: Pointer;
   Item: TXSerialPostInfo;
   Machine: TXStateMachine;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  MachineArg: Pointer;
+  {$ENDIF}{$ENDIF}
 begin
   if (Index >= 0) and (Index < FPendingPostUnserialize.Count) and
      (UnserializePost <> nil) and (UnserializePost.Address <> nil) and
@@ -5151,7 +5451,14 @@ begin
     Data := Item.Data;
     Name := @Item.Name;
     Machine := Item.Machine;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    MachineArg := SerialArgToScriptSlotWin64(UnserializePost, 2, Machine);
+    CallProc(UnserializePost, Data, Name, MachineArg, nil, nil, nil, nil);
+    {$ELSE}
     CallProc(UnserializePost, Data, Name, Machine, nil, nil, nil, nil);
+    {$ENDIF}{$ELSE}
+    CallProc(UnserializePost, Data, Name, Machine, nil, nil, nil, nil);
+    {$ENDIF}
   end;
 end;
 { @end $70ECB8 }

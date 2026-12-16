@@ -87,6 +87,11 @@ type
     AbsMatrix: Boolean; // @offset $58
     BindOnStart: Boolean; // @offset $59
     BoneMatrices: Boolean; // @offset $5A
+    {$IFDEF FPC}
+    FCachedValid: Boolean;
+    FCachedInt: Integer;
+    FCachedVec: TVector;
+    {$ENDIF}
     procedure Assign(Source: TXShaderUniform); // @unbound
     procedure SaveToStruct(Node: TOSWParserStruct); // @unbound
     function GetLocation: Integer; // @addr $859170
@@ -191,8 +196,8 @@ type
     constructor Create; // @addr $85A798
     destructor Destroy; override; // @addr $85A7D4
     procedure Clear; // @addr $85A858
-    function GetCustomShader(Index: Integer): TXCustomShader; // @addr $85A834
-    function Count: Integer; // @addr $85A864
+    function GetCustomShader(Index: Integer): TXCustomShader; {$IFDEF FPC}inline;{$ENDIF} // @addr $85A834
+    function Count: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $85A864
     procedure LoadFromStruct(Node: TOSWParserStruct); // @addr $85A86C
     procedure Compile; // @addr $85A808
   end;
@@ -222,7 +227,7 @@ type
     procedure UnApplyShader(var RCI: TRenderContextInfo; Shader: TXCustomShader); // @unbound
     procedure SaveToFile(const Path: AnsiString); // @unbound
     procedure SaveToStream(Stream: TStream); // @unbound
-    function GetAppliedShader: TXCustomShader; // @addr $85ABF8
+    function GetAppliedShader: TXCustomShader; {$IFDEF FPC}inline;{$ENDIF} // @addr $85ABF8
   public
     FShaderTarget: TXShaderTarget; // @offset $81
     FShaderID: Integer; // @offset $84
@@ -234,7 +239,7 @@ type
     StackSize: Integer; // @offset $9C
     IDStack: array[1..8] of Integer; // @offset $A0
     Environment: TXCustomShaderEnv; // @offset $C0
-    function GetGLSLSupport: Boolean; // @addr $85AAE4
+    function GetGLSLSupport: Boolean; {$IFDEF FPC}inline;{$ENDIF} // @addr $85AAE4
     procedure SetShaderTarget(Value: TXShaderTarget); // @addr $85AB7C
     procedure SetShaderLevel(Value: TXShaderType); // @addr $85AB08
     function GetShaderByID(ID: Integer; ShaderType: TXShaderType): TXCustomShader; overload; // @addr $85B214 @identity GetCustomShader
@@ -674,6 +679,9 @@ begin
   begin
     Name := AName;
     Location := -1;
+    {$IFDEF FPC}
+    FCachedValid := False;
+    {$ENDIF}
   end;
 end;
 { @end $8591A8 }
@@ -691,6 +699,10 @@ begin
   Location := -1;
   BoneMatrices := False;
   AbsMatrix := False;
+  {$IFDEF FPC}
+  FCachedValid := False;
+  FCachedInt := 0;
+  {$ENDIF}
 end;
 { @end $8591D0 }
 
@@ -703,9 +715,67 @@ end;
 
 { @routine $859264 TXShaderUniform_Bind }
 procedure TXShaderUniform.Apply(var RCI: TRenderContextInfo); // @identity Bind
+{$IFDEF FPC}
+var
+  Loc, IntVal: Integer;
+{$ENDIF}
 begin
   if Assigned(Owner) then
   begin
+    {$IFDEF FPC}
+    if BindOnStart then
+    begin
+      Loc := Location;
+      if (Loc < 0) and (Name <> '') then
+        Loc := GetLocation;
+      if Loc >= 0 then
+        case UniformType of
+          sut1i:
+            begin
+              IntVal := OSWGeometry.Round(Value[0, 0]);
+              glUniform1iARB(Loc, IntVal);
+              FCachedInt := IntVal;
+              FCachedValid := True;
+            end;
+          sut1f:
+            begin
+              glUniform1fARB(Loc, Value[0, 0]);
+              FCachedVec[0] := Value[0, 0];
+              FCachedValid := True;
+            end;
+          sut2f:
+            begin
+              glUniform2fARB(Loc, Value[0, 0], Value[0, 1]);
+              FCachedVec[0] := Value[0, 0];
+              FCachedVec[1] := Value[0, 1];
+              FCachedValid := True;
+            end;
+          sut3f:
+            begin
+              glUniform3fARB(Loc, Value[0, 0], Value[0, 1], Value[0, 2]);
+              FCachedVec[0] := Value[0, 0];
+              FCachedVec[1] := Value[0, 1];
+              FCachedVec[2] := Value[0, 2];
+              FCachedValid := True;
+            end;
+          sut4f:
+            begin
+              glUniform4fARB(Loc, Value[0, 0], Value[0, 1], Value[0, 2], Value[0, 3]);
+              FCachedVec := Value[0];
+              FCachedValid := True;
+            end;
+          sutMat4f:
+            begin
+              glUniformMatrix4fvARB(Loc, 1, False, @Value);
+              FCachedValid := False;
+            end;
+        end
+      else
+        FCachedValid := False;
+    end
+    else
+      FCachedValid := False;
+    {$ELSE}
     if BindOnStart then
       case UniformType of
         sut1i: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL1i(Location, OSWGeometry.Round(Value[0,0]));
@@ -715,6 +785,7 @@ begin
         sut4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL4f(Location, Value[0]);
         sutMat4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformMatrixL4f(Location, Value);
       end;
+    {$ENDIF}
     if BoneMatrices then RCI.States.BoneMatricesLocation := GetLocation;
     if not IsStatic then RCI.States.SetSpecialTag(stagDynamicUniforms);
   end;
@@ -723,7 +794,91 @@ end;
 
 { @routine $8593C8 TXShaderUniform_BindDynamic }
 procedure TXShaderUniform.Apply(Item: TXDynamicUniform); // @identity BindDynamic
+{$IFDEF FPC}
+var
+  Loc, IntVal: Integer;
+  V0, V1, V2, V3: Single;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  Loc := Location;
+  if Loc < 0 then
+  begin
+    if Name = '' then Exit;
+    Loc := GetLocation;
+    if Loc < 0 then Exit;
+  end;
+  case UniformType of
+    sut1i:
+      begin
+        IntVal := OSWGeometry.Round(Item.Components[0, 0]);
+        if (not FCachedValid) or (FCachedInt <> IntVal) then
+        begin
+          glUniform1iARB(Loc, IntVal);
+          FCachedInt := IntVal;
+          FCachedValid := True;
+        end;
+      end;
+    sut1f:
+      begin
+        V0 := Item.Components[0, 0];
+        if (not FCachedValid) or (FCachedVec[0] <> V0) then
+        begin
+          glUniform1fARB(Loc, V0);
+          FCachedVec[0] := V0;
+          FCachedValid := True;
+        end;
+      end;
+    sut2f:
+      begin
+        V0 := Item.Components[0, 0];
+        V1 := Item.Components[0, 1];
+        if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) then
+        begin
+          glUniform2fARB(Loc, V0, V1);
+          FCachedVec[0] := V0;
+          FCachedVec[1] := V1;
+          FCachedValid := True;
+        end;
+      end;
+    sut3f:
+      begin
+        V0 := Item.Components[0, 0];
+        V1 := Item.Components[0, 1];
+        V2 := Item.Components[0, 2];
+        if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) or (FCachedVec[2] <> V2) then
+        begin
+          glUniform3fARB(Loc, V0, V1, V2);
+          FCachedVec[0] := V0;
+          FCachedVec[1] := V1;
+          FCachedVec[2] := V2;
+          FCachedValid := True;
+        end;
+      end;
+    sut4f:
+      begin
+        V0 := Item.Components[0, 0];
+        V1 := Item.Components[0, 1];
+        V2 := Item.Components[0, 2];
+        V3 := Item.Components[0, 3];
+        if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) or
+           (FCachedVec[2] <> V2) or (FCachedVec[3] <> V3) then
+        begin
+          glUniform4fARB(Loc, V0, V1, V2, V3);
+          FCachedVec[0] := V0;
+          FCachedVec[1] := V1;
+          FCachedVec[2] := V2;
+          FCachedVec[3] := V3;
+          FCachedValid := True;
+        end;
+      end;
+    sutMat4f:
+      begin
+        glUniformMatrix4fvARB(Loc, 1, False, @Item.Components);
+        FCachedValid := False;
+      end;
+  end;
+  {$ELSE}
   case UniformType of
     sut1i: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL1i(Location, OSWGeometry.Round(Item.Components[0,0]));
     sut1f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL1f(Location, Item.Components[0,0]);
@@ -732,12 +887,94 @@ begin
     sut4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL4f(Location, Item.Components[0]);
     sutMat4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformMatrixL4f(Location, Item.Components);
   end;
+  {$ENDIF}
 end;
 { @end $8593C8 }
 
 { @routine $8594F0 TXShaderUniform_ApplyDynamic }
 procedure TXShaderUniform.ApplyDynamic(var RCI: TRenderContextInfo);
+{$IFDEF FPC}
+var
+  Loc, IntVal: Integer;
+  V0, V1, V2, V3: Single;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  Loc := Location;
+  if (Loc < 0) and (Name <> '') then
+    Loc := GetLocation;
+  if Loc >= 0 then
+    case UniformType of
+      sut1i:
+        begin
+          IntVal := OSWGeometry.Round(Value[0, 0]);
+          if (not FCachedValid) or (FCachedInt <> IntVal) then
+          begin
+            glUniform1iARB(Loc, IntVal);
+            FCachedInt := IntVal;
+            FCachedValid := True;
+          end;
+        end;
+      sut1f:
+        begin
+          V0 := Value[0, 0];
+          if (not FCachedValid) or (FCachedVec[0] <> V0) then
+          begin
+            glUniform1fARB(Loc, V0);
+            FCachedVec[0] := V0;
+            FCachedValid := True;
+          end;
+        end;
+      sut2f:
+        begin
+          V0 := Value[0, 0];
+          V1 := Value[0, 1];
+          if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) then
+          begin
+            glUniform2fARB(Loc, V0, V1);
+            FCachedVec[0] := V0;
+            FCachedVec[1] := V1;
+            FCachedValid := True;
+          end;
+        end;
+      sut3f:
+        begin
+          V0 := Value[0, 0];
+          V1 := Value[0, 1];
+          V2 := Value[0, 2];
+          if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) or (FCachedVec[2] <> V2) then
+          begin
+            glUniform3fARB(Loc, V0, V1, V2);
+            FCachedVec[0] := V0;
+            FCachedVec[1] := V1;
+            FCachedVec[2] := V2;
+            FCachedValid := True;
+          end;
+        end;
+      sut4f:
+        begin
+          V0 := Value[0, 0];
+          V1 := Value[0, 1];
+          V2 := Value[0, 2];
+          V3 := Value[0, 3];
+          if (not FCachedValid) or (FCachedVec[0] <> V0) or (FCachedVec[1] <> V1) or
+             (FCachedVec[2] <> V2) or (FCachedVec[3] <> V3) then
+          begin
+            glUniform4fARB(Loc, V0, V1, V2, V3);
+            FCachedVec[0] := V0;
+            FCachedVec[1] := V1;
+            FCachedVec[2] := V2;
+            FCachedVec[3] := V3;
+            FCachedValid := True;
+          end;
+        end;
+      sutMat4f:
+        begin
+          glUniformMatrix4fvARB(Loc, 1, False, @Value);
+          FCachedValid := False;
+        end;
+    end;
+  {$ELSE}
   case UniformType of
     sut1i: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL1i(Location, OSWGeometry.Round(Value[0,0]));
     sut1f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL1f(Location, Value[0,0]);
@@ -746,6 +983,7 @@ begin
     sut4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformL4f(Location, Value[0]);
     sutMat4f: if GetLocation >= 0 then Owner.ProgramHandle.SetUniformMatrixL4f(Location, Value);
   end;
+  {$ENDIF}
   if BoneMatrices then RCI.States.BoneMatricesLocation := GetLocation;
   if not IsStatic then RCI.States.SetSpecialTag(stagDynamicUniforms);
 end;
@@ -764,6 +1002,9 @@ begin
     BoneMatrices := Source.BoneMatrices;
     AbsMatrix := Source.AbsMatrix;
     Location := -1;
+    {$IFDEF FPC}
+    FCachedValid := False;
+    {$ENDIF}
   end;
 end;
 
@@ -840,17 +1081,17 @@ begin
   SupportsSkinning := False;
   MaxBones := 0;
   Decal := False;
-  ShadowColorLocation := -1;
-  EyePosLocation := -1;
-  CameraMVMLocation := -1;
-  FogModeLocation := -1;
-  ShadowedLocation := -1;
-  TexShadowLocation := -1;
-  VertexColorLocation := -1;
-  NewTimeLocation := -1;
-  TexGenLocation := -1;
-  ShadowSizeLocation := -1;
-  PostProcLocation := -1;
+  ShadowColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  EyePosLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  CameraMVMLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  FogModeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowedLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexShadowLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  VertexColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  NewTimeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexGenLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowSizeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  PostProcLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
 end;
 { @end $859958 }
 
@@ -924,18 +1165,24 @@ begin
   Initialized := False;
   Active := False;
   ProgramHandle.DestroyHandle;
-  for I := 0 to Uniforms.Count - 1 do TXShaderUniform(Uniforms[I]).Location := -1;
-  ShadowColorLocation := -1;
-  EyePosLocation := -1;
-  CameraMVMLocation := -1;
-  FogModeLocation := -1;
-  ShadowedLocation := -1;
-  TexShadowLocation := -1;
-  VertexColorLocation := -1;
-  NewTimeLocation := -1;
-  TexGenLocation := -1;
-  ShadowSizeLocation := -1;
-  PostProcLocation := -1;
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    TXShaderUniform(Uniforms.List^[I]).Location := -1;
+    {$IFDEF FPC}
+    TXShaderUniform(Uniforms.List^[I]).FCachedValid := False;
+    {$ENDIF}
+  end;
+  ShadowColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  EyePosLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  CameraMVMLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  FogModeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowedLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexShadowLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  VertexColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  NewTimeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexGenLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowSizeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  PostProcLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
 end;
 { @end $859CA0 }
 
@@ -954,17 +1201,17 @@ begin
   SupportsSkinning := False;
   MaxBones := 0;
   Decal := False;
-  ShadowColorLocation := -1;
-  EyePosLocation := -1;
-  CameraMVMLocation := -1;
-  FogModeLocation := -1;
-  ShadowedLocation := -1;
-  TexShadowLocation := -1;
-  VertexColorLocation := -1;
-  NewTimeLocation := -1;
-  TexGenLocation := -1;
-  ShadowSizeLocation := -1;
-  PostProcLocation := -1;
+  ShadowColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  EyePosLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  CameraMVMLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  FogModeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowedLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexShadowLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  VertexColorLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  NewTimeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  TexGenLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  ShadowSizeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  PostProcLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
 end;
 { @end $859D2C }
 
@@ -1049,61 +1296,61 @@ var I: Integer;
 begin
   if srShadowColor in EnvFlags then
   begin
-    if ShadowColorLocation = -1 then ShadowColorLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowColor]);
+    if ShadowColorLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then ShadowColorLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowColor]);
     if ShadowColorLocation >= 0 then ProgramHandle.SetUniformL4f(ShadowColorLocation, Env.ShadowColor);
   end;
   if srEyePos in EnvFlags then
   begin
-    if EyePosLocation = -1 then EyePosLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srEyePos]);
+    if EyePosLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then EyePosLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srEyePos]);
     if EyePosLocation >= 0 then ProgramHandle.SetUniformL4f(EyePosLocation, Env.EyePos);
   end;
   if srCameraMVM in EnvFlags then
   begin
-    if CameraMVMLocation = -1 then CameraMVMLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srCameraMVM]);
+    if CameraMVMLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then CameraMVMLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srCameraMVM]);
     if CameraMVMLocation >= 0 then ProgramHandle.SetUniformMatrixL4f(CameraMVMLocation, Env.CameraMVM);
   end;
   if srFogMode in EnvFlags then
   begin
-    if FogModeLocation = -1 then FogModeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
+    if FogModeLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then FogModeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
     if FogModeLocation >= 0 then if Env.FogEnabled and (stFog in RCI.States.EnabledStates) then ProgramHandle.SetUniformL1i(FogModeLocation, Ord(Env.FogMode) + 1)
         else ProgramHandle.SetUniformL1i(FogModeLocation, 0);
   end;
   if srShadowed in EnvFlags then
   begin
-    if ShadowedLocation = -1 then ShadowedLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowed]);
+    if ShadowedLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then ShadowedLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowed]);
     if ShadowedLocation >= 0 then if Env.Shadowed then ProgramHandle.SetUniformL1i(ShadowedLocation, 1) else ProgramHandle.SetUniformL1i(ShadowedLocation, 0);
   end;
   if srTexShadow in EnvFlags then
   begin
-    if TexShadowLocation = -1 then TexShadowLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexShadow]);
+    if TexShadowLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then TexShadowLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexShadow]);
     if TexShadowLocation >= 0 then ProgramHandle.SetUniformL1i(TexShadowLocation, Env.TexShadow);
   end;
   if srVertexColor in EnvFlags then
   begin
-    if VertexColorLocation = -1 then VertexColorLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
+    if VertexColorLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then VertexColorLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
     if VertexColorLocation >= 0 then ProgramHandle.SetUniformL1i(VertexColorLocation, Env.VertexColor);
   end;
   if srNewTime in EnvFlags then
   begin
-    if NewTimeLocation = -1 then NewTimeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srNewTime]);
+    if NewTimeLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then NewTimeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srNewTime]);
     if NewTimeLocation >= 0 then ProgramHandle.SetUniformL1f(NewTimeLocation, Env.NewTime);
   end;
   if srTexGen in EnvFlags then
   begin
-    if TexGenLocation = -1 then TexGenLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexGen]);
+    if TexGenLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then TexGenLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexGen]);
     if TexGenLocation >= 0 then ProgramHandle.SetUniformL1i(TexGenLocation, Env.TexGen);
   end;
   if srShadowSize in EnvFlags then
   begin
-    if ShadowSizeLocation = -1 then ShadowSizeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowSize]);
+    if ShadowSizeLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then ShadowSizeLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srShadowSize]);
     if ShadowSizeLocation >= 0 then ProgramHandle.SetUniformL1i(ShadowSizeLocation, Env.ShadowSize);
   end;
   if srPostProc in EnvFlags then
   begin
-    if PostProcLocation = -1 then PostProcLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srPostProc]);
+    if PostProcLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then PostProcLocation := ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srPostProc]);
     if PostProcLocation >= 0 then ProgramHandle.SetUniformL1fv(PostProcLocation, 6, @Env.PostProc);
   end;
-  for I := 0 to Uniforms.Count - 1 do TXShaderUniform(Uniforms[I]).Apply(RCI);
+  for I := 0 to Uniforms.Count - 1 do TXShaderUniform(Uniforms.List^[I]).Apply(RCI);
 end;
 { @end $859EB4 }
 
@@ -1241,8 +1488,110 @@ end;
 
 { @routine $85A694 TXCustomShader_ApplyDynamicUniforms }
 procedure TXCustomShader.ApplyDynamicUniforms(Values: TXDynamicUniforms);
-var I: Integer; Item: TXDynamicUniform; Uniform: TXShaderUniform;
+var
+  I: Integer;
+  Item: TXDynamicUniform;
+  Uniform: TXShaderUniform;
+{$IFDEF FPC}
+  Cnt, Loc, IntVal: Integer;
+  ItemsList, UniformsList: PPointerObjectList;
+  V0, V1, V2, V3: Single;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  Cnt := Values.FItems.Count;
+  if Cnt = 0 then Exit;
+  ItemsList := Values.FItems.List;
+  UniformsList := Uniforms.List;
+  for I := 0 to Cnt - 1 do
+  begin
+    Item := TXDynamicUniform(ItemsList^[I]);
+    Uniform := TXShaderUniform(UniformsList^[Item.UniformIndex]);
+    if not Uniform.IsStatic then
+    begin
+      if Uniform.AbsMatrix then Item.Components := Values.SourceObject.AbsoluteMatrixAsAddress^;
+      Loc := Uniform.Location;
+      if Loc < 0 then
+      begin
+        if Uniform.Name = '' then Continue;
+        Loc := Uniform.GetLocation;
+        if Loc < 0 then Continue;
+      end;
+      case Uniform.UniformType of
+        sut1i:
+          begin
+            IntVal := OSWGeometry.Round(Item.Components[0, 0]);
+            if (not Uniform.FCachedValid) or (Uniform.FCachedInt <> IntVal) then
+            begin
+              glUniform1iARB(Loc, IntVal);
+              Uniform.FCachedInt := IntVal;
+              Uniform.FCachedValid := True;
+            end;
+          end;
+        sut1f:
+          begin
+            V0 := Item.Components[0, 0];
+            if (not Uniform.FCachedValid) or (Uniform.FCachedVec[0] <> V0) then
+            begin
+              glUniform1fARB(Loc, V0);
+              Uniform.FCachedVec[0] := V0;
+              Uniform.FCachedValid := True;
+            end;
+          end;
+        sut2f:
+          begin
+            V0 := Item.Components[0, 0];
+            V1 := Item.Components[0, 1];
+            if (not Uniform.FCachedValid) or (Uniform.FCachedVec[0] <> V0) or (Uniform.FCachedVec[1] <> V1) then
+            begin
+              glUniform2fARB(Loc, V0, V1);
+              Uniform.FCachedVec[0] := V0;
+              Uniform.FCachedVec[1] := V1;
+              Uniform.FCachedValid := True;
+            end;
+          end;
+        sut3f:
+          begin
+            V0 := Item.Components[0, 0];
+            V1 := Item.Components[0, 1];
+            V2 := Item.Components[0, 2];
+            if (not Uniform.FCachedValid) or (Uniform.FCachedVec[0] <> V0) or
+               (Uniform.FCachedVec[1] <> V1) or (Uniform.FCachedVec[2] <> V2) then
+            begin
+              glUniform3fARB(Loc, V0, V1, V2);
+              Uniform.FCachedVec[0] := V0;
+              Uniform.FCachedVec[1] := V1;
+              Uniform.FCachedVec[2] := V2;
+              Uniform.FCachedValid := True;
+            end;
+          end;
+        sut4f:
+          begin
+            V0 := Item.Components[0, 0];
+            V1 := Item.Components[0, 1];
+            V2 := Item.Components[0, 2];
+            V3 := Item.Components[0, 3];
+            if (not Uniform.FCachedValid) or (Uniform.FCachedVec[0] <> V0) or
+               (Uniform.FCachedVec[1] <> V1) or (Uniform.FCachedVec[2] <> V2) or
+               (Uniform.FCachedVec[3] <> V3) then
+            begin
+              glUniform4fARB(Loc, V0, V1, V2, V3);
+              Uniform.FCachedVec[0] := V0;
+              Uniform.FCachedVec[1] := V1;
+              Uniform.FCachedVec[2] := V2;
+              Uniform.FCachedVec[3] := V3;
+              Uniform.FCachedValid := True;
+            end;
+          end;
+        sutMat4f:
+          begin
+            glUniformMatrix4fvARB(Loc, 1, False, @Item.Components);
+            Uniform.FCachedValid := False;
+          end;
+      end;
+    end;
+  end;
+  {$ELSE}
   for I := 0 to Values.FItems.Count - 1 do
   begin
     Item := TXDynamicUniform(Values.FItems.List^[I]);
@@ -1253,19 +1602,38 @@ begin
       Uniform.Apply(Item);
     end;
   end;
+  {$ENDIF}
 end;
 { @end $85A694 }
 
 { @routine $85A714 TXCustomShader_BindObjectUniforms }
 procedure TXCustomShader.ApplyDynamicUniforms(var RCI: TRenderContextInfo; Obj: TOSWBaseSceneObject); // @identity BindObjectUniforms
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Uniform: TXShaderUniform;
+  UniformsList: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  UniformsList := Uniforms.List;
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    Uniform := TXShaderUniform(UniformsList^[I]);
+    if not Uniform.IsStatic then
+    begin
+      if Uniform.AbsMatrix then Uniform.Value := Obj.AbsoluteMatrixAsAddress^;
+      Uniform.ApplyDynamic(RCI);
+    end;
+  end;
+  {$ELSE}
   for I := 0 to Uniforms.Count - 1 do
     if not TXShaderUniform(Uniforms[I]).IsStatic then
     begin
       if TXShaderUniform(Uniforms[I]).AbsMatrix then TXShaderUniform(Uniforms[I]).Value := Obj.AbsoluteMatrix;
       TXShaderUniform(Uniforms[I]).ApplyDynamic(RCI);
     end;
+  {$ENDIF}
 end;
 { @end $85A714 }
 
@@ -1308,7 +1676,7 @@ end;
 { @routine $85A834 TXCustomShaderLibrary_GetCustomShader }
 function TXCustomShaderLibrary.GetCustomShader(Index: Integer): TXCustomShader;
 begin
-  if (Index >= 0) and (Index < Items.Count) then Result := TXCustomShader(Items[Index])
+  if (Index >= 0) and (Index < Items.Count) then Result := TXCustomShader({$IFDEF FPC}Items.List^[Index]{$ELSE}Items[Index]{$ENDIF})
   else Result := nil;
 end;
 { @end $85A834 }
@@ -1468,6 +1836,36 @@ end;
 { @routine $85AC30 TXLightShader_GetCurrentShader }
 function TXLightShader.GetCurrentShader: TXCustomShader;
 begin
+  {$IFDEF FPC}
+  case FShaderType of
+    stSM20:
+      case FShaderTarget of
+        stHF: Result := HeightFieldSM20;
+        stDef: Result := DefaultSM20;
+        stNon: Result := NoneSM20;
+        stGrass: Result := GrassSM20;
+        stDecal: Result := DecalSM20;
+        stDecalCubeMap: Result := DecalCubeMapSM20;
+        stCustom: Result := CustomSM20.GetCustomShader(FShaderID);
+      else
+        Result := nil;
+      end;
+    stSM30:
+      case FShaderTarget of
+        stHF: Result := HeightFieldSM30;
+        stDef: Result := DefaultSM30;
+        stNon: Result := NoneSM30;
+        stGrass: Result := GrassSM30;
+        stDecal: Result := DecalSM30;
+        stDecalCubeMap: Result := DecalCubeMapSM30;
+        stCustom: Result := CustomSM30.GetCustomShader(FShaderID);
+      else
+        Result := nil;
+      end;
+  else
+    Result := nil;
+  end;
+  {$ELSE}
   if FShaderType = stSM20 then
   begin
     if ShaderTarget = stHF then Result := HeightFieldSM20
@@ -1493,6 +1891,7 @@ begin
       else Result := nil;
   end
   else Result := nil;
+  {$ENDIF}
 end;
 { @end $85AC30 }
 
@@ -1897,7 +2296,7 @@ begin
     Shader := GetAppliedShader;
     if Assigned(Shader) and Shader.Active and (srVertexColor in Shader.EnvFlags) then
     begin
-      if Shader.VertexColorLocation = -1 then Shader.VertexColorLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
+      if Shader.VertexColorLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then Shader.VertexColorLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
       if Shader.VertexColorLocation >= 0 then Shader.ProgramHandle.SetUniformL1i(Shader.VertexColorLocation, 1);
     end
     else glEnable(cOSWStateToGLEnum[State]);
@@ -1907,7 +2306,7 @@ begin
     Shader := GetAppliedShader;
     if Assigned(Shader) and Shader.Active and (srFogMode in Shader.EnvFlags) and Environment.FogEnabled then
     begin
-      if Shader.FogModeLocation = -1 then Shader.FogModeLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
+      if Shader.FogModeLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then Shader.FogModeLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
       if Shader.FogModeLocation >= 0 then Shader.ProgramHandle.SetUniformL1i(Shader.FogModeLocation, Ord(Environment.FogMode) + 1);
     end;
     glEnable(cOSWStateToGLEnum[State]);
@@ -1925,7 +2324,7 @@ begin
     Shader := GetAppliedShader;
     if Assigned(Shader) and Shader.Active and (srVertexColor in Shader.EnvFlags) then
     begin
-      if Shader.VertexColorLocation = -1 then Shader.VertexColorLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
+      if Shader.VertexColorLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then Shader.VertexColorLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srVertexColor]);
       if Shader.VertexColorLocation >= 0 then Shader.ProgramHandle.SetUniformL1i(Shader.VertexColorLocation, 0);
     end
     else glDisable(cOSWStateToGLEnum[State]);
@@ -1935,7 +2334,7 @@ begin
     Shader := GetAppliedShader;
     if Assigned(Shader) and Shader.Active and (srFogMode in Shader.EnvFlags) and Environment.FogEnabled then
     begin
-      if Shader.FogModeLocation = -1 then Shader.FogModeLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
+      if Shader.FogModeLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then Shader.FogModeLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srFogMode]);
       if Shader.FogModeLocation >= 0 then Shader.ProgramHandle.SetUniformL1i(Shader.FogModeLocation, Ord(Environment.FogMode) + 1);
     end;
     glDisable(cOSWStateToGLEnum[State]);
@@ -1951,7 +2350,7 @@ begin
   Shader := GetAppliedShader;
   if Assigned(Shader) and Shader.Active and (srTexGen in Shader.EnvFlags) then
   begin
-    if Shader.TexGenLocation = -1 then Shader.TexGenLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexGen]);
+    if Shader.TexGenLocation = {$IFDEF FPC}-2{$ELSE}-1{$ENDIF} then Shader.TexGenLocation := Shader.ProgramHandle.GetUniformLocation(cTXShaderRegisterValue[srTexGen]);
     if Shader.TexGenLocation >= 0 then Shader.ProgramHandle.SetUniformL1i(Shader.TexGenLocation, Value);
   end;
 end;
