@@ -299,7 +299,7 @@ const
 
 implementation
 
-uses XTypes, OSWSerializer, XMisc, SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}XProject, XDScriptLan, XDScriptMisc, OSWKeyboard, XGuiComboBox, XGuiPageControl, XGuiBackground, XFont, XWideFont, debug, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+uses XTypes, OSWSerializer, XMisc, SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}XProject, XDScriptLan, XDScriptMisc, OSWKeyboard, XGuiComboBox, XGuiPageControl, XGuiBackground, XFont, XWideFont, debug, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XLiveModSwitcher{$ENDIF}{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 function GuiElementHandleStr(Obj: TObject): AnsiString;
 begin
@@ -522,6 +522,8 @@ var
 {$ENDIF}{$ENDIF}
 begin
   DestroyProgressControlThread;
+  if ActiveDropDownComboBox <> nil then
+    ActiveDropDownComboBox.CloseUp;
   ClearElements;
   UnregisterAllShortcuts;
   FreeAndNil(FShortcuts);
@@ -3039,6 +3041,9 @@ end;
 { @routine $771310 TXProgressControl_ProgressGUI }
 procedure TXProgressControl.ProgressGUI;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then Exit;
+  {$ENDIF}{$ENDIF}
   if FControl = nil then Exit;
   try
     FControl.DoProgressGUI;
@@ -3056,6 +3061,9 @@ end;
 { @routine $7713DC TXProgressControl_ProgressKey }
 procedure TXProgressControl.ProgressKey;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then Exit;
+  {$ENDIF}{$ENDIF}
   if FControl = nil then Exit;
   try
     if TOSWKeyboard.UpdateKeysUpState then FControl.ProgressShortcuts;

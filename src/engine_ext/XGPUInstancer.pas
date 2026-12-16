@@ -54,12 +54,20 @@ uses
   Windows, SysUtils, OSWGeometry;
 
 const
-  GPU_INSTANCER_VERSION     = '1.0.0';
+  GPU_INSTANCER_VERSION     = '2.0.0';
   GPU_VERTEX_SIZE           = 32;
+  GPU_SKINNED_VERTEX_SIZE   = 64;
   GPU_INSTANCE_DATA_SIZE    = 80;
+  GPU_SKINNED_INST_SIZE     = 64;
   GPU_STREAM_RING_SLOTS     = 4;
   GPU_MESH_CACHE_INIT_CAP   = 1024;
   GPU_BATCH_HASH_INIT_CAP   = 512;
+  GPU_SKINNED_LOD_COUNT     = 4;
+  GPU_BONE_ATLAS_UNIT       = 6;
+  GPU_BONE_ATLAS_MAX_BONES  = 64;
+  GPU_BONE_ATLAS_WIDTH      = 256; { 64 bones * 4 RGBA32F texels per mat4 }
+  GPU_BONE_ATLAS_INIT_ROWS  = 256;
+  GPU_BONE_ATLAS_MAX_ROWS   = 4096;
 
 type
 {$IFNDEF FPC}
@@ -83,6 +91,200 @@ type
   PGpuVertexArray = ^TGpuVertexArray;
   TGpuVertexDynArray = array of TGpuVertex;
   TVectorDynArray = array of TVector;
+
+  { 64-byte aligned interleaved GPU skinned vertex:
+      Pos     -> offset  0..11 : glVertexPointer(3, GL_FLOAT, 64, 0)
+      Norm    -> offset 12..23 : glNormalPointer(GL_FLOAT, 64, 12)
+      UV      -> offset 24..31 : glTexCoordPointer(2, GL_FLOAT, 64, 24) on unit 0
+      Weights -> offset 32..47 : glTexCoordPointer(4, GL_FLOAT, 64, 32) on WeightsTexUnit
+      BoneIDs -> offset 48..63 : glTexCoordPointer(4, GL_FLOAT, 64, 48) on BoneIDsTexUnit }
+  PGpuSkinnedVertex = ^TGpuSkinnedVertex;
+  TGpuSkinnedVertex = packed record
+    Pos: TAffineVector;    { offset  0..11 : 12 bytes }
+    Norm: TAffineVector;   { offset 12..23 : 12 bytes }
+    UV: TTexPoint;         { offset 24..31 :  8 bytes }
+    Weights: TVector;      { offset 32..47 : 16 bytes }
+    BoneIDs: TVector;      { offset 48..63 : 16 bytes }
+  end;
+  TGpuSkinnedVertexArray = array[0..$00FFFFFF] of TGpuSkinnedVertex;
+  PGpuSkinnedVertexArray = ^TGpuSkinnedVertexArray;
+  TGpuSkinnedVertexDynArray = array of TGpuSkinnedVertex;
+
+  { 64-byte per-instance GPU skinned payload:
+      Col0..Col3 -> generic vertex attribs 4..7 (divisor = 1)
+      Col0.w encodes the float row index into uBonePoseTex;
+      Col0..Col2 xyz hold the 3x3 basis, Col3 xyz holds translation, Col3.w = 1. }
+  PGpuSkinnedInstanceData = ^TGpuSkinnedInstanceData;
+  TGpuSkinnedInstanceData = packed record
+    ModelAndPose: TMatrix; { offset  0..63 : 64 bytes (Col0.w = PoseRow) }
+  end;
+  TGpuSkinnedInstanceDataDynArray = array of TGpuSkinnedInstanceData;
+
+  { Cached static skinned mesh VBO + 4-tier geometric LOD IBOs }
+  PGpuSkinnedMeshEntry = ^TGpuSkinnedMeshEntry;
+  TGpuSkinnedMeshEntry = record
+    State: Byte;           { 0 = empty, 1 = occupied, 2 = tombstone }
+    WeightsTexUnit: Byte;
+    BoneIDsTexUnit: Byte;
+    Pad0: Byte;
+    MeshPtr: Pointer;
+    GroupIdx: Integer;
+    VboId: Cardinal;
+    VertexCount: Integer;
+    BoundsDiag: Single;
+    LodIboIds: array[0..GPU_SKINNED_LOD_COUNT - 1] of Cardinal;
+    LodOwnsIbo: array[0..GPU_SKINNED_LOD_COUNT - 1] of Byte;
+    LodIndexCounts: array[0..GPU_SKINNED_LOD_COUNT - 1] of Integer;
+    LodTriCounts: array[0..GPU_SKINNED_LOD_COUNT - 1] of Integer;
+    DataBytes: Int64;
+  end;
+
+  { Open-addressed GPU static skinned mesh VBO + multi-LOD IBO cache }
+  TGpuSkinnedMeshCache = class(TObject)
+  private
+    FEntries: array of TGpuSkinnedMeshEntry;
+    FCapacity: Integer;
+    FMask: Cardinal;
+    FCount: Integer;
+    FTombstones: Integer;
+    FTotalVramBytes: Int64;
+    class function HashKey(MeshPtr: Pointer; GroupIdx: Integer): Cardinal;
+    procedure Rehash(NewCapacity: Integer);
+    function FindSlot(MeshPtr: Pointer; GroupIdx: Integer; out Found: Boolean): Integer;
+  public
+    constructor Create(InitialCapacity: Integer = 256);
+    destructor Destroy; override;
+    function Find(MeshPtr: Pointer; GroupIdx: Integer): PGpuSkinnedMeshEntry;
+    function GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
+      WeightsTexUnit, BoneIDsTexUnit: Integer; BoundsDiag: Single;
+      Vertices: PGpuSkinnedVertex; VertCount: Integer;
+      Lod0Indices: PCardinal; Lod0IdxCount: Integer;
+      UploadToGL: Boolean): PGpuSkinnedMeshEntry;
+    procedure InvalidateMesh(MeshPtr: Pointer; DeleteGL: Boolean);
+    procedure InvalidateAll(DeleteGL: Boolean);
+    procedure DropHandlesNoGL;
+    property Count: Integer read FCount;
+    property TotalVramBytes: Int64 read FTotalVramBytes;
+  end;
+
+  { Unique quantized bone pose key inside per-frame GL_RGBA32F pose texture atlas }
+  TGpuBonePoseKey = record
+    MeshPtr: Pointer;
+    Frame: Integer;
+    Following: Integer;
+    QuantStep: Integer;
+  end;
+
+  TGpuBonePoseEntry = record
+    Key: TGpuBonePoseKey;
+    RowIndex: Integer;
+    BoneCount: Integer;
+  end;
+
+  { Per-frame GL_RGBA32F 2D bone pose texture atlas (width = 256 texels = 64 mat4s/row) }
+  TGpuBonePoseAtlas = class(TObject)
+  private
+    FEntries: array of TGpuBonePoseEntry;
+    FHashSlots: array of Integer;
+    FHashMask: Cardinal;
+    FRowCount: Integer;
+    FUploadedRows: Integer;
+    FStagingRows: Integer;
+    FStagingData: array of TVector;  { GPU_BONE_ATLAS_WIDTH * FStagingRows }
+    FTexId: Cardinal;
+    FTexHeight: Integer;
+    FTexFailed: Boolean;
+    FUsedSlots: array of Integer;
+    FUsedSlotCount: Integer;
+    class function HashPoseKey(MeshPtr: Pointer; Frame, Following, QuantStep: Integer): Cardinal;
+    procedure EnsureStagingRows(NeedRows: Integer);
+    procedure RehashEntries(NewHashCap: Integer);
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure ResetFrame;
+    function LookupPose(MeshPtr: Pointer; Frame, Following, QuantStep: Integer): Integer;
+    function AddPose(MeshPtr: Pointer; Frame, Following, QuantStep, BoneCount: Integer;
+      Matrices: PMatrix): Integer;
+    function SyncToGL: Boolean;
+    procedure DestroyGL(CanGL: Boolean);
+    procedure DropGLNoGL;
+    property TexId: Cardinal read FTexId;
+    property TexHeight: Integer read FTexHeight;
+    property RowCount: Integer read FRowCount;
+  end;
+
+  { Batch key for GPU instanced skinned units }
+  TGpuSkinnedBatchKey = record
+    MeshPtr: Pointer;
+    GroupIdx: Integer;
+    LodLevel: Byte;
+    WeightsTexUnit: Byte;
+    BoneIDsTexUnit: Byte;
+    HasCustColor: Byte;
+    CustColorR: Cardinal;
+    CustColorG: Cardinal;
+    CustColorB: Cardinal;
+    CustColorA: Cardinal;
+  end;
+
+  PGpuSkinnedBatchDesc = ^TGpuSkinnedBatchDesc;
+  TGpuSkinnedBatchDesc = record
+    Key: TGpuSkinnedBatchKey;
+    VboId: Cardinal;
+    IboId: Cardinal;
+    IndexCount: Integer;
+    CustColor: TVector;
+    BaseInstance: Integer;
+    InstanceCount: Integer;
+    WriteCursor: Integer;
+  end;
+
+  TGpuSubmittedSkinnedInstance = record
+    BatchIdx: Integer;
+    Data: TGpuSkinnedInstanceData;
+  end;
+
+  { GPU Hardware Instancing Batcher for Animated Skinned Units }
+  TGpuSkinnedInstanceBatcher = class(TObject)
+  private
+    FBatches: array of TGpuSkinnedBatchDesc;
+    FBatchCount: Integer;
+    FHashSlots: array of Integer;
+    FHashMask: Cardinal;
+    FSubmitted: array of TGpuSubmittedSkinnedInstance;
+    FSubmittedCount: Integer;
+    FPackedInstances: TGpuSkinnedInstanceDataDynArray;
+    FLastFrameBatches: Integer;
+    FLastFrameUnits: Integer;
+    FLastFrameUniquePoses: Integer;
+    FTotalBatchesThisFrame: Integer;
+    FTotalUnitsThisFrame: Integer;
+    class function HashBatchKey(const Key: TGpuSkinnedBatchKey): Cardinal;
+    class function BatchKeysEqual(const A, B: TGpuSkinnedBatchKey): Boolean;
+    procedure RehashBatches(NewHashCap: Integer);
+    function FindOrAddBatch(const Key: TGpuSkinnedBatchKey;
+      VboId, IboId: Cardinal; IndexCount: Integer; const CustColor: TVector): Integer;
+    procedure ClearPending;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure BeginFrame;
+    procedure EndFrame(UniquePosesCount: Integer);
+    function SubmitInstance(const Key: TGpuSkinnedBatchKey;
+      VboId, IboId: Cardinal; IndexCount: Integer;
+      const ModelMatrix: TMatrix; PoseRow: Integer; const CustColor: TVector): Boolean;
+    procedure PackSubmittedInstances;
+    function FlushGLWithCustomProgram(
+      InstProgram: Cardinal; ViewLoc, ProjLoc, BoneTexLoc, BoneTexInvSizeLoc: Integer;
+      IgnoreMaterials, BindUV: Boolean; CustColorLoc: Integer;
+      out FlushedBatches: Integer): Boolean;
+    procedure GetStats(out Batches, Units, UniquePoses: Integer);
+    property PendingBatchCount: Integer read FBatchCount;
+    property PendingInstanceCount: Integer read FSubmittedCount;
+    property PackedInstances: TGpuSkinnedInstanceDataDynArray read FPackedInstances;
+    function GetBatch(Index: Integer): PGpuSkinnedBatchDesc;
+  end;
 
   TCardinalDynArray = array of Cardinal;
   PCardinalArray = ^TCardinalArray;
@@ -205,6 +407,7 @@ type
     FLastFrameSaved: Integer;
     FTotalBatchesThisFrame: Integer;
     FTotalInstancesThisFrame: Integer;
+    FLastFlushBatches: Integer;
     class function HashBatchKey(const Key: TGpuBatchKey): Cardinal;
     class function BatchKeysEqual(const A, B: TGpuBatchKey): Boolean;
     procedure RehashBatches(NewHashCap: Integer);
@@ -231,6 +434,7 @@ type
     property PendingBatchCount: Integer read FBatchCount;
     property PendingInstanceCount: Integer read FSubmittedCount;
     property PackedInstances: TGpuInstanceDataDynArray read FPackedInstances;
+    property LastFlushBatches: Integer read FLastFlushBatches;
     function GetBatch(Index: Integer): PGpuBatchDesc;
   end;
 
@@ -238,7 +442,10 @@ type
 
 function GpuInstancerIsAvailable: Boolean;
 function GpuInstancerHasCoreInstancing: Boolean;
+function GpuInstancerHasSkinnedInstancing: Boolean;
 function GpuStreamVboIsAvailable: Boolean;
+function GpuInstancerGetCameraProjScale(ViewportHeight: Integer): Single;
+function GpuInstancerGetCachedCameraProjScale: Single;
 
 { Context & custom GLSL program helpers for TXCustomShader auto-instancing }
 function GpuInstancerCurrentContextId: PtrUInt;
@@ -324,6 +531,55 @@ function GpuInstancerFlushWithCustomProgram(
   VertexColorLoc: Integer = -1; CustColorLoc: Integer = -1): Boolean;
 
 procedure GpuInstancerGetStats(out Batches, Instances, DrawCallsSaved: Integer);
+function GpuInstancerGetLastStaticFlushBatches: Integer;
+procedure GpuInstancerRecordFallback;
+procedure GpuInstancerGetFrameStats(out InstancedBatches, InstancedObjects,
+  SkinnedBatches, SkinnedUnits, UniquePoses, FallbackCalls: Integer);
+
+{ --- Animated Skinned Mesh GPU Instancing API --- }
+
+function GpuInstancerFindSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
+  out BoundsDiag: Single): Boolean;
+
+function GpuInstancerBuildSkinnedVertices(
+  Positions: PAffineVectorArray; PosCount: Integer;
+  Normals: PAffineVectorArray; NormCount: Integer;
+  TexCoords: PAffineVectorArray; TexCount: Integer;
+  BoneWeights: PVectorArray; BoneIDs: PVectorArray; WeightCount: Integer;
+  VertexIndices: PIntegerVector; NormalIndices: PIntegerVector; TexIndices: PIntegerVector;
+  IdxCount: Integer;
+  out OutVertices: TGpuSkinnedVertexDynArray; out OutIndices: TCardinalDynArray;
+  out OutBoundsDiag: Single): Boolean;
+
+function GpuInstancerUploadSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
+  WeightsTexUnit, BoneIDsTexUnit: Integer; BoundsDiag: Single;
+  Vertices: PGpuSkinnedVertex; VertCount: Integer;
+  Indices: PCardinal; IdxCount: Integer): Boolean;
+
+function GpuInstancerLookupBonePose(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Integer;
+
+function GpuInstancerAddBonePose(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
+
+function GpuInstancerSubmitSkinnedMesh(
+  MeshPtr: Pointer; GroupIdx, LodLevel, PoseRow: Integer;
+  HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector;
+  out OutTriCount: Integer): Boolean;
+
+function GpuInstancerFlushSkinnedWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc, BoneTexLoc, BoneTexInvSizeLoc: Integer;
+  IgnoreMaterials, BindUV: Boolean; CustColorLoc: Integer;
+  out FlushedBatches: Integer): Boolean;
+
+{ Builds a simplified vertex-clustered index buffer for a skinned mesh LOD tier.
+  Exported for offline self-testing as well as internal GPU upload. }
+function GpuInstancerBuildSkinnedLodIndices(
+  Vertices: PGpuSkinnedVertex; VertCount: Integer;
+  SrcIndices: PCardinal; SrcIdxCount: Integer;
+  BoundsDiag, CellFactor: Single; SameBoneOnly: Boolean;
+  out OutIndices: TCardinalDynArray): Boolean;
 
 { 4-slot orphaned GL_STREAM_DRAW VBO uploader for TXLODActor.EndPoolRenderDrawArrays.
   Returns True if rendered via streaming VBO; False to fall back to client arrays. }
@@ -375,6 +631,7 @@ const
   GI_GL_COLOR_ARRAY                   = $8076;
   GI_GL_TEXTURE_COORD_ARRAY           = $8078;
   GI_GL_TEXTURE0                      = $84C0;
+  GI_GL_TEXTURE6                      = $84C6;
   GI_GL_ACTIVE_TEXTURE                = $84E0;
   GI_GL_CLIENT_ACTIVE_TEXTURE         = $84E1;
   GI_GL_ARRAY_BUFFER                  = $8892;
@@ -385,9 +642,19 @@ const
   GI_GL_STATIC_DRAW                   = $88E4;
   GI_GL_FRAGMENT_SHADER               = $8B30;
   GI_GL_VERTEX_SHADER                 = $8B31;
+  GI_GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS = $8B4C;
   GI_GL_COMPILE_STATUS                = $8B81;
   GI_GL_LINK_STATUS                   = $8B82;
   GI_GL_CURRENT_PROGRAM               = $8B8D;
+  GI_GL_TEXTURE_MAG_FILTER            = $2800;
+  GI_GL_TEXTURE_MIN_FILTER            = $2801;
+  GI_GL_TEXTURE_WRAP_S                = $2802;
+  GI_GL_TEXTURE_WRAP_T                = $2803;
+  GI_GL_NEAREST                       = $2600;
+  GI_GL_CLAMP_TO_EDGE                 = $812F;
+  GI_GL_RGBA                          = $1908;
+  GI_GL_RGBA32F                       = $8814;
+  GI_GL_NO_ERROR                      = 0;
 
   { Attribute locations bound via glBindAttribLocation before linking }
   ATTR_LOC_POS        = 0;
@@ -413,6 +680,14 @@ type
   TglEnable = procedure(cap: Cardinal); stdcall;
   TglDisable = procedure(cap: Cardinal); stdcall;
   TglBindTexture = procedure(target, texture: Cardinal); stdcall;
+  TglGenTextures = procedure(n: Integer; textures: PCardinal); stdcall;
+  TglDeleteTextures = procedure(n: Integer; const textures: PCardinal); stdcall;
+  TglTexImage2D = procedure(target: Cardinal; level, internalformat, width, height,
+    border: Integer; format, atype: Cardinal; const pixels: Pointer); stdcall;
+  TglTexSubImage2D = procedure(target: Cardinal; level, xoffset, yoffset, width,
+    height: Integer; format, atype: Cardinal; const pixels: Pointer); stdcall;
+  TglTexParameteri = procedure(target, pname: Cardinal; param: Integer); stdcall;
+  TglGetError = function: Cardinal; stdcall;
   TglDrawArrays = procedure(mode: Cardinal; first, count: Integer); stdcall;
   TglEnableClientState = procedure(cap: Cardinal); stdcall;
   TglDisableClientState = procedure(cap: Cardinal); stdcall;
@@ -452,6 +727,7 @@ type
   TglGetUniformLocation = function(programId: Cardinal; const name: PAnsiChar): Integer; stdcall;
   TglUniform1i = procedure(location, v0: Integer); stdcall;
   TglUniform1f = procedure(location: Integer; v0: Single); stdcall;
+  TglUniform2f = procedure(location: Integer; v0, v1: Single); stdcall;
   TglUniform3fv = procedure(location, count: Integer; const value: PSingle); stdcall;
   TglUniform4fv = procedure(location, count: Integer; const value: PSingle); stdcall;
   TglUniformMatrix4fv = procedure(location, count: Integer; transpose: ByteBool; const value: PSingle); stdcall;
@@ -467,6 +743,7 @@ type
     ProcsLoaded: Boolean;
     HasVBO: Boolean;
     HasInstancingProcs: Boolean;
+    HasSkinnedInstancing: Boolean;
     ShaderAttempted: Boolean;
     ShaderReady: Boolean;
 
@@ -482,6 +759,12 @@ type
     glEnable: TglEnable;
     glDisable: TglDisable;
     glBindTexture: TglBindTexture;
+    glGenTextures: TglGenTextures;
+    glDeleteTextures: TglDeleteTextures;
+    glTexImage2D: TglTexImage2D;
+    glTexSubImage2D: TglTexSubImage2D;
+    glTexParameteri: TglTexParameteri;
+    glGetError: TglGetError;
     glDrawArrays: TglDrawArrays;
     glEnableClientState: TglEnableClientState;
     glDisableClientState: TglDisableClientState;
@@ -520,6 +803,7 @@ type
     glGetUniformLocation: TglGetUniformLocation;
     glUniform1i: TglUniform1i;
     glUniform1f: TglUniform1f;
+    glUniform2f: TglUniform2f;
     glUniform3fv: TglUniform3fv;
     glUniform4fv: TglUniform4fv;
     glUniformMatrix4fv: TglUniformMatrix4fv;
@@ -546,6 +830,9 @@ type
     { Shared streaming instance VBO }
     InstanceVBO: Cardinal;
     InstanceVBOCapBytes: TGLsizeiptr;
+    SkinnedInstanceVBO: Cardinal;
+    SkinnedInstanceVBOCapBytes: TGLsizeiptr;
+    LastCamProjScale: Single;
 
     { 4-slot orphaned GL_STREAM_DRAW ring for pooled DrawArrays }
     StreamRingVBOs: array[0..GPU_STREAM_RING_SLOTS - 1] of Cardinal;
@@ -556,6 +843,12 @@ var
   gGL: TGpuGLState;
   gMeshCache: TGpuMeshCache = nil;
   gBatcher: TGpuInstanceBatcher = nil;
+  gSkinnedMeshCache: TGpuSkinnedMeshCache = nil;
+  gBonePoseAtlas: TGpuBonePoseAtlas = nil;
+  gSkinnedBatcher: TGpuSkinnedInstanceBatcher = nil;
+  gNeedsFrameReset: Boolean = True;
+  gFallbackCallsThisFrame: Integer = 0;
+  gLastFrameFallbacks: Integer = 0;
 
 { --- GLSL 1.30 (Primary) & 1.20 (Fallback) Instanced Shaders --- }
 
@@ -778,7 +1071,25 @@ begin
     gMeshCache := TGpuMeshCache.Create(GPU_MESH_CACHE_INIT_CAP);
   if gBatcher = nil then
     gBatcher := TGpuInstanceBatcher.Create;
+  if gSkinnedMeshCache = nil then
+    gSkinnedMeshCache := TGpuSkinnedMeshCache.Create(256);
+  if gBonePoseAtlas = nil then
+    gBonePoseAtlas := TGpuBonePoseAtlas.Create;
+  if gSkinnedBatcher = nil then
+    gSkinnedBatcher := TGpuSkinnedInstanceBatcher.Create;
   Result := True;
+end;
+
+procedure EnsureFrameResetIfNeeded;
+begin
+  if not gNeedsFrameReset then Exit;
+  gNeedsFrameReset := False;
+  GetSingletons;
+  gMeshCache.NextFrame;
+  gBatcher.BeginFrame;
+  gBonePoseAtlas.ResetFrame;
+  gSkinnedBatcher.BeginFrame;
+  gFallbackCallsThisFrame := 0;
 end;
 
 function GetExtProc(const Name1: PAnsiChar; const Name2: PAnsiChar = nil;
@@ -813,6 +1124,8 @@ begin
   gGL.ProgramId := 0;
   gGL.InstanceVBO := 0;
   gGL.InstanceVBOCapBytes := 0;
+  gGL.SkinnedInstanceVBO := 0;
+  gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
@@ -820,6 +1133,10 @@ begin
   gGL.StreamRingIndex := 0;
   if gMeshCache <> nil then
     gMeshCache.DropHandlesNoGL;
+  if gSkinnedMeshCache <> nil then
+    gSkinnedMeshCache.DropHandlesNoGL;
+  if gBonePoseAtlas <> nil then
+    gBonePoseAtlas.DropGLNoGL;
 end;
 
 procedure DestroyAllGLHandlesLive;
@@ -835,6 +1152,10 @@ begin
 
   if gMeshCache <> nil then
     gMeshCache.InvalidateAll(CanGL and gGL.HasVBO);
+  if gSkinnedMeshCache <> nil then
+    gSkinnedMeshCache.InvalidateAll(CanGL and gGL.HasVBO);
+  if gBonePoseAtlas <> nil then
+    gBonePoseAtlas.DestroyGL(CanGL);
 
   if CanGL then
   begin
@@ -844,6 +1165,8 @@ begin
     begin
       if gGL.InstanceVBO <> 0 then
         gGL.glDeleteBuffers(1, @gGL.InstanceVBO);
+      if gGL.SkinnedInstanceVBO <> 0 then
+        gGL.glDeleteBuffers(1, @gGL.SkinnedInstanceVBO);
       for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
         if gGL.StreamRingVBOs[I] <> 0 then
           gGL.glDeleteBuffers(1, @gGL.StreamRingVBOs[I]);
@@ -853,6 +1176,8 @@ begin
   gGL.ProgramId := 0;
   gGL.InstanceVBO := 0;
   gGL.InstanceVBOCapBytes := 0;
+  gGL.SkinnedInstanceVBO := 0;
+  gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
@@ -879,6 +1204,12 @@ begin
     @gGL.glEnable             := GetProcAddress(gGL.OpenGLModule, 'glEnable');
     @gGL.glDisable            := GetProcAddress(gGL.OpenGLModule, 'glDisable');
     @gGL.glBindTexture        := GetProcAddress(gGL.OpenGLModule, 'glBindTexture');
+    @gGL.glGenTextures        := GetProcAddress(gGL.OpenGLModule, 'glGenTextures');
+    @gGL.glDeleteTextures     := GetProcAddress(gGL.OpenGLModule, 'glDeleteTextures');
+    @gGL.glTexImage2D         := GetProcAddress(gGL.OpenGLModule, 'glTexImage2D');
+    @gGL.glTexSubImage2D      := GetProcAddress(gGL.OpenGLModule, 'glTexSubImage2D');
+    @gGL.glTexParameteri      := GetProcAddress(gGL.OpenGLModule, 'glTexParameteri');
+    @gGL.glGetError           := GetProcAddress(gGL.OpenGLModule, 'glGetError');
     @gGL.glDrawArrays         := GetProcAddress(gGL.OpenGLModule, 'glDrawArrays');
     @gGL.glEnableClientState  := GetProcAddress(gGL.OpenGLModule, 'glEnableClientState');
     @gGL.glDisableClientState := GetProcAddress(gGL.OpenGLModule, 'glDisableClientState');
@@ -891,6 +1222,8 @@ begin
 end;
 
 procedure ResolveModernGLProcs;
+var
+  MaxVTexUnits: Integer;
 begin
   @gGL.glActiveTexture := GetExtProc('glActiveTexture', 'glActiveTextureARB');
   @gGL.glClientActiveTexture := GetExtProc('glClientActiveTexture', 'glClientActiveTextureARB');
@@ -920,6 +1253,7 @@ begin
   @gGL.glGetUniformLocation  := GetExtProc('glGetUniformLocation');
   @gGL.glUniform1i           := GetExtProc('glUniform1i');
   @gGL.glUniform1f           := GetExtProc('glUniform1f');
+  @gGL.glUniform2f           := GetExtProc('glUniform2f');
   @gGL.glUniform3fv          := GetExtProc('glUniform3fv');
   @gGL.glUniform4fv          := GetExtProc('glUniform4fv');
   @gGL.glUniformMatrix4fv    := GetExtProc('glUniformMatrix4fv');
@@ -954,6 +1288,19 @@ begin
     Assigned(gGL.glGetUniformLocation) and Assigned(gGL.glUniform1i) and
     Assigned(gGL.glUniform1f) and Assigned(gGL.glUniform3fv) and
     Assigned(gGL.glUniform4fv) and Assigned(gGL.glUniformMatrix4fv);
+
+  MaxVTexUnits := 0;
+  if Assigned(gGL.glGetIntegerv) then
+    gGL.glGetIntegerv(GI_GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, @MaxVTexUnits);
+
+  gGL.HasSkinnedInstancing :=
+    gGL.HasInstancingProcs and
+    (MaxVTexUnits >= 1) and
+    Assigned(gGL.glActiveTexture) and Assigned(gGL.glClientActiveTexture) and
+    Assigned(gGL.glGenTextures) and Assigned(gGL.glDeleteTextures) and
+    Assigned(gGL.glTexImage2D) and Assigned(gGL.glTexSubImage2D) and
+    Assigned(gGL.glTexParameteri) and Assigned(gGL.glGetError) and
+    Assigned(gGL.glUniform2f);
 
   gGL.ProcsLoaded := True;
 end;
@@ -1490,6 +1837,7 @@ begin
   FLastFrameSaved := 0;
   FTotalBatchesThisFrame := 0;
   FTotalInstancesThisFrame := 0;
+  FLastFlushBatches := 0;
 end;
 
 destructor TGpuInstanceBatcher.Destroy;
@@ -1668,6 +2016,7 @@ var
   WantTex: Boolean;
   WantHasTex: Integer;
 begin
+  FLastFlushBatches := 0;
   if (FSubmittedCount <= 0) or (FBatchCount <= 0) then
   begin
     ClearPending;
@@ -1901,6 +2250,7 @@ begin
       gGL.glDrawElementsInstanced(GI_GL_TRIANGLES, Batch^.IndexCount,
         GI_GL_UNSIGNED_INT, nil, Batch^.InstanceCount);
 
+      Inc(FLastFlushBatches);
       Inc(FTotalBatchesThisFrame);
       Inc(FTotalInstancesThisFrame, Batch^.InstanceCount);
     end;
@@ -1956,6 +2306,7 @@ var
   CurCustColor: TVector;
 begin
   Result := False;
+  FLastFlushBatches := 0;
   if (FSubmittedCount <= 0) or (FBatchCount <= 0) then
   begin
     ClearPending;
@@ -2121,6 +2472,7 @@ begin
       gGL.glDrawElementsInstanced(GI_GL_TRIANGLES, Batch^.IndexCount,
         GI_GL_UNSIGNED_INT, nil, Batch^.InstanceCount);
 
+      Inc(FLastFlushBatches);
       Inc(FTotalBatchesThisFrame);
       Inc(FTotalInstancesThisFrame, Batch^.InstanceCount);
     end;
@@ -2186,6 +2538,1312 @@ begin
 end;
 
 {===============================================================================
+  Skinned Mesh Automatic Geometric LOD Decimator (Vertex-Grid Clustering)
+===============================================================================}
+
+function GpuInstancerBuildSkinnedLodIndices(
+  Vertices: PGpuSkinnedVertex; VertCount: Integer;
+  SrcIndices: PCardinal; SrcIdxCount: Integer;
+  BoundsDiag, CellFactor: Single; SameBoneOnly: Boolean;
+  out OutIndices: TCardinalDynArray): Boolean;
+type
+  TClusterEntry = record
+    BoneKey: Integer;
+    GX: Integer;
+    GY: Integer;
+    GZ: Integer;
+    SumX: Single;
+    SumY: Single;
+    SumZ: Single;
+    Count: Integer;
+    RepVert: Integer;
+    BestDist2: Single;
+  end;
+var
+  VArr: PGpuSkinnedVertexArray;
+  IArr: PCardinalArray;
+  MinX, MinY, MinZ, CellSize, InvCell, CX, CY, CZ, DX, DY, DZ, Dist2: Single;
+  I, HashCap, HashMask, Slot, ClusterCount, ClusterCap, CIdx: Integer;
+  BoneKey, GX, GY, GZ, OutCount, SrcTriCount, OutTriCount: Integer;
+  R0, R1, R2: Integer;
+  H: Cardinal;
+  HashSlots: array of Integer;
+  Clusters: array of TClusterEntry;
+  VertCluster: array of Integer;
+begin
+  Result := False;
+  OutIndices := nil;
+  if (Vertices = nil) or (SrcIndices = nil) or (VertCount < 3) or
+     (SrcIdxCount < 9) or ((SrcIdxCount mod 3) <> 0) or
+     (BoundsDiag <= 1e-4) or (CellFactor <= 1e-4) then
+    Exit;
+
+  VArr := PGpuSkinnedVertexArray(Vertices);
+  IArr := PCardinalArray(SrcIndices);
+  CellSize := BoundsDiag * CellFactor;
+  if CellSize <= 1e-5 then Exit;
+  InvCell := 1.0 / CellSize;
+
+  MinX := VArr^[0].Pos[0];
+  MinY := VArr^[0].Pos[1];
+  MinZ := VArr^[0].Pos[2];
+  for I := 1 to VertCount - 1 do
+  begin
+    if VArr^[I].Pos[0] < MinX then MinX := VArr^[I].Pos[0];
+    if VArr^[I].Pos[1] < MinY then MinY := VArr^[I].Pos[1];
+    if VArr^[I].Pos[2] < MinZ then MinZ := VArr^[I].Pos[2];
+  end;
+
+  HashCap := 64;
+  while HashCap < VertCount * 2 do
+    HashCap := HashCap shl 1;
+  HashMask := HashCap - 1;
+  SetLength(HashSlots, HashCap);
+  for I := 0 to HashCap - 1 do
+    HashSlots[I] := -1;
+
+  ClusterCap := VertCount;
+  SetLength(Clusters, ClusterCap);
+  ClusterCount := 0;
+  SetLength(VertCluster, VertCount);
+
+  { Pass 1: group vertices into spatial grid cells (optionally partitioned by primary bone) }
+  for I := 0 to VertCount - 1 do
+  begin
+    if SameBoneOnly then
+      BoneKey := Trunc(VArr^[I].BoneIDs[0] + 0.5)
+    else
+      BoneKey := 0;
+    GX := Trunc((VArr^[I].Pos[0] - MinX) * InvCell);
+    GY := Trunc((VArr^[I].Pos[1] - MinY) * InvCell);
+    GZ := Trunc((VArr^[I].Pos[2] - MinZ) * InvCell);
+
+    H := Cardinal(BoneKey) * $9E3779B9;
+    H := H xor (Cardinal(GX) * $85EBCA6B);
+    H := H xor (Cardinal(GY) * $C2B2AE35);
+    H := H xor (Cardinal(GZ) * $27D4EB2F);
+    Slot := Integer(MixHash32(H) and Cardinal(HashMask));
+
+    CIdx := -1;
+    while HashSlots[Slot] >= 0 do
+    begin
+      CIdx := HashSlots[Slot];
+      if (Clusters[CIdx].BoneKey = BoneKey) and
+         (Clusters[CIdx].GX = GX) and
+         (Clusters[CIdx].GY = GY) and
+         (Clusters[CIdx].GZ = GZ) then
+        Break;
+      CIdx := -1;
+      Slot := (Slot + 1) and HashMask;
+    end;
+
+    if CIdx < 0 then
+    begin
+      CIdx := ClusterCount;
+      Inc(ClusterCount);
+      Clusters[CIdx].BoneKey := BoneKey;
+      Clusters[CIdx].GX := GX;
+      Clusters[CIdx].GY := GY;
+      Clusters[CIdx].GZ := GZ;
+      Clusters[CIdx].SumX := VArr^[I].Pos[0];
+      Clusters[CIdx].SumY := VArr^[I].Pos[1];
+      Clusters[CIdx].SumZ := VArr^[I].Pos[2];
+      Clusters[CIdx].Count := 1;
+      Clusters[CIdx].RepVert := I;
+      Clusters[CIdx].BestDist2 := 1e30;
+      HashSlots[Slot] := CIdx;
+    end
+    else
+    begin
+      Clusters[CIdx].SumX := Clusters[CIdx].SumX + VArr^[I].Pos[0];
+      Clusters[CIdx].SumY := Clusters[CIdx].SumY + VArr^[I].Pos[1];
+      Clusters[CIdx].SumZ := Clusters[CIdx].SumZ + VArr^[I].Pos[2];
+      Inc(Clusters[CIdx].Count);
+    end;
+    VertCluster[I] := CIdx;
+  end;
+
+  { Pass 2: select vertex closest to each cluster centroid to preserve smooth surfaces }
+  for I := 0 to VertCount - 1 do
+  begin
+    CIdx := VertCluster[I];
+    if Clusters[CIdx].Count <= 1 then Continue;
+    CX := Clusters[CIdx].SumX / Clusters[CIdx].Count;
+    CY := Clusters[CIdx].SumY / Clusters[CIdx].Count;
+    CZ := Clusters[CIdx].SumZ / Clusters[CIdx].Count;
+    DX := VArr^[I].Pos[0] - CX;
+    DY := VArr^[I].Pos[1] - CY;
+    DZ := VArr^[I].Pos[2] - CZ;
+    Dist2 := DX * DX + DY * DY + DZ * DZ;
+    if Dist2 < Clusters[CIdx].BestDist2 then
+    begin
+      Clusters[CIdx].BestDist2 := Dist2;
+      Clusters[CIdx].RepVert := I;
+    end;
+  end;
+
+  { Pass 3: remap triangles to cluster representatives and discard collapsed triangles }
+  SetLength(OutIndices, SrcIdxCount);
+  OutCount := 0;
+  I := 0;
+  while I < SrcIdxCount do
+  begin
+    R0 := Clusters[VertCluster[Integer(IArr^[I])]].RepVert;
+    R1 := Clusters[VertCluster[Integer(IArr^[I + 1])]].RepVert;
+    R2 := Clusters[VertCluster[Integer(IArr^[I + 2])]].RepVert;
+    if (R0 <> R1) and (R1 <> R2) and (R0 <> R2) then
+    begin
+      OutIndices[OutCount] := Cardinal(R0);
+      OutIndices[OutCount + 1] := Cardinal(R1);
+      OutIndices[OutCount + 2] := Cardinal(R2);
+      Inc(OutCount, 3);
+    end;
+    Inc(I, 3);
+  end;
+
+  SrcTriCount := SrcIdxCount div 3;
+  OutTriCount := OutCount div 3;
+  if (OutTriCount < 24) or (OutTriCount * 10 >= SrcTriCount * 9) then
+  begin
+    OutIndices := nil;
+    Exit;
+  end;
+
+  SetLength(OutIndices, OutCount);
+  Result := True;
+end;
+
+{===============================================================================
+  TGpuSkinnedMeshCache Implementation
+===============================================================================}
+
+class function TGpuSkinnedMeshCache.HashKey(MeshPtr: Pointer; GroupIdx: Integer): Cardinal;
+var
+  H: Cardinal;
+begin
+  H := HashPtr32(MeshPtr);
+  H := H xor (Cardinal(GroupIdx) * $9E3779B9);
+  Result := MixHash32(H);
+end;
+
+constructor TGpuSkinnedMeshCache.Create(InitialCapacity: Integer);
+var
+  Cap: Integer;
+begin
+  inherited Create;
+  Cap := 64;
+  while Cap < InitialCapacity do
+    Cap := Cap shl 1;
+  FCapacity := Cap;
+  FMask := Cardinal(Cap - 1);
+  SetLength(FEntries, Cap);
+  FillChar(FEntries[0], Cap * SizeOf(TGpuSkinnedMeshEntry), 0);
+  FCount := 0;
+  FTombstones := 0;
+  FTotalVramBytes := 0;
+end;
+
+destructor TGpuSkinnedMeshCache.Destroy;
+begin
+  InvalidateAll(False);
+  FEntries := nil;
+  inherited Destroy;
+end;
+
+procedure TGpuSkinnedMeshCache.Rehash(NewCapacity: Integer);
+var
+  OldEntries: array of TGpuSkinnedMeshEntry;
+  I, OldCap, Slot: Integer;
+begin
+  OldEntries := FEntries;
+  OldCap := FCapacity;
+  FCapacity := NewCapacity;
+  FMask := Cardinal(NewCapacity - 1);
+  FEntries := nil;
+  SetLength(FEntries, NewCapacity);
+  FillChar(FEntries[0], NewCapacity * SizeOf(TGpuSkinnedMeshEntry), 0);
+  FCount := 0;
+  FTombstones := 0;
+  for I := 0 to OldCap - 1 do
+  begin
+    if OldEntries[I].State = 1 then
+    begin
+      Slot := Integer(HashKey(OldEntries[I].MeshPtr, OldEntries[I].GroupIdx) and FMask);
+      while FEntries[Slot].State = 1 do
+        Slot := Integer(Cardinal(Slot + 1) and FMask);
+      FEntries[Slot] := OldEntries[I];
+      Inc(FCount);
+    end;
+  end;
+end;
+
+function TGpuSkinnedMeshCache.FindSlot(MeshPtr: Pointer; GroupIdx: Integer;
+  out Found: Boolean): Integer;
+var
+  Slot, FirstTomb: Integer;
+begin
+  Found := False;
+  FirstTomb := -1;
+  Slot := Integer(HashKey(MeshPtr, GroupIdx) and FMask);
+  while True do
+  begin
+    if FEntries[Slot].State = 0 then
+    begin
+      if FirstTomb >= 0 then Result := FirstTomb else Result := Slot;
+      Exit;
+    end
+    else if FEntries[Slot].State = 1 then
+    begin
+      if (FEntries[Slot].MeshPtr = MeshPtr) and (FEntries[Slot].GroupIdx = GroupIdx) then
+      begin
+        Found := True;
+        Result := Slot;
+        Exit;
+      end;
+    end
+    else if FirstTomb < 0 then
+      FirstTomb := Slot;
+    Slot := Integer(Cardinal(Slot + 1) and FMask);
+  end;
+end;
+
+function TGpuSkinnedMeshCache.Find(MeshPtr: Pointer; GroupIdx: Integer): PGpuSkinnedMeshEntry;
+var
+  Slot: Integer;
+  Found: Boolean;
+begin
+  if (MeshPtr = nil) or (FCount = 0) then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  Slot := FindSlot(MeshPtr, GroupIdx, Found);
+  if Found then
+    Result := @FEntries[Slot]
+  else
+    Result := nil;
+end;
+
+function TGpuSkinnedMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
+  WeightsTexUnit, BoneIDsTexUnit: Integer; BoundsDiag: Single;
+  Vertices: PGpuSkinnedVertex; VertCount: Integer;
+  Lod0Indices: PCardinal; Lod0IdxCount: Integer;
+  UploadToGL: Boolean): PGpuSkinnedMeshEntry;
+const
+  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.040, 0.070, 0.115);
+  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, False);
+var
+  Slot, L: Integer;
+  Found: Boolean;
+  Entry: PGpuSkinnedMeshEntry;
+  PrevArrayBuf, PrevElemBuf: Integer;
+  Vbo, Ibo: Cardinal;
+  VBytes, IBytes, TotalBytes: Int64;
+  LodIndices: array[1..GPU_SKINNED_LOD_COUNT - 1] of TCardinalDynArray;
+  LodBuilt: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean;
+  PrevTriCount: Integer;
+begin
+  Result := nil;
+  if (MeshPtr = nil) or (Vertices = nil) or (Lod0Indices = nil) or
+     (VertCount <= 0) or (Lod0IdxCount < 3) then
+    Exit;
+
+  if (FCount + FTombstones) * 10 >= FCapacity * 6 then
+  begin
+    if FCount * 2 >= FCapacity then
+      Rehash(FCapacity shl 1)
+    else
+      Rehash(FCapacity);
+  end;
+
+  Slot := FindSlot(MeshPtr, GroupIdx, Found);
+  Entry := @FEntries[Slot];
+  if Found and ((not UploadToGL) or ((Entry^.VboId <> 0) and (Entry^.LodIboIds[0] <> 0))) then
+  begin
+    Result := Entry;
+    Exit;
+  end;
+
+  { Precompute automatic geometric LOD1..LOD3 index buffers on CPU once per unique unit model }
+  PrevTriCount := Lod0IdxCount div 3;
+  for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
+  begin
+    LodBuilt[L] := False;
+    LodIndices[L] := nil;
+    if (PrevTriCount >= 180) or ((L >= 2) and (PrevTriCount >= 90)) then
+    begin
+      if not GpuInstancerBuildSkinnedLodIndices(
+           Vertices, VertCount, Lod0Indices, Lod0IdxCount,
+           BoundsDiag, cLodCellFactors[L], cLodSameBone[L], LodIndices[L]) then
+        GpuInstancerBuildSkinnedLodIndices(
+          Vertices, VertCount, Lod0Indices, Lod0IdxCount,
+          BoundsDiag, cLodCellFactors[L] * 0.78, cLodSameBone[L], LodIndices[L]);
+      if (Length(LodIndices[L]) >= 72) and ((Length(LodIndices[L]) div 3) < PrevTriCount) then
+      begin
+        LodBuilt[L] := True;
+        PrevTriCount := Length(LodIndices[L]) div 3;
+      end
+      else
+        LodIndices[L] := nil;
+    end;
+  end;
+
+  Vbo := 0;
+  VBytes := Int64(VertCount) * SizeOf(TGpuSkinnedVertex);
+  IBytes := Int64(Lod0IdxCount) * SizeOf(Cardinal);
+  TotalBytes := VBytes + IBytes;
+
+  if not Found then
+  begin
+    if Entry^.State = 2 then
+      Dec(FTombstones);
+    Inc(FCount);
+  end
+  else
+    Dec(FTotalVramBytes, Entry^.DataBytes);
+
+  FillChar(Entry^, SizeOf(TGpuSkinnedMeshEntry), 0);
+  Entry^.State := 1;
+  Entry^.MeshPtr := MeshPtr;
+  Entry^.GroupIdx := GroupIdx;
+  Entry^.WeightsTexUnit := Byte(WeightsTexUnit);
+  Entry^.BoneIDsTexUnit := Byte(BoneIDsTexUnit);
+  Entry^.VertexCount := VertCount;
+  Entry^.BoundsDiag := BoundsDiag;
+  Entry^.LodIndexCounts[0] := Lod0IdxCount;
+  Entry^.LodTriCounts[0] := Lod0IdxCount div 3;
+
+  if UploadToGL then
+  begin
+    if (not EnsureGLContext) or (not gGL.HasVBO) then
+    begin
+      Entry^.State := 2;
+      Entry^.MeshPtr := nil;
+      Dec(FCount);
+      Inc(FTombstones);
+      Exit;
+    end;
+
+    PrevArrayBuf := 0;
+    PrevElemBuf := 0;
+    gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrayBuf);
+    gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+    try
+      Ibo := 0;
+      gGL.glGenBuffers(1, @Vbo);
+      gGL.glGenBuffers(1, @Ibo);
+      if (Vbo = 0) or (Ibo = 0) then
+      begin
+        if Vbo <> 0 then gGL.glDeleteBuffers(1, @Vbo);
+        if Ibo <> 0 then gGL.glDeleteBuffers(1, @Ibo);
+        Entry^.State := 2;
+        Entry^.MeshPtr := nil;
+        Dec(FCount);
+        Inc(FTombstones);
+        Exit;
+      end;
+
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Vbo);
+      gGL.glBufferData(GI_GL_ARRAY_BUFFER, TGLsizeiptr(VBytes), Vertices, GI_GL_STATIC_DRAW);
+
+      gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Ibo);
+      gGL.glBufferData(GI_GL_ELEMENT_ARRAY_BUFFER, TGLsizeiptr(IBytes), Lod0Indices, GI_GL_STATIC_DRAW);
+
+      Entry^.VboId := Vbo;
+      Entry^.LodIboIds[0] := Ibo;
+      Entry^.LodOwnsIbo[0] := 1;
+
+      for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
+      begin
+        if LodBuilt[L] and (Length(LodIndices[L]) >= 72) then
+        begin
+          Ibo := 0;
+          gGL.glGenBuffers(1, @Ibo);
+          if Ibo <> 0 then
+          begin
+            IBytes := Int64(Length(LodIndices[L])) * SizeOf(Cardinal);
+            gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Ibo);
+            gGL.glBufferData(GI_GL_ELEMENT_ARRAY_BUFFER, TGLsizeiptr(IBytes),
+              @LodIndices[L][0], GI_GL_STATIC_DRAW);
+            Entry^.LodIboIds[L] := Ibo;
+            Entry^.LodOwnsIbo[L] := 1;
+            Entry^.LodIndexCounts[L] := Length(LodIndices[L]);
+            Entry^.LodTriCounts[L] := Length(LodIndices[L]) div 3;
+            Inc(TotalBytes, IBytes);
+            Continue;
+          end;
+        end;
+        { Alias previous LOD IBO when mesh is already simple or allocation failed }
+        Entry^.LodIboIds[L] := Entry^.LodIboIds[L - 1];
+        Entry^.LodOwnsIbo[L] := 0;
+        Entry^.LodIndexCounts[L] := Entry^.LodIndexCounts[L - 1];
+        Entry^.LodTriCounts[L] := Entry^.LodTriCounts[L - 1];
+      end;
+    finally
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf));
+      gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    end;
+  end
+  else
+  begin
+    for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
+    begin
+      if LodBuilt[L] and (Length(LodIndices[L]) >= 72) then
+      begin
+        Entry^.LodIndexCounts[L] := Length(LodIndices[L]);
+        Entry^.LodTriCounts[L] := Length(LodIndices[L]) div 3;
+      end
+      else
+      begin
+        Entry^.LodIndexCounts[L] := Entry^.LodIndexCounts[L - 1];
+        Entry^.LodTriCounts[L] := Entry^.LodTriCounts[L - 1];
+      end;
+    end;
+  end;
+
+  Entry^.DataBytes := TotalBytes;
+  Inc(FTotalVramBytes, TotalBytes);
+  Result := Entry;
+end;
+
+procedure TGpuSkinnedMeshCache.InvalidateMesh(MeshPtr: Pointer; DeleteGL: Boolean);
+var
+  I, L: Integer;
+  CanDel: Boolean;
+begin
+  if (MeshPtr = nil) or (FCount = 0) then Exit;
+  CanDel := DeleteGL and gGL.ProcsLoaded and gGL.HasVBO and Assigned(gGL.glDeleteBuffers);
+
+  for I := 0 to FCapacity - 1 do
+  begin
+    if (FEntries[I].State = 1) and (FEntries[I].MeshPtr = MeshPtr) then
+    begin
+      if CanDel then
+      begin
+        if FEntries[I].VboId <> 0 then
+          gGL.glDeleteBuffers(1, @FEntries[I].VboId);
+        for L := 0 to GPU_SKINNED_LOD_COUNT - 1 do
+          if (FEntries[I].LodOwnsIbo[L] <> 0) and (FEntries[I].LodIboIds[L] <> 0) then
+            gGL.glDeleteBuffers(1, @FEntries[I].LodIboIds[L]);
+      end;
+      Dec(FTotalVramBytes, FEntries[I].DataBytes);
+      FillChar(FEntries[I], SizeOf(TGpuSkinnedMeshEntry), 0);
+      FEntries[I].State := 2;
+      Dec(FCount);
+      Inc(FTombstones);
+    end;
+  end;
+end;
+
+procedure TGpuSkinnedMeshCache.InvalidateAll(DeleteGL: Boolean);
+var
+  I, L: Integer;
+  CanDel: Boolean;
+begin
+  if FCapacity <= 0 then Exit;
+  CanDel := DeleteGL and gGL.ProcsLoaded and gGL.HasVBO and Assigned(gGL.glDeleteBuffers);
+
+  if CanDel and (FCount > 0) then
+  begin
+    for I := 0 to FCapacity - 1 do
+    begin
+      if FEntries[I].State = 1 then
+      begin
+        if FEntries[I].VboId <> 0 then
+          gGL.glDeleteBuffers(1, @FEntries[I].VboId);
+        for L := 0 to GPU_SKINNED_LOD_COUNT - 1 do
+          if (FEntries[I].LodOwnsIbo[L] <> 0) and (FEntries[I].LodIboIds[L] <> 0) then
+            gGL.glDeleteBuffers(1, @FEntries[I].LodIboIds[L]);
+      end;
+    end;
+  end;
+
+  FillChar(FEntries[0], FCapacity * SizeOf(TGpuSkinnedMeshEntry), 0);
+  FCount := 0;
+  FTombstones := 0;
+  FTotalVramBytes := 0;
+end;
+
+procedure TGpuSkinnedMeshCache.DropHandlesNoGL;
+begin
+  InvalidateAll(False);
+end;
+
+{===============================================================================
+  TGpuBonePoseAtlas Implementation (Per-Frame GL_RGBA32F Pose Texture Atlas)
+===============================================================================}
+
+class function TGpuBonePoseAtlas.HashPoseKey(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Cardinal;
+var
+  H: Cardinal;
+begin
+  H := HashPtr32(MeshPtr);
+  H := H xor (Cardinal(Frame) * $9E3779B9);
+  H := H xor (Cardinal(Following) * $85EBCA6B);
+  H := H xor (Cardinal(QuantStep) * $C2B2AE35);
+  Result := MixHash32(H);
+end;
+
+constructor TGpuBonePoseAtlas.Create;
+var
+  I: Integer;
+begin
+  inherited Create;
+  SetLength(FEntries, GPU_BONE_ATLAS_INIT_ROWS);
+  SetLength(FHashSlots, 1024);
+  FHashMask := 1023;
+  for I := 0 to 1023 do
+    FHashSlots[I] := -1;
+  SetLength(FUsedSlots, GPU_BONE_ATLAS_INIT_ROWS);
+  FUsedSlotCount := 0;
+  FRowCount := 0;
+  FUploadedRows := 0;
+  FStagingRows := 0;
+  FTexId := 0;
+  FTexHeight := 0;
+  FTexFailed := False;
+  EnsureStagingRows(GPU_BONE_ATLAS_INIT_ROWS);
+end;
+
+destructor TGpuBonePoseAtlas.Destroy;
+begin
+  DestroyGL(False);
+  FEntries := nil;
+  FHashSlots := nil;
+  FUsedSlots := nil;
+  FStagingData := nil;
+  inherited Destroy;
+end;
+
+procedure TGpuBonePoseAtlas.EnsureStagingRows(NeedRows: Integer);
+var
+  NewRows: Integer;
+begin
+  if NeedRows <= FStagingRows then Exit;
+  NewRows := FStagingRows;
+  if NewRows < GPU_BONE_ATLAS_INIT_ROWS then
+    NewRows := GPU_BONE_ATLAS_INIT_ROWS;
+  while NewRows < NeedRows do
+    NewRows := NewRows shl 1;
+  if NewRows > GPU_BONE_ATLAS_MAX_ROWS then
+    NewRows := GPU_BONE_ATLAS_MAX_ROWS;
+  FStagingRows := NewRows;
+  SetLength(FStagingData, FStagingRows * GPU_BONE_ATLAS_WIDTH);
+end;
+
+procedure TGpuBonePoseAtlas.RehashEntries(NewHashCap: Integer);
+var
+  I, Slot: Integer;
+begin
+  SetLength(FHashSlots, NewHashCap);
+  FHashMask := Cardinal(NewHashCap - 1);
+  for I := 0 to NewHashCap - 1 do
+    FHashSlots[I] := -1;
+  if Length(FUsedSlots) < FRowCount + 64 then
+    SetLength(FUsedSlots, FRowCount + 256);
+  FUsedSlotCount := 0;
+  for I := 0 to FRowCount - 1 do
+  begin
+    Slot := Integer(HashPoseKey(FEntries[I].Key.MeshPtr,
+      FEntries[I].Key.Frame, FEntries[I].Key.Following, FEntries[I].Key.QuantStep) and FHashMask);
+    while FHashSlots[Slot] >= 0 do
+      Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+    FHashSlots[Slot] := I;
+    FUsedSlots[FUsedSlotCount] := Slot;
+    Inc(FUsedSlotCount);
+  end;
+end;
+
+procedure TGpuBonePoseAtlas.ResetFrame;
+var
+  I: Integer;
+begin
+  for I := 0 to FUsedSlotCount - 1 do
+    FHashSlots[FUsedSlots[I]] := -1;
+  FUsedSlotCount := 0;
+  FRowCount := 0;
+  FUploadedRows := 0;
+end;
+
+function TGpuBonePoseAtlas.LookupPose(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Integer;
+var
+  Slot, Idx: Integer;
+begin
+  Result := -1;
+  if (MeshPtr = nil) or (FRowCount = 0) then Exit;
+  Slot := Integer(HashPoseKey(MeshPtr, Frame, Following, QuantStep) and FHashMask);
+  while FHashSlots[Slot] >= 0 do
+  begin
+    Idx := FHashSlots[Slot];
+    if (FEntries[Idx].Key.MeshPtr = MeshPtr) and
+       (FEntries[Idx].Key.Frame = Frame) and
+       (FEntries[Idx].Key.Following = Following) and
+       (FEntries[Idx].Key.QuantStep = QuantStep) then
+    begin
+      Result := FEntries[Idx].RowIndex;
+      Exit;
+    end;
+    Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+  end;
+end;
+
+function TGpuBonePoseAtlas.AddPose(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
+var
+  Slot, Idx, NewCap, RowOff: Integer;
+begin
+  Result := -1;
+  if (MeshPtr = nil) or (Matrices = nil) or (BoneCount <= 0) or
+     (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then
+    Exit;
+
+  if (FRowCount + 1) * 10 >= Length(FHashSlots) * 6 then
+    RehashEntries(Length(FHashSlots) shl 1);
+
+  Slot := Integer(HashPoseKey(MeshPtr, Frame, Following, QuantStep) and FHashMask);
+  while FHashSlots[Slot] >= 0 do
+  begin
+    Idx := FHashSlots[Slot];
+    if (FEntries[Idx].Key.MeshPtr = MeshPtr) and
+       (FEntries[Idx].Key.Frame = Frame) and
+       (FEntries[Idx].Key.Following = Following) and
+       (FEntries[Idx].Key.QuantStep = QuantStep) then
+    begin
+      Result := FEntries[Idx].RowIndex;
+      Exit;
+    end;
+    Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+  end;
+
+  if FRowCount >= GPU_BONE_ATLAS_MAX_ROWS then
+    Exit;
+
+  if FRowCount >= Length(FEntries) then
+  begin
+    NewCap := Length(FEntries) shl 1;
+    if NewCap < GPU_BONE_ATLAS_INIT_ROWS then NewCap := GPU_BONE_ATLAS_INIT_ROWS;
+    if NewCap > GPU_BONE_ATLAS_MAX_ROWS then NewCap := GPU_BONE_ATLAS_MAX_ROWS;
+    SetLength(FEntries, NewCap);
+  end;
+  if FRowCount >= FStagingRows then
+    EnsureStagingRows(FRowCount + 1);
+  if FUsedSlotCount >= Length(FUsedSlots) then
+    SetLength(FUsedSlots, Length(FUsedSlots) shl 1);
+
+  Idx := FRowCount;
+  Inc(FRowCount);
+  FEntries[Idx].Key.MeshPtr := MeshPtr;
+  FEntries[Idx].Key.Frame := Frame;
+  FEntries[Idx].Key.Following := Following;
+  FEntries[Idx].Key.QuantStep := QuantStep;
+  FEntries[Idx].RowIndex := Idx;
+  FEntries[Idx].BoneCount := BoneCount;
+
+  RowOff := Idx * GPU_BONE_ATLAS_WIDTH;
+  Move(Matrices^, FStagingData[RowOff], BoneCount * SizeOf(TMatrix));
+
+  FHashSlots[Slot] := Idx;
+  FUsedSlots[FUsedSlotCount] := Slot;
+  Inc(FUsedSlotCount);
+  Result := Idx;
+end;
+
+function TGpuBonePoseAtlas.SyncToGL: Boolean;
+var
+  PrevActiveTex, PrevTex2D, NeedHeight: Integer;
+  Err: Cardinal;
+begin
+  Result := False;
+  if FTexFailed then Exit;
+  if FRowCount <= 0 then
+  begin
+    Result := (FTexId <> 0) and (FTexHeight > 0);
+    Exit;
+  end;
+  if (FTexId <> 0) and (FRowCount <= FUploadedRows) and (FRowCount <= FTexHeight) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if (not EnsureGLContext) or (not gGL.HasSkinnedInstancing) then Exit;
+
+  PrevActiveTex := GI_GL_TEXTURE0;
+  PrevTex2D := 0;
+  gGL.glGetIntegerv(GI_GL_ACTIVE_TEXTURE, @PrevActiveTex);
+  gGL.glActiveTexture(GI_GL_TEXTURE6);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex2D);
+  try
+    if FTexId = 0 then
+    begin
+      gGL.glGenTextures(1, @FTexId);
+      if FTexId = 0 then
+      begin
+        FTexFailed := True;
+        Exit;
+      end;
+      FTexHeight := 0;
+      FUploadedRows := 0;
+    end;
+
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, FTexId);
+
+    if FRowCount > FTexHeight then
+    begin
+      NeedHeight := GPU_BONE_ATLAS_INIT_ROWS;
+      while NeedHeight < FRowCount do
+        NeedHeight := NeedHeight shl 1;
+      if NeedHeight > GPU_BONE_ATLAS_MAX_ROWS then
+        NeedHeight := GPU_BONE_ATLAS_MAX_ROWS;
+      EnsureStagingRows(NeedHeight);
+
+      { Drain any pre-existing GL error before testing GL_RGBA32F support }
+      while gGL.glGetError() <> GI_GL_NO_ERROR do ;
+
+      gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_MIN_FILTER, GI_GL_NEAREST);
+      gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_MAG_FILTER, GI_GL_NEAREST);
+      gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_WRAP_S, GI_GL_CLAMP_TO_EDGE);
+      gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_WRAP_T, GI_GL_CLAMP_TO_EDGE);
+      gGL.glTexImage2D(GI_GL_TEXTURE_2D, 0, GI_GL_RGBA32F,
+        GPU_BONE_ATLAS_WIDTH, NeedHeight, 0, GI_GL_RGBA, GI_GL_FLOAT, nil);
+      Err := gGL.glGetError();
+      if Err <> GI_GL_NO_ERROR then
+      begin
+        gGL.glDeleteTextures(1, @FTexId);
+        FTexId := 0;
+        FTexHeight := 0;
+        FTexFailed := True;
+        Exit;
+      end;
+      FTexHeight := NeedHeight;
+      FUploadedRows := 0;
+    end;
+
+    if FRowCount > FUploadedRows then
+    begin
+      gGL.glTexSubImage2D(GI_GL_TEXTURE_2D, 0,
+        0, FUploadedRows,
+        GPU_BONE_ATLAS_WIDTH, FRowCount - FUploadedRows,
+        GI_GL_RGBA, GI_GL_FLOAT,
+        @FStagingData[FUploadedRows * GPU_BONE_ATLAS_WIDTH]);
+      FUploadedRows := FRowCount;
+    end;
+
+    Result := True;
+  finally
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex2D));
+    gGL.glActiveTexture(Cardinal(PrevActiveTex));
+  end;
+end;
+
+procedure TGpuBonePoseAtlas.DestroyGL(CanGL: Boolean);
+begin
+  if (FTexId <> 0) and CanGL and Assigned(gGL.glDeleteTextures) then
+    gGL.glDeleteTextures(1, @FTexId);
+  FTexId := 0;
+  FTexHeight := 0;
+  FUploadedRows := 0;
+  FTexFailed := False;
+end;
+
+procedure TGpuBonePoseAtlas.DropGLNoGL;
+begin
+  FTexId := 0;
+  FTexHeight := 0;
+  FUploadedRows := 0;
+  FTexFailed := False;
+end;
+
+{===============================================================================
+  TGpuSkinnedInstanceBatcher Implementation
+===============================================================================}
+
+class function TGpuSkinnedInstanceBatcher.HashBatchKey(const Key: TGpuSkinnedBatchKey): Cardinal;
+var
+  H: Cardinal;
+begin
+  H := HashPtr32(Key.MeshPtr);
+  H := H xor (Cardinal(Key.GroupIdx) * $9E3779B9);
+  H := H xor (Cardinal(Key.LodLevel) * $85EBCA6B);
+  H := H xor (Cardinal(Key.WeightsTexUnit) * $C2B2AE35);
+  H := H xor (Cardinal(Key.BoneIDsTexUnit) * $27D4EB2F);
+  if Key.HasCustColor <> 0 then
+  begin
+    H := H xor (Key.CustColorR * $165667B1);
+    H := H xor (Key.CustColorG * $9E3779B1);
+    H := H xor (Key.CustColorB * $517CC1B7);
+    H := H xor (Key.CustColorA * $85EBCA6B);
+  end;
+  Result := MixHash32(H);
+end;
+
+class function TGpuSkinnedInstanceBatcher.BatchKeysEqual(const A, B: TGpuSkinnedBatchKey): Boolean;
+begin
+  Result :=
+    (A.MeshPtr = B.MeshPtr) and
+    (A.GroupIdx = B.GroupIdx) and
+    (A.LodLevel = B.LodLevel) and
+    (A.WeightsTexUnit = B.WeightsTexUnit) and
+    (A.BoneIDsTexUnit = B.BoneIDsTexUnit) and
+    (A.HasCustColor = B.HasCustColor) and
+    ((A.HasCustColor = 0) or
+     ((A.CustColorR = B.CustColorR) and
+      (A.CustColorG = B.CustColorG) and
+      (A.CustColorB = B.CustColorB) and
+      (A.CustColorA = B.CustColorA)));
+end;
+
+constructor TGpuSkinnedInstanceBatcher.Create;
+var
+  I: Integer;
+begin
+  inherited Create;
+  SetLength(FBatches, 128);
+  FBatchCount := 0;
+  SetLength(FHashSlots, 256);
+  FHashMask := 255;
+  for I := 0 to 255 do
+    FHashSlots[I] := -1;
+  SetLength(FSubmitted, 4096);
+  FSubmittedCount := 0;
+  SetLength(FPackedInstances, 4096);
+  FLastFrameBatches := 0;
+  FLastFrameUnits := 0;
+  FLastFrameUniquePoses := 0;
+  FTotalBatchesThisFrame := 0;
+  FTotalUnitsThisFrame := 0;
+end;
+
+destructor TGpuSkinnedInstanceBatcher.Destroy;
+begin
+  FBatches := nil;
+  FHashSlots := nil;
+  FSubmitted := nil;
+  FPackedInstances := nil;
+  inherited Destroy;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.RehashBatches(NewHashCap: Integer);
+var
+  I, Slot: Integer;
+begin
+  SetLength(FHashSlots, NewHashCap);
+  FHashMask := Cardinal(NewHashCap - 1);
+  for I := 0 to NewHashCap - 1 do
+    FHashSlots[I] := -1;
+  for I := 0 to FBatchCount - 1 do
+  begin
+    Slot := Integer(HashBatchKey(FBatches[I].Key) and FHashMask);
+    while FHashSlots[Slot] >= 0 do
+      Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+    FHashSlots[Slot] := I;
+  end;
+end;
+
+function TGpuSkinnedInstanceBatcher.FindOrAddBatch(const Key: TGpuSkinnedBatchKey;
+  VboId, IboId: Cardinal; IndexCount: Integer; const CustColor: TVector): Integer;
+var
+  Slot, ExistingIdx, NewCap: Integer;
+begin
+  if (FBatchCount + 1) * 10 >= Length(FHashSlots) * 6 then
+    RehashBatches(Length(FHashSlots) shl 1);
+
+  Slot := Integer(HashBatchKey(Key) and FHashMask);
+  while FHashSlots[Slot] >= 0 do
+  begin
+    ExistingIdx := FHashSlots[Slot];
+    if BatchKeysEqual(FBatches[ExistingIdx].Key, Key) then
+    begin
+      Result := ExistingIdx;
+      Exit;
+    end;
+    Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+  end;
+
+  if FBatchCount >= Length(FBatches) then
+  begin
+    NewCap := Length(FBatches) shl 1;
+    if NewCap < 128 then NewCap := 128;
+    SetLength(FBatches, NewCap);
+  end;
+
+  Result := FBatchCount;
+  Inc(FBatchCount);
+  FBatches[Result].Key := Key;
+  FBatches[Result].VboId := VboId;
+  FBatches[Result].IboId := IboId;
+  FBatches[Result].IndexCount := IndexCount;
+  FBatches[Result].CustColor := CustColor;
+  FBatches[Result].BaseInstance := 0;
+  FBatches[Result].InstanceCount := 0;
+  FBatches[Result].WriteCursor := 0;
+  FHashSlots[Slot] := Result;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.ClearPending;
+var
+  I: Integer;
+begin
+  if FBatchCount > 0 then
+  begin
+    for I := 0 to Length(FHashSlots) - 1 do
+      FHashSlots[I] := -1;
+    FBatchCount := 0;
+  end;
+  FSubmittedCount := 0;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.BeginFrame;
+begin
+  ClearPending;
+  FTotalBatchesThisFrame := 0;
+  FTotalUnitsThisFrame := 0;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.EndFrame(UniquePosesCount: Integer);
+begin
+  FLastFrameBatches := FTotalBatchesThisFrame;
+  FLastFrameUnits := FTotalUnitsThisFrame;
+  FLastFrameUniquePoses := UniquePosesCount;
+  ClearPending;
+end;
+
+function TGpuSkinnedInstanceBatcher.SubmitInstance(const Key: TGpuSkinnedBatchKey;
+  VboId, IboId: Cardinal; IndexCount: Integer;
+  const ModelMatrix: TMatrix; PoseRow: Integer; const CustColor: TVector): Boolean;
+var
+  BatchIdx, NewCap: Integer;
+  PackedMat: TMatrix;
+begin
+  BatchIdx := FindOrAddBatch(Key, VboId, IboId, IndexCount, CustColor);
+  if FSubmittedCount >= Length(FSubmitted) then
+  begin
+    NewCap := Length(FSubmitted) shl 1;
+    if NewCap < 4096 then NewCap := 4096;
+    SetLength(FSubmitted, NewCap);
+  end;
+
+  PackedMat := ModelMatrix;
+  PackedMat[0, 3] := Single(PoseRow);
+  PackedMat[1, 3] := 0.0;
+  PackedMat[2, 3] := 0.0;
+  PackedMat[3, 3] := 1.0;
+
+  FSubmitted[FSubmittedCount].BatchIdx := BatchIdx;
+  FSubmitted[FSubmittedCount].Data.ModelAndPose := PackedMat;
+  Inc(FSubmittedCount);
+  Inc(FBatches[BatchIdx].InstanceCount);
+  Result := True;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.PackSubmittedInstances;
+var
+  I, Cursor, BIdx, Dst: Integer;
+begin
+  if (FSubmittedCount <= 0) or (FBatchCount <= 0) then Exit;
+  if Length(FPackedInstances) < FSubmittedCount then
+    SetLength(FPackedInstances, FSubmittedCount + (FSubmittedCount shr 1));
+
+  Cursor := 0;
+  for I := 0 to FBatchCount - 1 do
+  begin
+    FBatches[I].BaseInstance := Cursor;
+    FBatches[I].WriteCursor := Cursor;
+    Inc(Cursor, FBatches[I].InstanceCount);
+  end;
+
+  for I := 0 to FSubmittedCount - 1 do
+  begin
+    BIdx := FSubmitted[I].BatchIdx;
+    Dst := FBatches[BIdx].WriteCursor;
+    FPackedInstances[Dst] := FSubmitted[I].Data;
+    Inc(FBatches[BIdx].WriteCursor);
+  end;
+end;
+
+function TGpuSkinnedInstanceBatcher.FlushGLWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc, BoneTexLoc, BoneTexInvSizeLoc: Integer;
+  IgnoreMaterials, BindUV: Boolean; CustColorLoc: Integer;
+  out FlushedBatches: Integer): Boolean;
+var
+  PrevProgram, PrevArrayBuf, PrevElemBuf, PrevActiveTex, PrevClientActiveTex, PrevTex6: Integer;
+  PrevVertArr, PrevNormArr, PrevColArr, PrevTex0Arr: ByteBool;
+  ViewMat, ProjMat: TMatrix;
+  TotalBytes, AllocBytes: TGLsizeiptr;
+  I, CurWeightsUnit, CurBoneIDsUnit: Integer;
+  Batch: PGpuSkinnedBatchDesc;
+  BaseOff: PtrUInt;
+  CurCustColorValid: Boolean;
+  CurCustColor: TVector;
+begin
+  Result := False;
+  FlushedBatches := 0;
+  if (FSubmittedCount <= 0) or (FBatchCount <= 0) then
+  begin
+    ClearPending;
+    Result := True;
+    Exit;
+  end;
+
+  if (InstProgram = 0) or (not EnsureGLContext) or (not gGL.HasSkinnedInstancing) then
+  begin
+    ClearPending;
+    Exit;
+  end;
+
+  if (gBonePoseAtlas = nil) or (not gBonePoseAtlas.SyncToGL) or
+     (gBonePoseAtlas.TexId = 0) or (gBonePoseAtlas.TexHeight <= 0) then
+  begin
+    ClearPending;
+    Exit;
+  end;
+
+  PackSubmittedInstances;
+
+  PrevProgram := 0;
+  PrevArrayBuf := 0;
+  PrevElemBuf := 0;
+  PrevActiveTex := GI_GL_TEXTURE0;
+  PrevClientActiveTex := GI_GL_TEXTURE0;
+  PrevTex6 := 0;
+
+  gGL.glGetIntegerv(GI_GL_CURRENT_PROGRAM, @PrevProgram);
+  gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrayBuf);
+  gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+  gGL.glGetIntegerv(GI_GL_ACTIVE_TEXTURE, @PrevActiveTex);
+  gGL.glGetIntegerv(GI_GL_CLIENT_ACTIVE_TEXTURE, @PrevClientActiveTex);
+  PrevVertArr := gGL.glIsEnabled(GI_GL_VERTEX_ARRAY);
+  PrevNormArr := gGL.glIsEnabled(GI_GL_NORMAL_ARRAY);
+  PrevColArr := gGL.glIsEnabled(GI_GL_COLOR_ARRAY);
+  gGL.glClientActiveTexture(GI_GL_TEXTURE0);
+  PrevTex0Arr := gGL.glIsEnabled(GI_GL_TEXTURE_COORD_ARRAY);
+
+  gGL.glActiveTexture(GI_GL_TEXTURE6);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex6);
+
+  CurWeightsUnit := -1;
+  CurBoneIDsUnit := -1;
+
+  try
+    if gGL.SkinnedInstanceVBO = 0 then
+    begin
+      gGL.glGenBuffers(1, @gGL.SkinnedInstanceVBO);
+      gGL.SkinnedInstanceVBOCapBytes := 0;
+      if gGL.SkinnedInstanceVBO = 0 then Exit;
+    end;
+
+    TotalBytes := TGLsizeiptr(FSubmittedCount) * SizeOf(TGpuSkinnedInstanceData);
+    AllocBytes := Align64K(TotalBytes);
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, gGL.SkinnedInstanceVBO);
+    gGL.glBufferData(GI_GL_ARRAY_BUFFER, AllocBytes, nil, GI_GL_STREAM_DRAW);
+    gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FPackedInstances[0]);
+    gGL.SkinnedInstanceVBOCapBytes := AllocBytes;
+
+    { Bind per-frame bone pose atlas texture on dedicated unit GL_TEXTURE6 }
+    gGL.glActiveTexture(GI_GL_TEXTURE6);
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, gBonePoseAtlas.TexId);
+    gGL.glActiveTexture(Cardinal(PrevActiveTex));
+
+    gGL.glGetFloatv(GI_GL_MODELVIEW_MATRIX, @ViewMat);
+    gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
+
+    gGL.glUseProgram(InstProgram);
+    if ViewLoc >= 0 then
+      gGL.glUniformMatrix4fv(ViewLoc, 1, False, @ViewMat);
+    if ProjLoc >= 0 then
+      gGL.glUniformMatrix4fv(ProjLoc, 1, False, @ProjMat);
+    if BoneTexLoc >= 0 then
+      gGL.glUniform1i(BoneTexLoc, GPU_BONE_ATLAS_UNIT);
+    if BoneTexInvSizeLoc >= 0 then
+      gGL.glUniform2f(BoneTexInvSizeLoc,
+        1.0 / GPU_BONE_ATLAS_WIDTH, 1.0 / gBonePoseAtlas.TexHeight);
+
+    gGL.glEnableClientState(GI_GL_VERTEX_ARRAY);
+    if not IgnoreMaterials then
+      gGL.glEnableClientState(GI_GL_NORMAL_ARRAY)
+    else
+      gGL.glDisableClientState(GI_GL_NORMAL_ARRAY);
+    gGL.glDisableClientState(GI_GL_COLOR_ARRAY);
+
+    gGL.glClientActiveTexture(GI_GL_TEXTURE0);
+    if BindUV then
+      gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY)
+    else
+      gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL0);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL3);
+
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 1);
+
+    CurCustColorValid := False;
+    CurCustColor[0] := 0.0; CurCustColor[1] := 0.0;
+    CurCustColor[2] := 0.0; CurCustColor[3] := 0.0;
+
+    for I := 0 to FBatchCount - 1 do
+    begin
+      Batch := @FBatches[I];
+      if (Batch^.InstanceCount <= 0) or (Batch^.VboId = 0) or
+         (Batch^.IboId = 0) or (Batch^.IndexCount <= 0) then
+        Continue;
+      if (Batch^.Key.WeightsTexUnit = 0) or (Batch^.Key.WeightsTexUnit > 7) or
+         (Batch^.Key.BoneIDsTexUnit = 0) or (Batch^.Key.BoneIDsTexUnit > 7) then
+        Continue;
+
+      if (CustColorLoc >= 0) and (Batch^.Key.HasCustColor <> 0) then
+      begin
+        if (not CurCustColorValid) or
+           (Batch^.CustColor[0] <> CurCustColor[0]) or
+           (Batch^.CustColor[1] <> CurCustColor[1]) or
+           (Batch^.CustColor[2] <> CurCustColor[2]) or
+           (Batch^.CustColor[3] <> CurCustColor[3]) then
+        begin
+          gGL.glUniform4fv(CustColorLoc, 1, @Batch^.CustColor);
+          CurCustColor := Batch^.CustColor;
+          CurCustColorValid := True;
+        end;
+      end;
+
+      { Enable client texcoord arrays for Weights and BoneIDs units }
+      if CurWeightsUnit <> Integer(Batch^.Key.WeightsTexUnit) then
+      begin
+        if CurWeightsUnit > 0 then
+        begin
+          gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurWeightsUnit));
+          gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+        end;
+        CurWeightsUnit := Integer(Batch^.Key.WeightsTexUnit);
+        gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurWeightsUnit));
+        gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+      end;
+      if CurBoneIDsUnit <> Integer(Batch^.Key.BoneIDsTexUnit) then
+      begin
+        if CurBoneIDsUnit > 0 then
+        begin
+          gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurBoneIDsUnit));
+          gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+        end;
+        CurBoneIDsUnit := Integer(Batch^.Key.BoneIDsTexUnit);
+        gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurBoneIDsUnit));
+        gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+      end;
+
+      { Bind 64-byte interleaved static skinned VBO + selected LOD IBO }
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Batch^.VboId);
+      gGL.glVertexPointer(3, GI_GL_FLOAT, SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(0)));
+      if not IgnoreMaterials then
+        gGL.glNormalPointer(GI_GL_FLOAT, SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(12)));
+      if BindUV then
+      begin
+        gGL.glClientActiveTexture(GI_GL_TEXTURE0);
+        gGL.glTexCoordPointer(2, GI_GL_FLOAT, SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(24)));
+      end;
+      gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurWeightsUnit));
+      gGL.glTexCoordPointer(4, GI_GL_FLOAT, SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(32)));
+      gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurBoneIDsUnit));
+      gGL.glTexCoordPointer(4, GI_GL_FLOAT, SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(48)));
+      gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Batch^.IboId);
+
+      { Bind per-instance ModelMatrix + PoseRow slice in streaming instance VBO }
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, gGL.SkinnedInstanceVBO);
+      BaseOff := PtrUInt(Batch^.BaseInstance) * SizeOf(TGpuSkinnedInstanceData);
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL0, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedInstanceData), Pointer(BaseOff + 0));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL1, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedInstanceData), Pointer(BaseOff + 16));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL2, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedInstanceData), Pointer(BaseOff + 32));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL3, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedInstanceData), Pointer(BaseOff + 48));
+
+      gGL.glDrawElementsInstanced(GI_GL_TRIANGLES, Batch^.IndexCount,
+        GI_GL_UNSIGNED_INT, nil, Batch^.InstanceCount);
+
+      Inc(FlushedBatches);
+      Inc(FTotalBatchesThisFrame);
+      Inc(FTotalUnitsThisFrame, Batch^.InstanceCount);
+    end;
+
+    Result := True;
+  finally
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 0);
+
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL3);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL0);
+
+    if CurBoneIDsUnit > 0 then
+    begin
+      gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurBoneIDsUnit));
+      gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+    end;
+    if CurWeightsUnit > 0 then
+    begin
+      gGL.glClientActiveTexture(GI_GL_TEXTURE0 + Cardinal(CurWeightsUnit));
+      gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+    end;
+
+    gGL.glClientActiveTexture(GI_GL_TEXTURE0);
+    if PrevTex0Arr then gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY)
+    else gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+    if PrevColArr then gGL.glEnableClientState(GI_GL_COLOR_ARRAY)
+    else gGL.glDisableClientState(GI_GL_COLOR_ARRAY);
+    if PrevNormArr then gGL.glEnableClientState(GI_GL_NORMAL_ARRAY)
+    else gGL.glDisableClientState(GI_GL_NORMAL_ARRAY);
+    if PrevVertArr then gGL.glEnableClientState(GI_GL_VERTEX_ARRAY)
+    else gGL.glDisableClientState(GI_GL_VERTEX_ARRAY);
+    gGL.glClientActiveTexture(Cardinal(PrevClientActiveTex));
+
+    gGL.glActiveTexture(GI_GL_TEXTURE6);
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex6));
+    gGL.glActiveTexture(Cardinal(PrevActiveTex));
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    gGL.glUseProgram(Cardinal(PrevProgram));
+
+    ClearPending;
+  end;
+end;
+
+procedure TGpuSkinnedInstanceBatcher.GetStats(out Batches, Units, UniquePoses: Integer);
+begin
+  if FTotalUnitsThisFrame > 0 then
+  begin
+    Batches := FTotalBatchesThisFrame;
+    Units := FTotalUnitsThisFrame;
+    if gBonePoseAtlas <> nil then
+      UniquePoses := gBonePoseAtlas.RowCount
+    else
+      UniquePoses := 0;
+  end
+  else
+  begin
+    Batches := FLastFrameBatches;
+    Units := FLastFrameUnits;
+    UniquePoses := FLastFrameUniquePoses;
+  end;
+end;
+
+function TGpuSkinnedInstanceBatcher.GetBatch(Index: Integer): PGpuSkinnedBatchDesc;
+begin
+  if (Index >= 0) and (Index < FBatchCount) then
+    Result := @FBatches[Index]
+  else
+    Result := nil;
+end;
+
+{===============================================================================
   Public Procedural API
 ===============================================================================}
 
@@ -2199,9 +3857,45 @@ begin
   Result := EnsureGLContext and gGL.HasInstancingProcs;
 end;
 
+function GpuInstancerHasSkinnedInstancing: Boolean;
+begin
+  Result := EnsureGLContext and gGL.HasSkinnedInstancing and
+    ((gBonePoseAtlas = nil) or (not gBonePoseAtlas.FTexFailed));
+end;
+
 function GpuStreamVboIsAvailable: Boolean;
 begin
   Result := EnsureGLContext and gGL.HasVBO;
+end;
+
+function GpuInstancerGetCameraProjScale(ViewportHeight: Integer): Single;
+var
+  ProjMat: TMatrix;
+  P11: Single;
+begin
+  Result := gGL.LastCamProjScale;
+  if ViewportHeight <= 0 then ViewportHeight := 1080;
+  if EnsureGLContext and Assigned(gGL.glGetFloatv) then
+  begin
+    gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
+    P11 := Abs(ProjMat[1, 1]);
+    if P11 > 0.01 then
+    begin
+      Result := 0.5 * P11 * ViewportHeight;
+      gGL.LastCamProjScale := Result;
+      Exit;
+    end;
+  end;
+  if Result <= 1.0 then
+    Result := 2800.0;
+end;
+
+function GpuInstancerGetCachedCameraProjScale: Single;
+begin
+  if gGL.LastCamProjScale > 1.0 then
+    Result := gGL.LastCamProjScale
+  else
+    Result := 2800.0;
 end;
 
 function GpuInstancerCurrentContextId: PtrUInt;
@@ -2288,15 +3982,23 @@ end;
 
 procedure GpuInstancerBeginFrame;
 begin
-  GetSingletons;
-  gMeshCache.NextFrame;
-  gBatcher.BeginFrame;
+  EnsureFrameResetIfNeeded;
 end;
 
 procedure GpuInstancerEndFrame;
+var
+  PoseCnt: Integer;
 begin
   if gBatcher <> nil then
     gBatcher.EndFrame;
+  if gBonePoseAtlas <> nil then
+    PoseCnt := gBonePoseAtlas.RowCount
+  else
+    PoseCnt := 0;
+  if gSkinnedBatcher <> nil then
+    gSkinnedBatcher.EndFrame(PoseCnt);
+  gLastFrameFallbacks := gFallbackCallsThisFrame;
+  gNeedsFrameReset := True;
 end;
 
 procedure GpuInstancerInvalidateAll;
@@ -2309,12 +4011,15 @@ var
   CurCtx: HGLRC;
   CanGL: Boolean;
 begin
-  if (MeshPtr = nil) or (gMeshCache = nil) then Exit;
+  if MeshPtr = nil then Exit;
   CurCtx := 0;
   if Assigned(gGL.wglGetCurrentContext) then
     CurCtx := gGL.wglGetCurrentContext();
   CanGL := (CurCtx <> 0) and (CurCtx = gGL.LastContext) and gGL.ProcsLoaded and gGL.HasVBO;
-  gMeshCache.InvalidateMesh(MeshPtr, CanGL);
+  if gMeshCache <> nil then
+    gMeshCache.InvalidateMesh(MeshPtr, CanGL);
+  if gSkinnedMeshCache <> nil then
+    gSkinnedMeshCache.InvalidateMesh(MeshPtr, CanGL);
 end;
 
 function GpuInstancerHasCachedMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): Boolean;
@@ -2965,6 +4670,377 @@ begin
   end;
 end;
 
+function GpuInstancerGetLastStaticFlushBatches: Integer;
+begin
+  if gBatcher <> nil then
+    Result := gBatcher.LastFlushBatches
+  else
+    Result := 0;
+end;
+
+procedure GpuInstancerRecordFallback;
+begin
+  EnsureFrameResetIfNeeded;
+  Inc(gFallbackCallsThisFrame);
+end;
+
+procedure GpuInstancerGetFrameStats(out InstancedBatches, InstancedObjects,
+  SkinnedBatches, SkinnedUnits, UniquePoses, FallbackCalls: Integer);
+var
+  StaticSaved: Integer;
+begin
+  if gBatcher <> nil then
+    gBatcher.GetStats(InstancedBatches, InstancedObjects, StaticSaved)
+  else
+  begin
+    InstancedBatches := 0;
+    InstancedObjects := 0;
+  end;
+
+  if gSkinnedBatcher <> nil then
+    gSkinnedBatcher.GetStats(SkinnedBatches, SkinnedUnits, UniquePoses)
+  else
+  begin
+    SkinnedBatches := 0;
+    SkinnedUnits := 0;
+    UniquePoses := 0;
+  end;
+
+  if not gNeedsFrameReset then
+    FallbackCalls := gFallbackCallsThisFrame
+  else
+    FallbackCalls := gLastFrameFallbacks;
+end;
+
+function GpuInstancerFindSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
+  out BoundsDiag: Single): Boolean;
+var
+  Entry: PGpuSkinnedMeshEntry;
+begin
+  Result := False;
+  BoundsDiag := 0.0;
+  if (MeshPtr = nil) or (gSkinnedMeshCache = nil) then Exit;
+  if not EnsureGLContext then Exit;
+  Entry := gSkinnedMeshCache.Find(MeshPtr, GroupIdx);
+  if (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.LodIboIds[0] <> 0) and
+     (Entry^.LodIndexCounts[0] > 0) then
+  begin
+    BoundsDiag := Entry^.BoundsDiag;
+    Result := True;
+  end;
+end;
+
+function GpuInstancerBuildSkinnedVertices(
+  Positions: PAffineVectorArray; PosCount: Integer;
+  Normals: PAffineVectorArray; NormCount: Integer;
+  TexCoords: PAffineVectorArray; TexCount: Integer;
+  BoneWeights: PVectorArray; BoneIDs: PVectorArray; WeightCount: Integer;
+  VertexIndices: PIntegerVector; NormalIndices: PIntegerVector; TexIndices: PIntegerVector;
+  IdxCount: Integer;
+  out OutVertices: TGpuSkinnedVertexDynArray; out OutIndices: TCardinalDynArray;
+  out OutBoundsDiag: Single): Boolean;
+type
+  TSeamNode = record
+    VertOutIdx: Integer;
+    NextNode: Integer;
+  end;
+var
+  I, VIdx, NIdx, TIdx, OutVertCount, OutVertCap, ChainIdx, NodeCount, NodeCap: Integer;
+  BaseHead: array of Integer;
+  Nodes: array of TSeamNode;
+  CurVert: TGpuSkinnedVertex;
+  Matched: Boolean;
+  Existing: PGpuSkinnedVertex;
+  MinX, MinY, MinZ, MaxX, MaxY, MaxZ, DX, DY, DZ: Single;
+begin
+  Result := False;
+  OutVertices := nil;
+  OutIndices := nil;
+  OutBoundsDiag := 1.0;
+  if (Positions = nil) or (PosCount <= 0) or (BoneWeights = nil) or (BoneIDs = nil) or
+     (WeightCount < PosCount) or (VertexIndices = nil) or (IdxCount < 3) or
+     ((IdxCount mod 3) <> 0) then
+    Exit;
+
+  MinX := Positions^[0][0]; MaxX := MinX;
+  MinY := Positions^[0][1]; MaxY := MinY;
+  MinZ := Positions^[0][2]; MaxZ := MinZ;
+  for I := 1 to PosCount - 1 do
+  begin
+    if Positions^[I][0] < MinX then MinX := Positions^[I][0]
+    else if Positions^[I][0] > MaxX then MaxX := Positions^[I][0];
+    if Positions^[I][1] < MinY then MinY := Positions^[I][1]
+    else if Positions^[I][1] > MaxY then MaxY := Positions^[I][1];
+    if Positions^[I][2] < MinZ then MinZ := Positions^[I][2]
+    else if Positions^[I][2] > MaxZ then MaxZ := Positions^[I][2];
+  end;
+  DX := MaxX - MinX;
+  DY := MaxY - MinY;
+  DZ := MaxZ - MinZ;
+  OutBoundsDiag := Sqrt(DX * DX + DY * DY + DZ * DZ);
+  if OutBoundsDiag < 0.01 then OutBoundsDiag := 1.0;
+
+  if ((NormalIndices = nil) or (NormalIndices = VertexIndices)) and
+     ((TexIndices = nil) or (TexIndices = VertexIndices)) then
+  begin
+    SetLength(OutVertices, PosCount);
+    for I := 0 to PosCount - 1 do
+    begin
+      OutVertices[I].Pos := Positions^[I];
+      if (Normals <> nil) and (I < NormCount) then
+        OutVertices[I].Norm := Normals^[I]
+      else
+      begin
+        OutVertices[I].Norm[0] := 0.0;
+        OutVertices[I].Norm[1] := 1.0;
+        OutVertices[I].Norm[2] := 0.0;
+      end;
+      if (TexCoords <> nil) and (I < TexCount) then
+      begin
+        OutVertices[I].UV.S := TexCoords^[I][0];
+        OutVertices[I].UV.T := TexCoords^[I][1];
+      end
+      else
+      begin
+        OutVertices[I].UV.S := 0.0;
+        OutVertices[I].UV.T := 0.0;
+      end;
+      OutVertices[I].Weights := BoneWeights^[I];
+      OutVertices[I].BoneIDs := BoneIDs^[I];
+    end;
+    SetLength(OutIndices, IdxCount);
+    for I := 0 to IdxCount - 1 do
+    begin
+      VIdx := VertexIndices^[I];
+      if (VIdx < 0) or (VIdx >= PosCount) then
+      begin
+        OutVertices := nil;
+        OutIndices := nil;
+        Exit;
+      end;
+      OutIndices[I] := Cardinal(VIdx);
+    end;
+    Result := True;
+    Exit;
+  end;
+
+  SetLength(BaseHead, PosCount);
+  for I := 0 to PosCount - 1 do
+    BaseHead[I] := -1;
+
+  OutVertCap := PosCount + (PosCount shr 2) + 16;
+  SetLength(OutVertices, OutVertCap);
+  OutVertCount := 0;
+
+  NodeCap := OutVertCap;
+  SetLength(Nodes, NodeCap);
+  NodeCount := 0;
+
+  SetLength(OutIndices, IdxCount);
+
+  for I := 0 to IdxCount - 1 do
+  begin
+    VIdx := VertexIndices^[I];
+    if (VIdx < 0) or (VIdx >= PosCount) then
+    begin
+      OutVertices := nil;
+      OutIndices := nil;
+      Exit;
+    end;
+
+    CurVert.Pos := Positions^[VIdx];
+    CurVert.Weights := BoneWeights^[VIdx];
+    CurVert.BoneIDs := BoneIDs^[VIdx];
+
+    if Normals <> nil then
+    begin
+      if NormalIndices <> nil then NIdx := NormalIndices^[I]
+      else NIdx := VIdx;
+      if (NIdx >= 0) and (NIdx < NormCount) then
+        CurVert.Norm := Normals^[NIdx]
+      else
+      begin
+        CurVert.Norm[0] := 0.0;
+        CurVert.Norm[1] := 1.0;
+        CurVert.Norm[2] := 0.0;
+      end;
+    end
+    else
+    begin
+      CurVert.Norm[0] := 0.0;
+      CurVert.Norm[1] := 1.0;
+      CurVert.Norm[2] := 0.0;
+    end;
+
+    if TexCoords <> nil then
+    begin
+      if TexIndices <> nil then TIdx := TexIndices^[I]
+      else TIdx := VIdx;
+      if (TIdx >= 0) and (TIdx < TexCount) then
+      begin
+        CurVert.UV.S := TexCoords^[TIdx][0];
+        CurVert.UV.T := TexCoords^[TIdx][1];
+      end
+      else
+      begin
+        CurVert.UV.S := 0.0;
+        CurVert.UV.T := 0.0;
+      end;
+    end
+    else
+    begin
+      CurVert.UV.S := 0.0;
+      CurVert.UV.T := 0.0;
+    end;
+
+    Matched := False;
+    ChainIdx := BaseHead[VIdx];
+    while ChainIdx >= 0 do
+    begin
+      Existing := @OutVertices[Nodes[ChainIdx].VertOutIdx];
+      if (Existing^.UV.S = CurVert.UV.S) and
+         (Existing^.UV.T = CurVert.UV.T) and
+         (Existing^.Norm[0] = CurVert.Norm[0]) and
+         (Existing^.Norm[1] = CurVert.Norm[1]) and
+         (Existing^.Norm[2] = CurVert.Norm[2]) then
+      begin
+        OutIndices[I] := Cardinal(Nodes[ChainIdx].VertOutIdx);
+        Matched := True;
+        Break;
+      end;
+      ChainIdx := Nodes[ChainIdx].NextNode;
+    end;
+
+    if not Matched then
+    begin
+      if OutVertCount >= OutVertCap then
+      begin
+        OutVertCap := OutVertCap + (OutVertCap shr 1) + 64;
+        SetLength(OutVertices, OutVertCap);
+      end;
+      if NodeCount >= NodeCap then
+      begin
+        NodeCap := NodeCap + (NodeCap shr 1) + 64;
+        SetLength(Nodes, NodeCap);
+      end;
+      OutVertices[OutVertCount] := CurVert;
+      Nodes[NodeCount].VertOutIdx := OutVertCount;
+      Nodes[NodeCount].NextNode := BaseHead[VIdx];
+      BaseHead[VIdx] := NodeCount;
+      OutIndices[I] := Cardinal(OutVertCount);
+      Inc(OutVertCount);
+      Inc(NodeCount);
+    end;
+  end;
+
+  SetLength(OutVertices, OutVertCount);
+  Result := True;
+end;
+
+function GpuInstancerUploadSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
+  WeightsTexUnit, BoneIDsTexUnit: Integer; BoundsDiag: Single;
+  Vertices: PGpuSkinnedVertex; VertCount: Integer;
+  Indices: PCardinal; IdxCount: Integer): Boolean;
+var
+  Entry: PGpuSkinnedMeshEntry;
+begin
+  Result := False;
+  if not GpuInstancerHasSkinnedInstancing then Exit;
+  if (WeightsTexUnit <= 0) or (WeightsTexUnit > 7) or
+     (BoneIDsTexUnit <= 0) or (BoneIDsTexUnit > 7) then
+    Exit;
+  GetSingletons;
+  Entry := gSkinnedMeshCache.GetOrUpload(MeshPtr, GroupIdx,
+    WeightsTexUnit, BoneIDsTexUnit, BoundsDiag, Vertices, VertCount, Indices, IdxCount, True);
+  Result := (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.LodIboIds[0] <> 0);
+end;
+
+function GpuInstancerLookupBonePose(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Integer;
+begin
+  EnsureFrameResetIfNeeded;
+  if gBonePoseAtlas <> nil then
+    Result := gBonePoseAtlas.LookupPose(MeshPtr, Frame, Following, QuantStep)
+  else
+    Result := -1;
+end;
+
+function GpuInstancerAddBonePose(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
+begin
+  EnsureFrameResetIfNeeded;
+  if gBonePoseAtlas <> nil then
+    Result := gBonePoseAtlas.AddPose(MeshPtr, Frame, Following, QuantStep, BoneCount, Matrices)
+  else
+    Result := -1;
+end;
+
+function GpuInstancerSubmitSkinnedMesh(
+  MeshPtr: Pointer; GroupIdx, LodLevel, PoseRow: Integer;
+  HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector;
+  out OutTriCount: Integer): Boolean;
+var
+  Entry: PGpuSkinnedMeshEntry;
+  Key: TGpuSkinnedBatchKey;
+  ClampedLod: Integer;
+begin
+  Result := False;
+  OutTriCount := 0;
+  if (PoseRow < 0) or (not GpuInstancerHasSkinnedInstancing) then Exit;
+  EnsureFrameResetIfNeeded;
+  if (gSkinnedMeshCache = nil) or (gSkinnedBatcher = nil) then Exit;
+
+  Entry := gSkinnedMeshCache.Find(MeshPtr, GroupIdx);
+  if (Entry = nil) or (Entry^.VboId = 0) then Exit;
+
+  ClampedLod := LodLevel;
+  if ClampedLod < 0 then ClampedLod := 0
+  else if ClampedLod >= GPU_SKINNED_LOD_COUNT then ClampedLod := GPU_SKINNED_LOD_COUNT - 1;
+
+  if (Entry^.LodIboIds[ClampedLod] = 0) or (Entry^.LodIndexCounts[ClampedLod] <= 0) then
+    Exit;
+
+  Key.MeshPtr := MeshPtr;
+  Key.GroupIdx := GroupIdx;
+  Key.LodLevel := Byte(ClampedLod);
+  Key.WeightsTexUnit := Entry^.WeightsTexUnit;
+  Key.BoneIDsTexUnit := Entry^.BoneIDsTexUnit;
+  if HasCustColor then
+  begin
+    Key.HasCustColor := 1;
+    Key.CustColorR := SingleToBits(CustColor[0]);
+    Key.CustColorG := SingleToBits(CustColor[1]);
+    Key.CustColorB := SingleToBits(CustColor[2]);
+    Key.CustColorA := SingleToBits(CustColor[3]);
+  end
+  else
+  begin
+    Key.HasCustColor := 0;
+    Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
+  end;
+
+  Result := gSkinnedBatcher.SubmitInstance(Key,
+    Entry^.VboId, Entry^.LodIboIds[ClampedLod], Entry^.LodIndexCounts[ClampedLod],
+    ModelMatrix, PoseRow, CustColor);
+  if Result then
+    OutTriCount := Entry^.LodTriCounts[ClampedLod];
+end;
+
+function GpuInstancerFlushSkinnedWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc, BoneTexLoc, BoneTexInvSizeLoc: Integer;
+  IgnoreMaterials, BindUV: Boolean; CustColorLoc: Integer;
+  out FlushedBatches: Integer): Boolean;
+begin
+  FlushedBatches := 0;
+  if gSkinnedBatcher <> nil then
+    Result := gSkinnedBatcher.FlushGLWithCustomProgram(
+      InstProgram, ViewLoc, ProjLoc, BoneTexLoc, BoneTexInvSizeLoc,
+      IgnoreMaterials, BindUV, CustColorLoc, FlushedBatches)
+  else
+    Result := False;
+end;
+
 {===============================================================================
   4-Slot Orphaned GL_STREAM_DRAW VBO Uploader for TXLODActor.EndPoolRenderDrawArrays
 ===============================================================================}
@@ -3105,6 +5181,16 @@ var
   I, J, ExpectedMeshIdx, SumInstances: Integer;
   Batch: PGpuBatchDesc;
   M1, M2: Pointer;
+  SkinVerts: TGpuSkinnedVertexDynArray;
+  SkinIdxs, Lod1Idxs, Lod2Idxs, Lod3Idxs: TCardinalDynArray;
+  SkinCache: TGpuSkinnedMeshCache;
+  SkinEntry: PGpuSkinnedMeshEntry;
+  PoseAtlas: TGpuBonePoseAtlas;
+  SkinBatcher: TGpuSkinnedInstanceBatcher;
+  SkinKey: TGpuSkinnedBatchKey;
+  SkinBatch: PGpuSkinnedBatchDesc;
+  DummyBones: array[0..3] of TMatrix;
+  PoseRow, GX, GY, V0, V1, V2, V3, OutK: Integer;
 begin
   Result := False;
 
@@ -3301,6 +5387,129 @@ begin
       Exit;
   end;
 
+  { 7. Verify animated skinned vertex/instance struct sizes, LOD decimator, pose atlas & batcher }
+  if SizeOf(TGpuSkinnedVertex) <> GPU_SKINNED_VERTEX_SIZE then Exit;
+  if SizeOf(TGpuSkinnedInstanceData) <> GPU_SKINNED_INST_SIZE then Exit;
+
+  { Build a synthetic 24x24 grid = 1152-triangle skinned mesh across 8 bones }
+  SetLength(SkinVerts, 25 * 25);
+  for GY := 0 to 24 do
+    for GX := 0 to 24 do
+    begin
+      I := GY * 25 + GX;
+      SkinVerts[I].Pos[0] := GX * 0.04;
+      SkinVerts[I].Pos[1] := GY * 0.08;
+      SkinVerts[I].Pos[2] := 0.1 * Sin(GX * 0.4);
+      SkinVerts[I].Norm[0] := 0.0; SkinVerts[I].Norm[1] := 0.0; SkinVerts[I].Norm[2] := 1.0;
+      SkinVerts[I].UV.S := GX / 24.0;
+      SkinVerts[I].UV.T := GY / 24.0;
+      SkinVerts[I].Weights[0] := 1.0; SkinVerts[I].Weights[1] := 0.0;
+      SkinVerts[I].Weights[2] := 0.0; SkinVerts[I].Weights[3] := 0.0;
+      SkinVerts[I].BoneIDs[0] := (GY div 4); SkinVerts[I].BoneIDs[1] := 0.0;
+      SkinVerts[I].BoneIDs[2] := 0.0; SkinVerts[I].BoneIDs[3] := 0.0;
+    end;
+  SetLength(SkinIdxs, 24 * 24 * 6);
+  OutK := 0;
+  for GY := 0 to 23 do
+    for GX := 0 to 23 do
+    begin
+      V0 := GY * 25 + GX;
+      V1 := V0 + 1;
+      V2 := V0 + 25;
+      V3 := V2 + 1;
+      SkinIdxs[OutK] := Cardinal(V0); SkinIdxs[OutK + 1] := Cardinal(V1); SkinIdxs[OutK + 2] := Cardinal(V3);
+      SkinIdxs[OutK + 3] := Cardinal(V0); SkinIdxs[OutK + 4] := Cardinal(V3); SkinIdxs[OutK + 5] := Cardinal(V2);
+      Inc(OutK, 6);
+    end;
+
+  if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.040, True, Lod1Idxs) then Exit;
+  if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.070, True, Lod2Idxs) then Exit;
+  if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.115, False, Lod3Idxs) then Exit;
+  if (Length(Lod1Idxs) >= Length(SkinIdxs)) or
+     (Length(Lod2Idxs) >= Length(Lod1Idxs)) or
+     (Length(Lod3Idxs) >= Length(Lod2Idxs)) or
+     (Length(Lod3Idxs) < 72) then
+    Exit;
+
+  SkinCache := TGpuSkinnedMeshCache.Create(64);
+  try
+    M1 := Pointer(PtrUInt($B0000));
+    SkinEntry := SkinCache.GetOrUpload(M1, 0, 1, 2, 2.2,
+      @SkinVerts[0], Length(SkinVerts), @SkinIdxs[0], Length(SkinIdxs), False);
+    if (SkinEntry = nil) or (SkinEntry^.LodTriCounts[0] <> 1152) or
+       (SkinEntry^.LodTriCounts[3] >= SkinEntry^.LodTriCounts[0]) then
+      Exit;
+    SkinCache.InvalidateMesh(M1, False);
+    if SkinCache.Find(M1, 0) <> nil then Exit;
+  finally
+    SkinCache.Free;
+  end;
+
+  PoseAtlas := TGpuBonePoseAtlas.Create;
+  try
+    FillChar(DummyBones, SizeOf(DummyBones), 0);
+    for I := 0 to 3 do
+    begin
+      DummyBones[I][0, 0] := 1.0; DummyBones[I][1, 1] := 1.0;
+      DummyBones[I][2, 2] := 1.0; DummyBones[I][3, 3] := 1.0;
+    end;
+    M1 := Pointer(PtrUInt($C0000));
+    for I := 0 to 999 do
+    begin
+      J := I mod 20;
+      PoseRow := PoseAtlas.LookupPose(M1, J, J + 1, 8);
+      if PoseRow < 0 then
+        PoseRow := PoseAtlas.AddPose(M1, J, J + 1, 8, 4, @DummyBones[0]);
+      if PoseRow <> J then Exit;
+    end;
+    if PoseAtlas.RowCount <> 20 then Exit;
+    PoseAtlas.ResetFrame;
+    if PoseAtlas.RowCount <> 0 then Exit;
+    if PoseAtlas.LookupPose(M1, 0, 1, 8) <> -1 then Exit;
+  finally
+    PoseAtlas.Free;
+  end;
+
+  SkinBatcher := TGpuSkinnedInstanceBatcher.Create;
+  try
+    SkinBatcher.BeginFrame;
+    FillChar(Mat, SizeOf(Mat), 0);
+    Mat[0, 0] := 1.0; Mat[1, 1] := 1.0; Mat[2, 2] := 1.0; Mat[3, 3] := 1.0;
+    for I := 0 to 999 do
+    begin
+      FillChar(SkinKey, SizeOf(SkinKey), 0);
+      SkinKey.MeshPtr := Pointer(PtrUInt($D0000));
+      SkinKey.GroupIdx := 0;
+      SkinKey.LodLevel := Byte(I and 1);
+      SkinKey.WeightsTexUnit := 1;
+      SkinKey.BoneIDsTexUnit := 2;
+      SkinKey.HasCustColor := 1;
+      Col[0] := Single((I shr 1) and 1); Col[1] := 0.2; Col[2] := 0.8; Col[3] := 1.0;
+      SkinKey.CustColorR := SingleToBits(Col[0]);
+      SkinKey.CustColorG := SingleToBits(Col[1]);
+      SkinKey.CustColorB := SingleToBits(Col[2]);
+      SkinKey.CustColorA := SingleToBits(Col[3]);
+      if not SkinBatcher.SubmitInstance(SkinKey, 701, Cardinal(800 + (I and 1)), 300,
+        Mat, I mod 20, Col) then Exit;
+    end;
+    if (SkinBatcher.PendingBatchCount <> 4) or (SkinBatcher.PendingInstanceCount <> 1000) then Exit;
+    SkinBatcher.PackSubmittedInstances;
+    SumInstances := 0;
+    for I := 0 to 3 do
+    begin
+      SkinBatch := SkinBatcher.GetBatch(I);
+      if (SkinBatch = nil) or (SkinBatch^.InstanceCount <> 250) then Exit;
+      Inc(SumInstances, SkinBatch^.InstanceCount);
+    end;
+    if SumInstances <> 1000 then Exit;
+    SkinBatcher.EndFrame(20);
+  finally
+    SkinBatcher.Free;
+  end;
+
   Result := True;
 end;
 
@@ -3309,6 +5518,9 @@ initialization
 
 finalization
   DestroyAllGLHandlesLive;
+  FreeAndNil(gSkinnedBatcher);
+  FreeAndNil(gBonePoseAtlas);
+  FreeAndNil(gSkinnedMeshCache);
   FreeAndNil(gBatcher);
   FreeAndNil(gMeshCache);
 end.

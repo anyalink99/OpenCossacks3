@@ -6,6 +6,9 @@ interface
 uses dsUnit, XDMScript, XProject, Math, OSWGeometry, StrUtils, SysUtils, debug, OSWGui, XWideStrUtils, XLocaleTable, XWideTable;
 
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean; // @addr $608238
+{$IFDEF FPC}
+procedure MiscBmpCacheClear;
+{$ENDIF}
 
 function DScriptExtractFileName(const afile: AnsiString): AnsiString; stdcall; // @addr $60E9F4 @ida "void __stdcall $name(char **a_Result, char * a_afile);"
 function DScriptExtractFileExt(const afile: AnsiString): AnsiString; stdcall; // @addr $60EA50 @ida "void __stdcall $name(char **a_Result, char * a_afile);"

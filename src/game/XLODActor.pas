@@ -253,6 +253,10 @@ type
     {$IFDEF FPC}{$IFNDEF LINUX}
     function TrySubmitInstancedMesh(var RCI: TRenderContextInfo; const ModelMat: TMatrix;
       const TeamColor: TVector; TexId: Cardinal; AlphaTest: Single; TwoSided: Boolean): Boolean;
+    function TrySubmitInstancedSkinnedMesh(var RCI: TRenderContextInfo;
+      CurItem: TXLODActorItem; const ModelMat: TMatrix; Dist2: Single;
+      AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
+      HasCustColor: Boolean; const CustColor: TVector; ProjScale: Single): Boolean;
     {$ENDIF}{$ENDIF}
   published
     property LODCount: Integer read GetLODCount;
@@ -356,6 +360,9 @@ var
   gPoolScratchNorm: array of TAffineVector;
   gPoolBoneMatPtrs: array of PMatrix;
   gPoolLerpBoneMats: array of TMatrix;
+  {$IFNDEF LINUX}
+  gSkinnedInstPoseBuf: array of TMatrix;
+  {$ENDIF}
 
 procedure InvalidatePoolSkinCache;
 var
@@ -5072,6 +5079,232 @@ begin
   if Result then
     vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
 end;
+
+function TXLODActor.TrySubmitInstancedSkinnedMesh(var RCI: TRenderContextInfo;
+  CurItem: TXLODActorItem; const ModelMat: TMatrix; Dist2: Single;
+  AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
+  HasCustColor: Boolean; const CustColor: TVector; ProjScale: Single): Boolean;
+var
+  Meshes: TMeshObjectList;
+  Skinned: TSkinnedMeshObject;
+  Group: TFGVertexNormalTexIndexList;
+  VertCount, BoneCount, IdxCount, InfluenceLimit, I, J, B: Integer;
+  ScaleF, First, Last, Frame, Following, QuantStep, LodLevel, PoseRow, TriCount: Integer;
+  BoundsDiag, Scale2, SafeDist2, ProjPx2, QDelta: Single;
+  BoneMatrices: PMatrixArray;
+  NormIdxs, TexIdxs: PIntegerVector;
+  WeightsArr, BoneIDsArr: array of TVector;
+  BuiltVerts: TGpuSkinnedVertexDynArray;
+  BuiltIdxs: TCardinalDynArray;
+  W, IDVal: TVector;
+begin
+  Result := False;
+  if not GpuInstancerHasSkinnedInstancing then Exit;
+  if (CurItem = nil) or (CurItem.MeshData = nil) then Exit;
+  if not (CurItem.FrameInterpolation in [afpSkin, afpLSkin]) then Exit;
+  if (ModelMat[0, 3] <> 0.0) or (ModelMat[1, 3] <> 0.0) or
+     (ModelMat[2, 3] <> 0.0) or (ModelMat[3, 3] <> 1.0) then
+    Exit;
+
+  Meshes := CurItem.MeshData.MeshObjects;
+  if (Meshes = nil) or (Meshes.MeshMode <> 2) or (Meshes.Count <> 1) then Exit;
+  if not (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then Exit;
+
+  Skinned := TSkinnedMeshObject(Meshes.List^[0]);
+  if (Skinned.BoneFrames = nil) or (Skinned.FaceGroups = nil) or
+     (Skinned.FaceGroups.Count <> 1) or (Skinned.VerticesBonesWeights = nil) or
+     (Skinned.BonesPerVertex <= 0) then
+    Exit;
+  BoneCount := Skinned.BoneFrames.Count;
+  if (BoneCount <= 0) or (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then Exit;
+  if not (TObject(Skinned.FaceGroups.List^[0]) is TFGVertexNormalTexIndexList) then Exit;
+
+  { Hot path: static skinned VBO + 4-tier LOD IBOs already cached in VRAM }
+  if not GpuInstancerFindSkinnedMesh(Skinned, 0, BoundsDiag) then
+  begin
+    { Cold path (once per unique unit mesh): pack 64-byte skinned vertices and upload VBO + LOD IBOs }
+    Group := TFGVertexNormalTexIndexList(Skinned.FaceGroups.List^[0]);
+    VertCount := Skinned.Vertices.Count;
+    IdxCount := Group.VertexIndices.Count;
+    if (VertCount < 3) or (IdxCount < 3) or ((IdxCount mod 3) <> 0) then Exit;
+
+    InfluenceLimit := Skinned.BonesPerVertex;
+    if InfluenceLimit > 4 then InfluenceLimit := 4;
+
+    SetLength(WeightsArr, VertCount);
+    SetLength(BoneIDsArr, VertCount);
+    for I := 0 to VertCount - 1 do
+    begin
+      W := NullHmgVector;
+      IDVal := NullHmgVector;
+      for J := 0 to InfluenceLimit - 1 do
+      begin
+        if Skinned.VerticesBonesWeights^[I]^[J].Weight = 0.0 then Break;
+        W[J] := Skinned.VerticesBonesWeights^[I]^[J].Weight;
+        IDVal[J] := Skinned.VerticesBonesWeights^[I]^[J].BoneID;
+      end;
+      WeightsArr[I] := W;
+      BoneIDsArr[I] := IDVal;
+    end;
+
+    NormIdxs := nil;
+    TexIdxs := nil;
+    if Group.NormalIndices.Count > 0 then NormIdxs := Group.NormalIndices.Data;
+    if Group.TexCoordIndices.Count > 0 then TexIdxs := Group.TexCoordIndices.Data;
+
+    if not GpuInstancerBuildSkinnedVertices(
+         Skinned.Vertices.Data, VertCount,
+         Skinned.Normals.Data, Skinned.Normals.Count,
+         Skinned.TexCoords.Data, Skinned.TexCoords.Count,
+         @WeightsArr[0], @BoneIDsArr[0], VertCount,
+         Group.VertexIndices.Data, NormIdxs, TexIdxs, IdxCount,
+         BuiltVerts, BuiltIdxs, BoundsDiag) then
+      Exit;
+    if (Length(BuiltVerts) <= 0) or (Length(BuiltIdxs) <= 0) then Exit;
+
+    if not GpuInstancerUploadSkinnedMesh(
+         Skinned, 0,
+         Skinned.WeightsTexCoordIndex, Skinned.BoneIDsTexCoordIndex,
+         BoundsDiag, @BuiltVerts[0], Length(BuiltVerts),
+         @BuiltIdxs[0], Length(BuiltIdxs)) then
+      Exit;
+  end;
+
+  { Compute resolution- and FOV-independent projected pixel diagonal (squared, zero Sqrt) }
+  if RCI.DrawState = dsPrinting then
+    LodLevel := 0
+  else
+  begin
+    Scale2 := ModelMat[0, 0] * ModelMat[0, 0] +
+              ModelMat[0, 1] * ModelMat[0, 1] +
+              ModelMat[0, 2] * ModelMat[0, 2];
+    if Scale2 < 1e-6 then Scale2 := 1.0;
+    if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
+    ProjPx2 := (BoundsDiag * BoundsDiag * Scale2 * ProjScale * ProjScale) / SafeDist2;
+    if ProjPx2 >= 2704.0 then      { >= 52 px diagonal: full detail LOD0 }
+      LodLevel := 0
+    else if ProjPx2 >= 784.0 then  { 28..52 px: medium-far LOD1 }
+      LodLevel := 1
+    else if ProjPx2 >= 256.0 then  { 16..28 px: far LOD2 }
+      LodLevel := 2
+    else                           { < 16 px: ultra-far LOD3 }
+      LodLevel := 3;
+    if RCI.IgnoreMaterials and (LodLevel < 3) then
+      Inc(LodLevel);
+  end;
+
+  { Compute scaled & clamped animation frame pair + quantized interpolation step }
+  ScaleF := CurItem.FScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    Frame := RawFrame;
+    if CurItem.FrameInterpolation = afpLSkin then
+      Following := RawNextFrame
+    else
+      Following := Frame;
+  end
+  else
+  begin
+    First := (AnimStart + (ScaleF - 1)) div ScaleF;
+    Last := (AnimEnd - (ScaleF - 1)) div ScaleF;
+    Frame := RawFrame div ScaleF;
+    if Frame > Last then Frame := Last
+    else if Frame < First then Frame := First;
+    if CurItem.FrameInterpolation = afpLSkin then
+    begin
+      Following := RawNextFrame div ScaleF;
+      if Following > Last then Following := Last
+      else if Following < First then Following := First;
+    end
+    else
+      Following := Frame;
+  end;
+
+  if (Skinned.FrameCount > 0) and
+     ((Frame < 0) or (Frame >= Skinned.FrameCount) or
+      (Following < 0) or (Following >= Skinned.FrameCount)) then
+    Exit;
+
+  if (CurItem.FrameInterpolation = afpLSkin) and (Frame <> Following) then
+  begin
+    if RCI.IgnoreMaterials or (LodLevel >= 3) then
+    begin
+      { At ultra-far zoom or shadow pass, snap to nearest integer frame to maximize pose sharing }
+      if FrameDelta >= 0.5 then Frame := Following;
+      Following := Frame;
+      QuantStep := 0;
+    end
+    else
+    begin
+      if FrameDelta <= 0.0 then
+        QuantStep := 0
+      else if FrameDelta >= 1.0 then
+        QuantStep := 32
+      else if LodLevel = 2 then
+        QuantStep := Trunc(FrameDelta * 8.0 + 0.5) * 4
+      else
+        QuantStep := Trunc(FrameDelta * 32.0 + 0.5);
+
+      if QuantStep <= 0 then
+      begin
+        Following := Frame;
+        QuantStep := 0;
+      end
+      else if QuantStep >= 32 then
+      begin
+        Frame := Following;
+        QuantStep := 0;
+      end;
+    end;
+  end
+  else
+  begin
+    Following := Frame;
+    QuantStep := 0;
+  end;
+
+  { Fast-path pose atlas lookup: 99% of soldiers hit an existing row with zero bone math }
+  PoseRow := GpuInstancerLookupBonePose(Skinned, Frame, Following, QuantStep);
+  if PoseRow < 0 then
+  begin
+    if Length(gSkinnedInstPoseBuf) < BoneCount then
+      SetLength(gSkinnedInstPoseBuf, BoneCount);
+    if QuantStep <= 0 then
+    begin
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        gSkinnedInstPoseBuf[B] := BoneMatrices^[Frame];
+      end;
+    end
+    else
+    begin
+      QDelta := QuantStep * 0.03125;
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        MatrixLerp(BoneMatrices^[Frame], BoneMatrices^[Following], QDelta, gSkinnedInstPoseBuf[B]);
+      end;
+    end;
+    PoseRow := GpuInstancerAddBonePose(Skinned, Frame, Following, QuantStep,
+      BoneCount, @gSkinnedInstPoseBuf[0]);
+    if PoseRow < 0 then Exit;
+  end;
+
+  Result := GpuInstancerSubmitSkinnedMesh(
+    Skinned, 0, LodLevel, PoseRow, HasCustColor, ModelMat, CustColor, TriCount);
+  if Result then
+  begin
+    vMeshesTriangleCount := vMeshesTriangleCount + TriCount;
+    if QuantStep > 0 then
+      Inc(vGPUSkinnedMeshesLerpCount)
+    else
+      Inc(vGPUSkinnedMeshesCount);
+    vGPUBonesCount := vGPUBonesCount + BoneCount;
+  end;
+end;
 {$ENDIF}{$ENDIF}
 
 // @unit-initialization $567530
@@ -5087,5 +5320,8 @@ finalization
   gPoolScratchNorm := nil;
   gPoolBoneMatPtrs := nil;
   gPoolLerpBoneMats := nil;
+  {$IFNDEF LINUX}
+  gSkinnedInstPoseBuf := nil;
+  {$ENDIF}
 {$ENDIF}
 end.

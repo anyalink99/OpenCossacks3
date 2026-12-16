@@ -290,7 +290,7 @@ const
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -767,25 +767,49 @@ begin
 end;
 { @end $863780 }
 
+function TryStripStateSuffix(const StateName, Suffix: AnsiString; out BaseName: AnsiString): Boolean;
+var
+  SLen, SufLen: Integer;
+begin
+  SLen := Length(StateName);
+  SufLen := Length(Suffix);
+  if (SLen > SufLen) and SameText(Copy(StateName, SLen - SufLen + 1, SufLen), Suffix) then
+  begin
+    BaseName := Copy(StateName, 1, SLen - SufLen);
+    Result := True;
+  end
+  else
+  begin
+    BaseName := '';
+    Result := False;
+  end;
+end;
+
 { @routine $8638E0 TXStateMachine_ExecuteState }
 procedure TXStateMachine.ExecuteState(const state: AnsiString);
 var
   Index: Integer;
   ScriptMgr: TXDMScript;
   Previous: TXStateMachine;
+  FallbackState: AnsiString;
 begin
   Index := IndexOfState(state);
-  if (Index < 0) and SameText(state, 'ShowCustomGameBetter') then
+  if Index < 0 then
   begin
+    FallbackState := '';
+    if TryStripStateSuffix(state, 'Better', FallbackState) then
+      Index := IndexOfState(FallbackState);
+    if (Index < 0) and TryStripStateSuffix(state, 'Mod', FallbackState) then
+      Index := IndexOfState(FallbackState);
+    if (Index < 0) and TryStripStateSuffix(state, 'Ex', FallbackState) then
+      Index := IndexOfState(FallbackState);
     {$IFNDEF UTILITY}
-    eLog('TXStateMachine.ExecuteState: missing state [%s] (mod menu.aix conflict), falling back to ShowCustomGame', [state]);
+    if Index >= 0 then
+      eLog('TXStateMachine.ExecuteState: missing state [%s] (mod suffix conflict), falling back to [%s]', [state, FallbackState])
+    else
+      eLog('TXStateMachine.ExecuteState: missing state [%s]', [state]);
     {$ENDIF}
-    Index := IndexOfState('ShowCustomGame');
-  end
-  {$IFNDEF UTILITY}
-  else if Index < 0 then
-    eLog('TXStateMachine.ExecuteState: missing state [%s]', [state]);
-  {$ENDIF}
+  end;
   if Index >= 0 then
   begin
     ScriptMgr := DMScript;
@@ -1644,90 +1668,144 @@ var
   {$ENDIF}
   EntryPoint: Pointer;
   Args: TXStateMachineArgs;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  PerfActive: Boolean;
+  PerfT0, PerfT1: Int64;
+  {$IFDEF CPUX86_64}
+  PerfJitBefore, PerfFbBefore: Int64;
+  {$ENDIF}
+  PerfUsedJit: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
   if not FCompiled then Compile;
   if FProgram <> nil then
-  try
-    if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
+  begin
+    EntryPoint := nil;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    PerfActive := ScriptPerfIsCapturing;
+    PerfT0 := 0;
+    {$IFDEF CPUX86_64}
+    PerfJitBefore := 0;
+    PerfFbBefore := 0;
+    {$ENDIF}
+    if PerfActive then
     begin
-      {$IFDEF CPUX86_64}{$IFDEF FPC}
-      EntryPoint := TDSProgram(FProgram).Address;
-      if EntryPoint <> nil then
+      PerfT0 := ScriptPerfNowTicks;
+      {$IFDEF CPUX86_64}
+      if GlobalScriptJIT64 <> nil then
       begin
-        if IsBytecodeEntryPoint(EntryPoint) then
-        begin
-          if not ExecuteBytecodeEntryPoint(EntryPoint, [], FName) then
-            {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
-        end
-        else
-          {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): blocked non-bytecode entry 0x%x', [FName, PtrUInt(EntryPoint)]){$ENDIF};
+        PerfJitBefore := GlobalScriptJIT64.GetStats.ExecutionsJIT;
+        PerfFbBefore := GlobalScriptJIT64.GetStats.ExecutionsFallback;
       end;
-      {$ELSE}
-      TDSProgram(FProgram).Evaluate;
-      {$ENDIF}{$ELSE}
-      TDSProgram(FProgram).Evaluate;
       {$ENDIF}
-    end
-    else
-    begin
-      EntryPoint := TDSProgram(FProgram).Address;
-      if EntryPoint <> nil then
+    end;
+    {$ENDIF}{$ENDIF}
+    try
+      if (FArgumentIndices = nil) or (FArgumentIndices.Count = 0) then
       begin
-        Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
-        ArgCount := FArgumentIndices.Count;
-        {$IFDEF CPUX86_64}
-        if ArgCount <= 16 then
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        EntryPoint := TDSProgram(FProgram).Address;
+        if EntryPoint <> nil then
         begin
-          for I := 0 to ArgCount - 1 do
-            StackArgs[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-          {$IFDEF FPC}
           if IsBytecodeEntryPoint(EntryPoint) then
           begin
-            if not ExecuteBytecodeEntryPoint(EntryPoint, Slice(StackArgs, ArgCount), FName) then
+            if not ExecuteBytecodeEntryPoint(EntryPoint, [], FName) then
               {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
           end
           else
-            CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
-          {$ELSE}
-          CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
-          {$ENDIF}
-        end
-        else
-        begin
-          SetLength(ArgVals, ArgCount);
-          for I := 0 to ArgCount - 1 do
-            ArgVals[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-          {$IFDEF FPC}
-          if IsBytecodeEntryPoint(EntryPoint) then
-          begin
-            if not ExecuteBytecodeEntryPoint(EntryPoint, ArgVals, FName) then
-              {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
-          end
-          else
-            CallScriptMethod(PtrInt(EntryPoint), ArgVals);
-          {$ELSE}
-          CallScriptMethod(PtrInt(EntryPoint), ArgVals);
-          {$ENDIF}
+            {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): blocked non-bytecode entry 0x%x', [FName, PtrUInt(EntryPoint)]){$ENDIF};
         end;
         {$ELSE}
-        for I := ArgCount - 1 downto 0 do
-        begin
-          Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
-          asm
-            push Argument
-          end;
-        end;
-        asm
-          call EntryPoint
-        end;
+        TDSProgram(FProgram).Evaluate;
+        {$ENDIF}{$ELSE}
+        TDSProgram(FProgram).Evaluate;
         {$ENDIF}
+      end
+      else
+      begin
+        EntryPoint := TDSProgram(FProgram).Address;
+        if EntryPoint <> nil then
+        begin
+          Args := DMScript.FCurrentStateMachine.GetOrCreateArguments;
+          ArgCount := FArgumentIndices.Count;
+          {$IFDEF CPUX86_64}
+          if ArgCount <= 16 then
+          begin
+            for I := 0 to ArgCount - 1 do
+              StackArgs[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+            {$IFDEF FPC}
+            if IsBytecodeEntryPoint(EntryPoint) then
+            begin
+              if not ExecuteBytecodeEntryPoint(EntryPoint, Slice(StackArgs, ArgCount), FName) then
+                {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
+            end
+            else
+              CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
+            {$ELSE}
+            CallScriptMethod(PtrInt(EntryPoint), Slice(StackArgs, ArgCount));
+            {$ENDIF}
+          end
+          else
+          begin
+            SetLength(ArgVals, ArgCount);
+            for I := 0 to ArgCount - 1 do
+              ArgVals[I] := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+            {$IFDEF FPC}
+            if IsBytecodeEntryPoint(EntryPoint) then
+            begin
+              if not ExecuteBytecodeEntryPoint(EntryPoint, ArgVals, FName) then
+                {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s): bytecode VM execution error', [FName]){$ENDIF};
+            end
+            else
+              CallScriptMethod(PtrInt(EntryPoint), ArgVals);
+            {$ELSE}
+            CallScriptMethod(PtrInt(EntryPoint), ArgVals);
+            {$ENDIF}
+          end;
+          {$ELSE}
+          for I := ArgCount - 1 downto 0 do
+          begin
+            Argument := Args.GetOrAddData(FArgumentIndices.Data^[I]);
+            asm
+              push Argument
+            end;
+          end;
+          asm
+            call EntryPoint
+          end;
+          {$ENDIF}
+        end;
       end;
-    end;
-  except
-    on E: Exception do
-    begin
-      {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
-      raise;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if PerfActive then
+      begin
+        PerfT1 := ScriptPerfNowTicks;
+        {$IFDEF CPUX86_64}
+        PerfUsedJit := (GlobalScriptJIT64 <> nil) and
+                       (GlobalScriptJIT64.GetStats.ExecutionsJIT > PerfJitBefore);
+        if PerfUsedJit and
+           (GlobalScriptJIT64.GetStats.ExecutionsFallback > PerfFbBefore) and
+           (EntryPoint <> nil) and IsBytecodeEntryPoint(EntryPoint) then
+          PerfUsedJit := GlobalScriptJIT64.CanJITFunction(
+            PXScriptEntryPoint(EntryPoint)^.Module,
+            PXScriptEntryPoint(EntryPoint)^.FuncId);
+        {$ELSE}
+        PerfUsedJit := False;
+        {$ENDIF}
+        if FUsedFileName <> '' then
+          ScriptPerfRecordState(Self, FName, FUsedFileName, PerfT1 - PerfT0, PerfUsedJit)
+        else if FOwner <> nil then
+          ScriptPerfRecordState(Self, FName, FOwner.FFileScript, PerfT1 - PerfT0, PerfUsedJit)
+        else
+          ScriptPerfRecordState(Self, FName, '', PerfT1 - PerfT0, PerfUsedJit);
+      end;
+      {$ENDIF}{$ENDIF}
+    except
+      on E: Exception do
+      begin
+        {$IFNDEF UTILITY}eLog('TXDWSState.Evaluate(%s) exception: %s: %s', [FName, E.ClassName, E.Message]);{$ENDIF}
+        raise;
+      end;
     end;
   end;
 end;

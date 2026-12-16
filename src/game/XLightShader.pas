@@ -170,9 +170,23 @@ type
     FInstCustColorUniformIdx: Integer;
     FInstCustColorLoc: Integer;
     FInstHasUnsupportedDynamic: Boolean;
+    FInstSkinnedProgram: Cardinal;
+    FInstSkinnedAttempted: Boolean;
+    FInstSkinnedContext: PtrUInt;
+    FInstSkinnedViewLoc: Integer;
+    FInstSkinnedProjLoc: Integer;
+    FInstSkinnedBoneTexLoc: Integer;
+    FInstSkinnedBoneTexInvSizeLoc: Integer;
+    FInstSkinnedEnvLocs: array[TXShaderRegister] of Integer;
+    FInstSkinnedUniformLocs: array of Integer;
+    FInstSkinnedCustColorUniformIdx: Integer;
+    FInstSkinnedCustColorLoc: Integer;
     procedure DestroyInstancedProgram;
     function GetOrCreateInstancedProgram(out ViewLoc, ProjLoc: Integer): Cardinal;
     procedure UploadInstancedUniforms(var RCI: TRenderContextInfo; Env: TXCustomShaderEnv);
+    function GetOrCreateInstancedSkinnedProgram(out ViewLoc, ProjLoc,
+      BoneTexLoc, BoneTexInvSizeLoc: Integer): Cardinal;
+    procedure UploadInstancedSkinnedUniforms(var RCI: TRenderContextInfo; Env: TXCustomShaderEnv);
     {$ENDIF}{$ENDIF}
   published
     property ProgramHandle: TOSWProgramHandle read FProgramHandle;
@@ -324,6 +338,7 @@ function StringToShaderType(Value: AnsiString): TXShaderType; // @addr $858A40
 
 {$IFDEF FPC}{$IFNDEF LINUX}
 function GenerateInstancedVertexSource(const OrigVS: AnsiString): AnsiString;
+function GenerateInstancedSkinnedVertexSource(const OrigVS: AnsiString): AnsiString;
 {$ENDIF}{$ENDIF}
 
 implementation
@@ -1128,6 +1143,18 @@ begin
   FInstCustColorUniformIdx := -1;
   FInstCustColorLoc := -1;
   FInstHasUnsupportedDynamic := False;
+  FInstSkinnedProgram := 0;
+  FInstSkinnedAttempted := False;
+  FInstSkinnedContext := 0;
+  FInstSkinnedViewLoc := -1;
+  FInstSkinnedProjLoc := -1;
+  FInstSkinnedBoneTexLoc := -1;
+  FInstSkinnedBoneTexInvSizeLoc := -1;
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+    FInstSkinnedEnvLocs[Reg] := -1;
+  FInstSkinnedUniformLocs := nil;
+  FInstSkinnedCustColorUniformIdx := -1;
+  FInstSkinnedCustColorLoc := -1;
   {$ENDIF}{$ENDIF}
 end;
 { @end $859958 }
@@ -1953,6 +1980,313 @@ begin
   Result := OutBuf;
 end;
 
+function GenerateInstancedSkinnedVertexSource(const OrigVS: AnsiString): AnsiString;
+const
+  cInstSkinnedHeader =
+    #10 +
+    'attribute vec4 aInstCol0;' + #10 +
+    'attribute vec4 aInstCol1;' + #10 +
+    'attribute vec4 aInstCol2;' + #10 +
+    'attribute vec4 aInstCol3;' + #10 +
+    'uniform mat4 uInstViewMatrix;' + #10 +
+    'uniform mat4 uInstProjMatrix;' + #10 +
+    'uniform sampler2D uBonePoseTex;' + #10 +
+    'uniform vec2 uBonePoseTexInvSize;' + #10 +
+    'mat4 _instModel()' + #10 +
+    '{' + #10 +
+    '  return mat4(' + #10 +
+    '    vec4(aInstCol0.xyz, 0.0),' + #10 +
+    '    vec4(aInstCol1.xyz, 0.0),' + #10 +
+    '    vec4(aInstCol2.xyz, 0.0),' + #10 +
+    '    vec4(aInstCol3.xyz, 1.0)' + #10 +
+    '  );' + #10 +
+    '}' + #10 +
+    'mat4 _instMV()' + #10 +
+    '{' + #10 +
+    '  return uInstViewMatrix * _instModel();' + #10 +
+    '}' + #10 +
+    'mat3 _instNormalMat()' + #10 +
+    '{' + #10 +
+    '  mat4 mv = _instMV();' + #10 +
+    '  vec3 c0 = mv[0].xyz;' + #10 +
+    '  vec3 c1 = mv[1].xyz;' + #10 +
+    '  vec3 c2 = mv[2].xyz;' + #10 +
+    '  vec3 r0 = cross(c1, c2);' + #10 +
+    '  vec3 r1 = cross(c2, c0);' + #10 +
+    '  vec3 r2 = cross(c0, c1);' + #10 +
+    '  float det = dot(c0, r0);' + #10 +
+    '  float invDet = (abs(det) > 0.0000001) ? (1.0 / det) : 1.0;' + #10 +
+    '  return mat3(r0 * invDet, r1 * invDet, r2 * invDet);' + #10 +
+    '}' + #10 +
+    'mat4 _fetchBoneMat(int boneIdx)' + #10 +
+    '{' + #10 +
+    '  float uBase = float(boneIdx) * 4.0 + 0.5;' + #10 +
+    '  float v = (aInstCol0.w + 0.5) * uBonePoseTexInvSize.y;' + #10 +
+    '  vec4 c0 = texture2DLod(uBonePoseTex, vec2((uBase + 0.0) * uBonePoseTexInvSize.x, v), 0.0);' + #10 +
+    '  vec4 c1 = texture2DLod(uBonePoseTex, vec2((uBase + 1.0) * uBonePoseTexInvSize.x, v), 0.0);' + #10 +
+    '  vec4 c2 = texture2DLod(uBonePoseTex, vec2((uBase + 2.0) * uBonePoseTexInvSize.x, v), 0.0);' + #10 +
+    '  vec4 c3 = texture2DLod(uBonePoseTex, vec2((uBase + 3.0) * uBonePoseTexInvSize.x, v), 0.0);' + #10 +
+    '  return mat4(c0, c1, c2, c3);' + #10 +
+    '}' + #10;
+var
+  Len, P, LineStart, LineEnd, TokStart, HeaderEnd, Look, IdentStart, IdentEnd: Integer;
+  ExprStart, ExprEnd, Depth: Integer;
+  OutBuf: AnsiString;
+  OutLen, OutCap: Integer;
+  Ident: AnsiString;
+  AnyMatrixReplaced, AnyBoneReplaced, Unsupported: Boolean;
+
+  procedure AppendRange(FromIdx, ToIdx: Integer);
+  var
+    AddLen, NeedLen: Integer;
+  begin
+    AddLen := ToIdx - FromIdx + 1;
+    if AddLen <= 0 then Exit;
+    NeedLen := OutLen + AddLen;
+    if NeedLen > OutCap then
+    begin
+      while OutCap < NeedLen do
+        OutCap := OutCap shl 1;
+      SetLength(OutBuf, OutCap);
+    end;
+    Move(OrigVS[FromIdx], OutBuf[OutLen + 1], AddLen);
+    OutLen := NeedLen;
+  end;
+
+  procedure AppendStr(const S: AnsiString);
+  var
+    AddLen, NeedLen: Integer;
+  begin
+    AddLen := Length(S);
+    if AddLen <= 0 then Exit;
+    NeedLen := OutLen + AddLen;
+    if NeedLen > OutCap then
+    begin
+      while OutCap < NeedLen do
+        OutCap := OutCap shl 1;
+      SetLength(OutBuf, OutCap);
+    end;
+    Move(S[1], OutBuf[OutLen + 1], AddLen);
+    OutLen := NeedLen;
+  end;
+
+begin
+  Result := '';
+  Len := Length(OrigVS);
+  if Len = 0 then Exit;
+
+  { 1. Scan past leading #version, #extension, precision, whitespace, and comments }
+  HeaderEnd := 0;
+  P := 1;
+  while P <= Len do
+  begin
+    LineStart := P;
+    LineEnd := P;
+    while (LineEnd <= Len) and (OrigVS[LineEnd] <> #10) do
+      Inc(LineEnd);
+    if LineEnd <= Len then Inc(LineEnd);
+
+    TokStart := LineStart;
+    while (TokStart < LineEnd) and (OrigVS[TokStart] in [' ', #9, #13, #10]) do
+      Inc(TokStart);
+
+    if TokStart >= LineEnd then
+    begin
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else if (TokStart + 1 < LineEnd) and (OrigVS[TokStart] = '/') and (OrigVS[TokStart + 1] = '/') then
+    begin
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else if (TokStart + 1 <= Len) and (OrigVS[TokStart] = '/') and (OrigVS[TokStart + 1] = '*') then
+    begin
+      P := TokStart + 2;
+      while (P + 1 <= Len) and not ((OrigVS[P] = '*') and (OrigVS[P + 1] = '/')) do
+        Inc(P);
+      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
+      while (P <= Len) and (OrigVS[P] in [' ', #9, #13, #10]) do
+        Inc(P);
+      HeaderEnd := P - 1;
+    end
+    else if StartsWithToken(OrigVS, TokStart, '#version') or
+            StartsWithToken(OrigVS, TokStart, '#extension') or
+            StartsWithToken(OrigVS, TokStart, 'precision') then
+    begin
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else
+      Break;
+  end;
+
+  { 2. Single-pass token transform replacing uniform boneMatrices[] and built-in matrices }
+  OutCap := Len + Length(cInstSkinnedHeader) + 512;
+  if OutCap < 1024 then OutCap := 1024;
+  SetLength(OutBuf, OutCap);
+  OutLen := 0;
+
+  if HeaderEnd > 0 then
+    AppendRange(1, HeaderEnd);
+  AppendStr(cInstSkinnedHeader);
+
+  AnyMatrixReplaced := False;
+  AnyBoneReplaced := False;
+  Unsupported := False;
+  P := HeaderEnd + 1;
+  while P <= Len do
+  begin
+    if (P + 1 <= Len) and (OrigVS[P] = '/') and (OrigVS[P + 1] = '/') then
+    begin
+      TokStart := P;
+      while (P <= Len) and (OrigVS[P] <> #10) do
+        Inc(P);
+      if P <= Len then Inc(P);
+      AppendRange(TokStart, P - 1);
+      Continue;
+    end;
+
+    if (P + 1 <= Len) and (OrigVS[P] = '/') and (OrigVS[P + 1] = '*') then
+    begin
+      TokStart := P;
+      Inc(P, 2);
+      while (P + 1 <= Len) and not ((OrigVS[P] = '*') and (OrigVS[P + 1] = '/')) do
+        Inc(P);
+      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
+      AppendRange(TokStart, P - 1);
+      Continue;
+    end;
+
+    if IsGLSLIdentStart(OrigVS[P]) then
+    begin
+      IdentStart := P;
+      Inc(P);
+      while (P <= Len) and IsGLSLIdentChar(OrigVS[P]) do
+        Inc(P);
+      IdentEnd := P - 1;
+      Ident := Copy(OrigVS, IdentStart, IdentEnd - IdentStart + 1);
+
+      if Ident = 'uniform' then
+      begin
+        { Strip "uniform mat4 boneMatrices[...];" declaration cleanly }
+        Look := P;
+        while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+          Inc(Look);
+        if StartsWithToken(OrigVS, Look, 'mat4') then
+        begin
+          Inc(Look, 4);
+          while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+            Inc(Look);
+          if StartsWithToken(OrigVS, Look, 'boneMatrices') then
+          begin
+            Inc(Look, 12);
+            while (Look <= Len) and (OrigVS[Look] <> ';') do
+              Inc(Look);
+            if Look <= Len then Inc(Look);
+            P := Look;
+            Continue;
+          end;
+        end;
+        AppendRange(IdentStart, IdentEnd);
+      end
+      else if Ident = 'boneMatrices' then
+      begin
+        Look := P;
+        while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+          Inc(Look);
+        if (Look <= Len) and (OrigVS[Look] = '[') then
+        begin
+          Inc(Look);
+          ExprStart := Look;
+          Depth := 1;
+          while (Look <= Len) and (Depth > 0) do
+          begin
+            if OrigVS[Look] = '[' then Inc(Depth)
+            else if OrigVS[Look] = ']' then Dec(Depth);
+            if Depth > 0 then Inc(Look);
+          end;
+          if Depth = 0 then
+          begin
+            ExprEnd := Look - 1;
+            AppendStr('_fetchBoneMat(');
+            AppendRange(ExprStart, ExprEnd);
+            AppendStr(')');
+            P := Look + 1;
+            AnyBoneReplaced := True;
+            Continue;
+          end;
+        end;
+        Unsupported := True;
+        Break;
+      end
+      else if Ident = 'gl_ModelViewProjectionMatrix' then
+      begin
+        AppendStr('(uInstProjMatrix * _instMV())');
+        AnyMatrixReplaced := True;
+      end
+      else if Ident = 'gl_ModelViewMatrix' then
+      begin
+        AppendStr('_instMV()');
+        AnyMatrixReplaced := True;
+      end
+      else if Ident = 'gl_NormalMatrix' then
+      begin
+        AppendStr('_instNormalMat()');
+        AnyMatrixReplaced := True;
+      end
+      else if Ident = 'gl_ProjectionMatrix' then
+      begin
+        AppendStr('uInstProjMatrix');
+        AnyMatrixReplaced := True;
+      end
+      else if Ident = 'ftransform' then
+      begin
+        Look := P;
+        while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+          Inc(Look);
+        if (Look <= Len) and (OrigVS[Look] = '(') then
+        begin
+          Inc(Look);
+          while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+            Inc(Look);
+          if (Look <= Len) and (OrigVS[Look] = ')') then
+          begin
+            P := Look + 1;
+            AppendStr('(uInstProjMatrix * (_instMV() * gl_Vertex))');
+            AnyMatrixReplaced := True;
+            Continue;
+          end;
+        end;
+        AppendRange(IdentStart, IdentEnd);
+      end
+      else if (Pos('gl_ModelViewMatrix', Ident) = 1) or
+              (Pos('gl_ModelViewProjectionMatrix', Ident) = 1) or
+              (Pos('gl_NormalMatrix', Ident) = 1) then
+      begin
+        Unsupported := True;
+        Break;
+      end
+      else
+        AppendRange(IdentStart, IdentEnd);
+    end
+    else
+    begin
+      TokStart := P;
+      Inc(P);
+      while (P <= Len) and (not IsGLSLIdentStart(OrigVS[P])) and (OrigVS[P] <> '/') do
+        Inc(P);
+      AppendRange(TokStart, P - 1);
+    end;
+  end;
+
+  if Unsupported or (not AnyMatrixReplaced) or (not AnyBoneReplaced) then
+    Exit;
+
+  SetLength(OutBuf, OutLen);
+  Result := OutBuf;
+end;
+
 procedure TXCustomShader.DestroyInstancedProgram;
 var
   Reg: TXShaderRegister;
@@ -1973,6 +2307,24 @@ begin
   FInstCustColorUniformIdx := -1;
   FInstCustColorLoc := -1;
   FInstHasUnsupportedDynamic := False;
+
+  if FInstSkinnedProgram <> 0 then
+  begin
+    if (FInstSkinnedContext <> 0) and (GpuInstancerCurrentContextId = FInstSkinnedContext) then
+      GpuInstancerDeleteProgram(FInstSkinnedProgram);
+    FInstSkinnedProgram := 0;
+  end;
+  FInstSkinnedAttempted := False;
+  FInstSkinnedContext := 0;
+  FInstSkinnedViewLoc := -1;
+  FInstSkinnedProjLoc := -1;
+  FInstSkinnedBoneTexLoc := -1;
+  FInstSkinnedBoneTexInvSizeLoc := -1;
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+    FInstSkinnedEnvLocs[Reg] := -1;
+  FInstSkinnedUniformLocs := nil;
+  FInstSkinnedCustColorUniformIdx := -1;
+  FInstSkinnedCustColorLoc := -1;
 end;
 
 function TXCustomShader.GetOrCreateInstancedProgram(out ViewLoc, ProjLoc: Integer): Cardinal;
@@ -2140,6 +2492,202 @@ begin
       if Loc < 0 then Continue;
       U := TXShaderUniform(Uniforms.List^[I]);
       if not U.BindOnStart then Continue;
+      case U.UniformType of
+        sut1i: glUniform1iARB(Loc, OSWGeometry.Round(U.Value[0, 0]));
+        sut1f: glUniform1fARB(Loc, U.Value[0, 0]);
+        sut2f: glUniform2fARB(Loc, U.Value[0, 0], U.Value[0, 1]);
+        sut3f: glUniform3fARB(Loc, U.Value[0, 0], U.Value[0, 1], U.Value[0, 2]);
+        sut4f: glUniform4fARB(Loc, U.Value[0, 0], U.Value[0, 1], U.Value[0, 2], U.Value[0, 3]);
+        sutMat4f: glUniformMatrix4fvARB(Loc, 1, False, @U.Value);
+      end;
+    end;
+  finally
+    if Assigned(glUseProgram) then
+      glUseProgram(Cardinal(PrevProg))
+    else
+      glUseProgramObjectARB(Cardinal(PrevProg));
+  end;
+end;
+
+function TXCustomShader.GetOrCreateInstancedSkinnedProgram(out ViewLoc, ProjLoc,
+  BoneTexLoc, BoneTexInvSizeLoc: Integer): Cardinal;
+var
+  CurCtx: PtrUInt;
+  I: Integer;
+  U: TXShaderUniform;
+  Reg: TXShaderRegister;
+  InstVS: AnsiString;
+  Prog: Cardinal;
+begin
+  Result := 0;
+  ViewLoc := -1;
+  ProjLoc := -1;
+  BoneTexLoc := -1;
+  BoneTexInvSizeLoc := -1;
+
+  if (not Initialized) or Changed or (not SupportsSkinning) or FTangentSpace or FDecal then
+    Exit;
+  if (VertexSource = '') or (FragmentSource = '') then
+    Exit;
+  if not GpuInstancerHasSkinnedInstancing then
+    Exit;
+
+  CurCtx := GpuInstancerCurrentContextId;
+  if CurCtx = 0 then
+    Exit;
+
+  if (FInstSkinnedProgram <> 0) and (FInstSkinnedContext <> CurCtx) then
+  begin
+    FInstSkinnedProgram := 0;
+    FInstSkinnedAttempted := False;
+    FInstSkinnedContext := 0;
+  end;
+
+  if FInstSkinnedAttempted then
+  begin
+    Result := FInstSkinnedProgram;
+    ViewLoc := FInstSkinnedViewLoc;
+    ProjLoc := FInstSkinnedProjLoc;
+    BoneTexLoc := FInstSkinnedBoneTexLoc;
+    BoneTexInvSizeLoc := FInstSkinnedBoneTexInvSizeLoc;
+    Exit;
+  end;
+
+  FInstSkinnedAttempted := True;
+  FInstSkinnedContext := CurCtx;
+  FInstSkinnedCustColorUniformIdx := -1;
+  FInstSkinnedCustColorLoc := -1;
+
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    U := TXShaderUniform(Uniforms.List^[I]);
+    if U.AbsMatrix then
+      Exit;
+    if U.BoneMatrices then
+      Continue;
+    if not U.IsStatic then
+    begin
+      if (U.UniformType = sut4f) and (FInstSkinnedCustColorUniformIdx < 0) then
+        FInstSkinnedCustColorUniformIdx := I
+      else
+        Exit;
+    end;
+  end;
+
+  InstVS := GenerateInstancedSkinnedVertexSource(VertexSource);
+  if InstVS = '' then
+    Exit;
+
+  Prog := GpuInstancerBuildCustomProgram(InstVS, FragmentSource,
+    FInstSkinnedViewLoc, FInstSkinnedProjLoc);
+  if Prog = 0 then
+    Exit;
+
+  FInstSkinnedBoneTexLoc := GpuInstancerGetUniformLocation(Prog, 'uBonePoseTex');
+  FInstSkinnedBoneTexInvSizeLoc := GpuInstancerGetUniformLocation(Prog, 'uBonePoseTexInvSize');
+  if (FInstSkinnedBoneTexLoc < 0) or (FInstSkinnedBoneTexInvSizeLoc < 0) then
+  begin
+    GpuInstancerDeleteProgram(Prog);
+    FInstSkinnedViewLoc := -1;
+    FInstSkinnedProjLoc := -1;
+    FInstSkinnedBoneTexLoc := -1;
+    FInstSkinnedBoneTexInvSizeLoc := -1;
+    Exit;
+  end;
+
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+  begin
+    if Reg in EnvFlags then
+      FInstSkinnedEnvLocs[Reg] := GpuInstancerGetUniformLocation(Prog, PAnsiChar(cTXShaderRegisterValue[Reg]))
+    else
+      FInstSkinnedEnvLocs[Reg] := -1;
+  end;
+
+  SetLength(FInstSkinnedUniformLocs, Uniforms.Count);
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    U := TXShaderUniform(Uniforms.List^[I]);
+    if (U.Name <> '') and (not U.BoneMatrices) then
+      FInstSkinnedUniformLocs[I] := GpuInstancerGetUniformLocation(Prog, PAnsiChar(U.Name))
+    else
+      FInstSkinnedUniformLocs[I] := -1;
+  end;
+
+  if (FInstSkinnedCustColorUniformIdx >= 0) and
+     (FInstSkinnedCustColorUniformIdx < Length(FInstSkinnedUniformLocs)) then
+    FInstSkinnedCustColorLoc := FInstSkinnedUniformLocs[FInstSkinnedCustColorUniformIdx];
+
+  FInstSkinnedProgram := Prog;
+  Result := Prog;
+  ViewLoc := FInstSkinnedViewLoc;
+  ProjLoc := FInstSkinnedProjLoc;
+  BoneTexLoc := FInstSkinnedBoneTexLoc;
+  BoneTexInvSizeLoc := FInstSkinnedBoneTexInvSizeLoc;
+end;
+
+procedure TXCustomShader.UploadInstancedSkinnedUniforms(var RCI: TRenderContextInfo; Env: TXCustomShaderEnv);
+var
+  PrevProg, I, Loc: Integer;
+  U: TXShaderUniform;
+begin
+  if (FInstSkinnedProgram = 0) or (Env = nil) then Exit;
+
+  PrevProg := 0;
+  glGetIntegerv($8B8D, @PrevProg);
+  if Assigned(glUseProgram) then
+    glUseProgram(FInstSkinnedProgram)
+  else
+    glUseProgramObjectARB(FInstSkinnedProgram);
+  try
+    Loc := FInstSkinnedEnvLocs[srShadowColor];
+    if Loc >= 0 then
+      glUniform4fARB(Loc, Env.ShadowColor[0], Env.ShadowColor[1], Env.ShadowColor[2], Env.ShadowColor[3]);
+    Loc := FInstSkinnedEnvLocs[srEyePos];
+    if Loc >= 0 then
+      glUniform4fARB(Loc, Env.EyePos[0], Env.EyePos[1], Env.EyePos[2], Env.EyePos[3]);
+    Loc := FInstSkinnedEnvLocs[srCameraMVM];
+    if Loc >= 0 then
+      glUniformMatrix4fvARB(Loc, 1, False, @Env.CameraMVM);
+    Loc := FInstSkinnedEnvLocs[srFogMode];
+    if Loc >= 0 then
+    begin
+      if Env.FogEnabled and (stFog in RCI.States.EnabledStates) then
+        glUniform1iARB(Loc, Ord(Env.FogMode) + 1)
+      else
+        glUniform1iARB(Loc, 0);
+    end;
+    Loc := FInstSkinnedEnvLocs[srShadowed];
+    if Loc >= 0 then
+    begin
+      if Env.Shadowed then glUniform1iARB(Loc, 1)
+      else glUniform1iARB(Loc, 0);
+    end;
+    Loc := FInstSkinnedEnvLocs[srTexShadow];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.TexShadow);
+    Loc := FInstSkinnedEnvLocs[srVertexColor];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.VertexColor);
+    Loc := FInstSkinnedEnvLocs[srNewTime];
+    if Loc >= 0 then
+      glUniform1fARB(Loc, Env.NewTime);
+    Loc := FInstSkinnedEnvLocs[srTexGen];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.TexGen);
+    Loc := FInstSkinnedEnvLocs[srShadowSize];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.ShadowSize);
+    Loc := FInstSkinnedEnvLocs[srPostProc];
+    if Loc >= 0 then
+      glUniform1fvARB(Loc, 6, @Env.PostProc);
+
+    for I := 0 to Uniforms.Count - 1 do
+    begin
+      if I >= Length(FInstSkinnedUniformLocs) then Break;
+      Loc := FInstSkinnedUniformLocs[I];
+      if Loc < 0 then Continue;
+      U := TXShaderUniform(Uniforms.List^[I]);
+      if (not U.BindOnStart) or U.BoneMatrices then Continue;
       case U.UniformType of
         sut1i: glUniform1iARB(Loc, OSWGeometry.Round(U.Value[0, 0]));
         sut1f: glUniform1fARB(Loc, U.Value[0, 0]);

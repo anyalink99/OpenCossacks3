@@ -471,7 +471,7 @@ implementation
 
 {$IFDEF OVERLAY_WIN64_GL}
 uses
-  Windows, XPortSettings, XBuiltinMods;
+  Windows, XPortSettings, XBuiltinMods, XScriptPerfTelemetry;
 {$ENDIF}
 
 var
@@ -4290,6 +4290,19 @@ begin
 
   if Key = OVERLAY_VK_F11 then
   begin
+    if ShiftCtrl then
+    begin
+      if ScriptPerfIsCapturing then
+        ShowToast('Perf capture already in progress...', 1.2)
+      else
+      begin
+        ScriptPerfStartCapture(1.5);
+        ShowToast('Recording 1.5s perf & script profile...', 1.8);
+      end;
+      Result := True;
+      Exit;
+    end;
+
     if not IsFpsHudAllowed then
       Exit;
 
@@ -4514,17 +4527,15 @@ procedure TReplayLiveOverlay.RenderFpsBadge;
 var
   Mode, MainFont, UnitFont: Integer;
   S, PillW, PillH, PillX, PillY, TextY, UnitY, MarginX, TopY, GapY: Single;
-  PillRect, BdRect, ExtraRect: TOverlayRect;
-  FpsStr, MsStr, MemStr, BreakdownStr: AnsiString;
-  BdW, BdH, BdX, BdY, ExtraW, ExtraH, ExtraX, ExtraY, AnchorEdgeX, NextY: Single;
+  PillRect, BdRect, RecRect, ExtraRect: TOverlayRect;
+  FpsStr, MsStr, MemStr, BreakdownStr, RecStatus: AnsiString;
+  BdW, BdH, BdX, BdY, RecW, RecH, RecX, RecY, ExtraW, ExtraH, ExtraX, ExtraY, AnchorEdgeX, NextY: Single;
   ShowBreakdown, IsBottom, IsLeft: Boolean;
 begin
-  if not IsFpsHudAllowed then
-    Exit;
-
   Mode := EffectiveFpsMode;
   ShowBreakdown := IsFrameTimeBreakdownActive;
-  if (Mode = OVERLAY_FPS_OFF) and (not ShowBreakdown) then
+  RecStatus := ScriptPerfStatusText;
+  if (Mode = OVERLAY_FPS_OFF) and (not ShowBreakdown) and (RecStatus = '') then
     Exit;
 
   RefreshHudMetricsIfDue;
@@ -4660,6 +4671,24 @@ begin
     C3UIDrawTextCentered(UnitFont, MakeOverlayRect(BdRect.X, BdRect.Y + Round(21.0 * S), BdRect.W, Round(18.0 * S)),
       FpsStr, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.95, True);
     if IsBottom then NextY := BdRect.Y - GapY else NextY := BdRect.Y + BdRect.H + GapY;
+  end;
+
+  { Compact recording status badge while Ctrl+F11 perf capture is active }
+  if RecStatus <> '' then
+  begin
+    RecH := Round(24.0 * S);
+    RecW := C3UIMeasureText(UnitFont, RecStatus) + Round(22.0 * S);
+    if RecW < Round(104.0 * S) then RecW := Round(104.0 * S);
+    if IsLeft then RecX := AnchorEdgeX else RecX := AnchorEdgeX - RecW;
+    if RecX < 8.0 then RecX := 8.0;
+    if RecX + RecW > FViewportW - 8.0 then RecX := FViewportW - 8.0 - RecW;
+    if IsBottom then RecY := NextY - RecH else RecY := NextY;
+    if RecY < 8.0 then RecY := 8.0;
+    RecRect := MakeOverlayRect(RecX, RecY, RecW, RecH);
+    C3UIDrawDarkOakPanel(RecRect, 0.96);
+    C3UIDrawTextCentered(UnitFont, RecRect, RecStatus,
+      1.0, 0.35, 0.25, 1.0, True);
+    if IsBottom then NextY := RecRect.Y - GapY else NextY := RecRect.Y + RecRect.H + GapY;
   end;
 
   { Optional compact seeking status pill neatly tucked below/above FPS/breakdown pill }
@@ -5041,6 +5070,7 @@ begin
   NeedDraw := IsReplayBarActiveAndEnabled or
               (EffectiveFpsMode <> OVERLAY_FPS_OFF) or
               IsFrameTimeBreakdownActive or
+              ScriptPerfIsCapturing or
               IsSettingsVisible or
               HasActiveToast;
   if not NeedDraw then

@@ -268,6 +268,11 @@ function GetControlUnderMouse: TOSWBaseGuiControl; // @addr $867F2C
 procedure SetControlUnderMouse(Control: TOSWBaseGuiControl); // @addr $867F34
 procedure RegisterGuiClass(ControlClass: TOSWBaseGuiControlClass); // @addr $867F3C
 procedure ReleaseLibraryHitMask; // @addr $867D48
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure ResetGuiGlobalStateForReload;
+{$ENDIF}
+{$ENDIF}
 function GetRegisterdGuiClass(Name: AnsiString): TOSWBaseGuiControlClass; // @addr $867F78
 function LibraryGetHitMaskByName(const Name: AnsiString): TOSWGuiHitMask; // @addr $867CDC
 
@@ -390,6 +395,38 @@ begin
   end;
 end;
 { @end $867D48 }
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure ResetGuiGlobalStateForReload;
+var
+  Index: Integer;
+begin
+  GuiControlUnderMouse := nil;
+  FocusedGuiControl := nil;
+  MainGuiControl := nil;
+  GuiClipDepth := 0;
+  GuiClipBounds := Types.Rect(0, 0, 0, 0);
+  GuiClipWasEnabled := False;
+  GuiDragOffset := Types.Point(0, 0);
+  GuiDragging := False;
+  GuiMousePressed := False;
+  if Assigned(GuiHitMasks) then
+  begin
+    for Index := GuiHitMasks.Count - 1 downto 0 do
+      if Assigned(GuiHitMasks.Objects[Index]) then
+        GuiHitMasks.Objects[Index].Free;
+    GuiHitMasks.Clear;
+  end;
+  if Assigned(GuiInstancePools) then
+  begin
+    GuiInstancePools.Clear;
+    GuiInstancePools.Clean;
+    GuiInstancePools.Mode := ipmNone;
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 { @routine $867D9C SetGuiHookObject }
 procedure SetGuiHookObject(Control: TOSWBaseGuiControl);

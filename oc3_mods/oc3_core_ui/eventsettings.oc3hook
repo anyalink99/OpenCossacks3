@@ -30,6 +30,7 @@ mode = before_line
    if (tag=910) or (tag=911) then
    begin
       gInterface.settings := tag;
+      gint_gui_sliderhnd := 0;
       gint_gui_hotkeytoedit := -1;
       ExecuteState(showstate);
       exit;
@@ -42,6 +43,8 @@ mode = before_line
          begin
             OC3_SavePortSettings;
             _gui_SetGUIElementVisibleByName(elmname, False);
+            gint_gui_sliderhnd := 0;
+            gint_gui_hotkeytoedit := -1;
             gbool_gui_ignoreonshortcut := False;
             SetGUIEventStateOnKeyDown('');
             OC3_ModApplyReload;

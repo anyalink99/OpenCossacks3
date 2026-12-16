@@ -56,6 +56,8 @@ match_contains = case gInterface.settings of
 mode = after_line
 ---code---
    910 : begin
+      SetGUIElementVisible(elmCol3, True);
+      SetGUIElementVisible(elmCol3Background, True);
       var oc3X : Integer = cBaseOffsetX;
       var oc3Y : Integer = cBaseOffsetY;
       var oc3Col2W : Integer = GetGUIElementWidth(elmCol2Background);
@@ -226,6 +228,8 @@ mode = after_line
       _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
    end;
    911 : begin
+      SetGUIElementVisible(elmCol3, True);
+      SetGUIElementVisible(elmCol3Background, True);
       OC3_ModRefresh;
       var oc3X : Integer = cBaseOffsetX;
       var oc3Y : Integer = cBaseOffsetY - 16;

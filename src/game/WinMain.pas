@@ -142,7 +142,7 @@ uses XLan, OSWFullScreenViewer, OSWScreen, OSWTexture, OSWCrossPlatform, XViewer
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, XNativeSettingsInjector, XDScriptSteamAPP, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}OSWGui, OSWKeyboard, XGuiComboBox, XDisplayModern, XPortSettings, XNativeSettingsInjector, XDScriptSteamAPP, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -1749,6 +1749,48 @@ begin
   end;
 end;
 
+procedure ResetScriptMiscRegistersForReload;
+var
+  I: Integer;
+begin
+  gIntRegister0 := 0;
+  gIntRegister1 := 0;
+  gIntRegister2 := 0;
+  gIntRegister3 := 0;
+  gIntRegister4 := 0;
+  gIntRegister5 := 0;
+  gIntRegister6 := 0;
+  gIntRegister7 := 0;
+  gBoolRegister0 := False;
+  gBoolRegister1 := False;
+  gBoolRegister2 := False;
+  gBoolRegister3 := False;
+  gBoolRegister4 := False;
+  gBoolRegister5 := False;
+  gBoolRegister6 := False;
+  gBoolRegister7 := False;
+  gFloatRegister0 := 0;
+  gFloatRegister1 := 0;
+  gFloatRegister2 := 0;
+  gFloatRegister3 := 0;
+  gFloatRegister4 := 0;
+  gFloatRegister5 := 0;
+  gFloatRegister6 := 0;
+  gFloatRegister7 := 0;
+  gStringRegister0 := '';
+  gStringRegister1 := '';
+  gStringRegister2 := '';
+  gStringRegister3 := '';
+  gStringRegister4 := '';
+  gStringRegister5 := '';
+  gStringRegister6 := '';
+  gStringRegister7 := '';
+  gIntStateMachineResult := 0;
+  for I := Low(gWideStrings) to High(gWideStrings) do
+    gWideStrings[I] := '';
+  MiscBmpCacheClear;
+end;
+
 procedure TMainForm.WMOc3ReloadMods(var Message: TLMessage);
 var
   WasFullScreen: Boolean;
@@ -1777,14 +1819,18 @@ begin
   LiveModSetReloadInProgress(True);
   try
     try
-      WasFullScreen := Assigned(Project) and Assigned(Project.FViewer) and
-        (Project.FViewer.GetViewerMode = vmFullScreen);
+      if GetPortSettings^.BorderlessFullscreen then
+        FBorderlessFullscreen := True;
+      WasFullScreen := (not FBorderlessFullscreen) and Assigned(Project) and
+        Assigned(Project.FViewer) and (Project.FViewer.GetViewerMode = vmFullScreen);
 
       if Assigned(Timer) then
         Timer.Enabled := False;
       OnPaint := nil;
 
       SetReloadStage('Reloading mods [1/7]: stopping engine...');
+      if ActiveDropDownComboBox <> nil then
+        ActiveDropDownComboBox.CloseUp;
       if Assigned(Project) then
       begin
         if Assigned(Project.FCadencer) then
@@ -1805,12 +1851,23 @@ begin
       FreeAndNil(Project);
       gProject := nil;
 
+      { Reset all unit-level GUI singletons, hitmask cache, instance pools,
+        keyboard state, and resize dedup trackers so no stale state survives }
+      ResetGuiGlobalStateForReload;
+      TOSWKeyboard.ClearKeys;
+      vLastKeyPress := #0;
+      vLastWheelDelta := 0;
+      FLastResizeWidth := 0;
+      FLastResizeHeight := 0;
+      FLastResizeViewerHandle := 0;
+
       SetReloadStage('Reloading mods [3/7]: resetting scripts...');
       { Cleanly release the global DMScript singleton (TXDMScript.Destroy already
         handles CleanFramework(False), FFramework, FParserRoot, and global tables
         in the exact safe order without double-freeing symbols). }
       if IsDMScriptInitialized then
         ReleaseDMScript;
+      ResetScriptMiscRegistersForReload;
 
       SetReloadStage('Reloading mods [4/7]: reloading VFS & mods.ini...');
       { Apply pending mod states, save mods.ini, flush RAM/GPU/JIT/handle/hook caches,
@@ -1834,24 +1891,81 @@ begin
       LiveModReconcileAfterProjectLoad;
 
       ApplyProjectWindowTitle;
+
+      { Restore window visibility, borderless geometry, activation callbacks, and
+        viewer bindings matching cold-boot InitEngine before entering pmRun }
+      Visible := True;
+      if (not WasFullScreen) and
+         (FBorderlessFullscreen or (Project.Resources.FDisplayMode = dmWindowFullScreen)) then
+      begin
+        if not XDisplayModern.ApplyBorderlessFullscreen(Handle, -1) then
+          SetBounds(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+      end;
+
+      ChangingActivation := False;
+      if Assigned(ApplicationEvents) then
+      begin
+        ApplicationEvents.OnActivate := ApplicationEventsActivate;
+        ApplicationEvents.OnDeactivate := ApplicationEventsDeactivate;
+      end;
+
       ConfigureProjectViewer(WasFullScreen);
       OnCloseQuery := FormCloseQuery;
+      OnResize := FormResize;
       if HandleAllocated then
         LiveModRegisterMainWindow(Handle);
+      RegisterHotKeys;
+
+      { Clear any key/modifier transitions missed during the reload }
+      TOSWKeyboard.ClearKeys;
+      vLastKeyPress := #0;
+      vLastWheelDelta := 0;
+
+      { Leave reload mode BEFORE FormPaint -> Project.SetMode(pmRun) so DoCreate,
+        DoInitialize, OnResize, and _gui_InvokeMouseMove execute identically to cold boot }
+      LiveModSetReloadInProgress(False);
 
       OutputDebugStringA('OC3_RELOAD: [7/7] starting pmRun via FormPaint');
-      { Run exact cold-boot FormPaint startup (SetMode(pmRun) + StartMapFile / GenerateGameMap) }
       FStartedRunMode := False;
+      if not WasFullScreen then
+        OnPaint := FormPaint;
       FormPaint(Self);
+
+      if Assigned(Project) and (Project.FProjectMode <> pmRun) and HandleAllocated then
+      begin
+        OnPaint := FormPaint;
+        PostMessage(Handle, WM_START_ENGINE, 0, 0);
+      end;
 
       if Assigned(Project) and Assigned(Project.FCadencer) then
         Project.FCadencer.SetEnabled(True);
       if Assigned(Timer) then
         Timer.Enabled := True;
 
+      if (not WasFullScreen) and Visible and HandleAllocated and (not Windows.IsIconic(Handle)) then
+      begin
+        BringToFront;
+        SetFocus;
+      end
+      else if WasFullScreen and Assigned(Project) and Assigned(Project.FViewer) and
+              (Project.FViewer.GetViewerMode = vmFullScreen) and
+              (Project.FViewer.FFullScreenViewer.GetHandle <> 0) then
+      begin
+        Windows.SetForegroundWindow(Project.FViewer.FFullScreenViewer.GetHandle);
+        Windows.SetFocus(Project.FViewer.FFullScreenViewer.GetHandle);
+      end;
+
+      TOSWKeyboard.ClearKeys;
+      vLastKeyPress := #0;
+      vLastWheelDelta := 0;
+
       LiveModFinalizeReloadStatus;
-      if Assigned(Project) and Assigned(Project.FViewer) then
-        Project.FViewer.Invalidate;
+      if Assigned(Project) then
+      begin
+        Project.InvokeMouseMove := True;
+        if Assigned(Project.FViewer) then
+          Project.FViewer.Invalidate;
+      end;
       OutputDebugStringA('OC3_RELOAD: DONE');
     except
       on E: Exception do

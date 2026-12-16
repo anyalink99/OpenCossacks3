@@ -487,6 +487,13 @@ begin
     gSteamCallbacksManager.ProgressCallback := nil;
     gSteamCallbacksManager.CreateItem := nil;
     gSteamCallbacksManager.UploadItem := nil;
+    gSteamCallbacksManager.WorkshopStateMachine := nil;
+    gSteamCallbacksManager.WorkshopEvent := nil;
+    gSteamCallbacksManager.OnRequestUGCDetails := '';
+    gSteamCallbacksManager.OnCreateItem := '';
+    gSteamCallbacksManager.OnSubmitItemUpdate := '';
+    gSteamCallbacksManager.OnGetItemUpdateProgress := '';
+    gSteamCallbacksManager.OnWorkshopAutoUpdate := '';
   end;
 end;
 {$ENDIF}{$ENDIF}
@@ -5120,7 +5127,16 @@ begin
       gSteamCallbacksManager.SetCadencer(Cadencer)
     else
       gSteamCallbacksManager.SetCadencer(gProject.FCadencer);
-  end;
+  end
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  else if (gSteamCallbacksManager <> nil) and (gSteamCallbacksManager.Cadencer = nil) then
+  begin
+    if Assigned(Cadencer) then
+      gSteamCallbacksManager.SetCadencer(Cadencer)
+    else if Assigned(gProject) then
+      gSteamCallbacksManager.SetCadencer(gProject.FCadencer);
+  end
+  {$ENDIF}{$ENDIF};
   Result := gSteamCallbacksManager;
 end;
 { @end $703C04 }

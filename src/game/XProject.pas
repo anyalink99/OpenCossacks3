@@ -334,7 +334,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -747,6 +747,32 @@ begin
     SyncPortUILangFromLocalePath(LocalePath);
 end;
 
+procedure ProvideActiveModsForPerfReport(out Mods: TScriptPerfModInfoArray);
+var
+  I, Total, OutCount: Integer;
+  E: TLiveModEntry;
+begin
+  Mods := nil;
+  Total := LiveModCount;
+  if Total <= 0 then Exit;
+  SetLength(Mods, Total);
+  OutCount := 0;
+  for I := 0 to Total - 1 do
+  begin
+    E := LiveModGetEntry(I);
+    if E.ActiveEnabled then
+    begin
+      Mods[OutCount].Title := E.Title;
+      Mods[OutCount].DirPath := E.DirPath;
+      Mods[OutCount].WorkshopID := Int64(E.WorkshopID);
+      Mods[OutCount].IsWorkshop := E.IsWorkshop;
+      Mods[OutCount].FileCount := E.FileCount;
+      Inc(OutCount);
+    end;
+  end;
+  SetLength(Mods, OutCount);
+end;
+
 procedure EnsureLiveOverlayInitialized(Proj: TXProject);
 var
   Overlay: TReplayLiveOverlay;
@@ -774,6 +800,7 @@ begin
   Cbs.OnToggleCollapsed := OverlayOnToggleCollapsed;
   Overlay.SetCallbacks(Cbs);
   SetNativeSettingsCallbacks(@OnNativeSettingsChanged, @OnNativeSettingsSaved);
+  ScriptPerfSetActiveModsProvider(@ProvideActiveModsForPerfReport);
   if S <> nil then
   begin
     Overlay.SetSettings(SyncPortSettingsToOverlayView(S^));
@@ -841,10 +868,12 @@ var
   AnchorRightX, AnchorTopY, AnchorH: Integer;
   ScaleX, ScaleY: Single;
   HeapSt: TFPCHeapStatus;
+  InstBatches, InstObjects, SkinBatches, SkinUnits, UniqPoses, SkinFallbacks: Integer;
 begin
   if Proj = nil then Exit;
   Overlay := GetReplayLiveOverlay;
 
+  DtMs := 0.0;
   if gLiveOverlayQpcFreq = 0 then
     Windows.QueryPerformanceFrequency(gLiveOverlayQpcFreq);
   if (gLiveOverlayQpcFreq > 0) and Windows.QueryPerformanceCounter(NowQpc) then
@@ -860,6 +889,25 @@ begin
       end;
     end;
     gLiveOverlayLastQpc := NowQpc;
+  end;
+
+  if ScriptPerfIsCapturing then
+  begin
+    if DtMs <= 0.05 then
+      DtMs := gLiveOverlayFrameMs;
+    GpuInstancerGetFrameStats(
+      InstBatches, InstObjects, SkinBatches, SkinUnits, UniqPoses, SkinFallbacks);
+    ScriptPerfRecordGpuInstancerFrame(
+      InstBatches, InstObjects, SkinBatches, SkinUnits, UniqPoses, SkinFallbacks);
+    ScriptPerfOnFrameEnd(
+      DtMs,
+      vSkinnedMeshesCount,
+      vGPUSkinnedMeshesCount,
+      vMeshPoolRenderCount,
+      vMatPoolRenderCount,
+      vImposterRenderCount,
+      vWaterQuadsRenderCount
+    );
   end;
 
   HeapSt := GetFPCHeapStatus;
@@ -3713,11 +3761,12 @@ begin
     begin
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin
-        SavePortSettings;
+        if not HasCtrl then
+          SavePortSettings;
         Key := 0;
         Exit;
       end
-      else if BuiltinModIsEnabled(bmFpsHud) and (GetPortSettings <> nil) then
+      else if (not HasCtrl) and BuiltinModIsEnabled(bmFpsHud) and (GetPortSettings <> nil) then
       begin
         GetPortSettings^.ShowFrameTimeBreakdown := not GetPortSettings^.ShowFrameTimeBreakdown;
         SavePortSettings;

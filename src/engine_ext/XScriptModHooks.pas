@@ -588,7 +588,10 @@ begin
   {$IFNDEF UTILITY}
   if Length(gHooks) > 0 then
     eLog('XScriptModHooks: loaded %d hook block(s) from %d oc3_mods package(s)',
-      [Length(gHooks), gModCount]);
+      [Length(gHooks), gModCount])
+  else
+    eLog('XScriptModHooks: 0 hook blocks loaded (ExeDir="%s", CwdDir="%s")',
+      [ExeDir, CwdDir]);
   {$ENDIF}
 end;
 

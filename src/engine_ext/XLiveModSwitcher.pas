@@ -649,14 +649,32 @@ end;
   Public Mod List & Staging API
 ------------------------------------------------------------------------------}
 
+function NormalizeModDirKey(const DirPath: AnsiString): AnsiString;
+var
+  S: AnsiString;
+begin
+  S := Trim(DirPath);
+  if S = '' then
+  begin
+    Result := '';
+    Exit;
+  end;
+  try
+    S := ExpandFileName(S);
+  except
+  end;
+  Result := LowerCase(ExcludeTrailingPathDelimiter(S));
+end;
+
 procedure LiveModRefreshList(ResetPending: Boolean = False);
 var
   ModLibrary: TOSWModLibrary;
   ModLib: TOSWModLib;
   PrevMods: array of TLiveModInternal;
-  I, J, OutCount: Integer;
+  I, J, DupIdx, OutCount: Integer;
   WID: UInt64;
   IsWs: Boolean;
+  NormDir: AnsiString;
 begin
   if not ResetPending then
     PrevMods := gLiveMods
@@ -683,6 +701,35 @@ begin
     IsWs := (WID > 0) or (Pos('workshop', LowerCase(ModLib.FDirectory)) > 0) or
             (not ModLib.IsRoot);
 
+    { Deduplicate identical Workshop IDs so a mod never appears twice in the UI }
+    DupIdx := -1;
+    if WID > 0 then
+    begin
+      for J := 0 to OutCount - 1 do
+      begin
+        if gLiveMods[J].Entry.WorkshopID = WID then
+        begin
+          DupIdx := J;
+          Break;
+        end;
+      end;
+    end;
+    if DupIdx >= 0 then
+    begin
+      if (not ModLib.FDisabled) and (not gLiveMods[DupIdx].Entry.ActiveEnabled) then
+      begin
+        gLiveMods[DupIdx].LibIndex := I;
+        gLiveMods[DupIdx].Entry.DirPath := ModLib.FDirectory;
+        gLiveMods[DupIdx].Entry.ActiveEnabled := True;
+        gLiveMods[DupIdx].Entry.FileCount := ModLib.GetCountOfFiles;
+        if ResetPending then
+          gLiveMods[DupIdx].Entry.PendingEnabled := True;
+      end;
+      Continue;
+    end;
+
+    NormDir := NormalizeModDirKey(ModLib.FDirectory);
+
     gLiveMods[OutCount].LibIndex := I;
     gLiveMods[OutCount].Entry.Index := OutCount;
     gLiveMods[OutCount].Entry.DirPath := ModLib.FDirectory;
@@ -699,7 +746,8 @@ begin
       for J := 0 to Length(PrevMods) - 1 do
       begin
         if ((WID > 0) and (PrevMods[J].Entry.WorkshopID = WID)) or
-           SameText(PrevMods[J].Entry.DirPath, ModLib.FDirectory) then
+           SameText(PrevMods[J].Entry.DirPath, ModLib.FDirectory) or
+           ((NormDir <> '') and (NormDir = NormalizeModDirKey(PrevMods[J].Entry.DirPath))) then
         begin
           gLiveMods[OutCount].Entry.PendingEnabled := PrevMods[J].Entry.PendingEnabled;
           Break;
@@ -1048,17 +1096,19 @@ end;
 
 function ReconcileModLibraryWithPending(ModLibrary: TOSWModLibrary): Boolean;
 var
-  I, J: Integer;
+  I, J, TotalEnabledFiles: Integer;
   ModLib: TOSWModLib;
   WID: UInt64;
   DesiredEnabled, Found, AlreadyEnabledWID: Boolean;
   SeenEnabledWIDs: array of UInt64;
   SeenCount: Integer;
+  NormDir: AnsiString;
 begin
   Result := False;
   if ModLibrary = nil then
     Exit;
 
+  ModLibrary.FDisabled := False;
   SeenEnabledWIDs := nil;
   SeenCount := 0;
 
@@ -1074,12 +1124,14 @@ begin
     if (WID > 0) and (ModLib.FFileID = 0) then
       ModLib.FFileID := WID;
 
+    NormDir := NormalizeModDirKey(ModLib.FDirectory);
     Found := False;
     DesiredEnabled := not ModLib.FDisabled;
     for J := 0 to Length(gLiveMods) - 1 do
     begin
       if SameText(ModLib.FDirectory, gLiveMods[J].Entry.DirPath) or
-         ((WID > 0) and (gLiveMods[J].Entry.WorkshopID = WID)) then
+         ((WID > 0) and (gLiveMods[J].Entry.WorkshopID = WID)) or
+         ((NormDir <> '') and (NormDir = NormalizeModDirKey(gLiveMods[J].Entry.DirPath))) then
       begin
         DesiredEnabled := gLiveMods[J].Entry.PendingEnabled;
         Found := True;
@@ -1118,6 +1170,16 @@ begin
       end;
     end;
   end;
+
+  { Recompute FFileCount accurately so PreIO never unhooks VFS mod callbacks }
+  TotalEnabledFiles := 0;
+  for I := 0 to ModLibrary.GetCount - 1 do
+  begin
+    ModLib := ModLibrary.GetMod(I);
+    if (ModLib <> nil) and (not ModLib.FDisabled) then
+      Inc(TotalEnabledFiles, ModLib.GetCountOfFiles);
+  end;
+  ModLibrary.FFileCount := TotalEnabledFiles;
 
   ModLibrary.Reset;
   ModLibrary.PreIO;
@@ -1162,12 +1224,14 @@ begin
 
   ScriptModHooksInvalidate;
 
-  { 3. Re-scan local mods & reload VFS (paks, DLCs, mods from mods.ini), then
-       reconcile Workshop FFileIDs and PendingEnabled states so Steam Workshop
+  { 3. Reload VFS (paks, DLCs, mods from mods.ini), then reconcile Workshop
+       FFileIDs, FFileCount, and PendingEnabled states so Steam Workshop
        never adds enabled duplicates }
-  vApplicationFileIO.FMods.Update;
   vApplicationFileIO.Reload;
-  ReconcileModLibraryWithPending(vApplicationFileIO.FMods);
+  if vApplicationFileIO.FDlc <> nil then
+    vApplicationFileIO.FDlc.Reset;
+  if ReconcileModLibraryWithPending(vApplicationFileIO.FMods) then
+    vApplicationFileIO.FMods.SaveToFile(IniFile);
 
   if GlobalAssetCache <> nil then
     GlobalAssetCache.Clear(False);
