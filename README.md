@@ -4,7 +4,7 @@
 
 **Standalone Open-Source Win64 & Win32 Object Pascal Engine for *Cossacks 3***
 
-[![Latest Release](https://img.shields.io/github/v/release/anyalink99/OpenCossacks3?label=Release&style=flat-square&color=2ea043)](https://github.com/anyalink99/OpenCossacks3/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v0.1.0-2ea043?style=flat-square)](https://github.com/anyalink99/OpenCossacks3/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%2F%20x86-0078d4?style=flat-square)](#download--play)
 [![Compilers](https://img.shields.io/badge/Compilers-FPC%203.2.2%20%2B%20Lazarus%20%7C%20Delphi%207-8957e5?style=flat-square)](docs/BUILDING.md)
 [![Base Recovery](https://img.shields.io/badge/Base%20Recovery-100.000%25%20byte--exact-2ea043?style=flat-square)](docs/ACT1_ARCHIVE.md)
